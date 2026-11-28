@@ -3324,7 +3324,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .description = "Extract the correlation coefficient of two series at every lag",
         .source_count = 0,
         .sources = NULL,
-        .validation_level = 0,
+        .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_SUBFRAMES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 4 && N % 2 == 0"},
         .argc = 0,

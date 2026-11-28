@@ -60,6 +60,11 @@ static const double series_two_frames_of_500_for_correlation_cycle[8] = {
 
 static const xttest_reference_series series_two_frames_of_500_for_correlation = {.name = "two_frames_of_500_for_correlation", .prefix = NULL, .prefix_count = 0, .cycle = series_two_frames_of_500_for_correlation_cycle, .cycle_count = 8, .repeats = 125};
 
+static const double series_two_frames_of_20_for_correlation_cycle[8] = {
+    0.29999999999999999, 0.80000000000000004, 0.14999999999999999, 0.55000000000000004, 0.94999999999999996, 0.20000000000000001, 0.65000000000000002, 0.050000000000000003};
+
+static const xttest_reference_series series_two_frames_of_20_for_correlation = {.name = "two_frames_of_20_for_correlation", .prefix = NULL, .prefix_count = 0, .cycle = series_two_frames_of_20_for_correlation_cycle, .cycle_count = 8, .repeats = 5};
+
 static const double series_grid_of_3_rows_of_4_prefix[12] = {
     1.0, 0.0, 2.5, 0.5, 3.0, 1.5, 0.0, 2.0,
     0.25, 4.0, 1.0, 0.25};
@@ -521,13 +526,17 @@ static const xttest_reference_source source_lean_cooccurrence = {.id = "lean_coo
 
 static const double expected_lean_correlation_0[] = {0.63433504741654656};
 static const double expected_lean_correlation_1[] = {-0.6937708059228459};
+static const double expected_lean_correlation_2[] = {-0.39036002917941326, 0.0, 0.39036002917941326, 0.63433504741654656, -0.34156502553198659, -0.43915503282683993, 0.14638501094227999};
+static const double expected_lean_correlation_3[] = {0.033450665792557184, -0.090256555989654583, 0.12213167092952452, -0.13907215257669528, 0.026843944149776255, 0.055131039920921478, -0.210044760524846, 0.40099755189359954, -0.142812430861436, -0.12485247513311468, 0.2715706833184392, -0.41728265734574499, 0.17628295653869094, 0.020535120777461394, -0.38630785717883914, 0.80199510378719907, -0.31907552751542917, -0.15944839427657476, 0.42100969570735386, -0.69549316211479473, 0.44014138463284175, -0.16169918120898508, -0.32774767716677489, 0.80199510378719907, -0.37677511252392476, 0.023911301176076889, 0.15801186261677172, -0.41728265734574499, 0.29070237224392709, -0.127103262065525, -0.15148458051278169, 0.40099755189359954, -0.20051201586993161, 0.058507220319536972, 0.0085728502278570422, -0.13907215257669528, 0.1412633598550124, -0.092507342922064917, 0.02477851614121147};
 
 static const xttest_reference_record records_lean_correlation[] = {
     {.feature = XTRACT_PEARSON_CORRELATION, .series = &series_two_frames_of_4_with_whole_means, .arguments = NULL, .expected = expected_lean_correlation_0, .expected_count = 1, .tolerance = 5.5599999999999996e-16},
     {.feature = XTRACT_PEARSON_CORRELATION, .series = &series_two_frames_of_500_for_correlation, .arguments = NULL, .expected = expected_lean_correlation_1, .expected_count = 1, .tolerance = 2.73e-13},
+    {.feature = XTRACT_NORMALISED_CROSS_CORRELATION, .series = &series_two_frames_of_4_with_whole_means, .arguments = NULL, .expected = expected_lean_correlation_2, .expected_count = 7, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_NORMALISED_CROSS_CORRELATION, .series = &series_two_frames_of_20_for_correlation, .arguments = NULL, .expected = expected_lean_correlation_3, .expected_count = 39, .tolerance = 1.38e-14},
 };
 
-static const xttest_reference_source source_lean_correlation = {.id = "lean_correlation", .name = "Theorems about the definitions of the correlation of two frames, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_correlation};
+static const xttest_reference_source source_lean_correlation = {.id = "lean_correlation", .name = "Theorems about the definitions of the correlation of two frames, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_correlation};
 
 static const int arguments_lean_grid_0[] = {4};
 static const double expected_lean_grid_0[] = {16.0, 20.75, 17.5, 44.25, 21.0, 28.5, 107.75, 40.0, 34.5, 50.5};

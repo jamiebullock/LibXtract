@@ -5,18 +5,21 @@
  -/
 import XtractSpec.Certificate
 import XtractSpec.Statistics
+import XtractSpec.Subframes
 
 /-!
 # Correlation
 
-The definition in `src/features.json` of `pearson_correlation`. The data is
-two frames of one length, the first and then the second. The sums of the
+The definitions in `src/features.json` of `pearson_correlation` and
+`normalised_cross_correlation`. The data is two frames of one length, the
+first and then the second. The sums of the
 definition are stated over any field and compute over ℚ. The correlation is
 a quotient by two square roots, stated over ℝ, and a certificate takes it as
 the sign of its numerator times one square root of a rational.
 
 Lean's division by zero is zero, so the correlation is zero here when either
-frame is constant, where the library gives no result. The frames of a list
+frame is constant, where the library gives no result, and so is the
+correlation at every lag. The frames of a list
 of odd length leave its last value out, and the library refuses such a list
 and one of fewer than four values.
 -/
@@ -35,6 +38,10 @@ def squaredDeviations (xs : List α) : α :=
 each value of the first with the value at its place in the second. -/
 def deviationProducts (xs ys : List α) : α :=
   ((xs.zip ys).map fun pair => (pair.1 - mean xs) * (pair.2 - mean ys)).sum
+
+/-- Each value less the mean of the values. -/
+def deviations (xs : List α) : List α :=
+  xs.map fun x => x - mean xs
 
 end Field
 
@@ -149,11 +156,74 @@ theorem pearsonCorrelation_within_of_rat {qs : List ℚ} {d ε : ℚ}
   rw [List.length_map, ← List.map_take, ← List.map_drop, correlation_eq_of_rat hu hv hone]
   exact signed_sqrt_within_of_rat sign hε hd hlo hhi
 
+/-- The correlation of two lists at each lag from one less than their length below zero to as
+far above it: the sum of the products of their differences from their means at that lag, over
+the square roots of the sums of the squares of those differences, limited to the range from -1
+to 1. -/
+noncomputable def laggedCorrelations (first second : List ℝ) : List ℝ :=
+  (List.range (2 * first.length - 1)).map fun (index : ℕ) =>
+    max (-1) (min 1
+      (laggedProducts (deviations first) (deviations second)
+          ((index : ℤ) - (first.length : ℤ) + 1) /
+        (Real.sqrt (squaredDeviations first) * Real.sqrt (squaredDeviations second))))
+
+/-- The correlation of the two frames of the data at each lag. -/
+noncomputable def normalisedCrossCorrelation (xs : List ℝ) : List ℝ :=
+  laggedCorrelations (xs.take (xs.length / 2)) (xs.drop (xs.length / 2))
+
+/-- The sum of the products of the differences of two lists from their means at the lag of the
+index given, counted from the lowest lag. -/
+def laggedDeviationProducts (first second : List ℚ) (index : ℕ) : ℚ :=
+  laggedProducts (deviations first) (deviations second) ((index : ℤ) - (first.length : ℤ) + 1)
+
+/-- The sign of the correlation at each lag, and its square. -/
+def laggedCorrelationSquares (first second : List ℚ) : List (ℚ × ℚ) :=
+  (List.range (2 * first.length - 1)).map fun (index : ℕ) =>
+    (if 0 ≤ laggedDeviationProducts first second index then 1 else -1,
+      laggedDeviationProducts first second index ^ 2 /
+        (squaredDeviations first * squaredDeviations second))
+
+theorem deviations_cast (xs : List ℚ) :
+    deviations (xs.map (↑) : List ℝ) = (deviations xs).map (↑) := by
+  simp [deviations, mean_cast, List.map_map, Function.comp_def]
+
+theorem laggedCorrelations_eq_of_rat {first second : List ℚ} (hu : 0 < squaredDeviations first)
+    (hv : 0 < squaredDeviations second)
+    (hone : ∀ index ∈ List.range (2 * first.length - 1),
+      laggedDeviationProducts first second index ^ 2 ≤
+        squaredDeviations first * squaredDeviations second) :
+    laggedCorrelations (first.map (↑) : List ℝ) (second.map (↑)) =
+      (laggedCorrelationSquares first second).map fun (p : ℚ × ℚ) =>
+        (p.1 : ℝ) * Real.sqrt (p.2 : ℝ) := by
+  unfold laggedCorrelations laggedCorrelationSquares
+  rw [List.length_map, List.map_map]
+  apply List.map_congr_left
+  intro index hindex
+  rw [deviations_cast, deviations_cast, laggedProducts_cast, squaredDeviations_cast,
+    squaredDeviations_cast]
+  exact limited_quotient_eq_of_rat _ _ _ hu hv (hone index hindex)
+
+/-- The correlations at every lag are within the bounds of the expected values when both
+frames vary, the square of each is at most 1, and each square is between the squares that its
+bound gives. -/
+theorem normalisedCrossCorrelation_within {qs : List ℚ} {expected : List (ℚ × ℚ)}
+    (hu : 0 < squaredDeviations (qs.take (qs.length / 2)))
+    (hv : 0 < squaredDeviations (qs.drop (qs.length / 2)))
+    (hone : ∀ index ∈ List.range (2 * (qs.take (qs.length / 2)).length - 1),
+      laggedDeviationProducts (qs.take (qs.length / 2)) (qs.drop (qs.length / 2)) index ^ 2 ≤
+        squaredDeviations (qs.take (qs.length / 2)) * squaredDeviations (qs.drop (qs.length / 2)))
+    (hsquares : EachSignedSquareWithin
+      (laggedCorrelationSquares (qs.take (qs.length / 2)) (qs.drop (qs.length / 2))) expected) :
+    EachWithin (normalisedCrossCorrelation (qs.map (↑) : List ℝ)) expected := by
+  refine eachWithin_signed_sqrt_of_rat ?_ hsquares
+  unfold normalisedCrossCorrelation
+  rw [List.length_map, ← List.map_take, ← List.map_drop]
+  exact laggedCorrelations_eq_of_rat hu hv hone
+
 /-!
 ## Invariance
 
-The laws that `invariance` states for `pearson_correlation` in
-`src/features.json`.
+The laws that `invariance` states for each feature in `src/features.json`.
 -/
 
 theorem squaredDeviations_offset (xs : List ℝ) (c : ℝ) :
@@ -242,5 +312,78 @@ theorem pearsonCorrelation_swap {first second : List ℝ} (h : first.length = se
   unfold pearsonCorrelation
   rw [half, half', List.take_left, List.drop_left, List.take_left, List.drop_left,
     correlation_comm]
+
+theorem deviations_offset (xs : List ℝ) (c : ℝ) : deviations (xs.map (· + c)) = deviations xs := by
+  cases xs with
+  | nil => rfl
+  | cons x rest =>
+    simp only [deviations, mean_offset (x :: rest) c (List.cons_ne_nil x rest), List.map_map,
+      Function.comp_def, add_sub_add_right_eq_sub]
+
+theorem deviations_neg (xs : List ℝ) : deviations (xs.map (-·)) = (deviations xs).map (-·) := by
+  simp only [deviations, mean_neg, List.map_map, Function.comp_def]
+  apply List.map_congr_left
+  intro x _
+  ring
+
+/-- `offset`: unchanged. -/
+theorem laggedCorrelations_offset (first second : List ℝ) (c : ℝ) :
+    laggedCorrelations (first.map (· + c)) (second.map (· + c)) =
+      laggedCorrelations first second := by
+  unfold laggedCorrelations
+  rw [deviations_offset, deviations_offset, squaredDeviations_offset, squaredDeviations_offset,
+    List.length_map]
+
+/-- `sign`: unchanged. -/
+theorem laggedCorrelations_neg (first second : List ℝ) :
+    laggedCorrelations (first.map (-·)) (second.map (-·)) = laggedCorrelations first second := by
+  unfold laggedCorrelations
+  rw [deviations_neg, deviations_neg, squaredDeviations_neg, squaredDeviations_neg,
+    List.length_map]
+  apply List.map_congr_left
+  intro index _
+  rw [laggedProducts_neg]
+
+/-- `swap`: reversed. -/
+theorem laggedCorrelations_swap {first second : List ℝ} (h : first.length = second.length) :
+    laggedCorrelations second first = (laggedCorrelations first second).reverse := by
+  unfold laggedCorrelations
+  rw [← h]
+  apply List.ext_getElem
+  · simp
+  · intro index h₁ h₂
+    have bound : index < 2 * first.length - 1 := by simpa using h₁
+    simp only [List.getElem_map, List.getElem_range, List.getElem_reverse, List.length_map,
+      List.length_range]
+    rw [laggedProducts_swap, mul_comm (Real.sqrt (squaredDeviations second))]
+    congr 5
+    omega
+
+/-- `offset`: unchanged. -/
+theorem normalisedCrossCorrelation_offset (xs : List ℝ) (c : ℝ) :
+    normalisedCrossCorrelation (xs.map (· + c)) = normalisedCrossCorrelation xs := by
+  unfold normalisedCrossCorrelation
+  rw [List.length_map, ← List.map_take, ← List.map_drop, laggedCorrelations_offset]
+
+/-- `sign`: unchanged. -/
+theorem normalisedCrossCorrelation_neg (xs : List ℝ) :
+    normalisedCrossCorrelation (xs.map (-·)) = normalisedCrossCorrelation xs := by
+  unfold normalisedCrossCorrelation
+  rw [List.length_map, ← List.map_take, ← List.map_drop, laggedCorrelations_neg]
+
+/-- `swap`: reversed. -/
+theorem normalisedCrossCorrelation_swap {first second : List ℝ}
+    (h : first.length = second.length) :
+    normalisedCrossCorrelation (second ++ first) =
+      (normalisedCrossCorrelation (first ++ second)).reverse := by
+  have half : (first ++ second).length / 2 = first.length := by
+    rw [List.length_append, ← h]
+    omega
+  have half' : (second ++ first).length / 2 = second.length := by
+    rw [List.length_append, h]
+    omega
+  unfold normalisedCrossCorrelation
+  rw [half, half', List.take_left, List.drop_left, List.take_left, List.drop_left,
+    laggedCorrelations_swap h]
 
 end XtractSpec

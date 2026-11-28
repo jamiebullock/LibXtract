@@ -1848,7 +1848,7 @@
       "title": "Normalised Cross-Correlation",
       "description": "Extract the correlation coefficient of two series at every lag",
       "definition": "\\rho_k = \\frac{\\sum_{n=\\max(0,-k)}^{\\min(M-1,\\,M-1-k)} (x_{n+k} - \\bar{x})(y_n - \\bar{y})}{\\sqrt{\\sum_{n=0}^{M-1} (x_n - \\bar{x})^2} \\sqrt{\\sum_{n=0}^{M-1} (y_n - \\bar{y})^2}} \\text{ limited to } [-1, 1], \\quad k = -(M-1), \\dots, M-1, \\quad M = N/2, \\; x_n = d_n, \\; y_n = d_{M+n}; \\text{ no result when either series is constant}",
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "subframes", "unit": "any", "length": "N >= 4 && N % 2 == 0"},
       "arguments": [],
       "invariance": {"offset": "unchanged", "sign": "unchanged", "swap": "reversed"},
