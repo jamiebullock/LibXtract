@@ -213,6 +213,17 @@ static const double series_tenths_of_both_signs_for_the_norm_cycle[8] = {
 
 static const xttest_reference_series series_tenths_of_both_signs_for_the_norm = {.name = "tenths_of_both_signs_for_the_norm", .prefix = NULL, .prefix_count = 0, .cycle = series_tenths_of_both_signs_for_the_norm_cycle, .cycle_count = 8, .repeats = 125};
 
+static const double series_frames_whose_differences_have_squares_that_sum_to_25_prefix[10] = {
+    3.0, 0.5, 1.0, 4.5, -1.0, 1.0, 1.5, 1.0,
+    0.5, 1.0};
+
+static const xttest_reference_series series_frames_whose_differences_have_squares_that_sum_to_25 = {.name = "frames_whose_differences_have_squares_that_sum_to_25", .prefix = series_frames_whose_differences_have_squares_that_sum_to_25_prefix, .prefix_count = 10, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_two_frames_of_500_tenths_cycle[8] = {
+    0.69999999999999996, 0.20000000000000001, 0.90000000000000002, 0.050000000000000003, 0.40000000000000002, 0.59999999999999998, 0.10000000000000001, 0.29999999999999999};
+
+static const xttest_reference_series series_two_frames_of_500_tenths = {.name = "two_frames_of_500_tenths", .prefix = NULL, .prefix_count = 0, .cycle = series_two_frames_of_500_tenths_cycle, .cycle_count = 8, .repeats = 125};
+
 static const double series_twelve_coefficients_with_peaks_prefix[12] = {
     5.0, 2.0, 4.0, 2.0, 0.5, 1.0, 0.5, 0.75,
     0.5, 1.0, 4.0, 3.0};
@@ -621,14 +632,20 @@ static const double arguments_lean_norms_1[] = {2.0, 1};
 static const double expected_lean_norms_1[] = {5.0};
 static const double arguments_lean_norms_2[] = {2.0, 2};
 static const double expected_lean_norms_2[] = {10.897247358851684};
+static const double arguments_lean_norms_3[] = {2.0, 0};
+static const double expected_lean_norms_3[] = {5.0};
+static const double arguments_lean_norms_4[] = {2.0, 1};
+static const double expected_lean_norms_4[] = {7.7320760472204357};
 
 static const xttest_reference_record records_lean_norms[] = {
     {.feature = XTRACT_LNORM, .series = &series_squares_that_sum_to_25, .arguments = arguments_lean_norms_0, .expected = expected_lean_norms_0, .expected_count = 1, .tolerance = 0.0},
     {.feature = XTRACT_LNORM, .series = &series_squares_above_zero_that_sum_to_25, .arguments = arguments_lean_norms_1, .expected = expected_lean_norms_1, .expected_count = 1, .tolerance = 0.0},
     {.feature = XTRACT_LNORM, .series = &series_tenths_of_both_signs_for_the_norm, .arguments = arguments_lean_norms_2, .expected = expected_lean_norms_2, .expected_count = 1, .tolerance = 5.58e-14},
+    {.feature = XTRACT_FLUX, .series = &series_frames_whose_differences_have_squares_that_sum_to_25, .arguments = arguments_lean_norms_3, .expected = expected_lean_norms_3, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_FLUX, .series = &series_two_frames_of_500_tenths, .arguments = arguments_lean_norms_4, .expected = expected_lean_norms_4, .expected_count = 1, .tolerance = 2.8199999999999999e-14},
 };
 
-static const xttest_reference_source source_lean_norms = {.id = "lean_norms", .name = "Theorems about the definitions of the norm of a series, checked by Lean", .level = 3, .record_count = 3, .records = records_lean_norms};
+static const xttest_reference_source source_lean_norms = {.id = "lean_norms", .name = "Theorems about the definitions of the norm of a series and the flux of two frames, checked by Lean", .level = 3, .record_count = 5, .records = records_lean_norms};
 
 static const double arguments_lean_peaks_0[] = {172.265625, 25.0};
 static const double expected_lean_peaks_0[] = {0.0, 0.0, 4.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 4.125, 0.0, 0.0, 0.0, 344.53125, 0.0, 0.0, 861.328125, 0.0, 0.0, 0.0, 0.0, 1765.72265625, 0.0};
