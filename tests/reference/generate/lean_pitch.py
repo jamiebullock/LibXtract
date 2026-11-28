@@ -3,8 +3,8 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes two series, the fundamental frequency of each, and a theorem for
-each of those values that Lean checks.
+"""Writes two series, the fundamental frequency of each, the pitch of two
+frequencies, and a theorem for each of those values that Lean checks.
 
 usage: lean_pitch.py
 
@@ -24,12 +24,16 @@ distances at a lag of 4 is the first below the sum at a lag of 1, and the
 sum at a lag of 5 is lower still, so the result is the first such lag and
 not the lag of the smallest sum. The second series has ten values and then
 eleven others ninety times, 1000 values in all, and its lag is 11.
+
+The pitch is a whole number of cents, and takes a frequency as its argument
+and no data. The first frequency is 1000 Hz. The second is within half a
+cent below the frequency of 0 cents, and its pitch is 0.
 """
 
 import math
 from fractions import Fraction
 
-from certificates import ROUNDING, Carried, Certificates, cast, lean
+from certificates import DECIDE, ROUNDING, Carried, Certificates, cast, lean
 
 SHORT = "sixteen_whole_numbers_of_period_5"
 LONG = "tenths_of_period_11_cycle"
@@ -47,6 +51,10 @@ SERIES = {
     ),
 }
 PEAK, CENTRE = Fraction(4, 5), Fraction(3, 10)
+# The name of a record of the pitch and the frequency it gives
+FREQUENCY = {"of_1000_hertz": "1000", "within_half_a_cent_below_0_cents": "8.175"}
+# The power of a frequency over 440 that a cent multiplies by 4
+CENT_POWER = 2400
 
 
 def clipped(xs):
@@ -97,6 +105,10 @@ def half_difference_as_the_library(zs, lag):
     return total
 
 
+def pow_of_two(exponent):
+    return Fraction(2) ** exponent
+
+
 def main():
     out = Certificates()
 
@@ -145,7 +157,38 @@ def main():
             {"sample_rate": sample_rate},
         )
 
-    out.store("pitch", "Pitch", ["Pitch"], "the fundamental frequency of a series")
+    for name, hertz in FREQUENCY.items():
+        given = float(hertz)
+        ratio = Fraction(given) / 440
+        cents = round(6900 + 1200 * math.log2(ratio))
+        doublings = 2 * (cents - 6900)
+        # The pitch is within 0.4 of the whole number of cents: the power
+        # 12000 of the ratio is between the powers of 2 that 0.4 either side
+        # of it gives
+        assert pow_of_two(5 * doublings - 4) < ratio ** (5 * CENT_POWER) < pow_of_two(5 * doublings + 4)
+        # Logarithms that are right to six digits move the sum that the
+        # library rounds by less than the 0.1 that is left
+        assert 2 * 1200 * abs(math.log2(ratio)) / 10**6 < Fraction(9, 100)
+        below_zero = cents == 0 and ratio**CENT_POWER < pow_of_two(doublings)
+        assert (name == "within_half_a_cent_below_0_cents") == below_zero
+        # Each power of 2 as doublings on one side of a comparison or the other
+        upper, lower = doublings + 1, doublings - 1
+        counts = f"(a := {max(-upper, 0)}) (b := {max(upper, 0)}) (c := {max(-lower, 0)}) (d := {max(lower, 0)})"
+        out.add(
+            "midicent",
+            name,
+            f"midicent {cast(given)} = {cast(cents)} :=\n  midicent_eq_of_rat (q := {CENT_POWER}) {counts} rfl "
+            + " ".join([DECIDE] * 5),
+            float(cents),
+            False,
+            {"frequency": given},
+            0,
+            "the result is a whole number of cents; the sum that the library rounds to it is within 0.4 of it, "
+            "and logarithms that are right to six digits move that sum by less than 0.1",
+            True,
+        )
+
+    out.store("pitch", "Pitch", ["Pitch"], "the fundamental frequency of a series and the pitch of a frequency")
 
 
 if __name__ == "__main__":

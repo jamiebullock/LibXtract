@@ -635,7 +635,7 @@
       "title": "Frequency to MIDI Cent conversion",
       "description": "Convert frequency in Hertz to Pitch in MIDI cents",
       "definition": "m = \\mathrm{round}\\left(6900 + 1200 \\log_2 \\frac{f}{440}\\right), \\text{ halves away from 0}, \\quad f \\text{ the frequency given in argv}; \\text{ no result when } f = 0 \\text{ or } m \\notin [0, 12700]",
-      "validation_level": 0,
+      "validation_level": 3,
       "tags": ["sound"],
       "input": {"format": "no_data", "unit": "none"},
       "argument_type": "float",

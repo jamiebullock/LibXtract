@@ -6,9 +6,10 @@
 import XtractSpec.Statistics
 
 /-!
-# The fundamental frequency of a series
+# The fundamental frequency of a series and its pitch
 
-The definition in `src/features.json` of `f0`. The series is limited to 0.8
+The definitions in `src/features.json` of `f0` and `midicent`. For `f0` the
+series is limited to 0.8
 of its largest magnitude and moved towards zero by 0.3 of it, and the result
 is the sample rate over a period: the first lag from 2 at which the sum of
 the distances between each value of the first half and the value that lag
@@ -19,9 +20,21 @@ The largest magnitude is found without a search: it is the magnitude of a
 value that the magnitude of no value passes, and comparing is what the
 kernel checks on a series of rationals.
 
+`midicent` takes a frequency as its argument and no data, and its value is a
+whole number of cents that a logarithm to the base 2 places. A certificate
+needs no logarithm: the pitch is within half a cent of a whole number when
+the power 2400 of the frequency over 440 is between two powers of 2, which
+is a comparison of rationals. A theorem is about the exact value of the
+definition. The library rounds a sum of its own to the whole number, and a
+sum within its rounding of a half comes out a cent away: the generator of
+the reference values asserts that the pitch of each frequency it stores is
+within 0.4 of a whole number.
+
 A definition is the feature's only where the feature gives a result. `f0` is
 zero here when no lag has a sum below the sum at a lag of 1, where the
-library gives no result.
+library gives no result. `midicent` is defined here for every frequency: the
+library refuses a frequency below zero, and gives no result at a frequency
+of zero or at a pitch below 0 or above 12700.
 -/
 
 namespace XtractSpec
@@ -144,5 +157,98 @@ theorem f0_eq_of_rat {qs : List ℚ} {c : ℚ} (sampleRate : ℚ) (hmem : c ∈ 
       ((periodFrequency (clipped c qs) sampleRate : ℚ) : ℝ) := by
   unfold f0
   rw [largestMagnitude_eq_of_rat hmem hub, clipped_cast, periodFrequency_cast]
+
+/-! ## The pitch of a frequency -/
+
+/-- The whole number nearest a value, with a half taken away from zero. -/
+noncomputable def roundHalfAway (x : ℝ) : ℤ :=
+  if 0 ≤ x then ⌊x + 1 / 2⌋ else -⌊-x + 1 / 2⌋
+
+/-- The pitch of a frequency in cents, with 440 Hz at 6900 and 1200 cents to the octave, to the
+nearest whole cent. -/
+noncomputable def midicent (frequency : ℝ) : ℝ :=
+  (roundHalfAway (6900 + 1200 * Real.logb 2 (frequency / 440)) : ℝ)
+
+/-- A value within half of a whole number rounds to it. -/
+theorem roundHalfAway_eq {x : ℝ} {m : ℤ} (hlow : (m : ℝ) - 1 / 2 < x) (hhigh : x < (m : ℝ) + 1 / 2) :
+    roundHalfAway x = m := by
+  unfold roundHalfAway
+  split_ifs
+  · rw [Int.floor_eq_iff]
+    constructor <;> linarith
+  · have : ⌊-x + 1 / 2⌋ = -m := by
+      rw [Int.floor_eq_iff]
+      push_cast
+      constructor <;> linarith
+    rw [this, neg_neg]
+
+/-- The logarithm to the base 2 of a positive value is below a fraction when the power of the
+value by the denominator is below the power of 2 by the numerator. The numerator is the
+difference of two counts of doublings. -/
+theorem logb_two_lt_of_pow {x : ℝ} (hx : 0 < x) {p : ℤ} {q a b : ℕ} (hq : 0 < q)
+    (hp : (b : ℤ) - a = p) (h : x ^ q * 2 ^ a < 2 ^ b) : Real.logb 2 x < (p : ℝ) / q := by
+  have hq' : (0 : ℝ) < q := by exact_mod_cast hq
+  have logs : Real.logb 2 (x ^ q * 2 ^ a) < Real.logb 2 (2 ^ b) :=
+    Real.logb_lt_logb (by norm_num) (by positivity) h
+  rw [Real.logb_mul (by positivity) (by positivity), Real.logb_pow, Real.logb_pow, Real.logb_pow,
+    Real.logb_self_eq_one (by norm_num)] at logs
+  rw [lt_div_iff₀ hq']
+  have : (p : ℝ) = (b : ℝ) - a := by
+    rw [← hp]
+    push_cast
+    ring
+  rw [this]
+  linarith
+
+/-- The logarithm to the base 2 of a positive value is above a fraction when the power of the
+value by the denominator is above the power of 2 by the numerator. -/
+theorem lt_logb_two_of_pow {x : ℝ} (hx : 0 < x) {p : ℤ} {q a b : ℕ} (hq : 0 < q)
+    (hp : (b : ℤ) - a = p) (h : 2 ^ b < x ^ q * 2 ^ a) : (p : ℝ) / q < Real.logb 2 x := by
+  have hq' : (0 : ℝ) < q := by exact_mod_cast hq
+  have logs : Real.logb 2 (2 ^ b) < Real.logb 2 (x ^ q * 2 ^ a) :=
+    Real.logb_lt_logb (by norm_num) (by positivity) h
+  rw [Real.logb_mul (by positivity) (by positivity), Real.logb_pow, Real.logb_pow, Real.logb_pow,
+    Real.logb_self_eq_one (by norm_num)] at logs
+  rw [div_lt_iff₀ hq']
+  have : (p : ℝ) = (b : ℝ) - a := by
+    rw [← hp]
+    push_cast
+    ring
+  rw [this]
+  linarith
+
+/-- The pitch of a rational frequency is the whole number of cents `m` when the power 2400 of
+the frequency over 440 is between the powers of 2 that half a cent either side of `m` gives.
+Each power of 2 is given as two counts of doublings, one on each side of the comparison. -/
+theorem midicent_eq_of_rat {f : ℚ} {m : ℤ} {q a b c d : ℕ} (hq : q = 2400) (hf : 0 < f)
+    (hupper : (b : ℤ) - a = 2 * (m - 6900) + 1) (hlower : (d : ℤ) - c = 2 * (m - 6900) - 1)
+    (hlt : (f / 440) ^ q * 2 ^ a < 2 ^ b) (hgt : 2 ^ d < (f / 440) ^ q * 2 ^ c) :
+    midicent (f : ℝ) = ((m : ℚ) : ℝ) := by
+  have hx : (0 : ℝ) < (f : ℝ) / 440 := by
+    have : (0 : ℝ) < f := by exact_mod_cast hf
+    positivity
+  have hlt' : ((f : ℝ) / 440) ^ q * 2 ^ a < 2 ^ b := by exact_mod_cast hlt
+  have hgt' : (2 : ℝ) ^ d < ((f : ℝ) / 440) ^ q * 2 ^ c := by exact_mod_cast hgt
+  have positive : 0 < q := by omega
+  have upper := logb_two_lt_of_pow hx positive hupper hlt'
+  have lower := lt_logb_two_of_pow hx positive hlower hgt'
+  have count : (q : ℝ) = 2400 := by
+    rw [hq]
+    norm_num
+  rw [count] at upper lower
+  push_cast at upper lower
+  unfold midicent
+  rw [roundHalfAway_eq (m := m)]
+  · push_cast
+    rfl
+  · linarith
+  · linarith
+
+/-- A frequency of 440 Hz is at 6900 cents. -/
+theorem midicent_reference : midicent 440 = 6900 := by
+  unfold midicent
+  rw [div_self (by norm_num), Real.logb_one, mul_zero, add_zero,
+    roundHalfAway_eq (m := 6900) (by norm_num) (by norm_num)]
+  norm_num
 
 end XtractSpec
