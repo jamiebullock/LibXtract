@@ -1409,7 +1409,7 @@
       "title": "Cross-correlation Lag",
       "description": "Extract the lag at which two series are most correlated",
       "definition": "\\hat{k} = \\arg\\max_{k} \\rho_k, \\quad \\rho_k \\text{ the normalised cross-correlation}, \\text{ the least } |k| \\text{ on a tie and the negative of } \\pm k; \\text{ no result when } \\rho \\text{ has none}",
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "subframes", "unit": "any", "length": "N >= 4 && N % 2 == 0"},
       "arguments": [],
       "invariance": {"sign": "unchanged"},

@@ -10,16 +10,19 @@ import XtractSpec.Subframes
 /-!
 # Correlation
 
-The definitions in `src/features.json` of `pearson_correlation` and
-`normalised_cross_correlation`. The data is two frames of one length, the
-first and then the second. The sums of the
+The definitions in `src/features.json` of `pearson_correlation`,
+`normalised_cross_correlation` and `cross_correlation_lag`. The data is two
+frames of one length, the first and then the second. The sums of the
 definition are stated over any field and compute over ℚ. The correlation is
 a quotient by two square roots, stated over ℝ, and a certificate takes it as
 the sign of its numerator times one square root of a rational.
 
 Lean's division by zero is zero, so the correlation is zero here when either
 frame is constant, where the library gives no result, and so is the
-correlation at every lag. The frames of a list
+correlation at every lag. The lag of the largest correlation is found by the
+search that the definition's rule for equal correlations describes, outward
+from a lag of zero. A sign times a square root orders as the sign times the
+square does, so the search over the rationals finds the same lag. The frames of a list
 of odd length leave its last value out, and the library refuses such a list
 and one of fewer than four values.
 -/
@@ -156,6 +159,26 @@ theorem pearsonCorrelation_within_of_rat {qs : List ℚ} {d ε : ℚ}
   rw [List.length_map, ← List.map_take, ← List.map_drop, correlation_eq_of_rat hu hv hone]
   exact signed_sqrt_within_of_rat sign hε hd hlo hhi
 
+section Ordered
+
+variable {α : Type*} [Field α] [LinearOrder α]
+
+/-- The index that the search keeps after looking the distance given either side of the middle
+of the values: the index below the middle when its value is above the one kept, and then the
+index above the middle when its value is above the one then kept. -/
+def lagStep (values : List α) (middle best distance : ℕ) : ℕ :=
+  if values.getD (if values.getD best 0 < values.getD (middle - distance) 0 then middle - distance
+      else best) 0 < values.getD (middle + distance) 0
+  then middle + distance
+  else if values.getD best 0 < values.getD (middle - distance) 0 then middle - distance else best
+
+/-- The index of the largest of the values, the nearest the middle of those equally large and
+the lower of two as near, by a search outward from the middle. -/
+def bestIndex (values : List α) (middle : ℕ) : ℕ :=
+  (List.range' 1 middle).foldl (lagStep values middle) middle
+
+end Ordered
+
 /-- The correlation of two lists at each lag from one less than their length below zero to as
 far above it: the sum of the products of their differences from their means at that lag, over
 the square roots of the sums of the squares of those differences, limited to the range from -1
@@ -170,6 +193,12 @@ noncomputable def laggedCorrelations (first second : List ℝ) : List ℝ :=
 /-- The correlation of the two frames of the data at each lag. -/
 noncomputable def normalisedCrossCorrelation (xs : List ℝ) : List ℝ :=
   laggedCorrelations (xs.take (xs.length / 2)) (xs.drop (xs.length / 2))
+
+/-- The lag at which the correlation of the two frames is largest: the least in magnitude of
+those equally large, and the one below zero of two that differ in sign. -/
+noncomputable def crossCorrelationLag (xs : List ℝ) : ℝ :=
+  ((bestIndex (normalisedCrossCorrelation xs) (xs.length / 2 - 1) : ℕ) : ℝ) -
+    ((xs.length / 2 - 1 : ℕ) : ℝ)
 
 /-- The sum of the products of the differences of two lists from their means at the lag of the
 index given, counted from the lowest lag. -/
@@ -219,6 +248,102 @@ theorem normalisedCrossCorrelation_within {qs : List ℚ} {expected : List (ℚ 
   unfold normalisedCrossCorrelation
   rw [List.length_map, ← List.map_take, ← List.map_drop]
   exact laggedCorrelations_eq_of_rat hu hv hone
+
+/-- A sign times a square root, as a function of the sign times the square. -/
+noncomputable def signedRoot (q : ℚ) : ℝ :=
+  (if 0 ≤ q then 1 else -1) * Real.sqrt |(q : ℝ)|
+
+theorem signedRoot_strictMono : StrictMono signedRoot := by
+  intro a b hab
+  unfold signedRoot
+  have ha := Real.sqrt_nonneg |(a : ℝ)|
+  have hb := Real.sqrt_nonneg |(b : ℝ)|
+  have real : (a : ℝ) < (b : ℝ) := by exact_mod_cast hab
+  by_cases h₁ : 0 ≤ a
+  · have h₂ : 0 ≤ b := h₁.trans hab.le
+    have a0 : (0 : ℝ) ≤ a := by exact_mod_cast h₁
+    simp only [h₁, h₂, ↓reduceIte, one_mul]
+    rw [abs_of_nonneg a0, abs_of_nonneg (a0.trans real.le)]
+    exact Real.sqrt_lt_sqrt a0 real
+  · have a0 : (a : ℝ) < 0 := by exact_mod_cast not_le.mp h₁
+    by_cases h₂ : 0 ≤ b
+    · simp only [h₁, h₂, ↓reduceIte, one_mul]
+      have positive : 0 < Real.sqrt |(a : ℝ)| := Real.sqrt_pos.mpr (abs_pos.mpr a0.ne)
+      linarith
+    · have b0 : (b : ℝ) < 0 := by exact_mod_cast not_le.mp h₂
+      simp only [h₁, h₂, ↓reduceIte]
+      rw [abs_of_neg a0, abs_of_neg b0]
+      have := Real.sqrt_lt_sqrt (by linarith : (0 : ℝ) ≤ -b) (by linarith : -(b : ℝ) < -a)
+      linarith
+
+theorem signedRoot_zero : signedRoot 0 = 0 := by
+  simp [signedRoot]
+
+/-- A sign of `1` or `-1` times the square root of a rational that is not below zero is the
+signed root of the sign times the rational. -/
+theorem signedRoot_mul {s v : ℚ} (hs : s = 1 ∨ s = -1) (hv : 0 ≤ v) :
+    (s : ℝ) * Real.sqrt (v : ℝ) = signedRoot (s * v) := by
+  have v0 : (0 : ℝ) ≤ v := by exact_mod_cast hv
+  unfold signedRoot
+  rcases hs with h | h <;> subst h
+  · simp [hv, abs_of_nonneg v0]
+  · by_cases zero : v = 0
+    · subst zero
+      simp
+    · have positive : 0 < v := lt_of_le_of_ne hv (Ne.symm zero)
+      have negative : ¬(0 ≤ -1 * v) := by linarith
+      simp only [negative, ↓reduceIte]
+      push_cast
+      rw [show |(-1 : ℝ) * (v : ℝ)| = (v : ℝ) by rw [abs_mul, abs_neg, abs_one, one_mul, abs_of_nonneg v0]]
+
+theorem lagStep_map (values : List ℚ) (middle best distance : ℕ) :
+    lagStep (values.map signedRoot) middle best distance = lagStep values middle best distance := by
+  have element : ∀ index : ℕ, (values.map signedRoot).getD index 0 = signedRoot (values.getD index 0) := by
+    intro index
+    simpa [signedRoot_zero] using
+      List.getD_map (f := signedRoot) (l := values) (n := index) (d := 0)
+  unfold lagStep
+  simp only [element, signedRoot_strictMono.lt_iff_lt]
+
+theorem bestIndex_map (values : List ℚ) (middle : ℕ) :
+    bestIndex (values.map signedRoot) middle = bestIndex values middle := by
+  unfold bestIndex
+  congr 1
+  funext best distance
+  exact lagStep_map values middle best distance
+
+/-- The lag is the index that the search over the signs times the squares of the correlations
+gives, less the index of a lag of zero. -/
+theorem crossCorrelationLag_eq_of_rat {qs : List ℚ} (best : ℕ)
+    (hu : 0 < squaredDeviations (qs.take (qs.length / 2)))
+    (hv : 0 < squaredDeviations (qs.drop (qs.length / 2)))
+    (hone : ∀ index ∈ List.range (2 * (qs.take (qs.length / 2)).length - 1),
+      laggedDeviationProducts (qs.take (qs.length / 2)) (qs.drop (qs.length / 2)) index ^ 2 ≤
+        squaredDeviations (qs.take (qs.length / 2)) * squaredDeviations (qs.drop (qs.length / 2)))
+    (hbest : bestIndex ((laggedCorrelationSquares (qs.take (qs.length / 2))
+      (qs.drop (qs.length / 2))).map fun (p : ℚ × ℚ) => p.1 * p.2) (qs.length / 2 - 1) = best)
+    {lag : ℚ} (hlag : (((best : ℤ) - ((qs.length / 2 - 1 : ℕ) : ℤ) : ℤ) : ℚ) = lag) :
+    crossCorrelationLag (qs.map (↑) : List ℝ) = (lag : ℝ) := by
+  have roots : (laggedCorrelationSquares (qs.take (qs.length / 2)) (qs.drop (qs.length / 2))).map
+      (fun (p : ℚ × ℚ) => (p.1 : ℝ) * Real.sqrt (p.2 : ℝ)) =
+      ((laggedCorrelationSquares (qs.take (qs.length / 2)) (qs.drop (qs.length / 2))).map
+        fun (p : ℚ × ℚ) => p.1 * p.2).map signedRoot := by
+    rw [List.map_map]
+    apply List.map_congr_left
+    intro p hp
+    unfold laggedCorrelationSquares at hp
+    obtain ⟨index, _, rfl⟩ := List.mem_map.mp hp
+    simp only [Function.comp_apply]
+    apply signedRoot_mul
+    · split_ifs
+      · exact Or.inl rfl
+      · exact Or.inr rfl
+    · exact div_nonneg (sq_nonneg _) (mul_pos hu hv).le
+  unfold crossCorrelationLag normalisedCrossCorrelation
+  rw [List.length_map, ← List.map_take, ← List.map_drop, laggedCorrelations_eq_of_rat hu hv hone,
+    roots, bestIndex_map, hbest, ← hlag]
+  push_cast
+  rfl
 
 /-!
 ## Invariance
@@ -385,5 +510,11 @@ theorem normalisedCrossCorrelation_swap {first second : List ℝ}
   unfold normalisedCrossCorrelation
   rw [half, half', List.take_left, List.drop_left, List.take_left, List.drop_left,
     laggedCorrelations_swap h]
+
+/-- `sign`: unchanged. -/
+theorem crossCorrelationLag_neg (xs : List ℝ) :
+    crossCorrelationLag (xs.map (-·)) = crossCorrelationLag xs := by
+  unfold crossCorrelationLag
+  rw [normalisedCrossCorrelation_neg, List.length_map]
 
 end XtractSpec

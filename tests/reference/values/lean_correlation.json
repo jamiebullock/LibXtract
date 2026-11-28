@@ -98,6 +98,30 @@
         "reason": "124 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its sums, carried through them from the exact values, moves a quotient by at most 119 times the rounding of the largest; the two square roots, their product and the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.normalised_cross_correlation_two_frames_of_20_for_correlation"
+    },
+    {
+      "feature": "cross_correlation_lag",
+      "data": "two_frames_of_8_with_equal_lags",
+      "expected": [
+        -2.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the lag is a whole number; the correlation is as large at the opposite lag, and each sum of the library's is exact, so its two quotients are equal and it keeps the lag below zero as the definition does; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.cross_correlation_lag_two_frames_of_8_with_equal_lags"
+    },
+    {
+      "feature": "cross_correlation_lag",
+      "data": "two_frames_of_52_three_apart",
+      "expected": [
+        3.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the lag is a whole number; the sum of the products at that lag is above the sum at any other by more than a thousandth of itself, which is far more than the rounding of the library's sums; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.cross_correlation_lag_two_frames_of_52_three_apart"
     }
   ]
 }
