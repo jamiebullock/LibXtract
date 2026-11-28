@@ -30,6 +30,28 @@
       "call": "theorem XtractSpec.Records.power_spectrum_four_complex_bins"
     },
     {
+      "feature": "magnitude_spectrum",
+      "data": "four_complex_bins",
+      "arguments": {
+        "bin_spacing": 0.125
+      },
+      "expected": [
+        3.605551275463989,
+        1.5811388300841898,
+        0.0,
+        1.7677669529663689,
+        0.0,
+        0.125,
+        0.25,
+        0.375
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the square root; every part is a multiple of 1/4, so each square and each addition is exact, and each product of a bin number and the spacing is a double; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.magnitude_spectrum_four_complex_bins"
+    },
+    {
       "feature": "power_spectrum",
       "data": "twenty_complex_bins_cycle",
       "arguments": {
@@ -82,6 +104,60 @@
         "reason": "4 roundings, each within 2^-53 relatively: the two squares and their addition, for a coefficient; each product of a bin number and the spacing is a double; and the expected value"
       },
       "call": "theorem XtractSpec.Records.power_spectrum_twenty_complex_bins_cycle"
+    },
+    {
+      "feature": "magnitude_spectrum",
+      "data": "twenty_complex_bins_cycle",
+      "arguments": {
+        "bin_spacing": 0.025
+      },
+      "expected": [
+        0.6020797289396147,
+        0.7071067811865475,
+        0.9219544457292888,
+        0.8544003745317531,
+        0.6020797289396147,
+        0.7071067811865475,
+        0.9219544457292888,
+        0.8544003745317531,
+        0.6020797289396147,
+        0.7071067811865475,
+        0.9219544457292888,
+        0.8544003745317531,
+        0.6020797289396147,
+        0.7071067811865475,
+        0.9219544457292888,
+        0.8544003745317531,
+        0.6020797289396147,
+        0.7071067811865475,
+        0.9219544457292888,
+        0.8544003745317531,
+        0.0,
+        0.025,
+        0.05,
+        0.07500000000000001,
+        0.1,
+        0.125,
+        0.15000000000000002,
+        0.17500000000000002,
+        0.2,
+        0.225,
+        0.25,
+        0.275,
+        0.30000000000000004,
+        0.325,
+        0.35000000000000003,
+        0.375,
+        0.4,
+        0.42500000000000004,
+        0.45,
+        0.47500000000000003
+      ],
+      "tolerance": {
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: the two squares and their addition, which move the square root by no more than they move the sum, and the square root, for a magnitude; the product of a bin number and the spacing, for a frequency; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.magnitude_spectrum_twenty_complex_bins_cycle"
     }
   ]
 }

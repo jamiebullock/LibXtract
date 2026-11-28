@@ -23,11 +23,16 @@ The first spectrum has four bins whose parts are multiples of 1/4 of both
 signs, one bin with both parts zero, on which the library's arithmetic is
 exact. The second has 20 bins whose parts are a cycle of eight values of
 both signs.
+
+A record has one tolerance for its coefficients and its frequencies. The
+records of `magnitude_spectrum` have a bin spacing that keeps the
+frequencies below the largest magnitude, so that the tolerance is that of
+the magnitudes.
 """
 
 from fractions import Fraction
 
-from certificates import Certificates, cast
+from certificates import DECIDE, Certificates, cast, pairs, stated, stated_roots
 
 SHORT = "four_complex_bins"
 LONG = "twenty_complex_bins_cycle"
@@ -37,6 +42,7 @@ SERIES = {
     LONG: ([], ["0.6", "-0.1", "0.9", "-0.3", "0.05", "-0.7", "0.2", "-0.8"], 5),
 }
 SPACING = {SHORT: 172.265625, LONG: 1102.5}
+MAGNITUDE_SPACING = {SHORT: 0.125, LONG: 0.025}
 
 
 def main():
@@ -71,6 +77,30 @@ def main():
             else "the two squares and their addition, for a coefficient; each product of a bin number and the "
             "spacing is a double",
             {"bin_spacing": float(spacing)},
+        )
+
+        spacing = Fraction(MAGNITUDE_SPACING[series])
+        frequencies = [bin * spacing for bin in range(half)]
+        magnitudes, magnitude_bounds = stated_roots(powers)
+        stated_frequencies, frequency_bounds = stated(frequencies)
+        assert max(stated_frequencies) < max(magnitudes) and (0 in powers or not exact)
+        out.add(
+            "magnitude_spectrum",
+            series,
+            f"EachWithin (magnitudeSpectrum {data(series)} {cast(spacing)})\n"
+            f"    ({pairs(magnitudes, magnitude_bounds)} ++\n    {pairs(stated_frequencies, frequency_bounds)}) :=\n"
+            f"  magnitudeSpectrum_within {DECIDE} {DECIDE}",
+            magnitudes + stated_frequencies,
+            True,
+            {"bin_spacing": float(spacing)},
+            1 if exact else 4,
+            "the square root; every part is a multiple of 1/4, so each square and each addition is exact, and "
+            "each product of a bin number and the spacing is a double"
+            if exact
+            else "the two squares and their addition, which move the square root by no more than they move the "
+            "sum, and the square root, for a magnitude; the product of a bin number and the spacing, for a "
+            "frequency",
+            not any(magnitude_bounds + frequency_bounds),
         )
 
     out.store("spectra", "Spectra", ["Spectra"], "the spectra made from a complex spectrum")
