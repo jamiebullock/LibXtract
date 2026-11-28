@@ -242,17 +242,32 @@ class Certificates:
         theorem = f"{call} = {cast(expected)} :=\n  {proof}"
         self.add(feature, series, theorem, expected, True, arguments, 0, reason, True)
 
-    def root(self, feature, series, call, lemma, square, roundings, reason, takes_data, arguments=None):
+    def root(
+        self,
+        feature,
+        series,
+        call,
+        lemma,
+        square,
+        roundings,
+        reason,
+        takes_data,
+        arguments=None,
+        exactly="sqrt_eq_of_rat",
+        within="sqrt_within_of_rat",
+    ):
         """A feature whose definition gives the square root of the fraction
-        `square`, placed by comparing squares."""
+        `square`, placed by comparing squares. `lemma` shows what the root
+        is taken of to be a rational, and `exactly` and `within` name the
+        lemmas that take the comparisons, for a definition that is not
+        itself a square root."""
         expected = math.sqrt(square)
         exact = Fraction(expected) ** 2 == square
         if exact:
-            theorem = f"{call} = {cast(expected)} :=\n  sqrt_eq_of_rat {lemma} {DECIDE} {DECIDE}"
+            theorem = f"{call} = {cast(expected)} :=\n  " + " ".join(filter(None, [exactly, lemma, DECIDE, DECIDE]))
         else:
-            theorem = (
-                f"|{call} - {cast(expected)}| ≤ {cast(half_unit(expected))} :=\n"
-                f"  sqrt_within_of_rat {lemma} {DECIDE} {DECIDE} {DECIDE} {DECIDE}"
+            theorem = f"|{call} - {cast(expected)}| ≤ {cast(half_unit(expected))} :=\n  " + " ".join(
+                filter(None, [within, lemma, DECIDE, DECIDE, DECIDE, DECIDE])
             )
         self.add(feature, series, theorem, expected, takes_data, arguments, roundings, reason, exact)
         return expected

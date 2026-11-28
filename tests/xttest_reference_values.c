@@ -496,17 +496,21 @@ static const xttest_reference_source source_lean_harmonics = {.id = "lean_harmon
 
 static const double expected_lean_hjorth_0[] = {9.1875};
 static const double expected_lean_hjorth_1[] = {1.9625820865585808};
-static const double expected_lean_hjorth_2[] = {0.087148437499999995};
-static const double expected_lean_hjorth_3[] = {1.6750808495966272};
+static const double expected_lean_hjorth_2[] = {1.066378823230508};
+static const double expected_lean_hjorth_3[] = {0.087148437499999995};
+static const double expected_lean_hjorth_4[] = {1.6750808495966272};
+static const double expected_lean_hjorth_5[] = {1.0633472396422055};
 
 static const xttest_reference_record records_lean_hjorth[] = {
     {.feature = XTRACT_HJORTH_ACTIVITY, .series = &series_running_means_in_binary, .arguments = NULL, .expected = expected_lean_hjorth_0, .expected_count = 1, .tolerance = 0.0},
     {.feature = XTRACT_HJORTH_MOBILITY, .series = &series_running_means_in_binary, .arguments = NULL, .expected = expected_lean_hjorth_1, .expected_count = 1, .tolerance = 1.5599999999999999e-15},
-    {.feature = XTRACT_HJORTH_ACTIVITY, .series = &series_tenths_cycle_for_hjorth, .arguments = NULL, .expected = expected_lean_hjorth_2, .expected_count = 1, .tolerance = 9.6500000000000003e-13},
-    {.feature = XTRACT_HJORTH_MOBILITY, .series = &series_tenths_cycle_for_hjorth, .arguments = NULL, .expected = expected_lean_hjorth_3, .expected_count = 1, .tolerance = 1.24e-12},
+    {.feature = XTRACT_HJORTH_COMPLEXITY, .series = &series_running_means_in_binary, .arguments = NULL, .expected = expected_lean_hjorth_2, .expected_count = 1, .tolerance = 4.0000000000000003e-15},
+    {.feature = XTRACT_HJORTH_ACTIVITY, .series = &series_tenths_cycle_for_hjorth, .arguments = NULL, .expected = expected_lean_hjorth_3, .expected_count = 1, .tolerance = 9.6500000000000003e-13},
+    {.feature = XTRACT_HJORTH_MOBILITY, .series = &series_tenths_cycle_for_hjorth, .arguments = NULL, .expected = expected_lean_hjorth_4, .expected_count = 1, .tolerance = 1.24e-12},
+    {.feature = XTRACT_HJORTH_COMPLEXITY, .series = &series_tenths_cycle_for_hjorth, .arguments = NULL, .expected = expected_lean_hjorth_5, .expected_count = 1, .tolerance = 2.0900000000000002e-12},
 };
 
-static const xttest_reference_source source_lean_hjorth = {.id = "lean_hjorth", .name = "Theorems about the definitions of the parameters of Hjorth, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_hjorth};
+static const xttest_reference_source source_lean_hjorth = {.id = "lean_hjorth", .name = "Theorems about the definitions of the parameters of Hjorth, checked by Lean", .level = 3, .record_count = 6, .records = records_lean_hjorth};
 
 static const double expected_lean_lags_0[] = {2.546875, -1.34375, 1.1171875, -1.109375, 0.8125, -0.703125, 0.4375, -0.09375};
 static const double expected_lean_lags_1[] = {0.0, 2.40625, 0.96875, 1.6875, 0.625, 0.9375, 0.28125, 0.21875};
