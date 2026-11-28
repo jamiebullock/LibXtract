@@ -649,7 +649,7 @@
       "title": "L-norm",
       "description": "Extract the L-norm of a vector",
       "definition": "\\|x\\|_p = \\left(\\sum_{k \\in K} |x_k|^p\\right)^{1/p}, \\quad K = \\text{every } k \\text{, the } k \\text{ with } x_k > 0 \\text{, or the } k \\text{ with } x_k < 0 \\text{, as the filter selects}, \\quad p = \\text{the order given when it is above 0, else } 2",
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "arbitrary_series", "unit": "any", "accepts": ["difference_vector"]},
       "argument_type": "float",
       "arguments": [

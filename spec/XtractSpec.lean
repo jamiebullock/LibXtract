@@ -15,6 +15,7 @@ import XtractSpec.Levels
 import XtractSpec.Median
 import XtractSpec.Moving
 import XtractSpec.Multivariate
+import XtractSpec.Norms
 import XtractSpec.Peaks
 import XtractSpec.Prediction
 import XtractSpec.Smoothing
@@ -33,6 +34,7 @@ import XtractSpec.Records.Lags
 import XtractSpec.Records.Levels
 import XtractSpec.Records.Moving
 import XtractSpec.Records.Multivariate
+import XtractSpec.Records.Norms
 import XtractSpec.Records.Peaks
 import XtractSpec.Records.Prediction
 import XtractSpec.Records.Smoothing
