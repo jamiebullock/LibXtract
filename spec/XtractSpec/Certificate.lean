@@ -97,4 +97,15 @@ theorem eachWithin_sqrt_of_rat {xs : List ℝ} {squares : List ℚ} {expected : 
   obtain ⟨hε, hd, hlo, hhi⟩ := hq.2 p hp
   exact sqrt_within_of_rat rfl hε hd hlo hhi
 
+/-- A certificate of two lists, one after the other, from a certificate of each. -/
+theorem eachWithin_append {α : Type*} [Field α] [LinearOrder α] {xs ys : List α}
+    {first second : List (ℚ × ℚ)} (hx : EachWithin xs first) (hy : EachWithin ys second) :
+    EachWithin (xs ++ ys) (first ++ second) := by
+  refine ⟨by rw [List.length_append, List.length_append, hx.1, hy.1], ?_⟩
+  intro pair hpair
+  rw [List.zip_append hx.1, List.mem_append] at hpair
+  rcases hpair with h | h
+  · exact hx.2 pair h
+  · exact hy.2 pair h
+
 end XtractSpec

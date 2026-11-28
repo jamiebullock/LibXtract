@@ -187,6 +187,29 @@ def series_file(prefix, cycle, repeats):
     return json.dumps(document, indent=2) + "\n"
 
 
+def stated(values):
+    """The double nearest each fraction, and the most it is from the
+    fraction: half a unit in its last place, or zero when it is the
+    fraction."""
+    expected = [float(value) for value in values]
+    return expected, [Fraction(0) if Fraction(d) == value else half_unit(d) for d, value in zip(expected, values)]
+
+
+def stated_roots(squares):
+    """The double nearest the square root of each fraction, and the most it
+    is from the root: half a unit in its last place, or zero when it is the
+    root."""
+    expected = [nearest_root(square) for square in squares]
+    return expected, [
+        Fraction(0) if Fraction(d) ** 2 == square else half_unit(d) for d, square in zip(expected, squares)
+    ]
+
+
+def pairs(expected, bounds):
+    """Each expected value with its bound, as a Lean list."""
+    return "[" + ",\n    ".join(f"(({lean(d)} : ℚ), ({lean(bound)} : ℚ))" for d, bound in zip(expected, bounds)) + "]"
+
+
 class Certificates:
     """The theorems and the records, one of each for every expected value."""
 
@@ -292,10 +315,8 @@ class Certificates:
         every one of them with the most it is from its value, which is zero
         for a value that is a double. The roundings are counted against the
         largest magnitude among the expected values."""
-        expected = [float(value) for value in values]
-        bounds = [Fraction(0) if Fraction(d) == value else half_unit(d) for d, value in zip(expected, values)]
-        pairs = ",\n    ".join(f"(({lean(d)} : ℚ), ({lean(bound)} : ℚ))" for d, bound in zip(expected, bounds))
-        theorem = f"EachWithin ({call})\n    [{pairs}] :=\n  eachWithin_of_rat ({lemma}) {DECIDE}"
+        expected, bounds = stated(values)
+        theorem = f"EachWithin ({call})\n    {pairs(expected, bounds)} :=\n  eachWithin_of_rat ({lemma}) {DECIDE}"
         self.add(feature, series, theorem, expected, True, arguments, roundings, reason, not any(bounds))
         return expected
 
@@ -306,10 +327,10 @@ class Certificates:
         them with the most it is from its root, which is zero for a root
         that is a double. `lemma` shows the results to be the roots of
         rationals."""
-        expected = [nearest_root(square) for square in squares]
-        bounds = [Fraction(0) if Fraction(d) ** 2 == square else half_unit(d) for d, square in zip(expected, squares)]
-        pairs = ",\n    ".join(f"(({lean(d)} : ℚ), ({lean(bound)} : ℚ))" for d, bound in zip(expected, bounds))
-        theorem = f"EachWithin ({call})\n    [{pairs}] :=\n  eachWithin_sqrt_of_rat ({lemma}) {DECIDE}"
+        expected, bounds = stated_roots(squares)
+        theorem = (
+            f"EachWithin ({call})\n    {pairs(expected, bounds)} :=\n  eachWithin_sqrt_of_rat ({lemma}) {DECIDE}"
+        )
         self.add(feature, series, theorem, expected, True, arguments, roundings, reason, not any(bounds))
         return expected
 

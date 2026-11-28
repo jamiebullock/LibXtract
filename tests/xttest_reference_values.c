@@ -711,15 +711,21 @@ static const xttest_reference_source source_lean_smoothing = {.id = "lean_smooth
 
 static const double arguments_lean_spectra_0[] = {172.265625};
 static const double expected_lean_spectra_0[] = {13.0, 2.5, 0.0, 3.125, 0.0, 172.265625, 344.53125, 516.796875};
-static const double arguments_lean_spectra_1[] = {1102.5};
-static const double expected_lean_spectra_1[] = {0.36249999999999999, 0.49999999999999994, 0.85000000000000009, 0.73000000000000009, 0.36249999999999999, 0.49999999999999994, 0.85000000000000009, 0.73000000000000009, 0.36249999999999999, 0.49999999999999994, 0.85000000000000009, 0.73000000000000009, 0.36249999999999999, 0.49999999999999994, 0.85000000000000009, 0.73000000000000009, 0.36249999999999999, 0.49999999999999994, 0.85000000000000009, 0.73000000000000009, 0.0, 1102.5, 2205.0, 3307.5, 4410.0, 5512.5, 6615.0, 7717.5, 8820.0, 9922.5, 11025.0, 12127.5, 13230.0, 14332.5, 15435.0, 16537.5, 17640.0, 18742.5, 19845.0, 20947.5};
+static const double arguments_lean_spectra_1[] = {0.125};
+static const double expected_lean_spectra_1[] = {3.6055512754639891, 1.5811388300841898, 0.0, 1.7677669529663689, 0.0, 0.125, 0.25, 0.375};
+static const double arguments_lean_spectra_2[] = {1102.5};
+static const double expected_lean_spectra_2[] = {0.36249999999999999, 0.49999999999999994, 0.85000000000000009, 0.73000000000000009, 0.36249999999999999, 0.49999999999999994, 0.85000000000000009, 0.73000000000000009, 0.36249999999999999, 0.49999999999999994, 0.85000000000000009, 0.73000000000000009, 0.36249999999999999, 0.49999999999999994, 0.85000000000000009, 0.73000000000000009, 0.36249999999999999, 0.49999999999999994, 0.85000000000000009, 0.73000000000000009, 0.0, 1102.5, 2205.0, 3307.5, 4410.0, 5512.5, 6615.0, 7717.5, 8820.0, 9922.5, 11025.0, 12127.5, 13230.0, 14332.5, 15435.0, 16537.5, 17640.0, 18742.5, 19845.0, 20947.5};
+static const double arguments_lean_spectra_3[] = {0.025000000000000001};
+static const double expected_lean_spectra_3[] = {0.6020797289396147, 0.70710678118654746, 0.92195444572928875, 0.8544003745317531, 0.6020797289396147, 0.70710678118654746, 0.92195444572928875, 0.8544003745317531, 0.6020797289396147, 0.70710678118654746, 0.92195444572928875, 0.8544003745317531, 0.6020797289396147, 0.70710678118654746, 0.92195444572928875, 0.8544003745317531, 0.6020797289396147, 0.70710678118654746, 0.92195444572928875, 0.8544003745317531, 0.0, 0.025000000000000001, 0.050000000000000003, 0.075000000000000011, 0.10000000000000001, 0.125, 0.15000000000000002, 0.17500000000000002, 0.20000000000000001, 0.22500000000000001, 0.25, 0.27500000000000002, 0.30000000000000004, 0.32500000000000001, 0.35000000000000003, 0.375, 0.40000000000000002, 0.42500000000000004, 0.45000000000000001, 0.47500000000000003};
 
 static const xttest_reference_record records_lean_spectra[] = {
     {.feature = XTRACT_POWER_SPECTRUM, .series = &series_four_complex_bins, .arguments = arguments_lean_spectra_0, .expected = expected_lean_spectra_0, .expected_count = 8, .tolerance = 0.0},
-    {.feature = XTRACT_POWER_SPECTRUM, .series = &series_twenty_complex_bins_cycle, .arguments = arguments_lean_spectra_1, .expected = expected_lean_spectra_1, .expected_count = 40, .tolerance = 4.4500000000000003e-16},
+    {.feature = XTRACT_MAGNITUDE_SPECTRUM, .series = &series_four_complex_bins, .arguments = arguments_lean_spectra_1, .expected = expected_lean_spectra_1, .expected_count = 8, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_POWER_SPECTRUM, .series = &series_twenty_complex_bins_cycle, .arguments = arguments_lean_spectra_2, .expected = expected_lean_spectra_2, .expected_count = 40, .tolerance = 4.4500000000000003e-16},
+    {.feature = XTRACT_MAGNITUDE_SPECTRUM, .series = &series_twenty_complex_bins_cycle, .arguments = arguments_lean_spectra_3, .expected = expected_lean_spectra_3, .expected_count = 40, .tolerance = 5.5599999999999996e-16},
 };
 
-static const xttest_reference_source source_lean_spectra = {.id = "lean_spectra", .name = "Theorems about the definitions of the spectra made from a complex spectrum, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_spectra};
+static const xttest_reference_source source_lean_spectra = {.id = "lean_spectra", .name = "Theorems about the definitions of the spectra made from a complex spectrum, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_spectra};
 
 static const double expected_lean_spectral_moments_0[] = {368.75};
 static const double expected_lean_spectral_moments_1[] = {368.75};
