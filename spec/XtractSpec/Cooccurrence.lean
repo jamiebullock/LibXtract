@@ -3,14 +3,14 @@
  - SPDX-FileCopyrightText: 2026 Jamie Bullock
  - SPDX-License-Identifier: Zlib
  -/
-import Mathlib
+import XtractSpec.Correlation
 
 /-!
 # A co-occurrence matrix and its statistics
 
 The definitions in `src/features.json` of `cooccurrence_matrix`,
-`cooccurrence_contrast`, `angular_second_moment` and
-`inverse_difference_moment`. The data of a statistic is a square matrix
+`cooccurrence_contrast`, `cooccurrence_correlation`, `angular_second_moment`
+and `inverse_difference_moment`. The data of a statistic is a square matrix
 stored by rows: with `C` rows, the value at index `n` is in row `n / C` and
 column `n % C`. The data of `cooccurrence_matrix` is a grid of levels stored
 by rows: with a width of `W`, the value at index `n` is in column `n % W`
@@ -22,6 +22,11 @@ A definition is the feature's only where the feature gives a result. Lean's
 division by zero is zero, so each statistic of values that sum to zero is
 zero here. The library gives no result when the values sum to zero or less,
 and refuses a count of values that is not a square.
+
+`cooccurrenceCorrelation` is a quotient by two square roots, stated over ℝ,
+and a certificate takes it as a sign times one square root of a rational.
+It is zero here when every value is in one row or in one column, where the
+library gives no result.
 
 `cooccurrenceMatrix` counts the values equal to each level, whatever the
 others are, and is zero where no value has its partner in the grid. The
@@ -61,7 +66,37 @@ def angularSecondMoment (xs : List α) : α :=
 def inverseDifferenceMoment (xs : List α) : α :=
   weightedSum (fun n => 1 / (1 + rowLessColumn (Nat.sqrt xs.length) n ^ 2)) 0 (shares xs)
 
+/-- The mean row of the shares of a matrix: the sum of each share times its row. -/
+def meanRow (xs : List α) : α :=
+  weightedSum (fun n => ((n / Nat.sqrt xs.length : ℕ) : α)) 0 (shares xs)
+
+/-- The mean column of the shares of a matrix: the sum of each share times its column. -/
+def meanColumn (xs : List α) : α :=
+  weightedSum (fun n => ((n % Nat.sqrt xs.length : ℕ) : α)) 0 (shares xs)
+
+/-- The sum of each share times the square of its row less the row given. -/
+def rowSpread (xs : List α) (row : α) : α :=
+  weightedSum (fun n => (((n / Nat.sqrt xs.length : ℕ) : α) - row) ^ 2) 0 (shares xs)
+
+/-- The sum of each share times the square of its column less the column given. -/
+def columnSpread (xs : List α) (column : α) : α :=
+  weightedSum (fun n => (((n % Nat.sqrt xs.length : ℕ) : α) - column) ^ 2) 0 (shares xs)
+
+/-- The sum of each share times its row less the row given times its column less the column
+given. -/
+def levelProducts (xs : List α) (row column : α) : α :=
+  weightedSum
+    (fun n => (((n / Nat.sqrt xs.length : ℕ) : α) - row) *
+      (((n % Nat.sqrt xs.length : ℕ) : α) - column)) 0 (shares xs)
+
 end Field
+
+/-- The correlation of the rows and the columns of a co-occurrence matrix: the sum of the
+products about the mean row and the mean column, over the square roots of the two spreads
+about them. -/
+noncomputable def cooccurrenceCorrelation (xs : List ℝ) : ℝ :=
+  levelProducts xs (meanRow xs) (meanColumn xs) /
+    (Real.sqrt (rowSpread xs (meanRow xs)) * Real.sqrt (columnSpread xs (meanColumn xs)))
 
 section Levels
 
@@ -177,5 +212,69 @@ theorem cooccurrenceMatrix_cast (xs : List ℚ) (width levels : ℕ) (columnOffs
   intro cell _
   simp only [Function.comp_apply, cooccurrence, partners_cast, pairCount_cast, List.length_map]
   cases symmetric <;> push_cast <;> simp
+
+theorem meanRow_cast (xs : List ℚ) : meanRow (xs.map (↑) : List ℝ) = ((meanRow xs : ℚ) : ℝ) := by
+  unfold meanRow
+  rw [shares_cast, List.length_map, ← weightedSum_cast]
+  congr 1
+
+theorem meanColumn_cast (xs : List ℚ) :
+    meanColumn (xs.map (↑) : List ℝ) = ((meanColumn xs : ℚ) : ℝ) := by
+  unfold meanColumn
+  rw [shares_cast, List.length_map, ← weightedSum_cast]
+  congr 1
+
+theorem rowSpread_cast (xs : List ℚ) (row : ℚ) :
+    rowSpread (xs.map (↑) : List ℝ) (row : ℝ) = ((rowSpread xs row : ℚ) : ℝ) := by
+  unfold rowSpread
+  rw [shares_cast, List.length_map, ← weightedSum_cast]
+  congr 1
+  funext n
+  simp
+
+theorem columnSpread_cast (xs : List ℚ) (column : ℚ) :
+    columnSpread (xs.map (↑) : List ℝ) (column : ℝ) = ((columnSpread xs column : ℚ) : ℝ) := by
+  unfold columnSpread
+  rw [shares_cast, List.length_map, ← weightedSum_cast]
+  congr 1
+  funext n
+  simp
+
+theorem levelProducts_cast (xs : List ℚ) (row column : ℚ) :
+    levelProducts (xs.map (↑) : List ℝ) (row : ℝ) (column : ℝ) =
+      ((levelProducts xs row column : ℚ) : ℝ) := by
+  unfold levelProducts
+  rw [shares_cast, List.length_map, ← weightedSum_cast]
+  congr 1
+  funext n
+  simp
+
+/-- The sign of the sum of the products about a row and a column, and its square over the
+product of the two spreads about them. -/
+def levelCorrelationSquare (xs : List ℚ) (row column : ℚ) : ℚ × ℚ :=
+  (if 0 ≤ levelProducts xs row column then 1 else -1,
+    levelProducts xs row column ^ 2 / (rowSpread xs row * columnSpread xs column))
+
+/-- The correlation is within a bound of a rational when the row and the column given are the
+means, the spread of the rows about its mean is above zero, and the square of the correlation is
+between the squares that the bound gives for the rational times its sign. -/
+theorem cooccurrenceCorrelation_within_of_rat {qs : List ℚ} {row column d ε : ℚ}
+    (hrow : meanRow qs = row) (hcolumn : meanColumn qs = column) (hu : 0 < rowSpread qs row)
+    (hε : 0 ≤ ε) (hd : 0 ≤ (levelCorrelationSquare qs row column).1 * d - ε)
+    (hlo : ((levelCorrelationSquare qs row column).1 * d - ε) ^ 2 ≤
+      (levelCorrelationSquare qs row column).2)
+    (hhi : (levelCorrelationSquare qs row column).2 ≤
+      ((levelCorrelationSquare qs row column).1 * d + ε) ^ 2) :
+    |cooccurrenceCorrelation (qs.map (↑) : List ℝ) - (d : ℝ)| ≤ (ε : ℝ) := by
+  have sign : (levelCorrelationSquare qs row column).1 = 1 ∨
+      (levelCorrelationSquare qs row column).1 = -1 := by
+    unfold levelCorrelationSquare
+    split_ifs
+    · exact Or.inl rfl
+    · exact Or.inr rfl
+  unfold cooccurrenceCorrelation
+  rw [meanRow_cast, meanColumn_cast, hrow, hcolumn, levelProducts_cast, rowSpread_cast,
+    columnSpread_cast, quotient_by_roots_eq_of_rat _ _ _ hu]
+  exact signed_sqrt_within_of_rat sign hε hd hlo hhi
 
 end XtractSpec

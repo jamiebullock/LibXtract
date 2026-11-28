@@ -22,7 +22,9 @@ checked.
 The first matrix has three rows. It is not symmetric, one of its values is
 zero, and its values sum to 16, on which the library's arithmetic is exact.
 The second has 32 rows, each of them eight values between 0.05 and 0.4 taken
-four times.
+four times. Its rows are alike, so its rows and its columns have no
+correlation, and `cooccurrence_correlation` has a matrix of 32 rows of its
+own in its place, whose largest values are on the diagonal.
 
 The first grid of levels has five rows of five values at three levels. Its
 record pairs a value with the one a row below and a column to the left, in
@@ -33,9 +35,10 @@ Its record pairs a value with the one a row below and two columns to the
 right, in both orders.
 """
 
+import math
 from fractions import Fraction
 
-from certificates import Certificates
+from certificates import DECIDE, ROUNDING, Carried, Certificates, cast, half_unit, lean, nearest_root
 
 SHORT = "matrix_of_3_rows_with_a_zero"
 LONG = "matrix_of_32_rows_cycle"
@@ -45,6 +48,10 @@ SERIES = {
     LONG: ([], ["0.05", "0.2", "0.4", "0.1", "0.15", "0.3", "0.25", "0.35"], 128),
 }
 ROWS = {SHORT: 3, LONG: 32}
+# A matrix of 32 rows whose largest values are on its diagonal, for the correlation
+RIDGE = "matrix_of_32_rows_with_a_ridge"
+RIDGE_SERIES = (["0.9"], ["0.4", "0.1"] + ["0.05"] * 28 + ["0.1", "0.4", "0.9"], 31)
+ROWS[RIDGE] = 32
 SMALL_GRID = "levels_of_5_rows_of_5"
 LARGE_GRID = "levels_of_30_rows_cycle"
 GRIDS = {
@@ -83,6 +90,29 @@ def cooccurrence_matrix(levels_of, width, levels, column_offset, row_offset, sym
     pairs = (1 + symmetric) * (width - abs(column_offset)) * (height - abs(row_offset))
     assert sum(counts) == pairs
     return [Fraction(count, pairs) for count in counts], pairs
+
+
+def correlation_sums_as_the_library(values, rows):
+    """The sum of the products of the shares about the mean row and the
+    mean column, and the spread of the shares about each, by the library's
+    operations in its order."""
+    total = Carried(0)
+    for value in values:
+        total = total + value
+    mean_row = mean_column = Carried(0)
+    for index, value in enumerate(values):
+        share = value / total
+        mean_row = mean_row + share * (index // rows)
+        mean_column = mean_column + share * (index % rows)
+    spread_row = spread_column = products = Carried(0)
+    for index, value in enumerate(values):
+        share = value / total
+        from_row = (index // rows) - mean_row
+        from_column = (index % rows) - mean_column
+        spread_row = spread_row + share * from_row * from_row
+        spread_column = spread_column + share * from_column * from_column
+        products = products + share * from_row * from_column
+    return products, spread_row, spread_column
 
 
 def main():
@@ -158,6 +188,48 @@ def main():
             "the division of a value by their sum and the division by 1 and the square of the difference of its "
             "row and its column, which is a whole number, in every term; the N - 1 additions of the terms, of "
             "one sign, in any order",
+        )
+
+    doubles[RIDGE] = out.series(RIDGE, *RIDGE_SERIES)
+    for series in (SHORT, RIDGE):
+        xs = doubles[series]
+        rows = ROWS[series]
+        exact = series == SHORT
+        total = sum(xs)
+        shares = [x / total for x in xs]
+        mean_row = sum(share * (index // rows) for index, share in enumerate(shares))
+        mean_column = sum(share * (index % rows) for index, share in enumerate(shares))
+        spread_row = sum(share * (index // rows - mean_row) ** 2 for index, share in enumerate(shares))
+        spread_column = sum(share * (index % rows - mean_column) ** 2 for index, share in enumerate(shares))
+        products = sum(
+            share * (index // rows - mean_row) * (index % rows - mean_column) for index, share in enumerate(shares)
+        )
+        carried = correlation_sums_as_the_library([Carried(x) for x in xs], rows)
+        assert [value.exact for value in carried] == [products, spread_row, spread_column]
+        square = products**2 / (spread_row * spread_column)
+        expected = (1 if products >= 0 else -1) * nearest_root(square)
+        # The library limits the quotient to the range from -1 to 1, which it is well inside
+        assert Fraction(expected) ** 2 != square and 0 < abs(expected) < 0.99
+        moved = [value.bound / abs(value.exact) for value in carried]
+        of_sums = math.ceil(((1 + moved[0]) / ((1 - moved[1]) * (1 - moved[2])) - 1) / ROUNDING)
+        assert exact == (of_sums == 0)
+        out.add(
+            "cooccurrence_correlation",
+            series,
+            f"|cooccurrenceCorrelation {data(series)} - {cast(expected)}| ≤ {cast(half_unit(expected))} :=\n"
+            f"  cooccurrenceCorrelation_within_of_rat (row := {lean(mean_row)}) (column := {lean(mean_column)}) "
+            f"{' '.join([DECIDE] * 7)}",
+            expected,
+            True,
+            None,
+            of_sums + 4,
+            "the two square roots, their product and the division; the values sum to 16, and the exact result "
+            "of each of the library's operations before them is a double"
+            if exact
+            else "the rounding of each of the library's operations on the way to its three sums, carried "
+            f"through them from the exact values, moves the quotient by at most {of_sums} times its rounding; "
+            "the two square roots, their product and the division",
+            False,
         )
 
     for series, (prefix, cycle, repeats) in GRIDS.items():
