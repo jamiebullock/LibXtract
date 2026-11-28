@@ -3,9 +3,10 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes three pairs of frames, the correlation of two of them, the
-correlation at every lag of two of them, and a theorem for every one of
-those values and lists of values that Lean checks.
+"""Writes five pairs of frames, the correlation of two of them, the
+correlation at every lag of two, the lag of the largest correlation of two,
+and a theorem for every one of those values and lists of values that Lean
+checks.
 
 usage: lean_correlation.py
 
@@ -25,6 +26,13 @@ zero. The second has two frames of 500 values, a cycle of eight that the
 second frame starts half way through, and a correlation below zero. The
 third has two frames of 20 of those values, for the correlation at every
 lag, whose result is nearly as long as its data.
+
+The last two are for the lag of the largest correlation. One has two frames
+of eight whole numbers with a period of four, the second a quarter of the
+period behind the first, so that the correlation is as large two lags below
+zero as two above, and the library's arithmetic is exact up to the division
+that every lag shares. The other has two frames of 52 values with a period
+of seven, the second three values ahead of the first.
 """
 
 import math
@@ -48,6 +56,13 @@ LONG = "two_frames_of_500_for_correlation"
 SERIES = {
     SHORT: (["1", "2", "3", "6"] + ["2.5", "0.5", "1", "4"], [], 0),
     LONG: ([], ["0.3", "0.8", "0.15", "0.55", "0.95", "0.2", "0.65", "0.05"], 125),
+}
+TIED = "two_frames_of_8_with_equal_lags"
+SEVENS = ["0.3", "0.8", "0.15", "0.55", "0.95", "0.2", "0.65"]
+AHEAD = "two_frames_of_52_three_apart"
+LAGS = {
+    TIED: (["1", "3", "2", "0", "1", "3", "2", "0"] + ["2", "0", "1", "3", "2", "0", "1", "3"], [], 0),
+    AHEAD: (SEVENS[1:], SEVENS, 14),
 }
 LAGGED = "two_frames_of_20_for_correlation"
 LAGGED_SERIES = ([], SERIES[LONG][1], 5)
@@ -201,6 +216,56 @@ def main():
             f"them from the exact values, moves a quotient by at most {of_sums} times the rounding of the "
             "largest; the two square roots, their product and the division",
             False,
+        )
+
+    for series, (prefix, cycle, repeats) in LAGS.items():
+        xs = out.series(series, prefix, cycle, repeats)
+        half = len(xs) // 2
+        first, second = xs[:half], xs[half:]
+        mean_first, mean_second = sum(first) / half, sum(second) / half
+        products = [
+            sum(
+                (first[n + lag] - mean_first) * (second[n] - mean_second)
+                for n in range(max(0, -lag), min(half, half - lag))
+            )
+            for lag in range(-(half - 1), half)
+        ]
+        # The search of the library: outward from a lag of zero, the lag below zero first
+        best = half - 1
+        for distance in range(1, half):
+            for index in (half - 1 - distance, half - 1 + distance):
+                if products[index] > products[best]:
+                    best = index
+        lag = best - (half - 1)
+        others = [value for index, value in enumerate(products) if index != best]
+        tied = series == TIED
+        if tied:
+            # As large at the opposite lag, and every sum is exact, so the library's quotients are equal too
+            assert lag < 0 and products[half - 1 - lag] == products[best]
+            carried = lagged_sums_as_the_library([Carried(x) for x in first], [Carried(x) for x in second])
+            assert all(value.bound == 0 for value in carried)
+        else:
+            # Larger than at any other lag by far more than the rounding of the library's sums
+            assert lag > 0 and all(products[best] - value > Fraction(1, 1000) * products[best] for value in others)
+        theorem = (
+            f"crossCorrelationLag {data(series)} = {cast(lag)} :=\n"
+            f"  crossCorrelationLag_eq_of_rat {best} {' '.join([DECIDE] * 5)}"
+        )
+        out.add(
+            "cross_correlation_lag",
+            series,
+            theorem,
+            float(lag),
+            True,
+            None,
+            0,
+            "the lag is a whole number; the correlation is as large at the opposite lag, and each sum of the "
+            "library's is exact, so its two quotients are equal and it keeps the lag below zero as the "
+            "definition does"
+            if tied
+            else "the lag is a whole number; the sum of the products at that lag is above the sum at any other "
+            "by more than a thousandth of itself, which is far more than the rounding of the library's sums",
+            True,
         )
 
     out.store("correlation", "Correlation", ["Correlation"], "the correlation of two frames")

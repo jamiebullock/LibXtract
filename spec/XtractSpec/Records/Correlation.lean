@@ -98,4 +98,31 @@ theorem normalised_cross_correlation_two_frames_of_20_for_correlation :
     ((7141921027862643 / 288230376151711744 : ℚ), (1 / 576460752303423488 : ℚ))] :=
   normalisedCrossCorrelation_within (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
+def two_frames_of_8_with_equal_lags : List ℚ :=
+  [(1 : ℚ), (3 : ℚ),
+    (2 : ℚ), (0 : ℚ),
+    (1 : ℚ), (3 : ℚ),
+    (2 : ℚ), (0 : ℚ),
+    (2 : ℚ), (0 : ℚ),
+    (1 : ℚ), (3 : ℚ),
+    (2 : ℚ), (0 : ℚ),
+    (1 : ℚ), (3 : ℚ)]
+
+theorem cross_correlation_lag_two_frames_of_8_with_equal_lags :
+    crossCorrelationLag (two_frames_of_8_with_equal_lags.map (↑) : List ℝ) = ((-2 : ℚ) : ℝ) :=
+  crossCorrelationLag_eq_of_rat 5 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+def two_frames_of_52_three_apart : List ℚ :=
+  [(3602879701896397 / 4503599627370496 : ℚ), (5404319552844595 / 36028797018963968 : ℚ),
+    (2476979795053773 / 4503599627370496 : ℚ), (4278419646001971 / 4503599627370496 : ℚ),
+    (3602879701896397 / 18014398509481984 : ℚ), (5854679515581645 / 9007199254740992 : ℚ)] ++
+  (List.replicate 14 [(5404319552844595 / 18014398509481984 : ℚ), (3602879701896397 / 4503599627370496 : ℚ),
+    (5404319552844595 / 36028797018963968 : ℚ), (2476979795053773 / 4503599627370496 : ℚ),
+    (4278419646001971 / 4503599627370496 : ℚ), (3602879701896397 / 18014398509481984 : ℚ),
+    (5854679515581645 / 9007199254740992 : ℚ)]).flatten
+
+theorem cross_correlation_lag_two_frames_of_52_three_apart :
+    crossCorrelationLag (two_frames_of_52_three_apart.map (↑) : List ℝ) = ((3 : ℚ) : ℝ) :=
+  crossCorrelationLag_eq_of_rat 54 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
 end XtractSpec.Records

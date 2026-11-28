@@ -1104,7 +1104,7 @@ xtract_cross_correlation_lag()
 
 Defined by the library: this definition is the reference.
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_kullback_leibler_divergence Kullback-Leibler Divergence
 
