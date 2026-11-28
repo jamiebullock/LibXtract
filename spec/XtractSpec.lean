@@ -6,6 +6,7 @@
 import XtractSpec.Axioms
 import XtractSpec.Certificate
 import XtractSpec.Cooccurrence
+import XtractSpec.Correlation
 import XtractSpec.Grid
 import XtractSpec.Harmonicity
 import XtractSpec.Harmonics
@@ -26,6 +27,7 @@ import XtractSpec.Statistics
 import XtractSpec.Subframes
 import XtractSpec.Temporal
 import XtractSpec.Records.Cooccurrence
+import XtractSpec.Records.Correlation
 import XtractSpec.Records.Grid
 import XtractSpec.Records.Harmonicity
 import XtractSpec.Records.Harmonics

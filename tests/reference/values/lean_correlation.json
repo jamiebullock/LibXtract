@@ -1,0 +1,35 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the correlation of two frames, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Correlation.lean; written by tests/reference/generate/lean_correlation.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "pearson_correlation",
+      "data": "two_frames_of_4_with_whole_means",
+      "expected": [
+        0.6343350474165466
+      ],
+      "tolerance": {
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: the two square roots, their product and the division; every value is a multiple of 1/2 and each mean is a whole number, so each difference, each product and each addition is exact; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.pearson_correlation_two_frames_of_4_with_whole_means"
+    },
+    {
+      "feature": "pearson_correlation",
+      "data": "two_frames_of_500_for_correlation",
+      "expected": [
+        -0.6937708059228459
+      ],
+      "tolerance": {
+        "relative": 2.73e-13,
+        "reason": "2452 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 2447 times its rounding; the two square roots, their product and the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.pearson_correlation_two_frames_of_500_for_correlation"
+    }
+  ]
+}
