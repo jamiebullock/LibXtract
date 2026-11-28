@@ -1,0 +1,59 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the local binary patterns of a grid, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Patterns.lean; written by tests/reference/generate/lean_patterns.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "local_binary_patterns",
+      "data": "grid_of_4_rows_of_6",
+      "arguments": {
+        "width": 6
+      },
+      "expected": [
+        0.125,
+        0.125,
+        0.0,
+        0.125,
+        0.125,
+        0.0,
+        0.0,
+        0.125,
+        0.25,
+        0.125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each share is a count over 8, which is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.local_binary_patterns_grid_of_4_rows_of_6"
+    },
+    {
+      "feature": "local_binary_patterns",
+      "data": "grid_of_30_rows_of_32_cycle",
+      "arguments": {
+        "width": 32
+      },
+      "expected": [
+        0.36547619047619045,
+        0.09047619047619047,
+        0.0,
+        0.0,
+        0.0,
+        0.08928571428571429,
+        0.0,
+        0.09166666666666666,
+        0.3619047619047619,
+        0.0011904761904761906
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: each share is the quotient of two whole numbers, which the division rounds once; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.local_binary_patterns_grid_of_30_rows_of_32_cycle"
+    }
+  ]
+}
