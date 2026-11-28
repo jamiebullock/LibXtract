@@ -218,6 +218,21 @@ static const double series_matrix_of_32_rows_of_both_signs_cycle[8] = {
 
 static const xttest_reference_series series_matrix_of_32_rows_of_both_signs = {.name = "matrix_of_32_rows_of_both_signs", .prefix = NULL, .prefix_count = 0, .cycle = series_matrix_of_32_rows_of_both_signs_cycle, .cycle_count = 8, .repeats = 128};
 
+static const double series_covariances_of_3_series_prefix[9] = {
+    4.0, 2.0, -1.5, 9.0, 1.0, 0.75, 9.0, 9.0,
+    2.25};
+
+static const xttest_reference_series series_covariances_of_3_series = {.name = "covariances_of_3_series", .prefix = series_covariances_of_3_series_prefix, .prefix_count = 9, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_covariances_of_6_series_prefix[36] = {
+    1.3, 0.10000000000000001, -0.29999999999999999, 0.20000000000000001, -0.20000000000000001, 0.29999999999999999, 0.050000000000000003, 0.80000000000000004,
+    0.0, -0.40000000000000002, 0.10000000000000001, -0.29999999999999999, 0.10000000000000001, 0.14999999999999999, 2.1000000000000001, -0.10000000000000001,
+    0.40000000000000002, 0.0, 0.14999999999999999, 0.20000000000000001, 0.25, 0.55000000000000004, -0.20000000000000001, 0.29999999999999999,
+    0.20000000000000001, 0.25, 0.29999999999999999, 0.34999999999999998, 1.7, -0.29999999999999999, 0.25, 0.29999999999999999,
+    0.34999999999999998, 0.40000000000000002, 0.45000000000000001, 0.94999999999999996};
+
+static const xttest_reference_series series_covariances_of_6_series = {.name = "covariances_of_6_series", .prefix = series_covariances_of_6_series_prefix, .prefix_count = 36, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
 static const double series_squares_that_sum_to_25_prefix[5] = {
     2.0, -1.0, 0.0, 4.0, -2.0};
 
@@ -656,15 +671,19 @@ static const int arguments_lean_multivariate_1[] = {3};
 static const double expected_lean_multivariate_1[] = {0.081367663817663818, 0.032474881291547956, -0.015329772079772081, 0.032474881291547956, 0.080811823361823368, 0.032174620132953469, -0.015329772079772081, 0.032174620132953469, 0.080594729344729346};
 static const double expected_lean_multivariate_2[] = {0.33333333333333331};
 static const double expected_lean_multivariate_3[] = {0.26250000000000001};
+static const double expected_lean_multivariate_4[] = {1.0, 1.0, -0.5, 1.0, 1.0, 0.5, -0.5, 0.5, 1.0};
+static const double expected_lean_multivariate_5[] = {1.0, 0.098058067569092022, -0.1815682598006407, 0.23652495839563303, -0.13453455879926249, 0.26995276239950849, 0.098058067569092022, 1.0, 0.0, -0.60302268915552726, 0.085749292571254424, -0.34412360080584264, -0.1815682598006407, 0.0, 1.0, -0.09304842103984709, 0.21170244960998527, 0.0, 0.23652495839563303, -0.60302268915552726, -0.09304842103984709, 1.0, -0.20683507599800766, 0.41502867831964479, -0.13453455879926249, 0.085749292571254424, 0.21170244960998527, -0.20683507599800766, 1.0, -0.23606684260939012, 0.26995276239950849, -0.34412360080584264, 0.0, 0.41502867831964479, -0.23606684260939012, 1.0};
 
 static const xttest_reference_record records_lean_multivariate[] = {
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_two_series_of_4, .arguments = arguments_lean_multivariate_0, .expected = expected_lean_multivariate_0, .expected_count = 4, .tolerance = 2.2300000000000002e-16},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_three_series_of_325_cycle, .arguments = arguments_lean_multivariate_1, .expected = expected_lean_multivariate_1, .expected_count = 9, .tolerance = 3.6699999999999998e-14},
     {.feature = XTRACT_AVERAGE_CORRELATION, .series = &series_correlations_of_3_series, .arguments = NULL, .expected = expected_lean_multivariate_2, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
     {.feature = XTRACT_AVERAGE_CORRELATION, .series = &series_matrix_of_32_rows_of_both_signs, .arguments = NULL, .expected = expected_lean_multivariate_3, .expected_count = 1, .tolerance = 2.26e-13},
+    {.feature = XTRACT_CORRELATION_MATRIX, .series = &series_covariances_of_3_series, .arguments = NULL, .expected = expected_lean_multivariate_4, .expected_count = 9, .tolerance = 0.0},
+    {.feature = XTRACT_CORRELATION_MATRIX, .series = &series_covariances_of_6_series, .arguments = NULL, .expected = expected_lean_multivariate_5, .expected_count = 36, .tolerance = 5.5599999999999996e-16},
 };
 
-static const xttest_reference_source source_lean_multivariate = {.id = "lean_multivariate", .name = "Theorems about the definitions of the statistics of several series, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_multivariate};
+static const xttest_reference_source source_lean_multivariate = {.id = "lean_multivariate", .name = "Theorems about the definitions of the statistics of several series, checked by Lean", .level = 3, .record_count = 6, .records = records_lean_multivariate};
 
 static const double arguments_lean_norms_0[] = {2.0, 0};
 static const double expected_lean_norms_0[] = {5.0};

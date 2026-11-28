@@ -28,12 +28,18 @@ eight, each beginning at another place in the cycle.
 A matrix is stored by rows. The first has three rows, a diagonal of ones and
 multiples of 1/4 of both signs off it. The second has 32 rows of a cycle of
 eight values between -0.6 and 1.
+
+A matrix of covariances for `correlation_matrix` has values below its
+diagonal that are not those above it, which the feature does not read. The
+first has three rows whose variances have whole numbers and halves for their
+square roots, on which the library's arithmetic is exact, and one covariance
+that is the product of those roots. The second has six rows in decimal.
 """
 
 import math
 from fractions import Fraction
 
-from certificates import ROUNDING, Certificates, rounded_up
+from certificates import DECIDE, ROUNDING, Certificates, pairs, rounded_up, stated_signed_roots
 
 SHORT = "two_series_of_4"
 LONG = "three_series_of_325_cycle"
@@ -49,6 +55,19 @@ LARGE = "matrix_of_32_rows_of_both_signs"
 MATRICES = {
     SMALL: (["1", "0.5", "-0.25", "0.5", "1", "0.75", "-0.25", "0.75", "1"], [], 0),
     LARGE: ([], ["1", "0.4", "-0.3", "0.8", "-0.6", "0.1", "0.9", "-0.2"], 128),
+}
+VARIANCES = ["1.3", "0.8", "2.1", "0.55", "1.7", "0.95"]
+COVARIANCES = {
+    "covariances_of_3_series": (["4", "2", "-1.5"] + ["9", "1", "0.75"] + ["9", "9", "2.25"], [], 0),
+    "covariances_of_6_series": (
+        [
+            VARIANCES[i] if i == j else f"{((3 * i + 5 * j) % 9 - 4) / 10}" if i < j else f"{(i + j) / 20}"
+            for i in range(6)
+            for j in range(6)
+        ],
+        [],
+        0,
+    ),
 }
 
 
@@ -126,6 +145,46 @@ def main():
             else "the additions of the values off the diagonal, one fewer than those values, in any order, are "
             f"roundings of a sum of magnitudes that is {rounded_up(factor)} times the magnitude of the sum; the "
             "division",
+        )
+
+    for series, (prefix, cycle, repeats) in COVARIANCES.items():
+        xs = out.series(series, prefix, cycle, repeats)
+        rows = math.isqrt(len(xs))
+
+        def upper(i, j):
+            return xs[min(i, j) * rows + max(i, j)]
+
+        # The values below the diagonal are not those above it
+        assert any(xs[i * rows + j] != upper(i, j) for i in range(rows) for j in range(i))
+        signed = []
+        for index in range(rows * rows):
+            i, j = divmod(index, rows)
+            covariance = upper(i, j)
+            signed.append(
+                (1, Fraction(1))
+                if i == j
+                else (1 if covariance >= 0 else -1, covariance**2 / (upper(i, i) * upper(j, j)))
+            )
+        assert all(square <= 1 for _, square in signed) and any(sign < 0 for sign, _ in signed)
+        correlations, bounds = stated_signed_roots(signed)
+        exact = not any(bounds)
+        assert exact == (series == "covariances_of_3_series")
+        # A correlation of 1 off the diagonal, which the limit leaves as it is
+        assert not exact or sum(1 for correlation in correlations if correlation == 1) > rows
+        out.add(
+            "correlation_matrix",
+            series,
+            f"EachWithin (correlationMatrix {data(series)})\n    {pairs(correlations, bounds)} :=\n"
+            f"  correlationMatrix_within {DECIDE} {DECIDE}",
+            correlations,
+            True,
+            None,
+            0 if exact else 4,
+            "the square root of each variance is a whole number or a half and every quotient is a double, so "
+            "each square root, each product and each division is exact"
+            if exact
+            else "the two square roots, their product and the division",
+            exact,
         )
 
     out.store("multivariate", "Multivariate", ["Multivariate"], "the statistics of several series")
