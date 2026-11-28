@@ -198,6 +198,21 @@ static const double series_matrix_of_32_rows_of_both_signs_cycle[8] = {
 
 static const xttest_reference_series series_matrix_of_32_rows_of_both_signs = {.name = "matrix_of_32_rows_of_both_signs", .prefix = NULL, .prefix_count = 0, .cycle = series_matrix_of_32_rows_of_both_signs_cycle, .cycle_count = 8, .repeats = 128};
 
+static const double series_squares_that_sum_to_25_prefix[5] = {
+    2.0, -1.0, 0.0, 4.0, -2.0};
+
+static const xttest_reference_series series_squares_that_sum_to_25 = {.name = "squares_that_sum_to_25", .prefix = series_squares_that_sum_to_25_prefix, .prefix_count = 5, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_squares_above_zero_that_sum_to_25_prefix[7] = {
+    1.5, -2.0, 0.0, 4.5, -0.5, 1.5, 0.5};
+
+static const xttest_reference_series series_squares_above_zero_that_sum_to_25 = {.name = "squares_above_zero_that_sum_to_25", .prefix = series_squares_above_zero_that_sum_to_25_prefix, .prefix_count = 7, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_tenths_of_both_signs_for_the_norm_cycle[8] = {
+    0.40000000000000002, -0.90000000000000002, 0.050000000000000003, -0.29999999999999999, 0.69999999999999996, -0.20000000000000001, 0.59999999999999998, -0.10000000000000001};
+
+static const xttest_reference_series series_tenths_of_both_signs_for_the_norm = {.name = "tenths_of_both_signs_for_the_norm", .prefix = NULL, .prefix_count = 0, .cycle = series_tenths_of_both_signs_for_the_norm_cycle, .cycle_count = 8, .repeats = 125};
+
 static const double series_twelve_coefficients_with_peaks_prefix[12] = {
     5.0, 2.0, 4.0, 2.0, 0.5, 1.0, 0.5, 0.75,
     0.5, 1.0, 4.0, 3.0};
@@ -600,6 +615,21 @@ static const xttest_reference_record records_lean_multivariate[] = {
 
 static const xttest_reference_source source_lean_multivariate = {.id = "lean_multivariate", .name = "Theorems about the definitions of the statistics of several series, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_multivariate};
 
+static const double arguments_lean_norms_0[] = {2.0, 0};
+static const double expected_lean_norms_0[] = {5.0};
+static const double arguments_lean_norms_1[] = {2.0, 1};
+static const double expected_lean_norms_1[] = {5.0};
+static const double arguments_lean_norms_2[] = {2.0, 2};
+static const double expected_lean_norms_2[] = {10.897247358851684};
+
+static const xttest_reference_record records_lean_norms[] = {
+    {.feature = XTRACT_LNORM, .series = &series_squares_that_sum_to_25, .arguments = arguments_lean_norms_0, .expected = expected_lean_norms_0, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_LNORM, .series = &series_squares_above_zero_that_sum_to_25, .arguments = arguments_lean_norms_1, .expected = expected_lean_norms_1, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_LNORM, .series = &series_tenths_of_both_signs_for_the_norm, .arguments = arguments_lean_norms_2, .expected = expected_lean_norms_2, .expected_count = 1, .tolerance = 5.58e-14},
+};
+
+static const xttest_reference_source source_lean_norms = {.id = "lean_norms", .name = "Theorems about the definitions of the norm of a series, checked by Lean", .level = 3, .record_count = 3, .records = records_lean_norms};
+
 static const double arguments_lean_peaks_0[] = {172.265625, 25.0};
 static const double expected_lean_peaks_0[] = {0.0, 0.0, 4.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 4.125, 0.0, 0.0, 0.0, 344.53125, 0.0, 0.0, 861.328125, 0.0, 0.0, 0.0, 0.0, 1765.72265625, 0.0};
 static const double arguments_lean_peaks_1[] = {0.025000000000000001, 70.0};
@@ -911,9 +941,9 @@ static const xttest_reference_record records_lean_temporal[] = {
 
 static const xttest_reference_source source_lean_temporal = {.id = "lean_temporal", .name = "Theorems about the definitions of the features of the shape of a series over time, checked by Lean", .level = 3, .record_count = 16, .records = records_lean_temporal};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_cooccurrence, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_levels, &source_lean_moving, &source_lean_multivariate, &source_lean_peaks, &source_lean_prediction, &source_lean_smoothing, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_subframes, &source_lean_temporal};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_cooccurrence, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_levels, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_peaks, &source_lean_prediction, &source_lean_smoothing, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_subframes, &source_lean_temporal};
 
-const int xttest_reference_source_count = 18;
+const int xttest_reference_source_count = 19;
 
 UTEST(reference, results_agree_with_lean_cooccurrence)
 {
@@ -958,6 +988,11 @@ UTEST(reference, results_agree_with_lean_moving)
 UTEST(reference, results_agree_with_lean_multivariate)
 {
     xttest_reference_check(&source_lean_multivariate, utest_result);
+}
+
+UTEST(reference, results_agree_with_lean_norms)
+{
+    xttest_reference_check(&source_lean_norms, utest_result);
 }
 
 UTEST(reference, results_agree_with_lean_peaks)
