@@ -153,6 +153,9 @@ class Carried:
     def __neg__(self):
         return Carried(-self.exact, self.bound)
 
+    def __abs__(self):
+        return Carried(abs(self.exact), self.bound)
+
     def __radd__(self, other):
         return Carried.of(other) + self
 

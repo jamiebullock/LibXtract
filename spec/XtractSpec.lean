@@ -20,6 +20,7 @@ import XtractSpec.Moving
 import XtractSpec.Multivariate
 import XtractSpec.Norms
 import XtractSpec.Peaks
+import XtractSpec.Pitch
 import XtractSpec.Prediction
 import XtractSpec.Smoothing
 import XtractSpec.Spectra
@@ -42,6 +43,7 @@ import XtractSpec.Records.Moving
 import XtractSpec.Records.Multivariate
 import XtractSpec.Records.Norms
 import XtractSpec.Records.Peaks
+import XtractSpec.Records.Pitch
 import XtractSpec.Records.Prediction
 import XtractSpec.Records.Smoothing
 import XtractSpec.Records.Spectra

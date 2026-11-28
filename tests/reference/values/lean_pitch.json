@@ -1,0 +1,41 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the fundamental frequency of a series, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Pitch.lean; written by tests/reference/generate/lean_pitch.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "f0",
+      "data": "sixteen_whole_numbers_of_period_5",
+      "arguments": {
+        "sample_rate": 8000
+      },
+      "expected": [
+        1623.1884057971015
+      ],
+      "tolerance": {
+        "relative": 4.45e-16,
+        "reason": "4 roundings, each within 2^-53 relatively: the largest magnitude is 10, its products by 0.8 and 0.3 are the doubles 8 and 3, and every difference and every sum is a whole number; the quotient of the two sums, the addition of the lag and the division move the result by at most 3 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.f0_sixteen_whole_numbers_of_period_5"
+    },
+    {
+      "feature": "f0",
+      "data": "tenths_of_period_11_cycle",
+      "arguments": {
+        "sample_rate": 44100
+      },
+      "expected": [
+        3997.335630621046
+      ],
+      "tolerance": {
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: the library rounds the products of the largest magnitude by 0.8 and by 0.3, and each of its differences, sums and quotients; the rounding of each of its operations, carried through them from the exact values, moves the result by at most 5 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.f0_tenths_of_period_11_cycle"
+    }
+  ]
+}
