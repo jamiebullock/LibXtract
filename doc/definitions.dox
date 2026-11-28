@@ -1156,12 +1156,12 @@ Validation level 0, not checked.
 
 xtract_chroma()
 
-\f[ C_p = \frac{c_p}{\max_q c_q}, \quad c_p = \sum_{k : m_k = p} P_k, \quad m_k = \left(\left\lfloor 12 \log_2 \frac{f_k}{f_{A4}} + \tfrac{1}{2} \right\rfloor - 3\right) \bmod 12, \text{ over the bins with } f_k > 0 \text{ in the range given}, \; p = 0, \dots, 11 \f]
+\f[ C_p = \frac{c_p}{\max_q c_q}, \quad c_p = \sum_{k : m_k = p} P_k, \quad m_k = \left(\left\lfloor 12 \log_2 \frac{f_k}{f_{A4}} + \tfrac{1}{2} \right\rfloor - 3\right) \bmod 12, \text{ over the bins with } f_k > 0, \; f_k \ge f_{\min} \text{ and, when } f_{\max} > 0, \; f_k \le f_{\max}, \quad p = 0, \dots, 11, \quad P_k = x_k, \; f_k = x_{M+k}, \; M = N/2, \quad f_{A4}, f_{\min}, f_{\max} \text{ the tuning, the lowest and the highest given in argv}; \text{ no result when } \max_q c_q \le 0 \f]
 
 Sources:
 - Origin: Fujishima (1999). "Realtime chord recognition of musical sound: a system using Common Lisp Music". Proceedings of the International Computer Music Conference 1999, section 2.2
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_cqt Constant-Q Transform
 
