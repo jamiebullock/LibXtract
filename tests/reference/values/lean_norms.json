@@ -1,6 +1,6 @@
 {
   "source": {
-    "name": "Theorems about the definitions of the norm of a series, checked by Lean",
+    "name": "Theorems about the definitions of the norm of a series and the flux of two frames, checked by Lean",
     "version": "Lean 4.36.0, Mathlib v4.36.0",
     "licence": "Zlib, as the library",
     "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Norms.lean; written by tests/reference/generate/lean_norms.py and checked by Lean's kernel",
@@ -54,6 +54,38 @@
         "reason": "502 roundings, each within 2^-53 relatively: the square of every value that the filter selects; the additions of the squares, one fewer than the squares, in any order; the square root; and the expected value"
       },
       "call": "theorem XtractSpec.Records.lnorm_tenths_of_both_signs_for_the_norm"
+    },
+    {
+      "feature": "flux",
+      "data": "frames_whose_differences_have_squares_that_sum_to_25",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "expected": [
+        5.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: every value is a multiple of 1/2, so each difference, each square and each addition is exact, and the sum is the square of the result; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.flux_frames_whose_differences_have_squares_that_sum_to_25"
+    },
+    {
+      "feature": "flux",
+      "data": "two_frames_of_500_tenths",
+      "arguments": {
+        "order": 2.0,
+        "filter": 1
+      },
+      "expected": [
+        7.732076047220436
+      ],
+      "tolerance": {
+        "relative": 2.82e-14,
+        "reason": "254 roundings, each within 2^-53 relatively: the difference, which its square counts twice, and the square, for every difference that the filter selects; the additions of the squares, one fewer than the squares, in any order; the square root; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.flux_two_frames_of_500_tenths"
     }
   ]
 }

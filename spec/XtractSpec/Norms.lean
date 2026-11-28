@@ -9,10 +9,11 @@ import XtractSpec.Subframes
 /-!
 # Norms
 
-The definition in `src/features.json` of `lnorm`. The norm is stated over ℝ
-for any order. At an order of 2 it is the square root of a sum of squares,
-which is stated over any ordered field and computes over ℚ, and a
-certificate places that root by comparing squares.
+The definitions in `src/features.json` of `lnorm` and `flux`. The norm is
+stated over ℝ for any order. At an order of 2 it is the square root of a sum
+of squares, which is stated over any ordered field and computes over ℚ, and
+a certificate places that root by comparing squares. The flux of two frames
+is the norm of their differences.
 
 A filter is given by its number: 0 selects every value, 1 the values above
 zero and any other the values below zero. The library refuses a number above
@@ -45,6 +46,11 @@ it is not. -/
 noncomputable def lnorm (xs : List ℝ) (order : ℝ) (filter : ℕ) : ℝ :=
   ((selected filter xs).map fun x => |x| ^ (if 0 < order then order else 2)).sum ^
     (1 / (if 0 < order then order else 2))
+
+/-- The flux of two frames: the norm of the differences of each value of the first frame from
+the value at its place in the second. -/
+noncomputable def flux (xs : List ℝ) (order : ℝ) (filter : ℕ) : ℝ :=
+  lnorm (differenceVector xs) order filter
 
 /-- At an order of 2 the norm is the square root of the sum of the squares. -/
 theorem lnorm_two (xs : List ℝ) (filter : ℕ) :
@@ -89,13 +95,31 @@ theorem lnorm_two_within_of_rat {qs : List ℚ} {filter : ℕ} {d ε : ℚ} (hε
   rw [lnorm_two]
   exact sqrt_within_of_rat (selectedSquares_cast qs filter) hε hd hlo hhi
 
+theorem flux_two_eq_of_rat {qs : List ℚ} {filter : ℕ} {d : ℚ} (hd : 0 ≤ d)
+    (hv : d ^ 2 = selectedSquares (differenceVector qs) filter) :
+    flux (qs.map (↑) : List ℝ) 2 filter = (d : ℝ) := by
+  unfold flux
+  rw [differenceVector_cast]
+  exact lnorm_two_eq_of_rat hd hv
+
+theorem flux_two_within_of_rat {qs : List ℚ} {filter : ℕ} {d ε : ℚ} (hε : 0 ≤ ε)
+    (hd : 0 ≤ d - ε) (hlo : (d - ε) ^ 2 ≤ selectedSquares (differenceVector qs) filter)
+    (hhi : selectedSquares (differenceVector qs) filter ≤ (d + ε) ^ 2) :
+    |flux (qs.map (↑) : List ℝ) 2 filter - (d : ℝ)| ≤ (ε : ℝ) := by
+  unfold flux
+  rw [differenceVector_cast]
+  exact lnorm_two_within_of_rat hε hd hlo hhi
+
 /-!
 ## Invariance
 
-The laws that `invariance` states for `lnorm` in `src/features.json`. The
-order of the values does not matter with any filter. A change of sign
-leaves the norm unchanged with the filter that selects every value, and
-with either of the others it gives the norm that the other gives.
+The laws that `invariance` states for each feature in `src/features.json`.
+The order of the values does not matter to the norm with any filter. A
+change of sign leaves the norm unchanged with the filter that selects every
+value, and with either of the others it gives the norm that the other
+gives. An offset leaves the flux unchanged with any filter, and a change of
+sign or a swap of the frames does with the filter that selects every value:
+each gives the opposite differences.
 -/
 
 theorem selected_perm {xs ys : List ℝ} (filter : ℕ) (h : xs.Perm ys) :
@@ -129,5 +153,19 @@ theorem lnorm_neg_above (xs : List ℝ) (order : ℝ) :
     funext x
     simp
   simp only [lnorm, selected, List.filter_map, below, List.map_map, Function.comp_def, abs_neg]
+
+/-- `offset`: unchanged. -/
+theorem flux_offset (xs : List ℝ) (c order : ℝ) (filter : ℕ) :
+    flux (xs.map (· + c)) order filter = flux xs order filter := by
+  rw [flux, differenceVector_offset, flux]
+
+/-- `sign`: unchanged, with the filter that selects every value. -/
+theorem flux_neg (xs : List ℝ) (order : ℝ) : flux (xs.map (-·)) order 0 = flux xs order 0 := by
+  rw [flux, differenceVector_neg, lnorm_neg, flux]
+
+/-- `swap`: unchanged, with the filter that selects every value. -/
+theorem flux_swap {first second : List ℝ} (h : first.length = second.length) (order : ℝ) :
+    flux (second ++ first) order 0 = flux (first ++ second) order 0 := by
+  rw [flux, differenceVector_swap h, lnorm_neg, flux]
 
 end XtractSpec

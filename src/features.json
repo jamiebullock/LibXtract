@@ -666,7 +666,7 @@
       "description": "Extract the spectral flux of a spectrum",
       "definition": "\\left(\\sum_{k \\in K} |X_n(k) - X_{n-1}(k)|^p\\right)^{1/p}, \\quad K = \\text{every } k \\text{, the rising } k \\text{, or the falling } k \\text{, as the filter selects}, \\quad p = \\text{the order given when it is above 0, else } 2",
       "sources": [{"role": "origin", "authors": ["Scheirer", "Slaney"], "year": 1997, "title": "Construction and evaluation of a robust multifeature speech/music discriminator", "venue": "Proceedings of ICASSP 1997, volume 2", "locator": "section 2, spectral flux", "permalink": "doi:10.1109/ICASSP.1997.596192"}, {"role": "formulation", "authors": ["Boeck", "Krebs", "Schedl"], "year": 2012, "title": "Evaluating the online capabilities of onset detection methods", "venue": "Proceedings of the 13th International Society for Music Information Retrieval Conference", "locator": "equation 3", "permalink": "doi:10.5281/zenodo.1416036"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "subframes", "unit": "any", "accepts": ["magnitude_bins_from_one", "log_bins_from_one"], "frames": 2, "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [
