@@ -299,7 +299,7 @@ Sources:
 - Origin: Johnston (1988). "Transform coding of audio signals using perceptual noise criteria". IEEE Journal on Selected Areas in Communications 6(2), page 318. <a href="https://doi.org/10.1109/49.608">doi:10.1109/49.608</a>
 - Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 9.1
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_crest Spectral Crest Measure
 
