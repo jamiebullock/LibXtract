@@ -223,11 +223,13 @@ class Certificates:
     def __init__(self):
         self.blocks = []
         self.records = []
+        self.stores_series = False
 
     def series(self, name, prefix, cycle, repeats):
         """Stores the series and defines it in Lean. Returns the doubles
         nearest its values, as fractions."""
         write(REFERENCE / "series" / f"{name}.json", series_file(prefix, cycle, repeats))
+        self.stores_series = True
         self.blocks.append(series_definition(name, prefix, cycle, repeats))
         return [Fraction(float(value)) for value in prefix + cycle * repeats]
 
@@ -349,12 +351,16 @@ class Certificates:
         script = f"tests/reference/generate/lean_{family}.py"
         values = f"tests/reference/values/lean_{family}.json"
         records = f"spec/XtractSpec/Records/{module}.lean"
-        text = (
-            f"Written by `{script}` with the records of `{values}`. Each list is the series of that name in "
-            "`tests/reference/series`, in the form it has there: its prefix, then its cycle taken a number of "
-            "times. Every value is the double nearest the stored decimal. Each theorem is about the expected "
-            "value of one record."
-        )
+        text = f"Written by `{script}` with the records of `{values}`. "
+        if self.stores_series:
+            text += (
+                "Each list is the series of that name in `tests/reference/series`, in the form it has there: its "
+                "prefix, then its cycle taken a number of times. Every value is the double nearest the stored "
+                "decimal. "
+            )
+        else:
+            text += "A record gives its arguments and no data, and every argument is the double nearest its decimal. "
+        text += "Each theorem is about the expected value of one record."
         header = HEADER.format(
             imports="\n".join(f"import XtractSpec.{name}" for name in ["Certificate"] + imports),
             title=title,

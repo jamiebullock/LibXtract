@@ -596,6 +596,18 @@ static const xttest_reference_record records_lean_correlation[] = {
 
 static const xttest_reference_source source_lean_correlation = {.id = "lean_correlation", .name = "Theorems about the definitions of the correlation of two frames, checked by Lean", .level = 3, .record_count = 6, .records = records_lean_correlation};
 
+static const double arguments_lean_flatness_0[] = {-7.2999999999999998};
+static const double expected_lean_flatness_0[] = {0.12166666666666666};
+static const double arguments_lean_flatness_1[] = {-75.0};
+static const double expected_lean_flatness_1[] = {1.0};
+
+static const xttest_reference_record records_lean_flatness[] = {
+    {.feature = XTRACT_TONALITY, .series = NULL, .arguments = arguments_lean_flatness_0, .expected = expected_lean_flatness_0, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_TONALITY, .series = NULL, .arguments = arguments_lean_flatness_1, .expected = expected_lean_flatness_1, .expected_count = 1, .tolerance = 0.0},
+};
+
+static const xttest_reference_source source_lean_flatness = {.id = "lean_flatness", .name = "Theorems about the definitions of the tonality of a spectrum, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_flatness};
+
 static const int arguments_lean_grid_0[] = {4};
 static const double expected_lean_grid_0[] = {16.0, 20.75, 17.5, 44.25, 21.0, 28.5, 107.75, 40.0, 34.5, 50.5};
 static const int arguments_lean_grid_1[] = {4};
@@ -1106,9 +1118,9 @@ static const xttest_reference_record records_lean_temporal[] = {
 
 static const xttest_reference_source source_lean_temporal = {.id = "lean_temporal", .name = "Theorems about the definitions of the features of the shape of a series over time, checked by Lean", .level = 3, .record_count = 16, .records = records_lean_temporal};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_levels, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_peaks, &source_lean_prediction, &source_lean_smoothing, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_subframes, &source_lean_temporal};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_flatness, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_levels, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_peaks, &source_lean_prediction, &source_lean_smoothing, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_subframes, &source_lean_temporal};
 
-const int xttest_reference_source_count = 21;
+const int xttest_reference_source_count = 22;
 
 UTEST(reference, results_agree_with_lean_bands)
 {
@@ -1123,6 +1135,11 @@ UTEST(reference, results_agree_with_lean_cooccurrence)
 UTEST(reference, results_agree_with_lean_correlation)
 {
     xttest_reference_check(&source_lean_correlation, utest_result);
+}
+
+UTEST(reference, results_agree_with_lean_flatness)
+{
+    xttest_reference_check(&source_lean_flatness, utest_result);
 }
 
 UTEST(reference, results_agree_with_lean_grid)

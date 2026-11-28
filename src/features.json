@@ -410,7 +410,7 @@
       "description": "Extract the tonality of a spectrum",
       "definition": "\\alpha = \\min\\left(\\frac{\\mathrm{SFM}_{\\mathrm{dB}}}{-60}, 1\\right)",
       "sources": [{"role": "origin", "authors": ["Johnston"], "year": 1988, "title": "Transform coding of audio signals using perceptual noise criteria", "venue": "IEEE Journal on Selected Areas in Communications 6(2)", "locator": "page 318", "permalink": "doi:10.1109/49.608"}, {"role": "formulation", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "section 9.1"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "no_data", "unit": "any"},
       "argument_type": "float",
       "arguments": [

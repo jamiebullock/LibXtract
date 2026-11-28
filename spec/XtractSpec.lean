@@ -8,6 +8,7 @@ import XtractSpec.Bands
 import XtractSpec.Certificate
 import XtractSpec.Cooccurrence
 import XtractSpec.Correlation
+import XtractSpec.Flatness
 import XtractSpec.Grid
 import XtractSpec.Harmonicity
 import XtractSpec.Harmonics
@@ -30,6 +31,7 @@ import XtractSpec.Temporal
 import XtractSpec.Records.Bands
 import XtractSpec.Records.Cooccurrence
 import XtractSpec.Records.Correlation
+import XtractSpec.Records.Flatness
 import XtractSpec.Records.Grid
 import XtractSpec.Records.Harmonicity
 import XtractSpec.Records.Harmonics
