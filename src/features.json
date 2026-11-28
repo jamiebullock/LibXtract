@@ -871,7 +871,7 @@
       "description": "Extract LPC cepstrum from LPC coefficients",
       "definition": "c_n = -a_n - \\frac{1}{n} \\sum_{k=\\max(1, n-p)}^{n-1} k \\, c_k \\, a_{n-k}, \\quad n = 1, \\dots, Q, \\quad a_n = 0 \\text{ for } n > p",
       "sources": [{"role": "origin", "authors": ["Atal"], "year": 1974, "title": "Effectiveness of linear prediction characteristics of the speech wave for automatic speaker identification and verification", "venue": "Journal of the Acoustical Society of America 55(6)", "locator": "equation 15, in the opposite sign", "permalink": "doi:10.1121/1.1914702"}, {"role": "formulation", "authors": ["Rabiner", "Juang"], "year": 1993, "title": "Fundamentals of speech recognition", "venue": "PTR Prentice Hall", "locator": "equation 4.19, p. 163, and equation 3.83c, p. 115"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "lpc_coeffs", "unit": "none", "accepts": ["lpc_coefficients"], "length": "N >= 2"},
       "argument_type": "int",
       "arguments": [

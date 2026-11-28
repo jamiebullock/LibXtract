@@ -2172,7 +2172,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .description = "Extract LPC cepstrum from LPC coefficients",
         .source_count = 2,
         .sources = sources_lpcc,
-        .validation_level = 0,
+        .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_LPC_COEFFS, XTRACT_UNIT_NONE, 1, accepted_lpcc, 1, "N >= 2"},
         .argc = 1,

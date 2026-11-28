@@ -1,6 +1,6 @@
 {
   "source": {
-    "name": "Theorems about the definitions of the coefficients of linear prediction, checked by Lean",
+    "name": "Theorems about the definitions of the coefficients of linear prediction and their cepstrum, checked by Lean",
     "version": "Lean 4.36.0, Mathlib v4.36.0",
     "licence": "Zlib, as the library",
     "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Prediction.lean; written by tests/reference/generate/lean_prediction.py and checked by Lean's kernel",
@@ -48,6 +48,50 @@
         "reason": "680 roundings, each within 2^-53 relatively: the rounding of each of the library's operations, carried through the recursion from the exact values, moves a coefficient by at most 679 times the rounding of the largest coefficient; and the expected value"
       },
       "call": "theorem XtractSpec.Records.lpc_eight_lags_in_decimal"
+    },
+    {
+      "feature": "lpcc",
+      "data": "predictor_of_3_in_binary",
+      "arguments": {
+        "order": 4
+      },
+      "expected": [
+        1.5,
+        0.625,
+        0.125,
+        -0.109375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the exact result of each of the library's operations is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.lpcc_predictor_of_3_in_binary"
+    },
+    {
+      "feature": "lpcc",
+      "data": "predictor_of_7_in_decimal",
+      "arguments": {
+        "order": 12
+      },
+      "expected": [
+        0.9,
+        -0.235,
+        -0.02300000000000001,
+        -0.090575,
+        -0.005122000000000008,
+        0.01647216666666666,
+        -0.033313271428571434,
+        -0.02551747875,
+        -0.0032039956666666666,
+        0.002708586730000001,
+        0.004657986028181819,
+        0.002694843608083334
+      ],
+      "tolerance": {
+        "relative": 4.22e-15,
+        "reason": "38 roundings, each within 2^-53 relatively: the rounding of each of the library's operations, carried through the recursion from the exact values, moves a coefficient by at most 37 times the rounding of the largest coefficient; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.lpcc_predictor_of_7_in_decimal"
     }
   ]
 }

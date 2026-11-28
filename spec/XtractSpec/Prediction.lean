@@ -8,12 +8,14 @@ import Mathlib
 /-!
 # Linear prediction
 
-The definition in `src/features.json` of `lpc`. The data is an
-autocorrelation from a lag of zero, and the result has the reflection
-coefficients of every order and then the coefficients of the predictor of
-the highest order. A definition is stated over any field: over ℝ it is the
-specification, and over ℚ it computes, which gives its values at an
-autocorrelation of doubles exactly.
+The definitions in `src/features.json` of `lpc` and `lpcc`. The data of
+`lpc` is an autocorrelation from a lag of zero, and its result has the
+reflection coefficients of every order and then the coefficients of the
+predictor of the highest order. The data of `lpcc` is one value that it does
+not read and then the coefficients of a predictor, and its result is the
+cepstrum of the filter that the predictor gives. A definition is stated over
+any field: over ℝ it is the specification, and over ℚ it computes, which
+gives its values at data of doubles exactly.
 
 A definition is the feature's only where the feature gives a result. Lean's
 division by zero is zero, so the recursion goes on here from a prediction
@@ -53,6 +55,22 @@ gives, one less than the count of its values, then the coefficients of the predi
 order. -/
 def lpc (r : List α) : List α :=
   (levinson r (r.length - 1)).1 ++ (levinson r (r.length - 1)).2.1
+
+/-- The cepstral coefficient after the ones given, `c`, of the predictor whose coefficients
+follow the first value of `data`. With `n` its number, counted from one, and `p` the count of
+the coefficients of the predictor, it is the opposite of coefficient `n` of the predictor, which
+is zero above `p`, less the sum over `k` from the larger of `1` and `n - p` to `n - 1` of `k`
+times cepstral coefficient `k` times coefficient `n - k` of the predictor, over `n`. -/
+def nextCepstral (data c : List α) : α :=
+  -data.getD (c.length + 1) 0 -
+    ((List.range' (max 1 (c.length + 1 - (data.length - 1)))
+      (c.length + 1 - max 1 (c.length + 1 - (data.length - 1)))).map fun (k : ℕ) =>
+        (k : α) * c.getD (k - 1) 0 * data.getD (c.length + 1 - k) 0).sum / ((c.length + 1 : ℕ) : α)
+
+/-- The first cepstral coefficients, as many as `order`, of the predictor whose coefficients
+follow the first value of `data`. -/
+def lpcc (data : List α) (order : ℕ) : List α :=
+  (fun c => c ++ [nextCepstral data c])^[order] []
 
 end Field
 
@@ -104,5 +122,26 @@ theorem levinson_cast (r : List ℚ) (order : ℕ) :
 theorem lpc_cast (r : List ℚ) : lpc (r.map (↑) : List ℝ) = (lpc r).map (↑) := by
   unfold lpc
   rw [List.length_map, levinson_cast, List.map_append]
+
+theorem nextCepstral_cast (data c : List ℚ) :
+    nextCepstral (data.map (↑) : List ℝ) (c.map (↑)) = ((nextCepstral data c : ℚ) : ℝ) := by
+  have element : ∀ (xs : List ℚ) (index : ℕ),
+      (xs.map (↑) : List ℝ).getD index 0 = ((xs.getD index 0 : ℚ) : ℝ) := by
+    intro xs index
+    simpa using List.getD_map (f := ((↑) : ℚ → ℝ)) (l := xs) (n := index) (d := 0)
+  unfold nextCepstral
+  simp only [element, List.length_map]
+  push_cast
+  rw [List.map_map]
+  rfl
+
+theorem lpcc_cast (data : List ℚ) (order : ℕ) :
+    lpcc (data.map (↑) : List ℝ) order = (lpcc data order).map (↑) := by
+  unfold lpcc
+  induction order with
+  | zero => rfl
+  | succ order ih =>
+    rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih, nextCepstral_cast]
+    simp
 
 end XtractSpec
