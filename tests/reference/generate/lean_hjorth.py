@@ -19,7 +19,8 @@ values; run `lake build` in spec to have them checked.
 
 The library takes a variance by a running mean. The first series has eight
 whole numbers and multiples of 1/4 of both signs, chosen so that each
-running mean is a double, on which the library's arithmetic is exact. The
+running mean is a double, on which the library's arithmetic is exact for the
+activity. The running means of its differences are not all doubles. The
 second repeats eight values between 0.05 and 0.95, 1000 values in all.
 """
 
@@ -37,18 +38,24 @@ SERIES = {
 }
 
 
-def variance_as_the_library(values):
-    """The variance of the values over their count by the library's
-    operations in its order: a running mean, and the sum of the products of
-    the difference of each value from the mean before it and from the mean
-    after it."""
+def variance_as_the_library(values, order):
+    """The variance, over their count, of the values or of their differences
+    of the first order, by the library's operations in its order: a running
+    mean, and the sum of the products of the difference of each term from
+    the mean before it and from the mean after it."""
+    terms = values if order == 0 else [after - before for before, after in zip(values, values[1:])]
     mean = Carried(0)
     squares = Carried(0)
-    for n, value in enumerate(values):
-        delta = value - mean
+    for n, term in enumerate(terms):
+        delta = term - mean
         mean = mean + delta / (n + 1)
-        squares = squares + delta * (value - mean)
-    return squares / len(values)
+        squares = squares + delta * (term - mean)
+    return squares / len(terms)
+
+
+def population_variance(values):
+    mean = sum(values) / len(values)
+    return sum((value - mean) ** 2 for value in values) / len(values)
 
 
 def main():
@@ -59,10 +66,8 @@ def main():
 
     for series, (prefix, cycle, repeats) in SERIES.items():
         xs = out.series(series, prefix, cycle, repeats)
-        n = len(xs)
-        mean = sum(xs) / n
-        activity = sum((x - mean) ** 2 for x in xs) / n
-        carried = variance_as_the_library([Carried(x) for x in xs])
+        activity = population_variance(xs)
+        carried = variance_as_the_library([Carried(x) for x in xs], 0)
         assert carried.exact == activity
         roundings = math.ceil(carried.bound / (ROUNDING * activity))
         assert (roundings == 0) == (series == SHORT)
@@ -78,6 +83,24 @@ def main():
             else "the library takes the variance by a running mean; the rounding of each of its operations, "
             f"carried through them from the exact values, moves the result by at most {roundings} times its "
             "rounding",
+        )
+
+        # The root of a ratio moves by no more, relatively, than the ratio
+        of_differences = population_variance([after - before for before, after in zip(xs, xs[1:])])
+        ratio = variance_as_the_library([Carried(x) for x in xs], 1) / carried
+        assert ratio.exact == of_differences / activity
+        moved = math.ceil(ratio.bound / (ROUNDING * ratio.exact))
+        out.root(
+            "hjorth_mobility",
+            series,
+            f"hjorthMobility {data(series)}",
+            "(mobilityRatio_cast _)",
+            ratio.exact,
+            moved + 1,
+            "the library takes each variance by a running mean; the rounding of each of its operations, carried "
+            f"through them from the exact values, moves the ratio of the variances by at most {moved} times its "
+            "rounding, and its square root by no more; the square root, which is correctly rounded",
+            True,
         )
 
     out.store("hjorth", "Hjorth", ["Hjorth"], "the parameters of Hjorth")

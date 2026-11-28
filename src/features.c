@@ -2508,7 +2508,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .description = "Extract the Hjorth mobility of an input vector",
         .source_count = 1,
         .sources = sources_hjorth_mobility,
-        .validation_level = 0,
+        .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 2"},
         .argc = 0,

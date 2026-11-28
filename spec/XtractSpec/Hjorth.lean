@@ -8,12 +8,16 @@ import XtractSpec.Statistics
 /-!
 # The parameters of Hjorth
 
-The definition in `src/features.json` of `hjorth_activity`. A definition is
-stated over any field: over ℝ it is the specification, and over ℚ it
-computes, which gives its value at a series of doubles exactly.
+The definitions in `src/features.json` of `hjorth_activity` and
+`hjorth_mobility`. A definition without a root is stated over any field:
+over ℝ it is the specification, and over ℚ it computes, which gives its
+value at a series of doubles exactly. The mobility is the square root of
+such a value.
 
 Lean's division by zero is zero, so the activity of no values is zero here,
-and the library refuses a series of no values.
+and the library refuses a series of no values. The mobility of a constant
+series is zero here, where the library gives no result, and it refuses fewer
+than two values.
 -/
 
 namespace XtractSpec
@@ -30,7 +34,20 @@ def populationVariance (xs : List α) : α :=
 def hjorthActivity (xs : List α) : α :=
   populationVariance xs
 
+/-- Each value after the first less the value before it. -/
+def differences (xs : List α) : List α :=
+  List.zipWith (fun before after => after - before) xs (xs.drop 1)
+
+/-- The variance of the differences over the variance of the values. -/
+def mobilityRatio (xs : List α) : α :=
+  populationVariance (differences xs) / populationVariance xs
+
 end Field
+
+/-- The mobility of a series: the square root of the variance of its differences over the
+variance of its values. -/
+noncomputable def hjorthMobility (xs : List ℝ) : ℝ :=
+  Real.sqrt (mobilityRatio xs)
 
 /-! ## Evaluation over ℚ -/
 
@@ -42,10 +59,26 @@ theorem hjorthActivity_cast (xs : List ℚ) :
     hjorthActivity (xs.map (↑) : List ℝ) = ((hjorthActivity xs : ℚ) : ℝ) :=
   populationVariance_cast xs
 
+theorem differences_cast (xs : List ℚ) :
+    differences (xs.map (↑) : List ℝ) = (differences xs).map (↑) := by
+  unfold differences
+  rw [← List.map_drop, List.zipWith_map, List.map_zipWith]
+  congr 1
+  funext before after
+  push_cast
+  rfl
+
+theorem mobilityRatio_cast (xs : List ℚ) :
+    mobilityRatio (xs.map (↑) : List ℝ) = ((mobilityRatio xs : ℚ) : ℝ) := by
+  unfold mobilityRatio
+  rw [differences_cast, populationVariance_cast, populationVariance_cast]
+  push_cast
+  rfl
+
 /-!
 ## Invariance
 
-The laws that `invariance` states for `hjorth_activity` in `src/features.json`.
+The laws that `invariance` states for each feature in `src/features.json`.
 -/
 
 /-- `offset`: unchanged. -/
@@ -93,5 +126,64 @@ theorem hjorthActivity_perm {xs ys : List ℝ} (h : xs.Perm ys) :
 /-- `reversal`: unchanged. -/
 theorem hjorthActivity_reverse (xs : List ℝ) : hjorthActivity xs.reverse = hjorthActivity xs :=
   populationVariance_reverse xs
+
+/-- An offset of the series leaves its differences unchanged. -/
+theorem differences_offset (xs : List ℝ) (c : ℝ) : differences (xs.map (· + c)) = differences xs := by
+  unfold differences
+  rw [← List.map_drop, List.zipWith_map]
+  congr 1
+  funext before after
+  ring
+
+/-- The differences of the opposite series are the opposites of the differences. -/
+theorem differences_neg (xs : List ℝ) : differences (xs.map (-·)) = (differences xs).map (-·) := by
+  unfold differences
+  rw [← List.map_drop, List.zipWith_map, List.map_zipWith]
+  congr 1
+  funext before after
+  ring
+
+/-- The differences of the reversed series are the opposites of the differences, reversed. -/
+theorem differences_reverse (xs : List ℝ) :
+    differences xs.reverse = ((differences xs).map (-·)).reverse := by
+  apply List.ext_getElem
+  · simp [differences]
+  · intro n h₁ h₂
+    simp only [differences, List.length_zipWith, List.length_reverse, List.length_drop,
+      List.length_map] at h₁ h₂
+    simp only [differences, List.getElem_zipWith, List.getElem_reverse, List.getElem_drop,
+      List.getElem_map, List.length_zipWith, List.length_drop, List.length_map]
+    have first : xs.length - 1 - (1 + n) = min xs.length (xs.length - 1) - 1 - n := by omega
+    have second : 1 + (min xs.length (xs.length - 1) - 1 - n) = xs.length - 1 - n := by omega
+    simp only [first, second]
+    ring
+
+/-- `offset`: unchanged. -/
+theorem mobilityRatio_offset (xs : List ℝ) (c : ℝ) :
+    mobilityRatio (xs.map (· + c)) = mobilityRatio xs := by
+  rw [mobilityRatio, differences_offset, populationVariance_offset, mobilityRatio]
+
+/-- `sign`: unchanged. -/
+theorem mobilityRatio_neg (xs : List ℝ) : mobilityRatio (xs.map (-·)) = mobilityRatio xs := by
+  rw [mobilityRatio, differences_neg, populationVariance_neg, populationVariance_neg,
+    mobilityRatio]
+
+/-- `reversal`: unchanged. -/
+theorem mobilityRatio_reverse (xs : List ℝ) : mobilityRatio xs.reverse = mobilityRatio xs := by
+  rw [mobilityRatio, differences_reverse, populationVariance_reverse, populationVariance_neg,
+    populationVariance_reverse, mobilityRatio]
+
+/-- `offset`: unchanged. -/
+theorem hjorthMobility_offset (xs : List ℝ) (c : ℝ) :
+    hjorthMobility (xs.map (· + c)) = hjorthMobility xs := by
+  rw [hjorthMobility, mobilityRatio_offset, hjorthMobility]
+
+/-- `sign`: unchanged. -/
+theorem hjorthMobility_neg (xs : List ℝ) : hjorthMobility (xs.map (-·)) = hjorthMobility xs := by
+  rw [hjorthMobility, mobilityRatio_neg, hjorthMobility]
+
+/-- `reversal`: unchanged. -/
+theorem hjorthMobility_reverse (xs : List ℝ) : hjorthMobility xs.reverse = hjorthMobility xs := by
+  rw [hjorthMobility, mobilityRatio_reverse, hjorthMobility]
 
 end XtractSpec
