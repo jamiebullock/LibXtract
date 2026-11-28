@@ -14,9 +14,11 @@ column `n % W` and row `n / W`. An element with a neighbour on every side is
 compared with eight values at a distance of 1 from it, an eighth of a turn
 apart: the four elements beside, above and below it, and on each diagonal a
 value interpolated linearly in both directions from the four elements around
-it. The class of the element is the count of the values at or above it when
-those form one run around the circle, and 9 otherwise, and the result is the
-share of each class.
+it. Around the circle of the eight there is a count of the places where a
+value at or above the element lies next to one below it. The class of the
+element is the count of the values at or above it, from 0 to 8, when there
+are at most two such places, and 9 otherwise, and the result is the share of
+each class.
 
 The definition is stated over ℝ, with the sine and the cosine that place each
 neighbour. A diagonal neighbour lies `√2 / 2` along both axes, so its
@@ -24,6 +26,13 @@ difference from the element is a rational plus a rational times `√2`, and
 whether that is at least zero is decided by comparing squares of rationals.
 `localBinaryPatterns_cast` shows the result at a grid of rationals to be the
 rationals that those comparisons give, which the kernel computes.
+
+A theorem here is about the exact value of the definition at a grid of
+doubles. The library rounds each difference and each sum that it compares
+with zero, and a sum that is within that rounding of zero can come out on the
+other side, which puts the element in another class. The generator of the
+reference values repeats the library's rounded sum for every diagonal of the
+grids it stores and asserts that it has the sign of the exact one.
 
 A definition is the feature's only where the feature gives a result. Lean's
 division by zero is zero, so every share is zero here for a grid of fewer
