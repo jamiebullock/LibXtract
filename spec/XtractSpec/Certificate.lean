@@ -12,7 +12,8 @@ A certificate states how far a stored expected value `d` is from the value `x`
 that a definition gives: `x = d`, or `|x - d| ≤ ε`. The lemmas here reduce
 such a statement over ℝ to comparisons of rationals, which the kernel decides.
 A definition that gives a list has one certificate for the list: `EachWithin`
-states each expected value with its bound.
+states each expected value with its bound, and `EachSquareWithin` reduces it
+to rationals for a list of square roots.
 -/
 
 namespace XtractSpec
@@ -69,5 +70,31 @@ theorem eachWithin_of_rat {xs : List ℝ} {qs : List ℚ} {expected : List (ℚ 
   have bound := hq.2 p hp
   simp only [Prod.map_fst, Prod.map_snd, id]
   exact_mod_cast bound
+
+/-- There are as many values as expected values, and the square of each expected value less its
+bound and of the expected value and its bound have the value at its place between them. The
+bound is at least zero and at most the expected value. -/
+def EachSquareWithin (squares : List ℚ) (expected : List (ℚ × ℚ)) : Prop :=
+  squares.length = expected.length ∧
+    ∀ pair ∈ squares.zip expected, 0 ≤ pair.2.2 ∧ 0 ≤ pair.2.1 - pair.2.2 ∧
+      (pair.2.1 - pair.2.2) ^ 2 ≤ pair.1 ∧ pair.1 ≤ (pair.2.1 + pair.2.2) ^ 2
+
+instance (squares : List ℚ) (expected : List (ℚ × ℚ)) :
+    Decidable (EachSquareWithin squares expected) := by
+  unfold EachSquareWithin
+  infer_instance
+
+/-- The square roots of rationals are within the bounds of the expected values when the
+rationals are between the squares that the bounds give. -/
+theorem eachWithin_sqrt_of_rat {xs : List ℝ} {squares : List ℚ} {expected : List (ℚ × ℚ)}
+    (h : xs = squares.map fun (v : ℚ) => Real.sqrt (v : ℝ)) (hq : EachSquareWithin squares expected) :
+    EachWithin xs expected := by
+  subst h
+  refine ⟨by simpa using hq.1, ?_⟩
+  intro pair hpair
+  rw [List.zip_map_left] at hpair
+  obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hpair
+  obtain ⟨hε, hd, hlo, hhi⟩ := hq.2 p hp
+  exact sqrt_within_of_rat rfl hε hd hlo hhi
 
 end XtractSpec
