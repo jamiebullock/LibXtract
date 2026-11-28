@@ -30,6 +30,74 @@
         "reason": "2452 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 2447 times its rounding; the two square roots, their product and the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.pearson_correlation_two_frames_of_500_for_correlation"
+    },
+    {
+      "feature": "normalised_cross_correlation",
+      "data": "two_frames_of_4_with_whole_means",
+      "expected": [
+        -0.39036002917941326,
+        0.0,
+        0.39036002917941326,
+        0.6343350474165466,
+        -0.3415650255319866,
+        -0.43915503282683993,
+        0.14638501094227999
+      ],
+      "tolerance": {
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: the two square roots, their product and the division; every value is a multiple of 1/2 and each mean is a whole number, so each difference, each product and each addition is exact; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.normalised_cross_correlation_two_frames_of_4_with_whole_means"
+    },
+    {
+      "feature": "normalised_cross_correlation",
+      "data": "two_frames_of_20_for_correlation",
+      "expected": [
+        0.033450665792557184,
+        -0.09025655598965458,
+        0.12213167092952452,
+        -0.13907215257669528,
+        0.026843944149776255,
+        0.05513103992092148,
+        -0.210044760524846,
+        0.40099755189359954,
+        -0.142812430861436,
+        -0.12485247513311468,
+        0.2715706833184392,
+        -0.417282657345745,
+        0.17628295653869094,
+        0.020535120777461394,
+        -0.38630785717883914,
+        0.8019951037871991,
+        -0.31907552751542917,
+        -0.15944839427657476,
+        0.42100969570735386,
+        -0.6954931621147947,
+        0.44014138463284175,
+        -0.16169918120898508,
+        -0.3277476771667749,
+        0.8019951037871991,
+        -0.37677511252392476,
+        0.02391130117607689,
+        0.15801186261677172,
+        -0.417282657345745,
+        0.2907023722439271,
+        -0.127103262065525,
+        -0.15148458051278169,
+        0.40099755189359954,
+        -0.20051201586993161,
+        0.05850722031953697,
+        0.008572850227857042,
+        -0.13907215257669528,
+        0.1412633598550124,
+        -0.09250734292206492,
+        0.02477851614121147
+      ],
+      "tolerance": {
+        "relative": 1.38e-14,
+        "reason": "124 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its sums, carried through them from the exact values, moves a quotient by at most 119 times the rounding of the largest; the two square roots, their product and the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.normalised_cross_correlation_two_frames_of_20_for_correlation"
     }
   ]
 }

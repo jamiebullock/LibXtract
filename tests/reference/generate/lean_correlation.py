@@ -3,8 +3,9 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes two pairs of frames, the correlation of each, and a theorem for
-every one of those values that Lean checks.
+"""Writes three pairs of frames, the correlation of two of them, the
+correlation at every lag of two of them, and a theorem for every one of
+those values and lists of values that Lean checks.
 
 usage: lean_correlation.py
 
@@ -21,13 +22,25 @@ in spec to have them checked.
 The first pair has two frames of four multiples of 1/2 whose means are whole
 numbers, on which the library's sums are exact, and a correlation above
 zero. The second has two frames of 500 values, a cycle of eight that the
-second frame starts half way through, and a correlation below zero.
+second frame starts half way through, and a correlation below zero. The
+third has two frames of 20 of those values, for the correlation at every
+lag, whose result is nearly as long as its data.
 """
 
 import math
 from fractions import Fraction
 
-from certificates import DECIDE, ROUNDING, Carried, Certificates, cast, half_unit, nearest_root
+from certificates import (
+    DECIDE,
+    ROUNDING,
+    Carried,
+    Certificates,
+    cast,
+    half_unit,
+    nearest_root,
+    pairs,
+    stated_signed_roots,
+)
 
 SHORT = "two_frames_of_4_with_whole_means"
 LONG = "two_frames_of_500_for_correlation"
@@ -36,6 +49,29 @@ SERIES = {
     SHORT: (["1", "2", "3", "6"] + ["2.5", "0.5", "1", "4"], [], 0),
     LONG: ([], ["0.3", "0.8", "0.15", "0.55", "0.95", "0.2", "0.65", "0.05"], 125),
 }
+LAGGED = "two_frames_of_20_for_correlation"
+LAGGED_SERIES = ([], SERIES[LONG][1], 5)
+
+
+def lagged_sums_as_the_library(first, second):
+    """The sum of the products of the differences of two frames from their
+    means at each lag, by the library's operations in its order."""
+
+    def mean(values):
+        offset = Carried(0)
+        for value in values[1:]:
+            offset = offset + (value - values[0])
+        return values[0] + offset / len(values)
+
+    count = len(first)
+    mean_first, mean_second = mean(first), mean(second)
+    sums = []
+    for lag in range(-(count - 1), count):
+        total = Carried(0)
+        for n in range(max(0, -lag), min(count, count - lag)):
+            total = total + (first[n + lag] - mean_first) * (second[n] - mean_second)
+        sums.append(total)
+    return sums
 
 
 def sums_as_the_library(first, second):
@@ -106,6 +142,64 @@ def main():
             else "the rounding of each of the library's operations on the way to its three sums, carried "
             f"through them from the exact values, moves the quotient by at most {of_sums} times its rounding; "
             "the two square roots, their product and the division",
+            False,
+        )
+
+    for series in (SHORT, LAGGED):
+        if series == SHORT:
+            xs = [Fraction(float(value)) for value in SERIES[SHORT][0]]
+        else:
+            xs = out.series(series, *LAGGED_SERIES)
+        half = len(xs) // 2
+        first, second = xs[:half], xs[half:]
+        mean_first, mean_second = sum(first) / half, sum(second) / half
+        squares = [sum((a - mean_first) ** 2 for a in first), sum((b - mean_second) ** 2 for b in second)]
+        products = [
+            sum(
+                (first[n + lag] - mean_first) * (second[n] - mean_second)
+                for n in range(max(0, -lag), min(half, half - lag))
+            )
+            for lag in range(-(half - 1), half)
+        ]
+        carried = lagged_sums_as_the_library([Carried(x) for x in first], [Carried(x) for x in second])
+        assert [value.exact for value in carried] == products
+        signed = [(1 if value >= 0 else -1, value**2 / (squares[0] * squares[1])) for value in products]
+        correlations, bounds = stated_signed_roots(signed)
+        largest = max(abs(value) for value in correlations)
+        # Both signs among the correlations, and none at a limit
+        assert min(correlations) < 0 < max(correlations) and largest < 0.99
+        _, spread_first, spread_second = sums_as_the_library(
+            [Carried(x) for x in first], [Carried(x) for x in second]
+        )
+        assert [spread_first.exact, spread_second.exact] == squares
+        # A quotient moves by what its sum moves over the divisor, and by what the two sums under the
+        # square roots move, each root by no more than its sum
+        gain = 1 / ((1 - spread_first.bound / squares[0]) * (1 - spread_second.bound / squares[1]))
+        divisor = Fraction(nearest_root(squares[0] * squares[1])) * (1 - 2 * ROUNDING)
+        of_sums = math.ceil(
+            max(
+                gain * value.bound / divisor + abs(Fraction(correlation)) * (gain - 1)
+                for value, correlation in zip(carried, correlations)
+            )
+            / (ROUNDING * Fraction(largest))
+        )
+        exact = series == SHORT
+        assert exact == (of_sums == 0)
+        out.add(
+            "normalised_cross_correlation",
+            series,
+            f"EachWithin (normalisedCrossCorrelation {data(series)})\n    {pairs(correlations, bounds)} :=\n"
+            f"  normalisedCrossCorrelation_within {' '.join([DECIDE] * 4)}",
+            correlations,
+            True,
+            None,
+            of_sums + 4,
+            "the two square roots, their product and the division; every value is a multiple of 1/2 and each "
+            "mean is a whole number, so each difference, each product and each addition is exact"
+            if exact
+            else "the rounding of each of the library's operations on the way to its sums, carried through "
+            f"them from the exact values, moves a quotient by at most {of_sums} times the rounding of the "
+            "largest; the two square roots, their product and the division",
             False,
         )
 
