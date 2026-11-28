@@ -338,6 +338,22 @@ static const double series_twenty_bins_cycle_with_zeros_prefix[40] = {
 
 static const xttest_reference_series series_twenty_bins_cycle_with_zeros = {.name = "twenty_bins_cycle_with_zeros", .prefix = series_twenty_bins_cycle_with_zeros_prefix, .prefix_count = 40, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
+static const double series_sixteen_whole_numbers_of_period_5_prefix[16] = {
+    6.0, -5.0, -10.0, -4.0, 2.0, 6.0, -5.0, -9.0,
+    -4.0, 2.0, 5.0, -5.0, -9.0, -4.0, 2.0, 6.0};
+
+static const xttest_reference_series series_sixteen_whole_numbers_of_period_5 = {.name = "sixteen_whole_numbers_of_period_5", .prefix = series_sixteen_whole_numbers_of_period_5_prefix, .prefix_count = 16, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_tenths_of_period_11_cycle_prefix[10] = {
+    0.29999999999999999, -0.20000000000000001, 0.5, 0.10000000000000001, 0.69999999999999996, -0.40000000000000002, 0.20000000000000001, 0.59999999999999998,
+    -0.10000000000000001, 0.40000000000000002};
+
+static const double series_tenths_of_period_11_cycle_cycle[11] = {
+    0.10000000000000001, 0.55000000000000004, 0.90000000000000002, 0.65000000000000002, 0.29999999999999999, -0.20000000000000001, -0.69999999999999996, -0.94999999999999996,
+    -0.59999999999999998, -0.25, 0.050000000000000003};
+
+static const xttest_reference_series series_tenths_of_period_11_cycle = {.name = "tenths_of_period_11_cycle", .prefix = series_tenths_of_period_11_cycle_prefix, .prefix_count = 10, .cycle = series_tenths_of_period_11_cycle_cycle, .cycle_count = 11, .repeats = 90};
+
 static const double series_four_lags_in_binary_prefix[4] = {
     4.0, 2.0, 2.5, 1.0625};
 
@@ -817,6 +833,18 @@ static const xttest_reference_record records_lean_peaks[] = {
 
 static const xttest_reference_source source_lean_peaks = {.id = "lean_peaks", .name = "Theorems about the definitions of the peaks of a spectrum, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_peaks};
 
+static const double arguments_lean_pitch_0[] = {8000};
+static const double expected_lean_pitch_0[] = {1623.1884057971015};
+static const double arguments_lean_pitch_1[] = {44100};
+static const double expected_lean_pitch_1[] = {3997.3356306210462};
+
+static const xttest_reference_record records_lean_pitch[] = {
+    {.feature = XTRACT_F0, .series = &series_sixteen_whole_numbers_of_period_5, .arguments = arguments_lean_pitch_0, .expected = expected_lean_pitch_0, .expected_count = 1, .tolerance = 4.4500000000000003e-16},
+    {.feature = XTRACT_F0, .series = &series_tenths_of_period_11_cycle, .arguments = arguments_lean_pitch_1, .expected = expected_lean_pitch_1, .expected_count = 1, .tolerance = 6.6699999999999999e-16},
+};
+
+static const xttest_reference_source source_lean_pitch = {.id = "lean_pitch", .name = "Theorems about the definitions of the fundamental frequency of a series, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_pitch};
+
 static const double expected_lean_prediction_0[] = {-0.5, -0.5, 0.25, -0.375, -0.5625, 0.25};
 static const double expected_lean_prediction_1[] = {-0.45000000000000001, -0.12225705329153602, 0.34816440542697524, -0.39471972948367801, 0.5008368480953338, -0.44991515374550228, -0.37169539088745512, -0.83077012398354078, 0.095414632905290245, 0.51428910183324328, -0.81971495348517487, 0.69578376375495166, -0.078962591293998366, -0.37169539088745512};
 static const int arguments_lean_prediction_2[] = {4};
@@ -1118,9 +1146,9 @@ static const xttest_reference_record records_lean_temporal[] = {
 
 static const xttest_reference_source source_lean_temporal = {.id = "lean_temporal", .name = "Theorems about the definitions of the features of the shape of a series over time, checked by Lean", .level = 3, .record_count = 16, .records = records_lean_temporal};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_flatness, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_levels, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_peaks, &source_lean_prediction, &source_lean_smoothing, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_subframes, &source_lean_temporal};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_flatness, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_levels, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_subframes, &source_lean_temporal};
 
-const int xttest_reference_source_count = 22;
+const int xttest_reference_source_count = 23;
 
 UTEST(reference, results_agree_with_lean_bands)
 {
@@ -1190,6 +1218,11 @@ UTEST(reference, results_agree_with_lean_norms)
 UTEST(reference, results_agree_with_lean_peaks)
 {
     xttest_reference_check(&source_lean_peaks, utest_result);
+}
+
+UTEST(reference, results_agree_with_lean_pitch)
+{
+    xttest_reference_check(&source_lean_pitch, utest_result);
 }
 
 UTEST(reference, results_agree_with_lean_prediction)

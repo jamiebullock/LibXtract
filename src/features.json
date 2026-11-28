@@ -576,7 +576,7 @@
       "title": "Fundamental Frequency",
       "description": "Extract the fundamental frequency of a signal",
       "definition": "f_0 = \\frac{f_s}{\\tau + D(\\tau)/D(1)}, \\quad \\tau = \\min\\{k : 2 \\le k \\le M-1,\\ D(k) < D(1)\\}, \\quad D(k) = \\sum_{n=0}^{M-1} |z_n - z_{n+k}|, \\quad M = \\lfloor N/2 \\rfloor, \\quad z_n = \\operatorname{sgn}(y_n)\\max(|y_n| - 0.3c, 0), \\quad y_n = \\min(\\max(x_n, -0.8c), 0.8c), \\quad c = \\max_n |x_n|, \\quad f_s \\text{ the sample rate given in argv}; \\text{ no result when no such } \\tau \\text{ exists}",
-      "validation_level": 0,
+      "validation_level": 3,
       "provides": ["fundamental"],
       "input": {"format": "audio_samples", "unit": "any"},
       "argument_type": "float",
