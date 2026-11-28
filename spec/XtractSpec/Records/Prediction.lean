@@ -7,7 +7,7 @@ import XtractSpec.Certificate
 import XtractSpec.Prediction
 
 /-!
-# Certified values of the coefficients of linear prediction
+# Certified values of the coefficients of linear prediction and their cepstrum
 
 Written by `tests/reference/generate/lean_prediction.py` with the records of
 `tests/reference/values/lean_prediction.json`. Each list is the series of that
@@ -55,5 +55,39 @@ theorem lpc_eight_lags_in_decimal :
     ((-5689854347645757 / 72057594037927936 : ℚ), (1 / 144115188075855872 : ℚ)),
     ((-6695868895584295 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ))] :=
   eachWithin_of_rat (lpc_cast _) (by decide +kernel)
+
+def predictor_of_3_in_binary : List ℚ :=
+  [(3 : ℚ), (-3 / 2 : ℚ),
+    (1 / 2 : ℚ), (1 / 4 : ℚ)]
+
+theorem lpcc_predictor_of_3_in_binary :
+    EachWithin (lpcc (predictor_of_3_in_binary.map (↑) : List ℝ) 4)
+    [((3 / 2 : ℚ), (0 : ℚ)),
+    ((5 / 8 : ℚ), (0 : ℚ)),
+    ((1 / 8 : ℚ), (0 : ℚ)),
+    ((-7 / 64 : ℚ), (0 : ℚ))] :=
+  eachWithin_of_rat (lpcc_cast _ _) (by decide +kernel)
+
+def predictor_of_7_in_decimal : List ℚ :=
+  [(1 : ℚ), (-8106479329266893 / 9007199254740992 : ℚ),
+    (5764607523034235 / 9007199254740992 : ℚ), (-5584463537939415 / 18014398509481984 : ℚ),
+    (7926335344172073 / 36028797018963968 : ℚ), (-1080863910568919 / 9007199254740992 : ℚ),
+    (3602879701896397 / 72057594037927936 : ℚ), (5764607523034235 / 288230376151711744 : ℚ)]
+
+theorem lpcc_predictor_of_7_in_decimal :
+    EachWithin (lpcc (predictor_of_7_in_decimal.map (↑) : List ℝ) 12)
+    [((8106479329266893 / 9007199254740992 : ℚ), (0 : ℚ)),
+    ((-2116691824864133 / 9007199254740992 : ℚ), (1 / 72057594037927936 : ℚ)),
+    ((-6629298651489373 / 288230376151711744 : ℚ), (1 / 576460752303423488 : ℚ)),
+    ((-6526616579985323 / 72057594037927936 : ℚ), (1 / 144115188075855872 : ℚ)),
+    ((-5905263946596279 / 1152921504606846976 : ℚ), (1 / 2305843009213693952 : ℚ)),
+    ((4747778794367019 / 288230376151711744 : ℚ), (1 / 576460752303423488 : ℚ)),
+    ((-300059273584413 / 9007199254740992 : ℚ), (1 / 288230376151711744 : ℚ)),
+    ((-7354912498555811 / 288230376151711744 : ℚ), (1 / 576460752303423488 : ℚ)),
+    ((-3693955504767151 / 1152921504606846976 : ℚ), (1 / 4611686018427387904 : ℚ)),
+    ((6245575776219481 / 2305843009213693952 : ℚ), (1 / 4611686018427387904 : ℚ)),
+    ((2685146130024527 / 576460752303423488 : ℚ), (1 / 2305843009213693952 : ℚ)),
+    ((6213886294623163 / 2305843009213693952 : ℚ), (1 / 4611686018427387904 : ℚ))] :=
+  eachWithin_of_rat (lpcc_cast _ _) (by decide +kernel)
 
 end XtractSpec.Records

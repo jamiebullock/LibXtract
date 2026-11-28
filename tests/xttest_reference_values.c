@@ -209,6 +209,16 @@ static const double series_eight_lags_in_decimal_prefix[8] = {
 
 static const xttest_reference_series series_eight_lags_in_decimal = {.name = "eight_lags_in_decimal", .prefix = series_eight_lags_in_decimal_prefix, .prefix_count = 8, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
+static const double series_predictor_of_3_in_binary_prefix[4] = {
+    3.0, -1.5, 0.5, 0.25};
+
+static const xttest_reference_series series_predictor_of_3_in_binary = {.name = "predictor_of_3_in_binary", .prefix = series_predictor_of_3_in_binary_prefix, .prefix_count = 4, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_predictor_of_7_in_decimal_prefix[8] = {
+    1.0, -0.90000000000000002, 0.64000000000000001, -0.31, 0.22, -0.12, 0.050000000000000003, 0.02};
+
+static const xttest_reference_series series_predictor_of_7_in_decimal = {.name = "predictor_of_7_in_decimal", .prefix = series_predictor_of_7_in_decimal_prefix, .prefix_count = 8, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
 static const double series_quarters_to_smooth_prefix[9] = {
     2.0, -1.0, 0.0, 3.5, 1.0, -2.5, 4.0, 0.5,
     1.5};
@@ -553,13 +563,19 @@ static const xttest_reference_source source_lean_peaks = {.id = "lean_peaks", .n
 
 static const double expected_lean_prediction_0[] = {-0.5, -0.5, 0.25, -0.375, -0.5625, 0.25};
 static const double expected_lean_prediction_1[] = {-0.45000000000000001, -0.12225705329153602, 0.34816440542697524, -0.39471972948367801, 0.5008368480953338, -0.44991515374550228, -0.37169539088745512, -0.83077012398354078, 0.095414632905290245, 0.51428910183324328, -0.81971495348517487, 0.69578376375495166, -0.078962591293998366, -0.37169539088745512};
+static const int arguments_lean_prediction_2[] = {4};
+static const double expected_lean_prediction_2[] = {1.5, 0.625, 0.125, -0.109375};
+static const int arguments_lean_prediction_3[] = {12};
+static const double expected_lean_prediction_3[] = {0.90000000000000002, -0.23499999999999999, -0.02300000000000001, -0.090575000000000003, -0.0051220000000000076, 0.016472166666666659, -0.033313271428571434, -0.025517478749999999, -0.0032039956666666666, 0.0027085867300000008, 0.0046579860281818191, 0.0026948436080833338};
 
 static const xttest_reference_record records_lean_prediction[] = {
     {.feature = XTRACT_LPC, .series = &series_four_lags_in_binary, .arguments = NULL, .expected = expected_lean_prediction_0, .expected_count = 6, .tolerance = 0.0},
     {.feature = XTRACT_LPC, .series = &series_eight_lags_in_decimal, .arguments = NULL, .expected = expected_lean_prediction_1, .expected_count = 14, .tolerance = 7.5499999999999994e-14},
+    {.feature = XTRACT_LPCC, .series = &series_predictor_of_3_in_binary, .arguments = arguments_lean_prediction_2, .expected = expected_lean_prediction_2, .expected_count = 4, .tolerance = 0.0},
+    {.feature = XTRACT_LPCC, .series = &series_predictor_of_7_in_decimal, .arguments = arguments_lean_prediction_3, .expected = expected_lean_prediction_3, .expected_count = 12, .tolerance = 4.2199999999999999e-15},
 };
 
-static const xttest_reference_source source_lean_prediction = {.id = "lean_prediction", .name = "Theorems about the definitions of the coefficients of linear prediction, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_prediction};
+static const xttest_reference_source source_lean_prediction = {.id = "lean_prediction", .name = "Theorems about the definitions of the coefficients of linear prediction and their cepstrum, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_prediction};
 
 static const double arguments_lean_smoothing_0[] = {0.25};
 static const double expected_lean_smoothing_0[] = {2.0, 1.25, 0.9375, 1.578125, 1.43359375, 0.4501953125, 1.337646484375, 1.12823486328125, 1.2211761474609375};

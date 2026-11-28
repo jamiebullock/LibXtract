@@ -4,7 +4,8 @@
 # SPDX-License-Identifier: Zlib
 
 """Writes two autocorrelations, the linear prediction coefficients of each,
-and a theorem for every list of those values that Lean checks.
+two predictors, the cepstral coefficients of each, and a theorem for every
+list of those values that Lean checks.
 
 usage: lean_prediction.py
 
@@ -21,6 +22,14 @@ values; run `lake build` in spec to have them checked.
 The first autocorrelation has four lags, on which the library's arithmetic
 is exact. The second has eight lags in decimal, and every reflection
 coefficient of it is above 0.1 in magnitude.
+
+A predictor for `lpcc` is a value that the feature does not read and then
+its coefficients. The first has three coefficients, and its record asks for
+four cepstral coefficients, on which the library's arithmetic is exact. The
+second has seven coefficients in decimal and its record asks for twelve.
+Each record asks for more cepstral coefficients than the predictor has
+coefficients, so that the sum of the definition starts above 1 for the last
+of them.
 """
 
 import math
@@ -34,6 +43,11 @@ LONG = "eight_lags_in_decimal"
 SERIES = {
     SHORT: (["4", "2", "2.5", "1.0625"], [], 0),
     LONG: (["1", "0.45", "0.3", "-0.1", "0.15", "-0.2", "0.05", "0.1"], [], 0),
+}
+# A predictor, and the count of cepstral coefficients its record asks for
+PREDICTORS = {
+    "predictor_of_3_in_binary": ((["3", "-1.5", "0.5", "0.25"], [], 0), 4),
+    "predictor_of_7_in_decimal": ((["1", "-0.9", "0.64", "-0.31", "0.22", "-0.12", "0.05", "0.02"], [], 0), 12),
 }
 
 
@@ -76,6 +90,33 @@ def lpc_as_the_library(data):
     return reflections + lpc
 
 
+def cepstrum(data, order):
+    """The cepstral coefficients by the recursion of the definition."""
+    p = len(data) - 1
+    a = data + [Fraction(0)] * order
+    c = [None]
+    for n in range(1, order + 1):
+        c.append(-a[n] - sum((k * c[k] * a[n - k] for k in range(max(1, n - p), n)), Fraction(0)) / n)
+    return c[1:]
+
+
+def lpcc_as_the_library(data, order):
+    """The same by the library's operations in its order."""
+    p = len(data) - 1
+    result = []
+    for n in range(1, min(p, order) + 1):
+        total = Carried(0)
+        for k in range(1, n):
+            total = total + k * result[k - 1] * data[n - k]
+        result.append(-data[n] - total / n)
+    for n in range(p + 1, order + 1):
+        total = Carried(0)
+        for k in range(n - p, n):
+            total = total + k * result[k - 1] * data[n - k]
+        result.append(-(total / n))
+    return result
+
+
 def main():
     out = Certificates()
 
@@ -106,7 +147,32 @@ def main():
             f"values, moves a coefficient by at most {roundings} times the rounding of the largest coefficient",
         )
 
-    out.store("prediction", "Prediction", ["Prediction"], "the coefficients of linear prediction")
+    for series, ((prefix, cycle, repeats), order) in PREDICTORS.items():
+        predictor = out.series(series, prefix, cycle, repeats)
+        assert order > len(predictor) - 1
+        coefficients = cepstrum(predictor, order)
+        carried = lpcc_as_the_library([Carried(value) for value in predictor], order)
+        assert [value.exact for value in carried] == coefficients
+        largest = max(abs(value) for value in coefficients)
+        roundings = math.ceil(max(value.bound for value in carried) / (ROUNDING * largest))
+        assert (roundings == 0) == (series == "predictor_of_3_in_binary")
+        out.vector(
+            "lpcc",
+            series,
+            f"lpcc {data(series)} {order}",
+            "lpcc_cast _ _",
+            coefficients,
+            roundings,
+            "the exact result of each of the library's operations is a double"
+            if roundings == 0
+            else "the rounding of each of the library's operations, carried through the recursion from the exact "
+            f"values, moves a coefficient by at most {roundings} times the rounding of the largest coefficient",
+            {"order": order},
+        )
+
+    out.store(
+        "prediction", "Prediction", ["Prediction"], "the coefficients of linear prediction and their cepstrum"
+    )
 
 
 if __name__ == "__main__":

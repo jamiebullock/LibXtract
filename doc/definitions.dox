@@ -666,7 +666,7 @@ Sources:
 - Origin: Atal (1974). "Effectiveness of linear prediction characteristics of the speech wave for automatic speaker identification and verification". Journal of the Acoustical Society of America 55(6), equation 15, in the opposite sign. <a href="https://doi.org/10.1121/1.1914702">doi:10.1121/1.1914702</a>
 - Formulation: Rabiner and Juang (1993). "Fundamentals of speech recognition". PTR Prentice Hall, equation 4.19, p. 163, and equation 3.83c, p. 115
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_subbands Sub band coefficients
 
