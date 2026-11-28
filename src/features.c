@@ -1900,7 +1900,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .description = "Convert frequency in Hertz to Pitch in MIDI cents",
         .source_count = 0,
         .sources = NULL,
-        .validation_level = 0,
+        .validation_level = 3,
         .tags = XTRACT_TAG_SOUND,
         .data = {XTRACT_NO_DATA, XTRACT_UNIT_NONE, 0, NULL, 1, "N >= 0"},
         .argc = 1,

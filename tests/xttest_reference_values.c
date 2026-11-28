@@ -865,13 +865,19 @@ static const double arguments_lean_pitch_0[] = {8000};
 static const double expected_lean_pitch_0[] = {1623.1884057971015};
 static const double arguments_lean_pitch_1[] = {44100};
 static const double expected_lean_pitch_1[] = {3997.3356306210462};
+static const double arguments_lean_pitch_2[] = {1000.0};
+static const double expected_lean_pitch_2[] = {8321.0};
+static const double arguments_lean_pitch_3[] = {8.1750000000000007};
+static const double expected_lean_pitch_3[] = {0.0};
 
 static const xttest_reference_record records_lean_pitch[] = {
     {.feature = XTRACT_F0, .series = &series_sixteen_whole_numbers_of_period_5, .arguments = arguments_lean_pitch_0, .expected = expected_lean_pitch_0, .expected_count = 1, .tolerance = 4.4500000000000003e-16},
     {.feature = XTRACT_F0, .series = &series_tenths_of_period_11_cycle, .arguments = arguments_lean_pitch_1, .expected = expected_lean_pitch_1, .expected_count = 1, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_MIDICENT, .series = NULL, .arguments = arguments_lean_pitch_2, .expected = expected_lean_pitch_2, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_MIDICENT, .series = NULL, .arguments = arguments_lean_pitch_3, .expected = expected_lean_pitch_3, .expected_count = 1, .tolerance = 0.0},
 };
 
-static const xttest_reference_source source_lean_pitch = {.id = "lean_pitch", .name = "Theorems about the definitions of the fundamental frequency of a series, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_pitch};
+static const xttest_reference_source source_lean_pitch = {.id = "lean_pitch", .name = "Theorems about the definitions of the fundamental frequency of a series and the pitch of a frequency, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_pitch};
 
 static const double expected_lean_prediction_0[] = {-0.5, -0.5, 0.25, -0.375, -0.5625, 0.25};
 static const double expected_lean_prediction_1[] = {-0.45000000000000001, -0.12225705329153602, 0.34816440542697524, -0.39471972948367801, 0.5008368480953338, -0.44991515374550228, -0.37169539088745512, -0.83077012398354078, 0.095414632905290245, 0.51428910183324328, -0.81971495348517487, 0.69578376375495166, -0.078962591293998366, -0.37169539088745512};
