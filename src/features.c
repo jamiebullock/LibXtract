@@ -2892,7 +2892,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .description = "Extract the chroma of a spectrum",
         .source_count = 1,
         .sources = sources_chroma,
-        .validation_level = 0,
+        .validation_level = 3,
         .tags = XTRACT_TAG_SOUND,
         .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, 1, accepted_chroma, 1, "N >= 2 && N % 2 == 0"},
         .argc = 3,

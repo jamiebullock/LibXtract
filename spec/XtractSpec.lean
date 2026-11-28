@@ -6,6 +6,7 @@
 import XtractSpec.Axioms
 import XtractSpec.Bands
 import XtractSpec.Certificate
+import XtractSpec.Chroma
 import XtractSpec.Cooccurrence
 import XtractSpec.Correlation
 import XtractSpec.Flatness
@@ -31,6 +32,7 @@ import XtractSpec.Statistics
 import XtractSpec.Subframes
 import XtractSpec.Temporal
 import XtractSpec.Records.Bands
+import XtractSpec.Records.Chroma
 import XtractSpec.Records.Cooccurrence
 import XtractSpec.Records.Correlation
 import XtractSpec.Records.Flatness

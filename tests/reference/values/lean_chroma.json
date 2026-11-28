@@ -1,0 +1,67 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the chroma of a spectrum, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Chroma.lean; written by tests/reference/generate/lean_chroma.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "chroma",
+      "data": "eight_bins_with_four_an_octave_apart",
+      "arguments": {
+        "tuning": 440,
+        "lowest": 110,
+        "highest": 880
+      },
+      "expected": [
+        0.6666666666666666,
+        0.0,
+        0.0,
+        0.0,
+        0.25,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: every coefficient is a multiple of 1/4, so each sum is exact; the division by the largest sum; every bin is further than a thousandth of a semitone from the boundary of its class, where logarithms that are right to six digits place it; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.chroma_eight_bins_with_four_an_octave_apart"
+    },
+    {
+      "feature": "chroma",
+      "data": "sixty_four_bins_from_0_hz",
+      "arguments": {
+        "tuning": 442,
+        "lowest": 0,
+        "highest": 0
+      },
+      "expected": [
+        0.9099999999999999,
+        0.45,
+        0.75,
+        0.37,
+        0.62,
+        1.0,
+        0.13999999999999999,
+        0.36,
+        0.44,
+        0.8099999999999999,
+        0.36,
+        0.43
+      ],
+      "tolerance": {
+        "relative": 1.56e-15,
+        "reason": "14 roundings, each within 2^-53 relatively: the additions of the coefficients of a class, of one sign, in any order, those of the largest sum, and the division, each in proportion to its share; every bin is further than a thousandth of a semitone from the boundary of its class, where logarithms that are right to six digits place it; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.chroma_sixty_four_bins_from_0_hz"
+    }
+  ]
+}
