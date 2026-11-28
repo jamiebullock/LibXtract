@@ -1607,7 +1607,7 @@
       "description": "Extract the normalised moments of a grid from its central moments",
       "definition": "\\nu_{pq} = \\frac{\\mu_{pq}}{\\mu_{00}^{1 + (p+q)/2}}, \\quad (p, q) \\in \\{(2,0), (1,1), (0,2), (3,0), (2,1), (1,2), (0,3)\\}",
       "sources": [{"role": "origin", "authors": ["Hu"], "year": 1962, "title": "Visual pattern recognition by moment invariants", "venue": "IRE Transactions on Information Theory 8(2)", "permalink": "doi:10.1109/TIT.1962.1057692", "locator": "equation 31"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "central_moment_coeffs", "unit": "any", "accepts": ["grid_central_moments"], "length": "N == 8"},
       "arguments": [],
       "invariance": {"level": "unstated"},

@@ -83,6 +83,40 @@ theorem grid_central_moments_grid_of_30_rows_cycle :
     ((-7273573646244835 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ))] :=
   eachWithin_of_rat ((gridCentralMoments_cast _ _).trans (congrArg _ (gridCentralMoments_eq_of_centre (centreColumn := 3012007430785387800 / 198158383604301829) (centreRow := 46019582432322677487 / 3170534137668829264) (by decide +kernel) (by decide +kernel)))) (by decide +kernel)
 
+def central_moments_of_a_sum_of_16 : List ℚ :=
+  [(16 : ℚ), (35 / 2 : ℚ),
+    (-7 / 4 : ℚ), (37 / 4 : ℚ),
+    (11 / 2 : ℚ), (0 : ℚ),
+    (5 / 4 : ℚ), (-1 : ℚ)]
+
+theorem normalised_moments_central_moments_of_a_sum_of_16 :
+    EachWithin (normalisedMoments (central_moments_of_a_sum_of_16.map (↑) : List ℝ))
+    ([((35 / 512 : ℚ), (0 : ℚ)),
+    ((-7 / 1024 : ℚ), (0 : ℚ)),
+    ((37 / 1024 : ℚ), (0 : ℚ))] ++
+    [((11 / 2048 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((5 / 4096 : ℚ), (0 : ℚ)),
+    ((-1 / 1024 : ℚ), (0 : ℚ))]) :=
+  normalisedMoments_within (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+def central_moments_in_decimal : List ℚ :=
+  [(440 : ℚ), (75001 / 2 : ℚ),
+    (-3249 / 4 : ℚ), (4528627260797747 / 137438953472 : ℚ),
+    (4803 / 4 : ℚ), (-2816069181059891 / 4398046511104 : ℚ),
+    (2734705320604467 / 8796093022208 : ℚ), (-3363625971692339 / 35184372088832 : ℚ)]
+
+theorem normalised_moments_central_moments_in_decimal :
+    EachWithin (normalisedMoments (central_moments_in_decimal.map (↑) : List ℝ))
+    ([((6978811480421789 / 36028797018963968 : ℚ), (1 / 72057594037927936 : ℚ)),
+    ((-1209272329696425 / 288230376151711744 : ℚ), (1 / 2305843009213693952 : ℚ)),
+    ((3065992935574805 / 18014398509481984 : ℚ), (1 / 72057594037927936 : ℚ))] ++
+    [((5454320157923457 / 18446744073709551616 : ℚ), (1 / 36893488147419103232 : ℚ)),
+    ((-5817033016228839 / 36893488147419103232 : ℚ), (1 / 73786976294838206464 : ℚ)),
+    ((5648963188335299 / 73786976294838206464 : ℚ), (1 / 147573952589676412928 : ℚ)),
+    ((-6948097533674553 / 295147905179352825856 : ℚ), (1 / 590295810358705651712 : ℚ))]) :=
+  normalisedMoments_within (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
 def moments_in_powers_of_two : List ℚ :=
   [(1 / 2 : ℚ), (1 / 8 : ℚ),
     (1 / 4 : ℚ), (1 / 4 : ℚ),

@@ -13,7 +13,8 @@ that a definition gives: `x = d`, or `|x - d| ≤ ε`. The lemmas here reduce
 such a statement over ℝ to comparisons of rationals, which the kernel decides.
 A definition that gives a list has one certificate for the list: `EachWithin`
 states each expected value with its bound, and `EachSquareWithin` reduces it
-to rationals for a list of square roots.
+to rationals for a list of square roots, as `EachSignedSquareWithin` does for
+roots that have a sign.
 -/
 
 namespace XtractSpec
@@ -107,5 +108,48 @@ theorem eachWithin_append {α : Type*} [Field α] [LinearOrder α] {xs ys : List
   rcases hpair with h | h
   · exact hx.2 pair h
   · exact hy.2 pair h
+
+/-- A sign of `1` or `-1` times the square root of a rational is within a bound of a rational
+when the rational under the root is between the squares that the bound gives for the expected
+value times the sign. -/
+theorem signed_sqrt_within_of_rat {s v d ε : ℚ} (hs : s = 1 ∨ s = -1) (hε : 0 ≤ ε)
+    (hd : 0 ≤ s * d - ε) (hlo : (s * d - ε) ^ 2 ≤ v) (hhi : v ≤ (s * d + ε) ^ 2) :
+    |(s : ℝ) * Real.sqrt (v : ℝ) - (d : ℝ)| ≤ (ε : ℝ) := by
+  have within : |Real.sqrt (v : ℝ) - ((s * d : ℚ) : ℝ)| ≤ (ε : ℝ) :=
+    sqrt_within_of_rat rfl hε hd hlo hhi
+  rcases hs with h | h <;> subst h
+  · simpa using within
+  · have turned : ((-1 : ℚ) : ℝ) * Real.sqrt (v : ℝ) - (d : ℝ) =
+        -(Real.sqrt (v : ℝ) - (((-1 * d : ℚ)) : ℝ)) := by
+      push_cast
+      ring
+    rw [turned, abs_neg]
+    exact within
+
+/-- There are as many signed squares as expected values, each sign is `1` or `-1`, and each
+square is between the squares that the bound gives for the expected value times the sign. -/
+def EachSignedSquareWithin (signed : List (ℚ × ℚ)) (expected : List (ℚ × ℚ)) : Prop :=
+  signed.length = expected.length ∧
+    ∀ pair ∈ signed.zip expected, (pair.1.1 = 1 ∨ pair.1.1 = -1) ∧ 0 ≤ pair.2.2 ∧
+      0 ≤ pair.1.1 * pair.2.1 - pair.2.2 ∧ (pair.1.1 * pair.2.1 - pair.2.2) ^ 2 ≤ pair.1.2 ∧
+      pair.1.2 ≤ (pair.1.1 * pair.2.1 + pair.2.2) ^ 2
+
+instance (signed : List (ℚ × ℚ)) (expected : List (ℚ × ℚ)) :
+    Decidable (EachSignedSquareWithin signed expected) := by
+  unfold EachSignedSquareWithin
+  infer_instance
+
+/-- Signs times the square roots of rationals are within the bounds of the expected values. -/
+theorem eachWithin_signed_sqrt_of_rat {xs : List ℝ} {signed : List (ℚ × ℚ)}
+    {expected : List (ℚ × ℚ)}
+    (h : xs = signed.map fun (p : ℚ × ℚ) => (p.1 : ℝ) * Real.sqrt (p.2 : ℝ))
+    (hq : EachSignedSquareWithin signed expected) : EachWithin xs expected := by
+  subst h
+  refine ⟨by simpa using hq.1, ?_⟩
+  intro pair hpair
+  rw [List.zip_map_left] at hpair
+  obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hpair
+  obtain ⟨hs, hε, hd, hlo, hhi⟩ := hq.2 p hp
+  exact signed_sqrt_within_of_rat hs hε hd hlo hhi
 
 end XtractSpec
