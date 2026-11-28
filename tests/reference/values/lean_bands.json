@@ -1,0 +1,101 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the features of the bands of a series, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Bands.lean; written by tests/reference/generate/lean_bands.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "subbands",
+      "data": "twelve_quarters_in_five_bands",
+      "arguments": {
+        "feature": 0,
+        "bands": 5,
+        "scale": 1,
+        "start": 1
+      },
+      "expected": [
+        2.0,
+        2.125,
+        2.625,
+        1.125,
+        3.25
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: every value is a multiple of 1/4, so each addition and the halving are exact; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.subbands_twelve_quarters_in_five_bands"
+    },
+    {
+      "feature": "subbands",
+      "data": "twelve_quarters_in_octaves",
+      "arguments": {
+        "feature": 33,
+        "bands": 4,
+        "scale": 0,
+        "start": 1
+      },
+      "expected": [
+        0.75,
+        2.5,
+        4.5,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result of a band is one of its values, and of a band that is left out, 0; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.subbands_twelve_quarters_in_octaves"
+    },
+    {
+      "feature": "subbands",
+      "data": "tenths_in_octaves_cycle",
+      "arguments": {
+        "feature": 34,
+        "bands": 9,
+        "scale": 0,
+        "start": 3
+      },
+      "expected": [
+        1.6,
+        2.35,
+        5.2,
+        10.35,
+        20.7,
+        41.4,
+        82.8,
+        165.6,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 4.27e-14,
+        "reason": "384 roundings, each within 2^-53 relatively: of the widest band, of w values, the w - 1 additions of values of one sign, in any order; it has the largest sum; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.subbands_tenths_in_octaves_cycle"
+    },
+    {
+      "feature": "subbands",
+      "data": "tenths_in_four_bands_cycle",
+      "arguments": {
+        "feature": 27,
+        "bands": 4,
+        "scale": 1,
+        "start": 1
+      },
+      "expected": [
+        0.4944572295024403,
+        0.49757443793380357,
+        0.49430491540909277,
+        0.49494431961390595
+      ],
+      "tolerance": {
+        "relative": 2.8e-14,
+        "reason": "252 roundings, each within 2^-53 relatively: of a band of w values, the square of every value; the w - 1 additions, in any order; the division; the square root; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.subbands_tenths_in_four_bands_cycle"
+    }
+  ]
+}

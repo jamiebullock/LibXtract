@@ -14,6 +14,28 @@
 
 #include "xttest_reference.h"
 
+static const double series_twelve_quarters_in_five_bands_prefix[12] = {
+    0.5, 2.25, 1.75, 3.5, 0.75, 4.0, 1.25, 2.0,
+    0.25, 5.0, 1.5, 2.75};
+
+static const xttest_reference_series series_twelve_quarters_in_five_bands = {.name = "twelve_quarters_in_five_bands", .prefix = series_twelve_quarters_in_five_bands_prefix, .prefix_count = 12, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_twelve_quarters_in_octaves_prefix[12] = {
+    3.0, 0.75, 2.5, 1.0, 0.25, 4.5, 1.75, 2.0,
+    6.0, 0.5, 3.25, 1.5};
+
+static const xttest_reference_series series_twelve_quarters_in_octaves = {.name = "twelve_quarters_in_octaves", .prefix = series_twelve_quarters_in_octaves_prefix, .prefix_count = 12, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_tenths_in_octaves_cycle_cycle[8] = {
+    0.29999999999999999, 0.80000000000000004, 0.10000000000000001, 0.5, 0.90000000000000002, 0.20000000000000001, 0.59999999999999998, 0.050000000000000003};
+
+static const xttest_reference_series series_tenths_in_octaves_cycle = {.name = "tenths_in_octaves_cycle", .prefix = NULL, .prefix_count = 0, .cycle = series_tenths_in_octaves_cycle_cycle, .cycle_count = 8, .repeats = 125};
+
+static const double series_tenths_in_four_bands_cycle_cycle[8] = {
+    0.69999999999999996, 0.20000000000000001, 0.90000000000000002, 0.050000000000000003, 0.40000000000000002, 0.59999999999999998, 0.10000000000000001, 0.29999999999999999};
+
+static const xttest_reference_series series_tenths_in_four_bands_cycle = {.name = "tenths_in_four_bands_cycle", .prefix = NULL, .prefix_count = 0, .cycle = series_tenths_in_four_bands_cycle_cycle, .cycle_count = 8, .repeats = 125};
+
 static const double series_matrix_of_3_rows_with_a_zero_prefix[9] = {
     4.0, 2.0, 0.0, 1.0, 3.0, 1.5, 2.5, 1.0,
     1.0};
@@ -509,6 +531,24 @@ static const double series_tenths_cycle_ending_at_its_peak_cycle[8] = {
     0.29999999999999999, 0.20000000000000001, 0.69999999999999996, 0.10000000000000001, 0.59999999999999998, 0.40000000000000002, 0.5, 0.94999999999999996};
 
 static const xttest_reference_series series_tenths_cycle_ending_at_its_peak = {.name = "tenths_cycle_ending_at_its_peak", .prefix = NULL, .prefix_count = 0, .cycle = series_tenths_cycle_ending_at_its_peak_cycle, .cycle_count = 8, .repeats = 125};
+
+static const int arguments_lean_bands_0[] = {0, 5, 1, 1};
+static const double expected_lean_bands_0[] = {2.0, 2.125, 2.625, 1.125, 3.25};
+static const int arguments_lean_bands_1[] = {33, 4, 0, 1};
+static const double expected_lean_bands_1[] = {0.75, 2.5, 4.5, 0.0};
+static const int arguments_lean_bands_2[] = {34, 9, 0, 3};
+static const double expected_lean_bands_2[] = {1.6000000000000001, 2.3500000000000001, 5.2000000000000002, 10.35, 20.699999999999999, 41.399999999999999, 82.799999999999997, 165.59999999999999, 0.0};
+static const int arguments_lean_bands_3[] = {27, 4, 1, 1};
+static const double expected_lean_bands_3[] = {0.49445722950244031, 0.49757443793380357, 0.49430491540909277, 0.49494431961390595};
+
+static const xttest_reference_record records_lean_bands[] = {
+    {.feature = XTRACT_SUBBANDS, .series = &series_twelve_quarters_in_five_bands, .arguments = arguments_lean_bands_0, .expected = expected_lean_bands_0, .expected_count = 5, .tolerance = 0.0},
+    {.feature = XTRACT_SUBBANDS, .series = &series_twelve_quarters_in_octaves, .arguments = arguments_lean_bands_1, .expected = expected_lean_bands_1, .expected_count = 4, .tolerance = 0.0},
+    {.feature = XTRACT_SUBBANDS, .series = &series_tenths_in_octaves_cycle, .arguments = arguments_lean_bands_2, .expected = expected_lean_bands_2, .expected_count = 9, .tolerance = 4.2699999999999997e-14},
+    {.feature = XTRACT_SUBBANDS, .series = &series_tenths_in_four_bands_cycle, .arguments = arguments_lean_bands_3, .expected = expected_lean_bands_3, .expected_count = 4, .tolerance = 2.8000000000000001e-14},
+};
+
+static const xttest_reference_source source_lean_bands = {.id = "lean_bands", .name = "Theorems about the definitions of the features of the bands of a series, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_bands};
 
 static const double expected_lean_cooccurrence_0[] = {0.96875};
 static const double expected_lean_cooccurrence_1[] = {0.158203125};
@@ -1066,9 +1106,14 @@ static const xttest_reference_record records_lean_temporal[] = {
 
 static const xttest_reference_source source_lean_temporal = {.id = "lean_temporal", .name = "Theorems about the definitions of the features of the shape of a series over time, checked by Lean", .level = 3, .record_count = 16, .records = records_lean_temporal};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_cooccurrence, &source_lean_correlation, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_levels, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_peaks, &source_lean_prediction, &source_lean_smoothing, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_subframes, &source_lean_temporal};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_levels, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_peaks, &source_lean_prediction, &source_lean_smoothing, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_subframes, &source_lean_temporal};
 
-const int xttest_reference_source_count = 20;
+const int xttest_reference_source_count = 21;
+
+UTEST(reference, results_agree_with_lean_bands)
+{
+    xttest_reference_check(&source_lean_bands, utest_result);
+}
 
 UTEST(reference, results_agree_with_lean_cooccurrence)
 {
