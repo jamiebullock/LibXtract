@@ -80,6 +80,30 @@
       "call": "theorem XtractSpec.Records.inverse_difference_moment_matrix_of_32_rows_cycle"
     },
     {
+      "feature": "cooccurrence_correlation",
+      "data": "matrix_of_3_rows_with_a_zero",
+      "expected": [
+        0.21726496913195636
+      ],
+      "tolerance": {
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: the two square roots, their product and the division; the values sum to 16, and the exact result of each of the library's operations before them is a double; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.cooccurrence_correlation_matrix_of_3_rows_with_a_zero"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "matrix_of_32_rows_with_a_ridge",
+      "expected": [
+        0.48947768762677485
+      ],
+      "tolerance": {
+        "relative": 1.57e-12,
+        "reason": "14082 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 14077 times its rounding; the two square roots, their product and the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.cooccurrence_correlation_matrix_of_32_rows_with_a_ridge"
+    },
+    {
       "feature": "cooccurrence_matrix",
       "data": "levels_of_5_rows_of_5",
       "arguments": {
