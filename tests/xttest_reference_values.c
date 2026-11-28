@@ -100,6 +100,16 @@ static const double series_peaks_two_to_a_harmonic_prefix[16] = {
 
 static const xttest_reference_series series_peaks_two_to_a_harmonic = {.name = "peaks_two_to_a_harmonic", .prefix = series_peaks_two_to_a_harmonic_prefix, .prefix_count = 16, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
+static const double series_running_means_in_binary_prefix[8] = {
+    1.0, 3.0, -1.0, 5.0, -3.0, 7.0, 2.0, 4.0};
+
+static const xttest_reference_series series_running_means_in_binary = {.name = "running_means_in_binary", .prefix = series_running_means_in_binary_prefix, .prefix_count = 8, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_tenths_cycle_for_hjorth_cycle[8] = {
+    0.34999999999999998, 0.80000000000000004, 0.14999999999999999, 0.5, 0.94999999999999996, 0.25, 0.59999999999999998, 0.050000000000000003};
+
+static const xttest_reference_series series_tenths_cycle_for_hjorth = {.name = "tenths_cycle_for_hjorth", .prefix = NULL, .prefix_count = 0, .cycle = series_tenths_cycle_for_hjorth_cycle, .cycle_count = 8, .repeats = 125};
+
 static const double series_eight_quarters_of_both_signs_prefix[8] = {
     1.0, -2.0, 0.5, 0.0, 3.0, -1.25, 2.0, -0.75};
 
@@ -456,6 +466,16 @@ static const xttest_reference_record records_lean_harmonicity[] = {
 };
 
 static const xttest_reference_source source_lean_harmonicity = {.id = "lean_harmonicity", .name = "Theorems about the definitions of the features that measure partials against a fundamental, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_harmonicity};
+
+static const double expected_lean_hjorth_0[] = {9.1875};
+static const double expected_lean_hjorth_1[] = {0.087148437499999995};
+
+static const xttest_reference_record records_lean_hjorth[] = {
+    {.feature = XTRACT_HJORTH_ACTIVITY, .series = &series_running_means_in_binary, .arguments = NULL, .expected = expected_lean_hjorth_0, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_HJORTH_ACTIVITY, .series = &series_tenths_cycle_for_hjorth, .arguments = NULL, .expected = expected_lean_hjorth_1, .expected_count = 1, .tolerance = 9.6500000000000003e-13},
+};
+
+static const xttest_reference_source source_lean_hjorth = {.id = "lean_hjorth", .name = "Theorems about the definitions of the parameters of Hjorth, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_hjorth};
 
 static const double expected_lean_lags_0[] = {2.546875, -1.34375, 1.1171875, -1.109375, 0.8125, -0.703125, 0.4375, -0.09375};
 static const double expected_lean_lags_1[] = {0.0, 2.40625, 0.96875, 1.6875, 0.625, 0.9375, 0.28125, 0.21875};
@@ -856,9 +876,9 @@ static const xttest_reference_record records_lean_temporal[] = {
 
 static const xttest_reference_source source_lean_temporal = {.id = "lean_temporal", .name = "Theorems about the definitions of the features of the shape of a series over time, checked by Lean", .level = 3, .record_count = 16, .records = records_lean_temporal};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_cooccurrence, &source_lean_grid, &source_lean_harmonicity, &source_lean_lags, &source_lean_levels, &source_lean_moving, &source_lean_multivariate, &source_lean_peaks, &source_lean_prediction, &source_lean_smoothing, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_subframes, &source_lean_temporal};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_cooccurrence, &source_lean_grid, &source_lean_harmonicity, &source_lean_hjorth, &source_lean_lags, &source_lean_levels, &source_lean_moving, &source_lean_multivariate, &source_lean_peaks, &source_lean_prediction, &source_lean_smoothing, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_subframes, &source_lean_temporal};
 
-const int xttest_reference_source_count = 16;
+const int xttest_reference_source_count = 17;
 
 UTEST(reference, results_agree_with_lean_cooccurrence)
 {
@@ -873,6 +893,11 @@ UTEST(reference, results_agree_with_lean_grid)
 UTEST(reference, results_agree_with_lean_harmonicity)
 {
     xttest_reference_check(&source_lean_harmonicity, utest_result);
+}
+
+UTEST(reference, results_agree_with_lean_hjorth)
+{
+    xttest_reference_check(&source_lean_hjorth, utest_result);
 }
 
 UTEST(reference, results_agree_with_lean_lags)

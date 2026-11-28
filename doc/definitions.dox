@@ -883,7 +883,7 @@ xtract_hjorth_activity()
 Sources:
 - Origin: Hjorth (1970). "EEG analysis based on time domain properties". Electroencephalography and Clinical Neurophysiology 29(3), table I. <a href="https://doi.org/10.1016/0013-4694(70)90143-4">doi:10.1016/0013-4694(70)90143-4</a>
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_hjorth_mobility Hjorth Mobility
 

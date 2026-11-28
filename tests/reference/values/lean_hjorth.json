@@ -1,0 +1,35 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the parameters of Hjorth, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Hjorth.lean; written by tests/reference/generate/lean_hjorth.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "hjorth_activity",
+      "data": "running_means_in_binary",
+      "expected": [
+        9.1875
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each running mean is a double, and so is the exact result of each of the library's other operations; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.hjorth_activity_running_means_in_binary"
+    },
+    {
+      "feature": "hjorth_activity",
+      "data": "tenths_cycle_for_hjorth",
+      "expected": [
+        0.0871484375
+      ],
+      "tolerance": {
+        "relative": 9.65e-13,
+        "reason": "8689 roundings, each within 2^-53 relatively: the library takes the variance by a running mean; the rounding of each of its operations, carried through them from the exact values, moves the result by at most 8688 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.hjorth_activity_tenths_cycle_for_hjorth"
+    }
+  ]
+}

@@ -1155,7 +1155,7 @@
       "description": "Extract the Hjorth activity of an input vector",
       "definition": "A = \\frac{1}{N} \\sum_{n=0}^{N-1} (x_n - \\bar{x})^2",
       "sources": [{"role": "origin", "authors": ["Hjorth"], "year": 1970, "title": "EEG analysis based on time domain properties", "venue": "Electroencephalography and Clinical Neurophysiology 29(3)", "locator": "table I", "permalink": "doi:10.1016/0013-4694(70)90143-4"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "arbitrary_series", "unit": "any"},
       "arguments": [],
       "invariance": {"offset": "unchanged", "sign": "unchanged", "order": "unchanged", "reversal": "unchanged"},
