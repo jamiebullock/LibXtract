@@ -1508,7 +1508,7 @@
       "description": "Extract the Pearson correlation coefficient of two series",
       "definition": "r = \\frac{\\sum_{n=0}^{M-1} (x_n - \\bar{x})(y_n - \\bar{y})}{\\sqrt{\\sum_{n=0}^{M-1} (x_n - \\bar{x})^2} \\sqrt{\\sum_{n=0}^{M-1} (y_n - \\bar{y})^2}} \\text{ limited to } [-1, 1], \\quad M = N/2, \\; x_n = d_n, \\; y_n = d_{M+n}; \\text{ no result when either series is constant}",
       "sources": [{"role": "origin", "authors": ["Pearson"], "year": 1896, "title": "Mathematical contributions to the theory of evolution. III. Regression, heredity, and panmixia", "venue": "Philosophical Transactions of the Royal Society of London, Series A 187", "locator": "page 265", "permalink": "doi:10.1098/rsta.1896.0007"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "subframes", "unit": "any", "length": "N >= 4 && N % 2 == 0"},
       "arguments": [],
       "invariance": {"offset": "unchanged", "sign": "unchanged", "swap": "unchanged"},

@@ -38,6 +38,16 @@ static const double series_levels_of_30_rows_cycle_cycle[6] = {
 
 static const xttest_reference_series series_levels_of_30_rows_cycle = {.name = "levels_of_30_rows_cycle", .prefix = NULL, .prefix_count = 0, .cycle = series_levels_of_30_rows_cycle_cycle, .cycle_count = 6, .repeats = 160};
 
+static const double series_two_frames_of_4_with_whole_means_prefix[8] = {
+    1.0, 2.0, 3.0, 6.0, 2.5, 0.5, 1.0, 4.0};
+
+static const xttest_reference_series series_two_frames_of_4_with_whole_means = {.name = "two_frames_of_4_with_whole_means", .prefix = series_two_frames_of_4_with_whole_means_prefix, .prefix_count = 8, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_two_frames_of_500_for_correlation_cycle[8] = {
+    0.29999999999999999, 0.80000000000000004, 0.14999999999999999, 0.55000000000000004, 0.94999999999999996, 0.20000000000000001, 0.65000000000000002, 0.050000000000000003};
+
+static const xttest_reference_series series_two_frames_of_500_for_correlation = {.name = "two_frames_of_500_for_correlation", .prefix = NULL, .prefix_count = 0, .cycle = series_two_frames_of_500_for_correlation_cycle, .cycle_count = 8, .repeats = 125};
+
 static const double series_grid_of_3_rows_of_4_prefix[12] = {
     1.0, 0.0, 2.5, 0.5, 3.0, 1.5, 0.0, 2.0,
     0.25, 4.0, 1.0, 0.25};
@@ -477,6 +487,16 @@ static const xttest_reference_record records_lean_cooccurrence[] = {
 };
 
 static const xttest_reference_source source_lean_cooccurrence = {.id = "lean_cooccurrence", .name = "Theorems about the definitions of a co-occurrence matrix and the statistics of one, checked by Lean", .level = 3, .record_count = 8, .records = records_lean_cooccurrence};
+
+static const double expected_lean_correlation_0[] = {0.63433504741654656};
+static const double expected_lean_correlation_1[] = {-0.6937708059228459};
+
+static const xttest_reference_record records_lean_correlation[] = {
+    {.feature = XTRACT_PEARSON_CORRELATION, .series = &series_two_frames_of_4_with_whole_means, .arguments = NULL, .expected = expected_lean_correlation_0, .expected_count = 1, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_PEARSON_CORRELATION, .series = &series_two_frames_of_500_for_correlation, .arguments = NULL, .expected = expected_lean_correlation_1, .expected_count = 1, .tolerance = 2.73e-13},
+};
+
+static const xttest_reference_source source_lean_correlation = {.id = "lean_correlation", .name = "Theorems about the definitions of the correlation of two frames, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_correlation};
 
 static const int arguments_lean_grid_0[] = {4};
 static const double expected_lean_grid_0[] = {16.0, 20.75, 17.5, 44.25, 21.0, 28.5, 107.75, 40.0, 34.5, 50.5};
@@ -984,13 +1004,18 @@ static const xttest_reference_record records_lean_temporal[] = {
 
 static const xttest_reference_source source_lean_temporal = {.id = "lean_temporal", .name = "Theorems about the definitions of the features of the shape of a series over time, checked by Lean", .level = 3, .record_count = 16, .records = records_lean_temporal};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_cooccurrence, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_levels, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_peaks, &source_lean_prediction, &source_lean_smoothing, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_subframes, &source_lean_temporal};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_cooccurrence, &source_lean_correlation, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_levels, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_peaks, &source_lean_prediction, &source_lean_smoothing, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_subframes, &source_lean_temporal};
 
-const int xttest_reference_source_count = 19;
+const int xttest_reference_source_count = 20;
 
 UTEST(reference, results_agree_with_lean_cooccurrence)
 {
     xttest_reference_check(&source_lean_cooccurrence, utest_result);
+}
+
+UTEST(reference, results_agree_with_lean_correlation)
+{
+    xttest_reference_check(&source_lean_correlation, utest_result);
 }
 
 UTEST(reference, results_agree_with_lean_grid)

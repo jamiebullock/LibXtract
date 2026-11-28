@@ -1184,7 +1184,7 @@ xtract_pearson_correlation()
 Sources:
 - Origin: Pearson (1896). "Mathematical contributions to the theory of evolution. III. Regression, heredity, and panmixia". Philosophical Transactions of the Royal Society of London, Series A 187, page 265. <a href="https://doi.org/10.1098/rsta.1896.0007">doi:10.1098/rsta.1896.0007</a>
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_covariance_matrix Covariance Matrix
 
