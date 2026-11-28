@@ -3,24 +3,29 @@
  - SPDX-FileCopyrightText: 2026 Jamie Bullock
  - SPDX-License-Identifier: Zlib
  -/
+import XtractSpec.Correlation
 import XtractSpec.Statistics
 
 /-!
 # Statistics of several series
 
-The definitions in `src/features.json` of `covariance_matrix` and
-`average_correlation`. The data of the first is a number of series of one
-length, one after the other, and that of the second is a square matrix
-stored by rows. A definition is stated over any field: over ℝ it is the
-specification, and over ℚ it computes, which gives its values at doubles
-exactly.
+The definitions in `src/features.json` of `covariance_matrix`,
+`correlation_matrix` and `average_correlation`. The data of the first is a
+number of series of one length, one after the other, and that of the others
+is a square matrix stored by rows. A definition without a root is stated
+over any field: over ℝ it is the specification, and over ℚ it computes,
+which gives its values at doubles exactly. A correlation is a quotient by
+two square roots, stated over ℝ, and a certificate takes it as a sign times
+one square root of a rational.
 
 A definition is the feature's only where the feature gives a result. Lean's
 division by zero is zero, so the covariance of two series of one value is
 zero here. The library refuses series of fewer than two values, and a count
 of series that does not divide the count of the values. `averageCorrelation`
 of a matrix of one row is zero here, and the library refuses fewer than two
-rows and a count of values that is not a square.
+rows and a count of values that is not a square. `correlationMatrix` reads
+the upper triangle of its data. The library gives no result when a variance
+on the diagonal is zero or less.
 -/
 
 namespace XtractSpec
@@ -56,6 +61,41 @@ def averageCorrelation (xs : List α) : α :=
   (offDiagonal xs).sum / ((Nat.sqrt xs.length : α) * ((Nat.sqrt xs.length : α) - 1))
 
 end Field
+
+/-- The value that a square matrix of `rows` rows stored by rows has for the pair of `i` and
+`j` in its upper triangle. -/
+def upperAt {α : Type*} [Zero α] (xs : List α) (rows i j : ℕ) : α :=
+  xs.getD (min i j * rows + max i j) 0
+
+/-- The correlation of the series `i` and `j` from a matrix of their covariances: 1 for a series
+with itself, and for two series their covariance over the square roots of their variances,
+limited to the range from -1 to 1. -/
+noncomputable def correlationAt (xs : List ℝ) (rows i j : ℕ) : ℝ :=
+  if i = j then 1
+  else max (-1) (min 1 (upperAt xs rows i j /
+    (Real.sqrt (upperAt xs rows i i) * Real.sqrt (upperAt xs rows j j))))
+
+/-- The correlation of every pair of series, by rows, from the upper triangle of a matrix of
+their covariances stored by rows. -/
+noncomputable def correlationMatrix (xs : List ℝ) : List ℝ :=
+  (List.range (Nat.sqrt xs.length * Nat.sqrt xs.length)).map fun (n : ℕ) =>
+    correlationAt xs (Nat.sqrt xs.length) (n / Nat.sqrt xs.length) (n % Nat.sqrt xs.length)
+
+/-- The sign of a correlation and its square, which are 1 and 1 for a series with itself. -/
+def correlationSquareAt (qs : List ℚ) (rows i j : ℕ) : ℚ × ℚ :=
+  if i = j then (1, 1)
+  else (if 0 ≤ upperAt qs rows i j then 1 else -1,
+    upperAt qs rows i j ^ 2 / (upperAt qs rows i i * upperAt qs rows j j))
+
+/-- The two variances are above zero and the square of the covariance is at most their
+product, for two series. -/
+def CorrelationDefined (qs : List ℚ) (rows i j : ℕ) : Prop :=
+  i = j ∨ (0 < upperAt qs rows i i ∧ 0 < upperAt qs rows j j ∧
+    upperAt qs rows i j ^ 2 ≤ upperAt qs rows i i * upperAt qs rows j j)
+
+instance (qs : List ℚ) (rows i j : ℕ) : Decidable (CorrelationDefined qs rows i j) := by
+  unfold CorrelationDefined
+  infer_instance
 
 /-! ## Evaluation over ℚ -/
 
@@ -100,5 +140,40 @@ theorem averageCorrelation_cast (xs : List ℚ) :
   unfold averageCorrelation
   rw [offDiagonal_map, List.length_map]
   simp
+
+theorem upperAt_cast (qs : List ℚ) (rows i j : ℕ) :
+    upperAt (qs.map (↑) : List ℝ) rows i j = ((upperAt qs rows i j : ℚ) : ℝ) := by
+  unfold upperAt
+  simpa using List.getD_map (f := ((↑) : ℚ → ℝ)) (l := qs) (n := min i j * rows + max i j) (d := 0)
+
+theorem correlationAt_eq_of_rat {qs : List ℚ} {rows i j : ℕ}
+    (h : CorrelationDefined qs rows i j) :
+    correlationAt (qs.map (↑) : List ℝ) rows i j =
+      ((correlationSquareAt qs rows i j).1 : ℝ) *
+        Real.sqrt ((correlationSquareAt qs rows i j).2 : ℝ) := by
+  unfold correlationAt correlationSquareAt
+  by_cases same : i = j
+  · simp [same]
+  · rcases h with h | ⟨hu, hv, hone⟩
+    · exact absurd h same
+    · simp only [same, ↓reduceIte, upperAt_cast]
+      exact limited_quotient_eq_of_rat _ _ _ hu hv hone
+
+/-- The correlations are within the bounds of the expected values when every correlation is
+defined and its square is between the squares that its bound gives. -/
+theorem correlationMatrix_within {qs : List ℚ} {expected : List (ℚ × ℚ)}
+    (hdefined : ∀ n ∈ List.range (Nat.sqrt qs.length * Nat.sqrt qs.length),
+      CorrelationDefined qs (Nat.sqrt qs.length) (n / Nat.sqrt qs.length) (n % Nat.sqrt qs.length))
+    (hsquares : EachSignedSquareWithin
+      ((List.range (Nat.sqrt qs.length * Nat.sqrt qs.length)).map fun (n : ℕ) =>
+        correlationSquareAt qs (Nat.sqrt qs.length) (n / Nat.sqrt qs.length)
+          (n % Nat.sqrt qs.length)) expected) :
+    EachWithin (correlationMatrix (qs.map (↑) : List ℝ)) expected := by
+  refine eachWithin_signed_sqrt_of_rat ?_ hsquares
+  unfold correlationMatrix
+  rw [List.length_map, List.map_map]
+  apply List.map_congr_left
+  intro n hn
+  exact correlationAt_eq_of_rat (hdefined n hn)
 
 end XtractSpec

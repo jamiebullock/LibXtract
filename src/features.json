@@ -1532,7 +1532,7 @@
       "title": "Correlation Matrix",
       "description": "Extract the correlation matrix of a set of series from their covariance matrix",
       "definition": "R_{ij} = \\frac{S_{ij}}{\\sqrt{S_{ii}} \\sqrt{S_{jj}}} \\text{ limited to } [-1, 1] \\text{ for } i \\ne j, \\; R_{ii} = 1, \\quad S_{ij} = S_{ji} = d_{iC+j} \\text{ for } i \\le j \\text{ (the upper triangle)}, \\quad C = \\sqrt{N}; \\text{ no result when some } S_{ii} \\le 0",
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "square_matrix", "unit": "any", "accepts": ["covariance_matrix"], "length": "N >= 1 && is_square(N)"},
       "arguments": [],
       "result": {"kind": "vector", "format": "square_matrix", "unit": "none", "length": "N"}

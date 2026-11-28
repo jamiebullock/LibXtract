@@ -85,6 +85,19 @@ theorem limited_quotient_eq (c u v : ℝ) (hu : 0 < u) (hv : 0 < v) (hone : c ^ 
   · rw [one_mul, min_eq_right atMostOne, max_eq_right (by linarith)]
   · rw [min_eq_right (by linarith), max_eq_right (by linarith)]
 
+/-- The quotient of rationals by the square roots of two rationals above zero, limited to the
+range from -1 to 1, as a sign times the square root of a rational. -/
+theorem limited_quotient_eq_of_rat (q u v : ℚ) (hu : 0 < u) (hv : 0 < v) (hone : q ^ 2 ≤ u * v) :
+    max (-1) (min 1 ((q : ℝ) / (Real.sqrt (u : ℝ) * Real.sqrt (v : ℝ)))) =
+      (((if 0 ≤ q then 1 else -1 : ℚ)) : ℝ) * Real.sqrt (((q ^ 2 / (u * v) : ℚ)) : ℝ) := by
+  rw [limited_quotient_eq _ _ _ (by exact_mod_cast hu) (by exact_mod_cast hv)
+    (by exact_mod_cast hone)]
+  split_ifs with h₁ h₂ h₂
+  · push_cast; rfl
+  · exact absurd (by exact_mod_cast h₁) h₂
+  · exact absurd (by exact_mod_cast h₂) h₁
+  · push_cast; rfl
+
 /-- The sign of the sum of the products, and its square over the product of the two sums of
 squares: the correlation is the first times the square root of the second. -/
 def correlationSquare (xs ys : List ℚ) : ℚ × ℚ :=
@@ -97,14 +110,8 @@ theorem correlation_eq_of_rat {xs ys : List ℚ} (hu : 0 < squaredDeviations xs)
     correlation (xs.map (↑) : List ℝ) (ys.map (↑)) =
       ((correlationSquare xs ys).1 : ℝ) * Real.sqrt ((correlationSquare xs ys).2 : ℝ) := by
   unfold correlation correlationSquare
-  rw [deviationProducts_cast, squaredDeviations_cast, squaredDeviations_cast,
-    limited_quotient_eq _ _ _ (by exact_mod_cast hu) (by exact_mod_cast hv)
-      (by exact_mod_cast hone)]
-  split_ifs with h₁ h₂ h₂
-  · push_cast; rfl
-  · exact absurd (by exact_mod_cast h₁) h₂
-  · exact absurd (by exact_mod_cast h₂) h₁
-  · push_cast; rfl
+  rw [deviationProducts_cast, squaredDeviations_cast, squaredDeviations_cast]
+  exact limited_quotient_eq_of_rat _ _ _ hu hv hone
 
 /-- The correlation of two frames is within a bound of a rational when its square is between the
 squares that the bound gives for the rational times its sign. -/

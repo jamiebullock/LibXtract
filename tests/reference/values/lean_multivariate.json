@@ -71,6 +71,73 @@
         "reason": "2032 roundings, each within 2^-53 relatively: the additions of the values off the diagonal, one fewer than those values, in any order, are roundings of a sum of magnitudes that is 2.05 times the magnitude of the sum; the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.average_correlation_matrix_of_32_rows_of_both_signs"
+    },
+    {
+      "feature": "correlation_matrix",
+      "data": "covariances_of_3_series",
+      "expected": [
+        1.0,
+        1.0,
+        -0.5,
+        1.0,
+        1.0,
+        0.5,
+        -0.5,
+        0.5,
+        1.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the square root of each variance is a whole number or a half and every quotient is a double, so each square root, each product and each division is exact; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.correlation_matrix_covariances_of_3_series"
+    },
+    {
+      "feature": "correlation_matrix",
+      "data": "covariances_of_6_series",
+      "expected": [
+        1.0,
+        0.09805806756909202,
+        -0.1815682598006407,
+        0.23652495839563303,
+        -0.1345345587992625,
+        0.2699527623995085,
+        0.09805806756909202,
+        1.0,
+        0.0,
+        -0.6030226891555273,
+        0.08574929257125442,
+        -0.34412360080584264,
+        -0.1815682598006407,
+        0.0,
+        1.0,
+        -0.09304842103984709,
+        0.21170244960998527,
+        0.0,
+        0.23652495839563303,
+        -0.6030226891555273,
+        -0.09304842103984709,
+        1.0,
+        -0.20683507599800766,
+        0.4150286783196448,
+        -0.1345345587992625,
+        0.08574929257125442,
+        0.21170244960998527,
+        -0.20683507599800766,
+        1.0,
+        -0.23606684260939012,
+        0.2699527623995085,
+        -0.34412360080584264,
+        0.0,
+        0.4150286783196448,
+        -0.23606684260939012,
+        1.0
+      ],
+      "tolerance": {
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: the two square roots, their product and the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.correlation_matrix_covariances_of_6_series"
     }
   ]
 }
