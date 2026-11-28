@@ -1167,7 +1167,7 @@
       "description": "Extract the Hjorth mobility of an input vector",
       "definition": "M = \\sqrt{\\frac{\\operatorname{var}(\\Delta x)}{\\operatorname{var}(x)}}, \\quad \\Delta x_n = x_{n+1} - x_n, \\quad \\operatorname{var}(y) = \\frac{1}{K} \\sum_{k=0}^{K-1} (y_k - \\bar{y})^2 \\text{ over the } K \\text{ elements of } y",
       "sources": [{"role": "origin", "authors": ["Hjorth"], "year": 1970, "title": "EEG analysis based on time domain properties", "venue": "Electroencephalography and Clinical Neurophysiology 29(3)", "locator": "table I and p. 308", "permalink": "doi:10.1016/0013-4694(70)90143-4"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "arbitrary_series", "unit": "any", "length": "N >= 2"},
       "arguments": [],
       "invariance": {"offset": "unchanged", "sign": "unchanged", "reversal": "unchanged"},

@@ -28,6 +28,10 @@ theorem hjorth_activity_running_means_in_binary :
     hjorthActivity (running_means_in_binary.map (↑) : List ℝ) = ((147 / 16 : ℚ) : ℝ) :=
   eq_of_rat (hjorthActivity_cast _) (by decide +kernel)
 
+theorem hjorth_mobility_running_means_in_binary :
+    |hjorthMobility (running_means_in_binary.map (↑) : List ℝ) - ((8838683953709235 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+  sqrt_within_of_rat (mobilityRatio_cast _) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
 def tenths_cycle_for_hjorth : List ℚ :=
   (List.replicate 125 [(3152519739159347 / 9007199254740992 : ℚ), (3602879701896397 / 4503599627370496 : ℚ),
     (5404319552844595 / 36028797018963968 : ℚ), (1 / 2 : ℚ),
@@ -37,5 +41,9 @@ def tenths_cycle_for_hjorth : List ℚ :=
 theorem hjorth_activity_tenths_cycle_for_hjorth :
     |hjorthActivity (tenths_cycle_for_hjorth.map (↑) : List ℝ) - ((6279706730414735 / 72057594037927936 : ℚ) : ℝ)| ≤ ((1 / 144115188075855872 : ℚ) : ℝ) :=
   within_of_rat (hjorthActivity_cast _) (by decide +kernel)
+
+theorem hjorth_mobility_tenths_cycle_for_hjorth :
+    |hjorthMobility (tenths_cycle_for_hjorth.map (↑) : List ℝ) - ((942986686257353 / 562949953421312 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+  sqrt_within_of_rat (mobilityRatio_cast _) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 end XtractSpec.Records
