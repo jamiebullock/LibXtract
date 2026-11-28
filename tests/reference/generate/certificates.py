@@ -62,6 +62,20 @@ def half_unit(value):
     return Fraction(math.ulp(value)) / 2
 
 
+def nearest_root(square):
+    """The double nearest the square root of the fraction."""
+    root = math.sqrt(square)
+    while square > 0:
+        below, above = math.nextafter(root, -math.inf), math.nextafter(root, math.inf)
+        if ((Fraction(root) + Fraction(above)) / 2) ** 2 < square:
+            root = above
+        elif ((Fraction(root) + Fraction(below)) / 2) ** 2 > square:
+            root = below
+        else:
+            break
+    return root
+
+
 def tolerance(roundings, reason, exact):
     """A relative tolerance of a number of roundings, rounded up to three
     significant digits, and its reason. An expected value that is not exactly
@@ -261,7 +275,7 @@ class Certificates:
         is taken of to be a rational, and `exactly` and `within` name the
         lemmas that take the comparisons, for a definition that is not
         itself a square root."""
-        expected = math.sqrt(square)
+        expected = nearest_root(square)
         exact = Fraction(expected) ** 2 == square
         if exact:
             theorem = f"{call} = {cast(expected)} :=\n  " + " ".join(filter(None, [exactly, lemma, DECIDE, DECIDE]))
@@ -282,6 +296,20 @@ class Certificates:
         bounds = [Fraction(0) if Fraction(d) == value else half_unit(d) for d, value in zip(expected, values)]
         pairs = ",\n    ".join(f"(({lean(d)} : ℚ), ({lean(bound)} : ℚ))" for d, bound in zip(expected, bounds))
         theorem = f"EachWithin ({call})\n    [{pairs}] :=\n  eachWithin_of_rat ({lemma}) {DECIDE}"
+        self.add(feature, series, theorem, expected, True, arguments, roundings, reason, not any(bounds))
+        return expected
+
+    def roots(self, feature, series, call, lemma, squares, roundings, reason, arguments=None):
+        """A feature whose definition gives the square roots of the
+        fractions `squares`, in order: each expected double is the nearest,
+        placed by comparing squares, and one theorem states every one of
+        them with the most it is from its root, which is zero for a root
+        that is a double. `lemma` shows the results to be the roots of
+        rationals."""
+        expected = [nearest_root(square) for square in squares]
+        bounds = [Fraction(0) if Fraction(d) ** 2 == square else half_unit(d) for d, square in zip(expected, squares)]
+        pairs = ",\n    ".join(f"(({lean(d)} : ℚ), ({lean(bound)} : ℚ))" for d, bound in zip(expected, bounds))
+        theorem = f"EachWithin ({call})\n    [{pairs}] :=\n  eachWithin_sqrt_of_rat ({lemma}) {DECIDE}"
         self.add(feature, series, theorem, expected, True, arguments, roundings, reason, not any(bounds))
         return expected
 

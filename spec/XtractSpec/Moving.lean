@@ -9,7 +9,8 @@ import XtractSpec.Statistics
 # Statistics of a moving window
 
 The definitions in `src/features.json` of `moving_sum`, `moving_average`,
-`moving_variance`, `moving_max` and `moving_min`.
+`moving_variance`, `moving_standard_deviation`, `moving_max` and
+`moving_min`.
 The result of each has one value for each window of the width given that
 lies in the series, in the order of the windows. A definition is stated over
 any field: over ℝ it is the specification, and over ℚ it computes, which
@@ -18,8 +19,8 @@ gives its values at a series of doubles exactly.
 A definition is the feature's only where the feature gives a result. A width
 above the count of the values has no window, and the result is empty here.
 At a width of zero every window is empty. The library refuses both, and a
-width of one for `moving_variance`, where the variance of a window is zero
-here.
+width of one for `moving_variance` and `moving_standard_deviation`, where
+the variance of a window is zero here.
 -/
 
 namespace XtractSpec
@@ -97,6 +98,10 @@ def movingMin (xs : List α) (width : ℕ) : List α :=
 
 end Ordered
 
+/-- The square root of the variance of each window of the width given. -/
+noncomputable def movingStandardDeviation (xs : List ℝ) (width : ℕ) : List ℝ :=
+  (movingVariance xs width).map Real.sqrt
+
 /-! ## Evaluation over ℚ -/
 
 theorem foldl_min_cast (rest : List ℚ) :
@@ -154,6 +159,13 @@ theorem movingVariance_cast (xs : List ℚ) (width : ℕ) :
   intro window _
   simp only [Function.comp_apply]
   rw [mean_cast, variance_cast]
+
+theorem movingStandardDeviation_cast (xs : List ℚ) (width : ℕ) :
+    movingStandardDeviation (xs.map (↑) : List ℝ) width =
+      (movingVariance xs width).map fun (v : ℚ) => Real.sqrt (v : ℝ) := by
+  unfold movingStandardDeviation
+  rw [movingVariance_cast, List.map_map]
+  rfl
 
 /-!
 ## Invariance
@@ -316,5 +328,20 @@ theorem movingVariance_reverse (xs : List ℝ) (width : ℕ) :
   intro window _
   simp only [Function.comp_apply]
   rw [mean_reverse, variance_reverse]
+
+/-- `offset`: unchanged. -/
+theorem movingStandardDeviation_offset (xs : List ℝ) (c : ℝ) {width : ℕ} (h : 0 < width) :
+    movingStandardDeviation (xs.map (· + c)) width = movingStandardDeviation xs width := by
+  rw [movingStandardDeviation, movingVariance_offset xs c h, movingStandardDeviation]
+
+/-- `sign`: unchanged. -/
+theorem movingStandardDeviation_neg (xs : List ℝ) (width : ℕ) :
+    movingStandardDeviation (xs.map (-·)) width = movingStandardDeviation xs width := by
+  rw [movingStandardDeviation, movingVariance_neg, movingStandardDeviation]
+
+/-- `reversal`: reversed. -/
+theorem movingStandardDeviation_reverse (xs : List ℝ) (width : ℕ) :
+    movingStandardDeviation xs.reverse width = (movingStandardDeviation xs width).reverse := by
+  rw [movingStandardDeviation, movingVariance_reverse, List.map_reverse, movingStandardDeviation]
 
 end XtractSpec

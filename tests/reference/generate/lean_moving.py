@@ -130,6 +130,23 @@ def main():
             {"window": width},
         )
 
+        out.roots(
+            "moving_standard_deviation",
+            series,
+            f"movingStandardDeviation {data(series)} {width}",
+            "movingStandardDeviation_cast _ _",
+            variances,
+            2 if exact else width + 5,
+            "the division by 3 and the square root; every value is a multiple of 1/4 and so is the mean of every "
+            "window, so each difference, each square and each addition is exact"
+            if exact
+            else "the rounding of the mean of a window, which changes the sum of the squares by less than one "
+            "rounding; the difference from the mean, which its square counts twice, and the square, in every "
+            "term; the w - 1 additions of the terms, in any order; the division; the square root, which these "
+            "move by no more than they move the variance",
+            {"window": width},
+        )
+
     out.store("moving", "Moving", ["Moving"], "the statistics of a moving window")
 
 

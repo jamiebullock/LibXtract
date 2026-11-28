@@ -171,6 +171,16 @@ theorem moving_variance_quarters_of_both_signs :
     ((145 / 16 : ℚ), (0 : ℚ))] :=
   eachWithin_of_rat (movingVariance_cast _ _) (by decide +kernel)
 
+theorem moving_standard_deviation_quarters_of_both_signs :
+    EachWithin (movingStandardDeviation (quarters_of_both_signs.map (↑) : List ℝ) 4)
+    [((4687495109752753 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ)),
+    ((205911258423439 / 70368744177664 : ℚ), (1 / 4503599627370496 : ℚ)),
+    ((6260313974319187 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ)),
+    ((5467671044913219 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ)),
+    ((5280938667038375 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ)),
+    ((3389407553624723 / 1125899906842624 : ℚ), (1 / 4503599627370496 : ℚ))] :=
+  eachWithin_sqrt_of_rat (movingStandardDeviation_cast _ _) (by decide +kernel)
+
 theorem moving_sum_tenths_cycle_of_1000 :
     EachWithin (movingSum (tenths_cycle_of_1000.map (↑) : List ℝ) 993)
     [((3548343925158707 / 8796093022208 : ℚ), (1 / 35184372088832 : ℚ)),
@@ -206,5 +216,17 @@ theorem moving_variance_tenths_cycle_of_1000 :
     ((90422418972343 / 1125899906842624 : ℚ), (1 / 144115188075855872 : ℚ)),
     ((5791116626581043 / 72057594037927936 : ℚ), (1 / 144115188075855872 : ℚ))] :=
   eachWithin_of_rat (movingVariance_cast _ _) (by decide +kernel)
+
+theorem moving_standard_deviation_tenths_cycle_of_1000 :
+    EachWithin (movingStandardDeviation (tenths_cycle_of_1000.map (↑) : List ℝ) 993)
+    [((5103942848480691 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ)),
+    ((5111740565706081 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ)),
+    ((5108003145731837 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ)),
+    ((5104303005335191 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ)),
+    ((5106703401907309 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ)),
+    ((5105303307731215 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ)),
+    ((5105143272519009 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ)),
+    ((5106943379510827 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ))] :=
+  eachWithin_sqrt_of_rat (movingStandardDeviation_cast _ _) (by decide +kernel)
 
 end XtractSpec.Records
