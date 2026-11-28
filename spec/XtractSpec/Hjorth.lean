@@ -3,21 +3,25 @@
  - SPDX-FileCopyrightText: 2026 Jamie Bullock
  - SPDX-License-Identifier: Zlib
  -/
+import XtractSpec.Certificate
 import XtractSpec.Statistics
 
 /-!
 # The parameters of Hjorth
 
-The definitions in `src/features.json` of `hjorth_activity` and
-`hjorth_mobility`. A definition without a root is stated over any field:
-over ℝ it is the specification, and over ℚ it computes, which gives its
-value at a series of doubles exactly. The mobility is the square root of
-such a value.
+The definitions in `src/features.json` of `hjorth_activity`,
+`hjorth_mobility` and `hjorth_complexity`. A definition without a root is
+stated over any field: over ℝ it is the specification, and over ℚ it
+computes, which gives its value at a series of doubles exactly. The mobility
+is the square root of such a value, and so is the complexity, which is a
+ratio of two mobilities.
 
 Lean's division by zero is zero, so the activity of no values is zero here,
 and the library refuses a series of no values. The mobility of a constant
 series is zero here, where the library gives no result, and it refuses fewer
-than two values.
+than two values. The complexity is zero here when the series or its
+differences are constant, where the library gives no result, and it refuses
+fewer than three values.
 -/
 
 namespace XtractSpec
@@ -49,6 +53,10 @@ variance of its values. -/
 noncomputable def hjorthMobility (xs : List ℝ) : ℝ :=
   Real.sqrt (mobilityRatio xs)
 
+/-- The complexity of a series: the mobility of its differences over its mobility. -/
+noncomputable def hjorthComplexity (xs : List ℝ) : ℝ :=
+  hjorthMobility (differences xs) / hjorthMobility xs
+
 /-! ## Evaluation over ℚ -/
 
 theorem populationVariance_cast (xs : List ℚ) :
@@ -72,6 +80,34 @@ theorem mobilityRatio_cast (xs : List ℚ) :
     mobilityRatio (xs.map (↑) : List ℝ) = ((mobilityRatio xs : ℚ) : ℝ) := by
   unfold mobilityRatio
   rw [differences_cast, populationVariance_cast, populationVariance_cast]
+  push_cast
+  rfl
+
+theorem populationVariance_nonneg (xs : List ℝ) : 0 ≤ populationVariance xs := by
+  unfold populationVariance
+  apply div_nonneg _ (Nat.cast_nonneg _)
+  apply List.sum_nonneg
+  intro y hy
+  obtain ⟨x, _, rfl⟩ := List.mem_map.mp hy
+  positivity
+
+theorem mobilityRatio_nonneg (xs : List ℝ) : 0 ≤ mobilityRatio xs :=
+  div_nonneg (populationVariance_nonneg _) (populationVariance_nonneg _)
+
+/-- The complexity is the square root of the ratio of the differences over the ratio of the
+values. -/
+theorem hjorthComplexity_eq_sqrt (xs : List ℝ) :
+    hjorthComplexity xs = Real.sqrt (mobilityRatio (differences xs) / mobilityRatio xs) := by
+  unfold hjorthComplexity hjorthMobility
+  rw [Real.sqrt_div (mobilityRatio_nonneg _)]
+
+theorem hjorthComplexity_within_of_rat {qs : List ℚ} {d ε : ℚ} (hε : 0 ≤ ε) (hd : 0 ≤ d - ε)
+    (hlo : (d - ε) ^ 2 ≤ mobilityRatio (differences qs) / mobilityRatio qs)
+    (hhi : mobilityRatio (differences qs) / mobilityRatio qs ≤ (d + ε) ^ 2) :
+    |hjorthComplexity (qs.map (↑) : List ℝ) - (d : ℝ)| ≤ (ε : ℝ) := by
+  rw [hjorthComplexity_eq_sqrt]
+  refine sqrt_within_of_rat ?_ hε hd hlo hhi
+  rw [differences_cast, mobilityRatio_cast, mobilityRatio_cast]
   push_cast
   rfl
 
@@ -185,5 +221,22 @@ theorem hjorthMobility_neg (xs : List ℝ) : hjorthMobility (xs.map (-·)) = hjo
 /-- `reversal`: unchanged. -/
 theorem hjorthMobility_reverse (xs : List ℝ) : hjorthMobility xs.reverse = hjorthMobility xs := by
   rw [hjorthMobility, mobilityRatio_reverse, hjorthMobility]
+
+/-- `offset`: unchanged. -/
+theorem hjorthComplexity_offset (xs : List ℝ) (c : ℝ) :
+    hjorthComplexity (xs.map (· + c)) = hjorthComplexity xs := by
+  rw [hjorthComplexity, differences_offset, hjorthMobility_offset, hjorthComplexity]
+
+/-- `sign`: unchanged. -/
+theorem hjorthComplexity_neg (xs : List ℝ) :
+    hjorthComplexity (xs.map (-·)) = hjorthComplexity xs := by
+  rw [hjorthComplexity, differences_neg, hjorthMobility_neg, hjorthMobility_neg,
+    hjorthComplexity]
+
+/-- `reversal`: unchanged. -/
+theorem hjorthComplexity_reverse (xs : List ℝ) :
+    hjorthComplexity xs.reverse = hjorthComplexity xs := by
+  rw [hjorthComplexity, differences_reverse, hjorthMobility_reverse, hjorthMobility_neg,
+    hjorthMobility_reverse, hjorthComplexity]
 
 end XtractSpec

@@ -1179,7 +1179,7 @@
       "description": "Extract the Hjorth complexity of an input vector",
       "definition": "C = \\frac{M(\\Delta x)}{M(x)}, \\quad M(y) = \\sqrt{\\frac{\\operatorname{var}(\\Delta y)}{\\operatorname{var}(y)}}, \\quad \\Delta y_n = y_{n+1} - y_n",
       "sources": [{"role": "origin", "authors": ["Hjorth"], "year": 1970, "title": "EEG analysis based on time domain properties", "venue": "Electroencephalography and Clinical Neurophysiology 29(3)", "locator": "table I and p. 308", "permalink": "doi:10.1016/0013-4694(70)90143-4"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "arbitrary_series", "unit": "any", "length": "N >= 3"},
       "arguments": [],
       "invariance": {"offset": "unchanged", "sign": "unchanged", "reversal": "unchanged"},

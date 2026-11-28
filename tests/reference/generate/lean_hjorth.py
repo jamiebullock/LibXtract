@@ -40,10 +40,15 @@ SERIES = {
 
 def variance_as_the_library(values, order):
     """The variance, over their count, of the values or of their differences
-    of the first order, by the library's operations in its order: a running
-    mean, and the sum of the products of the difference of each term from
-    the mean before it and from the mean after it."""
-    terms = values if order == 0 else [after - before for before, after in zip(values, values[1:])]
+    of the first or the second order, by the library's operations in its
+    order: a running mean, and the sum of the products of the difference of
+    each term from the mean before it and from the mean after it."""
+    if order == 0:
+        terms = values
+    elif order == 1:
+        terms = [after - before for before, after in zip(values, values[1:])]
+    else:
+        terms = [last - 2 * middle + first for first, middle, last in zip(values, values[1:], values[2:])]
     mean = Carried(0)
     squares = Carried(0)
     for n, term in enumerate(terms):
@@ -101,6 +106,33 @@ def main():
             f"through them from the exact values, moves the ratio of the variances by at most {moved} times its "
             "rounding, and its square root by no more; the square root, which is correctly rounded",
             True,
+        )
+
+        # The library multiplies the roots of two ratios, each moved by no
+        # more than its ratio and rounded, and rounds the product
+        first = variance_as_the_library([Carried(x) for x in xs], 1)
+        ratios = (variance_as_the_library([Carried(x) for x in xs], 2) / first, carried / first)
+        square = ratios[0].exact * ratios[1].exact
+        differences = [after - before for before, after in zip(xs, xs[1:])]
+        second = population_variance([after - before for before, after in zip(differences, differences[1:])])
+        assert square == (second / of_differences) / (of_differences / activity)
+        product = 1 + ROUNDING
+        for value in ratios:
+            product *= (1 + value.bound / value.exact) * (1 + ROUNDING)
+        moved = math.ceil((product - 1) / ROUNDING)
+        out.root(
+            "hjorth_complexity",
+            series,
+            f"hjorthComplexity {data(series)}",
+            "",
+            square,
+            moved,
+            "the library takes each variance by a running mean and multiplies the square roots of two ratios of "
+            "variances; the rounding of each of its operations, carried through them from the exact values, "
+            f"the two square roots and the product move the result by at most {moved} times its rounding",
+            True,
+            within="hjorthComplexity_within_of_rat",
+            exactly=None,
         )
 
     out.store("hjorth", "Hjorth", ["Hjorth"], "the parameters of Hjorth")

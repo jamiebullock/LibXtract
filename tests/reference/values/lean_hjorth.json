@@ -32,6 +32,18 @@
       "call": "theorem XtractSpec.Records.hjorth_mobility_running_means_in_binary"
     },
     {
+      "feature": "hjorth_complexity",
+      "data": "running_means_in_binary",
+      "expected": [
+        1.066378823230508
+      ],
+      "tolerance": {
+        "relative": 4e-15,
+        "reason": "36 roundings, each within 2^-53 relatively: the library takes each variance by a running mean and multiplies the square roots of two ratios of variances; the rounding of each of its operations, carried through them from the exact values, the two square roots and the product move the result by at most 35 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.hjorth_complexity_running_means_in_binary"
+    },
+    {
       "feature": "hjorth_activity",
       "data": "tenths_cycle_for_hjorth",
       "expected": [
@@ -54,6 +66,18 @@
         "reason": "11124 roundings, each within 2^-53 relatively: the library takes each variance by a running mean; the rounding of each of its operations, carried through them from the exact values, moves the ratio of the variances by at most 11122 times its rounding, and its square root by no more; the square root, which is correctly rounded; and the expected value"
       },
       "call": "theorem XtractSpec.Records.hjorth_mobility_tenths_cycle_for_hjorth"
+    },
+    {
+      "feature": "hjorth_complexity",
+      "data": "tenths_cycle_for_hjorth",
+      "expected": [
+        1.0633472396422055
+      ],
+      "tolerance": {
+        "relative": 2.09e-12,
+        "reason": "18801 roundings, each within 2^-53 relatively: the library takes each variance by a running mean and multiplies the square roots of two ratios of variances; the rounding of each of its operations, carried through them from the exact values, the two square roots and the product move the result by at most 18800 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.hjorth_complexity_tenths_cycle_for_hjorth"
     }
   ]
 }
