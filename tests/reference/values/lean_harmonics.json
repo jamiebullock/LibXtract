@@ -1,0 +1,97 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the harmonics of a spectrum, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Harmonics.lean; written by tests/reference/generate/lean_harmonics.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "harmonic_spectrum",
+      "data": "eight_elements_100_apart",
+      "arguments": {
+        "fundamental": 200.0,
+        "threshold": 0.2
+      },
+      "expected": [
+        0.0,
+        0.0,
+        4.125,
+        0.0,
+        2.0,
+        0.0,
+        2.2250738585072014e-308,
+        0.0,
+        0.0,
+        0.0,
+        225.0,
+        0.0,
+        400.0,
+        0.0,
+        600.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: every value that the library compares is the exact one, and the exact result of each of its operations on a local maximum is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.harmonic_spectrum_eight_elements_100_apart"
+    },
+    {
+      "feature": "harmonic_spectrum",
+      "data": "twenty_elements_in_decimal",
+      "arguments": {
+        "fundamental": 0.263,
+        "threshold": 0.25
+      },
+      "expected": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.959375,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.8041666666666667,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.19375,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.55,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.8458333333333333,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 3.34e-16,
+        "reason": "3 roundings, each within 2^-53 relatively: no two values that the library compares are within eight roundings of each other, so it chooses as the definition does; the rounding of each of its operations on a local maximum, carried through its expressions from the exact values, moves a result by at most 2 times the rounding of the largest result; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.harmonic_spectrum_twenty_elements_in_decimal"
+    }
+  ]
+}

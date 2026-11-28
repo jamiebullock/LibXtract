@@ -100,6 +100,21 @@ static const double series_peaks_two_to_a_harmonic_prefix[16] = {
 
 static const xttest_reference_series series_peaks_two_to_a_harmonic = {.name = "peaks_two_to_a_harmonic", .prefix = series_peaks_two_to_a_harmonic_prefix, .prefix_count = 16, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
+static const double series_eight_elements_100_apart_prefix[16] = {
+    0.5, 1.0, 4.0, 3.0, 2.0, 2.0, 0.0, 1.0,
+    0.0, 100.0, 200.0, 300.0, 400.0, 500.0, 600.0, 700.0};
+
+static const xttest_reference_series series_eight_elements_100_apart = {.name = "eight_elements_100_apart", .prefix = series_eight_elements_100_apart_prefix, .prefix_count = 16, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_twenty_elements_in_decimal_prefix[40] = {
+    0.29999999999999999, 0.80000000000000004, 0.10000000000000001, 0.5, 0.94999999999999996, 0.20000000000000001, 0.59999999999999998, 0.050000000000000003,
+    0.29999999999999999, 0.80000000000000004, 0.10000000000000001, 0.5, 0.94999999999999996, 0.20000000000000001, 0.59999999999999998, 0.050000000000000003,
+    0.29999999999999999, 0.80000000000000004, 0.10000000000000001, 0.5, 0.0, 0.050000000000000003, 0.10000000000000001, 0.14999999999999999,
+    0.20000000000000001, 0.25, 0.29999999999999999, 0.34999999999999998, 0.40000000000000002, 0.45000000000000001, 0.5, 0.55000000000000004,
+    0.59999999999999998, 0.65000000000000002, 0.69999999999999996, 0.75, 0.80000000000000004, 0.84999999999999998, 0.90000000000000002, 0.94999999999999996};
+
+static const xttest_reference_series series_twenty_elements_in_decimal = {.name = "twenty_elements_in_decimal", .prefix = series_twenty_elements_in_decimal_prefix, .prefix_count = 40, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
 static const double series_running_means_in_binary_prefix[8] = {
     1.0, 3.0, -1.0, 5.0, -3.0, 7.0, 2.0, 4.0};
 
@@ -466,6 +481,18 @@ static const xttest_reference_record records_lean_harmonicity[] = {
 };
 
 static const xttest_reference_source source_lean_harmonicity = {.id = "lean_harmonicity", .name = "Theorems about the definitions of the features that measure partials against a fundamental, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_harmonicity};
+
+static const double arguments_lean_harmonics_0[] = {200.0, 0.20000000000000001};
+static const double expected_lean_harmonics_0[] = {0.0, 0.0, 4.125, 0.0, 2.0, 0.0, 2.2250738585072014e-308, 0.0, 0.0, 0.0, 225.0, 0.0, 400.0, 0.0, 600.0, 0.0};
+static const double arguments_lean_harmonics_1[] = {0.26300000000000001, 0.25};
+static const double expected_lean_harmonics_1[] = {0.0, 0.0, 0.0, 0.0, 0.95937499999999998, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.8041666666666667, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.19375000000000001, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.55000000000000004, 0.0, 0.0, 0.0, 0.0, 0.0, 0.84583333333333333, 0.0, 0.0};
+
+static const xttest_reference_record records_lean_harmonics[] = {
+    {.feature = XTRACT_HARMONIC_SPECTRUM, .series = &series_eight_elements_100_apart, .arguments = arguments_lean_harmonics_0, .expected = expected_lean_harmonics_0, .expected_count = 16, .tolerance = 0.0},
+    {.feature = XTRACT_HARMONIC_SPECTRUM, .series = &series_twenty_elements_in_decimal, .arguments = arguments_lean_harmonics_1, .expected = expected_lean_harmonics_1, .expected_count = 40, .tolerance = 3.34e-16},
+};
+
+static const xttest_reference_source source_lean_harmonics = {.id = "lean_harmonics", .name = "Theorems about the definitions of the harmonics of a spectrum, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_harmonics};
 
 static const double expected_lean_hjorth_0[] = {9.1875};
 static const double expected_lean_hjorth_1[] = {0.087148437499999995};
@@ -876,9 +903,9 @@ static const xttest_reference_record records_lean_temporal[] = {
 
 static const xttest_reference_source source_lean_temporal = {.id = "lean_temporal", .name = "Theorems about the definitions of the features of the shape of a series over time, checked by Lean", .level = 3, .record_count = 16, .records = records_lean_temporal};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_cooccurrence, &source_lean_grid, &source_lean_harmonicity, &source_lean_hjorth, &source_lean_lags, &source_lean_levels, &source_lean_moving, &source_lean_multivariate, &source_lean_peaks, &source_lean_prediction, &source_lean_smoothing, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_subframes, &source_lean_temporal};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_cooccurrence, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_levels, &source_lean_moving, &source_lean_multivariate, &source_lean_peaks, &source_lean_prediction, &source_lean_smoothing, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_subframes, &source_lean_temporal};
 
-const int xttest_reference_source_count = 17;
+const int xttest_reference_source_count = 18;
 
 UTEST(reference, results_agree_with_lean_cooccurrence)
 {
@@ -893,6 +920,11 @@ UTEST(reference, results_agree_with_lean_grid)
 UTEST(reference, results_agree_with_lean_harmonicity)
 {
     xttest_reference_check(&source_lean_harmonicity, utest_result);
+}
+
+UTEST(reference, results_agree_with_lean_harmonics)
+{
+    xttest_reference_check(&source_lean_harmonics, utest_result);
 }
 
 UTEST(reference, results_agree_with_lean_hjorth)
