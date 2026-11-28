@@ -3,13 +3,15 @@
  - SPDX-FileCopyrightText: 2026 Jamie Bullock
  - SPDX-License-Identifier: Zlib
  -/
+import XtractSpec.Certificate
 import XtractSpec.Cooccurrence
 
 /-!
 # Moments of a grid
 
 The definitions in `src/features.json` of `grid_moments`,
-`grid_central_moments` and `hu_moments`. The data of the first two is a grid
+`grid_central_moments`, `normalised_moments` and `hu_moments`. The data of
+the first two is a grid
 stored by rows: with a width of `W`, the value at index `n` is in column
 `n % W` and row `n / W`. A definition is stated over any field: over ℝ it is
 the specification, and over ℚ it computes, which gives its values at a grid
@@ -21,6 +23,12 @@ zero is zero, so the centre of a grid whose values sum to zero is the origin
 here, and `gridCentralMoments` gives the moments about it, where the library
 gives no result. `huMoments` reads a moment that its list does not have as
 zero, where the library refuses any count of moments but seven.
+
+`normalisedMoments` is stated over ℝ, with a power of the sum of the values
+that is a whole number for a moment of the second order and has a half for
+one of the third. A certificate takes the first as a rational and the second
+as a sign times a square root. The library gives no result when the sum is
+zero or less, and refuses any count of central moments but eight.
 -/
 
 namespace XtractSpec
@@ -192,5 +200,79 @@ theorem huMoments_cast (moments : List ℚ) :
   simp only [huMoments, element, List.map_cons, List.map_nil]
   push_cast
   rfl
+
+/-! ## Normalised moments -/
+
+/-- A value over the power 5/2 of a value above zero is the sign of the first times the square
+root of its square over the fifth power of the second. -/
+theorem div_rpow_five_halves (m t : ℝ) (ht : 0 < t) :
+    m / t ^ ((1 : ℝ) + ((3 : ℕ) : ℝ) / 2) =
+      (if 0 ≤ m then 1 else -1) * Real.sqrt (m ^ 2 / t ^ 5) := by
+  have power : t ^ ((1 : ℝ) + ((3 : ℕ) : ℝ) / 2) = t ^ 2 * Real.sqrt t := by
+    have split : (1 : ℝ) + ((3 : ℕ) : ℝ) / 2 = (2 : ℝ) + 1 / 2 := by norm_num
+    rw [split, Real.rpow_add ht, Real.rpow_two, Real.sqrt_eq_rpow]
+  have fifth : Real.sqrt (t ^ 5) = t ^ 2 * Real.sqrt t := by
+    have : t ^ 5 = (t ^ 2) ^ 2 * t := by ring
+    rw [this, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (sq_nonneg t)]
+  rw [power, Real.sqrt_div (sq_nonneg _), Real.sqrt_sq_eq_abs, fifth]
+  split_ifs with h
+  · rw [abs_of_nonneg h, one_mul]
+  · rw [abs_of_neg (not_le.mp h)]
+    ring
+
+theorem div_rpow_two (m t : ℝ) : m / t ^ ((1 : ℝ) + ((2 : ℕ) : ℝ) / 2) = m / t ^ 2 := by
+  have : (1 : ℝ) + ((2 : ℕ) : ℝ) / 2 = 2 := by norm_num
+  rw [this, Real.rpow_two]
+
+/-- The moment of the order given over the power of the sum of the values that is one and half
+the order. -/
+noncomputable def normalisedMoment (total moment : ℝ) (order : ℕ) : ℝ :=
+  moment / total ^ ((1 : ℝ) + (order : ℝ) / 2)
+
+/-- The seven normalised moments of the central moments of a grid, which follow the sum of its
+values: three of the second order and four of the third. -/
+noncomputable def normalisedMoments (moments : List ℝ) : List ℝ :=
+  (((moments.drop 1).take 3).map fun moment => normalisedMoment (moments.getD 0 0) moment 2) ++
+    (((moments.drop 4).take 4).map fun moment => normalisedMoment (moments.getD 0 0) moment 3)
+
+/-- The normalised moments of the second order, which are rationals. -/
+def secondOrderShares (moments : List ℚ) : List ℚ :=
+  ((moments.drop 1).take 3).map fun moment => moment / moments.getD 0 0 ^ 2
+
+/-- The sign of each moment of the third order, and its square over the fifth power of the sum
+of the values. -/
+def thirdOrderSquares (moments : List ℚ) : List (ℚ × ℚ) :=
+  ((moments.drop 4).take 4).map fun moment =>
+    (if 0 ≤ moment then 1 else -1, moment ^ 2 / moments.getD 0 0 ^ 5)
+
+theorem normalisedMoments_within {qs : List ℚ} {second third : List (ℚ × ℚ)}
+    (ht : 0 < qs.getD 0 0) (hsecond : EachWithin (secondOrderShares qs) second)
+    (hthird : EachSignedSquareWithin (thirdOrderSquares qs) third) :
+    EachWithin (normalisedMoments (qs.map (↑) : List ℝ)) (second ++ third) := by
+  have total : (qs.map (↑) : List ℝ).getD 0 0 = ((qs.getD 0 0 : ℚ) : ℝ) := by
+    simpa using List.getD_map (f := ((↑) : ℚ → ℝ)) (l := qs) (n := 0) (d := 0)
+  have positive : (0 : ℝ) < ((qs.getD 0 0 : ℚ) : ℝ) := by exact_mod_cast ht
+  unfold normalisedMoments
+  rw [total, ← List.map_drop, ← List.map_drop, ← List.map_take, ← List.map_take, List.map_map,
+    List.map_map]
+  refine eachWithin_append (eachWithin_of_rat ?_ hsecond) (eachWithin_signed_sqrt_of_rat ?_ hthird)
+  · unfold secondOrderShares
+    rw [List.map_map]
+    apply List.map_congr_left
+    intro moment _
+    simp only [Function.comp_apply, normalisedMoment, div_rpow_two]
+    push_cast
+    rfl
+  · unfold thirdOrderSquares
+    rw [List.map_map]
+    apply List.map_congr_left
+    intro moment _
+    simp only [Function.comp_apply, normalisedMoment]
+    rw [div_rpow_five_halves _ _ positive]
+    split_ifs with h₁ h₂ h₂
+    · push_cast; rfl
+    · exact absurd (by exact_mod_cast h₁) h₂
+    · exact absurd (by exact_mod_cast h₂) h₁
+    · push_cast; rfl
 
 end XtractSpec

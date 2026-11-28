@@ -3052,7 +3052,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .description = "Extract the normalised moments of a grid from its central moments",
         .source_count = 1,
         .sources = sources_normalised_moments,
-        .validation_level = 0,
+        .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_CENTRAL_MOMENT_COEFFS, XTRACT_UNIT_ANY, 1, accepted_normalised_moments, 1, "N == 8"},
         .argc = 0,

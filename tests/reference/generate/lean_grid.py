@@ -3,9 +3,10 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes two grids, moments of each, two lists of normalised moments, the
-invariants of Hu of each, and a theorem for every list of those values that
-Lean checks.
+"""Writes two grids, moments of each, two lists of central moments, the
+normalised moments of each, two lists of normalised moments, the invariants
+of Hu of each, and a theorem for every list of those values that Lean
+checks.
 
 usage: lean_grid.py
 
@@ -24,6 +25,12 @@ that sum to 16, on which the library's arithmetic is exact. The second has
 30 rows of 32 values, a cycle of six values between 0.05 and 0.9, so that
 each row begins two values further into the cycle than the one before it.
 
+The central moments are not those of a stored grid either:
+`normalised_moments` reads eight of them in the order of the result of
+`grid_central_moments`. The first list has a sum of 16, whose square root is
+4, and multiples of powers of two, one of them zero, on which the library's
+arithmetic is exact. The second has decimals and a sum of 440.
+
 The normalised moments are not those of a stored grid: `hu_moments` reads
 seven of them in the order of the result of `normalised_moments`. The first
 list has powers of two and small multiples of them, on which the library's
@@ -33,7 +40,7 @@ arithmetic is exact, and the second has decimals.
 import math
 from fractions import Fraction
 
-from certificates import DECIDE, ROUNDING, Carried, Certificates, lean
+from certificates import DECIDE, ROUNDING, Carried, Certificates, lean, pairs, stated, stated_signed_roots
 
 SHORT = "grid_of_3_rows_of_4"
 LONG = "grid_of_30_rows_cycle"
@@ -43,6 +50,14 @@ SERIES = {
     LONG: ([], ["0.5", "0.05", "0.8", "0.2", "0.9", "0.3"], 160),
 }
 WIDTH = {SHORT: 4, LONG: 32}
+CENTRAL_MOMENTS = {
+    "central_moments_of_a_sum_of_16": (["16", "17.5", "-1.75", "9.25", "5.5", "0", "1.25", "-1"], [], 0),
+    "central_moments_in_decimal": (
+        ["440", "37500.5", "-812.25", "32950.1", "1200.75", "-640.3", "310.9", "-95.6"],
+        [],
+        0,
+    ),
+}
 MOMENTS = {
     "moments_in_powers_of_two": (["0.5", "0.125", "0.25", "0.25", "-0.125", "0.0625", "-0.375"], [], 0),
     "moments_in_decimal": (["0.19", "0.013", "0.11", "0.041", "-0.023", "0.017", "-0.036"], [], 0),
@@ -202,6 +217,38 @@ def main():
             "values; the bound that this, the products and the additions give for a moment, term by term from "
             f"the exact values, is at most {math.ceil(bound)} roundings of the largest moment",
             {"width": width},
+        )
+
+    for series, (prefix, cycle, repeats) in CENTRAL_MOMENTS.items():
+        mu = out.series(series, prefix, cycle, repeats)
+        total = mu[0]
+        second = [moment / total**2 for moment in mu[1:4]]
+        signed = [(1 if moment >= 0 else -1, moment**2 / total**5) for moment in mu[4:]]
+        shares, share_bounds = stated(second)
+        thirds, third_bounds = stated_signed_roots(signed)
+        exact = not any(share_bounds + third_bounds)
+        assert exact == (series == "central_moments_of_a_sum_of_16")
+        # A moment of the third order below zero, and one of zero on the first list
+        assert any(sign < 0 for sign, _ in signed) and (not exact or any(square == 0 for _, square in signed))
+        # The library divides by the sum twice, and for the third order by its rounded root as well
+        largest = max(abs(value) for value in shares + thirds)
+        roundings = 0 if exact else math.ceil(max(2 * max(map(abs, shares)), 4 * max(map(abs, thirds))) / largest)
+        out.add(
+            "normalised_moments",
+            series,
+            f"EachWithin (normalisedMoments {data(series)})\n"
+            f"    ({pairs(shares, share_bounds)} ++\n    {pairs(thirds, third_bounds)}) :=\n"
+            f"  normalisedMoments_within {DECIDE} {DECIDE} {DECIDE}",
+            shares + thirds,
+            True,
+            None,
+            roundings,
+            "the sum is 16 and its square root 4, and every moment is a multiple of a power of two, so each "
+            "division is exact"
+            if exact
+            else "the two divisions by the sum, for a moment of the second order; the square root of the sum and "
+            "the three divisions, for one of the third, which is smaller",
+            exact,
         )
 
     for series, (prefix, cycle, repeats) in MOMENTS.items():

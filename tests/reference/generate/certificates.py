@@ -205,6 +205,13 @@ def stated_roots(squares):
     ]
 
 
+def stated_signed_roots(signed):
+    """For each sign and fraction, the double nearest the sign times the
+    square root of the fraction, and the most it is from that."""
+    expected, bounds = stated_roots([square for _, square in signed])
+    return [sign * root for (sign, _), root in zip(signed, expected)], bounds
+
+
 def pairs(expected, bounds):
     """Each expected value with its bound, as a Lean list."""
     return "[" + ",\n    ".join(f"(({lean(d)} : ℚ), ({lean(bound)} : ℚ))" for d, bound in zip(expected, bounds)) + "]"
