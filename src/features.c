@@ -2188,7 +2188,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .description = "Extract subband coefficients from spectral magnitudes",
         .source_count = 0,
         .sources = NULL,
-        .validation_level = 0,
+        .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_SPECTRAL_MAGNITUDES, XTRACT_UNIT_ANY, 1, accepted_subbands, 1, "bands >= 1 && start >= 0 && start < N && ((scale == XTRACT_LINEAR_SUBBANDS && N - start >= bands) || (scale == XTRACT_OCTAVE_SUBBANDS && start >= 1))"},
         .argc = 4,

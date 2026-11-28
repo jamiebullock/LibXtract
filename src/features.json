@@ -884,7 +884,7 @@
       "title": "Sub band coefficients",
       "description": "Extract subband coefficients from spectral magnitudes",
       "definition": "R_b = g\\left(x_{u_b}, \\dots, x_{u_b + w_b - 1}\\right) \\text{ when } u_b + w_b \\le N, \\text{ and } R_b = 0 \\text{ otherwise}, \\quad b = 0, \\dots, B-1, \\quad \\text{linear: } w_b = \\lfloor (N - s)/B \\rfloor, \\; u_b = s + b w_b, \\quad \\text{octave: } u_b = w_b = 2^b s, \\quad g, B, s \\text{ the feature, band count and start given in argv}",
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "spectral_magnitudes", "unit": "any", "accepts": ["bins"], "length": "bands >= 1 && start >= 0 && start < N && ((scale == XTRACT_LINEAR_SUBBANDS && N - start >= bands) || (scale == XTRACT_OCTAVE_SUBBANDS && start >= 1))"},
       "argument_type": "int",
       "arguments": [
