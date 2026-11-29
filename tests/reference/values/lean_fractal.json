@@ -1,6 +1,6 @@
 {
   "source": {
-    "name": "Theorems about the definitions of the Katz fractal dimension, checked by Lean",
+    "name": "Theorems about the definitions of the Katz and the Higuchi fractal dimension, checked by Lean",
     "version": "Lean 4.36.0, Mathlib v4.36.0",
     "licence": "Zlib, as the library",
     "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Fractal.lean; written by tests/reference/generate/lean_fractal.py and checked by Lean's kernel",
@@ -18,6 +18,21 @@
         "reason": "19 roundings, each within 2^-53 relatively: at most 18 times the rounding of the result: the library's expressions carried from the values; a call of log10 is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log10 in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 1.62 units for GNU libc and below one unit for the libraries of Apple and Microsoft, and no library promises a bound); and the expected value"
       },
       "call": "theorem XtractSpec.Records.katz_fractal_dimension_sixteen_values_with_a_level_step"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "sixteen_values_with_a_level_step",
+      "arguments": {
+        "k_max": 3
+      },
+      "expected": [
+        1.6402172266128812
+      ],
+      "tolerance": {
+        "relative": 1.53e-14,
+        "reason": "137 roundings, each within 2^-53 relatively: at most 136 times the rounding of the result: the library's expressions carried from the values; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.higuchi_fractal_dimension_sixteen_values_with_a_level_step"
     },
     {
       "feature": "katz_fractal_dimension",
@@ -42,6 +57,21 @@
         "reason": "75 roundings, each within 2^-53 relatively: at most 74 times the rounding of the result: the library's expressions carried from the values; a call of log10 is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log10 in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 1.62 units for GNU libc and below one unit for the libraries of Apple and Microsoft, and no library promises a bound); and the expected value"
       },
       "call": "theorem XtractSpec.Records.katz_fractal_dimension_tenths_with_turns_cycle_of_120"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "tenths_with_turns_cycle_of_120",
+      "arguments": {
+        "k_max": 10
+      },
+      "expected": [
+        2.021647054861153
+      ],
+      "tolerance": {
+        "relative": 3.17e-14,
+        "reason": "285 roundings, each within 2^-53 relatively: at most 284 times the rounding of the result: the library's expressions carried from the values; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.higuchi_fractal_dimension_tenths_with_turns_cycle_of_120"
     }
   ]
 }

@@ -956,12 +956,12 @@ Validation level 3, certified.
 
 xtract_higuchi_fractal_dimension()
 
-\f[ L_m(k) = \frac{N-1}{\lfloor (N-m)/k \rfloor k^2} \sum_{i=1}^{\lfloor (N-m)/k \rfloor} |x_{m+ik} - x_{m+(i-1)k}|, \quad \langle L(k) \rangle = \frac{1}{k} \sum_{m=1}^{k} L_m(k), \quad D = \text{the least-squares slope of } \ln \langle L(k) \rangle \text{ against } \ln \tfrac{1}{k}, \; k = 1, \dots, k_{\max} \f]
+\f[ L_m(k) = \frac{N-1}{\lfloor (N-m)/k \rfloor k^2} \sum_{i=1}^{\lfloor (N-m)/k \rfloor} |x_{m+ik} - x_{m+(i-1)k}|, \quad \langle L(k) \rangle = \frac{1}{k} \sum_{m=1}^{k} L_m(k), \quad D = \text{the least-squares slope of } \ln \langle L(k) \rangle \text{ against } \ln \tfrac{1}{k}, \; k = 1, \dots, k_{\max}; \text{ no result when some } \langle L(k) \rangle = 0 \f]
 
 Sources:
 - Origin: Higuchi (1988). "Approach to an irregular time series on the basis of the fractal theory". Physica D 31(2), section 2. <a href="https://doi.org/10.1016/0167-2789(88)90081-4">doi:10.1016/0167-2789(88)90081-4</a>
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_permutation_entropy Permutation Entropy
 

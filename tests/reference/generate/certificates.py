@@ -27,6 +27,10 @@ DECIDE = "(by decide +kernel)"
 LEANCERT = "leancert (taylorDepth := 70) (trust := kernel)"
 # Two units in the last place of a value, as a fraction of it at most
 TWO_UNITS = 4 * ROUNDING
+# The decimal places of the two rationals that a logarithm of a sum of
+# logarithms is between, and of the two that a long rational is between
+LOGARITHM_PLACES = 25
+ARGUMENT_PLACES = 30
 # The decimal places of the two rationals that enclose a value, where a
 # generator gives no other count
 ENCLOSURE_PLACES = 20
@@ -201,6 +205,45 @@ def logarithm_of(argument, base=None):
     return Carried(value, coarser(moved + TWO_UNITS * (abs(value) + moved) + Fraction(1, 10**50)))
 
 
+class Bounds:
+    """Two fractions that a number is between, and the two of a sum, a
+    difference, a product and a quotient, as `Bounds` of
+    spec/XtractSpec/Interval.lean has them."""
+
+    @staticmethod
+    def exactly(value):
+        return (Fraction(value), Fraction(value))
+
+    @staticmethod
+    def add(a, b):
+        return (a[0] + b[0], a[1] + b[1])
+
+    @staticmethod
+    def sub(a, b):
+        return (a[0] - b[1], a[1] - b[0])
+
+    @staticmethod
+    def mul(a, b):
+        products = [a[0] * b[0], a[0] * b[1], a[1] * b[0], a[1] * b[1]]
+        return (min(products), max(products))
+
+    @staticmethod
+    def div(a, b):
+        assert b[0] > 0
+        return Bounds.mul(a, (1 / b[1], 1 / b[0]))
+
+    @staticmethod
+    def sum(bounds):
+        total = (Fraction(0), Fraction(0))
+        for pair in bounds:
+            total = Bounds.add(total, pair)
+        return total
+
+    @staticmethod
+    def lean(pair):
+        return f"(({lean(pair[0])} : ℚ), ({lean(pair[1])} : ℚ))"
+
+
 def lean_list(values):
     """The decimals as a Lean list of the doubles nearest them, two to a line."""
     doubles = [f"({lean(float(value))} : ℚ)" for value in values]
@@ -328,6 +371,35 @@ class Certificates:
         that a generator writes itself."""
         self.uses_leancert = True
         return LEANCERT
+
+    def logarithm(self, name, value):
+        """A theorem under `name` that the natural logarithm of the
+        fraction is between two decimals of 25 places, and no record.
+        LeanCert bounds the logarithm of the fraction, or those of two
+        decimals of 30 places that have a longer fraction between them.
+        Returns the proof of the theorem and the two decimals."""
+        if value == 1:
+            return "between_log_one", (Fraction(0), Fraction(0))
+        tactic = self.leancert()
+        with localcontext() as context:
+            context.prec = 60
+            decimal = Decimal(value.numerator) / Decimal(value.denominator)
+            place = Decimal(1).scaleb(-ARGUMENT_PLACES)
+            below = Fraction(decimal.quantize(place, rounding=ROUND_FLOOR))
+            above = Fraction(decimal.quantize(place, rounding=ROUND_CEILING))
+            assert 0 < below <= value <= above
+            place = Decimal(1).scaleb(-LOGARITHM_PLACES)
+            lo = Fraction((Decimal(below.numerator) / Decimal(below.denominator)).ln().quantize(place, ROUND_FLOOR))
+            hi = Fraction((Decimal(above.numerator) / Decimal(above.denominator)).ln().quantize(place, ROUND_CEILING))
+        self.blocks.append(
+            f"{UNLIMITED}theorem {name} :\n"
+            f"    Between (Real.log {cast(value)}) (({lean(lo)} : ℚ), ({lean(hi)} : ℚ)) := by\n"
+            f"  have lower : ({lean(lo)} : ℝ) ≤ Real.log ({lean(below)}) := by\n    {tactic}\n"
+            f"  have upper : Real.log ({lean(above)}) ≤ ({lean(hi)} : ℝ) := by\n    {tactic}\n"
+            f"  exact between_log (below := {lean(below)}) (above := {lean(above)}) {DECIDE} {DECIDE}\n"
+            f"    (by push_cast; exact lower) (by push_cast; exact upper)\n"
+        )
+        return name, (lo, hi)
 
     def placed(self, call, expression, closing, value, above=Fraction(0)):
         """The statement and the proof that `call` is within half a unit in

@@ -1239,9 +1239,9 @@
       "name": "higuchi_fractal_dimension",
       "title": "Higuchi Fractal Dimension",
       "description": "Extract the Higuchi fractal dimension of an input vector",
-      "definition": "L_m(k) = \\frac{N-1}{\\lfloor (N-m)/k \\rfloor k^2} \\sum_{i=1}^{\\lfloor (N-m)/k \\rfloor} |x_{m+ik} - x_{m+(i-1)k}|, \\quad \\langle L(k) \\rangle = \\frac{1}{k} \\sum_{m=1}^{k} L_m(k), \\quad D = \\text{the least-squares slope of } \\ln \\langle L(k) \\rangle \\text{ against } \\ln \\tfrac{1}{k}, \\; k = 1, \\dots, k_{\\max}",
+      "definition": "L_m(k) = \\frac{N-1}{\\lfloor (N-m)/k \\rfloor k^2} \\sum_{i=1}^{\\lfloor (N-m)/k \\rfloor} |x_{m+ik} - x_{m+(i-1)k}|, \\quad \\langle L(k) \\rangle = \\frac{1}{k} \\sum_{m=1}^{k} L_m(k), \\quad D = \\text{the least-squares slope of } \\ln \\langle L(k) \\rangle \\text{ against } \\ln \\tfrac{1}{k}, \\; k = 1, \\dots, k_{\\max}; \\text{ no result when some } \\langle L(k) \\rangle = 0",
       "sources": [{"role": "origin", "authors": ["Higuchi"], "year": 1988, "title": "Approach to an irregular time series on the basis of the fractal theory", "venue": "Physica D 31(2)", "locator": "section 2", "permalink": "doi:10.1016/0167-2789(88)90081-4"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "arbitrary_series", "unit": "any", "length": "N >= 2 * k_max"},
       "argument_type": "int",
       "arguments": [
