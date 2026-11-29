@@ -1833,7 +1833,7 @@
       "description": "Extract the logarithm of each element of an input vector, compressed by a factor",
       "definition": "y_k = \\ln(1 + \\lambda x_k)",
       "sources": [{"role": "origin", "authors": ["Boeck", "Krebs", "Schedl"], "year": 2012, "title": "Evaluating the online capabilities of onset detection methods", "venue": "Proceedings of the 13th International Society for Music Information Retrieval Conference", "locator": "equation 1", "permalink": "doi:10.5281/zenodo.1416036"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "provides": [{"quantity": "log_bins_from_one", "given": "magnitude_bins_from_one"}],
       "input": {"format": "arbitrary_series", "unit": "any", "accepts": ["magnitude_bins_from_one"]},
       "argument_type": "float",

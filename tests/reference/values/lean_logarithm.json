@@ -1,0 +1,64 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the logarithm of each value of a series, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Logarithm.lean; written by tests/reference/generate/lean_logarithm.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "log",
+      "data": "four_values_from_zero",
+      "arguments": {
+        "lambda": 1.0
+      },
+      "expected": [
+        0.0,
+        0.4054651081081644,
+        1.0647107369924282,
+        1.4469189829363254
+      ],
+      "tolerance": {
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: no product by the factor is rounded; the call of log1p, taken as within two units in the last place of its value, which is 4 roundings (an assumption: the largest known errors of log1p in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.899 units for GNU libc, 0.667 for Apple's library and 1.44 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.log_factor_of_1_four_values_from_zero"
+    },
+    {
+      "feature": "log",
+      "data": "four_values_from_zero",
+      "arguments": {
+        "lambda": 20.0
+      },
+      "expected": [
+        0.0,
+        2.3978952727983707,
+        3.6635616461296463,
+        4.189654742026425
+      ],
+      "tolerance": {
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: the product by the factor, which moves the logarithm by less than one rounding; the call of log1p, taken as within two units in the last place of its value, which is 4 roundings (an assumption: the largest known errors of log1p in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.899 units for GNU libc, 0.667 for Apple's library and 1.44 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.log_factor_of_20_four_values_from_zero"
+    },
+    {
+      "feature": "log",
+      "data": "three_large_values",
+      "arguments": {
+        "lambda": 1e+200
+      },
+      "expected": [
+        807.0033948365841,
+        921.0340371976183,
+        708.2799179102919
+      ],
+      "tolerance": {
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: each call of log and of log1p is taken as within two units in the last place of its value, which is 4 roundings (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 1.44 units for log1p and 0.577 for log, and no library promises a bound); where the product by the factor overflows, the calls of log for the factor and for the value, whose logarithms are above 0, and their sum, which the logarithm of one more than the product is above by less than 1e-300; where it does not, the product, which moves the logarithm by less than one rounding, and the call of log1p; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.log_factor_of_1e200_three_large_values"
+    }
+  ]
+}

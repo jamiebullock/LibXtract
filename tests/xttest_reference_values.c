@@ -278,6 +278,16 @@ static const double series_levels_below_8_cycle_cycle[8] = {
 
 static const xttest_reference_series series_levels_below_8_cycle = {.name = "levels_below_8_cycle", .prefix = series_levels_below_8_cycle_prefix, .prefix_count = 1, .cycle = series_levels_below_8_cycle_cycle, .cycle_count = 8, .repeats = 125};
 
+static const double series_four_values_from_zero_prefix[4] = {
+    0.0, 0.5, 1.8999999999999999, 3.25};
+
+static const xttest_reference_series series_four_values_from_zero = {.name = "four_values_from_zero", .prefix = series_four_values_from_zero_prefix, .prefix_count = 4, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_three_large_values_prefix[3] = {
+    3.0000000000000001e+150, 9.9999999999999997e+199, 3.9999999999999999e+107};
+
+static const xttest_reference_series series_three_large_values = {.name = "three_large_values", .prefix = series_three_large_values_prefix, .prefix_count = 3, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
 static const double series_quarters_of_both_signs_prefix[9] = {
     1.0, 3.0, -2.0, 0.0, 4.5, 2.0, -1.0, 0.5,
     6.0};
@@ -857,6 +867,21 @@ static const xttest_reference_record records_lean_levels[] = {
 
 static const xttest_reference_source source_lean_levels = {.id = "lean_levels", .name = "Theorems about the definitions of the levels of a series, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_levels};
 
+static const double arguments_lean_logarithm_0[] = {1.0};
+static const double expected_lean_logarithm_0[] = {0.0, 0.40546510810816438, 1.0647107369924282, 1.4469189829363254};
+static const double arguments_lean_logarithm_1[] = {20.0};
+static const double expected_lean_logarithm_1[] = {0.0, 2.3978952727983707, 3.6635616461296463, 4.1896547420264252};
+static const double arguments_lean_logarithm_2[] = {9.9999999999999997e+199};
+static const double expected_lean_logarithm_2[] = {807.00339483658411, 921.03403719761832, 708.27991791029194};
+
+static const xttest_reference_record records_lean_logarithm[] = {
+    {.feature = XTRACT_LOG, .series = &series_four_values_from_zero, .arguments = arguments_lean_logarithm_0, .expected = expected_lean_logarithm_0, .expected_count = 4, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_LOG, .series = &series_four_values_from_zero, .arguments = arguments_lean_logarithm_1, .expected = expected_lean_logarithm_1, .expected_count = 4, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_LOG, .series = &series_three_large_values, .arguments = arguments_lean_logarithm_2, .expected = expected_lean_logarithm_2, .expected_count = 3, .tolerance = 6.6699999999999999e-16},
+};
+
+static const xttest_reference_source source_lean_logarithm = {.id = "lean_logarithm", .name = "Theorems about the definitions of the logarithm of each value of a series, checked by Lean", .level = 3, .record_count = 3, .records = records_lean_logarithm};
+
 static const int arguments_lean_moving_0[] = {4};
 static const double expected_lean_moving_0[] = {3.0, 4.5, 4.5, 4.5, 4.5, 6.0};
 static const int arguments_lean_moving_1[] = {4};
@@ -1347,9 +1372,9 @@ static const xttest_reference_record records_lean_window[] = {
 
 static const xttest_reference_source source_lean_window = {.id = "lean_window", .name = "Theorems about the definitions of a windowed frame, checked by Lean", .level = 3, .record_count = 9, .records = records_lean_window};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_flatness, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_levels, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_flatness, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_levels, &source_lean_logarithm, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
 
-const int xttest_reference_source_count = 29;
+const int xttest_reference_source_count = 30;
 
 UTEST(reference, results_agree_with_lean_bands)
 {
@@ -1409,6 +1434,11 @@ UTEST(reference, results_agree_with_lean_lags)
 UTEST(reference, results_agree_with_lean_levels)
 {
     xttest_reference_check(&source_lean_levels, utest_result);
+}
+
+UTEST(reference, results_agree_with_lean_logarithm)
+{
+    xttest_reference_check(&source_lean_logarithm, utest_result);
 }
 
 UTEST(reference, results_agree_with_lean_moving)
