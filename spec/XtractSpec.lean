@@ -11,6 +11,7 @@ import XtractSpec.Chroma
 import XtractSpec.Constants
 import XtractSpec.Cooccurrence
 import XtractSpec.Correlation
+import XtractSpec.Divergence
 import XtractSpec.Entropy
 import XtractSpec.Flatness
 import XtractSpec.Fractal
@@ -46,6 +47,7 @@ import XtractSpec.Records.Bark
 import XtractSpec.Records.Chroma
 import XtractSpec.Records.Cooccurrence
 import XtractSpec.Records.Correlation
+import XtractSpec.Records.Divergence
 import XtractSpec.Records.Entropy
 import XtractSpec.Records.Flatness
 import XtractSpec.Records.Fractal

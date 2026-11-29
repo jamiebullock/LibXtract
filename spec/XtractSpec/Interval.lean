@@ -145,4 +145,28 @@ theorem between_log {q below above lo hi : ℚ} (positive : 0 < below)
   exact ⟨le_trans lower (Real.log_le_log least (by exact_mod_cast enclosed.1)),
     le_trans (Real.log_le_log middle (by exact_mod_cast enclosed.2)) upper⟩
 
+/-- The logarithm of a rational that is between two others, each a number times a power of
+2, is between a lower bound and an upper bound of the logarithms of those. -/
+theorem between_log_scaled {q below above lo hi : ℚ} {e : ℕ} (positive : 0 < below)
+    (enclosed : below * 2 ^ e ≤ q ∧ q ≤ above * 2 ^ e)
+    (lower : (lo : ℝ) ≤ Real.log (below : ℝ) + e * Real.log 2)
+    (upper : Real.log (above : ℝ) + e * Real.log 2 ≤ (hi : ℝ)) :
+    Between (Real.log (q : ℝ)) (lo, hi) := by
+  have product : ∀ m : ℚ, 0 < m →
+      Real.log ((m * 2 ^ e : ℚ) : ℝ) = Real.log (m : ℝ) + e * Real.log 2 := by
+    intro m hm
+    push_cast
+    rw [Real.log_mul (by exact_mod_cast hm.ne') (by positivity), Real.log_pow]
+  have least : (0 : ℚ) < below * 2 ^ e := by positivity
+  have middle : (0 : ℚ) < q := lt_of_lt_of_le least enclosed.1
+  have most : (0 : ℚ) < above :=
+    (mul_pos_iff_of_pos_right (by positivity)).mp (lt_of_lt_of_le middle enclosed.2)
+  constructor
+  · refine le_trans lower ?_
+    rw [← product below positive]
+    exact Real.log_le_log (by exact_mod_cast least) (by exact_mod_cast enclosed.1)
+  · refine le_trans ?_ upper
+    rw [← product above most]
+    exact Real.log_le_log (by exact_mod_cast middle) (by exact_mod_cast enclosed.2)
+
 end XtractSpec
