@@ -1110,12 +1110,12 @@ Validation level 3, certified.
 
 xtract_kullback_leibler_divergence()
 
-\f[ D = \sum_{k : p_k > 0} p_k \ln \frac{p_k}{q_k}, \quad p_k = \frac{X_n(k)}{\sum_j X_n(j)}, \quad q_k = \frac{X_{n-1}(k)}{\sum_j X_{n-1}(j)} \f]
+\f[ D = \sum_{k : p_k > 0} p_k \ln \frac{p_k}{q_k}, \quad p_k = \frac{X_n(k)}{\sum_j X_n(j)}, \quad q_k = \frac{X_{n-1}(k)}{\sum_j X_{n-1}(j)}, \text{ with a coefficient below 0 counted as 0}; \text{ no result when no } X_n(k) > 0, \text{ or when } X_{n-1}(k) \le 0 \text{ for some } X_n(k) > 0 \f]
 
 Sources:
 - Origin: Kullback and Leibler (1951). "On information and sufficiency". The Annals of Mathematical Statistics 22(1), equation 2.4. <a href="https://doi.org/10.1214/aoms/1177729694">doi:10.1214/aoms/1177729694</a>
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_itakura_saito_divergence Itakura-Saito Divergence
 

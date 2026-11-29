@@ -1,6 +1,6 @@
 {
   "source": {
-    "name": "Theorems about the definitions of the modified Kullback-Leibler divergence and the Itakura-Saito divergence of two frames, checked by Lean",
+    "name": "Theorems about the definitions of the modified Kullback-Leibler, the Itakura-Saito and the Kullback-Leibler divergence of two frames, checked by Lean",
     "version": "Lean 4.36.0, Mathlib v4.36.0",
     "licence": "Zlib, as the library",
     "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Divergence.lean; written by tests/reference/generate/lean_divergence.py and checked by Lean's kernel",
@@ -50,6 +50,18 @@
       "call": "theorem XtractSpec.Records.itakura_saito_divergence_two_frames_of_6_above_0"
     },
     {
+      "feature": "kullback_leibler_divergence",
+      "data": "two_frames_of_6_above_0",
+      "expected": [
+        0.670612967548705
+      ],
+      "tolerance": {
+        "relative": 3.67e-15,
+        "reason": "33 roundings, each within 2^-53 relatively: at most 32 times the rounding of the result: the library's expressions carried from the coefficients, through each sum, quotient, logarithm and product; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.kullback_leibler_divergence_two_frames_of_6_above_0"
+    },
+    {
       "feature": "modified_kullback_leibler",
       "data": "two_frames_of_4_the_first_at_0",
       "arguments": {
@@ -75,6 +87,30 @@
         "reason": "no rounding: the frames are equal: each quotient is 1, whose logarithm is 0, and each term is the difference of 1 from 1; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.itakura_saito_divergence_two_equal_frames_of_4"
+    },
+    {
+      "feature": "kullback_leibler_divergence",
+      "data": "two_equal_frames_of_4",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the frames are equal: each quotient of two coefficients is 1 and so is the quotient of the two sums, which the library adds in the same order, the logarithm of 1 is 0, and the result is a sum of products by 0; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.kullback_leibler_divergence_two_equal_frames_of_4"
+    },
+    {
+      "feature": "kullback_leibler_divergence",
+      "data": "two_frames_of_6_with_empty_places",
+      "expected": [
+        0.45301719010616226
+      ],
+      "tolerance": {
+        "relative": 3.22e-15,
+        "reason": "29 roundings, each within 2^-53 relatively: at most 28 times the rounding of the result: the library's expressions carried from the coefficients, through each sum, quotient, logarithm and product; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.kullback_leibler_divergence_two_frames_of_6_with_empty_places"
     }
   ]
 }
