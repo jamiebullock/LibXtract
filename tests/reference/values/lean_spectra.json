@@ -158,6 +158,62 @@
         "reason": "5 roundings, each within 2^-53 relatively: the two squares and their addition, which move the square root by no more than they move the sum, and the square root, for a magnitude; the product of a bin number and the spacing, for a frequency; and the expected value"
       },
       "call": "theorem XtractSpec.Records.magnitude_spectrum_twenty_complex_bins_cycle"
+    },
+    {
+      "feature": "log_spectrum",
+      "data": "six_complex_bins_two_below_the_floor",
+      "arguments": {
+        "bin_spacing": 0.25
+      },
+      "expected": [
+        1.0,
+        0.0,
+        1.0139824605114018,
+        0.9561885254949578,
+        0.0,
+        1.0265098389087255,
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        1.25
+      ],
+      "tolerance": {
+        "relative": 3.34e-16,
+        "reason": "3 roundings, each within 2^-53 relatively: at most 2 times the rounding of the largest value: the library's expressions carried from the parts of each bin, through the two squares and their sum, the two logarithms, the quotient and the sum with 1, for a coefficient, and the product of a bin number and the spacing, for a frequency; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.log_spectrum_six_complex_bins_two_below_the_floor"
+    },
+    {
+      "feature": "log_spectrum",
+      "data": "eight_complex_bins_cycle",
+      "arguments": {
+        "bin_spacing": 0.125
+      },
+      "expected": [
+        1.0066922482029799,
+        0.9804889774455816,
+        0.9265013827906277,
+        1.0243372066608265,
+        1.0066922482029799,
+        0.9804889774455816,
+        0.9265013827906277,
+        1.0243372066608265,
+        0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875
+      ],
+      "tolerance": {
+        "relative": 3.34e-16,
+        "reason": "3 roundings, each within 2^-53 relatively: at most 2 times the rounding of the largest value: the library's expressions carried from the parts of each bin, through the two squares and their sum, the two logarithms, the quotient and the sum with 1, for a coefficient, and the product of a bin number and the spacing, for a frequency; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.log_spectrum_eight_complex_bins_cycle"
     }
   ]
 }

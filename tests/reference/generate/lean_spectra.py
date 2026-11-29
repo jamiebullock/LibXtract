@@ -3,7 +3,7 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes two complex spectra, spectra made from each, and a theorem for
+"""Writes four complex spectra, spectra made from each, and a theorem for
 every list of those values that Lean checks.
 
 usage: lean_spectra.py
@@ -28,11 +28,48 @@ A record has one tolerance for its coefficients and its frequencies. The
 records of `magnitude_spectrum` have a bin spacing that keeps the
 frequencies below the largest magnitude, so that the tolerance is that of
 the magnitudes.
+
+`log_spectrum` has two spectra of its own. A log coefficient is one more
+than the logarithm of the power of a bin over the logarithm of 2 to the
+power 104, and 0 for a power that is not above 2 to the power -104. The
+script writes a theorem for the logarithm of each power above that floor
+and for the logarithm of 2, which LeanCert places between two decimals of
+25 places, and the kernel carries those through the quotient and the sum
+and compares the result with the double that the script proposes. The
+first spectrum has six bins, of which one has no power and one a power
+below the floor. The second has eight bins whose parts repeat four values.
+The library compares the rounded power of a bin with the floor, and the
+script asserts that the comparison agrees with the exact one. The tolerance
+is the most that the library's own operations can move a value, each
+carried with its bound. A call of `log` is taken as within two units in the
+last place of the logarithm of its argument, which is above every largest
+known error of `log` in Gladman, Innocente, Mather, Ozaki and Zimmermann,
+"Accuracy of Mathematical Functions in Single, Double, Double Extended, and
+Quadruple Precision" (hal-03141101, table 3): 0.520 units for GNU libc,
+0.508 for Apple's library and 0.577 for Microsoft's. Those are the largest
+errors a search found and no library promises a bound, so the figure is an
+assumption that the tests on the three platforms check.
 """
 
+import math
+from decimal import Decimal, localcontext
 from fractions import Fraction
 
-from certificates import DECIDE, Certificates, cast, pairs, stated, stated_roots
+from certificates import (
+    DECIDE,
+    ROUNDING,
+    UNLIMITED,
+    Bounds,
+    Carried,
+    Certificates,
+    cast,
+    half_unit,
+    lean,
+    logarithm_of,
+    pairs,
+    stated,
+    stated_roots,
+)
 
 SHORT = "four_complex_bins"
 LONG = "twenty_complex_bins_cycle"
@@ -43,6 +80,93 @@ SERIES = {
 }
 SPACING = {SHORT: 172.265625, LONG: 1102.5}
 MAGNITUDE_SPACING = {SHORT: 0.125, LONG: 0.025}
+
+
+# The spectra of the log spectrum, and the bin spacing of each record: the frequencies are
+# then of the size of the coefficients, which one tolerance serves
+FLOORED = "six_complex_bins_two_below_the_floor"
+REPEATED = "eight_complex_bins_cycle"
+LOG_SERIES = {
+    FLOORED: (["0.6", "0", "1.5", "-0.2", "1e-17", "2.4"] + ["0.8", "0", "-0.7", "0.05", "0", "1.0"], [], 0),
+    REPEATED: ([], ["0.9", "-0.35", "0.05", "1.7"], 4),
+}
+LOG_SPACING = {FLOORED: 0.25, REPEATED: 0.125}
+# The power at and below which a log coefficient is 0
+LOG_FLOOR = Fraction(1, 2**104)
+
+
+def log_spectrum(out, series, xs, two):
+    two_proof, two_bounds = two
+    half = len(xs) // 2
+    spacing = Fraction(LOG_SPACING[series])
+    powers = [a**2 + b**2 for a, b in zip(xs[:half], xs[half:])]
+    assert (sum(power <= LOG_FLOOR for power in powers) == 2) == (series == FLOORED)
+    # The library's span, the opposite of the logarithm of the floor
+    span = -logarithm_of(LOG_FLOOR)
+    proofs, coefficients, coefficient_bounds, moved, named = [], [], [], [], {}
+    for (a, b), power in zip(zip(xs[:half], xs[half:]), powers):
+        library_power = Carried(a) * a + Carried(b) * b
+        # The library's comparison of its rounded power with the floor agrees with the exact one
+        assert library_power.exact == power
+        if power > LOG_FLOOR:
+            assert library_power.exact - library_power.bound > LOG_FLOOR
+            if power not in named:
+                named[power] = out.logarithm(f"log_spectrum_power_{len(named)}_{series}", power)
+            proof, logarithm_bounds = named[power]
+            low, high = Bounds.add(
+                Bounds.exactly(1), Bounds.div(logarithm_bounds, Bounds.mul(Bounds.exactly(104), two_bounds))
+            )
+            with localcontext() as context:
+                context.prec = 60
+                value = 1 + (Decimal(power.numerator) / Decimal(power.denominator)).ln() / (104 * Decimal(2).ln())
+            expected = float(value)
+            bound = half_unit(expected)
+            assert Fraction(expected) - bound <= low and high <= Fraction(expected) + bound
+            library = 1 + logarithm_of(library_power) / span
+            assert abs(library.exact - Fraction(value)) < Fraction(1, 10**40)
+            moved.append(library.bound + Fraction(1, 10**40))
+            proofs.append(f"(logCoefficient_between {DECIDE} {proof} {two_proof} {DECIDE})")
+        else:
+            assert library_power.exact + library_power.bound <= LOG_FLOOR
+            expected, bound = 0.0, Fraction(0)
+            proofs.append(f"(logCoefficient_zero {DECIDE})")
+        coefficients.append(expected)
+        coefficient_bounds.append(bound)
+    frequencies = [bin * spacing for bin in range(half)]
+    stated_frequencies, frequency_bounds = stated(frequencies)
+    moved += [(Carried(bin) * spacing).bound for bin in range(half)]
+    largest = max(abs(value) for value in coefficients + stated_frequencies)
+    roundings = math.ceil(max(moved) / (ROUNDING * Fraction(largest)))
+    gathered = " ".join(f"(.cons {proof}" for proof in proofs) + " .nil" + ")" * len(proofs)
+    theorem = (
+        f"EachWithin (logSpectrum ({series}.map (↑) : List ℝ) {cast(spacing)})\n"
+        f"    ({pairs(coefficients, coefficient_bounds)} ++\n"
+        f"    {pairs(stated_frequencies, frequency_bounds)}) :=\n"
+        f"  logSpectrum_within\n"
+        f"    (powers := [{', '.join(lean(power) for power in powers)}])\n"
+        f"    {DECIDE}\n    {gathered}\n    {DECIDE} {DECIDE}"
+    )
+    reason = (
+        f"at most {roundings} times the rounding of the largest value: the library's expressions carried from the "
+        f"parts of each bin, through the two squares and their sum, the two logarithms, the quotient and the "
+        f"sum with 1, for a coefficient, and the product of a bin number and the spacing, for a frequency; a "
+        f"call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an "
+        f"assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and "
+        f"Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for "
+        f"Microsoft's, and no library promises a bound)"
+    )
+    out.add(
+        "log_spectrum",
+        series,
+        theorem,
+        coefficients + stated_frequencies,
+        True,
+        {"bin_spacing": float(spacing)},
+        roundings,
+        reason,
+        False,
+        limit=UNLIMITED,
+    )
 
 
 def main():
@@ -103,7 +227,11 @@ def main():
             not any(magnitude_bounds + frequency_bounds),
         )
 
-    out.store("spectra", "Spectra", ["Spectra"], "the spectra made from a complex spectrum")
+    two = out.logarithm("log_spectrum_logarithm_of_2", Fraction(2))
+    for series, (prefix, cycle, repeats) in LOG_SERIES.items():
+        log_spectrum(out, series, out.series(series, prefix, cycle, repeats), two)
+
+    out.store("spectra", "Spectra", ["Spectra", "Interval"], "the spectra made from a complex spectrum")
 
 
 if __name__ == "__main__":

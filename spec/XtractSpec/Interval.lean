@@ -3,7 +3,7 @@
  - SPDX-FileCopyrightText: 2026 Jamie Bullock
  - SPDX-License-Identifier: Zlib
  -/
-import Mathlib
+import XtractSpec.Certificate
 
 /-!
 # Bounds carried through arithmetic
@@ -14,7 +14,8 @@ product and a quotient from the pairs of its operands, with a theorem for
 each that the result is between them. A feature whose definition combines
 several logarithms has a theorem for each logarithm, and a lemma of its own
 that takes those to the bounds of its value: rationals, which the kernel
-computes and compares with the expected value.
+computes and compares with the expected value. `eachWithin_of_between` does
+that comparison for a list of values, each with bounds of its own.
 -/
 
 namespace XtractSpec
@@ -179,5 +180,42 @@ theorem between_weighted_logs {terms : List (ℚ × ℚ)} {bounds : List (ℚ ×
   induction h with
   | nil => simp [Between, Bounds.sum]
   | cons head _ ih => exact between_add (between_mul (between_exactly _) head) ih
+
+/-- There are as many bounds as expected values, and the two bounds at each place are within
+the bound of the expected value at that place. -/
+def BoundsWithin (bounds : List (ℚ × ℚ)) (expected : List (ℚ × ℚ)) : Prop :=
+  bounds.length = expected.length ∧
+    ∀ pair ∈ bounds.zip expected,
+      pair.2.1 - pair.2.2 ≤ pair.1.1 ∧ pair.1.2 ≤ pair.2.1 + pair.2.2
+
+instance (bounds expected : List (ℚ × ℚ)) : Decidable (BoundsWithin bounds expected) := by
+  unfold BoundsWithin
+  infer_instance
+
+/-- Values that are each between two rationals are within the bounds of the expected values
+that those rationals are within. -/
+theorem eachWithin_of_between {xs : List ℝ} {bounds expected : List (ℚ × ℚ)}
+    (h : List.Forall₂ Between xs bounds) (hd : BoundsWithin bounds expected) :
+    EachWithin xs expected := by
+  induction h generalizing expected with
+  | nil =>
+    cases expected with
+    | nil => exact ⟨rfl, by simp⟩
+    | cons _ _ => simp [BoundsWithin] at hd
+  | @cons x b xs' bounds' head _ ih =>
+    cases expected with
+    | nil => simp [BoundsWithin] at hd
+    | cons e rest =>
+      obtain ⟨count, each⟩ := hd
+      have first := each (b, e) (by simp)
+      have others : BoundsWithin bounds' rest :=
+        ⟨by simpa using count, fun pair hp => each pair (by simp [hp])⟩
+      obtain ⟨restCount, restEach⟩ := ih others
+      refine ⟨by simp [restCount], ?_⟩
+      intro pair hpair
+      simp only [List.zip_cons_cons, List.mem_cons] at hpair
+      rcases hpair with rfl | later
+      · exact within_of_bounds head first
+      · exact restEach pair later
 
 end XtractSpec
