@@ -269,13 +269,13 @@ Validation level 0, not checked.
 
 xtract_flatness()
 
-\f[ \mathrm{SFM} = \frac{\left(\prod_{k=0}^{N-1} P_k\right)^{1/N}}{\frac{1}{N} \sum_{k=0}^{N-1} P_k}, \quad 0 \text{ when some } P_k \le 0 \f]
+\f[ \mathrm{SFM} = \frac{\left(\prod_{k=0}^{N-1} P_k\right)^{1/N}}{\frac{1}{N} \sum_{k=0}^{N-1} P_k}, \quad 0 \text{ when some } P_k \le 0; \text{ no result when no } P_k > 0 \f]
 
 Sources:
 - Origin: Gray and Markel (1974). "A spectral-flatness measure for studying the autocorrelation method of linear prediction of speech analysis". IEEE Transactions on Acoustics, Speech, and Signal Processing 22(3), equation 6. <a href="https://doi.org/10.1109/TASSP.1974.1162572">doi:10.1109/TASSP.1974.1162572</a>
 - Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 9.1
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_flatness_db Log Spectral Flatness
 

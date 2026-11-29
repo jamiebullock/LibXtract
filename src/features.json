@@ -383,9 +383,9 @@
       "name": "flatness",
       "title": "Spectral Flatness",
       "description": "Extract the spectral flatness of a spectrum",
-      "definition": "\\mathrm{SFM} = \\frac{\\left(\\prod_{k=0}^{N-1} P_k\\right)^{1/N}}{\\frac{1}{N} \\sum_{k=0}^{N-1} P_k}, \\quad 0 \\text{ when some } P_k \\le 0",
+      "definition": "\\mathrm{SFM} = \\frac{\\left(\\prod_{k=0}^{N-1} P_k\\right)^{1/N}}{\\frac{1}{N} \\sum_{k=0}^{N-1} P_k}, \\quad 0 \\text{ when some } P_k \\le 0; \\text{ no result when no } P_k > 0",
       "sources": [{"role": "origin", "authors": ["Gray", "Markel"], "year": 1974, "title": "A spectral-flatness measure for studying the autocorrelation method of linear prediction of speech analysis", "venue": "IEEE Transactions on Acoustics, Speech, and Signal Processing 22(3)", "locator": "equation 6", "permalink": "doi:10.1109/TASSP.1974.1162572"}, {"role": "formulation", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "section 9.1"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "spectral_magnitudes", "unit": "any", "accepts": ["power_bins"]},
       "arguments": [],
       "result": {"kind": "scalar", "unit": "none", "min": 0, "max": 1}
