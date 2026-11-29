@@ -1,0 +1,43 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the sample entropy, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Entropy.lean; written by tests/reference/generate/lean_entropy.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "sample_entropy",
+      "data": "twenty_tenths_for_templates",
+      "arguments": {
+        "template_length": 2.0,
+        "tolerance": 0.25
+      },
+      "expected": [
+        0.11247798342669028
+      ],
+      "tolerance": {
+        "relative": 1.56e-15,
+        "reason": "14 roundings, each within 2^-53 relatively: at most 13 times the rounding of the result: the quotient of the two counts, whose rounding moves the logarithm by as much, and the logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.sample_entropy_twenty_tenths_for_templates"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "twelve_quarters_for_templates",
+      "arguments": {
+        "template_length": 1.0,
+        "tolerance": 0.5
+      },
+      "expected": [
+        0.8109302162163288
+      ],
+      "tolerance": {
+        "relative": 7.78e-16,
+        "reason": "7 roundings, each within 2^-53 relatively: at most 6 times the rounding of the result: the quotient of the two counts, whose rounding moves the logarithm by as much, and the logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.sample_entropy_twelve_quarters_for_templates"
+    }
+  ]
+}
