@@ -1,0 +1,47 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the Katz fractal dimension, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Fractal.lean; written by tests/reference/generate/lean_fractal.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "katz_fractal_dimension",
+      "data": "sixteen_values_with_a_level_step",
+      "expected": [
+        2.133045059294751
+      ],
+      "tolerance": {
+        "relative": 2.11e-15,
+        "reason": "19 roundings, each within 2^-53 relatively: at most 18 times the rounding of the result: the library's expressions carried from the values; a call of log10 is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log10 in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 1.62 units for GNU libc and below one unit for the libraries of Apple and Microsoft, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.katz_fractal_dimension_sixteen_values_with_a_level_step"
+    },
+    {
+      "feature": "katz_fractal_dimension",
+      "data": "eight_rising_values",
+      "expected": [
+        1.0
+      ],
+      "tolerance": {
+        "relative": 1.45e-15,
+        "reason": "13 roundings, each within 2^-53 relatively: at most 13 times the rounding of the result, which the library limits to 1 from below: its expressions carried from the values; a call of log10 is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log10 in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 1.62 units for GNU libc and below one unit for the libraries of Apple and Microsoft, and no library promises a bound); the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.katz_fractal_dimension_eight_rising_values"
+    },
+    {
+      "feature": "katz_fractal_dimension",
+      "data": "tenths_with_turns_cycle_of_120",
+      "expected": [
+        4.780003554907078
+      ],
+      "tolerance": {
+        "relative": 8.33e-15,
+        "reason": "75 roundings, each within 2^-53 relatively: at most 74 times the rounding of the result: the library's expressions carried from the values; a call of log10 is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log10 in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 1.62 units for GNU libc and below one unit for the libraries of Apple and Microsoft, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.katz_fractal_dimension_tenths_with_turns_cycle_of_120"
+    }
+  ]
+}

@@ -41,7 +41,7 @@ import json
 import math
 from fractions import Fraction
 
-from certificates import ROOT, ROUNDING, Carried, Certificates, coarser
+from certificates import ROOT, ROUNDING, TWO_UNITS, Carried, Certificates, coarser, constant
 
 SEVEN = "seven_values_of_both_signs"
 TEN = "ten_values_of_both_signs"
@@ -60,15 +60,6 @@ WITH_COSINES = {"hamming", "hann", "bartlett_hann", "blackman", "blackman_harris
 SIXTHS = [Fraction(1), Fraction(1, 2), Fraction(-1, 2), Fraction(-1), Fraction(-1, 2), Fraction(1, 2)]
 # Above pi, for a bound on an angle
 PI_ABOVE = Fraction(355, 113)
-# Two units in the last place of a value, as a fraction of it at most
-TWO_UNITS = 4 * ROUNDING
-
-
-def constant(decimal):
-    """A constant of the library: the decimal, and how far the double that
-    the compiler reads is from it."""
-    return Carried(Fraction(decimal), abs(Fraction(float(decimal)) - Fraction(decimal)))
-
 
 def cosine(multiple, n, last):
     """The library's cos(multiple * 2 * M_PI * n / last), for a window whose
