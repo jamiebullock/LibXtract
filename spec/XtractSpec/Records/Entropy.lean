@@ -9,7 +9,7 @@ import XtractSpec.Entropy
 import XtractSpec.Interval
 
 /-!
-# Certified values of the sample entropy and the approximate entropy
+# Certified values of the sample entropy, the approximate entropy and the spectral entropy
 
 Written by `tests/reference/generate/lean_entropy.py` with the records of
 `tests/reference/values/lean_entropy.json`. Each list is the series of that
@@ -221,5 +221,140 @@ theorem approximate_entropy_twelve_quarters_for_templates :
     (.cons logarithm_of_7_over_12 (.cons logarithm_of_1_over_3 (.cons logarithm_of_1_over_2 (.cons logarithm_of_2_over_3 (.cons logarithm_of_1_over_2 (.cons logarithm_of_2_over_3 (.cons logarithm_of_5_over_12 (.cons logarithm_of_7_over_12 (.cons logarithm_of_1_over_3 (.cons logarithm_of_2_over_3 (.cons logarithm_of_7_over_12 (.cons logarithm_of_1_over_2 .nil))))))))))))
     (.cons logarithm_of_3_over_11 (.cons logarithm_of_3_over_11 (.cons logarithm_of_3_over_11 (.cons logarithm_of_4_over_11 (.cons logarithm_of_4_over_11 (.cons logarithm_of_3_over_11 (.cons logarithm_of_3_over_11 (.cons logarithm_of_2_over_11 (.cons logarithm_of_3_over_11 (.cons logarithm_of_4_over_11 (.cons logarithm_of_3_over_11 .nil)))))))))))
     (by decide +kernel)
+
+def eight_powers_two_of_0 : List ℚ :=
+  [(5404319552844595 / 9007199254740992 : ℚ), (0 : ℚ),
+    (2589569785738035 / 1125899906842624 : ℚ), (5404319552844595 / 36028797018963968 : ℚ),
+    (2476979795053773 / 2251799813685248 : ℚ), (0 : ℚ),
+    (8106479329266893 / 18014398509481984 : ℚ), (3602879701896397 / 1125899906842624 : ℚ)]
+
+set_option maxHeartbeats 0 in
+theorem spectral_entropy_share_0_eight_powers_two_of_0 :
+    Between (Real.log ((21617278211378380 / 281024616747918953 : ℚ) : ℝ)) ((-12824746787307683911563901 / 5000000000000000000000000 : ℚ), (-25649493574615367823127801 / 10000000000000000000000000 : ℚ)) := by
+  have lower : (-12824746787307683911563901 / 5000000000000000000000000 : ℝ) ≤ Real.log (38461538461538459759257973357 / 500000000000000000000000000000) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (15384615384615383903703189343 / 200000000000000000000000000000) ≤ (-25649493574615367823127801 / 10000000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 38461538461538459759257973357 / 500000000000000000000000000000) (above := 15384615384615383903703189343 / 200000000000000000000000000000) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+set_option maxHeartbeats 0 in
+theorem spectral_entropy_share_1_eight_powers_two_of_0 :
+    Between (Real.log ((82866233143617120 / 281024616747918953 : ℚ) : ℝ)) ((-6106073053802210662719883 / 5000000000000000000000000 : ℚ), (-2442429221520884265087953 / 2000000000000000000000000 : ℚ)) := by
+  have lower : (-6106073053802210662719883 / 5000000000000000000000000 : ℝ) ≤ Real.log (2358974358974358770343632227 / 8000000000000000000000000000) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (36858974358974355786619253547 / 125000000000000000000000000000) ≤ (-2442429221520884265087953 / 2000000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 2358974358974358770343632227 / 8000000000000000000000000000) (above := 36858974358974355786619253547 / 125000000000000000000000000000) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+set_option maxHeartbeats 0 in
+theorem spectral_entropy_share_2_eight_powers_two_of_0 :
+    Between (Real.log ((5404319552844595 / 281024616747918953 : ℚ) : ℝ)) ((-9878109296453568502868111 / 2500000000000000000000000 : ℚ), (-39512437185814274011472443 / 10000000000000000000000000 : ℚ)) := by
+  have lower : (-9878109296453568502868111 / 2500000000000000000000000 : ℝ) ≤ Real.log (9615384615384614939814493339 / 500000000000000000000000000000) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (19230769230769229879628986679 / 1000000000000000000000000000000) ≤ (-39512437185814274011472443 / 10000000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 9615384615384614939814493339 / 500000000000000000000000000000) (above := 19230769230769229879628986679 / 1000000000000000000000000000000) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+set_option maxHeartbeats 0 in
+theorem spectral_entropy_share_3_eight_powers_two_of_0 :
+    Between (Real.log ((39631676720860368 / 281024616747918953 : ℚ) : ℝ)) ((-19588135538912211213123871 / 10000000000000000000000000 : ℚ), (-1958813553891221121312387 / 1000000000000000000000000 : ℚ)) := by
+  have lower : (-19588135538912211213123871 / 10000000000000000000000000 : ℝ) ≤ Real.log (141025641025641035723179176617 / 1000000000000000000000000000000) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (70512820512820517861589588309 / 500000000000000000000000000000) ≤ (-1958813553891221121312387 / 1000000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 141025641025641035723179176617 / 1000000000000000000000000000000) (above := 70512820512820517861589588309 / 500000000000000000000000000000) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+set_option maxHeartbeats 0 in
+theorem spectral_entropy_share_4_eight_powers_two_of_0 :
+    Between (Real.log ((16212958658533786 / 281024616747918953 : ℚ) : ℝ)) ((-28526314299133176480729423 / 10000000000000000000000000 : ℚ), (-14263157149566588240364711 / 5000000000000000000000000 : ℚ)) := by
+  have lower : (-28526314299133176480729423 / 10000000000000000000000000 : ℝ) ≤ Real.log (14423076923076923299323522561 / 250000000000000000000000000000) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (11538461538461538639458818049 / 200000000000000000000000000000) ≤ (-14263157149566588240364711 / 5000000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 14423076923076923299323522561 / 250000000000000000000000000000) (above := 11538461538461538639458818049 / 200000000000000000000000000000) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+set_option maxHeartbeats 0 in
+theorem spectral_entropy_share_5_eight_powers_two_of_0 :
+    Between (Real.log ((8868626958514208 / 21617278211378381 : ℚ) : ℝ)) ((-1781945847779730287041023 / 2000000000000000000000000 : ℚ), (-4454864619449325717602557 / 5000000000000000000000000 : ℚ)) := by
+  have lower : (-1781945847779730287041023 / 2000000000000000000000000 : ℝ) ≤ Real.log (41025641025641027538842777137 / 100000000000000000000000000000) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (410256410256410275388427771371 / 1000000000000000000000000000000) ≤ (-4454864619449325717602557 / 5000000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 41025641025641027538842777137 / 100000000000000000000000000000) (above := 410256410256410275388427771371 / 1000000000000000000000000000000) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+set_option maxHeartbeats 0 in
+theorem logarithm_of_8_over_1 :
+    Between (Real.log ((8 : ℚ) : ℝ)) ((20794415416798359282516963 / 10000000000000000000000000 : ℚ), (5198603854199589820629241 / 2500000000000000000000000 : ℚ)) := by
+  have lower : (20794415416798359282516963 / 10000000000000000000000000 : ℝ) ≤ Real.log (8) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (8) ≤ (5198603854199589820629241 / 2500000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 8) (above := 8) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+theorem spectral_entropy_eight_powers_two_of_0 :
+    |spectralEntropy (eight_powers_two_of_0.map (↑) : List ℝ) - ((1559071313985003 / 2251799813685248 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  spectralEntropy_within (n := 8)
+    (fractions := [21617278211378380 / 281024616747918953, 82866233143617120 / 281024616747918953, 5404319552844595 / 281024616747918953, 39631676720860368 / 281024616747918953, 16212958658533786 / 281024616747918953, 8868626958514208 / 21617278211378381])
+    (bounds := [((-12824746787307683911563901 / 5000000000000000000000000 : ℚ), (-25649493574615367823127801 / 10000000000000000000000000 : ℚ)), ((-6106073053802210662719883 / 5000000000000000000000000 : ℚ), (-2442429221520884265087953 / 2000000000000000000000000 : ℚ)), ((-9878109296453568502868111 / 2500000000000000000000000 : ℚ), (-39512437185814274011472443 / 10000000000000000000000000 : ℚ)), ((-19588135538912211213123871 / 10000000000000000000000000 : ℚ), (-1958813553891221121312387 / 1000000000000000000000000 : ℚ)), ((-28526314299133176480729423 / 10000000000000000000000000 : ℚ), (-14263157149566588240364711 / 5000000000000000000000000 : ℚ)), ((-1781945847779730287041023 / 2000000000000000000000000 : ℚ), (-4454864619449325717602557 / 5000000000000000000000000 : ℚ))])
+    (count := ((20794415416798359282516963 / 10000000000000000000000000 : ℚ), (5198603854199589820629241 / 2500000000000000000000000 : ℚ)))
+    (by decide +kernel) (by decide +kernel)
+    (.cons spectral_entropy_share_0_eight_powers_two_of_0 (.cons spectral_entropy_share_1_eight_powers_two_of_0 (.cons spectral_entropy_share_2_eight_powers_two_of_0 (.cons spectral_entropy_share_3_eight_powers_two_of_0 (.cons spectral_entropy_share_4_eight_powers_two_of_0 (.cons spectral_entropy_share_5_eight_powers_two_of_0 .nil))))))
+    logarithm_of_8_over_1 (by decide +kernel) (by decide +kernel)
+
+def six_equal_powers : List ℚ :=
+  (List.replicate 6 [(3152519739159347 / 4503599627370496 : ℚ)]).flatten
+
+set_option maxHeartbeats 0 in
+theorem spectral_entropy_share_0_six_equal_powers :
+    Between (Real.log ((1 / 6 : ℚ) : ℝ)) ((-8958797346140275004062387 / 5000000000000000000000000 : ℚ), (-17917594692280550008124773 / 10000000000000000000000000 : ℚ)) := by
+  have lower : (-8958797346140275004062387 / 5000000000000000000000000 : ℝ) ≤ Real.log (83333333333333333333333333333 / 500000000000000000000000000000) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (166666666666666666666666666667 / 1000000000000000000000000000000) ≤ (-17917594692280550008124773 / 10000000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 83333333333333333333333333333 / 500000000000000000000000000000) (above := 166666666666666666666666666667 / 1000000000000000000000000000000) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+set_option maxHeartbeats 0 in
+theorem logarithm_of_6_over_1 :
+    Between (Real.log ((6 : ℚ) : ℝ)) ((17917594692280550008124773 / 10000000000000000000000000 : ℚ), (8958797346140275004062387 / 5000000000000000000000000 : ℚ)) := by
+  have lower : (17917594692280550008124773 / 10000000000000000000000000 : ℝ) ≤ Real.log (6) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (6) ≤ (8958797346140275004062387 / 5000000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 6) (above := 6) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+theorem spectral_entropy_six_equal_powers :
+    |spectralEntropy (six_equal_powers.map (↑) : List ℝ) - ((1 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+  spectralEntropy_within (n := 6)
+    (fractions := [1 / 6, 1 / 6, 1 / 6, 1 / 6, 1 / 6, 1 / 6])
+    (bounds := [((-8958797346140275004062387 / 5000000000000000000000000 : ℚ), (-17917594692280550008124773 / 10000000000000000000000000 : ℚ)), ((-8958797346140275004062387 / 5000000000000000000000000 : ℚ), (-17917594692280550008124773 / 10000000000000000000000000 : ℚ)), ((-8958797346140275004062387 / 5000000000000000000000000 : ℚ), (-17917594692280550008124773 / 10000000000000000000000000 : ℚ)), ((-8958797346140275004062387 / 5000000000000000000000000 : ℚ), (-17917594692280550008124773 / 10000000000000000000000000 : ℚ)), ((-8958797346140275004062387 / 5000000000000000000000000 : ℚ), (-17917594692280550008124773 / 10000000000000000000000000 : ℚ)), ((-8958797346140275004062387 / 5000000000000000000000000 : ℚ), (-17917594692280550008124773 / 10000000000000000000000000 : ℚ))])
+    (count := ((17917594692280550008124773 / 10000000000000000000000000 : ℚ), (8958797346140275004062387 / 5000000000000000000000000 : ℚ)))
+    (by decide +kernel) (by decide +kernel)
+    (.cons spectral_entropy_share_0_six_equal_powers (.cons spectral_entropy_share_0_six_equal_powers (.cons spectral_entropy_share_0_six_equal_powers (.cons spectral_entropy_share_0_six_equal_powers (.cons spectral_entropy_share_0_six_equal_powers (.cons spectral_entropy_share_0_six_equal_powers .nil))))))
+    logarithm_of_6_over_1 (by decide +kernel) (by decide +kernel)
+
+def eight_powers_one_above_0 : List ℚ :=
+  [(0 : ℚ), (0 : ℚ),
+    (2 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ)]
+
+theorem spectral_entropy_eight_powers_one_above_0 :
+    |spectralEntropy (eight_powers_one_above_0.map (↑) : List ℝ) - ((0 : ℚ) : ℝ)| ≤ ((0 : ℚ) : ℝ) :=
+  spectralEntropy_within (n := 8)
+    (fractions := [1])
+    (bounds := [((0 : ℚ), (0 : ℚ))])
+    (count := ((20794415416798359282516963 / 10000000000000000000000000 : ℚ), (5198603854199589820629241 / 2500000000000000000000000 : ℚ)))
+    (by decide +kernel) (by decide +kernel)
+    (.cons between_log_one .nil)
+    logarithm_of_8_over_1 (by decide +kernel) (by decide +kernel)
 
 end XtractSpec.Records

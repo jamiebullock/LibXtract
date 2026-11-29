@@ -219,6 +219,10 @@ class Bounds:
         return (a[0] + b[0], a[1] + b[1])
 
     @staticmethod
+    def neg(a):
+        return (-a[1], -a[0])
+
+    @staticmethod
     def sub(a, b):
         return (a[0] - b[1], a[1] - b[0])
 
@@ -238,6 +242,10 @@ class Bounds:
         for pair in bounds:
             total = Bounds.add(total, pair)
         return total
+
+    @staticmethod
+    def unit(a):
+        return (max(Fraction(0), min(Fraction(1), a[0])), max(Fraction(0), min(Fraction(1), a[1])))
 
     @staticmethod
     def lean(pair):

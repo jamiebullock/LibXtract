@@ -1206,7 +1206,7 @@
       "description": "Extract the normalised Shannon entropy of a spectrum",
       "definition": "H = -\\frac{1}{\\ln N} \\sum_{k : x_k > 0} p_k \\ln p_k, \\quad p_k = \\frac{x_k}{\\sum_{j : x_j > 0} x_j}, \\text{ limited to } [0, 1]; \\text{ no result when no } x_k > 0",
       "sources": [{"role": "origin", "authors": ["Powell", "Percival"], "year": 1979, "title": "A spectral entropy method for distinguishing regular and irregular motion of Hamiltonian systems", "venue": "Journal of Physics A: Mathematical and General 12(11)", "locator": "equations 2.7 and 2.8", "permalink": "doi:10.1088/0305-4470/12/11/017"}, {"role": "formulation", "authors": ["Inouye", "Shinosaki", "Sakamoto", "Toi", "Ukai", "Iyama", "Katsuda", "Hirano"], "year": 1991, "title": "Quantification of EEG irregularity by use of the entropy of the power spectrum", "venue": "Electroencephalography and Clinical Neurophysiology 79(3)", "locator": "equations 1 and 2, and page 206 for the division by the largest entropy", "permalink": "doi:10.1016/0013-4694(91)90138-T"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "spectral_magnitudes", "unit": "any", "accepts": ["power_bins"], "length": "N >= 2"},
       "arguments": [],
       "result": {"kind": "scalar", "unit": "none", "min": 0, "max": 1}

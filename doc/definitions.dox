@@ -928,7 +928,7 @@ Sources:
 - Origin: Powell and Percival (1979). "A spectral entropy method for distinguishing regular and irregular motion of Hamiltonian systems". Journal of Physics A: Mathematical and General 12(11), equations 2.7 and 2.8. <a href="https://doi.org/10.1088/0305-4470/12/11/017">doi:10.1088/0305-4470/12/11/017</a>
 - Formulation: Inouye, Shinosaki, Sakamoto, Toi, Ukai, Iyama, Katsuda and Hirano (1991). "Quantification of EEG irregularity by use of the entropy of the power spectrum". Electroencephalography and Clinical Neurophysiology 79(3), equations 1 and 2, and page 206 for the division by the largest entropy. <a href="https://doi.org/10.1016/0013-4694(91)90138-T">doi:10.1016/0013-4694(91)90138-T</a>
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_petrosian_fractal_dimension Petrosian Fractal Dimension
 
