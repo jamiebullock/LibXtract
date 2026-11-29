@@ -991,12 +991,12 @@ Validation level 3, certified.
 
 xtract_sample_entropy()
 
-\f[ \mathrm{SampEn} = -\ln \frac{A}{B}, \quad B = \#\{i < j \le N-m : d_m(i,j) \le r\}, \quad A = \#\{i < j \le N-m : d_{m+1}(i,j) \le r\}, \quad d_L(i,j) = \max_{0 \le k < L} |x_{i+k} - x_{j+k}| \f]
+\f[ \mathrm{SampEn} = -\ln \frac{A}{B}, \quad B = \#\{i < j \le N-m : d_m(i,j) \le r\}, \quad A = \#\{i < j \le N-m : d_{m+1}(i,j) \le r\}, \quad d_L(i,j) = \max_{0 \le k < L} |x_{i+k} - x_{j+k}|; \text{ no result when } A = 0 \text{ or } B = 0 \f]
 
 Sources:
 - Origin: Richman and Moorman (2000). "Physiological time-series analysis using approximate entropy and sample entropy". American Journal of Physiology - Heart and Circulatory Physiology 278(6), p. H2042. <a href="https://doi.org/10.1152/ajpheart.2000.278.6.H2039">doi:10.1152/ajpheart.2000.278.6.H2039</a>
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_approximate_entropy Approximate Entropy
 

@@ -1285,9 +1285,9 @@
       "name": "sample_entropy",
       "title": "Sample Entropy",
       "description": "Extract the sample entropy of an input vector",
-      "definition": "\\mathrm{SampEn} = -\\ln \\frac{A}{B}, \\quad B = \\#\\{i < j \\le N-m : d_m(i,j) \\le r\\}, \\quad A = \\#\\{i < j \\le N-m : d_{m+1}(i,j) \\le r\\}, \\quad d_L(i,j) = \\max_{0 \\le k < L} |x_{i+k} - x_{j+k}|",
+      "definition": "\\mathrm{SampEn} = -\\ln \\frac{A}{B}, \\quad B = \\#\\{i < j \\le N-m : d_m(i,j) \\le r\\}, \\quad A = \\#\\{i < j \\le N-m : d_{m+1}(i,j) \\le r\\}, \\quad d_L(i,j) = \\max_{0 \\le k < L} |x_{i+k} - x_{j+k}|; \\text{ no result when } A = 0 \\text{ or } B = 0",
       "sources": [{"role": "origin", "authors": ["Richman", "Moorman"], "year": 2000, "title": "Physiological time-series analysis using approximate entropy and sample entropy", "venue": "American Journal of Physiology - Heart and Circulatory Physiology 278(6)", "locator": "p. H2042", "permalink": "doi:10.1152/ajpheart.2000.278.6.H2039"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "arbitrary_series", "unit": "any", "length": "N >= template_length + 2"},
       "argument_type": "float",
       "arguments": [
