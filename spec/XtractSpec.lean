@@ -8,6 +8,7 @@ import XtractSpec.Bands
 import XtractSpec.Bark
 import XtractSpec.Certificate
 import XtractSpec.Chroma
+import XtractSpec.Constants
 import XtractSpec.Cooccurrence
 import XtractSpec.Correlation
 import XtractSpec.Flatness

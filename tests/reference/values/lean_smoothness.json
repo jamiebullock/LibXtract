@@ -1,12 +1,48 @@
 {
   "source": {
-    "name": "Theorems about the definitions of the irregularity of a spectrum from its smoothness, checked by Lean",
+    "name": "Theorems about the definitions of the smoothness of a spectrum and its irregularity, checked by Lean",
     "version": "Lean 4.36.0, Mathlib v4.36.0",
     "licence": "Zlib, as the library",
     "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Smoothness.lean; written by tests/reference/generate/lean_smoothness.py and checked by Lean's kernel",
     "level": 3
   },
   "records": [
+    {
+      "feature": "smoothness",
+      "data": "five_amplitudes",
+      "expected": [
+        13.376758479241836
+      ],
+      "tolerance": {
+        "relative": 3.11e-15,
+        "reason": "28 roundings, each within 2^-53 relatively: at most 27 times the rounding of the result: the library's expressions carried from the levels, each of which is a call of log10 and a product by 20; a call of log10 is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log10 in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 1.62 units for GNU libc and below one unit for the libraries of Apple and Microsoft, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.smoothness_five_amplitudes"
+    },
+    {
+      "feature": "smoothness",
+      "data": "six_amplitudes_two_at_the_floor",
+      "expected": [
+        619.6536150451699
+      ],
+      "tolerance": {
+        "relative": 1.89e-15,
+        "reason": "17 roundings, each within 2^-53 relatively: at most 16 times the rounding of the result: the library's expressions carried from the levels, each of which is a call of log10 and a product by 20; a call of log10 is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log10 in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 1.62 units for GNU libc and below one unit for the libraries of Apple and Microsoft, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.smoothness_six_amplitudes_two_at_the_floor"
+    },
+    {
+      "feature": "smoothness",
+      "data": "amplitudes_cycle_of_16",
+      "expected": [
+        106.07019779119337
+      ],
+      "tolerance": {
+        "relative": 2e-15,
+        "reason": "18 roundings, each within 2^-53 relatively: at most 17 times the rounding of the result: the library's expressions carried from the levels, each of which is a call of log10 and a product by 20; a call of log10 is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log10 in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 1.62 units for GNU libc and below one unit for the libraries of Apple and Microsoft, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.smoothness_amplitudes_cycle_of_16"
+    },
     {
       "feature": "irregularity_k",
       "arguments": {
