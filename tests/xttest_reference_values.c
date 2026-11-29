@@ -255,6 +255,33 @@ static const double series_tenths_of_both_signs_cycle_cycle[8] = {
 
 static const xttest_reference_series series_tenths_of_both_signs_cycle = {.name = "tenths_of_both_signs_cycle", .prefix = NULL, .prefix_count = 0, .cycle = series_tenths_of_both_signs_cycle_cycle, .cycle_count = 8, .repeats = 5};
 
+static const double series_sixteen_values_three_at_the_threshold_prefix[16] = {
+    0.29999999999999999, 1.2, 0.75, 2.6000000000000001, 1.8999999999999999, 1.2, 3.1000000000000001, 0.40000000000000002,
+    1.05, 1.25, 0.59999999999999998, 1.2, 0.90000000000000002, 2.2000000000000002, 0.14999999999999999, 1.7};
+
+static const xttest_reference_series series_sixteen_values_three_at_the_threshold = {.name = "sixteen_values_three_at_the_threshold", .prefix = series_sixteen_values_three_at_the_threshold_prefix, .prefix_count = 16, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_eight_values_below_the_threshold_prefix[8] = {
+    0.20000000000000001, 1.3999999999999999, 0.65000000000000002, 1.1000000000000001, 0.90000000000000002, 0.34999999999999998, 1.45, 0.80000000000000004};
+
+static const xttest_reference_series series_eight_values_below_the_threshold = {.name = "eight_values_below_the_threshold", .prefix = series_eight_values_below_the_threshold_prefix, .prefix_count = 8, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_tenths_about_a_half_cycle_of_64_prefix[10] = {
+    0.69999999999999996, 0.20000000000000001, 0.90000000000000002, 0.59999999999999998, 0.10000000000000001, 0.40000000000000002, 0.80000000000000004, 0.29999999999999999,
+    0.5, 0.94999999999999996};
+
+static const double series_tenths_about_a_half_cycle_of_64_cycle[6] = {
+    0.40000000000000002, 0.59999999999999998, 0.90000000000000002, 0.10000000000000001, 0.69999999999999996, 0.20000000000000001};
+
+static const xttest_reference_series series_tenths_about_a_half_cycle_of_64 = {.name = "tenths_about_a_half_cycle_of_64", .prefix = series_tenths_about_a_half_cycle_of_64_prefix, .prefix_count = 10, .cycle = series_tenths_about_a_half_cycle_of_64_cycle, .cycle_count = 6, .repeats = 9};
+
+static const double series_twenty_values_of_both_signs_prefix[20] = {
+    -0.40000000000000002, 1.3, 0.69999999999999996, -2.1000000000000001, -0.59999999999999998, 0.25, 1.8, -0.90000000000000002,
+    0.050000000000000003, -1.3999999999999999, 2.2000000000000002, -0.29999999999999999, -0.75, 0.59999999999999998, 1.1000000000000001, -1.7,
+    0.45000000000000001, -0.20000000000000001, 0.90000000000000002, -1.05};
+
+static const xttest_reference_series series_twenty_values_of_both_signs = {.name = "twenty_values_of_both_signs", .prefix = series_twenty_values_of_both_signs_prefix, .prefix_count = 20, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
 static const double series_halves_on_level_edges_prefix[8] = {
     0.0, 1.0, 2.5, 4.0, 3.0, 0.5, 2.0, 1.0};
 
@@ -849,6 +876,24 @@ static const xttest_reference_record records_lean_lags[] = {
 
 static const xttest_reference_source source_lean_lags = {.id = "lean_lags", .name = "Theorems about the definitions of the features of a series against itself at every lag, checked by Lean", .level = 3, .record_count = 6, .records = records_lean_lags};
 
+static const double arguments_lean_lempel_ziv_0[] = {1.2};
+static const double expected_lean_lempel_ziv_0[] = {1.5};
+static const double arguments_lean_lempel_ziv_1[] = {1.5};
+static const double expected_lean_lempel_ziv_1[] = {0.75};
+static const double arguments_lean_lempel_ziv_2[] = {0.5};
+static const double expected_lean_lempel_ziv_2[] = {0.65625};
+static const double arguments_lean_lempel_ziv_3[] = {0.0};
+static const double expected_lean_lempel_ziv_3[] = {1.2965784284662087};
+
+static const xttest_reference_record records_lean_lempel_ziv[] = {
+    {.feature = XTRACT_LEMPEL_ZIV_COMPLEXITY, .series = &series_sixteen_values_three_at_the_threshold, .arguments = arguments_lean_lempel_ziv_0, .expected = expected_lean_lempel_ziv_0, .expected_count = 1, .tolerance = 7.7800000000000002e-16},
+    {.feature = XTRACT_LEMPEL_ZIV_COMPLEXITY, .series = &series_eight_values_below_the_threshold, .arguments = arguments_lean_lempel_ziv_1, .expected = expected_lean_lempel_ziv_1, .expected_count = 1, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_LEMPEL_ZIV_COMPLEXITY, .series = &series_tenths_about_a_half_cycle_of_64, .arguments = arguments_lean_lempel_ziv_2, .expected = expected_lean_lempel_ziv_2, .expected_count = 1, .tolerance = 7.7800000000000002e-16},
+    {.feature = XTRACT_LEMPEL_ZIV_COMPLEXITY, .series = &series_twenty_values_of_both_signs, .arguments = arguments_lean_lempel_ziv_3, .expected = expected_lean_lempel_ziv_3, .expected_count = 1, .tolerance = 1.0000000000000001e-15},
+};
+
+static const xttest_reference_source source_lean_lempel_ziv = {.id = "lean_lempel_ziv", .name = "Theorems about the definitions of the Lempel-Ziv complexity, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_lempel_ziv};
+
 static const double arguments_lean_levels_0[] = {0.0, 4.0, 4.0};
 static const double expected_lean_levels_0[] = {0.0, 1.0, 2.0, 3.0, 3.0, 0.0, 2.0, 1.0};
 static const double arguments_lean_levels_1[] = {0.050000000000000003, 0.90000000000000002, 256.0};
@@ -1372,9 +1417,9 @@ static const xttest_reference_record records_lean_window[] = {
 
 static const xttest_reference_source source_lean_window = {.id = "lean_window", .name = "Theorems about the definitions of a windowed frame, checked by Lean", .level = 3, .record_count = 9, .records = records_lean_window};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_flatness, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_levels, &source_lean_logarithm, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_flatness, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_logarithm, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
 
-const int xttest_reference_source_count = 30;
+const int xttest_reference_source_count = 31;
 
 UTEST(reference, results_agree_with_lean_bands)
 {
@@ -1429,6 +1474,11 @@ UTEST(reference, results_agree_with_lean_hjorth)
 UTEST(reference, results_agree_with_lean_lags)
 {
     xttest_reference_check(&source_lean_lags, utest_result);
+}
+
+UTEST(reference, results_agree_with_lean_lempel_ziv)
+{
+    xttest_reference_check(&source_lean_lempel_ziv, utest_result);
 }
 
 UTEST(reference, results_agree_with_lean_levels)
