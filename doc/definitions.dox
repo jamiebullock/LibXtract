@@ -1008,7 +1008,7 @@ Sources:
 - Origin: Pincus (1991). "Approximate entropy as a measure of system complexity". Proceedings of the National Academy of Sciences of the USA 88(6), equations 1, 2, 6 and 10. <a href="https://doi.org/10.1073/pnas.88.6.2297">doi:10.1073/pnas.88.6.2297</a>
 - Formulation: Richman and Moorman (2000). "Physiological time-series analysis using approximate entropy and sample entropy". American Journal of Physiology - Heart and Circulatory Physiology 278(6), p. H2040. <a href="https://doi.org/10.1152/ajpheart.2000.278.6.H2039">doi:10.1152/ajpheart.2000.278.6.H2039</a>
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_periodicity Periodicity
 
