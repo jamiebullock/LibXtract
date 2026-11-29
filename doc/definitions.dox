@@ -571,13 +571,13 @@ Validation level 3, certified.
 
 xtract_bark_coefficients()
 
-\f[ B_b = \sum_{k=l_b}^{\min(l_{b+1}, N)-1} x_k, \; b = 0, \dots, 24, \quad B_{25} = \sum_{k=l_{25}}^{N-1} x_k, \quad l_b \text{ the band limits given in argv}, \text{ an empty sum } 0 \f]
+\f[ B_b = \sum_{k=l_b}^{\min(l_{b+1}, N)-1} x_k, \; b = 0, \dots, 24, \quad B_{25} = \sum_{k=l_{25}}^{N-1} x_k, \quad l_b \text{ the band limits given in argv}, \text{ an empty sum } 0; \text{ as xtract\_init\_bark gives them for a transform of } T \text{ points at the sample rate } f_s, \; l_b = \left\lfloor \frac{e_b T}{f_s} + \tfrac{1}{2} \right\rfloor, \quad e_b \text{ the edges } 0, 100, 200, 300, 400, 510, 630, 770, 920, 1080, 1270, 1480, 1720, 2000, 2320, 2700, 3150, 3700, 4400, 5300, 6400, 7700, 9500, 12000, 15500, 20500 \text{ Hz} \f]
 
 Sources:
 - Origin: Zwicker (1961). "Subdivision of the audible frequency range into critical bands (Frequenzgruppen)". Journal of the Acoustical Society of America 33(2), table I. <a href="https://doi.org/10.1121/1.1908630">doi:10.1121/1.1908630</a>
 - Formulation: Smith and Abel (1999). "Bark and ERB bilinear transforms". IEEE Transactions on Speech and Audio Processing 7(6), section 3, the table of band edges. <a href="https://doi.org/10.1109/89.799695">doi:10.1109/89.799695</a>
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_peak_spectrum Peak Spectrum
 

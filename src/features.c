@@ -2044,7 +2044,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .description = "Extract bark coefficients from a spectrum",
         .source_count = 2,
         .sources = sources_bark_coefficients,
-        .validation_level = 0,
+        .validation_level = 3,
         .tags = XTRACT_TAG_SOUND,
         .data = {XTRACT_SPECTRAL_MAGNITUDES, XTRACT_UNIT_ANY, 1, accepted_bark_coefficients, 1, "N >= 1"},
         .argc = 1,
