@@ -165,6 +165,11 @@ static const double series_two_frames_of_4_the_first_at_0_prefix[8] = {
 
 static const xttest_reference_series series_two_frames_of_4_the_first_at_0 = {.name = "two_frames_of_4_the_first_at_0", .prefix = series_two_frames_of_4_the_first_at_0_prefix, .prefix_count = 8, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
+static const double series_two_equal_frames_of_4_prefix[8] = {
+    0.69999999999999996, 1.8999999999999999, 0.25, 3.2000000000000002, 0.69999999999999996, 1.8999999999999999, 0.25, 3.2000000000000002};
+
+static const xttest_reference_series series_two_equal_frames_of_4 = {.name = "two_equal_frames_of_4", .prefix = series_two_equal_frames_of_4_prefix, .prefix_count = 8, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
 static const double series_twenty_tenths_for_templates_prefix[20] = {
     0.29999999999999999, 0.5, 0.90000000000000002, 0.40000000000000002, 0.59999999999999998, 1.0, 0.20000000000000001, 0.5,
     0.80000000000000004, 0.29999999999999999, 0.69999999999999996, 1.1000000000000001, 0.40000000000000002, 0.59999999999999998, 0.90000000000000002, 0.20000000000000001,
@@ -874,16 +879,20 @@ static const double arguments_lean_divergence_0[] = {9.9999999999999995e-07};
 static const double expected_lean_divergence_0[] = {20.224348053206477};
 static const double arguments_lean_divergence_1[] = {0.0};
 static const double expected_lean_divergence_1[] = {6.5046623550190281};
-static const double arguments_lean_divergence_2[] = {0.0};
-static const double expected_lean_divergence_2[] = {0.0};
+static const double expected_lean_divergence_2[] = {12.759159976074798};
+static const double arguments_lean_divergence_3[] = {0.0};
+static const double expected_lean_divergence_3[] = {0.0};
+static const double expected_lean_divergence_4[] = {0.0};
 
 static const xttest_reference_record records_lean_divergence[] = {
     {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_two_frames_of_8_with_a_rise_from_below_0, .arguments = arguments_lean_divergence_0, .expected = expected_lean_divergence_0, .expected_count = 1, .tolerance = 1.2300000000000001e-15},
     {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_two_frames_of_6_above_0, .arguments = arguments_lean_divergence_1, .expected = expected_lean_divergence_1, .expected_count = 1, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_two_frames_of_4_the_first_at_0, .arguments = arguments_lean_divergence_2, .expected = expected_lean_divergence_2, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_ITAKURA_SAITO_DIVERGENCE, .series = &series_two_frames_of_6_above_0, .arguments = NULL, .expected = expected_lean_divergence_2, .expected_count = 1, .tolerance = 8.8900000000000005e-16},
+    {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_two_frames_of_4_the_first_at_0, .arguments = arguments_lean_divergence_3, .expected = expected_lean_divergence_3, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_ITAKURA_SAITO_DIVERGENCE, .series = &series_two_equal_frames_of_4, .arguments = NULL, .expected = expected_lean_divergence_4, .expected_count = 1, .tolerance = 0.0},
 };
 
-static const xttest_reference_source source_lean_divergence = {.id = "lean_divergence", .name = "Theorems about the definitions of the modified Kullback-Leibler divergence of two frames, checked by Lean", .level = 3, .record_count = 3, .records = records_lean_divergence};
+static const xttest_reference_source source_lean_divergence = {.id = "lean_divergence", .name = "Theorems about the definitions of the modified Kullback-Leibler divergence and the Itakura-Saito divergence of two frames, checked by Lean", .level = 3, .record_count = 5, .records = records_lean_divergence};
 
 static const double arguments_lean_entropy_0[] = {2.0, 0.25};
 static const double expected_lean_entropy_0[] = {0.11247798342669028};

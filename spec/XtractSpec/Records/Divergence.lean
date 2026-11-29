@@ -9,7 +9,7 @@ import XtractSpec.Divergence
 import XtractSpec.Interval
 
 /-!
-# Certified values of the modified Kullback-Leibler divergence of two frames
+# Certified values of the modified Kullback-Leibler divergence and the Itakura-Saito divergence of two frames
 
 Written by `tests/reference/generate/lean_divergence.py` with the records of
 `tests/reference/values/lean_divergence.json`. Each list is the series of that
@@ -186,6 +186,45 @@ theorem modified_kullback_leibler_two_frames_of_6_above_0 :
     (.cons modified_kullback_leibler_0_two_frames_of_6_above_0 (.cons modified_kullback_leibler_1_two_frames_of_6_above_0 (.cons modified_kullback_leibler_2_two_frames_of_6_above_0 (.cons modified_kullback_leibler_3_two_frames_of_6_above_0 (.cons modified_kullback_leibler_4_two_frames_of_6_above_0 (.cons modified_kullback_leibler_5_two_frames_of_6_above_0 .nil))))))
     (by decide +kernel)
 
+set_option maxHeartbeats 0 in
+theorem itakura_saito_0_two_frames_of_6_above_0 :
+    Between (Real.log ((2 : ℚ) : ℝ)) ((6931471805599453094172321 / 10000000000000000000000000 : ℚ), (3465735902799726547086161 / 5000000000000000000000000 : ℚ)) := by
+  have lower : (6931471805599453094172321 / 10000000000000000000000000 : ℝ) ≤ Real.log (2) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (2) ≤ (3465735902799726547086161 / 5000000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 2) (above := 2) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+set_option maxHeartbeats 0 in
+theorem itakura_saito_1_two_frames_of_6_above_0 :
+    Between (Real.log ((1 / 2 : ℚ) : ℝ)) ((-3465735902799726547086161 / 5000000000000000000000000 : ℚ), (-6931471805599453094172321 / 10000000000000000000000000 : ℚ)) := by
+  have lower : (-3465735902799726547086161 / 5000000000000000000000000 : ℝ) ≤ Real.log (1 / 2) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (1 / 2) ≤ (-6931471805599453094172321 / 10000000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 1 / 2) (above := 1 / 2) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+set_option maxHeartbeats 0 in
+theorem itakura_saito_3_two_frames_of_6_above_0 :
+    Between (Real.log ((55844635379394152 / 3602879701896397 : ℚ) : ℝ)) ((27408400239252009096516977 / 10000000000000000000000000 : ℚ), (13704200119626004548258489 / 5000000000000000000000000 : ℚ)) := by
+  have lower : (27408400239252009096516977 / 10000000000000000000000000 : ℝ) ≤ Real.log (7749999999999999791833182882783 / 500000000000000000000000000000) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (15499999999999999583666365765567 / 1000000000000000000000000000000) ≤ (13704200119626004548258489 / 5000000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 7749999999999999791833182882783 / 500000000000000000000000000000) (above := 15499999999999999583666365765567 / 1000000000000000000000000000000) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+theorem itakura_saito_divergence_two_frames_of_6_above_0 :
+    |itakuraSaitoDivergence (two_frames_of_6_above_0.map (↑) : List ℝ) - ((897846064278297 / 70368744177664 : ℚ) : ℝ)| ≤ ((1 / 1125899906842624 : ℚ) : ℝ) :=
+  itakuraSaitoDivergence_within
+    (ratios := [2, 1 / 2, 1, 2, 1 / 2, 55844635379394152 / 3602879701896397])
+    (bounds := [((6931471805599453094172321 / 10000000000000000000000000 : ℚ), (3465735902799726547086161 / 5000000000000000000000000 : ℚ)), ((-3465735902799726547086161 / 5000000000000000000000000 : ℚ), (-6931471805599453094172321 / 10000000000000000000000000 : ℚ)), ((0 : ℚ), (0 : ℚ)), ((6931471805599453094172321 / 10000000000000000000000000 : ℚ), (3465735902799726547086161 / 5000000000000000000000000 : ℚ)), ((-3465735902799726547086161 / 5000000000000000000000000 : ℚ), (-6931471805599453094172321 / 10000000000000000000000000 : ℚ)), ((27408400239252009096516977 / 10000000000000000000000000 : ℚ), (13704200119626004548258489 / 5000000000000000000000000 : ℚ))])
+    (by decide +kernel)
+    (.cons itakura_saito_0_two_frames_of_6_above_0 (.cons itakura_saito_1_two_frames_of_6_above_0 (.cons between_log_one (.cons itakura_saito_0_two_frames_of_6_above_0 (.cons itakura_saito_1_two_frames_of_6_above_0 (.cons itakura_saito_3_two_frames_of_6_above_0 .nil))))))
+    (by decide +kernel)
+
 def two_frames_of_4_the_first_at_0 : List ℚ :=
   [(0 : ℚ), (0 : ℚ),
     (0 : ℚ), (0 : ℚ),
@@ -199,6 +238,21 @@ theorem modified_kullback_leibler_two_frames_of_4_the_first_at_0 :
     (bounds := [])
     (by decide +kernel)
      .nil
+    (by decide +kernel)
+
+def two_equal_frames_of_4 : List ℚ :=
+  [(3152519739159347 / 4503599627370496 : ℚ), (4278419646001971 / 2251799813685248 : ℚ),
+    (1 / 4 : ℚ), (3602879701896397 / 1125899906842624 : ℚ),
+    (3152519739159347 / 4503599627370496 : ℚ), (4278419646001971 / 2251799813685248 : ℚ),
+    (1 / 4 : ℚ), (3602879701896397 / 1125899906842624 : ℚ)]
+
+theorem itakura_saito_divergence_two_equal_frames_of_4 :
+    |itakuraSaitoDivergence (two_equal_frames_of_4.map (↑) : List ℝ) - ((0 : ℚ) : ℝ)| ≤ ((0 : ℚ) : ℝ) :=
+  itakuraSaitoDivergence_within
+    (ratios := [1, 1, 1, 1])
+    (bounds := [((0 : ℚ), (0 : ℚ)), ((0 : ℚ), (0 : ℚ)), ((0 : ℚ), (0 : ℚ)), ((0 : ℚ), (0 : ℚ))])
+    (by decide +kernel)
+    (.cons between_log_one (.cons between_log_one (.cons between_log_one (.cons between_log_one .nil))))
     (by decide +kernel)
 
 end XtractSpec.Records
