@@ -627,6 +627,17 @@ static const double series_tenths_cycle_ending_at_its_peak_cycle[8] = {
 
 static const xttest_reference_series series_tenths_cycle_ending_at_its_peak = {.name = "tenths_cycle_ending_at_its_peak", .prefix = NULL, .prefix_count = 0, .cycle = series_tenths_cycle_ending_at_its_peak_cycle, .cycle_count = 8, .repeats = 125};
 
+static const double series_seven_values_of_both_signs_prefix[7] = {
+    0.80000000000000004, -1.3, 2.5, 0.45000000000000001, -0.69999999999999996, 1.8999999999999999, -2.2000000000000002};
+
+static const xttest_reference_series series_seven_values_of_both_signs = {.name = "seven_values_of_both_signs", .prefix = series_seven_values_of_both_signs_prefix, .prefix_count = 7, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_ten_values_of_both_signs_prefix[10] = {
+    1.7, -0.40000000000000002, 0.94999999999999996, 2.2999999999999998, -1.6000000000000001, 0.20000000000000001, -2.7999999999999998, 1.1000000000000001,
+    0.65000000000000002, -0.90000000000000002};
+
+static const xttest_reference_series series_ten_values_of_both_signs = {.name = "ten_values_of_both_signs", .prefix = series_ten_values_of_both_signs_prefix, .prefix_count = 10, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
 static const int arguments_lean_bands_0[] = {0, 5, 1, 1};
 static const double expected_lean_bands_0[] = {2.0, 2.125, 2.625, 1.125, 3.25};
 static const int arguments_lean_bands_1[] = {33, 4, 0, 1};
@@ -1285,9 +1296,42 @@ static const xttest_reference_record records_lean_temporal[] = {
 
 static const xttest_reference_source source_lean_temporal = {.id = "lean_temporal", .name = "Theorems about the definitions of the features of the shape of a series over time, checked by Lean", .level = 3, .record_count = 16, .records = records_lean_temporal};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_flatness, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_levels, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal};
+static const double parameters_lean_window_0[] = {7, 1};
+static const double expected_lean_window_0[] = {0.064000000000000001, -0.40300000000000002, 1.925, 0.45000000000000001, -0.53899999999999992, 0.58899999999999997, -0.17600000000000002};
+static const double parameters_lean_window_1[] = {7, 2};
+static const double expected_lean_window_1[] = {0.0, -0.32500000000000001, 1.875, 0.45000000000000001, -0.52499999999999991, 0.47499999999999998, 0.0};
+static const double parameters_lean_window_2[] = {7, 3};
+static const double expected_lean_window_2[] = {0.0, -0.43333333333333335, 1.6666666666666667, 0.45000000000000001, -0.46666666666666662, 0.6333333333333333, 0.0};
+static const double parameters_lean_window_3[] = {7, 4};
+static const double expected_lean_window_3[] = {0.1142857142857143, -0.55714285714285716, 1.7857142857142858, 0.45000000000000001, -0.49999999999999994, 0.81428571428571428, -0.31428571428571433};
+static const double parameters_lean_window_4[] = {7, 5};
+static const double expected_lean_window_4[] = {0.0, -0.35100000000000003, 1.825, 0.45000000000000001, -0.51100000000000001, 0.51300000000000001, 0.0};
+static const double parameters_lean_window_5[] = {7, 6};
+static const double expected_lean_window_5[] = {0.0, -0.16900000000000001, 1.575, 0.45000000000000001, -0.44099999999999995, 0.247, 0.0};
+static const double parameters_lean_window_6[] = {7, 8};
+static const double expected_lean_window_6[] = {4.8000000000000001e-05, -0.0723385, 1.3014375, 0.45000000000000001, -0.36440249999999996, 0.1057255, -0.00013200000000000001};
+static const double parameters_lean_window_7[] = {10, 3};
+static const double expected_lean_window_7[] = {0.0, -0.088888888888888892, 0.42222222222222222, 1.5333333333333332, -1.4222222222222223, 0.17777777777777778, -1.8666666666666665, 0.48888888888888893, 0.14444444444444446, 0.0};
+static const double parameters_lean_window_8[] = {10, 4};
+static const double expected_lean_window_8[] = {0.16999999999999998, -0.12000000000000001, 0.47499999999999998, 1.6099999999999999, -1.4400000000000002, 0.18000000000000002, -1.96, 0.55000000000000004, 0.19500000000000001, -0.089999999999999997};
 
-const int xttest_reference_source_count = 27;
+static const xttest_reference_record records_lean_window[] = {
+    {.feature = XTRACT_WINDOWED, .series = &series_seven_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_0, .expected = expected_lean_window_0, .expected_count = 7, .tolerance = 1.6699999999999999e-15},
+    {.feature = XTRACT_WINDOWED, .series = &series_seven_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_1, .expected = expected_lean_window_1, .expected_count = 7, .tolerance = 1.6699999999999999e-15},
+    {.feature = XTRACT_WINDOWED, .series = &series_seven_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_2, .expected = expected_lean_window_2, .expected_count = 7, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_WINDOWED, .series = &series_seven_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_3, .expected = expected_lean_window_3, .expected_count = 7, .tolerance = 4.4500000000000003e-16},
+    {.feature = XTRACT_WINDOWED, .series = &series_seven_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_4, .expected = expected_lean_window_4, .expected_count = 7, .tolerance = 1.4500000000000001e-15},
+    {.feature = XTRACT_WINDOWED, .series = &series_seven_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_5, .expected = expected_lean_window_5, .expected_count = 7, .tolerance = 2.5600000000000002e-15},
+    {.feature = XTRACT_WINDOWED, .series = &series_seven_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_6, .expected = expected_lean_window_6, .expected_count = 7, .tolerance = 3.7799999999999999e-15},
+    {.feature = XTRACT_WINDOWED, .series = &series_ten_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_7, .expected = expected_lean_window_7, .expected_count = 10, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_WINDOWED, .series = &series_ten_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_8, .expected = expected_lean_window_8, .expected_count = 10, .tolerance = 4.4500000000000003e-16},
+};
+
+static const xttest_reference_source source_lean_window = {.id = "lean_window", .name = "Theorems about the definitions of a windowed frame, checked by Lean", .level = 3, .record_count = 9, .records = records_lean_window};
+
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_flatness, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_levels, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
+
+const int xttest_reference_source_count = 28;
 
 UTEST(reference, results_agree_with_lean_bands)
 {
@@ -1422,4 +1466,9 @@ UTEST(reference, results_agree_with_lean_subframes)
 UTEST(reference, results_agree_with_lean_temporal)
 {
     xttest_reference_check(&source_lean_temporal, utest_result);
+}
+
+UTEST(reference, results_agree_with_lean_window)
+{
+    xttest_reference_check(&source_lean_window, utest_result);
 }

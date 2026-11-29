@@ -1,0 +1,233 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of a windowed frame, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Window.lean; written by tests/reference/generate/lean_window.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "windowed",
+      "data": "seven_values_of_both_signs",
+      "arguments": {
+        "window": {
+          "length": 7,
+          "type": 1
+        }
+      },
+      "expected": [
+        0.064,
+        -0.403,
+        1.925,
+        0.45,
+        -0.5389999999999999,
+        0.589,
+        -0.17600000000000002
+      ],
+      "tolerance": {
+        "relative": 1.67e-15,
+        "reason": "15 roundings, each within 2^-53 relatively: at most 14 times the rounding of the largest product: the library's expressions carried from the exact values, with each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.windowed_hamming_seven_values_of_both_signs"
+    },
+    {
+      "feature": "windowed",
+      "data": "seven_values_of_both_signs",
+      "arguments": {
+        "window": {
+          "length": 7,
+          "type": 2
+        }
+      },
+      "expected": [
+        0.0,
+        -0.325,
+        1.875,
+        0.45,
+        -0.5249999999999999,
+        0.475,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 1.67e-15,
+        "reason": "15 roundings, each within 2^-53 relatively: at most 14 times the rounding of the largest product: the library's expressions carried from the exact values, with each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.windowed_hann_seven_values_of_both_signs"
+    },
+    {
+      "feature": "windowed",
+      "data": "seven_values_of_both_signs",
+      "arguments": {
+        "window": {
+          "length": 7,
+          "type": 3
+        }
+      },
+      "expected": [
+        0.0,
+        -0.43333333333333335,
+        1.6666666666666667,
+        0.45,
+        -0.4666666666666666,
+        0.6333333333333333,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: at most 4 times the rounding of the largest product: the library's expressions carried from the exact values; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.windowed_bartlett_seven_values_of_both_signs"
+    },
+    {
+      "feature": "windowed",
+      "data": "seven_values_of_both_signs",
+      "arguments": {
+        "window": {
+          "length": 7,
+          "type": 4
+        }
+      },
+      "expected": [
+        0.1142857142857143,
+        -0.5571428571428572,
+        1.7857142857142858,
+        0.45,
+        -0.49999999999999994,
+        0.8142857142857143,
+        -0.31428571428571433
+      ],
+      "tolerance": {
+        "relative": 4.45e-16,
+        "reason": "4 roundings, each within 2^-53 relatively: at most 3 times the rounding of the largest product: the library's expressions carried from the exact values; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.windowed_triangular_seven_values_of_both_signs"
+    },
+    {
+      "feature": "windowed",
+      "data": "seven_values_of_both_signs",
+      "arguments": {
+        "window": {
+          "length": 7,
+          "type": 5
+        }
+      },
+      "expected": [
+        0.0,
+        -0.35100000000000003,
+        1.825,
+        0.45,
+        -0.511,
+        0.513,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 1.45e-15,
+        "reason": "13 roundings, each within 2^-53 relatively: at most 12 times the rounding of the largest product: the library's expressions carried from the exact values, with each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.windowed_bartlett_hann_seven_values_of_both_signs"
+    },
+    {
+      "feature": "windowed",
+      "data": "seven_values_of_both_signs",
+      "arguments": {
+        "window": {
+          "length": 7,
+          "type": 6
+        }
+      },
+      "expected": [
+        0.0,
+        -0.169,
+        1.575,
+        0.45,
+        -0.44099999999999995,
+        0.247,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 2.56e-15,
+        "reason": "23 roundings, each within 2^-53 relatively: at most 22 times the rounding of the largest product: the library's expressions carried from the exact values, with each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.windowed_blackman_seven_values_of_both_signs"
+    },
+    {
+      "feature": "windowed",
+      "data": "seven_values_of_both_signs",
+      "arguments": {
+        "window": {
+          "length": 7,
+          "type": 8
+        }
+      },
+      "expected": [
+        4.8e-05,
+        -0.0723385,
+        1.3014375,
+        0.45,
+        -0.36440249999999996,
+        0.1057255,
+        -0.000132
+      ],
+      "tolerance": {
+        "relative": 3.78e-15,
+        "reason": "34 roundings, each within 2^-53 relatively: at most 33 times the rounding of the largest product: the library's expressions carried from the exact values, with each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.windowed_blackman_harris_seven_values_of_both_signs"
+    },
+    {
+      "feature": "windowed",
+      "data": "ten_values_of_both_signs",
+      "arguments": {
+        "window": {
+          "length": 10,
+          "type": 3
+        }
+      },
+      "expected": [
+        0.0,
+        -0.08888888888888889,
+        0.4222222222222222,
+        1.5333333333333332,
+        -1.4222222222222223,
+        0.17777777777777778,
+        -1.8666666666666665,
+        0.48888888888888893,
+        0.14444444444444446,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: at most 4 times the rounding of the largest product: the library's expressions carried from the exact values; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.windowed_bartlett_ten_values_of_both_signs"
+    },
+    {
+      "feature": "windowed",
+      "data": "ten_values_of_both_signs",
+      "arguments": {
+        "window": {
+          "length": 10,
+          "type": 4
+        }
+      },
+      "expected": [
+        0.16999999999999998,
+        -0.12000000000000001,
+        0.475,
+        1.6099999999999999,
+        -1.4400000000000002,
+        0.18000000000000002,
+        -1.96,
+        0.55,
+        0.195,
+        -0.09
+      ],
+      "tolerance": {
+        "relative": 4.45e-16,
+        "reason": "4 roundings, each within 2^-53 relatively: at most 3 times the rounding of the largest product: the library's expressions carried from the exact values; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.windowed_triangular_ten_values_of_both_signs"
+    }
+  ]
+}

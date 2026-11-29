@@ -724,7 +724,7 @@ Sources:
 - Origin: Harris (1978). "On the use of windows for harmonic analysis with the discrete Fourier transform". Proceedings of the IEEE 66(1), equations 23a, 28a, 30b, 32, 33, 44a and 46a, and table I. <a href="https://doi.org/10.1109/PROC.1978.10837">doi:10.1109/PROC.1978.10837</a>
 - Formulation: Ha and Pearce (1989). "A new window and comparison to standard windows". IEEE Transactions on Acoustics, Speech, and Signal Processing 37(2), equation 6, the Bartlett-Hann window. <a href="https://doi.org/10.1109/29.21693">doi:10.1109/29.21693</a>
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_smoothed Smoothed frame
 

@@ -1,0 +1,181 @@
+/- Part of LibXtract
+ -
+ - SPDX-FileCopyrightText: 2026 Jamie Bullock
+ - SPDX-License-Identifier: Zlib
+ -/
+import Mathlib
+
+/-!
+# A windowed frame
+
+The definition in `src/features.json` of `windowed`: each value of the data
+times the value of a window at its place, with the window as
+`xtract_init_window()` builds it for a length and a type. A record of
+reference values gives those two numbers, and the theorems here are about the
+window and the product together. The types have the numbers that the
+library gives them: 0 Gauss, 1 Hamming, 2 Hann, 3 Bartlett, 4 triangular,
+5 Bartlett-Hann, 6 Blackman, 7 Kaiser and 8 Blackman-Harris.
+
+The Bartlett and the triangular window are rational at every length. The
+five windows with cosines are rational where the cosines are, and a window of
+seven values has its angles at multiples of a sixth of a turn, whose cosines
+are 1, 1/2, -1/2 and -1. The Gauss and the Kaiser window are defined here and
+no theorem gives a value of theirs.
+
+A definition is the library's only where the library builds a window, which
+is from a length of 2: a window of one value divides by zero here.
+-/
+
+namespace XtractSpec
+
+section Field
+
+variable {α : Type*} [Field α]
+
+/-- Each value of the data times the value of the window at its place. -/
+def windowed (window xs : List α) : List α :=
+  List.zipWith (· * ·) xs window
+
+end Field
+
+section Ordered
+
+variable {α : Type*} [Field α] [LinearOrder α]
+
+/-- The window of the library's type number, of `count` values, with `cosine m n` for the
+cosine of `m` times the angle `2 π n / (count - 1)`. Types 0 and 7, the Gauss and the Kaiser
+window, are not a sum of cosines and have no value here. -/
+def windowWith (cosine : ℕ → ℕ → α) (type count : ℕ) : List α :=
+  (List.range count).map fun n =>
+    match type with
+    | 1 => 27 / 50 - 23 / 50 * cosine 1 n
+    | 2 => 1 / 2 * (1 - cosine 1 n)
+    | 3 => 1 - |2 * (n : α) / ((count : α) - 1) - 1|
+    | 4 => 2 / (count : α) * ((count : α) / 2 - |(n : α) - ((count : α) - 1) / 2|)
+    | 5 => 31 / 50 - 12 / 25 * |(n : α) / ((count : α) - 1) - 1 / 2| - 19 / 50 * cosine 1 n
+    | 6 => 21 / 50 - 1 / 2 * cosine 1 n + 2 / 25 * cosine 2 n
+    | 8 => 287 / 800 - 48829 / 100000 * cosine 1 n + 883 / 6250 * cosine 2 n
+        - 73 / 6250 * cosine 3 n
+    | _ => 0
+
+end Ordered
+
+/-- The cosine of `m` times the angle of value `n` of a window of `count` values. -/
+noncomputable def windowCosine (count m n : ℕ) : ℝ :=
+  Real.cos (m * (2 * Real.pi * n / ((count : ℝ) - 1)))
+
+/-- The modified Bessel function of the first kind and order 0, by its power series. -/
+noncomputable def besselI0 (x : ℝ) : ℝ :=
+  ∑' k : ℕ, ((x / 2) ^ k / (k.factorial : ℝ)) ^ 2
+
+/-- The window of the library's type number, of `count` values. -/
+noncomputable def window (type count : ℕ) : List ℝ :=
+  match type with
+  | 0 => (List.range count).map fun n =>
+      Real.exp (-(1 / 2) * (((n : ℝ) - ((count : ℝ) - 1) / 2) / (2 / 5 * ((count : ℝ) - 1) / 2)) ^ 2)
+  | 7 => (List.range count).map fun n =>
+      besselI0 (3 * Real.pi * Real.sqrt (1 - (2 * (n : ℝ) / ((count : ℝ) - 1) - 1) ^ 2)) /
+        besselI0 (3 * Real.pi)
+  | type => windowWith (windowCosine count) type count
+
+/-- The cosine of each multiple of a sixth of a turn, by the multiple modulo 6. -/
+def sixthCosine (k : ℕ) : ℚ :=
+  match k % 6 with
+  | 0 => 1
+  | 1 => 1 / 2
+  | 2 => -1 / 2
+  | 3 => -1
+  | 4 => -1 / 2
+  | _ => 1 / 2
+
+/-! ## Evaluation over ℚ -/
+
+theorem cos_nat_mul_pi_div_three (k : ℕ) :
+    Real.cos (k * (Real.pi / 3)) = (sixthCosine k : ℝ) := by
+  have split : (k : ℝ) * (Real.pi / 3) = (k % 6 : ℕ) * (Real.pi / 3) + (k / 6 : ℕ) * (2 * Real.pi) := by
+    have := Nat.mod_add_div k 6
+    have cast : (k : ℝ) = ((k % 6 : ℕ) : ℝ) + 6 * ((k / 6 : ℕ) : ℝ) := by exact_mod_cast this.symm
+    rw [cast]
+    ring
+  rw [split, Real.cos_add_nat_mul_two_pi]
+  have bound : k % 6 < 6 := Nat.mod_lt _ (by norm_num)
+  unfold sixthCosine
+  interval_cases h : k % 6
+  · simp
+  · simp [Real.cos_pi_div_three]
+  · have : ((2 : ℕ) : ℝ) * (Real.pi / 3) = Real.pi - Real.pi / 3 := by push_cast; ring
+    rw [this, Real.cos_pi_sub, Real.cos_pi_div_three]
+    norm_num
+  · have : ((3 : ℕ) : ℝ) * (Real.pi / 3) = Real.pi := by push_cast; ring
+    rw [this, Real.cos_pi]
+    norm_num
+  · have : ((4 : ℕ) : ℝ) * (Real.pi / 3) = Real.pi / 3 + Real.pi := by push_cast; ring
+    rw [this, Real.cos_add_pi, Real.cos_pi_div_three]
+    norm_num
+  · have : ((5 : ℕ) : ℝ) * (Real.pi / 3) = 2 * Real.pi - Real.pi / 3 := by push_cast; ring
+    rw [this, Real.cos_two_pi_sub, Real.cos_pi_div_three]
+    norm_num
+
+/-- In a window of seven values the angle is a multiple of a sixth of a turn. -/
+theorem windowCosine_seven (m n : ℕ) : windowCosine 7 m n = (sixthCosine (m * n) : ℝ) := by
+  rw [← cos_nat_mul_pi_div_three]
+  unfold windowCosine
+  congr 1
+  push_cast
+  ring
+
+theorem windowWith_cast (cosine : ℕ → ℕ → ℚ) (type count : ℕ) :
+    windowWith (fun m n => (cosine m n : ℝ)) type count =
+      (windowWith cosine type count).map (↑) := by
+  simp only [windowWith, List.map_map]
+  apply List.map_congr_left
+  intro n _
+  simp only [Function.comp_apply]
+  split <;> push_cast <;> rfl
+
+/-- A window of seven values of a type that is a sum of cosines has rational values. -/
+theorem window_seven_cast {type : ℕ} (h : type ≠ 0 ∧ type ≠ 7) :
+    window type 7 = (windowWith (fun m n => sixthCosine (m * n)) type 7).map (↑) := by
+  rw [← windowWith_cast]
+  have cosines : windowCosine 7 = fun m n => (sixthCosine (m * n) : ℝ) := by
+    funext m n
+    exact windowCosine_seven m n
+  unfold window
+  split
+  · exact absurd rfl h.1
+  · exact absurd rfl h.2
+  · rw [cosines]
+
+/-- The Bartlett and the triangular window have rational values at every count. -/
+theorem window_cast_of_no_cosine {type : ℕ} (h : type = 3 ∨ type = 4) (count : ℕ) :
+    window type count = (windowWith (fun _ _ => (0 : ℚ)) type count).map (↑) := by
+  rw [← windowWith_cast]
+  rcases h with rfl | rfl <;> rfl
+
+theorem windowed_cast (window xs : List ℚ) :
+    windowed (window.map (↑) : List ℝ) (xs.map (↑)) = (windowed window xs).map (↑) := by
+  simp only [windowed, List.zipWith_map_left, List.zipWith_map_right, List.map_zipWith]
+  congr 1
+
+/-- The data times a window whose values are rational. -/
+theorem windowed_of_rat {window : List ℝ} {rational : List ℚ} (h : window = rational.map (↑))
+    (xs : List ℚ) : windowed window (xs.map (↑)) = (windowed rational xs).map (↑) := by
+  rw [h, windowed_cast]
+
+/-!
+## Symmetry
+
+A window of seven values of each type that is a sum of cosines reads the same
+from either end.
+-/
+
+theorem window_seven_reverse {type : ℕ} (h : type ∈ [1, 2, 3, 4, 5, 6, 8]) :
+    (window type 7).reverse = window type 7 := by
+  have types : type ≠ 0 ∧ type ≠ 7 := by
+    constructor <;> rintro rfl <;> simp at h
+  rw [window_seven_cast types, ← List.map_reverse]
+  congr 1
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at h
+  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+
+end XtractSpec
