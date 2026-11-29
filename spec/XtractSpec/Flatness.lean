@@ -3,7 +3,7 @@
  - SPDX-FileCopyrightText: 2026 Jamie Bullock
  - SPDX-License-Identifier: Zlib
  -/
-import Mathlib
+import XtractSpec.Certificate
 
 /-!
 # The flatness of a spectrum
@@ -90,15 +90,6 @@ theorem flatnessDb_zero : flatnessDb 0 = 10 * Real.log 2 * (Real.log 10)⁻¹ - 
   rw [Real.log_div (by norm_num) (by positivity), Real.log_pow]
   field_simp
   ring
-
-/-- A value between two rationals is within a bound of an expected value that the two are
-within the bound of. -/
-theorem within_of_between {x : ℝ} {d ε lo hi : ℚ} (lower : (lo : ℝ) ≤ x) (upper : x ≤ (hi : ℝ))
-    (hd : d - ε ≤ lo ∧ hi ≤ d + ε) : |x - (d : ℝ)| ≤ (ε : ℝ) := by
-  have low : (d : ℝ) - ε ≤ lo := by exact_mod_cast hd.1
-  have high : (hi : ℝ) ≤ d + ε := by exact_mod_cast hd.2
-  rw [abs_le]
-  constructor <;> linarith
 
 /-- A flatness above 0 is within a bound of an expected value when two rationals that have
 its level in decibels between them are. -/

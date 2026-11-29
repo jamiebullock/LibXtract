@@ -1026,6 +1026,18 @@ static const xttest_reference_record records_lean_smoothing[] = {
 
 static const xttest_reference_source source_lean_smoothing = {.id = "lean_smoothing", .name = "Theorems about the definitions of the features that smooth a series by a weighted recursion, checked by Lean", .level = 3, .record_count = 6, .records = records_lean_smoothing};
 
+static const double arguments_lean_smoothness_0[] = {11.48};
+static const double expected_lean_smoothness_0[] = {1.0599418880619547};
+static const double arguments_lean_smoothness_1[] = {0.29999999999999999};
+static const double expected_lean_smoothness_1[] = {-0.52287874528033762};
+
+static const xttest_reference_record records_lean_smoothness[] = {
+    {.feature = XTRACT_IRREGULARITY_K, .series = NULL, .arguments = arguments_lean_smoothness_0, .expected = expected_lean_smoothness_0, .expected_count = 1, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_IRREGULARITY_K, .series = NULL, .arguments = arguments_lean_smoothness_1, .expected = expected_lean_smoothness_1, .expected_count = 1, .tolerance = 5.5599999999999996e-16},
+};
+
+static const xttest_reference_source source_lean_smoothness = {.id = "lean_smoothness", .name = "Theorems about the definitions of the irregularity of a spectrum from its smoothness, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_smoothness};
+
 static const double arguments_lean_spectra_0[] = {172.265625};
 static const double expected_lean_spectra_0[] = {13.0, 2.5, 0.0, 3.125, 0.0, 172.265625, 344.53125, 516.796875};
 static const double arguments_lean_spectra_1[] = {0.125};
@@ -1335,9 +1347,9 @@ static const xttest_reference_record records_lean_window[] = {
 
 static const xttest_reference_source source_lean_window = {.id = "lean_window", .name = "Theorems about the definitions of a windowed frame, checked by Lean", .level = 3, .record_count = 9, .records = records_lean_window};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_flatness, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_levels, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_flatness, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_levels, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
 
-const int xttest_reference_source_count = 28;
+const int xttest_reference_source_count = 29;
 
 UTEST(reference, results_agree_with_lean_bands)
 {
@@ -1437,6 +1449,11 @@ UTEST(reference, results_agree_with_lean_prediction)
 UTEST(reference, results_agree_with_lean_smoothing)
 {
     xttest_reference_check(&source_lean_smoothing, utest_result);
+}
+
+UTEST(reference, results_agree_with_lean_smoothness)
+{
+    xttest_reference_check(&source_lean_smoothness, utest_result);
 }
 
 UTEST(reference, results_agree_with_lean_spectra)

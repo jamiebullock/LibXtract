@@ -26,6 +26,7 @@ import XtractSpec.Peaks
 import XtractSpec.Pitch
 import XtractSpec.Prediction
 import XtractSpec.Smoothing
+import XtractSpec.Smoothness
 import XtractSpec.Spectra
 import XtractSpec.SpectralMoments
 import XtractSpec.SpectralShape
@@ -54,6 +55,7 @@ import XtractSpec.Records.Peaks
 import XtractSpec.Records.Pitch
 import XtractSpec.Records.Prediction
 import XtractSpec.Records.Smoothing
+import XtractSpec.Records.Smoothness
 import XtractSpec.Records.Spectra
 import XtractSpec.Records.SpectralMoments
 import XtractSpec.Records.SpectralShape

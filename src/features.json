@@ -258,9 +258,9 @@
       "name": "irregularity_k",
       "title": "Irregularity I",
       "description": "Extract the irregularity (type I) of a spectrum",
-      "definition": "\\mathrm{IRR} = \\log_{10} S, \\quad S = \\sum_{n=1}^{N-2} \\left| L_n - \\frac{L_{n-1} + L_n + L_{n+1}}{3} \\right| \\text{ the smoothness given in argv}",
+      "definition": "\\mathrm{IRR} = \\log_{10} S, \\quad S = \\sum_{n=1}^{N-2} \\left| L_n - \\frac{L_{n-1} + L_n + L_{n+1}}{3} \\right| \\text{ the smoothness given in argv}; \\text{ no result when } S = 0",
       "sources": [{"role": "origin", "authors": ["Krimphoff", "McAdams", "Winsberg"], "year": 1994, "title": "Caracterisation du timbre des sons complexes. II. Analyses acoustiques et quantification psychophysique", "venue": "Journal de Physique IV 4(C5)", "locator": "equation 4", "permalink": "doi:10.1051/jp4:19945134"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "no_data", "unit": "any"},
       "argument_type": "float",
       "arguments": [
