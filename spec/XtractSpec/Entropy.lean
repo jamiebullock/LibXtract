@@ -7,19 +7,19 @@ import XtractSpec.Certificate
 import XtractSpec.Interval
 
 /-!
-# Entropies of a series
+# Entropies
 
-The definitions in `src/features.json` of `sample_entropy` and of
-`approximate_entropy`. Both count the templates of a series that match: two
-runs of values match when no value of one is further than a tolerance from
-the value at its place in the other.
+The definitions in `src/features.json` of `sample_entropy`, of
+`approximate_entropy` and of `spectral_entropy`.
 
-The counts compute over ℚ, so the kernel has those of a record's series. The
-sample entropy is then the logarithm of a rational, which a theorem about a
-record places between two rationals that LeanCert proves it lies between, by
-interval arithmetic that the kernel checks, and compares those with the
-expected value. Its definition is the feature's only where the library gives
-a result, which is where both counts are above 0.
+The first two count the templates of a series that match: two runs of values
+match when no value of one is further than a tolerance from the value at its
+place in the other. The counts compute over ℚ, so the kernel has those of a
+record's series. The sample entropy is then the logarithm of a rational,
+which a theorem about a record places between two rationals that LeanCert
+proves it lies between, by interval arithmetic that the kernel checks, and
+compares those with the expected value. Its definition is the feature's only
+where the library gives a result, which is where both counts are above 0.
 
 The approximate entropy is a difference of two means of logarithms of
 rationals. A theorem about a record has a theorem for the logarithm of each
@@ -27,10 +27,18 @@ fraction, which LeanCert places between two rationals, and
 `approximateEntropy_within` takes those to the bounds of the difference
 with the arithmetic of `Interval.lean`, which the kernel computes.
 
-A theorem about a record is about the exact differences of the values. The
-library compares each rounded difference with the tolerance, and the
-generator of the records asserts that every such comparison agrees with the
-exact one for the stored series.
+A theorem about a record of those two is about the exact differences of the
+values. The library compares each rounded difference with the tolerance, and
+the generator of the records asserts that every such comparison agrees with
+the exact one for the stored series.
+
+The spectral entropy is that of the shares of the coefficients of a spectrum
+that are above 0, over the logarithm of the count of the coefficients. The
+shares compute over ℚ. A theorem about a record has a theorem for the
+logarithm of each share and of the count, and `spectralEntropy_within`
+takes those to the bounds of the entropy. The definition is the feature's
+only where the library gives a result, which is for two coefficients or
+more of which one is above 0.
 -/
 
 namespace XtractSpec
@@ -323,5 +331,76 @@ theorem approximateEntropy_within {xs : List ℚ} {tolerance d ε : ℚ} {length
     |approximateEntropy length (tolerance : ℝ) (xs.map (↑)) - (d : ℝ)| ≤ (ε : ℝ) :=
   within_of_bounds
     (between_sub (meanLogMatchFraction_between hs bs) (meanLogMatchFraction_between hl bl)) hd
+
+/-!
+## The spectral entropy
+-/
+
+/-- The share of the whole that each coefficient above 0 has. -/
+def positiveShares {α : Type*} [Field α] [LinearOrder α] (xs : List α) : List α :=
+  (xs.filter fun x => 0 < x).map fun x => x / (xs.filter fun x => 0 < x).sum
+
+/-- The entropy of the shares of the coefficients above 0, over the logarithm of the count of
+the coefficients, limited to the range from 0 to 1. -/
+noncomputable def spectralEntropy (xs : List ℝ) : ℝ :=
+  max 0 (min 1 (-((positiveShares xs).map fun p => p * Real.log p).sum / Real.log xs.length))
+
+/-- The range that `src/features.json` states for the result. -/
+theorem spectralEntropy_nonneg (xs : List ℝ) : 0 ≤ spectralEntropy xs :=
+  le_max_left _ _
+
+theorem spectralEntropy_le_one (xs : List ℝ) : spectralEntropy xs ≤ 1 :=
+  max_le zero_le_one (min_le_left _ _)
+
+/-! ### Evaluation over ℚ -/
+
+theorem positiveShares_cast (xs : List ℚ) :
+    positiveShares (xs.map (↑) : List ℝ) = (positiveShares xs).map (↑) := by
+  have filtered : (xs.map (↑) : List ℝ).filter (fun x => 0 < x) =
+      (xs.filter fun x => 0 < x).map (↑) := by
+    rw [List.filter_map]
+    congr 1
+    apply List.filter_congr
+    intro x _
+    simp
+  simp only [positiveShares, filtered, List.map_map, ← Rat.cast_list_sum]
+  apply List.map_congr_left
+  intro x _
+  simp
+
+/-! ### The bounds of the entropy -/
+
+/-- The bounds of the entropy from each share with the bounds of its logarithm, and the bounds
+of the logarithm of the count. -/
+def entropyBounds (terms : List (ℚ × (ℚ × ℚ))) (count : ℚ × ℚ) : ℚ × ℚ :=
+  Bounds.unit (Bounds.div
+    (Bounds.neg (Bounds.sum (terms.map fun t => Bounds.mul (Bounds.exactly t.1) t.2))) count)
+
+/-- The sum of each share times its logarithm is between the sum of the bounds of those
+products. -/
+theorem between_weighted_logarithms {fractions : List ℚ} {bounds : List (ℚ × ℚ)}
+    (h : List.Forall₂ (fun (p : ℚ) (b : ℚ × ℚ) => Between (Real.log (p : ℝ)) b) fractions bounds) :
+    Between ((fractions.map fun (p : ℚ) => (p : ℝ) * Real.log (p : ℝ)).sum)
+      (Bounds.sum ((fractions.zip bounds).map fun t => Bounds.mul (Bounds.exactly t.1) t.2)) := by
+  induction h with
+  | nil => simp [Between, Bounds.sum]
+  | cons head _ ih => exact between_add (between_mul (between_exactly _) head) ih
+
+/-- The entropy is within a bound of an expected value when its bounds are, with the logarithm
+of each share and of the count between two rationals. -/
+theorem spectralEntropy_within {xs fractions : List ℚ} {bounds : List (ℚ × ℚ)} {count : ℚ × ℚ}
+    {n d ε : ℚ} (hs : positiveShares xs = fractions) (hn : (xs.length : ℚ) = n)
+    (h : List.Forall₂ (fun (p : ℚ) (b : ℚ × ℚ) => Between (Real.log (p : ℝ)) b) fractions bounds)
+    (hc : Between (Real.log (n : ℝ)) count) (positive : 0 < count.1)
+    (hd : d - ε ≤ (entropyBounds (fractions.zip bounds) count).1 ∧
+      (entropyBounds (fractions.zip bounds) count).2 ≤ d + ε) :
+    |spectralEntropy (xs.map (↑)) - (d : ℝ)| ≤ (ε : ℝ) := by
+  have total := between_weighted_logarithms h
+  have length : ((xs.map (↑) : List ℝ).length : ℝ) = (n : ℝ) := by
+    rw [List.length_map, ← hn]
+    simp
+  unfold spectralEntropy entropyBounds at *
+  rw [positiveShares_cast, hs, List.map_map, length]
+  exact within_of_bounds (between_unit (between_div (between_neg total) hc positive)) hd
 
 end XtractSpec

@@ -46,6 +46,9 @@ def div (a b : ℚ × ℚ) : ℚ × ℚ := mul a (1 / b.2, 1 / b.1)
 /-- The bounds of a sum of numbers, from the bounds of each. -/
 def sum (bounds : List (ℚ × ℚ)) : ℚ × ℚ := bounds.foldr add (0, 0)
 
+/-- The bounds of a number limited to the range from 0 to 1. -/
+def unit (a : ℚ × ℚ) : ℚ × ℚ := (max 0 (min 1 a.1), max 0 (min 1 a.2))
+
 end Bounds
 
 theorem between_exactly (q : ℚ) : Between (q : ℝ) (Bounds.exactly q) :=
@@ -108,6 +111,11 @@ theorem between_sum {xs : List ℝ} {bounds : List (ℚ × ℚ)}
   induction h with
   | nil => simp [Between, Bounds.sum]
   | cons head _ ih => exact between_add head ih
+
+theorem between_unit {x : ℝ} {a : ℚ × ℚ} (hx : Between x a) :
+    Between (max 0 (min 1 x)) (Bounds.unit a) := by
+  simp only [Between, Bounds.unit, Rat.cast_max, Rat.cast_min, Rat.cast_zero, Rat.cast_one]
+  exact ⟨max_le_max le_rfl (min_le_min le_rfl hx.1), max_le_max le_rfl (min_le_min le_rfl hx.2)⟩
 
 /-- A number between two rationals is within a bound of an expected value that the two are
 within the bound of. -/

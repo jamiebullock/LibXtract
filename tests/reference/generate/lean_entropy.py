@@ -3,17 +3,19 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes two series, the sample entropy and the approximate entropy of each,
-and a theorem for each that Lean checks.
+"""Writes two series with the sample entropy and the approximate entropy of
+each, three spectra with the spectral entropy of each, and a theorem for
+each that Lean checks.
 
 usage: lean_entropy.py
 
-The series go to ../series, the values to ../values/lean_entropy.json and
-the theorems to spec/XtractSpec/Records/Entropy.lean. Each series is stored
-in decimal, and an entropy is that of the doubles nearest its values and
-nearest the tolerance, which is what the library is given: the theorems
-state each double as a fraction. This script only proposes the values; run
-`lake build` in spec to have them checked.
+The series and the spectra go to ../series, the values to
+../values/lean_entropy.json and the theorems to
+spec/XtractSpec/Records/Entropy.lean. Each is stored in decimal, and an
+entropy is that of the doubles nearest the stored values and nearest the
+tolerance, which is what the library is given: the theorems state each
+double as a fraction. This script only proposes the values; run `lake
+build` in spec to have them checked.
 
 The first series has 20 values, for a template length of 2 and a tolerance
 of 0.25. The second has 12 quarters, for a template length of 1 and a
@@ -34,6 +36,15 @@ that occurs, which LeanCert places between two decimals of 25 places. The
 kernel counts the matches, carries the decimals through the two means and
 their difference, and compares the result with the double that the script
 proposes.
+
+The spectral entropy is that of the shares of the coefficients above 0,
+over the logarithm of the count of the coefficients. The script writes a
+theorem for the logarithm of each share and of the count, and the kernel
+carries their decimals through the products, the sum and the quotient. The
+first spectrum has 8 coefficients of which two are 0. The second has 6
+equal coefficients, whose entropy is 1. The third has one coefficient above
+0, the double 2, whose entropy is 0: the library's products and quotients
+by 2 round nothing, and its result is 0.
 
 The library compares each rounded difference of two values with the
 tolerance. The script asserts that every such comparison agrees with the
@@ -65,6 +76,15 @@ SERIES = {
     TENTHS: ["0.3", "0.5", "0.9", "0.4", "0.6", "1.0", "0.2", "0.5", "0.8", "0.3", "0.7", "1.1", "0.4", "0.6"]
     + ["0.9", "0.2", "0.5", "1.0", "0.3", "0.6"],
     QUARTERS: ["1.25", "0.5", "2.0", "1.75", "0.75", "1.5", "2.25", "1.0", "0.5", "1.75", "1.25", "2.0"],
+}
+MIXED = "eight_powers_two_of_0"
+FLAT = "six_equal_powers"
+SINGLE = "eight_powers_one_above_0"
+# A spectrum is a prefix, then a cycle taken a number of times
+SPECTRA = {
+    MIXED: (["0.6", "0", "2.3", "0.15", "1.1", "0", "0.45", "3.2"], [], 0),
+    FLAT: ([], ["0.7"], 6),
+    SINGLE: (["0", "0", "2", "0", "0", "0", "0", "0"], [], 0),
 }
 # The template length and the tolerance that each series has a record for
 ARGUMENTS = {TENTHS: (2, "0.25"), QUARTERS: (1, "0.5")}
@@ -195,6 +215,74 @@ def approximate_entropy(out, series, xs, logarithms):
     out.add("approximate_entropy", series, theorem, expected, True, arguments, roundings, reason, False)
 
 
+def spectral_entropy(out, series, xs, logarithms):
+    positive = [x for x in xs if x > 0]
+    total = sum(positive, Fraction(0))
+    shares = [x / total for x in positive]
+    n = len(xs)
+    proofs, bounds = [], []
+    named = {}
+    for share in shares:
+        # Equal shares have one theorem
+        if share not in named:
+            named[share] = out.logarithm(f"spectral_entropy_share_{len(named)}_{series}", share)
+        proof, pair = named[share]
+        proofs.append(proof)
+        bounds.append(pair)
+    if Fraction(n) not in logarithms:
+        logarithms[Fraction(n)] = out.logarithm(f"logarithm_of_{n}_over_1", Fraction(n))
+    count_proof, count_bounds = logarithms[Fraction(n)]
+    weighted = Bounds.sum(Bounds.mul(Bounds.exactly(share), pair) for share, pair in zip(shares, bounds))
+    low, high = Bounds.unit(Bounds.div(Bounds.neg(weighted), count_bounds))
+    with localcontext() as context:
+        context.prec = 60
+        value = -sum(
+            (Decimal(p.numerator) / Decimal(p.denominator)) * (Decimal(p.numerator) / Decimal(p.denominator)).ln()
+            for p in shares
+        ) / Decimal(n).ln()
+    expected = float(value)
+    bound = Fraction(0) if low == high else half_unit(expected)
+    assert Fraction(expected) - bound <= low and high <= Fraction(expected) + bound
+    # The library's expressions, in its order
+    total_carried = Carried(0)
+    weighted_log = Carried(0)
+    for x in positive:
+        total_carried = total_carried + x
+        weighted_log = weighted_log + Carried(x) * logarithm_of(x)
+    library = (logarithm_of(total_carried) - weighted_log / total_carried) / logarithm_of(n)
+    assert abs(library.exact - Fraction(value)) < Fraction(1, 10**40)
+    assert (len(positive) == 1) == (series == SINGLE) and (len(set(xs)) == 1) == (series == FLAT)
+    if series == SINGLE:
+        # One coefficient of 2: its logarithm times 2, over 2, is that logarithm again
+        assert positive == [2] and expected == 0
+        roundings = 0
+        reason = (
+            "the one coefficient above 0 is 2: the product of its logarithm by 2 and the quotient of that by 2 "
+            "are exact, and the difference of the logarithm from itself is 0"
+        )
+    else:
+        roundings = math.ceil((library.bound + Fraction(1, 10**40)) / (ROUNDING * Fraction(expected)))
+        reason = (
+            f"at most {roundings} times the rounding of the result, which the library limits to the range from 0 "
+            f"to 1: its expressions carried from the coefficients, through each logarithm, product, sum, "
+            f"quotient and difference; {LOG}"
+        )
+
+    def listed(values):
+        return "[" + ", ".join(values) + "]"
+
+    gathered = " ".join(f"(.cons {proof}" for proof in proofs) + " .nil" + ")" * len(proofs)
+    theorem = (
+        f"|spectralEntropy ({series}.map (↑) : List ℝ) - {cast(expected)}| ≤ {cast(bound)} :=\n"
+        f"  spectralEntropy_within (n := {n})\n"
+        f"    (fractions := {listed(lean(share) for share in shares)})\n"
+        f"    (bounds := {listed(Bounds.lean(pair) for pair in bounds)})\n"
+        f"    (count := {Bounds.lean(count_bounds)})\n"
+        f"    {DECIDE} {DECIDE}\n    {gathered}\n    {count_proof} {DECIDE} {DECIDE}"
+    )
+    out.add("spectral_entropy", series, theorem, expected, True, None, roundings, reason, bound == 0)
+
+
 def main():
     out = Certificates()
     logarithms = {}
@@ -202,7 +290,15 @@ def main():
         xs = out.series(series, values, [], 0)
         sample_entropy(out, series, xs)
         approximate_entropy(out, series, xs, logarithms)
-    out.store("entropy", "Entropy", ["Entropy", "Interval"], "the sample entropy and the approximate entropy")
+    for series, (prefix, cycle, repeats) in SPECTRA.items():
+        xs = out.series(series, prefix, cycle, repeats)
+        spectral_entropy(out, series, xs, logarithms)
+    out.store(
+        "entropy",
+        "Entropy",
+        ["Entropy", "Interval"],
+        "the sample entropy, the approximate entropy and the spectral entropy",
+    )
 
 
 if __name__ == "__main__":
