@@ -27,6 +27,8 @@ DECIDE = "(by decide +kernel)"
 LEANCERT = "leancert (taylorDepth := 70) (trust := kernel)"
 # The decimal places of the two rationals that enclose a value
 ENCLOSURE_PLACES = 20
+# LeanCert's proofs need more steps than Lean allows a declaration by default
+UNLIMITED = "set_option maxHeartbeats 0 in\n"
 
 HEADER = """/- Part of LibXtract
  -
@@ -274,30 +276,68 @@ class Certificates:
         self.add(feature, series, theorem, expected, takes_data, arguments, roundings, reason, exact)
         return expected
 
-    def enclosed(self, feature, series, call, expression, closing, value, roundings, reason, arguments, takes_data):
-        """A feature whose definition gives a number that is no rational,
-        `value` to more digits than the enclosure has. `expression` is the
-        number written with logarithms of rationals, which LeanCert proves
-        to lie between two decimals that have `value` between them, and
-        `closing` is the lemma that takes those two proofs to the feature,
-        with `{lo}` and `{hi}` for the decimals. The expected double is the
-        nearest to the value, and the kernel compares it and half a unit in
-        its last place with the two decimals."""
+    def between(self, expression, value):
+        """The two decimals of 20 places that have `value` between them, and
+        the two steps of a proof in which LeanCert places `expression`
+        between the two."""
         self.uses_leancert = True
         place = Decimal(1).scaleb(-ENCLOSURE_PLACES)
         lo = Fraction(value.quantize(place, rounding=ROUND_FLOOR))
         hi = Fraction(value.quantize(place, rounding=ROUND_CEILING))
-        expected = float(value)
-        bound = half_unit(expected)
-        assert Fraction(expected) - bound <= lo and hi <= Fraction(expected) + bound
-        theorem = (
-            f"|{call} - {cast(expected)}| ≤ {cast(bound)} := by\n"
+        steps = (
             f"  have lower : ({lean(lo)} : ℝ) ≤ {expression} := by\n    {LEANCERT}\n"
             f"  have upper : {expression} ≤ ({lean(hi)} : ℝ) := by\n    {LEANCERT}\n"
-            f"  exact {closing.format(lo=lean(lo), hi=lean(hi))}"
         )
-        limit = "set_option maxHeartbeats 0 in\n"
-        self.add(feature, series, theorem, expected, takes_data, arguments, roundings, reason, False, limit=limit)
+        return lo, hi, steps
+
+    def placed(self, call, expression, closing, value, above=Fraction(0)):
+        """The statement and the proof that `call` is within half a unit in
+        the last place of the double nearest `value`, and that double with
+        its bound. `expression` is a number written with logarithms of
+        rationals, `value` to more digits than the enclosure has, which
+        LeanCert proves to lie between two decimals, and `closing` is the
+        lemma that takes those two proofs to `call`, with `{lo}` and `{hi}`
+        for the decimals. `call` is at least the number and at most `above`
+        more, and the kernel compares the double and its bound with the two
+        decimals."""
+        lo, hi, steps = self.between(expression, value)
+        expected = float(value)
+        bound = half_unit(expected)
+        assert Fraction(expected) - bound <= lo and hi + above <= Fraction(expected) + bound
+        theorem = (
+            f"|{call} - {cast(expected)}| ≤ {cast(bound)} := by\n"
+            + steps
+            + f"  exact {closing.format(lo=lean(lo), hi=lean(hi))}"
+        )
+        return theorem, expected, bound
+
+    def enclosed(self, feature, series, call, expression, closing, value, roundings, reason, arguments, takes_data):
+        """A feature whose definition gives a number that is no rational:
+        the theorem of `placed`, and its record."""
+        theorem, expected, _ = self.placed(call, expression, closing, value)
+        self.add(feature, series, theorem, expected, takes_data, arguments, roundings, reason, False, limit=UNLIMITED)
+        return expected
+
+    def term(self, name, call, expression, closing, value, above=Fraction(0)):
+        """One value of a list that a feature's definition gives, where the
+        value is no rational: the theorem of `placed` under `name`, which
+        is the theorem of no record. Returns the double and its bound."""
+        theorem, expected, bound = self.placed(call, expression, closing, value, above)
+        self.blocks.append(f"{UNLIMITED}theorem {name} :\n    {theorem}\n")
+        return expected, bound
+
+    def gathered(self, feature, series, call, gathering, terms, roundings, reason, arguments=None, name=None):
+        """A feature whose definition gives a list of values that each have
+        a theorem of their own. `terms` gives for each value the proof that
+        it is within its bound of its expected double, with the double and
+        the bound, and `gathering` is the lemma that takes those proofs, in
+        order, to the list. The roundings are counted against the largest
+        magnitude among the expected values."""
+        proofs = " ".join(f"(.cons {proof}" for proof, _, _ in terms) + " .nil" + ")" * len(terms)
+        expected = [d for _, d, _ in terms]
+        bounds = [bound for _, _, bound in terms]
+        theorem = f"EachWithin ({call})\n    {pairs(expected, bounds)} :=\n  {gathering} {proofs}"
+        self.add(feature, series, theorem, expected, True, arguments, roundings, reason, not any(bounds), name)
         return expected
 
     def middle(self, feature, series, call, bridge, values, roundings, reason, arguments=None):

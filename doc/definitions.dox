@@ -1438,7 +1438,7 @@ xtract_log()
 Sources:
 - Origin: Boeck, Krebs and Schedl (2012). "Evaluating the online capabilities of onset detection methods". Proceedings of the 13th International Society for Music Information Retrieval Conference, equation 1. <a href="https://doi.org/10.5281/zenodo.1416036">doi:10.5281/zenodo.1416036</a>
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_normalised_cross_correlation Normalised Cross-Correlation
 
