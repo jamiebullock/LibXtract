@@ -115,6 +115,12 @@ void xtract_transform(xtract_context *ctx, const int n, const int direction, dou
     rdft(n, direction, values, ctx->bit_reversal, ctx->cosines);
 }
 
+void xtract_cosine_transform(xtract_context *ctx, const int n, double *values, double *work)
+{
+    assert(n <= ctx->transform_limit / 2);
+    dfct(n, values, work, ctx->bit_reversal, ctx->cosines);
+}
+
 xtract_context *xtract_context_new(int max_N)
 {
     xtract_context *ctx;

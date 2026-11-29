@@ -190,13 +190,18 @@ int xtract_log(xtract_context *ctx, const double *data, const int N, const void 
 int xtract_autocorrelation_fft(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
 {
     double *rfft;
+    double nyquist;
+    size_t taken;
     int n = 0;
     int M;
 
     if (N < 2 || !xtract_is_poweroftwo((unsigned int)N))
         return XTRACT_ARGUMENT_ERROR;
 
-    rfft = xtract_scratch_take(ctx, N, 2 * (size_t)N);
+    /* The transform has 2N values. The cosine transform that follows it has
+     * N + 1 and work of N / 2 + 1, one more in all at N = 2 */
+    taken = 2 * (size_t)N + 1;
+    rfft = xtract_scratch_take(ctx, N, taken);
     if (rfft == NULL)
         return XTRACT_BAD_STATE;
 
@@ -207,16 +212,16 @@ int xtract_autocorrelation_fft(xtract_context *ctx, const double *data, const in
 
     xtract_transform(ctx, M, 1, rfft);
 
-    for (n = 2; n < M; n += 2)
-    {
-        rfft[n] = XTRACT_SQ(rfft[n]) + XTRACT_SQ(rfft[n + 1]);
-        rfft[n + 1] = 0.0;
-    }
+    /* The squared magnitudes are real and even, so the inverse transform of
+     * the M of them is the cosine transform of bins 0 to N with the two end
+     * bins at half weight, scaled as the inverse rdft() is */
+    nyquist = 0.5 * XTRACT_SQ(rfft[1]);
+    rfft[0] = 0.5 * XTRACT_SQ(rfft[0]);
+    for (n = 1; n < N; n++)
+        rfft[n] = XTRACT_SQ(rfft[2 * n]) + XTRACT_SQ(rfft[2 * n + 1]);
+    rfft[N] = nyquist;
 
-    rfft[0] = XTRACT_SQ(rfft[0]);
-    rfft[1] = XTRACT_SQ(rfft[1]);
-
-    xtract_transform(ctx, M, -1, rfft);
+    xtract_cosine_transform(ctx, N, rfft, rfft + N + 1);
 
     /* rdft is unnormalised: a forward/inverse round trip scales by M / 2 = N,
      * and the conventional autocorrelation scaling contributes a further 1 / N,
@@ -224,7 +229,7 @@ int xtract_autocorrelation_fft(xtract_context *ctx, const double *data, const in
     for (n = 0; n < N; n++)
         result[n] = rfft[n] / ((double)N * N);
 
-    xtract_scratch_return(ctx, rfft, 2 * (size_t)N);
+    xtract_scratch_return(ctx, rfft, taken);
 
     return XTRACT_SUCCESS;
 }

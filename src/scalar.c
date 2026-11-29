@@ -1764,16 +1764,17 @@ static void mcleod_nsdf(const double *data, const int N, const int lags, const d
 }
 
 /* The NSDF by one transform of `length` elements, a power of two of at least
- * N + lags, in work of that many doubles. The autocorrelation of the input
- * padded with zeros to that length holds r for every lag, and m for a lag
- * is the sum of the squares of the first N - tau elements and of the last
- * N - tau. The NSDF takes the place of the autocorrelation from the last
- * lag down, each element being written after the ones that hold what it
- * is made from have been read. */
+ * N + lags and of at least 8, in work of that many doubles. The
+ * autocorrelation of the input padded with zeros to that length holds r for
+ * every lag, and m for a lag is the sum of the squares of the first N - tau
+ * elements and of the last N - tau. The NSDF takes the place of the
+ * autocorrelation from the last lag down, each element being written after
+ * the ones that hold what it is made from have been read. */
 static void mcleod_nsdf_by_transform(xtract_context *ctx, const double *data, const int N, const int lags, const double unit, const int length, double *work)
 {
     const double rounding = mcleod_rounding(data, N, unit);
-    double first = 0.0, last = 0.0, scale, r;
+    const int half = length / 2;
+    double first = 0.0, last = 0.0, scale, r, nyquist;
     int tau, n;
 
     for (n = 0; n < N; n++)
@@ -1781,15 +1782,16 @@ static void mcleod_nsdf_by_transform(xtract_context *ctx, const double *data, co
     memset(work + N, 0, (size_t)(length - N) * sizeof(double));
     xtract_transform(ctx, length, 1, work);
 
-    for (n = 2; n < length; n += 2)
-    {
-        work[n] = XTRACT_SQ(work[n]) + XTRACT_SQ(work[n + 1]);
-        work[n + 1] = 0.0;
-    }
-    work[0] = XTRACT_SQ(work[0]);
-    work[1] = XTRACT_SQ(work[1]);
+    /* The squared magnitudes are real and even, so their inverse transform
+     * is the cosine transform of bins 0 to length / 2 with the two end bins
+     * at half weight, scaled as the inverse rdft() is */
+    nyquist = 0.5 * XTRACT_SQ(work[1]);
+    work[0] = 0.5 * XTRACT_SQ(work[0]);
+    for (n = 1; n < half; n++)
+        work[n] = XTRACT_SQ(work[2 * n]) + XTRACT_SQ(work[2 * n + 1]);
+    work[half] = nyquist;
 
-    xtract_transform(ctx, length, -1, work);
+    xtract_cosine_transform(ctx, half, work, work + half + 1);
 
     /* A forward and an inverse rdft() together scale by length / 2 */
     scale = 2.0 / length;
@@ -1815,13 +1817,15 @@ static void mcleod_nsdf_by_transform(xtract_context *ctx, const double *data, co
 /* Takes scratch that holds the NSDF of data at lags 0 to `lags` in its
  * first elements, and gives the number of doubles taken in *taken. The
  * transform is used when the context serves its length and has that much
- * scratch free, and the sums over every lag otherwise. */
+ * scratch free, and the sums over every lag otherwise. A transform has at
+ * least 8 elements: its bins then leave room in the scratch for the work of
+ * the cosine transform. */
 static double *mcleod_nsdf_take(xtract_context *ctx, const double *data, const int N, const int lags, size_t *taken)
 {
     const int limit = xtract_transform_limit(ctx);
     const double unit = mcleod_unit_scale(data, N);
     double *nsdf;
-    int length = 2;
+    int length = 8;
 
     while (length < N + lags && length < limit)
         length *= 2;

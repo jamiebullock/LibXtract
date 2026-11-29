@@ -11,6 +11,11 @@ void rdft(int n, int isgn, double *a, int *ip, double *w)
     __CPROVER_havoc_object(a);
 }
 
+void dfct(int n, double *a, double *t, int *ip, double *w)
+{
+    __CPROVER_havoc_object(a);
+}
+
 void makewt(int nw, int *ip, double *w)
 {
     __CPROVER_havoc_object(ip);
