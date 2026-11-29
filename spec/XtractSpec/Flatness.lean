@@ -8,9 +8,19 @@ import XtractSpec.Certificate
 /-!
 # The flatness of a spectrum
 
-The definitions in `src/features.json` of `flatness_db` and `tonality`. Each
-takes its argument and no data: the flatness of a spectrum, and that flatness
-in decibels.
+The definitions in `src/features.json` of `flatness`, `flatness_db` and
+`tonality`. `flatness` takes the coefficients of a spectrum. The other two
+take their argument and no data: the flatness of a spectrum, and that
+flatness in decibels.
+
+`flatness` is a geometric mean over an arithmetic mean, and the geometric
+mean is a root of a rational. A theorem about a record compares powers: the
+flatness is within a bound of an expected value when the product of the
+coefficients is between the expected value less the bound and the expected
+value and the bound, each times the mean and to the power of the count.
+Those are rationals, which the kernel compares. The definition is the
+feature's only where the library gives a result: it gives none when no
+coefficient is above 0, where the definition here is 0.
 
 `tonality` is stated over any ordered field: over ℝ it is the specification,
 and over ℚ it computes, which gives its value at a double exactly.
@@ -22,6 +32,113 @@ those with the expected value.
 
 namespace XtractSpec
 
+/-!
+## The flatness
+-/
+
+/-- The geometric mean of the coefficients over their arithmetic mean, and 0 when a coefficient
+is 0 or below. -/
+noncomputable def flatness (xs : List ℝ) : ℝ :=
+  if ∃ x ∈ xs, x ≤ 0 then 0 else xs.prod ^ ((xs.length : ℝ)⁻¹) / (xs.sum / xs.length)
+
+theorem flatness_eq_zero {xs : List ℝ} (h : ∃ x ∈ xs, x ≤ 0) : flatness xs = 0 := by
+  simp only [flatness, h, ↓reduceIte]
+
+theorem flatness_of_pos {xs : List ℝ} (h : ∀ x ∈ xs, 0 < x) :
+    flatness xs = xs.prod ^ ((xs.length : ℝ)⁻¹) / (xs.sum / xs.length) := by
+  have none : ¬∃ x ∈ xs, x ≤ 0 := by
+    rintro ⟨x, hx, nonpos⟩
+    exact absurd (h x hx) (not_lt.mpr nonpos)
+  simp only [flatness, none, ↓reduceIte]
+
+/-! ### Range -/
+
+/-- The geometric mean of coefficients above 0 is at most their arithmetic mean. -/
+theorem geometric_le_arithmetic {xs : List ℝ} (h : ∀ x ∈ xs, 0 < x) (hne : xs ≠ []) :
+    xs.prod ^ ((xs.length : ℝ)⁻¹) ≤ xs.sum / xs.length := by
+  have means := Real.geom_mean_le_arith_mean (Finset.univ : Finset (Fin xs.length)) (fun _ => 1)
+    (fun i => xs[i.1]) (fun _ _ => zero_le_one)
+    (by simpa using List.length_pos_iff.mpr hne)
+    (fun i _ => (h _ (List.getElem_mem i.2)).le)
+  simpa [Fin.prod_univ_getElem, Fin.sum_univ_getElem] using means
+
+/-- The range that `src/features.json` states for the result. -/
+theorem flatness_nonneg (xs : List ℝ) : 0 ≤ flatness xs := by
+  by_cases h : ∃ x ∈ xs, x ≤ 0
+  · rw [flatness_eq_zero h]
+  · have positive : ∀ x ∈ xs, 0 < x := fun x hx => not_le.mp fun le => h ⟨x, hx, le⟩
+    rw [flatness_of_pos positive]
+    exact div_nonneg (Real.rpow_nonneg (List.prod_pos positive).le _)
+      (div_nonneg (List.sum_nonneg fun x hx => (positive x hx).le) (Nat.cast_nonneg _))
+
+theorem flatness_le_one (xs : List ℝ) : flatness xs ≤ 1 := by
+  by_cases h : ∃ x ∈ xs, x ≤ 0
+  · rw [flatness_eq_zero h]
+    exact zero_le_one
+  · have positive : ∀ x ∈ xs, 0 < x := fun x hx => not_le.mp fun le => h ⟨x, hx, le⟩
+    rw [flatness_of_pos positive]
+    rcases eq_or_ne xs [] with rfl | hne
+    · simp
+    · have mean : 0 < xs.sum / xs.length :=
+        div_pos (List.sum_pos xs positive hne) (by exact_mod_cast List.length_pos_iff.mpr hne)
+      rw [div_le_one mean]
+      exact geometric_le_arithmetic positive hne
+
+/-! ### Evaluation over ℚ -/
+
+/-- The flatness of coefficients above 0 is within a bound of an expected value when the
+product of the coefficients is between two powers: the expected value less the bound, and the
+expected value and the bound, each times the mean and to the power of the count. -/
+theorem flatness_within_of_rat {xs : List ℚ} {d ε : ℚ} (hpos : ∀ x ∈ xs, 0 < x) (hne : xs ≠ [])
+    (hε : 0 ≤ ε) (hd : 0 ≤ d - ε)
+    (lower : ((d - ε) * (xs.sum / xs.length)) ^ xs.length ≤ xs.prod)
+    (upper : xs.prod ≤ ((d + ε) * (xs.sum / xs.length)) ^ xs.length) :
+    |flatness (xs.map (↑)) - (d : ℝ)| ≤ (ε : ℝ) := by
+  have count : xs.length ≠ 0 := by simpa using hne
+  have positive : ∀ x ∈ (xs.map (↑) : List ℝ), 0 < x := by
+    intro x hx
+    obtain ⟨q, hq, rfl⟩ := List.mem_map.mp hx
+    exact_mod_cast hpos q hq
+  have mean : (0 : ℚ) < xs.sum / xs.length :=
+    div_pos (List.sum_pos xs hpos hne) (by exact_mod_cast Nat.pos_of_ne_zero count)
+  have meanR : (0 : ℝ) < (xs.sum : ℝ) / xs.length := by exact_mod_cast mean
+  rw [flatness_of_pos positive, ← Rat.cast_list_prod, ← Rat.cast_list_sum, List.length_map]
+  have low : (d : ℝ) - ε ≤ (xs.prod : ℝ) ^ ((xs.length : ℝ)⁻¹) / ((xs.sum : ℝ) / xs.length) := by
+    have base : (0 : ℝ) ≤ ((d : ℝ) - ε) * ((xs.sum : ℝ) / xs.length) :=
+      mul_nonneg (by exact_mod_cast hd) meanR.le
+    rw [le_div_iff₀ meanR, ← Real.pow_rpow_inv_natCast base count]
+    exact Real.rpow_le_rpow (pow_nonneg base _) (by exact_mod_cast lower) (by positivity)
+  have high : (xs.prod : ℝ) ^ ((xs.length : ℝ)⁻¹) / ((xs.sum : ℝ) / xs.length) ≤ (d : ℝ) + ε := by
+    have base : (0 : ℝ) ≤ ((d : ℝ) + ε) * ((xs.sum : ℝ) / xs.length) :=
+      mul_nonneg (by exact_mod_cast (by linarith : (0 : ℚ) ≤ d + ε)) meanR.le
+    rw [div_le_iff₀ meanR, ← Real.pow_rpow_inv_natCast base count]
+    exact Real.rpow_le_rpow (by exact_mod_cast (List.prod_pos hpos).le) (by exact_mod_cast upper)
+      (by positivity)
+  rw [abs_le]
+  constructor <;> linarith
+
+/-- The flatness is an expected value whose product with the mean, to the power of the count,
+is the product of the coefficients. -/
+theorem flatness_eq_of_rat {xs : List ℚ} {d : ℚ} (hpos : ∀ x ∈ xs, 0 < x) (hne : xs ≠ [])
+    (hd : 0 ≤ d) (h : (d * (xs.sum / xs.length)) ^ xs.length = xs.prod) :
+    flatness (xs.map (↑)) = (d : ℝ) := by
+  have within := flatness_within_of_rat (ε := 0) hpos hne le_rfl (by simpa using hd)
+    (by simpa using h.le) (by simpa using h.ge)
+  have : |flatness (xs.map (↑)) - (d : ℝ)| = 0 :=
+    le_antisymm (by simpa using within) (abs_nonneg _)
+  exact sub_eq_zero.mp (abs_eq_zero.mp this)
+
+/-- A coefficient of 0 or below among rationals gives a flatness of 0. -/
+theorem flatness_eq_zero_of_rat {xs : List ℚ} (h : ∃ x ∈ xs, x ≤ 0) :
+    flatness (xs.map (↑)) = ((0 : ℚ) : ℝ) := by
+  obtain ⟨x, hx, nonpos⟩ := h
+  rw [flatness_eq_zero ⟨(x : ℝ), List.mem_map.mpr ⟨x, hx, rfl⟩, by exact_mod_cast nonpos⟩]
+  simp
+
+/-!
+## The tonality
+-/
+
 section Ordered
 
 variable {α : Type*} [Field α] [LinearOrder α]
@@ -32,14 +149,14 @@ def tonality (flatnessDb : α) : α :=
 
 end Ordered
 
-/-! ## Evaluation over ℚ -/
+/-! ### Evaluation over ℚ -/
 
 theorem tonality_cast (flatnessDb : ℚ) :
     tonality (flatnessDb : ℝ) = ((tonality flatnessDb : ℚ) : ℝ) := by
   simp [tonality]
 
 /-!
-## Range
+### Range
 
 The range that `src/features.json` states for the result, from 0 to 1, for a
 flatness in decibels in the range that it states for the argument, which is
