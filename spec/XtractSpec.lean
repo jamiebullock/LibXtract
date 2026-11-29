@@ -17,6 +17,7 @@ import XtractSpec.Grid
 import XtractSpec.Harmonicity
 import XtractSpec.Harmonics
 import XtractSpec.Hjorth
+import XtractSpec.Interval
 import XtractSpec.Lags
 import XtractSpec.LempelZiv
 import XtractSpec.Levels

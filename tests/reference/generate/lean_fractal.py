@@ -3,8 +3,8 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes three series, the Katz fractal dimension of each, and a theorem
-for each that Lean checks.
+"""Writes three series, the Katz and the Higuchi fractal dimension of each,
+and a theorem for each that Lean checks.
 
 usage: lean_fractal.py
 
@@ -31,16 +31,26 @@ The library gives a result where its rounded diameter is above its rounded
 mean step, and the script asserts that the bounds of the two leave that
 comparison as the exact one.
 
+The Higuchi dimension is the slope of the line of least squares through
+the logarithm of the mean curve length at each scale, against the logarithm
+of one over the scale. The script writes a theorem for each logarithm,
+which LeanCert places between two decimals of 25 places. The kernel carries
+those through the sums, the products and the quotient of the slope, and
+compares the result with the double that the script proposes. The first
+series has a record at a largest scale of 3, and the third at the default
+largest scale of 10.
+
 A tolerance is the most that the library's own operations can move the
-result: each difference, sum and quotient, and each logarithm are carried
-with their bounds. The library takes a logarithm from the mathematics
-library, which the C standard gives no accuracy for. A call is taken as
-within two units in the last place of the logarithm of its argument, which
-is above every largest known error of `log10` in Gladman, Innocente, Mather,
-Ozaki and Zimmermann, "Accuracy of Mathematical Functions in Single, Double,
-Double Extended, and Quadruple Precision" (hal-03141101, table 3): 1.62
-units for GNU libc, 0.514 for Apple's library and 0.633 for Microsoft's.
-Those are the largest errors a search found and no library promises a
+result: each difference, sum, product and quotient, and each logarithm are
+carried with their bounds. The library takes a logarithm from the
+mathematics library, which the C standard gives no accuracy for. A call is
+taken as within two units in the last place of the logarithm of its
+argument, which is above every largest known error of `log10` and of `log`
+in Gladman, Innocente, Mather, Ozaki and Zimmermann, "Accuracy of
+Mathematical Functions in Single, Double, Double Extended, and Quadruple
+Precision" (hal-03141101, table 3): for `log10` 1.62 units for GNU libc,
+0.514 for Apple's library and 0.633 for Microsoft's, and for `log` 0.577 at
+most. Those are the largest errors a search found and no library promises a
 bound, so the figure is an assumption that the tests on the three platforms
 check.
 """
@@ -53,6 +63,7 @@ from certificates import (
     DECIDE,
     ROUNDING,
     UNLIMITED,
+    Bounds,
     Carried,
     Certificates,
     cast,
@@ -76,6 +87,8 @@ SERIES = {
     LONG: ([], ["0.3", "0.8", "1.4", "0.9", "0.2", "0.6", "1.7", "1.2", "1.1", "0.5", "0.7", "1.0"], 10),
 }
 PLACES = 20
+# The largest scale of the Higuchi dimension that a series has a record for
+LARGEST_SCALE = {TURNS: 3, LONG: 10}
 LOG10 = (
     "a call of log10 is taken as within two units in the last place of the logarithm, which is 4 roundings (an "
     "assumption: the largest known errors of log10 in table 3 of Gladman, Innocente, Mather, Ozaki and "
@@ -168,12 +181,123 @@ def katz(out, series, xs):
     out.add(feature, series, theorem, expected, True, None, roundings, reason, False, limit=UNLIMITED)
 
 
+def mean_curve_length(xs, scale):
+    """The mean of the lengths of the curves through every `scale`-th
+    value, as the definition has it."""
+    n = len(xs)
+    total = Fraction(0)
+    for start in range(scale):
+        segments = (n - start - 1) // scale
+        curve = sum(
+            (abs(xs[start + (j + 1) * scale] - xs[start + j * scale]) for j in range(segments)), Fraction(0)
+        )
+        total += curve * (n - 1) / (segments * scale**2)
+    return total / scale
+
+
+def library_higuchi(xs, largest):
+    """The library's expressions, in its order, carried from the values."""
+    n = len(xs)
+    sum_x = sum_y = sum_xx = sum_xy = Carried(0)
+    for scale in range(1, largest + 1):
+        mean_length = Carried(0)
+        for start in range(scale):
+            segments = (n - start - 1) // scale
+            curve = Carried(0)
+            for j in range(1, segments + 1):
+                curve = curve + abs(Carried(xs[start + j * scale]) - xs[start + (j - 1) * scale])
+            mean_length = mean_length + curve * (n - 1) / (segments * scale * scale)
+        mean_length = mean_length / scale
+        assert mean_length.exact == mean_curve_length(xs, scale)
+        log_scale = -logarithm_of(scale)
+        log_length = logarithm_of(mean_length)
+        sum_x = sum_x + log_scale
+        sum_y = sum_y + log_length
+        sum_xx = sum_xx + log_scale * log_scale
+        sum_xy = sum_xy + log_scale * log_length
+    return (largest * sum_xy - sum_x * sum_y) / (largest * sum_xx - sum_x * sum_x)
+
+
+def slope_bounds(bounds):
+    """The bounds of the slope of least squares from those of the two
+    coordinates of each point, as `slopeBounds` has them, and those of its
+    denominator."""
+    count = Bounds.exactly(len(bounds))
+    firsts = Bounds.sum(first for first, _ in bounds)
+    seconds = Bounds.sum(second for _, second in bounds)
+    products = Bounds.sum(Bounds.mul(first, second) for first, second in bounds)
+    squares = Bounds.sum(Bounds.mul(first, first) for first, _ in bounds)
+    denominator = Bounds.sub(Bounds.mul(count, squares), Bounds.mul(firsts, firsts))
+    numerator = Bounds.sub(Bounds.mul(count, products), Bounds.mul(firsts, seconds))
+    return Bounds.div(numerator, denominator), denominator
+
+
+def higuchi(out, series, xs, largest, scale_logarithms):
+    assert 2 <= largest <= len(xs) // 2
+    scales = [Fraction(1, scale) for scale in range(1, largest + 1)]
+    lengths = [mean_curve_length(xs, scale) for scale in range(1, largest + 1)]
+    assert all(length > 0 for length in lengths)
+    proofs, bounds = [], []
+    for scale, (inverse, length) in enumerate(zip(scales, lengths), start=1):
+        # The logarithm of one over a scale is the same in every record
+        if scale not in scale_logarithms:
+            scale_logarithms[scale] = out.logarithm(f"higuchi_scale_{scale}", inverse)
+        of_scale, scale_bounds = scale_logarithms[scale]
+        of_length, length_bounds = out.logarithm(f"higuchi_length_{scale}_{series}", length)
+        proofs.append(f"⟨{of_scale}, {of_length}⟩")
+        bounds.append((scale_bounds, length_bounds))
+    with localcontext() as context:
+        context.prec = 60
+        points = [
+            (
+                (Decimal(inverse.numerator) / Decimal(inverse.denominator)).ln(),
+                (Decimal(length.numerator) / Decimal(length.denominator)).ln(),
+            )
+            for inverse, length in zip(scales, lengths)
+        ]
+        sum_x = sum(x for x, _ in points)
+        sum_y = sum(y for _, y in points)
+        value = (largest * sum(x * y for x, y in points) - sum_x * sum_y) / (
+            largest * sum(x * x for x, _ in points) - sum_x * sum_x
+        )
+    expected = float(value)
+    bound = half_unit(expected)
+    slope, denominator = slope_bounds(bounds)
+    assert denominator[0] > 0
+    assert Fraction(expected) - bound <= slope[0] and slope[1] <= Fraction(expected) + bound
+    library = library_higuchi(xs, largest)
+    assert abs(library.exact - Fraction(value)) < Fraction(1, 10**40)
+    roundings = math.ceil((library.bound + Fraction(1, 10**40)) / (ROUNDING * abs(Fraction(expected))))
+    gathered = " ".join(f"(.cons {proof}" for proof in proofs) + " .nil" + ")" * len(proofs)
+    pairs = ",\n      ".join(f"({Bounds.lean(first)}, {Bounds.lean(second)})" for first, second in bounds)
+    theorem = (
+        f"|higuchiFractalDimension {largest} ({series}.map (↑) : List ℝ) - {cast(expected)}| ≤ {cast(bound)} :=\n"
+        f"  higuchiFractalDimension_within\n"
+        f"    (scales := [{', '.join(lean(inverse) for inverse in scales)}])\n"
+        f"    (lengths := [{', '.join(lean(length) for length in lengths)}])\n"
+        f"    (bounds := [{pairs}])\n"
+        f"    {DECIDE} {DECIDE}\n    {gathered}\n    {DECIDE} {DECIDE}"
+    )
+    reason = (
+        f"at most {roundings} times the rounding of the result: the library's expressions carried from the "
+        f"values; a call of log is taken as within two units in the last place of the logarithm, which is 4 "
+        f"roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, "
+        f"Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 "
+        f"for Microsoft's, and no library promises a bound)"
+    )
+    feature = "higuchi_fractal_dimension"
+    out.add(feature, series, theorem, expected, True, {"k_max": largest}, roundings, reason, False)
+
+
 def main():
     out = Certificates()
+    scale_logarithms = {}
     for series, (prefix, cycle, repeats) in SERIES.items():
         xs = out.series(series, prefix, cycle, repeats)
         katz(out, series, xs)
-    out.store("fractal", "Fractal", ["Fractal"], "the Katz fractal dimension")
+        if series in LARGEST_SCALE:
+            higuchi(out, series, xs, LARGEST_SCALE[series], scale_logarithms)
+    out.store("fractal", "Fractal", ["Fractal"], "the Katz and the Higuchi fractal dimension")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,140 @@
+/- Part of LibXtract
+ -
+ - SPDX-FileCopyrightText: 2026 Jamie Bullock
+ - SPDX-License-Identifier: Zlib
+ -/
+import Mathlib
+
+/-!
+# Bounds carried through arithmetic
+
+A value that is no rational is known by two rationals that it is between.
+`Between` states that, and `Bounds` has the pair of a sum, a difference, a
+product and a quotient from the pairs of its operands, with a theorem for
+each that the result is between them. A feature whose definition combines
+several logarithms has a theorem for each logarithm, and a lemma of its own
+that takes those to the bounds of its value: rationals, which the kernel
+computes and compares with the expected value.
+-/
+
+namespace XtractSpec
+
+/-- A real number is between the two rationals of a pair. -/
+def Between (x : ℝ) (bounds : ℚ × ℚ) : Prop :=
+  (bounds.1 : ℝ) ≤ x ∧ x ≤ (bounds.2 : ℝ)
+
+namespace Bounds
+
+/-- The bounds of a rational: itself, twice. -/
+def exactly (q : ℚ) : ℚ × ℚ := (q, q)
+
+def add (a b : ℚ × ℚ) : ℚ × ℚ := (a.1 + b.1, a.2 + b.2)
+
+def neg (a : ℚ × ℚ) : ℚ × ℚ := (-a.2, -a.1)
+
+def sub (a b : ℚ × ℚ) : ℚ × ℚ := (a.1 - b.2, a.2 - b.1)
+
+/-- The least and the greatest of the four products of a bound of one pair by a bound of the
+other. -/
+def mul (a b : ℚ × ℚ) : ℚ × ℚ :=
+  (min (min (a.1 * b.1) (a.1 * b.2)) (min (a.2 * b.1) (a.2 * b.2)),
+    max (max (a.1 * b.1) (a.1 * b.2)) (max (a.2 * b.1) (a.2 * b.2)))
+
+/-- The bounds of a quotient by a number whose lower bound is above 0. -/
+def div (a b : ℚ × ℚ) : ℚ × ℚ := mul a (1 / b.2, 1 / b.1)
+
+/-- The bounds of a sum of numbers, from the bounds of each. -/
+def sum (bounds : List (ℚ × ℚ)) : ℚ × ℚ := bounds.foldr add (0, 0)
+
+end Bounds
+
+theorem between_exactly (q : ℚ) : Between (q : ℝ) (Bounds.exactly q) :=
+  ⟨le_rfl, le_rfl⟩
+
+theorem between_add {x y : ℝ} {a b : ℚ × ℚ} (hx : Between x a) (hy : Between y b) :
+    Between (x + y) (Bounds.add a b) := by
+  constructor
+  · simp only [Bounds.add, Rat.cast_add]; linarith [hx.1, hy.1]
+  · simp only [Bounds.add, Rat.cast_add]; linarith [hx.2, hy.2]
+
+theorem between_neg {x : ℝ} {a : ℚ × ℚ} (hx : Between x a) : Between (-x) (Bounds.neg a) := by
+  constructor
+  · simp only [Bounds.neg, Rat.cast_neg]; linarith [hx.2]
+  · simp only [Bounds.neg, Rat.cast_neg]; linarith [hx.1]
+
+theorem between_sub {x y : ℝ} {a b : ℚ × ℚ} (hx : Between x a) (hy : Between y b) :
+    Between (x - y) (Bounds.sub a b) := by
+  constructor
+  · simp only [Bounds.sub, Rat.cast_sub]; linarith [hx.1, hy.2]
+  · simp only [Bounds.sub, Rat.cast_sub]; linarith [hx.2, hy.1]
+
+theorem between_mul {x y : ℝ} {a b : ℚ × ℚ} (hx : Between x a) (hy : Between y b) :
+    Between (x * y) (Bounds.mul a b) := by
+  obtain ⟨xl, xu⟩ := hx
+  obtain ⟨yl, yu⟩ := hy
+  simp only [Between, Bounds.mul, Rat.cast_min, Rat.cast_max, Rat.cast_mul]
+  constructor
+  · rcases le_total 0 y with hy0 | hy0
+    · rcases le_total 0 (a.1 : ℝ) with ha | ha
+      · exact le_trans (min_le_left _ _) (le_trans (min_le_left _ _) (by nlinarith))
+      · exact le_trans (min_le_left _ _) (le_trans (min_le_right _ _) (by nlinarith))
+    · rcases le_total 0 (a.2 : ℝ) with ha | ha
+      · exact le_trans (min_le_right _ _) (le_trans (min_le_left _ _) (by nlinarith))
+      · exact le_trans (min_le_right _ _) (le_trans (min_le_right _ _) (by nlinarith))
+  · rcases le_total 0 y with hy0 | hy0
+    · rcases le_total 0 (a.2 : ℝ) with ha | ha
+      · exact le_trans (by nlinarith) (le_trans (le_max_right _ _) (le_max_right _ _))
+      · exact le_trans (by nlinarith) (le_trans (le_max_left _ _) (le_max_right _ _))
+    · rcases le_total 0 (a.1 : ℝ) with ha | ha
+      · exact le_trans (by nlinarith) (le_trans (le_max_right _ _) (le_max_left _ _))
+      · exact le_trans (by nlinarith) (le_trans (le_max_left _ _) (le_max_left _ _))
+
+theorem between_div {x y : ℝ} {a b : ℚ × ℚ} (hx : Between x a) (hy : Between y b)
+    (positive : 0 < b.1) : Between (x / y) (Bounds.div a b) := by
+  have lower : (0 : ℝ) < b.1 := by exact_mod_cast positive
+  have hy0 : 0 < y := lt_of_lt_of_le lower hy.1
+  have upper : (0 : ℝ) < b.2 := lt_of_lt_of_le hy0 hy.2
+  have inverse : Between y⁻¹ (1 / b.2, 1 / b.1) := by
+    constructor
+    · simp only [one_div, Rat.cast_inv]
+      exact inv_anti₀ hy0 hy.2
+    · simp only [one_div, Rat.cast_inv]
+      exact inv_anti₀ lower hy.1
+  rw [div_eq_mul_inv]
+  exact between_mul hx inverse
+
+theorem between_sum {xs : List ℝ} {bounds : List (ℚ × ℚ)}
+    (h : List.Forall₂ Between xs bounds) : Between xs.sum (Bounds.sum bounds) := by
+  induction h with
+  | nil => simp [Between, Bounds.sum]
+  | cons head _ ih => exact between_add head ih
+
+/-- A number between two rationals is within a bound of an expected value that the two are
+within the bound of. -/
+theorem within_of_bounds {x : ℝ} {bounds : ℚ × ℚ} {d ε : ℚ} (h : Between x bounds)
+    (hd : d - ε ≤ bounds.1 ∧ bounds.2 ≤ d + ε) : |x - (d : ℝ)| ≤ (ε : ℝ) := by
+  have low : (d : ℝ) - ε ≤ bounds.1 := by exact_mod_cast hd.1
+  have high : (bounds.2 : ℝ) ≤ d + ε := by exact_mod_cast hd.2
+  rw [abs_le]
+  constructor <;> linarith [h.1, h.2]
+
+/-- A number between two rationals, each given with its comparison. -/
+theorem between_of {x : ℝ} {lo hi : ℚ} (lower : (lo : ℝ) ≤ x) (upper : x ≤ (hi : ℝ)) :
+    Between x (lo, hi) :=
+  ⟨lower, upper⟩
+
+/-- The logarithm of 1 is 0. -/
+theorem between_log_one : Between (Real.log ((1 : ℚ) : ℝ)) (0, 0) := by
+  simp [Between]
+
+/-- The logarithm of a rational is between a lower bound of the logarithm of a rational
+below it and an upper bound of the logarithm of a rational above it. -/
+theorem between_log {q below above lo hi : ℚ} (positive : 0 < below)
+    (enclosed : below ≤ q ∧ q ≤ above) (lower : (lo : ℝ) ≤ Real.log (below : ℝ))
+    (upper : Real.log (above : ℝ) ≤ (hi : ℝ)) : Between (Real.log (q : ℝ)) (lo, hi) := by
+  have least : (0 : ℝ) < below := by exact_mod_cast positive
+  have middle : (0 : ℝ) < q := lt_of_lt_of_le least (by exact_mod_cast enclosed.1)
+  exact ⟨le_trans lower (Real.log_le_log least (by exact_mod_cast enclosed.1)),
+    le_trans (Real.log_le_log middle (by exact_mod_cast enclosed.2)) upper⟩
+
+end XtractSpec

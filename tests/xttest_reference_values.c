@@ -852,16 +852,22 @@ static const xttest_reference_record records_lean_flatness[] = {
 static const xttest_reference_source source_lean_flatness = {.id = "lean_flatness", .name = "Theorems about the definitions of the flatness in decibels and the tonality of a spectrum, checked by Lean", .level = 3, .record_count = 8, .records = records_lean_flatness};
 
 static const double expected_lean_fractal_0[] = {2.133045059294751};
-static const double expected_lean_fractal_1[] = {1.0};
-static const double expected_lean_fractal_2[] = {4.7800035549070783};
+static const int arguments_lean_fractal_1[] = {3};
+static const double expected_lean_fractal_1[] = {1.6402172266128812};
+static const double expected_lean_fractal_2[] = {1.0};
+static const double expected_lean_fractal_3[] = {4.7800035549070783};
+static const int arguments_lean_fractal_4[] = {10};
+static const double expected_lean_fractal_4[] = {2.0216470548611531};
 
 static const xttest_reference_record records_lean_fractal[] = {
     {.feature = XTRACT_KATZ_FRACTAL_DIMENSION, .series = &series_sixteen_values_with_a_level_step, .arguments = NULL, .expected = expected_lean_fractal_0, .expected_count = 1, .tolerance = 2.11e-15},
-    {.feature = XTRACT_KATZ_FRACTAL_DIMENSION, .series = &series_eight_rising_values, .arguments = NULL, .expected = expected_lean_fractal_1, .expected_count = 1, .tolerance = 1.4500000000000001e-15},
-    {.feature = XTRACT_KATZ_FRACTAL_DIMENSION, .series = &series_tenths_with_turns_cycle_of_120, .arguments = NULL, .expected = expected_lean_fractal_2, .expected_count = 1, .tolerance = 8.3299999999999993e-15},
+    {.feature = XTRACT_HIGUCHI_FRACTAL_DIMENSION, .series = &series_sixteen_values_with_a_level_step, .arguments = arguments_lean_fractal_1, .expected = expected_lean_fractal_1, .expected_count = 1, .tolerance = 1.5299999999999999e-14},
+    {.feature = XTRACT_KATZ_FRACTAL_DIMENSION, .series = &series_eight_rising_values, .arguments = NULL, .expected = expected_lean_fractal_2, .expected_count = 1, .tolerance = 1.4500000000000001e-15},
+    {.feature = XTRACT_KATZ_FRACTAL_DIMENSION, .series = &series_tenths_with_turns_cycle_of_120, .arguments = NULL, .expected = expected_lean_fractal_3, .expected_count = 1, .tolerance = 8.3299999999999993e-15},
+    {.feature = XTRACT_HIGUCHI_FRACTAL_DIMENSION, .series = &series_tenths_with_turns_cycle_of_120, .arguments = arguments_lean_fractal_4, .expected = expected_lean_fractal_4, .expected_count = 1, .tolerance = 3.17e-14},
 };
 
-static const xttest_reference_source source_lean_fractal = {.id = "lean_fractal", .name = "Theorems about the definitions of the Katz fractal dimension, checked by Lean", .level = 3, .record_count = 3, .records = records_lean_fractal};
+static const xttest_reference_source source_lean_fractal = {.id = "lean_fractal", .name = "Theorems about the definitions of the Katz and the Higuchi fractal dimension, checked by Lean", .level = 3, .record_count = 5, .records = records_lean_fractal};
 
 static const int arguments_lean_grid_0[] = {4};
 static const double expected_lean_grid_0[] = {16.0, 20.75, 17.5, 44.25, 21.0, 28.5, 107.75, 40.0, 34.5, 50.5};
