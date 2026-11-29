@@ -172,6 +172,23 @@ static const double series_coefficients_cycle_of_64_cycle[12] = {
 
 static const xttest_reference_series series_coefficients_cycle_of_64 = {.name = "coefficients_cycle_of_64", .prefix = series_coefficients_cycle_of_64_prefix, .prefix_count = 4, .cycle = series_coefficients_cycle_of_64_cycle, .cycle_count = 12, .repeats = 5};
 
+static const double series_sixteen_values_with_a_level_step_prefix[16] = {
+    0.40000000000000002, 1.3, 0.90000000000000002, 0.90000000000000002, 2.1000000000000001, 1.6000000000000001, 2.3999999999999999, 3.2000000000000002,
+    2.7999999999999998, 1.1000000000000001, 1.5, 0.20000000000000001, 0.69999999999999996, 1.8999999999999999, 1.3999999999999999, 2.6000000000000001};
+
+static const xttest_reference_series series_sixteen_values_with_a_level_step = {.name = "sixteen_values_with_a_level_step", .prefix = series_sixteen_values_with_a_level_step_prefix, .prefix_count = 16, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_eight_rising_values_prefix[8] = {
+    -1.5, -0.29999999999999999, 0.10000000000000001, 0.80000000000000004, 2.2000000000000002, 2.8999999999999999, 4.0999999999999996, 4.5999999999999996};
+
+static const xttest_reference_series series_eight_rising_values = {.name = "eight_rising_values", .prefix = series_eight_rising_values_prefix, .prefix_count = 8, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_tenths_with_turns_cycle_of_120_cycle[12] = {
+    0.29999999999999999, 0.80000000000000004, 1.3999999999999999, 0.90000000000000002, 0.20000000000000001, 0.59999999999999998, 1.7, 1.2,
+    1.1000000000000001, 0.5, 0.69999999999999996, 1.0};
+
+static const xttest_reference_series series_tenths_with_turns_cycle_of_120 = {.name = "tenths_with_turns_cycle_of_120", .prefix = NULL, .prefix_count = 0, .cycle = series_tenths_with_turns_cycle_of_120_cycle, .cycle_count = 12, .repeats = 10};
+
 static const double series_grid_of_3_rows_of_4_prefix[12] = {
     1.0, 0.0, 2.5, 0.5, 3.0, 1.5, 0.0, 2.0,
     0.25, 4.0, 1.0, 0.25};
@@ -834,6 +851,18 @@ static const xttest_reference_record records_lean_flatness[] = {
 
 static const xttest_reference_source source_lean_flatness = {.id = "lean_flatness", .name = "Theorems about the definitions of the flatness in decibels and the tonality of a spectrum, checked by Lean", .level = 3, .record_count = 8, .records = records_lean_flatness};
 
+static const double expected_lean_fractal_0[] = {2.133045059294751};
+static const double expected_lean_fractal_1[] = {1.0};
+static const double expected_lean_fractal_2[] = {4.7800035549070783};
+
+static const xttest_reference_record records_lean_fractal[] = {
+    {.feature = XTRACT_KATZ_FRACTAL_DIMENSION, .series = &series_sixteen_values_with_a_level_step, .arguments = NULL, .expected = expected_lean_fractal_0, .expected_count = 1, .tolerance = 2.11e-15},
+    {.feature = XTRACT_KATZ_FRACTAL_DIMENSION, .series = &series_eight_rising_values, .arguments = NULL, .expected = expected_lean_fractal_1, .expected_count = 1, .tolerance = 1.4500000000000001e-15},
+    {.feature = XTRACT_KATZ_FRACTAL_DIMENSION, .series = &series_tenths_with_turns_cycle_of_120, .arguments = NULL, .expected = expected_lean_fractal_2, .expected_count = 1, .tolerance = 8.3299999999999993e-15},
+};
+
+static const xttest_reference_source source_lean_fractal = {.id = "lean_fractal", .name = "Theorems about the definitions of the Katz fractal dimension, checked by Lean", .level = 3, .record_count = 3, .records = records_lean_fractal};
+
 static const int arguments_lean_grid_0[] = {4};
 static const double expected_lean_grid_0[] = {16.0, 20.75, 17.5, 44.25, 21.0, 28.5, 107.75, 40.0, 34.5, 50.5};
 static const int arguments_lean_grid_1[] = {4};
@@ -1473,9 +1502,9 @@ static const xttest_reference_record records_lean_window[] = {
 
 static const xttest_reference_source source_lean_window = {.id = "lean_window", .name = "Theorems about the definitions of a windowed frame, checked by Lean", .level = 3, .record_count = 9, .records = records_lean_window};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_flatness, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_logarithm, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_flatness, &source_lean_fractal, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_logarithm, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
 
-const int xttest_reference_source_count = 31;
+const int xttest_reference_source_count = 32;
 
 UTEST(reference, results_agree_with_lean_bands)
 {
@@ -1505,6 +1534,11 @@ UTEST(reference, results_agree_with_lean_correlation)
 UTEST(reference, results_agree_with_lean_flatness)
 {
     xttest_reference_check(&source_lean_flatness, utest_result);
+}
+
+UTEST(reference, results_agree_with_lean_fractal)
+{
+    xttest_reference_check(&source_lean_fractal, utest_result);
 }
 
 UTEST(reference, results_agree_with_lean_grid)

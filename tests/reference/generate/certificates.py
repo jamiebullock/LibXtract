@@ -12,7 +12,7 @@ import json
 import math
 import pathlib
 import textwrap
-from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal
+from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal, localcontext
 from fractions import Fraction
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent.parent
@@ -25,6 +25,8 @@ DECIDE = "(by decide +kernel)"
 # LeanCert proves a comparison of a rational with an expression of logarithms
 # by interval arithmetic, and in this mode the kernel checks its computation
 LEANCERT = "leancert (taylorDepth := 70) (trust := kernel)"
+# Two units in the last place of a value, as a fraction of it at most
+TWO_UNITS = 4 * ROUNDING
 # The decimal places of the two rationals that enclose a value, where a
 # generator gives no other count
 ENCLOSURE_PLACES = 20
@@ -171,6 +173,34 @@ class Carried:
         return Carried.of(other) - self
 
 
+def constant(decimal):
+    """A constant of the library: the decimal, and how far the double that
+    the compiler reads is from it."""
+    return Carried(Fraction(decimal), abs(Fraction(float(decimal)) - Fraction(decimal)))
+
+
+def logarithm_of(argument, base=None):
+    """The library's logarithm of a carried value above 0, natural or to
+    `base`: the logarithm of the exact value to 50 digits, and the most that
+    the library's is from that. The bound of the argument moves the
+    logarithm by at most the bound over the least the argument can be, the
+    call is taken as within two units in the last place of its value, and
+    the bound includes what the 50 digits leave out. The logarithm of a
+    double of 1 is 0."""
+    argument = Carried.of(argument)
+    least = argument.exact - argument.bound
+    assert least > 0
+    if argument.exact == 1 and argument.bound == 0:
+        return Carried(0)
+    with localcontext() as context:
+        context.prec = 60
+        scale = Decimal(1) if base is None else 1 / Decimal(base).ln()
+        value = Fraction((Decimal(argument.exact.numerator) / Decimal(argument.exact.denominator)).ln() * scale)
+        slope = Fraction(scale) * (1 + Fraction(1, 10**40))
+    moved = argument.bound / least * slope
+    return Carried(value, coarser(moved + TWO_UNITS * (abs(value) + moved) + Fraction(1, 10**50)))
+
+
 def lean_list(values):
     """The decimals as a Lean list of the doubles nearest them, two to a line."""
     doubles = [f"({lean(float(value))} : ℚ)" for value in values]
@@ -292,6 +322,12 @@ class Certificates:
             f"  have upper : {upper or expression} ≤ ({lean(hi)} : ℝ) := by\n    {LEANCERT}\n"
         )
         return lo, hi, steps
+
+    def leancert(self):
+        """The tactic by which LeanCert proves a comparison, for a theorem
+        that a generator writes itself."""
+        self.uses_leancert = True
+        return LEANCERT
 
     def placed(self, call, expression, closing, value, above=Fraction(0)):
         """The statement and the proof that `call` is within half a unit in

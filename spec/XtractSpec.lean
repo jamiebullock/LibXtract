@@ -12,6 +12,7 @@ import XtractSpec.Constants
 import XtractSpec.Cooccurrence
 import XtractSpec.Correlation
 import XtractSpec.Flatness
+import XtractSpec.Fractal
 import XtractSpec.Grid
 import XtractSpec.Harmonicity
 import XtractSpec.Harmonics
@@ -44,6 +45,7 @@ import XtractSpec.Records.Chroma
 import XtractSpec.Records.Cooccurrence
 import XtractSpec.Records.Correlation
 import XtractSpec.Records.Flatness
+import XtractSpec.Records.Fractal
 import XtractSpec.Records.Grid
 import XtractSpec.Records.Harmonicity
 import XtractSpec.Records.Harmonics
