@@ -3,9 +3,9 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes four pairs of frames, the modified Kullback-Leibler divergence of
-three and the Itakura-Saito divergence of two, and a theorem for each that
-Lean checks.
+"""Writes five pairs of frames, the modified Kullback-Leibler divergence of
+three, the Itakura-Saito divergence of two and the Kullback-Leibler
+divergence of three, and a theorem for each that Lean checks.
 
 usage: lean_divergence.py
 
@@ -37,9 +37,19 @@ carries the decimals through the differences and the sum. Its records are
 the pair of frames of 6 coefficients above 0, and a pair of equal frames,
 whose quotients are 1 and whose divergence is 0.
 
+The Kullback-Leibler divergence is the sum, over the places where the
+current frame is above 0, of the share that the coefficient has of the sum
+of its frame, times the logarithm of that share over the share of the
+coefficient of the previous frame. The script writes a theorem for the
+logarithm of each quotient of shares, and the kernel carries the decimals
+through the products and the sum. Its records are the pair of frames of 6
+coefficients above 0, the pair of equal frames, whose divergence is 0, and
+a pair in which one coefficient of the current frame is 0 and one is below
+0: neither has a term.
+
 A tolerance is the most that the library's own operations can move the
-result: each sum, difference, quotient and logarithm are carried with their
-bounds. The library takes the logarithm from the mathematics library, which
+result: each sum, difference, product, quotient and logarithm are carried
+with their bounds. The library takes the logarithm from the mathematics library, which
 the C standard gives no accuracy for. A call is taken as within two units in
 the last place of the logarithm of its argument, which is above every
 largest known error of `log` in Gladman, Innocente, Mather, Ozaki and
@@ -60,6 +70,7 @@ RISE = "two_frames_of_8_with_a_rise_from_below_0"
 ABOVE = "two_frames_of_6_above_0"
 EMPTY = "two_frames_of_4_the_first_at_0"
 EQUAL = "two_equal_frames_of_4"
+GAPS = "two_frames_of_6_with_empty_places"
 # The current frame, then the previous frame
 FRAMES = {
     RISE: ["0.6", "-0.4", "2.3", "0.15", "1.1", "0.9", "0.45", "3.2"]
@@ -67,11 +78,14 @@ FRAMES = {
     ABOVE: ["1.2", "0.4", "2.5", "0.7", "0.9", "3.1"] + ["0.6", "0.8", "2.5", "0.35", "1.8", "0.2"],
     EMPTY: ["0", "0", "0", "0"] + ["0.5", "1.2", "0", "0.3"],
     EQUAL: ["0.7", "1.9", "0.25", "3.2"] * 2,
+    GAPS: ["0.9", "0", "1.6", "-0.3", "2.4", "0.5"] + ["1.8", "0.7", "0.4", "0.2", "2.4", "1.5"],
 }
 # The offset of the modified Kullback-Leibler divergence that a pair has a record for
 OFFSET = {RISE: "1e-6", ABOVE: "0", EMPTY: "0"}
 # The pairs that the Itakura-Saito divergence has a record for
 ALL_ABOVE = [ABOVE, EQUAL]
+# The pairs that the Kullback-Leibler divergence has a record for
+COVERED = [ABOVE, EQUAL, GAPS]
 LOG = (
     "a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an "
     "assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, "
@@ -182,6 +196,75 @@ def itakura_saito(out, series, xs):
     out.add("itakura_saito_divergence", series, theorem, expected, True, None, roundings, reason, bound == 0)
 
 
+def kullback_leibler(out, series, xs):
+    half = len(xs) // 2
+    pairs = [(max(current, 0), max(previous, 0)) for current, previous in zip(xs[:half], xs[half:])]
+    current_sum = sum((current for current, _ in pairs), Fraction(0))
+    previous_sum = sum((previous for _, previous in pairs), Fraction(0))
+    # The library gives a result where the current frame has a coefficient above 0 and the
+    # previous frame has one wherever the current frame does
+    assert current_sum > 0 and all(previous > 0 for current, previous in pairs if current > 0)
+    terms = [
+        (current / current_sum, current / current_sum / (previous / previous_sum))
+        for current, previous in pairs
+        if current > 0
+    ]
+    assert (len(terms) < half) == (series == GAPS)
+    proofs, bounds, named = [], [], {}
+    for _, ratio in terms:
+        # Equal quotients have one theorem
+        if ratio not in named:
+            named[ratio] = out.logarithm(f"kullback_leibler_{len(named)}_{series}", ratio)
+        proof, pair = named[ratio]
+        proofs.append(proof)
+        bounds.append(pair)
+    low, high = Bounds.sum(Bounds.mul(Bounds.exactly(share), pair) for (share, _), pair in zip(terms, bounds))
+    with localcontext() as context:
+        context.prec = 60
+        value = sum(
+            Decimal(share.numerator) / Decimal(share.denominator) * (Decimal(r.numerator) / Decimal(r.denominator)).ln()
+            for share, r in terms
+        ) + Decimal(0)
+    expected = float(value)
+    bound = Fraction(0) if low == high else half_unit(expected)
+    assert Fraction(expected) - bound <= low and high <= Fraction(expected) + bound
+    # The library's expressions, in its order
+    current_total = previous_total = weighted = Carried(0)
+    for current, previous in zip(xs[:half], xs[half:]):
+        if previous > 0:
+            previous_total = previous_total + previous
+        if current > 0:
+            current_total = current_total + current
+            weighted = weighted + Carried(current) * logarithm_of(Carried(current) / previous)
+    library = weighted / current_total + logarithm_of(previous_total / current_total)
+    assert abs(library.exact - Fraction(value)) < Fraction(1, 10**40)
+    if series == EQUAL:
+        # The two sums are the same additions in the same order, which the bounds do not know
+        assert xs[:half] == xs[half:] and expected == 0
+        roundings = 0
+        reason = (
+            "the frames are equal: each quotient of two coefficients is 1 and so is the quotient of the two "
+            "sums, which the library adds in the same order, the logarithm of 1 is 0, and the result is a sum "
+            "of products by 0"
+        )
+    else:
+        roundings = math.ceil((library.bound + Fraction(1, 10**40)) / (ROUNDING * Fraction(expected)))
+        reason = (
+            f"at most {roundings} times the rounding of the result: the library's expressions carried from the "
+            f"coefficients, through each sum, quotient, logarithm and product; {LOG}"
+        )
+    gathered = " ".join(f"(.cons {proof}" for proof in proofs) + " .nil" + ")" * len(proofs)
+    listed = ", ".join(f"({lean(share)}, {lean(ratio)})" for share, ratio in terms)
+    theorem = (
+        f"|kullbackLeiblerDivergence ({series}.map (↑) : List ℝ) - {cast(expected)}| ≤ {cast(bound)} :=\n"
+        f"  kullbackLeiblerDivergence_within\n"
+        f"    (terms := [{listed}])\n"
+        f"    (bounds := [{', '.join(Bounds.lean(pair) for pair in bounds)}])\n"
+        f"    {DECIDE}\n    {gathered}\n    {DECIDE}"
+    )
+    out.add("kullback_leibler_divergence", series, theorem, expected, True, None, roundings, reason, bound == 0)
+
+
 def main():
     out = Certificates()
     for series, values in FRAMES.items():
@@ -190,11 +273,13 @@ def main():
             modified_kullback_leibler(out, series, xs)
         if series in ALL_ABOVE:
             itakura_saito(out, series, xs)
+        if series in COVERED:
+            kullback_leibler(out, series, xs)
     out.store(
         "divergence",
         "Divergence",
         ["Divergence", "Interval"],
-        "the modified Kullback-Leibler divergence and the Itakura-Saito divergence of two frames",
+        "the modified Kullback-Leibler, the Itakura-Saito and the Kullback-Leibler divergence of two frames",
     )
 
 
