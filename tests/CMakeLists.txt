@@ -73,11 +73,8 @@ set_target_properties(xttest PROPERTIES
     C_EXTENSIONS OFF)
 
 # xttest_context.c tests the scratch and the transform through the library's
-# private header, which selects the transform library as the library build does
+# private header
 set_source_files_properties(xttest_context.c PROPERTIES INCLUDE_DIRECTORIES ${PROJECT_SOURCE_DIR}/src)
-if(NOT APPLE)
-    set_source_files_properties(xttest_context.c PROPERTIES COMPILE_DEFINITIONS USE_OOURA)
-endif()
 
 add_test(NAME xttest COMMAND xttest)
 if(XTRACT_REALTIME_SANITIZER)

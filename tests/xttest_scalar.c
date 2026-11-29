@@ -436,8 +436,6 @@ UTEST(f0, sine_1024_11025_344hz_noise60_returns_result)
     xttest_add(table, noise, blocksize);
     xtract_f0(xttest_context(), table, blocksize, &samplerate, &result);
 
-    /* At 60% noise, detection accuracy varies between FFT backends
-     * (Accelerate vs OOURA). We only verify that a result is produced. */
     ASSERT_GT(xttest_ftom(result), 0);
 }
 

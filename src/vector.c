@@ -11,8 +11,6 @@
 #include <string.h>
 #include <stdlib.h>
 
-#include "fft.h"
-
 #include "xtract/libxtract.h"
 #include "xtract_context_private.h"
 #include "xtract_cqt_private.h"
@@ -20,7 +18,6 @@
 #include "xtract_macros_private.h"
 #include "xtract_sort_private.h"
 
-#ifdef USE_OOURA
 /* rdft leaves DC in fft[0], the Nyquist bin in fft[1] and bin n in the pair
  * from fft[2 * n], with the imaginary part as sum a[j] sin(2 pi j n / N): the
  * conjugate of the transform whose phases xtract_spectrum() gives */
@@ -29,15 +26,6 @@ static void transform_bin(const double *fft, const unsigned int n, double *real,
     *real = fft[n * 2];
     *imag = n == 0 ? 0.0 : -fft[n * 2 + 1];
 }
-#else
-/* vDSP leaves the Nyquist bin in the imaginary part of bin 0, whose own
- * imaginary part is 0 */
-static void transform_bin(const DSPDoubleSplitComplex *fft, const unsigned int n, double *real, double *imag)
-{
-    *real = fft->realp[n];
-    *imag = n == 0 ? 0.0 : fft->imagp[n];
-}
-#endif
 
 int xtract_spectrum(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
 {
@@ -46,41 +34,18 @@ int xtract_spectrum(xtract_context *ctx, const double *data, const int N, const 
     double imag = 0.0;
     unsigned int n = 0;
     unsigned int M = N >> 1;
-    double *scratch;
-#ifdef USE_OOURA
-    double *fft = NULL;
-#else
-    DSPDoubleSplitComplex split;
-    DSPDoubleSplitComplex *fft = &split;
-    double half = 0.5;
-#endif
+    double *fft;
 
     if (argv != NULL || N < 2 || !xtract_is_poweroftwo((unsigned int)N))
         return XTRACT_ARGUMENT_ERROR;
     scale = 1.0 / (double)N;
 
-    scratch = xtract_scratch_take(ctx, N, (size_t)N);
-    if (scratch == NULL)
+    fft = xtract_scratch_take(ctx, N, (size_t)N);
+    if (fft == NULL)
         return XTRACT_BAD_STATE;
 
-#ifdef USE_OOURA
-    /* ooura is in-place */
-    fft = scratch;
     memcpy(fft, data, N * sizeof(double));
-
     xtract_transform(ctx, N, 1, fft);
-#else
-    split.realp = scratch;
-    split.imagp = scratch + M;
-    vDSP_ctozD((DSPDoubleComplex *)data, 2, fft, 1, N >> 1);
-    xtract_transform(ctx, N, FFT_FORWARD, fft);
-
-    /* The vDSP forward real FFT is scaled by 2 relative to the DFT; halve
-     * it to the canonical DFT convention shared with the OOURA backend so
-     * spectra are identical across platforms */
-    vDSP_vsmulD(fft->realp, 1, &half, fft->realp, 1, M);
-    vDSP_vsmulD(fft->imagp, 1, &half, fft->imagp, 1, M);
-#endif
 
     for (n = 0; n < M; ++n)
     {
@@ -89,7 +54,7 @@ int xtract_spectrum(xtract_context *ctx, const double *data, const int N, const 
         result[M + n] = imag * scale;
     }
 
-    xtract_scratch_return(ctx, scratch, (size_t)N);
+    xtract_scratch_return(ctx, fft, (size_t)N);
 
     return XTRACT_SUCCESS;
 }
@@ -224,30 +189,19 @@ int xtract_log(xtract_context *ctx, const double *data, const int N, const void 
 
 int xtract_autocorrelation_fft(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
 {
-    double *scratch;
+    double *rfft;
     int n = 0;
-#ifdef USE_OOURA
     int M;
-    double *rfft = NULL;
-#else
-    DSPDoubleSplitComplex split;
-    DSPDoubleSplitComplex *fft = &split;
-    double dc = 0.0;
-    double nyquist = 0.0;
-    double norm = 0.0;
-#endif
 
     if (N < 2 || !xtract_is_poweroftwo((unsigned int)N))
         return XTRACT_ARGUMENT_ERROR;
 
-    scratch = xtract_scratch_take(ctx, N, 2 * (size_t)N);
-    if (scratch == NULL)
+    rfft = xtract_scratch_take(ctx, N, 2 * (size_t)N);
+    if (rfft == NULL)
         return XTRACT_BAD_STATE;
 
-#ifdef USE_OOURA
     /* Zero pad the input vector */
     M = 2 * N;
-    rfft = scratch;
     memcpy(rfft, data, N * sizeof(double));
     memset(rfft + N, 0, N * sizeof(double));
 
@@ -269,47 +223,8 @@ int xtract_autocorrelation_fft(xtract_context *ctx, const double *data, const in
      * giving a total divisor of N * N. This matches xtract_autocorrelation. */
     for (n = 0; n < N; n++)
         result[n] = rfft[n] / ((double)N * N);
-#else
-    /* vDSP has its own autocorrelation function, but it doesn't fit the
-     * LibXtract model, e.g. we can't guarantee it's going to use
-     * an FFT for all values of N */
-    /* The transform is of 2N points to allow for zero padding. The split
-     * buffers hold N elements each, zeroed before the N input samples (N / 2
-     * complex pairs) are packed into the lower half; the upper half is the
-     * zero padding. */
-    split.realp = scratch;
-    split.imagp = scratch + N;
-    memset(scratch, 0, 2 * (size_t)N * sizeof(double));
-    vDSP_ctozD((DSPDoubleComplex *)data, 2, fft, 1, N >> 1);
-    xtract_transform(ctx, 2 * N, FFT_FORWARD, fft);
 
-    /* Power spectrum. In the packed real format DC and Nyquist are real
-     * values stored in realp[0] and imagp[0] and must be squared separately. */
-    dc = fft->realp[0];
-    nyquist = fft->imagp[0];
-
-    for (n = 1; n < N; ++n)
-    {
-        fft->realp[n] = XTRACT_SQ(fft->realp[n]) + XTRACT_SQ(fft->imagp[n]);
-        fft->imagp[n] = 0.0;
-    }
-
-    fft->realp[0] = XTRACT_SQ(dc);
-    fft->imagp[0] = XTRACT_SQ(nyquist);
-
-    xtract_transform(ctx, 2 * N, FFT_INVERSE, fft);
-
-    /* Unpack the first N time-domain values (N / 2 complex pairs). The
-     * forward transform is scaled by 2 relative to the DFT (4 after
-     * squaring) and the unnormalised inverse contributes a further 2N;
-     * with the conventional 1 / N autocorrelation scaling the total
-     * divisor is 8 * N * N. This matches xtract_autocorrelation. */
-    norm = 8.0 * (double)N * N;
-    vDSP_ztocD(fft, 1, (DOUBLE_COMPLEX *)result, 2, N >> 1);
-    vDSP_vsdivD(result, 1, &norm, result, 1, N);
-#endif
-
-    xtract_scratch_return(ctx, scratch, 2 * (size_t)N);
+    xtract_scratch_return(ctx, rfft, 2 * (size_t)N);
 
     return XTRACT_SUCCESS;
 }

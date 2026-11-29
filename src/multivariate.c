@@ -8,8 +8,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "fft.h"
-
 #include "xtract/libxtract.h"
 
 #include "xtract_context_private.h"
@@ -450,22 +448,16 @@ int xtract_principal_variances(xtract_context *ctx, const double *data, const in
 }
 
 /* Scratch in segment lengths: the window, a segment and eight arrays of half
- * a segment, and on Accelerate the split form of the segment as well */
-#define COHERENCE_WORK_SEGMENTS 6
-#ifdef USE_OOURA
-#define COHERENCE_SCRATCH_SEGMENTS COHERENCE_WORK_SEGMENTS
-#else
-#define COHERENCE_SCRATCH_SEGMENTS (COHERENCE_WORK_SEGMENTS + 1)
-#endif
+ * a segment */
+#define COHERENCE_SCRATCH_SEGMENTS 6
 
 /* Bins 0 to L / 2 - 1 of the transform of one segment of L elements, which
- * is overwritten. The scale of the two transform libraries differs and
- * cancels in the coherence */
-static void segment_bins(xtract_context *ctx, double *segment, const int L, double *real, double *imaginary, double *split)
+ * is overwritten */
+static void segment_bins(xtract_context *ctx, double *segment, const int L, double *real, double *imaginary)
 {
     const int bins = L >> 1;
     int k;
-#ifdef USE_OOURA
+
     xtract_transform(ctx, L, 1, segment);
     real[0] = segment[0];
     for (k = 1; k < bins; k++)
@@ -473,20 +465,6 @@ static void segment_bins(xtract_context *ctx, double *segment, const int L, doub
         real[k] = segment[2 * k];
         imaginary[k] = segment[2 * k + 1];
     }
-#else
-    DSPDoubleSplitComplex fft;
-
-    fft.realp = split;
-    fft.imagp = split + bins;
-    vDSP_ctozD((DSPDoubleComplex *)segment, 2, &fft, 1, bins);
-    xtract_transform(ctx, L, FFT_FORWARD, &fft);
-    real[0] = fft.realp[0];
-    for (k = 1; k < bins; k++)
-    {
-        real[k] = fft.realp[k];
-        imaginary[k] = fft.imagp[k];
-    }
-#endif
     imaginary[0] = 0.0;
 }
 
@@ -520,7 +498,7 @@ int xtract_coherence(xtract_context *ctx, const double *data, const int N, const
     work = xtract_scratch_take(ctx, N, COHERENCE_SCRATCH_SEGMENTS * (size_t)L);
     if (work == NULL)
         return XTRACT_BAD_STATE;
-    memset(work, 0, COHERENCE_WORK_SEGMENTS * (size_t)L * sizeof(double));
+    memset(work, 0, COHERENCE_SCRATCH_SEGMENTS * (size_t)L * sizeof(double));
     window = work;
     segment = window + L;
     real_x = segment + L;
@@ -538,9 +516,9 @@ int xtract_coherence(xtract_context *ctx, const double *data, const int N, const
     for (start = 0; start + L <= M; start += hop)
     {
         windowed_segment(data + start, window, L, segment);
-        segment_bins(ctx, segment, L, real_x, imaginary_x, work + COHERENCE_WORK_SEGMENTS * (size_t)L);
+        segment_bins(ctx, segment, L, real_x, imaginary_x);
         windowed_segment(data + M + start, window, L, segment);
-        segment_bins(ctx, segment, L, real_y, imaginary_y, work + COHERENCE_WORK_SEGMENTS * (size_t)L);
+        segment_bins(ctx, segment, L, real_y, imaginary_y);
 
         for (k = 0; k < bins; k++)
         {

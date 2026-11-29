@@ -10,8 +10,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "fft.h"
-
 #include "xtract/libxtract.h"
 #include "xtract_cqt_private.h"
 #include "xtract_filterbank_private.h"

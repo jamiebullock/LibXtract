@@ -1775,7 +1775,7 @@ static void mcleod_nsdf_by_transform(xtract_context *ctx, const double *data, co
     const double rounding = mcleod_rounding(data, N, unit);
     double first = 0.0, last = 0.0, scale, r;
     int tau, n;
-#ifdef USE_OOURA
+
     for (n = 0; n < N; n++)
         work[n] = unit * data[n];
     memset(work + N, 0, (size_t)(length - N) * sizeof(double));
@@ -1793,38 +1793,6 @@ static void mcleod_nsdf_by_transform(xtract_context *ctx, const double *data, co
 
     /* A forward and an inverse rdft() together scale by length / 2 */
     scale = 2.0 / length;
-#else
-    DSPDoubleSplitComplex split;
-    double dc, nyquist;
-
-    split.realp = work;
-    split.imagp = work + length / 2;
-    memset(work, 0, (size_t)length * sizeof(double));
-    for (n = 0; n < N; n++)
-    {
-        if (n & 1)
-            split.imagp[n >> 1] = unit * data[n];
-        else
-            split.realp[n >> 1] = unit * data[n];
-    }
-    xtract_transform(ctx, length, FFT_FORWARD, &split);
-
-    dc = split.realp[0];
-    nyquist = split.imagp[0];
-    for (n = 1; n < length / 2; n++)
-    {
-        split.realp[n] = XTRACT_SQ(split.realp[n]) + XTRACT_SQ(split.imagp[n]);
-        split.imagp[n] = 0.0;
-    }
-    split.realp[0] = XTRACT_SQ(dc);
-    split.imagp[0] = XTRACT_SQ(nyquist);
-
-    xtract_transform(ctx, length, FFT_INVERSE, &split);
-
-    /* The forward transform is scaled by 2 relative to the DFT, 4 after
-     * squaring, and the inverse by the length */
-    scale = 1.0 / (4.0 * length);
-#endif
 
     for (n = 0; n < N - lags; n++)
         first += XTRACT_SQ(unit * data[n]);
@@ -1839,11 +1807,7 @@ static void mcleod_nsdf_by_transform(xtract_context *ctx, const double *data, co
             last += XTRACT_SQ(unit * data[tau]);
         }
 
-#ifdef USE_OOURA
         r = scale * work[tau];
-#else
-        r = scale * ((tau & 1) ? split.imagp[tau >> 1] : split.realp[tau >> 1]);
-#endif
         work[tau] = mcleod_nsdf_of(r, first + last, rounding);
     }
 }
