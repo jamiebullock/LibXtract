@@ -5,6 +5,7 @@
  -/
 import XtractSpec.Axioms
 import XtractSpec.Bands
+import XtractSpec.Bark
 import XtractSpec.Certificate
 import XtractSpec.Chroma
 import XtractSpec.Cooccurrence
@@ -33,6 +34,7 @@ import XtractSpec.Stream
 import XtractSpec.Subframes
 import XtractSpec.Temporal
 import XtractSpec.Records.Bands
+import XtractSpec.Records.Bark
 import XtractSpec.Records.Chroma
 import XtractSpec.Records.Cooccurrence
 import XtractSpec.Records.Correlation

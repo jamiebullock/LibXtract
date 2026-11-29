@@ -36,6 +36,27 @@ static const double series_tenths_in_four_bands_cycle_cycle[8] = {
 
 static const xttest_reference_series series_tenths_in_four_bands_cycle = {.name = "tenths_in_four_bands_cycle", .prefix = NULL, .prefix_count = 0, .cycle = series_tenths_in_four_bands_cycle_cycle, .cycle_count = 8, .repeats = 125};
 
+static const double series_thirty_two_bins_at_44100_hz_prefix[32] = {
+    0.59999999999999998, 1.8999999999999999, 0.25, 3.1000000000000001, 0.80000000000000004, 2.3999999999999999, 0.050000000000000003, 1.3,
+    0.69999999999999996, 2.2000000000000002, 0.45000000000000001, 1.6000000000000001, 0.90000000000000002, 0.14999999999999999, 2.7999999999999998, 1.1000000000000001,
+    0.34999999999999998, 1.7, 0.55000000000000004, 2.6000000000000001, 0.20000000000000001, 1.3999999999999999, 0.94999999999999996, 0.65000000000000002,
+    3.2999999999999998, 0.40000000000000002, 1.2, 0.84999999999999998, 2.1000000000000001, 0.29999999999999999, 1.5, 0.75};
+
+static const xttest_reference_series series_thirty_two_bins_at_44100_hz = {.name = "thirty_two_bins_at_44100_hz", .prefix = series_thirty_two_bins_at_44100_hz_prefix, .prefix_count = 32, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_thirty_two_bins_at_12800_hz_prefix[32] = {
+    1.3999999999999999, 0.20000000000000001, 2.7000000000000002, 0.90000000000000002, 0.34999999999999998, 1.8, 0.59999999999999998, 3.2000000000000002,
+    0.14999999999999999, 1.1000000000000001, 0.75, 2.2999999999999998, 0.5, 1.6000000000000001, 0.050000000000000003, 2.8999999999999999,
+    0.84999999999999998, 1.3, 0.40000000000000002, 2.0, 0.65000000000000002, 1.7, 0.25, 3.3999999999999999,
+    0.94999999999999996, 1.2, 0.55000000000000004, 2.5, 0.10000000000000001, 1.8999999999999999, 0.69999999999999996, 0.45000000000000001};
+
+static const xttest_reference_series series_thirty_two_bins_at_12800_hz = {.name = "thirty_two_bins_at_12800_hz", .prefix = series_thirty_two_bins_at_12800_hz_prefix, .prefix_count = 32, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_bins_cycle_of_256_at_44100_hz_cycle[8] = {
+    0.40000000000000002, 0.90000000000000002, 0.050000000000000003, 0.29999999999999999, 0.69999999999999996, 0.20000000000000001, 0.59999999999999998, 0.10000000000000001};
+
+static const xttest_reference_series series_bins_cycle_of_256_at_44100_hz = {.name = "bins_cycle_of_256_at_44100_hz", .prefix = NULL, .prefix_count = 0, .cycle = series_bins_cycle_of_256_at_44100_hz_cycle, .cycle_count = 8, .repeats = 32};
+
 static const double series_eight_bins_with_four_an_octave_apart_prefix[16] = {
     3.0, 0.5, 1.25, 2.0, 0.75, 1.0, 0.25, 5.0,
     0.0, 110.0, 220.0, 261.63, 329.63, 440.0, 880.0, 1760.0};
@@ -623,6 +644,21 @@ static const xttest_reference_record records_lean_bands[] = {
 };
 
 static const xttest_reference_source source_lean_bands = {.id = "lean_bands", .name = "Theorems about the definitions of the features of the bands of a series, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_bands};
+
+static const double parameters_lean_bark_0[] = {64, 44100.0};
+static const double expected_lean_bark_0[] = {0.0, 0.0, 0.0, 0.59999999999999998, 0.0, 0.0, 0.0, 0.0, 1.8999999999999999, 0.0, 0.0, 0.0, 0.25, 0.0, 3.1000000000000001, 0.80000000000000004, 0.0, 2.3999999999999999, 1.3500000000000001, 0.69999999999999996, 2.6500000000000004, 2.6499999999999999, 4.25, 6.4500000000000002, 9.75, 2.25};
+static const double parameters_lean_bark_1[] = {64, 12800.0};
+static const double expected_lean_bark_1[] = {1.3999999999999999, 0.0, 0.20000000000000001, 0.0, 2.7000000000000002, 0.0, 0.90000000000000002, 0.34999999999999998, 0.0, 1.8, 0.59999999999999998, 3.3500000000000001, 1.1000000000000001, 3.0499999999999998, 2.1000000000000001, 2.9499999999999997, 2.5499999999999998, 4.3499999999999996, 6.3499999999999996, 5.6499999999999995, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+static const double parameters_lean_bark_2[] = {512, 44100.0};
+static const double expected_lean_bark_2[] = {0.40000000000000002, 0.90000000000000002, 0.050000000000000003, 1.0, 0.20000000000000001, 0.59999999999999998, 0.5, 0.95000000000000007, 1.0, 0.80000000000000004, 0.5, 1.25, 1.5, 1.45, 1.7999999999999998, 2.4500000000000002, 2.25, 3.25, 4.4500000000000002, 5.25, 5.5999999999999996, 8.6500000000000004, 11.800000000000001, 16.550000000000001, 23.649999999999999, 7.2000000000000002};
+
+static const xttest_reference_record records_lean_bark[] = {
+    {.feature = XTRACT_BARK_COEFFICIENTS, .series = &series_thirty_two_bins_at_44100_hz, .arguments = NULL, .parameters = parameters_lean_bark_0, .expected = expected_lean_bark_0, .expected_count = 26, .tolerance = 8.8900000000000005e-16},
+    {.feature = XTRACT_BARK_COEFFICIENTS, .series = &series_thirty_two_bins_at_12800_hz, .arguments = NULL, .parameters = parameters_lean_bark_1, .expected = expected_lean_bark_1, .expected_count = 26, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_BARK_COEFFICIENTS, .series = &series_bins_cycle_of_256_at_44100_hz, .arguments = NULL, .parameters = parameters_lean_bark_2, .expected = expected_lean_bark_2, .expected_count = 26, .tolerance = 6.4399999999999997e-15},
+};
+
+static const xttest_reference_source source_lean_bark = {.id = "lean_bark", .name = "Theorems about the definitions of the Bark coefficients of a spectrum, checked by Lean", .level = 3, .record_count = 3, .records = records_lean_bark};
 
 static const double arguments_lean_chroma_0[] = {440, 110, 880};
 static const double expected_lean_chroma_0[] = {0.66666666666666663, 0.0, 0.0, 0.0, 0.25, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0};
@@ -1249,13 +1285,18 @@ static const xttest_reference_record records_lean_temporal[] = {
 
 static const xttest_reference_source source_lean_temporal = {.id = "lean_temporal", .name = "Theorems about the definitions of the features of the shape of a series over time, checked by Lean", .level = 3, .record_count = 16, .records = records_lean_temporal};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_chroma, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_flatness, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_levels, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_flatness, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_levels, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal};
 
-const int xttest_reference_source_count = 26;
+const int xttest_reference_source_count = 27;
 
 UTEST(reference, results_agree_with_lean_bands)
 {
     xttest_reference_check(&source_lean_bands, utest_result);
+}
+
+UTEST(reference, results_agree_with_lean_bark)
+{
+    xttest_reference_check(&source_lean_bark, utest_result);
 }
 
 UTEST(reference, results_agree_with_lean_chroma)
