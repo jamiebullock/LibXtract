@@ -1801,7 +1801,7 @@
       "title": "Log Spectrum",
       "description": "Extract the log spectrum from a complex spectrum",
       "definition": "r_m = 1 + \\frac{\\ln P_m}{-\\ln \\epsilon^2} \\text{ if } P_m > \\epsilon^2, \\text{ else } 0, \\quad P_m = a_m^2 + b_m^2, \\quad r_{M+m} = m \\Delta f, \\quad a_m = x_m, \\; b_m = x_{M+m}, \\quad M = N/2, \\quad \\epsilon = 2^{-52}",
-      "validation_level": 0,
+      "validation_level": 3,
       "provides": [
         "coefficients_and_frequencies",
         {"quantity": "bins", "part": "first_half"}

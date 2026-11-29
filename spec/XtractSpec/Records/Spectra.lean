@@ -3,8 +3,10 @@
  - SPDX-FileCopyrightText: 2026 Jamie Bullock
  - SPDX-License-Identifier: Zlib
  -/
+import LeanCert.Tactic
 import XtractSpec.Certificate
 import XtractSpec.Spectra
+import XtractSpec.Interval
 
 /-!
 # Certified values of the spectra made from a complex spectrum
@@ -141,5 +143,153 @@ theorem magnitude_spectrum_twenty_complex_bins_cycle :
     ((8106479329266893 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ)),
     ((8556839292003943 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ))]) :=
   magnitudeSpectrum_within (by decide +kernel) (by decide +kernel)
+
+set_option maxHeartbeats 0 in
+theorem log_spectrum_logarithm_of_2 :
+    Between (Real.log ((2 : ℚ) : ℝ)) ((6931471805599453094172321 / 10000000000000000000000000 : ℚ), (3465735902799726547086161 / 5000000000000000000000000 : ℚ)) := by
+  have lower : (6931471805599453094172321 / 10000000000000000000000000 : ℝ) ≤ Real.log (2) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (2) ≤ (3465735902799726547086161 / 5000000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 2) (above := 2) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+def six_complex_bins_two_below_the_floor : List ℚ :=
+  [(5404319552844595 / 9007199254740992 : ℚ), (0 : ℚ),
+    (3 / 2 : ℚ), (-3602879701896397 / 18014398509481984 : ℚ),
+    (6490371073168535 / 649037107316853453566312041152512 : ℚ), (5404319552844595 / 2251799813685248 : ℚ),
+    (3602879701896397 / 4503599627370496 : ℚ), (0 : ℚ),
+    (-3152519739159347 / 4503599627370496 : ℚ), (3602879701896397 / 72057594037927936 : ℚ),
+    (0 : ℚ), (1 : ℚ)]
+
+set_option maxHeartbeats 0 in
+theorem log_spectrum_power_0_six_complex_bins_two_below_the_floor :
+    Between (Real.log ((81129638414606685298668707040461 / 81129638414606681695789005144064 : ℚ) : ℝ)) ((444089209 / 10000000000000000000000000 : ℚ), (44408921 / 1000000000000000000000000 : ℚ)) := by
+  have lower : (444089209 / 10000000000000000000000000 : ℝ) ≤ Real.log (500000000000000022204460492503 / 500000000000000000000000000000) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (1000000000000000044408920985007 / 1000000000000000000000000000000) ≤ (44408921 / 1000000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 500000000000000022204460492503 / 500000000000000000000000000000) (above := 1000000000000000044408920985007 / 1000000000000000000000000000000) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+set_option maxHeartbeats 0 in
+theorem log_spectrum_power_1_six_complex_bins_two_below_the_floor :
+    Between (Real.log ((55573802314005575700607572859945 / 20282409603651670423947251286016 : ℚ) : ℝ)) ((10079579203999788340057497 / 10000000000000000000000000 : ℚ), (5039789601999894170028749 / 5000000000000000000000000 : ℚ)) := by
+  have lower : (10079579203999788340057497 / 10000000000000000000000000 : ℝ) ≤ Real.log (2739999999999999937827510620991 / 1000000000000000000000000000000) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (42812499999999999028554853453 / 15625000000000000000000000000) ≤ (5039789601999894170028749 / 5000000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 2739999999999999937827510620991 / 1000000000000000000000000000000) (above := 42812499999999999028554853453 / 15625000000000000000000000000) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+set_option maxHeartbeats 0 in
+theorem log_spectrum_power_2_six_complex_bins_two_below_the_floor :
+    Between (Real.log ((220672616487730198712128066887353 / 5192296858534827628530496329220096 : ℚ) : ℝ)) ((-31582512030517657955986101 / 10000000000000000000000000 : ℚ), (-315825120305176579559861 / 100000000000000000000000 : ℚ)) := by
+  have lower : (-31582512030517657955986101 / 10000000000000000000000000 : ℝ) ≤ Real.log (664062500000000073725747729 / 15625000000000000000000000000) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (42500000000000004718447854657 / 1000000000000000000000000000000) ≤ (-315825120305176579559861 / 100000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 664062500000000073725747729 / 15625000000000000000000000000) (above := 42500000000000004718447854657 / 1000000000000000000000000000000) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+set_option maxHeartbeats 0 in
+theorem log_spectrum_power_3_six_complex_bins_two_below_the_floor :
+    Between (Real.log ((34277272230171320854743033535529 / 5070602400912917605986812821504 : ℚ) : ℝ)) ((19110228900548726598395329 / 10000000000000000000000000 : ℚ), (1911022890054872659839533 / 1000000000000000000000000 : ℚ)) := by
+  have lower : (19110228900548726598395329 / 10000000000000000000000000 : ℝ) ≤ Real.log (6759999999999999573674358543939 / 1000000000000000000000000000000) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (337999999999999978683717927197 / 50000000000000000000000000000) ≤ (1911022890054872659839533 / 1000000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 6759999999999999573674358543939 / 1000000000000000000000000000000) (above := 337999999999999978683717927197 / 50000000000000000000000000000) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+set_option maxHeartbeats 0 in
+theorem log_spectrum_six_complex_bins_two_below_the_floor :
+    EachWithin (logSpectrum (six_complex_bins_two_below_the_floor.map (↑) : List ℝ) ((1 / 4 : ℚ) : ℝ))
+    ([((1 : ℚ), (1 / 9007199254740992 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((570821378914921 / 562949953421312 : ℚ), (1 / 9007199254740992 : ℚ)),
+    ((1076572571778759 / 1125899906842624 : ℚ), (1 / 18014398509481984 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((1155747332000371 / 1125899906842624 : ℚ), (1 / 9007199254740992 : ℚ))] ++
+    [((0 : ℚ), (0 : ℚ)),
+    ((1 / 4 : ℚ), (0 : ℚ)),
+    ((1 / 2 : ℚ), (0 : ℚ)),
+    ((3 / 4 : ℚ), (0 : ℚ)),
+    ((1 : ℚ), (0 : ℚ)),
+    ((5 / 4 : ℚ), (0 : ℚ))]) :=
+  logSpectrum_within
+    (powers := [81129638414606685298668707040461 / 81129638414606681695789005144064, 0, 55573802314005575700607572859945 / 20282409603651670423947251286016, 220672616487730198712128066887353 / 5192296858534827628530496329220096, 42124916667422880706604514046225 / 421249166674228746791672110734681729275580381602196445017243910144, 34277272230171320854743033535529 / 5070602400912917605986812821504])
+    (by decide +kernel)
+    (.cons (logCoefficient_between (by decide +kernel) log_spectrum_power_0_six_complex_bins_two_below_the_floor log_spectrum_logarithm_of_2 (by decide +kernel)) (.cons (logCoefficient_zero (by decide +kernel)) (.cons (logCoefficient_between (by decide +kernel) log_spectrum_power_1_six_complex_bins_two_below_the_floor log_spectrum_logarithm_of_2 (by decide +kernel)) (.cons (logCoefficient_between (by decide +kernel) log_spectrum_power_2_six_complex_bins_two_below_the_floor log_spectrum_logarithm_of_2 (by decide +kernel)) (.cons (logCoefficient_zero (by decide +kernel)) (.cons (logCoefficient_between (by decide +kernel) log_spectrum_power_3_six_complex_bins_two_below_the_floor log_spectrum_logarithm_of_2 (by decide +kernel)) .nil))))))
+    (by decide +kernel) (by decide +kernel)
+
+def eight_complex_bins_cycle : List ℚ :=
+  (List.replicate 4 [(8106479329266893 / 9007199254740992 : ℚ), (-3152519739159347 / 9007199254740992 : ℚ),
+    (3602879701896397 / 72057594037927936 : ℚ), (7656119366529843 / 4503599627370496 : ℚ)]).flatten
+
+set_option maxHeartbeats 0 in
+theorem log_spectrum_power_0_eight_complex_bins_cycle :
+    Between (Real.log ((65715007115831415416180825873449 / 40564819207303340847894502572032 : ℚ) : ℝ)) ((1206065373110731890763689 / 2500000000000000000000000 : ℚ), (4824261492442927563054757 / 10000000000000000000000000 : ℚ)) := by
+  have lower : (1206065373110731890763689 / 2500000000000000000000000 : ℝ) ≤ Real.log (1620000000000000079936057773011 / 1000000000000000000000000000000) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (405000000000000019984014443253 / 250000000000000000000000000000) ≤ (4824261492442927563054757 / 10000000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 1620000000000000079936057773011 / 1000000000000000000000000000000) (above := 405000000000000019984014443253 / 250000000000000000000000000000) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+set_option maxHeartbeats 0 in
+theorem log_spectrum_power_1_eight_complex_bins_cycle :
+    Between (Real.log ((9938380705789317246726257466409 / 40564819207303340847894502572032 : ℚ) : ℝ)) ((-1406497068437410194125141 / 1000000000000000000000000 : ℚ), (-14064970684374101941251409 / 10000000000000000000000000 : ℚ)) := by
+  have lower : (-1406497068437410194125141 / 1000000000000000000000000 : ℝ) ≤ Real.log (48999999999999993782751062099 / 200000000000000000000000000000) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (7656249999999999028554853453 / 31250000000000000000000000000) ≤ (-14064970684374101941251409 / 10000000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 48999999999999993782751062099 / 200000000000000000000000000000) (above := 7656249999999999028554853453 / 31250000000000000000000000000) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+set_option maxHeartbeats 0 in
+theorem log_spectrum_power_2_eight_complex_bins_cycle :
+    Between (Real.log ((12980742146337070512478121581609 / 2596148429267413814265248164610048 : ℚ) : ℝ)) ((-26491586832740182832154563 / 5000000000000000000000000 : ℚ), (-423865389323842925314473 / 80000000000000000000000 : ℚ)) := by
+  have lower : (-26491586832740182832154563 / 5000000000000000000000000 : ℝ) ≤ Real.log (625000000000000069388939039 / 125000000000000000000000000000) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (5000000000000000555111512313 / 1000000000000000000000000000000) ≤ (-423865389323842925314473 / 80000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 625000000000000069388939039 / 125000000000000000000000000000) (above := 5000000000000000555111512313 / 1000000000000000000000000000000) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+set_option maxHeartbeats 0 in
+theorem log_spectrum_power_3_eight_complex_bins_cycle :
+    Between (Real.log ((58616163754553324462759809604649 / 10141204801825835211973625643008 : ℚ) : ℝ)) ((1754403682684286049634529 / 1000000000000000000000000 : ℚ), (17544036826842860496345291 / 10000000000000000000000000 : ℚ)) := by
+  have lower : (1754403682684286049634529 / 1000000000000000000000000 : ℝ) ≤ Real.log (5779999999999999698019337301957 / 1000000000000000000000000000000) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (2889999999999999849009668650979 / 500000000000000000000000000000) ≤ (17544036826842860496345291 / 10000000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 5779999999999999698019337301957 / 1000000000000000000000000000000) (above := 2889999999999999849009668650979 / 500000000000000000000000000000) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+set_option maxHeartbeats 0 in
+theorem log_spectrum_eight_complex_bins_cycle :
+    EachWithin (logSpectrum (eight_complex_bins_cycle.map (↑) : List ℝ) ((1 / 8 : ℚ) : ℝ))
+    ([((4533738833883707 / 4503599627370496 : ℚ), (1 / 9007199254740992 : ℚ)),
+    ((137991556045775 / 140737488355328 : ℚ), (1 / 18014398509481984 : ℚ)),
+    ((521573910286765 / 562949953421312 : ℚ), (1 / 18014398509481984 : ℚ)),
+    ((4613204662219433 / 4503599627370496 : ℚ), (1 / 9007199254740992 : ℚ)),
+    ((4533738833883707 / 4503599627370496 : ℚ), (1 / 9007199254740992 : ℚ)),
+    ((137991556045775 / 140737488355328 : ℚ), (1 / 18014398509481984 : ℚ)),
+    ((521573910286765 / 562949953421312 : ℚ), (1 / 18014398509481984 : ℚ)),
+    ((4613204662219433 / 4503599627370496 : ℚ), (1 / 9007199254740992 : ℚ))] ++
+    [((0 : ℚ), (0 : ℚ)),
+    ((1 / 8 : ℚ), (0 : ℚ)),
+    ((1 / 4 : ℚ), (0 : ℚ)),
+    ((3 / 8 : ℚ), (0 : ℚ)),
+    ((1 / 2 : ℚ), (0 : ℚ)),
+    ((5 / 8 : ℚ), (0 : ℚ)),
+    ((3 / 4 : ℚ), (0 : ℚ)),
+    ((7 / 8 : ℚ), (0 : ℚ))]) :=
+  logSpectrum_within
+    (powers := [65715007115831415416180825873449 / 40564819207303340847894502572032, 9938380705789317246726257466409 / 40564819207303340847894502572032, 12980742146337070512478121581609 / 2596148429267413814265248164610048, 58616163754553324462759809604649 / 10141204801825835211973625643008, 65715007115831415416180825873449 / 40564819207303340847894502572032, 9938380705789317246726257466409 / 40564819207303340847894502572032, 12980742146337070512478121581609 / 2596148429267413814265248164610048, 58616163754553324462759809604649 / 10141204801825835211973625643008])
+    (by decide +kernel)
+    (.cons (logCoefficient_between (by decide +kernel) log_spectrum_power_0_eight_complex_bins_cycle log_spectrum_logarithm_of_2 (by decide +kernel)) (.cons (logCoefficient_between (by decide +kernel) log_spectrum_power_1_eight_complex_bins_cycle log_spectrum_logarithm_of_2 (by decide +kernel)) (.cons (logCoefficient_between (by decide +kernel) log_spectrum_power_2_eight_complex_bins_cycle log_spectrum_logarithm_of_2 (by decide +kernel)) (.cons (logCoefficient_between (by decide +kernel) log_spectrum_power_3_eight_complex_bins_cycle log_spectrum_logarithm_of_2 (by decide +kernel)) (.cons (logCoefficient_between (by decide +kernel) log_spectrum_power_0_eight_complex_bins_cycle log_spectrum_logarithm_of_2 (by decide +kernel)) (.cons (logCoefficient_between (by decide +kernel) log_spectrum_power_1_eight_complex_bins_cycle log_spectrum_logarithm_of_2 (by decide +kernel)) (.cons (logCoefficient_between (by decide +kernel) log_spectrum_power_2_eight_complex_bins_cycle log_spectrum_logarithm_of_2 (by decide +kernel)) (.cons (logCoefficient_between (by decide +kernel) log_spectrum_power_3_eight_complex_bins_cycle log_spectrum_logarithm_of_2 (by decide +kernel)) .nil))))))))
+    (by decide +kernel) (by decide +kernel)
 
 end XtractSpec.Records
