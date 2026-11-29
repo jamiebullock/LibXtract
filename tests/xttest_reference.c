@@ -77,7 +77,9 @@ void xttest_reference_check(const xttest_reference_source *source, int *utest_re
         if (source->records[r].expected_count > longest)
             longest = source->records[r].expected_count;
     }
-    ctx = xtract_context_new(largest_n);
+    /* A feature may need a context for the length of its result where that
+     * is above the length of its data */
+    ctx = xtract_context_new(largest_n > longest ? largest_n : longest);
     result = (double *)malloc((size_t)longest * sizeof(double));
     EXPECT_TRUE(ctx != NULL);
     EXPECT_TRUE(result != NULL);

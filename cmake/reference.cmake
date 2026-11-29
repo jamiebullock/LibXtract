@@ -172,8 +172,10 @@ function(c_parameters out where given built_by c_name)
         string(JSON name GET "${parameters}" ${p} name)
         string(JSON type GET "${parameters}" ${p} type)
         required(value "${where}" "${given}" NUMBER "${name}")
+        # The values are written as doubles, so a whole number may have a
+        # fraction of zeros
         if(type STREQUAL "int" AND
-           (NOT value MATCHES "^-?[0-9]+$" OR value LESS -2147483648 OR value GREATER ${INT_MAX}))
+           (NOT value MATCHES "^-?[0-9]+(\\.0+)?$" OR value LESS -2147483648 OR value GREATER ${INT_MAX}))
             fail("${where}" "'${name}' is ${value}, which an int cannot be")
         endif()
         list(APPEND names "${name}")
