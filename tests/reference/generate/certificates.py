@@ -25,7 +25,8 @@ DECIDE = "(by decide +kernel)"
 # LeanCert proves a comparison of a rational with an expression of logarithms
 # by interval arithmetic, and in this mode the kernel checks its computation
 LEANCERT = "leancert (taylorDepth := 70) (trust := kernel)"
-# The decimal places of the two rationals that enclose a value
+# The decimal places of the two rationals that enclose a value, where a
+# generator gives no other count
 ENCLOSURE_PLACES = 20
 # LeanCert's proofs need more steps than Lean allows a declaration by default
 UNLIMITED = "set_option maxHeartbeats 0 in\n"
@@ -276,17 +277,19 @@ class Certificates:
         self.add(feature, series, theorem, expected, takes_data, arguments, roundings, reason, exact)
         return expected
 
-    def between(self, expression, value):
-        """The two decimals of 20 places that have `value` between them, and
-        the two steps of a proof in which LeanCert places `expression`
-        between the two."""
+    def between(self, expression, value, upper=None, places=ENCLOSURE_PLACES):
+        """The two decimals of `places` places that have `value` between
+        them, and the two steps of a proof in which LeanCert places
+        `expression` between the two. `upper` is the expression of the
+        second step where the two steps bound two numbers that have the
+        value between them."""
         self.uses_leancert = True
-        place = Decimal(1).scaleb(-ENCLOSURE_PLACES)
+        place = Decimal(1).scaleb(-places)
         lo = Fraction(value.quantize(place, rounding=ROUND_FLOOR))
         hi = Fraction(value.quantize(place, rounding=ROUND_CEILING))
         steps = (
             f"  have lower : ({lean(lo)} : ℝ) ≤ {expression} := by\n    {LEANCERT}\n"
-            f"  have upper : {expression} ≤ ({lean(hi)} : ℝ) := by\n    {LEANCERT}\n"
+            f"  have upper : {upper or expression} ≤ ({lean(hi)} : ℝ) := by\n    {LEANCERT}\n"
         )
         return lo, hi, steps
 
