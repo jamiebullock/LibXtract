@@ -20,8 +20,7 @@ and keep their upstream licence and style. None of them is covered by
 - Licence: Ooura's terms, quoted under Obligations. No SPDX identifier
 - Copyright: Copyright(C) 1996-2001 Takuya OOURA
 - Used for: the FFT
-- Platforms: Linux and Windows. On macOS the file is compiled and Accelerate
-  does the transforms
+- Platforms: all
 
 ### c-ringbuf
 

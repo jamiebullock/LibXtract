@@ -10,10 +10,11 @@
 # VERIFY_MAX_N, every argv value and a missing argv, and reports any out of
 # bounds access, invalid pointer, integer division by zero, signed overflow,
 # or loop that the bound cannot unwind. NaN and infinity are valid inputs and
-# are not checked for. The portable (USE_OOURA) code path is checked on every
-# host; the transform is replaced by a stub that fills the buffer with
-# arbitrary values, so the transform-based proofs cover the library's handling
-# of any transform output and say nothing about the transform.
+# are not checked for. The portable code path is checked on every host, with
+# __APPLE__ undefined; the transform is replaced by a stub that fills the
+# buffer with arbitrary values, so the transform-based proofs cover the
+# library's handling of any transform output and say nothing about the
+# transform.
 # math_stub.c does the same for pow, whose CBMC model needs a floating-point
 # remainder the SMT backend cannot encode, and for cbrt, atan2, frexp and
 # ldexp, which CBMC has no model of: each returns any value, and frexp writes
@@ -81,7 +82,7 @@ HEADERS := verify.h $(wildcard ../include/xtract/*.h ../src/*.h ../src/ooura/*.h
 
 # goto-cc reports a call to a function that nothing declares as a warning,
 # which -Wall prints and -Werror makes an error.
-CFLAGS = -Wall -Werror -U__APPLE__ -DUSE_OOURA -DVERIFY_MAX_N=$(VERIFY_MAX_N) -DVERIFY_SMALL_N=$(VERIFY_SMALL_N) \
+CFLAGS = -Wall -Werror -U__APPLE__ -DVERIFY_MAX_N=$(VERIFY_MAX_N) -DVERIFY_SMALL_N=$(VERIFY_SMALL_N) \
 	-DVERIFY_MAX_FILTERS=$(VERIFY_MAX_FILTERS) -DXTRACT_JACOBI_MAX_SWEEPS=$(VERIFY_MAX_SWEEPS) \
 	-Dsqrt=stub_sqrt -std=c99 -I../include -I../src
 

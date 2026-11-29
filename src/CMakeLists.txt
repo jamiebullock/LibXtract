@@ -51,7 +51,6 @@ if(APPLE)
     target_link_libraries(xtract PUBLIC "-framework Accelerate")
     set(XTRACT_PC_LIBS_PRIVATE "-framework Accelerate")
 else()
-    target_compile_definitions(xtract PRIVATE USE_OOURA)
     set(XTRACT_PC_LIBS_PRIVATE "")
 endif()
 if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
@@ -114,7 +113,7 @@ add_custom_target(analyze
     VERBATIM)
 
 # cppcheck checks every preprocessor configuration of the first-party
-# sources, the vDSP and the OOURA branches alike. It cannot evaluate Clang's
+# sources, the Accelerate branches included. It cannot evaluate Clang's
 # __has_feature(), so the configurations that define it are left out
 add_custom_target(cppcheck
     COMMAND cppcheck --enable=warning,performance,portability --std=c99

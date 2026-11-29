@@ -9,8 +9,6 @@
 
 #include <stddef.h>
 
-#include "fft.h"
-
 #include "xtract/xtract_context.h"
 
 /** \brief Take count doubles of scratch for a call of length N
@@ -33,12 +31,7 @@ void xtract_scratch_return_ints(xtract_context *ctx, int *scratch, const size_t 
 /** \brief The longest transform the context serves: the smallest power of two at or above twice the length it was created for (the largest power of two an int holds, when that is lower), or 0 when that length is below 2 or there is no context */
 int xtract_transform_limit(const xtract_context *ctx);
 
-#ifdef USE_OOURA
 /** \brief Transform n values in place, as rdft() does. n is a power of two from 2 to xtract_transform_limit() */
 void xtract_transform(xtract_context *ctx, const int n, const int direction, double *values);
-#else
-/** \brief Transform n values held as n / 2 split complex pairs in place, as vDSP_fft_zripD() does. n is a power of two from 2 to xtract_transform_limit() */
-void xtract_transform(xtract_context *ctx, const int n, const FFTDirection direction, DSPDoubleSplitComplex *values);
-#endif
 
 #endif

@@ -203,8 +203,6 @@ static void fill_signal(double *values, const int n)
         values[i] = sin(0.37 * i) + 0.25 * cos(1.9 * i) + 0.001 * i;
 }
 
-#ifdef USE_OOURA
-
 static void transform_of_signal(xtract_context *ctx, const int n, double *values)
 {
     fill_signal(values, n);
@@ -240,52 +238,6 @@ UTEST(context, the_transform_is_the_discrete_fourier_transform)
     }
     xtract_context_delete(ctx);
 }
-
-#else
-
-static void transform_of_signal(xtract_context *ctx, const int n, double *values)
-{
-    double signal[LONGEST];
-    DSPDoubleSplitComplex split;
-
-    split.realp = values;
-    split.imagp = values + n / 2;
-    fill_signal(signal, n);
-    vDSP_ctozD((const DSPDoubleComplex *)signal, 2, &split, 1, n / 2);
-    xtract_transform(ctx, n, FFT_FORWARD, &split);
-}
-
-/* vDSP_fft_zripD() leaves twice each bin of the transform, and the bin at half the sample rate in the imaginary part of bin 0 */
-UTEST(context, the_transform_is_the_discrete_fourier_transform)
-{
-    enum
-    {
-        N = 16
-    };
-    xtract_context *ctx = xtract_context_new(N);
-    double signal[N], values[N];
-    double real, imaginary;
-    int j, k;
-
-    fill_signal(signal, N);
-    transform_of_signal(ctx, N, values);
-    for (k = 0; k <= N / 2; k++)
-    {
-        real = 0.0;
-        imaginary = 0.0;
-        for (j = 0; j < N; j++)
-        {
-            real += signal[j] * cos(2.0 * M_PI * j * k / N);
-            imaginary -= signal[j] * sin(2.0 * M_PI * j * k / N);
-        }
-        CHECK_NEAR(k == N / 2 ? values[N / 2] : values[k], 2.0 * real, 1e-12);
-        if (k > 0 && k < N / 2)
-            CHECK_NEAR(values[N / 2 + k], 2.0 * imaginary, 1e-12);
-    }
-    xtract_context_delete(ctx);
-}
-
-#endif
 
 UTEST(context, a_transform_shorter_than_the_limit_matches_one_from_a_context_of_that_length)
 {

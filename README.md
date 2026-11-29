@@ -68,7 +68,7 @@ One thread uses a context at a time. The API reference says which functions need
 - A C99 compiler: GCC, Clang, or Visual Studio 2019 or later on Windows
 - [CMake](https://cmake.org) 3.21 or later
 
-On macOS, the library uses Apple's Accelerate framework for the FFT. On Linux and Windows, it uses the bundled Ooura FFT.
+The library computes the FFT with the bundled Ooura FFT on every platform. On macOS it also links Apple's Accelerate framework, which the mean, the sum and three features like them use.
 
 ### Build and test
 

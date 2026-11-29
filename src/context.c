@@ -8,7 +8,7 @@
 #include <limits.h>
 #include <stdlib.h>
 
-#include "fft.h"
+#include "ooura/fftsg.h"
 
 #include "xtract/xtract_context.h"
 
@@ -35,12 +35,8 @@ struct xtract_context_
     size_t held;
     int max_N;
     int transform_limit;
-#ifdef USE_OOURA
     int *bit_reversal;
     double *cosines;
-#else
-    FFTSetupD setup;
-#endif
 };
 
 /* Under the address sanitizer the scratch that no call holds is poisoned, so
@@ -85,8 +81,6 @@ static int transform_limit_for(const int max_N)
     return power > INT_MAX / 2 ? power : 2 * power;
 }
 
-#ifdef USE_OOURA
-
 static int build_transform(xtract_context *ctx)
 {
     const int quarter = ctx->transform_limit / 4;
@@ -120,42 +114,6 @@ void xtract_transform(xtract_context *ctx, const int n, const int direction, dou
     assert(n <= ctx->transform_limit);
     rdft(n, direction, values, ctx->bit_reversal, ctx->cosines);
 }
-
-#else
-
-static vDSP_Length log2_of(const int power_of_two)
-{
-    vDSP_Length log2n = 0;
-
-    while ((1 << log2n) < power_of_two)
-        log2n++;
-
-    return log2n;
-}
-
-static int build_transform(xtract_context *ctx)
-{
-    if (ctx->transform_limit == 0)
-        return 1;
-
-    ctx->setup = vDSP_create_fftsetupD(log2_of(ctx->transform_limit), FFT_RADIX2);
-
-    return ctx->setup != NULL;
-}
-
-static void free_transform(xtract_context *ctx)
-{
-    if (ctx->setup != NULL)
-        vDSP_destroy_fftsetupD(ctx->setup);
-}
-
-void xtract_transform(xtract_context *ctx, const int n, const FFTDirection direction, DSPDoubleSplitComplex *values)
-{
-    assert(n <= ctx->transform_limit);
-    vDSP_fft_zripD(ctx->setup, values, 1, log2_of(n), direction);
-}
-
-#endif
 
 xtract_context *xtract_context_new(int max_N)
 {
