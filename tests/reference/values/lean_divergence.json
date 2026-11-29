@@ -1,0 +1,56 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the modified Kullback-Leibler divergence of two frames, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Divergence.lean; written by tests/reference/generate/lean_divergence.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "modified_kullback_leibler",
+      "data": "two_frames_of_8_with_a_rise_from_below_0",
+      "arguments": {
+        "offset": 1e-06
+      },
+      "expected": [
+        20.224348053206477
+      ],
+      "tolerance": {
+        "relative": 1.23e-15,
+        "reason": "11 roundings, each within 2^-53 relatively: at most 10 times the rounding of the result: the library's expressions carried from the coefficients, through each sum, quotient and logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.modified_kullback_leibler_two_frames_of_8_with_a_rise_from_below_0"
+    },
+    {
+      "feature": "modified_kullback_leibler",
+      "data": "two_frames_of_6_above_0",
+      "arguments": {
+        "offset": 0.0
+      },
+      "expected": [
+        6.504662355019028
+      ],
+      "tolerance": {
+        "relative": 1e-15,
+        "reason": "9 roundings, each within 2^-53 relatively: at most 8 times the rounding of the result: the library's expressions carried from the coefficients, through each sum, quotient and logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.modified_kullback_leibler_two_frames_of_6_above_0"
+    },
+    {
+      "feature": "modified_kullback_leibler",
+      "data": "two_frames_of_4_the_first_at_0",
+      "arguments": {
+        "offset": 0.0
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: no coefficient of the current frame is above 0, and the library adds nothing to 0; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.modified_kullback_leibler_two_frames_of_4_the_first_at_0"
+    }
+  ]
+}

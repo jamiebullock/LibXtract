@@ -148,6 +148,23 @@ static const double series_two_frames_of_52_three_apart_cycle[7] = {
 
 static const xttest_reference_series series_two_frames_of_52_three_apart = {.name = "two_frames_of_52_three_apart", .prefix = series_two_frames_of_52_three_apart_prefix, .prefix_count = 6, .cycle = series_two_frames_of_52_three_apart_cycle, .cycle_count = 7, .repeats = 14};
 
+static const double series_two_frames_of_8_with_a_rise_from_below_0_prefix[16] = {
+    0.59999999999999998, -0.40000000000000002, 2.2999999999999998, 0.14999999999999999, 1.1000000000000001, 0.90000000000000002, 0.45000000000000001, 3.2000000000000002,
+    0.5, 0.20000000000000001, -0.20000000000000001, 0.29999999999999999, 1.1000000000000001, 2.7000000000000002, 0.050000000000000003, 1.6000000000000001};
+
+static const xttest_reference_series series_two_frames_of_8_with_a_rise_from_below_0 = {.name = "two_frames_of_8_with_a_rise_from_below_0", .prefix = series_two_frames_of_8_with_a_rise_from_below_0_prefix, .prefix_count = 16, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_two_frames_of_6_above_0_prefix[12] = {
+    1.2, 0.40000000000000002, 2.5, 0.69999999999999996, 0.90000000000000002, 3.1000000000000001, 0.59999999999999998, 0.80000000000000004,
+    2.5, 0.34999999999999998, 1.8, 0.20000000000000001};
+
+static const xttest_reference_series series_two_frames_of_6_above_0 = {.name = "two_frames_of_6_above_0", .prefix = series_two_frames_of_6_above_0_prefix, .prefix_count = 12, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_two_frames_of_4_the_first_at_0_prefix[8] = {
+    0.0, 0.0, 0.0, 0.0, 0.5, 1.2, 0.0, 0.29999999999999999};
+
+static const xttest_reference_series series_two_frames_of_4_the_first_at_0 = {.name = "two_frames_of_4_the_first_at_0", .prefix = series_two_frames_of_4_the_first_at_0_prefix, .prefix_count = 8, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
 static const double series_twenty_tenths_for_templates_prefix[20] = {
     0.29999999999999999, 0.5, 0.90000000000000002, 0.40000000000000002, 0.59999999999999998, 1.0, 0.20000000000000001, 0.5,
     0.80000000000000004, 0.29999999999999999, 0.69999999999999996, 1.1000000000000001, 0.40000000000000002, 0.59999999999999998, 0.90000000000000002, 0.20000000000000001,
@@ -852,6 +869,21 @@ static const xttest_reference_record records_lean_correlation[] = {
 };
 
 static const xttest_reference_source source_lean_correlation = {.id = "lean_correlation", .name = "Theorems about the definitions of the correlation of two frames, checked by Lean", .level = 3, .record_count = 6, .records = records_lean_correlation};
+
+static const double arguments_lean_divergence_0[] = {9.9999999999999995e-07};
+static const double expected_lean_divergence_0[] = {20.224348053206477};
+static const double arguments_lean_divergence_1[] = {0.0};
+static const double expected_lean_divergence_1[] = {6.5046623550190281};
+static const double arguments_lean_divergence_2[] = {0.0};
+static const double expected_lean_divergence_2[] = {0.0};
+
+static const xttest_reference_record records_lean_divergence[] = {
+    {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_two_frames_of_8_with_a_rise_from_below_0, .arguments = arguments_lean_divergence_0, .expected = expected_lean_divergence_0, .expected_count = 1, .tolerance = 1.2300000000000001e-15},
+    {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_two_frames_of_6_above_0, .arguments = arguments_lean_divergence_1, .expected = expected_lean_divergence_1, .expected_count = 1, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_two_frames_of_4_the_first_at_0, .arguments = arguments_lean_divergence_2, .expected = expected_lean_divergence_2, .expected_count = 1, .tolerance = 0.0},
+};
+
+static const xttest_reference_source source_lean_divergence = {.id = "lean_divergence", .name = "Theorems about the definitions of the modified Kullback-Leibler divergence of two frames, checked by Lean", .level = 3, .record_count = 3, .records = records_lean_divergence};
 
 static const double arguments_lean_entropy_0[] = {2.0, 0.25};
 static const double expected_lean_entropy_0[] = {0.11247798342669028};
@@ -1560,9 +1592,9 @@ static const xttest_reference_record records_lean_window[] = {
 
 static const xttest_reference_source source_lean_window = {.id = "lean_window", .name = "Theorems about the definitions of a windowed frame, checked by Lean", .level = 3, .record_count = 9, .records = records_lean_window};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_entropy, &source_lean_flatness, &source_lean_fractal, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_logarithm, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_divergence, &source_lean_entropy, &source_lean_flatness, &source_lean_fractal, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_logarithm, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
 
-const int xttest_reference_source_count = 33;
+const int xttest_reference_source_count = 34;
 
 UTEST(reference, results_agree_with_lean_bands)
 {
@@ -1587,6 +1619,11 @@ UTEST(reference, results_agree_with_lean_cooccurrence)
 UTEST(reference, results_agree_with_lean_correlation)
 {
     xttest_reference_check(&source_lean_correlation, utest_result);
+}
+
+UTEST(reference, results_agree_with_lean_divergence)
+{
+    xttest_reference_check(&source_lean_divergence, utest_result);
 }
 
 UTEST(reference, results_agree_with_lean_entropy)

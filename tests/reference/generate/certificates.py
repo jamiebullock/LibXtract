@@ -384,27 +384,42 @@ class Certificates:
         """A theorem under `name` that the natural logarithm of the
         fraction is between two decimals of 25 places, and no record.
         LeanCert bounds the logarithm of the fraction, or those of two
-        decimals of 30 places that have a longer fraction between them.
-        Returns the proof of the theorem and the two decimals."""
+        decimals of 30 places that have a longer fraction between them. A
+        fraction of 1024 or more is first stated as a number from 1 to 2
+        times a power of 2. Returns the proof of the theorem and the two
+        decimals."""
         if value == 1:
             return "between_log_one", (Fraction(0), Fraction(0))
         tactic = self.leancert()
+        power = 0
+        if value >= 1024:
+            power = value.numerator.bit_length() - value.denominator.bit_length()
+            if Fraction(2) ** power > value:
+                power -= 1
+        part = value / Fraction(2) ** power
         with localcontext() as context:
             context.prec = 60
-            decimal = Decimal(value.numerator) / Decimal(value.denominator)
+            decimal = Decimal(part.numerator) / Decimal(part.denominator)
             place = Decimal(1).scaleb(-ARGUMENT_PLACES)
             below = Fraction(decimal.quantize(place, rounding=ROUND_FLOOR))
             above = Fraction(decimal.quantize(place, rounding=ROUND_CEILING))
-            assert 0 < below <= value <= above
+            assert 0 < below <= part <= above
             place = Decimal(1).scaleb(-LOGARITHM_PLACES)
-            lo = Fraction((Decimal(below.numerator) / Decimal(below.denominator)).ln().quantize(place, ROUND_FLOOR))
-            hi = Fraction((Decimal(above.numerator) / Decimal(above.denominator)).ln().quantize(place, ROUND_CEILING))
+            shift = power * Decimal(2).ln()
+            lo = Fraction(
+                ((Decimal(below.numerator) / Decimal(below.denominator)).ln() + shift).quantize(place, ROUND_FLOOR)
+            )
+            hi = Fraction(
+                ((Decimal(above.numerator) / Decimal(above.denominator)).ln() + shift).quantize(place, ROUND_CEILING)
+            )
+        scaled = f" + {power} * Real.log 2" if power else ""
+        lemma = f"between_log_scaled (e := {power})" if power else "between_log"
         self.blocks.append(
             f"{UNLIMITED}theorem {name} :\n"
             f"    Between (Real.log {cast(value)}) (({lean(lo)} : ℚ), ({lean(hi)} : ℚ)) := by\n"
-            f"  have lower : ({lean(lo)} : ℝ) ≤ Real.log ({lean(below)}) := by\n    {tactic}\n"
-            f"  have upper : Real.log ({lean(above)}) ≤ ({lean(hi)} : ℝ) := by\n    {tactic}\n"
-            f"  exact between_log (below := {lean(below)}) (above := {lean(above)}) {DECIDE} {DECIDE}\n"
+            f"  have lower : ({lean(lo)} : ℝ) ≤ Real.log ({lean(below)}){scaled} := by\n    {tactic}\n"
+            f"  have upper : Real.log ({lean(above)}){scaled} ≤ ({lean(hi)} : ℝ) := by\n    {tactic}\n"
+            f"  exact {lemma} (below := {lean(below)}) (above := {lean(above)}) {DECIDE} {DECIDE}\n"
             f"    (by push_cast; exact lower) (by push_cast; exact upper)\n"
         )
         return name, (lo, hi)

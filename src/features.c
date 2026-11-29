@@ -2860,7 +2860,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .description = "Extract the modified Kullback-Leibler onset function between two spectral frames",
         .source_count = 2,
         .sources = sources_modified_kullback_leibler,
-        .validation_level = 0,
+        .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_SUBFRAMES, XTRACT_UNIT_ANY, 1, accepted_modified_kullback_leibler, 2, "N >= 2 && N % 2 == 0"},
         .argc = 1,

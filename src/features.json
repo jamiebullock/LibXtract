@@ -1443,9 +1443,9 @@
       "name": "modified_kullback_leibler",
       "title": "Modified Kullback-Leibler",
       "description": "Extract the modified Kullback-Leibler onset function between two spectral frames",
-      "definition": "D = \\sum_{k : X_n(k) > 0} \\ln \\left( 1 + \\frac{X_n(k)}{X_{n-1}(k) + \\epsilon} \\right)",
+      "definition": "D = \\sum_{k : X_n(k) > 0} \\ln \\left( 1 + \\frac{X_n(k)}{X_{n-1}(k) + \\epsilon} \\right), \\text{ with } X_{n-1}(k) \\text{ below 0 counted as 0}; \\text{ no result when } X_{n-1}(k) + \\epsilon = 0 \\text{ for some } X_n(k) > 0",
       "sources": [{"role": "origin", "authors": ["Hainsworth", "Macleod"], "year": 2003, "title": "Onset detection in musical audio signals", "venue": "Proceedings of the International Computer Music Conference, Singapore", "locator": "equations 4 and 5"}, {"role": "formulation", "authors": ["Brossier"], "year": 2006, "title": "Automatic annotation of musical audio for interactive applications", "venue": "PhD thesis, Queen Mary, University of London", "locator": "equation 2.9", "permalink": "https://aubio.org/phd/"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "subframes", "unit": "any", "accepts": ["magnitude_bins"], "frames": 2, "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [

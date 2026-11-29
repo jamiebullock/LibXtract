@@ -1133,13 +1133,13 @@ Validation level 0, not checked.
 
 xtract_modified_kullback_leibler()
 
-\f[ D = \sum_{k : X_n(k) > 0} \ln \left( 1 + \frac{X_n(k)}{X_{n-1}(k) + \epsilon} \right) \f]
+\f[ D = \sum_{k : X_n(k) > 0} \ln \left( 1 + \frac{X_n(k)}{X_{n-1}(k) + \epsilon} \right), \text{ with } X_{n-1}(k) \text{ below 0 counted as 0}; \text{ no result when } X_{n-1}(k) + \epsilon = 0 \text{ for some } X_n(k) > 0 \f]
 
 Sources:
 - Origin: Hainsworth and Macleod (2003). "Onset detection in musical audio signals". Proceedings of the International Computer Music Conference, Singapore, equations 4 and 5
 - Formulation: Brossier (2006). "Automatic annotation of musical audio for interactive applications". PhD thesis, Queen Mary, University of London, equation 2.9. <a href="https://aubio.org/phd/">https://aubio.org/phd/</a>
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_spectral_contrast Spectral Contrast
 
