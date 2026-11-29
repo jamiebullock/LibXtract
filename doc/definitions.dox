@@ -1042,7 +1042,7 @@ Sources:
 - Origin: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 3.1.3.1
 - Formulation: Peeters, Giordano, Susini, Misdariis and McAdams (2011). "The Timbre Toolbox: extracting audio descriptors from musical signals". Journal of the Acoustical Society of America 130(5), equation 5. <a href="https://doi.org/10.1121/1.3642604">doi:10.1121/1.3642604</a>
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_temporal_centroid Temporal Centroid
 

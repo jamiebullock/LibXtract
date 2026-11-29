@@ -169,4 +169,15 @@ theorem between_log_scaled {q below above lo hi : ℚ} {e : ℕ} (positive : 0 <
     rw [← product above most]
     exact Real.log_le_log (by exact_mod_cast middle) (by exact_mod_cast enclosed.2)
 
+/-- The sum of each weight times the logarithm of the rational paired with it is between the
+sum of the bounds of those products. -/
+theorem between_weighted_logs {terms : List (ℚ × ℚ)} {bounds : List (ℚ × ℚ)}
+    (h : List.Forall₂ (fun (t : ℚ × ℚ) (b : ℚ × ℚ) => Between (Real.log (t.2 : ℝ)) b) terms
+      bounds) :
+    Between ((terms.map fun (t : ℚ × ℚ) => (t.1 : ℝ) * Real.log (t.2 : ℝ)).sum)
+      (Bounds.sum ((terms.zip bounds).map fun t => Bounds.mul (Bounds.exactly t.1.1) t.2)) := by
+  induction h with
+  | nil => simp [Between, Bounds.sum]
+  | cons head _ ih => exact between_add (between_mul (between_exactly _) head) ih
+
 end XtractSpec

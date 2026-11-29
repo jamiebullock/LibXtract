@@ -27,12 +27,45 @@ largest and the smallest twice in each eight.
 first has six multiples of 1/4, its largest value is there twice, and its
 mean and the threshold of its record sum to that value. The second repeats
 eight values between 0.1 and 0.95, 1000 values in all.
+
+`decay_rate` has an envelope of its own, of 12 values that rise to a peak
+and fall, with one value that rises again above the threshold after one
+below it. Its two records have a sample rate of 8 with a threshold of a
+quarter of the largest value, and a sample rate of 44100 with the default
+threshold of 0.4. The decay rate is the sum of the logarithm of each value
+it keeps times a rational weight. The script writes a theorem for each
+logarithm, which LeanCert places between two decimals of 25 places, and the
+kernel computes the weights, carries the decimals through the products and
+the sum, and compares the result with the double that the script proposes.
+The script asserts that no value is within two roundings of the threshold,
+so that the library keeps the values that the definition keeps. The
+tolerance is the most that the library's own operations can move the
+result, each carried with its bound. A call of `log` is taken as within two
+units in the last place of the logarithm of its argument, which is above
+every largest known error of `log` in Gladman, Innocente, Mather, Ozaki and
+Zimmermann, "Accuracy of Mathematical Functions in Single, Double, Double
+Extended, and Quadruple Precision" (hal-03141101, table 3): 0.520 units for
+GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's. Those are the
+largest errors a search found and no library promises a bound, so the figure
+is an assumption that the tests on the three platforms check.
 """
 
 import math
+from decimal import Decimal, localcontext
 from fractions import Fraction
 
-from certificates import DECIDE, ROUNDING, Certificates, cast, lean, rounded_up
+from certificates import (
+    DECIDE,
+    ROUNDING,
+    Bounds,
+    Carried,
+    Certificates,
+    cast,
+    half_unit,
+    lean,
+    logarithm_of,
+    rounded_up,
+)
 
 SHORT = "rise_and_fall_with_ties"
 LONG = "tenths_with_ties_cycle"
@@ -50,11 +83,101 @@ PEAKS = {
 }
 
 
+# An envelope that rises to its largest value and falls, and the sample rate
+# and the threshold of each of its records
+ENVELOPE = "envelope_of_12_with_a_bump"
+ENVELOPE_VALUES = ["0.2", "0.9", "2.5", "2.0", "1.6", "0.6", "1.3", "1.1", "0.85", "0.7", "0.5", "0.2"]
+DECAYS = {"at_8_hz": ("8", "0.25"), "at_44100_hz": ("44100", "0.4")}
+
+
 def clear_of(threshold, values):
     """Whether no value is within two roundings of the threshold, so that
     the product the library compares with places every value as the exact
     threshold does."""
     return all(abs(value - threshold) > 2 * ROUNDING * threshold for value in values)
+
+
+def decay_rates(out):
+    xs = out.series(ENVELOPE, ENVELOPE_VALUES, [], 0)
+    largest = max(xs)
+    peak = xs.index(largest)
+    logarithms = {}
+    for name, (rate, fraction) in DECAYS.items():
+        rate, fraction = Fraction(float(rate)), Fraction(float(fraction))
+        floor = fraction * largest
+        assert clear_of(floor, xs)
+        kept = [(Fraction(n) / rate, xs[n]) for n in range(peak, len(xs)) if xs[n] > floor]
+        # A value above the threshold after one below it is kept
+        assert len(kept) >= 2 and any(xs[n] <= floor < xs[n + 1] for n in range(peak, len(xs) - 1))
+        mean_time = sum((time for time, _ in kept), Fraction(0)) / len(kept)
+        spread = sum(((time - mean_time) ** 2 for time, _ in kept), Fraction(0))
+        terms = [((time - mean_time) / spread, x) for time, x in kept]
+        proofs, bounds = [], []
+        for _, x in terms:
+            # The logarithm of a value is the same in both records
+            if x not in logarithms:
+                logarithms[x] = out.logarithm(f"decay_rate_logarithm_{len(logarithms)}", x)
+            proof, pair = logarithms[x]
+            proofs.append(proof)
+            bounds.append(pair)
+        low, high = Bounds.sum(Bounds.mul(Bounds.exactly(weight), pair) for (weight, _), pair in zip(terms, bounds))
+        with localcontext() as context:
+            context.prec = 60
+            value = sum(
+                Decimal(weight.numerator) / Decimal(weight.denominator) * (Decimal(x.numerator) / Decimal(x.denominator)).ln()
+                for weight, x in terms
+            )
+        expected = float(value)
+        bound = half_unit(expected)
+        assert Fraction(expected) - bound <= low and high <= Fraction(expected) + bound
+        # The library's expressions, in its order
+        mean_time = mean_log = Carried(0)
+        for n in range(peak, len(xs)):
+            if xs[n] > floor:
+                mean_time = mean_time + Carried(n) / rate
+                mean_log = mean_log + logarithm_of(xs[n])
+        mean_time = mean_time / len(kept)
+        mean_log = mean_log / len(kept)
+        covariance = variance = Carried(0)
+        for n in range(peak, len(xs)):
+            if xs[n] > floor:
+                offset = Carried(n) / rate - mean_time
+                covariance = covariance + offset * (logarithm_of(xs[n]) - mean_log)
+                variance = variance + offset * offset
+        library = covariance / variance
+        assert abs(library.exact - Fraction(value)) < Fraction(1, 10**40)
+        roundings = math.ceil((library.bound + Fraction(1, 10**40)) / (ROUNDING * abs(Fraction(expected))))
+        gathered = " ".join(f"(.cons {proof}" for proof in proofs) + " .nil" + ")" * len(proofs)
+        listed = ", ".join(f"({lean(weight)}, {lean(x)})" for weight, x in terms)
+        theorem = (
+            f"|decayRate ({ENVELOPE}.map (↑) : List ℝ) {cast(rate)} {cast(fraction)} - {cast(expected)}| ≤ "
+            f"{cast(bound)} :=\n"
+            f"  decayRate_within\n"
+            f"    (terms := [{listed}])\n"
+            f"    (bounds := [{', '.join(Bounds.lean(pair) for pair in bounds)}])\n"
+            f"    {DECIDE}\n    {gathered}\n    {DECIDE}"
+        )
+        reason = (
+            f"at most {roundings} times the rounding of the result: no value is within two roundings of the "
+            f"threshold, so the library keeps the values that the definition keeps, and its expressions are "
+            f"carried from them through each quotient, sum, difference, product and logarithm; a call of log is "
+            f"taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: "
+            f"the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, "
+            f"hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, "
+            f"and no library promises a bound)"
+        )
+        out.add(
+            "decay_rate",
+            ENVELOPE,
+            theorem,
+            expected,
+            True,
+            {"sample_rate": float(rate), "threshold": float(fraction)},
+            roundings,
+            reason,
+            False,
+            name=f"decay_rate_{name}_{ENVELOPE}",
+        )
 
 
 def main():
@@ -237,7 +360,8 @@ def main():
             {"threshold": threshold},
         )
 
-    out.store("temporal", "Temporal", ["Temporal"], "the features of the shape of a series over time")
+    decay_rates(out)
+    out.store("temporal", "Temporal", ["Temporal", "Interval"], "the features of the shape of a series over time")
 
 
 if __name__ == "__main__":

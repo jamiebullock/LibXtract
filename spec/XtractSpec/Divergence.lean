@@ -300,17 +300,6 @@ theorem kullbackLeiblerDivergence_nonneg {xs : List ℝ}
 
 /-! ### The bounds of the divergence -/
 
-/-- The sum of each share times the logarithm of its quotient is between the sum of the bounds
-of those products. -/
-theorem between_share_terms {terms : List (ℚ × ℚ)} {bounds : List (ℚ × ℚ)}
-    (h : List.Forall₂ (fun (t : ℚ × ℚ) (b : ℚ × ℚ) => Between (Real.log (t.2 : ℝ)) b) terms
-      bounds) :
-    Between ((terms.map fun (t : ℚ × ℚ) => (t.1 : ℝ) * Real.log (t.2 : ℝ)).sum)
-      (Bounds.sum ((terms.zip bounds).map fun t => Bounds.mul (Bounds.exactly t.1.1) t.2)) := by
-  induction h with
-  | nil => simp [Between, Bounds.sum]
-  | cons head _ ih => exact between_add (between_mul (between_exactly _) head) ih
-
 /-- The divergence is within a bound of an expected value when the sum of the bounds of its
 terms is. -/
 theorem kullbackLeiblerDivergence_within {xs : List ℚ} {terms : List (ℚ × ℚ)}
@@ -324,6 +313,6 @@ theorem kullbackLeiblerDivergence_within {xs : List ℚ} {terms : List (ℚ × �
     |kullbackLeiblerDivergence (xs.map (↑)) - (d : ℝ)| ≤ (ε : ℝ) := by
   unfold kullbackLeiblerDivergence
   rw [shareTerms_cast, ht, List.map_map]
-  exact within_of_bounds (between_share_terms h) hd
+  exact within_of_bounds (between_weighted_logs h) hd
 
 end XtractSpec

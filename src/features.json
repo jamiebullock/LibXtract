@@ -1343,7 +1343,7 @@
       "description": "Extract the exponential decay rate of an envelope",
       "definition": "D = \\frac{\\sum_{n \\in S} (t_n - \\bar t)(\\ln x_n - \\overline{\\ln x})}{\\sum_{n \\in S} (t_n - \\bar t)^2}, \\quad t_n = \\frac{n}{f_s}, \\quad S = \\{n \\ge p : x_n > c\\,x_{\\max}\\}, \\quad p = \\min\\{n : x_n = x_{\\max}\\}, \\quad \\bar t, \\overline{\\ln x} \\text{ the means over } S; \\text{ no result when } x_{\\max} \\le 0 \\text{ or } |S| < 2",
       "sources": [{"role": "origin", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "section 3.1.3.1"}, {"role": "formulation", "authors": ["Peeters", "Giordano", "Susini", "Misdariis", "McAdams"], "year": 2011, "title": "The Timbre Toolbox: extracting audio descriptors from musical signals", "venue": "Journal of the Acoustical Society of America 130(5)", "locator": "equation 5", "permalink": "doi:10.1121/1.3642604"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "arbitrary_series", "unit": "any"},
       "argument_type": "float",
       "arguments": [
