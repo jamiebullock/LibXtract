@@ -236,8 +236,10 @@ class Certificates:
         self.blocks.append(series_definition(name, prefix, cycle, repeats))
         return [Fraction(float(value)) for value in prefix + cycle * repeats]
 
-    def add(self, feature, series, theorem, expected, takes_data, arguments, roundings, reason, exact):
-        name = f"{feature}_{series}"
+    def add(self, feature, series, theorem, expected, takes_data, arguments, roundings, reason, exact, name=None):
+        """`name` names the theorem where several records of a feature
+        have one series."""
+        name = name or f"{feature}_{series}"
         self.blocks.append(f"theorem {name} :\n    {theorem}\n")
         record = {"feature": feature}
         if takes_data:
@@ -321,7 +323,7 @@ class Certificates:
         self.add(feature, series, theorem, expected, takes_data, arguments, roundings, reason, exact)
         return expected
 
-    def vector(self, feature, series, call, lemma, values, roundings, reason, arguments=None):
+    def vector(self, feature, series, call, lemma, values, roundings, reason, arguments=None, name=None):
         """A feature whose definition gives the fractions `values`, in
         order: each expected double is the nearest, and one theorem states
         every one of them with the most it is from its value, which is zero
@@ -329,7 +331,7 @@ class Certificates:
         largest magnitude among the expected values."""
         expected, bounds = stated(values)
         theorem = f"EachWithin ({call})\n    {pairs(expected, bounds)} :=\n  eachWithin_of_rat ({lemma}) {DECIDE}"
-        self.add(feature, series, theorem, expected, True, arguments, roundings, reason, not any(bounds))
+        self.add(feature, series, theorem, expected, True, arguments, roundings, reason, not any(bounds), name)
         return expected
 
     def roots(self, feature, series, call, lemma, squares, roundings, reason, arguments=None):

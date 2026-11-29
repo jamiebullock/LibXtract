@@ -33,6 +33,7 @@ import XtractSpec.Statistics
 import XtractSpec.Stream
 import XtractSpec.Subframes
 import XtractSpec.Temporal
+import XtractSpec.Window
 import XtractSpec.Records.Bands
 import XtractSpec.Records.Bark
 import XtractSpec.Records.Chroma
@@ -60,5 +61,6 @@ import XtractSpec.Records.Statistics
 import XtractSpec.Records.Stream
 import XtractSpec.Records.Subframes
 import XtractSpec.Records.Temporal
+import XtractSpec.Records.Window
 
 #assert_standard_axioms
