@@ -187,7 +187,7 @@ and commit the result.
   argument by its name in `src/features.json`. An argument that is an
   object is given as the parameters of its builder, each by its name, such
   as `"window": {"length": 5, "type": 2}`, and the test builds the object
-  from them; an optional object may be left out. `expected` lists every
+  from them. An optional object may be left out. `expected` lists every
   element of the result. For a feature that reads one value a call, the test
   gives the values of the series one a call to one object, and `expected` is
   the result of the last call.
@@ -208,9 +208,12 @@ feature's `invariance` in `src/features.json` states. The script that writes
 such values writes a theorem for each record beside them, in
 `spec/XtractSpec/Records`, which says of every expected value of the record
 that it is the value of the definition at the stored data, or how far from it
-at most. To check the theorems, install
+at most. A value that is a logarithm is placed between two decimals by
+[LeanCert](https://github.com/alerad/leancert), whose interval arithmetic
+the kernel checks. To check the theorems, install
 [elan](https://github.com/leanprover/elan) and run `lake exe cache get` and
-then `lake build` in `spec`. The build fails when a proof depends on an axiom
+then `lake build` in `spec`, which fetches LeanCert and compiles it the first
+time. The build fails when a proof depends on an axiom
 other than the three standard axioms of Lean, so every proof is complete and
 checked by the kernel. CI runs this on a pull request that changes `spec` or
 those values.

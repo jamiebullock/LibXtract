@@ -1,12 +1,40 @@
 {
   "source": {
-    "name": "Theorems about the definitions of the tonality of a spectrum, checked by Lean",
+    "name": "Theorems about the definitions of the flatness in decibels and the tonality of a spectrum, checked by Lean",
     "version": "Lean 4.36.0, Mathlib v4.36.0",
     "licence": "Zlib, as the library",
     "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Flatness.lean; written by tests/reference/generate/lean_flatness.py and checked by Lean's kernel",
     "level": 3
   },
   "records": [
+    {
+      "feature": "flatness_db",
+      "arguments": {
+        "flatness": 0.37
+      },
+      "expected": [
+        -4.31798275933005
+      ],
+      "tolerance": {
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: the call of log10, taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log10 in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 1.62 units for GNU libc and below one unit for the libraries of Apple and Microsoft, and no library promises a bound); the product by 10; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.flatness_db_flatness_of_0_37"
+    },
+    {
+      "feature": "flatness_db",
+      "arguments": {
+        "flatness": 0.0
+      },
+      "expected": [
+        -416.9897000433602
+      ],
+      "tolerance": {
+        "relative": 7.78e-16,
+        "reason": "7 roundings, each within 2^-53 relatively: the double nearest 2e-42, which moves the logarithm by less than one rounding; the call of log10, taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log10 in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 1.62 units for GNU libc and below one unit for the libraries of Apple and Microsoft, and no library promises a bound); the product by 10; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.flatness_db_flatness_of_0"
+    },
     {
       "feature": "tonality",
       "arguments": {

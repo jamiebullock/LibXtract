@@ -12,7 +12,7 @@ import json
 import math
 import pathlib
 import textwrap
-from decimal import ROUND_CEILING, Decimal
+from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal
 from fractions import Fraction
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent.parent
@@ -22,6 +22,11 @@ SPEC = ROOT / "spec"
 # The most a correctly rounded result differs from the exact one, relatively
 ROUNDING = Fraction(1, 2**53)
 DECIDE = "(by decide +kernel)"
+# LeanCert proves a comparison of a rational with an expression of logarithms
+# by interval arithmetic, and in this mode the kernel checks its computation
+LEANCERT = "leancert (taylorDepth := 70) (trust := kernel)"
+# The decimal places of the two rationals that enclose a value
+ENCLOSURE_PLACES = 20
 
 HEADER = """/- Part of LibXtract
  -
@@ -227,6 +232,7 @@ class Certificates:
         self.blocks = []
         self.records = []
         self.stores_series = False
+        self.uses_leancert = False
 
     def series(self, name, prefix, cycle, repeats):
         """Stores the series and defines it in Lean. Returns the doubles
@@ -236,11 +242,13 @@ class Certificates:
         self.blocks.append(series_definition(name, prefix, cycle, repeats))
         return [Fraction(float(value)) for value in prefix + cycle * repeats]
 
-    def add(self, feature, series, theorem, expected, takes_data, arguments, roundings, reason, exact, name=None):
+    def add(
+        self, feature, series, theorem, expected, takes_data, arguments, roundings, reason, exact, name=None, limit=""
+    ):
         """`name` names the theorem where several records of a feature
-        have one series."""
+        have one series. `limit` is a line of options for the theorem."""
         name = name or f"{feature}_{series}"
-        self.blocks.append(f"theorem {name} :\n    {theorem}\n")
+        self.blocks.append(f"{limit}theorem {name} :\n    {theorem}\n")
         record = {"feature": feature}
         if takes_data:
             record["data"] = series
@@ -264,6 +272,32 @@ class Certificates:
                 f"|{call} - {cast(expected)}| ≤ {cast(half_unit(expected))} :=\n  within_of_rat ({lemma}) {DECIDE}"
             )
         self.add(feature, series, theorem, expected, takes_data, arguments, roundings, reason, exact)
+        return expected
+
+    def enclosed(self, feature, series, call, expression, closing, value, roundings, reason, arguments, takes_data):
+        """A feature whose definition gives a number that is no rational,
+        `value` to more digits than the enclosure has. `expression` is the
+        number written with logarithms of rationals, which LeanCert proves
+        to lie between two decimals that have `value` between them, and
+        `closing` is the lemma that takes those two proofs to the feature,
+        with `{lo}` and `{hi}` for the decimals. The expected double is the
+        nearest to the value, and the kernel compares it and half a unit in
+        its last place with the two decimals."""
+        self.uses_leancert = True
+        place = Decimal(1).scaleb(-ENCLOSURE_PLACES)
+        lo = Fraction(value.quantize(place, rounding=ROUND_FLOOR))
+        hi = Fraction(value.quantize(place, rounding=ROUND_CEILING))
+        expected = float(value)
+        bound = half_unit(expected)
+        assert Fraction(expected) - bound <= lo and hi <= Fraction(expected) + bound
+        theorem = (
+            f"|{call} - {cast(expected)}| ≤ {cast(bound)} := by\n"
+            f"  have lower : ({lean(lo)} : ℝ) ≤ {expression} := by\n    {LEANCERT}\n"
+            f"  have upper : {expression} ≤ ({lean(hi)} : ℝ) := by\n    {LEANCERT}\n"
+            f"  exact {closing.format(lo=lean(lo), hi=lean(hi))}"
+        )
+        limit = "set_option maxHeartbeats 0 in\n"
+        self.add(feature, series, theorem, expected, takes_data, arguments, roundings, reason, False, limit=limit)
         return expected
 
     def middle(self, feature, series, call, bridge, values, roundings, reason, arguments=None):
@@ -367,7 +401,10 @@ class Certificates:
             text += "A record gives its arguments and no data, and every argument is the double nearest its decimal. "
         text += "Each theorem is about the expected value of one record."
         header = HEADER.format(
-            imports="\n".join(f"import XtractSpec.{name}" for name in ["Certificate"] + imports),
+            imports="\n".join(
+                ["import LeanCert.Tactic"] * self.uses_leancert
+                + [f"import XtractSpec.{name}" for name in ["Certificate"] + imports]
+            ),
             title=title,
             text=textwrap.fill(text, width=78, break_long_words=False, break_on_hyphens=False),
         )

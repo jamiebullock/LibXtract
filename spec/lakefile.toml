@@ -7,5 +7,10 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.36.0"
 
+[[require]]
+name = "leancert"
+git = "https://github.com/alerad/leancert"
+rev = "2aed3bcd72bf8a4eddcec4411904dc7df4d99dfc"
+
 [[lean_lib]]
 name = "XtractSpec"
