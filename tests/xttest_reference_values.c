@@ -559,6 +559,22 @@ static const double series_signs_cycle_cycle[8] = {
 
 static const xttest_reference_series series_signs_cycle = {.name = "signs_cycle", .prefix = NULL, .prefix_count = 0, .cycle = series_signs_cycle_cycle, .cycle_count = 8, .repeats = 125};
 
+static const double series_stream_of_3_values_prefix[3] = {
+    2.5, -1.0, 0.10000000000000001};
+
+static const xttest_reference_series series_stream_of_3_values = {.name = "stream_of_3_values", .prefix = series_stream_of_3_values_prefix, .prefix_count = 3, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_stream_of_11_values_prefix[11] = {
+    0.29999999999999999, -0.69999999999999996, 1.5, 0.0, -2.25, 0.90000000000000002, 4.0, -0.050000000000000003,
+    0.59999999999999998, -3.0, 0.20000000000000001};
+
+static const xttest_reference_series series_stream_of_11_values = {.name = "stream_of_11_values", .prefix = series_stream_of_11_values_prefix, .prefix_count = 11, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_stream_of_2_values_prefix[2] = {
+    0.69999999999999996, -0.40000000000000002};
+
+static const xttest_reference_series series_stream_of_2_values = {.name = "stream_of_2_values", .prefix = series_stream_of_2_values_prefix, .prefix_count = 2, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
 static const double series_two_frames_of_quarters_prefix[8] = {
     2.0, -1.5, 0.25, 3.0, 0.5, -1.5, 1.0, -2.25};
 
@@ -1158,6 +1174,21 @@ static const xttest_reference_record records_lean_statistics[] = {
 
 static const xttest_reference_source source_lean_statistics = {.id = "lean_statistics", .name = "Theorems about the definitions of the statistics, checked by Lean", .level = 3, .record_count = 38, .records = records_lean_statistics};
 
+static const double parameters_lean_stream_0[] = {5};
+static const double expected_lean_stream_0[] = {0.0, 0.0, 2.5, -1.0, 0.10000000000000001};
+static const double parameters_lean_stream_1[] = {4};
+static const double expected_lean_stream_1[] = {-0.050000000000000003, 0.59999999999999998, -3.0, 0.20000000000000001};
+static const double parameters_lean_stream_2[] = {1};
+static const double expected_lean_stream_2[] = {-0.40000000000000002};
+
+static const xttest_reference_record records_lean_stream[] = {
+    {.feature = XTRACT_LAST_N, .series = &series_stream_of_3_values, .arguments = NULL, .parameters = parameters_lean_stream_0, .expected = expected_lean_stream_0, .expected_count = 5, .tolerance = 0.0},
+    {.feature = XTRACT_LAST_N, .series = &series_stream_of_11_values, .arguments = NULL, .parameters = parameters_lean_stream_1, .expected = expected_lean_stream_1, .expected_count = 4, .tolerance = 0.0},
+    {.feature = XTRACT_LAST_N, .series = &series_stream_of_2_values, .arguments = NULL, .parameters = parameters_lean_stream_2, .expected = expected_lean_stream_2, .expected_count = 1, .tolerance = 0.0},
+};
+
+static const xttest_reference_source source_lean_stream = {.id = "lean_stream", .name = "Theorems about the definitions of the last values of a stream, checked by Lean", .level = 3, .record_count = 3, .records = records_lean_stream};
+
 static const double expected_lean_subframes_0[] = {1.5, 0.0, -0.75, 5.25};
 static const double expected_lean_subframes_1[] = {-1.125, 1.34375, -1.265625, -0.8125, 0.46875, -1.09375, 0.375};
 static const double expected_lean_subframes_2[] = {0.29999999999999993, -0.39999999999999997, 0.80000000000000004, -0.25, -0.29999999999999993, 0.39999999999999997, -0.80000000000000004, 0.25, 0.29999999999999993, -0.39999999999999997, 0.80000000000000004, -0.25, -0.29999999999999993, 0.39999999999999997, -0.80000000000000004, 0.25, 0.29999999999999993, -0.39999999999999997, 0.80000000000000004, -0.25};
@@ -1218,9 +1249,9 @@ static const xttest_reference_record records_lean_temporal[] = {
 
 static const xttest_reference_source source_lean_temporal = {.id = "lean_temporal", .name = "Theorems about the definitions of the features of the shape of a series over time, checked by Lean", .level = 3, .record_count = 16, .records = records_lean_temporal};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_chroma, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_flatness, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_levels, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_subframes, &source_lean_temporal};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_chroma, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_flatness, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_levels, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal};
 
-const int xttest_reference_source_count = 25;
+const int xttest_reference_source_count = 26;
 
 UTEST(reference, results_agree_with_lean_bands)
 {
@@ -1335,6 +1366,11 @@ UTEST(reference, results_agree_with_lean_spectral_shape)
 UTEST(reference, results_agree_with_lean_statistics)
 {
     xttest_reference_check(&source_lean_statistics, utest_result);
+}
+
+UTEST(reference, results_agree_with_lean_stream)
+{
+    xttest_reference_check(&source_lean_stream, utest_result);
 }
 
 UTEST(reference, results_agree_with_lean_subframes)
