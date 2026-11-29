@@ -1,0 +1,39 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the irregularity of a spectrum from its smoothness, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Smoothness.lean; written by tests/reference/generate/lean_smoothness.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "irregularity_k",
+      "arguments": {
+        "smoothness": 11.48
+      },
+      "expected": [
+        1.0599418880619547
+      ],
+      "tolerance": {
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: the call of log10, taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log10 in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 1.62 units for GNU libc and below one unit for the libraries of Apple and Microsoft, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.irregularity_k_smoothness_of_11_48_decibels"
+    },
+    {
+      "feature": "irregularity_k",
+      "arguments": {
+        "smoothness": 0.3
+      },
+      "expected": [
+        -0.5228787452803376
+      ],
+      "tolerance": {
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: the call of log10, taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log10 in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 1.62 units for GNU libc and below one unit for the libraries of Apple and Microsoft, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.irregularity_k_smoothness_of_0_3_decibels"
+    }
+  ]
+}

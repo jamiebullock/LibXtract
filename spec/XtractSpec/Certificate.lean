@@ -11,6 +11,8 @@ import Mathlib
 A certificate states how far a stored expected value `d` is from the value `x`
 that a definition gives: `x = d`, or `|x - d| ≤ ε`. The lemmas here reduce
 such a statement over ℝ to comparisons of rationals, which the kernel decides.
+A value that is no rational, such as a logarithm, is first placed between two
+rationals, and `within_of_between` compares those with the expected value.
 A definition that gives a list has one certificate for the list: `EachWithin`
 states each expected value with its bound, and `EachSquareWithin` reduces it
 to rationals for a list of square roots, as `EachSignedSquareWithin` does for
@@ -46,6 +48,15 @@ theorem sqrt_within_of_rat {x : ℝ} {v d ε : ℚ} (h : x = (v : ℝ)) (hε : 0
   have upper : Real.sqrt x ≤ (d : ℝ) + ε := by
     rw [Real.sqrt_le_left hsum, h]
     exact_mod_cast hhi
+  rw [abs_le]
+  constructor <;> linarith
+
+/-- A value between two rationals is within a bound of an expected value that the two are
+within the bound of. -/
+theorem within_of_between {x : ℝ} {d ε lo hi : ℚ} (lower : (lo : ℝ) ≤ x) (upper : x ≤ (hi : ℝ))
+    (hd : d - ε ≤ lo ∧ hi ≤ d + ε) : |x - (d : ℝ)| ≤ (ε : ℝ) := by
+  have low : (d : ℝ) - ε ≤ lo := by exact_mod_cast hd.1
+  have high : (hi : ℝ) ≤ d + ε := by exact_mod_cast hd.2
   rw [abs_le]
   constructor <;> linarith
 
