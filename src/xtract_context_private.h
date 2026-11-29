@@ -34,4 +34,7 @@ int xtract_transform_limit(const xtract_context *ctx);
 /** \brief Transform n values in place, as rdft() does. n is a power of two from 2 to xtract_transform_limit() */
 void xtract_transform(xtract_context *ctx, const int n, const int direction, double *values);
 
+/** \brief Take the cosine transform of n + 1 values in place, as dfct() does, with work of n / 2 + 1 doubles. n is a power of two from 2 to half of xtract_transform_limit() */
+void xtract_cosine_transform(xtract_context *ctx, const int n, double *values, double *work);
+
 #endif

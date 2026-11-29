@@ -39,3 +39,8 @@ void xtract_transform(xtract_context *ctx, const int n, const int direction, dou
 {
     __CPROVER_havoc_object(values);
 }
+
+void xtract_cosine_transform(xtract_context *ctx, const int n, double *values, double *work)
+{
+    __CPROVER_havoc_object(values);
+}

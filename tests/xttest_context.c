@@ -258,6 +258,31 @@ UTEST(context, a_transform_shorter_than_the_limit_matches_one_from_a_context_of_
     xtract_context_delete(longest);
 }
 
+/* dfct() leaves the sum of the n + 1 values times cos(pi j k / n) at k */
+UTEST(context, the_cosine_transform_is_the_sum_of_cosines_at_every_length_the_context_serves)
+{
+    xtract_context *ctx = xtract_context_new(LONGEST / 2);
+    static double signal[LONGEST / 2 + 1], values[LONGEST / 2 + 1], work[LONGEST / 4 + 1];
+    double expected;
+    int n, j, k;
+
+    ASSERT_TRUE(ctx != NULL);
+    for (n = 2; n <= LONGEST / 2; n *= 2)
+    {
+        fill_signal(signal, n + 1);
+        memcpy(values, signal, ((size_t)n + 1) * sizeof(double));
+        xtract_cosine_transform(ctx, n, values, work);
+        for (k = 0; k <= n; k++)
+        {
+            expected = 0.0;
+            for (j = 0; j <= n; j++)
+                expected += signal[j] * cos(M_PI * j * k / n);
+            CHECK_NEAR(values[k], expected, 1e-10);
+        }
+    }
+    xtract_context_delete(ctx);
+}
+
 UTEST(context, transforms_of_different_lengths_can_alternate)
 {
     xtract_context *ctx = xtract_context_new(LONGEST / 2);

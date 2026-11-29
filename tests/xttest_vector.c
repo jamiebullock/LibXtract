@@ -3384,6 +3384,30 @@ UTEST(autocorrelation_fft, rejects_a_length_that_is_not_a_power_of_two_of_at_lea
     xtract_context_delete(ctx);
 }
 
+UTEST(autocorrelation_fft, matches_the_sums_over_every_lag_at_every_length_from_2_to_1024)
+{
+    enum
+    {
+        LONGEST = 1024
+    };
+    static double data[LONGEST], by_transform[LONGEST], by_sums[LONGEST];
+    xtract_context *ctx = xtract_context_new(LONGEST);
+    int N, n;
+
+    ASSERT_TRUE(ctx != NULL);
+    for (n = 0; n < LONGEST; n++)
+        data[n] = sin(0.37 * n) + 0.25 * cos(1.9 * n) + 0.001 * n;
+
+    for (N = 2; N <= LONGEST; N *= 2)
+    {
+        ASSERT_EQ(xtract_autocorrelation(NULL, data, N, NULL, by_sums), XTRACT_SUCCESS);
+        ASSERT_EQ(xtract_autocorrelation_fft(ctx, data, N, NULL, by_transform), XTRACT_SUCCESS);
+        for (n = 0; n < N; n++)
+            CHECK_NEAR(by_transform[n], by_sums[n], 1e-12);
+    }
+    xtract_context_delete(ctx);
+}
+
 UTEST(spectrum, no_context_is_a_bad_state)
 {
     double data[8] = {0};
