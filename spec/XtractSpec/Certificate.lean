@@ -163,4 +163,27 @@ theorem eachWithin_signed_sqrt_of_rat {xs : List ℝ} {signed : List (ℚ × ℚ
   obtain ⟨hs, hε, hd, hlo, hhi⟩ := hq.2 p hp
   exact signed_sqrt_within_of_rat hs hε hd hlo hhi
 
+/-!
+## A sum and a count over places read from the last
+-/
+
+theorem range_map_reflect (s : ℕ) :
+    (List.range s).map (fun j => s - 1 - j) = (List.range s).reverse := by
+  rw [List.range_eq_range', List.reverse_range']
+  simp [List.range_eq_range']
+
+theorem countP_range_reflect (p : ℕ → Bool) (s : ℕ) :
+    (List.range s).countP (fun j => p (s - 1 - j)) = (List.range s).countP p := by
+  have composed : (List.range s).countP (fun j => p (s - 1 - j)) =
+      ((List.range s).map fun j => s - 1 - j).countP p := by
+    rw [List.countP_map]
+    rfl
+  rw [composed, range_map_reflect, List.countP_reverse]
+
+theorem sum_range_reflect (f : ℕ → ℝ) (s : ℕ) :
+    ((List.range s).map fun j => f (s - 1 - j)).sum = ((List.range s).map f).sum := by
+  rw [← List.sum_reverse ((List.range s).map f), ← List.map_reverse, ← range_map_reflect,
+    List.map_map]
+  rfl
+
 end XtractSpec

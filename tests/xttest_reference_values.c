@@ -840,15 +840,21 @@ static const xttest_reference_source source_lean_correlation = {.id = "lean_corr
 
 static const double arguments_lean_entropy_0[] = {2.0, 0.25};
 static const double expected_lean_entropy_0[] = {0.11247798342669028};
-static const double arguments_lean_entropy_1[] = {1.0, 0.5};
-static const double expected_lean_entropy_1[] = {0.81093021621632877};
+static const double arguments_lean_entropy_1[] = {2.0, 0.25};
+static const double expected_lean_entropy_1[] = {0.098475814283788446};
+static const double arguments_lean_entropy_2[] = {1.0, 0.5};
+static const double expected_lean_entropy_2[] = {0.81093021621632877};
+static const double arguments_lean_entropy_3[] = {1.0, 0.5};
+static const double expected_lean_entropy_3[] = {0.59222472789705072};
 
 static const xttest_reference_record records_lean_entropy[] = {
     {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_twenty_tenths_for_templates, .arguments = arguments_lean_entropy_0, .expected = expected_lean_entropy_0, .expected_count = 1, .tolerance = 1.5599999999999999e-15},
-    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_twelve_quarters_for_templates, .arguments = arguments_lean_entropy_1, .expected = expected_lean_entropy_1, .expected_count = 1, .tolerance = 7.7800000000000002e-16},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_twenty_tenths_for_templates, .arguments = arguments_lean_entropy_1, .expected = expected_lean_entropy_1, .expected_count = 1, .tolerance = 3.9400000000000001e-14},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_twelve_quarters_for_templates, .arguments = arguments_lean_entropy_2, .expected = expected_lean_entropy_2, .expected_count = 1, .tolerance = 7.7800000000000002e-16},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_twelve_quarters_for_templates, .arguments = arguments_lean_entropy_3, .expected = expected_lean_entropy_3, .expected_count = 1, .tolerance = 4.6699999999999998e-15},
 };
 
-static const xttest_reference_source source_lean_entropy = {.id = "lean_entropy", .name = "Theorems about the definitions of the sample entropy, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_entropy};
+static const xttest_reference_source source_lean_entropy = {.id = "lean_entropy", .name = "Theorems about the definitions of the sample entropy and the approximate entropy, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_entropy};
 
 static const double expected_lean_flatness_0[] = {0.69608597141635797};
 static const double expected_lean_flatness_1[] = {1.0};

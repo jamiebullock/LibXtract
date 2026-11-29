@@ -428,14 +428,6 @@ theorem higuchiFractalDimension_neg (kMax : ℕ) (xs : List ℝ) :
     ring
   simp only [higuchiFractalDimension, meanCurveLength, curves]
 
-theorem sum_range_reflect (f : ℕ → ℝ) (s : ℕ) :
-    ((List.range s).map fun j => f (s - 1 - j)).sum = ((List.range s).map f).sum := by
-  have reversed : (List.range s).reverse = (List.range s).map fun j => s - 1 - j := by
-    rw [List.range_eq_range', List.reverse_range']
-    simp [List.range_eq_range']
-  rw [← List.sum_reverse ((List.range s).map f), ← List.map_reverse, reversed, List.map_map]
-  rfl
-
 theorem sum_range_eq (f : ℕ → ℝ) (k : ℕ) :
     ((List.range k).map f).sum = ∑ i ∈ Finset.range k, f i := by
   induction k with
