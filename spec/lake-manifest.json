@@ -3,6 +3,18 @@
  "packagesDir": ".lake/packages",
  "packages": [
   {
+   "url": "https://github.com/alerad/leancert",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "2aed3bcd72bf8a4eddcec4411904dc7df4d99dfc",
+   "name": "leancert",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "2aed3bcd72bf8a4eddcec4411904dc7df4d99dfc",
+   "inherited": false,
+   "configFile": "lakefile.toml"
+  },
+  {
    "url": "https://github.com/leanprover-community/mathlib4.git",
    "type": "git",
    "subDir": null,

@@ -729,17 +729,23 @@ static const xttest_reference_record records_lean_correlation[] = {
 
 static const xttest_reference_source source_lean_correlation = {.id = "lean_correlation", .name = "Theorems about the definitions of the correlation of two frames, checked by Lean", .level = 3, .record_count = 6, .records = records_lean_correlation};
 
-static const double arguments_lean_flatness_0[] = {-7.2999999999999998};
-static const double expected_lean_flatness_0[] = {0.12166666666666666};
-static const double arguments_lean_flatness_1[] = {-75.0};
-static const double expected_lean_flatness_1[] = {1.0};
+static const double arguments_lean_flatness_0[] = {0.37};
+static const double expected_lean_flatness_0[] = {-4.3179827593300502};
+static const double arguments_lean_flatness_1[] = {0.0};
+static const double expected_lean_flatness_1[] = {-416.98970004336019};
+static const double arguments_lean_flatness_2[] = {-7.2999999999999998};
+static const double expected_lean_flatness_2[] = {0.12166666666666666};
+static const double arguments_lean_flatness_3[] = {-75.0};
+static const double expected_lean_flatness_3[] = {1.0};
 
 static const xttest_reference_record records_lean_flatness[] = {
-    {.feature = XTRACT_TONALITY, .series = NULL, .arguments = arguments_lean_flatness_0, .expected = expected_lean_flatness_0, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_TONALITY, .series = NULL, .arguments = arguments_lean_flatness_1, .expected = expected_lean_flatness_1, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_FLATNESS_DB, .series = NULL, .arguments = arguments_lean_flatness_0, .expected = expected_lean_flatness_0, .expected_count = 1, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_FLATNESS_DB, .series = NULL, .arguments = arguments_lean_flatness_1, .expected = expected_lean_flatness_1, .expected_count = 1, .tolerance = 7.7800000000000002e-16},
+    {.feature = XTRACT_TONALITY, .series = NULL, .arguments = arguments_lean_flatness_2, .expected = expected_lean_flatness_2, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_TONALITY, .series = NULL, .arguments = arguments_lean_flatness_3, .expected = expected_lean_flatness_3, .expected_count = 1, .tolerance = 0.0},
 };
 
-static const xttest_reference_source source_lean_flatness = {.id = "lean_flatness", .name = "Theorems about the definitions of the tonality of a spectrum, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_flatness};
+static const xttest_reference_source source_lean_flatness = {.id = "lean_flatness", .name = "Theorems about the definitions of the flatness in decibels and the tonality of a spectrum, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_flatness};
 
 static const int arguments_lean_grid_0[] = {4};
 static const double expected_lean_grid_0[] = {16.0, 20.75, 17.5, 44.25, 21.0, 28.5, 107.75, 40.0, 34.5, 50.5};
