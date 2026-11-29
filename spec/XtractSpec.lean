@@ -16,6 +16,7 @@ import XtractSpec.Harmonicity
 import XtractSpec.Harmonics
 import XtractSpec.Hjorth
 import XtractSpec.Lags
+import XtractSpec.LempelZiv
 import XtractSpec.Levels
 import XtractSpec.Logarithm
 import XtractSpec.Median
@@ -47,6 +48,7 @@ import XtractSpec.Records.Harmonicity
 import XtractSpec.Records.Harmonics
 import XtractSpec.Records.Hjorth
 import XtractSpec.Records.Lags
+import XtractSpec.Records.LempelZiv
 import XtractSpec.Records.Levels
 import XtractSpec.Records.Logarithm
 import XtractSpec.Records.Moving

@@ -1272,7 +1272,7 @@
       "description": "Extract the normalised Lempel-Ziv complexity of an input vector",
       "definition": "C = c(s) \\frac{\\log_2 N}{N}, \\quad s_n = [x_n > \\theta], \\quad c(s) = \\text{the number of components of the exhaustive history of } s_0 \\cdots s_{N-1}",
       "sources": [{"role": "origin", "authors": ["Lempel", "Ziv"], "year": 1976, "title": "On the complexity of finite sequences", "venue": "IEEE Transactions on Information Theory 22(1)", "locator": "section III", "permalink": "doi:10.1109/TIT.1976.1055501"}, {"role": "formulation", "authors": ["Kaspar", "Schuster"], "year": 1987, "title": "Easily calculable measure for the complexity of spatiotemporal patterns", "venue": "Physical Review A 36(2)", "locator": "figure 1 and equation 1", "permalink": "doi:10.1103/PhysRevA.36.842"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "arbitrary_series", "unit": "any", "length": "N >= 2"},
       "argument_type": "float",
       "arguments": [

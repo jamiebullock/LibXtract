@@ -985,7 +985,7 @@ Sources:
 - Origin: Lempel and Ziv (1976). "On the complexity of finite sequences". IEEE Transactions on Information Theory 22(1), section III. <a href="https://doi.org/10.1109/TIT.1976.1055501">doi:10.1109/TIT.1976.1055501</a>
 - Formulation: Kaspar and Schuster (1987). "Easily calculable measure for the complexity of spatiotemporal patterns". Physical Review A 36(2), figure 1 and equation 1. <a href="https://doi.org/10.1103/PhysRevA.36.842">doi:10.1103/PhysRevA.36.842</a>
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_sample_entropy Sample Entropy
 

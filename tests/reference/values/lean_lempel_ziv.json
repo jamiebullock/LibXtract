@@ -1,0 +1,71 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the Lempel-Ziv complexity, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/LempelZiv.lean; written by tests/reference/generate/lean_lempel_ziv.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "lempel_ziv_complexity",
+      "data": "sixteen_values_three_at_the_threshold",
+      "arguments": {
+        "threshold": 1.2
+      },
+      "expected": [
+        1.5
+      ],
+      "tolerance": {
+        "relative": 7.78e-16,
+        "reason": "7 roundings, each within 2^-53 relatively: the call of log, taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); its product by the count of the components; the constant for the logarithm of 2, which is the double nearest it; the quotient; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.lempel_ziv_complexity_sixteen_values_three_at_the_threshold"
+    },
+    {
+      "feature": "lempel_ziv_complexity",
+      "data": "eight_values_below_the_threshold",
+      "arguments": {
+        "threshold": 1.5
+      },
+      "expected": [
+        0.75
+      ],
+      "tolerance": {
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: the call of log, taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); the constant for the logarithm of 2, which is the double nearest it; the quotient; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.lempel_ziv_complexity_eight_values_below_the_threshold"
+    },
+    {
+      "feature": "lempel_ziv_complexity",
+      "data": "tenths_about_a_half_cycle_of_64",
+      "arguments": {
+        "threshold": 0.5
+      },
+      "expected": [
+        0.65625
+      ],
+      "tolerance": {
+        "relative": 7.78e-16,
+        "reason": "7 roundings, each within 2^-53 relatively: the call of log, taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); its product by the count of the components; the constant for the logarithm of 2, which is the double nearest it; the quotient; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.lempel_ziv_complexity_tenths_about_a_half_cycle_of_64"
+    },
+    {
+      "feature": "lempel_ziv_complexity",
+      "data": "twenty_values_of_both_signs",
+      "arguments": {
+        "threshold": 0.0
+      },
+      "expected": [
+        1.2965784284662087
+      ],
+      "tolerance": {
+        "relative": 1e-15,
+        "reason": "9 roundings, each within 2^-53 relatively: the call of log, taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); its product by the count of the components; the constant for the logarithm of 2, which is the double nearest it; its product by the count of the values; the quotient; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.lempel_ziv_complexity_twenty_values_of_both_signs"
+    }
+  ]
+}
