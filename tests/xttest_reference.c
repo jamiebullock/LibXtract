@@ -37,6 +37,31 @@ static double *series_values(const xttest_reference_series *series)
     return values;
 }
 
+/* The data length of the record's call. A feature that reads one value a
+ * call takes the length of its result there */
+static int call_length(const xttest_reference_record *record)
+{
+    if (xtract_descriptor(record->feature)->data.format == XTRACT_SINGLE_VALUE)
+        return record->expected_count;
+    return series_length(record->series);
+}
+
+/* Calls the feature on the data, once for each value when it reads one
+ * value a call, and gives the status of the last call or of the first that
+ * did not succeed */
+static int call_feature(const xttest_reference_record *record, xtract_context *ctx, const double *data, const void *argv, double *result)
+{
+    const int n = call_length(record);
+    int status = XTRACT_SUCCESS;
+    int i;
+
+    if (xtract_descriptor(record->feature)->data.format != XTRACT_SINGLE_VALUE)
+        return xtract[record->feature](ctx, data, n, argv, result);
+    for (i = 0; i < series_length(record->series) && status == XTRACT_SUCCESS; i++)
+        status = xtract[record->feature](ctx, data + i, n, argv, result);
+    return status;
+}
+
 void xttest_reference_check(const xttest_reference_source *source, int *utest_result)
 {
     xtract_context *ctx;
@@ -47,6 +72,8 @@ void xttest_reference_check(const xttest_reference_source *source, int *utest_re
     {
         if (series_length(source->records[r].series) > largest_n)
             largest_n = series_length(source->records[r].series);
+        if (call_length(&source->records[r]) > largest_n)
+            largest_n = call_length(&source->records[r]);
         if (source->records[r].expected_count > longest)
             longest = source->records[r].expected_count;
     }
@@ -58,20 +85,24 @@ void xttest_reference_check(const xttest_reference_source *source, int *utest_re
     for (r = 0; ctx != NULL && result != NULL && r < source->record_count; r++)
     {
         const xttest_reference_record *record = &source->records[r];
-        const char *name = xtract_descriptor(record->feature)->name;
-        const int n = series_length(record->series);
+        const xtract_function_descriptor_t *descriptor = xtract_descriptor(record->feature);
+        const xtract_builder_descriptor_t *builder = record->parameters != NULL ? descriptor->argv[0].builder : NULL;
+        const int n = call_length(record);
         double *data = record->series != NULL ? series_values(record->series) : NULL;
+        void *object = builder != NULL ? builder->build(record->parameters) : NULL;
+        const void *argv = builder != NULL ? object : record->arguments;
         double largest = 0.0;
         char call[192], element[320];
         int length, status;
 
-        snprintf(call, sizeof call, "%s, record %d: %s of %s", source->id, r, name, record->series != NULL ? record->series->name : "its arguments");
+        snprintf(call, sizeof call, "%s, record %d: %s of %s", source->id, r, descriptor->name, record->series != NULL ? record->series->name : "its arguments");
         EXPECT_TRUE_MSG(record->series == NULL || data != NULL, call);
-        length = xtract_result_length(record->feature, n, record->arguments);
+        EXPECT_TRUE_MSG(builder == NULL || object != NULL, call);
+        length = builder == NULL || object != NULL ? xtract_result_length(record->feature, n, argv) : -1;
         EXPECT_EQ_MSG(length, record->expected_count, call);
         if ((record->series == NULL || data != NULL) && length == record->expected_count)
         {
-            status = xtract[record->feature](ctx, data, n, record->arguments, result);
+            status = call_feature(record, ctx, data, argv, result);
             EXPECT_EQ_MSG(status, XTRACT_SUCCESS, call);
             if (status == XTRACT_SUCCESS)
             {
@@ -84,6 +115,8 @@ void xttest_reference_check(const xttest_reference_source *source, int *utest_re
                 }
             }
         }
+        if (builder != NULL)
+            builder->release(object);
         free(data);
     }
 

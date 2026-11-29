@@ -32,6 +32,11 @@ typedef struct xttest_reference_record_
      * order of the feature's descriptor, as doubles or as ints, or NULL for
      * a feature that has none */
     const void *arguments;
+    /* For a feature whose argument is an object, the parameters of the
+     * function that builds it, in that function's order, and argv is the
+     * object built from them. NULL for any other feature, and for an
+     * optional object that the record leaves out */
+    const double *parameters;
     const double *expected;
     int expected_count;
     /* The most an element of the result may differ from its expected value,
@@ -58,7 +63,9 @@ extern const int xttest_reference_source_count;
 /* Makes the call of every record of the source and fails the test whose
  * utest_result this is when a call does not succeed, writes a number of
  * elements other than the record's, or writes an element further from its
- * expected value than the tolerance */
+ * expected value than the tolerance. A feature that reads one value a call
+ * is called once for each value of the series with one object, and the
+ * result of the last call is the one compared */
 void xttest_reference_check(const xttest_reference_source *source, int *utest_result);
 
 #endif

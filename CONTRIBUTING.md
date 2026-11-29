@@ -184,8 +184,13 @@ and commit the result.
   A series file gives the values of its `prefix`, then a `cycle` of values
   that follows the prefix `repeats` times. A series that does not repeat has
   only a `prefix`. `arguments` gives a value for each
-  argument by its name in `src/features.json`. `expected` lists every
-  element of the result.
+  argument by its name in `src/features.json`. An argument that is an
+  object is given as the parameters of its builder, each by its name, such
+  as `"window": {"length": 5, "type": 2}`, and the test builds the object
+  from them; an optional object may be left out. `expected` lists every
+  element of the result. For a feature that reads one value a call, the test
+  gives the values of the series one a call to one object, and `expected` is
+  the result of the last call.
 - `tolerance` gives the most an element may differ from its expected value,
   `relative` to the largest magnitude among the expected values, and the
   `reason` it is that large. `call` says where the expected values come
