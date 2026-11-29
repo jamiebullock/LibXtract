@@ -779,6 +779,12 @@ static const double series_tenths_cycle_ending_at_its_peak_cycle[8] = {
 
 static const xttest_reference_series series_tenths_cycle_ending_at_its_peak = {.name = "tenths_cycle_ending_at_its_peak", .prefix = NULL, .prefix_count = 0, .cycle = series_tenths_cycle_ending_at_its_peak_cycle, .cycle_count = 8, .repeats = 125};
 
+static const double series_envelope_of_12_with_a_bump_prefix[12] = {
+    0.20000000000000001, 0.90000000000000002, 2.5, 2.0, 1.6000000000000001, 0.59999999999999998, 1.3, 1.1000000000000001,
+    0.84999999999999998, 0.69999999999999996, 0.5, 0.20000000000000001};
+
+static const xttest_reference_series series_envelope_of_12_with_a_bump = {.name = "envelope_of_12_with_a_bump", .prefix = series_envelope_of_12_with_a_bump_prefix, .prefix_count = 12, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
 static const double series_seven_values_of_both_signs_prefix[7] = {
     0.80000000000000004, -1.3, 2.5, 0.45000000000000001, -0.69999999999999996, 1.8999999999999999, -2.2000000000000002};
 
@@ -1558,6 +1564,10 @@ static const double arguments_lean_temporal_14[] = {1.375};
 static const double expected_lean_temporal_14[] = {3.0};
 static const double arguments_lean_temporal_15[] = {0.25};
 static const double expected_lean_temporal_15[] = {0.94999999999999996};
+static const double arguments_lean_temporal_16[] = {8.0, 0.25};
+static const double expected_lean_temporal_16[] = {-1.3736105022789593};
+static const double arguments_lean_temporal_17[] = {44100.0, 0.40000000000000002};
+static const double expected_lean_temporal_17[] = {-6896.8194355835058};
 
 static const xttest_reference_record records_lean_temporal[] = {
     {.feature = XTRACT_TEMPORAL_CENTROID, .series = &series_rise_and_fall_with_ties, .arguments = NULL, .expected = expected_lean_temporal_0, .expected_count = 1, .tolerance = 0.0},
@@ -1576,9 +1586,11 @@ static const xttest_reference_record records_lean_temporal[] = {
     {.feature = XTRACT_DECAY_TIME, .series = &series_tenths_with_ties_cycle, .arguments = arguments_lean_temporal_13, .expected = expected_lean_temporal_13, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
     {.feature = XTRACT_PEAK, .series = &series_quarters_ending_at_a_tied_peak, .arguments = arguments_lean_temporal_14, .expected = expected_lean_temporal_14, .expected_count = 1, .tolerance = 0.0},
     {.feature = XTRACT_PEAK, .series = &series_tenths_cycle_ending_at_its_peak, .arguments = arguments_lean_temporal_15, .expected = expected_lean_temporal_15, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_DECAY_RATE, .series = &series_envelope_of_12_with_a_bump, .arguments = arguments_lean_temporal_16, .expected = expected_lean_temporal_16, .expected_count = 1, .tolerance = 3.8899999999999997e-15},
+    {.feature = XTRACT_DECAY_RATE, .series = &series_envelope_of_12_with_a_bump, .arguments = arguments_lean_temporal_17, .expected = expected_lean_temporal_17, .expected_count = 1, .tolerance = 7.55e-15},
 };
 
-static const xttest_reference_source source_lean_temporal = {.id = "lean_temporal", .name = "Theorems about the definitions of the features of the shape of a series over time, checked by Lean", .level = 3, .record_count = 16, .records = records_lean_temporal};
+static const xttest_reference_source source_lean_temporal = {.id = "lean_temporal", .name = "Theorems about the definitions of the features of the shape of a series over time, checked by Lean", .level = 3, .record_count = 18, .records = records_lean_temporal};
 
 static const double parameters_lean_window_0[] = {7, 1};
 static const double expected_lean_window_0[] = {0.064000000000000001, -0.40300000000000002, 1.925, 0.45000000000000001, -0.53899999999999992, 0.58899999999999997, -0.17600000000000002};

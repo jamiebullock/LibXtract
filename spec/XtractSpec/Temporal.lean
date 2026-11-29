@@ -3,6 +3,7 @@
  - SPDX-FileCopyrightText: 2026 Jamie Bullock
  - SPDX-License-Identifier: Zlib
  -/
+import XtractSpec.Interval
 import XtractSpec.Statistics
 
 /-!
@@ -10,8 +11,8 @@ import XtractSpec.Statistics
 
 The definitions in `src/features.json` of `temporal_centroid`, `max_position`,
 `min_position`, `peak_asymmetry`, `time_reversal_asymmetry`, `attack_time`,
-`decay_time` and `peak`. The data is a series in the order of time, and the
-position of a value is its index, from 0. A definition without a comparison
+`decay_time`, `peak` and `decay_rate`. The data is a series in the order of
+time, and the position of a value is its index, from 0. A definition without a comparison
 is stated over any field: over ℝ it is the specification, and over ℚ it
 computes, which gives its value at a series of doubles exactly. The index of
 an extreme is found without a search: it is the index of a value that no
@@ -31,6 +32,20 @@ values or more, and the library refuses such a lag. `attackTime` and
 the library gives no result when the largest value is zero or less. `peak`
 is zero here where the last value is not a peak, and the library gives no
 result there.
+
+`decay_rate` is the slope of a line of least squares through logarithms: of
+each value from the first of the largest on that is above a fraction of the
+largest, against its time. The slope is a sum of those logarithms with
+rational weights, which `decayRate_eq_weighted` proves, and the weights
+compute over ℚ. A theorem about a record has a theorem for each logarithm,
+which LeanCert places between two rationals by interval arithmetic that the
+kernel checks, and `decayRate_within` takes those to the bounds of the sum
+with the arithmetic of `Interval.lean`. `decayRate` is zero here for fewer
+than two such values, and the library gives no result then, or when the
+largest value is zero or less. A theorem about a record is about the exact
+fraction of the largest value. The library compares each value with that
+product rounded, and the generator of the records asserts that no value of a
+stored series is within two roundings of it.
 -/
 
 namespace XtractSpec
@@ -304,5 +319,153 @@ theorem timeReversalAsymmetry_reverse (xs : List ℝ) (lag : ℕ) :
   intro pair _
   simp only [Function.comp_apply, Prod.fst_swap, Prod.snd_swap]
   ring
+
+/-!
+## The decay rate
+-/
+
+section Ordered
+
+variable {α : Type*} [Field α] [LinearOrder α]
+
+/-- The values from the first of the largest on that are above the fraction `threshold` of the
+largest, each with its time: its place over the sample rate. -/
+def decayPoints (xs : List α) (rate threshold : α) : List (α × α) :=
+  ((xs.zipIdx.drop (firstMaxIndex xs)).filter fun p => decide (threshold * largest xs < p.1)).map
+    fun p => ((p.2 : α) / rate, p.1)
+
+/-- Each of those values with its weight in the slope: its time less the mean time, over the
+sum of the squares of those differences. -/
+def decayWeights (xs : List α) (rate threshold : α) : List (α × α) :=
+  (decayPoints xs rate threshold).map fun p =>
+    ((p.1 - ((decayPoints xs rate threshold).map Prod.fst).sum /
+          ((decayPoints xs rate threshold).length : α)) /
+        ((decayPoints xs rate threshold).map fun q =>
+          (q.1 - ((decayPoints xs rate threshold).map Prod.fst).sum /
+            ((decayPoints xs rate threshold).length : α)) ^ 2).sum,
+      p.2)
+
+end Ordered
+
+/-- The slope of the line of least squares through the logarithm of each of those values
+against its time: the sum of the products of the differences of the times and of the
+logarithms from their means, over the sum of the squares of the differences of the times. -/
+noncomputable def decayRate (xs : List ℝ) (rate threshold : ℝ) : ℝ :=
+  ((decayPoints xs rate threshold).map fun p =>
+      (p.1 - ((decayPoints xs rate threshold).map Prod.fst).sum /
+          ((decayPoints xs rate threshold).length : ℝ)) *
+        (Real.log p.2 - ((decayPoints xs rate threshold).map fun q => Real.log q.2).sum /
+          ((decayPoints xs rate threshold).length : ℝ))).sum /
+    ((decayPoints xs rate threshold).map fun q =>
+      (q.1 - ((decayPoints xs rate threshold).map Prod.fst).sum /
+        ((decayPoints xs rate threshold).length : ℝ)) ^ 2).sum
+
+/-! ### As a sum of logarithms with weights -/
+
+theorem sum_sub_mean (ts : List ℝ) : (ts.map fun t => t - ts.sum / (ts.length : ℝ)).sum = 0 := by
+  have each : ∀ (l : List ℝ) (c : ℝ), (l.map fun t => t - c).sum = l.sum - l.length * c := by
+    intro l c
+    induction l with
+    | nil => simp
+    | cons t rest ih =>
+      simp only [List.map_cons, List.sum_cons, List.length_cons, ih]
+      push_cast
+      ring
+  rw [each]
+  rcases eq_or_ne ts [] with rfl | nonempty
+  · simp
+  · have count : (ts.length : ℝ) ≠ 0 := by
+      exact_mod_cast (List.length_pos_iff.mpr nonempty).ne'
+    field_simp
+    ring
+
+/-- The products of the differences from the two means sum to the products of the differences
+of the first by the second themselves. -/
+theorem sum_centred_products (points : List (ℝ × ℝ)) (tbar lbar : ℝ)
+    (centred : (points.map fun p => p.1 - tbar).sum = 0) :
+    (points.map fun p => (p.1 - tbar) * (p.2 - lbar)).sum =
+      (points.map fun p => (p.1 - tbar) * p.2).sum := by
+  have split : ∀ l : List (ℝ × ℝ), (l.map fun p => (p.1 - tbar) * (p.2 - lbar)).sum =
+      (l.map fun p => (p.1 - tbar) * p.2).sum - lbar * (l.map fun p => p.1 - tbar).sum := by
+    intro l
+    induction l with
+    | nil => simp
+    | cons p rest ih =>
+      simp only [List.map_cons, List.sum_cons, ih]
+      ring
+  rw [split, centred, mul_zero, sub_zero]
+
+/-- The decay rate is the sum of the logarithm of each value times its weight. -/
+theorem decayRate_eq_weighted (xs : List ℝ) (rate threshold : ℝ) :
+    decayRate xs rate threshold =
+      ((decayWeights xs rate threshold).map fun t => t.1 * Real.log t.2).sum := by
+  unfold decayRate decayWeights
+  have centred := sum_sub_mean ((decayPoints xs rate threshold).map Prod.fst)
+  rw [List.map_map, List.length_map] at centred
+  have products := sum_centred_products
+    ((decayPoints xs rate threshold).map fun p => (p.1, Real.log p.2))
+    (((decayPoints xs rate threshold).map Prod.fst).sum / ((decayPoints xs rate threshold).length : ℝ))
+    (((decayPoints xs rate threshold).map fun q => Real.log q.2).sum /
+      ((decayPoints xs rate threshold).length : ℝ))
+    (by simpa [List.map_map, Function.comp_def] using centred)
+  have scaled : ∀ (l : List (ℝ × ℝ)) (f : ℝ × ℝ → ℝ) (c : ℝ),
+      (l.map f).sum / c = (l.map fun x => f x / c).sum := by
+    intro l f c
+    induction l with
+    | nil => simp
+    | cons x rest ih => simp only [List.map_cons, List.sum_cons, add_div, ih]
+  simp only [List.map_map, Function.comp_def] at products ⊢
+  rw [products, scaled]
+  congr 1
+  apply List.map_congr_left
+  intro p _
+  ring
+
+/-! ### Evaluation over ℚ -/
+
+theorem decayPoints_cast (xs : List ℚ) (rate threshold : ℚ) :
+    decayPoints (xs.map (↑) : List ℝ) (rate : ℝ) (threshold : ℝ) =
+      (decayPoints xs rate threshold).map fun p => ((p.1 : ℝ), (p.2 : ℝ)) := by
+  have above : ∀ x : ℚ,
+      decide ((threshold : ℝ) * ((largest xs : ℚ) : ℝ) < (x : ℝ)) = decide (threshold * largest xs < x) := by
+    intro x
+    congr 1
+    exact propext (by exact_mod_cast Iff.rfl)
+  have indexed : (xs.map (↑) : List ℝ).zipIdx = xs.zipIdx.map fun p => ((p.1 : ℝ), p.2) := by
+    rw [List.zipIdx_map]
+    rfl
+  unfold decayPoints
+  rw [largest_cast, firstMaxIndex_cast, indexed, ← List.map_drop, List.filter_map, List.map_map,
+    List.map_map]
+  simp only [Function.comp_def, above]
+  apply List.map_congr_left
+  intro p _
+  simp
+
+theorem decayWeights_cast (xs : List ℚ) (rate threshold : ℚ) :
+    decayWeights (xs.map (↑) : List ℝ) (rate : ℝ) (threshold : ℝ) =
+      (decayWeights xs rate threshold).map fun t => ((t.1 : ℝ), (t.2 : ℝ)) := by
+  have times : ((decayPoints xs rate threshold).map fun p => ((p.1 : ℝ), (p.2 : ℝ))).map Prod.fst =
+      ((decayPoints xs rate threshold).map Prod.fst).map (↑) := by
+    simp [List.map_map, Function.comp_def]
+  simp only [decayWeights, decayPoints_cast, times, List.map_map, List.length_map,
+    Function.comp_def]
+  apply List.map_congr_left
+  intro p _
+  simp [List.map_map, Function.comp_def]
+
+/-- The decay rate is within a bound of an expected value when the sum of the bounds of the
+logarithm of each value times its weight is. -/
+theorem decayRate_within {xs : List ℚ} {rate threshold d ε : ℚ} {terms : List (ℚ × ℚ)}
+    {bounds : List (ℚ × ℚ)} (ht : decayWeights xs rate threshold = terms)
+    (h : List.Forall₂ (fun (t : ℚ × ℚ) (b : ℚ × ℚ) => Between (Real.log (t.2 : ℝ)) b) terms
+      bounds)
+    (hd : d - ε ≤
+        (Bounds.sum ((terms.zip bounds).map fun t => Bounds.mul (Bounds.exactly t.1.1) t.2)).1 ∧
+      (Bounds.sum ((terms.zip bounds).map fun t => Bounds.mul (Bounds.exactly t.1.1) t.2)).2 ≤
+        d + ε) :
+    |decayRate (xs.map (↑)) (rate : ℝ) (threshold : ℝ) - (d : ℝ)| ≤ (ε : ℝ) := by
+  rw [decayRate_eq_weighted, decayWeights_cast, ht, List.map_map]
+  exact within_of_bounds (between_weighted_logs h) hd
 
 end XtractSpec
