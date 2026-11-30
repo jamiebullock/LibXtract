@@ -657,7 +657,7 @@
         {"name": "filter", "kind": "setting", "unit": "none", "default": 0, "values": ["none", "positive_slope", "negative_slope"]}
       ],
       "delta": true,
-      "invariance": {"sign": "unchanged", "order": "unchanged", "reversal": "unchanged"},
+      "invariance": {"sign": {"effect": "unchanged", "when": "default_arguments"}, "order": "unchanged", "reversal": "unchanged"},
       "result": {"kind": "scalar", "unit": "any"}
     },
     {
@@ -674,7 +674,7 @@
         {"name": "filter", "kind": "setting", "unit": "none", "default": 0, "values": ["none", "positive_slope", "negative_slope"]}
       ],
       "delta": true,
-      "invariance": {"offset": "unchanged", "sign": "unchanged", "swap": "unchanged"},
+      "invariance": {"offset": "unchanged", "sign": {"effect": "unchanged", "when": "default_arguments"}, "swap": {"effect": "unchanged", "when": "default_arguments"}},
       "result": {"kind": "scalar", "unit": "any"}
     },
     {
@@ -1220,7 +1220,7 @@
       "validation_level": 0,
       "input": {"format": "arbitrary_series", "unit": "any", "length": "N >= 2"},
       "arguments": [],
-      "invariance": {"offset": "unchanged", "sign": "unchanged", "reversal": "unchanged"},
+      "invariance": {"offset": "unchanged", "sign": {"effect": "unchanged", "when": "no_equal_neighbours"}, "reversal": {"effect": "unchanged", "when": "no_equal_neighbours"}},
       "result": {"kind": "scalar", "unit": "none"}
     },
     {
@@ -1263,7 +1263,7 @@
         {"name": "order", "kind": "setting", "unit": "none", "min": 2, "max": 8, "default": 3},
         {"name": "delay", "kind": "setting", "unit": "none", "min": 1, "default": 1}
       ],
-      "invariance": {"offset": "unchanged", "sign": "unchanged", "reversal": "unchanged"},
+      "invariance": {"offset": "unchanged", "sign": {"effect": "unchanged", "when": "no_equal_values"}, "reversal": {"effect": "unchanged", "when": "no_equal_values"}},
       "result": {"kind": "scalar", "unit": "none", "min": 0, "max": 1}
     },
     {
