@@ -21,6 +21,8 @@ SPEC = ROOT / "spec"
 
 # The most a correctly rounded result differs from the exact one, relatively
 ROUNDING = Fraction(1, 2**53)
+# XTRACT_EMPTY_FREQUENCY, the frequency of an empty element of a spectrum
+EMPTY_FREQUENCY = Fraction(-1)
 DECIDE = "(by decide +kernel)"
 # LeanCert proves a comparison of a rational with an expression of logarithms
 # by interval arithmetic, and in this mode the kernel checks its computation

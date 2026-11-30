@@ -20,9 +20,11 @@ exactly.
 
 A definition is the feature's only where the feature gives a result. Lean's
 division by zero is zero, so `spectralInharmonicity` is zero here at a
-fundamental of zero, and when no peak has both an amplitude and a harmonic
-number that are not zero. The library gives no result in either case, and
-refuses a fundamental below zero. `noisiness` is zero here when the
+fundamental of zero, and when the amplitudes of the peaks whose harmonic
+number is at least 1 are all zero. The library gives no result in either
+case, and refuses a fundamental below zero. A peak is a bin that is not
+empty: `noisiness` passes over a bin whose frequency is below zero, and
+such a bin has a harmonic number below 1 at any fundamental above zero. `noisiness` is zero here when the
 coefficients of the peaks sum to zero, where the library gives no result,
 and the library refuses frequencies that fall.
 -/
@@ -38,9 +40,9 @@ of two that are as near. -/
 def harmonicNumber (fundamental frequency : α) : ℤ :=
   ⌊frequency / fundamental + 1 / 2⌋
 
-/-- The peaks whose amplitude is not zero and whose harmonic number is not zero. -/
+/-- The peaks whose harmonic number is at least 1. -/
 def partials (xs : List α) (fundamental : α) : List (α × α) :=
-  (bins xs).filter fun peak => decide (peak.1 ≠ 0) && decide (harmonicNumber fundamental peak.2 ≠ 0)
+  (bins xs).filter fun peak => decide (1 ≤ harmonicNumber fundamental peak.2)
 
 /-- Twice the sum, over the partials, of the distance of each frequency from its harmonic times
 the square of its amplitude, over the fundamental given times the sum of the squares of the
@@ -51,19 +53,15 @@ def spectralInharmonicity (xs : List α) (fundamental : α) : α :=
         |peak.2 - (harmonicNumber fundamental peak.2 : α) * fundamental| * peak.1 ^ 2).sum /
       ((partials xs fundamental).map fun peak => peak.1 ^ 2).sum)
 
-/-- The peaks whose frequency is not zero. -/
-def soundingPeaks (xs : List α) : List (α × α) :=
-  (bins xs).filter fun peak => decide (peak.2 ≠ 0)
-
 /-- Whether the peak is at a harmonic: its harmonic number is at least 1, and the ratio of its
 frequency to the fundamental is within the threshold of that number. -/
 def isHarmonic (fundamental threshold : α) (peak : α × α) : Bool :=
   decide (1 ≤ harmonicNumber fundamental peak.2) &&
     decide (|peak.2 / fundamental - (harmonicNumber fundamental peak.2 : α)| ≤ threshold)
 
-/-- The sounding peaks that are at a harmonic. -/
+/-- The peaks that are at a harmonic. -/
 def harmonicPeaks (xs : List α) (fundamental threshold : α) : List (α × α) :=
-  (soundingPeaks xs).filter (isHarmonic fundamental threshold)
+  (presentBins xs).filter (isHarmonic fundamental threshold)
 
 /-- The largest coefficient among the peaks at the harmonic of the number given. -/
 def keptCoefficient (xs : List α) (fundamental threshold : α) (number : ℤ) : α :=
@@ -74,13 +72,13 @@ def keptCoefficient (xs : List α) (fundamental threshold : α) (number : ℤ) :
 def harmonicNumbers (xs : List α) (fundamental threshold : α) : List ℤ :=
   ((harmonicPeaks xs fundamental threshold).map fun peak => harmonicNumber fundamental peak.2).dedup
 
-/-- The sum of the coefficients of the sounding peaks, less the largest coefficient at each
-harmonic, over the sum of the coefficients of the sounding peaks. -/
+/-- The sum of the coefficients of the peaks, less the largest coefficient at each harmonic,
+over the sum of the coefficients of the peaks. -/
 def noisiness (xs : List α) (fundamental threshold : α) : α :=
-  (((soundingPeaks xs).map Prod.fst).sum -
+  (((presentBins xs).map Prod.fst).sum -
       ((harmonicNumbers xs fundamental threshold).map
         (keptCoefficient xs fundamental threshold)).sum) /
-    ((soundingPeaks xs).map Prod.fst).sum
+    ((presentBins xs).map Prod.fst).sum
 
 end Floor
 
@@ -110,15 +108,6 @@ theorem spectralInharmonicity_cast (xs : List ℚ) (fundamental : ℚ) :
   rw [partials_cast]
   simp [List.map_map, Function.comp_def, harmonicNumber_cast]
 
-theorem soundingPeaks_cast (xs : List ℚ) :
-    soundingPeaks (xs.map (↑) : List ℝ) = (soundingPeaks xs).map (Prod.map (↑) (↑)) := by
-  unfold soundingPeaks
-  rw [bins_map, List.filter_map]
-  congr 1
-  apply List.filter_congr
-  intro peak _
-  simp
-
 theorem isHarmonic_cast (fundamental threshold : ℚ) (peak : ℚ × ℚ) :
     isHarmonic (fundamental : ℝ) (threshold : ℝ) (Prod.map (↑) (↑) peak) =
       isHarmonic fundamental threshold peak := by
@@ -132,7 +121,7 @@ theorem harmonicPeaks_cast (xs : List ℚ) (fundamental threshold : ℚ) :
     harmonicPeaks (xs.map (↑) : List ℝ) (fundamental : ℝ) (threshold : ℝ) =
       (harmonicPeaks xs fundamental threshold).map (Prod.map (↑) (↑)) := by
   unfold harmonicPeaks
-  rw [soundingPeaks_cast, List.filter_map]
+  rw [presentBins_cast, List.filter_map]
   congr 1
   apply List.filter_congr
   intro peak _
@@ -172,7 +161,7 @@ theorem noisiness_cast (xs : List ℚ) (fundamental threshold : ℚ) :
     intro number _
     exact keptCoefficient_cast xs fundamental threshold number
   unfold noisiness
-  rw [harmonicNumbers_cast, kept, soundingPeaks_cast]
+  rw [harmonicNumbers_cast, kept, presentBins_cast]
   simp [List.map_map, Function.comp_def]
 
 /-!

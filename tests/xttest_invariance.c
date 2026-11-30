@@ -30,17 +30,19 @@ static int accepts_a_peak_spectrum(const xtract_function_descriptor_t *d)
     return 0;
 }
 
-/* The peak spectrum with an element that holds no peak, a coefficient and a
- * frequency of 0, after every fourth element */
+/* The peak spectrum with an element that holds no peak before the first
+ * element and after every fourth */
 static int with_empty_elements(const xttest_data *peaks, xttest_data *out)
 {
-    const int half = peaks->n / 2, wider = half + half / 4;
-    int i, k = 0;
+    const int half = peaks->n / 2, wider = 1 + half + half / 4;
+    int i, k = 1;
 
     *out = *peaks;
     out->values = (double *)calloc((size_t)(2 * wider + XTTEST_DRIVER_SLACK), sizeof(double));
     if (out->values == NULL)
         return 0;
+    for (i = 0; i < wider; i++)
+        out->values[wider + i] = XTRACT_EMPTY_FREQUENCY;
     for (i = 0; i < half; i++, k++)
     {
         out->values[k] = peaks->values[i];
@@ -87,7 +89,7 @@ UTEST(invariance, a_feature_that_takes_a_peak_spectrum_is_unchanged_by_elements_
         ASSERT_EQ_MSG(xttest_call_run(&call[1], ctx), XTRACT_SUCCESS, d->name);
 
         /* A result laid out as the peak spectrum is has room for the
-         * elements added, which hold 0 */
+         * elements added, which are empty */
         halves = !d->is_scalar && xttest_has_frequencies(d->result.vector.format) ? 2 : 1;
         for (h = 0; h < halves; h++)
         {
@@ -99,7 +101,8 @@ UTEST(invariance, a_feature_that_takes_a_peak_spectrum_is_unchanged_by_elements_
                 largest = fmax(largest, fabs(call[0].result[h * shorter + i]));
             for (i = 0; i < longer; i++)
             {
-                const double expected = i < shorter ? call[0].result[h * shorter + i] : 0.0;
+                const double nothing = h == 1 ? XTRACT_EMPTY_FREQUENCY : 0.0;
+                const double expected = i < shorter ? call[0].result[h * shorter + i] : nothing;
 
                 ASSERT_NEAR_MSG(call[1].result[h * longer + i], expected, 1e-9 * largest, d->name);
             }

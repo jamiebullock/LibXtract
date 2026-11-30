@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: Zlib
 
 """Writes two lists of coefficients, the peaks of each, two spectra, each
-without its bins of no amplitude, and a theorem for every list of those
+without its empty bins, and a theorem for every list of those
 values that Lean checks.
 
 usage: lean_peaks.py
@@ -28,15 +28,17 @@ neighbours differ. The second has 40 coefficients, a cycle of eight between
 neighbours and below the threshold.
 
 A spectrum for `packed` is the amplitudes of its bins and then their
-frequencies. The first has six bins, three of them of no amplitude, the
-first and the last among them, and an amplitude below zero. The second has
-20 bins, a cycle of five amplitudes of which two are zero.
+frequencies, and an empty bin has a frequency below zero. The
+first has six bins: the first and the last are empty, the last with an
+amplitude left in it, one has an amplitude of zero at a frequency and one an
+amplitude below zero. The second has 20 bins, a cycle of five of which two
+are empty.
 """
 
 import math
 from fractions import Fraction
 
-from certificates import ROUNDING, Carried, Certificates, cast
+from certificates import EMPTY_FREQUENCY, ROUNDING, Carried, Certificates, cast
 
 SHORT = "twelve_coefficients_with_peaks"
 LONG = "forty_coefficients_cycle"
@@ -49,14 +51,16 @@ SERIES = {
 # The spacing of the second list keeps its frequencies near its amplitudes,
 # since one tolerance holds for both
 SETTINGS = {SHORT: (172.265625, 25.0), LONG: (0.025, 70.0)}
+SIX = "six_bins_two_of_them_empty"
 SPECTRA = {
-    "six_bins_three_of_no_amplitude": (
-        ["0", "2.5", "0", "-1", "0.25", "0"] + ["125", "250", "375", "500", "625", "750"],
+    SIX: (
+        ["0", "2.5", "0", "-1", "0.25", "3"] + ["-1", "250", "375", "500", "625", "-0.5"],
         [],
         0,
     ),
-    "twenty_bins_cycle_with_zeros": (
-        ["0.3", "0", "0.7", "0.05", "0"] * 4 + [str(55.125 * bin) for bin in range(1, 21)],
+    "twenty_bins_cycle_with_empty_bins": (
+        ["0.3", "0", "0.7", "0.05", "0"] * 4
+        + [str(55.125 * bin) if bin % 5 in (1, 3, 4) else "-1" for bin in range(1, 21)],
         [],
         0,
     ),
@@ -92,7 +96,7 @@ def main():
             assert all(abs(x - limit) > 4 * ROUNDING * limit for x in xs)
 
         amplitudes = [Fraction(0)] * n
-        frequencies = [Fraction(0)] * n
+        frequencies = [EMPTY_FREQUENCY] * n
         bounds = [Fraction(0)]
         below_the_limit = 0
         for index in range(1, n - 1):
@@ -110,7 +114,7 @@ def main():
             bounds += [value.bound for value in carried]
         assert below_the_limit > 0 and (xs[0] > max(xs[1:]) or not exact)
         assert sum(1 for value in amplitudes if value) >= 3
-        largest = max(amplitudes + frequencies)
+        largest = max(abs(value) for value in amplitudes + frequencies)
         roundings = math.ceil(max(bounds) / (ROUNDING * largest))
         assert exact == (roundings == 0)
         out.vector(
@@ -133,18 +137,25 @@ def main():
     for series, (prefix, cycle, repeats) in SPECTRA.items():
         xs = out.series(series, prefix, cycle, repeats)
         half = len(xs) // 2
-        kept = [(amplitude, frequency) for amplitude, frequency in zip(xs[:half], xs[half:]) if amplitude != 0]
-        # A bin of no amplitude has a frequency, which the result does not have
-        assert 0 < len(kept) < half and all(frequency != 0 for frequency in xs[half:])
-        zeros = [Fraction(0)] * (half - len(kept))
+        bins = list(zip(xs[:half], xs[half:]))
+        kept = [(amplitude, frequency) for amplitude, frequency in bins if frequency >= 0]
+        assert 0 < len(kept) < half
+        if series == SIX:
+            # The first bin is empty, an amplitude of zero is kept with
+            # its frequency, and an amplitude in an empty bin is not
+            assert bins[0][1] < 0 and (0, Fraction(375)) in kept and any(a != 0 and f < 0 for a, f in bins)
+        rest = half - len(kept)
         out.vector(
             "packed",
             series,
             f"packed {data(series)}",
             "packed_cast _",
-            [amplitude for amplitude, _ in kept] + zeros + [frequency for _, frequency in kept] + zeros,
+            [amplitude for amplitude, _ in kept]
+            + [Fraction(0)] * rest
+            + [frequency for _, frequency in kept]
+            + [EMPTY_FREQUENCY] * rest,
             0,
-            "each result is a value of the spectrum or zero",
+            "each result is a value of the spectrum, zero or the frequency of an empty bin",
         )
 
     out.store("peaks", "Peaks", ["Peaks"], "the peaks of a spectrum")

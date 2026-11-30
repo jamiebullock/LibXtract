@@ -276,11 +276,11 @@ static const double series_moments_in_decimal_prefix[7] = {
 
 static const xttest_reference_series series_moments_in_decimal = {.name = "moments_in_decimal", .prefix = series_moments_in_decimal_prefix, .prefix_count = 7, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
-static const double series_peaks_about_100_hz_prefix[14] = {
-    1.0, 0.5, 0.0, 2.0, 0.5, 1.0, 0.25, 30.0,
-    100.0, 150.0, 210.0, 250.0, 290.0, 410.0};
+static const double series_peaks_about_100_hz_prefix[16] = {
+    1.0, 0.5, 0.0, 0.0, 2.0, 0.5, 1.0, 0.25,
+    30.0, 100.0, 150.0, -1.0, 210.0, 250.0, 290.0, 410.0};
 
-static const xttest_reference_series series_peaks_about_100_hz = {.name = "peaks_about_100_hz", .prefix = series_peaks_about_100_hz_prefix, .prefix_count = 14, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+static const xttest_reference_series series_peaks_about_100_hz = {.name = "peaks_about_100_hz", .prefix = series_peaks_about_100_hz_prefix, .prefix_count = 16, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
 static const double series_stretched_partials_of_110_hz_prefix[200] = {
     1.0, 0.5, 0.33329999999999999, 0.25, 0.20000000000000001, 0.1666, 0.14280000000000001, 0.125,
@@ -313,7 +313,7 @@ static const xttest_reference_series series_stretched_partials_of_110_hz = {.nam
 
 static const double series_peaks_two_to_a_harmonic_prefix[16] = {
     1.0, 0.5, 2.0, 1.0, 8.0, 0.5, 0.25, 4.0,
-    30.0, 100.0, 190.0, 210.0, 0.0, 250.0, 290.0, 310.0};
+    30.0, 100.0, 190.0, 210.0, -1.0, 250.0, 290.0, 310.0};
 
 static const xttest_reference_series series_peaks_two_to_a_harmonic = {.name = "peaks_two_to_a_harmonic", .prefix = series_peaks_two_to_a_harmonic_prefix, .prefix_count = 16, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
@@ -520,20 +520,20 @@ static const double series_forty_coefficients_cycle_cycle[8] = {
 
 static const xttest_reference_series series_forty_coefficients_cycle = {.name = "forty_coefficients_cycle", .prefix = NULL, .prefix_count = 0, .cycle = series_forty_coefficients_cycle_cycle, .cycle_count = 8, .repeats = 5};
 
-static const double series_six_bins_three_of_no_amplitude_prefix[12] = {
-    0.0, 2.5, 0.0, -1.0, 0.25, 0.0, 125.0, 250.0,
-    375.0, 500.0, 625.0, 750.0};
+static const double series_six_bins_two_of_them_empty_prefix[12] = {
+    0.0, 2.5, 0.0, -1.0, 0.25, 3.0, -1.0, 250.0,
+    375.0, 500.0, 625.0, -0.5};
 
-static const xttest_reference_series series_six_bins_three_of_no_amplitude = {.name = "six_bins_three_of_no_amplitude", .prefix = series_six_bins_three_of_no_amplitude_prefix, .prefix_count = 12, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+static const xttest_reference_series series_six_bins_two_of_them_empty = {.name = "six_bins_two_of_them_empty", .prefix = series_six_bins_two_of_them_empty_prefix, .prefix_count = 12, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
-static const double series_twenty_bins_cycle_with_zeros_prefix[40] = {
+static const double series_twenty_bins_cycle_with_empty_bins_prefix[40] = {
     0.29999999999999999, 0.0, 0.69999999999999996, 0.050000000000000003, 0.0, 0.29999999999999999, 0.0, 0.69999999999999996,
     0.050000000000000003, 0.0, 0.29999999999999999, 0.0, 0.69999999999999996, 0.050000000000000003, 0.0, 0.29999999999999999,
-    0.0, 0.69999999999999996, 0.050000000000000003, 0.0, 55.125, 110.25, 165.375, 220.5,
-    275.625, 330.75, 385.875, 441.0, 496.125, 551.25, 606.375, 661.5,
-    716.625, 771.75, 826.875, 882.0, 937.125, 992.25, 1047.375, 1102.5};
+    0.0, 0.69999999999999996, 0.050000000000000003, 0.0, 55.125, -1.0, 165.375, 220.5,
+    -1.0, 330.75, -1.0, 441.0, 496.125, -1.0, 606.375, -1.0,
+    716.625, 771.75, -1.0, 882.0, -1.0, 992.25, 1047.375, -1.0};
 
-static const xttest_reference_series series_twenty_bins_cycle_with_zeros = {.name = "twenty_bins_cycle_with_zeros", .prefix = series_twenty_bins_cycle_with_zeros_prefix, .prefix_count = 40, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+static const xttest_reference_series series_twenty_bins_cycle_with_empty_bins = {.name = "twenty_bins_cycle_with_empty_bins", .prefix = series_twenty_bins_cycle_with_empty_bins_prefix, .prefix_count = 40, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
 static const double series_sixteen_whole_numbers_of_period_5_prefix[16] = {
     6.0, -5.0, -10.0, -4.0, 2.0, 6.0, -5.0, -9.0,
@@ -673,11 +673,11 @@ static const double series_falling_harmonics_cycle_cycle[8] = {
 
 static const xttest_reference_series series_falling_harmonics_cycle = {.name = "falling_harmonics_cycle", .prefix = NULL, .prefix_count = 0, .cycle = series_falling_harmonics_cycle_cycle, .cycle_count = 8, .repeats = 125};
 
-static const double series_spectrum_with_two_empty_bins_prefix[10] = {
-    0.0, 4.0, 0.0, 3.0, 1.0, 0.0, 100.0, 0.0,
+static const double series_spectrum_with_an_empty_first_bin_prefix[10] = {
+    0.0, 0.0, 4.0, 3.0, 1.0, -1.0, 0.0, 100.0,
     200.0, 300.0};
 
-static const xttest_reference_series series_spectrum_with_two_empty_bins = {.name = "spectrum_with_two_empty_bins", .prefix = series_spectrum_with_two_empty_bins_prefix, .prefix_count = 10, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+static const xttest_reference_series series_spectrum_with_an_empty_first_bin = {.name = "spectrum_with_an_empty_first_bin", .prefix = series_spectrum_with_an_empty_first_bin_prefix, .prefix_count = 10, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
 static const double series_falling_spectrum_64_bins_prefix[128] = {
     1.0, 0.5, 0.33329999999999999, 0.25, 0.20000000000000001, 0.1666, 0.14280000000000001, 0.125,
@@ -1036,13 +1036,13 @@ static const xttest_reference_record records_lean_harmonicity[] = {
 static const xttest_reference_source source_lean_harmonicity = {.id = "lean_harmonicity", .name = "Theorems about the definitions of the features that measure partials against a fundamental, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_harmonicity};
 
 static const double arguments_lean_harmonics_0[] = {200.0, 0.20000000000000001};
-static const double expected_lean_harmonics_0[] = {0.0, 0.0, 4.125, 0.0, 2.0, 0.0, 2.2250738585072014e-308, 0.0, 0.0, 0.0, 225.0, 0.0, 400.0, 0.0, 600.0, 0.0};
+static const double expected_lean_harmonics_0[] = {0.0, 0.0, 4.125, 0.0, 2.0, 0.0, 2.2250738585072014e-308, 0.0, -1.0, -1.0, 225.0, -1.0, 400.0, -1.0, 600.0, -1.0};
 static const double arguments_lean_harmonics_1[] = {0.26300000000000001, 0.25};
-static const double expected_lean_harmonics_1[] = {0.0, 0.0, 0.0, 0.0, 0.95937499999999998, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.8041666666666667, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.19375000000000001, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.55000000000000004, 0.0, 0.0, 0.0, 0.0, 0.0, 0.84583333333333333, 0.0, 0.0};
+static const double expected_lean_harmonics_1[] = {0.0, 0.0, 0.0, 0.0, 0.95937499999999998, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.8041666666666667, 0.0, 0.0, -1.0, -1.0, -1.0, -1.0, 0.19375000000000001, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 0.55000000000000004, -1.0, -1.0, -1.0, -1.0, -1.0, 0.84583333333333333, -1.0, -1.0};
 
 static const xttest_reference_record records_lean_harmonics[] = {
     {.feature = XTRACT_HARMONIC_SPECTRUM, .series = &series_eight_elements_100_apart, .arguments = arguments_lean_harmonics_0, .expected = expected_lean_harmonics_0, .expected_count = 16, .tolerance = 0.0},
-    {.feature = XTRACT_HARMONIC_SPECTRUM, .series = &series_twenty_elements_in_decimal, .arguments = arguments_lean_harmonics_1, .expected = expected_lean_harmonics_1, .expected_count = 40, .tolerance = 3.34e-16},
+    {.feature = XTRACT_HARMONIC_SPECTRUM, .series = &series_twenty_elements_in_decimal, .arguments = arguments_lean_harmonics_1, .expected = expected_lean_harmonics_1, .expected_count = 40, .tolerance = 2.2300000000000002e-16},
 };
 
 static const xttest_reference_source source_lean_harmonics = {.id = "lean_harmonics", .name = "Theorems about the definitions of the harmonics of a spectrum, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_harmonics};
@@ -1230,17 +1230,17 @@ static const xttest_reference_record records_lean_patterns[] = {
 static const xttest_reference_source source_lean_patterns = {.id = "lean_patterns", .name = "Theorems about the definitions of the local binary patterns of a grid, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_patterns};
 
 static const double arguments_lean_peaks_0[] = {172.265625, 25.0};
-static const double expected_lean_peaks_0[] = {0.0, 0.0, 4.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 4.125, 0.0, 0.0, 0.0, 344.53125, 0.0, 0.0, 861.328125, 0.0, 0.0, 0.0, 0.0, 1765.72265625, 0.0};
+static const double expected_lean_peaks_0[] = {0.0, 0.0, 4.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 4.125, 0.0, -1.0, -1.0, 344.53125, -1.0, -1.0, 861.328125, -1.0, -1.0, -1.0, -1.0, 1765.72265625, -1.0};
 static const double arguments_lean_peaks_1[] = {0.025000000000000001, 70.0};
-static const double expected_lean_peaks_1[] = {0.0, 0.8041666666666667, 0.0, 0.0, 0.95937499999999998, 0.0, 0.0, 0.0, 0.0, 0.8041666666666667, 0.0, 0.0, 0.95937499999999998, 0.0, 0.0, 0.0, 0.0, 0.8041666666666667, 0.0, 0.0, 0.95937499999999998, 0.0, 0.0, 0.0, 0.0, 0.8041666666666667, 0.0, 0.0, 0.95937499999999998, 0.0, 0.0, 0.0, 0.0, 0.8041666666666667, 0.0, 0.0, 0.95937499999999998, 0.0, 0.0, 0.0, 0.0, 0.022916666666666669, 0.0, 0.0, 0.096875000000000003, 0.0, 0.0, 0.0, 0.0, 0.22291666666666668, 0.0, 0.0, 0.296875, 0.0, 0.0, 0.0, 0.0, 0.42291666666666666, 0.0, 0.0, 0.49687500000000001, 0.0, 0.0, 0.0, 0.0, 0.62291666666666667, 0.0, 0.0, 0.69687500000000002, 0.0, 0.0, 0.0, 0.0, 0.82291666666666674, 0.0, 0.0, 0.89687500000000009, 0.0, 0.0, 0.0};
-static const double expected_lean_peaks_2[] = {2.5, -1.0, 0.25, 0.0, 0.0, 0.0, 250.0, 500.0, 625.0, 0.0, 0.0, 0.0};
-static const double expected_lean_peaks_3[] = {0.29999999999999999, 0.69999999999999996, 0.050000000000000003, 0.29999999999999999, 0.69999999999999996, 0.050000000000000003, 0.29999999999999999, 0.69999999999999996, 0.050000000000000003, 0.29999999999999999, 0.69999999999999996, 0.050000000000000003, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 55.125, 165.375, 220.5, 330.75, 441.0, 496.125, 606.375, 716.625, 771.75, 882.0, 992.25, 1047.375, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+static const double expected_lean_peaks_1[] = {0.0, 0.8041666666666667, 0.0, 0.0, 0.95937499999999998, 0.0, 0.0, 0.0, 0.0, 0.8041666666666667, 0.0, 0.0, 0.95937499999999998, 0.0, 0.0, 0.0, 0.0, 0.8041666666666667, 0.0, 0.0, 0.95937499999999998, 0.0, 0.0, 0.0, 0.0, 0.8041666666666667, 0.0, 0.0, 0.95937499999999998, 0.0, 0.0, 0.0, 0.0, 0.8041666666666667, 0.0, 0.0, 0.95937499999999998, 0.0, 0.0, 0.0, -1.0, 0.022916666666666669, -1.0, -1.0, 0.096875000000000003, -1.0, -1.0, -1.0, -1.0, 0.22291666666666668, -1.0, -1.0, 0.296875, -1.0, -1.0, -1.0, -1.0, 0.42291666666666666, -1.0, -1.0, 0.49687500000000001, -1.0, -1.0, -1.0, -1.0, 0.62291666666666667, -1.0, -1.0, 0.69687500000000002, -1.0, -1.0, -1.0, -1.0, 0.82291666666666674, -1.0, -1.0, 0.89687500000000009, -1.0, -1.0, -1.0};
+static const double expected_lean_peaks_2[] = {2.5, 0.0, -1.0, 0.25, 0.0, 0.0, 250.0, 375.0, 500.0, 625.0, -1.0, -1.0};
+static const double expected_lean_peaks_3[] = {0.29999999999999999, 0.69999999999999996, 0.050000000000000003, 0.29999999999999999, 0.69999999999999996, 0.050000000000000003, 0.29999999999999999, 0.69999999999999996, 0.050000000000000003, 0.29999999999999999, 0.69999999999999996, 0.050000000000000003, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 55.125, 165.375, 220.5, 330.75, 441.0, 496.125, 606.375, 716.625, 771.75, 882.0, 992.25, 1047.375, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0};
 
 static const xttest_reference_record records_lean_peaks[] = {
     {.feature = XTRACT_PEAK_SPECTRUM, .series = &series_twelve_coefficients_with_peaks, .arguments = arguments_lean_peaks_0, .expected = expected_lean_peaks_0, .expected_count = 24, .tolerance = 0.0},
     {.feature = XTRACT_PEAK_SPECTRUM, .series = &series_forty_coefficients_cycle, .arguments = arguments_lean_peaks_1, .expected = expected_lean_peaks_1, .expected_count = 80, .tolerance = 3.34e-16},
-    {.feature = XTRACT_PACKED, .series = &series_six_bins_three_of_no_amplitude, .arguments = NULL, .expected = expected_lean_peaks_2, .expected_count = 12, .tolerance = 0.0},
-    {.feature = XTRACT_PACKED, .series = &series_twenty_bins_cycle_with_zeros, .arguments = NULL, .expected = expected_lean_peaks_3, .expected_count = 40, .tolerance = 0.0},
+    {.feature = XTRACT_PACKED, .series = &series_six_bins_two_of_them_empty, .arguments = NULL, .expected = expected_lean_peaks_2, .expected_count = 12, .tolerance = 0.0},
+    {.feature = XTRACT_PACKED, .series = &series_twenty_bins_cycle_with_empty_bins, .arguments = NULL, .expected = expected_lean_peaks_3, .expected_count = 40, .tolerance = 0.0},
 };
 
 static const xttest_reference_source source_lean_peaks = {.id = "lean_peaks", .name = "Theorems about the definitions of the peaks of a spectrum, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_peaks};
@@ -1419,7 +1419,7 @@ static const xttest_reference_record records_lean_spectral_shape[] = {
     {.feature = XTRACT_ODD_EVEN_RATIO, .series = &series_falling_harmonics_cycle, .arguments = NULL, .expected = expected_lean_spectral_shape_9, .expected_count = 1, .tolerance = 1.12e-13},
     {.feature = XTRACT_IRREGULARITY_J, .series = &series_falling_harmonics_cycle, .arguments = NULL, .expected = expected_lean_spectral_shape_10, .expected_count = 1, .tolerance = 2.2300000000000001e-13},
     {.feature = XTRACT_ROLLOFF, .series = &series_falling_harmonics_cycle, .arguments = arguments_lean_spectral_shape_11, .expected = expected_lean_spectral_shape_11, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_spectrum_with_two_empty_bins, .arguments = NULL, .expected = expected_lean_spectral_shape_12, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_spectrum_with_an_empty_first_bin, .arguments = NULL, .expected = expected_lean_spectral_shape_12, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
     {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_falling_spectrum_64_bins, .arguments = NULL, .expected = expected_lean_spectral_shape_13, .expected_count = 1, .tolerance = 6.1799999999999999e-14},
 };
 

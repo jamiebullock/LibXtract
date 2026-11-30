@@ -161,7 +161,7 @@
     },
     {
       "feature": "spectral_slope",
-      "data": "spectrum_with_two_empty_bins",
+      "data": "spectrum_with_an_empty_first_bin",
       "expected": [
         0.00025
       ],
@@ -169,7 +169,7 @@
         "relative": 2.23e-16,
         "reason": "2 roundings, each within 2^-53 relatively: the division by the sum of the squared deviations; the frequencies, the coefficients and their two means are whole numbers and the coefficients sum to 8, so every operation before it is exact; and the expected value"
       },
-      "call": "theorem XtractSpec.Records.spectral_slope_spectrum_with_two_empty_bins"
+      "call": "theorem XtractSpec.Records.spectral_slope_spectrum_with_an_empty_first_bin"
     },
     {
       "feature": "spectral_slope",
