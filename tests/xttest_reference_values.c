@@ -685,6 +685,13 @@ static const double series_twenty_complex_bins_cycle_cycle[8] = {
 
 static const xttest_reference_series series_twenty_complex_bins_cycle = {.name = "twenty_complex_bins_cycle", .prefix = NULL, .prefix_count = 0, .cycle = series_twenty_complex_bins_cycle_cycle, .cycle_count = 8, .repeats = 5};
 
+static const double series_nine_complex_bins_every_quadrant_prefix[18] = {
+    0.59999999999999998, -1.5, -0.80000000000000004, 0.25, 0.0, 0.0, -2.5, 0.0,
+    1.25, 0.45000000000000001, 0.5, -1.2, -1.75, 1.1000000000000001, -0.29999999999999999, 0.0,
+    0.0, 0.0};
+
+static const xttest_reference_series series_nine_complex_bins_every_quadrant = {.name = "nine_complex_bins_every_quadrant", .prefix = series_nine_complex_bins_every_quadrant_prefix, .prefix_count = 18, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
 static const double series_six_complex_bins_two_below_the_floor_prefix[12] = {
     0.59999999999999998, 0.0, 1.5, -0.20000000000000001, 1.0000000000000001e-17, 2.3999999999999999, 0.80000000000000004, 0.0,
     -0.69999999999999996, 0.050000000000000003, 0.0, 1.0};
@@ -1463,21 +1470,27 @@ static const double arguments_lean_spectra_2[] = {1102.5};
 static const double expected_lean_spectra_2[] = {0.36249999999999999, 0.49999999999999994, 0.85000000000000009, 0.73000000000000009, 0.36249999999999999, 0.49999999999999994, 0.85000000000000009, 0.73000000000000009, 0.36249999999999999, 0.49999999999999994, 0.85000000000000009, 0.73000000000000009, 0.36249999999999999, 0.49999999999999994, 0.85000000000000009, 0.73000000000000009, 0.36249999999999999, 0.49999999999999994, 0.85000000000000009, 0.73000000000000009, 0.0, 1102.5, 2205.0, 3307.5, 4410.0, 5512.5, 6615.0, 7717.5, 8820.0, 9922.5, 11025.0, 12127.5, 13230.0, 14332.5, 15435.0, 16537.5, 17640.0, 18742.5, 19845.0, 20947.5};
 static const double arguments_lean_spectra_3[] = {0.025000000000000001};
 static const double expected_lean_spectra_3[] = {0.6020797289396147, 0.70710678118654746, 0.92195444572928875, 0.8544003745317531, 0.6020797289396147, 0.70710678118654746, 0.92195444572928875, 0.8544003745317531, 0.6020797289396147, 0.70710678118654746, 0.92195444572928875, 0.8544003745317531, 0.6020797289396147, 0.70710678118654746, 0.92195444572928875, 0.8544003745317531, 0.6020797289396147, 0.70710678118654746, 0.92195444572928875, 0.8544003745317531, 0.0, 0.025000000000000001, 0.050000000000000003, 0.075000000000000011, 0.10000000000000001, 0.125, 0.15000000000000002, 0.17500000000000002, 0.20000000000000001, 0.22500000000000001, 0.25, 0.27500000000000002, 0.30000000000000004, 0.32500000000000001, 0.35000000000000003, 0.375, 0.40000000000000002, 0.42500000000000004, 0.45000000000000001, 0.47500000000000003};
-static const double arguments_lean_spectra_4[] = {0.25};
-static const double expected_lean_spectra_4[] = {1.0, 0.0, 1.0139824605114018, 0.95618852549495781, 0.0, 1.0265098389087255, 0.0, 0.25, 0.5, 0.75, 1.0, 1.25};
+static const double arguments_lean_spectra_4[] = {0.375};
+static const double expected_lean_spectra_4[] = {0.64350110879328437, 2.819842099193151, -2.1587989303424644, -1.4288992721907328, 1.5707963267948966, -1.5707963267948966, 3.1415926535897931, 0.0, 0.0, 0.0, 0.375, 0.75, 1.125, 1.5, 1.875, 2.25, 2.625, 3.0};
 static const double arguments_lean_spectra_5[] = {0.125};
-static const double expected_lean_spectra_5[] = {1.0066922482029799, 0.98048897744558161, 0.92650138279062766, 1.0243372066608265, 1.0066922482029799, 0.98048897744558161, 0.92650138279062766, 1.0243372066608265, 0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875};
+static const double expected_lean_spectra_5[] = {0.083141231888441233, -1.7126933813990606, 0.21866894587394198, -1.9295669970654687, 1.4876550949064553, -2.9996955989856291, 1.3521273809209546, -2.7828219833192209, 0.083141231888441233, -1.7126933813990606, 0.21866894587394198, -1.9295669970654687, 1.4876550949064553, -2.9996955989856291, 1.3521273809209546, -2.7828219833192209, 0.083141231888441233, -1.7126933813990606, 0.21866894587394198, -1.9295669970654687, 0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0, 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875, 2.0, 2.125, 2.25, 2.375};
+static const double arguments_lean_spectra_6[] = {0.25};
+static const double expected_lean_spectra_6[] = {1.0, 0.0, 1.0139824605114018, 0.95618852549495781, 0.0, 1.0265098389087255, 0.0, 0.25, 0.5, 0.75, 1.0, 1.25};
+static const double arguments_lean_spectra_7[] = {0.125};
+static const double expected_lean_spectra_7[] = {1.0066922482029799, 0.98048897744558161, 0.92650138279062766, 1.0243372066608265, 1.0066922482029799, 0.98048897744558161, 0.92650138279062766, 1.0243372066608265, 0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875};
 
 static const xttest_reference_record records_lean_spectra[] = {
     {.feature = XTRACT_POWER_SPECTRUM, .series = &series_four_complex_bins, .arguments = arguments_lean_spectra_0, .expected = expected_lean_spectra_0, .expected_count = 8, .tolerance = 0.0},
     {.feature = XTRACT_MAGNITUDE_SPECTRUM, .series = &series_four_complex_bins, .arguments = arguments_lean_spectra_1, .expected = expected_lean_spectra_1, .expected_count = 8, .tolerance = 2.2300000000000002e-16},
     {.feature = XTRACT_POWER_SPECTRUM, .series = &series_twenty_complex_bins_cycle, .arguments = arguments_lean_spectra_2, .expected = expected_lean_spectra_2, .expected_count = 40, .tolerance = 4.4500000000000003e-16},
     {.feature = XTRACT_MAGNITUDE_SPECTRUM, .series = &series_twenty_complex_bins_cycle, .arguments = arguments_lean_spectra_3, .expected = expected_lean_spectra_3, .expected_count = 40, .tolerance = 5.5599999999999996e-16},
-    {.feature = XTRACT_LOG_SPECTRUM, .series = &series_six_complex_bins_two_below_the_floor, .arguments = arguments_lean_spectra_4, .expected = expected_lean_spectra_4, .expected_count = 12, .tolerance = 3.34e-16},
-    {.feature = XTRACT_LOG_SPECTRUM, .series = &series_eight_complex_bins_cycle, .arguments = arguments_lean_spectra_5, .expected = expected_lean_spectra_5, .expected_count = 16, .tolerance = 3.34e-16},
+    {.feature = XTRACT_PHASE_SPECTRUM, .series = &series_nine_complex_bins_every_quadrant, .arguments = arguments_lean_spectra_4, .expected = expected_lean_spectra_4, .expected_count = 18, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_PHASE_SPECTRUM, .series = &series_twenty_complex_bins_cycle, .arguments = arguments_lean_spectra_5, .expected = expected_lean_spectra_5, .expected_count = 40, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_LOG_SPECTRUM, .series = &series_six_complex_bins_two_below_the_floor, .arguments = arguments_lean_spectra_6, .expected = expected_lean_spectra_6, .expected_count = 12, .tolerance = 3.34e-16},
+    {.feature = XTRACT_LOG_SPECTRUM, .series = &series_eight_complex_bins_cycle, .arguments = arguments_lean_spectra_7, .expected = expected_lean_spectra_7, .expected_count = 16, .tolerance = 3.34e-16},
 };
 
-static const xttest_reference_source source_lean_spectra = {.id = "lean_spectra", .name = "Theorems about the definitions of the spectra made from a complex spectrum, checked by Lean", .level = 3, .record_count = 6, .records = records_lean_spectra};
+static const xttest_reference_source source_lean_spectra = {.id = "lean_spectra", .name = "Theorems about the definitions of the spectra made from a complex spectrum, checked by Lean", .level = 3, .record_count = 8, .records = records_lean_spectra};
 
 static const double expected_lean_spectral_moments_0[] = {368.75};
 static const double expected_lean_spectral_moments_1[] = {368.75};
