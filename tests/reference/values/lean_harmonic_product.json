@@ -1,0 +1,56 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the fundamental of a spectrum by its harmonic product, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/HarmonicProduct.lean; written by tests/reference/generate/lean_harmonic_product.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "hps",
+      "data": "peaks_at_bins_4_8_and_12",
+      "arguments": {
+        "harmonics": 3.0
+      },
+      "expected": [
+        178.0637358235859
+      ],
+      "tolerance": {
+        "relative": 3.34e-16,
+        "reason": "3 roundings, each within 2^-53 relatively: at most 2 times the rounding of the frequency: the library's expressions carried from the magnitudes of bins 3, 4 and 5, through their logarithms, the two differences, the quotient, its product with the bin spacing and the sum with the frequency of bin 4; the bin is the one of the definition, since the sum of logarithms of the chosen bin is clear of the others by far more than the rounding; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.hps_peaks_at_bins_4_8_and_12"
+    },
+    {
+      "feature": "hps",
+      "data": "a_peak_at_half_the_chosen_bin",
+      "arguments": {
+        "harmonics": 2.0
+      },
+      "expected": [
+        177.13846796968429
+      ],
+      "tolerance": {
+        "relative": 4.45e-16,
+        "reason": "4 roundings, each within 2^-53 relatively: at most 3 times the rounding of the frequency: the library's expressions carried from the magnitudes of bins 3, 4 and 5, through their logarithms, the two differences, the quotient, its product with the bin spacing and the sum with the frequency of bin 4; the bin is the one of the definition, since the sum of logarithms of the chosen bin is clear of the others by far more than the rounding; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.hps_a_peak_at_half_the_chosen_bin"
+    },
+    {
+      "feature": "hps",
+      "data": "eight_bins_falling_from_bin_1",
+      "arguments": {
+        "harmonics": 3.0
+      },
+      "expected": [
+        43.06640625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: bin 1 is chosen, whose frequency is not moved, and the library gives the frequency of the bin as it is stored; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.hps_eight_bins_falling_from_bin_1"
+    }
+  ]
+}

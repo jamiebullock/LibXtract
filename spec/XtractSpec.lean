@@ -17,6 +17,7 @@ import XtractSpec.Entropy
 import XtractSpec.Flatness
 import XtractSpec.Fractal
 import XtractSpec.Grid
+import XtractSpec.HarmonicProduct
 import XtractSpec.Harmonicity
 import XtractSpec.Harmonics
 import XtractSpec.Hjorth
@@ -55,6 +56,7 @@ import XtractSpec.Records.Entropy
 import XtractSpec.Records.Flatness
 import XtractSpec.Records.Fractal
 import XtractSpec.Records.Grid
+import XtractSpec.Records.HarmonicProduct
 import XtractSpec.Records.Harmonicity
 import XtractSpec.Records.Harmonics
 import XtractSpec.Records.Hjorth

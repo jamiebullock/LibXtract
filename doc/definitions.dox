@@ -428,7 +428,7 @@ Sources:
 - Origin: Schroeder (1968). "Period histogram and product spectrum: new methods for fundamental-frequency measurement". Journal of the Acoustical Society of America 43(4), equation 1. <a href="https://doi.org/10.1121/1.1910902">doi:10.1121/1.1910902</a>
 - Formulation: de la Cuadra, Master and Sapp (2001). "Efficient pitch detection techniques for interactive music". Proceedings of the International Computer Music Conference 2001, section 2.1, equations 1 and 2 and the octave rule
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_f0 Fundamental Frequency
 
