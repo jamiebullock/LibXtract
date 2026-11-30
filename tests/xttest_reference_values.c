@@ -83,6 +83,24 @@ static const double series_sixty_four_bins_from_0_hz_prefix[128] = {
 
 static const xttest_reference_series series_sixty_four_bins_from_0_hz = {.name = "sixty_four_bins_from_0_hz", .prefix = series_sixty_four_bins_from_0_hz_prefix, .prefix_count = 128, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
+static const double series_twelve_bins_100_hz_apart_prefix[24] = {
+    0.90000000000000002, 0.40000000000000002, 1.6000000000000001, 0.69999999999999996, 2.5, 0.29999999999999999, 1.1000000000000001, 0.59999999999999998,
+    3.2000000000000002, 0.80000000000000004, 1.8999999999999999, 0.5, 0.0, 100.0, 200.0, 300.0,
+    400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0};
+
+static const xttest_reference_series series_twelve_bins_100_hz_apart = {.name = "twelve_bins_100_hz_apart", .prefix = series_twelve_bins_100_hz_apart_prefix, .prefix_count = 24, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_twenty_four_bins_after_an_empty_element_prefix[50] = {
+    0.0, 0.69999999999999996, 1.3, 2.1000000000000001, 0.40000000000000002, 1.8, 0.90000000000000002, 3.2999999999999998,
+    0.59999999999999998, 1.2, 2.7000000000000002, 0.5, 1.5, 0.80000000000000004, 2.2000000000000002, 0.34999999999999998,
+    1.05, 2.8999999999999999, 0.65000000000000002, 1.45, 0.94999999999999996, 3.6000000000000001, 0.55000000000000004, 1.75,
+    2.3999999999999999, -1.0, 0.0, 150.0, 300.0, 450.0, 600.0, 750.0,
+    900.0, 1050.0, 1200.0, 1350.0, 1500.0, 1650.0, 1800.0, 1950.0,
+    2100.0, 2250.0, 2400.0, 2550.0, 2700.0, 2850.0, 3000.0, 3150.0,
+    3300.0, 3450.0};
+
+static const xttest_reference_series series_twenty_four_bins_after_an_empty_element = {.name = "twenty_four_bins_after_an_empty_element", .prefix = series_twenty_four_bins_after_an_empty_element_prefix, .prefix_count = 50, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
 static const double series_matrix_of_3_rows_with_a_zero_prefix[9] = {
     4.0, 2.0, 0.0, 1.0, 3.0, 1.5, 2.5, 1.0,
     1.0};
@@ -858,6 +876,18 @@ static const xttest_reference_record records_lean_chroma[] = {
 };
 
 static const xttest_reference_source source_lean_chroma = {.id = "lean_chroma", .name = "Theorems about the definitions of the chroma of a spectrum, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_chroma};
+
+static const double arguments_lean_contrast_0[] = {2.0, 200.0, 0.29999999999999999};
+static const double expected_lean_contrast_0[] = {0.81093021621632877, 0.82667857318446802, 1.9636097261547143};
+static const double arguments_lean_contrast_1[] = {5.0, 200.0, 0.02};
+static const double expected_lean_contrast_1[] = {0.61903920840622351, 0.0, 1.5040773967762739, 1.8870696490323797, 2.3307559699607423, 0.31585294941847719};
+
+static const xttest_reference_record records_lean_contrast[] = {
+    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_twelve_bins_100_hz_apart, .arguments = arguments_lean_contrast_0, .expected = expected_lean_contrast_0, .expected_count = 3, .tolerance = 7.7800000000000002e-16},
+    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_twenty_four_bins_after_an_empty_element, .arguments = arguments_lean_contrast_1, .expected = expected_lean_contrast_1, .expected_count = 6, .tolerance = 6.6699999999999999e-16},
+};
+
+static const xttest_reference_source source_lean_contrast = {.id = "lean_contrast", .name = "Theorems about the definitions of the contrast of a spectrum, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_contrast};
 
 static const double expected_lean_cooccurrence_0[] = {0.96875};
 static const double expected_lean_cooccurrence_1[] = {0.158203125};
@@ -1664,9 +1694,9 @@ static const xttest_reference_record records_lean_window[] = {
 
 static const xttest_reference_source source_lean_window = {.id = "lean_window", .name = "Theorems about the definitions of a windowed frame, checked by Lean", .level = 3, .record_count = 9, .records = records_lean_window};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_divergence, &source_lean_entropy, &source_lean_flatness, &source_lean_fractal, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_logarithm, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_contrast, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_divergence, &source_lean_entropy, &source_lean_flatness, &source_lean_fractal, &source_lean_grid, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_logarithm, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
 
-const int xttest_reference_source_count = 34;
+const int xttest_reference_source_count = 35;
 
 UTEST(reference, results_agree_with_lean_bands)
 {
@@ -1681,6 +1711,11 @@ UTEST(reference, results_agree_with_lean_bark)
 UTEST(reference, results_agree_with_lean_chroma)
 {
     xttest_reference_check(&source_lean_chroma, utest_result);
+}
+
+UTEST(reference, results_agree_with_lean_contrast)
+{
+    xttest_reference_check(&source_lean_contrast, utest_result);
 }
 
 UTEST(reference, results_agree_with_lean_cooccurrence)

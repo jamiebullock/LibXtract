@@ -1,0 +1,52 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the contrast of a spectrum, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Contrast.lean; written by tests/reference/generate/lean_contrast.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "spectral_contrast",
+      "data": "twelve_bins_100_hz_apart",
+      "arguments": {
+        "bands": 2.0,
+        "lower_edge": 200.0,
+        "fraction": 0.3
+      },
+      "expected": [
+        0.8109302162163288,
+        0.826678573184468,
+        1.9636097261547143
+      ],
+      "tolerance": {
+        "relative": 7.78e-16,
+        "reason": "7 roundings, each within 2^-53 relatively: at most 6 times the rounding of the largest contrast: the library's expressions carried from the coefficients of each band, through the two sums, the two means, their quotient and its logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_contrast_twelve_bins_100_hz_apart"
+    },
+    {
+      "feature": "spectral_contrast",
+      "data": "twenty_four_bins_after_an_empty_element",
+      "arguments": {
+        "bands": 5.0,
+        "lower_edge": 200.0,
+        "fraction": 0.02
+      },
+      "expected": [
+        0.6190392084062235,
+        0.0,
+        1.504077396776274,
+        1.8870696490323797,
+        2.3307559699607423,
+        0.3158529494184772
+      ],
+      "tolerance": {
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: at most 5 times the rounding of the largest contrast: the library's expressions carried from the coefficients of each band, through the two sums, the two means, their quotient and its logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_contrast_twenty_four_bins_after_an_empty_element"
+    }
+  ]
+}
