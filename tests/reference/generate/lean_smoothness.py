@@ -10,8 +10,9 @@ usage: lean_smoothness.py
 
 The spectra go to ../series, the values to ../values/lean_smoothness.json
 and the theorems to spec/XtractSpec/Records/Smoothness.lean. Each spectrum
-is stored in decimal, as a prefix and a cycle that follows it a number of
-times, and its smoothness is that of the doubles nearest its amplitudes.
+is the amplitudes of its elements and then their frequencies, stored in
+decimal, and its smoothness is that of the doubles nearest the amplitudes
+of the elements that are not empty, which have a frequency of 0 or more.
 The irregularity takes its argument and no data, and its value is that of
 the double nearest the argument. That is what the library is given: the
 theorems state each double as a fraction. This script only proposes the
@@ -26,9 +27,11 @@ enclose the natural logarithm of the product. The kernel compares the
 product with the two numbers, LeanCert proves that the logarithms of those
 lie between the two decimals, and the kernel divides the decimals by the
 bounds of the logarithm of 10 and compares the quotients with the double.
-The first spectrum has 5 amplitudes. The second has 6, of which one is 0
-and one is below 2^-52 times the largest: both count as that product. The
-third has 16.
+The first spectrum has 5 partials among 8 elements: the first element is
+empty, and another empty one has an amplitude left in it that is above
+every partial. The second has 6 partials, of which one is 0 and one is
+below 2^-52 times the largest: both count as that product. The third has
+16.
 
 The tolerance of a smoothness is the most that the library's own operations
 can move it: each level is carried from its value with the bound of its
@@ -62,14 +65,16 @@ from fractions import Fraction
 
 from certificates import DECIDE, ROUNDING, SPEC, UNLIMITED, Carried, Certificates, cast, coarser, half_unit, lean
 
-FIVE = "five_amplitudes"
-FLOORED = "six_amplitudes_two_at_the_floor"
-SIXTEEN = "amplitudes_cycle_of_16"
-# A spectrum is a prefix, then a cycle taken a number of times
+FIVE = "five_partials_among_eight_elements"
+FLOORED = "six_partials_two_at_the_floor"
+SIXTEEN = "sixteen_partials"
+# The amplitudes of the elements of a spectrum, then their frequencies
 SPECTRA = {
-    FIVE: (["0.8", "2.9", "1.7", "4.6", "3.5"], [], 0),
-    FLOORED: (["0.5", "0", "1.2", "0.7", "1e-17", "0.9"], [], 0),
-    SIXTEEN: (["1.4", "0.3", "2.2", "0.65"], ["0.9", "1.8", "0.25", "3.1", "0.7", "1.15"], 2),
+    FIVE: ["0", "0.8", "2.9", "9", "1.7", "0", "4.6", "3.5"] + ["-1", "110", "220", "-1", "330", "-1", "440", "550"],
+    FLOORED: ["0.5", "0", "1.2", "0.7", "1e-17", "0.9"] + [str(100 * n) for n in range(1, 7)],
+    SIXTEEN: ["1.4", "0.3", "2.2", "0.65"]
+    + ["0.9", "1.8", "0.25", "3.1", "0.7", "1.15"] * 2
+    + [str(100 * n) for n in range(1, 17)],
 }
 # The decimal places of the two numbers that have a product between them
 PRODUCT_PLACES = 30
@@ -151,9 +156,13 @@ def spectra(out):
     place = Decimal(1).scaleb(-PRODUCT_PLACES)
     # The two rationals that have the logarithm of 10 between them
     ten_below, ten_above = constant("logTenBelow"), constant("logTenAbove")
-    for series, (prefix, cycle, repeats) in SPECTRA.items():
-        xs = out.series(series, prefix, cycle, repeats)
-        assert max(xs) > 0
+    for series, values in SPECTRA.items():
+        spectrum = out.series(series, values, [], 0)
+        half = len(spectrum) // 2
+        xs = [amplitude for amplitude, frequency in zip(spectrum[:half], spectrum[half:]) if frequency >= 0]
+        # The first spectrum has an empty first element, and an amplitude above every partial in an empty one
+        assert (spectrum[half] < 0 and max(spectrum[:half]) > max(xs)) == (series == FIVE)
+        assert len(xs) >= 3 and max(xs) > 0
         product = turns(floored(xs))
         assert (sum(x < max(xs) / 2**52 for x in xs) == 2) == (series == FLOORED)
         power = product.numerator.bit_length() - product.denominator.bit_length()

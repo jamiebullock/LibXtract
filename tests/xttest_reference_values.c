@@ -582,23 +582,25 @@ static const double series_tenths_to_smooth_cycle_cycle[8] = {
 
 static const xttest_reference_series series_tenths_to_smooth_cycle = {.name = "tenths_to_smooth_cycle", .prefix = NULL, .prefix_count = 0, .cycle = series_tenths_to_smooth_cycle_cycle, .cycle_count = 8, .repeats = 5};
 
-static const double series_five_amplitudes_prefix[5] = {
-    0.80000000000000004, 2.8999999999999999, 1.7, 4.5999999999999996, 3.5};
+static const double series_five_partials_among_eight_elements_prefix[16] = {
+    0.0, 0.80000000000000004, 2.8999999999999999, 9.0, 1.7, 0.0, 4.5999999999999996, 3.5,
+    -1.0, 110.0, 220.0, -1.0, 330.0, -1.0, 440.0, 550.0};
 
-static const xttest_reference_series series_five_amplitudes = {.name = "five_amplitudes", .prefix = series_five_amplitudes_prefix, .prefix_count = 5, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+static const xttest_reference_series series_five_partials_among_eight_elements = {.name = "five_partials_among_eight_elements", .prefix = series_five_partials_among_eight_elements_prefix, .prefix_count = 16, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
-static const double series_six_amplitudes_two_at_the_floor_prefix[6] = {
-    0.5, 0.0, 1.2, 0.69999999999999996, 1.0000000000000001e-17, 0.90000000000000002};
+static const double series_six_partials_two_at_the_floor_prefix[12] = {
+    0.5, 0.0, 1.2, 0.69999999999999996, 1.0000000000000001e-17, 0.90000000000000002, 100.0, 200.0,
+    300.0, 400.0, 500.0, 600.0};
 
-static const xttest_reference_series series_six_amplitudes_two_at_the_floor = {.name = "six_amplitudes_two_at_the_floor", .prefix = series_six_amplitudes_two_at_the_floor_prefix, .prefix_count = 6, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+static const xttest_reference_series series_six_partials_two_at_the_floor = {.name = "six_partials_two_at_the_floor", .prefix = series_six_partials_two_at_the_floor_prefix, .prefix_count = 12, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
-static const double series_amplitudes_cycle_of_16_prefix[4] = {
-    1.3999999999999999, 0.29999999999999999, 2.2000000000000002, 0.65000000000000002};
+static const double series_sixteen_partials_prefix[32] = {
+    1.3999999999999999, 0.29999999999999999, 2.2000000000000002, 0.65000000000000002, 0.90000000000000002, 1.8, 0.25, 3.1000000000000001,
+    0.69999999999999996, 1.1499999999999999, 0.90000000000000002, 1.8, 0.25, 3.1000000000000001, 0.69999999999999996, 1.1499999999999999,
+    100.0, 200.0, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0,
+    900.0, 1000.0, 1100.0, 1200.0, 1300.0, 1400.0, 1500.0, 1600.0};
 
-static const double series_amplitudes_cycle_of_16_cycle[6] = {
-    0.90000000000000002, 1.8, 0.25, 3.1000000000000001, 0.69999999999999996, 1.1499999999999999};
-
-static const xttest_reference_series series_amplitudes_cycle_of_16 = {.name = "amplitudes_cycle_of_16", .prefix = series_amplitudes_cycle_of_16_prefix, .prefix_count = 4, .cycle = series_amplitudes_cycle_of_16_cycle, .cycle_count = 6, .repeats = 2};
+static const xttest_reference_series series_sixteen_partials = {.name = "sixteen_partials", .prefix = series_sixteen_partials_prefix, .prefix_count = 32, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
 static const double series_four_complex_bins_prefix[8] = {
     3.0, -1.5, 0.0, 0.25, -2.0, 0.5, 0.0, 1.75};
@@ -1036,7 +1038,7 @@ static const xttest_reference_record records_lean_harmonicity[] = {
 static const xttest_reference_source source_lean_harmonicity = {.id = "lean_harmonicity", .name = "Theorems about the definitions of the features that measure partials against a fundamental, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_harmonicity};
 
 static const double arguments_lean_harmonics_0[] = {200.0, 0.20000000000000001};
-static const double expected_lean_harmonics_0[] = {0.0, 0.0, 4.125, 0.0, 2.0, 0.0, 2.2250738585072014e-308, 0.0, -1.0, -1.0, 225.0, -1.0, 400.0, -1.0, 600.0, -1.0};
+static const double expected_lean_harmonics_0[] = {0.0, 0.0, 4.125, 0.0, 2.0, 0.0, 0.0, 0.0, -1.0, -1.0, 225.0, -1.0, 400.0, -1.0, 600.0, -1.0};
 static const double arguments_lean_harmonics_1[] = {0.26300000000000001, 0.25};
 static const double expected_lean_harmonics_1[] = {0.0, 0.0, 0.0, 0.0, 0.95937499999999998, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.8041666666666667, 0.0, 0.0, -1.0, -1.0, -1.0, -1.0, 0.19375000000000001, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 0.55000000000000004, -1.0, -1.0, -1.0, -1.0, -1.0, 0.84583333333333333, -1.0, -1.0};
 
@@ -1312,9 +1314,9 @@ static const double arguments_lean_smoothness_4[] = {0.29999999999999999};
 static const double expected_lean_smoothness_4[] = {-0.52287874528033762};
 
 static const xttest_reference_record records_lean_smoothness[] = {
-    {.feature = XTRACT_SMOOTHNESS, .series = &series_five_amplitudes, .arguments = NULL, .expected = expected_lean_smoothness_0, .expected_count = 1, .tolerance = 3.11e-15},
-    {.feature = XTRACT_SMOOTHNESS, .series = &series_six_amplitudes_two_at_the_floor, .arguments = NULL, .expected = expected_lean_smoothness_1, .expected_count = 1, .tolerance = 1.8899999999999999e-15},
-    {.feature = XTRACT_SMOOTHNESS, .series = &series_amplitudes_cycle_of_16, .arguments = NULL, .expected = expected_lean_smoothness_2, .expected_count = 1, .tolerance = 2.0000000000000002e-15},
+    {.feature = XTRACT_SMOOTHNESS, .series = &series_five_partials_among_eight_elements, .arguments = NULL, .expected = expected_lean_smoothness_0, .expected_count = 1, .tolerance = 3.11e-15},
+    {.feature = XTRACT_SMOOTHNESS, .series = &series_six_partials_two_at_the_floor, .arguments = NULL, .expected = expected_lean_smoothness_1, .expected_count = 1, .tolerance = 1.8899999999999999e-15},
+    {.feature = XTRACT_SMOOTHNESS, .series = &series_sixteen_partials, .arguments = NULL, .expected = expected_lean_smoothness_2, .expected_count = 1, .tolerance = 2.0000000000000002e-15},
     {.feature = XTRACT_IRREGULARITY_K, .series = NULL, .arguments = arguments_lean_smoothness_3, .expected = expected_lean_smoothness_3, .expected_count = 1, .tolerance = 5.5599999999999996e-16},
     {.feature = XTRACT_IRREGULARITY_K, .series = NULL, .arguments = arguments_lean_smoothness_4, .expected = expected_lean_smoothness_4, .expected_count = 1, .tolerance = 5.5599999999999996e-16},
 };

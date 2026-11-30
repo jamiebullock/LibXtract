@@ -5,6 +5,7 @@
  -/
 import XtractSpec.Certificate
 import XtractSpec.Constants
+import XtractSpec.SpectralMoments
 import XtractSpec.Temporal
 
 /-!
@@ -13,7 +14,9 @@ import XtractSpec.Temporal
 The definitions in `src/features.json` of `smoothness` and of
 `irregularity_k`.
 
-`smoothness` takes the amplitudes of a spectrum. The level of an amplitude
+`smoothness` takes the amplitudes of the bins of a spectrum and then their
+frequencies, and reads the amplitudes of the bins that are not empty, in
+their order: `smoothnessOf` is stated on those. The level of an amplitude
 is 20 times its logarithm to base 10, with no amplitude taken as below
 `2^-52` times the largest, and the smoothness is the sum, over each level
 but the first and the last, of its distance from the mean of it and its two
@@ -21,13 +24,13 @@ neighbours. Each distance is a multiple of the magnitude of one logarithm,
 that of the square of an amplitude over the product of its neighbours, and
 the magnitude is the logarithm of the larger of that quotient and its
 inverse. The sum is then one logarithm of a product of rationals:
-`smoothness_eq`. A theorem about a record places that product between two
+`smoothnessOf_eq`. A theorem about a record places that product between two
 rationals, each a number from 1 to 2 times a power of 2, and LeanCert bounds
 the logarithms of those, by interval arithmetic that the kernel checks. The
 kernel divides the bounds by those of the logarithm of 10 in `Constants.lean`
 and compares the quotients with the expected value. The definition is the
-feature's only where the library gives a result, which is for a largest
-amplitude above 0.
+feature's only where the library gives a result, which is for three bins or
+more that are not empty and a largest amplitude above 0.
 
 `irregularity_k` takes the smoothness in decibels as its argument and no
 data, and gives its logarithm to base 10. A theorem about a record places
@@ -69,8 +72,13 @@ end Ordered
 
 /-- The jaggedness of the levels in decibels of the amplitudes, none taken as below `2^-52`
 times the largest. -/
+noncomputable def smoothnessOf (amplitudes : List ℝ) : ℝ :=
+  jaggedness ((floored amplitudes).map fun a => 20 * Real.logb 10 a)
+
+/-- The smoothness of a spectrum: that of the amplitudes of its bins that are not empty, in
+their order. -/
 noncomputable def smoothness (xs : List ℝ) : ℝ :=
-  jaggedness ((floored xs).map fun a => 20 * Real.logb 10 a)
+  smoothnessOf ((presentBins xs).map Prod.fst)
 
 /-- The range that `src/features.json` states for the result. -/
 theorem smoothness_nonneg (xs : List ℝ) : 0 ≤ smoothness xs :=
@@ -174,22 +182,22 @@ theorem floored_pos {xs : List ℚ} (h : 0 < largest xs) : ∀ b ∈ floored xs,
   exact lt_max_of_lt_right (by positivity)
 
 /-- The smoothness of amplitudes whose largest is above 0, as one logarithm of a rational. -/
-theorem smoothness_eq {xs : List ℚ} (h : 0 < largest xs) :
-    smoothness (xs.map (↑)) = 20 / 3 * Real.log (turns (floored xs) : ℝ) * (Real.log 10)⁻¹ := by
-  rw [smoothness, floored_cast, List.map_map]
+theorem smoothnessOf_eq {xs : List ℚ} (h : 0 < largest xs) :
+    smoothnessOf (xs.map (↑)) = 20 / 3 * Real.log (turns (floored xs) : ℝ) * (Real.log 10)⁻¹ := by
+  rw [smoothnessOf, floored_cast, List.map_map]
   exact jaggedness_levels _ (floored_pos h)
 
 /-- The smoothness is within a bound of an expected value when the rational is between two
 others, each stated as a number times a power of 2, and two rationals that have the
 logarithms of those between them, each over a bound of the logarithm of 10, are within the
 bound. -/
-theorem smoothness_within {xs : List ℚ} {below above d ε lo hi : ℚ} {e : ℕ}
+theorem smoothnessOf_within {xs : List ℚ} {below above d ε lo hi : ℚ} {e : ℕ}
     (h : 0 < largest xs) (hb : 0 < below)
     (enclosed : below * 2 ^ e ≤ turns (floored xs) ∧ turns (floored xs) ≤ above * 2 ^ e)
     (lower : (lo : ℝ) ≤ Real.log (below : ℝ) + e * Real.log 2)
     (upper : Real.log (above : ℝ) + e * Real.log 2 ≤ (hi : ℝ)) (hlo : 0 ≤ lo)
     (hd : d - ε ≤ 20 / 3 * lo / logTenAbove ∧ 20 / 3 * hi / logTenBelow ≤ d + ε) :
-    |smoothness (xs.map (↑)) - (d : ℝ)| ≤ (ε : ℝ) := by
+    |smoothnessOf (xs.map (↑)) - (d : ℝ)| ≤ (ε : ℝ) := by
   have product : ∀ m : ℚ, 0 < m →
       Real.log ((m * 2 ^ e : ℚ) : ℝ) = Real.log (m : ℝ) + e * Real.log 2 := by
     intro m hm
@@ -213,7 +221,7 @@ theorem smoothness_within {xs : List ℚ} {below above d ε lo hi : ℚ} {e : �
     exact_mod_cast this
   obtain ⟨ten, tenAbove⟩ := logTen_between
   have tenPos : 0 < Real.log 10 := lt_of_lt_of_le tenBelow ten
-  rw [smoothness_eq h]
+  rw [smoothnessOf_eq h]
   apply within_of_between (lo := 20 / 3 * lo / logTenAbove) (hi := 20 / 3 * hi / logTenBelow) _ _ hd
   · push_cast
     rw [← div_eq_mul_inv, mul_div_assoc, mul_div_assoc]
@@ -223,6 +231,26 @@ theorem smoothness_within {xs : List ℚ} {below above d ε lo hi : ℚ} {e : �
     rw [← div_eq_mul_inv, mul_div_assoc, mul_div_assoc]
     have nonneg : (0 : ℝ) ≤ hi := le_trans (le_trans floor low) high
     gcongr
+
+/-- The smoothness of a spectrum of doubles is that of the amplitudes of its bins that are not
+empty. -/
+theorem smoothness_cast (xs : List ℚ) :
+    smoothness (xs.map (↑)) = smoothnessOf (((presentBins xs).map Prod.fst).map (↑)) := by
+  rw [smoothness, presentBins_cast]
+  simp [List.map_map, Function.comp_def]
+
+/-- `smoothnessOf_within` for a spectrum: the amplitudes are those of its bins that are not
+empty. -/
+theorem smoothness_within {xs : List ℚ} {below above d ε lo hi : ℚ} {e : ℕ}
+    (h : 0 < largest ((presentBins xs).map Prod.fst)) (hb : 0 < below)
+    (enclosed : below * 2 ^ e ≤ turns (floored ((presentBins xs).map Prod.fst)) ∧
+      turns (floored ((presentBins xs).map Prod.fst)) ≤ above * 2 ^ e)
+    (lower : (lo : ℝ) ≤ Real.log (below : ℝ) + e * Real.log 2)
+    (upper : Real.log (above : ℝ) + e * Real.log 2 ≤ (hi : ℝ)) (hlo : 0 ≤ lo)
+    (hd : d - ε ≤ 20 / 3 * lo / logTenAbove ∧ 20 / 3 * hi / logTenBelow ≤ d + ε) :
+    |smoothness (xs.map (↑)) - (d : ℝ)| ≤ (ε : ℝ) := by
+  rw [smoothness_cast]
+  exact smoothnessOf_within h hb enclosed lower upper hlo hd
 
 /-!
 ## The irregularity

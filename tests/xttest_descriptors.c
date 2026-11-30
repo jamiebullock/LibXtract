@@ -1453,7 +1453,7 @@ UTEST(descriptors, harmonic_amplitudes_are_the_first_half_of_a_packed_harmonic_s
 {
     static const int takers[] = {XTRACT_TRISTIMULUS_1, XTRACT_TRISTIMULUS_2, XTRACT_TRISTIMULUS_3};
     const xtract_quantity_t *harmonics = xtract_descriptor(XTRACT_TRISTIMULUS_1)->data.accepts[0];
-    const xtract_quantity_t *partials = xtract_descriptor(XTRACT_SMOOTHNESS)->data.accepts[0];
+    const xtract_quantity_t *partials = xtract_descriptor(XTRACT_IRREGULARITY_J)->data.accepts[0];
     size_t t;
 
     ASSERT_STREQ(harmonics->name, "harmonic_amplitudes");
@@ -1468,6 +1468,17 @@ UTEST(descriptors, harmonic_amplitudes_are_the_first_half_of_a_packed_harmonic_s
     ASSERT_EQ(partials->providers[0].feature, XTRACT_PACKED);
     ASSERT_EQ(partials->providers[0].part, XTRACT_PART_FIRST_HALF);
     ASSERT_TRUE(partials->providers[0].given == NULL);
+}
+
+UTEST(descriptors, smoothness_takes_a_peak_spectrum_or_a_harmonic_spectrum_as_it_is_given)
+{
+    const xtract_function_descriptor_t *d = xtract_descriptor(XTRACT_SMOOTHNESS);
+
+    ASSERT_EQ(d->data.format, XTRACT_SPECTRAL_PEAKS);
+    ASSERT_EQ(d->data.accept_count, 2);
+    ASSERT_EQ(d->data.accepts[0]->providers[0].feature, XTRACT_PEAK_SPECTRUM);
+    ASSERT_EQ(d->data.accepts[0]->providers[0].part, XTRACT_PART_WHOLE);
+    ASSERT_EQ(d->data.accepts[1]->providers[0].feature, XTRACT_HARMONIC_SPECTRUM);
 }
 
 UTEST(descriptors, the_energy_features_are_given_quantities_of_a_power_spectrum)

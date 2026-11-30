@@ -49,8 +49,6 @@ SERIES = {
 }
 # The fundamental and the threshold
 SETTINGS = {SHORT: (200.0, 0.2), LONG: (0.263, 0.25)}
-# The smallest normal double, which the library gives for an amplitude of zero
-LEAST = Fraction(1, 2**1022)
 
 
 def nearest_whole(ratio):
@@ -176,7 +174,7 @@ def main():
         for n in elements:
             negative = in_fractions.is_maximum(n) and in_fractions.offset(n) < 0
             amplitude = in_fractions.amplitude(n)
-            amplitudes[n] = amplitude if amplitude != 0 else LEAST
+            amplitudes[n] = amplitude
             frequencies[n] = in_fractions.frequency(n, negative)
             if in_fractions.is_maximum(n):
                 values = (carried.amplitude(n), carried.frequency(n, negative))
@@ -187,15 +185,16 @@ def main():
         assert maxima and len(maxima) < len(elements) and numbers[-1] > len(elements)
         # Two local maxima are compared for a harmonic of the second spectrum
         assert exact or in_fractions.contests
-        assert not exact or LEAST in amplitudes
+        # A harmonic of the first spectrum takes an element of no amplitude
+        assert not exact or any(amplitudes[n] == 0 for n in elements)
         largest = max(abs(value) for value in amplitudes + frequencies)
         roundings = math.ceil(max(bounds) / (ROUNDING * largest))
         assert exact == (roundings == 0)
         out.vector(
             "harmonic_spectrum",
             series,
-            f"harmonicSpectrum {data(series)} {cast(fundamental)} {cast(threshold)} {cast(LEAST)}",
-            "harmonicSpectrum_cast _ _ _ _",
+            f"harmonicSpectrum {data(series)} {cast(fundamental)} {cast(threshold)}",
+            "harmonicSpectrum_cast _ _ _",
             amplitudes + frequencies,
             roundings,
             "every value that the library compares is the exact one, and the exact result of each of its "

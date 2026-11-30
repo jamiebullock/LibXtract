@@ -718,7 +718,7 @@ static int write_harmonic(const double *data, const int M, const int peak, const
         return 0;
 
     measure_element(data, M, chosen, &amplitude, &frequency);
-    result[chosen] = amplitude == 0.0 ? DBL_MIN : amplitude;
+    result[chosen] = amplitude;
     result[M + chosen] = frequency;
 
     return 1;

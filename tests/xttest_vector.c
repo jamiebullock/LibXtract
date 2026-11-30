@@ -679,7 +679,8 @@ UTEST(vector, harmonic_spectrum_gives_no_element_to_a_local_maximum_of_a_harmoni
     ASSERT_EQ(hs_elements(result), 3);
     ASSERT_EQ(result[14], 0.0);
     ASSERT_EQ(result[HS_M + 14], XTRACT_EMPTY_FREQUENCY);
-    ASSERT_EQ(result[12], DBL_MIN);
+    ASSERT_EQ(result[12], 0.0);
+    ASSERT_EQ(result[HS_M + 12], 120.0);
 }
 
 UTEST(vector, harmonic_spectrum_measures_a_local_maximum_of_coefficients_near_the_largest_double)
@@ -777,14 +778,13 @@ UTEST(vector, harmonic_spectrum_takes_the_lower_of_two_elements_equally_near_a_h
     ASSERT_EQ(result[5], 0.0);
 }
 
-UTEST(vector, harmonic_spectrum_writes_a_coefficient_of_0_as_the_smallest_normal_number)
+UTEST(vector, harmonic_spectrum_gives_a_harmonic_that_measures_0_an_element_that_packed_keeps)
 {
-    /* Harmonics 1 and 3 fall on bins that hold 0. xtract_packed() keeps
-     * them, so the three harmonics stay in order. */
+    /* Harmonics 1 and 3 fall on bins that hold 0, and the three harmonics
+     * stay in order through xtract_packed(). */
     double amps[HS_M] = {0.0};
     double data[HS_N], result[HS_N], packed[HS_N];
     double argv[2] = {40.0, 0.2};
-    double count = -1.0;
 
     amps[8] = 0.5;
     hs_spectrum(amps, data);
@@ -792,17 +792,20 @@ UTEST(vector, harmonic_spectrum_writes_a_coefficient_of_0_as_the_smallest_normal
 
     ASSERT_EQ(xtract_harmonic_spectrum(NULL, data, HS_N, argv, result), XTRACT_SUCCESS);
 
-    ASSERT_EQ(result[4], DBL_MIN);
+    ASSERT_EQ(result[4], 0.0);
     ASSERT_EQ(result[HS_M + 4], 40.0);
     ASSERT_EQ(result[8], 0.5);
-    ASSERT_EQ(result[12], DBL_MIN);
+    ASSERT_EQ(result[12], 0.0);
     ASSERT_EQ(result[HS_M + 12], 120.0);
+    ASSERT_EQ(hs_elements(result), 3);
 
     ASSERT_EQ(xtract_packed(NULL, result, HS_N, NULL, packed), XTRACT_SUCCESS);
-    ASSERT_EQ(xtract_nonzero_count(NULL, packed, HS_M, NULL, &count), XTRACT_SUCCESS);
-    ASSERT_EQ(count, 3.0);
+    ASSERT_EQ(packed[0], 0.0);
+    ASSERT_EQ(packed[HS_M], 40.0);
     ASSERT_EQ(packed[1], 0.5);
+    ASSERT_EQ(packed[2], 0.0);
     ASSERT_EQ(packed[HS_M + 2], 120.0);
+    ASSERT_EQ(packed[HS_M + 3], XTRACT_EMPTY_FREQUENCY);
 }
 
 UTEST(vector, harmonic_spectrum_never_gives_the_element_at_0_hz_to_a_harmonic)

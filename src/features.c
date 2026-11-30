@@ -294,6 +294,11 @@ static const xtract_provider_t providers_harmonic_amplitudes[] = {
 };
 static const xtract_quantity_t quantity_harmonic_amplitudes = {"harmonic_amplitudes", XTRACT_FALSE, XTRACT_SPECTRAL_HARMONICS_MAGNITUDES, 1, providers_harmonic_amplitudes};
 
+static const xtract_provider_t providers_peak_spectrum[] = {
+    {XTRACT_PEAK_SPECTRUM, XTRACT_PART_WHOLE, NULL},
+};
+static const xtract_quantity_t quantity_peak_spectrum = {"peak_spectrum", XTRACT_FALSE, XTRACT_SPECTRAL, 1, providers_peak_spectrum};
+
 static const xtract_provider_t providers_bark_energies[] = {
     {XTRACT_BARK_COEFFICIENTS, XTRACT_PART_WHOLE, &quantity_power_bins},
 };
@@ -327,11 +332,6 @@ static const xtract_provider_t providers_fundamental[] = {
     {XTRACT_MCLEOD_F0, XTRACT_PART_WHOLE, NULL},
 };
 static const xtract_quantity_t quantity_fundamental = {"fundamental", XTRACT_TRUE, XTRACT_ARBITRARY_SERIES, 5, providers_fundamental};
-
-static const xtract_provider_t providers_peak_spectrum[] = {
-    {XTRACT_PEAK_SPECTRUM, XTRACT_PART_WHOLE, NULL},
-};
-static const xtract_quantity_t quantity_peak_spectrum = {"peak_spectrum", XTRACT_FALSE, XTRACT_SPECTRAL, 1, providers_peak_spectrum};
 
 static const xtract_provider_t providers_harmonic_powers[] = {
     {XTRACT_PACKED, XTRACT_PART_FIRST_HALF, &quantity_power_harmonics},
@@ -435,7 +435,7 @@ static const xtract_quantity_t *const accepted_irregularity_j[] = {&quantity_par
 static const xtract_quantity_t *const accepted_tristimulus_1[] = {&quantity_harmonic_amplitudes};
 static const xtract_quantity_t *const accepted_tristimulus_2[] = {&quantity_harmonic_amplitudes};
 static const xtract_quantity_t *const accepted_tristimulus_3[] = {&quantity_harmonic_amplitudes};
-static const xtract_quantity_t *const accepted_smoothness[] = {&quantity_partial_amplitudes};
+static const xtract_quantity_t *const accepted_smoothness[] = {&quantity_peak_spectrum, &quantity_harmonic_spectrum};
 static const xtract_quantity_t *const accepted_spread[] = {&quantity_magnitude_spectrum};
 static const xtract_quantity_t *const accepted_rolloff[] = {&quantity_power_bins};
 static const xtract_quantity_t *const accepted_loudness[] = {&quantity_bark_energies};
@@ -1518,7 +1518,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .sources = sources_smoothness,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_SPECTRAL_MAGNITUDES, XTRACT_UNIT_ANY, 1, accepted_smoothness, 1, "N >= 3"},
+        .data = {XTRACT_SPECTRAL_PEAKS, XTRACT_UNIT_ANY, 2, accepted_smoothness, 1, "N >= 6 && N % 2 == 0"},
         .argc = 0,
         .argv = NULL,
         .is_scalar = XTRACT_TRUE,
@@ -3376,7 +3376,7 @@ int xtract_length_is_accepted(const int feature, const int N, const void *argv)
     case XTRACT_TRISTIMULUS_3:
         return (n >= 1LL) != 0;
     case XTRACT_SMOOTHNESS:
-        return (n >= 3LL) != 0;
+        return (n >= 6LL && n % 2LL == 0LL) != 0;
     case XTRACT_SPREAD:
         return (n >= 2LL && n % 2LL == 0LL) != 0;
     case XTRACT_ZCR:
