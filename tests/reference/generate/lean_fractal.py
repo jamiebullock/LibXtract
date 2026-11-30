@@ -3,8 +3,8 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes three series, the Katz and the Higuchi fractal dimension of each,
-and a theorem for each that Lean checks.
+"""Writes three series, the Petrosian, the Katz and the Higuchi fractal
+dimension of each, and a theorem for each that Lean checks.
 
 usage: lean_fractal.py
 
@@ -18,18 +18,25 @@ feature's definition, or within half a unit in its last place of it. This
 script only proposes the values; run `lake build` in spec to have them
 checked.
 
-The Katz dimension is the logarithm of the count of the steps over the
-logarithm of a rational, the diameter of the series over the mean length of
-a step. The script proposes the double nearest the dimension and two
-decimals of 20 places that enclose it, LeanCert proves that the logarithm
-of the count is between the two decimals, each times the logarithm of the
+The Petrosian and the Katz dimension are each the logarithm of a whole
+number over the logarithm of a rational: for the Petrosian dimension the
+count of the values, and a rational that the count of the changes of sign
+of the differences gives, and for the Katz dimension the count of the
+steps, and the diameter of the series over the mean length of a step. The
+script proposes the double nearest the dimension and two decimals of 20
+places that enclose it, LeanCert proves that the logarithm of the whole
+number is between the two decimals, each times the logarithm of the
 rational, and the kernel compares the decimals with the double. The first
-series has 16 values. The second only rises: its diameter is the length of
-its path, and its dimension is 1. The third has 120 values.
+series has 16 values of which two are equal and next to each other, whose
+difference of 0 counts as not below 0. The second only rises: it has no
+change of sign and its diameter is the length of its path, and both
+dimensions are 1. The third has 120 values.
 
-The library gives a result where its rounded diameter is above its rounded
-mean step, and the script asserts that the bounds of the two leave that
-comparison as the exact one.
+For the Petrosian dimension the library takes each difference rounded. The
+script asserts that each rounded difference is below 0 when the exact one
+is, and only then. For the Katz dimension the library gives a result where
+its rounded diameter is above its rounded mean step, and the script asserts
+that the bounds of the two leave that comparison as the exact one.
 
 The Higuchi dimension is the slope of the line of least squares through
 the logarithm of the mean curve length at each scale, against the logarithm
@@ -41,8 +48,8 @@ series has a record at a largest scale of 3, and the third at the default
 largest scale of 10.
 
 A tolerance is the most that the library's own operations can move the
-result: each difference, sum, product and quotient, and each logarithm are
-carried with their bounds. The library takes a logarithm from the
+result: each constant, difference, sum, product and quotient, and each
+logarithm are carried with their bounds. The library takes a logarithm from the
 mathematics library, which the C standard gives no accuracy for. A call is
 taken as within two units in the last place of the logarithm of its
 argument, which is above every largest known error of `log10` and of `log`
@@ -67,6 +74,7 @@ from certificates import (
     Carried,
     Certificates,
     cast,
+    constant,
     half_unit,
     lean,
     logarithm_of,
@@ -95,6 +103,13 @@ LOG10 = (
     "Zimmermann, hal-03141101, are 1.62 units for GNU libc and below one unit for the libraries of Apple and "
     "Microsoft, and no library promises a bound)"
 )
+
+
+def fall_changes(xs):
+    """The count of the differences after the first that are below 0 where
+    the one before is not, or are not where the one before is."""
+    falls = [after - before < 0 for before, after in zip(xs, xs[1:])]
+    return sum(first != second for first, second in zip(falls, falls[1:]))
 
 
 def enclosing(value):
@@ -127,6 +142,49 @@ def comparisons(out, whole, rational, lo, hi):
         f"  have lower : ({lean(lo)} : ℝ) * Real.log ({lean(rational)}) ≤ Real.log {whole} := by\n    {tactic}\n"
         f"  have upper : Real.log {whole} ≤ ({lean(hi)} : ℝ) * Real.log ({lean(rational)}) := by\n    {tactic}\n"
     )
+
+
+def petrosian(out, series, xs):
+    n = len(xs)
+    # The library's rounded difference has the sign of the exact one
+    assert all((float(after) - float(before) < 0) == (after < before) for before, after in zip(xs, xs[1:]))
+    changes = fall_changes(xs)
+    assert (changes == 0) == (series == RISING)
+    assert any(before == after for before, after in zip(xs, xs[1:])) == (series == TURNS)
+    call = f"petrosianFractalDimension ({series}.map (↑) : List ℝ)"
+    if changes == 0:
+        out.rational(
+            "petrosian_fractal_dimension",
+            series,
+            call,
+            f"petrosianFractalDimension_eq_one {DECIDE} {DECIDE}",
+            Fraction(1),
+            0,
+            "no difference changes sign: the count over itself is 1, whose logarithm is 0, and the result is "
+            "the quotient of the logarithm of the count by itself",
+        )
+        return
+    rational = Fraction(n**2) / (n + Fraction(2, 5) * changes)
+    value = quotient_of_logarithms(n, rational)
+    lo, hi, expected, bound = enclosing(value)
+    theorem = (
+        f"|{call} - {cast(expected)}| ≤ {cast(bound)} := by\n"
+        + comparisons(out, n, rational, lo, hi)
+        + f"  exact petrosianFractalDimension_within (n := {n}) (c := {changes}) (q := {lean(rational)}) "
+        f"(lo := {lean(lo)}) (hi := {lean(hi)}) {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE} "
+        f"(by push_cast; exact lower) (by push_cast; exact upper) {DECIDE}"
+    )
+    # The library's expressions, in its order
+    log_n = logarithm_of(n, 10)
+    library = log_n / (log_n + logarithm_of(Carried(n) / (Carried(n) + constant("0.4") * changes), 10))
+    assert abs(library.exact - Fraction(value)) < Fraction(1, 10**40)
+    roundings = math.ceil((library.bound + Fraction(1, 10**40)) / (ROUNDING * Fraction(expected)))
+    reason = (
+        f"at most {roundings} times the rounding of the result: the library's expressions carried from the "
+        f"count of the values and the count of the changes, with the constant 0.4 as its double; {LOG10}"
+    )
+    feature = "petrosian_fractal_dimension"
+    out.add(feature, series, theorem, expected, True, None, roundings, reason, False, limit=UNLIMITED)
 
 
 def katz(out, series, xs):
@@ -294,10 +352,11 @@ def main():
     scale_logarithms = {}
     for series, (prefix, cycle, repeats) in SERIES.items():
         xs = out.series(series, prefix, cycle, repeats)
+        petrosian(out, series, xs)
         katz(out, series, xs)
         if series in LARGEST_SCALE:
             higuchi(out, series, xs, LARGEST_SCALE[series], scale_logarithms)
-    out.store("fractal", "Fractal", ["Fractal"], "the Katz and the Higuchi fractal dimension")
+    out.store("fractal", "Fractal", ["Fractal"], "the Petrosian, the Katz and the Higuchi fractal dimension")
 
 
 if __name__ == "__main__":
