@@ -7,6 +7,7 @@
 #include <float.h>
 #include <math.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "xtract/libxtract.h"
 
@@ -254,6 +255,17 @@ static int meets(xttest_condition when, const xttest_call *call)
             }
         }
         return 1;
+    case XTTEST_VALUES_ABOVE_THE_THRESHOLD:
+        for (i = 0; i < d->argc && strcmp(d->argv[i].name, "threshold") != 0; i++)
+            ;
+        if (i == d->argc)
+            return 0;
+        for (j = 0; j < call->data.n; j++)
+        {
+            if (!(x[j] > call->doubles[i]))
+                return 0;
+        }
+        return 1;
     default:
         return 1;
     }
@@ -353,6 +365,7 @@ typedef struct witness_
 } witness;
 
 static const witness witnesses[] = {
+    {XTRACT_LOWEST_VALUE, CHANGE_OFFSET, 3, {1.0, 2.0, 3.0}, 1, {1.5}},
     {XTRACT_LNORM, CHANGE_SIGN, 3, {1.0, 2.0, -3.0}, 2, {2.0, 1.0}},
     {XTRACT_FLUX, CHANGE_SIGN, 4, {1.0, 2.0, 2.0, 0.0}, 2, {2.0, 1.0}},
     {XTRACT_FLUX, CHANGE_SWAP, 4, {1.0, 2.0, 2.0, 0.0}, 2, {2.0, 1.0}},

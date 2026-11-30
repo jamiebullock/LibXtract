@@ -42,7 +42,9 @@ typedef enum xttest_condition_
     /* No value of the series equals the one before it */
     XTTEST_NO_EQUAL_NEIGHBOURS,
     /* No two values of the series are equal */
-    XTTEST_NO_EQUAL_VALUES
+    XTTEST_NO_EQUAL_VALUES,
+    /* Every value of the series is above the setting named threshold */
+    XTTEST_VALUES_ABOVE_THE_THRESHOLD
 } xttest_condition;
 
 typedef struct xttest_law_

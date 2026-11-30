@@ -480,8 +480,8 @@ theorem lowestValue_eq_of_rat {qs : List ℚ} {t q : ℚ} (hmem : q ∈ qs) (hgt
   obtain ⟨r, hr, rfl⟩ := List.mem_map.mp hy
   exact_mod_cast hlb r hr (by exact_mod_cast hty)
 
-/-- `offset`: follows, the threshold with the data. -/
-theorem lowestValue_offset {xs : List ℝ} {t : ℝ} (c : ℝ) (h : ∃ x ∈ xs, t < x) :
+/-- A constant added to the values and to the threshold is added to the result. -/
+theorem lowestValue_offset_with_threshold {xs : List ℝ} {t : ℝ} (c : ℝ) (h : ∃ x ∈ xs, t < x) :
     lowestValue (xs.map (· + c)) (t + c) = lowestValue xs t + c := by
   have hm : ∃ x ∈ xs.map (· + c), t + c < x := by
     obtain ⟨x, hx, hxt⟩ := h
@@ -492,6 +492,22 @@ theorem lowestValue_offset {xs : List ℝ} {t : ℝ} (c : ℝ) (h : ∃ x ∈ xs
   · exact lowestValue_le (List.mem_map.mpr ⟨_, hin, rfl⟩) (by linarith)
   · obtain ⟨x, hx, hxc⟩ := List.mem_map.mp hin'
     have := lowestValue_le hx (by linarith : t < x)
+    linarith
+
+/-- `offset`: follows when `values_above_the_threshold`, before the constant is added and
+after. -/
+theorem lowestValue_offset {xs : List ℝ} {t : ℝ} (c : ℝ) (hne : xs ≠ []) (h : ∀ x ∈ xs, t < x)
+    (h' : ∀ x ∈ xs, t < x + c) : lowestValue (xs.map (· + c)) t = lowestValue xs t + c := by
+  obtain ⟨x₀, hx₀⟩ := List.exists_mem_of_ne_nil xs hne
+  have above : ∃ x ∈ xs, t < x := ⟨x₀, hx₀, h x₀ hx₀⟩
+  have above' : ∃ x ∈ xs.map (· + c), t < x :=
+    ⟨x₀ + c, List.mem_map.mpr ⟨x₀, hx₀, rfl⟩, h' x₀ hx₀⟩
+  obtain ⟨hin, _⟩ := lowestValue_mem above
+  obtain ⟨hin', _⟩ := lowestValue_mem above'
+  apply le_antisymm
+  · exact lowestValue_le (List.mem_map.mpr ⟨_, hin, rfl⟩) (h' _ hin)
+  · obtain ⟨x, hx, hxc⟩ := List.mem_map.mp hin'
+    have := lowestValue_le hx (h x hx)
     linarith
 
 /-- `order`: unchanged. -/
