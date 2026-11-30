@@ -372,7 +372,7 @@
       "description": "Extract the loudness of a signal from its spectrum",
       "definition": "N' = \\sum_{z : E_z > 0} E_z^{0.23}",
       "sources": [{"role": "origin", "authors": ["Moore", "Glasberg", "Baer"], "year": 1997, "title": "A model for the prediction of thresholds, loudness, and partial loudness", "venue": "Journal of the Audio Engineering Society 45(4)", "permalink": "https://www.aes.org/e-lib/browse.cfm?elib=10272"}, {"role": "formulation", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "section 8.1.1"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "tags": ["sound"],
       "input": {"format": "bark_coeffs", "unit": "any", "accepts": ["bark_energies"], "length": "N >= 1 && N <= XTRACT_BARK_BANDS"},
       "arguments": [],

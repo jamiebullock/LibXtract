@@ -263,7 +263,7 @@ Sources:
 - Origin: Moore, Glasberg and Baer (1997). "A model for the prediction of thresholds, loudness, and partial loudness". Journal of the Audio Engineering Society 45(4). <a href="https://www.aes.org/e-lib/browse.cfm?elib=10272">https://www.aes.org/e-lib/browse.cfm?elib=10272</a>
 - Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 8.1.1
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_flatness Spectral Flatness
 
