@@ -1201,14 +1201,18 @@ static const xttest_reference_record records_lean_logarithm[] = {
 static const xttest_reference_source source_lean_logarithm = {.id = "lean_logarithm", .name = "Theorems about the definitions of the logarithm of each value of a series, checked by Lean", .level = 3, .record_count = 3, .records = records_lean_logarithm};
 
 static const double expected_lean_loudness_0[] = {9.3951856399044864};
-static const double expected_lean_loudness_1[] = {25.216751078726148};
+static const double expected_lean_loudness_1[] = {0.66215278123411492};
+static const double expected_lean_loudness_2[] = {25.216751078726148};
+static const double expected_lean_loudness_3[] = {1.1594185304343116};
 
 static const xttest_reference_record records_lean_loudness[] = {
     {.feature = XTRACT_LOUDNESS, .series = &series_nine_band_energies_two_not_above_0, .arguments = NULL, .expected = expected_lean_loudness_0, .expected_count = 1, .tolerance = 1.1200000000000001e-15},
-    {.feature = XTRACT_LOUDNESS, .series = &series_twenty_six_band_energies, .arguments = NULL, .expected = expected_lean_loudness_1, .expected_count = 1, .tolerance = 1.6699999999999999e-15},
+    {.feature = XTRACT_SHARPNESS, .series = &series_nine_band_energies_two_not_above_0, .arguments = NULL, .expected = expected_lean_loudness_1, .expected_count = 1, .tolerance = 2.5600000000000002e-15},
+    {.feature = XTRACT_LOUDNESS, .series = &series_twenty_six_band_energies, .arguments = NULL, .expected = expected_lean_loudness_2, .expected_count = 1, .tolerance = 1.6699999999999999e-15},
+    {.feature = XTRACT_SHARPNESS, .series = &series_twenty_six_band_energies, .arguments = NULL, .expected = expected_lean_loudness_3, .expected_count = 1, .tolerance = 4.2199999999999999e-15},
 };
 
-static const xttest_reference_source source_lean_loudness = {.id = "lean_loudness", .name = "Theorems about the definitions of the loudness of the Bark bands of a spectrum, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_loudness};
+static const xttest_reference_source source_lean_loudness = {.id = "lean_loudness", .name = "Theorems about the definitions of the loudness and the sharpness of the Bark bands of a spectrum, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_loudness};
 
 static const int arguments_lean_moving_0[] = {4};
 static const double expected_lean_moving_0[] = {3.0, 4.5, 4.5, 4.5, 4.5, 6.0};

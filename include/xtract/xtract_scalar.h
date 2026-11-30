@@ -340,7 +340,7 @@ extern "C"
      * \param *data: a pointer to the first element in an array of doubles representing the energies of the Bark bands of a spectrum (e.g. *result from xtract_bark_coefficients() given the first half of the array pointed to by *result from xtract_power_spectrum(); given magnitudes, xtract_bark_coefficients() gives sums of magnitudes, which are not energies)
      * \param N: the number of Bark bands to be considered, from 1 to XTRACT_BARK_BANDS
      * \param *argv: a pointer to NULL
-     * \param *result: the sharpness of the input, on a relative scale: it is not a sharpness in acums
+     * \param *result: the sharpness of the input, on a relative scale (it is not a sharpness in acums), or 0 with no result when no coefficient is above 0; a coefficient of 0 or below contributes nothing
      */
     int xtract_sharpness(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
 
