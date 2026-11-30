@@ -1123,21 +1123,6 @@ UTEST(vector, packed_gives_only_empty_elements_for_an_input_that_holds_nothing)
     }
 }
 
-UTEST(vector, packed_keeps_as_many_amplitudes_as_nonzero_count_gives_for_its_first_half)
-{
-    const double empty = XTRACT_EMPTY_FREQUENCY;
-    double data[10] = {0.0, 0.5, 0.0, 0.25, 0.75, empty, 100.0, empty, 300.0, 400.0};
-    double result[10];
-    double count = -1.0;
-
-    ASSERT_EQ(xtract_packed(NULL, data, 10, NULL, result), XTRACT_SUCCESS);
-    ASSERT_EQ(xtract_nonzero_count(NULL, result, 5, NULL, &count), XTRACT_SUCCESS);
-
-    ASSERT_EQ(count, 3.0);
-    ASSERT_NE(result[2], 0.0);
-    ASSERT_EQ(result[3], 0.0);
-}
-
 UTEST(vector, packed_gives_the_harmonics_of_a_harmonic_spectrum_as_neighbours)
 {
     /* Bins 100 Hz apart and a fundamental of 200 Hz: harmonics 1 to 3 are

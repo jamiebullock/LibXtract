@@ -888,7 +888,9 @@ int xtract_spectral_inharmonicity(xtract_context *ctx, const double *data, const
 
     while (n--)
     {
-        if (freqs[n] < 0.5 * fund)
+        /* A coefficient of 0 adds nothing to either sum, and the distance
+         * of its frequency from a harmonic can overflow */
+        if (amps[n] == 0.0 || freqs[n] < 0.5 * fund)
             continue;
         h = xtract_argv_int(floor(freqs[n] / fund + 0.5));
         num += fabs(freqs[n] - h * fund) * XTRACT_SQ(amps[n]);

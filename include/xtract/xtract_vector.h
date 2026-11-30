@@ -249,7 +249,7 @@ extern "C"
      * \param *data: a pointer to the first element in an array of doubles of which the first half holds amplitudes and the second half the respective frequencies (e.g. *result from xtract_peak_spectrum() or xtract_harmonic_spectrum()). An element whose frequency is below 0 is empty, whatever its amplitude
      * \param N: the size of the array pointed to by *data, at least 2 and even
      * \param *argv: a pointer to NULL
-     * \param *result: a pointer to an array of size N. The first half holds the amplitudes of the elements that are not empty in the order they have in *data, and 0 in every element after them. The second half holds the frequency of each of those amplitudes in the same element of that half, and XTRACT_EMPTY_FREQUENCY in every element after them. xtract_nonzero_count() of the first half gives the number of amplitudes kept when none of them is 0
+     * \param *result: a pointer to an array of size N. The first half holds the amplitudes of the elements that are not empty in the order they have in *data, and 0 in every element after them. The second half holds the frequency of each of those amplitudes in the same element of that half, and XTRACT_EMPTY_FREQUENCY in every element after them. The number of amplitudes kept is the number of frequencies of 0 or more in the second half
      */
     int xtract_packed(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
 

@@ -3452,6 +3452,18 @@ UTEST(scalar, spectral_inharmonicity_is_unchanged_by_a_peak_with_a_coefficient_o
     ASSERT_EQ(with, without);
 }
 
+UTEST(scalar, spectral_inharmonicity_passes_over_a_coefficient_of_0_whose_harmonic_overflows)
+{
+    /* Harmonic 2 of the fundamental is above the largest double, and the
+     * peak nearest it has no coefficient. */
+    double fund = 1e308;
+    double result = -1.0;
+    double data[] = {1.0, 0.0, 1e308, 1.7e308};
+
+    ASSERT_EQ(xtract_spectral_inharmonicity(NULL, data, 4, &fund, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
+}
+
 UTEST(scalar, spectral_inharmonicity_zero_fundamental)
 {
     double result = -1.0;
