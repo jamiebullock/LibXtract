@@ -189,6 +189,11 @@ static const double series_twelve_quarters_for_templates_prefix[12] = {
 
 static const xttest_reference_series series_twelve_quarters_for_templates = {.name = "twelve_quarters_for_templates", .prefix = series_twelve_quarters_for_templates_prefix, .prefix_count = 12, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
+static const double series_six_rising_values_for_patterns_prefix[6] = {
+    0.10000000000000001, 0.20000000000000001, 0.40000000000000002, 0.69999999999999996, 1.1000000000000001, 1.6000000000000001};
+
+static const xttest_reference_series series_six_rising_values_for_patterns = {.name = "six_rising_values_for_patterns", .prefix = series_six_rising_values_for_patterns_prefix, .prefix_count = 6, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
 static const double series_eight_powers_two_of_0_prefix[8] = {
     0.59999999999999998, 0.0, 2.2999999999999998, 0.14999999999999999, 1.1000000000000001, 0.0, 0.45000000000000001, 3.2000000000000002};
 
@@ -929,25 +934,34 @@ static const double arguments_lean_entropy_0[] = {2.0, 0.25};
 static const double expected_lean_entropy_0[] = {0.11247798342669028};
 static const double arguments_lean_entropy_1[] = {2.0, 0.25};
 static const double expected_lean_entropy_1[] = {0.098475814283788446};
-static const double arguments_lean_entropy_2[] = {1.0, 0.5};
-static const double expected_lean_entropy_2[] = {0.81093021621632877};
+static const int arguments_lean_entropy_2[] = {3, 1};
+static const double expected_lean_entropy_2[] = {0.61314719276545837};
 static const double arguments_lean_entropy_3[] = {1.0, 0.5};
-static const double expected_lean_entropy_3[] = {0.59222472789705072};
-static const double expected_lean_entropy_4[] = {0.69236674792749886};
-static const double expected_lean_entropy_5[] = {1.0};
+static const double expected_lean_entropy_3[] = {0.81093021621632877};
+static const double arguments_lean_entropy_4[] = {1.0, 0.5};
+static const double expected_lean_entropy_4[] = {0.59222472789705072};
+static const int arguments_lean_entropy_5[] = {4, 2};
+static const double expected_lean_entropy_5[] = {0.5637914160289369};
+static const int arguments_lean_entropy_6[] = {3, 1};
 static const double expected_lean_entropy_6[] = {0.0};
+static const double expected_lean_entropy_7[] = {0.69236674792749886};
+static const double expected_lean_entropy_8[] = {1.0};
+static const double expected_lean_entropy_9[] = {0.0};
 
 static const xttest_reference_record records_lean_entropy[] = {
     {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_twenty_tenths_for_templates, .arguments = arguments_lean_entropy_0, .expected = expected_lean_entropy_0, .expected_count = 1, .tolerance = 1.5599999999999999e-15},
     {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_twenty_tenths_for_templates, .arguments = arguments_lean_entropy_1, .expected = expected_lean_entropy_1, .expected_count = 1, .tolerance = 3.9400000000000001e-14},
-    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_twelve_quarters_for_templates, .arguments = arguments_lean_entropy_2, .expected = expected_lean_entropy_2, .expected_count = 1, .tolerance = 7.7800000000000002e-16},
-    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_twelve_quarters_for_templates, .arguments = arguments_lean_entropy_3, .expected = expected_lean_entropy_3, .expected_count = 1, .tolerance = 4.6699999999999998e-15},
-    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_eight_powers_two_of_0, .arguments = NULL, .expected = expected_lean_entropy_4, .expected_count = 1, .tolerance = 2.3400000000000002e-15},
-    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_six_equal_powers, .arguments = NULL, .expected = expected_lean_entropy_5, .expected_count = 1, .tolerance = 1.6699999999999999e-15},
-    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_eight_powers_one_above_0, .arguments = NULL, .expected = expected_lean_entropy_6, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_twenty_tenths_for_templates, .arguments = arguments_lean_entropy_2, .expected = expected_lean_entropy_2, .expected_count = 1, .tolerance = 1.6699999999999999e-15},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_twelve_quarters_for_templates, .arguments = arguments_lean_entropy_3, .expected = expected_lean_entropy_3, .expected_count = 1, .tolerance = 7.7800000000000002e-16},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_twelve_quarters_for_templates, .arguments = arguments_lean_entropy_4, .expected = expected_lean_entropy_4, .expected_count = 1, .tolerance = 4.6699999999999998e-15},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_twelve_quarters_for_templates, .arguments = arguments_lean_entropy_5, .expected = expected_lean_entropy_5, .expected_count = 1, .tolerance = 1.8899999999999999e-15},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_six_rising_values_for_patterns, .arguments = arguments_lean_entropy_6, .expected = expected_lean_entropy_6, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_eight_powers_two_of_0, .arguments = NULL, .expected = expected_lean_entropy_7, .expected_count = 1, .tolerance = 2.3400000000000002e-15},
+    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_six_equal_powers, .arguments = NULL, .expected = expected_lean_entropy_8, .expected_count = 1, .tolerance = 1.6699999999999999e-15},
+    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_eight_powers_one_above_0, .arguments = NULL, .expected = expected_lean_entropy_9, .expected_count = 1, .tolerance = 0.0},
 };
 
-static const xttest_reference_source source_lean_entropy = {.id = "lean_entropy", .name = "Theorems about the definitions of the sample entropy, the approximate entropy and the spectral entropy, checked by Lean", .level = 3, .record_count = 7, .records = records_lean_entropy};
+static const xttest_reference_source source_lean_entropy = {.id = "lean_entropy", .name = "Theorems about the definitions of the sample entropy, the approximate entropy, the spectral entropy and the permutation entropy, checked by Lean", .level = 3, .record_count = 10, .records = records_lean_entropy};
 
 static const double expected_lean_flatness_0[] = {0.69608597141635797};
 static const double expected_lean_flatness_1[] = {1.0};
