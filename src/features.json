@@ -1256,7 +1256,7 @@
       "description": "Extract the normalised permutation entropy of an input vector",
       "definition": "H = -\\frac{1}{\\ln m!} \\sum_{\\pi} p(\\pi) \\ln p(\\pi), \\quad p(\\pi) = \\frac{\\#\\{t : (x_t, x_{t+\\tau}, \\dots, x_{t+(m-1)\\tau}) \\text{ has ordinal pattern } \\pi\\}}{N - (m-1)\\tau}, \\text{ equal values ordered by position}",
       "sources": [{"role": "origin", "authors": ["Bandt", "Pompe"], "year": 2002, "title": "Permutation entropy: a natural complexity measure for time series", "venue": "Physical Review Letters 88(17)", "locator": "section II, and section III for the normalisation", "permalink": "doi:10.1103/PhysRevLett.88.174102"}, {"role": "formulation", "authors": ["Cao", "Tung", "Gao", "Protopopescu", "Hively"], "year": 2004, "title": "Detecting dynamical changes in time series using the permutation entropy", "venue": "Physical Review E 70(4)", "locator": "section II, the delay and the order of equal values", "permalink": "doi:10.1103/PhysRevE.70.046217"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "arbitrary_series", "unit": "any", "length": "N >= (order - 1) * delay + 1"},
       "argument_type": "int",
       "arguments": [

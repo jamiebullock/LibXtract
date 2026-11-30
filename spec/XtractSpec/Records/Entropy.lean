@@ -9,7 +9,7 @@ import XtractSpec.Entropy
 import XtractSpec.Interval
 
 /-!
-# Certified values of the sample entropy, the approximate entropy and the spectral entropy
+# Certified values of the sample entropy, the approximate entropy, the spectral entropy and the permutation entropy
 
 Written by `tests/reference/generate/lean_entropy.py` with the records of
 `tests/reference/values/lean_entropy.json`. Each list is the series of that
@@ -123,6 +123,36 @@ theorem approximate_entropy_twenty_tenths_for_templates :
     (.cons logarithm_of_1_over_3 (.cons logarithm_of_1_over_3 (.cons logarithm_of_1_over_3 (.cons logarithm_of_1_over_3 (.cons logarithm_of_1_over_3 (.cons logarithm_of_1_over_3 (.cons logarithm_of_5_over_18 (.cons logarithm_of_5_over_18 (.cons logarithm_of_5_over_18 (.cons logarithm_of_5_over_18 (.cons logarithm_of_5_over_18 (.cons logarithm_of_5_over_18 (.cons logarithm_of_1_over_3 (.cons logarithm_of_1_over_3 (.cons logarithm_of_1_over_3 (.cons logarithm_of_1_over_3 (.cons logarithm_of_1_over_3 (.cons logarithm_of_1_over_3 .nil))))))))))))))))))
     (by decide +kernel)
 
+set_option maxHeartbeats 0 in
+theorem permutation_entropy_share_0_twenty_tenths_for_templates :
+    Between (Real.log ((1 / 3 : ℚ) : ℝ)) ((-10986122886681096913952453 / 10000000000000000000000000 : ℚ), (-2746530721670274228488113 / 2500000000000000000000000 : ℚ)) := by
+  have lower : (-10986122886681096913952453 / 10000000000000000000000000 : ℝ) ≤ Real.log (333333333333333333333333333333 / 1000000000000000000000000000000) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (166666666666666666666666666667 / 500000000000000000000000000000) ≤ (-2746530721670274228488113 / 2500000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 333333333333333333333333333333 / 1000000000000000000000000000000) (above := 166666666666666666666666666667 / 500000000000000000000000000000) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+set_option maxHeartbeats 0 in
+theorem logarithm_of_6_over_1 :
+    Between (Real.log ((6 : ℚ) : ℝ)) ((17917594692280550008124773 / 10000000000000000000000000 : ℚ), (8958797346140275004062387 / 5000000000000000000000000 : ℚ)) := by
+  have lower : (17917594692280550008124773 / 10000000000000000000000000 : ℝ) ≤ Real.log (6) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (6) ≤ (8958797346140275004062387 / 5000000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 6) (above := 6) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+theorem permutation_entropy_twenty_tenths_for_templates :
+    |permutationEntropy 3 1 (twenty_tenths_for_templates.map (↑) : List ℝ) - ((345171183607723 / 562949953421312 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  permutationEntropy_within (n := 6)
+    (fractions := [1 / 3, 1 / 3, 1 / 3])
+    (bounds := [((-10986122886681096913952453 / 10000000000000000000000000 : ℚ), (-2746530721670274228488113 / 2500000000000000000000000 : ℚ)), ((-10986122886681096913952453 / 10000000000000000000000000 : ℚ), (-2746530721670274228488113 / 2500000000000000000000000 : ℚ)), ((-10986122886681096913952453 / 10000000000000000000000000 : ℚ), (-2746530721670274228488113 / 2500000000000000000000000 : ℚ))])
+    (count := ((17917594692280550008124773 / 10000000000000000000000000 : ℚ), (8958797346140275004062387 / 5000000000000000000000000 : ℚ)))
+    (by decide +kernel) (by decide +kernel)
+    (.cons permutation_entropy_share_0_twenty_tenths_for_templates (.cons permutation_entropy_share_0_twenty_tenths_for_templates (.cons permutation_entropy_share_0_twenty_tenths_for_templates .nil)))
+    logarithm_of_6_over_1 (by decide +kernel) (by decide +kernel)
+
 def twelve_quarters_for_templates : List ℚ :=
   [(5 / 4 : ℚ), (1 / 2 : ℚ),
     (2 : ℚ), (7 / 4 : ℚ),
@@ -222,6 +252,51 @@ theorem approximate_entropy_twelve_quarters_for_templates :
     (.cons logarithm_of_3_over_11 (.cons logarithm_of_3_over_11 (.cons logarithm_of_3_over_11 (.cons logarithm_of_4_over_11 (.cons logarithm_of_4_over_11 (.cons logarithm_of_3_over_11 (.cons logarithm_of_3_over_11 (.cons logarithm_of_2_over_11 (.cons logarithm_of_3_over_11 (.cons logarithm_of_4_over_11 (.cons logarithm_of_3_over_11 .nil)))))))))))
     (by decide +kernel)
 
+set_option maxHeartbeats 0 in
+theorem permutation_entropy_share_0_twelve_quarters_for_templates :
+    Between (Real.log ((1 / 6 : ℚ) : ℝ)) ((-8958797346140275004062387 / 5000000000000000000000000 : ℚ), (-17917594692280550008124773 / 10000000000000000000000000 : ℚ)) := by
+  have lower : (-8958797346140275004062387 / 5000000000000000000000000 : ℝ) ≤ Real.log (83333333333333333333333333333 / 500000000000000000000000000000) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (166666666666666666666666666667 / 1000000000000000000000000000000) ≤ (-17917594692280550008124773 / 10000000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 83333333333333333333333333333 / 500000000000000000000000000000) (above := 166666666666666666666666666667 / 1000000000000000000000000000000) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+set_option maxHeartbeats 0 in
+theorem logarithm_of_24_over_1 :
+    Between (Real.log ((24 : ℚ) : ℝ)) ((3972567287934932024558677 / 1250000000000000000000000 : ℚ), (31780538303479456196469417 / 10000000000000000000000000 : ℚ)) := by
+  have lower : (3972567287934932024558677 / 1250000000000000000000000 : ℝ) ≤ Real.log (24) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log (24) ≤ (31780538303479456196469417 / 10000000000000000000000000 : ℝ) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact between_log (below := 24) (above := 24) (by decide +kernel) (by decide +kernel)
+    (by push_cast; exact lower) (by push_cast; exact upper)
+
+theorem permutation_entropy_twelve_quarters_for_templates :
+    |permutationEntropy 4 2 (twelve_quarters_for_templates.map (↑) : List ℝ) - ((5078181622285209 / 9007199254740992 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  permutationEntropy_within (n := 24)
+    (fractions := [1 / 6, 1 / 6, 1 / 6, 1 / 6, 1 / 6, 1 / 6])
+    (bounds := [((-8958797346140275004062387 / 5000000000000000000000000 : ℚ), (-17917594692280550008124773 / 10000000000000000000000000 : ℚ)), ((-8958797346140275004062387 / 5000000000000000000000000 : ℚ), (-17917594692280550008124773 / 10000000000000000000000000 : ℚ)), ((-8958797346140275004062387 / 5000000000000000000000000 : ℚ), (-17917594692280550008124773 / 10000000000000000000000000 : ℚ)), ((-8958797346140275004062387 / 5000000000000000000000000 : ℚ), (-17917594692280550008124773 / 10000000000000000000000000 : ℚ)), ((-8958797346140275004062387 / 5000000000000000000000000 : ℚ), (-17917594692280550008124773 / 10000000000000000000000000 : ℚ)), ((-8958797346140275004062387 / 5000000000000000000000000 : ℚ), (-17917594692280550008124773 / 10000000000000000000000000 : ℚ))])
+    (count := ((3972567287934932024558677 / 1250000000000000000000000 : ℚ), (31780538303479456196469417 / 10000000000000000000000000 : ℚ)))
+    (by decide +kernel) (by decide +kernel)
+    (.cons permutation_entropy_share_0_twelve_quarters_for_templates (.cons permutation_entropy_share_0_twelve_quarters_for_templates (.cons permutation_entropy_share_0_twelve_quarters_for_templates (.cons permutation_entropy_share_0_twelve_quarters_for_templates (.cons permutation_entropy_share_0_twelve_quarters_for_templates (.cons permutation_entropy_share_0_twelve_quarters_for_templates .nil))))))
+    logarithm_of_24_over_1 (by decide +kernel) (by decide +kernel)
+
+def six_rising_values_for_patterns : List ℚ :=
+  [(3602879701896397 / 36028797018963968 : ℚ), (3602879701896397 / 18014398509481984 : ℚ),
+    (3602879701896397 / 9007199254740992 : ℚ), (3152519739159347 / 4503599627370496 : ℚ),
+    (2476979795053773 / 2251799813685248 : ℚ), (3602879701896397 / 2251799813685248 : ℚ)]
+
+theorem permutation_entropy_six_rising_values_for_patterns :
+    |permutationEntropy 3 1 (six_rising_values_for_patterns.map (↑) : List ℝ) - ((0 : ℚ) : ℝ)| ≤ ((0 : ℚ) : ℝ) :=
+  permutationEntropy_within (n := 6)
+    (fractions := [1])
+    (bounds := [((0 : ℚ), (0 : ℚ))])
+    (count := ((17917594692280550008124773 / 10000000000000000000000000 : ℚ), (8958797346140275004062387 / 5000000000000000000000000 : ℚ)))
+    (by decide +kernel) (by decide +kernel)
+    (.cons between_log_one .nil)
+    logarithm_of_6_over_1 (by decide +kernel) (by decide +kernel)
+
 def eight_powers_two_of_0 : List ℚ :=
   [(5404319552844595 / 9007199254740992 : ℚ), (0 : ℚ),
     (2589569785738035 / 1125899906842624 : ℚ), (5404319552844595 / 36028797018963968 : ℚ),
@@ -319,16 +394,6 @@ theorem spectral_entropy_share_0_six_equal_powers :
   have upper : Real.log (166666666666666666666666666667 / 1000000000000000000000000000000) ≤ (-17917594692280550008124773 / 10000000000000000000000000 : ℝ) := by
     leancert (taylorDepth := 70) (trust := kernel)
   exact between_log (below := 83333333333333333333333333333 / 500000000000000000000000000000) (above := 166666666666666666666666666667 / 1000000000000000000000000000000) (by decide +kernel) (by decide +kernel)
-    (by push_cast; exact lower) (by push_cast; exact upper)
-
-set_option maxHeartbeats 0 in
-theorem logarithm_of_6_over_1 :
-    Between (Real.log ((6 : ℚ) : ℝ)) ((17917594692280550008124773 / 10000000000000000000000000 : ℚ), (8958797346140275004062387 / 5000000000000000000000000 : ℚ)) := by
-  have lower : (17917594692280550008124773 / 10000000000000000000000000 : ℝ) ≤ Real.log (6) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  have upper : Real.log (6) ≤ (8958797346140275004062387 / 5000000000000000000000000 : ℝ) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  exact between_log (below := 6) (above := 6) (by decide +kernel) (by decide +kernel)
     (by push_cast; exact lower) (by push_cast; exact upper)
 
 theorem spectral_entropy_six_equal_powers :

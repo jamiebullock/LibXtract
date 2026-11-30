@@ -973,7 +973,7 @@ Sources:
 - Origin: Bandt and Pompe (2002). "Permutation entropy: a natural complexity measure for time series". Physical Review Letters 88(17), section II, and section III for the normalisation. <a href="https://doi.org/10.1103/PhysRevLett.88.174102">doi:10.1103/PhysRevLett.88.174102</a>
 - Formulation: Cao, Tung, Gao, Protopopescu and Hively (2004). "Detecting dynamical changes in time series using the permutation entropy". Physical Review E 70(4), section II, the delay and the order of equal values. <a href="https://doi.org/10.1103/PhysRevE.70.046217">doi:10.1103/PhysRevE.70.046217</a>
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_lempel_ziv_complexity Lempel-Ziv Complexity
 
