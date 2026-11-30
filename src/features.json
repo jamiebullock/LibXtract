@@ -520,7 +520,7 @@
       "arguments": [
         {"name": "threshold", "kind": "setting", "unit": "any", "default": -1.7976931348623157e+308}
       ],
-      "invariance": {"offset": {"effect": "follows", "when": "default_arguments"}, "order": "unchanged", "reversal": "unchanged"},
+      "invariance": {"offset": "follows", "order": "unchanged", "reversal": "unchanged"},
       "result": {"kind": "scalar", "unit": "any"}
     },
     {

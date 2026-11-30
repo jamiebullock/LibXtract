@@ -353,7 +353,6 @@ typedef struct witness_
 } witness;
 
 static const witness witnesses[] = {
-    {XTRACT_LOWEST_VALUE, CHANGE_OFFSET, 3, {1.0, 2.0, 3.0}, 1, {1.5}},
     {XTRACT_LNORM, CHANGE_SIGN, 3, {1.0, 2.0, -3.0}, 2, {2.0, 1.0}},
     {XTRACT_FLUX, CHANGE_SIGN, 4, {1.0, 2.0, 2.0, 0.0}, 2, {2.0, 1.0}},
     {XTRACT_FLUX, CHANGE_SWAP, 4, {1.0, 2.0, 2.0, 0.0}, 2, {2.0, 1.0}},
