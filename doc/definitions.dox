@@ -1145,12 +1145,12 @@ Validation level 3, certified.
 
 xtract_spectral_contrast()
 
-\f[ SC_j = \ln \frac{\frac{1}{a_j} \sum_{i=1}^{a_j} x_{j,(|B_j|-i+1)}}{\frac{1}{a_j} \sum_{i=1}^{a_j} x_{j,(i)}}, \quad a_j = \max(1, \lfloor \alpha |B_j| + \tfrac{1}{2} \rfloor), \quad B_0 = \{k : f_k < e\}, \; B_j = \{k : 2^{j-1} e \le f_k < 2^j e\}, \; B_K = \{k : f_k \ge 2^{K-1} e\}, \quad x_{j,(i)} \text{ the coefficients of } B_j \text{ in ascending order}, \; j = 0, \dots, K \f]
+\f[ SC_j = \ln \frac{\frac{1}{a_j} \sum_{i=1}^{a_j} x_{j,(|B_j|-i+1)}}{\frac{1}{a_j} \sum_{i=1}^{a_j} x_{j,(i)}}, \quad a_j = \max(1, \lfloor \alpha |B_j| + \tfrac{1}{2} \rfloor), \quad B_0 = \{k : 0 \le f_k < e\}, \; B_j = \{k : 2^{j-1} e \le f_k < 2^j e\}, \; B_K = \{k : f_k \ge 2^{K-1} e\}, \quad x_{j,(i)} \text{ the coefficients of } B_j \text{ in ascending order}, \; j = 0, \dots, K \f]
 
 Sources:
 - Origin: Jiang, Lu, Zhang, Tao and Cai (2002). "Music type classification by spectral contrast feature". Proceedings of the IEEE International Conference on Multimedia and Expo 2002, equations 1 to 3. <a href="https://doi.org/10.1109/ICME.2002.1035731">doi:10.1109/ICME.2002.1035731</a>
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_chroma Chroma
 

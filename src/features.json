@@ -1458,9 +1458,9 @@
       "name": "spectral_contrast",
       "title": "Spectral Contrast",
       "description": "Extract the spectral contrast of a spectrum",
-      "definition": "SC_j = \\ln \\frac{\\frac{1}{a_j} \\sum_{i=1}^{a_j} x_{j,(|B_j|-i+1)}}{\\frac{1}{a_j} \\sum_{i=1}^{a_j} x_{j,(i)}}, \\quad a_j = \\max(1, \\lfloor \\alpha |B_j| + \\tfrac{1}{2} \\rfloor), \\quad B_0 = \\{k : f_k < e\\}, \\; B_j = \\{k : 2^{j-1} e \\le f_k < 2^j e\\}, \\; B_K = \\{k : f_k \\ge 2^{K-1} e\\}, \\quad x_{j,(i)} \\text{ the coefficients of } B_j \\text{ in ascending order}, \\; j = 0, \\dots, K",
+      "definition": "SC_j = \\ln \\frac{\\frac{1}{a_j} \\sum_{i=1}^{a_j} x_{j,(|B_j|-i+1)}}{\\frac{1}{a_j} \\sum_{i=1}^{a_j} x_{j,(i)}}, \\quad a_j = \\max(1, \\lfloor \\alpha |B_j| + \\tfrac{1}{2} \\rfloor), \\quad B_0 = \\{k : 0 \\le f_k < e\\}, \\; B_j = \\{k : 2^{j-1} e \\le f_k < 2^j e\\}, \\; B_K = \\{k : f_k \\ge 2^{K-1} e\\}, \\quad x_{j,(i)} \\text{ the coefficients of } B_j \\text{ in ascending order}, \\; j = 0, \\dots, K",
       "sources": [{"role": "origin", "authors": ["Jiang", "Lu", "Zhang", "Tao", "Cai"], "year": 2002, "title": "Music type classification by spectral contrast feature", "venue": "Proceedings of the IEEE International Conference on Multimedia and Expo 2002", "locator": "equations 1 to 3", "permalink": "doi:10.1109/ICME.2002.1035731"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "spectral", "unit": "any", "accepts": ["magnitude_spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [

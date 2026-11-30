@@ -9,6 +9,7 @@ import XtractSpec.Bark
 import XtractSpec.Certificate
 import XtractSpec.Chroma
 import XtractSpec.Constants
+import XtractSpec.Contrast
 import XtractSpec.Cooccurrence
 import XtractSpec.Correlation
 import XtractSpec.Divergence
@@ -45,6 +46,7 @@ import XtractSpec.Window
 import XtractSpec.Records.Bands
 import XtractSpec.Records.Bark
 import XtractSpec.Records.Chroma
+import XtractSpec.Records.Contrast
 import XtractSpec.Records.Cooccurrence
 import XtractSpec.Records.Correlation
 import XtractSpec.Records.Divergence
