@@ -49,6 +49,27 @@ theorem bins_map {α β : Type*} (f : α → β) (xs : List α) :
     bins (xs.map f) = (bins xs).map (Prod.map f f) := by
   rw [bins, bins, List.length_map, ← List.map_take, ← List.map_drop, List.zip_map]
 
+/-- The frequency that the library writes in an empty bin, with an amplitude of zero. -/
+def emptyFrequency {α : Type*} [Field α] : α := -1
+
+/-- The bins that are not empty: those whose frequency is not below zero. -/
+def presentBins {α : Type*} [Field α] [LinearOrder α] (xs : List α) : List (α × α) :=
+  (bins xs).filter fun bin => decide (0 ≤ bin.2)
+
+theorem presentBins_cast (xs : List ℚ) :
+    presentBins (xs.map (↑) : List ℝ) = (presentBins xs).map (Prod.map (↑) (↑)) := by
+  unfold presentBins
+  rw [bins_map, List.filter_map]
+  congr 1
+  apply List.filter_congr
+  intro bin _
+  simp
+
+/-- A reordering of the bins reorders those that are not empty. -/
+theorem presentBins_perm {xs ys : List ℝ} (h : (bins xs).Perm (bins ys)) :
+    (presentBins xs).Perm (presentBins ys) :=
+  h.filter _
+
 section Field
 
 variable {α : Type*} [Field α]

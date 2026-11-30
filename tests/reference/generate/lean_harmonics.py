@@ -32,7 +32,7 @@ the element nearest it, and its second has none.
 import math
 from fractions import Fraction
 
-from certificates import ROUNDING, Carried, Certificates, cast
+from certificates import EMPTY_FREQUENCY, ROUNDING, Carried, Certificates, cast
 
 SHORT = "eight_elements_100_apart"
 LONG = "twenty_elements_in_decimal"
@@ -171,7 +171,7 @@ def main():
             in_fractions.maxima,
         )
         amplitudes = [Fraction(0)] * half
-        frequencies = [Fraction(0)] * half
+        frequencies = [EMPTY_FREQUENCY] * half
         bounds = [Fraction(0)]
         for n in elements:
             negative = in_fractions.is_maximum(n) and in_fractions.offset(n) < 0

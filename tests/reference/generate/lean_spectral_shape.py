@@ -24,9 +24,9 @@ arithmetic is exact. The second repeats eight coefficients that fall from
 0.9 to 0.05, 1000 harmonics in all.
 
 A spectrum is the coefficients of its bins, then their frequencies. The
-first has five bins: the first of them and one other have a frequency and a
-coefficient of zero, and the four that hold a point have means that are whole
-numbers. The second has the 64 bins of a transform of 128 samples at 44100
+first has five bins: the first is empty, the second has a frequency and
+a coefficient of zero, and the four that hold a point have means that are
+whole numbers. The second has the 64 bins of a transform of 128 samples at 44100
 Hz, from 0 Hz, with a coefficient in bin k of 1 / (k + 1) cut to four decimal
 places.
 """
@@ -44,11 +44,11 @@ SERIES = {
     SHORT: (["6", "3", "0", "2.5", "1.5", "0.25", "2.75"], [], 0),
     LONG: ([], ["0.9", "0.7", "0.5", "0.3", "0.2", "0.1", "0.1", "0.05"], 125),
 }
-SPARSE = "spectrum_with_two_empty_bins"
+SPARSE = "spectrum_with_an_empty_first_bin"
 FALLING = "falling_spectrum_64_bins"
 BIN_WIDTH = Decimal(44100) / 128
 SPECTRA = {
-    SPARSE: (["0", "4", "0", "3", "1"] + ["0", "100", "0", "200", "300"], [], 0),
+    SPARSE: (["0", "0", "4", "3", "1"] + ["-1", "0", "100", "200", "300"], [], 0),
     FALLING: (
         [str(Decimal(10000 // (k + 1)) / 10000) for k in range(64)] + [str(k * BIN_WIDTH) for k in range(64)],
         [],
@@ -201,13 +201,13 @@ def main():
         doubles = out.series(series, prefix, cycle, repeats)
         half = len(doubles) // 2
         bins = list(zip(doubles[:half], doubles[half:]))
-        points = bins[:1] + [(a, f) for a, f in bins[1:] if f != 0 or a != 0]
+        points = [(a, f) for a, f in bins if f >= 0]
         count = len(points)
         slope, of_products, of_squares = slope_roundings(points)
         exact = series == SPARSE
         if exact:
-            # The first bin is a point though it is empty, and the other empty bin is not
-            assert bins[0] == (0, 0) and count == len(bins) - 1
+            # The first bin is empty, and a bin of zero at 0 Hz is a point
+            assert bins[0][1] < 0 and (0, 0) in points and count == len(bins) - 1
             total = sum(a for a, f in points)
             assert (sum(f for a, f in points) / count).denominator == 1 and (total / count).denominator == 1
             assert Fraction(float(1 / total)) == 1 / total

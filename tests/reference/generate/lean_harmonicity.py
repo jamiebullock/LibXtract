@@ -17,16 +17,15 @@ theorem says that an expected value is the value of the feature's
 definition, or within half a unit in its last place of it. This script only
 proposes the values; run `lake build` in spec to have them checked.
 
-The first set has seven peaks against a fundamental of 100 Hz: one below half
-the fundamental, one with an amplitude of zero, one half way between two
-harmonics and one on a harmonic. Every value is a multiple of 1/4, on which
+The first set has eight elements against a fundamental of 100 Hz: a peak below
+half the fundamental, one with an amplitude of zero, an empty element, a peak half way between two harmonics and one on a harmonic. Every value is a multiple of 1/4, on which
 the library's sums are exact. The second has 100 partials of a fundamental of
 110 Hz, partial k at 110 k + 0.37 k^2 Hz with an amplitude of 1 / k cut to
 four decimal places. The third has eight elements in the order of their
 frequencies against a fundamental of 100 Hz: two pairs of peaks at one
 harmonic each, the larger first in one pair and second in the other, a peak
-half way between two harmonics, and an element with a coefficient and a
-frequency of zero, which is not a peak.
+half way between two harmonics, and an empty element with a coefficient left
+in it.
 """
 
 import math
@@ -42,7 +41,7 @@ FUNDAMENTAL = {SHORT: 100.0, LONG: 110.0, PAIRED: 100.0}
 # A series is a prefix, then a cycle taken a number of times
 SERIES = {
     SHORT: (
-        ["1", "0.5", "0", "2", "0.5", "1", "0.25"] + ["30", "100", "150", "210", "250", "290", "410"],
+        ["1", "0.5", "0", "0", "2", "0.5", "1", "0.25"] + ["30", "100", "150", "-1", "210", "250", "290", "410"],
         [],
         0,
     ),
@@ -53,7 +52,7 @@ SERIES = {
         0,
     ),
     PAIRED: (
-        ["1", "0.5", "2", "1", "8", "0.5", "0.25", "4"] + ["30", "100", "190", "210", "0", "250", "290", "310"],
+        ["1", "0.5", "2", "1", "8", "0.5", "0.25", "4"] + ["30", "100", "190", "210", "-1", "250", "290", "310"],
         [],
         0,
     ),
@@ -84,13 +83,15 @@ def main():
             assert exact or abs(f / fundamental + Fraction(1, 2) - round(f / fundamental + Fraction(1, 2))) > 4 * ROUNDING * (
                 f / fundamental
             )
-            if a != 0 and number != 0:
+            if number >= 1:
                 partials.append((a, f, number))
         count = len(partials)
         distances = sum(abs(f - number * fundamental) * a**2 for a, f, number in partials)
         squares = sum(a**2 for a, f, number in partials)
         value = 2 * distances / (fundamental * squares)
         if exact:
+            # An empty element and a peak below half the fundamental are not partials
+            assert any(f < 0 for f in frequencies[series]) and count == len(amplitudes[series]) - 2
             # Multiples of 1/16 whose sum is below 2^53 sixteenths, and a
             # half way frequency whose quotient is a double
             assert all((4 * x).denominator == 1 for x in amplitudes[series] + frequencies[series])
@@ -130,10 +131,10 @@ def main():
         kept = {}
         total = Fraction(0)
         # The library is given frequencies that do not fall
-        sounding = [f for f in frequencies[series] if f != 0]
+        sounding = [f for f in frequencies[series] if f >= 0]
         assert sounding == sorted(sounding) and all(a >= 0 for a in amplitudes[series])
         for a, f in zip(amplitudes[series], frequencies[series]):
-            if f == 0:
+            if f < 0:
                 continue
             total += a
             ratio = f / fundamental

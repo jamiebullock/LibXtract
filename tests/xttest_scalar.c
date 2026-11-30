@@ -2012,9 +2012,11 @@ UTEST(scalar, noisiness_does_not_count_a_peak_nearest_to_harmonic_number_0_as_a_
 UTEST(scalar, noisiness_passes_over_elements_that_hold_no_peak)
 {
     /* The peaks of the test above in the layout of xtract_peak_spectrum(),
-     * with an amplitude left in an element that has no frequency. */
+     * with an amplitude left in an element that has no frequency. Any
+     * frequency below 0 marks such an element. */
+    const double empty = XTRACT_EMPTY_FREQUENCY;
     double data[] = {0.0, 1.0, 9.0, 1.5, 0.0, 0.5, 1.0, 0.0,
-                     0.0, 100.0, 0.0, 150.0, 0.0, 260.0, 305.0, 0.0};
+                     empty, 100.0, empty, 150.0, -0.5, 260.0, 305.0, -DBL_MAX};
     double argv[] = {100.0, 0.1};
     double result = 0.0;
 
@@ -2022,9 +2024,20 @@ UTEST(scalar, noisiness_passes_over_elements_that_hold_no_peak)
     CHECK_REL(result, 0.5, EPSILON);
 }
 
+UTEST(scalar, noisiness_counts_a_peak_at_0_hz_with_the_peaks_that_are_not_harmonics)
+{
+    double data[] = {1.0, 3.0,
+                     0.0, 100.0};
+    double argv[] = {100.0, 0.1};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_noisiness(NULL, data, 4, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 0.25, EPSILON);
+}
+
 UTEST(scalar, noisiness_of_no_peaks_or_a_fundamental_of_0_gives_no_result)
 {
-    double empty[] = {0.0, 0.0, 0.0, 0.0};
+    double empty[] = {0.0, 0.0, XTRACT_EMPTY_FREQUENCY, XTRACT_EMPTY_FREQUENCY};
     double silent[] = {0.0, 0.0, 100.0, 200.0};
     double peaks[] = {1.0, 1.0, 100.0, 150.0};
     double argv[] = {100.0, 0.1};
@@ -2082,11 +2095,10 @@ UTEST(scalar, noisiness_rejects_an_odd_or_short_input_and_out_of_range_arguments
     result = 99.0;
 }
 
-UTEST(scalar, noisiness_rejects_a_frequency_that_is_negative_nan_or_lower_than_one_before_it)
+UTEST(scalar, noisiness_rejects_a_frequency_that_is_nan_or_lower_than_one_before_it)
 {
     double descending[] = {1.0, 1.0, 1.0, 100.0, 300.0, 200.0};
-    double across_an_empty_element[] = {1.0, 0.0, 1.0, 300.0, 0.0, 200.0};
-    double negative[] = {1.0, 1.0, -100.0, 200.0};
+    double across_an_empty_element[] = {1.0, 0.0, 1.0, 300.0, XTRACT_EMPTY_FREQUENCY, 200.0};
     double not_a_number[] = {1.0, 1.0, 1.0, 100.0, NAN, 200.0};
     double argv[] = {100.0, 0.1};
     double result = 99.0;
@@ -2095,9 +2107,6 @@ UTEST(scalar, noisiness_rejects_a_frequency_that_is_negative_nan_or_lower_than_o
     ASSERT_EQ(result, 0.0);
     result = 99.0;
     ASSERT_EQ(xtract_noisiness(NULL, across_an_empty_element, 6, argv, &result), XTRACT_ARGUMENT_ERROR);
-    ASSERT_EQ(result, 0.0);
-    result = 99.0;
-    ASSERT_EQ(xtract_noisiness(NULL, negative, 4, argv, &result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result, 0.0);
     result = 99.0;
     ASSERT_EQ(xtract_noisiness(NULL, not_a_number, 6, argv, &result), XTRACT_ARGUMENT_ERROR);
@@ -2288,21 +2297,39 @@ UTEST(scalar, spectral_slope_known_value)
 
 UTEST(scalar, spectral_slope_of_packed_peaks_is_that_of_the_peaks_alone)
 {
-    /* Three peaks among empty elements, as xtract_peak_spectrum() gives
-     * them. xtract_packed() moves them to the start and leaves elements of
-     * 0 after them, which hold no point of the line. */
+    /* Three peaks among empty elements, the first element one of them, as
+     * xtract_peak_spectrum() gives them. xtract_packed() moves the peaks to
+     * the start and leaves the empty elements after them. No empty element
+     * holds a point of the line, wherever it stands. */
+    const double empty = XTRACT_EMPTY_FREQUENCY;
     double sparse[] = {0.0, 3.0, 0.0, 2.0, 0.0, 0.0, 0.5, 0.0,
-                       0.0, 100.0, 0.0, 250.0, 0.0, 0.0, 700.0, 0.0};
+                       empty, 100.0, empty, 250.0, empty, empty, 700.0, empty};
     double peaks[] = {3.0, 2.0, 0.5,
                       100.0, 250.0, 700.0};
     double packed[16];
-    double alone = 0.0, result = 0.0;
+    double alone = 0.0, among = 0.0, result = 0.0;
 
     ASSERT_EQ(xtract_packed(NULL, sparse, 16, NULL, packed), XTRACT_SUCCESS);
     ASSERT_EQ(xtract_spectral_slope(NULL, peaks, 6, NULL, &alone), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_spectral_slope(NULL, sparse, 16, NULL, &among), XTRACT_SUCCESS);
     ASSERT_EQ(xtract_spectral_slope(NULL, packed, 16, NULL, &result), XTRACT_SUCCESS);
 
     ASSERT_LT(alone, 0.0);
+    CHECK_REL(among, alone, 1e-12);
+    CHECK_REL(result, alone, 1e-12);
+}
+
+UTEST(scalar, spectral_slope_takes_any_frequency_below_0_as_an_empty_element)
+{
+    double peaks[] = {3.0, 2.0, 0.5,
+                      100.0, 250.0, 700.0};
+    double marked[] = {9.0, 3.0, 2.0, 9.0, 0.5,
+                       -0.25, 100.0, 250.0, -DBL_MAX, 700.0};
+    double alone = 0.0, result = 0.0;
+
+    ASSERT_EQ(xtract_spectral_slope(NULL, peaks, 6, NULL, &alone), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_spectral_slope(NULL, marked, 10, NULL, &result), XTRACT_SUCCESS);
+
     CHECK_REL(result, alone, 1e-12);
 }
 
@@ -2320,18 +2347,23 @@ UTEST(scalar, spectral_slope_counts_an_element_with_a_frequency_and_a_coefficien
     CHECK_REL(result, 1.0 / 3000.0, 1e-9);
 }
 
-UTEST(scalar, spectral_slope_counts_a_first_element_that_is_0_in_both_halves)
+UTEST(scalar, spectral_slope_counts_an_element_of_0_at_0_hz_wherever_it_stands)
 {
     /* The point at 0 Hz with a coefficient of 0 pulls the line up from
      * the flat one through the other two points. */
-    double data[] = {0.0, 1.0, 1.0,
-                     0.0, 100.0, 200.0};
+    double first[] = {0.0, 1.0, 1.0,
+                      0.0, 100.0, 200.0};
+    double last[] = {1.0, 1.0, 0.0,
+                     100.0, 200.0, 0.0};
     double result = 0.0;
 
-    ASSERT_EQ(xtract_spectral_slope(NULL, data, 6, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_spectral_slope(NULL, first, 6, NULL, &result), XTRACT_SUCCESS);
 
     /* F = 300, A = 2, FA = 300, sum of f^2 = 50000
      * slope = (1/2) * (3 * 300 - 300 * 2) / (3 * 50000 - 300 * 300) = 1/400 */
+    CHECK_REL(result, 1.0 / 400.0, 1e-9);
+
+    ASSERT_EQ(xtract_spectral_slope(NULL, last, 6, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 1.0 / 400.0, 1e-9);
 }
 
@@ -2341,7 +2373,7 @@ UTEST(scalar, spectral_slope_of_frequencies_that_are_large_beside_their_spread)
      * the frequencies cannot hold their spread; their deviations from the
      * mean can. slope = (1/3) * (d/2) / (d^2/2) = 1 / (3d) = 8192 / 3 */
     double data[] = {1.0, 2.0, 0.0,
-                     16384.0, 16384.0001220703125, 0.0};
+                     16384.0, 16384.0001220703125, XTRACT_EMPTY_FREQUENCY};
     double result = 0.0;
 
     ASSERT_EQ(xtract_spectral_slope(NULL, data, 6, NULL, &result), XTRACT_SUCCESS);
@@ -2376,13 +2408,24 @@ UTEST(scalar, spectral_slope_of_points_at_one_frequency_gives_no_result)
     ASSERT_EQ(result, 0.0);
 }
 
-UTEST(scalar, spectral_slope_of_one_point_after_the_empty_elements_gives_no_result)
+UTEST(scalar, spectral_slope_of_one_point_or_none_among_the_empty_elements_gives_no_result)
 {
-    double data[] = {2.0, 0.0, 0.0,
-                     100.0, 0.0, 0.0};
+    const double empty = XTRACT_EMPTY_FREQUENCY;
+    double first[] = {2.0, 0.0, 0.0,
+                      100.0, empty, empty};
+    double second[] = {0.0, 2.0, 0.0,
+                       empty, 100.0, empty};
+    double none[] = {0.0, 0.0, 0.0,
+                     empty, empty, empty};
     double result = 99.0;
 
-    ASSERT_EQ(xtract_spectral_slope(NULL, data, 6, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_spectral_slope(NULL, first, 6, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+    result = 99.0;
+    ASSERT_EQ(xtract_spectral_slope(NULL, second, 6, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+    result = 99.0;
+    ASSERT_EQ(xtract_spectral_slope(NULL, none, 6, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
 }
 
@@ -3375,24 +3418,38 @@ UTEST(scalar, spectral_inharmonicity_leaves_out_a_peak_below_half_the_fundamenta
     ASSERT_EQ(result, 0.0);
 }
 
-UTEST(scalar, spectral_inharmonicity_leaves_out_peaks_from_minus_half_to_below_half_the_fundamental)
+UTEST(scalar, spectral_inharmonicity_counts_a_peak_at_half_the_fundamental_and_no_empty_element)
 {
     /* Both peaks have coefficient 1 and the one at 200 Hz is on its multiple,
      * so the result is 2 d / (200 * 2) for the distance d of the other peak
      * from its multiple when that peak counts, and 0 when it is left out.
-     * A peak at half the fundamental is harmonic 1, d = 100 Hz */
+     * A peak at half the fundamental is harmonic 1, d = 100 Hz. An element
+     * with a frequency below 0 is empty whatever its coefficient */
     double fund = 200.0;
     double result = -1.0;
     double at_half[] = {1.0, 1.0, 100.0, 200.0};
-    double at_minus_half[] = {1.0, 1.0, -100.0, 200.0};
-    double inside[] = {1.0, 1.0, -50.0, 200.0};
+    double empty[] = {1.0, 1.0, XTRACT_EMPTY_FREQUENCY, 200.0};
+    double far_below[] = {1.0, 1.0, -350.0, 200.0};
 
     ASSERT_EQ(xtract_spectral_inharmonicity(NULL, at_half, 4, &fund, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 0.5, EPSILON);
-    ASSERT_EQ(xtract_spectral_inharmonicity(NULL, at_minus_half, 4, &fund, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_spectral_inharmonicity(NULL, empty, 4, &fund, &result), XTRACT_SUCCESS);
     ASSERT_EQ(result, 0.0);
-    ASSERT_EQ(xtract_spectral_inharmonicity(NULL, inside, 4, &fund, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_spectral_inharmonicity(NULL, far_below, 4, &fund, &result), XTRACT_SUCCESS);
     ASSERT_EQ(result, 0.0);
+}
+
+UTEST(scalar, spectral_inharmonicity_is_unchanged_by_a_peak_with_a_coefficient_of_0)
+{
+    double fund = 100.0;
+    double with = -1.0, without = -1.0;
+    double peaks[] = {1.0, 2.0, 100.0, 205.0};
+    double and_a_silent_one[] = {1.0, 0.0, 2.0, 100.0, 150.0, 205.0};
+
+    ASSERT_EQ(xtract_spectral_inharmonicity(NULL, peaks, 4, &fund, &without), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_spectral_inharmonicity(NULL, and_a_silent_one, 6, &fund, &with), XTRACT_SUCCESS);
+    ASSERT_GT(without, 0.0);
+    ASSERT_EQ(with, without);
 }
 
 UTEST(scalar, spectral_inharmonicity_zero_fundamental)

@@ -637,36 +637,36 @@ int xtract_peak_spectrum(xtract_context *ctx, const double *data, const int N, c
 
     threshold *= .01 * max;
 
-    result[0] = 0;
-    result[N] = 0;
-
-    for (n = 1; n < N; n++)
+    for (n = 0; n < N; n++)
     {
-        if (data[n] >= threshold)
+        if (n >= 1 && n + 1 < N && data[n] >= threshold && data[n] > data[n - 1] && data[n] > data[n + 1])
         {
-            if (data[n] > data[n - 1] && n + 1 < N && data[n] > data[n + 1])
-            {
-                y = data[n - 1];
-                y2 = data[n];
-                y3 = data[n + 1];
-                p = parabola_offset(y, y2, y3);
-                result[N + n] = q * (n + p);
-                result[n] = y2 - .25 * (y - y3) * p;
-            }
-            else
-            {
-                result[n] = 0;
-                result[N + n] = 0;
-            }
+            y = data[n - 1];
+            y2 = data[n];
+            y3 = data[n + 1];
+            p = parabola_offset(y, y2, y3);
+            result[N + n] = q * (n + p);
+            result[n] = y2 - .25 * (y - y3) * p;
         }
         else
         {
-            result[n] = 0;
-            result[N + n] = 0;
+            result[n] = 0.0;
+            result[N + n] = XTRACT_EMPTY_FREQUENCY;
         }
     }
 
     return XTRACT_SUCCESS;
+}
+
+static void write_empty_elements(double *result, const int M)
+{
+    int n;
+
+    for (n = 0; n < M; n++)
+    {
+        result[n] = 0.0;
+        result[M + n] = XTRACT_EMPTY_FREQUENCY;
+    }
 }
 
 static int is_local_maximum(const double *amps, const int n, const int M)
@@ -751,7 +751,7 @@ int xtract_harmonic_spectrum(xtract_context *ctx, const double *data, const int 
             return XTRACT_ARGUMENT_ERROR;
     }
 
-    memset(result, 0, N * sizeof(double));
+    write_empty_elements(result, M);
 
     if (f0 == 0.0)
         return XTRACT_NO_RESULT;
@@ -808,7 +808,7 @@ int xtract_harmonic_spectrum(xtract_context *ctx, const double *data, const int 
 
     if (n < M || !written)
     {
-        memset(result, 0, N * sizeof(double));
+        write_empty_elements(result, M);
         return XTRACT_NO_RESULT;
     }
 
@@ -826,7 +826,7 @@ int xtract_packed(xtract_context *ctx, const double *data, const int N, const vo
     kept = 0;
     for (n = 0; n < M; n++)
     {
-        if (!data[n])
+        if (xtract_is_empty_frequency(data[M + n]))
             continue;
         result[kept] = data[n];
         result[M + kept] = data[M + n];
@@ -834,7 +834,10 @@ int xtract_packed(xtract_context *ctx, const double *data, const int N, const vo
     }
 
     for (n = kept; n < M; n++)
-        result[n] = result[M + n] = 0.0;
+    {
+        result[n] = 0.0;
+        result[M + n] = XTRACT_EMPTY_FREQUENCY;
+    }
 
     return XTRACT_SUCCESS;
 }

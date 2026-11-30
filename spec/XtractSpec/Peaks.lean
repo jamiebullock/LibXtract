@@ -20,8 +20,10 @@ spectrum of doubles exactly.
 
 `peakSpectrum` is stated for any bin spacing and any threshold. The library
 refuses a bin spacing that is not above zero and a threshold that is not
-from 0 to 100. `packed` leaves out the last value of an odd count of values,
-and the library refuses an odd count.
+from 0 to 100. An empty bin has an amplitude of zero and the
+frequency `emptyFrequency`, and `packed` takes every bin whose frequency is
+below zero as one. `packed` leaves out the last value of an odd count of
+values, and the library refuses an odd count.
 -/
 
 namespace XtractSpec
@@ -59,11 +61,11 @@ def peakAmplitude (xs : List α) (limit : α) (n : ℕ) : α :=
   else 0
 
 /-- The frequency of the vertex of the parabola through a peak and the values either side of
-it, and zero where the value at the index `n` is not a peak. -/
+it, and that of an empty bin where the value at the index `n` is not a peak. -/
 def peakFrequency (xs : List α) (spacing limit : α) (n : ℕ) : α :=
   if IsPeakAt xs limit n then
     spacing * ((n : α) + vertexOffset (xs.getD (n - 1) 0) (xs.getD n 0) (xs.getD (n + 1) 0))
-  else 0
+  else emptyFrequency
 
 /-- The amplitude of the peak at each bin, then the frequency of the peak at each bin, where
 the bins are `spacing` apart and `threshold` is the share of the largest coefficient, in
@@ -72,23 +74,15 @@ def peakSpectrum (xs : List α) (spacing threshold : α) : List α :=
   (List.range xs.length).map (peakAmplitude xs (peakLimit xs threshold)) ++
     (List.range xs.length).map (peakFrequency xs spacing (peakLimit xs threshold))
 
-end Ordered
-
-section Field
-
-variable {α : Type*} [Field α] [DecidableEq α]
-
-/-- The bins whose amplitude is not zero, in their order. -/
-def sounding (xs : List α) : List (α × α) :=
-  (bins xs).filter fun bin => decide (bin.1 ≠ 0)
-
-/-- The amplitudes that are not zero, in their order, then a zero for each one that is, and
-then the frequencies of the same bins and as many zeros. -/
+/-- The amplitudes of the bins that are not empty, in their order, then a zero for each empty
+bin, and then the frequencies of the same bins and for each of the others the
+frequency of an empty bin. -/
 def packed (xs : List α) : List α :=
-  (sounding xs).map Prod.fst ++ List.replicate (xs.length / 2 - (sounding xs).length) 0 ++
-    ((sounding xs).map Prod.snd ++ List.replicate (xs.length / 2 - (sounding xs).length) 0)
+  (presentBins xs).map Prod.fst ++ List.replicate (xs.length / 2 - (presentBins xs).length) 0 ++
+    ((presentBins xs).map Prod.snd ++
+      List.replicate (xs.length / 2 - (presentBins xs).length) emptyFrequency)
 
-end Field
+end Ordered
 
 /-!
 ## The parabola
@@ -151,7 +145,7 @@ theorem peakAmplitude_cast (xs : List ℚ) (limit : ℚ) (n : ℕ) :
 theorem peakFrequency_cast (xs : List ℚ) (spacing limit : ℚ) (n : ℕ) :
     peakFrequency (xs.map (↑) : List ℝ) (spacing : ℝ) (limit : ℝ) n =
       ((peakFrequency xs spacing limit n : ℚ) : ℝ) := by
-  unfold peakFrequency
+  unfold peakFrequency emptyFrequency
   simp only [isPeakAt_cast, getD_cast, vertexOffset_cast]
   split_ifs <;> push_cast <;> rfl
 
@@ -168,23 +162,9 @@ theorem peakSpectrum_cast (xs : List ℚ) (spacing threshold : ℚ) :
     intro n _
     exact peakFrequency_cast xs spacing _ n
 
-theorem bins_cast (xs : List ℚ) :
-    bins (xs.map (↑) : List ℝ) = (bins xs).map (Prod.map (↑) (↑)) := by
-  unfold bins
-  rw [List.length_map, ← List.map_take, ← List.map_drop, List.zip_map]
-
-theorem sounding_cast (xs : List ℚ) :
-    sounding (xs.map (↑) : List ℝ) = (sounding xs).map (Prod.map (↑) (↑)) := by
-  have same : ((fun bin : ℝ × ℝ => decide (bin.1 ≠ 0)) ∘ Prod.map ((↑) : ℚ → ℝ) ((↑) : ℚ → ℝ)) =
-      fun bin : ℚ × ℚ => decide (bin.1 ≠ 0) := by
-    funext bin
-    simp
-  unfold sounding
-  rw [bins_cast, List.filter_map, same]
-
 theorem packed_cast (xs : List ℚ) : packed (xs.map (↑) : List ℝ) = (packed xs).map (↑) := by
   unfold packed
-  rw [sounding_cast]
-  simp [Function.comp_def]
+  rw [presentBins_cast]
+  simp [Function.comp_def, emptyFrequency]
 
 end XtractSpec

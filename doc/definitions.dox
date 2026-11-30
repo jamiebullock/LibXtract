@@ -316,7 +316,7 @@ Validation level 3, certified.
 
 xtract_noisiness()
 
-\f[ \frac{\sum_{k \notin H} P_k}{\sum_k P_k} \text{ over the peaks with } f_k \ne 0, \quad H = \text{for each } h \ge 1 \text{, the largest peak } k \text{ with } \mathrm{round}(f_k / f_0) = h \text{ and } |f_k / f_0 - h| \le t \f]
+\f[ \frac{\sum_{k \notin H} P_k}{\sum_k P_k} \text{ over the peaks with } f_k \ge 0, \quad H = \text{for each } h \ge 1 \text{, the largest peak } k \text{ with } \mathrm{round}(f_k / f_0) = h \text{ and } |f_k / f_0 - h| \le t \f]
 
 Sources:
 - Origin: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 7.1.2
@@ -337,7 +337,7 @@ Validation level 3, certified.
 
 xtract_spectral_inharmonicity()
 
-\f[ \frac{2}{f_0} \frac{\sum_k |f_k - h_k f_0| \, a_k^2}{\sum_k a_k^2}, \quad h_k = \mathrm{round}(f_k / f_0), \text{ over the peaks with } a_k \ne 0 \text{ and } h_k \ne 0 \f]
+\f[ \frac{2}{f_0} \frac{\sum_k |f_k - h_k f_0| \, a_k^2}{\sum_k a_k^2}, \quad h_k = \mathrm{round}(f_k / f_0) \text{ (the higher of two whole numbers equally near)}, \text{ over the peaks with } h_k \ge 1 \f]
 
 Sources:
 - Origin: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 7.1.3
@@ -371,7 +371,7 @@ Validation level 0, not checked.
 
 xtract_spectral_slope()
 
-\f[ \frac{1}{\sum_k a_k} \frac{\sum_k (f_k - \bar{f})(a_k - \bar{a})}{\sum_k (f_k - \bar{f})^2}, \text{ over } k = 0 \text{ and the } k \text{ with } f_k \ne 0 \text{ or } a_k \ne 0 \f]
+\f[ \frac{1}{\sum_k a_k} \frac{\sum_k (f_k - \bar{f})(a_k - \bar{a})}{\sum_k (f_k - \bar{f})^2}, \text{ over the } k \text{ with } f_k \ge 0 \f]
 
 Sources:
 - Origin: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 6.1.5
@@ -583,7 +583,7 @@ Validation level 3, certified.
 
 xtract_peak_spectrum()
 
-\f[ T = \frac{t}{100} \max(0, \max_{1 \le n < N} a_n); \text{ for } 1 \le n \le N-2 \text{ with } a_n \ge T, \; a_n > a_{n-1}, \; a_n > a_{n+1}: \; p = \frac{1}{2} \frac{a_{n-1} - a_{n+1}}{a_{n-1} - 2 a_n + a_{n+1}}, \; r_n = a_n - \frac{1}{4}(a_{n-1} - a_{n+1}) p, \; r_{N+n} = \Delta f (n + p); \text{ every other } r_n = r_{N+n} = 0, \quad \Delta f, t \text{ the bin spacing and threshold given in argv} \f]
+\f[ T = \frac{t}{100} \max(0, \max_{1 \le n < N} a_n); \text{ for } 1 \le n \le N-2 \text{ with } a_n \ge T, \; a_n > a_{n-1}, \; a_n > a_{n+1}: \; p = \frac{1}{2} \frac{a_{n-1} - a_{n+1}}{a_{n-1} - 2 a_n + a_{n+1}}, \; r_n = a_n - \frac{1}{4}(a_{n-1} - a_{n+1}) p, \; r_{N+n} = \Delta f (n + p); \text{ every other } r_n = 0, \; r_{N+n} = -1, \quad \Delta f, t \text{ the bin spacing and threshold given in argv} \f]
 
 Sources:
 - Origin: Smith and Serra (1987). "PARSHL: an analysis/synthesis program for non-harmonic sounds based on a sinusoidal representation". Technical report STAN-M-43, CCRMA, Stanford University, section 5, equations 12 to 14. <a href="https://ccrma.stanford.edu/files/papers/stanm43.pdf">https://ccrma.stanford.edu/files/papers/stanm43.pdf</a>
@@ -638,7 +638,7 @@ Validation level 0, not checked.
 
 xtract_harmonic_spectrum()
 
-\f[ h_n = \operatorname{round}(f_n / f_0) \text{ (the higher of two whole numbers equally near)}, \quad H = h_{M-1}; \text{ for each harmonic } h = 1, \dots, H, \; n_h \text{ is the element with } h_n = h \text{ nearest to } h f_0 \text{ (the lower on a tie)}, \text{ and } h \text{ takes the local maximum } n \text{ with } h_n = h \text{ and } |h - f_n/f_0| \le t \text{ that has the largest } \hat a_n \text{ (the lowest on a tie)}, \text{ or } n_h \text{ when there is no such local maximum}; \text{ a local maximum is an } n \text{ with } 1 \le n \le M-2, \; a_n > a_{n-1}, \; a_n > a_{n+1}, \text{ for which } p = \frac{1}{2} \frac{a_{n-1} - a_{n+1}}{a_{n-1} - 2 a_n + a_{n+1}}, \; \hat a_n = a_n - \frac{1}{4}(a_{n-1} - a_{n+1}) p, \; \hat f_n = f_n + p (f_n - f_{n-1}) \text{ if } p < 0 \text{ and } f_n + p (f_{n+1} - f_n) \text{ if not}; \text{ for any other } n, \; \hat a_n = a_n, \; \hat f_n = f_n; \text{ harmonic } h \text{ lies among the elements when } |f_{n_h} - h f_0| \text{ is at most half the distance from } f_{n_h} \text{ to the next element on the side of } h f_0 \text{ (to its only neighbour for the first or the last element, and a distance of 0 for a single element)}, \text{ and } H \text{ takes no element when it does not}; \; r_n = \hat a_n \text{ (DBL\_MIN if 0)}, \; r_{M+n} = \hat f_n \text{ for each element taken}, \text{ every other element 0}, \quad a_n = x_n, \; f_n = x_{M+n}, \; M = N/2, \quad f_0, t \text{ the fundamental and threshold given in argv}; \text{ no result when } f_0 = 0, \text{ when a harmonic below } H \text{ has no element or does not lie among the elements, or when no harmonic takes an element} \f]
+\f[ h_n = \operatorname{round}(f_n / f_0) \text{ (the higher of two whole numbers equally near)}, \quad H = h_{M-1}; \text{ for each harmonic } h = 1, \dots, H, \; n_h \text{ is the element with } h_n = h \text{ nearest to } h f_0 \text{ (the lower on a tie)}, \text{ and } h \text{ takes the local maximum } n \text{ with } h_n = h \text{ and } |h - f_n/f_0| \le t \text{ that has the largest } \hat a_n \text{ (the lowest on a tie)}, \text{ or } n_h \text{ when there is no such local maximum}; \text{ a local maximum is an } n \text{ with } 1 \le n \le M-2, \; a_n > a_{n-1}, \; a_n > a_{n+1}, \text{ for which } p = \frac{1}{2} \frac{a_{n-1} - a_{n+1}}{a_{n-1} - 2 a_n + a_{n+1}}, \; \hat a_n = a_n - \frac{1}{4}(a_{n-1} - a_{n+1}) p, \; \hat f_n = f_n + p (f_n - f_{n-1}) \text{ if } p < 0 \text{ and } f_n + p (f_{n+1} - f_n) \text{ if not}; \text{ for any other } n, \; \hat a_n = a_n, \; \hat f_n = f_n; \text{ harmonic } h \text{ lies among the elements when } |f_{n_h} - h f_0| \text{ is at most half the distance from } f_{n_h} \text{ to the next element on the side of } h f_0 \text{ (to its only neighbour for the first or the last element, and a distance of 0 for a single element)}, \text{ and } H \text{ takes no element when it does not}; \; r_n = \hat a_n \text{ (DBL\_MIN if 0)}, \; r_{M+n} = \hat f_n \text{ for each element taken}, \text{ every other } r_n = 0, \; r_{M+n} = -1, \quad a_n = x_n, \; f_n = x_{M+n}, \; M = N/2, \quad f_0, t \text{ the fundamental and threshold given in argv}; \text{ no result when } f_0 = 0, \text{ when a harmonic below } H \text{ has no element or does not lie among the elements, or when no harmonic takes an element} \f]
 
 Defined by the library: this definition is the reference.
 
@@ -1383,7 +1383,7 @@ Validation level 3, certified.
 
 xtract_packed()
 
-\f[ r_k = a_{n_k}, \; r_{M+k} = f_{n_k} \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } a_n \ne 0; \; r_k = r_{M+k} = 0 \text{ for } k \ge K, \quad a_n = x_n, \; f_n = x_{M+n}, \; M = N/2 \f]
+\f[ r_k = a_{n_k}, \; r_{M+k} = f_{n_k} \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0; \; r_k = 0, \; r_{M+k} = -1 \text{ for } k \ge K, \quad a_n = x_n, \; f_n = x_{M+n}, \; M = N/2 \f]
 
 Defined by the library: this definition is the reference.
 

@@ -13,7 +13,7 @@ The definition in `src/features.json` of `harmonic_spectrum`. The data is
 the amplitudes of the elements of a spectrum and then their frequencies,
 which ascend. Each harmonic of the fundamental takes one element, and the
 result has the amplitude and the frequency that the element stands for at
-its place, and zero at every other. The harmonic number of an element is
+its place, and at every other an amplitude of zero and `emptyFrequency`. The harmonic number of an element is
 `harmonicNumber` of `XtractSpec.Harmonicity`. A definition is stated over an
 ordered field with a floor: over ℝ it is the specification, and over ℚ it
 computes, which gives its values at a spectrum of doubles exactly.
@@ -123,7 +123,8 @@ def harmonicsTaken (frequencies : List α) (fundamental : α) : List ℤ :=
 
 /-- The harmonic spectrum of the amplitudes and frequencies given: for each element that a
 harmonic takes, the amplitude it stands for, or `least` when that is zero, and for every other
-element zero; then the frequencies that those elements stand for, and zero for the others. -/
+element zero; then the frequencies that those elements stand for, and for the others the
+frequency of an empty bin. -/
 def harmonicSpectrumOf (amplitudes frequencies : List α) (fundamental threshold least : α) :
     List α :=
   ((List.range amplitudes.length).map fun (n : ℕ) =>
@@ -135,7 +136,7 @@ def harmonicSpectrumOf (amplitudes frequencies : List α) (fundamental threshold
     if n ∈ (harmonicsTaken frequencies fundamental).filterMap
         (harmonicElement amplitudes frequencies fundamental threshold) then
       elementFrequency amplitudes frequencies n
-    else 0)
+    else emptyFrequency)
 
 /-- The harmonic spectrum of a spectrum: the amplitudes of its bins, then their frequencies. -/
 def harmonicSpectrum (xs : List α) (fundamental threshold least : α) : List α :=
@@ -268,7 +269,7 @@ theorem harmonicSpectrumOf_cast (amplitudes frequencies : List ℚ)
   · apply List.map_congr_left
     intro n _
     simp only [Function.comp_apply, elementFrequency_cast]
-    split_ifs <;> simp
+    split_ifs <;> simp [emptyFrequency]
 
 theorem harmonicSpectrum_cast (xs : List ℚ) (fundamental threshold least : ℚ) :
     harmonicSpectrum (xs.map (↑) : List ℝ) (fundamental : ℝ) (threshold : ℝ) (least : ℝ) =

@@ -496,7 +496,7 @@ static int hs_elements(const double *result)
 
     for (n = 0; n < HS_M; n++)
     {
-        if (result[n] != 0.0 || result[HS_M + n] != 0.0)
+        if (result[HS_M + n] != XTRACT_EMPTY_FREQUENCY)
             count++;
     }
 
@@ -604,7 +604,7 @@ UTEST(vector, harmonic_spectrum_prefers_a_local_maximum_to_a_larger_element_that
     ASSERT_EQ(xtract_harmonic_spectrum(NULL, data, HS_N, argv, result), XTRACT_SUCCESS);
 
     ASSERT_EQ(result[2], 0.0);
-    ASSERT_EQ(result[HS_M + 2], 0.0);
+    ASSERT_EQ(result[HS_M + 2], XTRACT_EMPTY_FREQUENCY);
     ASSERT_GT(result[4], 0.5);
     ASSERT_EQ(result[8], 0.08);
     ASSERT_EQ(result[12], 0.04);
@@ -633,7 +633,7 @@ UTEST(vector, harmonic_spectrum_takes_the_largest_local_maximum_within_the_thres
 
         ASSERT_GT(result[kept[i]], 0.0);
         ASSERT_EQ(result[8 - kept[i]], 0.0);
-        ASSERT_EQ(result[HS_M + 8 - kept[i]], 0.0);
+        ASSERT_EQ(result[HS_M + 8 - kept[i]], XTRACT_EMPTY_FREQUENCY);
         ASSERT_EQ(hs_elements(result), 3);
     }
 }
@@ -656,7 +656,7 @@ UTEST(vector, harmonic_spectrum_ranks_local_maxima_by_the_amplitude_of_their_pea
     ASSERT_EQ(xtract_harmonic_spectrum(NULL, data, HS_N, argv, result), XTRACT_SUCCESS);
 
     ASSERT_EQ(result[3], 0.0);
-    ASSERT_EQ(result[HS_M + 3], 0.0);
+    ASSERT_EQ(result[HS_M + 3], XTRACT_EMPTY_FREQUENCY);
     CHECK_REL(result[5], 1.11005, EPSILON);
     CHECK_REL(result[HS_M + 5], 54.9, EPSILON);
 }
@@ -678,7 +678,7 @@ UTEST(vector, harmonic_spectrum_gives_no_element_to_a_local_maximum_of_a_harmoni
 
     ASSERT_EQ(hs_elements(result), 3);
     ASSERT_EQ(result[14], 0.0);
-    ASSERT_EQ(result[HS_M + 14], 0.0);
+    ASSERT_EQ(result[HS_M + 14], XTRACT_EMPTY_FREQUENCY);
     ASSERT_EQ(result[12], DBL_MIN);
 }
 
@@ -712,7 +712,7 @@ UTEST(vector, harmonic_spectrum_passes_over_a_local_maximum_outside_the_threshol
     ASSERT_EQ(xtract_harmonic_spectrum(NULL, data, HS_N, argv, result), XTRACT_SUCCESS);
 
     ASSERT_EQ(result[6], 0.0);
-    ASSERT_EQ(result[HS_M + 6], 0.0);
+    ASSERT_EQ(result[HS_M + 6], XTRACT_EMPTY_FREQUENCY);
     ASSERT_EQ(result[8], 0.25);
     ASSERT_EQ(result[HS_M + 8], 80.0);
 }
@@ -820,7 +820,7 @@ UTEST(vector, harmonic_spectrum_never_gives_the_element_at_0_hz_to_a_harmonic)
     ASSERT_EQ(xtract_harmonic_spectrum(NULL, data, HS_N, argv, result), XTRACT_SUCCESS);
 
     ASSERT_EQ(result[0], 0.0);
-    ASSERT_EQ(result[HS_M], 0.0);
+    ASSERT_EQ(result[HS_M], XTRACT_EMPTY_FREQUENCY);
     for (n = 1; n < HS_M; n++)
     {
         ASSERT_EQ(result[n], amps[n]);
@@ -847,7 +847,8 @@ UTEST(vector, harmonic_spectrum_gives_no_result_when_a_harmonic_below_the_highes
         hs_fill(result);
 
         ASSERT_EQ(xtract_harmonic_spectrum(NULL, data, HS_N, argv, result), XTRACT_NO_RESULT);
-        for (n = 0; n < HS_N; n++)
+        ASSERT_EQ(hs_elements(result), 0);
+        for (n = 0; n < HS_M; n++)
             ASSERT_EQ(result[n], 0.0);
     }
 }
@@ -872,7 +873,8 @@ UTEST(vector, harmonic_spectrum_gives_no_result_when_no_harmonic_lies_among_the_
         hs_fill(result);
 
         ASSERT_EQ(xtract_harmonic_spectrum(NULL, data, HS_N, argv, result), XTRACT_NO_RESULT);
-        for (n = 0; n < HS_N; n++)
+        ASSERT_EQ(hs_elements(result), 0);
+        for (n = 0; n < HS_M; n++)
             ASSERT_EQ(result[n], 0.0);
     }
 }
@@ -931,10 +933,10 @@ UTEST(vector, harmonic_spectrum_of_one_element_takes_it_only_at_its_own_frequenc
     argv[0] = 101.0;
     ASSERT_EQ(xtract_harmonic_spectrum(NULL, data, 2, argv, result), XTRACT_NO_RESULT);
     ASSERT_EQ(result[0], 0.0);
-    ASSERT_EQ(result[1], 0.0);
+    ASSERT_EQ(result[1], XTRACT_EMPTY_FREQUENCY);
 }
 
-UTEST(vector, harmonic_spectrum_zero_fundamental_yields_no_result_and_zeroed_output)
+UTEST(vector, harmonic_spectrum_zero_fundamental_yields_no_result_and_empty_elements)
 {
     double amps[HS_M], data[HS_N], result[HS_N];
     double argv[2] = {0.0, 0.25};
@@ -947,7 +949,8 @@ UTEST(vector, harmonic_spectrum_zero_fundamental_yields_no_result_and_zeroed_out
 
     ASSERT_EQ(xtract_harmonic_spectrum(NULL, data, HS_N, argv, result), XTRACT_NO_RESULT);
 
-    for (n = 0; n < HS_N; n++)
+    ASSERT_EQ(hs_elements(result), 0);
+    for (n = 0; n < HS_M; n++)
         ASSERT_EQ(result[n], 0.0);
 }
 
@@ -1022,9 +1025,10 @@ UTEST(vector, harmonic_spectrum_of_a_windowed_square_wave_has_an_element_for_eve
 
 /* ===== xtract_packed ===== */
 
-UTEST(vector, packed_moves_the_amplitudes_other_than_0_to_the_front_with_their_frequencies)
+UTEST(vector, packed_moves_the_elements_that_hold_something_to_the_front_in_their_order)
 {
-    double data[12] = {0.0, 0.5, 0.0, 0.0, 0.25, 0.75, 0.0, 100.0, 0.0, 0.0, 400.0, 500.0};
+    const double empty = XTRACT_EMPTY_FREQUENCY;
+    double data[12] = {0.0, 0.5, 0.0, 0.0, 0.25, 0.75, empty, 100.0, empty, empty, 400.0, 500.0};
     double result[12];
     int n;
 
@@ -1042,28 +1046,28 @@ UTEST(vector, packed_moves_the_amplitudes_other_than_0_to_the_front_with_their_f
     for (n = 3; n < 6; n++)
     {
         ASSERT_EQ(result[n], 0.0);
-        ASSERT_EQ(result[6 + n], 0.0);
+        ASSERT_EQ(result[6 + n], XTRACT_EMPTY_FREQUENCY);
     }
 }
 
-UTEST(vector, packed_leaves_out_the_frequency_of_an_amplitude_of_0)
+UTEST(vector, packed_keeps_an_amplitude_of_0_that_has_a_frequency)
 {
-    double data[6] = {0.0, 0.5, 0.0, 100.0, 200.0, 300.0};
+    double data[6] = {0.0, 0.5, 0.0, 100.0, 200.0, XTRACT_EMPTY_FREQUENCY};
     double result[6];
 
     ASSERT_EQ(xtract_packed(NULL, data, 6, NULL, result), XTRACT_SUCCESS);
 
-    ASSERT_EQ(result[0], 0.5);
-    ASSERT_EQ(result[1], 0.0);
+    ASSERT_EQ(result[0], 0.0);
+    ASSERT_EQ(result[1], 0.5);
     ASSERT_EQ(result[2], 0.0);
-    ASSERT_EQ(result[3], 200.0);
-    ASSERT_EQ(result[4], 0.0);
-    ASSERT_EQ(result[5], 0.0);
+    ASSERT_EQ(result[3], 100.0);
+    ASSERT_EQ(result[4], 200.0);
+    ASSERT_EQ(result[5], XTRACT_EMPTY_FREQUENCY);
 }
 
 UTEST(vector, packed_keeps_an_amplitude_at_a_frequency_of_0_and_a_negative_amplitude)
 {
-    double data[6] = {0.5, 0.0, -0.25, 0.0, 100.0, 200.0};
+    double data[6] = {0.5, 0.0, -0.25, 0.0, XTRACT_EMPTY_FREQUENCY, 200.0};
     double result[6];
 
     ASSERT_EQ(xtract_packed(NULL, data, 6, NULL, result), XTRACT_SUCCESS);
@@ -1073,10 +1077,25 @@ UTEST(vector, packed_keeps_an_amplitude_at_a_frequency_of_0_and_a_negative_ampli
     ASSERT_EQ(result[2], 0.0);
     ASSERT_EQ(result[3], 0.0);
     ASSERT_EQ(result[4], 200.0);
-    ASSERT_EQ(result[5], 0.0);
+    ASSERT_EQ(result[5], XTRACT_EMPTY_FREQUENCY);
 }
 
-UTEST(vector, packed_copies_an_input_with_no_amplitude_of_0)
+UTEST(vector, packed_takes_any_frequency_below_0_as_an_empty_element)
+{
+    double data[6] = {0.5, 0.25, 0.75, -0.001, 200.0, -DBL_MAX};
+    double result[6];
+
+    ASSERT_EQ(xtract_packed(NULL, data, 6, NULL, result), XTRACT_SUCCESS);
+
+    ASSERT_EQ(result[0], 0.25);
+    ASSERT_EQ(result[1], 0.0);
+    ASSERT_EQ(result[2], 0.0);
+    ASSERT_EQ(result[3], 200.0);
+    ASSERT_EQ(result[4], XTRACT_EMPTY_FREQUENCY);
+    ASSERT_EQ(result[5], XTRACT_EMPTY_FREQUENCY);
+}
+
+UTEST(vector, packed_copies_an_input_with_no_empty_element)
 {
     double data[6] = {0.5, 0.25, 0.75, 100.0, 200.0, 300.0};
     double result[6];
@@ -1088,21 +1107,26 @@ UTEST(vector, packed_copies_an_input_with_no_amplitude_of_0)
         ASSERT_EQ(result[n], data[n]);
 }
 
-UTEST(vector, packed_gives_all_zeros_for_an_input_with_no_amplitude_other_than_0)
+UTEST(vector, packed_gives_only_empty_elements_for_an_input_that_holds_nothing)
 {
-    double data[6] = {0.0, 0.0, 0.0, 100.0, 200.0, 300.0};
+    const double empty = XTRACT_EMPTY_FREQUENCY;
+    double data[6] = {0.0, 0.0, 0.0, empty, empty, empty};
     double result[6] = {999.0, 999.0, 999.0, 999.0, 999.0, 999.0};
     int n;
 
     ASSERT_EQ(xtract_packed(NULL, data, 6, NULL, result), XTRACT_SUCCESS);
 
-    for (n = 0; n < 6; n++)
+    for (n = 0; n < 3; n++)
+    {
         ASSERT_EQ(result[n], 0.0);
+        ASSERT_EQ(result[3 + n], XTRACT_EMPTY_FREQUENCY);
+    }
 }
 
 UTEST(vector, packed_keeps_as_many_amplitudes_as_nonzero_count_gives_for_its_first_half)
 {
-    double data[10] = {0.0, 0.5, 0.0, 0.25, 0.75, 0.0, 100.0, 0.0, 300.0, 400.0};
+    const double empty = XTRACT_EMPTY_FREQUENCY;
+    double data[10] = {0.0, 0.5, 0.0, 0.25, 0.75, empty, 100.0, empty, 300.0, 400.0};
     double result[10];
     double count = -1.0;
 
@@ -1134,7 +1158,7 @@ UTEST(vector, packed_gives_the_harmonics_of_a_harmonic_spectrum_as_neighbours)
     ASSERT_EQ(result[8], 200.0);
     ASSERT_EQ(result[9], 400.0);
     ASSERT_EQ(result[10], 600.0);
-    ASSERT_EQ(result[11], 0.0);
+    ASSERT_EQ(result[11], XTRACT_EMPTY_FREQUENCY);
 }
 
 UTEST(vector, packed_rejects_an_odd_or_short_input_and_leaves_the_result_untouched)
@@ -2640,7 +2664,7 @@ UTEST(vector, peak_spectrum_interpolates_each_parabolic_peak_to_its_vertex)
     /* Three points of a parabola y = h - k (x - d)^2 sampled at x = -1, 0, 1
      * around a bin interpolate exactly to offset d and height h. Element n is
      * bin n at frequency n q, the layout xtract_spectrum produces. Everything
-     * that is not a peak must come back as zero. */
+     * that is not a peak must come back as an empty element. */
     const int N = 16;
     const double q = 100.0;
     double data[16] = {0};
@@ -2671,7 +2695,7 @@ UTEST(vector, peak_spectrum_interpolates_each_parabolic_peak_to_its_vertex)
         if (n == 5 || n == 10)
             continue;
         ASSERT_EQ(result[n], 0.0);
-        ASSERT_EQ(result[N + n], 0.0);
+        ASSERT_EQ(result[N + n], XTRACT_EMPTY_FREQUENCY);
     }
 }
 
@@ -2694,7 +2718,7 @@ UTEST(vector, peak_spectrum_reports_only_strict_interior_local_maxima)
     for (n = 0; n < N; n++)
     {
         ASSERT_EQ(result[n], 0.0);
-        ASSERT_EQ(result[N + n], 0.0);
+        ASSERT_EQ(result[N + n], XTRACT_EMPTY_FREQUENCY);
     }
 }
 
@@ -2728,7 +2752,7 @@ UTEST(vector, peak_spectrum_finds_a_tone_on_bin_1_of_a_spectrum_and_never_report
     CHECK_REL(spectrum[0], 2.0, 1e-9);
     ASSERT_EQ(xtract_peak_spectrum(NULL, spectrum, M, peak_argv, peaks), XTRACT_SUCCESS);
     ASSERT_EQ(peaks[0], 0.0);
-    ASSERT_EQ(peaks[M], 0.0);
+    ASSERT_EQ(peaks[M], XTRACT_EMPTY_FREQUENCY);
     CHECK_REL(peaks[5], 0.5, 1e-9);
     CHECK_REL(peaks[M + 5], 5.0 * q, 1e-9);
     xtract_context_delete(ctx);
@@ -2752,7 +2776,7 @@ UTEST(vector, peak_spectrum_keeps_a_peak_exactly_at_the_threshold)
     CHECK_REL(result[3], 100.0, 1e-12);
     CHECK_REL(result[7], 50.0, 1e-12);
     ASSERT_EQ(result[10], 0.0);
-    ASSERT_EQ(result[N + 10], 0.0);
+    ASSERT_EQ(result[N + 10], XTRACT_EMPTY_FREQUENCY);
 }
 
 UTEST(vector, peak_spectrum_threshold_range_is_0_to_100_inclusive)

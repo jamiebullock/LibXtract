@@ -79,15 +79,15 @@ theorem rolloff_falling_harmonics_cycle :
     rolloff (falling_harmonics_cycle.map (↑) : List ℝ) ((24 : ℚ) : ℝ) ((95 : ℚ) : ℝ) = ((22728 : ℚ) : ℝ) :=
   eq_of_rat (rolloff_cast _ _ _) (by decide +kernel)
 
-def spectrum_with_two_empty_bins : List ℚ :=
-  [(0 : ℚ), (4 : ℚ),
-    (0 : ℚ), (3 : ℚ),
-    (1 : ℚ), (0 : ℚ),
-    (100 : ℚ), (0 : ℚ),
+def spectrum_with_an_empty_first_bin : List ℚ :=
+  [(0 : ℚ), (0 : ℚ),
+    (4 : ℚ), (3 : ℚ),
+    (1 : ℚ), (-1 : ℚ),
+    (0 : ℚ), (100 : ℚ),
     (200 : ℚ), (300 : ℚ)]
 
-theorem spectral_slope_spectrum_with_two_empty_bins :
-    |spectralSlope (spectrum_with_two_empty_bins.map (↑) : List ℝ) - ((1152921504606847 / 4611686018427387904 : ℚ) : ℝ)| ≤ ((1 / 36893488147419103232 : ℚ) : ℝ) :=
+theorem spectral_slope_spectrum_with_an_empty_first_bin :
+    |spectralSlope (spectrum_with_an_empty_first_bin.map (↑) : List ℝ) - ((1152921504606847 / 4611686018427387904 : ℚ) : ℝ)| ≤ ((1 / 36893488147419103232 : ℚ) : ℝ) :=
   within_of_rat (spectralSlope_cast _) (by decide +kernel)
 
 def falling_spectrum_64_bins : List ℚ :=

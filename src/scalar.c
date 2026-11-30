@@ -779,7 +779,7 @@ int xtract_noisiness(xtract_context *ctx, const double *data, const int N, const
     frequency = 0.0;
     for (n = 0; n < M; n++)
     {
-        if (freqs[n])
+        if (!xtract_is_empty_frequency(freqs[n]))
         {
             if (!(freqs[n] >= frequency))
                 return XTRACT_ARGUMENT_ERROR;
@@ -798,7 +798,7 @@ int xtract_noisiness(xtract_context *ctx, const double *data, const int N, const
 
     for (n = 0; n < M; n++)
     {
-        if (!freqs[n])
+        if (xtract_is_empty_frequency(freqs[n]))
             continue;
 
         partials += amps[n];
@@ -888,14 +888,11 @@ int xtract_spectral_inharmonicity(xtract_context *ctx, const double *data, const
 
     while (n--)
     {
-        if (amps[n])
-        {
-            if (freqs[n] >= -0.5 * fund && freqs[n] < 0.5 * fund)
-                continue;
-            h = xtract_argv_int(floor(freqs[n] / fund + 0.5));
-            num += fabs(freqs[n] - h * fund) * XTRACT_SQ(amps[n]);
-            den += XTRACT_SQ(amps[n]);
-        }
+        if (freqs[n] < 0.5 * fund)
+            continue;
+        h = xtract_argv_int(floor(freqs[n] / fund + 0.5));
+        num += fabs(freqs[n] - h * fund) * XTRACT_SQ(amps[n]);
+        den += XTRACT_SQ(amps[n]);
     }
 
     if (den == 0)
@@ -975,14 +972,6 @@ int xtract_sharpness(xtract_context *ctx, const double *data, const int N, const
     return XTRACT_SUCCESS;
 }
 
-/* An element after the first that is 0 in both halves holds no point. The
- * first is the bin at 0 Hz of a spectrum, which may have a coefficient
- * of 0. */
-static int slope_has_point(const double *amps, const double *freqs, const int n)
-{
-    return n == 0 || freqs[n] != 0.0 || amps[n] != 0.0;
-}
-
 int xtract_spectral_slope(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
 {
     const int M = N >> 1;
@@ -990,7 +979,7 @@ int xtract_spectral_slope(xtract_context *ctx, const double *data, const int N, 
     double points, mean_offset, mean_amp, deviation;
     double F, A;           /* sums of the frequency offsets and of the coefficients */
     double FA, FXTRACT_SQ; /* sums of the products of the deviations and of the squared frequency deviations */
-    int n;
+    int n, first;
 
     F = A = FA = FXTRACT_SQ = points = 0.0;
 
@@ -1003,30 +992,39 @@ int xtract_spectral_slope(xtract_context *ctx, const double *data, const int N, 
     amps = data;
     freqs = data + M;
 
-    /* The line is fitted to deviations from the two means, and the
-     * frequencies are first taken as offsets from the first. Sums of the
-     * frequencies or of their squares lose the spread of frequencies that
-     * are large beside it, and a rounded mean of equal frequencies can
-     * differ from them. */
-    for (n = 0; n < M; n++)
+    first = 0;
+    while (first < M && xtract_is_empty_frequency(freqs[first]))
+        first++;
+    if (first == M)
     {
-        if (!slope_has_point(amps, freqs, n))
+        *result = 0.0;
+        return XTRACT_NO_RESULT;
+    }
+
+    /* The line is fitted to deviations from the two means, and the
+     * frequencies are first taken as offsets from the first that an element
+     * has. Sums of the frequencies or of their squares lose the spread of
+     * frequencies that are large beside it, and a rounded mean of equal
+     * frequencies can differ from them. */
+    for (n = first; n < M; n++)
+    {
+        if (xtract_is_empty_frequency(freqs[n]))
             continue;
 
         points += 1.0;
-        F += freqs[n] - freqs[0];
+        F += freqs[n] - freqs[first];
         A += amps[n];
     }
 
     mean_offset = F / points;
     mean_amp = A / points;
 
-    for (n = 0; n < M; n++)
+    for (n = first; n < M; n++)
     {
-        if (!slope_has_point(amps, freqs, n))
+        if (xtract_is_empty_frequency(freqs[n]))
             continue;
 
-        deviation = (freqs[n] - freqs[0]) - mean_offset;
+        deviation = (freqs[n] - freqs[first]) - mean_offset;
         FA += deviation * (amps[n] - mean_amp);
         FXTRACT_SQ += deviation * deviation;
     }
