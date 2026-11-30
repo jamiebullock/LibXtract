@@ -141,7 +141,7 @@ theorem lnorm_reverse (xs : List ℝ) (order : ℝ) (filter : ℕ) :
     lnorm xs.reverse order filter = lnorm xs order filter :=
   lnorm_perm order filter (List.reverse_perm xs)
 
-/-- `sign`: unchanged, with the filter that selects every value. -/
+/-- `sign`: unchanged when `default_arguments`: the filter that selects every value. -/
 theorem lnorm_neg (xs : List ℝ) (order : ℝ) : lnorm (xs.map (-·)) order 0 = lnorm xs order 0 := by
   simp [lnorm, selected, List.map_map, Function.comp_def]
 
@@ -159,11 +159,11 @@ theorem flux_offset (xs : List ℝ) (c order : ℝ) (filter : ℕ) :
     flux (xs.map (· + c)) order filter = flux xs order filter := by
   rw [flux, differenceVector_offset, flux]
 
-/-- `sign`: unchanged, with the filter that selects every value. -/
+/-- `sign`: unchanged when `default_arguments`: the filter that selects every value. -/
 theorem flux_neg (xs : List ℝ) (order : ℝ) : flux (xs.map (-·)) order 0 = flux xs order 0 := by
   rw [flux, differenceVector_neg, lnorm_neg, flux]
 
-/-- `swap`: unchanged, with the filter that selects every value. -/
+/-- `swap`: unchanged when `default_arguments`: the filter that selects every value. -/
 theorem flux_swap {first second : List ℝ} (h : first.length = second.length) (order : ℝ) :
     flux (second ++ first) order 0 = flux (first ++ second) order 0 := by
   rw [flux, differenceVector_swap h, lnorm_neg, flux]

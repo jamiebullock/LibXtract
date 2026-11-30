@@ -128,7 +128,7 @@ typedef enum change_
     CHANGES
 } change;
 
-static xttest_effect effect_of(const xttest_properties *properties, change c)
+static xttest_law law_of(const xttest_properties *properties, change c)
 {
     switch (c)
     {
@@ -219,11 +219,83 @@ static int reach_from(xttest_call *call, int feature, xttest_source *source)
     return 0;
 }
 
+/* Whether the settings and the data of the call are as the condition says */
+static int meets(xttest_condition when, const xttest_call *call)
+{
+    const xtract_function_descriptor_t *d = xtract_descriptor(call->feature);
+    const double *x = call->data.values;
+    int i, j;
+
+    switch (when)
+    {
+    case XTTEST_DEFAULT_ARGUMENTS:
+        for (i = 0; i < d->argc; i++)
+        {
+            const double setting = d->argv[i].type == XTRACT_INT ? (double)call->ints[i] : call->doubles[i];
+
+            if (d->argv[i].kind == XTRACT_ARGUMENT_SETTING && setting != d->argv[i].default_value)
+                return 0;
+        }
+        return 1;
+    case XTTEST_NO_EQUAL_NEIGHBOURS:
+        for (i = 1; i < call->data.n; i++)
+        {
+            if (x[i] == x[i - 1])
+                return 0;
+        }
+        return 1;
+    case XTTEST_NO_EQUAL_VALUES:
+        for (i = 1; i < call->data.n; i++)
+        {
+            for (j = 0; j < i; j++)
+            {
+                if (x[i] == x[j])
+                    return 0;
+            }
+        }
+        return 1;
+    default:
+        return 1;
+    }
+}
+
+/* Element i of the result that the effect gives from the result before the
+ * change */
+static double expected_after(xttest_effect effect, const xttest_call *before, int i, double offset, int stride)
+{
+    const int length = before->result_length;
+
+    switch (effect)
+    {
+    case XTTEST_FOLLOWS:
+        return before->result[i] + offset;
+    case XTTEST_NEGATED:
+        return -before->result[i];
+    case XTTEST_REORDERED:
+        return before->result[(long long)i * stride % length];
+    case XTTEST_REVERSED:
+        return before->result[length - 1 - i];
+    default:
+        return before->result[i];
+    }
+}
+
+static double largest_of(const xttest_call *call)
+{
+    double largest = 0.0;
+    int i;
+
+    for (i = 0; i < call->result_length; i++)
+        largest = fmax(largest, fabs(call->result[i]));
+
+    return largest;
+}
+
 UTEST(invariance, a_result_changes_with_its_data_as_its_feature_states)
 {
     xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
     xttest_source source;
-    int f, c, i, checked = 0;
+    int f, c, i, checked = 0, conditional = 0;
 
     ASSERT_TRUE(ctx != NULL);
     source.ctx = ctx;
@@ -236,45 +308,134 @@ UTEST(invariance, a_result_changes_with_its_data_as_its_feature_states)
 
         for (c = 0; c < CHANGES; c++)
         {
-            const xttest_effect effect = effect_of(&xttest_property_table[f], (change)c);
+            const xttest_law law = law_of(&xttest_property_table[f], (change)c);
             xttest_call before, after;
             xttest_data data;
-            double offset, largest = 0.0;
-            int stride, length;
+            double offset, tolerance;
+            int stride;
 
-            if (effect == XTTEST_UNSTATED)
+            if (law.effect == XTTEST_UNSTATED)
                 continue;
             ASSERT_TRUE_MSG(reach_from(&before, f, &source), d->name);
             ASSERT_TRUE_MSG(changed_data((change)c, d, &before.data, &data, &offset, &stride), d->name);
             ASSERT_TRUE_MSG(xttest_call_prepare_given(&after, f, &source, &data), d->name);
             free(data.values);
+            ASSERT_TRUE_MSG(meets(law.when, &before) && meets(law.when, &after), d->name);
             ASSERT_EQ_MSG(xttest_call_run(&before, ctx), XTRACT_SUCCESS, d->name);
             ASSERT_EQ_MSG(xttest_call_run(&after, ctx), XTRACT_SUCCESS, d->name);
             ASSERT_EQ_MSG(after.result_length, before.result_length, d->name);
 
-            length = before.result_length;
-            for (i = 0; i < length; i++)
-                largest = fmax(largest, fabs(before.result[i]));
-            for (i = 0; i < length; i++)
-            {
-                double expected = before.result[i];
-
-                if (effect == XTTEST_FOLLOWS)
-                    expected += offset;
-                else if (effect == XTTEST_NEGATED)
-                    expected = -expected;
-                else if (effect == XTTEST_REORDERED)
-                    expected = before.result[(long long)i * stride % length];
-                else if (effect == XTTEST_REVERSED)
-                    expected = before.result[length - 1 - i];
-                ASSERT_NEAR_MSG(after.result[i], expected, 1e-9 * (largest + offset), d->name);
-            }
+            tolerance = 1e-9 * (largest_of(&before) + offset);
+            for (i = 0; i < before.result_length; i++)
+                ASSERT_NEAR_MSG(after.result[i], expected_after(law.effect, &before, i, offset, stride), tolerance, d->name);
             checked++;
+            conditional += law.when != XTTEST_ALWAYS;
             xttest_call_free(&before);
             xttest_call_free(&after);
         }
     }
     ASSERT_GT(checked, 100);
+    ASSERT_GT(conditional, 4);
+
+    xtract_context_delete(ctx);
+}
+
+/* Data and settings that do not meet the condition of a law, on which the
+ * law does not hold */
+typedef struct witness_
+{
+    int feature;
+    change c;
+    int n;
+    double data[4];
+    int settings;
+    double argv[2];
+} witness;
+
+static const witness witnesses[] = {
+    {XTRACT_LOWEST_VALUE, CHANGE_OFFSET, 3, {1.0, 2.0, 3.0}, 1, {1.5}},
+    {XTRACT_LNORM, CHANGE_SIGN, 3, {1.0, 2.0, -3.0}, 2, {2.0, 1.0}},
+    {XTRACT_FLUX, CHANGE_SIGN, 4, {1.0, 2.0, 2.0, 0.0}, 2, {2.0, 1.0}},
+    {XTRACT_FLUX, CHANGE_SWAP, 4, {1.0, 2.0, 2.0, 0.0}, 2, {2.0, 1.0}},
+    {XTRACT_PETROSIAN_FRACTAL_DIMENSION, CHANGE_SIGN, 4, {0.0, 1.0, 1.0, 2.0}, 0, {0.0}},
+    {XTRACT_PETROSIAN_FRACTAL_DIMENSION, CHANGE_REVERSAL, 4, {0.0, 1.0, 1.0, 2.0}, 0, {0.0}},
+    {XTRACT_PERMUTATION_ENTROPY, CHANGE_SIGN, 4, {1.0, 1.0, 2.0, 3.0}, 0, {0.0}},
+    {XTRACT_PERMUTATION_ENTROPY, CHANGE_REVERSAL, 4, {1.0, 1.0, 2.0, 3.0}, 0, {0.0}},
+};
+
+static const witness *witness_of(int feature, change c)
+{
+    size_t w;
+
+    for (w = 0; w < sizeof(witnesses) / sizeof(witnesses[0]); w++)
+    {
+        if (witnesses[w].feature == feature && witnesses[w].c == c)
+            return &witnesses[w];
+    }
+
+    return NULL;
+}
+
+UTEST(invariance, a_law_with_a_condition_does_not_hold_on_data_that_does_not_meet_it)
+{
+    xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
+    xttest_source source;
+    int f, c, i, s, checked = 0;
+
+    ASSERT_TRUE(ctx != NULL);
+    source.ctx = ctx;
+    source.scale = 1.0;
+    source.rotation = 0;
+
+    for (f = 0; f < XTRACT_FEATURES; f++)
+    {
+        const xtract_function_descriptor_t *d = xtract_descriptor(f);
+
+        for (c = 0; c < CHANGES; c++)
+        {
+            const xttest_law law = law_of(&xttest_property_table[f], (change)c);
+            const witness *w = witness_of(f, (change)c);
+            xttest_call usual, before, after;
+            xttest_data data, changed;
+            double offset, tolerance;
+            int stride, rc_before, rc_after, differs;
+
+            if (law.when == XTTEST_ALWAYS)
+            {
+                ASSERT_TRUE_MSG(w == NULL, d->name);
+                continue;
+            }
+            ASSERT_TRUE_MSG(w != NULL, d->name);
+            ASSERT_TRUE_MSG(reach_from(&usual, f, &source), d->name);
+            data = usual.data;
+            data.values = (double *)w->data;
+            data.n = w->n;
+            ASSERT_TRUE_MSG(xttest_call_prepare_given(&before, f, &source, &data), d->name);
+            ASSERT_TRUE_MSG(changed_data((change)c, d, &before.data, &changed, &offset, &stride), d->name);
+            ASSERT_TRUE_MSG(xttest_call_prepare_given(&after, f, &source, &changed), d->name);
+            free(changed.values);
+            for (s = 0; s < w->settings; s++)
+            {
+                ASSERT_EQ_MSG(d->argv[s].type, XTRACT_FLOAT, d->name);
+                before.doubles[s] = after.doubles[s] = w->argv[s];
+            }
+            ASSERT_FALSE_MSG(meets(law.when, &before) && meets(law.when, &after), d->name);
+
+            rc_before = xttest_call_run(&before, ctx);
+            rc_after = xttest_call_run(&after, ctx);
+            ASSERT_EQ_MSG(rc_before, XTRACT_SUCCESS, d->name);
+            differs = rc_after != XTRACT_SUCCESS || after.result_length != before.result_length;
+            tolerance = 1e-9 * (largest_of(&before) + offset);
+            for (i = 0; !differs && i < before.result_length; i++)
+                differs = fabs(after.result[i] - expected_after(law.effect, &before, i, offset, stride)) > tolerance;
+            ASSERT_TRUE_MSG(differs, d->name);
+            checked++;
+            xttest_call_free(&usual);
+            xttest_call_free(&before);
+            xttest_call_free(&after);
+        }
+    }
+    ASSERT_EQ(checked, (int)(sizeof(witnesses) / sizeof(witnesses[0])));
 
     xtract_context_delete(ctx);
 }

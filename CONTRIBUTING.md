@@ -145,6 +145,25 @@ enumeration:
   data.
 - `result` gives the `kind`, `scalar` or `vector`, and the `unit`, with the
   range of a scalar or the `format` and the `length` of a vector.
+- `invariance` states what a change of the data does to the result, and the
+  tests check each law it states. `level` says how the result follows the
+  level of the data: `unit`, by the power its unit states, which is the
+  default; `log`, each element by a multiple of the logarithm of the level;
+  or `unstated`. `offset` (a constant added to the data), `sign` (the data
+  negated), `order` (the values of a series or the bins of a spectrum
+  reordered), `reversal` and `swap` (the two frames exchanged) each state an
+  effect: `unchanged`, `follows`, `negated`, `reordered` or `reversed`. A law
+  is a law of the definition: it holds for finite data that the feature gives
+  a result for, at every setting the feature accepts, with each argument that
+  is a result or a property of the data taken of the changed data, and for
+  `level` each setting in the unit of the data grown with it. The library
+  follows a law to rounding, and a result that counts or compares can differ
+  where rounding moves a value across the comparison. A law that holds only
+  under a condition is written `{"effect": "unchanged", "when":
+  "no_equal_neighbours"}`, and `when` is `default_arguments` (every setting
+  at its default), `no_equal_neighbours` (no value of a series equal to the
+  one before it) or `no_equal_values` (no two values of a series equal). State
+  a law only where the definition gives it.
 
 `quantities` has a record for each quantity that does not have the name of a
 feature: its `name` and its `default`, the feature that usually provides it.
@@ -204,7 +223,8 @@ read only what it wrote.
 
 A value of level 3 has a theorem in `spec`, a [Lean](https://lean-lang.org)
 project that states each feature's definition and proves the laws that the
-feature's `invariance` in `src/features.json` states. The script that writes
+feature's `invariance` in `src/features.json` states, each under the
+condition its entry gives. The script that writes
 such values writes a theorem for each record beside them, in
 `spec/XtractSpec/Records`, which says of every expected value of the record
 that it is the value of the definition at the stored data, or how far from it
