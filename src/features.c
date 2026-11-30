@@ -1580,7 +1580,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .description = "Extract the loudness of a signal from its spectrum",
         .source_count = 2,
         .sources = sources_loudness,
-        .validation_level = 0,
+        .validation_level = 3,
         .tags = XTRACT_TAG_SOUND,
         .data = {XTRACT_BARK_COEFFS, XTRACT_UNIT_ANY, 1, accepted_loudness, 1, "N >= 1 && N <= XTRACT_BARK_BANDS"},
         .argc = 0,

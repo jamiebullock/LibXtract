@@ -1,0 +1,35 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the loudness of the Bark bands of a spectrum, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Loudness.lean; written by tests/reference/generate/lean_loudness.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "loudness",
+      "data": "nine_band_energies_two_not_above_0",
+      "expected": [
+        9.395185639904486
+      ],
+      "tolerance": {
+        "relative": 1.12e-15,
+        "reason": "10 roundings, each within 2^-53 relatively: at most 9 times the rounding of the loudness: the library's expressions carried from the 7 energies above 0, through the call of pow for each and the 6 additions, in the library's order; the exponent that the library passes is the double nearest 0.23, which moves a power by at most 0.66 roundings; a call of pow is taken as within two units in the last place of the power, which is 4 roundings (an assumption: the largest known errors of pow in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.523 units for GNU libc, 0.757 for Apple's library and 0.505 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.loudness_nine_band_energies_two_not_above_0"
+    },
+    {
+      "feature": "loudness",
+      "data": "twenty_six_band_energies",
+      "expected": [
+        25.216751078726148
+      ],
+      "tolerance": {
+        "relative": 1.67e-15,
+        "reason": "15 roundings, each within 2^-53 relatively: at most 14 times the rounding of the loudness: the library's expressions carried from the 26 energies above 0, through the call of pow for each and the 25 additions, in the library's order; the exponent that the library passes is the double nearest 0.23, which moves a power by at most 1.39 roundings; a call of pow is taken as within two units in the last place of the power, which is 4 roundings (an assumption: the largest known errors of pow in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.523 units for GNU libc, 0.757 for Apple's library and 0.505 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.loudness_twenty_six_band_energies"
+    }
+  ]
+}
