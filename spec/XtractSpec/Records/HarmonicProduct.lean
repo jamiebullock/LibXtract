@@ -165,4 +165,18 @@ theorem hps_eight_bins_falling_from_bin_1 :
     hps (eight_bins_falling_from_bin_1.map (↑) : List ℝ) 3 = ((11025 / 256 : ℚ) : ℝ) :=
   eq_of_rat (hps_of_bin (k := 1) (by decide +kernel) (by decide +kernel) (by decide +kernel)) (by decide +kernel)
 
+def a_peak_with_equal_neighbours : List ℚ :=
+  [(3602879701896397 / 36028797018963968 : ℚ), (3602879701896397 / 72057594037927936 : ℚ),
+    (1 / 2 : ℚ), (1 : ℚ),
+    (1 / 2 : ℚ), (3602879701896397 / 72057594037927936 : ℚ),
+    (8106479329266893 / 9007199254740992 : ℚ), (3602879701896397 / 72057594037927936 : ℚ),
+    (0 : ℚ), (11025 / 256 : ℚ),
+    (11025 / 128 : ℚ), (33075 / 256 : ℚ),
+    (11025 / 64 : ℚ), (55125 / 256 : ℚ),
+    (33075 / 128 : ℚ), (77175 / 256 : ℚ)]
+
+theorem hps_a_peak_with_equal_neighbours :
+    hps (a_peak_with_equal_neighbours.map (↑) : List ℝ) 2 = ((33075 / 256 : ℚ) : ℝ) :=
+  eq_of_rat (hps_of_equal_neighbours (k := 3) (by decide +kernel) (by decide +kernel) (by decide +kernel)) (by decide +kernel)
+
 end XtractSpec.Records

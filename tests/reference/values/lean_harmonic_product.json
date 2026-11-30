@@ -51,6 +51,21 @@
         "reason": "no rounding: bin 1 is chosen, whose frequency is not moved, and the library gives the frequency of the bin as it is stored; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.hps_eight_bins_falling_from_bin_1"
+    },
+    {
+      "feature": "hps",
+      "data": "a_peak_with_equal_neighbours",
+      "arguments": {
+        "harmonics": 2.0
+      },
+      "expected": [
+        129.19921875
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the bins either side of bin 3 have one magnitude, so the library has one logarithm for both, a difference of 0 and a shift of 0, and the product of 0 and the bin spacing added to the frequency of bin 3 leaves the frequency as it is stored; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.hps_a_peak_with_equal_neighbours"
     }
   ]
 }

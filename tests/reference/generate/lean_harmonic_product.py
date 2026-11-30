@@ -3,7 +3,7 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes three spectra, the fundamental that the harmonic product gives
+"""Writes four spectra, the fundamental that the harmonic product gives
 for each, and a theorem for each that Lean checks.
 
 usage: lean_harmonic_product.py
@@ -28,7 +28,9 @@ it, and the frequency is moved towards bin 5. The second has 32 bins and two
 harmonics counted: bin 8 is chosen, and the peak at bin 4, with three tenths
 of its magnitude, is the fundamental. The third has 8 bins, one of them with
 a magnitude of zero, which counts as 2 to the power -52 of the largest: bin
-1 is chosen, and the frequency of bin 1 is not moved.
+1 is chosen, and the frequency of bin 1 is not moved. The fourth has 8 bins
+and two harmonics counted: bin 3 is chosen, the bins either side of it have
+one magnitude, and the vertex of the parabola is at the bin.
 
 The bin spacing of each spectrum and its multiples are doubles, so the
 frequencies are those of the definition. The library chooses a bin by sums
@@ -59,6 +61,7 @@ SPACING = "43.06640625"
 THIRD = "peaks_at_bins_4_8_and_12"
 OCTAVE = "a_peak_at_half_the_chosen_bin"
 FIRST = "eight_bins_falling_from_bin_1"
+LEVEL = "a_peak_with_equal_neighbours"
 MAGNITUDES = {
     THIRD: ["0.01", "0.05", "0.02", "0.3", "1", "0.5", "0.04", "0.25", "0.7", "0.2", "0.03", "0.1", "0.5", "0.15"]
     + ["0.012", "0.018", "0.011", "0.016", "0.013", "0.019", "0.014", "0.017", "0.0115", "0.0185", "0.0125"]
@@ -67,9 +70,10 @@ MAGNITUDES = {
     + ["0.013", "0.017", "0.3", "0.8", "0.35", "0.014", "0.016", "0.0115", "0.0185", "0.0125", "0.0175"]
     + ["0.0135", "0.0165", "0.0145", "0.0155", "0.0105", "0.0195", "0.0112", "0.0188"],
     FIRST: ["0.1", "1", "0.8", "0.6", "0.05", "0.05", "0", "0.01"],
+    LEVEL: ["0.1", "0.05", "0.5", "1", "0.5", "0.05", "0.9", "0.05"],
 }
 # The harmonics counted, and the chosen bin and the fundamental bin, which the script asserts
-SETTINGS = {THIRD: (3, 4, 4), OCTAVE: (2, 8, 4), FIRST: (3, 1, 1)}
+SETTINGS = {THIRD: (3, 4, 4), OCTAVE: (2, 8, 4), FIRST: (3, 1, 1), LEVEL: (2, 3, 3)}
 EPSILON = Fraction(1, 2**52)
 LOG = (
     "a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an "
@@ -137,6 +141,7 @@ def main():
         assert (min(magnitudes) == 0) == (series == FIRST)
         moved = 1 < k < count - 1 and magnitudes[k - 1] <= magnitudes[k] >= magnitudes[k + 1]
         assert moved == (series != FIRST)
+        assert (moved and counted[k - 1] == counted[k + 1]) == (series == LEVEL)
         arguments = {"harmonics": float(harmonics)}
         call = f"hps ({series}.map (↑) : List ℝ) {harmonics}"
         if not moved:
@@ -149,6 +154,21 @@ def main():
             reason = (
                 "bin 1 is chosen, whose frequency is not moved, and the library gives the frequency of the bin as "
                 "it is stored"
+            )
+            out.add("hps", series, theorem, expected, True, arguments, 0, reason, True)
+            continue
+        if counted[k - 1] == counted[k + 1]:
+            assert series == LEVEL and magnitudes[k - 1] == magnitudes[k + 1] < magnitudes[k]
+            expected = float(spacing * k)
+            assert Fraction(expected) == spacing * k
+            theorem = (
+                f"{call} = {cast(expected)} :=\n"
+                f"  eq_of_rat (hps_of_equal_neighbours (k := {k}) {DECIDE} {DECIDE} {DECIDE}) {DECIDE}"
+            )
+            reason = (
+                f"the bins either side of bin {k} have one magnitude, so the library has one logarithm for both, "
+                f"a difference of 0 and a shift of 0, and the product of 0 and the bin spacing added to the "
+                f"frequency of bin {k} leaves the frequency as it is stored"
             )
             out.add("hps", series, theorem, expected, True, arguments, 0, reason, True)
             continue

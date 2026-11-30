@@ -329,6 +329,12 @@ static const double series_eight_bins_falling_from_bin_1_prefix[16] = {
 
 static const xttest_reference_series series_eight_bins_falling_from_bin_1 = {.name = "eight_bins_falling_from_bin_1", .prefix = series_eight_bins_falling_from_bin_1_prefix, .prefix_count = 16, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
+static const double series_a_peak_with_equal_neighbours_prefix[16] = {
+    0.10000000000000001, 0.050000000000000003, 0.5, 1.0, 0.5, 0.050000000000000003, 0.90000000000000002, 0.050000000000000003,
+    0.0, 43.06640625, 86.1328125, 129.19921875, 172.265625, 215.33203125, 258.3984375, 301.46484375};
+
+static const xttest_reference_series series_a_peak_with_equal_neighbours = {.name = "a_peak_with_equal_neighbours", .prefix = series_a_peak_with_equal_neighbours_prefix, .prefix_count = 16, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
 static const double series_peaks_about_100_hz_prefix[16] = {
     1.0, 0.5, 0.0, 0.0, 2.0, 0.5, 1.0, 0.25,
     30.0, 100.0, 150.0, -1.0, 210.0, 250.0, 290.0, 410.0};
@@ -1119,14 +1125,17 @@ static const double arguments_lean_harmonic_product_1[] = {2.0};
 static const double expected_lean_harmonic_product_1[] = {177.13846796968429};
 static const double arguments_lean_harmonic_product_2[] = {3.0};
 static const double expected_lean_harmonic_product_2[] = {43.06640625};
+static const double arguments_lean_harmonic_product_3[] = {2.0};
+static const double expected_lean_harmonic_product_3[] = {129.19921875};
 
 static const xttest_reference_record records_lean_harmonic_product[] = {
     {.feature = XTRACT_HPS, .series = &series_peaks_at_bins_4_8_and_12, .arguments = arguments_lean_harmonic_product_0, .expected = expected_lean_harmonic_product_0, .expected_count = 1, .tolerance = 3.34e-16},
     {.feature = XTRACT_HPS, .series = &series_a_peak_at_half_the_chosen_bin, .arguments = arguments_lean_harmonic_product_1, .expected = expected_lean_harmonic_product_1, .expected_count = 1, .tolerance = 4.4500000000000003e-16},
     {.feature = XTRACT_HPS, .series = &series_eight_bins_falling_from_bin_1, .arguments = arguments_lean_harmonic_product_2, .expected = expected_lean_harmonic_product_2, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_HPS, .series = &series_a_peak_with_equal_neighbours, .arguments = arguments_lean_harmonic_product_3, .expected = expected_lean_harmonic_product_3, .expected_count = 1, .tolerance = 0.0},
 };
 
-static const xttest_reference_source source_lean_harmonic_product = {.id = "lean_harmonic_product", .name = "Theorems about the definitions of the fundamental of a spectrum by its harmonic product, checked by Lean", .level = 3, .record_count = 3, .records = records_lean_harmonic_product};
+static const xttest_reference_source source_lean_harmonic_product = {.id = "lean_harmonic_product", .name = "Theorems about the definitions of the fundamental of a spectrum by its harmonic product, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_harmonic_product};
 
 static const double arguments_lean_harmonicity_0[] = {100.0};
 static const double expected_lean_harmonicity_0[] = {0.22696629213483147};

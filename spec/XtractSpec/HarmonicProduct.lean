@@ -31,14 +31,19 @@ theorem about a record then needs the three logarithms of the parabola,
 each placed between two rationals by LeanCert, by interval arithmetic that
 the kernel checks, and `hps_within` takes those to two rationals that the
 frequency is between. Where the frequency is not moved it is a rational,
-which `hps_of_bin` gives.
+which `hps_of_bin` gives, and `hps_of_equal_neighbours` gives it where the
+bins either side of the fundamental bin have one counted magnitude.
 
 The definition is the feature's only where the feature gives a result. The
 library gives none when no magnitude is above zero, when fewer than two bins
 are candidates, or when the magnitude of the chosen bin is not above zero.
 It refuses fewer than 2 or more than 16 harmonics, and frequencies that do
-not rise from zero in equal steps: the frequency here is the bin spacing,
-the second frequency less the first, times the place of the vertex.
+not rise from zero in equal steps. The frequency here is the bin spacing,
+the second frequency less the first, times the place of the vertex, which is
+the frequency of a grid of exactly equal steps from zero. The library accepts
+a frequency within a billionth of the bin spacing of its place on that grid,
+and gives the stored frequency of the fundamental bin and the bin spacing
+times the shift: the two agree on an exact grid, which the records have.
 -/
 
 namespace XtractSpec
@@ -286,6 +291,26 @@ theorem hps_of_bin {xs : List ℚ} {harmonics k : ℕ}
   push_cast
   rfl
 
+/-- The frequency where the bins either side of the fundamental bin have one counted
+magnitude: the bin spacing times the fundamental bin. The parabola through their two
+logarithms has its vertex at the bin, or is level and has none. -/
+theorem hps_of_equal_neighbours {xs : List ℚ} {harmonics k : ℕ}
+    (positive : 0 < highestValue (xs.take (xs.length / 2)))
+    (bin : rationalFundamentalBin xs harmonics = k)
+    (level : countedMagnitude (xs.take (xs.length / 2)) (k - 1) =
+      countedMagnitude (xs.take (xs.length / 2)) (k + 1)) :
+    hps (xs.map (↑) : List ℝ) harmonics = ((binSpacing xs * k : ℚ) : ℝ) := by
+  have shift : vertexShift ((xs.take (xs.length / 2)).map (↑) : List ℝ) k = 0 := by
+    unfold vertexShift
+    split_ifs
+    · rw [countedMagnitude_cast, countedMagnitude_cast, countedMagnitude_cast, level, vertexOffset,
+        sub_self, zero_div, mul_zero]
+      norm_num
+    · rfl
+  rw [hps_cast positive, bin, shift, add_zero]
+  push_cast
+  rfl
+
 namespace Bounds
 
 /-- The two of a number limited to half a bin either way. -/
@@ -306,7 +331,10 @@ theorem between_half {x : ℝ} {a : ℚ × ℚ} (hx : Between x a) :
     exact max_le_max le_rfl (min_le_min le_rfl upper)
 
 /-- The two rationals that the frequency is between when the three logarithms of the parabola
-at the bin `k` are between `below`, `middle` and `above`, for a bin spacing of `spacing`. -/
+at the bin `k` are between `below`, `middle` and `above`, for a bin spacing of `spacing`. They
+have the frequency between them only where the upper of the two rationals of the second
+difference, `below - 2 * middle + above`, is below zero, which `hps_within` requires: the
+quotient is taken with the reciprocals of the two of that difference. -/
 def hpsBounds (spacing : ℚ) (k : ℕ) (below middle above : ℚ × ℚ) : ℚ × ℚ :=
   Bounds.mul (Bounds.exactly spacing)
     (Bounds.add (Bounds.exactly k)
