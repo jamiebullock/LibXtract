@@ -162,8 +162,10 @@ enumeration:
   under a condition is written `{"effect": "unchanged", "when":
   "no_equal_neighbours"}`, and `when` is `default_arguments` (every setting
   at its default), `no_equal_neighbours` (no value of a series equal to the
-  one before it) or `no_equal_values` (no two values of a series equal). State
-  a law only where the definition gives it.
+  one before it), `no_equal_values` (no two values of a series equal) or
+  `values_above_the_threshold` (every value of a series above the setting
+  named `threshold`, before the change and after it). State a law only where
+  the definition gives it.
 
 `quantities` has a record for each quantity that does not have the name of a
 feature: its `name` and its `default`, the feature that usually provides it.
