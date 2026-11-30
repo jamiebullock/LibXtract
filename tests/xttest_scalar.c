@@ -1765,6 +1765,22 @@ UTEST(scalar, irregularity_k_is_the_base_10_logarithm_of_the_smoothness)
     ASSERT_EQ(result, 0.0);
 }
 
+/* The smoothness of partials with the amplitudes given, at frequencies 100
+ * Hz apart */
+static int smoothness_of(const double *amplitudes, const int count, const void *argv, double *result)
+{
+    double data[16];
+    int n;
+
+    for (n = 0; n < count; n++)
+    {
+        data[n] = amplitudes[n];
+        data[count + n] = 100.0 * (n + 1);
+    }
+
+    return xtract_smoothness(NULL, data, 2 * count, argv, result);
+}
+
 UTEST(scalar, irregularity_k_of_partials_whose_even_ones_are_20_db_lower)
 {
     /* Each of the three interior levels is 40 / 3 dB from the mean of
@@ -1773,7 +1789,7 @@ UTEST(scalar, irregularity_k_of_partials_whose_even_ones_are_20_db_lower)
     double smoothness = -1.0;
     double result = -1.0;
 
-    ASSERT_EQ(xtract_smoothness(NULL, partials, 5, NULL, &smoothness), XTRACT_SUCCESS);
+    ASSERT_EQ(smoothness_of(partials, 5, NULL, &smoothness), XTRACT_SUCCESS);
     ASSERT_EQ(xtract_irregularity_k(NULL, NULL, 0, &smoothness, &result), XTRACT_SUCCESS);
     CHECK_REL(result, log10(40.0), 1e-12);
 }
@@ -2135,7 +2151,7 @@ UTEST(scalar, smoothness_is_zero_for_a_constant_spectrum)
     double result = 1.0;
     double data[] = {10.0, 10.0, 10.0, 10.0, 10.0};
 
-    ASSERT_EQ(xtract_smoothness(NULL, data, 5, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(smoothness_of(data, 5, NULL, &result), XTRACT_SUCCESS);
     CHECK_NEAR(result, 0.0, 1e-9);
 }
 
@@ -2146,7 +2162,7 @@ UTEST(scalar, smoothness_is_zero_when_the_levels_lie_on_a_straight_line)
     double result = 1.0;
     double data[] = {1.0, 10.0, 100.0, 1000.0, 10000.0};
 
-    ASSERT_EQ(xtract_smoothness(NULL, data, 5, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(smoothness_of(data, 5, NULL, &result), XTRACT_SUCCESS);
     CHECK_NEAR(result, 0.0, 1e-9);
 }
 
@@ -2159,7 +2175,7 @@ UTEST(scalar, smoothness_sums_the_distance_of_each_level_from_the_mean_of_three_
     double result = 0.0;
     double data[] = {1.0, 100.0, 1.0, 1000.0, 1.0};
 
-    ASSERT_EQ(xtract_smoothness(NULL, data, 5, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(smoothness_of(data, 5, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 100.0, 1e-9);
 }
 
@@ -2170,7 +2186,7 @@ UTEST(scalar, smoothness_counts_an_element_below_epsilon_times_the_largest_as_th
     double result = 0.0;
     double data[] = {1.0, 1e-20, 1.0};
 
-    ASSERT_EQ(xtract_smoothness(NULL, data, 3, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(smoothness_of(data, 3, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 2.0 * smoothness_range() / 3.0, 1e-9);
 }
 
@@ -2179,11 +2195,11 @@ UTEST(scalar, smoothness_counts_an_element_that_is_not_above_zero_as_epsilon_tim
     double result = 0.0;
     double data[] = {1.0, 0.0, 1.0};
 
-    ASSERT_EQ(xtract_smoothness(NULL, data, 3, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(smoothness_of(data, 3, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 2.0 * smoothness_range() / 3.0, 1e-9);
 
     data[1] = -5.0;
-    ASSERT_EQ(xtract_smoothness(NULL, data, 3, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(smoothness_of(data, 3, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 2.0 * smoothness_range() / 3.0, 1e-9);
 }
 
@@ -2193,7 +2209,7 @@ UTEST(scalar, smoothness_leaves_an_element_above_epsilon_times_the_largest_as_it
     double result = 0.0;
     double data[] = {1.0, 1e-15, 1.0};
 
-    ASSERT_EQ(xtract_smoothness(NULL, data, 3, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(smoothness_of(data, 3, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 200.0, 1e-9);
 }
 
@@ -2208,9 +2224,9 @@ UTEST(scalar, smoothness_measures_the_lowest_level_from_the_largest_element_wher
     double last[] = {1.0, 1e-10, 1e10};
     double first[] = {1e10, 1e-10, 1.0};
 
-    ASSERT_EQ(xtract_smoothness(NULL, last, 3, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(smoothness_of(last, 3, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, expected, 1e-9);
-    ASSERT_EQ(xtract_smoothness(NULL, first, 3, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(smoothness_of(first, 3, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, expected, 1e-9);
 }
 
@@ -2224,7 +2240,7 @@ UTEST(scalar, smoothness_takes_each_element_at_its_own_level_between_two_others)
     double result = 0.0;
     double data[] = {1.0, 10.0, 0.0, 100.0, 1000.0};
 
-    ASSERT_EQ(xtract_smoothness(NULL, data, 5, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(smoothness_of(data, 5, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, (4.0 * smoothness_range() - 120.0) / 3.0, 1e-9);
 }
 
@@ -2233,7 +2249,7 @@ UTEST(scalar, smoothness_is_finite_for_the_largest_double)
     double result = 0.0;
     double data[] = {DBL_MAX, 0.0, DBL_MAX};
 
-    ASSERT_EQ(xtract_smoothness(NULL, data, 3, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(smoothness_of(data, 3, NULL, &result), XTRACT_SUCCESS);
     ASSERT_TRUE(isfinite(result));
     CHECK_REL(result, 2.0 * smoothness_range() / 3.0, 1e-9);
 }
@@ -2248,8 +2264,8 @@ UTEST(scalar, smoothness_does_not_depend_on_the_level_of_the_input)
     for (n = 0; n < 5; n++)
         scaled[n] = data[n] * 4096.0;
 
-    ASSERT_EQ(xtract_smoothness(NULL, data, 5, NULL, &quiet), XTRACT_SUCCESS);
-    ASSERT_EQ(xtract_smoothness(NULL, scaled, 5, NULL, &loud), XTRACT_SUCCESS);
+    ASSERT_EQ(smoothness_of(data, 5, NULL, &quiet), XTRACT_SUCCESS);
+    ASSERT_EQ(smoothness_of(scaled, 5, NULL, &loud), XTRACT_SUCCESS);
     ASSERT_GT(quiet, 0.0);
     CHECK_REL(loud, quiet, 1e-9);
 }
@@ -2260,8 +2276,8 @@ UTEST(scalar, smoothness_ignores_its_argv)
     double data[] = {1.0, 0.0, 100.0, 1.0};
     double argv = 60.0;
 
-    ASSERT_EQ(xtract_smoothness(NULL, data, 4, &argv, &with), XTRACT_SUCCESS);
-    ASSERT_EQ(xtract_smoothness(NULL, data, 4, NULL, &without), XTRACT_SUCCESS);
+    ASSERT_EQ(smoothness_of(data, 4, &argv, &with), XTRACT_SUCCESS);
+    ASSERT_EQ(smoothness_of(data, 4, NULL, &without), XTRACT_SUCCESS);
     ASSERT_EQ(with, without);
 }
 
@@ -2271,12 +2287,95 @@ UTEST(scalar, smoothness_has_no_result_when_no_element_is_above_zero)
     double silent[] = {0.0, 0.0, 0.0};
     double negative[] = {-1.0, -2.0, -3.0};
 
-    ASSERT_EQ(xtract_smoothness(NULL, silent, 3, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(smoothness_of(silent, 3, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
 
     result = 1.0;
-    ASSERT_EQ(xtract_smoothness(NULL, negative, 3, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(smoothness_of(negative, 3, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
+}
+
+UTEST(scalar, smoothness_passes_over_empty_elements_wherever_they_stand)
+{
+    /* The partials of the test of the distances above, among empty elements
+     * of which one has an amplitude left in it. */
+    const double empty = XTRACT_EMPTY_FREQUENCY;
+    double result = 0.0;
+    double data[] = {0.0, 1.0, 100.0, 7.0, 1.0, 0.0, 1000.0, 1.0, 0.0,
+                     empty, 100.0, 200.0, -0.5, 300.0, empty, 400.0, 500.0, -DBL_MAX};
+
+    ASSERT_EQ(xtract_smoothness(NULL, data, 18, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 100.0, 1e-9);
+}
+
+UTEST(scalar, smoothness_of_a_peak_spectrum_is_that_of_its_peaks_packed)
+{
+    double bins[12] = {0.1, 0.9, 0.2, 0.1, 0.5, 0.3, 0.7, 0.2, 0.1, 0.6, 0.2, 0.1};
+    double peak_argv[2] = {100.0, 0.0};
+    double peaks[24], packed[24];
+    double sparse = 0.0, together = 1.0;
+
+    ASSERT_EQ(xtract_peak_spectrum(NULL, bins, 12, peak_argv, peaks), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_packed(NULL, peaks, 24, NULL, packed), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_smoothness(NULL, peaks, 24, NULL, &sparse), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_smoothness(NULL, packed, 24, NULL, &together), XTRACT_SUCCESS);
+
+    ASSERT_GT(sparse, 0.0);
+    ASSERT_EQ(sparse, together);
+}
+
+UTEST(scalar, smoothness_counts_a_partial_with_an_amplitude_of_0_at_a_frequency)
+{
+    double result = 0.0;
+    double data[] = {1.0, 0.0, 1.0,
+                     100.0, 200.0, 300.0};
+
+    ASSERT_EQ(xtract_smoothness(NULL, data, 6, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 2.0 * smoothness_range() / 3.0, 1e-9);
+}
+
+UTEST(scalar, smoothness_has_no_result_with_fewer_than_three_partials)
+{
+    const double empty = XTRACT_EMPTY_FREQUENCY;
+    double result = 1.0;
+    double two[] = {1.0, 9.0, 2.0, 0.0,
+                    100.0, empty, 300.0, empty};
+    double none[] = {0.0, 0.0, 0.0,
+                     empty, empty, empty};
+
+    ASSERT_EQ(xtract_smoothness(NULL, two, 8, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+    result = 1.0;
+    ASSERT_EQ(xtract_smoothness(NULL, none, 6, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+}
+
+UTEST(scalar, smoothness_takes_the_largest_amplitude_from_the_partials_alone)
+{
+    /* The amplitude left in the empty element is above every partial. Were
+     * it the largest, the middle partial would be below the lowest level. */
+    double result = 0.0;
+    double data[] = {1.0, 1e-15, 1.0, 1e10,
+                     100.0, 200.0, 300.0, XTRACT_EMPTY_FREQUENCY};
+
+    ASSERT_EQ(xtract_smoothness(NULL, data, 8, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 200.0, 1e-9);
+}
+
+UTEST(scalar, smoothness_rejects_an_odd_or_short_input)
+{
+    static const int rejected[4] = {0, 4, 5, 7};
+    double data[8] = {1.0, 2.0, 3.0, 4.0, 100.0, 200.0, 300.0, 400.0};
+    double result;
+    int i;
+
+    for (i = 0; i < 4; i++)
+    {
+        result = 9.0;
+        ASSERT_EQ(xtract_smoothness(NULL, data, rejected[i], NULL, &result), XTRACT_ARGUMENT_ERROR);
+        ASSERT_EQ(result, 0.0);
+    }
+    ASSERT_EQ(xtract_smoothness(NULL, data, 6, NULL, &result), XTRACT_SUCCESS);
 }
 
 UTEST(scalar, spectral_slope_known_value)
@@ -3587,7 +3686,6 @@ UTEST(scalar, magnitude_features_reject_too_few_elements_and_a_null_argv)
     double result;
 
     ASSERT_REJECTED(xtract_irregularity_j(NULL, data, 0, NULL, &result));
-    ASSERT_REJECTED(xtract_smoothness(NULL, data, 2, NULL, &result));
     ASSERT_REJECTED(xtract_zcr(NULL, data, 0, NULL, &result));
     ASSERT_REJECTED(xtract_flatness(NULL, data, 0, NULL, &result));
     ASSERT_REJECTED(xtract_rms_amplitude(NULL, data, 0, NULL, &result));
@@ -3598,7 +3696,6 @@ UTEST(scalar, magnitude_features_reject_too_few_elements_and_a_null_argv)
     ASSERT_REJECTED(xtract_peak(NULL, data, 3, NULL, &result));
 
     ASSERT_EQ(xtract_irregularity_j(NULL, data, 1, NULL, &result), XTRACT_SUCCESS);
-    ASSERT_EQ(xtract_smoothness(NULL, data, 3, NULL, &result), XTRACT_SUCCESS);
     ASSERT_EQ(xtract_zcr(NULL, data, 1, NULL, &result), XTRACT_SUCCESS);
     ASSERT_EQ(xtract_flatness(NULL, data, 1, NULL, &result), XTRACT_SUCCESS);
     ASSERT_EQ(xtract_rms_amplitude(NULL, data, 1, NULL, &result), XTRACT_SUCCESS);

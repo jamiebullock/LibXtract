@@ -503,38 +503,62 @@ static double level_no_lower_than(const double lowest, const double amplitude)
     return level < lowest ? lowest : level;
 }
 
+/* The index of the first element at or after `from` that is not empty, or M */
+static int next_present(const double *freqs, const int M, int from)
+{
+    while (from < M && xtract_is_empty_frequency(freqs[from]))
+        from++;
+
+    return from;
+}
+
 int xtract_smoothness(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
 {
-    int n;
+    const int M = N >> 1;
+    const double *amps, *freqs;
     double largest, lowest, previous, current, next, sum;
+    int n, first, present;
 
-    if (N < 3)
+    if (N < 6 || (N & 1))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
     }
 
-    largest = data[0];
-    for (n = 1; n < N; n++)
+    amps = data;
+    freqs = data + M;
+
+    first = next_present(freqs, M, 0);
+    if (first == M)
     {
-        if (data[n] > largest)
-            largest = data[n];
+        *result = 0.0;
+        return XTRACT_NO_RESULT;
     }
 
-    if (largest <= 0.0)
+    present = 1;
+    largest = amps[first];
+    for (n = next_present(freqs, M, first + 1); n < M; n = next_present(freqs, M, n + 1))
+    {
+        if (amps[n] > largest)
+            largest = amps[n];
+        present++;
+    }
+
+    if (present < 3 || largest <= 0.0)
     {
         *result = 0.0;
         return XTRACT_NO_RESULT;
     }
 
     lowest = 20.0 * log10(largest) + 20.0 * log10(DBL_EPSILON);
-    previous = level_no_lower_than(lowest, data[0]);
-    current = level_no_lower_than(lowest, data[1]);
+    previous = level_no_lower_than(lowest, amps[first]);
+    n = next_present(freqs, M, first + 1);
+    current = level_no_lower_than(lowest, amps[n]);
     sum = 0.0;
 
-    for (n = 1; n < N - 1; n++)
+    for (n = next_present(freqs, M, n + 1); n < M; n = next_present(freqs, M, n + 1))
     {
-        next = level_no_lower_than(lowest, data[n + 1]);
+        next = level_no_lower_than(lowest, amps[n]);
         sum += fabs(current - (previous + current + next) / 3.0);
         previous = current;
         current = next;

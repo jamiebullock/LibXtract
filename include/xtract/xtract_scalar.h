@@ -160,7 +160,7 @@ extern "C"
     /** \brief Calculate the Irregularity of an input vector using a method described by Jensen (1999)
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing the amplitudes of the partials of a sound in order of frequency (e.g. the amplitudes at the start of the array pointed to by *result from xtract_packed(), as many as its second half has frequencies of 0 or more), or the magnitude coefficients from the spectrum of an audio vector (e.g. the first half of the array pointed to by *result from xtract_magnitude_spectrum()). The result of xtract_peak_spectrum() or xtract_harmonic_spectrum(), which has empty elements between its peaks, goes through xtract_packed() first
+     * \param *data: a pointer to the first element in an array of doubles representing the amplitudes of the partials of a sound in order of frequency (e.g. the first half of the array pointed to by *result from xtract_packed()), or the magnitude coefficients from the spectrum of an audio vector (e.g. the first half of the array pointed to by *result from xtract_magnitude_spectrum()). The result of xtract_peak_spectrum() or xtract_harmonic_spectrum(), which has empty elements between its peaks, goes through xtract_packed() first
      * \param N: the number of elements to be considered, at least 1
      * \param *argv: a pointer to NULL
      * \param *result: the irregularity of N values from the array pointed to by *data, where the partial after the last counts as 0, or 0 with no result when every element is 0
@@ -197,13 +197,13 @@ extern "C"
      */
     int xtract_tristimulus_3(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
 
-    /** \brief Extract the smoothness of an input vector using a method described by McAdams (1999): the sum, over every element but the first and the last, of the distance in decibels between the level of the element and the mean level of the element and its two neighbours
+    /** \brief Extract the smoothness of the partials of a spectrum using a method described by McAdams (1999): the sum, over every partial but the first and the last, of the distance in decibels between the level of the partial and the mean level of the partial and its two neighbours
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing the amplitudes of the partials of a sound in order of frequency (e.g. the amplitudes at the start of the array pointed to by *result from xtract_packed(), as many as its second half has frequencies of 0 or more), or the magnitude coefficients from the spectrum of an audio vector (e.g. the first half of the array pointed to by *result from xtract_magnitude_spectrum()). An element that is 0 or less, or that is less than DBL_EPSILON times the largest element, counts as DBL_EPSILON times the largest element, so the result of xtract_peak_spectrum() or xtract_harmonic_spectrum(), which has empty elements between its peaks, goes through xtract_packed() first. A partial left out of *data, such as one below the peak threshold of xtract_peak_spectrum(), leaves its two neighbours next to one another
-     * \param N: the number of elements to be considered, at least 3
+     * \param *data: a pointer to the first element in an array of doubles of which the first half holds the amplitudes of the partials of a sound in order of frequency and the second half the respective frequencies (e.g. *result from xtract_peak_spectrum(), xtract_harmonic_spectrum() or xtract_magnitude_spectrum()). An element whose frequency is below 0 is empty and is passed over, and the neighbours of a partial are the partials before and after it. An amplitude that is 0 or less, or that is less than DBL_EPSILON times the largest, counts as DBL_EPSILON times the largest. A partial left out of *data, such as one below the peak threshold of xtract_peak_spectrum(), leaves its two neighbours next to one another
+     * \param N: the size of the array pointed to by *data, at least 6 and even
      * \param *argv: a pointer to NULL
-     * \param *result: the smoothness of N values from the array pointed to by *data in decibels, or 0 with no result when the largest element is 0 or less. It is 0 when the levels lie on a straight line, and the more jagged the levels the higher it is. It grows with N, so two results compare only for the same N
+     * \param *result: the smoothness of the partials in decibels, or 0 with no result when there are fewer than three partials or the largest amplitude is 0 or less. It is 0 when the levels lie on a straight line, and the more jagged the levels the higher it is. It grows with the number of partials, so two results compare only for the same number
      */
     int xtract_smoothness(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
 

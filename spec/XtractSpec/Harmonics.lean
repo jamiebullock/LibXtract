@@ -22,8 +22,7 @@ A definition is the feature's only where the feature gives a result. The
 library gives none when the fundamental is zero, when a harmonic below the
 harmonic number of the last element has no element or does not lie among
 the elements, and when no harmonic takes an element. It refuses frequencies
-that do not ascend from zero or above. The amplitude that stands in for
-zero, `least`, is the smallest normal double in the library.
+that do not ascend from zero or above.
 -/
 
 namespace XtractSpec
@@ -122,15 +121,14 @@ def harmonicsTaken (frequencies : List α) (fundamental : α) : List ℤ :=
         LiesAmong frequencies fundamental h)
 
 /-- The harmonic spectrum of the amplitudes and frequencies given: for each element that a
-harmonic takes, the amplitude it stands for, or `least` when that is zero, and for every other
-element zero; then the frequencies that those elements stand for, and for the others the
-frequency of an empty bin. -/
-def harmonicSpectrumOf (amplitudes frequencies : List α) (fundamental threshold least : α) :
+harmonic takes, the amplitude it stands for, and for every other element zero; then the
+frequencies that those elements stand for, and for the others the frequency of an empty bin. -/
+def harmonicSpectrumOf (amplitudes frequencies : List α) (fundamental threshold : α) :
     List α :=
   ((List.range amplitudes.length).map fun (n : ℕ) =>
     if n ∈ (harmonicsTaken frequencies fundamental).filterMap
         (harmonicElement amplitudes frequencies fundamental threshold) then
-      (if elementAmplitude amplitudes n = 0 then least else elementAmplitude amplitudes n)
+      elementAmplitude amplitudes n
     else 0) ++
   ((List.range amplitudes.length).map fun (n : ℕ) =>
     if n ∈ (harmonicsTaken frequencies fundamental).filterMap
@@ -139,9 +137,8 @@ def harmonicSpectrumOf (amplitudes frequencies : List α) (fundamental threshold
     else emptyFrequency)
 
 /-- The harmonic spectrum of a spectrum: the amplitudes of its bins, then their frequencies. -/
-def harmonicSpectrum (xs : List α) (fundamental threshold least : α) : List α :=
+def harmonicSpectrum (xs : List α) (fundamental threshold : α) : List α :=
   harmonicSpectrumOf (xs.take (xs.length / 2)) (xs.drop (xs.length / 2)) fundamental threshold
-    least
 
 end Floor
 
@@ -246,34 +243,30 @@ theorem harmonicsTaken_cast (frequencies : List ℚ) (fundamental : ℚ) :
   simp only [last, harmonicNumber_cast, liesAmong_cast]
 
 theorem harmonicSpectrumOf_cast (amplitudes frequencies : List ℚ)
-    (fundamental threshold least : ℚ) :
+    (fundamental threshold : ℚ) :
     harmonicSpectrumOf (amplitudes.map (↑) : List ℝ) (frequencies.map (↑)) (fundamental : ℝ)
-      (threshold : ℝ) (least : ℝ) =
-        (harmonicSpectrumOf amplitudes frequencies fundamental threshold least).map (↑) := by
+      (threshold : ℝ) =
+        (harmonicSpectrumOf amplitudes frequencies fundamental threshold).map (↑) := by
   have element : harmonicElement (amplitudes.map (↑) : List ℝ) (frequencies.map (↑))
       (fundamental : ℝ) (threshold : ℝ) =
         harmonicElement amplitudes frequencies fundamental threshold := by
     funext h
     exact harmonicElement_cast amplitudes frequencies fundamental threshold h
-  have zero : ∀ n : ℕ, (((elementAmplitude amplitudes n : ℚ) : ℝ) = 0) ↔
-      (elementAmplitude amplitudes n = 0) := by
-    intro n
-    exact_mod_cast Iff.rfl
   unfold harmonicSpectrumOf
   rw [List.map_append, List.map_map, List.map_map, List.length_map, harmonicsTaken_cast, element]
   congr 1
   · apply List.map_congr_left
     intro n _
-    simp only [Function.comp_apply, elementAmplitude_cast, zero]
+    simp only [Function.comp_apply, elementAmplitude_cast]
     split_ifs <;> simp
   · apply List.map_congr_left
     intro n _
     simp only [Function.comp_apply, elementFrequency_cast]
     split_ifs <;> simp [emptyFrequency]
 
-theorem harmonicSpectrum_cast (xs : List ℚ) (fundamental threshold least : ℚ) :
-    harmonicSpectrum (xs.map (↑) : List ℝ) (fundamental : ℝ) (threshold : ℝ) (least : ℝ) =
-      (harmonicSpectrum xs fundamental threshold least).map (↑) := by
+theorem harmonicSpectrum_cast (xs : List ℚ) (fundamental threshold : ℚ) :
+    harmonicSpectrum (xs.map (↑) : List ℝ) (fundamental : ℝ) (threshold : ℝ) =
+      (harmonicSpectrum xs fundamental threshold).map (↑) := by
   unfold harmonicSpectrum
   rw [List.length_map, ← List.map_take, ← List.map_drop, harmonicSpectrumOf_cast]
 
