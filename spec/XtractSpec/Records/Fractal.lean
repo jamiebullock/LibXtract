@@ -8,7 +8,7 @@ import XtractSpec.Certificate
 import XtractSpec.Fractal
 
 /-!
-# Certified values of the Katz and the Higuchi fractal dimension
+# Certified values of the Petrosian, the Katz and the Higuchi fractal dimension
 
 Written by `tests/reference/generate/lean_fractal.py` with the records of
 `tests/reference/values/lean_fractal.json`. Each list is the series of that
@@ -28,6 +28,15 @@ def sixteen_values_with_a_level_step : List ℚ :=
     (3 / 2 : ℚ), (3602879701896397 / 18014398509481984 : ℚ),
     (3152519739159347 / 4503599627370496 : ℚ), (4278419646001971 / 2251799813685248 : ℚ),
     (3152519739159347 / 2251799813685248 : ℚ), (5854679515581645 / 2251799813685248 : ℚ)]
+
+set_option maxHeartbeats 0 in
+theorem petrosian_fractal_dimension_sixteen_values_with_a_level_step :
+    |petrosianFractalDimension (sixteen_values_with_a_level_step.map (↑) : List ℝ) - ((2448891562511515 / 2251799813685248 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) := by
+  have lower : (54376315950211196167 / 50000000000000000000 : ℝ) * Real.log (64 / 5) ≤ Real.log 16 := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log 16 ≤ (21750526380084478467 / 20000000000000000000 : ℝ) * Real.log (64 / 5) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact petrosianFractalDimension_within (n := 16) (c := 10) (q := 64 / 5) (lo := 54376315950211196167 / 50000000000000000000) (hi := 21750526380084478467 / 20000000000000000000) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by push_cast; exact lower) (by push_cast; exact upper) (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 theorem katz_fractal_dimension_sixteen_values_with_a_level_step :
@@ -106,6 +115,10 @@ def eight_rising_values : List ℚ :=
     (2476979795053773 / 1125899906842624 : ℚ), (6530219459687219 / 2251799813685248 : ℚ),
     (2308094809027379 / 562949953421312 : ℚ), (2589569785738035 / 562949953421312 : ℚ)]
 
+theorem petrosian_fractal_dimension_eight_rising_values :
+    petrosianFractalDimension (eight_rising_values.map (↑) : List ℝ) = ((1 : ℚ) : ℝ) :=
+  eq_of_rat (petrosianFractalDimension_eq_one (by decide +kernel) (by decide +kernel)) (by decide +kernel)
+
 theorem katz_fractal_dimension_eight_rising_values :
     katzFractalDimension (eight_rising_values.map (↑) : List ℝ) = ((1 : ℚ) : ℝ) :=
   eq_of_rat (katzFractalDimension_eq_one (m := 7) (by decide +kernel) (by decide +kernel) (by decide +kernel)) (by decide +kernel)
@@ -117,6 +130,15 @@ def tenths_with_turns_cycle_of_120 : List ℚ :=
     (7656119366529843 / 4503599627370496 : ℚ), (5404319552844595 / 4503599627370496 : ℚ),
     (2476979795053773 / 2251799813685248 : ℚ), (1 / 2 : ℚ),
     (3152519739159347 / 4503599627370496 : ℚ), (1 : ℚ)]).flatten
+
+set_option maxHeartbeats 0 in
+theorem petrosian_fractal_dimension_tenths_with_turns_cycle_of_120 :
+    |petrosianFractalDimension (tenths_with_turns_cycle_of_120.map (↑) : List ℝ) - ((4676242918100335 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) := by
+  have lower : (103833451128306443661 / 100000000000000000000 : ℝ) * Real.log (18000 / 179) ≤ Real.log 120 := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  have upper : Real.log 120 ≤ (51916725564153221831 / 50000000000000000000 : ℝ) * Real.log (18000 / 179) := by
+    leancert (taylorDepth := 70) (trust := kernel)
+  exact petrosianFractalDimension_within (n := 120) (c := 58) (q := 18000 / 179) (lo := 103833451128306443661 / 100000000000000000000) (hi := 51916725564153221831 / 50000000000000000000) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by push_cast; exact lower) (by push_cast; exact upper) (by decide +kernel)
 
 set_option maxHeartbeats 0 in
 theorem katz_fractal_dimension_tenths_with_turns_cycle_of_120 :

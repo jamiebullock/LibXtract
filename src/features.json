@@ -1217,7 +1217,7 @@
       "description": "Extract the Petrosian fractal dimension of an input vector",
       "definition": "D = \\frac{\\log N}{\\log N + \\log \\frac{N}{N + 0.4 N_\\delta}}, \\quad N_\\delta = \\#\\{1 \\le n \\le N-2 : b_n \\ne b_{n-1}\\}, \\quad b_n = [x_{n+1} - x_n < 0]",
       "sources": [{"role": "origin", "authors": ["Petrosian"], "year": 1995, "title": "Kolmogorov complexity of finite sequences and recognition of different preictal EEG patterns", "venue": "Proceedings of the Eighth IEEE Symposium on Computer-Based Medical Systems", "locator": "p. 214, binary sequence (c)", "permalink": "doi:10.1109/CBMS.1995.465426"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "arbitrary_series", "unit": "any", "length": "N >= 2"},
       "arguments": [],
       "invariance": {"offset": "unchanged", "sign": {"effect": "unchanged", "when": "no_equal_neighbours"}, "reversal": {"effect": "unchanged", "when": "no_equal_neighbours"}},

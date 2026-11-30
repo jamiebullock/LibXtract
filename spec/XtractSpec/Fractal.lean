@@ -10,8 +10,20 @@ import XtractSpec.Interval
 /-!
 # Fractal dimensions
 
-The definitions in `src/features.json` of `katz_fractal_dimension` and of
-`higuchi_fractal_dimension`.
+The definitions in `src/features.json` of `petrosian_fractal_dimension`, of
+`katz_fractal_dimension` and of `higuchi_fractal_dimension`.
+
+The Petrosian dimension is a quotient of logarithms: of the count of the
+values, and of a rational that the count of the changes of sign of their
+differences gives. The count of the changes computes over ℚ, so the kernel
+counts those of a record's series, and a theorem about a record places the
+dimension by two comparisons that LeanCert proves, by interval arithmetic
+that the kernel checks: the logarithm of the count of the values is between
+two rationals, each times the logarithm of that rational. A series with no
+change has a dimension of 1. A theorem about a record is about the exact
+differences. The library takes each difference rounded, and the rounded
+difference of two doubles is below 0 when the exact one is, and only then:
+the generator of the records asserts it for the stored series.
 
 The Katz dimension is the logarithm of the count of the steps of a series
 over the logarithm of its diameter over the mean length of a step. The
@@ -37,6 +49,149 @@ scale is from 2 to half the count of the values.
 -/
 
 namespace XtractSpec
+
+/-!
+## The Petrosian fractal dimension
+-/
+
+section Ordered
+
+variable {α : Type*} [Field α] [LinearOrder α]
+
+/-- The count of the differences after the first that are below 0 where the one before is
+not, or are not below 0 where the one before is. -/
+def fallChanges : List α → ℕ
+  | a :: b :: rest => (if (a < 0 ↔ b < 0) then 0 else 1) + fallChanges (b :: rest)
+  | _ => 0
+
+end Ordered
+
+/-- The logarithm of the count of the values over the sum of that logarithm and the logarithm
+of the count over the count and 0.4 times the count of the changes of sign of the
+differences. -/
+noncomputable def petrosianFractalDimension (xs : List ℝ) : ℝ :=
+  Real.log xs.length /
+    (Real.log xs.length +
+      Real.log (xs.length / (xs.length + 2 / 5 * fallChanges (differences xs))))
+
+/-! ### Evaluation over ℚ -/
+
+theorem fallChanges_cast : ∀ ds : List ℚ, fallChanges (ds.map (↑) : List ℝ) = fallChanges ds
+  | a :: b :: rest => by
+    have ih := fallChanges_cast (b :: rest)
+    simp only [List.map_cons] at ih ⊢
+    rw [fallChanges, fallChanges, ih]
+    simp
+  | [] => rfl
+  | [_] => rfl
+
+/-!
+### Laws
+
+The laws that `src/features.json` states under `invariance`. `offset` holds for every series.
+`sign` and `reversal` hold for a series in which no value equals the one before it: a
+difference of 0 counts as not below 0 whatever the sign of the series, and
+`fallChanges_of_level_step` shows the count changing where a value equals the one before it.
+-/
+
+/-- `offset`: unchanged. -/
+theorem petrosianFractalDimension_offset (xs : List ℝ) (c : ℝ) :
+    petrosianFractalDimension (xs.map (· + c)) = petrosianFractalDimension xs := by
+  simp only [petrosianFractalDimension, differences_offset, List.length_map]
+
+theorem fallChanges_neg : ∀ ds : List ℝ, (∀ d ∈ ds, d ≠ 0) →
+    fallChanges (ds.map (-·)) = fallChanges ds
+  | a :: b :: rest, h => by
+    have ih := fallChanges_neg (b :: rest) (fun d hd => h d (List.mem_cons_of_mem _ hd))
+    have ha : a ≠ 0 := h a (by simp)
+    have hb : b ≠ 0 := h b (by simp)
+    simp only [List.map_cons] at ih ⊢
+    rw [fallChanges, fallChanges, ih]
+    have flipped : ∀ x : ℝ, x ≠ 0 → (-x < 0 ↔ ¬x < 0) := by
+      intro x hx
+      rw [neg_lt_zero, not_lt]
+      exact ⟨le_of_lt, fun le => lt_of_le_of_ne le (Ne.symm hx)⟩
+    have same : (-a < 0 ↔ -b < 0) ↔ (a < 0 ↔ b < 0) := by
+      rw [flipped a ha, flipped b hb, not_iff_not]
+    simp only [same]
+  | [], _ => rfl
+  | [_], _ => rfl
+
+theorem fallChanges_append_pair : ∀ (ds : List ℝ) (a b : ℝ),
+    fallChanges (ds ++ [a, b]) = fallChanges (ds ++ [a]) + if (a < 0 ↔ b < 0) then 0 else 1
+  | [], a, b => by simp [fallChanges]
+  | [x], a, b => by simp [fallChanges]
+  | x :: y :: rest, a, b => by
+    have ih := fallChanges_append_pair (y :: rest) a b
+    simp only [List.cons_append] at ih ⊢
+    rw [fallChanges, fallChanges, ih]
+    ring
+
+theorem fallChanges_reverse : ∀ ds : List ℝ, fallChanges ds.reverse = fallChanges ds
+  | [] => rfl
+  | [_] => rfl
+  | a :: b :: rest => by
+    have ih := fallChanges_reverse (b :: rest)
+    have split : (a :: b :: rest).reverse = rest.reverse ++ [b, a] := by simp
+    have shorter : (b :: rest).reverse = rest.reverse ++ [b] := by simp
+    rw [split, fallChanges_append_pair, ← shorter, ih, fallChanges, add_comm]
+    congr 1
+    simp only [iff_comm]
+
+/-- `sign`: unchanged when `no_equal_neighbours`. -/
+theorem petrosianFractalDimension_neg {xs : List ℝ} (h : ∀ d ∈ differences xs, d ≠ 0) :
+    petrosianFractalDimension (xs.map (-·)) = petrosianFractalDimension xs := by
+  simp only [petrosianFractalDimension, differences_neg, fallChanges_neg _ h, List.length_map]
+
+/-- `reversal`: unchanged when `no_equal_neighbours`. -/
+theorem petrosianFractalDimension_reverse {xs : List ℝ} (h : ∀ d ∈ differences xs, d ≠ 0) :
+    petrosianFractalDimension xs.reverse = petrosianFractalDimension xs := by
+  simp only [petrosianFractalDimension, differences_reverse, fallChanges_reverse,
+    fallChanges_neg _ h, List.length_reverse]
+
+/-- Where a value equals the one before it, a change of sign can change the count: a level
+step between two rises is no change, and between two falls it is two. -/
+theorem fallChanges_of_level_step :
+    fallChanges [(1 : ℚ), 0, 1] = 0 ∧ fallChanges [(-1 : ℚ), 0, -1] = 2 := by
+  decide +kernel
+
+/-! ### A value between two rationals -/
+
+/-- The dimension is within a bound of an expected value when the logarithm of the count is
+between two rationals that are within the bound, each times the logarithm of `q`, the square
+of the count over the count and 0.4 times the changes of sign. -/
+theorem petrosianFractalDimension_within {xs : List ℚ} {q d ε lo hi : ℚ} {n c : ℕ}
+    (hn : xs.length = n) (hc : fallChanges (differences xs) = c) (positive : 0 < n)
+    (hq : (n : ℚ) ^ 2 / (n + 2 / 5 * c) = q) (h1 : 1 < q)
+    (lower : (lo : ℝ) * Real.log (q : ℝ) ≤ Real.log (n : ℝ))
+    (upper : Real.log (n : ℝ) ≤ (hi : ℝ) * Real.log (q : ℝ))
+    (hd : d - ε ≤ lo ∧ hi ≤ d + ε) :
+    |petrosianFractalDimension (xs.map (↑)) - (d : ℝ)| ≤ (ε : ℝ) := by
+  have count : (0 : ℝ) < n := by exact_mod_cast positive
+  have sum : (0 : ℝ) < (n : ℝ) + 2 / 5 * (c : ℝ) := by positivity
+  have denominator : Real.log (n : ℝ) + Real.log ((n : ℝ) / ((n : ℝ) + 2 / 5 * (c : ℝ))) =
+      Real.log (q : ℝ) := by
+    rw [← Real.log_mul count.ne' (div_pos count sum).ne', ← hq]
+    push_cast
+    congr 1
+    ring
+  have above : 0 < Real.log (q : ℝ) := Real.log_pos (by exact_mod_cast h1)
+  unfold petrosianFractalDimension
+  rw [differences_cast, fallChanges_cast, List.length_map, hn, hc, denominator]
+  exact within_of_between ((le_div_iff₀ above).mpr lower) ((div_le_iff₀ above).mpr upper) hd
+
+/-- A series of two values or more whose differences have no change of sign has a dimension
+of 1. -/
+theorem petrosianFractalDimension_eq_one {xs : List ℚ} (hc : fallChanges (differences xs) = 0)
+    (hn : 2 ≤ xs.length) : petrosianFractalDimension (xs.map (↑)) = ((1 : ℚ) : ℝ) := by
+  have count : (1 : ℝ) < xs.length := by exact_mod_cast hn
+  have positive : 0 < Real.log (xs.length : ℝ) := Real.log_pos count
+  unfold petrosianFractalDimension
+  rw [differences_cast, fallChanges_cast, List.length_map, hc]
+  have one : (xs.length : ℝ) / ((xs.length : ℝ) + 2 / 5 * ((0 : ℕ) : ℝ)) = 1 := by
+    rw [Nat.cast_zero, mul_zero, add_zero, div_self (by linarith)]
+  rw [one, Real.log_one, add_zero, div_self positive.ne']
+  simp
 
 /-!
 ## The Katz fractal dimension

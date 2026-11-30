@@ -939,7 +939,7 @@ xtract_petrosian_fractal_dimension()
 Sources:
 - Origin: Petrosian (1995). "Kolmogorov complexity of finite sequences and recognition of different preictal EEG patterns". Proceedings of the Eighth IEEE Symposium on Computer-Based Medical Systems, p. 214, binary sequence (c). <a href="https://doi.org/10.1109/CBMS.1995.465426">doi:10.1109/CBMS.1995.465426</a>
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_katz_fractal_dimension Katz Fractal Dimension
 
