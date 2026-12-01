@@ -394,13 +394,15 @@ class Certificates:
     def __init__(self):
         self.blocks = []
         self.records = []
+        self.series_files = {}
         self.stores_series = False
         self.uses_leancert = False
 
     def series(self, name, prefix, cycle, repeats):
-        """Stores the series and defines it in Lean. Returns the doubles
-        nearest its values, as fractions."""
-        write(REFERENCE / "series" / f"{name}.json", series_file(prefix, cycle, repeats))
+        """Defines the series in Lean, and stores it when the records are
+        stored, after every assertion of the script has passed. Returns the
+        doubles nearest its values, as fractions."""
+        self.series_files[name] = series_file(prefix, cycle, repeats)
         self.stores_series = True
         self.blocks.append(series_definition(name, prefix, cycle, repeats))
         return [Fraction(float(value)) for value in prefix + cycle * repeats]
@@ -640,6 +642,8 @@ class Certificates:
         the records to the file of values of the family. `imports` names the
         modules of XtractSpec that the theorems use, and `title` the
         features."""
+        for name, text in self.series_files.items():
+            write(REFERENCE / "series" / f"{name}.json", text)
         script = f"tests/reference/generate/lean_{family}.py"
         values = f"tests/reference/values/lean_{family}.json"
         records = f"spec/XtractSpec/Records/{module}.lean"

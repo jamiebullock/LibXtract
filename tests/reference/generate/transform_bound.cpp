@@ -387,6 +387,275 @@ static std::vector<carried> coherence(tables &t, const std::vector<carried> &dat
     return result;
 }
 
+/* Which of two numbers is the greater, as both the doubles and their exact
+ * values order them: two exact numbers by their values, and otherwise two
+ * numbers whose bounds keep them apart */
+static int order(const carried &a, const carried &b)
+{
+    if (a.bound == 0 && b.bound == 0)
+        return a.value < b.value ? -1 : a.value > b.value;
+    if (down(a.value - a.bound) > up(b.value + b.bound))
+        return 1;
+    if (up(a.value + a.bound) < down(b.value - b.bound))
+        return -1;
+    fail("a comparison is not decided by the bounds");
+    return 0;
+}
+
+static carried fabs(const carried &x)
+{
+    return carried(std::fabs(x.value), x.bound);
+}
+
+/* The greater of two numbers moves by no more than the larger bound */
+static carried greater(const carried &a, const carried &b)
+{
+    return carried(a.value > b.value ? a.value : b.value, a.bound > b.bound ? a.bound : b.bound);
+}
+
+/* 0.8 and 0.01, the doubles nearest 4/5 and 1/100, which are within 4.5e-17
+ * and 2.1e-19 of them */
+static const carried four_fifths(0.8, 0x1p-54);
+static const carried one_hundredth(0.01, 0x1p-62);
+
+/* The capacity of the scratch of a context, in doubles a value of the length
+ * it is made for, as src/context.c gives it */
+static const int scratch_doubles_per_element = 3;
+
+/* mcleod_lags() of src/scalar.c */
+static int mcleod_lags(const int N)
+{
+    return N / 2 + 1 < N - 1 ? N / 2 + 1 : N - 1;
+}
+
+/* mcleod_unit_scale() of src/scalar.c */
+static double mcleod_unit_scale(const std::vector<carried> &data)
+{
+    double largest = 0.0;
+    int exponent;
+
+    for (const carried &x : data)
+    {
+        if (std::fabs(x.value) > largest)
+            largest = std::fabs(x.value);
+    }
+    if (largest == 0.0 || !std::isfinite(largest))
+        return 1.0;
+    (void)std::frexp(largest, &exponent);
+    return std::ldexp(1.0, exponent < DBL_MIN_EXP ? -DBL_MIN_EXP : -exponent);
+}
+
+/* mcleod_rounding() of src/scalar.c */
+static carried mcleod_rounding(const std::vector<carried> &data, const carried &unit)
+{
+    const int N = (int)data.size();
+    carried energy = 0.0;
+    int n;
+
+    for (n = 0; n < N; n++)
+        energy += square(unit * data[n]);
+    return 4.0 * carried(N) * DBL_EPSILON * energy;
+}
+
+/* mcleod_nsdf_of() of src/scalar.c */
+static carried mcleod_nsdf_of(const carried &r, const carried &m, const carried &rounding)
+{
+    return (order(m, 0.0) > 0 && order(fabs(r), rounding) > 0) ? 2.0 * r / m : carried(0.0);
+}
+
+/* mcleod_nsdf_take() and mcleod_nsdf_by_transform() of src/scalar.c, in a
+ * context made for `context` values with none of its scratch held */
+static std::vector<carried> mcleod_nsdf(tables &t, const std::vector<carried> &data, const int context)
+{
+    const int N = (int)data.size();
+    const int lags = mcleod_lags(N);
+    const carried unit = mcleod_unit_scale(data);
+    const carried rounding = mcleod_rounding(data, unit);
+    const size_t capacity = (size_t)scratch_doubles_per_element * (size_t)context;
+    int length = 8, half, tau, n;
+    carried first = 0.0, last = 0.0, scale, r, nyquist;
+    std::vector<carried> work;
+
+    if (N < 1)
+        fail("the NSDF takes at least one value");
+    while (length < N + lags && length < t.limit)
+        length *= 2;
+    if (N > context || length < N + lags || length > t.limit || (size_t)length > capacity)
+        fail("the library computes the NSDF by its sums for this length");
+    half = length / 2;
+    work.assign((size_t)length, carried());
+
+    for (n = 0; n < N; n++)
+        work[n] = unit * data[n];
+    transform(t, length, 1, work.data());
+
+    nyquist = 0.5 * square(work[1]);
+    work[0] = 0.5 * square(work[0]);
+    for (n = 1; n < half; n++)
+        work[n] = square(work[2 * n]) + square(work[2 * n + 1]);
+    work[half] = nyquist;
+
+    cosine_transform(t, half, work.data(), work.data() + half + 1);
+
+    scale = 2.0 / carried(length);
+
+    for (n = 0; n < N - lags; n++)
+        first += square(unit * data[n]);
+    for (n = lags; n < N; n++)
+        last += square(unit * data[n]);
+
+    for (tau = lags; tau >= 0; tau--)
+    {
+        if (tau < lags)
+        {
+            first += square(unit * data[N - tau - 1]);
+            last += square(unit * data[tau]);
+        }
+
+        r = scale * work[tau];
+        work[tau] = mcleod_nsdf_of(r, first + last, rounding);
+    }
+    work.resize((size_t)lags + 1);
+    return work;
+}
+
+/* mcleod_interpolate() of src/scalar.c */
+static void mcleod_interpolate(const std::vector<carried> &nsdf, const int tau, carried *offset, carried *height)
+{
+    const carried a = nsdf[tau - 1];
+    const carried b = nsdf[tau];
+    const carried c = nsdf[tau + 1];
+    const carried denom = a - 2.0 * b + c;
+    carried value;
+
+    if (is_zero(denom))
+    {
+        *offset = 0.0;
+        *height = b;
+        return;
+    }
+
+    *offset = 0.5 * (a - c) / denom;
+    value = b - 0.125 * (a - c) * (a - c) / denom;
+    /* The least of 1 and a number moves by no more than the number */
+    *height = value.value < 1.0 ? value : carried(1.0, value.bound);
+}
+
+static carried mcleod_peak_height(const std::vector<carried> &nsdf, const int tau)
+{
+    carried offset, height;
+
+    mcleod_interpolate(nsdf, tau, &offset, &height);
+    return height;
+}
+
+/* mcleod_next_key_maximum() of src/scalar.c */
+static bool mcleod_next_key_maximum(const std::vector<carried> &nsdf, const int lags, int *scan, int *peak)
+{
+    int tau = *scan;
+
+    while (tau < lags && !(order(nsdf[tau], 0.0) > 0 && order(nsdf[tau - 1], 0.0) <= 0))
+        tau++;
+
+    if (tau >= lags)
+    {
+        *scan = lags;
+        return false;
+    }
+
+    *peak = tau;
+    while (++tau < lags && order(nsdf[tau], 0.0) > 0)
+    {
+        if (order(nsdf[tau], nsdf[*peak]) > 0)
+            *peak = tau;
+    }
+    *scan = tau;
+
+    return !(*peak == lags - 1 && order(nsdf[lags], nsdf[*peak]) > 0);
+}
+
+/* mcleod_highest_key_maximum() of src/scalar.c */
+static bool mcleod_highest_key_maximum(const std::vector<carried> &nsdf, const int lags, carried *highest)
+{
+    int scan = 1, peak;
+    bool found = false;
+
+    *highest = 0.0;
+    while (mcleod_next_key_maximum(nsdf, lags, &scan, &peak))
+    {
+        *highest = greater(*highest, mcleod_peak_height(nsdf, peak));
+        found = true;
+    }
+    return found;
+}
+
+/* mcleod_pitch_peak() of src/scalar.c */
+static bool mcleod_pitch_peak(const std::vector<carried> &nsdf, const int lags, int *peak)
+{
+    carried highest, cutoff;
+    int scan = 1;
+
+    if (!mcleod_highest_key_maximum(nsdf, lags, &highest) || order(highest, one_hundredth) < 0)
+        return false;
+
+    cutoff = four_fifths * highest;
+    while (mcleod_next_key_maximum(nsdf, lags, &scan, peak))
+    {
+        if (order(mcleod_peak_height(nsdf, *peak), cutoff) >= 0)
+            return true;
+    }
+    return false;
+}
+
+/* xtract_mcleod_f0() of src/scalar.c */
+static std::vector<carried> mcleod_f0(tables &t, const std::vector<carried> &data, const int context,
+                                      const double sample_rate)
+{
+    const std::vector<carried> nsdf = mcleod_nsdf(t, data, context);
+    const int lags = mcleod_lags((int)data.size());
+    carried offset, height;
+    int best_tau;
+
+    if (!mcleod_pitch_peak(nsdf, lags, &best_tau))
+        fail("mcleod_f0 gives no result for the data");
+    mcleod_interpolate(nsdf, best_tau, &offset, &height);
+    return {carried(sample_rate) / (carried(best_tau) + offset)};
+}
+
+/* xtract_periodicity() of src/scalar.c */
+static std::vector<carried> periodicity(tables &t, const std::vector<carried> &data, const int context)
+{
+    const std::vector<carried> nsdf = mcleod_nsdf(t, data, context);
+    carried highest;
+
+    if (!mcleod_highest_key_maximum(nsdf, mcleod_lags((int)data.size()), &highest))
+        fail("periodicity gives no result for the data");
+    return {highest};
+}
+
+/* xtract_signal_confidence() of src/scalar.c */
+static std::vector<carried> signal_confidence(tables &t, const std::vector<carried> &data, const int context)
+{
+    const std::vector<carried> nsdf = mcleod_nsdf(t, data, context);
+    int peak;
+
+    if (!mcleod_pitch_peak(nsdf, mcleod_lags((int)data.size()), &peak))
+        fail("signal_confidence gives no result for the data");
+    return {mcleod_peak_height(nsdf, peak)};
+}
+
+/* A sample rate that the library accepts: a whole argument that is a finite
+ * number above 0 */
+static double sample_rate_of(const char *argument)
+{
+    char *end;
+    const double rate = std::strtod(argument, &end);
+
+    if (end == argument || *end != '\0' || !std::isfinite(rate) || !(rate > 0))
+        fail("the sample rate is not a finite number above 0");
+    return rate;
+}
+
 int main(int argc, char **argv)
 {
     std::vector<carried> data, result;
@@ -411,6 +680,12 @@ int main(int argc, char **argv)
         result = spectrum(t, data);
     else if (std::strcmp(argv[1], "coherence") == 0 && argc == 4)
         result = coherence(t, data, std::atoi(argv[3]));
+    else if (std::strcmp(argv[1], "mcleod_f0") == 0 && argc == 4)
+        result = mcleod_f0(t, data, std::atoi(argv[2]), sample_rate_of(argv[3]));
+    else if (std::strcmp(argv[1], "periodicity") == 0)
+        result = periodicity(t, data, std::atoi(argv[2]));
+    else if (std::strcmp(argv[1], "signal_confidence") == 0)
+        result = signal_confidence(t, data, std::atoi(argv[2]));
     else
         fail("the feature is not one the tool has");
 
