@@ -775,10 +775,10 @@ theorem leastSquaresSlope_shift (points : List (ℝ × ℝ)) (shift : ℝ) :
   congr 1
   ring
 
-/-- `level`: unit. The mean curve length at each scale is not 0, where the library gives a
-result. -/
+/-- `level`: unit. The mean curve length at each scale up to `kMax` is not 0, where the library
+gives a result. -/
 theorem higuchiFractalDimension_level (kMax : ℕ) (xs : List ℝ) {level : ℝ} (h : 0 < level)
-    (lengths : ∀ k, meanCurveLength xs (k + 1) ≠ 0) :
+    (lengths : ∀ k < kMax, meanCurveLength xs (k + 1) ≠ 0) :
     higuchiFractalDimension kMax (xs.map (level * ·)) = higuchiFractalDimension kMax xs := by
   unfold higuchiFractalDimension
   have points : ((List.range kMax).map fun (i : ℕ) =>
@@ -788,9 +788,9 @@ theorem higuchiFractalDimension_level (kMax : ℕ) (xs : List ℝ) {level : ℝ}
         fun p => (p.1, Real.log level + p.2) := by
     rw [List.map_map]
     apply List.map_congr_left
-    intro i _
+    intro i hi
     simp only [Function.comp_apply, meanCurveLength_scale xs h,
-      Real.log_mul h.ne' (lengths i)]
+      Real.log_mul h.ne' (lengths i (List.mem_range.mp hi))]
   rw [points, leastSquaresSlope_shift]
 
 end XtractSpec
