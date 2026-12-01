@@ -165,13 +165,17 @@ static carried atan(const carried &x)
 }
 
 /* The square root is correctly rounded, and the argument's bound moves it by
- * at most the bound over the root of the least the argument can be */
+ * at most the bound over the root of the least the argument can be, and by
+ * at most the root of the bound, which holds where the bound reaches 0 */
 static carried sqrt(const carried &x)
 {
     double least = down(x.value - x.bound);
-    if (!(least > 0))
-        fail("a square root of a number whose bound reaches 0");
-    return rounded(std::sqrt(x.value), up(x.bound / down(std::sqrt(least))));
+    double moved = up(std::sqrt(x.bound));
+    if (x.value < 0)
+        fail("a square root of a number below 0");
+    if (least > 0 && up(x.bound / down(std::sqrt(least))) < moved)
+        moved = up(x.bound / down(std::sqrt(least)));
+    return rounded(std::sqrt(x.value), moved);
 }
 
 /* Whether a number whose exact value is 0 or clear of 0 by its bound is 0 */
@@ -644,6 +648,54 @@ static std::vector<carried> signal_confidence(tables &t, const std::vector<carri
     return {mcleod_peak_height(nsdf, peak)};
 }
 
+/* xtract_failsafe_f0() of src/scalar.c where xtract_f0() gives no result:
+ * the magnitudes of the spectrum, xtract_peak_spectrum() of src/vector.c on
+ * them, and xtract_lowest_value() of src/scalar.c of the frequencies of the
+ * peaks above 0 */
+static std::vector<carried> failsafe_f0(tables &t, const std::vector<carried> &data, const double sample_rate)
+{
+    const int N = (int)data.size();
+    const int M = N / 2;
+    const std::vector<carried> bins = spectrum(t, data);
+    const carried q = carried(sample_rate) / carried(N);
+    std::vector<carried> magnitudes((size_t)M), frequencies((size_t)M);
+    carried max = 0.0, threshold, lowest;
+    int n;
+
+    for (n = 0; n < M; n++)
+        magnitudes[n] = sqrt(square(bins[n]) + square(bins[M + n]));
+
+    for (n = 1; n < M; n++)
+        max = greater(max, magnitudes[n]);
+    threshold = 10.0 * (one_hundredth * max);
+
+    for (n = 0; n < M; n++)
+    {
+        if (n >= 1 && n + 1 < M && order(magnitudes[n], threshold) >= 0 &&
+            order(magnitudes[n], magnitudes[n - 1]) > 0 && order(magnitudes[n], magnitudes[n + 1]) > 0)
+        {
+            const carried half_below = 0.5 * magnitudes[n - 1], half_above = 0.5 * magnitudes[n + 1];
+            const carried p = 0.5 * (half_below - half_above) / (half_below - magnitudes[n] + half_above);
+            frequencies[n] = q * (carried(n) + p);
+        }
+        else
+            frequencies[n] = -1.0;
+    }
+
+    n = 0;
+    while (n < M && !(order(frequencies[n], 0.0) > 0))
+        n++;
+    if (n == M)
+        fail("failsafe_f0 gives no result for the data");
+    lowest = frequencies[n];
+    for (n++; n < M; n++)
+    {
+        if (order(frequencies[n], 0.0) > 0 && order(frequencies[n], lowest) < 0)
+            lowest = frequencies[n];
+    }
+    return {lowest};
+}
+
 /* A sample rate that the library accepts: a whole argument that is a finite
  * number above 0 */
 static double sample_rate_of(const char *argument)
@@ -686,6 +738,8 @@ int main(int argc, char **argv)
         result = periodicity(t, data, std::atoi(argv[2]));
     else if (std::strcmp(argv[1], "signal_confidence") == 0)
         result = signal_confidence(t, data, std::atoi(argv[2]));
+    else if (std::strcmp(argv[1], "failsafe_f0") == 0 && argc == 4)
+        result = failsafe_f0(t, data, sample_rate_of(argv[3]));
     else
         fail("the feature is not one the tool has");
 

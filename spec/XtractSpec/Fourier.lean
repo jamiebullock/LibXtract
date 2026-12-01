@@ -143,6 +143,32 @@ theorem between_turnSum {qs : List ℚ} {table : List (ℚ × ℚ)} (f : ℝ →
   rw [periodic _ positive]
   exact between_mul (between_exactly p.1) entry
 
+/-- The real part of a bin is between the bounds that the table of the cosines gives. -/
+theorem between_binReal {qs : List ℚ} {cosines : List (ℚ × ℚ)}
+    (hcos : List.Forall₂
+      (fun (k : ℕ) (b : ℚ × ℚ) => Between (Real.cos (2 * Real.pi * k / qs.length)) b)
+      (List.range qs.length) cosines) (m : ℕ) :
+    Between (binReal (qs.map (↑) : List ℝ) m)
+      (Bounds.mul (turnSumBounds qs cosines m) (Bounds.exactly (1 / qs.length))) := by
+  have sum := between_turnSum Real.cos (fun j hj => cos_turn_mod j qs.length hj) hcos m
+  have scaled := between_mul sum (between_exactly (1 / qs.length))
+  unfold binReal
+  rw [div_eq_mul_inv]
+  simpa using scaled
+
+/-- The imaginary part of a bin is between the bounds that the table of the sines gives. -/
+theorem between_binImaginary {qs : List ℚ} {sines : List (ℚ × ℚ)}
+    (hsin : List.Forall₂
+      (fun (k : ℕ) (b : ℚ × ℚ) => Between (Real.sin (2 * Real.pi * k / qs.length)) b)
+      (List.range qs.length) sines) (m : ℕ) :
+    Between (binImaginary (qs.map (↑) : List ℝ) m)
+      (Bounds.neg (Bounds.mul (turnSumBounds qs sines m) (Bounds.exactly (1 / qs.length)))) := by
+  have sum := between_turnSum Real.sin (fun j hj => sin_turn_mod j qs.length hj) hsin m
+  have scaled := between_neg (between_mul sum (between_exactly (1 / qs.length)))
+  unfold binImaginary
+  rw [neg_div, div_eq_mul_inv]
+  simpa using scaled
+
 /-- The spectrum is within the expected values when the bounds that the tables of the cosines
 and the sines give are. -/
 theorem spectrum_within {qs : List ℚ} {count : ℕ} {cosines sines expected : List (ℚ × ℚ)}
@@ -162,18 +188,10 @@ theorem spectrum_within {qs : List ℚ} {count : ℕ} {cosines sines expected : 
   apply List.rel_append
   · rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
     intro m _
-    have sum := between_turnSum Real.cos (fun j hj => cos_turn_mod j qs.length hj) hcos m
-    have scaled := between_mul sum (between_exactly (1 / qs.length))
-    unfold binReal
-    rw [div_eq_mul_inv]
-    simpa using scaled
+    exact between_binReal hcos m
   · rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
     intro m _
-    have sum := between_turnSum Real.sin (fun j hj => sin_turn_mod j qs.length hj) hsin m
-    have scaled := between_neg (between_mul sum (between_exactly (1 / qs.length)))
-    unfold binImaginary
-    rw [neg_div, div_eq_mul_inv]
-    simpa using scaled
+    exact between_binImaginary hsin m
 
 /-! ## Sums over the parts of a turn of values with bounds -/
 

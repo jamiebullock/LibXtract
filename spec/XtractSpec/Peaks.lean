@@ -167,4 +167,22 @@ theorem packed_cast (xs : List ℚ) : packed (xs.map (↑) : List ℝ) = (packed
   rw [presentBins_cast]
   simp [Function.comp_def, emptyFrequency]
 
+/-! ## A level -/
+
+theorem getD_scale (xs : List ℝ) (level : ℝ) (k : ℕ) :
+    (xs.map (level * ·)).getD k 0 = level * xs.getD k 0 := by
+  have mapped := List.getD_map (f := (level * ·)) (l := xs) (n := k) (d := 0)
+  rw [mul_zero] at mapped
+  exact mapped
+
+theorem peakLimit_scale (xs : List ℝ) (threshold : ℝ) {level : ℝ} (h : 0 < level) :
+    peakLimit (xs.map (level * ·)) threshold = level * peakLimit xs threshold := by
+  unfold peakLimit
+  rw [← List.map_drop, highestValue_scale _ h.le]
+  rcases le_total (highestValue (xs.drop 1)) 0 with hn | hn
+  · rw [max_eq_left (mul_nonpos_of_nonneg_of_nonpos h.le hn), max_eq_left hn]
+    ring
+  · rw [max_eq_right (mul_nonneg h.le hn), max_eq_right hn]
+    ring
+
 end XtractSpec
