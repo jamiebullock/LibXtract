@@ -1237,7 +1237,7 @@ Sources:
 - Origin: Welch (1967). "The use of fast Fourier transform for the estimation of power spectra: a method based on time averaging over short, modified periodograms". IEEE Transactions on Audio and Electroacoustics 15(2), page 70, and page 73 for cross spectra. <a href="https://doi.org/10.1109/TAU.1967.1161901">doi:10.1109/TAU.1967.1161901</a>
 - Formulation: Carter, Knapp and Nuttall (1973). "Estimation of the magnitude-squared coherence function via overlapped fast Fourier transform processing". IEEE Transactions on Audio and Electroacoustics 21(4), equations 11 and 12. <a href="https://doi.org/10.1109/TAU.1973.1162496">doi:10.1109/TAU.1973.1162496</a>
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_grid_moments Grid Moments
 

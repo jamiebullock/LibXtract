@@ -3,8 +3,8 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes two series, the spectrum of each, and a theorem for every list of
-those values that Lean checks.
+"""Writes four series, the spectrum of two and the coherence of two, and a
+theorem for every list of those values that Lean checks.
 
 usage: lean_fourier.py
 
@@ -27,6 +27,14 @@ of 2 pi k / N between two decimals of 35 places, which the kernel compares
 with their Taylor enclosures, and the kernel carries those through the sum
 of each bin. The script repeats that arithmetic and asserts that it places
 every expected value.
+
+`coherence` has two frames of 8 values with segments of 4, and two of 32
+with segments of 8, whose values follow no pattern, so that every sum of
+squared magnitudes is above 0 and no bin has a coherence of 1. The window
+and the transform of each segment take the tables of its length, and the
+kernel carries their bounds through the sums, the quotient and the limit at
+1. The script repeats that arithmetic too and asserts that the lower bound
+of every sum of squared magnitudes is above 0.
 
 The tolerance is the bound that transform_bound.cpp carries through the
 library's own operations, with the tables of the transform of a context
@@ -58,6 +66,8 @@ from certificates import (
 )
 
 SHORT = "eight_quarters_for_the_transform"
+FRAMES = "two_frames_of_eight_for_coherence"
+LONG_FRAMES = "two_frames_of_thirty_two_for_coherence"
 LONG = "thirty_two_hundredths_for_the_transform"
 # A series is a prefix, then a cycle taken a number of times
 SERIES = {
@@ -69,6 +79,19 @@ SERIES = {
         + ["0.52", "0.29", "-0.17", "1.94", "-0.83", "0.68", "-1.53", "0.41"],
         [],
         0,
+    ),
+}
+# The series of coherence: the first frame, then the second, and the segment length of each
+COHERENCE = {
+    FRAMES: (
+        ["0.5", "-1.2", "0.8", "1.6", "-0.4", "0.9", "-1.5", "0.3"]
+        + ["0.7", "-0.6", "1.1", "0.2", "-1.3", "0.4", "0.9", "-0.8"],
+        4,
+    ),
+    LONG_FRAMES: (
+        [f"{((n * 73 + 19) % 41 - 20) / 10:.1f}" for n in range(32)]
+        + [f"{((n * 29 + 7) % 37 - 18) / 10:.1f}" for n in range(32)],
+        8,
     ),
 }
 # The decimal places of the two rationals that a cosine or a sine of a part
@@ -209,11 +232,80 @@ def tolerance_of(computed, exact, expected):
     return math.ceil(max(bound for _, bound in computed) / (ROUNDING * largest))
 
 
+def exact_coherence(xs, segment):
+    """The coherence of each bin to 70 digits."""
+    half = len(xs) // 2
+    starts = [i * (segment // 2) for i in range(2 * (half - segment) // segment + 1)]
+    with localcontext() as context:
+        context.prec = 80
+        pi = decimal_pi()
+        tables = [sine_and_cosine(2 * pi * k / segment) for k in range(segment)]
+        window = [Decimal(1) / 2 - tables[n][1] / 2 for n in range(segment)]
+
+        def decimal(value):
+            return Decimal(value.numerator) / Decimal(value.denominator)
+
+        def bin_of(frame, start, k):
+            values = frame[start : start + segment]
+            mean = sum(values) / len(values)
+            windowed = [decimal(x - mean) * window[n] for n, x in enumerate(values)]
+            real = sum(w * tables[k * n % segment][1] for n, w in enumerate(windowed))
+            imaginary = -sum(w * tables[k * n % segment][0] for n, w in enumerate(windowed))
+            return real, imaginary
+
+        result = []
+        for k in range(segment // 2):
+            pairs = [(bin_of(xs, s, k), bin_of(xs[half:], s, k)) for s in starts]
+            first = sum(a[0] ** 2 + a[1] ** 2 for a, _ in pairs)
+            second = sum(b[0] ** 2 + b[1] ** 2 for _, b in pairs)
+            real = sum(a[0] * b[0] + a[1] * b[1] for a, b in pairs)
+            imaginary = sum(a[1] * b[0] - a[0] * b[1] for a, b in pairs)
+            assert first > 0 and second > 0
+            result.append(min(Decimal(1), (real**2 + imaginary**2) / (first * second)))
+    return result
+
+
+def coherence_bounds(xs, segment, cosines, sines):
+    """The bounds of each value that the kernel computes, as
+    `coherenceBounds` of Fourier.lean has them, after asserting that the
+    lower bounds of the sums of squared magnitudes are above 0, as
+    `PowersAbove` has them."""
+    half = len(xs) // 2
+    starts = [i * (segment // 2) for i in range(2 * (half - segment) // segment + 1)]
+    hann = [
+        Bounds.sub(Bounds.exactly(Fraction(1, 2)), Bounds.mul(Bounds.exactly(Fraction(1, 2)), cosines[n]))
+        for n in range(segment)
+    ]
+
+    def windowed(frame, start):
+        values = frame[start : start + segment]
+        mean = sum(values) / len(values)
+        return [Bounds.mul(Bounds.exactly(x - mean), hann[n]) for n, x in enumerate(values)]
+
+    def bin_of(values, k):
+        real = Bounds.sum([Bounds.mul(b, cosines[k * n % segment]) for n, b in enumerate(values)])
+        imaginary = Bounds.neg(Bounds.sum([Bounds.mul(b, sines[k * n % segment]) for n, b in enumerate(values)]))
+        return real, imaginary
+
+    result = []
+    for k in range(segment // 2):
+        pairs = [(bin_of(windowed(xs, s), k), bin_of(windowed(xs[half:], s), k)) for s in starts]
+        first = Bounds.sum([Bounds.add(Bounds.mul(a[0], a[0]), Bounds.mul(a[1], a[1])) for a, _ in pairs])
+        second = Bounds.sum([Bounds.add(Bounds.mul(b[0], b[0]), Bounds.mul(b[1], b[1])) for _, b in pairs])
+        real = Bounds.sum([Bounds.add(Bounds.mul(a[0], b[0]), Bounds.mul(a[1], b[1])) for a, b in pairs])
+        imaginary = Bounds.sum([Bounds.sub(Bounds.mul(a[1], b[0]), Bounds.mul(a[0], b[1])) for a, b in pairs])
+        product = Bounds.mul(first, second)
+        assert first[0] > 0 and second[0] > 0 and product[0] > 0
+        ratio = Bounds.div(Bounds.add(Bounds.mul(real, real), Bounds.mul(imaginary, imaginary)), product)
+        result.append((min(Fraction(1), ratio[0]), min(Fraction(1), ratio[1])))
+    return result
+
+
 REASON = (
     "at most {roundings} times the rounding of the largest value: the most that the library's operations can "
     "move a value, which tests/reference/generate/transform_bound.cpp carries through them, {operations}, by "
     "Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made "
-    "for {longest} values; each call of cos, sin and atan that makes the tables is taken as within "
+    "for {longest} values; each call of cos, sin and atan that makes the tables or the window is taken as within "
     "two units in the last place of its value (an assumption: the largest known errors of the three in table 3 "
     "of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library "
     "promises a bound)"
@@ -225,7 +317,9 @@ def main():
     doubles = {}
     for series, (prefix, cycle, repeats) in SERIES.items():
         doubles[series] = out.series(series, prefix, cycle, repeats)
-    # Every result is as long as its series, so the test makes its context for the longest
+    for series, (values, _) in COHERENCE.items():
+        doubles[series] = out.series(series, values, [], 0)
+    # Every result is at most as long as its series, so the test makes its context for the longest
     longest = max(len(xs) for xs in doubles.values())
     tables = Tables(out)
 
@@ -254,7 +348,37 @@ def main():
             not any(errors),
         )
 
-    out.store("fourier", "Fourier", ["Fourier", "Interval", "Trigonometry"], "the spectrum of a series")
+    for series, (_, segment) in COHERENCE.items():
+        xs = doubles[series]
+        assert segment >= 2 and segment & (segment - 1) == 0 and len(xs) // 3 >= segment
+        cosines, sines, cosine_proofs, sine_proofs = tables(segment)
+        exact = exact_coherence(xs, segment)
+        expected, errors = stated_bounds(exact, coherence_bounds(xs, segment, cosines, sines))
+        assert all(value < 1 for value in exact)
+        roundings = tolerance_of(transform_bounds("coherence", xs, longest, segment), exact, expected)
+        theorem = (
+            f"EachWithin (coherence ({series}.map (↑) : List ℝ) {segment})\n"
+            f"    {pairs(expected, errors)} :=\n"
+            f"  coherence_within\n    {cosine_proofs}\n    {sine_proofs}\n    {DECIDE} {DECIDE} {DECIDE}"
+        )
+        out.add(
+            "coherence",
+            series,
+            theorem,
+            expected,
+            True,
+            {"segment_length": segment},
+            roundings,
+            REASON.format(
+                roundings=roundings,
+                operations="the window, the mean of each segment, the transform of each, the sums over the "
+                "segments, the square roots, the quotients and the squares",
+                longest=longest,
+            ),
+            not any(errors),
+        )
+
+    out.store("fourier", "Fourier", ["Fourier", "Interval", "Trigonometry"], "the spectrum and the coherence of a series")
 
 
 if __name__ == "__main__":

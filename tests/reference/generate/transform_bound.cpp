@@ -11,12 +11,13 @@
  * value, and the lines of each feature around the transform are written
  * again on that type as src/ has them.
  *
- * usage: transform_bound <feature> <length>
+ * usage: transform_bound <feature> <length> [argument]
  *
  * The data is read from the standard input, one double a line in
  * hexadecimal, and each value of the result is written with its bound, both
  * in hexadecimal. The length is the one the library's context is made for,
- * which sets the size of the tables of the transform. Compile with
+ * which sets the size of the tables of the transform, and the argument is
+ * the feature's integer argument where it takes one. Compile with
  * -ffp-contract=off, so that every operation rounds once, as the bound
  * assumes. A computation that leaves the range in which a rounding is
  * relative to its result, or that divides by a number whose bound reaches 0,
@@ -163,6 +164,27 @@ static carried atan(const carried &x)
     return call(std::atan(x.value), x.bound);
 }
 
+/* The square root is correctly rounded, and the argument's bound moves it by
+ * at most the bound over the root of the least the argument can be */
+static carried sqrt(const carried &x)
+{
+    double least = down(x.value - x.bound);
+    if (!(least > 0))
+        fail("a square root of a number whose bound reaches 0");
+    return rounded(std::sqrt(x.value), up(x.bound / down(std::sqrt(least))));
+}
+
+/* Whether a number whose exact value is 0 or clear of 0 by its bound is 0 */
+static bool is_zero(const carried &x)
+{
+    if (x.value == 0 && x.bound == 0)
+        return true;
+    if (std::fabs(x.value) > x.bound)
+        return false;
+    fail("a comparison with 0 is not decided by the bound");
+    return false;
+}
+
 /* The one call of the arctangent in Ooura's file takes a literal, which stays
  * a double and would call the mathematics library's arctangent with no bound */
 #define atan(x) atan(carried(x))
@@ -283,14 +305,96 @@ static std::vector<carried> spectrum(tables &t, const std::vector<carried> &data
     return result;
 }
 
+/* M_PI, the double nearest pi, which is within 1.23e-16 of it */
+static const carried pi_double(M_PI, 0x1.2p-53);
+
+/* series_mean() of src/multivariate.c */
+static carried series_mean(const carried *series, const int M)
+{
+    carried offset = 0.0;
+    int n;
+
+    for (n = 1; n < M; n++)
+        offset += series[n] - series[0];
+    return series[0] + offset / M;
+}
+
+/* windowed_segment() and segment_bins() of src/multivariate.c */
+static void segment_bins(tables &t, const carried *series, const std::vector<carried> &window, const int L,
+                         carried *real, carried *imaginary)
+{
+    const carried mean = series_mean(series, L);
+    std::vector<carried> segment((size_t)L);
+    int n, k;
+
+    for (n = 0; n < L; n++)
+        segment[n] = (series[n] - mean) * window[n];
+    transform(t, L, 1, segment.data());
+    real[0] = segment[0];
+    for (k = 1; k < L / 2; k++)
+    {
+        real[k] = segment[2 * k];
+        imaginary[k] = segment[2 * k + 1];
+    }
+    imaginary[0] = 0.0;
+}
+
+/* xtract_coherence() of src/multivariate.c */
+static std::vector<carried> coherence(tables &t, const std::vector<carried> &data, const int L)
+{
+    const int N = (int)data.size();
+    const int M = N / 2;
+    const int bins = L / 2;
+    std::vector<carried> window((size_t)L), real_x((size_t)bins), imaginary_x((size_t)bins);
+    std::vector<carried> real_y((size_t)bins), imaginary_y((size_t)bins), power_x((size_t)bins);
+    std::vector<carried> power_y((size_t)bins), cross_real((size_t)bins), cross_imaginary((size_t)bins);
+    std::vector<carried> result((size_t)bins);
+    int start, n, k;
+
+    if (N < 2 || N % 2 != 0 || L < 2 || (L & (L - 1)) != 0 || N / 3 < L)
+        fail("coherence takes two frames of at least one and a half segments of a power of two");
+    for (n = 0; n < L; n++)
+        window[n] = 0.5 - 0.5 * cos(2.0 * pi_double * n / L);
+
+    for (start = 0; start + L <= M; start += bins)
+    {
+        segment_bins(t, data.data() + start, window, L, real_x.data(), imaginary_x.data());
+        segment_bins(t, data.data() + M + start, window, L, real_y.data(), imaginary_y.data());
+        for (k = 0; k < bins; k++)
+        {
+            power_x[k] += square(real_x[k]) + square(imaginary_x[k]);
+            power_y[k] += square(real_y[k]) + square(imaginary_y[k]);
+            cross_real[k] += real_x[k] * real_y[k] + imaginary_x[k] * imaginary_y[k];
+            cross_imaginary[k] += imaginary_x[k] * real_y[k] - real_x[k] * imaginary_y[k];
+        }
+    }
+
+    for (k = 0; k < bins; k++)
+    {
+        carried norm_x, norm_y, value;
+
+        if (is_zero(power_x[k]) || is_zero(power_y[k]))
+        {
+            result[k] = 0.0;
+            continue;
+        }
+        norm_x = sqrt(power_x[k]);
+        norm_y = sqrt(power_y[k]);
+        value = square(cross_real[k] / norm_x / norm_y) + square(cross_imaginary[k] / norm_x / norm_y);
+        /* The least of 1 and a number moves by no more than the number */
+        result[k] = value.value > 1.0 ? carried(1.0, value.bound) : value;
+    }
+    return result;
+}
+
 int main(int argc, char **argv)
 {
     std::vector<carried> data, result;
     char line[128];
     tables t;
 
-    if (argc != 3)
-        fail("usage: transform_bound <feature> <length>");
+    if (argc != 3 && argc != 4)
+        fail("usage: transform_bound <feature> <length> [argument]");
     while (std::fgets(line, sizeof line, stdin) != NULL)
     {
         char *end;
@@ -305,6 +409,8 @@ int main(int argc, char **argv)
         result = autocorrelation_fft(t, data);
     else if (std::strcmp(argv[1], "spectrum") == 0)
         result = spectrum(t, data);
+    else if (std::strcmp(argv[1], "coherence") == 0 && argc == 4)
+        result = coherence(t, data, std::atoi(argv[3]));
     else
         fail("the feature is not one the tool has");
 

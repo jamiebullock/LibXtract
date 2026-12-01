@@ -1,6 +1,6 @@
 {
   "source": {
-    "name": "Theorems about the definitions of the spectrum of a series, checked by Lean",
+    "name": "Theorems about the definitions of the spectrum and the coherence of a series, checked by Lean",
     "version": "Lean 4.36.0, Mathlib v4.36.0",
     "licence": "Zlib, as the library",
     "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Fourier.lean; written by tests/reference/generate/lean_fourier.py and checked by Lean's kernel",
@@ -22,7 +22,7 @@
       ],
       "tolerance": {
         "relative": 1.89e-15,
-        "reason": "17 roundings, each within 2^-53 relatively: at most 16 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the transform and the scaling by 1/N, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 32 values; each call of cos, sin and atan that makes the tables is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+        "reason": "17 roundings, each within 2^-53 relatively: at most 16 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the transform and the scaling by 1/N, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 64 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectrum_eight_quarters_for_the_transform"
     },
@@ -65,9 +65,43 @@
       ],
       "tolerance": {
         "relative": 4.89e-15,
-        "reason": "44 roundings, each within 2^-53 relatively: at most 43 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the transform and the scaling by 1/N, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 32 values; each call of cos, sin and atan that makes the tables is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+        "reason": "44 roundings, each within 2^-53 relatively: at most 43 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the transform and the scaling by 1/N, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 64 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectrum_thirty_two_hundredths_for_the_transform"
+    },
+    {
+      "feature": "coherence",
+      "data": "two_frames_of_eight_for_coherence",
+      "arguments": {
+        "segment_length": 4
+      },
+      "expected": [
+        0.011410197270235813,
+        0.05984624291557792
+      ],
+      "tolerance": {
+        "relative": 5.2e-14,
+        "reason": "468 roundings, each within 2^-53 relatively: at most 467 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the window, the mean of each segment, the transform of each, the sums over the segments, the square roots, the quotients and the squares, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 64 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.coherence_two_frames_of_eight_for_coherence"
+    },
+    {
+      "feature": "coherence",
+      "data": "two_frames_of_thirty_two_for_coherence",
+      "arguments": {
+        "segment_length": 8
+      },
+      "expected": [
+        0.005813031527694866,
+        0.5599248988420485,
+        0.7023718377060489,
+        0.24105257493798343
+      ],
+      "tolerance": {
+        "relative": 9.28e-14,
+        "reason": "835 roundings, each within 2^-53 relatively: at most 834 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the window, the mean of each segment, the transform of each, the sums over the segments, the square roots, the quotients and the squares, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 64 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.coherence_two_frames_of_thirty_two_for_coherence"
     }
   ]
 }
