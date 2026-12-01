@@ -393,7 +393,7 @@ theorem principalVariances_three_within {xs : List ℚ} {expected : List (ℚ ×
 ## The level law
 
 The level of the data multiplies the matrix, and with it each eigenvalue, whose order a level
-above 0 keeps.
+of 0 or above keeps.
 -/
 
 theorem charpoly_smul_eq {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsHermitian) (c : ℝ) :
@@ -426,12 +426,12 @@ theorem upperSymmetric_scale (xs : List ℝ) (rows : ℕ) (level : ℝ) :
   simp only [upperSymmetric, of_apply, Matrix.smul_apply, smul_eq_mul, upperAt_scale]
 
 /-- `level`: unit. -/
-theorem principalVariances_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+theorem principalVariances_level (xs : List ℝ) {level : ℝ} (h : 0 ≤ level) :
     principalVariances (xs.map (level * ·)) = (principalVariances xs).map (level * ·) := by
   have hA := upperSymmetric_isHermitian xs (Nat.sqrt xs.length)
   have hB := upperSymmetric_isHermitian (xs.map (level * ·)) (Nat.sqrt xs.length)
   have sorted : ((List.ofFn hA.eigenvalues₀).map (level * ·)).Pairwise (· ≥ ·) :=
-    List.Pairwise.map _ (fun a b hab => mul_le_mul_of_nonneg_left hab h.le) (eigenvalues₀_pairwise hA)
+    List.Pairwise.map _ (fun a b hab => mul_le_mul_of_nonneg_left hab h) (eigenvalues₀_pairwise hA)
   have factors : (upperSymmetric (xs.map (level * ·)) (Nat.sqrt xs.length)).charpoly =
       (((List.ofFn hA.eigenvalues₀).map (level * ·)).map fun e => X - C e).prod := by
     rw [upperSymmetric_scale, charpoly_smul_eq hA, List.map_map, List.map_ofFn, List.prod_ofFn]
