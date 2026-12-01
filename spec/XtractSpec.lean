@@ -15,6 +15,7 @@ import XtractSpec.Correlation
 import XtractSpec.Divergence
 import XtractSpec.Entropy
 import XtractSpec.Flatness
+import XtractSpec.Fourier
 import XtractSpec.Fractal
 import XtractSpec.Grid
 import XtractSpec.HarmonicProduct
@@ -55,6 +56,7 @@ import XtractSpec.Records.Correlation
 import XtractSpec.Records.Divergence
 import XtractSpec.Records.Entropy
 import XtractSpec.Records.Flatness
+import XtractSpec.Records.Fourier
 import XtractSpec.Records.Fractal
 import XtractSpec.Records.Grid
 import XtractSpec.Records.HarmonicProduct

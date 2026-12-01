@@ -1,0 +1,73 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the spectrum of a series, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Fourier.lean; written by tests/reference/generate/lean_fourier.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "spectrum",
+      "data": "eight_quarters_for_the_transform",
+      "expected": [
+        0.34375,
+        0.21717960838455727,
+        0.125,
+        -0.09217960838455727,
+        0.0,
+        -0.20645630368119416,
+        0.40625,
+        -0.45645630368119416
+      ],
+      "tolerance": {
+        "relative": 1.89e-15,
+        "reason": "17 roundings, each within 2^-53 relatively: at most 16 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the transform and the scaling by 1/N, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 32 values; each call of cos, sin and atan that makes the tables is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectrum_eight_quarters_for_the_transform"
+    },
+    {
+      "feature": "spectrum",
+      "data": "thirty_two_hundredths_for_the_transform",
+      "expected": [
+        0.0440625,
+        0.013498329991635147,
+        -0.02873917254473286,
+        -0.11254400937038914,
+        -0.0673198275869883,
+        0.09148639343726069,
+        0.053652970518443546,
+        -0.012317805254982809,
+        0.0903125,
+        0.04031007219009522,
+        -0.2057760765307373,
+        0.04687102740495773,
+        0.1704448275869883,
+        0.3010781376898536,
+        -0.04913772144297341,
+        -0.11588214608843042,
+        0.0,
+        0.010134005795365388,
+        -0.018042311646363867,
+        -0.04685693481133316,
+        0.025565340981559388,
+        -0.14066744478550391,
+        0.03669900473152859,
+        0.0919582138762856,
+        0.014375000000000002,
+        -0.02742842836144191,
+        0.06607846890336384,
+        0.285546325809591,
+        -0.1369346590184406,
+        0.2927775158246485,
+        0.1275871525254714,
+        -0.06333195640147536
+      ],
+      "tolerance": {
+        "relative": 4.89e-15,
+        "reason": "44 roundings, each within 2^-53 relatively: at most 43 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the transform and the scaling by 1/N, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 32 values; each call of cos, sin and atan that makes the tables is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectrum_thirty_two_hundredths_for_the_transform"
+    }
+  ]
+}

@@ -789,7 +789,7 @@
       "title": "Spectrum",
       "description": "Extract the complex spectrum of an input vector",
       "definition": "X_m = \\frac{1}{N} \\sum_{n=0}^{N-1} x_n e^{-2 \\pi i m n / N}, \\quad r_m = \\operatorname{Re} X_m, \\; r_{N/2+m} = \\operatorname{Im} X_m, \\quad m = 0, \\ldots, \\frac{N}{2} - 1, \\quad \\operatorname{Im} X_0 = 0",
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "audio_samples", "unit": "any", "length": "N >= 2 && is_power_of_two(N)"},
       "arguments": [],
       "invariance": {"sign": "negated"},

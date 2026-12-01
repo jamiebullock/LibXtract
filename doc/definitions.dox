@@ -598,7 +598,7 @@ xtract_spectrum()
 
 Defined by the library: this definition is the reference.
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_autocorrelation_fft Autocorrelation (FFT method)
 
