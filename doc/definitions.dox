@@ -764,12 +764,12 @@ Validation level 0, not checked.
 
 xtract_spectral_subband_centroids()
 
-\f[ C_m = \frac{\sum_{k=0}^{M-1} f_k H_m(k) a_k}{\sum_{k=0}^{M-1} H_m(k) a_k}, \text{ or } 0 \text{ when the denominator is } 0, \quad m = 1, \dots, F, \quad H_m \text{ the gains of filter } m, \quad M = N/2, \; a_k = x_k, \; f_k = x_{M+k} \f]
+\f[ C_m = \frac{\sum_{k=0}^{M-1} f_k H_m(k) a_k}{\sum_{k=0}^{M-1} H_m(k) a_k}, \text{ or } 0 \text{ when the denominator is } 0, \quad m = 1, \dots, F, \quad H_m \text{ the gains of filter } m \text{ of xtract\_mel\_spectrogram}, \quad M = N/2, \; a_k = x_k, \; f_k = x_{M+k} \f]
 
 Sources:
 - Origin: Paliwal (1997). "Spectral subband centroids as features for speech recognition". Proceedings of the IEEE Workshop on Automatic Speech Recognition and Understanding, equation 1. <a href="https://doi.org/10.1109/ASRU.1997.658996">doi:10.1109/ASRU.1997.658996</a>
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_moving_sum Moving Sum
 
