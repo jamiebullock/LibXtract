@@ -1,0 +1,86 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the cosine transform, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Dct.lean; written by tests/reference/generate/lean_dct.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "dct",
+      "data": "eight_quarters_for_the_cosine_transform",
+      "arguments": {
+        "table": {
+          "length": 8
+        }
+      },
+      "expected": [
+        1.5,
+        3.301189470684947,
+        0.01359823708767826,
+        -1.4027553954303207,
+        0.3535533905932738,
+        1.1674159148200791,
+        6.499985775980445,
+        -1.1276371140818142
+      ],
+      "tolerance": {
+        "relative": 7.44e-15,
+        "reason": "67 roundings, each within 2^-53 relatively: at most 66 times the rounding of the largest coefficient: the library's expressions carried from the exact values, each angle moved by the rounding of M_PI and of its three operations, and each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.dct_eight_quarters_for_the_cosine_transform"
+    },
+    {
+      "feature": "dct",
+      "data": "eight_quarters_for_the_cosine_transform",
+      "expected": [
+        1.5,
+        3.301189470684947,
+        0.01359823708767826,
+        -1.4027553954303207,
+        0.3535533905932738,
+        1.1674159148200791,
+        6.499985775980445,
+        -1.1276371140818142
+      ],
+      "tolerance": {
+        "relative": 7.44e-15,
+        "reason": "67 roundings, each within 2^-53 relatively: at most 66 times the rounding of the largest coefficient: the library's expressions carried from the exact values, each angle moved by the rounding of M_PI and of its three operations, and each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.dct_without_a_table_eight_quarters_for_the_cosine_transform"
+    },
+    {
+      "feature": "dct",
+      "data": "sixteen_hundredths_for_the_cosine_transform",
+      "arguments": {
+        "table": {
+          "length": 16
+        }
+      },
+      "expected": [
+        1.9,
+        -2.8927233815550775,
+        1.9310577753261924,
+        -3.760386154935181,
+        -3.7879060832962756,
+        -0.25443445915867957,
+        0.9435113740067498,
+        0.7452031901499305,
+        -2.899137802864845,
+        -1.9760664326616204,
+        -1.4120645594789352,
+        2.3778824374371683,
+        -1.569002072696868,
+        -2.8919577713835403,
+        -9.708083015474049,
+        3.037926847527694
+      ],
+      "tolerance": {
+        "relative": 1.81e-14,
+        "reason": "163 roundings, each within 2^-53 relatively: at most 162 times the rounding of the largest coefficient: the library's expressions carried from the exact values, each angle moved by the rounding of M_PI and of its three operations, and each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.dct_sixteen_hundredths_for_the_cosine_transform"
+    }
+  ]
+}
