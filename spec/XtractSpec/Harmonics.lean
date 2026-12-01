@@ -270,4 +270,89 @@ theorem harmonicSpectrum_cast (xs : List ℚ) (fundamental threshold : ℚ) :
   unfold harmonicSpectrum
   rw [List.length_map, ← List.map_take, ← List.map_drop, harmonicSpectrumOf_cast]
 
+/-!
+## The level law
+
+The level of the data moves the amplitudes of the elements and leaves their frequencies.
+-/
+
+theorem isLocalMaximum_scale (amplitudes : List ℝ) {level : ℝ} (h : 0 < level) (n : ℕ) :
+    IsLocalMaximum (amplitudes.map (level * ·)) n ↔ IsLocalMaximum amplitudes n := by
+  unfold IsLocalMaximum
+  simp only [getD_scale, List.length_map, mul_lt_mul_iff_of_pos_left h]
+
+theorem elementAmplitude_scale (amplitudes : List ℝ) {level : ℝ} (h : 0 < level) (n : ℕ) :
+    elementAmplitude (amplitudes.map (level * ·)) n = level * elementAmplitude amplitudes n := by
+  unfold elementAmplitude
+  simp only [isLocalMaximum_scale _ h, getD_scale, vertexOffset_scale _ _ _ h]
+  split_ifs <;> ring
+
+theorem elementFrequency_scale (amplitudes frequencies : List ℝ) {level : ℝ} (h : 0 < level)
+    (n : ℕ) :
+    elementFrequency (amplitudes.map (level * ·)) frequencies n =
+      elementFrequency amplitudes frequencies n := by
+  unfold elementFrequency
+  simp only [isLocalMaximum_scale _ h, getD_scale, vertexOffset_scale _ _ _ h]
+
+theorem firstLargest_scale (key : ℕ → ℝ) {level : ℝ} (h : 0 < level) (indices : List ℕ) :
+    firstLargest (fun n => level * key n) indices = firstLargest key indices := by
+  cases indices with
+  | nil => rfl
+  | cons n rest => simp only [firstLargest, mul_lt_mul_iff_of_pos_left h]
+
+theorem harmonicElement_scale (amplitudes frequencies : List ℝ) (fundamental threshold : ℝ)
+    {level : ℝ} (h : 0 < level) (number : ℤ) :
+    harmonicElement (amplitudes.map (level * ·)) frequencies fundamental threshold number =
+      harmonicElement amplitudes frequencies fundamental threshold number := by
+  have amplitude : elementAmplitude (amplitudes.map (level * ·)) =
+      fun n => level * elementAmplitude amplitudes n := by
+    funext n
+    exact elementAmplitude_scale amplitudes h n
+  unfold harmonicElement
+  rw [amplitude, firstLargest_scale _ h]
+  simp only [isLocalMaximum_scale _ h]
+
+theorem harmonicSpectrumOf_scale (amplitudes frequencies : List ℝ) (fundamental threshold : ℝ)
+    {level : ℝ} (h : 0 < level) :
+    harmonicSpectrumOf (amplitudes.map (level * ·)) frequencies fundamental threshold =
+      amplitudesTimes level (harmonicSpectrumOf amplitudes frequencies fundamental threshold) := by
+  have elements : (harmonicsTaken frequencies fundamental).filterMap
+      (harmonicElement (amplitudes.map (level * ·)) frequencies fundamental threshold) =
+      (harmonicsTaken frequencies fundamental).filterMap
+        (harmonicElement amplitudes frequencies fundamental threshold) := by
+    congr 1
+    funext number
+    exact harmonicElement_scale amplitudes frequencies fundamental threshold h number
+  unfold harmonicSpectrumOf
+  rw [amplitudesTimes_append _ (by simp), List.length_map, elements, List.map_map]
+  congr 1
+  · apply List.map_congr_left
+    intro n _
+    simp only [Function.comp_apply]
+    split_ifs
+    · exact elementAmplitude_scale amplitudes h n
+    · ring
+  · apply List.map_congr_left
+    intro n _
+    simp only [elementFrequency_scale _ _ h]
+
+/-- `level`: unit. -/
+theorem harmonicSpectrum_level (xs : List ℝ) (fundamental threshold : ℝ) {level : ℝ}
+    (h : 0 < level) :
+    harmonicSpectrum (amplitudesTimes level xs) fundamental threshold =
+      amplitudesTimes level (harmonicSpectrum xs fundamental threshold) := by
+  have half : (amplitudesTimes level xs).length / 2 = xs.length / 2 := by
+    simp only [amplitudesTimes, List.length_append, List.length_map, List.length_take,
+      List.length_drop]
+    omega
+  have taken : (amplitudesTimes level xs).take (xs.length / 2) =
+      (xs.take (xs.length / 2)).map (level * ·) := by
+    unfold amplitudesTimes
+    exact List.take_left' (by simp; omega)
+  have dropped : (amplitudesTimes level xs).drop (xs.length / 2) = xs.drop (xs.length / 2) := by
+    unfold amplitudesTimes
+    exact List.drop_left' (by simp; omega)
+  unfold harmonicSpectrum
+  rw [half, taken, dropped, harmonicSpectrumOf_scale _ _ _ _ h]
+
 end XtractSpec

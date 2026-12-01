@@ -179,4 +179,82 @@ theorem spectralInharmonicity_perm {xs ys : List ℝ} (fundamental : ℝ)
   have counted : (partials xs fundamental).Perm (partials ys fundamental) := h.filter _
   simp [spectralInharmonicity, (counted.map _).sum_eq]
 
+/-!
+## The level law
+
+The level of the data moves the coefficients of the peaks and leaves their frequencies.
+-/
+
+theorem partials_scale (xs : List ℝ) (fundamental level : ℝ) :
+    partials (amplitudesTimes level xs) fundamental =
+      (partials xs fundamental).map (Prod.map (level * ·) id) := by
+  unfold partials
+  rw [bins_amplitudesTimes, List.filter_map]
+  rfl
+
+/-- `level`: unit. -/
+theorem spectralInharmonicity_level (xs : List ℝ) (fundamental : ℝ) {level : ℝ} (h : 0 < level) :
+    spectralInharmonicity (amplitudesTimes level xs) fundamental =
+      spectralInharmonicity xs fundamental := by
+  have weighted : ((fun peak : ℝ × ℝ =>
+      |peak.2 - (harmonicNumber fundamental peak.2 : ℝ) * fundamental| * peak.1 ^ 2) ∘
+        Prod.map (level * ·) id) = fun peak =>
+      level ^ 2 * (|peak.2 - (harmonicNumber fundamental peak.2 : ℝ) * fundamental| * peak.1 ^ 2) := by
+    funext peak
+    simp only [Function.comp_apply, Prod.map_fst, Prod.map_snd, id_eq]
+    ring
+  have squared : ((fun peak : ℝ × ℝ => peak.1 ^ 2) ∘ Prod.map (level * ·) id) =
+      fun peak => level ^ 2 * peak.1 ^ 2 := by
+    funext peak
+    simp only [Function.comp_apply, Prod.map_fst]
+    ring
+  unfold spectralInharmonicity
+  rw [partials_scale, List.map_map, List.map_map, weighted, squared, List.sum_map_mul_left,
+    List.sum_map_mul_left, mul_div_mul_left _ _ (pow_ne_zero 2 h.ne')]
+
+theorem harmonicPeaks_scale (xs : List ℝ) (fundamental threshold level : ℝ) :
+    harmonicPeaks (amplitudesTimes level xs) fundamental threshold =
+      (harmonicPeaks xs fundamental threshold).map (Prod.map (level * ·) id) := by
+  unfold harmonicPeaks
+  rw [presentBins_amplitudesTimes, List.filter_map]
+  rfl
+
+theorem harmonicNumbers_scale (xs : List ℝ) (fundamental threshold level : ℝ) :
+    harmonicNumbers (amplitudesTimes level xs) fundamental threshold =
+      harmonicNumbers xs fundamental threshold := by
+  unfold harmonicNumbers
+  rw [harmonicPeaks_scale, List.map_map]
+  rfl
+
+theorem keptCoefficient_scale (xs : List ℝ) (fundamental threshold : ℝ) {level : ℝ} (h : 0 < level)
+    (number : ℤ) :
+    keptCoefficient (amplitudesTimes level xs) fundamental threshold number =
+      level * keptCoefficient xs fundamental threshold number := by
+  have kept : (((harmonicPeaks xs fundamental threshold).map (Prod.map (level * ·) id)).filter
+      fun peak => decide (harmonicNumber fundamental peak.2 = number)).map Prod.fst =
+      (((harmonicPeaks xs fundamental threshold).filter
+        fun peak => decide (harmonicNumber fundamental peak.2 = number)).map Prod.fst).map
+        (level * ·) := by
+    rw [List.filter_map, List.map_map, List.map_map]
+    rfl
+  unfold keptCoefficient
+  rw [harmonicPeaks_scale, kept, highestValue_scale _ h.le]
+
+/-- `level`: unit. -/
+theorem noisiness_level (xs : List ℝ) (fundamental threshold : ℝ) {level : ℝ} (h : 0 < level) :
+    noisiness (amplitudesTimes level xs) fundamental threshold =
+      noisiness xs fundamental threshold := by
+  have kept : ((harmonicNumbers xs fundamental threshold).map
+      (keptCoefficient (amplitudesTimes level xs) fundamental threshold)).sum =
+      level * ((harmonicNumbers xs fundamental threshold).map
+        (keptCoefficient xs fundamental threshold)).sum := by
+    rw [← List.sum_map_mul_left]
+    congr 1
+    apply List.map_congr_left
+    intro number _
+    exact keptCoefficient_scale xs fundamental threshold h number
+  unfold noisiness
+  rw [harmonicNumbers_scale, kept, presentBins_amplitudesTimes, amplitudeSum_scale, ← mul_sub,
+    mul_div_mul_left _ _ h.ne']
+
 end XtractSpec
