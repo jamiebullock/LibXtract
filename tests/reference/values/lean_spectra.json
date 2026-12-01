@@ -160,6 +160,92 @@
       "call": "theorem XtractSpec.Records.magnitude_spectrum_twenty_complex_bins_cycle"
     },
     {
+      "feature": "phase_spectrum",
+      "data": "nine_complex_bins_every_quadrant",
+      "arguments": {
+        "bin_spacing": 0.375
+      },
+      "expected": [
+        0.6435011087932844,
+        2.819842099193151,
+        -2.1587989303424644,
+        -1.4288992721907328,
+        1.5707963267948966,
+        -1.5707963267948966,
+        3.141592653589793,
+        0.0,
+        0.0,
+        0.0,
+        0.375,
+        0.75,
+        1.125,
+        1.5,
+        1.875,
+        2.25,
+        2.625,
+        3.0
+      ],
+      "tolerance": {
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: at most 5 times the rounding of the largest value: a call of atan2 on the two parts of a bin is taken as within two units in the last place of the phase, which is 4 roundings (an assumption: the largest known errors of atan2 in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.524 units for GNU libc, 0.747 for Apple's library and 1.00 for Microsoft's, and no library promises a bound), for a phase; each product of a bin number and the spacing is a double; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.phase_spectrum_nine_complex_bins_every_quadrant"
+    },
+    {
+      "feature": "phase_spectrum",
+      "data": "twenty_complex_bins_cycle",
+      "arguments": {
+        "bin_spacing": 0.125
+      },
+      "expected": [
+        0.08314123188844123,
+        -1.7126933813990606,
+        0.21866894587394198,
+        -1.9295669970654687,
+        1.4876550949064553,
+        -2.999695598985629,
+        1.3521273809209546,
+        -2.782821983319221,
+        0.08314123188844123,
+        -1.7126933813990606,
+        0.21866894587394198,
+        -1.9295669970654687,
+        1.4876550949064553,
+        -2.999695598985629,
+        1.3521273809209546,
+        -2.782821983319221,
+        0.08314123188844123,
+        -1.7126933813990606,
+        0.21866894587394198,
+        -1.9295669970654687,
+        0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875,
+        1.0,
+        1.125,
+        1.25,
+        1.375,
+        1.5,
+        1.625,
+        1.75,
+        1.875,
+        2.0,
+        2.125,
+        2.25,
+        2.375
+      ],
+      "tolerance": {
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: at most 5 times the rounding of the largest value: a call of atan2 on the two parts of a bin is taken as within two units in the last place of the phase, which is 4 roundings (an assumption: the largest known errors of atan2 in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.524 units for GNU libc, 0.747 for Apple's library and 1.00 for Microsoft's, and no library promises a bound), for a phase; each product of a bin number and the spacing is a double; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.phase_spectrum_twenty_complex_bins_cycle"
+    },
+    {
       "feature": "log_spectrum",
       "data": "six_complex_bins_two_below_the_floor",
       "arguments": {

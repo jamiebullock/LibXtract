@@ -15,7 +15,7 @@ import pathlib
 import subprocess
 import tempfile
 import textwrap
-from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal, localcontext
+from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal, getcontext, localcontext
 from fractions import Fraction
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent.parent
@@ -238,6 +238,49 @@ def logarithm_of(argument, base=None):
         slope = Fraction(scale) * (1 + Fraction(1, 10**40))
     moved = argument.bound / least * slope
     return Carried(value, coarser(moved + TWO_UNITS * (abs(value) + moved) + Fraction(1, 10**50)))
+
+
+def arctangent_series(x):
+    """The arctangent of a decimal of magnitude at most 1/4 by its Taylor
+    series, to the precision of the context."""
+    term, total, power = x, x, 1
+    while abs(term) > Decimal(10) ** -(getcontext().prec + 5):
+        power += 2
+        term = -term * x * x
+        total += term / power
+    return total
+
+
+def decimal_pi():
+    """π to 70 digits, by Machin's formula."""
+    with localcontext() as context:
+        context.prec = 80
+        value = 16 * arctangent_series(Decimal(1) / 5) - 4 * arctangent_series(Decimal(1) / 239)
+    with localcontext() as context:
+        context.prec = 70
+        return +value
+
+
+def arctangent(ratio):
+    """The arctangent of a fraction to 70 digits. A ratio above 1 in
+    magnitude is taken from π / 2, and the angle is then halved until its
+    tangent is at most 1/4."""
+    with localcontext() as context:
+        context.prec = 80
+        x = Decimal(ratio.numerator) / Decimal(ratio.denominator)
+        turned = abs(x) > 1
+        if turned:
+            x = 1 / x
+        halvings = 0
+        while abs(x) > Decimal(1) / 4:
+            x = x / (1 + (1 + x * x).sqrt())
+            halvings += 1
+        value = arctangent_series(x) * 2**halvings
+        if turned:
+            value = (1 if x > 0 else -1) * decimal_pi() / 2 - value
+    with localcontext() as context:
+        context.prec = 70
+        return +value
 
 
 class Bounds:

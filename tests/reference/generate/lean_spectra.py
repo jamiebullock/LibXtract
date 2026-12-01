@@ -49,20 +49,35 @@ Quadruple Precision" (hal-03141101, table 3): 0.520 units for GNU libc,
 0.508 for Apple's library and 0.577 for Microsoft's. Those are the largest
 errors a search found and no library promises a bound, so the figure is an
 assumption that the tests on the three platforms check.
+
+`phase_spectrum` has a spectrum of nine bins with a bin in each quadrant,
+one on each half axis and one of 0, and the twenty bins of the second
+spectrum above. The script places the arctangent of the imaginary part over
+the real part of each bin between two decimals of 30 places, and the kernel
+compares their sines and cosines, from Taylor enclosures, with the ratio,
+adds or takes π where the real part is below 0, and compares the result
+with the double that the script proposes. A call of `atan2` is taken as
+within two units in the last place of the phase, as `log` is above: its
+largest known errors in the same table are 0.524 units for GNU libc, 0.747
+for Apple's library and 1.00 for Microsoft's.
 """
 
 import math
-from decimal import Decimal, localcontext
+from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal, localcontext
 from fractions import Fraction
 
 from certificates import (
+    ARGUMENT_PLACES,
     DECIDE,
     ROUNDING,
+    TWO_UNITS,
     UNLIMITED,
     Bounds,
     Carried,
     Certificates,
+    arctangent,
     cast,
+    decimal_pi,
     half_unit,
     lean,
     logarithm_of,
@@ -93,6 +108,120 @@ LOG_SERIES = {
 LOG_SPACING = {FLOORED: 0.25, REPEATED: 0.125}
 # The power at and below which a log coefficient is 0
 LOG_FLOOR = Fraction(1, 2**104)
+
+# The spectrum of the phase spectrum: a bin in each quadrant, one on each half axis and one of 0
+QUADRANTS = "nine_complex_bins_every_quadrant"
+PHASE_SERIES = {
+    QUADRANTS: (
+        ["0.6", "-1.5", "-0.8", "0.25", "0", "0", "-2.5", "0", "1.25"]
+        + ["0.45", "0.5", "-1.2", "-1.75", "1.1", "-0.3", "0", "0", "0"],
+        [],
+        0,
+    ),
+}
+PHASE_SPACING = {QUADRANTS: 0.375, LONG: 0.125}
+# The two rationals that π is between, as `piBounds` of Trigonometry.lean has them
+PI_BOUNDS = (
+    6 * Fraction(5235987755982988730771072305465838140328, 10**40),
+    6 * Fraction(5235987755982988730771072305465838140329, 10**40),
+)
+
+
+def arctangent_bounds(ratio):
+    """The two decimals of 30 places that the arctangent of the fraction is
+    between, both inside the quarter turn either side of 0, and far enough
+    from it that the Taylor enclosures of their sines and cosines, within
+    10 to the power -41, decide the comparisons with the ratio."""
+    if ratio == 0:
+        return Bounds.exactly(0)
+    value = arctangent(ratio)
+    with localcontext() as context:
+        context.prec = 70
+        place = Decimal(1).scaleb(-ARGUMENT_PLACES)
+        low = Fraction(value.quantize(place, rounding=ROUND_FLOOR))
+        high = Fraction(value.quantize(place, rounding=ROUND_CEILING))
+    margin = Fraction(1, 10**38)
+    assert abs(ratio) < 1000 and low + margin < Fraction(value) < high - margin
+    assert -PI_BOUNDS[0] / 2 < low and high < PI_BOUNDS[0] / 2
+    return low, high
+
+
+def phase_bounds(re, im, bounds):
+    """The bounds of the phase of a bin, as `phaseBounds` of Spectra.lean
+    has them."""
+    if re > 0:
+        return bounds
+    if re < 0:
+        return Bounds.add(bounds, PI_BOUNDS) if im >= 0 else Bounds.sub(bounds, PI_BOUNDS)
+    half = Bounds.div(PI_BOUNDS, Bounds.exactly(2))
+    if im > 0:
+        return half
+    return Bounds.neg(half) if im < 0 else Bounds.exactly(0)
+
+
+def phase_of(re, im):
+    """The phase of a bin to 70 digits."""
+    pi = decimal_pi()
+    if re == 0:
+        return Decimal(0) if im == 0 else (1 if im > 0 else -1) * pi / 2
+    value = arctangent(im / re)
+    if re < 0:
+        value += pi if im >= 0 else -pi
+    return value
+
+
+def phase_spectrum(out, series, xs):
+    half = len(xs) // 2
+    spacing = Fraction(PHASE_SPACING[series])
+    parts = list(zip(xs[:half], xs[half:]))
+    proofs, phases, phase_errors, moved = [], [], [], []
+    for re, im in parts:
+        arctan = arctangent_bounds(im / re) if re != 0 else Bounds.exactly(0)
+        low, high = phase_bounds(re, im, arctan)
+        value = phase_of(re, im)
+        expected = float(value)
+        exact = Fraction(value) == Fraction(expected)
+        bound = Fraction(0) if exact else half_unit(expected)
+        assert Fraction(expected) - bound <= low and high <= Fraction(expected) + bound
+        # A phase that is a double is one the library's atan2 gives exactly: 0
+        assert not exact or expected == 0
+        moved.append(Fraction(0) if exact else TWO_UNITS * abs(Fraction(value)) + Fraction(1, 10**60))
+        proofs.append(f"(between_phase (arctan := {Bounds.lean(arctan)}) {DECIDE})")
+        phases.append(expected)
+        phase_errors.append(bound)
+    frequencies = [bin * spacing for bin in range(half)]
+    stated_frequencies, frequency_bounds = stated(frequencies)
+    assert not any(frequency_bounds)
+    largest = max(abs(value) for value in phases + stated_frequencies)
+    roundings = math.ceil(max(moved) / (ROUNDING * Fraction(largest)))
+    gathered = " ".join(f"(.cons {proof}" for proof in proofs) + " .nil" + ")" * len(proofs)
+    listed = ",\n      ".join(Bounds.lean(part) for part in parts)
+    theorem = (
+        f"EachWithin (phaseSpectrum ({series}.map (↑) : List ℝ) {cast(spacing)})\n"
+        f"    ({pairs(phases, phase_errors)} ++\n"
+        f"    {pairs(stated_frequencies, frequency_bounds)}) :=\n"
+        f"  phaseSpectrum_within\n"
+        f"    (parts := [{listed}])\n"
+        f"    {DECIDE}\n    {gathered}\n    {DECIDE} {DECIDE}"
+    )
+    reason = (
+        f"at most {roundings} times the rounding of the largest value: a call of atan2 on the two parts of a bin "
+        f"is taken as within two units in the last place of the phase, which is 4 roundings (an assumption: the "
+        f"largest known errors of atan2 in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, "
+        f"hal-03141101, are 0.524 units for GNU libc, 0.747 for Apple's library and 1.00 for Microsoft's, and no "
+        f"library promises a bound), for a phase; each product of a bin number and the spacing is a double"
+    )
+    out.add(
+        "phase_spectrum",
+        series,
+        theorem,
+        phases + stated_frequencies,
+        True,
+        {"bin_spacing": float(spacing)},
+        roundings,
+        reason,
+        False,
+    )
 
 
 def log_spectrum(out, series, xs, two):
@@ -227,11 +356,17 @@ def main():
             not any(magnitude_bounds + frequency_bounds),
         )
 
+    for series, (prefix, cycle, repeats) in PHASE_SERIES.items():
+        phase_spectrum(out, series, out.series(series, prefix, cycle, repeats))
+    phase_spectrum(out, LONG, doubles[LONG])
+
     two = out.logarithm("log_spectrum_logarithm_of_2", Fraction(2))
     for series, (prefix, cycle, repeats) in LOG_SERIES.items():
         log_spectrum(out, series, out.series(series, prefix, cycle, repeats), two)
 
-    out.store("spectra", "Spectra", ["Spectra", "Interval"], "the spectra made from a complex spectrum")
+    out.store(
+        "spectra", "Spectra", ["Spectra", "Interval", "Trigonometry"], "the spectra made from a complex spectrum"
+    )
 
 
 if __name__ == "__main__":

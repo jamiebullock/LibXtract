@@ -1819,7 +1819,7 @@
       "title": "Phase Spectrum",
       "description": "Extract the phase spectrum from a complex spectrum",
       "definition": "r_m = \\operatorname{atan2}(b_m, a_m) \\in [-\\pi, \\pi], \\; \\operatorname{atan2}(0, 0) = 0, \\quad r_{M+m} = m \\Delta f, \\quad a_m = x_m, \\; b_m = x_{M+m}, \\quad M = N/2",
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "spectral_complex", "unit": "any", "accepts": ["spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [

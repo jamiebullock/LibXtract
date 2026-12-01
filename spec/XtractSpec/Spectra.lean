@@ -6,6 +6,7 @@
 import XtractSpec.Certificate
 import XtractSpec.Interval
 import XtractSpec.SpectralMoments
+import XtractSpec.Trigonometry
 
 /-!
 # Spectra from a complex spectrum
@@ -29,6 +30,17 @@ the arithmetic of `Interval.lean`. A theorem is about the exact power of
 each bin. The library compares the rounded power with the floor, and the
 generator of the records asserts that the comparison agrees with the exact
 one for the stored spectra.
+
+A phase is the argument of the complex number of a bin, above -π and at
+most π, and 0 for a bin of 0. For a real part above 0 it is the arctangent
+of the imaginary part over the real part; below 0 that arctangent with π
+added for an imaginary part at or above 0 and taken away for one below 0;
+and for a real part of 0 it is π / 2, -π / 2 or 0 by the sign of the
+imaginary part. A theorem about a record places the arctangent of each bin
+between two decimals by comparing their sines and cosines, from their Taylor
+enclosures in `Trigonometry.lean`, with the ratio. An imaginary part of 0 is
+the rational 0 whatever the sign of the double: where the library is given
+-0.0 with a real part below 0, it gives -π and the definition π.
 
 The pairing leaves the last value of a list of odd length out, and the
 library refuses such a list, and a bin spacing that is not above zero.
@@ -150,6 +162,134 @@ theorem logSpectrum_within {qs : List ℚ} {spacing : ℚ} {powers : List ℚ}
     intro bin _
     simp
   unfold logSpectrum
+  rw [List.length_map, same]
+  refine eachWithin_append (eachWithin_of_between ?_ hd)
+    (eachWithin_of_rat (binFrequencies_cast _ _) hrest)
+  rw [List.forall₂_map_left_iff]
+  exact h
+
+/-!
+## The phase spectrum
+-/
+
+/-- The phase of a bin: the argument of the complex number of its real and imaginary parts,
+above -π and at most π, and 0 for a bin of 0. -/
+noncomputable def phase (re im : ℝ) : ℝ := Complex.arg ⟨re, im⟩
+
+/-- The phase of each bin, then the frequency of each bin. -/
+noncomputable def phaseSpectrum (xs : List ℝ) (spacing : ℝ) : List ℝ :=
+  ((bins xs).map fun bin => phase bin.1 bin.2) ++ binFrequencies (xs.length / 2) spacing
+
+/-- `level`: unit. -/
+theorem phaseSpectrum_level (xs : List ℝ) (spacing : ℝ) {level : ℝ} (h : 0 < level) :
+    phaseSpectrum (xs.map (level * ·)) spacing = phaseSpectrum xs spacing := by
+  have same : ∀ re im : ℝ, phase (level * re) (level * im) = phase re im := by
+    intro re im
+    have scaled : (⟨level * re, level * im⟩ : ℂ) = (level : ℂ) * ⟨re, im⟩ := by
+      apply Complex.ext <;> simp
+    rw [phase, phase, scaled, Complex.arg_real_mul _ h]
+  unfold phaseSpectrum
+  rw [List.length_map, bins_map, List.map_map]
+  congr 1
+  apply List.map_congr_left
+  intro bin _
+  exact same bin.1 bin.2
+
+theorem phase_of_pos {re im : ℝ} (h : 0 < re) : phase re im = Real.arctan (im / re) := by
+  have inside := Complex.abs_arg_lt_pi_div_two_iff.mpr (Or.inl (show 0 < (⟨re, im⟩ : ℂ).re from h))
+  rw [abs_lt] at inside
+  have tangent : im / re = Real.tan (Complex.arg ⟨re, im⟩) := by rw [Complex.tan_arg]
+  rw [phase, tangent, Real.arctan_tan inside.1 inside.2]
+
+/-- The phase of a bin whose real part is below 0 is that of the opposite bin, taken from or
+added to π. -/
+theorem phase_of_opposite {re im : ℝ} (h : re < 0) :
+    Complex.arg (-(⟨re, im⟩ : ℂ)) = Real.arctan (im / re) := by
+  have opposite := phase_of_pos (re := -re) (im := -im) (by linarith)
+  rw [neg_div_neg_eq] at opposite
+  rw [← opposite]
+  rfl
+
+theorem phase_of_neg_of_nonneg {re im : ℝ} (h : re < 0) (him : 0 ≤ im) :
+    phase re im = Real.arctan (im / re) + Real.pi := by
+  rcases him.lt_or_eq with him | him
+  · have turned : Complex.arg (-(⟨re, im⟩ : ℂ)) = phase re im - Real.pi :=
+      Complex.arg_neg_eq_arg_sub_pi_of_im_pos him
+    linarith [phase_of_opposite (im := im) h]
+  · subst him
+    rw [phase, zero_div, Real.arctan_zero, zero_add]
+    exact Complex.arg_eq_pi_iff.mpr ⟨h, rfl⟩
+
+theorem phase_of_neg_of_neg {re im : ℝ} (h : re < 0) (him : im < 0) :
+    phase re im = Real.arctan (im / re) - Real.pi := by
+  have turned : Complex.arg (-(⟨re, im⟩ : ℂ)) = phase re im + Real.pi :=
+    Complex.arg_neg_eq_arg_add_pi_of_im_neg him
+  linarith [phase_of_opposite (im := im) h]
+
+/-- The bounds of the phase of a bin of rationals, from the bounds of the arctangent of its
+imaginary part over its real part. -/
+def phaseBounds (re im : ℚ) (arctan : ℚ × ℚ) : ℚ × ℚ :=
+  if 0 < re then arctan
+  else if re < 0 then
+    if 0 ≤ im then Bounds.add arctan piBounds else Bounds.sub arctan piBounds
+  else if 0 < im then Bounds.div piBounds (Bounds.exactly 2)
+  else if im < 0 then Bounds.neg (Bounds.div piBounds (Bounds.exactly 2))
+  else Bounds.exactly 0
+
+theorem between_phase {re im : ℚ} {arctan : ℚ × ℚ}
+    (h : re = 0 ∨ ArctanCertificate (im / re) arctan) :
+    Between (phase re im) (phaseBounds re im arctan) := by
+  rcases lt_trichotomy re 0 with hre | hre | hre
+  · have ha := between_arctan (h.resolve_left hre.ne)
+    have below : (re : ℝ) < 0 := by exact_mod_cast hre
+    push_cast at ha
+    simp only [phaseBounds, hre, not_lt.mpr hre.le, ↓reduceIte]
+    split_ifs with him
+    · rw [phase_of_neg_of_nonneg below (by exact_mod_cast him)]
+      exact between_add ha between_pi
+    · rw [phase_of_neg_of_neg below (by exact_mod_cast not_le.mp him)]
+      exact between_sub ha between_pi
+  · subst hre
+    have half := between_div between_pi (between_exactly 2) (by norm_num [Bounds.exactly])
+    push_cast at half
+    rcases lt_trichotomy im 0 with him | him | him
+    · have down : phase ((0 : ℚ) : ℝ) im = -(Real.pi / 2) :=
+        Complex.arg_eq_neg_pi_div_two_iff.mpr ⟨by simp, show (im : ℝ) < 0 by exact_mod_cast him⟩
+      simp only [phaseBounds, lt_irrefl, not_lt.mpr him.le, him, ↓reduceIte]
+      rw [down]
+      exact between_neg half
+    · subst him
+      have zero : phase ((0 : ℚ) : ℝ) ((0 : ℚ) : ℝ) = 0 := by
+        rw [phase, Rat.cast_zero, show (⟨0, 0⟩ : ℂ) = 0 from rfl, Complex.arg_zero]
+      simp only [phaseBounds, lt_irrefl, ↓reduceIte]
+      rw [zero]
+      exact_mod_cast between_exactly 0
+    · have up : phase ((0 : ℚ) : ℝ) im = Real.pi / 2 :=
+        Complex.arg_eq_pi_div_two_iff.mpr ⟨by simp, show (0 : ℝ) < im by exact_mod_cast him⟩
+      simp only [phaseBounds, lt_irrefl, him, ↓reduceIte]
+      rw [up]
+      exact half
+  · have ha := between_arctan (h.resolve_left hre.ne')
+    push_cast at ha
+    simp only [phaseBounds, hre, ↓reduceIte]
+    rw [phase_of_pos (by exact_mod_cast hre)]
+    exact ha
+
+/-- The phases are within their bounds when the bounds of each are, and the frequencies are
+within theirs. -/
+theorem phaseSpectrum_within {qs : List ℚ} {spacing : ℚ} {parts : List (ℚ × ℚ)}
+    {bounds phases rest : List (ℚ × ℚ)}
+    (hp : bins qs = parts)
+    (h : List.Forall₂ (fun (bin : ℚ × ℚ) (b : ℚ × ℚ) => Between (phase bin.1 bin.2) b)
+      parts bounds)
+    (hd : BoundsWithin bounds phases)
+    (hrest : EachWithin (binFrequencies (qs.length / 2) spacing) rest) :
+    EachWithin (phaseSpectrum (qs.map (↑) : List ℝ) (spacing : ℝ)) (phases ++ rest) := by
+  have same : (bins (qs.map (↑) : List ℝ)).map (fun bin => phase bin.1 bin.2) =
+      parts.map fun (bin : ℚ × ℚ) => phase (bin.1 : ℝ) (bin.2 : ℝ) := by
+    rw [bins_map, hp, List.map_map]
+    rfl
+  unfold phaseSpectrum
   rw [List.length_map, same]
   refine eachWithin_append (eachWithin_of_between ?_ hd)
     (eachWithin_of_rat (binFrequencies_cast _ _) hrest)

@@ -44,6 +44,7 @@ import XtractSpec.Statistics
 import XtractSpec.Stream
 import XtractSpec.Subframes
 import XtractSpec.Temporal
+import XtractSpec.Trigonometry
 import XtractSpec.Window
 import XtractSpec.Records.Bands
 import XtractSpec.Records.Bark
