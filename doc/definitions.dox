@@ -752,13 +752,13 @@ Validation level 3, certified.
 
 xtract_mmbses()
 
-\f[ H_b = \ln(2 \pi e) + \tfrac{1}{2} \ln \max\left(D_b, \; \epsilon \max_{c : K_c \ne \emptyset} D_c\right), \quad D_b = s_{xx,b} s_{yy,b} - s_{xy,b}^2, \quad s_{xx,b} = \frac{1}{|K_b|} \sum_{k \in K_b} (w_{bk} \operatorname{Re} X_k)^2, \; s_{yy,b} = \frac{1}{|K_b|} \sum_{k \in K_b} (w_{bk} \operatorname{Im} X_k)^2, \; s_{xy,b} = \frac{1}{|K_b|} \sum_{k \in K_b} w_{bk}^2 \operatorname{Re} X_k \operatorname{Im} X_k, \quad K_b = \{k : w_{bk} \ne 0\}, \quad \epsilon = 2^{-52}, \quad H_b = 0 \text{ when } K_b \text{ is empty}, \quad \text{and every } H_b = 0 \text{ when no } D_c > 0 \f]
+\f[ H_b = \ln(2 \pi e) + \tfrac{1}{2} \ln \max\left(D_b, \; \epsilon \max_{c : K_c \ne \emptyset} D_c\right), \quad D_b = s_{xx,b} s_{yy,b} - s_{xy,b}^2, \quad s_{xx,b} = \frac{1}{|K_b|} \sum_{k \in K_b} (w_{bk} \operatorname{Re} X_k)^2, \; s_{yy,b} = \frac{1}{|K_b|} \sum_{k \in K_b} (w_{bk} \operatorname{Im} X_k)^2, \; s_{xy,b} = \frac{1}{|K_b|} \sum_{k \in K_b} w_{bk}^2 \operatorname{Re} X_k \operatorname{Im} X_k, \quad K_b = \{k : w_{bk} \ne 0\}, \quad w_{bk} \text{ the gain of filter } b \text{ at bin } k \text{ of xtract\_mel\_spectrogram}, \quad \epsilon = 2^{-52}, \quad H_b = 0 \text{ when } K_b \text{ is empty}, \quad \text{and every } H_b = 0 \text{ when no } D_c > 0 \f]
 
 Sources:
 - Origin: Camarena-Ibarrola and Chavez (2006). "On musical performances identification, entropy and string matching". MICAI 2006: Advances in Artificial Intelligence, Lecture Notes in Computer Science, section 1.1, equation 2. <a href="https://doi.org/10.1007/11925231_91">doi:10.1007/11925231\_91</a>
 - Formulation: Rincon, Beltran, Tentori, Favela and Chavez (2013). "A context-aware baby monitor for the automatic selective archiving of the language of infants". Mexican International Conference on Computer Science (ENC 2013), section V.C, equation 5. <a href="https://doi.org/10.1109/ENC.2013.15">doi:10.1109/ENC.2013.15</a>
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_spectral_subband_centroids Spectral Subband Centroids
 

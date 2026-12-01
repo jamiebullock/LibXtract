@@ -51,19 +51,40 @@ import math
 from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal, localcontext
 from fractions import Fraction
 
-from certificates import DECIDE, ROUNDING, Bounds, Carried, Certificates, cast, exponential_of, lean, logarithm_of, pairs
+from certificates import (
+    DECIDE,
+    ROUNDING,
+    Bounds,
+    Carried,
+    Certificates,
+    cast,
+    constant,
+    decimal_pi,
+    exponential_of,
+    lean,
+    logarithm_of,
+    pairs,
+    square_root_of,
+)
 from lean_dct import exact_cosines, library_cosine
 from lean_fourier import stated_bounds, turn_tables
 
 POWERS = "thirty_two_powers_for_the_mel_filterbank"
 BINS_AT_44100 = "thirty_two_amplitudes_and_bins_at_44100_hz"
 BINS_AT_16000 = "thirty_two_amplitudes_and_bins_at_16000_hz"
+COMPLEX = "thirty_two_complex_bins_for_the_mel_filterbank"
 AMPLITUDES = [f"{((n * 13 + 4) % 19 + 1) / 20:.2f}" for n in range(32)]
 # A series is a prefix, then a cycle taken a number of times
 SERIES = {
     POWERS: ([f"{((n * 29 + 7) % 37 + 2) / 10:.1f}" for n in range(32)], [], 0),
     BINS_AT_44100: (AMPLITUDES + [f"{44100 * k / 64}" for k in range(32)], [], 0),
     BINS_AT_16000: (AMPLITUDES + [f"{16000 * k / 64}" for k in range(32)], [], 0),
+    COMPLEX: (
+        [f"{((n * 11 + 3) % 29 - 14.5) / 8}" for n in range(32)]
+        + [f"{((n * 17 + 9) % 31 - 15.5) / 8}" for n in range(32)],
+        [],
+        0,
+    ),
 }
 # The name of each record: its series, and the transform size, sample rate,
 # style, lowest and highest frequency and count of filters of its filterbank
@@ -82,6 +103,13 @@ SUBBANDS = {
     "spectral_subband_centroids_of_equal_gain_at_44100_hz": (BINS_AT_44100, 64, 44100, 0, 20, 20000, 13),
     "spectral_subband_centroids_of_six_filters_at_16000_hz": (BINS_AT_16000, 64, 16000, 1, 0, 8000, 6),
 }
+# The records of mmbses, as those of mel_spectrogram
+ENTROPIES = {
+    "mmbses_of_equal_gain_at_44100_hz": (COMPLEX, 64, 44100, 0, 20, 20000, 13),
+    "mmbses_of_six_filters_at_16000_hz": (COMPLEX, 64, 16000, 1, 0, 8000, 6),
+}
+# The bounds of pi of Trigonometry.lean
+PI_BOUNDS = (6 * Fraction(5235987755982988730771072305465838140328, 10**40), 6 * Fraction(5235987755982988730771072305465838140329, 10**40))
 # The decimal places of the bounds of a root, and of each gain and energy
 PLACES = 40
 # The degree of the kernel's Taylor sums of a logarithm
@@ -306,6 +334,109 @@ def cosine_theorems(out, turns, table):
     return " ".join(f"(.cons {name}" for name in names) + " .nil" + ")" * len(names)
 
 
+def logarithm_bounds(argument):
+    """The bounds of the logarithm of a number between two fractions above
+    0 that the kernel's enclosures are within."""
+    assert argument[0] > 0
+    with localcontext() as context:
+        context.prec = 70
+        ends = [Fraction((Decimal(e.numerator) / Decimal(e.denominator)).ln()) for e in argument]
+    return (ends[0] - enclosure(argument[0]), ends[1] + enclosure(argument[1]))
+
+
+def entropy_bounds(gains, pairs_of_bins):
+    """The bounds of each band entropy, as `entropyBounds` computes them."""
+    determinants, counts = [], []
+    for row in gains:
+        assert all(b == (0, 0) or b[0] > 0 for b in row)
+        count = sum(b != (0, 0) for b in row)
+        counts.append(count)
+        if count == 0:
+            determinants.append(Bounds.exactly(0))
+            continue
+
+        def moment(first, second):
+            terms = [
+                Bounds.mul(Bounds.mul(b, Bounds.exactly(first(p))), Bounds.mul(b, Bounds.exactly(second(p))))
+                for b, p in zip(row, pairs_of_bins)
+            ]
+            return Bounds.div(outward(Bounds.sum(terms)), Bounds.exactly(count))
+
+        xx = moment(lambda p: p[0], lambda p: p[0])
+        yy = moment(lambda p: p[1], lambda p: p[1])
+        xy = moment(lambda p: p[0], lambda p: p[1])
+        determinants.append(Bounds.sub(Bounds.mul(xx, yy), Bounds.mul(xy, xy)))
+    top = (Fraction(0), Fraction(0))
+    for d in determinants:
+        top = largest_of(d, top)
+    assert top[0] > 0
+    floor = Bounds.div(top, Bounds.exactly(2**52))
+    constant_bounds = Bounds.add(logarithm_bounds(Bounds.mul(Bounds.exactly(2), PI_BOUNDS)), Bounds.exactly(1))
+    result = []
+    for d, count in zip(determinants, counts):
+        if count == 0:
+            result.append(Bounds.exactly(0))
+        else:
+            result.append(
+                Bounds.add(constant_bounds, Bounds.mul(Bounds.exactly(Fraction(1, 2)), logarithm_bounds(largest_of(d, floor))))
+            )
+    return result
+
+
+def library_entropies(data, size, rate, style, low, high, count):
+    """The library's band entropies, carried from the exact values."""
+    half = size // 2
+    real, imaginary = data[:half], data[half:]
+    gaussian = logarithm_of(2 * constant(str(decimal_pi()))) + 1
+    logs, counts = [], []
+    for row in library_gains(size, rate, style, low, high, count):
+        sxx, syy, sxy, passing = Carried(0), Carried(0), Carried(0), 0
+        for gain, re, im in zip(row, real, imaginary):
+            if gain is None:
+                continue
+            weighted_re, weighted_im = Carried(re) * gain, Carried(im) * gain
+            sxx = sxx + weighted_re * weighted_re
+            syy = syy + weighted_im * weighted_im
+            sxy = sxy + weighted_re * weighted_im
+            passing += 1
+        counts.append(passing)
+        if passing == 0:
+            logs.append(None)
+            continue
+        sxx, syy, sxy = sxx / passing, syy / passing, sxy / passing
+        assert sxx.exact > sxx.bound and syy.exact > syy.bound
+        threshold = Carried(4 * (passing + 2) * Fraction(1, 2**52))
+        if passing == 1:
+            # The correlation of one bin is the library's product of its two weighted parts over their
+            # magnitudes, which is 1 or -1 to rounding whatever the gain: the gain is taken as exact here
+            (gain, re, im), = [(g, r, i) for g, r, i in zip(row, real, imaginary) if g is not None]
+            exact_gain = Carried(gain.exact)
+            weighted_re, weighted_im = Carried(re) * exact_gain, Carried(im) * exact_gain
+            rho = (weighted_re * weighted_im) / square_root_of(weighted_re * weighted_re)
+            rho = rho / square_root_of(weighted_im * weighted_im)
+            assert decided((1 - rho) * (1 + rho), threshold) < 0
+            logs.append("rank")
+            continue
+        rho = sxy / square_root_of(sxx) / square_root_of(syy)
+        one_less = (1 - rho) * (1 + rho)
+        assert decided(one_less, threshold) > 0
+        logs.append(logarithm_of(sxx) + logarithm_of(syy) + logarithm_of(one_less))
+    finite = [value for value in logs if isinstance(value, Carried)]
+    ordered = sorted(finite, key=lambda value: value.exact)
+    largest = ordered[-1]
+    decided(largest, ordered[-2])
+    lowest = largest + logarithm_of(Fraction(1, 2**52))
+    result = []
+    for value in logs:
+        if value is None:
+            result.append(Carried(0))
+        elif value == "rank" or decided(value, lowest) < 0:
+            result.append(gaussian + Fraction(1, 2) * lowest)
+        else:
+            result.append(gaussian + Fraction(1, 2) * value)
+    return result, logs
+
+
 def main():
     out = Certificates()
     stored = {series: out.series(series, *parts) for series, parts in SERIES.items()}
@@ -415,6 +546,39 @@ def main():
         )
         arguments = arguments_of(size, rate, style, low, high, count)
         out.add("spectral_subband_centroids", series, theorem, expected, True, arguments, roundings, reason, False, name)
+
+    for name, (series, size, rate, style, low, high, count) in ENTROPIES.items():
+        qs = stored[series]
+        assert len(qs) == size
+        rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
+        half = size // 2
+        roots = roots_of(low, high, count + 1)
+        points = [(700 * (lo - 1), 700 * (hi - 1)) for lo, hi in roots]
+        bounds = entropy_bounds(gain_bounds(points, style, size, rate, count), list(zip(qs[:half], qs[half:])))
+        library, logs = library_entropies(qs, size, rate, style, low, high, count)
+        assert all(lo - Fraction(1, 10**40) <= c.exact <= hi + Fraction(1, 10**40) for c, (lo, hi) in zip(library, bounds))
+        ranks = sum(value == "rank" for value in logs)
+        assert (logs[0] is None and ranks == 3) == (rate == 44100)
+        expected, errors = stated_bounds([c.exact for c in library], bounds)
+        roundings = roundings_of(library, expected)
+        reason = (
+            f"at most {roundings} times the rounding of the largest entropy: the library's expressions carried "
+            "from the exact values, through the points of the filterbank on the mel scale, the gains, the products, "
+            "the sums and the quotients by the count of the bins, the square roots, the correlation and one less "
+            "its square, the logarithms, the floor and the constant, each call of log and of exp taken as within two "
+            f"units in the last place of its value (an assumption: the largest known errors in {PAPER}, are 0.577 "
+            "units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's "
+            "frequency with a point, of one less the square of a correlation with its threshold, of two log "
+            "determinants and of a log determinant with the floor decided by the bounds"
+        )
+        theorem = (
+            f"EachWithin (mmbses {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}\n"
+            f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
+            f"  mmbses_within (roots := {pairs_of(roots)})\n"
+            f"    {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE}"
+        )
+        arguments = arguments_of(size, rate, style, low, high, count)
+        out.add("mmbses", series, theorem, expected, True, arguments, roundings, reason, False, name)
 
     out.store("filterbank", "Filterbank", ["Filterbank"], "the features of a mel filterbank")
 
