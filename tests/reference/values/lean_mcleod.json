@@ -48,6 +48,45 @@
     },
     {
       "feature": "periodicity",
+      "data": "forty_eight_hundredths_of_periods_9_3_and_18_6",
+      "expected": [
+        0.993438233782614
+      ],
+      "tolerance": {
+        "relative": 1.25e-13,
+        "reason": "1118 roundings, each within 2^-53 relatively: at most 1117 times the rounding of the result: the most that the library's operations can move it, which tests/reference/generate/transform_bound.cpp carries through them, the series scaled by a power of two, its transform padded to a power of two by Ooura's file compiled on a type that carries each value with a bound, the squares, the cosine transform, the sums of squares, the NSDF and the parabola, with the tables of a context made for 48 values, and with every comparison of the NSDF and of the heights decided by those bounds on the side the definition takes; each call of cos, sin and atan that makes the tables is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.periodicity_forty_eight_hundredths_of_periods_9_3_and_18_6"
+    },
+    {
+      "feature": "signal_confidence",
+      "data": "forty_eight_hundredths_of_periods_9_3_and_18_6",
+      "expected": [
+        0.8262350795796171
+      ],
+      "tolerance": {
+        "relative": 1.5e-13,
+        "reason": "1344 roundings, each within 2^-53 relatively: at most 1343 times the rounding of the result: the most that the library's operations can move it, which tests/reference/generate/transform_bound.cpp carries through them, the series scaled by a power of two, its transform padded to a power of two by Ooura's file compiled on a type that carries each value with a bound, the squares, the cosine transform, the sums of squares, the NSDF and the parabola, with the tables of a context made for 48 values, and with every comparison of the NSDF and of the heights decided by those bounds on the side the definition takes; each call of cos, sin and atan that makes the tables is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.signal_confidence_forty_eight_hundredths_of_periods_9_3_and_18_6"
+    },
+    {
+      "feature": "mcleod_f0",
+      "data": "forty_eight_hundredths_of_periods_9_3_and_18_6",
+      "arguments": {
+        "sample_rate": 22050
+      },
+      "expected": [
+        2361.677722700658
+      ],
+      "tolerance": {
+        "relative": 4.15e-14,
+        "reason": "373 roundings, each within 2^-53 relatively: at most 372 times the rounding of the result: the most that the library's operations can move it, which tests/reference/generate/transform_bound.cpp carries through them, the series scaled by a power of two, its transform padded to a power of two by Ooura's file compiled on a type that carries each value with a bound, the squares, the cosine transform, the sums of squares, the NSDF and the parabola, with the tables of a context made for 48 values, and with every comparison of the NSDF and of the heights decided by those bounds on the side the definition takes; each call of cos, sin and atan that makes the tables is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.mcleod_f0_forty_eight_hundredths_of_periods_9_3_and_18_6"
+    },
+    {
+      "feature": "periodicity",
       "data": "ones_and_zeros_of_period_4",
       "expected": [
         1.0

@@ -531,6 +531,16 @@ static const double series_forty_eight_hundredths_of_periods_7_3_and_14_6_prefix
 
 static const xttest_reference_series series_forty_eight_hundredths_of_periods_7_3_and_14_6 = {.name = "forty_eight_hundredths_of_periods_7_3_and_14_6", .prefix = series_forty_eight_hundredths_of_periods_7_3_and_14_6_prefix, .prefix_count = 48, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
+static const double series_forty_eight_hundredths_of_periods_9_3_and_18_6_prefix[48] = {
+    0.19, 0.88, 1.27, 1.1899999999999999, 0.68999999999999995, -0.029999999999999999, -0.67000000000000004, -0.97999999999999998,
+    -0.84999999999999998, -0.37, 0.20999999999999999, 0.63, 0.67000000000000004, 0.32000000000000001, -0.26000000000000001, -0.80000000000000004,
+    -1.04, -0.82999999999999996, -0.25, 0.48999999999999999, 1.0900000000000001, 1.3, 1.04, 0.40999999999999998,
+    -0.31, -0.83999999999999997, -0.97999999999999998, -0.68999999999999995, -0.13, 0.40999999999999998, 0.68999999999999995, 0.56999999999999995,
+    0.10000000000000001, -0.5, -0.93999999999999995, -1.01, -0.64000000000000001, 0.040000000000000001, 0.76000000000000001, 1.23,
+    1.25, 0.81999999999999995, 0.12, -0.56000000000000005, -0.94999999999999996, -0.91000000000000003, -0.47999999999999998, 0.10000000000000001};
+
+static const xttest_reference_series series_forty_eight_hundredths_of_periods_9_3_and_18_6 = {.name = "forty_eight_hundredths_of_periods_9_3_and_18_6", .prefix = series_forty_eight_hundredths_of_periods_9_3_and_18_6_prefix, .prefix_count = 48, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
 static const double series_ones_and_zeros_of_period_4_cycle[4] = {
     1.0, 0.0, -1.0, 0.0};
 
@@ -1360,28 +1370,35 @@ static const double expected_lean_mcleod_0[] = {0.99205590241022168};
 static const double expected_lean_mcleod_1[] = {0.99205590241022168};
 static const double arguments_lean_mcleod_2[] = {48000};
 static const double expected_lean_mcleod_2[] = {3282.4634012674032};
-static const double expected_lean_mcleod_3[] = {1.0};
-static const double expected_lean_mcleod_4[] = {1.0};
-static const double arguments_lean_mcleod_5[] = {8000};
-static const double expected_lean_mcleod_5[] = {2000.0};
-static const double expected_lean_mcleod_6[] = {0.99222987670368845};
-static const double expected_lean_mcleod_7[] = {0.99222987670368845};
-static const double arguments_lean_mcleod_8[] = {44100};
-static const double expected_lean_mcleod_8[] = {4109.1179633778747};
+static const double expected_lean_mcleod_3[] = {0.99343823378261398};
+static const double expected_lean_mcleod_4[] = {0.82623507957961706};
+static const double arguments_lean_mcleod_5[] = {22050};
+static const double expected_lean_mcleod_5[] = {2361.6777227006578};
+static const double expected_lean_mcleod_6[] = {1.0};
+static const double expected_lean_mcleod_7[] = {1.0};
+static const double arguments_lean_mcleod_8[] = {8000};
+static const double expected_lean_mcleod_8[] = {2000.0};
+static const double expected_lean_mcleod_9[] = {0.99222987670368845};
+static const double expected_lean_mcleod_10[] = {0.99222987670368845};
+static const double arguments_lean_mcleod_11[] = {44100};
+static const double expected_lean_mcleod_11[] = {4109.1179633778747};
 
 static const xttest_reference_record records_lean_mcleod[] = {
     {.feature = XTRACT_PERIODICITY, .series = &series_forty_eight_hundredths_of_periods_7_3_and_14_6, .arguments = NULL, .expected = expected_lean_mcleod_0, .expected_count = 1, .tolerance = 9.0899999999999996e-14},
     {.feature = XTRACT_SIGNAL_CONFIDENCE, .series = &series_forty_eight_hundredths_of_periods_7_3_and_14_6, .arguments = NULL, .expected = expected_lean_mcleod_1, .expected_count = 1, .tolerance = 8.1699999999999995e-14},
     {.feature = XTRACT_MCLEOD_F0, .series = &series_forty_eight_hundredths_of_periods_7_3_and_14_6, .arguments = arguments_lean_mcleod_2, .expected = expected_lean_mcleod_2, .expected_count = 1, .tolerance = 1.7599999999999999e-14},
-    {.feature = XTRACT_PERIODICITY, .series = &series_ones_and_zeros_of_period_4, .arguments = NULL, .expected = expected_lean_mcleod_3, .expected_count = 1, .tolerance = 1.8399999999999999e-14},
-    {.feature = XTRACT_SIGNAL_CONFIDENCE, .series = &series_ones_and_zeros_of_period_4, .arguments = NULL, .expected = expected_lean_mcleod_4, .expected_count = 1, .tolerance = 1.43e-14},
-    {.feature = XTRACT_MCLEOD_F0, .series = &series_ones_and_zeros_of_period_4, .arguments = arguments_lean_mcleod_5, .expected = expected_lean_mcleod_5, .expected_count = 1, .tolerance = 3.34e-16},
-    {.feature = XTRACT_PERIODICITY, .series = &series_forty_one_tenths_of_period_10_7, .arguments = NULL, .expected = expected_lean_mcleod_6, .expected_count = 1, .tolerance = 5.1700000000000003e-14},
-    {.feature = XTRACT_SIGNAL_CONFIDENCE, .series = &series_forty_one_tenths_of_period_10_7, .arguments = NULL, .expected = expected_lean_mcleod_7, .expected_count = 1, .tolerance = 5.1700000000000003e-14},
-    {.feature = XTRACT_MCLEOD_F0, .series = &series_forty_one_tenths_of_period_10_7, .arguments = arguments_lean_mcleod_8, .expected = expected_lean_mcleod_8, .expected_count = 1, .tolerance = 1.55e-14},
+    {.feature = XTRACT_PERIODICITY, .series = &series_forty_eight_hundredths_of_periods_9_3_and_18_6, .arguments = NULL, .expected = expected_lean_mcleod_3, .expected_count = 1, .tolerance = 1.25e-13},
+    {.feature = XTRACT_SIGNAL_CONFIDENCE, .series = &series_forty_eight_hundredths_of_periods_9_3_and_18_6, .arguments = NULL, .expected = expected_lean_mcleod_4, .expected_count = 1, .tolerance = 1.4999999999999999e-13},
+    {.feature = XTRACT_MCLEOD_F0, .series = &series_forty_eight_hundredths_of_periods_9_3_and_18_6, .arguments = arguments_lean_mcleod_5, .expected = expected_lean_mcleod_5, .expected_count = 1, .tolerance = 4.15e-14},
+    {.feature = XTRACT_PERIODICITY, .series = &series_ones_and_zeros_of_period_4, .arguments = NULL, .expected = expected_lean_mcleod_6, .expected_count = 1, .tolerance = 1.8399999999999999e-14},
+    {.feature = XTRACT_SIGNAL_CONFIDENCE, .series = &series_ones_and_zeros_of_period_4, .arguments = NULL, .expected = expected_lean_mcleod_7, .expected_count = 1, .tolerance = 1.43e-14},
+    {.feature = XTRACT_MCLEOD_F0, .series = &series_ones_and_zeros_of_period_4, .arguments = arguments_lean_mcleod_8, .expected = expected_lean_mcleod_8, .expected_count = 1, .tolerance = 3.34e-16},
+    {.feature = XTRACT_PERIODICITY, .series = &series_forty_one_tenths_of_period_10_7, .arguments = NULL, .expected = expected_lean_mcleod_9, .expected_count = 1, .tolerance = 5.1700000000000003e-14},
+    {.feature = XTRACT_SIGNAL_CONFIDENCE, .series = &series_forty_one_tenths_of_period_10_7, .arguments = NULL, .expected = expected_lean_mcleod_10, .expected_count = 1, .tolerance = 5.1700000000000003e-14},
+    {.feature = XTRACT_MCLEOD_F0, .series = &series_forty_one_tenths_of_period_10_7, .arguments = arguments_lean_mcleod_11, .expected = expected_lean_mcleod_11, .expected_count = 1, .tolerance = 1.55e-14},
 };
 
-static const xttest_reference_source source_lean_mcleod = {.id = "lean_mcleod", .name = "Theorems about the definitions of the period of a series by its normalised square difference, checked by Lean", .level = 3, .record_count = 9, .records = records_lean_mcleod};
+static const xttest_reference_source source_lean_mcleod = {.id = "lean_mcleod", .name = "Theorems about the definitions of the period of a series by its normalised square difference, checked by Lean", .level = 3, .record_count = 12, .records = records_lean_mcleod};
 
 static const int arguments_lean_moving_0[] = {4};
 static const double expected_lean_moving_0[] = {3.0, 4.5, 4.5, 4.5, 4.5, 6.0};

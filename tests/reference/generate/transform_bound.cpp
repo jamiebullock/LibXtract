@@ -471,13 +471,16 @@ static std::vector<carried> mcleod_nsdf(tables &t, const std::vector<carried> &d
     const int lags = mcleod_lags(N);
     const carried unit = mcleod_unit_scale(data);
     const carried rounding = mcleod_rounding(data, unit);
+    const size_t capacity = (size_t)scratch_doubles_per_element * (size_t)context;
     int length = 8, half, tau, n;
     carried first = 0.0, last = 0.0, scale, r, nyquist;
     std::vector<carried> work;
 
+    if (N < 1)
+        fail("the NSDF takes at least one value");
     while (length < N + lags && length < t.limit)
         length *= 2;
-    if (N > context || length < N + lags || length > t.limit || length > scratch_doubles_per_element * context)
+    if (N > context || length < N + lags || length > t.limit || (size_t)length > capacity)
         fail("the library computes the NSDF by its sums for this length");
     half = length / 2;
     work.assign((size_t)length, carried());
@@ -641,6 +644,18 @@ static std::vector<carried> signal_confidence(tables &t, const std::vector<carri
     return {mcleod_peak_height(nsdf, peak)};
 }
 
+/* A sample rate that the library accepts: a whole argument that is a finite
+ * number above 0 */
+static double sample_rate_of(const char *argument)
+{
+    char *end;
+    const double rate = std::strtod(argument, &end);
+
+    if (end == argument || *end != '\0' || !std::isfinite(rate) || !(rate > 0))
+        fail("the sample rate is not a finite number above 0");
+    return rate;
+}
+
 int main(int argc, char **argv)
 {
     std::vector<carried> data, result;
@@ -666,7 +681,7 @@ int main(int argc, char **argv)
     else if (std::strcmp(argv[1], "coherence") == 0 && argc == 4)
         result = coherence(t, data, std::atoi(argv[3]));
     else if (std::strcmp(argv[1], "mcleod_f0") == 0 && argc == 4)
-        result = mcleod_f0(t, data, std::atoi(argv[2]), std::strtod(argv[3], NULL));
+        result = mcleod_f0(t, data, std::atoi(argv[2]), sample_rate_of(argv[3]));
     else if (std::strcmp(argv[1], "periodicity") == 0)
         result = periodicity(t, data, std::atoi(argv[2]));
     else if (std::strcmp(argv[1], "signal_confidence") == 0)

@@ -3,7 +3,7 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes three series, the periodicity, the signal confidence and the McLeod
+"""Writes four series, the periodicity, the signal confidence and the McLeod
 fundamental frequency of each, and a theorem for every value that Lean
 checks.
 
@@ -21,9 +21,12 @@ checked.
 
 The first series has 48 values of two places, a sum of two sines of
 periods 7.3 and 14.6 rounded: its NSDF has three key maxima, and the first
-and the third are below 4/5 of the highest. The second repeats 1, 0, -1, 0
+and the third are below 4/5 of the highest. The second has 48 values of two
+places, a sine of period 9.3 and a weaker one of period 18.6 rounded: its
+first key maximum is at least 4/5 of the highest and below it, so that the
+signal confidence is not the periodicity. The third repeats 1, 0, -1, 0
 eight times: every product at an odd lag has a factor 0, so the NSDF is 0
-there by the floor, and each run is one lag. The third has 41 values of one
+there by the floor, and each run is one lag. The fourth has 41 values of one
 place, a sum of two sines of periods 10.7 and 10.7/3 rounded: its last run
 is still rising at the lag before the last and has no key maximum.
 
@@ -51,6 +54,7 @@ from fractions import Fraction
 from certificates import ROUNDING, Certificates, cast, transform_bounds
 
 SUBHARMONIC = "forty_eight_hundredths_of_periods_7_3_and_14_6"
+FIRST_NOT_HIGHEST = "forty_eight_hundredths_of_periods_9_3_and_18_6"
 FLOOR = "ones_and_zeros_of_period_4"
 CUT = "forty_one_tenths_of_period_10_7"
 # A series is a prefix, then a cycle taken a number of times, and the sample
@@ -68,6 +72,20 @@ SERIES = {
             0,
         ),
         48000,
+    ),
+    FIRST_NOT_HIGHEST: (
+        (
+            [
+                "0.19", "0.88", "1.27", "1.19", "0.69", "-0.03", "-0.67", "-0.98", "-0.85", "-0.37", "0.21",
+                "0.63", "0.67", "0.32", "-0.26", "-0.8", "-1.04", "-0.83", "-0.25", "0.49", "1.09", "1.3", "1.04",
+                "0.41", "-0.31", "-0.84", "-0.98", "-0.69", "-0.13", "0.41", "0.69", "0.57", "0.1", "-0.5",
+                "-0.94", "-1.01", "-0.64", "0.04", "0.76", "1.23", "1.25", "0.82", "0.12", "-0.56", "-0.95",
+                "-0.91", "-0.48", "0.1",
+            ],
+            [],
+            0,
+        ),
+        22050,
     ),
     FLOOR: (([], ["1", "0", "-1", "0"], 8), 8000),
     CUT: (
@@ -182,6 +200,9 @@ def main():
         if series == SUBHARMONIC:
             assert len(keys) == 3 and lag == keys[1] and max(heights) == heights[1]
             assert all(height < Fraction(4, 5) * heights[1] for height in [heights[0], heights[2]])
+        elif series == FIRST_NOT_HIGHEST:
+            assert len(keys) == 2 and lag == keys[0] and heights[0] < heights[1]
+            assert heights[0] >= Fraction(4, 5) * heights[1]
         elif series == FLOOR:
             products = [sum(a * b for a, b in zip(xs, xs[odd:])) for odd in range(1, len(ns), 2)]
             assert all(product == 0 for product in products) and all(ns[odd] == 0 for odd in range(1, len(ns), 2))
