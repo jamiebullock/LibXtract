@@ -736,4 +736,116 @@ theorem ordinalPatterns_of_equal_values :
       (ordinalPatterns 3 1 [(-1 : ℚ), -1, -2, -3]).dedup.length = 2 := by
   decide +kernel
 
+/-!
+## The level law
+
+The level of the data and of the tolerance moves both sides of each comparison of a template,
+and a share of a positive value or of an ordinal pattern stays as it was.
+-/
+
+theorem templatesMatch_scale (xs : List ℝ) (tolerance : ℝ) {level : ℝ} (h : 0 < level)
+    (length i j : ℕ) :
+    templatesMatch (xs.map (level * ·)) (level * tolerance) length i j =
+      templatesMatch xs tolerance length i j := by
+  have compared : (fun a b : ℝ => decide (|level * a - level * b| ≤ level * tolerance)) =
+      fun a b => decide (|a - b| ≤ tolerance) := by
+    funext a b
+    simp only [← mul_sub, abs_mul, abs_of_pos h, mul_le_mul_iff_of_pos_left h]
+  unfold templatesMatch
+  rw [← List.map_drop, ← List.map_take, ← List.map_drop, ← List.map_take, List.zipWith_map,
+    compared]
+
+theorem matchingPairs_scale (xs : List ℝ) (tolerance : ℝ) {level : ℝ} (h : 0 < level)
+    (templates length : ℕ) :
+    matchingPairs (xs.map (level * ·)) (level * tolerance) templates length =
+      matchingPairs xs tolerance templates length := by
+  unfold matchingPairs
+  simp only [templatesMatch_scale xs tolerance h]
+
+/-- `level`: unit, for the values and the tolerance together. -/
+theorem sampleEntropy_level (length : ℕ) (tolerance : ℝ) (xs : List ℝ) {level : ℝ}
+    (h : 0 < level) :
+    sampleEntropy length (level * tolerance) (xs.map (level * ·)) =
+      sampleEntropy length tolerance xs := by
+  unfold sampleEntropy
+  rw [List.length_map, matchingPairs_scale xs tolerance h, matchingPairs_scale xs tolerance h]
+
+theorem matchCount_scale (xs : List ℝ) (tolerance : ℝ) {level : ℝ} (h : 0 < level)
+    (templates length i : ℕ) :
+    matchCount (xs.map (level * ·)) (level * tolerance) templates length i =
+      matchCount xs tolerance templates length i := by
+  unfold matchCount
+  simp only [templatesMatch_scale xs tolerance h]
+
+theorem meanLogMatchFraction_scale (xs : List ℝ) (tolerance : ℝ) {level : ℝ} (h : 0 < level)
+    (length : ℕ) :
+    meanLogMatchFraction (xs.map (level * ·)) (level * tolerance) length =
+      meanLogMatchFraction xs tolerance length := by
+  unfold meanLogMatchFraction
+  simp only [List.length_map, matchCount_scale xs tolerance h]
+
+/-- `level`: unit, for the values and the tolerance together. -/
+theorem approximateEntropy_level (length : ℕ) (tolerance : ℝ) (xs : List ℝ) {level : ℝ}
+    (h : 0 < level) :
+    approximateEntropy length (level * tolerance) (xs.map (level * ·)) =
+      approximateEntropy length tolerance xs := by
+  unfold approximateEntropy
+  rw [meanLogMatchFraction_scale xs tolerance h, meanLogMatchFraction_scale xs tolerance h]
+
+theorem positiveShares_scale (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    positiveShares (xs.map (level * ·)) = positiveShares xs := by
+  have kept : ((fun x : ℝ => decide (0 < x)) ∘ (level * ·)) = fun x => decide (0 < x) := by
+    funext x
+    simp only [Function.comp_apply, mul_pos_iff_of_pos_left h]
+  unfold positiveShares
+  rw [List.filter_map, kept, List.map_map, List.sum_map_mul_left, List.map_id']
+  apply List.map_congr_left
+  intro x _
+  simp only [Function.comp_apply]
+  exact mul_div_mul_left _ _ h.ne'
+
+/-- `level`: unit. -/
+theorem spectralEntropy_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    spectralEntropy (xs.map (level * ·)) = spectralEntropy xs := by
+  unfold spectralEntropy
+  rw [positiveShares_scale xs h, List.length_map]
+
+theorem stableRank_scale (w : List ℝ) {level : ℝ} (h : 0 < level) (i : ℕ) :
+    stableRank (w.map (level * ·)) i = stableRank w i := by
+  have value : (w.map (level * ·)).getD i 0 = level * w.getD i 0 := by
+    have mapped := List.getD_map (f := (level * ·)) (l := w) (n := i) (d := 0)
+    rw [mul_zero] at mapped
+    exact mapped
+  unfold stableRank
+  rw [value, List.countP_map, ← List.map_take,
+    List.count_map_of_injective _ _ (mul_right_injective₀ h.ne')]
+  congr 1
+  apply List.countP_congr
+  intro y _
+  simp only [Function.comp_apply, decide_eq_true_eq, mul_lt_mul_iff_of_pos_left h]
+
+theorem ordinalPattern_scale (w : List ℝ) {level : ℝ} (h : 0 < level) :
+    ordinalPattern (w.map (level * ·)) = ordinalPattern w := by
+  unfold ordinalPattern
+  simp only [List.length_map, stableRank_scale w h]
+
+theorem windowAt_scale (xs : List ℝ) (level : ℝ) (order delay t : ℕ) :
+    windowAt (xs.map (level * ·)) order delay t = (windowAt xs order delay t).map (level * ·) := by
+  unfold windowAt
+  rw [List.map_map]
+  apply List.map_congr_left
+  intro k _
+  have mapped := List.getD_map (f := (level * ·)) (l := xs) (n := t + k * delay) (d := 0)
+  rw [mul_zero] at mapped
+  exact mapped
+
+/-- `level`: unit. -/
+theorem permutationEntropy_level (order delay : ℕ) (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    permutationEntropy order delay (xs.map (level * ·)) = permutationEntropy order delay xs := by
+  have patterns : ordinalPatterns order delay (xs.map (level * ·)) = ordinalPatterns order delay xs := by
+    unfold ordinalPatterns
+    simp only [List.length_map, windowAt_scale, ordinalPattern_scale _ h]
+  unfold permutationEntropy
+  rw [patterns]
+
 end XtractSpec

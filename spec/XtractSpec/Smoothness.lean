@@ -295,4 +295,66 @@ theorem irregularityK_within {q d ε lo hi : ℚ}
   rw [irregularityK_eq]
   exact within_of_between lower upper hd
 
+/-!
+## The level law
+
+The level moves each amplitude and the floor with it, and each level in decibels by one amount,
+which leaves the distance of each from the mean of it and its neighbours. `irregularity_k`
+takes a smoothness and no data, which the level leaves as they are.
+-/
+
+theorem floored_scale (amplitudes : List ℝ) {level : ℝ} (h : 0 < level) :
+    floored (amplitudes.map (level * ·)) = (floored amplitudes).map (level * ·) := by
+  unfold floored
+  rw [largest_scale amplitudes h, List.map_map, List.map_map]
+  apply List.map_congr_left
+  intro a _
+  simp only [Function.comp_apply]
+  rw [mul_div_assoc, ← mul_max_of_nonneg _ _ h.le]
+
+theorem jaggedness_shift (shift : ℝ) :
+    ∀ levels : List ℝ, jaggedness (levels.map (shift + ·)) = jaggedness levels
+  | a :: b :: c :: rest => by
+    have ih := jaggedness_shift shift (b :: c :: rest)
+    simp only [List.map_cons, jaggedness] at ih ⊢
+    rw [ih]
+    congr 1
+    congr 1
+    ring
+  | [] => rfl
+  | [_] => rfl
+  | [_, _] => rfl
+
+/-- `level`: unit. The largest amplitude is above 0, where the library gives a result. -/
+theorem smoothnessOf_level (amplitudes : List ℝ) {level : ℝ} (h : 0 < level)
+    (positive : 0 < largest amplitudes) :
+    smoothnessOf (amplitudes.map (level * ·)) = smoothnessOf amplitudes := by
+  have above : ∀ f ∈ floored amplitudes, f ≠ 0 := by
+    intro f hf
+    obtain ⟨a, _, rfl⟩ := List.mem_map.mp hf
+    exact (lt_of_lt_of_le (by positivity) (le_max_right a _)).ne'
+  have levels : (floored amplitudes).map (fun f => 20 * Real.logb 10 (level * f)) =
+      ((floored amplitudes).map fun f => 20 * Real.logb 10 f).map
+        (20 * Real.logb 10 level + ·) := by
+    rw [List.map_map]
+    apply List.map_congr_left
+    intro f hf
+    simp only [Function.comp_apply]
+    rw [Real.logb_mul h.ne' (above f hf)]
+    ring
+  unfold smoothnessOf
+  rw [floored_scale amplitudes h, List.map_map]
+  rw [show ((fun a => 20 * Real.logb 10 a) ∘ (level * ·)) =
+      fun f => 20 * Real.logb 10 (level * f) from rfl, levels, jaggedness_shift]
+
+/-- `level`: unit. The largest amplitude of the bins that are not empty is above 0, where the
+library gives a result. -/
+theorem smoothness_level (xs : List ℝ) {level : ℝ} (h : 0 < level)
+    (positive : 0 < largest ((presentBins xs).map Prod.fst)) :
+    smoothness (amplitudesTimes level xs) = smoothness xs := by
+  unfold smoothness
+  rw [presentBins_amplitudesTimes, List.map_map]
+  rw [show (Prod.fst ∘ Prod.map (level * ·) id) = (level * ·) ∘ (Prod.fst : ℝ × ℝ → ℝ) from rfl,
+    ← List.map_map, smoothnessOf_level _ h positive]
+
 end XtractSpec

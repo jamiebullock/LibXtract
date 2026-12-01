@@ -315,4 +315,85 @@ theorem kullbackLeiblerDivergence_within {xs : List ℚ} {terms : List (ℚ × �
   rw [shareTerms_cast, ht, List.map_map]
   exact within_of_bounds (between_weighted_logs h) hd
 
+/-!
+## The level law
+
+The level of the data moves both frames and the offset, which leaves every ratio and every
+share.
+-/
+
+theorem frames_scale (xs : List ℝ) (level : ℝ) :
+    ((xs.map (level * ·)).take ((xs.map (level * ·)).length / 2)).zip
+        ((xs.map (level * ·)).drop ((xs.map (level * ·)).length / 2)) =
+      ((xs.take (xs.length / 2)).zip (xs.drop (xs.length / 2))).map
+        (Prod.map (level * ·) (level * ·)) := by
+  rw [List.length_map, ← List.map_take, ← List.map_drop, List.zip_map]
+
+/-- `level`: unit, for the values and the offset together. -/
+theorem modifiedKullbackLeibler_level (offset : ℝ) (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    modifiedKullbackLeibler (level * offset) (xs.map (level * ·)) =
+      modifiedKullbackLeibler offset xs := by
+  have ratios : risingRatios (level * offset) (xs.map (level * ·)) = risingRatios offset xs := by
+    unfold risingRatios
+    rw [frames_scale, List.filter_map, List.map_map]
+    have kept : ((fun p : ℝ × ℝ => decide (0 < p.1)) ∘ Prod.map (level * ·) (level * ·)) =
+        fun p => decide (0 < p.1) := by
+      funext p
+      simp only [Function.comp_apply, Prod.map_fst, mul_pos_iff_of_pos_left h]
+    rw [kept]
+    apply List.map_congr_left
+    intro p _
+    simp only [Function.comp_apply, Prod.map_fst, Prod.map_snd]
+    rw [show max (level * p.2) 0 + level * offset = level * (max p.2 0 + offset) by
+      rw [mul_add, mul_max_of_nonneg _ _ h.le, mul_zero], mul_div_mul_left _ _ h.ne']
+  unfold modifiedKullbackLeibler
+  rw [ratios]
+
+/-- `level`: unit. -/
+theorem itakuraSaitoDivergence_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    itakuraSaitoDivergence (xs.map (level * ·)) = itakuraSaitoDivergence xs := by
+  have ratios : frameRatios (xs.map (level * ·)) = frameRatios xs := by
+    unfold frameRatios
+    rw [frames_scale, List.map_map]
+    apply List.map_congr_left
+    intro p _
+    simp only [Function.comp_apply, Prod.map_fst, Prod.map_snd]
+    exact mul_div_mul_left _ _ h.ne'
+  unfold itakuraSaitoDivergence
+  rw [ratios]
+
+theorem framePairs_scale (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    framePairs (xs.map (level * ·)) = (framePairs xs).map (Prod.map (level * ·) (level * ·)) := by
+  unfold framePairs
+  rw [frames_scale, List.map_map, List.map_map]
+  apply List.map_congr_left
+  intro p _
+  simp only [Function.comp_apply, Prod.map_fst, Prod.map_snd, Prod.map_apply,
+    mul_max_of_nonneg _ _ h.le, mul_zero]
+
+/-- `level`: unit. -/
+theorem kullbackLeiblerDivergence_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    kullbackLeiblerDivergence (xs.map (level * ·)) = kullbackLeiblerDivergence xs := by
+  have firsts : ((framePairs xs).map (Prod.map (level * ·) (level * ·))).map Prod.fst =
+      ((framePairs xs).map Prod.fst).map (level * ·) := by
+    rw [List.map_map, List.map_map]
+    rfl
+  have seconds : ((framePairs xs).map (Prod.map (level * ·) (level * ·))).map Prod.snd =
+      ((framePairs xs).map Prod.snd).map (level * ·) := by
+    rw [List.map_map, List.map_map]
+    rfl
+  have terms : shareTerms (xs.map (level * ·)) = shareTerms xs := by
+    have kept : ((fun p : ℝ × ℝ => decide (0 < p.1)) ∘ Prod.map (level * ·) (level * ·)) =
+        fun p => decide (0 < p.1) := by
+      funext p
+      simp only [Function.comp_apply, Prod.map_fst, mul_pos_iff_of_pos_left h]
+    unfold shareTerms
+    rw [framePairs_scale xs h, firsts, seconds, List.sum_map_mul_left, List.sum_map_mul_left,
+      List.map_id', List.map_id', List.filter_map, kept, List.map_map]
+    apply List.map_congr_left
+    intro p _
+    simp only [Function.comp_apply, Prod.map_fst, Prod.map_snd, mul_div_mul_left _ _ h.ne']
+  unfold kullbackLeiblerDivergence
+  rw [terms]
+
 end XtractSpec

@@ -244,4 +244,38 @@ theorem chroma_perm {xs ys : List ℝ} (tuning lowest highest : ℝ) (h : (bins 
     chroma xs tuning lowest highest = chroma ys tuning lowest highest :=
   classShares_perm (h.map _)
 
+/-! ## The level law -/
+
+theorem classShares_scale (classed : List (ℝ × Option ℕ)) {level : ℝ} (h : 0 < level) :
+    classShares (classed.map (Prod.map (level * ·) id)) = classShares classed := by
+  have sums : ∀ p : ℕ, (((classed.map (Prod.map (level * ·) id)).filter fun bin => bin.2 = some p).map
+      Prod.fst).sum = level * ((classed.filter fun bin => bin.2 = some p).map Prod.fst).sum := by
+    intro p
+    rw [List.filter_map, List.map_map, ← List.sum_map_mul_left]
+    rfl
+  unfold classShares
+  simp only [sums]
+  rw [List.map_map, List.map_map]
+  have highest : highestValue ((List.range 12).map fun (p : ℕ) =>
+      level * ((classed.filter fun bin => bin.2 = some p).map Prod.fst).sum) =
+      level * highestValue ((List.range 12).map fun (p : ℕ) =>
+        ((classed.filter fun bin => bin.2 = some p).map Prod.fst).sum) := by
+    rw [← highestValue_scale _ h.le, List.map_map]
+    rfl
+  rw [highest]
+  apply List.map_congr_left
+  intro p _
+  simp only [Function.comp_apply]
+  exact mul_div_mul_left _ _ h.ne'
+
+/-- `level`: unit. -/
+theorem chroma_level (xs : List ℝ) (tuning lowest highest : ℝ) {level : ℝ} (h : 0 < level) :
+    chroma (amplitudesTimes level xs) tuning lowest highest = chroma xs tuning lowest highest := by
+  unfold chroma
+  rw [bins_amplitudesTimes, List.map_map]
+  rw [show ((fun bin : ℝ × ℝ => (bin.1, binClass tuning lowest highest bin.2)) ∘
+      Prod.map (level * ·) id) =
+      Prod.map (level * ·) id ∘ (fun bin : ℝ × ℝ => (bin.1, binClass tuning lowest highest bin.2))
+      from rfl, ← List.map_map, classShares_scale _ h]
+
 end XtractSpec

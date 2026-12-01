@@ -98,4 +98,20 @@ theorem subbands_rmsAmplitude_cast (xs : List ℚ) (layout : List (ℕ × ℕ)) 
   · rw [← List.map_drop, ← List.map_take, rmsAmplitude, meanSquare_cast]
   · simp
 
+/-! ## The level law -/
+
+/-- `level`: unit, for a feature of a band that follows the level, as `mean`, `sum`,
+`rms_amplitude` and `highest_value` do. -/
+theorem subbands_level (reduce : List ℝ → ℝ) (xs : List ℝ) (layout : List (ℕ × ℕ)) (level : ℝ)
+    (follows : ∀ ys : List ℝ, reduce (ys.map (level * ·)) = level * reduce ys) :
+    subbands reduce (xs.map (level * ·)) layout = (subbands reduce xs layout).map (level * ·) := by
+  unfold subbands
+  rw [List.map_map, List.length_map]
+  apply List.map_congr_left
+  intro band _
+  simp only [Function.comp_apply]
+  split_ifs
+  · rw [← List.map_drop, ← List.map_take, follows]
+  · ring
+
 end XtractSpec
