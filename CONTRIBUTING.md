@@ -232,7 +232,9 @@ feature's `invariance` in `src/features.json` states, each under the
 condition its entry gives. The theorem of the `level` law takes the data
 times a level, with each argument in the unit of the data times the level
 too, and supposes the level above 0 only where the law needs it, so that each
-theorem states all it proves. The script that writes
+theorem states all it proves. A feature whose data and arguments have no unit
+that the level reaches, such as one that takes a frequency or quantised levels,
+has no theorem for it, and its module says so. The script that writes
 such values writes a theorem for each record beside them, in
 `spec/XtractSpec/Records`, which says of every expected value of the record
 that it is the value of the definition at the stored data, or how far from it

@@ -162,7 +162,8 @@ theorem f0_eq_of_rat {qs : List ℚ} {c : ℚ} (sampleRate : ℚ) (hmem : c ∈ 
 ## The level law
 
 `f0` takes no `invariance` in `src/features.json` other than the level, which leaves a
-frequency unchanged.
+frequency unchanged. `midicent` takes a frequency and no data, which the level does not
+reach, so it has no theorem for its level law.
 -/
 
 theorem peakClipped_scale (limit x : ℝ) {level : ℝ} (h : 0 < level) :
