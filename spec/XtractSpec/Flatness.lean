@@ -225,4 +225,39 @@ theorem flatnessDb_zero_within {d ε lo hi : ℚ}
   rw [flatnessDb_zero]
   exact within_of_between lower upper hd
 
+/-!
+## The level law
+
+`flatness_db` and `tonality` take a flatness and no data, which the level leaves as they are.
+-/
+
+/-- `level`: unit. -/
+theorem flatness_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    flatness (xs.map (level * ·)) = flatness xs := by
+  have below : ∀ x : ℝ, level * x ≤ 0 ↔ x ≤ 0 := fun x => by
+    constructor
+    · intro hx
+      by_contra hc
+      exact absurd hx (not_le.mpr (mul_pos h (lt_of_not_ge hc)))
+    · exact fun hx => mul_nonpos_of_nonneg_of_nonpos h.le hx
+  have kept : (∃ x ∈ xs.map (level * ·), x ≤ 0) ↔ (∃ x ∈ xs, x ≤ 0) := by
+    simp only [List.mem_map, exists_exists_and_eq_and, below]
+  cases xs with
+  | nil => rfl
+  | cons first rest =>
+    unfold flatness
+    by_cases nonpositive : ∃ x ∈ first :: rest, x ≤ 0
+    · simp only [kept.mpr nonpositive, nonpositive, ↓reduceIte]
+    · have mapped : ¬∃ x ∈ (first :: rest).map (level * ·), x ≤ 0 := fun e => nonpositive (kept.mp e)
+      simp only [mapped, nonpositive, ↓reduceIte]
+      have positive : ∀ x ∈ first :: rest, 0 < x := fun x hx =>
+        lt_of_not_ge fun hle => nonpositive ⟨x, hx, hle⟩
+      have product : ((first :: rest).map (level * ·)).prod =
+          level ^ (first :: rest).length * (first :: rest).prod := by
+        rw [List.prod_map_mul, List.map_const', List.prod_replicate, List.map_id']
+      rw [product, List.length_map,
+        Real.mul_rpow (pow_nonneg h.le _) (List.prod_nonneg fun x hx => (positive x hx).le),
+        Real.pow_rpow_inv_natCast h.le (by simp), List.sum_map_mul_left, List.map_id',
+        mul_div_assoc level (first :: rest).sum, mul_div_mul_left _ _ h.ne']
+
 end XtractSpec

@@ -155,6 +155,42 @@ theorem loudness_eq_sum (xs : List ℝ) : loudness xs = (xs.map specificLoudness
     · simp only [List.filter_cons, h, decide_false, Bool.false_eq_true, ↓reduceIte, List.map_cons,
         List.sum_cons, ih, specificLoudness, zero_add]
 
+theorem specificLoudness_scale (x : ℝ) {level : ℝ} (h : 0 < level) :
+    specificLoudness (level * x) = level ^ ((23 : ℝ) / 100) * specificLoudness x := by
+  unfold specificLoudness
+  by_cases hx : 0 < x
+  · have scaled : 0 < level * x := mul_pos h hx
+    simp only [scaled, hx, ↓reduceIte]
+    rw [Real.mul_rpow h.le hx.le]
+  · have scaled : ¬0 < level * x := fun e => hx ((mul_pos_iff_of_pos_left h).mp e)
+    simp only [scaled, hx, ↓reduceIte, mul_zero]
+
+/-- `level`: unit. -/
+theorem sharpness_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    sharpness (xs.map (level * ·)) = sharpness xs := by
+  have loudnesses : (xs.map (level * ·)).map specificLoudness =
+      (xs.map specificLoudness).map (level ^ ((23 : ℝ) / 100) * ·) := by
+    rw [List.map_map, List.map_map]
+    apply List.map_congr_left
+    intro x _
+    exact specificLoudness_scale x h
+  have weighted : ∀ (ws ys : List ℝ) (c : ℝ),
+      (List.zipWith (· * ·) ws (ys.map (c * ·))).sum = c * (List.zipWith (· * ·) ws ys).sum := by
+    intro ws
+    induction ws with
+    | nil => intro ys c; simp
+    | cons w ws ih =>
+      intro ys c
+      cases ys with
+      | nil => simp
+      | cons y ys =>
+        simp only [List.map_cons, List.zipWith_cons_cons, List.sum_cons, ih]
+        ring
+  have positive : 0 < level ^ ((23 : ℝ) / 100) := Real.rpow_pos_of_pos h _
+  unfold sharpness
+  rw [loudness_eq_sum, loudness_eq_sum, List.length_map, loudnesses, weighted, List.sum_map_mul_left,
+    List.map_id', mul_left_comm, mul_div_mul_left _ _ positive.ne']
+
 /-- The loudness of a band with a rational energy is the power of the energy, or of zero for
 an energy below zero. -/
 theorem specificLoudness_cast (q : ℚ) :

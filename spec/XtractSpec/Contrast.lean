@@ -161,4 +161,44 @@ theorem spectralContrast_perm {xs ys : List ℝ} (bands : ℕ) (edge fraction : 
   unfold contrastRatio
   rw [insertionSort_perm band, band.length_eq]
 
+/-!
+## The level law
+
+The level of the data moves every coefficient of a band, which keeps their order and leaves
+the ratio of the averages.
+-/
+
+theorem insertionSort_scale (v : List ℝ) {level : ℝ} (h : 0 < level) :
+    (v.map (level * ·)).insertionSort (· ≤ ·) = (v.insertionSort (· ≤ ·)).map (level * ·) :=
+  List.Perm.eq_of_pairwise' (r := (· ≤ ·)) (List.pairwise_insertionSort _ _)
+    ((List.pairwise_insertionSort _ v).map _ fun _ _ hab => mul_le_mul_of_nonneg_left hab h.le)
+    ((List.perm_insertionSort _ _).trans ((List.perm_insertionSort _ v).symm.map _))
+
+theorem contrastRatio_scale (fraction : ℝ) (coefficients : List ℝ) {level : ℝ} (h : 0 < level) :
+    contrastRatio fraction (coefficients.map (level * ·)) = contrastRatio fraction coefficients := by
+  have ratio : ∀ a b n : ℝ, level * a / n / (level * b / n) = a / n / (b / n) := by
+    intro a b n
+    rw [mul_div_assoc level a n, mul_div_assoc level b n, mul_div_mul_left _ _ h.ne']
+  unfold contrastRatio
+  rw [List.length_map, insertionSort_scale _ h, ← List.map_drop, ← List.map_take,
+    List.sum_map_mul_left, List.sum_map_mul_left, List.map_id', List.map_id', ratio]
+
+theorem bandCoefficients_scale (xs : List ℝ) (bands : ℕ) (edge level : ℝ) (j : ℕ) :
+    bandCoefficients (amplitudesTimes level xs) bands edge j =
+      (bandCoefficients xs bands edge j).map (level * ·) := by
+  unfold bandCoefficients
+  rw [bins_amplitudesTimes, List.filter_map, List.map_map, List.map_map]
+  rfl
+
+/-- `level`: unit. -/
+theorem spectralContrast_level (xs : List ℝ) (bands : ℕ) (edge fraction : ℝ) {level : ℝ}
+    (h : 0 < level) :
+    spectralContrast (amplitudesTimes level xs) bands edge fraction =
+      spectralContrast xs bands edge fraction := by
+  unfold spectralContrast contrastRatios
+  congr 1
+  apply List.map_congr_left
+  intro j _
+  rw [bandCoefficients_scale, contrastRatio_scale _ _ h]
+
 end XtractSpec

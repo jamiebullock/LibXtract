@@ -148,4 +148,17 @@ theorem barkCoefficients_of_limits {size : ℕ} {sampleRate : ℚ} {limits : Lis
       (barkCoefficients limits xs).map (↑) := by
   rw [barkLimits_eq_of_rat h, barkCoefficients_cast]
 
+/-! ## The level law -/
+
+/-- `level`: unit. -/
+theorem barkCoefficients_level (limits : List ℕ) (xs : List ℝ) (level : ℝ) :
+    barkCoefficients limits (xs.map (level * ·)) =
+      (barkCoefficients limits xs).map (level * ·) := by
+  unfold barkCoefficients
+  rw [List.map_map, List.length_map]
+  apply List.map_congr_left
+  intro band _
+  simp only [Function.comp_apply]
+  rw [← List.map_take, ← List.map_drop, List.sum_map_mul_left, List.map_id']
+
 end XtractSpec
