@@ -166,4 +166,104 @@ theorem spectralKurtosis_perm {xs ys : List ℝ} (μ σ : ℝ) (h : (bins xs).Pe
     spectralKurtosis xs μ σ = spectralKurtosis ys μ σ := by
   simp [spectralKurtosis, (h.map _).sum_eq]
 
+/-!
+## The level law
+
+The level of the data moves the amplitudes of a spectrum and leaves its frequencies.
+`spectral_standard_deviation` takes the variance in hertz squared and no data, which the level
+leaves as they are.
+-/
+
+/-- The amplitudes of a spectrum times a level, and its frequencies as they were. -/
+def amplitudesTimes {α : Type*} [Mul α] (level : α) (xs : List α) : List α :=
+  (xs.take (xs.length / 2)).map (level * ·) ++ xs.drop (xs.length / 2)
+
+theorem amplitudesTimes_append {α : Type*} [Mul α] (level : α) {amplitudes frequencies : List α}
+    (h : amplitudes.length = frequencies.length) :
+    amplitudesTimes level (amplitudes ++ frequencies) = amplitudes.map (level * ·) ++ frequencies := by
+  have half : (amplitudes ++ frequencies).length / 2 = amplitudes.length := by
+    rw [List.length_append, ← h]
+    omega
+  rw [amplitudesTimes, half, List.take_left, List.drop_left]
+
+theorem bins_amplitudesTimes {α : Type*} [Mul α] (level : α) (xs : List α) :
+    bins (amplitudesTimes level xs) = (bins xs).map (Prod.map (level * ·) id) := by
+  have half : (amplitudesTimes level xs).length / 2 = xs.length / 2 := by
+    simp only [amplitudesTimes, List.length_append, List.length_map, List.length_take,
+      List.length_drop]
+    omega
+  have taken : (amplitudesTimes level xs).take (xs.length / 2) =
+      (xs.take (xs.length / 2)).map (level * ·) := by
+    unfold amplitudesTimes
+    exact List.take_left' (by simp; omega)
+  have dropped : (amplitudesTimes level xs).drop (xs.length / 2) = xs.drop (xs.length / 2) := by
+    unfold amplitudesTimes
+    exact List.drop_left' (by simp; omega)
+  rw [bins, half, taken, dropped, List.zip_map_left, bins]
+
+theorem presentBins_amplitudesTimes (level : ℝ) (xs : List ℝ) :
+    presentBins (amplitudesTimes level xs) = (presentBins xs).map (Prod.map (level * ·) id) := by
+  unfold presentBins
+  rw [bins_amplitudesTimes, List.filter_map]
+  rfl
+
+theorem amplitudeSum_scale (bins : List (ℝ × ℝ)) (level : ℝ) :
+    ((bins.map (Prod.map (level * ·) id)).map Prod.fst).sum = level * (bins.map Prod.fst).sum := by
+  rw [List.map_map, ← List.sum_map_mul_left]
+  rfl
+
+theorem weightedSum_scale (bins : List (ℝ × ℝ)) (level : ℝ) (weight : ℝ → ℝ) :
+    ((bins.map (Prod.map (level * ·) id)).map fun bin => weight bin.2 * bin.1).sum =
+      level * (bins.map fun bin => weight bin.2 * bin.1).sum := by
+  rw [List.map_map, ← List.sum_map_mul_left]
+  congr 1
+  apply List.map_congr_left
+  intro bin _
+  simp only [Function.comp_apply, Prod.map_fst, Prod.map_snd, id]
+  ring
+
+/-- `level`: unit. -/
+theorem spectralCentroid_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    spectralCentroid (amplitudesTimes level xs) = spectralCentroid xs := by
+  unfold spectralCentroid
+  have weighted := weightedSum_scale (bins xs) level fun f => f
+  beta_reduce at weighted
+  rw [bins_amplitudesTimes, amplitudeSum_scale, weighted]
+  exact mul_div_mul_left _ _ h.ne'
+
+/-- `level`: unit. -/
+theorem spectralMean_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    spectralMean (amplitudesTimes level xs) = spectralMean xs :=
+  spectralCentroid_level xs h
+
+/-- `level`: unit. -/
+theorem spectralVariance_level (xs : List ℝ) (μ : ℝ) {level : ℝ} (h : 0 < level) :
+    spectralVariance (amplitudesTimes level xs) μ = spectralVariance xs μ := by
+  unfold spectralVariance
+  have weighted := weightedSum_scale (bins xs) level fun f => (f - μ) ^ 2
+  beta_reduce at weighted
+  rw [bins_amplitudesTimes, amplitudeSum_scale, weighted]
+  exact mul_div_mul_left _ _ h.ne'
+
+/-- `level`: unit. -/
+theorem spread_level (xs : List ℝ) (μ : ℝ) {level : ℝ} (h : 0 < level) :
+    spread (amplitudesTimes level xs) μ = spread xs μ :=
+  spectralVariance_level xs μ h
+
+/-- `level`: unit. -/
+theorem spectralSkewness_level (xs : List ℝ) (μ σ : ℝ) {level : ℝ} (h : 0 < level) :
+    spectralSkewness (amplitudesTimes level xs) μ σ = spectralSkewness xs μ σ := by
+  unfold spectralSkewness
+  have weighted := weightedSum_scale (bins xs) level fun f => (f - μ) ^ 3
+  beta_reduce at weighted
+  rw [bins_amplitudesTimes, amplitudeSum_scale, weighted, mul_left_comm, mul_div_mul_left _ _ h.ne']
+
+/-- `level`: unit. -/
+theorem spectralKurtosis_level (xs : List ℝ) (μ σ : ℝ) {level : ℝ} (h : 0 < level) :
+    spectralKurtosis (amplitudesTimes level xs) μ σ = spectralKurtosis xs μ σ := by
+  unfold spectralKurtosis
+  have weighted := weightedSum_scale (bins xs) level fun f => (f - μ) ^ 4
+  beta_reduce at weighted
+  rw [bins_amplitudesTimes, amplitudeSum_scale, weighted, mul_left_comm, mul_div_mul_left _ _ h.ne']
+
 end XtractSpec

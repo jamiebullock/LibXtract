@@ -167,7 +167,12 @@ theorem packed_cast (xs : List ℚ) : packed (xs.map (↑) : List ℝ) = (packed
   rw [presentBins_cast]
   simp [Function.comp_def, emptyFrequency]
 
-/-! ## A level -/
+/-!
+## The level law
+
+The level of the data moves each coefficient and the amplitude of each peak, and leaves the
+frequencies.
+-/
 
 theorem getD_scale (xs : List ℝ) (level : ℝ) (k : ℕ) :
     (xs.map (level * ·)).getD k 0 = level * xs.getD k 0 := by
@@ -184,5 +189,48 @@ theorem peakLimit_scale (xs : List ℝ) (threshold : ℝ) {level : ℝ} (h : 0 <
     ring
   · rw [max_eq_right (mul_nonneg h.le hn), max_eq_right hn]
     ring
+
+theorem isPeakAt_scale (xs : List ℝ) (limit : ℝ) {level : ℝ} (h : 0 < level) (n : ℕ) :
+    IsPeakAt (xs.map (level * ·)) (level * limit) n ↔ IsPeakAt xs limit n := by
+  unfold IsPeakAt
+  simp only [getD_scale, List.length_map, mul_le_mul_iff_of_pos_left h,
+    mul_lt_mul_iff_of_pos_left h]
+
+theorem vertexOffset_scale (below middle above : ℝ) {level : ℝ} (h : 0 < level) :
+    vertexOffset (level * below) (level * middle) (level * above) = vertexOffset below middle above := by
+  unfold vertexOffset
+  rw [show level * below - level * above = level * (below - above) by ring,
+    show level * below - 2 * (level * middle) + level * above =
+      level * (below - 2 * middle + above) by ring, mul_div_mul_left _ _ h.ne']
+
+/-- `level`: unit. -/
+theorem peakSpectrum_level (xs : List ℝ) (spacing threshold : ℝ) {level : ℝ} (h : 0 < level) :
+    peakSpectrum (xs.map (level * ·)) spacing threshold =
+      amplitudesTimes level (peakSpectrum xs spacing threshold) := by
+  unfold peakSpectrum
+  rw [amplitudesTimes_append _ (by simp), List.length_map, peakLimit_scale _ _ h, List.map_map]
+  congr 1
+  · apply List.map_congr_left
+    intro n _
+    simp only [Function.comp_apply]
+    unfold peakAmplitude
+    simp only [isPeakAt_scale _ _ h, getD_scale, vertexOffset_scale _ _ _ h]
+    split_ifs <;> ring
+  · apply List.map_congr_left
+    intro n _
+    unfold peakFrequency
+    simp only [isPeakAt_scale _ _ h, getD_scale, vertexOffset_scale _ _ _ h]
+
+/-- `level`: unit. -/
+theorem packed_level (xs : List ℝ) (level : ℝ) :
+    packed (amplitudesTimes level xs) = amplitudesTimes level (packed xs) := by
+  have lengths : (amplitudesTimes level xs).length / 2 = xs.length / 2 := by
+    simp only [amplitudesTimes, List.length_append, List.length_map, List.length_take,
+      List.length_drop]
+    omega
+  unfold packed
+  rw [presentBins_amplitudesTimes, lengths, List.length_map, List.append_assoc,
+    amplitudesTimes_append _ (by simp)]
+  simp [List.map_map, Function.comp_def, List.map_replicate]
 
 end XtractSpec
