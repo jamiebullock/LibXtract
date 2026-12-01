@@ -12,8 +12,9 @@ import XtractSpec.Interval
 The sine and the cosine of a rational are each between the two rationals of
 LeanCert's Taylor enclosure, a Taylor sum of degree `taylorDegree` and a
 bound on its remainder, which the kernel computes over the rationals in a
-fraction of a second. π is between the two decimals of 20 places that
-Mathlib proves it lies between.
+fraction of a second. π / 6 is the angle from 0 to π / 2 whose sine is
+1/2, so π is between six times two decimals of 40 places whose sines the
+enclosures place either side of 1/2.
 
 The arctangent of a rational has no Taylor sum here. An angle inside the
 quarter turn either side of 0 is at most the arctangent of a ratio when its
@@ -47,17 +48,54 @@ theorem between_sin (q : ℚ) : Between (Real.sin q) (sineBounds q) :=
 theorem between_cos (q : ℚ) : Between (Real.cos q) (cosineBounds q) :=
   IntervalRat.mem_cosComputable (IntervalRat.mem_singleton q) taylorDegree
 
-/-- π to 20 places. -/
-def piBounds : ℚ × ℚ := (314159265358979323846 / 10 ^ 20, 314159265358979323847 / 10 ^ 20)
+/-- A decimal of 40 places below π / 6. -/
+def sixthBelow : ℚ := 5235987755982988730771072305465838140328 / 10 ^ 40
+
+/-- The decimal one unit in the 40th place above `sixthBelow`, above π / 6. -/
+def sixthAbove : ℚ := 5235987755982988730771072305465838140329 / 10 ^ 40
+
+/-- Two rationals that π is between, six units in the 40th place apart. -/
+def piBounds : ℚ × ℚ := (6 * sixthBelow, 6 * sixthAbove)
+
+/-- An angle from 0 to 3/2 whose sine is below 1/2 is below π / 6, since the sine increases up
+to π / 2. -/
+theorem lt_sixth_of_sin_lt_half {a : ℚ} (inside : 0 ≤ a ∧ a ≤ 3 / 2)
+    (h : (sineBounds a).2 < 1 / 2) : (a : ℝ) < Real.pi / 6 := by
+  by_contra hle
+  have hle := not_lt.mp hle
+  have small : ((a : ℚ) : ℝ) ≤ ((3 / 2 : ℚ) : ℝ) := Rat.cast_le.mpr inside.2
+  push_cast at small
+  have higher : Real.sin (Real.pi / 6) ≤ Real.sin a :=
+    Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [Real.pi_pos]) (by linarith [Real.pi_gt_three])
+      hle
+  rw [Real.sin_pi_div_six] at higher
+  have below : ((sineBounds a).2 : ℝ) < ((1 / 2 : ℚ) : ℝ) := Rat.cast_lt.mpr h
+  push_cast at below
+  linarith [(between_sin a).2]
+
+/-- An angle from 0 to 3/2 whose sine is above 1/2 is above π / 6. -/
+theorem sixth_lt_of_half_lt_sin {b : ℚ} (inside : 0 ≤ b ∧ b ≤ 3 / 2)
+    (h : 1 / 2 < (sineBounds b).1) : Real.pi / 6 < (b : ℝ) := by
+  by_contra hle
+  have hle := not_lt.mp hle
+  have positive : ((0 : ℚ) : ℝ) ≤ ((b : ℚ) : ℝ) := Rat.cast_le.mpr inside.1
+  push_cast at positive
+  have lower : Real.sin b ≤ Real.sin (Real.pi / 6) :=
+    Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
+      hle
+  rw [Real.sin_pi_div_six] at lower
+  have above : ((1 / 2 : ℚ) : ℝ) < ((sineBounds b).1 : ℝ) := Rat.cast_lt.mpr h
+  push_cast at above
+  linarith [(between_sin b).1]
 
 theorem between_pi : Between Real.pi piBounds := by
+  have below := lt_sixth_of_sin_lt_half (a := sixthBelow) (by decide +kernel) (by decide +kernel)
+  have above := sixth_lt_of_half_lt_sin (b := sixthAbove) (by decide +kernel) (by decide +kernel)
   constructor
-  · have h := Real.pi_gt_d20
-    simp only [piBounds]
+  · simp only [piBounds]
     push_cast
     linarith
-  · have h := Real.pi_lt_d20
-    simp only [piBounds]
+  · simp only [piBounds]
     push_cast
     linarith
 

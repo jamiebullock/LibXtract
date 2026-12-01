@@ -120,8 +120,11 @@ PHASE_SERIES = {
     ),
 }
 PHASE_SPACING = {QUADRANTS: 0.375, LONG: 0.125}
-# π to 20 places, as `piBounds` of Trigonometry.lean has it
-PI_BOUNDS = (Fraction(314159265358979323846, 10**20), Fraction(314159265358979323847, 10**20))
+# The two rationals that π is between, as `piBounds` of Trigonometry.lean has them
+PI_BOUNDS = (
+    6 * Fraction(5235987755982988730771072305465838140328, 10**40),
+    6 * Fraction(5235987755982988730771072305465838140329, 10**40),
+)
 
 
 def arctangent_bounds(ratio):
