@@ -218,6 +218,11 @@ theorem mean_perm {xs ys : List ℝ} (h : xs.Perm ys) : mean xs = mean ys := by
 theorem mean_reverse (xs : List ℝ) : mean xs.reverse = mean xs :=
   mean_perm (List.reverse_perm xs)
 
+/-- `level`: unit. -/
+theorem mean_level (xs : List ℝ) (level : ℝ) : mean (xs.map (level * ·)) = level * mean xs := by
+  unfold mean
+  rw [List.length_map, List.sum_map_mul_left, List.map_id', mul_div_assoc]
+
 /-- `offset`: unchanged. -/
 theorem variance_offset (xs : List ℝ) (μ c : ℝ) :
     variance (xs.map (· + c)) (μ + c) = variance xs μ := by
@@ -240,6 +245,23 @@ theorem variance_perm {xs ys : List ℝ} (μ : ℝ) (h : xs.Perm ys) :
 /-- `reversal`: unchanged. -/
 theorem variance_reverse (xs : List ℝ) (μ : ℝ) : variance xs.reverse μ = variance xs μ :=
   variance_perm μ (List.reverse_perm xs)
+
+/-- `level`: unit. -/
+theorem variance_level (xs : List ℝ) (μ level : ℝ) :
+    variance (xs.map (level * ·)) (level * μ) = level ^ 2 * variance xs μ := by
+  unfold variance
+  rw [List.length_map, List.map_map]
+  have squared : ((fun x => (x - level * μ) ^ 2) ∘ (level * ·)) = fun x => level ^ 2 * (x - μ) ^ 2 := by
+    funext x
+    simp only [Function.comp_apply]
+    ring
+  rw [squared, List.sum_map_mul_left, mul_div_assoc]
+
+/-- `level`: unit. -/
+theorem standardDeviation_level (v : ℝ) {level : ℝ} (h : 0 < level) :
+    standardDeviation (level ^ 2 * v) = level * standardDeviation v := by
+  unfold standardDeviation
+  rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq h.le]
 
 /-- `offset`: unchanged. -/
 theorem skewness_offset (xs : List ℝ) (μ s c : ℝ) :
@@ -267,6 +289,17 @@ theorem skewness_perm {xs ys : List ℝ} (μ s : ℝ) (h : xs.Perm ys) :
 theorem skewness_reverse (xs : List ℝ) (μ s : ℝ) : skewness xs.reverse μ s = skewness xs μ s :=
   skewness_perm μ s (List.reverse_perm xs)
 
+/-- `level`: unit. -/
+theorem skewness_level (xs : List ℝ) (μ s : ℝ) {level : ℝ} (h : 0 < level) :
+    skewness (xs.map (level * ·)) (level * μ) (level * s) = skewness xs μ s := by
+  unfold skewness
+  rw [List.length_map, List.map_map]
+  congr 2
+  apply List.map_congr_left
+  intro x _
+  simp only [Function.comp_apply]
+  rw [← mul_sub, mul_div_mul_left _ _ h.ne']
+
 /-- `offset`: unchanged. -/
 theorem kurtosis_offset (xs : List ℝ) (μ s c : ℝ) :
     kurtosis (xs.map (· + c)) (μ + c) s = kurtosis xs μ s := by
@@ -290,6 +323,17 @@ theorem kurtosis_perm {xs ys : List ℝ} (μ s : ℝ) (h : xs.Perm ys) :
 theorem kurtosis_reverse (xs : List ℝ) (μ s : ℝ) : kurtosis xs.reverse μ s = kurtosis xs μ s :=
   kurtosis_perm μ s (List.reverse_perm xs)
 
+/-- `level`: unit. -/
+theorem kurtosis_level (xs : List ℝ) (μ s : ℝ) {level : ℝ} (h : 0 < level) :
+    kurtosis (xs.map (level * ·)) (level * μ) (level * s) = kurtosis xs μ s := by
+  unfold kurtosis
+  rw [List.length_map, List.map_map]
+  congr 3
+  apply List.map_congr_left
+  intro x _
+  simp only [Function.comp_apply]
+  rw [← mul_sub, mul_div_mul_left _ _ h.ne']
+
 /-- `sign`: negated. -/
 theorem sum_neg (xs : List ℝ) : sum (xs.map (-·)) = -sum xs :=
   sum_map_neg xs
@@ -301,6 +345,11 @@ theorem sum_perm {xs ys : List ℝ} (h : xs.Perm ys) : sum xs = sum ys :=
 /-- `reversal`: unchanged. -/
 theorem sum_reverse (xs : List ℝ) : sum xs.reverse = sum xs :=
   sum_perm (List.reverse_perm xs)
+
+/-- `level`: unit. -/
+theorem sum_level (xs : List ℝ) (level : ℝ) : sum (xs.map (level * ·)) = level * sum xs := by
+  unfold sum
+  rw [List.sum_map_mul_left, List.map_id']
 
 /-- `offset`: unchanged. -/
 theorem averageDeviation_offset (xs : List ℝ) (μ c : ℝ) :
@@ -327,6 +376,17 @@ theorem averageDeviation_reverse (xs : List ℝ) (μ : ℝ) :
     averageDeviation xs.reverse μ = averageDeviation xs μ :=
   averageDeviation_perm μ (List.reverse_perm xs)
 
+/-- `level`: unit. -/
+theorem averageDeviation_level (xs : List ℝ) (μ : ℝ) {level : ℝ} (h : 0 < level) :
+    averageDeviation (xs.map (level * ·)) (level * μ) = level * averageDeviation xs μ := by
+  unfold averageDeviation
+  rw [List.length_map, List.map_map]
+  have distances : ((fun x => |x - level * μ|) ∘ (level * ·)) = fun x => level * |x - μ| := by
+    funext x
+    simp only [Function.comp_apply]
+    rw [← mul_sub, abs_mul, abs_of_pos h]
+  rw [distances, List.sum_map_mul_left, mul_div_assoc]
+
 /-- `sign`: unchanged. -/
 theorem rmsAmplitude_neg (xs : List ℝ) : rmsAmplitude (xs.map (-·)) = rmsAmplitude xs := by
   simp [rmsAmplitude, meanSquare, List.map_map, Function.comp_def]
@@ -339,6 +399,17 @@ theorem rmsAmplitude_perm {xs ys : List ℝ} (h : xs.Perm ys) : rmsAmplitude xs 
 theorem rmsAmplitude_reverse (xs : List ℝ) : rmsAmplitude xs.reverse = rmsAmplitude xs :=
   rmsAmplitude_perm (List.reverse_perm xs)
 
+/-- `level`: unit. -/
+theorem rmsAmplitude_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    rmsAmplitude (xs.map (level * ·)) = level * rmsAmplitude xs := by
+  unfold rmsAmplitude meanSquare
+  rw [List.length_map, List.map_map]
+  have squared : ((fun x => x ^ 2) ∘ (level * ·)) = fun x => level ^ 2 * x ^ 2 := by
+    funext x
+    simp only [Function.comp_apply]
+    ring
+  rw [squared, List.sum_map_mul_left, mul_div_assoc, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq h.le]
+
 /-- `sign`: unchanged. -/
 theorem nonzeroCount_neg (xs : List ℝ) : nonzeroCount (xs.map (-·)) = nonzeroCount xs := by
   simp [nonzeroCount, List.filter_map, Function.comp_def]
@@ -350,6 +421,15 @@ theorem nonzeroCount_perm {xs ys : List ℝ} (h : xs.Perm ys) : nonzeroCount xs 
 /-- `reversal`: unchanged. -/
 theorem nonzeroCount_reverse (xs : List ℝ) : nonzeroCount xs.reverse = nonzeroCount xs :=
   nonzeroCount_perm (List.reverse_perm xs)
+
+/-- `level`: unit. -/
+theorem nonzeroCount_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    nonzeroCount (xs.map (level * ·)) = nonzeroCount xs := by
+  unfold nonzeroCount
+  rw [List.filter_map, List.length_map]
+  congr 3
+  funext x
+  simp [h.ne']
 
 theorem foldl_max_mem (x : ℝ) (rest : List ℝ) : rest.foldl max x ∈ x :: rest := by
   induction rest generalizing x with
@@ -406,6 +486,24 @@ theorem highestValue_offset {xs : List ℝ} (c : ℝ) (h : xs ≠ []) :
     have := le_highestValue hx
     linarith
   · exact le_highestValue (List.mem_map.mpr ⟨_, highestValue_mem h, rfl⟩)
+
+/-- The largest of the values times a level at or above zero is the largest value times it. -/
+theorem highestValue_scale (xs : List ℝ) {level : ℝ} (h : 0 ≤ level) :
+    highestValue (xs.map (level * ·)) = level * highestValue xs := by
+  by_cases hx : xs = []
+  · subst hx
+    simp [highestValue]
+  · have hm : xs.map (level * ·) ≠ [] := by simpa using hx
+    apply le_antisymm
+    · obtain ⟨x, hx', hxl⟩ := List.mem_map.mp (highestValue_mem hm)
+      rw [← hxl]
+      exact mul_le_mul_of_nonneg_left (le_highestValue hx') h
+    · exact le_highestValue (List.mem_map.mpr ⟨_, highestValue_mem hx, rfl⟩)
+
+/-- `level`: unit. -/
+theorem highestValue_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    highestValue (xs.map (level * ·)) = level * highestValue xs :=
+  highestValue_scale xs h.le
 
 /-- `order`: unchanged. -/
 theorem highestValue_perm {xs ys : List ℝ} (h : xs.Perm ys) :
@@ -533,6 +631,28 @@ theorem lowestValue_reverse (xs : List ℝ) (t : ℝ) :
     lowestValue xs.reverse t = lowestValue xs t :=
   lowestValue_perm t (List.reverse_perm xs)
 
+theorem foldl_min_scale (rest : List ℝ) {level : ℝ} (h : 0 ≤ level) (x : ℝ) :
+    (rest.map (level * ·)).foldl min (level * x) = level * rest.foldl min x := by
+  induction rest generalizing x with
+  | nil => rfl
+  | cons y rest ih =>
+    simp only [List.map_cons, List.foldl_cons]
+    rw [← mul_min_of_nonneg _ _ h, ih]
+
+/-- `level`: unit. -/
+theorem lowestValue_level (xs : List ℝ) (t : ℝ) {level : ℝ} (h : 0 < level) :
+    lowestValue (xs.map (level * ·)) (level * t) = level * lowestValue xs t := by
+  have kept : ((fun x => decide (level * t < x)) ∘ (level * ·)) = fun x => decide (t < x) := by
+    funext x
+    simp [mul_lt_mul_iff_of_pos_left h]
+  unfold lowestValue
+  rw [List.filter_map, kept]
+  cases xs.filter (fun x => decide (t < x)) with
+  | nil => simp
+  | cons x rest =>
+    simp only [List.map_cons]
+    exact foldl_min_scale rest h.le x
+
 theorem signChanges_map_neg (xs : List ℝ) : signChanges (xs.map (-·)) = signChanges xs := by
   induction xs with
   | nil => rfl
@@ -582,5 +702,35 @@ theorem zcr_neg (xs : List ℝ) : zcr (xs.map (-·)) = zcr xs := by
 /-- `reversal`: unchanged. -/
 theorem zcr_reverse (xs : List ℝ) : zcr xs.reverse = zcr xs := by
   simp [zcr, List.filter_reverse, signChanges_reverse]
+
+theorem signChanges_map_scale (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    signChanges (xs.map (level * ·)) = signChanges xs := by
+  induction xs with
+  | nil => rfl
+  | cons x rest ih =>
+    cases rest with
+    | nil => rfl
+    | cons y rest =>
+      have positive : 0 < level ^ 2 := pow_pos h 2
+      have same : level * x * (level * y) < 0 ↔ x * y < 0 := by
+        rw [show level * x * (level * y) = level ^ 2 * (x * y) by ring]
+        exact ⟨fun hneg => neg_of_mul_neg_right hneg positive.le,
+          fun hneg => mul_neg_of_pos_of_neg positive hneg⟩
+      simp only [List.map_cons, signChanges] at ih ⊢
+      simp only [ih, same]
+
+/-- `level`: unit. -/
+theorem zcr_level (xs : List ℝ) {level : ℝ} (h : 0 < level) : zcr (xs.map (level * ·)) = zcr xs := by
+  have kept : ((fun x : ℝ => decide (x ≠ 0)) ∘ (level * ·)) = fun x => decide (x ≠ 0) := by
+    funext x
+    simp [h.ne']
+  unfold zcr
+  rw [List.filter_map, kept, signChanges_map_scale _ h, List.length_map]
+
+/-- `level`: unit. -/
+theorem crest_level (maximum μ : ℝ) {level : ℝ} (h : 0 < level) :
+    crest (level * maximum) (level * μ) = crest maximum μ := by
+  unfold crest
+  exact mul_div_mul_left _ _ h.ne'
 
 end XtractSpec
