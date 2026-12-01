@@ -4010,6 +4010,43 @@ UTEST(vector, moving_max_and_min_of_a_mixed_series_over_a_window_of_3)
         ASSERT_EQ(result[i], expected_min[i]);
 }
 
+UTEST(vector, moving_max_and_min_leave_out_a_nan_wherever_it_stands)
+{
+    double after[3] = {1.0, NAN, 2.0};
+    double before[3] = {NAN, 1.0, 2.0};
+    double result[2];
+    int window = 2;
+
+    ASSERT_EQ(xtract_moving_max(xttest_context(), after, 3, &window, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 1.0);
+    ASSERT_EQ(result[1], 2.0);
+    ASSERT_EQ(xtract_moving_max(xttest_context(), before, 3, &window, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 1.0);
+    ASSERT_EQ(result[1], 2.0);
+    ASSERT_EQ(xtract_moving_min(xttest_context(), after, 3, &window, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 1.0);
+    ASSERT_EQ(result[1], 2.0);
+    ASSERT_EQ(xtract_moving_min(xttest_context(), before, 3, &window, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 1.0);
+    ASSERT_EQ(result[1], 1.0);
+}
+
+UTEST(vector, moving_max_and_min_of_a_window_of_only_nans_are_nan)
+{
+    double data[4] = {3.0, NAN, NAN, 1.0};
+    double result[3];
+    int window = 2;
+
+    ASSERT_EQ(xtract_moving_max(xttest_context(), data, 4, &window, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 3.0);
+    ASSERT_TRUE(isnan(result[1]));
+    ASSERT_EQ(result[2], 1.0);
+    ASSERT_EQ(xtract_moving_min(xttest_context(), data, 4, &window, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 3.0);
+    ASSERT_TRUE(isnan(result[1]));
+    ASSERT_EQ(result[2], 1.0);
+}
+
 UTEST(vector, moving_max_of_a_falling_series_drops_each_value_as_it_leaves_the_window)
 {
     double data[5] = {5.0, 4.0, 3.0, 2.0, 1.0};

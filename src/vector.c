@@ -1113,21 +1113,24 @@ static int moving_extremum(xtract_context *ctx, const double *data, const int N,
             count--;
         }
 
-        while (count > 0)
+        if (!isnan(data[n]))
         {
-            back = deque[(head + count - 1) % window];
+            while (count > 0)
+            {
+                back = deque[(head + count - 1) % window];
 
-            if (largest ? data[back] > data[n] : data[back] < data[n])
-                break;
+                if (largest ? data[back] > data[n] : data[back] < data[n])
+                    break;
 
-            count--;
+                count--;
+            }
+
+            deque[(head + count) % window] = n;
+            count++;
         }
 
-        deque[(head + count) % window] = n;
-        count++;
-
         if (n >= window - 1)
-            result[n - window + 1] = data[deque[head]];
+            result[n - window + 1] = count > 0 ? data[deque[head]] : NAN;
     }
 
     xtract_scratch_return_ints(ctx, deque, (size_t)window);

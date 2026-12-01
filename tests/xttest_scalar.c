@@ -1426,6 +1426,28 @@ UTEST(scalar, lowest_value_can_be_the_largest_double_or_infinity)
     ASSERT_EQ(result, INFINITY);
 }
 
+UTEST(scalar, highest_value_leaves_out_a_nan_wherever_it_stands)
+{
+    double result = 0.0;
+    double last[] = {1.0, 2.0, NAN};
+    double first[] = {NAN, 1.0, 2.0};
+    double middle[] = {1.0, NAN, 2.0};
+    ASSERT_EQ(xtract_highest_value(NULL, last, 3, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 2.0);
+    ASSERT_EQ(xtract_highest_value(NULL, first, 3, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 2.0);
+    ASSERT_EQ(xtract_highest_value(NULL, middle, 3, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 2.0);
+}
+
+UTEST(scalar, highest_value_of_only_nans_gives_no_result)
+{
+    double result = 1.0;
+    double data[] = {NAN, NAN};
+    ASSERT_EQ(xtract_highest_value(NULL, data, 2, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+}
+
 UTEST(scalar, lowest_value_ignores_nan)
 {
     double result = 0.0;
