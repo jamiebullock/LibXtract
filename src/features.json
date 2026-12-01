@@ -5,14 +5,11 @@
     {"name": "magnitude_bins", "default": "magnitude_spectrum", "format": "spectral_magnitudes"},
     {"name": "power_bins", "default": "power_spectrum", "format": "spectral_magnitudes"},
     {"name": "coefficients_and_frequencies", "default": "magnitude_spectrum", "format": "spectral"},
-    {"name": "partial_amplitudes", "default": "packed", "format": "spectral_magnitudes"},
-    {"name": "harmonic_amplitudes", "default": "packed", "format": "spectral_harmonics_magnitudes"},
     {"name": "lpc_coefficients", "default": "lpc", "format": "lpc_coeffs"},
     {"name": "magnitude_bins_from_one", "default": "magnitude_spectrum", "format": "spectral_magnitudes"},
     {"name": "log_bins_from_one", "default": "log", "format": "arbitrary_series"},
     {"name": "power_peaks", "default": "peak_spectrum", "format": "spectral"},
     {"name": "power_harmonics", "default": "harmonic_spectrum", "format": "spectral"},
-    {"name": "harmonic_powers", "default": "packed", "format": "spectral_harmonics_magnitudes"},
     {"name": "bark_energies", "default": "bark_coefficients", "format": "bark_coeffs"}
   ],
   "builders": [
@@ -272,10 +269,10 @@
       "name": "irregularity_j",
       "title": "Irregularity II",
       "description": "Extract the irregularity (type II) of a spectrum",
-      "definition": "\\mathrm{IRR} = \\frac{\\sum_{n=0}^{N-1} (a_n - a_{n+1})^2}{\\sum_{n=0}^{N-1} a_n^2}, \\quad a_N = 0",
+      "definition": "\\mathrm{IRR} = \\frac{\\sum_{k=1}^{K} (a_k - a_{k+1})^2}{\\sum_{k=1}^{K} a_k^2}, \\quad a_{K+1} = 0, \\quad a_k = x_{n_{k-1}}, \\text{ for the } K \\text{ indices } n_0 < \\ldots < n_{K-1} \\text{ with } f_n \\ge 0, \\quad f_n = x_{M+n}, \\; M = N/2; \\text{ no result when every } a_k \\text{ is } 0",
       "sources": [{"role": "origin", "authors": ["Jensen"], "year": 1999, "title": "Timbre models of musical sounds", "venue": "PhD thesis, University of Copenhagen", "locator": "equation 7.16"}],
       "validation_level": 3,
-      "input": {"format": "spectral_magnitudes", "unit": "any", "accepts": ["partial_amplitudes", "magnitude_bins"]},
+      "input": {"format": "spectral_peaks", "unit": "any", "accepts": ["peak_spectrum", "harmonic_spectrum", "magnitude_spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "arguments": [],
       "result": {"kind": "scalar", "unit": "none", "min": 0}
     },
@@ -283,10 +280,10 @@
       "name": "tristimulus_1",
       "title": "Tristimulus I",
       "description": "Extract the tristimulus (type I) of a spectrum",
-      "definition": "T_1 = \\frac{a_1}{\\sum_{h=1}^{N} a_h}",
+      "definition": "T_1 = \\frac{a_1}{\\sum_{h=1}^{K} a_h}, \\quad a_h = x_{n_{h-1}}, \\text{ for the } K \\text{ indices } n_0 < \\ldots < n_{K-1} \\text{ with } f_n \\ge 0, \\quad f_n = x_{M+n}, \\; M = N/2; \\text{ no result when either sum is } 0",
       "sources": [{"role": "origin", "authors": ["Pollard", "Jansson"], "year": 1982, "title": "A tristimulus method for the specification of musical timbre", "venue": "Acustica 51(3)", "locator": "equations 4 to 6"}, {"role": "formulation", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "section 7.1.6"}],
       "validation_level": 3,
-      "input": {"format": "spectral_harmonics_magnitudes", "unit": "any", "accepts": ["harmonic_amplitudes"]},
+      "input": {"format": "spectral_harmonics", "unit": "any", "accepts": ["harmonic_spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "arguments": [],
       "result": {"kind": "scalar", "unit": "none", "min": 0, "max": 1}
     },
@@ -294,10 +291,10 @@
       "name": "tristimulus_2",
       "title": "Tristimulus II",
       "description": "Extract the tristimulus (type II) of a spectrum",
-      "definition": "T_2 = \\frac{\\sum_{h=2}^{\\min(4, N)} a_h}{\\sum_{h=1}^{N} a_h}",
+      "definition": "T_2 = \\frac{\\sum_{h=2}^{\\min(4, K)} a_h}{\\sum_{h=1}^{K} a_h}, \\quad a_h = x_{n_{h-1}}, \\text{ for the } K \\text{ indices } n_0 < \\ldots < n_{K-1} \\text{ with } f_n \\ge 0, \\quad f_n = x_{M+n}, \\; M = N/2; \\text{ no result when either sum is } 0",
       "sources": [{"role": "origin", "authors": ["Pollard", "Jansson"], "year": 1982, "title": "A tristimulus method for the specification of musical timbre", "venue": "Acustica 51(3)", "locator": "equations 4 to 6"}, {"role": "formulation", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "section 7.1.6"}],
       "validation_level": 3,
-      "input": {"format": "spectral_harmonics_magnitudes", "unit": "any", "accepts": ["harmonic_amplitudes"]},
+      "input": {"format": "spectral_harmonics", "unit": "any", "accepts": ["harmonic_spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "arguments": [],
       "result": {"kind": "scalar", "unit": "none", "min": 0, "max": 1}
     },
@@ -305,10 +302,10 @@
       "name": "tristimulus_3",
       "title": "Tristimulus III",
       "description": "Extract the tristimulus (type III) of a spectrum",
-      "definition": "T_3 = \\frac{\\sum_{h=5}^{N} a_h}{\\sum_{h=1}^{N} a_h}",
+      "definition": "T_3 = \\frac{\\sum_{h=5}^{K} a_h}{\\sum_{h=1}^{K} a_h}, \\quad a_h = x_{n_{h-1}}, \\text{ for the } K \\text{ indices } n_0 < \\ldots < n_{K-1} \\text{ with } f_n \\ge 0, \\quad f_n = x_{M+n}, \\; M = N/2; \\text{ no result when either sum is } 0",
       "sources": [{"role": "origin", "authors": ["Pollard", "Jansson"], "year": 1982, "title": "A tristimulus method for the specification of musical timbre", "venue": "Acustica 51(3)", "locator": "equations 4 to 6"}, {"role": "formulation", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "section 7.1.6"}],
       "validation_level": 3,
-      "input": {"format": "spectral_harmonics_magnitudes", "unit": "any", "accepts": ["harmonic_amplitudes"]},
+      "input": {"format": "spectral_harmonics", "unit": "any", "accepts": ["harmonic_spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "arguments": [],
       "result": {"kind": "scalar", "unit": "none", "min": 0, "max": 1}
     },
@@ -478,10 +475,10 @@
       "name": "odd_even_ratio",
       "title": "Odd/even Harmonic Ratio",
       "description": "Extract the odd-to-even harmonic ratio of a spectrum",
-      "definition": "\\frac{\\sum_{h \\text{ odd}} E_h}{\\sum_{h \\text{ even}} E_h}, \\quad h = 1, \\dots, N",
+      "definition": "\\frac{\\sum_{h \\text{ odd}} E_h}{\\sum_{h \\text{ even}} E_h}, \\quad E_h = x_{n_{h-1}}, \\; h = 1, \\dots, K, \\text{ for the } K \\text{ indices } n_0 < \\ldots < n_{K-1} \\text{ with } f_n \\ge 0, \\quad f_n = x_{M+n}, \\; M = N/2; \\text{ no result when either sum is } 0",
       "sources": [{"role": "origin", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "section 7.1.5"}],
       "validation_level": 3,
-      "input": {"format": "spectral_harmonics_magnitudes", "unit": "any", "accepts": ["harmonic_powers"]},
+      "input": {"format": "spectral_harmonics", "unit": "any", "accepts": ["power_harmonics"], "length": "N >= 2 && N % 2 == 0"},
       "arguments": [],
       "result": {"kind": "scalar", "unit": "none", "min": 0}
     },
@@ -1742,22 +1739,6 @@
         {"name": "state", "kind": "object", "built_by": "last_n_state_new"}
       ],
       "result": {"kind": "vector", "format": "arbitrary_series", "unit": "any", "length": "N"}
-    },
-    {
-      "name": "packed",
-      "title": "Packed Spectrum",
-      "description": "Extract the elements of a spectrum that are not empty",
-      "definition": "r_k = a_{n_k}, \\; r_{M+k} = f_{n_k} \\text{ for the } K \\text{ indices } n_0 < \\ldots < n_{K-1} \\text{ with } f_n \\ge 0; \\; r_k = 0, \\; r_{M+k} = -1 \\text{ for } k \\ge K, \\quad a_n = x_n, \\; f_n = x_{M+n}, \\; M = N/2",
-      "validation_level": 3,
-      "provides": [
-        "coefficients_and_frequencies",
-        {"quantity": "partial_amplitudes", "part": "first_half"},
-        {"quantity": "harmonic_amplitudes", "part": "first_half", "given": "harmonic_spectrum"},
-        {"quantity": "harmonic_powers", "part": "first_half", "given": "power_harmonics"}
-      ],
-      "input": {"format": "spectral_peaks", "unit": "any", "accepts": ["peak_spectrum", "harmonic_spectrum"], "length": "N >= 2 && N % 2 == 0"},
-      "arguments": [],
-      "result": {"kind": "vector", "format": "spectral_peaks", "unit": "any", "length": "N"}
     },
     {
       "name": "magnitude_spectrum",

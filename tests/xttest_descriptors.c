@@ -392,10 +392,10 @@ UTEST(descriptors, argv_ranges_match_the_functions)
     ASSERT_EQ(xtract_descriptor(XTRACT_TRISTIMULUS_2)->argc, 0);
     ASSERT_EQ(xtract_descriptor(XTRACT_TRISTIMULUS_3)->argc, 0);
     ASSERT_EQ(xtract_descriptor(XTRACT_ODD_EVEN_RATIO)->argc, 0);
-    ASSERT_EQ(xtract_descriptor(XTRACT_TRISTIMULUS_1)->data.format, XTRACT_SPECTRAL_HARMONICS_MAGNITUDES);
-    ASSERT_EQ(xtract_descriptor(XTRACT_TRISTIMULUS_2)->data.format, XTRACT_SPECTRAL_HARMONICS_MAGNITUDES);
-    ASSERT_EQ(xtract_descriptor(XTRACT_TRISTIMULUS_3)->data.format, XTRACT_SPECTRAL_HARMONICS_MAGNITUDES);
-    ASSERT_EQ(xtract_descriptor(XTRACT_ODD_EVEN_RATIO)->data.format, XTRACT_SPECTRAL_HARMONICS_MAGNITUDES);
+    ASSERT_EQ(xtract_descriptor(XTRACT_TRISTIMULUS_1)->data.format, XTRACT_SPECTRAL_HARMONICS);
+    ASSERT_EQ(xtract_descriptor(XTRACT_TRISTIMULUS_2)->data.format, XTRACT_SPECTRAL_HARMONICS);
+    ASSERT_EQ(xtract_descriptor(XTRACT_TRISTIMULUS_3)->data.format, XTRACT_SPECTRAL_HARMONICS);
+    ASSERT_EQ(xtract_descriptor(XTRACT_ODD_EVEN_RATIO)->data.format, XTRACT_SPECTRAL_HARMONICS);
     ASSERT_EQ(xtract_descriptor(XTRACT_ODD_EVEN_RATIO)->data.unit, xtract_descriptor(XTRACT_TRISTIMULUS_1)->data.unit);
     ASSERT_EQ(xtract_descriptor(XTRACT_ODD_EVEN_RATIO)->result.scalar.min, 0.0);
     ASSERT_EQ(xtract_descriptor(XTRACT_ODD_EVEN_RATIO)->result.scalar.max, XTRACT_UNBOUNDED_MAX);
@@ -945,15 +945,6 @@ UTEST(descriptors, appended_features_are_fully_described)
     ASSERT_EQ(xtract_descriptor(XTRACT_LAST_N)->is_delta, XTRACT_FALSE);
     ASSERT_EQ(xtract_descriptor(XTRACT_LAST_N)->result.vector.format, XTRACT_ARBITRARY_SERIES);
     ASSERT_EQ(xtract_descriptor(XTRACT_LAST_N)->result.vector.unit, XTRACT_UNIT_ANY);
-
-    ASSERT_STREQ(xtract_descriptor(XTRACT_PACKED)->name, "packed");
-    ASSERT_EQ(xtract_descriptor(XTRACT_PACKED)->argc, 0);
-    ASSERT_EQ(xtract_descriptor(XTRACT_PACKED)->data.format, XTRACT_SPECTRAL_PEAKS);
-    ASSERT_EQ(xtract_descriptor(XTRACT_PACKED)->data.unit, XTRACT_UNIT_ANY);
-    ASSERT_EQ(xtract_descriptor(XTRACT_PACKED)->is_scalar, XTRACT_FALSE);
-    ASSERT_EQ(xtract_descriptor(XTRACT_PACKED)->is_delta, XTRACT_FALSE);
-    ASSERT_EQ(xtract_descriptor(XTRACT_PACKED)->result.vector.format, XTRACT_SPECTRAL_PEAKS);
-    ASSERT_EQ(xtract_descriptor(XTRACT_PACKED)->result.vector.unit, XTRACT_UNIT_ANY);
 }
 
 UTEST(dispatch, every_feature_slot_points_to_a_function)
@@ -1038,7 +1029,6 @@ UTEST(dispatch, slots_map_to_the_expected_function)
     ASSERT_TRUE(xtract[XTRACT_INVERSE_DIFFERENCE_MOMENT] == xtract_inverse_difference_moment);
     ASSERT_TRUE(xtract[XTRACT_LOCAL_BINARY_PATTERNS] == xtract_local_binary_patterns);
     ASSERT_TRUE(xtract[XTRACT_LAST_N] == xtract_last_n);
-    ASSERT_TRUE(xtract[XTRACT_PACKED] == xtract_packed);
 }
 
 /* ===== Arguments ===== */
@@ -1141,7 +1131,7 @@ UTEST(descriptors, a_named_value_of_a_setting_is_the_value_of_its_enumerator)
     ASSERT_EQ(feature->value_count, XTRACT_FEATURES);
     ASSERT_EQ(feature->max, XTRACT_FEATURES - 1.0);
     ASSERT_STREQ(feature->values[XTRACT_SUM], "sum");
-    ASSERT_TRUE(feature->values[XTRACT_PACKED] == NULL);
+    ASSERT_TRUE(feature->values[XTRACT_LAST_N] == NULL);
 
     ASSERT_STREQ(window->argv[1].name, "type");
     ASSERT_EQ(window->argv[1].value_count, 9);
@@ -1421,18 +1411,17 @@ UTEST(descriptors, a_quantity_is_a_scalar_or_an_array_as_its_providers_give)
     }
 }
 
-UTEST(descriptors, coefficients_with_their_frequencies_come_from_six_features)
+UTEST(descriptors, coefficients_with_their_frequencies_come_from_five_features)
 {
     const xtract_quantity_t *quantity = xtract_descriptor(XTRACT_SPECTRAL_SLOPE)->data.accepts[0];
 
     ASSERT_STREQ(quantity->name, "coefficients_and_frequencies");
-    ASSERT_EQ(quantity->provider_count, 6);
+    ASSERT_EQ(quantity->provider_count, 5);
     ASSERT_EQ(quantity->providers[0].feature, XTRACT_MAGNITUDE_SPECTRUM);
     ASSERT_EQ(quantity->providers[1].feature, XTRACT_PEAK_SPECTRUM);
     ASSERT_EQ(quantity->providers[2].feature, XTRACT_HARMONIC_SPECTRUM);
-    ASSERT_EQ(quantity->providers[3].feature, XTRACT_PACKED);
-    ASSERT_EQ(quantity->providers[4].feature, XTRACT_POWER_SPECTRUM);
-    ASSERT_EQ(quantity->providers[5].feature, XTRACT_LOG_SPECTRUM);
+    ASSERT_EQ(quantity->providers[3].feature, XTRACT_POWER_SPECTRUM);
+    ASSERT_EQ(quantity->providers[4].feature, XTRACT_LOG_SPECTRUM);
 }
 
 UTEST(descriptors, the_spectral_moments_take_a_magnitude_spectrum)
@@ -1449,25 +1438,20 @@ UTEST(descriptors, the_spectral_moments_take_a_magnitude_spectrum)
     }
 }
 
-UTEST(descriptors, harmonic_amplitudes_are_the_first_half_of_a_packed_harmonic_spectrum)
+UTEST(descriptors, the_tristimulus_takes_a_harmonic_spectrum_as_it_is_given)
 {
     static const int takers[] = {XTRACT_TRISTIMULUS_1, XTRACT_TRISTIMULUS_2, XTRACT_TRISTIMULUS_3};
     const xtract_quantity_t *harmonics = xtract_descriptor(XTRACT_TRISTIMULUS_1)->data.accepts[0];
-    const xtract_quantity_t *partials = xtract_descriptor(XTRACT_IRREGULARITY_J)->data.accepts[0];
     size_t t;
 
-    ASSERT_STREQ(harmonics->name, "harmonic_amplitudes");
-    ASSERT_EQ(harmonics->providers[0].feature, XTRACT_PACKED);
-    ASSERT_EQ(harmonics->providers[0].part, XTRACT_PART_FIRST_HALF);
-    ASSERT_STREQ(harmonics->providers[0].given->name, "harmonic_spectrum");
-    ASSERT_EQ(harmonics->providers[0].given->providers[0].feature, XTRACT_HARMONIC_SPECTRUM);
+    ASSERT_STREQ(harmonics->name, "harmonic_spectrum");
+    ASSERT_EQ(harmonics->providers[0].feature, XTRACT_HARMONIC_SPECTRUM);
+    ASSERT_EQ(harmonics->providers[0].part, XTRACT_PART_WHOLE);
     for (t = 0; t < sizeof(takers) / sizeof(takers[0]); t++)
+    {
+        ASSERT_EQ_MSG(xtract_descriptor(takers[t])->data.accept_count, 1, xtract_descriptor(takers[t])->name);
         ASSERT_TRUE_MSG(xtract_descriptor(takers[t])->data.accepts[0] == harmonics, xtract_descriptor(takers[t])->name);
-
-    ASSERT_STREQ(partials->name, "partial_amplitudes");
-    ASSERT_EQ(partials->providers[0].feature, XTRACT_PACKED);
-    ASSERT_EQ(partials->providers[0].part, XTRACT_PART_FIRST_HALF);
-    ASSERT_TRUE(partials->providers[0].given == NULL);
+    }
 }
 
 UTEST(descriptors, smoothness_takes_a_peak_spectrum_or_a_harmonic_spectrum_as_it_is_given)
@@ -1483,17 +1467,13 @@ UTEST(descriptors, smoothness_takes_a_peak_spectrum_or_a_harmonic_spectrum_as_it
 
 UTEST(descriptors, the_energy_features_are_given_quantities_of_a_power_spectrum)
 {
-    const xtract_quantity_t *harmonic_powers = xtract_descriptor(XTRACT_ODD_EVEN_RATIO)->data.accepts[0];
+    const xtract_quantity_t *power_harmonics = xtract_descriptor(XTRACT_ODD_EVEN_RATIO)->data.accepts[0];
     const xtract_quantity_t *power_peaks = xtract_descriptor(XTRACT_NOISINESS)->data.accepts[0];
     const xtract_quantity_t *bark_energies = xtract_descriptor(XTRACT_LOUDNESS)->data.accepts[0];
-    const xtract_quantity_t *power_harmonics;
 
-    ASSERT_STREQ(harmonic_powers->name, "harmonic_powers");
-    ASSERT_EQ(harmonic_powers->providers[0].feature, XTRACT_PACKED);
-    ASSERT_EQ(harmonic_powers->providers[0].part, XTRACT_PART_FIRST_HALF);
-    power_harmonics = harmonic_powers->providers[0].given;
     ASSERT_STREQ(power_harmonics->name, "power_harmonics");
     ASSERT_EQ(power_harmonics->providers[0].feature, XTRACT_HARMONIC_SPECTRUM);
+    ASSERT_EQ(power_harmonics->providers[0].part, XTRACT_PART_WHOLE);
     ASSERT_EQ(power_harmonics->providers[0].given->providers[0].feature, XTRACT_POWER_SPECTRUM);
 
     ASSERT_STREQ(power_peaks->name, "power_peaks");
@@ -1525,21 +1505,17 @@ UTEST(descriptors, data_that_more_than_one_quantity_can_be_names_the_usual_one_f
 {
     const xtract_function_descriptor_t *irregularity = xtract_descriptor(XTRACT_IRREGULARITY_J);
     const xtract_function_descriptor_t *variances = xtract_descriptor(XTRACT_PRINCIPAL_VARIANCES);
-    const xtract_function_descriptor_t *packed = xtract_descriptor(XTRACT_PACKED);
     const xtract_quantity_t *autocorrelation = xtract_descriptor(XTRACT_LPC)->data.accepts[0];
     const xtract_quantity_t *lpc = xtract_descriptor(XTRACT_LPCC)->data.accepts[0];
 
-    ASSERT_EQ(irregularity->data.accept_count, 2);
-    ASSERT_STREQ(irregularity->data.accepts[0]->name, "partial_amplitudes");
-    ASSERT_STREQ(irregularity->data.accepts[1]->name, "magnitude_bins");
+    ASSERT_EQ(irregularity->data.accept_count, 3);
+    ASSERT_EQ(irregularity->data.accepts[0]->providers[0].feature, XTRACT_PEAK_SPECTRUM);
+    ASSERT_EQ(irregularity->data.accepts[1]->providers[0].feature, XTRACT_HARMONIC_SPECTRUM);
+    ASSERT_EQ(irregularity->data.accepts[2]->providers[0].feature, XTRACT_MAGNITUDE_SPECTRUM);
 
     ASSERT_EQ(variances->data.accept_count, 2);
     ASSERT_EQ(variances->data.accepts[0]->providers[0].feature, XTRACT_COVARIANCE_MATRIX);
     ASSERT_EQ(variances->data.accepts[1]->providers[0].feature, XTRACT_CORRELATION_MATRIX);
-
-    ASSERT_EQ(packed->data.accept_count, 2);
-    ASSERT_EQ(packed->data.accepts[0]->providers[0].feature, XTRACT_PEAK_SPECTRUM);
-    ASSERT_EQ(packed->data.accepts[1]->providers[0].feature, XTRACT_HARMONIC_SPECTRUM);
 
     ASSERT_EQ(autocorrelation->provider_count, 2);
     ASSERT_EQ(autocorrelation->providers[0].feature, XTRACT_AUTOCORRELATION);

@@ -244,15 +244,6 @@ extern "C"
      */
     int xtract_harmonic_spectrum(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
 
-    /** \brief Extract the elements of a spectrum that are not empty, as neighbours at the start of each half and in the order they had
-     * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles of which the first half holds amplitudes and the second half the respective frequencies (e.g. *result from xtract_peak_spectrum() or xtract_harmonic_spectrum()). An element whose frequency is below 0 is empty, whatever its amplitude
-     * \param N: the size of the array pointed to by *data, at least 2 and even
-     * \param *argv: a pointer to NULL
-     * \param *result: a pointer to an array of size N. The first half holds the amplitudes of the elements that are not empty in the order they have in *data, and 0 in every element after them. The second half holds the frequency of each of those amplitudes in the same element of that half, and XTRACT_EMPTY_FREQUENCY in every element after them. The number of amplitudes kept is the number of frequencies of 0 or more in the second half
-     */
-    int xtract_packed(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-
     /** \brief Extract the linear prediction coefficients of an autocorrelation by the Levinson-Durbin recursion: the coefficients a[1] to a[p] of the inverse filter A(z) = 1 + a[1] z^-1 + ... + a[p] z^-p, so that each value is predicted as minus the sum of a[k] times the value k steps before
      *
      * \param *ctx: a pointer to a context, or NULL

@@ -65,6 +65,16 @@ theorem presentBins_cast (xs : List ℚ) :
   intro bin _
   simp
 
+/-- The amplitudes of the bins that are not empty, in the order of the bins. -/
+def presentAmplitudes {α : Type*} [Field α] [LinearOrder α] (xs : List α) : List α :=
+  (presentBins xs).map Prod.fst
+
+theorem presentAmplitudes_cast (xs : List ℚ) :
+    presentAmplitudes (xs.map (↑) : List ℝ) = (presentAmplitudes xs).map (↑) := by
+  unfold presentAmplitudes
+  rw [presentBins_cast, List.map_map, List.map_map]
+  rfl
+
 /-- A reordering of the bins reorders those that are not empty. -/
 theorem presentBins_perm {xs ys : List ℝ} (h : (bins xs).Perm (bins ys)) :
     (presentBins xs).Perm (presentBins ys) :=
@@ -205,6 +215,12 @@ theorem presentBins_amplitudesTimes (level : ℝ) (xs : List ℝ) :
     presentBins (amplitudesTimes level xs) = (presentBins xs).map (Prod.map (level * ·) id) := by
   unfold presentBins
   rw [bins_amplitudesTimes, List.filter_map]
+  rfl
+
+theorem presentAmplitudes_amplitudesTimes (level : ℝ) (xs : List ℝ) :
+    presentAmplitudes (amplitudesTimes level xs) = (presentAmplitudes xs).map (level * ·) := by
+  unfold presentAmplitudes
+  rw [presentBins_amplitudesTimes, List.map_map, List.map_map]
   rfl
 
 theorem amplitudeSum_scale (bins : List (ℝ × ℝ)) (level : ℝ) :

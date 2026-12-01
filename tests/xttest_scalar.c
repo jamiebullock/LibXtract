@@ -1865,9 +1865,10 @@ UTEST(scalar, irregularity_j_of_equal_partials_is_one_over_their_number)
     /* The one difference that is not 0 is from the last partial to the 0
      * after it: 25 / (4 * 25) */
     double result = -1.0;
-    double data[] = {5.0, 5.0, 5.0, 5.0};
+    double data[] = {5.0, 5.0, 5.0, 5.0,
+                     100.0, 200.0, 300.0, 400.0};
 
-    ASSERT_EQ(xtract_irregularity_j(NULL, data, 4, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_irregularity_j(NULL, data, 8, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 0.25, EPSILON);
 }
 
@@ -1875,18 +1876,19 @@ UTEST(scalar, irregularity_j_known_value)
 {
     /* ((3 - 1)^2 + (1 - 0)^2) / (3^2 + 1^2) = 5 / 10 */
     double result = -1.0;
-    double data[] = {3.0, 1.0};
+    double data[] = {3.0, 1.0,
+                     100.0, 200.0};
 
-    ASSERT_EQ(xtract_irregularity_j(NULL, data, 2, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_irregularity_j(NULL, data, 4, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 0.5, EPSILON);
 }
 
 UTEST(scalar, irregularity_j_of_one_partial_is_one)
 {
     double result = -1.0;
-    double data[] = {0.7};
+    double data[] = {0.7, 100.0};
 
-    ASSERT_EQ(xtract_irregularity_j(NULL, data, 1, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_irregularity_j(NULL, data, 2, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 1.0, EPSILON);
 }
 
@@ -1894,24 +1896,63 @@ UTEST(scalar, irregularity_j_counts_the_fall_from_the_last_partial)
 {
     /* Up to the partial and down from it: (1 + 1) / 1 */
     double result = -1.0;
-    double data[] = {0.0, 1.0};
+    double data[] = {0.0, 1.0,
+                     100.0, 200.0};
 
-    ASSERT_EQ(xtract_irregularity_j(NULL, data, 2, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_irregularity_j(NULL, data, 4, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 2.0, EPSILON);
 }
 
 UTEST(scalar, irregularity_j_does_not_depend_on_the_level)
 {
-    const double data[4] = {1.0, 0.25, 0.5, 0.125};
-    const double louder[4] = {10.0, 2.5, 5.0, 1.25};
+    const double data[8] = {1.0, 0.25, 0.5, 0.125, 100.0, 200.0, 300.0, 400.0};
+    const double louder[8] = {10.0, 2.5, 5.0, 1.25, 100.0, 200.0, 300.0, 400.0};
     double result = -1.0;
     double result_louder = -1.0;
 
     /* (0.5625 + 0.0625 + 0.140625 + 0.015625) / 1.328125 */
-    ASSERT_EQ(xtract_irregularity_j(NULL, data, 4, NULL, &result), XTRACT_SUCCESS);
-    ASSERT_EQ(xtract_irregularity_j(NULL, louder, 4, NULL, &result_louder), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_irregularity_j(NULL, data, 8, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_irregularity_j(NULL, louder, 8, NULL, &result_louder), XTRACT_SUCCESS);
     CHECK_REL(result, 0.78125 / 1.328125, EPSILON);
     CHECK_REL(result_louder, result, 1e-12);
+}
+
+UTEST(scalar, irregularity_j_passes_over_empty_elements_wherever_they_stand)
+{
+    /* The partials of the known value above among empty elements, of which
+     * one has an amplitude left in it: ((3 - 1)^2 + 1^2) / (3^2 + 1^2) */
+    const double empty = XTRACT_EMPTY_FREQUENCY;
+    double result = -1.0;
+    double data[] = {0.0, 3.0, 7.0, 0.0, 1.0, 0.0,
+                     empty, 100.0, -0.5, empty, 200.0, empty};
+
+    ASSERT_EQ(xtract_irregularity_j(NULL, data, 12, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 0.5, EPSILON);
+}
+
+UTEST(scalar, irregularity_j_of_only_empty_elements_gives_no_result)
+{
+    const double empty = XTRACT_EMPTY_FREQUENCY;
+    double result = -1.0;
+    double data[] = {0.0, 2.0, empty, empty};
+
+    ASSERT_EQ(xtract_irregularity_j(NULL, data, 4, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+}
+
+UTEST(scalar, irregularity_j_rejects_an_odd_or_short_input)
+{
+    double data[] = {3.0, 1.0, 100.0, 200.0};
+    int lengths[] = {3, 1, 0, -2};
+    double result;
+    size_t i;
+
+    for (i = 0; i < sizeof lengths / sizeof lengths[0]; i++)
+    {
+        result = -1.0;
+        ASSERT_EQ(xtract_irregularity_j(NULL, data, lengths[i], NULL, &result), XTRACT_ARGUMENT_ERROR);
+        ASSERT_EQ(result, 0.0);
+    }
 }
 
 UTEST(scalar, flatness_db_0db)
@@ -2330,18 +2371,32 @@ UTEST(scalar, smoothness_passes_over_empty_elements_wherever_they_stand)
     CHECK_REL(result, 100.0, 1e-9);
 }
 
-UTEST(scalar, smoothness_of_a_peak_spectrum_is_that_of_its_peaks_packed)
+UTEST(scalar, smoothness_of_a_peak_spectrum_is_that_of_its_peaks_alone)
 {
     double bins[12] = {0.1, 0.9, 0.2, 0.1, 0.5, 0.3, 0.7, 0.2, 0.1, 0.6, 0.2, 0.1};
     double peak_argv[2] = {100.0, 0.0};
-    double peaks[24], packed[24];
+    double peaks[24], amplitudes[12], frequencies[12], alone[24];
     double sparse = 0.0, together = 1.0;
+    int n, count = 0;
 
     ASSERT_EQ(xtract_peak_spectrum(NULL, bins, 12, peak_argv, peaks), XTRACT_SUCCESS);
-    ASSERT_EQ(xtract_packed(NULL, peaks, 24, NULL, packed), XTRACT_SUCCESS);
+    for (n = 0; n < 12; n++)
+    {
+        if (peaks[12 + n] == XTRACT_EMPTY_FREQUENCY)
+            continue;
+        amplitudes[count] = peaks[n];
+        frequencies[count] = peaks[12 + n];
+        count++;
+    }
+    for (n = 0; n < count; n++)
+    {
+        alone[n] = amplitudes[n];
+        alone[count + n] = frequencies[n];
+    }
     ASSERT_EQ(xtract_smoothness(NULL, peaks, 24, NULL, &sparse), XTRACT_SUCCESS);
-    ASSERT_EQ(xtract_smoothness(NULL, packed, 24, NULL, &together), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_smoothness(NULL, alone, 2 * count, NULL, &together), XTRACT_SUCCESS);
 
+    ASSERT_LT(count, 12);
     ASSERT_GT(sparse, 0.0);
     ASSERT_EQ(sparse, together);
 }
@@ -2416,28 +2471,23 @@ UTEST(scalar, spectral_slope_known_value)
     CHECK_REL(result, 1.0 / 600.0, 1e-9);
 }
 
-UTEST(scalar, spectral_slope_of_packed_peaks_is_that_of_the_peaks_alone)
+UTEST(scalar, spectral_slope_of_peaks_among_empty_elements_is_that_of_the_peaks_alone)
 {
     /* Three peaks among empty elements, the first element one of them, as
-     * xtract_peak_spectrum() gives them. xtract_packed() moves the peaks to
-     * the start and leaves the empty elements after them. No empty element
-     * holds a point of the line, wherever it stands. */
+     * xtract_peak_spectrum() gives them. No empty element holds a point of
+     * the line. */
     const double empty = XTRACT_EMPTY_FREQUENCY;
     double sparse[] = {0.0, 3.0, 0.0, 2.0, 0.0, 0.0, 0.5, 0.0,
                        empty, 100.0, empty, 250.0, empty, empty, 700.0, empty};
     double peaks[] = {3.0, 2.0, 0.5,
                       100.0, 250.0, 700.0};
-    double packed[16];
-    double alone = 0.0, among = 0.0, result = 0.0;
+    double alone = 0.0, among = 0.0;
 
-    ASSERT_EQ(xtract_packed(NULL, sparse, 16, NULL, packed), XTRACT_SUCCESS);
     ASSERT_EQ(xtract_spectral_slope(NULL, peaks, 6, NULL, &alone), XTRACT_SUCCESS);
     ASSERT_EQ(xtract_spectral_slope(NULL, sparse, 16, NULL, &among), XTRACT_SUCCESS);
-    ASSERT_EQ(xtract_spectral_slope(NULL, packed, 16, NULL, &result), XTRACT_SUCCESS);
 
     ASSERT_LT(alone, 0.0);
     CHECK_REL(among, alone, 1e-12);
-    CHECK_REL(result, alone, 1e-12);
 }
 
 UTEST(scalar, spectral_slope_takes_any_frequency_below_0_as_an_empty_element)
@@ -3324,16 +3374,17 @@ UTEST(scalar, flatness_stability_all_zero)
 
 /* The tristimulus features divide the sum of the harmonics into three parts
  * by harmonic number: the first harmonic, the second to the fourth, and the
- * fifth upwards. The input is the harmonics in order, element 0 the first.
- * The six harmonics below sum to 17 and the three parts hold 4, 3 + 2 + 1 = 6
- * and 5 + 2 = 7. */
-static const double TRISTIMULUS_HARMONICS[6] = {4.0, 3.0, 2.0, 1.0, 5.0, 2.0};
+ * fifth upwards. The input is the coefficients of the harmonics in order,
+ * then their frequencies. The six harmonics below sum to 17 and the three
+ * parts hold 4, 3 + 2 + 1 = 6 and 5 + 2 = 7. */
+static const double TRISTIMULUS_HARMONICS[12] = {4.0, 3.0, 2.0, 1.0, 5.0, 2.0,
+                                                 100.0, 200.0, 300.0, 400.0, 500.0, 600.0};
 
 UTEST(scalar, tristimulus_1_is_the_part_of_the_sum_in_the_first_harmonic)
 {
     double result = -1.0;
 
-    ASSERT_EQ(xtract_tristimulus_1(NULL, TRISTIMULUS_HARMONICS, 6, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_tristimulus_1(NULL, TRISTIMULUS_HARMONICS, 12, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 4.0 / 17.0, EPSILON);
 }
 
@@ -3341,7 +3392,7 @@ UTEST(scalar, tristimulus_2_is_the_part_of_the_sum_in_harmonics_two_to_four)
 {
     double result = -1.0;
 
-    ASSERT_EQ(xtract_tristimulus_2(NULL, TRISTIMULUS_HARMONICS, 6, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_tristimulus_2(NULL, TRISTIMULUS_HARMONICS, 12, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 6.0 / 17.0, EPSILON);
 }
 
@@ -3349,7 +3400,7 @@ UTEST(scalar, tristimulus_3_is_the_part_of_the_sum_in_harmonics_five_and_above)
 {
     double result = -1.0;
 
-    ASSERT_EQ(xtract_tristimulus_3(NULL, TRISTIMULUS_HARMONICS, 6, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_tristimulus_3(NULL, TRISTIMULUS_HARMONICS, 12, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 7.0 / 17.0, EPSILON);
 }
 
@@ -3357,83 +3408,97 @@ UTEST(scalar, tristimulus_parts_sum_to_one)
 {
     double t1 = 0.0, t2 = 0.0, t3 = 0.0;
 
-    ASSERT_EQ(xtract_tristimulus_1(NULL, TRISTIMULUS_HARMONICS, 6, NULL, &t1), XTRACT_SUCCESS);
-    ASSERT_EQ(xtract_tristimulus_2(NULL, TRISTIMULUS_HARMONICS, 6, NULL, &t2), XTRACT_SUCCESS);
-    ASSERT_EQ(xtract_tristimulus_3(NULL, TRISTIMULUS_HARMONICS, 6, NULL, &t3), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_tristimulus_1(NULL, TRISTIMULUS_HARMONICS, 12, NULL, &t1), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_tristimulus_2(NULL, TRISTIMULUS_HARMONICS, 12, NULL, &t2), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_tristimulus_3(NULL, TRISTIMULUS_HARMONICS, 12, NULL, &t3), XTRACT_SUCCESS);
     CHECK_REL(t1 + t2 + t3, 1.0, EPSILON);
 }
 
 UTEST(scalar, tristimulus_takes_fewer_harmonics_than_a_part_spans)
 {
     /* Three harmonics: the second part holds the second and third. */
-    double data[] = {4.0, 3.0, 2.0};
+    double data[] = {4.0, 3.0, 2.0,
+                     100.0, 200.0, 300.0};
+    double fundamental[] = {4.0, 100.0};
     double result = -1.0;
 
-    ASSERT_EQ(xtract_tristimulus_2(NULL, data, 3, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_tristimulus_2(NULL, data, 6, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 5.0 / 9.0, EPSILON);
 
-    ASSERT_EQ(xtract_tristimulus_1(NULL, data, 1, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_tristimulus_1(NULL, fundamental, 2, NULL, &result), XTRACT_SUCCESS);
     ASSERT_EQ(result, 1.0);
 }
 
-UTEST(scalar, tristimulus_is_not_changed_by_the_elements_of_0_after_the_harmonics)
+UTEST(scalar, tristimulus_passes_over_empty_elements_wherever_they_stand)
 {
-    /* The first half of what xtract_packed() gives for six harmonics in an
-     * array of ten. */
-    double data[] = {4.0, 3.0, 2.0, 1.0, 5.0, 2.0, 0.0, 0.0, 0.0, 0.0};
+    /* The six harmonics above among empty elements, of which one has an
+     * amplitude left in it. */
+    const double empty = XTRACT_EMPTY_FREQUENCY;
+    double data[] = {0.0, 4.0, 3.0, 9.0, 2.0, 1.0, 0.0, 5.0, 2.0, 0.0,
+                     empty, 100.0, 200.0, empty, 300.0, 400.0, -0.5, 500.0, 600.0, empty};
     double result = -1.0;
 
-    ASSERT_EQ(xtract_tristimulus_1(NULL, data, 10, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_tristimulus_1(NULL, data, 20, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 4.0 / 17.0, EPSILON);
-    ASSERT_EQ(xtract_tristimulus_2(NULL, data, 10, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_tristimulus_2(NULL, data, 20, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 6.0 / 17.0, EPSILON);
-    ASSERT_EQ(xtract_tristimulus_3(NULL, data, 10, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_tristimulus_3(NULL, data, 20, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 7.0 / 17.0, EPSILON);
 }
 
 UTEST(scalar, tristimulus_gives_no_result_when_its_part_or_the_sum_is_0)
 {
-    double no_fundamental[] = {0.0, 3.0, 2.0, 1.0, 5.0, 2.0};
-    double no_middle[] = {4.0, 0.0, 0.0, 0.0, 5.0, 2.0};
-    double four_harmonics[] = {4.0, 3.0, 2.0, 1.0};
-    double silent[] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+    double no_fundamental[] = {0.0, 3.0, 2.0, 1.0, 5.0, 2.0,
+                               100.0, 200.0, 300.0, 400.0, 500.0, 600.0};
+    double no_middle[] = {4.0, 0.0, 0.0, 0.0, 5.0, 2.0,
+                          100.0, 200.0, 300.0, 400.0, 500.0, 600.0};
+    double four_harmonics[] = {4.0, 3.0, 2.0, 1.0,
+                               100.0, 200.0, 300.0, 400.0};
+    double silent[] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                       100.0, 200.0, 300.0, 400.0, 500.0, 600.0};
     double result = -1.0;
 
-    ASSERT_EQ(xtract_tristimulus_1(NULL, no_fundamental, 6, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_tristimulus_1(NULL, no_fundamental, 12, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
     result = -1.0;
-    ASSERT_EQ(xtract_tristimulus_2(NULL, no_middle, 6, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_tristimulus_2(NULL, no_middle, 12, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
     result = -1.0;
-    ASSERT_EQ(xtract_tristimulus_3(NULL, four_harmonics, 4, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_tristimulus_3(NULL, four_harmonics, 8, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
     result = -1.0;
-    ASSERT_EQ(xtract_tristimulus_1(NULL, silent, 6, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_tristimulus_1(NULL, silent, 12, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
     result = -1.0;
-    ASSERT_EQ(xtract_tristimulus_2(NULL, silent, 6, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_tristimulus_2(NULL, silent, 12, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
     result = -1.0;
-    ASSERT_EQ(xtract_tristimulus_3(NULL, silent, 6, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_tristimulus_3(NULL, silent, 12, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
 }
 
-UTEST(scalar, tristimulus_and_odd_even_ratio_reject_an_empty_input)
+UTEST(scalar, tristimulus_and_odd_even_ratio_reject_an_odd_or_short_input)
 {
-    double data[] = {4.0, 3.0};
-    double result = -1.0;
+    double data[] = {4.0, 3.0, 100.0, 200.0};
+    int lengths[] = {3, 1, 0, -2};
+    double result;
+    size_t i;
 
-    ASSERT_EQ(xtract_tristimulus_1(NULL, data, 0, NULL, &result), XTRACT_ARGUMENT_ERROR);
-    ASSERT_EQ(result, 0.0);
-    result = -1.0;
-    ASSERT_EQ(xtract_tristimulus_2(NULL, data, 0, NULL, &result), XTRACT_ARGUMENT_ERROR);
-    ASSERT_EQ(result, 0.0);
-    result = -1.0;
-    ASSERT_EQ(xtract_tristimulus_3(NULL, data, -1, NULL, &result), XTRACT_ARGUMENT_ERROR);
-    ASSERT_EQ(result, 0.0);
-    result = -1.0;
-    ASSERT_EQ(xtract_odd_even_ratio(NULL, data, 0, NULL, &result), XTRACT_ARGUMENT_ERROR);
-    ASSERT_EQ(result, 0.0);
+    for (i = 0; i < sizeof lengths / sizeof lengths[0]; i++)
+    {
+        result = -1.0;
+        ASSERT_EQ(xtract_tristimulus_1(NULL, data, lengths[i], NULL, &result), XTRACT_ARGUMENT_ERROR);
+        ASSERT_EQ(result, 0.0);
+        result = -1.0;
+        ASSERT_EQ(xtract_tristimulus_2(NULL, data, lengths[i], NULL, &result), XTRACT_ARGUMENT_ERROR);
+        ASSERT_EQ(result, 0.0);
+        result = -1.0;
+        ASSERT_EQ(xtract_tristimulus_3(NULL, data, lengths[i], NULL, &result), XTRACT_ARGUMENT_ERROR);
+        ASSERT_EQ(result, 0.0);
+        result = -1.0;
+        ASSERT_EQ(xtract_odd_even_ratio(NULL, data, lengths[i], NULL, &result), XTRACT_ARGUMENT_ERROR);
+        ASSERT_EQ(result, 0.0);
+    }
 }
 
 /* ===== xtract_odd_even_ratio ===== */
@@ -3442,57 +3507,74 @@ UTEST(scalar, odd_even_ratio_divides_the_odd_harmonics_by_the_even_ones)
 {
     /* Harmonics 1, 3 and 5: 3.0 + 2.0 + 1.0 = 6.0
      * Harmonics 2 and 4: 0.5 + 0.25 = 0.75 */
-    double data[] = {3.0, 0.5, 2.0, 0.25, 1.0};
+    double data[] = {3.0, 0.5, 2.0, 0.25, 1.0,
+                     100.0, 200.0, 300.0, 400.0, 500.0};
     double result = 0.0;
 
-    ASSERT_EQ(xtract_odd_even_ratio(NULL, data, 5, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_odd_even_ratio(NULL, data, 10, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 8.0, EPSILON);
 }
 
-UTEST(scalar, odd_even_ratio_is_not_changed_by_the_elements_of_0_after_the_harmonics)
+UTEST(scalar, odd_even_ratio_passes_over_empty_elements_wherever_they_stand)
 {
-    double data[] = {3.0, 0.5, 2.0, 0.25, 1.0, 0.0, 0.0, 0.0};
+    /* The five harmonics above among empty elements, of which one has an
+     * amplitude left in it. */
+    const double empty = XTRACT_EMPTY_FREQUENCY;
+    double data[] = {0.0, 3.0, 0.5, 9.0, 2.0, 0.25, 0.0, 1.0,
+                     empty, 100.0, 200.0, -0.5, 300.0, 400.0, empty, 500.0};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_odd_even_ratio(NULL, data, 16, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 8.0, EPSILON);
+}
+
+UTEST(scalar, odd_even_ratio_counts_a_harmonic_of_0_at_a_frequency)
+{
+    /* Harmonics 1 and 3: 3.0 + 0.5; harmonics 2 and 4: 0.0 + 2.0 */
+    double data[] = {3.0, 0.0, 0.5, 2.0,
+                     100.0, 200.0, 300.0, 400.0};
     double result = 0.0;
 
     ASSERT_EQ(xtract_odd_even_ratio(NULL, data, 8, NULL, &result), XTRACT_SUCCESS);
-    CHECK_REL(result, 8.0, EPSILON);
+    CHECK_REL(result, 1.75, EPSILON);
 }
 
 UTEST(scalar, odd_even_ratio_gives_no_result_when_either_sum_is_0)
 {
-    double one_harmonic[] = {3.0};
-    double no_odd[] = {0.0, 0.5, 0.0, 0.25};
-    double no_even[] = {3.0, 0.0, 2.0, 0.0};
+    double one_harmonic[] = {3.0, 100.0};
+    double no_odd[] = {0.0, 0.5, 0.0, 0.25,
+                       100.0, 200.0, 300.0, 400.0};
+    double no_even[] = {3.0, 0.0, 2.0, 0.0,
+                        100.0, 200.0, 300.0, 400.0};
     double result = -1.0;
 
-    ASSERT_EQ(xtract_odd_even_ratio(NULL, one_harmonic, 1, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_odd_even_ratio(NULL, one_harmonic, 2, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
     result = -1.0;
-    ASSERT_EQ(xtract_odd_even_ratio(NULL, no_odd, 4, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_odd_even_ratio(NULL, no_odd, 8, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
     result = -1.0;
-    ASSERT_EQ(xtract_odd_even_ratio(NULL, no_even, 4, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_odd_even_ratio(NULL, no_even, 8, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
 }
 
-UTEST(scalar, tristimulus_and_odd_even_ratio_of_a_packed_harmonic_spectrum)
+UTEST(scalar, tristimulus_and_odd_even_ratio_of_a_harmonic_spectrum)
 {
     /* Bins 100 Hz apart and a fundamental of 200 Hz: harmonics of 1, 0.5
      * and 0.25 at bins 2, 4 and 6. */
     double spectrum[16] = {0.0, 0.2, 1.0, 0.2, 0.5, 0.2, 0.25, 0.2,
                            0.0, 100.0, 200.0, 300.0, 400.0, 500.0, 600.0, 700.0};
-    double harmonics[16], packed[16];
+    double harmonics[16];
     double argv[2] = {200.0, 0.2};
     double result = 0.0;
 
     ASSERT_EQ(xtract_harmonic_spectrum(NULL, spectrum, 16, argv, harmonics), XTRACT_SUCCESS);
-    ASSERT_EQ(xtract_packed(NULL, harmonics, 16, NULL, packed), XTRACT_SUCCESS);
 
-    ASSERT_EQ(xtract_tristimulus_1(NULL, packed, 8, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_tristimulus_1(NULL, harmonics, 16, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 1.0 / 1.75, EPSILON);
-    ASSERT_EQ(xtract_tristimulus_2(NULL, packed, 8, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_tristimulus_2(NULL, harmonics, 16, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 0.75 / 1.75, EPSILON);
-    ASSERT_EQ(xtract_odd_even_ratio(NULL, packed, 8, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_odd_even_ratio(NULL, harmonics, 16, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 1.25 / 0.5, EPSILON);
 }
 
@@ -3707,7 +3789,6 @@ UTEST(scalar, magnitude_features_reject_too_few_elements_and_a_null_argv)
     double threshold = 0.0;
     double result;
 
-    ASSERT_REJECTED(xtract_irregularity_j(NULL, data, 0, NULL, &result));
     ASSERT_REJECTED(xtract_zcr(NULL, data, 0, NULL, &result));
     ASSERT_REJECTED(xtract_flatness(NULL, data, 0, NULL, &result));
     ASSERT_REJECTED(xtract_rms_amplitude(NULL, data, 0, NULL, &result));
@@ -3717,7 +3798,6 @@ UTEST(scalar, magnitude_features_reject_too_few_elements_and_a_null_argv)
     ASSERT_REJECTED(xtract_lowest_value(NULL, data, 3, NULL, &result));
     ASSERT_REJECTED(xtract_peak(NULL, data, 3, NULL, &result));
 
-    ASSERT_EQ(xtract_irregularity_j(NULL, data, 1, NULL, &result), XTRACT_SUCCESS);
     ASSERT_EQ(xtract_zcr(NULL, data, 1, NULL, &result), XTRACT_SUCCESS);
     ASSERT_EQ(xtract_flatness(NULL, data, 1, NULL, &result), XTRACT_SUCCESS);
     ASSERT_EQ(xtract_rms_amplitude(NULL, data, 1, NULL, &result), XTRACT_SUCCESS);

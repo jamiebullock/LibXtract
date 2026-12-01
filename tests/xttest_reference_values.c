@@ -680,21 +680,6 @@ static const double series_forty_coefficients_cycle_cycle[8] = {
 
 static const xttest_reference_series series_forty_coefficients_cycle = {.name = "forty_coefficients_cycle", .prefix = NULL, .prefix_count = 0, .cycle = series_forty_coefficients_cycle_cycle, .cycle_count = 8, .repeats = 5};
 
-static const double series_six_bins_two_of_them_empty_prefix[12] = {
-    0.0, 2.5, 0.0, -1.0, 0.25, 3.0, -1.0, 250.0,
-    375.0, 500.0, 625.0, -0.5};
-
-static const xttest_reference_series series_six_bins_two_of_them_empty = {.name = "six_bins_two_of_them_empty", .prefix = series_six_bins_two_of_them_empty_prefix, .prefix_count = 12, .cycle = NULL, .cycle_count = 0, .repeats = 0};
-
-static const double series_twenty_bins_cycle_with_empty_bins_prefix[40] = {
-    0.29999999999999999, 0.0, 0.69999999999999996, 0.050000000000000003, 0.0, 0.29999999999999999, 0.0, 0.69999999999999996,
-    0.050000000000000003, 0.0, 0.29999999999999999, 0.0, 0.69999999999999996, 0.050000000000000003, 0.0, 0.29999999999999999,
-    0.0, 0.69999999999999996, 0.050000000000000003, 0.0, 55.125, -1.0, 165.375, 220.5,
-    -1.0, 330.75, -1.0, 441.0, 496.125, -1.0, 606.375, -1.0,
-    716.625, 771.75, -1.0, 882.0, -1.0, 992.25, 1047.375, -1.0};
-
-static const xttest_reference_series series_twenty_bins_cycle_with_empty_bins = {.name = "twenty_bins_cycle_with_empty_bins", .prefix = series_twenty_bins_cycle_with_empty_bins_prefix, .prefix_count = 40, .cycle = NULL, .cycle_count = 0, .repeats = 0};
-
 static const double series_sixteen_whole_numbers_of_period_5_prefix[16] = {
     6.0, -5.0, -10.0, -4.0, 2.0, 6.0, -5.0, -9.0,
     -4.0, 2.0, 5.0, -5.0, -9.0, -4.0, 2.0, 6.0};
@@ -831,6 +816,119 @@ static const double series_decaying_spectrum_128_bins_prefix[256] = {
     20671.875, 20844.140625, 21016.40625, 21188.671875, 21360.9375, 21533.203125, 21705.46875, 21877.734375};
 
 static const xttest_reference_series series_decaying_spectrum_128_bins = {.name = "decaying_spectrum_128_bins", .prefix = series_decaying_spectrum_128_bins_prefix, .prefix_count = 256, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_harmonic_spectrum_with_a_zero_prefix[32] = {
+    0.0, 0.0, 6.0, 0.0, 3.0, 0.0, 0.0, 1.0,
+    2.5, 0.0, 1.5, 0.0, 0.25, 0.0, 2.75, 0.0,
+    -1.0, -1.0, 100.0, -1.0, 200.0, -1.0, 300.0, -1.0,
+    400.0, -1.0, 500.0, -1.0, 600.0, -1.0, 700.0, -1.0};
+
+static const xttest_reference_series series_harmonic_spectrum_with_a_zero = {.name = "harmonic_spectrum_with_a_zero", .prefix = series_harmonic_spectrum_with_a_zero_prefix, .prefix_count = 32, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_falling_harmonics_between_empty_bins_prefix[802] = {
+    0.0, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, 0.0, 0.90000000000000002, 0.0, 0.69999999999999996, 0.0, 0.5, 0.0,
+    0.29999999999999999, 0.0, 0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.10000000000000001, 0.0,
+    0.050000000000000003, -1.0, -1.0, 110.0, -1.0, 220.0, -1.0, 330.0,
+    -1.0, 440.0, -1.0, 550.0, -1.0, 660.0, -1.0, 770.0,
+    -1.0, 880.0, -1.0, 990.0, -1.0, 1100.0, -1.0, 1210.0,
+    -1.0, 1320.0, -1.0, 1430.0, -1.0, 1540.0, -1.0, 1650.0,
+    -1.0, 1760.0, -1.0, 1870.0, -1.0, 1980.0, -1.0, 2090.0,
+    -1.0, 2200.0, -1.0, 2310.0, -1.0, 2420.0, -1.0, 2530.0,
+    -1.0, 2640.0, -1.0, 2750.0, -1.0, 2860.0, -1.0, 2970.0,
+    -1.0, 3080.0, -1.0, 3190.0, -1.0, 3300.0, -1.0, 3410.0,
+    -1.0, 3520.0, -1.0, 3630.0, -1.0, 3740.0, -1.0, 3850.0,
+    -1.0, 3960.0, -1.0, 4070.0, -1.0, 4180.0, -1.0, 4290.0,
+    -1.0, 4400.0, -1.0, 4510.0, -1.0, 4620.0, -1.0, 4730.0,
+    -1.0, 4840.0, -1.0, 4950.0, -1.0, 5060.0, -1.0, 5170.0,
+    -1.0, 5280.0, -1.0, 5390.0, -1.0, 5500.0, -1.0, 5610.0,
+    -1.0, 5720.0, -1.0, 5830.0, -1.0, 5940.0, -1.0, 6050.0,
+    -1.0, 6160.0, -1.0, 6270.0, -1.0, 6380.0, -1.0, 6490.0,
+    -1.0, 6600.0, -1.0, 6710.0, -1.0, 6820.0, -1.0, 6930.0,
+    -1.0, 7040.0, -1.0, 7150.0, -1.0, 7260.0, -1.0, 7370.0,
+    -1.0, 7480.0, -1.0, 7590.0, -1.0, 7700.0, -1.0, 7810.0,
+    -1.0, 7920.0, -1.0, 8030.0, -1.0, 8140.0, -1.0, 8250.0,
+    -1.0, 8360.0, -1.0, 8470.0, -1.0, 8580.0, -1.0, 8690.0,
+    -1.0, 8800.0, -1.0, 8910.0, -1.0, 9020.0, -1.0, 9130.0,
+    -1.0, 9240.0, -1.0, 9350.0, -1.0, 9460.0, -1.0, 9570.0,
+    -1.0, 9680.0, -1.0, 9790.0, -1.0, 9900.0, -1.0, 10010.0,
+    -1.0, 10120.0, -1.0, 10230.0, -1.0, 10340.0, -1.0, 10450.0,
+    -1.0, 10560.0, -1.0, 10670.0, -1.0, 10780.0, -1.0, 10890.0,
+    -1.0, 11000.0, -1.0, 11110.0, -1.0, 11220.0, -1.0, 11330.0,
+    -1.0, 11440.0, -1.0, 11550.0, -1.0, 11660.0, -1.0, 11770.0,
+    -1.0, 11880.0, -1.0, 11990.0, -1.0, 12100.0, -1.0, 12210.0,
+    -1.0, 12320.0, -1.0, 12430.0, -1.0, 12540.0, -1.0, 12650.0,
+    -1.0, 12760.0, -1.0, 12870.0, -1.0, 12980.0, -1.0, 13090.0,
+    -1.0, 13200.0, -1.0, 13310.0, -1.0, 13420.0, -1.0, 13530.0,
+    -1.0, 13640.0, -1.0, 13750.0, -1.0, 13860.0, -1.0, 13970.0,
+    -1.0, 14080.0, -1.0, 14190.0, -1.0, 14300.0, -1.0, 14410.0,
+    -1.0, 14520.0, -1.0, 14630.0, -1.0, 14740.0, -1.0, 14850.0,
+    -1.0, 14960.0, -1.0, 15070.0, -1.0, 15180.0, -1.0, 15290.0,
+    -1.0, 15400.0, -1.0, 15510.0, -1.0, 15620.0, -1.0, 15730.0,
+    -1.0, 15840.0, -1.0, 15950.0, -1.0, 16060.0, -1.0, 16170.0,
+    -1.0, 16280.0, -1.0, 16390.0, -1.0, 16500.0, -1.0, 16610.0,
+    -1.0, 16720.0, -1.0, 16830.0, -1.0, 16940.0, -1.0, 17050.0,
+    -1.0, 17160.0, -1.0, 17270.0, -1.0, 17380.0, -1.0, 17490.0,
+    -1.0, 17600.0, -1.0, 17710.0, -1.0, 17820.0, -1.0, 17930.0,
+    -1.0, 18040.0, -1.0, 18150.0, -1.0, 18260.0, -1.0, 18370.0,
+    -1.0, 18480.0, -1.0, 18590.0, -1.0, 18700.0, -1.0, 18810.0,
+    -1.0, 18920.0, -1.0, 19030.0, -1.0, 19140.0, -1.0, 19250.0,
+    -1.0, 19360.0, -1.0, 19470.0, -1.0, 19580.0, -1.0, 19690.0,
+    -1.0, 19800.0, -1.0, 19910.0, -1.0, 20020.0, -1.0, 20130.0,
+    -1.0, 20240.0, -1.0, 20350.0, -1.0, 20460.0, -1.0, 20570.0,
+    -1.0, 20680.0, -1.0, 20790.0, -1.0, 20900.0, -1.0, 21010.0,
+    -1.0, 21120.0, -1.0, 21230.0, -1.0, 21340.0, -1.0, 21450.0,
+    -1.0, 21560.0, -1.0, 21670.0, -1.0, 21780.0, -1.0, 21890.0,
+    -1.0, 22000.0};
+
+static const xttest_reference_series series_falling_harmonics_between_empty_bins = {.name = "falling_harmonics_between_empty_bins", .prefix = series_falling_harmonics_between_empty_bins_prefix, .prefix_count = 802, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
 static const double series_harmonics_with_a_zero_prefix[7] = {
     6.0, 3.0, 0.0, 2.5, 1.5, 0.25, 2.75};
@@ -1521,17 +1619,13 @@ static const double arguments_lean_peaks_0[] = {172.265625, 25.0};
 static const double expected_lean_peaks_0[] = {0.0, 0.0, 4.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 4.125, 0.0, -1.0, -1.0, 344.53125, -1.0, -1.0, 861.328125, -1.0, -1.0, -1.0, -1.0, 1765.72265625, -1.0};
 static const double arguments_lean_peaks_1[] = {0.025000000000000001, 70.0};
 static const double expected_lean_peaks_1[] = {0.0, 0.8041666666666667, 0.0, 0.0, 0.95937499999999998, 0.0, 0.0, 0.0, 0.0, 0.8041666666666667, 0.0, 0.0, 0.95937499999999998, 0.0, 0.0, 0.0, 0.0, 0.8041666666666667, 0.0, 0.0, 0.95937499999999998, 0.0, 0.0, 0.0, 0.0, 0.8041666666666667, 0.0, 0.0, 0.95937499999999998, 0.0, 0.0, 0.0, 0.0, 0.8041666666666667, 0.0, 0.0, 0.95937499999999998, 0.0, 0.0, 0.0, -1.0, 0.022916666666666669, -1.0, -1.0, 0.096875000000000003, -1.0, -1.0, -1.0, -1.0, 0.22291666666666668, -1.0, -1.0, 0.296875, -1.0, -1.0, -1.0, -1.0, 0.42291666666666666, -1.0, -1.0, 0.49687500000000001, -1.0, -1.0, -1.0, -1.0, 0.62291666666666667, -1.0, -1.0, 0.69687500000000002, -1.0, -1.0, -1.0, -1.0, 0.82291666666666674, -1.0, -1.0, 0.89687500000000009, -1.0, -1.0, -1.0};
-static const double expected_lean_peaks_2[] = {2.5, 0.0, -1.0, 0.25, 0.0, 0.0, 250.0, 375.0, 500.0, 625.0, -1.0, -1.0};
-static const double expected_lean_peaks_3[] = {0.29999999999999999, 0.69999999999999996, 0.050000000000000003, 0.29999999999999999, 0.69999999999999996, 0.050000000000000003, 0.29999999999999999, 0.69999999999999996, 0.050000000000000003, 0.29999999999999999, 0.69999999999999996, 0.050000000000000003, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 55.125, 165.375, 220.5, 330.75, 441.0, 496.125, 606.375, 716.625, 771.75, 882.0, 992.25, 1047.375, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0};
 
 static const xttest_reference_record records_lean_peaks[] = {
     {.feature = XTRACT_PEAK_SPECTRUM, .series = &series_twelve_coefficients_with_peaks, .arguments = arguments_lean_peaks_0, .expected = expected_lean_peaks_0, .expected_count = 24, .tolerance = 0.0},
     {.feature = XTRACT_PEAK_SPECTRUM, .series = &series_forty_coefficients_cycle, .arguments = arguments_lean_peaks_1, .expected = expected_lean_peaks_1, .expected_count = 80, .tolerance = 3.34e-16},
-    {.feature = XTRACT_PACKED, .series = &series_six_bins_two_of_them_empty, .arguments = NULL, .expected = expected_lean_peaks_2, .expected_count = 12, .tolerance = 0.0},
-    {.feature = XTRACT_PACKED, .series = &series_twenty_bins_cycle_with_empty_bins, .arguments = NULL, .expected = expected_lean_peaks_3, .expected_count = 40, .tolerance = 0.0},
 };
 
-static const xttest_reference_source source_lean_peaks = {.id = "lean_peaks", .name = "Theorems about the definitions of the peaks of a spectrum, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_peaks};
+static const xttest_reference_source source_lean_peaks = {.id = "lean_peaks", .name = "Theorems about the definitions of the peaks of a spectrum, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_peaks};
 
 static const double arguments_lean_pitch_0[] = {8000};
 static const double expected_lean_pitch_0[] = {1623.1884057971015};
@@ -1688,30 +1782,30 @@ static const double expected_lean_spectral_shape_1[] = {0.34375};
 static const double expected_lean_spectral_shape_2[] = {0.28125};
 static const double expected_lean_spectral_shape_3[] = {1.7826086956521738};
 static const double expected_lean_spectral_shape_4[] = {0.66462167689161555};
-static const double arguments_lean_spectral_shape_5[] = {172.265625, 71.875};
-static const double expected_lean_spectral_shape_5[] = {516.796875};
-static const double expected_lean_spectral_shape_6[] = {0.0025263157894736842};
-static const double expected_lean_spectral_shape_7[] = {0.0042105263157894736};
-static const double expected_lean_spectral_shape_8[] = {0.99326315789473685};
-static const double expected_lean_spectral_shape_9[] = {1.4782608695652175};
-static const double expected_lean_spectral_shape_10[] = {0.50469309838472842};
+static const double expected_lean_spectral_shape_5[] = {0.012631578947368421};
+static const double expected_lean_spectral_shape_6[] = {0.021052631578947368};
+static const double expected_lean_spectral_shape_7[] = {0.96631578947368424};
+static const double expected_lean_spectral_shape_8[] = {1.4782608695652175};
+static const double expected_lean_spectral_shape_9[] = {0.49116005873715129};
+static const double arguments_lean_spectral_shape_10[] = {172.265625, 71.875};
+static const double expected_lean_spectral_shape_10[] = {516.796875};
 static const double arguments_lean_spectral_shape_11[] = {24.0, 95.0};
 static const double expected_lean_spectral_shape_11[] = {22728.0};
 static const double expected_lean_spectral_shape_12[] = {0.00025000000000000001};
 static const double expected_lean_spectral_shape_13[] = {-2.5277684622846678e-06};
 
 static const xttest_reference_record records_lean_spectral_shape[] = {
-    {.feature = XTRACT_TRISTIMULUS_1, .series = &series_harmonics_with_a_zero, .arguments = NULL, .expected = expected_lean_spectral_shape_0, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_TRISTIMULUS_2, .series = &series_harmonics_with_a_zero, .arguments = NULL, .expected = expected_lean_spectral_shape_1, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_TRISTIMULUS_3, .series = &series_harmonics_with_a_zero, .arguments = NULL, .expected = expected_lean_spectral_shape_2, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_ODD_EVEN_RATIO, .series = &series_harmonics_with_a_zero, .arguments = NULL, .expected = expected_lean_spectral_shape_3, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_IRREGULARITY_J, .series = &series_harmonics_with_a_zero, .arguments = NULL, .expected = expected_lean_spectral_shape_4, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_ROLLOFF, .series = &series_harmonics_with_a_zero, .arguments = arguments_lean_spectral_shape_5, .expected = expected_lean_spectral_shape_5, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_TRISTIMULUS_1, .series = &series_falling_harmonics_cycle, .arguments = NULL, .expected = expected_lean_spectral_shape_6, .expected_count = 1, .tolerance = 1.12e-13},
-    {.feature = XTRACT_TRISTIMULUS_2, .series = &series_falling_harmonics_cycle, .arguments = NULL, .expected = expected_lean_spectral_shape_7, .expected_count = 1, .tolerance = 1.12e-13},
-    {.feature = XTRACT_TRISTIMULUS_3, .series = &series_falling_harmonics_cycle, .arguments = NULL, .expected = expected_lean_spectral_shape_8, .expected_count = 1, .tolerance = 2.2199999999999999e-13},
-    {.feature = XTRACT_ODD_EVEN_RATIO, .series = &series_falling_harmonics_cycle, .arguments = NULL, .expected = expected_lean_spectral_shape_9, .expected_count = 1, .tolerance = 1.12e-13},
-    {.feature = XTRACT_IRREGULARITY_J, .series = &series_falling_harmonics_cycle, .arguments = NULL, .expected = expected_lean_spectral_shape_10, .expected_count = 1, .tolerance = 2.2300000000000001e-13},
+    {.feature = XTRACT_TRISTIMULUS_1, .series = &series_harmonic_spectrum_with_a_zero, .arguments = NULL, .expected = expected_lean_spectral_shape_0, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_TRISTIMULUS_2, .series = &series_harmonic_spectrum_with_a_zero, .arguments = NULL, .expected = expected_lean_spectral_shape_1, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_TRISTIMULUS_3, .series = &series_harmonic_spectrum_with_a_zero, .arguments = NULL, .expected = expected_lean_spectral_shape_2, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_ODD_EVEN_RATIO, .series = &series_harmonic_spectrum_with_a_zero, .arguments = NULL, .expected = expected_lean_spectral_shape_3, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_IRREGULARITY_J, .series = &series_harmonic_spectrum_with_a_zero, .arguments = NULL, .expected = expected_lean_spectral_shape_4, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_TRISTIMULUS_1, .series = &series_falling_harmonics_between_empty_bins, .arguments = NULL, .expected = expected_lean_spectral_shape_5, .expected_count = 1, .tolerance = 2.2400000000000001e-14},
+    {.feature = XTRACT_TRISTIMULUS_2, .series = &series_falling_harmonics_between_empty_bins, .arguments = NULL, .expected = expected_lean_spectral_shape_6, .expected_count = 1, .tolerance = 2.26e-14},
+    {.feature = XTRACT_TRISTIMULUS_3, .series = &series_falling_harmonics_between_empty_bins, .arguments = NULL, .expected = expected_lean_spectral_shape_7, .expected_count = 1, .tolerance = 4.4000000000000002e-14},
+    {.feature = XTRACT_ODD_EVEN_RATIO, .series = &series_falling_harmonics_between_empty_bins, .arguments = NULL, .expected = expected_lean_spectral_shape_8, .expected_count = 1, .tolerance = 2.23e-14},
+    {.feature = XTRACT_IRREGULARITY_J, .series = &series_falling_harmonics_between_empty_bins, .arguments = NULL, .expected = expected_lean_spectral_shape_9, .expected_count = 1, .tolerance = 4.4900000000000003e-14},
+    {.feature = XTRACT_ROLLOFF, .series = &series_harmonics_with_a_zero, .arguments = arguments_lean_spectral_shape_10, .expected = expected_lean_spectral_shape_10, .expected_count = 1, .tolerance = 0.0},
     {.feature = XTRACT_ROLLOFF, .series = &series_falling_harmonics_cycle, .arguments = arguments_lean_spectral_shape_11, .expected = expected_lean_spectral_shape_11, .expected_count = 1, .tolerance = 0.0},
     {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_spectrum_with_an_empty_first_bin, .arguments = NULL, .expected = expected_lean_spectral_shape_12, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
     {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_falling_spectrum_64_bins, .arguments = NULL, .expected = expected_lean_spectral_shape_13, .expected_count = 1, .tolerance = 6.1799999999999999e-14},

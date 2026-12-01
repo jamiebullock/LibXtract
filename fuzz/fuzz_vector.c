@@ -14,7 +14,7 @@
  * state and the context are built once at a fixed power-of-two N in
  * LLVMFuzzerInitialize. The features that need no such setup (DCT,
  * autocorrelation, AMDF, ASDF, LPC, LPCC, the moving-window features,
- * quantise, histogram, packed, the four spectra taken from a complex
+ * quantise, histogram, the four spectra taken from a complex
  * spectrum, the logarithm and smoothing), and windowing, are called with a
  * fuzzer-chosen N from 0 up to it, which includes the lengths each of them
  * rejects. A filterbank feature and xtract_last_n() are called at the one N
@@ -88,7 +88,6 @@ enum
     FZ_CQT,
     FZ_QUANTISE,
     FZ_HISTOGRAM,
-    FZ_PACKED,
     FZ_MAGNITUDE_SPECTRUM,
     FZ_POWER_SPECTRUM,
     FZ_LOG_SPECTRUM,
@@ -163,7 +162,6 @@ static int input_length(int feature, int n, int any_length)
     case FZ_LOG:
     case FZ_QUANTISE:
     case FZ_HISTOGRAM:
-    case FZ_PACKED:
     case FZ_WINDOWED:
     case FZ_SMOOTHED:
         return n;
@@ -408,9 +406,6 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
         xtract_histogram(ctx, input, n, maybe_null(null_argv, &levels), result);
         break;
     }
-    case FZ_PACKED:
-        xtract_packed(ctx, input, n, NULL, result);
-        break;
     case FZ_MAGNITUDE_SPECTRUM:
     case FZ_POWER_SPECTRUM:
     case FZ_LOG_SPECTRUM:

@@ -140,7 +140,6 @@ int (*xtract[])(xtract_context *, const double *, const int, const void *, doubl
         xtract_inverse_difference_moment,
         xtract_local_binary_patterns,
         xtract_last_n,
-        xtract_packed,
         xtract_magnitude_spectrum,
         xtract_power_spectrum,
         xtract_log_spectrum,
@@ -222,16 +221,6 @@ static const xtract_provider_t providers_power_spectrum[] = {
 };
 static const xtract_quantity_t quantity_power_spectrum = {"power_spectrum", XTRACT_FALSE, XTRACT_SPECTRAL, 1, providers_power_spectrum};
 
-static const xtract_provider_t providers_harmonic_spectrum[] = {
-    {XTRACT_HARMONIC_SPECTRUM, XTRACT_PART_WHOLE, NULL},
-};
-static const xtract_quantity_t quantity_harmonic_spectrum = {"harmonic_spectrum", XTRACT_FALSE, XTRACT_SPECTRAL, 1, providers_harmonic_spectrum};
-
-static const xtract_provider_t providers_power_harmonics[] = {
-    {XTRACT_HARMONIC_SPECTRUM, XTRACT_PART_WHOLE, &quantity_power_spectrum},
-};
-static const xtract_quantity_t quantity_power_harmonics = {"power_harmonics", XTRACT_FALSE, XTRACT_SPECTRAL, 1, providers_power_harmonics};
-
 static const xtract_provider_t providers_magnitude_bins_from_one[] = {
     {XTRACT_MAGNITUDE_SPECTRUM, XTRACT_PART_FIRST_HALF_FROM_ONE, NULL},
 };
@@ -279,25 +268,15 @@ static const xtract_provider_t providers_smoothness[] = {
 };
 static const xtract_quantity_t quantity_smoothness = {"smoothness", XTRACT_TRUE, XTRACT_ARBITRARY_SERIES, 1, providers_smoothness};
 
-static const xtract_provider_t providers_partial_amplitudes[] = {
-    {XTRACT_PACKED, XTRACT_PART_FIRST_HALF, NULL},
-};
-static const xtract_quantity_t quantity_partial_amplitudes = {"partial_amplitudes", XTRACT_FALSE, XTRACT_SPECTRAL_MAGNITUDES, 1, providers_partial_amplitudes};
-
-static const xtract_provider_t providers_magnitude_bins[] = {
-    {XTRACT_MAGNITUDE_SPECTRUM, XTRACT_PART_FIRST_HALF, NULL},
-};
-static const xtract_quantity_t quantity_magnitude_bins = {"magnitude_bins", XTRACT_FALSE, XTRACT_SPECTRAL_MAGNITUDES, 1, providers_magnitude_bins};
-
-static const xtract_provider_t providers_harmonic_amplitudes[] = {
-    {XTRACT_PACKED, XTRACT_PART_FIRST_HALF, &quantity_harmonic_spectrum},
-};
-static const xtract_quantity_t quantity_harmonic_amplitudes = {"harmonic_amplitudes", XTRACT_FALSE, XTRACT_SPECTRAL_HARMONICS_MAGNITUDES, 1, providers_harmonic_amplitudes};
-
 static const xtract_provider_t providers_peak_spectrum[] = {
     {XTRACT_PEAK_SPECTRUM, XTRACT_PART_WHOLE, NULL},
 };
 static const xtract_quantity_t quantity_peak_spectrum = {"peak_spectrum", XTRACT_FALSE, XTRACT_SPECTRAL, 1, providers_peak_spectrum};
+
+static const xtract_provider_t providers_harmonic_spectrum[] = {
+    {XTRACT_HARMONIC_SPECTRUM, XTRACT_PART_WHOLE, NULL},
+};
+static const xtract_quantity_t quantity_harmonic_spectrum = {"harmonic_spectrum", XTRACT_FALSE, XTRACT_SPECTRAL, 1, providers_harmonic_spectrum};
 
 static const xtract_provider_t providers_bark_energies[] = {
     {XTRACT_BARK_COEFFICIENTS, XTRACT_PART_WHOLE, &quantity_power_bins},
@@ -333,20 +312,19 @@ static const xtract_provider_t providers_fundamental[] = {
 };
 static const xtract_quantity_t quantity_fundamental = {"fundamental", XTRACT_TRUE, XTRACT_ARBITRARY_SERIES, 5, providers_fundamental};
 
-static const xtract_provider_t providers_harmonic_powers[] = {
-    {XTRACT_PACKED, XTRACT_PART_FIRST_HALF, &quantity_power_harmonics},
+static const xtract_provider_t providers_power_harmonics[] = {
+    {XTRACT_HARMONIC_SPECTRUM, XTRACT_PART_WHOLE, &quantity_power_spectrum},
 };
-static const xtract_quantity_t quantity_harmonic_powers = {"harmonic_powers", XTRACT_FALSE, XTRACT_SPECTRAL_HARMONICS_MAGNITUDES, 1, providers_harmonic_powers};
+static const xtract_quantity_t quantity_power_harmonics = {"power_harmonics", XTRACT_FALSE, XTRACT_SPECTRAL, 1, providers_power_harmonics};
 
 static const xtract_provider_t providers_coefficients_and_frequencies[] = {
     {XTRACT_MAGNITUDE_SPECTRUM, XTRACT_PART_WHOLE, NULL},
     {XTRACT_PEAK_SPECTRUM, XTRACT_PART_WHOLE, NULL},
     {XTRACT_HARMONIC_SPECTRUM, XTRACT_PART_WHOLE, NULL},
-    {XTRACT_PACKED, XTRACT_PART_WHOLE, NULL},
     {XTRACT_POWER_SPECTRUM, XTRACT_PART_WHOLE, NULL},
     {XTRACT_LOG_SPECTRUM, XTRACT_PART_WHOLE, NULL},
 };
-static const xtract_quantity_t quantity_coefficients_and_frequencies = {"coefficients_and_frequencies", XTRACT_FALSE, XTRACT_SPECTRAL, 6, providers_coefficients_and_frequencies};
+static const xtract_quantity_t quantity_coefficients_and_frequencies = {"coefficients_and_frequencies", XTRACT_FALSE, XTRACT_SPECTRAL, 5, providers_coefficients_and_frequencies};
 
 static const xtract_provider_t providers_difference_vector[] = {
     {XTRACT_DIFFERENCE_VECTOR, XTRACT_PART_WHOLE, NULL},
@@ -391,6 +369,11 @@ static const xtract_provider_t providers_median[] = {
 };
 static const xtract_quantity_t quantity_median = {"median", XTRACT_TRUE, XTRACT_ARBITRARY_SERIES, 1, providers_median};
 
+static const xtract_provider_t providers_magnitude_bins[] = {
+    {XTRACT_MAGNITUDE_SPECTRUM, XTRACT_PART_FIRST_HALF, NULL},
+};
+static const xtract_quantity_t quantity_magnitude_bins = {"magnitude_bins", XTRACT_FALSE, XTRACT_SPECTRAL_MAGNITUDES, 1, providers_magnitude_bins};
+
 static const xtract_provider_t providers_covariance_matrix[] = {
     {XTRACT_COVARIANCE_MATRIX, XTRACT_PART_WHOLE, NULL},
 };
@@ -431,10 +414,10 @@ static const xtract_quantity_t *const accepted_spectral_variance[] = {&quantity_
 static const xtract_quantity_t *const accepted_spectral_skewness[] = {&quantity_magnitude_spectrum};
 static const xtract_quantity_t *const accepted_spectral_kurtosis[] = {&quantity_magnitude_spectrum};
 static const xtract_quantity_t *const accepted_spectral_centroid[] = {&quantity_magnitude_spectrum};
-static const xtract_quantity_t *const accepted_irregularity_j[] = {&quantity_partial_amplitudes, &quantity_magnitude_bins};
-static const xtract_quantity_t *const accepted_tristimulus_1[] = {&quantity_harmonic_amplitudes};
-static const xtract_quantity_t *const accepted_tristimulus_2[] = {&quantity_harmonic_amplitudes};
-static const xtract_quantity_t *const accepted_tristimulus_3[] = {&quantity_harmonic_amplitudes};
+static const xtract_quantity_t *const accepted_irregularity_j[] = {&quantity_peak_spectrum, &quantity_harmonic_spectrum, &quantity_magnitude_spectrum};
+static const xtract_quantity_t *const accepted_tristimulus_1[] = {&quantity_harmonic_spectrum};
+static const xtract_quantity_t *const accepted_tristimulus_2[] = {&quantity_harmonic_spectrum};
+static const xtract_quantity_t *const accepted_tristimulus_3[] = {&quantity_harmonic_spectrum};
 static const xtract_quantity_t *const accepted_smoothness[] = {&quantity_peak_spectrum, &quantity_harmonic_spectrum};
 static const xtract_quantity_t *const accepted_spread[] = {&quantity_magnitude_spectrum};
 static const xtract_quantity_t *const accepted_rolloff[] = {&quantity_power_bins};
@@ -442,7 +425,7 @@ static const xtract_quantity_t *const accepted_loudness[] = {&quantity_bark_ener
 static const xtract_quantity_t *const accepted_flatness[] = {&quantity_power_bins};
 static const xtract_quantity_t *const accepted_noisiness[] = {&quantity_power_peaks};
 static const xtract_quantity_t *const accepted_spectral_inharmonicity[] = {&quantity_peak_spectrum};
-static const xtract_quantity_t *const accepted_odd_even_ratio[] = {&quantity_harmonic_powers};
+static const xtract_quantity_t *const accepted_odd_even_ratio[] = {&quantity_power_harmonics};
 static const xtract_quantity_t *const accepted_sharpness[] = {&quantity_bark_energies};
 static const xtract_quantity_t *const accepted_spectral_slope[] = {&quantity_coefficients_and_frequencies};
 static const xtract_quantity_t *const accepted_hps[] = {&quantity_magnitude_spectrum};
@@ -480,7 +463,6 @@ static const xtract_quantity_t *const accepted_cooccurrence_contrast[] = {&quant
 static const xtract_quantity_t *const accepted_cooccurrence_correlation[] = {&quantity_cooccurrence_matrix};
 static const xtract_quantity_t *const accepted_angular_second_moment[] = {&quantity_cooccurrence_matrix};
 static const xtract_quantity_t *const accepted_inverse_difference_moment[] = {&quantity_cooccurrence_matrix};
-static const xtract_quantity_t *const accepted_packed[] = {&quantity_peak_spectrum, &quantity_harmonic_spectrum};
 static const xtract_quantity_t *const accepted_magnitude_spectrum[] = {&quantity_spectrum};
 static const xtract_quantity_t *const accepted_power_spectrum[] = {&quantity_spectrum};
 static const xtract_quantity_t *const accepted_log_spectrum[] = {&quantity_spectrum};
@@ -1454,7 +1436,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .sources = sources_irregularity_j,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_SPECTRAL_MAGNITUDES, XTRACT_UNIT_ANY, 2, accepted_irregularity_j, 1, "N >= 1"},
+        .data = {XTRACT_SPECTRAL_PEAKS, XTRACT_UNIT_ANY, 3, accepted_irregularity_j, 1, "N >= 2 && N % 2 == 0"},
         .argc = 0,
         .argv = NULL,
         .is_scalar = XTRACT_TRUE,
@@ -1470,7 +1452,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .sources = sources_tristimulus_1,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_SPECTRAL_HARMONICS_MAGNITUDES, XTRACT_UNIT_ANY, 1, accepted_tristimulus_1, 1, "N >= 1"},
+        .data = {XTRACT_SPECTRAL_HARMONICS, XTRACT_UNIT_ANY, 1, accepted_tristimulus_1, 1, "N >= 2 && N % 2 == 0"},
         .argc = 0,
         .argv = NULL,
         .is_scalar = XTRACT_TRUE,
@@ -1486,7 +1468,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .sources = sources_tristimulus_2,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_SPECTRAL_HARMONICS_MAGNITUDES, XTRACT_UNIT_ANY, 1, accepted_tristimulus_2, 1, "N >= 1"},
+        .data = {XTRACT_SPECTRAL_HARMONICS, XTRACT_UNIT_ANY, 1, accepted_tristimulus_2, 1, "N >= 2 && N % 2 == 0"},
         .argc = 0,
         .argv = NULL,
         .is_scalar = XTRACT_TRUE,
@@ -1502,7 +1484,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .sources = sources_tristimulus_3,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_SPECTRAL_HARMONICS_MAGNITUDES, XTRACT_UNIT_ANY, 1, accepted_tristimulus_3, 1, "N >= 1"},
+        .data = {XTRACT_SPECTRAL_HARMONICS, XTRACT_UNIT_ANY, 1, accepted_tristimulus_3, 1, "N >= 2 && N % 2 == 0"},
         .argc = 0,
         .argv = NULL,
         .is_scalar = XTRACT_TRUE,
@@ -1710,7 +1692,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .sources = sources_odd_even_ratio,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_SPECTRAL_HARMONICS_MAGNITUDES, XTRACT_UNIT_ANY, 1, accepted_odd_even_ratio, 1, "N >= 1"},
+        .data = {XTRACT_SPECTRAL_HARMONICS, XTRACT_UNIT_ANY, 1, accepted_odd_even_ratio, 1, "N >= 2 && N % 2 == 0"},
         .argc = 0,
         .argv = NULL,
         .is_scalar = XTRACT_TRUE,
@@ -3221,22 +3203,6 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .is_delta = XTRACT_FALSE,
         .result = {.vector = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_ANY, "N"}},
     },
-    [XTRACT_PACKED] = {
-        .id = XTRACT_PACKED,
-        .name = "packed",
-        .title = "Packed Spectrum",
-        .description = "Extract the elements of a spectrum that are not empty",
-        .source_count = 0,
-        .sources = NULL,
-        .validation_level = 3,
-        .tags = 0,
-        .data = {XTRACT_SPECTRAL_PEAKS, XTRACT_UNIT_ANY, 2, accepted_packed, 1, "N >= 2 && N % 2 == 0"},
-        .argc = 0,
-        .argv = NULL,
-        .is_scalar = XTRACT_FALSE,
-        .is_delta = XTRACT_FALSE,
-        .result = {.vector = {XTRACT_SPECTRAL_PEAKS, XTRACT_UNIT_ANY, "N"}},
-    },
     [XTRACT_MAGNITUDE_SPECTRUM] = {
         .id = XTRACT_MAGNITUDE_SPECTRUM,
         .name = "magnitude_spectrum",
@@ -3368,13 +3334,13 @@ int xtract_length_is_accepted(const int feature, const int N, const void *argv)
     case XTRACT_IRREGULARITY_K:
         return (n >= 0LL) != 0;
     case XTRACT_IRREGULARITY_J:
-        return (n >= 1LL) != 0;
+        return (n >= 2LL && n % 2LL == 0LL) != 0;
     case XTRACT_TRISTIMULUS_1:
-        return (n >= 1LL) != 0;
+        return (n >= 2LL && n % 2LL == 0LL) != 0;
     case XTRACT_TRISTIMULUS_2:
-        return (n >= 1LL) != 0;
+        return (n >= 2LL && n % 2LL == 0LL) != 0;
     case XTRACT_TRISTIMULUS_3:
-        return (n >= 1LL) != 0;
+        return (n >= 2LL && n % 2LL == 0LL) != 0;
     case XTRACT_SMOOTHNESS:
         return (n >= 6LL && n % 2LL == 0LL) != 0;
     case XTRACT_SPREAD:
@@ -3400,7 +3366,7 @@ int xtract_length_is_accepted(const int feature, const int N, const void *argv)
     case XTRACT_SPECTRAL_INHARMONICITY:
         return (n >= 2LL && n % 2LL == 0LL) != 0;
     case XTRACT_ODD_EVEN_RATIO:
-        return (n >= 1LL) != 0;
+        return (n >= 2LL && n % 2LL == 0LL) != 0;
     case XTRACT_SHARPNESS:
         return (n >= 1LL && n <= XTRACT_BARK_BANDS) != 0;
     case XTRACT_SPECTRAL_SLOPE:
@@ -3589,8 +3555,6 @@ int xtract_length_is_accepted(const int feature, const int N, const void *argv)
         return argv != NULL && (n >= 1LL && (long long)((const int *)argv)[0] >= 1LL && n % (long long)((const int *)argv)[0] == 0LL) != 0;
     case XTRACT_LAST_N:
         return argv != NULL && (n >= 1LL && n == xtract_rule_capacity(argv)) != 0;
-    case XTRACT_PACKED:
-        return (n >= 2LL && n % 2LL == 0LL) != 0;
     case XTRACT_MAGNITUDE_SPECTRUM:
         return (n >= 2LL && n % 2LL == 0LL) != 0;
     case XTRACT_POWER_SPECTRUM:
@@ -3793,9 +3757,6 @@ int xtract_result_length(const int feature, const int N, const void *argv)
         length = 10LL;
         break;
     case XTRACT_LAST_N:
-        length = n;
-        break;
-    case XTRACT_PACKED:
         length = n;
         break;
     case XTRACT_MAGNITUDE_SPECTRUM:

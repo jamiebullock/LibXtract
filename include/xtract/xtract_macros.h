@@ -24,9 +24,9 @@ extern "C"
 #define XTRACT_UNKNOWN_MAX DBL_MAX      /* upper bound has not been determined */
 #define XTRACT_MAXARGS 5
 
-/* The frequency of an empty element of a spectrum, whose coefficient is 0: xtract_peak_spectrum(), xtract_harmonic_spectrum() and
- * xtract_packed() write it. A feature that reads the frequencies of a
- * spectrum passes over every element whose frequency is below 0 */
+/* The frequency of an empty element of a spectrum, whose coefficient is 0: xtract_peak_spectrum() and xtract_harmonic_spectrum()
+ * write it. A feature that reads the frequencies of a spectrum passes over
+ * every element whose frequency is below 0 */
 #define XTRACT_EMPTY_FREQUENCY (-1.0)
 
 /* Recommended LPC cepstrum order Q for a given LPC order p. Rabiner & Juang

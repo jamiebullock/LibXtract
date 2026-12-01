@@ -9,21 +9,16 @@ import XtractSpec.Statistics
 /-!
 # The peaks of a spectrum
 
-The definitions in `src/features.json` of `peak_spectrum` and `packed`. The
-data of `peak_spectrum` is the coefficients of a spectrum in the order of
-their bins, and its result has an amplitude for each bin and then a
-frequency for each bin. The data of `packed` is such a result: the
-amplitudes of its bins and then the frequencies of the same bins. A
-definition is stated over a field, ordered where it compares: over ℝ it is
-the specification, and over ℚ it computes, which gives its values at a
-spectrum of doubles exactly.
+The definition in `src/features.json` of `peak_spectrum`. Its data is the
+coefficients of a spectrum in the order of their bins, and its result has an
+amplitude for each bin and then a frequency for each bin. The definition is
+stated over an ordered field: over ℝ it is the specification, and over ℚ it
+computes, which gives its values at a spectrum of doubles exactly.
 
 `peakSpectrum` is stated for any bin spacing and any threshold. The library
 refuses a bin spacing that is not above zero and a threshold that is not
 from 0 to 100. An empty bin has an amplitude of zero and the
-frequency `emptyFrequency`, and `packed` takes every bin whose frequency is
-below zero as one. `packed` leaves out the last value of an odd count of
-values, and the library refuses an odd count.
+frequency `emptyFrequency`.
 -/
 
 namespace XtractSpec
@@ -73,14 +68,6 @@ hundredths, that a peak has at least. -/
 def peakSpectrum (xs : List α) (spacing threshold : α) : List α :=
   (List.range xs.length).map (peakAmplitude xs (peakLimit xs threshold)) ++
     (List.range xs.length).map (peakFrequency xs spacing (peakLimit xs threshold))
-
-/-- The amplitudes of the bins that are not empty, in their order, then a zero for each empty
-bin, and then the frequencies of the same bins and for each of the others the
-frequency of an empty bin. -/
-def packed (xs : List α) : List α :=
-  (presentBins xs).map Prod.fst ++ List.replicate (xs.length / 2 - (presentBins xs).length) 0 ++
-    ((presentBins xs).map Prod.snd ++
-      List.replicate (xs.length / 2 - (presentBins xs).length) emptyFrequency)
 
 end Ordered
 
@@ -162,11 +149,6 @@ theorem peakSpectrum_cast (xs : List ℚ) (spacing threshold : ℚ) :
     intro n _
     exact peakFrequency_cast xs spacing _ n
 
-theorem packed_cast (xs : List ℚ) : packed (xs.map (↑) : List ℝ) = (packed xs).map (↑) := by
-  unfold packed
-  rw [presentBins_cast]
-  simp [Function.comp_def, emptyFrequency]
-
 /-!
 ## The level law
 
@@ -220,17 +202,5 @@ theorem peakSpectrum_level (xs : List ℝ) (spacing threshold : ℝ) {level : �
     intro n _
     unfold peakFrequency
     simp only [isPeakAt_scale _ _ h, getD_scale, vertexOffset_scale _ _ _ h]
-
-/-- `level`: unit. -/
-theorem packed_level (xs : List ℝ) (level : ℝ) :
-    packed (amplitudesTimes level xs) = amplitudesTimes level (packed xs) := by
-  have lengths : (amplitudesTimes level xs).length / 2 = xs.length / 2 := by
-    simp only [amplitudesTimes, List.length_append, List.length_map, List.length_take,
-      List.length_drop]
-    omega
-  unfold packed
-  rw [presentBins_amplitudesTimes, lengths, List.length_map, List.append_assoc,
-    amplitudesTimes_append _ (by simp)]
-  simp [List.map_map, Function.comp_def, List.map_replicate]
 
 end XtractSpec

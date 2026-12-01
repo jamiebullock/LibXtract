@@ -421,22 +421,28 @@ int xtract_irregularity_k(xtract_context *ctx, const double *data, const int N, 
 
 int xtract_irregularity_j(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
 {
-    int n;
+    const int M = N >> 1;
+    const double *freqs = data + M;
+    double num = 0.0, den = 0.0, previous = 0.0;
+    int n, present = 0;
 
-    double num = 0.0, den = 0.0;
-
-    if (N < 1)
+    if (N < 2 || (N & 1))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
     }
 
-    for (n = 0; n < N - 1; n++)
-        num += XTRACT_SQ(data[n] - data[n + 1]);
-    num += XTRACT_SQ(data[N - 1]);
-
-    for (n = 0; n < N; n++)
+    for (n = 0; n < M; n++)
+    {
+        if (xtract_is_empty_frequency(freqs[n]))
+            continue;
+        if (present > 0)
+            num += XTRACT_SQ(previous - data[n]);
         den += XTRACT_SQ(data[n]);
+        previous = data[n];
+        present++;
+    }
+    num += XTRACT_SQ(previous);
 
     if (den == 0.0)
     {
@@ -450,21 +456,26 @@ int xtract_irregularity_j(xtract_context *ctx, const double *data, const int N, 
 }
 
 /* The sum of the harmonics numbered from `first` to `last` as a part of the
- * sum of all N, where element 0 is harmonic 1 */
+ * sum of all of them, the elements present numbered from 1 in their order */
 static int tristimulus(const double *data, const int N, const int first, const int last, double *result)
 {
+    const int M = N >> 1;
+    const double *freqs = data + M;
     double den = 0.0, num = 0.0;
-    int n;
+    int n, harmonic = 0;
 
     *result = 0.0;
 
-    if (N < 1)
+    if (N < 2 || (N & 1))
         return XTRACT_ARGUMENT_ERROR;
 
-    for (n = 0; n < N; n++)
+    for (n = 0; n < M; n++)
     {
+        if (xtract_is_empty_frequency(freqs[n]))
+            continue;
+        harmonic++;
         den += data[n];
-        if (n + 1 >= first && n + 1 <= last)
+        if (harmonic >= first && harmonic <= last)
             num += data[n];
     }
 
@@ -488,7 +499,7 @@ int xtract_tristimulus_2(xtract_context *ctx, const double *data, const int N, c
 
 int xtract_tristimulus_3(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
 {
-    return tristimulus(data, N, 5, N, result);
+    return tristimulus(data, N, 5, N >> 1, result);
 }
 
 static double level_no_lower_than(const double lowest, const double amplitude)
@@ -934,21 +945,25 @@ int xtract_spectral_inharmonicity(xtract_context *ctx, const double *data, const
 
 int xtract_odd_even_ratio(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
 {
+    const int M = N >> 1;
+    const double *freqs = data + M;
     double odd = 0.0, even = 0.0;
-    int n;
+    int n, harmonic = 0;
 
     *result = 0.0;
 
-    if (N < 1)
+    if (N < 2 || (N & 1))
         return XTRACT_ARGUMENT_ERROR;
 
-    /* Element 0 is harmonic 1 */
-    for (n = 0; n < N; n++)
+    for (n = 0; n < M; n++)
     {
-        if (n & 1)
-            even += data[n];
-        else
+        if (xtract_is_empty_frequency(freqs[n]))
+            continue;
+        harmonic++;
+        if (harmonic & 1)
             odd += data[n];
+        else
+            even += data[n];
     }
 
     if (odd == 0.0 || even == 0.0)

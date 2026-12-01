@@ -9,7 +9,7 @@
   "records": [
     {
       "feature": "tristimulus_1",
-      "data": "harmonics_with_a_zero",
+      "data": "harmonic_spectrum_with_a_zero",
       "expected": [
         0.375
       ],
@@ -17,11 +17,11 @@
         "relative": 0.0,
         "reason": "no rounding: every coefficient is a multiple of 1/4, so each addition is exact, and the division gives the quotient itself, which is a double; the expected value is exact"
       },
-      "call": "theorem XtractSpec.Records.tristimulus_1_harmonics_with_a_zero"
+      "call": "theorem XtractSpec.Records.tristimulus_1_harmonic_spectrum_with_a_zero"
     },
     {
       "feature": "tristimulus_2",
-      "data": "harmonics_with_a_zero",
+      "data": "harmonic_spectrum_with_a_zero",
       "expected": [
         0.34375
       ],
@@ -29,11 +29,11 @@
         "relative": 0.0,
         "reason": "no rounding: every coefficient is a multiple of 1/4, so each addition is exact, and the division gives the quotient itself, which is a double; the expected value is exact"
       },
-      "call": "theorem XtractSpec.Records.tristimulus_2_harmonics_with_a_zero"
+      "call": "theorem XtractSpec.Records.tristimulus_2_harmonic_spectrum_with_a_zero"
     },
     {
       "feature": "tristimulus_3",
-      "data": "harmonics_with_a_zero",
+      "data": "harmonic_spectrum_with_a_zero",
       "expected": [
         0.28125
       ],
@@ -41,11 +41,11 @@
         "relative": 0.0,
         "reason": "no rounding: every coefficient is a multiple of 1/4, so each addition is exact, and the division gives the quotient itself, which is a double; the expected value is exact"
       },
-      "call": "theorem XtractSpec.Records.tristimulus_3_harmonics_with_a_zero"
+      "call": "theorem XtractSpec.Records.tristimulus_3_harmonic_spectrum_with_a_zero"
     },
     {
       "feature": "odd_even_ratio",
-      "data": "harmonics_with_a_zero",
+      "data": "harmonic_spectrum_with_a_zero",
       "expected": [
         1.7826086956521738
       ],
@@ -53,11 +53,11 @@
         "relative": 2.23e-16,
         "reason": "2 roundings, each within 2^-53 relatively: the division; every coefficient is a multiple of 1/4, so each addition is exact; and the expected value"
       },
-      "call": "theorem XtractSpec.Records.odd_even_ratio_harmonics_with_a_zero"
+      "call": "theorem XtractSpec.Records.odd_even_ratio_harmonic_spectrum_with_a_zero"
     },
     {
       "feature": "irregularity_j",
-      "data": "harmonics_with_a_zero",
+      "data": "harmonic_spectrum_with_a_zero",
       "expected": [
         0.6646216768916156
       ],
@@ -65,7 +65,67 @@
         "relative": 2.23e-16,
         "reason": "2 roundings, each within 2^-53 relatively: the division; every amplitude is a multiple of 1/4, so each difference, each square and each addition is exact; and the expected value"
       },
-      "call": "theorem XtractSpec.Records.irregularity_j_harmonics_with_a_zero"
+      "call": "theorem XtractSpec.Records.irregularity_j_harmonic_spectrum_with_a_zero"
+    },
+    {
+      "feature": "tristimulus_1",
+      "data": "falling_harmonics_between_empty_bins",
+      "expected": [
+        0.01263157894736842
+      ],
+      "tolerance": {
+        "relative": 2.24e-14,
+        "reason": "201 roundings, each within 2^-53 relatively: the K - 1 additions of the coefficients of all K harmonics, of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.tristimulus_1_falling_harmonics_between_empty_bins"
+    },
+    {
+      "feature": "tristimulus_2",
+      "data": "falling_harmonics_between_empty_bins",
+      "expected": [
+        0.021052631578947368
+      ],
+      "tolerance": {
+        "relative": 2.26e-14,
+        "reason": "203 roundings, each within 2^-53 relatively: the two additions of the coefficients of the second, third and fourth harmonics; the K - 1 additions of the coefficients of all K harmonics, of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.tristimulus_2_falling_harmonics_between_empty_bins"
+    },
+    {
+      "feature": "tristimulus_3",
+      "data": "falling_harmonics_between_empty_bins",
+      "expected": [
+        0.9663157894736842
+      ],
+      "tolerance": {
+        "relative": 4.4e-14,
+        "reason": "396 roundings, each within 2^-53 relatively: the K - 5 additions of the coefficients from the fifth harmonic, of one sign, in any order; the K - 1 additions of the coefficients of all K harmonics, of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.tristimulus_3_falling_harmonics_between_empty_bins"
+    },
+    {
+      "feature": "odd_even_ratio",
+      "data": "falling_harmonics_between_empty_bins",
+      "expected": [
+        1.4782608695652175
+      ],
+      "tolerance": {
+        "relative": 2.23e-14,
+        "reason": "200 roundings, each within 2^-53 relatively: the additions of the coefficients of the odd harmonics, one fewer than those harmonics, and of the coefficients of the even harmonics likewise, each of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.odd_even_ratio_falling_harmonics_between_empty_bins"
+    },
+    {
+      "feature": "irregularity_j",
+      "data": "falling_harmonics_between_empty_bins",
+      "expected": [
+        0.4911600587371513
+      ],
+      "tolerance": {
+        "relative": 4.49e-14,
+        "reason": "404 roundings, each within 2^-53 relatively: the difference of two amplitudes, which its square counts twice, and the square, in every term that is divided, and the K - 1 additions of those terms, in any order; the square of every amplitude and the K - 1 additions of the squares, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.irregularity_j_falling_harmonics_between_empty_bins"
     },
     {
       "feature": "rolloff",
@@ -82,66 +142,6 @@
         "reason": "no rounding: every coefficient is a multiple of 1/4, and the share is the sum of the first four of them, 11.5, so the share and each running sum are exact, and the product of the bin number and the spacing is a double, which the multiplication gives; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.rolloff_harmonics_with_a_zero"
-    },
-    {
-      "feature": "tristimulus_1",
-      "data": "falling_harmonics_cycle",
-      "expected": [
-        0.0025263157894736842
-      ],
-      "tolerance": {
-        "relative": 1.12e-13,
-        "reason": "1001 roundings, each within 2^-53 relatively: the N - 1 additions of all the coefficients, of one sign, in any order; the division; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.tristimulus_1_falling_harmonics_cycle"
-    },
-    {
-      "feature": "tristimulus_2",
-      "data": "falling_harmonics_cycle",
-      "expected": [
-        0.004210526315789474
-      ],
-      "tolerance": {
-        "relative": 1.12e-13,
-        "reason": "1003 roundings, each within 2^-53 relatively: the two additions of the coefficients of the second, third and fourth harmonics; the N - 1 additions of all the coefficients, of one sign, in any order; the division; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.tristimulus_2_falling_harmonics_cycle"
-    },
-    {
-      "feature": "tristimulus_3",
-      "data": "falling_harmonics_cycle",
-      "expected": [
-        0.9932631578947368
-      ],
-      "tolerance": {
-        "relative": 2.22e-13,
-        "reason": "1996 roundings, each within 2^-53 relatively: the N - 5 additions of the coefficients from the fifth harmonic, of one sign, in any order; the N - 1 additions of all the coefficients, of one sign, in any order; the division; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.tristimulus_3_falling_harmonics_cycle"
-    },
-    {
-      "feature": "odd_even_ratio",
-      "data": "falling_harmonics_cycle",
-      "expected": [
-        1.4782608695652175
-      ],
-      "tolerance": {
-        "relative": 1.12e-13,
-        "reason": "1000 roundings, each within 2^-53 relatively: the additions of the coefficients of the odd harmonics, one fewer than those harmonics, and of the coefficients of the even harmonics likewise, each of one sign, in any order; the division; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.odd_even_ratio_falling_harmonics_cycle"
-    },
-    {
-      "feature": "irregularity_j",
-      "data": "falling_harmonics_cycle",
-      "expected": [
-        0.5046930983847284
-      ],
-      "tolerance": {
-        "relative": 2.23e-13,
-        "reason": "2004 roundings, each within 2^-53 relatively: the difference of two amplitudes, which its square counts twice, and the square, in every term that is divided, and the N - 1 additions of those terms, in any order; the square of every amplitude and the N - 1 additions of the squares, in any order; the division; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.irregularity_j_falling_harmonics_cycle"
     },
     {
       "feature": "rolloff",
