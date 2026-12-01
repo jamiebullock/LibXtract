@@ -275,4 +275,50 @@ theorem normalisedMoments_within {qs : List ℚ} {second third : List (ℚ × �
     · exact absurd (by exact_mod_cast h₂) h₁
     · push_cast; rfl
 
+/-!
+## The level law
+
+The level moves each value of the grid, which moves every moment by the level and leaves the
+centre. `normalised_moments` and `hu_moments` state no level law.
+-/
+
+theorem weightedSum_map_scale (weight : ℕ → ℝ) (level : ℝ) (xs : List ℝ) :
+    ∀ start : ℕ, weightedSum weight start (xs.map (level * ·)) =
+      level * weightedSum weight start xs := by
+  induction xs with
+  | nil => intro start; simp [weightedSum]
+  | cons x rest ih =>
+    intro start
+    simp only [List.map_cons, weightedSum, ih]
+    ring
+
+theorem gridMoment_scale (width : ℕ) (xs : List ℝ) (level : ℝ) (p q : ℕ) :
+    gridMoment width (xs.map (level * ·)) p q = level * gridMoment width xs p q :=
+  weightedSum_map_scale _ level xs 0
+
+/-- `level`: unit. -/
+theorem gridMoments_level (xs : List ℝ) (width : ℕ) (level : ℝ) :
+    gridMoments (xs.map (level * ·)) width = (gridMoments xs width).map (level * ·) := by
+  unfold gridMoments
+  rw [List.map_map]
+  apply List.map_congr_left
+  intro orders _
+  exact gridMoment_scale width xs level orders.1 orders.2
+
+/-- `level`: unit. -/
+theorem gridCentralMoments_level (xs : List ℝ) (width : ℕ) (level : ℝ) :
+    gridCentralMoments (xs.map (level * ·)) width = (gridCentralMoments xs width).map (level * ·) := by
+  unfold gridCentralMoments
+  rw [List.map_map]
+  apply List.map_congr_left
+  intro orders _
+  simp only [Function.comp_apply, gridMoment_scale]
+  by_cases zero : level = 0
+  · subst zero
+    unfold momentAbout
+    rw [weightedSum_map_scale, zero_mul, zero_mul]
+  · rw [mul_div_mul_left _ _ zero, mul_div_mul_left _ _ zero]
+    unfold momentAbout
+    exact weightedSum_map_scale _ level xs 0
+
 end XtractSpec

@@ -517,4 +517,74 @@ theorem crossCorrelationLag_neg (xs : List ℝ) :
   unfold crossCorrelationLag
   rw [normalisedCrossCorrelation_neg, List.length_map]
 
+/-!
+## The level law
+
+The level moves both series, which leaves every correlation and the lag of the largest.
+-/
+
+theorem deviations_scale (xs : List ℝ) (level : ℝ) :
+    deviations (xs.map (level * ·)) = (deviations xs).map (level * ·) := by
+  unfold deviations
+  rw [mean_level, List.map_map, List.map_map]
+  apply List.map_congr_left
+  intro x _
+  simp only [Function.comp_apply]
+  ring
+
+theorem squaredDeviations_scale (xs : List ℝ) (level : ℝ) :
+    squaredDeviations (xs.map (level * ·)) = level ^ 2 * squaredDeviations xs := by
+  unfold squaredDeviations
+  rw [mean_level, List.map_map, ← List.sum_map_mul_left]
+  congr 1
+  apply List.map_congr_left
+  intro x _
+  simp only [Function.comp_apply]
+  ring
+
+theorem deviationProducts_scale (xs ys : List ℝ) (level : ℝ) :
+    deviationProducts (xs.map (level * ·)) (ys.map (level * ·)) =
+      level ^ 2 * deviationProducts xs ys := by
+  unfold deviationProducts
+  rw [mean_level, mean_level, List.zip_map, List.map_map, ← List.sum_map_mul_left]
+  congr 1
+  apply List.map_congr_left
+  intro pair _
+  simp only [Function.comp_apply, Prod.map_fst, Prod.map_snd]
+  ring
+
+theorem roots_scale (a b : ℝ) {level : ℝ} (h : 0 < level) :
+    Real.sqrt (level ^ 2 * a) * Real.sqrt (level ^ 2 * b) =
+      level ^ 2 * (Real.sqrt a * Real.sqrt b) := by
+  rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq h.le]
+  ring
+
+theorem correlation_scale (xs ys : List ℝ) {level : ℝ} (h : 0 < level) :
+    correlation (xs.map (level * ·)) (ys.map (level * ·)) = correlation xs ys := by
+  unfold correlation
+  rw [deviationProducts_scale, squaredDeviations_scale, squaredDeviations_scale, roots_scale _ _ h,
+    mul_div_mul_left _ _ (pow_ne_zero 2 h.ne')]
+
+/-- `level`: unit. -/
+theorem pearsonCorrelation_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    pearsonCorrelation (xs.map (level * ·)) = pearsonCorrelation xs := by
+  unfold pearsonCorrelation
+  rw [List.length_map, ← List.map_take, ← List.map_drop, correlation_scale _ _ h]
+
+/-- `level`: unit. -/
+theorem normalisedCrossCorrelation_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    normalisedCrossCorrelation (xs.map (level * ·)) = normalisedCrossCorrelation xs := by
+  unfold normalisedCrossCorrelation laggedCorrelations
+  rw [List.length_map, ← List.map_take, ← List.map_drop, List.length_map]
+  apply List.map_congr_left
+  intro index _
+  rw [deviations_scale, deviations_scale, laggedProducts_scale, squaredDeviations_scale,
+    squaredDeviations_scale, roots_scale _ _ h, mul_div_mul_left _ _ (pow_ne_zero 2 h.ne')]
+
+/-- `level`: unit. -/
+theorem crossCorrelationLag_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    crossCorrelationLag (xs.map (level * ·)) = crossCorrelationLag xs := by
+  unfold crossCorrelationLag
+  rw [normalisedCrossCorrelation_level xs h, List.length_map]
+
 end XtractSpec

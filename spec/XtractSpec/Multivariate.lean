@@ -176,4 +176,75 @@ theorem correlationMatrix_within {qs : List ℚ} {expected : List (ℚ × ℚ)}
   intro n hn
   exact correlationAt_eq_of_rat (hdefined n hn)
 
+/-!
+## The level law
+
+The level moves every series, which moves each covariance by its square, and moves every
+entry of a covariance matrix, which leaves each correlation. `average_correlation` takes
+correlations, which the level of the data leaves as they are.
+-/
+
+theorem seriesAt_scale (xs : List ℝ) (level : ℝ) (count i : ℕ) :
+    seriesAt (xs.map (level * ·)) count i = (seriesAt xs count i).map (level * ·) := by
+  unfold seriesAt
+  rw [List.length_map, ← List.map_drop, ← List.map_take]
+
+theorem zipWith_sum_scale (f : ℝ → ℝ → ℝ) (c : ℝ) :
+    ∀ as bs : List ℝ, (List.zipWith (fun a b => c * f a b) as bs).sum =
+      c * (List.zipWith f as bs).sum
+  | [], _ => by simp
+  | _ :: _, [] => by simp
+  | a :: as, b :: bs => by
+    simp only [List.zipWith_cons_cons, List.sum_cons, zipWith_sum_scale f c as bs]
+    ring
+
+theorem covariance_scale (as bs : List ℝ) (level : ℝ) :
+    covariance (as.map (level * ·)) (bs.map (level * ·)) = level ^ 2 * covariance as bs := by
+  have products : (fun a b => (level * a - level * mean as) * (level * b - level * mean bs)) =
+      fun a b => level ^ 2 * ((a - mean as) * (b - mean bs)) := by
+    funext a b
+    ring
+  unfold covariance
+  rw [mean_level, mean_level, List.length_map, List.zipWith_map, products, zipWith_sum_scale,
+    mul_div_assoc]
+
+/-- `level`: unit. -/
+theorem covarianceMatrix_level (xs : List ℝ) (count : ℕ) (level : ℝ) :
+    covarianceMatrix (xs.map (level * ·)) count =
+      (covarianceMatrix xs count).map (level ^ 2 * ·) := by
+  unfold covarianceMatrix
+  rw [List.map_flatMap]
+  apply List.flatMap_congr
+  intro i _
+  rw [List.map_map]
+  apply List.map_congr_left
+  intro j _
+  simp only [Function.comp_apply, seriesAt_scale, covariance_scale]
+
+theorem upperAt_scale (xs : List ℝ) (level : ℝ) (rows i j : ℕ) :
+    upperAt (xs.map (level * ·)) rows i j = level * upperAt xs rows i j := by
+  unfold upperAt
+  have mapped := List.getD_map (f := (level * ·)) (l := xs) (n := min i j * rows + max i j) (d := 0)
+  rw [mul_zero] at mapped
+  exact mapped
+
+/-- `level`: unit. -/
+theorem correlationMatrix_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    correlationMatrix (xs.map (level * ·)) = correlationMatrix xs := by
+  unfold correlationMatrix
+  rw [List.length_map]
+  apply List.map_congr_left
+  intro n _
+  unfold correlationAt
+  split_ifs
+  · rfl
+  · rw [upperAt_scale, upperAt_scale, upperAt_scale, Real.sqrt_mul h.le, Real.sqrt_mul h.le,
+      show Real.sqrt level * Real.sqrt (upperAt xs (Nat.sqrt xs.length) (n / Nat.sqrt xs.length)
+          (n / Nat.sqrt xs.length)) * (Real.sqrt level * Real.sqrt (upperAt xs (Nat.sqrt xs.length)
+          (n % Nat.sqrt xs.length) (n % Nat.sqrt xs.length))) =
+        (Real.sqrt level * Real.sqrt level) * (Real.sqrt (upperAt xs (Nat.sqrt xs.length)
+          (n / Nat.sqrt xs.length) (n / Nat.sqrt xs.length)) * Real.sqrt (upperAt xs
+          (Nat.sqrt xs.length) (n % Nat.sqrt xs.length) (n % Nat.sqrt xs.length))) by ring,
+      Real.mul_self_sqrt h.le, mul_div_mul_left _ _ h.ne']
+
 end XtractSpec
