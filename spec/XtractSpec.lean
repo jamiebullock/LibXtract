@@ -28,6 +28,7 @@ import XtractSpec.LempelZiv
 import XtractSpec.Levels
 import XtractSpec.Logarithm
 import XtractSpec.Loudness
+import XtractSpec.McLeod
 import XtractSpec.Median
 import XtractSpec.Moving
 import XtractSpec.Multivariate
@@ -68,6 +69,7 @@ import XtractSpec.Records.LempelZiv
 import XtractSpec.Records.Levels
 import XtractSpec.Records.Logarithm
 import XtractSpec.Records.Loudness
+import XtractSpec.Records.McLeod
 import XtractSpec.Records.Moving
 import XtractSpec.Records.Multivariate
 import XtractSpec.Records.Norms

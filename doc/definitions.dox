@@ -470,7 +470,7 @@ xtract_mcleod_f0()
 Sources:
 - Origin: McLeod and Wyvill (2005). "A smarter way to find pitch". Proceedings of the International Computer Music Conference, Barcelona, sections 5 and 6
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_midicent Frequency to MIDI Cent conversion
 
@@ -1019,7 +1019,7 @@ xtract_periodicity()
 Sources:
 - Origin: McLeod and Wyvill (2005). "A smarter way to find pitch". Proceedings of the International Computer Music Conference, Barcelona, section 5
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_signal_confidence Signal Confidence
 
@@ -1030,7 +1030,7 @@ xtract_signal_confidence()
 Sources:
 - Origin: McLeod and Wyvill (2005). "A smarter way to find pitch". Proceedings of the International Computer Music Conference, Barcelona, section 7
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_decay_rate Decay Rate
 
