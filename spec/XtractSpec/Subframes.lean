@@ -148,4 +148,36 @@ theorem crossCorrelation_swap {first second : List ℝ} (h : first.length = seco
     congr 2
     omega
 
+/-! ## The level law -/
+
+/-- `level`: unit. -/
+theorem differenceVector_level (xs : List ℝ) (level : ℝ) :
+    differenceVector (xs.map (level * ·)) = (differenceVector xs).map (level * ·) := by
+  simp only [differenceVector, bins_map, List.map_map]
+  apply List.map_congr_left
+  intro pair _
+  simp only [Function.comp_apply, Prod.map_fst, Prod.map_snd]
+  ring
+
+theorem laggedProducts_scale (first second : List ℝ) (level : ℝ) (lag : ℤ) :
+    laggedProducts (first.map (level * ·)) (second.map (level * ·)) lag =
+      level ^ 2 * laggedProducts first second lag := by
+  unfold laggedProducts
+  rw [← List.map_drop, ← List.map_drop, List.zip_map, List.map_map, ← List.sum_map_mul_left]
+  congr 1
+  apply List.map_congr_left
+  intro pair _
+  simp only [Function.comp_apply, Prod.map]
+  ring
+
+/-- `level`: unit. -/
+theorem crossCorrelation_level (xs : List ℝ) (level : ℝ) :
+    crossCorrelation (xs.map (level * ·)) = (crossCorrelation xs).map (level ^ 2 * ·) := by
+  unfold crossCorrelation
+  rw [List.length_map, List.map_map]
+  apply List.map_congr_left
+  intro index _
+  simp only [Function.comp_apply]
+  rw [← List.map_take, ← List.map_drop, laggedProducts_scale, mul_div_assoc]
+
 end XtractSpec

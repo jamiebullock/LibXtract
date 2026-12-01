@@ -158,6 +158,11 @@ theorem amdf_neg (xs : List ℝ) : amdf (xs.map (-·)) = amdf xs :=
 theorem amdf_reverse (xs : List ℝ) : amdf xs.reverse = amdf xs :=
   atEveryLag_reverse _ (by intro a b; exact abs_sub_comm b a) xs
 
+/-- `level`: unit. -/
+theorem amdf_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    amdf (xs.map (level * ·)) = (amdf xs).map (level * ·) :=
+  atEveryLag_scale _ _ _ (by intro a b; rw [← mul_sub, abs_mul, abs_of_pos h]) xs
+
 /-- `offset`: unchanged. -/
 theorem asdf_offset (xs : List ℝ) (c : ℝ) : asdf (xs.map (· + c)) = asdf xs :=
   atEveryLag_offset _ c (by intro a b; ring) xs
@@ -169,5 +174,10 @@ theorem asdf_neg (xs : List ℝ) : asdf (xs.map (-·)) = asdf xs :=
 /-- `reversal`: unchanged. -/
 theorem asdf_reverse (xs : List ℝ) : asdf xs.reverse = asdf xs :=
   atEveryLag_reverse _ (by intro a b; ring) xs
+
+/-- `level`: unit. -/
+theorem asdf_level (xs : List ℝ) (level : ℝ) :
+    asdf (xs.map (level * ·)) = (asdf xs).map (level ^ 2 * ·) :=
+  atEveryLag_scale _ _ _ (by intro a b; ring) xs
 
 end XtractSpec

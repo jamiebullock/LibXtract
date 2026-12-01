@@ -344,4 +344,72 @@ theorem movingStandardDeviation_reverse (xs : List ℝ) (width : ℕ) :
     movingStandardDeviation xs.reverse width = (movingStandardDeviation xs width).reverse := by
   rw [movingStandardDeviation, movingVariance_reverse, List.map_reverse, movingStandardDeviation]
 
+/-! ## The level law -/
+
+/-- `level`: unit. -/
+theorem movingSum_level (xs : List ℝ) (width : ℕ) (level : ℝ) :
+    movingSum (xs.map (level * ·)) width = (movingSum xs width).map (level * ·) := by
+  unfold movingSum
+  rw [windows_map, List.map_map, List.map_map]
+  apply List.map_congr_left
+  intro window _
+  simp only [Function.comp_apply]
+  rw [List.sum_map_mul_left, List.map_id']
+
+/-- `level`: unit. -/
+theorem movingAverage_level (xs : List ℝ) (width : ℕ) (level : ℝ) :
+    movingAverage (xs.map (level * ·)) width = (movingAverage xs width).map (level * ·) := by
+  unfold movingAverage
+  rw [windows_map, List.map_map, List.map_map]
+  apply List.map_congr_left
+  intro window _
+  exact mean_level window level
+
+/-- `level`: unit. -/
+theorem movingVariance_level (xs : List ℝ) (width : ℕ) (level : ℝ) :
+    movingVariance (xs.map (level * ·)) width = (movingVariance xs width).map (level ^ 2 * ·) := by
+  unfold movingVariance
+  rw [windows_map, List.map_map, List.map_map]
+  apply List.map_congr_left
+  intro window _
+  simp only [Function.comp_apply]
+  rw [mean_level, variance_level]
+
+/-- `level`: unit. -/
+theorem movingStandardDeviation_level (xs : List ℝ) (width : ℕ) {level : ℝ} (h : 0 < level) :
+    movingStandardDeviation (xs.map (level * ·)) width =
+      (movingStandardDeviation xs width).map (level * ·) := by
+  unfold movingStandardDeviation
+  rw [movingVariance_level, List.map_map, List.map_map]
+  apply List.map_congr_left
+  intro v _
+  simp only [Function.comp_apply]
+  rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq h.le]
+
+/-- `level`: unit. -/
+theorem movingMax_level (xs : List ℝ) (width : ℕ) {level : ℝ} (h : 0 < level) :
+    movingMax (xs.map (level * ·)) width = (movingMax xs width).map (level * ·) := by
+  unfold movingMax
+  rw [windows_map, List.map_map, List.map_map]
+  apply List.map_congr_left
+  intro window _
+  exact highestValue_level window h
+
+theorem leastValue_scale (xs : List ℝ) {level : ℝ} (h : 0 ≤ level) :
+    leastValue (xs.map (level * ·)) = level * leastValue xs := by
+  cases xs with
+  | nil => simp [leastValue]
+  | cons x rest =>
+    simp only [List.map_cons, leastValue]
+    exact foldl_min_scale rest h x
+
+/-- `level`: unit. -/
+theorem movingMin_level (xs : List ℝ) (width : ℕ) {level : ℝ} (h : 0 < level) :
+    movingMin (xs.map (level * ·)) width = (movingMin xs width).map (level * ·) := by
+  unfold movingMin
+  rw [windows_map, List.map_map, List.map_map]
+  apply List.map_congr_left
+  intro window _
+  exact leastValue_scale window h.le
+
 end XtractSpec
