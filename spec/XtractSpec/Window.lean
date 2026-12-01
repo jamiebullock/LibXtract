@@ -178,4 +178,14 @@ theorem window_seven_reverse {type : ℕ} (h : type ∈ [1, 2, 3, 4, 5, 6, 8]) :
   simp only [List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
 
+/-! ## The level law -/
+
+/-- `level`: unit. -/
+theorem windowed_level (window xs : List ℝ) (level : ℝ) :
+    windowed window (xs.map (level * ·)) = (windowed window xs).map (level * ·) := by
+  simp only [windowed, List.zipWith_map_left, List.map_zipWith]
+  congr 1
+  funext x w
+  ring
+
 end XtractSpec

@@ -98,4 +98,11 @@ theorem lastN_cast (n : ℕ) (stream : List ℚ) :
     lastN n (stream.map (↑) : List ℝ) = (lastN n stream).map (↑) :=
   lastN_map _ Rat.cast_zero n stream
 
+/-! ## The level law -/
+
+/-- `level`: unit. -/
+theorem lastN_level (n : ℕ) (stream : List ℝ) (level : ℝ) :
+    lastN n (stream.map (level * ·)) = (lastN n stream).map (level * ·) :=
+  lastN_map _ (mul_zero level) n stream
+
 end XtractSpec

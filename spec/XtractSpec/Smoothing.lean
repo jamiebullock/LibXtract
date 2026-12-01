@@ -296,4 +296,78 @@ theorem smoothed_neg (xs : List ℝ) (gain : ℝ) :
   | nil => rfl
   | cons first rest => simp only [List.map_cons, mixedWithBefore_neg]
 
+/-! ## The level law -/
+
+theorem ewmaFrom_scale (weight level : ℝ) (xs : List ℝ) :
+    ∀ average : ℝ, ewmaFrom weight (level * average) (xs.map (level * ·)) =
+      (ewmaFrom weight average xs).map (level * ·) := by
+  induction xs with
+  | nil => intro average; rfl
+  | cons x rest ih =>
+    intro average
+    have step : level * average + weight * (level * x - level * average) =
+        level * (average + weight * (x - average)) := by ring
+    simp only [List.map_cons, ewmaFrom, step, ih]
+
+/-- `level`: unit. -/
+theorem ewmaAverage_level (xs : List ℝ) (weight level : ℝ) :
+    ewmaAverage (xs.map (level * ·)) weight = (ewmaAverage xs weight).map (level * ·) := by
+  cases xs with
+  | nil => rfl
+  | cons x rest => simp only [List.map_cons, ewmaAverage, ewmaFrom_scale]
+
+theorem ewmaVarianceFrom_scale (weight level : ℝ) (xs : List ℝ) :
+    ∀ average spread : ℝ, ewmaVarianceFrom weight (level * average) (level ^ 2 * spread)
+        (xs.map (level * ·)) = (ewmaVarianceFrom weight average spread xs).map (level ^ 2 * ·) := by
+  induction xs with
+  | nil => intro average spread; rfl
+  | cons x rest ih =>
+    intro average spread
+    have value : (1 - weight) * (level ^ 2 * spread + weight * (level * x - level * average) ^ 2) =
+        level ^ 2 * ((1 - weight) * (spread + weight * (x - average) ^ 2)) := by ring
+    have step : level * average + weight * (level * x - level * average) =
+        level * (average + weight * (x - average)) := by ring
+    simp only [List.map_cons, ewmaVarianceFrom, value, step, ih]
+
+/-- `level`: unit. -/
+theorem ewmaVariance_level (xs : List ℝ) (weight level : ℝ) :
+    ewmaVariance (xs.map (level * ·)) weight = (ewmaVariance xs weight).map (level ^ 2 * ·) := by
+  cases xs with
+  | nil => rfl
+  | cons x rest =>
+    have scaled := ewmaVarianceFrom_scale weight level rest x 0
+    rw [mul_zero] at scaled
+    simp only [List.map_cons, ewmaVariance, scaled, mul_zero]
+
+theorem mixedWithNext_scale (gain level : ℝ) :
+    ∀ xs : List ℝ, mixedWithNext gain (xs.map (level * ·)) = (mixedWithNext gain xs).map (level * ·)
+  | [] => rfl
+  | [_] => rfl
+  | x :: y :: rest => by
+    have ih := mixedWithNext_scale gain level (y :: rest)
+    have step : gain * (level * x) + (1 - gain) * (level * y) =
+        level * (gain * x + (1 - gain) * y) := by ring
+    simp only [List.map_cons, mixedWithNext] at ih ⊢
+    rw [ih, step]
+
+theorem mixedWithBefore_scale (gain level : ℝ) (xs : List ℝ) :
+    ∀ before : ℝ, mixedWithBefore gain (level * before) (xs.map (level * ·)) =
+      (mixedWithBefore gain before xs).map (level * ·) := by
+  induction xs with
+  | nil => intro before; rfl
+  | cons x rest ih =>
+    intro before
+    have step : gain * (level * x) + (1 - gain) * (level * before) =
+        level * (gain * x + (1 - gain) * before) := by ring
+    simp only [List.map_cons, mixedWithBefore, step, ih]
+
+/-- `level`: unit. -/
+theorem smoothed_level (xs : List ℝ) (gain level : ℝ) :
+    smoothed (xs.map (level * ·)) gain = (smoothed xs gain).map (level * ·) := by
+  unfold smoothed
+  rw [mixedWithNext_scale]
+  cases mixedWithNext gain xs with
+  | nil => rfl
+  | cons first rest => simp only [List.map_cons, mixedWithBefore_scale]
+
 end XtractSpec
