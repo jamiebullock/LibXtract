@@ -3,7 +3,7 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes two series of the coefficients of harmonics and two spectra,
+"""Writes two harmonic spectra, two series of coefficients and two spectra,
 features of the shape of each, and a theorem for every one of those values
 that Lean checks.
 
@@ -18,10 +18,18 @@ theorem says that an expected value is the value of the feature's
 definition, or within half a unit in its last place of it. This script only
 proposes the values; run `lake build` in spec to have them checked.
 
-The first series has seven harmonics, one with a coefficient of zero. Every
-value is a multiple of 1/4 and they sum to 16, on which the library's
-arithmetic is exact. The second repeats eight coefficients that fall from
-0.9 to 0.05, 1000 harmonics in all.
+A harmonic spectrum is the coefficients of its bins, then their frequencies,
+and a bin that holds no harmonic is empty, with a frequency below zero. The
+first has seven harmonics among 16 bins, one with a coefficient of zero, and
+an empty bin with a coefficient left in it. The coefficients of the harmonics
+are multiples of 1/4 and sum to 16, on which the library's arithmetic is
+exact. The second has 200 harmonics among 401 bins, each after an empty bin,
+whose coefficients repeat eight that fall from 0.9 to 0.05.
+
+The tristimulus, `odd_even_ratio` and `irregularity_j` are taken of the
+harmonic spectra, and `rolloff` of the two series of coefficients. The first
+series is the coefficients of the harmonics of the first harmonic spectrum,
+and the second repeats the eight coefficients, 1000 in all.
 
 A spectrum is the coefficients of its bins, then their frequencies. The
 first has five bins: the first is empty, the second has a frequency and
@@ -39,10 +47,34 @@ from certificates import ROUNDING, Certificates, cast, rounded_up
 
 SHORT = "harmonics_with_a_zero"
 LONG = "falling_harmonics_cycle"
+HARMONICS_WITH_A_ZERO = ["6", "3", "0", "2.5", "1.5", "0.25", "2.75"]
+FALLING = ["0.9", "0.7", "0.5", "0.3", "0.2", "0.1", "0.1", "0.05"]
 # A series is a prefix, then a cycle taken a number of times
 SERIES = {
-    SHORT: (["6", "3", "0", "2.5", "1.5", "0.25", "2.75"], [], 0),
-    LONG: ([], ["0.9", "0.7", "0.5", "0.3", "0.2", "0.1", "0.1", "0.05"], 125),
+    SHORT: (HARMONICS_WITH_A_ZERO, [], 0),
+    LONG: ([], FALLING, 125),
+}
+
+
+def harmonic_spectrum(coefficients, bins, fundamental, left_in=None):
+    """The coefficients of `bins` bins, then their frequencies, with harmonic
+    h in bin 2h at h times the fundamental, every other bin empty, and a
+    coefficient left in the empty bin `left_in`, when it is given."""
+    amplitudes = ["0"] * bins
+    frequencies = ["-1"] * bins
+    for harmonic, coefficient in enumerate(coefficients, start=1):
+        amplitudes[2 * harmonic] = coefficient
+        frequencies[2 * harmonic] = str(harmonic * fundamental)
+    if left_in is not None:
+        amplitudes[left_in] = "1"
+    return amplitudes + frequencies
+
+
+EXACT = "harmonic_spectrum_with_a_zero"
+MANY = "falling_harmonics_between_empty_bins"
+HARMONIC_SPECTRA = {
+    EXACT: (harmonic_spectrum(HARMONICS_WITH_A_ZERO, 16, 100, left_in=7), [], 0),
+    MANY: (harmonic_spectrum(FALLING * 25, 401, 110), [], 0),
 }
 SPARSE = "spectrum_with_an_empty_first_bin"
 FALLING = "falling_spectrum_64_bins"
@@ -86,21 +118,24 @@ def slope_roundings(points):
 
 def main():
     out = Certificates()
-    doubles = {}
-    for series, (prefix, cycle, repeats) in SERIES.items():
-        doubles[series] = out.series(series, prefix, cycle, repeats)
-        # The bound on a sum holds for terms of one sign
-        assert all(value >= 0 for value in doubles[series])
 
     def data(series):
         return f"({series}.map (↑) : List ℝ)"
 
-    assert all((4 * value).denominator == 1 for value in doubles[SHORT])
-    all_of_them = "the N - 1 additions of all the coefficients, of one sign, in any order; the division"
-    for series in SERIES:
-        xs = doubles[series]
+    harmonics = {}
+    for series, (prefix, cycle, repeats) in HARMONIC_SPECTRA.items():
+        values = out.series(series, prefix, cycle, repeats)
+        half = len(values) // 2
+        harmonics[series] = [a for a, f in zip(values[:half], values[half:]) if f >= 0]
+        # The bound on a sum holds for terms of one sign
+        assert all(value >= 0 for value in harmonics[series])
+    assert len(harmonics[EXACT]) == len(HARMONICS_WITH_A_ZERO) and len(harmonics[MANY]) == 200
+    assert all((4 * value).denominator == 1 for value in harmonics[EXACT]) and sum(harmonics[EXACT]) == 16
+
+    all_of_them = "the K - 1 additions of the coefficients of all K harmonics, of one sign, in any order; the division"
+    for series, xs in harmonics.items():
         n = len(xs)
-        exact = series == SHORT
+        exact = series == EXACT
         for number, shared, roundings, reason in (
             (1, xs[:1], n, all_of_them),
             (
@@ -113,7 +148,7 @@ def main():
                 3,
                 xs[4:],
                 2 * n - 5,
-                "the N - 5 additions of the coefficients from the fifth harmonic, of one sign, in any order; "
+                "the K - 5 additions of the coefficients from the fifth harmonic, of one sign, in any order; "
                 f"{all_of_them}",
             ),
         ):
@@ -159,9 +194,18 @@ def main():
             "addition is exact"
             if exact
             else "the difference of two amplitudes, which its square counts twice, and the square, in every term "
-            "that is divided, and the N - 1 additions of those terms, in any order; the square of every "
-            "amplitude and the N - 1 additions of the squares, in any order; the division",
+            "that is divided, and the K - 1 additions of those terms, in any order; the square of every "
+            "amplitude and the K - 1 additions of the squares, in any order; the division",
         )
+
+    doubles = {}
+    for series, (prefix, cycle, repeats) in SERIES.items():
+        doubles[series] = out.series(series, prefix, cycle, repeats)
+        assert all(value >= 0 for value in doubles[series])
+    assert doubles[SHORT] == harmonics[EXACT]
+    for series, xs in doubles.items():
+        n = len(xs)
+        exact = series == SHORT
 
         # The percentage of the short series is that of the sum of its first
         # four coefficients, which the running sum then equals

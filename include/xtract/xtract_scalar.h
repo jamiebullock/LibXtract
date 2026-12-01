@@ -160,40 +160,40 @@ extern "C"
     /** \brief Calculate the Irregularity of an input vector using a method described by Jensen (1999)
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing the amplitudes of the partials of a sound in order of frequency (e.g. the first half of the array pointed to by *result from xtract_packed()), or the magnitude coefficients from the spectrum of an audio vector (e.g. the first half of the array pointed to by *result from xtract_magnitude_spectrum()). The result of xtract_peak_spectrum() or xtract_harmonic_spectrum(), which has empty elements between its peaks, goes through xtract_packed() first
-     * \param N: the number of elements to be considered, at least 1
+     * \param *data: a pointer to the first element in an array of doubles of which the first half holds the amplitudes of the partials of a sound in order of frequency, or the magnitude coefficients of a spectrum, and the second half the respective frequencies (e.g. *result from xtract_peak_spectrum(), xtract_harmonic_spectrum() or xtract_magnitude_spectrum()). An element whose frequency is below 0 is empty and is passed over
+     * \param N: the size of the array pointed to by *data, at least 2 and even
      * \param *argv: a pointer to NULL
-     * \param *result: the irregularity of N values from the array pointed to by *data, where the partial after the last counts as 0, or 0 with no result when every element is 0
+     * \param *result: the irregularity of the amplitudes of the elements that are not empty, in their order, where the partial after the last counts as 0, or 0 with no result when every such amplitude is 0
      */
     int xtract_irregularity_j(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
 
-    /** \brief Calculate the first tristimulus of the harmonics of a sound: the first harmonic's the share of the sum of the coefficients of all N harmonics. Peeters (2004, section 7.1.6) formulates it on the coefficients; Pollard and Jansson (1982) define the tristimulus on the loudness of groups of partials
+    /** \brief Calculate the first tristimulus of the harmonics of a sound: the first harmonic's the share of the sum of the coefficients of all the harmonics. Peeters (2004, section 7.1.6) formulates it on the coefficients; Pollard and Jansson (1982) define the tristimulus on the loudness of groups of partials
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing the coefficients of the harmonics of a sound in order of harmonic number, the fundamental first (e.g. the first half of the array pointed to by *result from xtract_packed() when it is given the result of xtract_harmonic_spectrum()). The elements of 0 that xtract_packed() leaves after the harmonics do not change the result
-     * \param N: the number of elements to be considered, at least 1
+     * \param *data: a pointer to the first element in an array of doubles of which the first half holds the coefficients of the harmonics of a sound and the second half their frequencies (e.g. *result from xtract_harmonic_spectrum()). An element whose frequency is below 0 is empty and is passed over, and the elements that are not empty are the harmonics in order of harmonic number, the fundamental first
+     * \param N: the size of the array pointed to by *data, at least 2 and even
      * \param *argv: a pointer to NULL
-     * \param *result: the coefficient of the first harmonic as a fraction of the sum of all N coefficients, in whatever unit the coefficients are given: magnitudes give an amplitude ratio, power coefficients an energy ratio. 0 with no result when either is 0
+     * \param *result: the coefficient of the first harmonic as a fraction of the sum of the coefficients of all the harmonics, in whatever unit the coefficients are given: magnitudes give an amplitude ratio, power coefficients an energy ratio. 0 with no result when either is 0
      */
     int xtract_tristimulus_1(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
 
-    /** \brief Calculate the second tristimulus of the harmonics of a sound: the second, third and fourth harmonics' the share of the sum of the coefficients of all N harmonics. Peeters (2004, section 7.1.6) formulates it on the coefficients; Pollard and Jansson (1982) define the tristimulus on the loudness of groups of partials
+    /** \brief Calculate the second tristimulus of the harmonics of a sound: the second, third and fourth harmonics' the share of the sum of the coefficients of all the harmonics. Peeters (2004, section 7.1.6) formulates it on the coefficients; Pollard and Jansson (1982) define the tristimulus on the loudness of groups of partials
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing the coefficients of the harmonics of a sound in order of harmonic number, the fundamental first (e.g. the first half of the array pointed to by *result from xtract_packed() when it is given the result of xtract_harmonic_spectrum()). The elements of 0 that xtract_packed() leaves after the harmonics do not change the result
-     * \param N: the number of elements to be considered, at least 1
+     * \param *data: a pointer to the first element in an array of doubles of which the first half holds the coefficients of the harmonics of a sound and the second half their frequencies (e.g. *result from xtract_harmonic_spectrum()). An element whose frequency is below 0 is empty and is passed over, and the elements that are not empty are the harmonics in order of harmonic number, the fundamental first
+     * \param N: the size of the array pointed to by *data, at least 2 and even
      * \param *argv: a pointer to NULL
-     * \param *result: the sum of the coefficients of the second, third and fourth harmonics as a fraction of the sum of all N coefficients, in whatever unit the coefficients are given. 0 with no result when either sum is 0
+     * \param *result: the sum of the coefficients of the second, third and fourth harmonics as a fraction of the sum of the coefficients of all the harmonics, in whatever unit the coefficients are given. 0 with no result when either sum is 0
      */
     int xtract_tristimulus_2(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
 
-    /** \brief Calculate the third tristimulus of the harmonics of a sound: the fifth and higher harmonics' the share of the sum of the coefficients of all N harmonics. Peeters (2004, section 7.1.6) formulates it on the coefficients; Pollard and Jansson (1982) define the tristimulus on the loudness of groups of partials
+    /** \brief Calculate the third tristimulus of the harmonics of a sound: the fifth and higher harmonics' the share of the sum of the coefficients of all the harmonics. Peeters (2004, section 7.1.6) formulates it on the coefficients; Pollard and Jansson (1982) define the tristimulus on the loudness of groups of partials
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing the coefficients of the harmonics of a sound in order of harmonic number, the fundamental first (e.g. the first half of the array pointed to by *result from xtract_packed() when it is given the result of xtract_harmonic_spectrum()). The elements of 0 that xtract_packed() leaves after the harmonics do not change the result
-     * \param N: the number of elements to be considered, at least 1
+     * \param *data: a pointer to the first element in an array of doubles of which the first half holds the coefficients of the harmonics of a sound and the second half their frequencies (e.g. *result from xtract_harmonic_spectrum()). An element whose frequency is below 0 is empty and is passed over, and the elements that are not empty are the harmonics in order of harmonic number, the fundamental first
+     * \param N: the size of the array pointed to by *data, at least 2 and even
      * \param *argv: a pointer to NULL
-     * \param *result: the sum of the coefficients of the fifth and higher harmonics as a fraction of the sum of all N coefficients, in whatever unit the coefficients are given. 0 with no result when either sum is 0
+     * \param *result: the sum of the coefficients of the fifth and higher harmonics as a fraction of the sum of the coefficients of all the harmonics, in whatever unit the coefficients are given. 0 with no result when either sum is 0
      */
     int xtract_tristimulus_3(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
 
@@ -327,8 +327,8 @@ extern "C"
     /** \brief Extract the odd to even harmonic ratio of the harmonics of a sound (Peeters 2004, section 7.1.5)
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing the powers of the harmonics of a sound in order of harmonic number, the fundamental first (e.g. the first half of the array pointed to by *result from xtract_packed() when it is given the result of xtract_harmonic_spectrum() of the result of xtract_power_spectrum()). The elements of 0 that xtract_packed() leaves after the harmonics do not change the result
-     * \param N: the number of elements to be considered, at least 1
+     * \param *data: a pointer to the first element in an array of doubles of which the first half holds the powers of the harmonics of a sound and the second half their frequencies (e.g. *result from xtract_harmonic_spectrum() of the result of xtract_power_spectrum()). An element whose frequency is below 0 is empty and is passed over, and the elements that are not empty are the harmonics in order of harmonic number, the fundamental first
+     * \param N: the size of the array pointed to by *data, at least 2 and even
      * \param *argv: a pointer to NULL
      * \param *result: the energy of the odd harmonics divided by the energy of the even harmonics, or 0 with no result when either is 0
      */

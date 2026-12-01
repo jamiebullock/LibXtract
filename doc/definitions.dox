@@ -164,7 +164,7 @@ Validation level 3, certified.
 
 xtract_irregularity_j()
 
-\f[ \mathrm{IRR} = \frac{\sum_{n=0}^{N-1} (a_n - a_{n+1})^2}{\sum_{n=0}^{N-1} a_n^2}, \quad a_N = 0 \f]
+\f[ \mathrm{IRR} = \frac{\sum_{k=1}^{K} (a_k - a_{k+1})^2}{\sum_{k=1}^{K} a_k^2}, \quad a_{K+1} = 0, \quad a_k = x_{n_{k-1}}, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad f_n = x_{M+n}, \; M = N/2; \text{ no result when every } a_k \text{ is } 0 \f]
 
 Sources:
 - Origin: Jensen (1999). "Timbre models of musical sounds". PhD thesis, University of Copenhagen, equation 7.16
@@ -175,7 +175,7 @@ Validation level 3, certified.
 
 xtract_tristimulus_1()
 
-\f[ T_1 = \frac{a_1}{\sum_{h=1}^{N} a_h} \f]
+\f[ T_1 = \frac{a_1}{\sum_{h=1}^{K} a_h}, \quad a_h = x_{n_{h-1}}, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad f_n = x_{M+n}, \; M = N/2; \text{ no result when either sum is } 0 \f]
 
 Sources:
 - Origin: Pollard and Jansson (1982). "A tristimulus method for the specification of musical timbre". Acustica 51(3), equations 4 to 6
@@ -187,7 +187,7 @@ Validation level 3, certified.
 
 xtract_tristimulus_2()
 
-\f[ T_2 = \frac{\sum_{h=2}^{\min(4, N)} a_h}{\sum_{h=1}^{N} a_h} \f]
+\f[ T_2 = \frac{\sum_{h=2}^{\min(4, K)} a_h}{\sum_{h=1}^{K} a_h}, \quad a_h = x_{n_{h-1}}, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad f_n = x_{M+n}, \; M = N/2; \text{ no result when either sum is } 0 \f]
 
 Sources:
 - Origin: Pollard and Jansson (1982). "A tristimulus method for the specification of musical timbre". Acustica 51(3), equations 4 to 6
@@ -199,7 +199,7 @@ Validation level 3, certified.
 
 xtract_tristimulus_3()
 
-\f[ T_3 = \frac{\sum_{h=5}^{N} a_h}{\sum_{h=1}^{N} a_h} \f]
+\f[ T_3 = \frac{\sum_{h=5}^{K} a_h}{\sum_{h=1}^{K} a_h}, \quad a_h = x_{n_{h-1}}, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad f_n = x_{M+n}, \; M = N/2; \text{ no result when either sum is } 0 \f]
 
 Sources:
 - Origin: Pollard and Jansson (1982). "A tristimulus method for the specification of musical timbre". Acustica 51(3), equations 4 to 6
@@ -348,7 +348,7 @@ Validation level 3, certified.
 
 xtract_odd_even_ratio()
 
-\f[ \frac{\sum_{h \text{ odd}} E_h}{\sum_{h \text{ even}} E_h}, \quad h = 1, \dots, N \f]
+\f[ \frac{\sum_{h \text{ odd}} E_h}{\sum_{h \text{ even}} E_h}, \quad E_h = x_{n_{h-1}}, \; h = 1, \dots, K, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad f_n = x_{M+n}, \; M = N/2; \text{ no result when either sum is } 0 \f]
 
 Sources:
 - Origin: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 7.1.5
@@ -1374,16 +1374,6 @@ Validation level 3, certified.
 xtract_last_n()
 
 \f[ y_k = v_{t-N+1+k}, \quad k = 0, \ldots, N-1, \quad v_t \text{ the value given at call } t \text{ (from 0)}, \quad v_j = 0 \text{ for } j < 0 \f]
-
-Defined by the library: this definition is the reference.
-
-Validation level 3, certified.
-
-\section definition_packed Packed Spectrum
-
-xtract_packed()
-
-\f[ r_k = a_{n_k}, \; r_{M+k} = f_{n_k} \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0; \; r_k = 0, \; r_{M+k} = -1 \text{ for } k \ge K, \quad a_n = x_n, \; f_n = x_{M+n}, \; M = N/2 \f]
 
 Defined by the library: this definition is the reference.
 
