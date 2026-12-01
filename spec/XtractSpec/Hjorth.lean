@@ -239,4 +239,47 @@ theorem hjorthComplexity_reverse (xs : List ℝ) :
   rw [hjorthComplexity, differences_reverse, hjorthMobility_reverse, hjorthMobility_neg,
     hjorthMobility_reverse, hjorthComplexity]
 
+/-! ## The level law -/
+
+theorem populationVariance_scale (xs : List ℝ) (level : ℝ) :
+    populationVariance (xs.map (level * ·)) = level ^ 2 * populationVariance xs := by
+  unfold populationVariance
+  rw [List.length_map, mean_level, List.map_map, ← mul_div_assoc, ← List.sum_map_mul_left]
+  congr 2
+  apply List.map_congr_left
+  intro x _
+  simp only [Function.comp_apply]
+  ring
+
+theorem differences_scale (xs : List ℝ) (level : ℝ) :
+    differences (xs.map (level * ·)) = (differences xs).map (level * ·) := by
+  unfold differences
+  rw [← List.map_drop, List.zipWith_map, List.map_zipWith]
+  congr 1
+  funext before after
+  ring
+
+/-- `level`: unit. -/
+theorem hjorthActivity_level (xs : List ℝ) (level : ℝ) :
+    hjorthActivity (xs.map (level * ·)) = level ^ 2 * hjorthActivity xs :=
+  populationVariance_scale xs level
+
+theorem mobilityRatio_scale (xs : List ℝ) {level : ℝ} (h : level ≠ 0) :
+    mobilityRatio (xs.map (level * ·)) = mobilityRatio xs := by
+  unfold mobilityRatio
+  rw [differences_scale, populationVariance_scale, populationVariance_scale,
+    mul_div_mul_left _ _ (pow_ne_zero 2 h)]
+
+/-- `level`: unit. -/
+theorem hjorthMobility_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    hjorthMobility (xs.map (level * ·)) = hjorthMobility xs := by
+  unfold hjorthMobility
+  rw [mobilityRatio_scale xs h.ne']
+
+/-- `level`: unit. -/
+theorem hjorthComplexity_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    hjorthComplexity (xs.map (level * ·)) = hjorthComplexity xs := by
+  unfold hjorthComplexity
+  rw [differences_scale, hjorthMobility_level _ h, hjorthMobility_level _ h]
+
 end XtractSpec

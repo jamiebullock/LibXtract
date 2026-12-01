@@ -468,4 +468,169 @@ theorem decayRate_within {xs : List ℚ} {rate threshold d ε : ℚ} {terms : Li
   rw [decayRate_eq_weighted, decayWeights_cast, ht, List.map_map]
   exact within_of_bounds (between_weighted_logs h) hd
 
+/-!
+## The level law
+
+The level of the data moves each value. A position, a ratio and a time stay as they were, and
+`decay_rate` moves each logarithm by one amount, which leaves its slope.
+-/
+
+theorem getD_level (xs : List ℝ) (level : ℝ) (k : ℕ) :
+    (xs.map (level * ·)).getD k 0 = level * xs.getD k 0 := by
+  have mapped := List.getD_map (f := (level * ·)) (l := xs) (n := k) (d := 0)
+  rw [mul_zero] at mapped
+  exact mapped
+
+theorem firstMaxIndex_scale (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    firstMaxIndex (xs.map (level * ·)) = firstMaxIndex xs := by
+  unfold firstMaxIndex
+  rw [List.findIdx_map]
+  simp only [Function.comp_def, List.all_map, mul_le_mul_iff_of_pos_left h]
+
+theorem firstMinIndex_scale (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    firstMinIndex (xs.map (level * ·)) = firstMinIndex xs := by
+  unfold firstMinIndex
+  rw [List.findIdx_map]
+  simp only [Function.comp_def, List.all_map, mul_le_mul_iff_of_pos_left h]
+
+theorem largest_scale (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    largest (xs.map (level * ·)) = level * largest xs := by
+  unfold largest
+  rw [firstMaxIndex_scale xs h, getD_level]
+
+theorem indexMoment_scale (level : ℝ) (xs : List ℝ) :
+    ∀ start : ℕ, indexMoment start (xs.map (level * ·)) = level * indexMoment start xs := by
+  induction xs with
+  | nil => intro start; simp [indexMoment]
+  | cons x rest ih =>
+    intro start
+    simp only [List.map_cons, indexMoment, ih]
+    ring
+
+/-- `level`: unit. -/
+theorem temporalCentroid_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    temporalCentroid (xs.map (level * ·)) = temporalCentroid xs := by
+  unfold temporalCentroid
+  rw [indexMoment_scale, List.length_map, List.sum_map_mul_left, List.map_id', mul_left_comm,
+    mul_div_mul_left _ _ h.ne']
+
+/-- `level`: unit. -/
+theorem maxPosition_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    maxPosition (xs.map (level * ·)) = maxPosition xs := by
+  unfold maxPosition
+  rw [firstMaxIndex_scale xs h, List.length_map]
+
+/-- `level`: unit. -/
+theorem minPosition_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    minPosition (xs.map (level * ·)) = minPosition xs := by
+  unfold minPosition
+  rw [firstMinIndex_scale xs h, List.length_map]
+
+theorem squareSum_scale (xs : List ℝ) (level : ℝ) :
+    ((xs.map (level * ·)).map fun x => x ^ 2).sum = level ^ 2 * (xs.map fun x => x ^ 2).sum := by
+  rw [List.map_map, ← List.sum_map_mul_left]
+  congr 1
+  apply List.map_congr_left
+  intro x _
+  simp only [Function.comp_apply]
+  ring
+
+/-- `level`: unit. -/
+theorem peakAsymmetry_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    peakAsymmetry (xs.map (level * ·)) = peakAsymmetry xs := by
+  unfold peakAsymmetry sidesRatio
+  rw [firstMaxIndex_scale xs h, ← List.map_drop, ← List.map_take, squareSum_scale, squareSum_scale,
+    mul_div_mul_left _ _ (pow_ne_zero 2 h.ne')]
+
+/-- `level`: unit. -/
+theorem timeReversalAsymmetry_level (xs : List ℝ) (lag : ℕ) (level : ℝ) :
+    timeReversalAsymmetry (xs.map (level * ·)) lag = level ^ 3 * timeReversalAsymmetry xs lag := by
+  unfold timeReversalAsymmetry
+  rw [List.length_map, ← List.map_drop, List.zip_map, List.map_map, ← mul_div_assoc,
+    ← List.sum_map_mul_left]
+  congr 2
+  apply List.map_congr_left
+  intro pair _
+  simp only [Function.comp_apply, Prod.map_fst, Prod.map_snd]
+  ring
+
+/-- `level`: unit. -/
+theorem attackTime_level (xs : List ℝ) (rate start stop : ℝ) {level : ℝ} (h : 0 < level) :
+    attackTime (xs.map (level * ·)) rate start stop = attackTime xs rate start stop := by
+  unfold attackTime
+  rw [largest_scale xs h, List.findIdx_map, ← List.map_drop, List.findIdx_map]
+  simp only [Function.comp_def, mul_left_comm start level, mul_left_comm stop level,
+    mul_le_mul_iff_of_pos_left h]
+
+/-- `level`: unit. -/
+theorem decayTime_level (xs : List ℝ) (rate threshold : ℝ) {level : ℝ} (h : 0 < level) :
+    decayTime (xs.map (level * ·)) rate threshold = decayTime xs rate threshold := by
+  unfold decayTime
+  rw [largest_scale xs h, firstMaxIndex_scale xs h, ← List.map_drop, List.findIdx_map,
+    List.length_map]
+  simp only [Function.comp_def, mul_left_comm threshold level, mul_le_mul_iff_of_pos_left h]
+
+/-- `level`: unit. -/
+theorem peak_level (xs : List ℝ) (threshold : ℝ) {level : ℝ} (h : 0 < level) :
+    peak (xs.map (level * ·)) (level * threshold) = level * peak xs threshold := by
+  have last : (xs.map (level * ·)).getLastD 0 = level * xs.getLastD 0 := by
+    cases xs.eq_nil_or_concat with
+    | inl hx => subst hx; simp
+    | inr hx =>
+      obtain ⟨init, x, rfl⟩ := hx
+      simp
+  unfold peak
+  simp only [last, highestValue_level xs h, mean_level, ← mul_add, mul_le_mul_iff_of_pos_left h,
+    mul_right_inj' h.ne']
+  split_ifs <;> simp
+
+theorem decayPoints_scale (xs : List ℝ) (rate threshold : ℝ) {level : ℝ} (h : 0 < level) :
+    decayPoints (xs.map (level * ·)) rate threshold =
+      (decayPoints xs rate threshold).map (Prod.map id (level * ·)) := by
+  have kept : ((fun p : ℝ × ℕ => decide (threshold * (level * largest xs) < p.1)) ∘
+      Prod.map (level * ·) id) = fun p => decide (threshold * largest xs < p.1) := by
+    funext p
+    simp only [Function.comp_apply, Prod.map_fst, mul_left_comm threshold level,
+      mul_lt_mul_iff_of_pos_left h]
+  unfold decayPoints
+  rw [largest_scale xs h, firstMaxIndex_scale xs h, List.zipIdx_map, ← List.map_drop,
+    List.filter_map, kept, List.map_map, List.map_map]
+  apply List.map_congr_left
+  intro p _
+  simp
+
+/-- `level`: unit. The threshold is at least 0, as the library requires, and the largest value
+is above 0, where the library gives a result. -/
+theorem decayRate_level (xs : List ℝ) (rate threshold : ℝ) {level : ℝ} (h : 0 < level)
+    (accepted : 0 ≤ threshold) (positive : 0 < largest xs) :
+    decayRate (xs.map (level * ·)) rate threshold = decayRate xs rate threshold := by
+  have nonzero : ∀ p ∈ decayPoints xs rate threshold, p.2 ≠ 0 := by
+    intro p hp
+    unfold decayPoints at hp
+    obtain ⟨q, hq, rfl⟩ := List.mem_map.mp hp
+    have above := of_decide_eq_true (List.mem_filter.mp hq).2
+    exact (lt_of_le_of_lt (mul_nonneg accepted positive.le) above).ne'
+  have logs : ∀ p ∈ decayPoints xs rate threshold, Real.log (level * p.2) = Real.log level + Real.log p.2 :=
+    fun p hp => Real.log_mul h.ne' (nonzero p hp)
+  have logSum : ((decayPoints xs rate threshold).map fun q => Real.log (level * q.2)).sum =
+      (decayPoints xs rate threshold).length * Real.log level +
+        ((decayPoints xs rate threshold).map fun q => Real.log q.2).sum := by
+    rw [List.map_congr_left logs, List.sum_map_add]
+    simp
+  unfold decayRate
+  rw [decayPoints_scale xs rate threshold h]
+  simp only [List.map_map, List.length_map, Function.comp_def, Prod.map_fst, Prod.map_snd, id]
+  rw [logSum]
+  congr 1
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro p hp
+  rw [logs p hp]
+  by_cases empty : (decayPoints xs rate threshold).length = 0
+  · rw [List.length_eq_zero_iff.mp empty] at hp
+    simp at hp
+  · have count : ((decayPoints xs rate threshold).length : ℝ) ≠ 0 := by exact_mod_cast empty
+    field_simp
+    ring
+
 end XtractSpec

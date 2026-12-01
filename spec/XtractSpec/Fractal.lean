@@ -677,4 +677,120 @@ theorem higuchiFractalDimension_reverse {kMax : ℕ} {xs : List ℝ} (h : kMax �
   have hi : i < kMax := List.mem_range.mp hi
   rw [means (i + 1) (Nat.succ_pos i) (by omega)]
 
+/-!
+## The level law
+
+The level of the data moves each difference, which leaves the changes of sign of the
+differences, the ratio of the diameter to the mean step, and the slope of the logarithms of the
+mean curve lengths, each of which moves by the logarithm of the level.
+-/
+
+theorem fallChanges_scale {level : ℝ} (h : 0 < level) :
+    ∀ ds : List ℝ, fallChanges (ds.map (level * ·)) = fallChanges ds
+  | a :: b :: rest => by
+    have below : ∀ x : ℝ, level * x < 0 ↔ x < 0 := fun x =>
+      ⟨fun hx => neg_of_mul_neg_right hx h.le, fun hx => mul_neg_of_pos_of_neg h hx⟩
+    have ih := fallChanges_scale h (b :: rest)
+    simp only [List.map_cons, fallChanges, below] at ih ⊢
+    rw [ih]
+  | [] => rfl
+  | [_] => rfl
+
+/-- `level`: unit. -/
+theorem petrosianFractalDimension_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    petrosianFractalDimension (xs.map (level * ·)) = petrosianFractalDimension xs := by
+  unfold petrosianFractalDimension
+  rw [List.length_map, differences_scale, fallChanges_scale h]
+
+theorem pathLength_scale (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    pathLength (xs.map (level * ·)) = level * pathLength xs := by
+  unfold pathLength
+  rw [differences_scale, List.map_map, ← List.sum_map_mul_left]
+  congr 1
+  apply List.map_congr_left
+  intro d _
+  simp only [Function.comp_apply]
+  rw [abs_mul, abs_of_pos h]
+
+theorem foldr_max_scale (ys : List ℝ) {level : ℝ} (h : 0 ≤ level) :
+    (ys.map (level * ·)).foldr max 0 = level * ys.foldr max 0 := by
+  induction ys with
+  | nil => simp
+  | cons y rest ih =>
+    simp only [List.map_cons, List.foldr_cons, ih]
+    rw [mul_max_of_nonneg _ _ h]
+
+theorem pathDiameter_scale (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    pathDiameter (xs.map (level * ·)) = level * pathDiameter xs := by
+  cases xs with
+  | nil => simp [pathDiameter]
+  | cons first rest =>
+    have distances : (rest.map (level * ·)).map (fun x => |x - level * first|) =
+        (rest.map fun x => |x - first|).map (level * ·) := by
+      rw [List.map_map, List.map_map]
+      apply List.map_congr_left
+      intro x _
+      simp only [Function.comp_apply]
+      rw [← mul_sub, abs_mul, abs_of_pos h]
+    simp only [List.map_cons, pathDiameter]
+    rw [distances, foldr_max_scale _ h.le]
+
+/-- `level`: unit. -/
+theorem katzFractalDimension_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    katzFractalDimension (xs.map (level * ·)) = katzFractalDimension xs := by
+  unfold katzFractalDimension
+  rw [List.length_map, pathDiameter_scale xs h, pathLength_scale xs h,
+    mul_div_assoc level (pathLength xs), mul_div_mul_left _ _ h.ne']
+
+theorem curveLength_scale (xs : List ℝ) {level : ℝ} (h : 0 < level) (k m : ℕ) :
+    curveLength (xs.map (level * ·)) k m = level * curveLength xs k m := by
+  have values : ∀ i, (xs.map (level * ·)).getD i 0 = level * xs.getD i 0 := fun i => by
+    have mapped := List.getD_map (f := (level * ·)) (l := xs) (n := i) (d := 0)
+    rw [mul_zero] at mapped
+    exact mapped
+  have steps : ((List.range ((xs.length - m - 1) / k)).map fun j =>
+      |(xs.map (level * ·)).getD (m + (j + 1) * k) 0 - (xs.map (level * ·)).getD (m + j * k) 0|).sum =
+      level * ((List.range ((xs.length - m - 1) / k)).map fun j =>
+        |xs.getD (m + (j + 1) * k) 0 - xs.getD (m + j * k) 0|).sum := by
+    rw [← List.sum_map_mul_left]
+    congr 1
+    apply List.map_congr_left
+    intro j _
+    rw [values, values, ← mul_sub, abs_mul, abs_of_pos h]
+  unfold curveLength
+  rw [List.length_map, steps]
+  ring
+
+theorem meanCurveLength_scale (xs : List ℝ) {level : ℝ} (h : 0 < level) (k : ℕ) :
+    meanCurveLength (xs.map (level * ·)) k = level * meanCurveLength xs k := by
+  unfold meanCurveLength
+  simp only [curveLength_scale xs h]
+  rw [List.sum_map_mul_left, mul_div_assoc]
+
+theorem leastSquaresSlope_shift (points : List (ℝ × ℝ)) (shift : ℝ) :
+    leastSquaresSlope (points.map fun p => (p.1, shift + p.2)) = leastSquaresSlope points := by
+  unfold leastSquaresSlope
+  simp only [List.map_map, List.length_map, Function.comp_def, mul_add, List.sum_map_add,
+    List.sum_map_mul_right, List.map_const', List.sum_replicate, nsmul_eq_mul]
+  congr 1
+  ring
+
+/-- `level`: unit. The mean curve length at each scale is not 0, where the library gives a
+result. -/
+theorem higuchiFractalDimension_level (kMax : ℕ) (xs : List ℝ) {level : ℝ} (h : 0 < level)
+    (lengths : ∀ k, meanCurveLength xs (k + 1) ≠ 0) :
+    higuchiFractalDimension kMax (xs.map (level * ·)) = higuchiFractalDimension kMax xs := by
+  unfold higuchiFractalDimension
+  have points : ((List.range kMax).map fun (i : ℕ) =>
+      (Real.log (1 / ((i : ℝ) + 1)), Real.log (meanCurveLength (xs.map (level * ·)) (i + 1)))) =
+      ((List.range kMax).map fun (i : ℕ) =>
+        (Real.log (1 / ((i : ℝ) + 1)), Real.log (meanCurveLength xs (i + 1)))).map
+        fun p => (p.1, Real.log level + p.2) := by
+    rw [List.map_map]
+    apply List.map_congr_left
+    intro i _
+    simp only [Function.comp_apply, meanCurveLength_scale xs h,
+      Real.log_mul h.ne' (lengths i)]
+  rw [points, leastSquaresSlope_shift]
+
 end XtractSpec

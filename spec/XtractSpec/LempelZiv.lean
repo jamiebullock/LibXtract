@@ -241,4 +241,11 @@ theorem lempelZivComplexity_within {threshold q d ε lo hi : ℚ} {xs : List ℚ
   rw [form]
   exact within_of_between lower upper hd
 
+/-! ## The level law -/
+
+/-- `level`: unit, for the values and the threshold together. -/
+theorem lempelZivComplexity_level (threshold : ℝ) (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    lempelZivComplexity (level * threshold) (xs.map (level * ·)) = lempelZivComplexity threshold xs := by
+  simp [lempelZivComplexity, aboveThreshold, Function.comp_def, mul_lt_mul_iff_of_pos_left h]
+
 end XtractSpec
