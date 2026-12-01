@@ -12,6 +12,7 @@ import XtractSpec.Constants
 import XtractSpec.Contrast
 import XtractSpec.Cooccurrence
 import XtractSpec.Correlation
+import XtractSpec.Dct
 import XtractSpec.Divergence
 import XtractSpec.Entropy
 import XtractSpec.Failsafe
@@ -55,6 +56,7 @@ import XtractSpec.Records.Chroma
 import XtractSpec.Records.Contrast
 import XtractSpec.Records.Cooccurrence
 import XtractSpec.Records.Correlation
+import XtractSpec.Records.Dct
 import XtractSpec.Records.Divergence
 import XtractSpec.Records.Entropy
 import XtractSpec.Records.Flatness

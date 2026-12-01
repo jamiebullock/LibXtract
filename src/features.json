@@ -825,7 +825,7 @@
       "description": "Extract the DCT of a signal",
       "definition": "X_k = \\sum_{n=0}^{N-1} x_n \\cos\\left(\\frac{\\pi k (2n+1)}{2N}\\right), \\quad k = 0, \\ldots, N-1",
       "sources": [{"role": "origin", "authors": ["Ahmed", "Natarajan", "Rao"], "year": 1974, "title": "Discrete cosine transform", "venue": "IEEE Transactions on Computers C-23(1)", "locator": "equation 1, without its scale factors", "permalink": "doi:10.1109/T-C.1974.223784"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "audio_samples", "unit": "any"},
       "arguments": [
         {"name": "table", "kind": "object", "built_by": "init_dct", "optional": true}
