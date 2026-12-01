@@ -800,7 +800,7 @@
       "title": "Autocorrelation (FFT method)",
       "description": "Extract the autocorrelation of a signal (fft method)",
       "definition": "r_\\tau = \\frac{1}{N} \\sum_{n=0}^{N-1-\\tau} x_n x_{n+\\tau}, \\quad \\tau = 0, \\ldots, N-1",
-      "validation_level": 0,
+      "validation_level": 3,
       "provides": ["autocorrelation"],
       "input": {"format": "audio_samples", "unit": "any", "length": "N >= 2 && is_power_of_two(N)"},
       "arguments": [],

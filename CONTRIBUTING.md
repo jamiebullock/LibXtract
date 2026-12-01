@@ -221,7 +221,10 @@ A feature's `validation_level` in `src/features.json` is the highest level
 among the sources that have a record of it, and the tests fail when the two
 differ. The script that wrote a file of values is in
 `tests/reference/generate`. It is run by hand, and the build and the tests
-read only what it wrote.
+read only what it wrote. A script for a feature that the library computes by
+its transform compiles `transform_bound.cpp` there with the C++ compiler on
+the path, and the tolerance is the bound that the tool carries through the
+library's operations.
 
 A value of level 3 has a theorem in `spec`, a [Lean](https://lean-lang.org)
 project that states each feature's definition and proves the laws that the
