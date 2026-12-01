@@ -388,4 +388,133 @@ theorem hps_within {xs : List ℚ} {harmonics k : ℕ} {lower centre upper : ℚ
   rw [halfCast] at place
   exact_mod_cast place
 
+/-!
+## The level law
+
+The level of the data moves the magnitudes and leaves the frequencies. Each counted magnitude
+follows the level, so that its logarithm moves by the logarithm of the level where the largest
+magnitude is above zero, and is zero at every level where it is not: the scores of the
+candidates move together, and the parabola through three logarithms keeps its vertex.
+-/
+
+theorem countedMagnitude_scale (magnitudes : List ℝ) {level : ℝ} (h : 0 < level) (k : ℕ) :
+    countedMagnitude (magnitudes.map (level * ·)) k = level * countedMagnitude magnitudes k := by
+  have floor : max 0 (level * highestValue magnitudes) = level * max 0 (highestValue magnitudes) := by
+    rcases le_total (highestValue magnitudes) 0 with hn | hn
+    · rw [max_eq_left (mul_nonpos_of_nonneg_of_nonpos h.le hn), max_eq_left hn, mul_zero]
+    · rw [max_eq_right (mul_nonneg h.le hn), max_eq_right hn]
+  unfold countedMagnitude
+  rw [getD_scale, highestValue_scale _ h.le, floor, mul_left_comm, ← mul_max_of_nonneg _ _ h.le]
+
+theorem countedMagnitude_pos_real {magnitudes : List ℝ} (positive : 0 < highestValue magnitudes)
+    (k : ℕ) : 0 < countedMagnitude magnitudes k :=
+  lt_max_of_lt_right (mul_pos (by positivity) (lt_max_of_lt_right positive))
+
+theorem countedMagnitude_zero {magnitudes : List ℝ} (nonpositive : highestValue magnitudes ≤ 0)
+    (k : ℕ) : countedMagnitude magnitudes k = 0 := by
+  unfold countedMagnitude
+  rw [max_eq_left nonpositive, mul_zero]
+  apply max_eq_right
+  rw [List.getD_eq_getElem?_getD]
+  cases hk : magnitudes[k]? with
+  | none => simp
+  | some x =>
+    simp only [Option.getD_some]
+    exact le_trans (le_highestValue (List.mem_of_getElem? hk)) nonpositive
+
+/-- The logarithm of each counted magnitude of the magnitudes times a level moves by one amount,
+whatever the bin. -/
+theorem log_countedMagnitude_scale (magnitudes : List ℝ) {level : ℝ} (h : 0 < level) :
+    ∃ shift : ℝ, ∀ k, Real.log (countedMagnitude (magnitudes.map (level * ·)) k) =
+      shift + Real.log (countedMagnitude magnitudes k) := by
+  by_cases positive : 0 < highestValue magnitudes
+  · refine ⟨Real.log level, fun k => ?_⟩
+    rw [countedMagnitude_scale _ h, Real.log_mul h.ne' (countedMagnitude_pos_real positive k).ne']
+  · refine ⟨0, fun k => ?_⟩
+    have nonpositive := not_lt.mp positive
+    have scaled : highestValue (magnitudes.map (level * ·)) ≤ 0 := by
+      rw [highestValue_scale _ h.le]
+      exact mul_nonpos_of_nonneg_of_nonpos h.le nonpositive
+    rw [countedMagnitude_zero scaled, countedMagnitude_zero nonpositive, zero_add]
+
+theorem firstLargest_shift (key : ℕ → ℝ) (shift : ℝ) (indices : List ℕ) :
+    firstLargest (fun n => shift + key n) indices = firstLargest key indices := by
+  cases indices with
+  | nil => rfl
+  | cons n rest => simp only [firstLargest, add_lt_add_iff_left]
+
+theorem chosenBin_scale (magnitudes : List ℝ) {level : ℝ} (h : 0 < level) (harmonics : ℕ) :
+    chosenBin (magnitudes.map (level * ·)) harmonics = chosenBin magnitudes harmonics := by
+  obtain ⟨shift, logs⟩ := log_countedMagnitude_scale magnitudes h
+  have scores : harmonicScore (magnitudes.map (level * ·)) harmonics =
+      fun k => harmonics * shift + harmonicScore magnitudes harmonics k := by
+    funext k
+    unfold harmonicScore
+    simp only [logs, List.sum_map_add, List.map_const', List.sum_replicate, List.length_range,
+      nsmul_eq_mul]
+  unfold chosenBin
+  rw [scores, firstLargest_shift, List.length_map]
+
+theorem runStart_scale (magnitudes : List ℝ) {level : ℝ} (h : 0 < level) (i : ℕ) :
+    runStart (magnitudes.map (level * ·)) i = runStart magnitudes i := by
+  induction i with
+  | zero => rfl
+  | succ i ih => simp only [runStart, getD_scale, ih, ne_eq, mul_right_inj' h.ne']
+
+theorem isRunPeak_scale (magnitudes : List ℝ) {level : ℝ} (h : 0 < level) (i : ℕ) :
+    IsRunPeak (magnitudes.map (level * ·)) i ↔ IsRunPeak magnitudes i := by
+  simp only [IsRunPeak, runStart_scale _ h, getD_scale, mul_lt_mul_iff_of_pos_left h]
+
+theorem largestPeakBelow_scale (magnitudes : List ℝ) {level : ℝ} (h : 0 < level) (chosen : ℕ) :
+    largestPeakBelow (magnitudes.map (level * ·)) chosen = largestPeakBelow magnitudes chosen := by
+  have values : (fun i => (magnitudes.map (level * ·)).getD i 0) =
+      fun i => level * magnitudes.getD i 0 := by
+    funext i
+    exact getD_scale magnitudes level i
+  unfold largestPeakBelow
+  rw [values, firstLargest_scale _ h]
+  simp only [isRunPeak_scale _ h]
+
+theorem fundamentalBin_scale (magnitudes : List ℝ) {level : ℝ} (h : 0 < level) (chosen : ℕ) :
+    fundamentalBin (magnitudes.map (level * ·)) chosen = fundamentalBin magnitudes chosen := by
+  unfold fundamentalBin
+  rw [largestPeakBelow_scale _ h]
+  cases largestPeakBelow magnitudes chosen with
+  | none => rfl
+  | some j =>
+    simp only [getD_scale, mul_left_comm (1 / 10 : ℝ) level, mul_lt_mul_iff_of_pos_left h]
+
+theorem isMoved_scale (magnitudes : List ℝ) {level : ℝ} (h : 0 < level) (k : ℕ) :
+    IsMoved (magnitudes.map (level * ·)) k ↔ IsMoved magnitudes k := by
+  simp only [IsMoved, getD_scale, mul_le_mul_iff_of_pos_left h, List.length_map]
+
+theorem vertexOffset_shift (below middle above shift : ℝ) :
+    vertexOffset (shift + below) (shift + middle) (shift + above) =
+      vertexOffset below middle above := by
+  unfold vertexOffset
+  congr 2 <;> ring
+
+theorem vertexShift_scale (magnitudes : List ℝ) {level : ℝ} (h : 0 < level) (k : ℕ) :
+    vertexShift (magnitudes.map (level * ·)) k = vertexShift magnitudes k := by
+  obtain ⟨shift, logs⟩ := log_countedMagnitude_scale magnitudes h
+  unfold vertexShift
+  simp only [isMoved_scale _ h, logs, vertexOffset_shift]
+
+/-- `level`: unit. -/
+theorem hps_level (xs : List ℝ) (harmonics : ℕ) {level : ℝ} (h : 0 < level) :
+    hps (amplitudesTimes level xs) harmonics = hps xs harmonics := by
+  have half : (amplitudesTimes level xs).length / 2 = xs.length / 2 := by
+    simp only [amplitudesTimes, List.length_append, List.length_map, List.length_take,
+      List.length_drop]
+    omega
+  have taken : (amplitudesTimes level xs).take (xs.length / 2) =
+      (xs.take (xs.length / 2)).map (level * ·) := by
+    unfold amplitudesTimes
+    exact List.take_left' (by simp; omega)
+  have dropped : (amplitudesTimes level xs).drop (xs.length / 2) = xs.drop (xs.length / 2) := by
+    unfold amplitudesTimes
+    exact List.drop_left' (by simp; omega)
+  unfold hps
+  rw [half, taken, dropped, chosenBin_scale _ h, fundamentalBin_scale _ h, vertexShift_scale _ h]
+
 end XtractSpec
