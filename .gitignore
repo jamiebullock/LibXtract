@@ -30,6 +30,7 @@ build/
 # Bounded model checking (make -C verify)
 verify/*.gb
 verify/.proofs*
+verify/core
 
 # Lean build products and packages (lake build in spec)
 spec/.lake/
