@@ -5,6 +5,7 @@
  -/
 import LeanCert.Core.IntervalRat.Taylor
 import XtractSpec.Certificate
+import XtractSpec.Dct
 import XtractSpec.Fractal
 import XtractSpec.Interval
 
@@ -418,11 +419,14 @@ theorem forall₂_of_mem_right {α β : Type*} {R S : α → β → Prop} {xs : 
     exact List.Forall₂.cons (f _ _ head (by simp))
       (ih fun x y hr member => f x y hr (List.mem_cons_of_mem _ member))
 
-theorem logEnergies_within {gains : List (List ℝ)} {bounds : List (List (ℚ × ℚ))} {qs : List ℚ}
-    {expected : List (ℚ × ℚ)} (h : List.Forall₂ (List.Forall₂ Between) gains bounds)
-    (hd : LogEnergyCertificate (energyBounds bounds qs) expected) :
-    EachWithin (logEnergies gains (qs.map (↑) : List ℝ)) expected := by
-  obtain ⟨positive, within⟩ := hd
+/-- Each log energy is between its bounds when the lower bound of every energy taken as at
+least the floor is above 0. -/
+theorem between_logEnergies {gains : List (List ℝ)} {bounds : List (List (ℚ × ℚ))} {qs : List ℚ}
+    (h : List.Forall₂ (List.Forall₂ Between) gains bounds)
+    (positive : ∀ e ∈ energyBounds bounds qs,
+      0 < (Bounds.max e (floorBounds (energyBounds bounds qs))).1) :
+    List.Forall₂ Between (logEnergies gains (qs.map (↑) : List ℝ))
+      (logEnergyBounds (energyBounds bounds qs)) := by
   have he := between_energies h qs
   have power : Between ((2 : ℝ) ^ 52) (Bounds.exactly (2 ^ 52)) := by
     have := between_exactly (2 ^ 52)
@@ -431,11 +435,16 @@ theorem logEnergies_within {gains : List (List ℝ)} {bounds : List (List (ℚ �
   have floor : Between ((energies gains (qs.map (↑) : List ℝ)).foldr max 0 / 2 ^ 52)
       (floorBounds (energyBounds bounds qs)) :=
     between_div (between_foldr_max he) power (by norm_num [Bounds.exactly])
-  refine eachWithin_of_between ?_ within
   unfold logEnergies logEnergyBounds
   rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff]
   exact forall₂_of_mem_right he fun _ b hb member =>
     between_logarithm (between_max hb floor) (positive b member)
+
+theorem logEnergies_within {gains : List (List ℝ)} {bounds : List (List (ℚ × ℚ))} {qs : List ℚ}
+    {expected : List (ℚ × ℚ)} (h : List.Forall₂ (List.Forall₂ Between) gains bounds)
+    (hd : LogEnergyCertificate (energyBounds bounds qs) expected) :
+    EachWithin (logEnergies gains (qs.map (↑) : List ℝ)) expected :=
+  eachWithin_of_between (between_logEnergies h hd.1) hd.2
 
 /-- The log energies of a power spectrum that the mel filterbank passes are within the
 expected values when the bounds that the certificate of its points gives are. -/
@@ -450,13 +459,87 @@ theorem melSpectrogram_within {size : ℕ} {rate low high : ℚ} {style count : 
   logEnergies_within
     (between_triangles (fun _ hi => between_melPoint hlow hhigh (by omega) hr hi) increasing) hd
 
+/-! ## Cepstral coefficients -/
+
+/-- The cosine transform of the log energies, and 0 for each filter where no energy is above
+0. -/
+noncomputable def cepstrum (gains : List (List ℝ)) (ps : List ℝ) : List ℝ :=
+  if 0 < (energies gains ps).foldr max 0 then dct (logEnergies gains ps)
+  else List.replicate gains.length 0
+
+/-- The cepstral coefficients of a power spectrum that the mel filterbank gives. -/
+noncomputable def mfcc (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count : ℕ)
+    (ps : List ℝ) : List ℝ :=
+  cepstrum (melFilterbank size rate style low high count) ps
+
+/-- The lower bound of the largest energy is above 0, so is that of every energy taken as at
+least the floor, and the bounds of the cosine transform of the log energies are within the
+expected values. -/
+def CepstrumCertificate (es table expected : List (ℚ × ℚ)) : Prop :=
+  0 < (es.foldr Bounds.max (Bounds.exactly 0)).1 ∧
+    (∀ e ∈ es, 0 < (Bounds.max e (floorBounds es)).1) ∧
+    BoundsWithin ((List.range es.length).map (dctBoundsOf (logEnergyBounds es) table)) expected
+
+instance (es table expected : List (ℚ × ℚ)) :
+    Decidable (CepstrumCertificate es table expected) := by
+  unfold CepstrumCertificate
+  infer_instance
+
+theorem cepstrum_within {gains : List (List ℝ)} {bounds : List (List (ℚ × ℚ))} {qs : List ℚ}
+    {table expected : List (ℚ × ℚ)} {count : ℕ}
+    (h : List.Forall₂ (List.Forall₂ Between) gains bounds) (hcount : bounds.length = count)
+    (hcos : List.Forall₂
+      (fun (j : ℕ) (b : ℚ × ℚ) => Between (Real.cos (2 * Real.pi * j / (4 * count : ℕ))) b)
+      (List.range (4 * count)) table)
+    (hd : CepstrumCertificate (energyBounds bounds qs) table expected) :
+    EachWithin (cepstrum gains (qs.map (↑) : List ℝ)) expected := by
+  obtain ⟨largest, positive, within⟩ := hd
+  have top := between_foldr_max (between_energies h qs)
+  have above : 0 < (energies gains (qs.map (↑) : List ℝ)).foldr max 0 :=
+    lt_of_lt_of_le (by exact_mod_cast largest) top.1
+  have logs := between_logEnergies h positive
+  have lengths : (logEnergyBounds (energyBounds bounds qs)).length = count := by
+    simp [logEnergyBounds, energyBounds, hcount]
+  rw [← lengths] at hcos
+  unfold cepstrum
+  simp only [above, ↓reduceIte]
+  refine eachWithin_of_between ?_ within
+  unfold dct
+  have same : (energyBounds bounds qs).length = (logEnergies gains (qs.map (↑) : List ℝ)).length := by
+    rw [logs.length_eq]
+    simp [logEnergyBounds]
+  rw [same, List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
+  exact fun k _ => between_dctAt_of logs hcos k
+
+theorem trianglesBounds_length (point : ℕ → ℚ × ℚ) (style size : ℕ) (rate : ℚ) (count : ℕ) :
+    (trianglesBounds point style size rate count).length = count := by
+  simp [trianglesBounds]
+
+/-- The cepstral coefficients of a power spectrum that the mel filterbank gives are within the
+expected values when the bounds that the certificates of its points and of the cosines give
+are. -/
+theorem mfcc_within {size : ℕ} {rate low high : ℚ} {style count : ℕ} {qs : List ℚ}
+    {roots table expected : List (ℚ × ℚ)} (hlow : 0 ≤ low) (hhigh : 0 ≤ high)
+    (hr : RootsCertificate (1 + low / 700) (1 + high / 700) (count + 1) roots)
+    (increasing : ∀ i < count + 1, (pointAt roots i).2 < (pointAt roots (i + 1)).1)
+    (hcos : List.Forall₂
+      (fun (j : ℕ) (b : ℚ × ℚ) => Between (Real.cos (2 * Real.pi * j / (4 * count : ℕ))) b)
+      (List.range (4 * count)) table)
+    (hd : CepstrumCertificate
+      (energyBounds (trianglesBounds (pointAt roots) style size rate count) qs) table expected) :
+    EachWithin (mfcc size (rate : ℝ) style (low : ℝ) (high : ℝ) count (qs.map (↑))) expected :=
+  cepstrum_within
+    (between_triangles (fun _ hi => between_melPoint hlow hhigh (by omega) hr hi) increasing)
+    (trianglesBounds_length _ _ _ _ _) hcos hd
+
 /-!
 ## Invariance
 
-The law that `invariance` states for `mel_spectrogram` in `src/features.json`:
-the data times a level above 0 times every energy and the floor by it, which
-adds the logarithm of the level to each log energy. It holds for any gains,
-and for data that has a result.
+The laws that `invariance` states for `mel_spectrogram` and `mfcc` in
+`src/features.json`: the data times a level above 0 times every energy and the
+floor by it, which adds the logarithm of the level to each log energy, and to
+each cepstral coefficient the logarithm times that coefficient of the cosine
+transform of ones. They hold for any gains, and for data that has a result.
 -/
 
 theorem energies_scale (gains : List (List ℝ)) (ps : List ℝ) (level : ℝ) :
@@ -498,5 +581,54 @@ theorem melSpectrogram_level (size : ℕ) (rate : ℝ) (style : ℕ) (low high :
     melSpectrogram size rate style low high count (ps.map (level * ·)) =
       (melSpectrogram size rate style low high count ps).map (Real.log level + ·) :=
   logEnergies_level _ _ h result
+
+theorem dctSum_shift (xs : List ℝ) (c : ℝ) (f : ℕ → ℝ) (start : ℕ) :
+    (((xs.map (c + ·)).zipIdx start).map fun p => p.1 * f p.2).sum =
+      ((xs.zipIdx start).map fun p => p.1 * f p.2).sum +
+        c * (((List.replicate xs.length (1 : ℝ)).zipIdx start).map fun p => p.1 * f p.2).sum := by
+  induction xs generalizing start with
+  | nil => simp
+  | cons x rest ih =>
+    simp only [List.map_cons, List.zipIdx_cons, List.sum_cons, List.length_cons,
+      List.replicate_succ, ih]
+    ring
+
+theorem dct_shift (xs : List ℝ) (c : ℝ) :
+    dct (xs.map (c + ·)) =
+      List.zipWith (· + ·) (dct xs) ((dct (List.replicate xs.length 1)).map (c * ·)) := by
+  unfold dct
+  rw [List.length_map, List.length_replicate, List.map_map, List.zipWith_map,
+    List.zipWith_self]
+  apply List.map_congr_left
+  intro k _
+  unfold dctAt
+  rw [List.length_map, List.length_replicate, Function.comp_apply]
+  exact dctSum_shift xs c
+    (fun (n : ℕ) => Real.cos (Real.pi * k * (2 * n + 1) / (2 * xs.length))) 0
+
+/-- `level`: log. -/
+theorem cepstrum_level (gains : List (List ℝ)) (ps : List ℝ) {level : ℝ} (h : 0 < level)
+    (result : 0 < (energies gains ps).foldr max 0) :
+    cepstrum gains (ps.map (level * ·)) =
+      List.zipWith (· + ·) (cepstrum gains ps)
+        ((dct (List.replicate gains.length 1)).map (Real.log level * ·)) := by
+  have scaled : 0 < (energies gains (ps.map (level * ·))).foldr max 0 := by
+    rw [energies_scale, foldr_max_scale _ h.le]
+    positivity
+  have count : (logEnergies gains ps).length = gains.length := by
+    simp [logEnergies, energies]
+  unfold cepstrum
+  simp only [scaled, result, ↓reduceIte]
+  rw [logEnergies_level gains ps h result, dct_shift, count]
+
+/-- `level`: log. -/
+theorem mfcc_level (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count : ℕ) (ps : List ℝ)
+    {level : ℝ} (h : 0 < level)
+    (result : 0 < (energies (melFilterbank size rate style low high count) ps).foldr max 0) :
+    mfcc size rate style low high count (ps.map (level * ·)) =
+      List.zipWith (· + ·) (mfcc size rate style low high count ps)
+        ((dct (List.replicate (melFilterbank size rate style low high count).length 1)).map
+          (Real.log level * ·)) :=
+  cepstrum_level _ _ h result
 
 end XtractSpec

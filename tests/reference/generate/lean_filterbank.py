@@ -52,7 +52,8 @@ from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal, localcontext
 from fractions import Fraction
 
 from certificates import DECIDE, ROUNDING, Bounds, Carried, Certificates, cast, exponential_of, lean, logarithm_of, pairs
-from lean_fourier import stated_bounds
+from lean_dct import exact_cosines, library_cosine
+from lean_fourier import stated_bounds, turn_tables
 
 POWERS = "thirty_two_powers_for_the_mel_filterbank"
 # A series is a prefix, then a cycle taken a number of times
@@ -64,11 +65,23 @@ RECORDS = {
     "mel_spectrogram_of_equal_area_at_44100_hz": (POWERS, 64, 44100, 1, 20, 20000, 13),
     "mel_spectrogram_of_six_filters_at_16000_hz": (POWERS, 64, 16000, 1, 0, 8000, 6),
 }
+# The records of mfcc, as those of mel_spectrogram
+CEPSTRA = {
+    "mfcc_of_equal_gain_at_44100_hz": (POWERS, 64, 44100, 0, 20, 20000, 13),
+    "mfcc_of_six_filters_at_16000_hz": (POWERS, 64, 16000, 1, 0, 8000, 6),
+}
 # The decimal places of the bounds of a root, and of each gain and energy
 PLACES = 40
 # The degree of the kernel's Taylor sums of a logarithm
 LOG_DEGREE = 70
 PAPER = "table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101"
+MEL = (
+    "the points of the filterbank on the mel scale, the gains, the sums, the logarithms and the floor, each call of "
+    f"log and of exp taken as within two units in the last place of its value (an assumption: the largest known "
+    f"errors in {PAPER}, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every "
+    "comparison of a bin's frequency with a point, of two energies and of a log energy with the floor decided by "
+    "the bounds"
+)
 
 
 def outward(bounds):
@@ -217,37 +230,70 @@ def library_log_energies(xs, size, rate, style, low, high, count):
     return result
 
 
+def arguments_of(size, rate, style, low, high, count):
+    return {
+        "filterbank": {
+            "transform_size": size,
+            "sample_rate": float(rate),
+            "style": style,
+            "freq_min": float(low),
+            "freq_max": float(high),
+            "n_filters": count,
+        }
+    }
+
+
+def mel_parts(xs, size, rate, style, low, high, count):
+    """The bounds of each root, the bounds of each energy and of each log
+    energy that the kernel computes, and the library's log energies."""
+    assert len(xs) == size // 2
+    roots = roots_of(low, high, count + 1)
+    points = [(700 * (lo - 1), 700 * (hi - 1)) for lo, hi in roots]
+    assert all(points[i][1] < points[i + 1][0] for i in range(count + 1))
+    gains = gain_bounds(points, style, size, rate, count)
+    energies = [outward(Bounds.sum([Bounds.mul(g, Bounds.exactly(x)) for g, x in zip(row, xs)])) for row in gains]
+    bounds = log_bounds(energies)
+    library = library_log_energies(xs, size, rate, style, low, high, count)
+    # The exact log energies to 50 digits are between the bounds that the kernel computes
+    assert all(lo - Fraction(1, 10**45) <= c.exact <= hi + Fraction(1, 10**45) for c, (lo, hi) in zip(library, bounds))
+    assert (sum(energy == (0, 0) for energy in energies) == 1) == (rate == 44100)
+    return roots, bounds, library
+
+
+def roundings_of(library, expected):
+    """The bound of the library's values that are furthest from the exact
+    ones, in roundings of the largest expected value."""
+    largest = max(abs(Fraction(d)) for d in expected)
+    return math.ceil(max(c.bound + Fraction(1, 10**45) for c in library) / (ROUNDING * largest))
+
+
+def cosine_theorems(out, turns, table):
+    """A theorem for the cosine of each part of a turn of `turns`, and the
+    list of their proofs."""
+    names = []
+    for j, bounds in enumerate(table):
+        name = f"mfcc_cosine_of_{turns}_{j}"
+        out.blocks.append(
+            f"theorem {name} :\n"
+            f"    Between (Real.cos (2 * Real.pi * ({j} : ℕ) / ({turns} : ℕ))) {Bounds.lean(bounds)} :=\n"
+            f"  between_cos_turn {DECIDE}\n"
+        )
+        names.append(name)
+    return " ".join(f"(.cons {name}" for name in names) + " .nil" + ")" * len(names)
+
+
 def main():
     out = Certificates()
     stored = {series: out.series(series, *parts) for series, parts in SERIES.items()}
 
     for name, (series, size, rate, style, low, high, count) in RECORDS.items():
-        xs = stored[series]
-        assert len(xs) == size // 2
         rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
-        roots = roots_of(low, high, count + 1)
-        points = [(700 * (lo - 1), 700 * (hi - 1)) for lo, hi in roots]
-        assert all(points[i][1] < points[i + 1][0] for i in range(count + 1))
-        gains = gain_bounds(points, style, size, rate, count)
-        energies = [outward(Bounds.sum([Bounds.mul(g, Bounds.exactly(x)) for g, x in zip(row, xs)])) for row in gains]
-        bounds = log_bounds(energies)
-
-        library = library_log_energies(xs, size, rate, style, low, high, count)
-        # The exact log energies to 50 digits are between the bounds that the kernel computes
-        assert all(lo - Fraction(1, 10**45) <= c.exact <= hi + Fraction(1, 10**45) for c, (lo, hi) in zip(library, bounds))
+        roots, bounds, library = mel_parts(stored[series], size, rate, style, low, high, count)
         expected, errors = stated_bounds([c.exact for c in library], bounds)
-        floored = sum(energy == (0, 0) for energy in energies)
-        assert (floored == 1) == (rate == 44100)
-
-        largest = max(abs(Fraction(d)) for d in expected)
-        roundings = math.ceil(max(c.bound + Fraction(1, 10**45) for c in library) / (ROUNDING * largest))
+        roundings = roundings_of(library, expected)
         reason = (
             f"at most {roundings} times the rounding of the largest log energy: the library's expressions carried "
-            "from the exact values, through the points of the filterbank on the mel scale, the gains, the sums, "
-            "the logarithms and the floor, each call of log and of exp taken as within two units in the last place "
-            f"of its value (an assumption: the largest known errors in {PAPER}, are 0.577 units for log and 1.50 "
-            "for exp, and no library promises a bound), and every comparison of a bin's frequency with a point, "
-            "of two energies and of a log energy with the floor decided by the bounds"
+            f"from the exact values, through {MEL}"
         )
         theorem = (
             f"EachWithin (melSpectrogram {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}\n"
@@ -255,19 +301,51 @@ def main():
             f"  melSpectrogram_within (roots := {pairs_of(roots)})\n"
             f"    {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE}"
         )
-        arguments = {
-            "filterbank": {
-                "transform_size": size,
-                "sample_rate": float(rate),
-                "style": style,
-                "freq_min": float(low),
-                "freq_max": float(high),
-                "n_filters": count,
-            }
-        }
+        arguments = arguments_of(size, rate, style, low, high, count)
         out.add("mel_spectrogram", series, theorem, expected, True, arguments, roundings, reason, False, name)
 
-    out.store("filterbank", "Filterbank", ["Filterbank"], "the log energies of a mel filterbank")
+    tables = {}
+    for name, (series, size, rate, style, low, high, count) in CEPSTRA.items():
+        rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
+        roots, bounds, library = mel_parts(stored[series], size, rate, style, low, high, count)
+        turns = 4 * count
+        cosines = exact_cosines(turns)
+        if turns not in tables:
+            table, _ = turn_tables(turns)
+            tables[turns] = (table, cosine_theorems(out, turns, table))
+        table, proof = tables[turns]
+        coefficients = [
+            Bounds.sum([Bounds.mul(b, table[k * (2 * n + 1) % turns]) for n, b in enumerate(bounds)])
+            for k in range(count)
+        ]
+        exact = [sum(c.exact * cosines[k * (2 * n + 1) % turns] for n, c in enumerate(library)) for k in range(count)]
+        computed = []
+        for k in range(count):
+            total = Carried(0)
+            for n, logarithm in enumerate(library):
+                total = total + logarithm * library_cosine(k, n, count, cosines)
+            computed.append(total)
+        assert all(abs(c.exact - value) <= Fraction(1, 10**40) for c, value in zip(computed, exact))
+        assert all(lo - Fraction(1, 10**40) <= value <= hi + Fraction(1, 10**40) for value, (lo, hi) in zip(exact, coefficients))
+        expected, errors = stated_bounds(exact, coefficients)
+        roundings = roundings_of(computed, expected)
+        reason = (
+            f"at most {roundings} times the rounding of the largest coefficient: the library's expressions carried "
+            f"from the exact values, through {MEL}; then the cosine transform with the table of the filterbank, "
+            "each angle moved by the rounding of M_PI and of its three operations and each call of cos taken as "
+            "within two units in the last place of the cosine of its rounded angle (the largest known errors of cos "
+            f"in {PAPER} are below one unit), then the products and the sums in the library's order"
+        )
+        theorem = (
+            f"EachWithin (mfcc {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}\n"
+            f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
+            f"  mfcc_within (roots := {pairs_of(roots)})\n"
+            f"    {DECIDE} {DECIDE} {DECIDE} {DECIDE}\n    {proof}\n    {DECIDE}"
+        )
+        arguments = arguments_of(size, rate, style, low, high, count)
+        out.add("mfcc", series, theorem, expected, True, arguments, roundings, reason, False, name)
+
+    out.store("filterbank", "Filterbank", ["Filterbank"], "the log energies of a mel filterbank and their cosine transform")
 
 
 def pairs_of(roots):
