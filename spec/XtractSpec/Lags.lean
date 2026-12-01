@@ -15,6 +15,10 @@ series and the value that lag after it. A definition is stated over any
 field, or any ordered one: over ℝ it is the specification, and over ℚ it
 computes, which gives its values at a series of doubles exactly.
 
+`autocorrelation_fft` has the definition of `autocorrelation`, which the
+library computes there by a transform of the series padded to twice its
+length.
+
 The result of no values is empty, and the library refuses a series of no
 values.
 -/
@@ -116,6 +120,23 @@ theorem atEveryLag_offset (term : ℝ → ℝ → ℝ) (c : ℝ)
   intro lag _
   rw [← List.map_drop, List.zip_map, List.map_map]
   simp [Function.comp_def, same]
+
+/-- A term that two values times a level multiply by a factor gives a result that the factor
+multiplies. -/
+theorem atEveryLag_scale (term : ℝ → ℝ → ℝ) (level factor : ℝ)
+    (scaled : ∀ a b : ℝ, term (level * a) (level * b) = factor * term a b) (xs : List ℝ) :
+    atEveryLag term (xs.map (level * ·)) = (atEveryLag term xs).map (factor * ·) := by
+  unfold atEveryLag
+  rw [List.length_map, List.map_map]
+  apply List.map_congr_left
+  intro lag _
+  rw [← List.map_drop, List.zip_map, List.map_map]
+  simp only [Function.comp_def, Prod.map, scaled, List.sum_map_mul_left, mul_div_assoc]
+
+/-- `level`: unit. -/
+theorem autocorrelation_level (xs : List ℝ) (level : ℝ) :
+    autocorrelation (xs.map (level * ·)) = (autocorrelation xs).map (level ^ 2 * ·) :=
+  atEveryLag_scale _ _ _ (by intro a b; ring) xs
 
 /-- `sign`: unchanged. -/
 theorem autocorrelation_neg (xs : List ℝ) : autocorrelation (xs.map (-·)) = autocorrelation xs :=

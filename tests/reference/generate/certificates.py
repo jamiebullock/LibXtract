@@ -8,9 +8,12 @@ series as its file and as a Lean list, a tolerance counted in roundings, and
 the theorem and the record of an expected value.
 """
 
+import functools
 import json
 import math
 import pathlib
+import subprocess
+import tempfile
 import textwrap
 from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal, localcontext
 from fractions import Fraction
@@ -18,6 +21,7 @@ from fractions import Fraction
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent.parent
 REFERENCE = ROOT / "tests" / "reference"
 SPEC = ROOT / "spec"
+TRANSFORM_TOOL = REFERENCE / "generate" / "transform_bound.cpp"
 
 # The most a correctly rounded result differs from the exact one, relatively
 ROUNDING = Fraction(1, 2**53)
@@ -120,6 +124,35 @@ def coarser(bound):
     spare = bound.numerator.bit_length() - bound.denominator.bit_length() - 64
     unit = Fraction(2) ** spare
     return math.ceil(bound / unit) * unit
+
+
+@functools.cache
+def transform_tool():
+    """transform_bound.cpp compiled by the C++ compiler on the path, with
+    contraction off, in a directory removed when the script ends."""
+    directory = tempfile.TemporaryDirectory(prefix="transform_bound-")
+    binary = pathlib.Path(directory.name) / "transform_bound"
+    subprocess.run(
+        ["c++", "-std=c++17", "-O1", "-ffp-contract=off", "-o", str(binary), str(TRANSFORM_TOOL)], check=True
+    )
+    return directory, binary
+
+
+def transform_bounds(feature, data, length):
+    """The values that the library gives for a feature built on the
+    transform at the doubles `data`, in a context made for `length` values,
+    each with the most it can be from the exact value of the feature's
+    expression, as fractions: what transform_bound.cpp carries through the
+    library's operations."""
+    _, binary = transform_tool()
+    output = subprocess.run(
+        [str(binary), feature, str(length)],
+        input="".join(f"{float(value).hex()}\n" for value in data),
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    return [tuple(Fraction(float.fromhex(field)) for field in line.split()) for line in output.splitlines()]
 
 
 class Carried:
