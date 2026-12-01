@@ -17,7 +17,10 @@ either side, its magnitude is above the magnitudes of both and is at least
 1/10 of the largest magnitude after bin 0; its frequency is the sample rate
 over the count of the values, times `k` and the offset of the vertex of the
 parabola through the three magnitudes. The definition is zero where neither
-gives a result, where the library gives no result.
+gives a result, where the library gives no result. Where `f0` has no result,
+the library refuses a count of values that is not a power of two of at least
+2, and the definition here takes the spectrum of any count: it is the
+feature's on the counts the library accepts.
 
 A theorem about a record of the spectral path places the real and the
 imaginary part of each bin by the tables of `Fourier.lean`, each magnitude
@@ -268,20 +271,32 @@ def curvatureBounds (bounds : List (ℚ × ℚ)) (k : ℕ) : ℚ × ℚ :=
   Bounds.add (Bounds.sub (bounds.getD (k - 1) (0, 0))
     (Bounds.mul (Bounds.exactly 2) (bounds.getD k (0, 0)))) (bounds.getD (k + 1) (0, 0))
 
-/-- The bounds of the frequency of the vertex at bin `k`. -/
+/-- The bounds of the frequency of the vertex at bin `k`, between which the frequency is where
+the upper bound of the second difference at `k` is below zero. -/
 def vertexFrequencyBounds (bounds : List (ℚ × ℚ)) (spacing : ℚ) (k : ℕ) : ℚ × ℚ :=
   Bounds.mul (Bounds.exactly spacing) (Bounds.add (Bounds.exactly k)
     (Bounds.mul (Bounds.exactly (1 / 2))
       (Bounds.div (Bounds.sub (bounds.getD (k + 1) (0, 0)) (bounds.getD (k - 1) (0, 0)))
         (Bounds.neg (curvatureBounds bounds k)))))
 
-/-- The second difference at each peak that the bounds decide is below zero by its bounds. -/
-def CurvesDown (bounds : List (ℚ × ℚ)) : Prop :=
-  ∀ k ∈ boundPeaks bounds, (curvatureBounds bounds k).2 < 0
-
-instance (bounds : List (ℚ × ℚ)) : Decidable (CurvesDown bounds) := by
-  unfold CurvesDown
-  infer_instance
+/-- At a bin that is surely a peak, the upper bound of the second difference is below zero,
+where each magnitude is between its bounds. -/
+theorem curvature_below_of_surelyPeak {magnitudes : List ℝ} {bounds : List (ℚ × ℚ)}
+    (h : List.Forall₂ Between magnitudes bounds) {k : ℕ} (sure : SurelyPeak bounds k) :
+    (curvatureBounds bounds k).2 < 0 := by
+  obtain ⟨_, _, _, below, above⟩ := sure
+  have here := between_getD h k
+  have ordered : (bounds.getD k (0, 0)).1 ≤ (bounds.getD k (0, 0)).2 := by
+    have real := le_trans here.1 here.2
+    exact_mod_cast real
+  have twice : (Bounds.mul (Bounds.exactly 2) (bounds.getD k (0, 0))).1 =
+      2 * (bounds.getD k (0, 0)).1 := by
+    simp only [Bounds.mul, Bounds.exactly, min_self]
+    exact min_eq_left (by linarith)
+  unfold curvatureBounds
+  simp only [Bounds.add, Bounds.sub] at twice ⊢
+  rw [twice]
+  linarith
 
 theorem between_vertexFrequency {magnitudes : List ℝ} {bounds : List (ℚ × ℚ)}
     (h : List.Forall₂ Between magnitudes bounds) (spacing : ℚ) {k : ℕ}
@@ -348,12 +363,12 @@ def lowestPeakBounds (bounds : List (ℚ × ℚ)) (spacing : ℚ) : ℚ × ℚ :
     lowestOf (fun k => (vertexFrequencyBounds bounds spacing k).2) (boundPeaks bounds))
 
 theorem between_lowestPeakFrequency {magnitudes : List ℝ} {bounds : List (ℚ × ℚ)}
-    (h : List.Forall₂ Between magnitudes bounds) (spacing : ℚ) (decided : PeaksDecided bounds)
-    (down : CurvesDown bounds) :
+    (h : List.Forall₂ Between magnitudes bounds) (spacing : ℚ) (decided : PeaksDecided bounds) :
     Between (lowestPeakFrequency magnitudes (spacing : ℝ)) (lowestPeakBounds bounds spacing) := by
   unfold lowestPeakFrequency lowestPeakBounds
   rw [magnitudePeaks_eq h decided]
-  exact between_lowestOf _ fun k hk => between_vertexFrequency h spacing (down k hk)
+  exact between_lowestOf _ fun k hk => between_vertexFrequency h spacing
+    (curvature_below_of_surelyPeak h (of_decide_eq_true (List.mem_filter.mp hk).2))
 
 /-! ## The magnitudes of a spectrum of rationals -/
 
@@ -458,7 +473,6 @@ theorem failsafeF0_spectral_within {qs : List ℚ} {c sampleRate d ε : ℚ} {co
       (fun (k : ℕ) (b : ℚ × ℚ) => Between (Real.sin (2 * Real.pi * k / count)) b)
       (List.range count) sines)
     (hroots : RootsOf (powerBounds qs cosines sines) roots) (decided : PeaksDecided roots)
-    (down : CurvesDown roots)
     (hd : d - ε ≤ (lowestPeakBounds roots (sampleRate / count)).1 ∧
       (lowestPeakBounds roots (sampleRate / count)).2 ≤ d + ε) :
     |failsafeF0 (qs.map (↑) : List ℝ) (sampleRate : ℝ) - (d : ℝ)| ≤ (ε : ℝ) := by
@@ -471,6 +485,6 @@ theorem failsafeF0_spectral_within {qs : List ℚ} {c sampleRate d ε : ℚ} {co
     push_cast
     rfl
   rw [spacing]
-  exact within_of_bounds (between_lowestPeakFrequency magnitudes _ decided down) hd
+  exact within_of_bounds (between_lowestPeakFrequency magnitudes _ decided) hd
 
 end XtractSpec

@@ -422,8 +422,7 @@ def failsafe_bounds(xs, sample_rate, cosines, sines):
     """The bounds of the magnitudes and of the lowest frequency of a peak
     that the kernel computes, as `powerBounds`, `limitBounds`, `boundPeaks`
     and `lowestPeakBounds` of Failsafe.lean have them, after asserting that
-    the bounds decide every peak and that the second difference at each is
-    below 0, as `PeaksDecided` and `CurvesDown` have them."""
+    the bounds decide every peak, as `PeaksDecided` has them."""
     n = len(xs)
     m = n // 2
     bins = spectrum_bounds(xs, cosines, sines)
@@ -448,7 +447,6 @@ def failsafe_bounds(xs, sample_rate, cosines, sines):
     frequencies = []
     for k in peaks:
         curvature = Bounds.add(Bounds.sub(at(k - 1), Bounds.mul(Bounds.exactly(2), at(k))), at(k + 1))
-        assert curvature[1] < 0
         offset = Bounds.mul(Bounds.exactly(Fraction(1, 2)), Bounds.div(Bounds.sub(at(k + 1), at(k - 1)), Bounds.neg(curvature)))
         frequencies.append(Bounds.mul(spacing, Bounds.add(Bounds.exactly(k), offset)))
     return roots, peaks, (lowest_of([low for low, _ in frequencies]), lowest_of([high for _, high in frequencies]))
@@ -572,7 +570,7 @@ def main():
             f"  failsafeF0_spectral_within (c := {lean(c)}) (count := {n})\n"
             f"    (roots := {'[' + ', '.join(Bounds.lean(pair) for pair in roots) + ']'})\n"
             f"    {DECIDE} {DECIDE} {DECIDE} {DECIDE}\n    {cosine_proofs}\n    {sine_proofs}\n"
-            f"    {DECIDE} {DECIDE} {DECIDE} {DECIDE}"
+            f"    {DECIDE} {DECIDE} {DECIDE}"
         )
         out.add(
             "failsafe_f0",
