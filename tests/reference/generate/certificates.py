@@ -257,6 +257,25 @@ def logarithm_of(argument, base=None):
     return Carried(value, coarser(moved + TWO_UNITS * (abs(value) + moved) + Fraction(1, 10**50)))
 
 
+def exponential_of(argument):
+    """The library's exponential of a carried value: the exponential of the
+    exact value to 50 digits, and the most that the library's is from that.
+    The bound of the argument, at most 1, moves the exponential by at most
+    its value times the bound times one more than the bound, the call is
+    taken as within two units in the last place of its value, and the bound
+    includes what the 50 digits leave out. The exponential of 0 is 1."""
+    argument = Carried.of(argument)
+    assert argument.bound <= 1
+    if argument.exact == 0 and argument.bound == 0:
+        return Carried(1)
+    with localcontext() as context:
+        context.prec = 60
+        value = Fraction((Decimal(argument.exact.numerator) / Decimal(argument.exact.denominator)).exp())
+    largest = value * (1 + Fraction(1, 10**50))
+    moved = largest * argument.bound * (1 + argument.bound)
+    return Carried(value, coarser(moved + TWO_UNITS * (largest + moved) + value / 10**50))
+
+
 def root_below(value):
     """A fraction at or below the square root of a fraction of 0 or more,
     within a part in 2^320 of it."""

@@ -17,6 +17,7 @@ import XtractSpec.Divergence
 import XtractSpec.Eigenvalues
 import XtractSpec.Entropy
 import XtractSpec.Failsafe
+import XtractSpec.Filterbank
 import XtractSpec.Flatness
 import XtractSpec.Fourier
 import XtractSpec.Fractal
@@ -61,6 +62,7 @@ import XtractSpec.Records.Dct
 import XtractSpec.Records.Divergence
 import XtractSpec.Records.Eigenvalues
 import XtractSpec.Records.Entropy
+import XtractSpec.Records.Filterbank
 import XtractSpec.Records.Flatness
 import XtractSpec.Records.Fourier
 import XtractSpec.Records.Fractal

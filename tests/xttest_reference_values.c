@@ -249,6 +249,14 @@ static const double series_eight_powers_one_above_0_prefix[8] = {
 
 static const xttest_reference_series series_eight_powers_one_above_0 = {.name = "eight_powers_one_above_0", .prefix = series_eight_powers_one_above_0_prefix, .prefix_count = 8, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
+static const double series_thirty_two_powers_for_the_mel_filterbank_prefix[32] = {
+    0.90000000000000002, 3.7999999999999998, 3.0, 2.2000000000000002, 1.3999999999999999, 0.59999999999999998, 3.5, 2.7000000000000002,
+    1.8999999999999999, 1.1000000000000001, 0.29999999999999999, 3.2000000000000002, 2.3999999999999999, 1.6000000000000001, 0.80000000000000004, 3.7000000000000002,
+    2.8999999999999999, 2.1000000000000001, 1.3, 0.5, 3.3999999999999999, 2.6000000000000001, 1.8, 1.0,
+    0.20000000000000001, 3.1000000000000001, 2.2999999999999998, 1.5, 0.69999999999999996, 3.6000000000000001, 2.7999999999999998, 2.0};
+
+static const xttest_reference_series series_thirty_two_powers_for_the_mel_filterbank = {.name = "thirty_two_powers_for_the_mel_filterbank", .prefix = series_thirty_two_powers_for_the_mel_filterbank_prefix, .prefix_count = 32, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
 static const double series_eight_coefficients_about_1_prefix[8] = {
     0.40000000000000002, 1.8999999999999999, 0.75, 3.2000000000000002, 0.14999999999999999, 1.1000000000000001, 2.6000000000000001, 0.90000000000000002};
 
@@ -1281,6 +1289,21 @@ static const xttest_reference_record records_lean_entropy[] = {
 
 static const xttest_reference_source source_lean_entropy = {.id = "lean_entropy", .name = "Theorems about the definitions of the sample entropy, the approximate entropy, the spectral entropy and the permutation entropy, checked by Lean", .level = 3, .record_count = 10, .records = records_lean_entropy};
 
+static const double parameters_lean_filterbank_0[] = {64, 44100.0, 0, 20.0, 20000.0, 13};
+static const double expected_lean_filterbank_0[] = {-33.745016605574854, 0.077563065464305095, 1.0003927406767119, 0.60534834109011204, 0.73469540524485688, 0.678378285477098, 0.33153562042813012, 1.5902815111084903, 1.3461522583731327, 1.5896667928903041, 2.0219649640586286, 2.2285191444045278, 2.2986367835423032};
+static const double parameters_lean_filterbank_1[] = {64, 44100.0, 1, 20.0, 20000.0, 13};
+static const double expected_lean_filterbank_1[] = {-35.523066043760927, -0.16233963219593486, 0.52058734535623197, -0.11435975189060786, -0.22491538539610301, -0.52113520282410175, -1.1078805655333097, -0.089037372513189481, -0.57306932290878698, -0.56945748605185553, -0.3770620125437712, -0.41041052985811194, -0.58019558838057617};
+static const double parameters_lean_filterbank_2[] = {64, 16000.0, 1, 0.0, 8000.0, 6};
+static const double expected_lean_filterbank_2[] = {1.5633616734053457, 1.1292608409970732, 1.0966886798039601, 0.96843366992958146, 1.1301807127128149, 1.0313573777344864};
+
+static const xttest_reference_record records_lean_filterbank[] = {
+    {.feature = XTRACT_MEL_SPECTROGRAM, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_0, .expected = expected_lean_filterbank_0, .expected_count = 13, .tolerance = 2.45e-15},
+    {.feature = XTRACT_MEL_SPECTROGRAM, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_1, .expected = expected_lean_filterbank_1, .expected_count = 13, .tolerance = 2.89e-15},
+    {.feature = XTRACT_MEL_SPECTROGRAM, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_2, .expected = expected_lean_filterbank_2, .expected_count = 6, .tolerance = 2.9899999999999998e-14},
+};
+
+static const xttest_reference_source source_lean_filterbank = {.id = "lean_filterbank", .name = "Theorems about the definitions of the log energies of a mel filterbank, checked by Lean", .level = 3, .record_count = 3, .records = records_lean_filterbank};
+
 static const double expected_lean_flatness_0[] = {0.69608597141635797};
 static const double expected_lean_flatness_1[] = {1.0};
 static const double expected_lean_flatness_2[] = {0.0};
@@ -2076,9 +2099,9 @@ static const xttest_reference_record records_lean_window[] = {
 
 static const xttest_reference_source source_lean_window = {.id = "lean_window", .name = "Theorems about the definitions of a windowed frame, checked by Lean", .level = 3, .record_count = 9, .records = records_lean_window};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_contrast, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_dct, &source_lean_divergence, &source_lean_eigenvalues, &source_lean_entropy, &source_lean_flatness, &source_lean_fourier, &source_lean_fractal, &source_lean_grid, &source_lean_harmonic_product, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_logarithm, &source_lean_loudness, &source_lean_mcleod, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_contrast, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_dct, &source_lean_divergence, &source_lean_eigenvalues, &source_lean_entropy, &source_lean_filterbank, &source_lean_flatness, &source_lean_fourier, &source_lean_fractal, &source_lean_grid, &source_lean_harmonic_product, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_logarithm, &source_lean_loudness, &source_lean_mcleod, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
 
-const int xttest_reference_source_count = 41;
+const int xttest_reference_source_count = 42;
 
 UTEST(reference, results_agree_with_lean_bands)
 {
@@ -2128,6 +2151,11 @@ UTEST(reference, results_agree_with_lean_eigenvalues)
 UTEST(reference, results_agree_with_lean_entropy)
 {
     xttest_reference_check(&source_lean_entropy, utest_result);
+}
+
+UTEST(reference, results_agree_with_lean_filterbank)
+{
+    xttest_reference_check(&source_lean_filterbank, utest_result);
 }
 
 UTEST(reference, results_agree_with_lean_flatness)
