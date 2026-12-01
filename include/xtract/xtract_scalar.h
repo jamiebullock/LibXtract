@@ -371,7 +371,7 @@ extern "C"
      * \param *data: a pointer to the first element in an array of doubles
      * \param N: the number of elements to be considered, at least 1
      * \param *argv: a pointer to NULL.
-     * \param *result: a pointer to a value representing the highest component in *data.
+     * \param *result: a pointer to a value representing the highest component in *data, every NaN left out; 0 with no result when every value is a NaN
      *
      */
     int xtract_highest_value(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);

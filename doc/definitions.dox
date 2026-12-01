@@ -392,7 +392,7 @@ Validation level 3, certified.
 
 xtract_highest_value()
 
-\f[ \max_{0 \le n < N} x_n \f]
+\f[ \max \{x_n : x_n \text{ not NaN}\}; \text{ no result when every } x_n \text{ is NaN} \f]
 
 Defined by the library: this definition is the reference.
 
@@ -815,7 +815,7 @@ Validation level 3, certified.
 
 xtract_moving_max()
 
-\f[ y_m = \max_{m \le n \le m+w-1} x_n, \quad m = 0, \ldots, N-w, \quad 1 \le w \le N \text{ the window given in argv} \f]
+\f[ y_m = \max \{x_n : m \le n \le m+w-1, \; x_n \text{ not NaN}\}, \text{ and NaN where every such } x_n \text{ is NaN}, \quad m = 0, \ldots, N-w, \quad 1 \le w \le N \text{ the window given in argv} \f]
 
 Defined by the library: this definition is the reference.
 
@@ -825,7 +825,7 @@ Validation level 3, certified.
 
 xtract_moving_min()
 
-\f[ y_m = \min_{m \le n \le m+w-1} x_n, \quad m = 0, \ldots, N-w, \quad 1 \le w \le N \text{ the window given in argv} \f]
+\f[ y_m = \min \{x_n : m \le n \le m+w-1, \; x_n \text{ not NaN}\}, \text{ and NaN where every such } x_n \text{ is NaN}, \quad m = 0, \ldots, N-w, \quad 1 \le w \le N \text{ the window given in argv} \f]
 
 Defined by the library: this definition is the reference.
 

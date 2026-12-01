@@ -1103,9 +1103,8 @@ int xtract_lowest_value(xtract_context *ctx, const double *data, const int N, co
 
 int xtract_highest_value(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
 {
-#ifndef __APPLE__
-    int n = N;
-#endif
+    int n = 0;
+    double highest;
 
     if (N < 1)
     {
@@ -1113,14 +1112,23 @@ int xtract_highest_value(xtract_context *ctx, const double *data, const int N, c
         return XTRACT_ARGUMENT_ERROR;
     }
 
-#ifdef __APPLE__
-    vDSP_maxvD(data, 1, result, N);
-#else
-    *result = data[--n];
+    while (n < N && isnan(data[n]))
+        n++;
 
-    while (n--)
-        *result = XTRACT_MAX(*result, data[n]);
-#endif
+    if (n == N)
+    {
+        *result = 0.0;
+        return XTRACT_NO_RESULT;
+    }
+
+    highest = data[n];
+    for (n++; n < N; n++)
+    {
+        if (data[n] > highest)
+            highest = data[n];
+    }
+
+    *result = highest;
 
     return XTRACT_SUCCESS;
 }
