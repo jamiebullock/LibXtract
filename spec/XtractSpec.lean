@@ -14,6 +14,7 @@ import XtractSpec.Cooccurrence
 import XtractSpec.Correlation
 import XtractSpec.Divergence
 import XtractSpec.Entropy
+import XtractSpec.Failsafe
 import XtractSpec.Flatness
 import XtractSpec.Fourier
 import XtractSpec.Fractal

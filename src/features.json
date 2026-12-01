@@ -590,7 +590,7 @@
       "title": "Fundamental Frequency (failsafe)",
       "description": "Extract the fundamental frequency of a signal (failsafe)",
       "definition": "f = f_0 \\text{ of xtract\\_f0 when it has a result; otherwise } f = \\min_{k \\in K} \\frac{f_s}{N}\\left(k + \\frac{1}{2}\\,\\frac{a_{k-1} - a_{k+1}}{a_{k-1} - 2a_k + a_{k+1}}\\right), \\quad K = \\{k : 1 \\le k \\le N/2 - 2,\\ a_k > a_{k-1},\\ a_k > a_{k+1},\\ a_k \\ge 0.1\\max_{j \\ge 1} a_j\\}, \\quad a_k \\text{ the magnitude of bin } k; \\text{ no result when } K \\text{ is empty}",
-      "validation_level": 0,
+      "validation_level": 3,
       "provides": ["fundamental"],
       "input": {"format": "audio_samples", "unit": "any"},
       "argument_type": "float",

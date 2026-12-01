@@ -3,8 +3,9 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes four series, the spectrum of two and the coherence of two, and a
-theorem for every list of those values that Lean checks.
+"""Writes six series, the spectrum of two, the coherence of two and the
+fallback fundamental frequency of two, and a theorem for every value or list
+of values that Lean checks.
 
 usage: lean_fourier.py
 
@@ -36,6 +37,17 @@ kernel carries their bounds through the sums, the quotient and the limit at
 1. The script repeats that arithmetic too and asserts that the lower bound
 of every sum of squared magnitudes is above 0.
 
+`failsafe_f0` has two series of 32 values of two places. The first is a
+sine of period 24.6 with its third harmonic and a small sine of period
+32/10.4, rounded: f0 finds no period, and the magnitudes have local maxima at
+bins 1, 4 and 11, the last below 1/10 of the largest, so the result is the
+frequency of the vertex at bin 1. The script asserts that the library's
+rounded sums of f0 compare as the exact ones do, places each magnitude
+between two decimals of 40 places whose squares are on either side of the
+bounds of its square, and asserts that those bounds decide every peak. The
+second is a sine of period 5.3, rounded, on which f0 has a result, and the
+tolerance is the one that lean_pitch.py derives for f0.
+
 The tolerance is the bound that transform_bound.cpp carries through the
 library's own operations, with the tables of the transform of a context
 made for the longest series here, as the test makes it, and the script
@@ -58,17 +70,23 @@ from certificates import (
     DECIDE,
     ROUNDING,
     Bounds,
+    Carried,
     Certificates,
+    cast,
     decimal_pi,
     half_unit,
+    lean,
     pairs,
     transform_bounds,
 )
+from lean_pitch import clipped, clipped_as_the_library, half_difference, half_difference_as_the_library
 
 SHORT = "eight_quarters_for_the_transform"
 FRAMES = "two_frames_of_eight_for_coherence"
 LONG_FRAMES = "two_frames_of_thirty_two_for_coherence"
 LONG = "thirty_two_hundredths_for_the_transform"
+FAILSAFE_SPECTRAL = "thirty_two_hundredths_of_period_24_6"
+FAILSAFE_PERIOD = "thirty_two_hundredths_of_period_5_3"
 # A series is a prefix, then a cycle taken a number of times
 SERIES = {
     SHORT: (["0.5", "1.25", "-0.75", "2", "0", "-1.5", "0.25", "1"], [], 0),
@@ -81,6 +99,25 @@ SERIES = {
         0,
     ),
 }
+# The series of failsafe_f0, and the sample rate of each
+FAILSAFE = {
+    FAILSAFE_SPECTRAL: (
+        ["0.27", "0.67", "0.88", "0.97", "0.92", "0.72", "0.61", "0.61"]
+        + ["0.59", "0.6", "0.53", "0.23", "-0.16", "-0.51", "-0.85", "-0.99"]
+        + ["-0.9", "-0.79", "-0.67", "-0.56", "-0.6", "-0.64", "-0.52", "-0.33"]
+        + ["-0.01", "0.45", "0.78", "0.92", "0.97", "0.85", "0.65", "0.61"],
+        8000,
+    ),
+    FAILSAFE_PERIOD: (
+        ["0", "0.82", "0.73", "-0.27", "-0.85", "-0.32", "0.62", "0.79"]
+        + ["-0.07", "-0.88", "-0.53", "0.43", "0.89", "0.16", "-0.75", "-0.71"]
+        + ["0.24", "0.88", "0.35", "-0.6", "-0.8", "0.04", "0.86", "0.55"]
+        + ["-0.4", "-0.88", "-0.19", "0.73", "0.72", "-0.21", "-0.88", "-0.37"],
+        44100,
+    ),
+}
+# The places of the two decimals that a magnitude is between
+ROOT_PLACES = 40
 # The series of coherence: the first frame, then the second, and the segment length of each
 COHERENCE = {
     FRAMES: (
@@ -301,6 +338,122 @@ def coherence_bounds(xs, segment, cosines, sines):
     return result
 
 
+def f0_as_the_library(xs, sample_rate):
+    """The lag that f0 finds, or None, and its result as the library
+    computes it, after asserting that the rounded sums compare with the sum
+    at a lag of 1 as the exact ones do."""
+    zs = clipped(xs)
+    carried = clipped_as_the_library(xs)
+    assert [z.exact for z in carried] == zs
+    at_one = half_difference(zs, 1)
+    carried_at_one = half_difference_as_the_library(carried, 1)
+    for lag in range(2, len(zs) // 2):
+        compared = half_difference_as_the_library(carried, lag)
+        assert compared.exact == half_difference(zs, lag)
+        assert abs(compared.exact - at_one) > compared.bound + carried_at_one.bound
+        if compared.exact < at_one:
+            return lag, Carried(sample_rate) / (lag + compared / carried_at_one)
+    return None, None
+
+
+def decimal_of(value):
+    return Decimal(value.numerator) / Decimal(value.denominator)
+
+
+def failsafe_spectral(xs, sample_rate):
+    """The lowest frequency of a peak of the magnitudes of the spectrum to 70
+    digits, after asserting that every comparison of magnitudes is clear of
+    equality."""
+    n = len(xs)
+    m = n // 2
+    with localcontext() as context:
+        context.prec = 80
+        spectrum = exact_spectrum(xs)
+        magnitudes = [(spectrum[k] ** 2 + spectrum[m + k] ** 2).sqrt() for k in range(m)]
+        limit = Decimal(1) / 10 * max(magnitudes[1:])
+        margin = Decimal(10) ** -50
+        peaks = []
+        for k in range(1, m - 1):
+            assert abs(magnitudes[k] - limit) > margin
+            assert abs(magnitudes[k] - magnitudes[k - 1]) > margin and abs(magnitudes[k] - magnitudes[k + 1]) > margin
+            if magnitudes[k] >= limit and magnitudes[k] > magnitudes[k - 1] and magnitudes[k] > magnitudes[k + 1]:
+                peaks.append(k)
+        frequencies = [
+            decimal_of(Fraction(sample_rate, n))
+            * (
+                k
+                + (magnitudes[k - 1] - magnitudes[k + 1])
+                / (2 * (magnitudes[k - 1] - 2 * magnitudes[k] + magnitudes[k + 1]))
+            )
+            for k in peaks
+        ]
+        local = [k for k in range(1, m - 1) if magnitudes[k] > magnitudes[k - 1] and magnitudes[k] > magnitudes[k + 1]]
+    return min(frequencies), peaks, local
+
+
+def root_bounds(square):
+    """Two decimals of ROOT_PLACES places, at or above 0, whose squares are on
+    either side of the bounds of a square: the lower one is 0 where the lower
+    bound of the square is not above 0."""
+    place = Decimal(1).scaleb(-ROOT_PLACES)
+    with localcontext() as context:
+        context.prec = 90
+        low = Fraction(0)
+        if square[0] > 0:
+            low = Fraction(decimal_of(square[0]).sqrt().quantize(place, rounding=ROUND_FLOOR))
+            while low**2 > square[0]:
+                low -= Fraction(place)
+        high = Fraction(decimal_of(square[1]).sqrt().quantize(place, rounding=ROUND_CEILING))
+        while high**2 < square[1]:
+            high += Fraction(place)
+    assert low >= 0 and (low == 0 or low**2 <= square[0]) and high >= 0 and square[1] <= high**2
+    return low, high
+
+
+def highest(values):
+    return max(values) if values else Fraction(0)
+
+
+def lowest_of(values):
+    return min(values) if values else Fraction(0)
+
+
+def failsafe_bounds(xs, sample_rate, cosines, sines):
+    """The bounds of the magnitudes and of the lowest frequency of a peak
+    that the kernel computes, as `powerBounds`, `limitBounds`, `boundPeaks`
+    and `lowestPeakBounds` of Failsafe.lean have them, after asserting that
+    the bounds decide every peak and that the second difference at each is
+    below 0, as `PeaksDecided` and `CurvesDown` have them."""
+    n = len(xs)
+    m = n // 2
+    bins = spectrum_bounds(xs, cosines, sines)
+    roots = [root_bounds(Bounds.add(Bounds.mul(bins[k], bins[k]), Bounds.mul(bins[m + k], bins[m + k]))) for k in range(m)]
+
+    def at(k):
+        return roots[k] if 0 <= k < m else (Fraction(0), Fraction(0))
+
+    rest = roots[1:]
+    limit = (
+        Fraction(10, 100) * max(Fraction(0), highest([low for low, _ in rest])),
+        Fraction(10, 100) * max(Fraction(0), highest([high for _, high in rest])),
+    )
+    peaks = []
+    for k in range(m):
+        sure = 1 <= k and k + 1 < m and limit[1] <= at(k)[0] and at(k - 1)[1] < at(k)[0] and at(k + 1)[1] < at(k)[0]
+        none = not (1 <= k and k + 1 < m) or at(k)[1] < limit[0] or at(k)[1] <= at(k - 1)[0] or at(k)[1] <= at(k + 1)[0]
+        assert sure or none
+        if sure:
+            peaks.append(k)
+    spacing = Bounds.exactly(Fraction(sample_rate, n))
+    frequencies = []
+    for k in peaks:
+        curvature = Bounds.add(Bounds.sub(at(k - 1), Bounds.mul(Bounds.exactly(2), at(k))), at(k + 1))
+        assert curvature[1] < 0
+        offset = Bounds.mul(Bounds.exactly(Fraction(1, 2)), Bounds.div(Bounds.sub(at(k + 1), at(k - 1)), Bounds.neg(curvature)))
+        frequencies.append(Bounds.mul(spacing, Bounds.add(Bounds.exactly(k), offset)))
+    return roots, peaks, (lowest_of([low for low, _ in frequencies]), lowest_of([high for _, high in frequencies]))
+
+
 REASON = (
     "at most {roundings} times the rounding of the largest value: the most that the library's operations can "
     "move a value, which tests/reference/generate/transform_bound.cpp carries through them, {operations}, by "
@@ -318,6 +471,8 @@ def main():
     for series, (prefix, cycle, repeats) in SERIES.items():
         doubles[series] = out.series(series, prefix, cycle, repeats)
     for series, (values, _) in COHERENCE.items():
+        doubles[series] = out.series(series, values, [], 0)
+    for series, (values, _) in FAILSAFE.items():
         doubles[series] = out.series(series, values, [], 0)
     # Every result is at most as long as its series, so the test makes its context for the longest
     longest = max(len(xs) for xs in doubles.values())
@@ -378,7 +533,70 @@ def main():
             not any(errors),
         )
 
-    out.store("fourier", "Fourier", ["Fourier", "Interval", "Trigonometry"], "the spectrum and the coherence of a series")
+    for series, (_, sample_rate) in FAILSAFE.items():
+        xs = doubles[series]
+        n = len(xs)
+        c = max(abs(x) for x in xs)
+        lag, carried = f0_as_the_library(xs, sample_rate)
+        call = f"failsafeF0 ({series}.map (↑) : List ℝ) {cast(sample_rate)}"
+        arguments = {"sample_rate": sample_rate}
+        if series == FAILSAFE_PERIOD:
+            assert lag is not None
+            frequency = carried.exact
+            roundings = math.ceil(carried.bound / (ROUNDING * frequency))
+            out.rational(
+                "failsafe_f0",
+                series,
+                call,
+                f"failsafeF0_of_f0 (c := {lean(c)}) _ {DECIDE} {DECIDE} {DECIDE}",
+                frequency,
+                roundings,
+                "f0 has a result, which is the result: the library rounds the products of the largest magnitude by "
+                "0.8 and by 0.3, and each of its differences, sums and quotients; the rounding of each of its "
+                f"operations, carried through them from the exact values, moves the result by at most {roundings} "
+                "times its rounding",
+                arguments,
+            )
+            continue
+        assert lag is None and n >= 2 and n & (n - 1) == 0
+        cosines, sines, cosine_proofs, sine_proofs = tables(n)
+        exact, peaks, local = failsafe_spectral(xs, sample_rate)
+        roots, bound_peaks, frequency_bounds = failsafe_bounds(xs, sample_rate, cosines, sines)
+        # Two peaks, the lowest the first, and a local maximum below 1/10 of the largest
+        assert bound_peaks == peaks and len(peaks) == 2 and len(local) == 3
+        [expected], [error] = stated_bounds([exact], [frequency_bounds])
+        computed = transform_bounds("failsafe_f0", xs, longest, sample_rate)
+        roundings = tolerance_of(computed, [exact], [expected])
+        theorem = (
+            f"|{call} - {cast(expected)}| ≤ {cast(error)} :=\n"
+            f"  failsafeF0_spectral_within (c := {lean(c)}) (count := {n})\n"
+            f"    (roots := {'[' + ', '.join(Bounds.lean(pair) for pair in roots) + ']'})\n"
+            f"    {DECIDE} {DECIDE} {DECIDE} {DECIDE}\n    {cosine_proofs}\n    {sine_proofs}\n"
+            f"    {DECIDE} {DECIDE} {DECIDE} {DECIDE}"
+        )
+        out.add(
+            "failsafe_f0",
+            series,
+            theorem,
+            expected,
+            True,
+            arguments,
+            roundings,
+            REASON.format(
+                roundings=roundings,
+                operations="the transform, the magnitudes, the comparisons that find the peaks and the vertex of "
+                "each, after the comparisons of f0, which finds no period",
+                longest=longest,
+            ),
+            error == 0,
+        )
+
+    out.store(
+        "fourier",
+        "Fourier",
+        ["Failsafe", "Fourier", "Interval", "Trigonometry"],
+        "the spectrum, the coherence and the fallback fundamental frequency of a series",
+    )
 
 
 if __name__ == "__main__":

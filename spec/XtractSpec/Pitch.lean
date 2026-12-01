@@ -158,6 +158,91 @@ theorem f0_eq_of_rat {qs : List ℚ} {c : ℚ} (sampleRate : ℚ) (hmem : c ∈ 
   unfold f0
   rw [largestMagnitude_eq_of_rat hmem hub, clipped_cast, periodFrequency_cast]
 
+/-!
+## The level law
+
+`f0` takes no `invariance` in `src/features.json` other than the level, which leaves a
+frequency unchanged.
+-/
+
+theorem peakClipped_scale (limit x : ℝ) {level : ℝ} (h : 0 < level) :
+    peakClipped (level * limit) (level * x) = level * peakClipped limit x := by
+  unfold peakClipped
+  rw [← mul_neg, ← mul_max_of_nonneg _ _ h.le, ← mul_min_of_nonneg _ _ h.le]
+
+theorem centreClipped_scale (width y : ℝ) {level : ℝ} (h : 0 < level) :
+    centreClipped (level * width) (level * y) = level * centreClipped width y := by
+  have signs : ((SignType.sign (level * y) : SignType) : ℝ) = SignType.sign y := by
+    rw [sign_mul, sign_pos h, one_mul]
+  have kept : max (|level * y| - level * width) 0 = level * max (|y| - width) 0 := by
+    rw [abs_mul, abs_of_pos h, ← mul_sub]
+    rcases le_total (|y| - width) 0 with hw | hw
+    · rw [max_eq_right hw, max_eq_right (mul_nonpos_of_nonneg_of_nonpos h.le hw), mul_zero]
+    · rw [max_eq_left hw, max_eq_left (mul_nonneg h.le hw)]
+  unfold centreClipped
+  rw [signs, kept]
+  ring
+
+theorem largestMagnitude_scale (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    largestMagnitude (xs.map (level * ·)) = level * largestMagnitude xs := by
+  unfold largestMagnitude
+  have magnitudes : ((xs.map (level * ·)).map fun x => |x|) = (xs.map fun x => |x|).map (level * ·) := by
+    rw [List.map_map, List.map_map]
+    apply List.map_congr_left
+    intro x _
+    simp [abs_mul, abs_of_pos h]
+  rw [magnitudes, highestValue_scale _ h.le]
+
+theorem clipped_scale (c : ℝ) (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    clipped (level * c) (xs.map (level * ·)) = (clipped c xs).map (level * ·) := by
+  unfold clipped
+  rw [List.map_map, List.map_map]
+  apply List.map_congr_left
+  intro x _
+  simp only [Function.comp_apply]
+  rw [mul_left_comm (4 / 5), mul_left_comm (3 / 10), peakClipped_scale _ _ h, centreClipped_scale _ _ h]
+
+theorem halfDifference_scale (zs : List ℝ) {level : ℝ} (h : 0 < level) (lag : ℕ) :
+    halfDifference (zs.map (level * ·)) lag = level * halfDifference zs lag := by
+  unfold halfDifference
+  rw [List.length_map, ← List.map_take, ← List.map_drop, List.zip_map, List.map_map,
+    ← List.sum_map_mul_left]
+  congr 1
+  apply List.map_congr_left
+  intro pair _
+  simp only [Function.comp_apply, Prod.map]
+  rw [← mul_sub, abs_mul, abs_of_pos h]
+
+theorem firstLagBelow_scale (zs : List ℝ) {level : ℝ} (h : 0 < level) :
+    firstLagBelow (zs.map (level * ·)) = firstLagBelow zs := by
+  unfold firstLagBelow
+  rw [List.length_map]
+  congr 1
+  funext lag
+  rw [halfDifference_scale zs h, halfDifference_scale zs h]
+  simp only [mul_lt_mul_iff_of_pos_left h]
+
+theorem periodFrequency_scale (zs : List ℝ) (sampleRate : ℝ) {level : ℝ} (h : 0 < level) :
+    periodFrequency (zs.map (level * ·)) sampleRate = periodFrequency zs sampleRate := by
+  unfold periodFrequency
+  rw [firstLagBelow_scale zs h]
+  cases firstLagBelow zs with
+  | none => rfl
+  | some lag =>
+    simp only
+    rw [halfDifference_scale zs h, halfDifference_scale zs h, mul_div_mul_left _ _ h.ne']
+
+/-- The period of the series times a level above zero is the period of the series. -/
+theorem f0_scale (xs : List ℝ) (sampleRate : ℝ) {level : ℝ} (h : 0 < level) :
+    f0 (xs.map (level * ·)) sampleRate = f0 xs sampleRate := by
+  unfold f0
+  rw [largestMagnitude_scale xs h, clipped_scale _ xs h, periodFrequency_scale _ _ h]
+
+/-- `level`: unit. -/
+theorem f0_level (xs : List ℝ) (sampleRate : ℝ) {level : ℝ} (h : 0 < level) :
+    f0 (xs.map (level * ·)) sampleRate = f0 xs sampleRate :=
+  f0_scale xs sampleRate h
+
 /-! ## The pitch of a frequency -/
 
 /-- The whole number nearest a value, with a half taken away from zero. -/
