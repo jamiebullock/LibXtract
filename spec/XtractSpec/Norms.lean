@@ -168,4 +168,45 @@ theorem flux_swap {first second : List ℝ} (h : first.length = second.length) (
     flux (second ++ first) order 0 = flux (first ++ second) order 0 := by
   rw [flux, differenceVector_swap h, lnorm_neg, flux]
 
+/-! ## The level law -/
+
+theorem selected_scale (filter : ℕ) (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    selected filter (xs.map (level * ·)) = (selected filter xs).map (level * ·) := by
+  have positive : ∀ x : ℝ, 0 < level * x ↔ 0 < x := fun x => mul_pos_iff_of_pos_left h
+  have negative : ∀ x : ℝ, level * x < 0 ↔ x < 0 := fun x =>
+    ⟨fun hx => neg_of_mul_neg_right hx h.le, fun hx => mul_neg_of_pos_of_neg h hx⟩
+  rcases filter with _ | _ | filter
+  · rfl
+  · simp only [selected, List.filter_map, Function.comp_def, positive]
+  · simp only [selected, List.filter_map, Function.comp_def, negative]
+
+/-- `level`: unit. -/
+theorem lnorm_level (xs : List ℝ) (order : ℝ) (filter : ℕ) {level : ℝ} (h : 0 < level) :
+    lnorm (xs.map (level * ·)) order filter = level * lnorm xs order filter := by
+  have power : 0 < (if 0 < order then order else 2) := by
+    split_ifs with ho
+    · exact ho
+    · norm_num
+  have terms : ((selected filter xs).map (level * ·)).map
+      (fun x => |x| ^ (if 0 < order then order else 2)) =
+      ((selected filter xs).map fun x => |x| ^ (if 0 < order then order else 2)).map
+        (level ^ (if 0 < order then order else 2) * ·) := by
+    rw [List.map_map, List.map_map]
+    apply List.map_congr_left
+    intro x _
+    simp only [Function.comp_apply]
+    rw [abs_mul, abs_of_pos h, Real.mul_rpow h.le (abs_nonneg x)]
+  unfold lnorm
+  rw [selected_scale filter xs h, terms, List.sum_map_mul_left, List.map_id',
+    Real.mul_rpow (Real.rpow_nonneg h.le _) (List.sum_nonneg fun y hy => by
+      obtain ⟨x, _, rfl⟩ := List.mem_map.mp hy
+      exact Real.rpow_nonneg (abs_nonneg x) _),
+    one_div, Real.rpow_rpow_inv h.le power.ne']
+
+/-- `level`: unit. -/
+theorem flux_level (xs : List ℝ) (order : ℝ) (filter : ℕ) {level : ℝ} (h : 0 < level) :
+    flux (xs.map (level * ·)) order filter = level * flux xs order filter := by
+  unfold flux
+  rw [differenceVector_level, lnorm_level _ _ _ h]
+
 end XtractSpec
