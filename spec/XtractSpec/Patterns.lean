@@ -455,4 +455,46 @@ theorem patternClass_mirrored (a b c d e f g h : Bool) :
   revert a b c d e f g h
   decide
 
+/-!
+## The level law
+
+The level moves every value of the grid and every interpolated neighbour, which leaves each
+comparison of a neighbour with its centre.
+-/
+
+theorem gridAt_scale (xs : List ℝ) (width : ℕ) (level : ℝ) (row column : ℤ) :
+    gridAt (xs.map (level * ·)) width row column = level * gridAt xs width row column := by
+  unfold gridAt
+  split_ifs
+  · have mapped := List.getD_map (f := (level * ·)) (l := xs)
+      (n := row.toNat * width + column.toNat) (d := 0)
+    rw [mul_zero] at mapped
+    exact mapped
+  · ring
+
+theorem interpolated_scale (xs : List ℝ) (width : ℕ) (level row column : ℝ) :
+    interpolated (xs.map (level * ·)) width row column = level * interpolated xs width row column := by
+  unfold interpolated
+  simp only [gridAt_scale]
+  ring
+
+theorem aroundAtOrAbove_scale (xs : List ℝ) (width : ℕ) {level : ℝ} (h : 0 < level)
+    (row column : ℤ) :
+    aroundAtOrAbove (xs.map (level * ·)) width row column = aroundAtOrAbove xs width row column := by
+  unfold aroundAtOrAbove neighbour
+  apply List.map_congr_left
+  intro p _
+  rw [interpolated_scale, gridAt_scale, ← mul_sub]
+  simp only [mul_nonneg_iff_of_pos_left h]
+
+/-- `level`: unit. -/
+theorem localBinaryPatterns_level (xs : List ℝ) (width : ℕ) {level : ℝ} (h : 0 < level) :
+    localBinaryPatterns (xs.map (level * ·)) width = localBinaryPatterns xs width := by
+  unfold localBinaryPatterns
+  rw [List.length_map]
+  have around : aroundAtOrAbove (xs.map (level * ·)) width = aroundAtOrAbove xs width := by
+    funext row column
+    exact aroundAtOrAbove_scale xs width h row column
+  rw [around]
+
 end XtractSpec

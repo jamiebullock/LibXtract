@@ -144,4 +144,52 @@ theorem lpcc_cast (data : List ℚ) (order : ℕ) :
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih, nextCepstral_cast]
     simp
 
+/-!
+## The level law
+
+The level moves every coefficient of the autocorrelation, which leaves each reflection
+coefficient and each coefficient of the predictor and moves the error by the level.
+`lpcc` takes the coefficients of the predictor, which the level leaves as they are.
+-/
+
+theorem zipWith_mul_sum_scale (level : ℝ) :
+    ∀ as bs : List ℝ, (List.zipWith (· * ·) as (bs.map (level * ·))).sum =
+      level * (List.zipWith (· * ·) as bs).sum
+  | [], _ => by simp
+  | _ :: _, [] => by simp
+  | a :: as, b :: bs => by
+    simp only [List.map_cons, List.zipWith_cons_cons, List.sum_cons, zipWith_mul_sum_scale level as bs]
+    ring
+
+theorem reflection_scale (r a : List ℝ) {level : ℝ} (h : level ≠ 0) (error : ℝ) :
+    reflection (r.map (level * ·)) a (level * error) = reflection r a error := by
+  have value : (r.map (level * ·)).getD (a.length + 1) 0 = level * r.getD (a.length + 1) 0 := by
+    have mapped := List.getD_map (f := (level * ·)) (l := r) (n := a.length + 1) (d := 0)
+    rw [mul_zero] at mapped
+    exact mapped
+  have products : (List.zipWith (· * ·) a (((r.map (level * ·)).drop 1).take a.length).reverse).sum =
+      level * (List.zipWith (· * ·) a ((r.drop 1).take a.length).reverse).sum := by
+    rw [← List.map_drop, ← List.map_take, ← List.map_reverse, zipWith_mul_sum_scale]
+  unfold reflection
+  rw [value, products, ← mul_add, ← mul_neg, mul_div_mul_left _ _ h]
+
+theorem levinson_scale (r : List ℝ) {level : ℝ} (h : level ≠ 0) :
+    ∀ order : ℕ, levinson (r.map (level * ·)) order =
+      ((levinson r order).1, (levinson r order).2.1, level * (levinson r order).2.2)
+  | 0 => by
+    have mapped := List.getD_map (f := (level * ·)) (l := r) (n := 0) (d := 0)
+    rw [mul_zero] at mapped
+    simp only [levinson, mapped]
+  | order + 1 => by
+    rw [levinson, levinson, levinson_scale r h order]
+    unfold levinsonStep
+    simp only [reflection_scale r _ h]
+    ring_nf
+
+/-- `level`: unit. -/
+theorem lpc_level (r : List ℝ) {level : ℝ} (h : 0 < level) :
+    lpc (r.map (level * ·)) = lpc r := by
+  unfold lpc
+  rw [List.length_map, levinson_scale r h.ne']
+
 end XtractSpec

@@ -139,4 +139,29 @@ theorem histogram_reverse (xs : List ℝ) (levels : ℕ) :
     histogram xs.reverse levels = histogram xs levels :=
   histogram_perm levels (List.reverse_perm xs)
 
+/-!
+## The level law
+
+The level moves the values and the two bounds together, which leaves the level of each value.
+`histogram` takes quantised levels, which the level of the data leaves as they are.
+-/
+
+theorem levelOf_scale (lower upper : ℝ) (levels : ℕ) {level : ℝ} (h : 0 < level) (x : ℝ) :
+    levelOf (level * lower) (level * upper) levels (level * x) = levelOf lower upper levels x := by
+  have share : (level * x - level * lower) / (level * upper - level * lower) =
+      (x - lower) / (upper - lower) := by
+    rw [← mul_sub, ← mul_sub, mul_div_mul_left _ _ h.ne']
+  unfold levelOf
+  simp only [mul_le_mul_iff_of_pos_left h, share]
+
+/-- `level`: unit, for the values and the two bounds together. -/
+theorem quantise_level (xs : List ℝ) (lower upper : ℝ) (levels : ℕ) {level : ℝ} (h : 0 < level) :
+    quantise (xs.map (level * ·)) (level * lower) (level * upper) levels =
+      quantise xs lower upper levels := by
+  unfold quantise
+  rw [List.map_map]
+  apply List.map_congr_left
+  intro x _
+  exact levelOf_scale lower upper levels h x
+
 end XtractSpec
