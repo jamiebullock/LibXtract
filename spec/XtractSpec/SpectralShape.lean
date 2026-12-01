@@ -210,4 +210,125 @@ theorem spectralSlope_perm {xs ys : List ℝ} (h : (bins xs).Perm (bins ys)) :
     spectralSlope xs = spectralSlope ys :=
   slopeOf_perm (presentBins_perm h)
 
+/-!
+## The level law
+
+The level of the data moves each coefficient, and the frequencies of the bins of
+`spectral_slope` stay as they were.
+-/
+
+/-- `level`: unit. -/
+theorem tristimulus1_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    tristimulus1 (xs.map (level * ·)) = tristimulus1 xs := by
+  unfold tristimulus1
+  rw [← List.map_take, List.sum_map_mul_left, List.sum_map_mul_left, List.map_id', List.map_id',
+    mul_div_mul_left _ _ h.ne']
+
+/-- `level`: unit. -/
+theorem tristimulus2_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    tristimulus2 (xs.map (level * ·)) = tristimulus2 xs := by
+  unfold tristimulus2
+  rw [← List.map_drop, ← List.map_take, List.sum_map_mul_left, List.sum_map_mul_left, List.map_id',
+    List.map_id', mul_div_mul_left _ _ h.ne']
+
+/-- `level`: unit. -/
+theorem tristimulus3_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    tristimulus3 (xs.map (level * ·)) = tristimulus3 xs := by
+  unfold tristimulus3
+  rw [← List.map_drop, List.sum_map_mul_left, List.sum_map_mul_left, List.map_id', List.map_id',
+    mul_div_mul_left _ _ h.ne']
+
+/-- `level`: unit. -/
+theorem oddEvenRatio_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    oddEvenRatio (xs.map (level * ·)) = oddEvenRatio xs := by
+  have tails : (xs.map (level * ·)).tail = xs.tail.map (level * ·) := by
+    cases xs <;> rfl
+  unfold oddEvenRatio
+  rw [tails, alternate_map, alternate_map, List.sum_map_mul_left, List.sum_map_mul_left,
+    List.map_id', List.map_id', mul_div_mul_left _ _ h.ne']
+
+theorem stepSquares_scale (level : ℝ) :
+    ∀ xs : List ℝ, stepSquares (xs.map (level * ·)) = level ^ 2 * stepSquares xs
+  | [] => by simp [stepSquares]
+  | [x] => by
+    simp only [List.map_cons, List.map_nil, stepSquares]
+    ring
+  | x :: y :: rest => by
+    have ih := stepSquares_scale level (y :: rest)
+    simp only [List.map_cons, stepSquares] at ih ⊢
+    rw [ih]
+    ring
+
+/-- `level`: unit. -/
+theorem irregularityJ_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    irregularityJ (xs.map (level * ·)) = irregularityJ xs := by
+  have squared : ((fun x => x ^ 2) ∘ (level * ·)) = fun x : ℝ => level ^ 2 * x ^ 2 := by
+    funext x
+    simp only [Function.comp_apply]
+    ring
+  unfold irregularityJ
+  rw [stepSquares_scale, List.map_map, squared, List.sum_map_mul_left,
+    mul_div_mul_left _ _ (pow_ne_zero 2 h.ne')]
+
+theorem reachIndex_scale (target : ℝ) (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    ∀ sum : ℝ, reachIndex (level * target) (level * sum) (xs.map (level * ·)) =
+      reachIndex target sum xs := by
+  induction xs with
+  | nil => intro sum; rfl
+  | cons x rest ih =>
+    intro sum
+    have reached : (level * target ≤ level * sum + level * x) ↔ (target ≤ sum + x) := by
+      rw [← mul_add]
+      exact mul_le_mul_iff_of_pos_left h
+    have next := ih (sum + x)
+    rw [mul_add] at next
+    simp only [List.map_cons, reachIndex, reached, next]
+
+/-- `level`: unit. -/
+theorem rolloff_level (xs : List ℝ) (spacing percent : ℝ) {level : ℝ} (h : 0 < level) :
+    rolloff (xs.map (level * ·)) spacing percent = rolloff xs spacing percent := by
+  have index := reachIndex_scale (percent / 100 * xs.sum) xs h 0
+  rw [mul_zero] at index
+  unfold rolloff
+  rw [List.sum_map_mul_left, List.map_id', mul_left_comm, index]
+
+theorem slopeOf_scale (points : List (ℝ × ℝ)) {level : ℝ} (h : 0 < level) :
+    slopeOf (points.map (Prod.map (level * ·) id)) = slopeOf points := by
+  have firsts : ((points.map (Prod.map (level * ·) id)).map Prod.fst).sum =
+      level * (points.map Prod.fst).sum := by
+    rw [List.map_map, ← List.sum_map_mul_left]
+    rfl
+  have seconds : (points.map (Prod.map (level * ·) id)).map Prod.snd = points.map Prod.snd := by
+    rw [List.map_map]
+    rfl
+  have products : ∀ c d n : ℝ, ((points.map (Prod.map (level * ·) id)).map fun point =>
+      (point.2 - c) * (point.1 - level * d / n)).sum =
+      level * (points.map fun point => (point.2 - c) * (point.1 - d / n)).sum := by
+    intro c d n
+    rw [List.map_map, ← List.sum_map_mul_left]
+    congr 1
+    apply List.map_congr_left
+    intro point _
+    simp only [Function.comp_apply, Prod.map_fst, Prod.map_snd, id]
+    ring
+  have squares : ((points.map (Prod.map (level * ·) id)).map fun point =>
+      (point.2 - (points.map Prod.snd).sum / (points.length : ℝ)) ^ 2).sum =
+      (points.map fun point => (point.2 - (points.map Prod.snd).sum / (points.length : ℝ)) ^ 2).sum := by
+    rw [List.map_map]
+    rfl
+  have cancel : ∀ a x : ℝ, 1 / (level * a) * (level * x) = 1 / a * x := by
+    intro a x
+    have hl := h.ne'
+    by_cases ha : a = 0
+    · simp [ha]
+    · field_simp
+  unfold slopeOf
+  rw [List.length_map, firsts, seconds, products, squares, mul_div_assoc, cancel]
+
+/-- `level`: unit. -/
+theorem spectralSlope_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    spectralSlope (amplitudesTimes level xs) = spectralSlope xs := by
+  unfold spectralSlope
+  rw [presentBins_amplitudesTimes, slopeOf_scale _ h]
+
 end XtractSpec

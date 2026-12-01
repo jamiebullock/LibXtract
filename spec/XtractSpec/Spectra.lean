@@ -296,4 +296,41 @@ theorem phaseSpectrum_within {qs : List ℚ} {spacing : ℚ} {parts : List (ℚ 
   rw [List.forall₂_map_left_iff]
   exact h
 
+/-!
+## The level law
+
+The level of the data moves the real and the imaginary part of each bin; the result keeps the
+frequencies of its bins. `log_spectrum` states no level law.
+-/
+
+theorem length_bins {α : Type*} (xs : List α) : (bins xs).length = xs.length / 2 := by
+  simp only [bins, List.length_zip, List.length_take, List.length_drop]
+  omega
+
+/-- `level`: unit. -/
+theorem powerSpectrum_level (xs : List ℝ) (spacing level : ℝ) :
+    powerSpectrum (xs.map (level * ·)) spacing = amplitudesTimes (level ^ 2) (powerSpectrum xs spacing) := by
+  unfold powerSpectrum
+  rw [amplitudesTimes_append _ (by simp [length_bins, binFrequencies]), bins_map, List.length_map,
+    List.map_map, List.map_map]
+  congr 1
+  apply List.map_congr_left
+  intro bin _
+  simp only [Function.comp_apply, Prod.map_fst, Prod.map_snd]
+  ring
+
+/-- `level`: unit. -/
+theorem magnitudeSpectrum_level (xs : List ℝ) (spacing : ℝ) {level : ℝ} (h : 0 < level) :
+    magnitudeSpectrum (xs.map (level * ·)) spacing =
+      amplitudesTimes level (magnitudeSpectrum xs spacing) := by
+  unfold magnitudeSpectrum
+  rw [amplitudesTimes_append _ (by simp [length_bins, binFrequencies]), bins_map, List.length_map,
+    List.map_map, List.map_map]
+  congr 1
+  apply List.map_congr_left
+  intro bin _
+  simp only [Function.comp_apply, Prod.map_fst, Prod.map_snd]
+  rw [show (level * bin.1) ^ 2 + (level * bin.2) ^ 2 = level ^ 2 * (bin.1 ^ 2 + bin.2 ^ 2) by ring,
+    Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq h.le]
+
 end XtractSpec
