@@ -205,6 +205,17 @@ static const double series_two_frames_of_6_with_empty_places_prefix[12] = {
 
 static const xttest_reference_series series_two_frames_of_6_with_empty_places = {.name = "two_frames_of_6_with_empty_places", .prefix = series_two_frames_of_6_with_empty_places_prefix, .prefix_count = 12, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
+static const double series_covariances_of_2_series_in_quarters_prefix[4] = {
+    2.5, 0.75, 0.75, 1.25};
+
+static const xttest_reference_series series_covariances_of_2_series_in_quarters = {.name = "covariances_of_2_series_in_quarters", .prefix = series_covariances_of_2_series_in_quarters_prefix, .prefix_count = 4, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_covariances_of_3_series_in_tenths_prefix[9] = {
+    4.0999999999999996, 1.3, 0.40000000000000002, 1.3, 2.8999999999999999, -0.59999999999999998, 0.40000000000000002, -0.59999999999999998,
+    1.7};
+
+static const xttest_reference_series series_covariances_of_3_series_in_tenths = {.name = "covariances_of_3_series_in_tenths", .prefix = series_covariances_of_3_series_in_tenths_prefix, .prefix_count = 9, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
 static const double series_twenty_tenths_for_templates_prefix[20] = {
     0.29999999999999999, 0.5, 0.90000000000000002, 0.40000000000000002, 0.59999999999999998, 1.0, 0.20000000000000001, 0.5,
     0.80000000000000004, 0.29999999999999999, 0.69999999999999996, 1.1000000000000001, 0.40000000000000002, 0.59999999999999998, 0.90000000000000002, 0.20000000000000001,
@@ -1227,6 +1238,16 @@ static const xttest_reference_record records_lean_divergence[] = {
 
 static const xttest_reference_source source_lean_divergence = {.id = "lean_divergence", .name = "Theorems about the definitions of the modified Kullback-Leibler, the Itakura-Saito and the Kullback-Leibler divergence of two frames, checked by Lean", .level = 3, .record_count = 8, .records = records_lean_divergence};
 
+static const double expected_lean_eigenvalues_0[] = {2.8512812094883317, 0.89871879051166825};
+static const double expected_lean_eigenvalues_1[] = {4.9318424049386813, 2.628197290191435, 1.139960304869883};
+
+static const xttest_reference_record records_lean_eigenvalues[] = {
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_2_series_in_quarters, .arguments = NULL, .expected = expected_lean_eigenvalues_0, .expected_count = 2, .tolerance = 7.7800000000000002e-16},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_3_series_in_tenths, .arguments = NULL, .expected = expected_lean_eigenvalues_1, .expected_count = 3, .tolerance = 2.9999999999999998e-15},
+};
+
+static const xttest_reference_source source_lean_eigenvalues = {.id = "lean_eigenvalues", .name = "Theorems about the definitions of the principal variances of a matrix, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_eigenvalues};
+
 static const double arguments_lean_entropy_0[] = {2.0, 0.25};
 static const double expected_lean_entropy_0[] = {0.11247798342669028};
 static const double arguments_lean_entropy_1[] = {2.0, 0.25};
@@ -2055,9 +2076,9 @@ static const xttest_reference_record records_lean_window[] = {
 
 static const xttest_reference_source source_lean_window = {.id = "lean_window", .name = "Theorems about the definitions of a windowed frame, checked by Lean", .level = 3, .record_count = 9, .records = records_lean_window};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_contrast, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_dct, &source_lean_divergence, &source_lean_entropy, &source_lean_flatness, &source_lean_fourier, &source_lean_fractal, &source_lean_grid, &source_lean_harmonic_product, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_logarithm, &source_lean_loudness, &source_lean_mcleod, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_contrast, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_dct, &source_lean_divergence, &source_lean_eigenvalues, &source_lean_entropy, &source_lean_flatness, &source_lean_fourier, &source_lean_fractal, &source_lean_grid, &source_lean_harmonic_product, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_logarithm, &source_lean_loudness, &source_lean_mcleod, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
 
-const int xttest_reference_source_count = 40;
+const int xttest_reference_source_count = 41;
 
 UTEST(reference, results_agree_with_lean_bands)
 {
@@ -2097,6 +2118,11 @@ UTEST(reference, results_agree_with_lean_dct)
 UTEST(reference, results_agree_with_lean_divergence)
 {
     xttest_reference_check(&source_lean_divergence, utest_result);
+}
+
+UTEST(reference, results_agree_with_lean_eigenvalues)
+{
+    xttest_reference_check(&source_lean_eigenvalues, utest_result);
 }
 
 UTEST(reference, results_agree_with_lean_entropy)

@@ -1,0 +1,38 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the principal variances of a matrix, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Eigenvalues.lean; written by tests/reference/generate/lean_eigenvalues.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "principal_variances",
+      "data": "covariances_of_2_series_in_quarters",
+      "expected": [
+        2.8512812094883317,
+        0.8987187905116683
+      ],
+      "tolerance": {
+        "relative": 7.78e-16,
+        "reason": "7 roundings, each within 2^-53 relatively: the library's Jacobi sweeps on 2 rows, 1 or one more or fewer, carried from the exact sweeps, which keep the eigenvalues, with the sums of what they leave off the diagonal in each row: at most 1.64E-15 in all from the eigenvalue at each place; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.principal_variances_covariances_of_2_series_in_quarters"
+    },
+    {
+      "feature": "principal_variances",
+      "data": "covariances_of_3_series_in_tenths",
+      "expected": [
+        4.931842404938681,
+        2.628197290191435,
+        1.139960304869883
+      ],
+      "tolerance": {
+        "relative": 3e-15,
+        "reason": "27 roundings, each within 2^-53 relatively: the library's Jacobi sweeps on 3 rows, 5 or one more or fewer, carried from the exact sweeps, which keep the eigenvalues, with the sums of what they leave off the diagonal in each row: at most 1.40E-14 in all from the eigenvalue at each place; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.principal_variances_covariances_of_3_series_in_tenths"
+    }
+  ]
+}

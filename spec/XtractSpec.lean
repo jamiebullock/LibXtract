@@ -14,6 +14,7 @@ import XtractSpec.Cooccurrence
 import XtractSpec.Correlation
 import XtractSpec.Dct
 import XtractSpec.Divergence
+import XtractSpec.Eigenvalues
 import XtractSpec.Entropy
 import XtractSpec.Failsafe
 import XtractSpec.Flatness
@@ -58,6 +59,7 @@ import XtractSpec.Records.Cooccurrence
 import XtractSpec.Records.Correlation
 import XtractSpec.Records.Dct
 import XtractSpec.Records.Divergence
+import XtractSpec.Records.Eigenvalues
 import XtractSpec.Records.Entropy
 import XtractSpec.Records.Flatness
 import XtractSpec.Records.Fourier
