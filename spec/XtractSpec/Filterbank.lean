@@ -5,6 +5,7 @@
  -/
 import LeanCert.Core.IntervalRat.Taylor
 import XtractSpec.Certificate
+import XtractSpec.Fractal
 import XtractSpec.Interval
 
 /-!
@@ -475,14 +476,6 @@ theorem energies_scale (gains : List (List ℝ)) (ps : List ℝ) (level : ℝ) :
   unfold energies
   rw [List.map_map]
   exact List.map_congr_left fun g _ => row g ps
-
-theorem foldr_max_scale (es : List ℝ) {level : ℝ} (h : 0 ≤ level) :
-    (es.map (level * ·)).foldr max 0 = level * es.foldr max 0 := by
-  induction es with
-  | nil => simp
-  | cons e rest ih =>
-    simp only [List.map_cons, List.foldr_cons, ih]
-    exact (mul_max_of_nonneg _ _ h).symm
 
 /-- `level`: log. -/
 theorem logEnergies_level (gains : List (List ℝ)) (ps : List ℝ) {level : ℝ} (h : 0 < level)
