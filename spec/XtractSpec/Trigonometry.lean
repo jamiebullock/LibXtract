@@ -22,6 +22,12 @@ sine is at most the ratio times its cosine, and at least the arctangent when
 its sine is at least that, since the tangent and the arctangent both
 increase. `ArctanCertificate` is that comparison for two angles, which the
 kernel decides, and `between_arctan` places the arctangent between them.
+
+The angle 2π k / N of `k` parts of a turn of `N` is no rational. It is
+between the two rationals that the bounds of π give, and the cosine and the
+sine of every angle between those are between the two rationals of the
+Taylor enclosure over that interval, of degree `turnDegree`, which covers
+an angle up to a whole turn.
 -/
 
 namespace XtractSpec
@@ -150,5 +156,84 @@ theorem between_arctan {ratio : ℚ} {bounds : ℚ × ℚ} (h : ArctanCertificat
   · rw [← Real.arctan_tan u1 u2, Real.arctan_le_arctan_iff, Real.tan_eq_sin_div_cos,
       le_div_iff₀ cu]
     linarith [tu.2]
+
+/-! ## Parts of a turn -/
+
+/-- The degree of the Taylor sums of an angle up to a whole turn, whose remainder is below
+10 to the power -45 there. -/
+def turnDegree : ℕ := 70
+
+theorem piBounds_le : piBounds.1 ≤ piBounds.2 := by
+  norm_num [piBounds, sixthBelow, sixthAbove]
+
+/-- The angles from `2 k / count` times the lower bound of π to that times its upper bound. -/
+def turnInterval (k count : ℕ) : IntervalRat :=
+  ⟨2 * k / count * piBounds.1, 2 * k / count * piBounds.2,
+    mul_le_mul_of_nonneg_left piBounds_le (by positivity)⟩
+
+theorem mem_turnInterval (k count : ℕ) :
+    2 * Real.pi * k / count ∈ turnInterval k count := by
+  have pi := between_pi
+  have scale : (0 : ℝ) ≤ 2 * k / count := by positivity
+  have reordered : 2 * Real.pi * k / count = 2 * k / count * Real.pi := by ring
+  simp only [IntervalRat.mem_def, turnInterval]
+  push_cast
+  rw [reordered]
+  exact ⟨mul_le_mul_of_nonneg_left (by exact_mod_cast pi.1) scale,
+    mul_le_mul_of_nonneg_left (by exact_mod_cast pi.2) scale⟩
+
+/-- The bounds are at or beyond those of the Taylor enclosure of the cosine of `k` parts of a
+turn of `count`. -/
+def TurnCosineCertificate (k count : ℕ) (bounds : ℚ × ℚ) : Prop :=
+  bounds.1 ≤ (IntervalRat.cosComputable (turnInterval k count) turnDegree).lo ∧
+    (IntervalRat.cosComputable (turnInterval k count) turnDegree).hi ≤ bounds.2
+
+instance (k count : ℕ) (bounds : ℚ × ℚ) : Decidable (TurnCosineCertificate k count bounds) := by
+  unfold TurnCosineCertificate
+  infer_instance
+
+/-- The bounds are at or beyond those of the Taylor enclosure of the sine of `k` parts of a
+turn of `count`. -/
+def TurnSineCertificate (k count : ℕ) (bounds : ℚ × ℚ) : Prop :=
+  bounds.1 ≤ (IntervalRat.sinComputable (turnInterval k count) turnDegree).lo ∧
+    (IntervalRat.sinComputable (turnInterval k count) turnDegree).hi ≤ bounds.2
+
+instance (k count : ℕ) (bounds : ℚ × ℚ) : Decidable (TurnSineCertificate k count bounds) := by
+  unfold TurnSineCertificate
+  infer_instance
+
+theorem between_cos_turn {k count : ℕ} {bounds : ℚ × ℚ} (h : TurnCosineCertificate k count bounds) :
+    Between (Real.cos (2 * Real.pi * k / count)) bounds := by
+  have enclosed := IntervalRat.mem_cosComputable (mem_turnInterval k count) turnDegree
+  rw [IntervalRat.mem_def] at enclosed
+  exact ⟨le_trans (by exact_mod_cast h.1) enclosed.1, le_trans enclosed.2 (by exact_mod_cast h.2)⟩
+
+theorem between_sin_turn {k count : ℕ} {bounds : ℚ × ℚ} (h : TurnSineCertificate k count bounds) :
+    Between (Real.sin (2 * Real.pi * k / count)) bounds := by
+  have enclosed := IntervalRat.mem_sinComputable (mem_turnInterval k count) turnDegree
+  rw [IntervalRat.mem_def] at enclosed
+  exact ⟨le_trans (by exact_mod_cast h.1) enclosed.1, le_trans enclosed.2 (by exact_mod_cast h.2)⟩
+
+/-- A whole number of turns more leaves a cosine unchanged. -/
+theorem cos_turn_mod (j count : ℕ) (h : 0 < count) :
+    Real.cos (2 * Real.pi * j / count) = Real.cos (2 * Real.pi * (j % count : ℕ) / count) := by
+  have hc : (count : ℝ) ≠ 0 := by exact_mod_cast h.ne'
+  have split : (2 * Real.pi * j / count : ℝ) =
+      2 * Real.pi * (j % count : ℕ) / count + (j / count : ℕ) * (2 * Real.pi) := by
+    conv_lhs => rw [← Nat.mod_add_div j count]
+    push_cast
+    field_simp
+  rw [split, Real.cos_add_nat_mul_two_pi]
+
+/-- A whole number of turns more leaves a sine unchanged. -/
+theorem sin_turn_mod (j count : ℕ) (h : 0 < count) :
+    Real.sin (2 * Real.pi * j / count) = Real.sin (2 * Real.pi * (j % count : ℕ) / count) := by
+  have hc : (count : ℝ) ≠ 0 := by exact_mod_cast h.ne'
+  have split : (2 * Real.pi * j / count : ℝ) =
+      2 * Real.pi * (j % count : ℕ) / count + (j / count : ℕ) * (2 * Real.pi) := by
+    conv_lhs => rw [← Nat.mod_add_div j count]
+    push_cast
+    field_simp
+  rw [split, Real.sin_add_nat_mul_two_pi]
 
 end XtractSpec

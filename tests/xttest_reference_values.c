@@ -251,6 +251,19 @@ static const double series_coefficients_cycle_of_64_cycle[12] = {
 
 static const xttest_reference_series series_coefficients_cycle_of_64 = {.name = "coefficients_cycle_of_64", .prefix = series_coefficients_cycle_of_64_prefix, .prefix_count = 4, .cycle = series_coefficients_cycle_of_64_cycle, .cycle_count = 12, .repeats = 5};
 
+static const double series_eight_quarters_for_the_transform_prefix[8] = {
+    0.5, 1.25, -0.75, 2.0, 0.0, -1.5, 0.25, 1.0};
+
+static const xttest_reference_series series_eight_quarters_for_the_transform = {.name = "eight_quarters_for_the_transform", .prefix = series_eight_quarters_for_the_transform_prefix, .prefix_count = 8, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_thirty_two_hundredths_for_the_transform_prefix[32] = {
+    0.37, -1.1200000000000001, 0.84999999999999998, 0.059999999999999998, -0.47999999999999998, 1.73, -0.91000000000000003, 0.23999999999999999,
+    1.05, -0.33000000000000002, -1.6699999999999999, 0.57999999999999996, 0.19, -0.76000000000000001, 1.4099999999999999, -0.02,
+    -0.64000000000000001, 0.93000000000000005, -1.28, 0.11, 0.77000000000000002, -0.45000000000000001, 1.3600000000000001, -1.8899999999999999,
+    0.52000000000000002, 0.28999999999999998, -0.17000000000000001, 1.9399999999999999, -0.82999999999999996, 0.68000000000000005, -1.53, 0.40999999999999998};
+
+static const xttest_reference_series series_thirty_two_hundredths_for_the_transform = {.name = "thirty_two_hundredths_for_the_transform", .prefix = series_thirty_two_hundredths_for_the_transform_prefix, .prefix_count = 32, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
 static const double series_sixteen_values_with_a_level_step_prefix[16] = {
     0.40000000000000002, 1.3, 0.90000000000000002, 0.90000000000000002, 2.1000000000000001, 1.6000000000000001, 2.3999999999999999, 3.2000000000000002,
     2.7999999999999998, 1.1000000000000001, 1.5, 0.20000000000000001, 0.69999999999999996, 1.8999999999999999, 1.3999999999999999, 2.6000000000000001};
@@ -1081,6 +1094,16 @@ static const xttest_reference_record records_lean_flatness[] = {
 
 static const xttest_reference_source source_lean_flatness = {.id = "lean_flatness", .name = "Theorems about the definitions of the flatness in decibels and the tonality of a spectrum, checked by Lean", .level = 3, .record_count = 8, .records = records_lean_flatness};
 
+static const double expected_lean_fourier_0[] = {0.34375, 0.21717960838455727, 0.125, -0.092179608384557271, 0.0, -0.20645630368119416, 0.40625, -0.45645630368119416};
+static const double expected_lean_fourier_1[] = {0.044062499999999998, 0.013498329991635147, -0.02873917254473286, -0.11254400937038914, -0.067319827586988304, 0.091486393437260685, 0.053652970518443546, -0.012317805254982809, 0.090312500000000004, 0.04031007219009522, -0.20577607653073729, 0.04687102740495773, 0.17044482758698831, 0.30107813768985359, -0.04913772144297341, -0.11588214608843042, 0.0, 0.010134005795365388, -0.018042311646363867, -0.046856934811333163, 0.025565340981559388, -0.14066744478550391, 0.036699004731528588, 0.091958213876285597, 0.014375000000000002, -0.027428428361441909, 0.066078468903363843, 0.285546325809591, -0.1369346590184406, 0.2927775158246485, 0.1275871525254714, -0.063331956401475362};
+
+static const xttest_reference_record records_lean_fourier[] = {
+    {.feature = XTRACT_SPECTRUM, .series = &series_eight_quarters_for_the_transform, .arguments = NULL, .expected = expected_lean_fourier_0, .expected_count = 8, .tolerance = 1.8899999999999999e-15},
+    {.feature = XTRACT_SPECTRUM, .series = &series_thirty_two_hundredths_for_the_transform, .arguments = NULL, .expected = expected_lean_fourier_1, .expected_count = 32, .tolerance = 4.8900000000000002e-15},
+};
+
+static const xttest_reference_source source_lean_fourier = {.id = "lean_fourier", .name = "Theorems about the definitions of the spectrum of a series, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_fourier};
+
 static const double expected_lean_fractal_0[] = {1.0875263190042239};
 static const double expected_lean_fractal_1[] = {2.133045059294751};
 static const int arguments_lean_fractal_2[] = {3};
@@ -1798,9 +1821,9 @@ static const xttest_reference_record records_lean_window[] = {
 
 static const xttest_reference_source source_lean_window = {.id = "lean_window", .name = "Theorems about the definitions of a windowed frame, checked by Lean", .level = 3, .record_count = 9, .records = records_lean_window};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_contrast, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_divergence, &source_lean_entropy, &source_lean_flatness, &source_lean_fractal, &source_lean_grid, &source_lean_harmonic_product, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_logarithm, &source_lean_loudness, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_contrast, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_divergence, &source_lean_entropy, &source_lean_flatness, &source_lean_fourier, &source_lean_fractal, &source_lean_grid, &source_lean_harmonic_product, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_logarithm, &source_lean_loudness, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
 
-const int xttest_reference_source_count = 37;
+const int xttest_reference_source_count = 38;
 
 UTEST(reference, results_agree_with_lean_bands)
 {
@@ -1845,6 +1868,11 @@ UTEST(reference, results_agree_with_lean_entropy)
 UTEST(reference, results_agree_with_lean_flatness)
 {
     xttest_reference_check(&source_lean_flatness, utest_result);
+}
+
+UTEST(reference, results_agree_with_lean_fourier)
+{
+    xttest_reference_check(&source_lean_fourier, utest_result);
 }
 
 UTEST(reference, results_agree_with_lean_fractal)

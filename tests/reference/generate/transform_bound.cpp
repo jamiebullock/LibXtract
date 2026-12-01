@@ -257,6 +257,32 @@ static std::vector<carried> autocorrelation_fft(tables &t, const std::vector<car
     return result;
 }
 
+/* xtract_spectrum() of src/vector.c */
+static std::vector<carried> spectrum(tables &t, const std::vector<carried> &data)
+{
+    const int N = (int)data.size();
+    const int M = N / 2;
+    std::vector<carried> fft(data);
+    std::vector<carried> result((size_t)N);
+    carried scale;
+    int n;
+
+    if (N < 2 || (N & (N - 1)) != 0)
+        fail("spectrum takes a power of two of at least 2 values");
+    scale = 1.0 / carried((double)N);
+
+    transform(t, N, 1, fft.data());
+
+    for (n = 0; n < M; n++)
+    {
+        carried real = fft[2 * n];
+        carried imag = n == 0 ? carried(0.0) : -fft[2 * n + 1];
+        result[n] = real * scale;
+        result[M + n] = imag * scale;
+    }
+    return result;
+}
+
 int main(int argc, char **argv)
 {
     std::vector<carried> data, result;
@@ -277,6 +303,8 @@ int main(int argc, char **argv)
 
     if (std::strcmp(argv[1], "autocorrelation_fft") == 0)
         result = autocorrelation_fft(t, data);
+    else if (std::strcmp(argv[1], "spectrum") == 0)
+        result = spectrum(t, data);
     else
         fail("the feature is not one the tool has");
 
