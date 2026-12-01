@@ -1220,12 +1220,12 @@ Validation level 3, certified.
 
 xtract_principal_variances()
 
-\f[ \lambda_0 \ge \lambda_1 \ge \dots \ge \lambda_{C-1}, \quad \det(S - \lambda I) = 0, \quad S_{ij} = S_{ji} = d_{iC+j} \text{ for } i \le j, \quad C = \sqrt{N} \f]
+\f[ \lambda_0 \ge \lambda_1 \ge \dots \ge \lambda_{C-1} \text{ the roots of } \det(\lambda I - S) \text{, each as many times as its multiplicity}, \quad S_{ij} = S_{ji} = d_{iC+j} \text{ for } i \le j, \quad C = \sqrt{N} \f]
 
 Sources:
 - Origin: Pearson (1901). "On lines and planes of closest fit to systems of points in space". The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science 2(11), equation x, page 562. <a href="https://doi.org/10.1080/14786440109462720">doi:10.1080/14786440109462720</a>
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_coherence Coherence
 

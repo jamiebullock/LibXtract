@@ -1548,9 +1548,9 @@
       "name": "principal_variances",
       "title": "Principal Variances",
       "description": "Extract the variances of the principal components of a set of series from their covariance matrix",
-      "definition": "\\lambda_0 \\ge \\lambda_1 \\ge \\dots \\ge \\lambda_{C-1}, \\quad \\det(S - \\lambda I) = 0, \\quad S_{ij} = S_{ji} = d_{iC+j} \\text{ for } i \\le j, \\quad C = \\sqrt{N}",
+      "definition": "\\lambda_0 \\ge \\lambda_1 \\ge \\dots \\ge \\lambda_{C-1} \\text{ the roots of } \\det(\\lambda I - S) \\text{, each as many times as its multiplicity}, \\quad S_{ij} = S_{ji} = d_{iC+j} \\text{ for } i \\le j, \\quad C = \\sqrt{N}",
       "sources": [{"role": "origin", "authors": ["Pearson"], "year": 1901, "title": "On lines and planes of closest fit to systems of points in space", "venue": "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science 2(11)", "locator": "equation x, page 562", "permalink": "doi:10.1080/14786440109462720"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "square_matrix", "unit": "any", "accepts": ["covariance_matrix", "correlation_matrix"], "length": "N >= 1 && is_square(N)"},
       "arguments": [],
       "result": {"kind": "vector", "format": "arbitrary_series", "unit": "any", "length": "root(N)"}

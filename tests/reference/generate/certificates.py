@@ -25,6 +25,9 @@ TRANSFORM_TOOL = REFERENCE / "generate" / "transform_bound.cpp"
 
 # The most a correctly rounded result differs from the exact one, relatively
 ROUNDING = Fraction(1, 2**53)
+# The significant bits of an exact value that stands for an irrational one,
+# such as a square root, or that a long computation cuts to
+SIGNIFICANT_BITS = 320
 # XTRACT_EMPTY_FREQUENCY, the frequency of an empty element of a spectrum
 EMPTY_FREQUENCY = Fraction(-1)
 DECIDE = "(by decide +kernel)"
@@ -203,6 +206,19 @@ class Carried:
     def __neg__(self):
         return Carried(-self.exact, self.bound)
 
+    def trimmed(self, bits=SIGNIFICANT_BITS):
+        """The same value with its exact value cut to `bits` significant
+        bits and the cut added to its bound, which keeps the fractions of a
+        long computation short."""
+        if self.exact == 0:
+            return self
+        spare = self.exact.numerator.bit_length() - self.exact.denominator.bit_length() - bits
+        unit = Fraction(2) ** spare
+        cut = Fraction(round(self.exact / unit)) * unit
+        if cut == self.exact:
+            return self
+        return Carried(cut, coarser(self.bound + abs(cut - self.exact)))
+
     def __abs__(self):
         return Carried(abs(self.exact), self.bound)
 
@@ -239,6 +255,35 @@ def logarithm_of(argument, base=None):
         slope = Fraction(scale) * (1 + Fraction(1, 10**40))
     moved = argument.bound / least * slope
     return Carried(value, coarser(moved + TWO_UNITS * (abs(value) + moved) + Fraction(1, 10**50)))
+
+
+def root_below(value):
+    """A fraction at or below the square root of a fraction of 0 or more,
+    within a part in 2^320 of it."""
+    scale = 2**SIGNIFICANT_BITS
+    return Fraction(math.isqrt(value.numerator * value.denominator * scale * scale), value.denominator * scale)
+
+
+def square_root_of(argument):
+    """The library's square root of a carried value at or above 0: the root
+    of the exact value to 320 bits, and the most that the library's is from
+    it. The bound of the argument moves the root by at most the bound over the
+    sum of the roots of the least the argument can be and of its exact value,
+    and the call rounds correctly."""
+    argument = Carried.of(argument)
+    least = argument.exact - argument.bound
+    assert least >= 0
+    root = root_below(argument.exact)
+    approximation = 0 if root * root == argument.exact else Fraction(1, argument.exact.denominator * 2**SIGNIFICANT_BITS)
+    if argument.bound == 0:
+        moved = Fraction(0)
+    elif root + root_below(least) > 0:
+        moved = argument.bound / (root + root_below(least))
+    else:
+        moved = root_below(argument.bound) + Fraction(1, 2**SIGNIFICANT_BITS)
+    if moved == 0 and approximation == 0 and Fraction(float(root)) == root:
+        return Carried(root)
+    return Carried(root, coarser(moved + approximation + ROUNDING * (root + moved + approximation)))
 
 
 def arctangent_series(x):
