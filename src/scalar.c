@@ -422,7 +422,7 @@ int xtract_irregularity_k(xtract_context *ctx, const double *data, const int N, 
 int xtract_irregularity_j(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
 {
     const int M = N >> 1;
-    const double *freqs = data + M;
+    const double *freqs;
     double num = 0.0, den = 0.0, previous = 0.0;
     int n, present = 0;
 
@@ -432,6 +432,7 @@ int xtract_irregularity_j(xtract_context *ctx, const double *data, const int N, 
         return XTRACT_ARGUMENT_ERROR;
     }
 
+    freqs = data + M;
     for (n = 0; n < M; n++)
     {
         if (xtract_is_empty_frequency(freqs[n]))
@@ -460,7 +461,7 @@ int xtract_irregularity_j(xtract_context *ctx, const double *data, const int N, 
 static int tristimulus(const double *data, const int N, const int first, const int last, double *result)
 {
     const int M = N >> 1;
-    const double *freqs = data + M;
+    const double *freqs;
     double den = 0.0, num = 0.0;
     int n, harmonic = 0;
 
@@ -469,6 +470,7 @@ static int tristimulus(const double *data, const int N, const int first, const i
     if (N < 2 || (N & 1))
         return XTRACT_ARGUMENT_ERROR;
 
+    freqs = data + M;
     for (n = 0; n < M; n++)
     {
         if (xtract_is_empty_frequency(freqs[n]))
@@ -946,7 +948,7 @@ int xtract_spectral_inharmonicity(xtract_context *ctx, const double *data, const
 int xtract_odd_even_ratio(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
 {
     const int M = N >> 1;
-    const double *freqs = data + M;
+    const double *freqs;
     double odd = 0.0, even = 0.0;
     int n, harmonic = 0;
 
@@ -955,6 +957,7 @@ int xtract_odd_even_ratio(xtract_context *ctx, const double *data, const int N, 
     if (N < 2 || (N & 1))
         return XTRACT_ARGUMENT_ERROR;
 
+    freqs = data + M;
     for (n = 0; n < M; n++)
     {
         if (xtract_is_empty_frequency(freqs[n]))
