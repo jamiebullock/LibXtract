@@ -82,8 +82,9 @@ theorem between_outward {x : ℝ} {a : ℚ × ℚ} (places : ℕ) (hx : Between 
     exact above
   exact ⟨le_trans (by exact_mod_cast first) hx.1, le_trans hx.2 (by exact_mod_cast second)⟩
 
-/-- The degree of the Taylor sums of the logarithms, whose remainder is below 10 to the
-power -60 for a rational from 1/2 to 2. -/
+/-- The degree of the Taylor sums of the logarithms. The enclosure of the logarithm of a
+rational from 1/2 to 2, and that of the logarithm of 2, is within twice 3 to the power -70 of
+it, which is below 10 to the power -33. -/
 def logDegree : ℕ := 70
 
 /-- The rational divided or multiplied by 2 until it is from 1/2 to 2, at most `fuel` times,

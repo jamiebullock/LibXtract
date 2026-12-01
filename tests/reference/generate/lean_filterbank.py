@@ -26,8 +26,10 @@ each root, whose powers the kernel compares with the product, and repeats
 the arithmetic of `Filterbank.lean` that the kernel carries from those to
 the bounds of each gain and energy, so that it can assert that the bounds of
 every log energy are within half a unit of its expected double. The kernel
-takes the logarithms from Taylor enclosures whose remainder is below 10 to
-the power -60, which the script allows for.
+takes the logarithm of a fraction from the Taylor enclosures of degree 70 of
+the logarithm of the fraction divided by 2 to a power k into the range from
+1/2 to 2, and of the logarithm of 2 times k, each within twice 3 to the
+power -70 of its value, which the script allows for.
 
 Two records have the default settings for a transform of 64 points at
 44100 Hz, one of each style: its bins are 689 Hz apart, so the first filter
@@ -64,8 +66,8 @@ RECORDS = {
 }
 # The decimal places of the bounds of a root, and of each gain and energy
 PLACES = 40
-# The most LeanCert's enclosure of a logarithm is from it
-ENCLOSURE = Fraction(1, 10**55)
+# The degree of the kernel's Taylor sums of a logarithm
+LOG_DEGREE = 70
 PAPER = "table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101"
 
 
@@ -124,6 +126,22 @@ def gain_bounds(points, style, size, rate, count):
     return rows
 
 
+def enclosure(value):
+    """The most the kernel's enclosure of the logarithm of a fraction above 0
+    is from the logarithm: twice 3 to the power -70 for the logarithm of the
+    fraction divided by 2 to the power k into the range from 1/2 to 2, as
+    many times that as k for the logarithm of 2, and 10 to the power -60
+    for the 70 digits of the script's logarithm."""
+    k = 0
+    while value > 2:
+        value /= 2
+        k += 1
+    while value < Fraction(1, 2):
+        value *= 2
+        k -= 1
+    return 2 * (1 + abs(k)) * Fraction(1, 3**LOG_DEGREE) + Fraction(1, 10**60)
+
+
 def log_bounds(energies):
     """The bounds of the argument of each logarithm, each energy taken as at
     least 2 to the power -52 of the largest, and the bounds of the logarithm
@@ -139,7 +157,7 @@ def log_bounds(energies):
             argument = largest_of(energy, floor)
             assert argument[0] > 0
             ends = [Fraction((Decimal(e.numerator) / Decimal(e.denominator)).ln()) for e in argument]
-            result.append((ends[0] - ENCLOSURE, ends[1] + ENCLOSURE))
+            result.append((ends[0] - enclosure(argument[0]), ends[1] + enclosure(argument[1])))
     return result
 
 
