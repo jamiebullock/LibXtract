@@ -229,7 +229,10 @@ library's operations.
 A value of level 3 has a theorem in `spec`, a [Lean](https://lean-lang.org)
 project that states each feature's definition and proves the laws that the
 feature's `invariance` in `src/features.json` states, each under the
-condition its entry gives. The script that writes
+condition its entry gives. The theorem of the `level` law takes the data
+times a level, with each argument in the unit of the data times the level
+too, and supposes the level above 0 only where the law needs it, so that each
+theorem states all it proves. The script that writes
 such values writes a theorem for each record beside them, in
 `spec/XtractSpec/Records`, which says of every expected value of the record
 that it is the value of the definition at the stored data, or how far from it

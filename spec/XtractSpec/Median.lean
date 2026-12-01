@@ -212,6 +212,29 @@ theorem median_neg (xs : List ℝ) : median (xs.map (-·)) = -median xs := by
     simp only [e1, e2]
     ring
 
+theorem ascending_map_scale (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    ascending (xs.map (level * ·)) = (ascending xs).map (level * ·) := by
+  apply ascending_unique ((ascending_perm xs).map _)
+  exact (ascending_pairwise xs).map _ fun a b hab => mul_le_mul_of_nonneg_left hab h.le
+
+/-- `level`: unit. -/
+theorem median_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    median (xs.map (level * ·)) = level * median xs := by
+  by_cases hx : xs = []
+  · subst hx
+    simp [median, ascending]
+  have hn : 0 < xs.length := List.length_pos_iff.mpr hx
+  have hl := ascending_length xs
+  unfold median
+  rw [ascending_map_scale xs h, List.length_map]
+  split
+  · rw [List.getD_eq_getElem _ _ (by simp; omega), List.getD_eq_getElem _ _ (by omega)]
+    simp
+  · rw [List.getD_eq_getElem _ _ (by simp; omega), List.getD_eq_getElem _ _ (by simp; omega),
+      List.getD_eq_getElem _ _ (by omega), List.getD_eq_getElem _ _ (by omega)]
+    simp only [List.getElem_map]
+    ring
+
 /-- `offset`: unchanged. -/
 theorem medianAbsoluteDeviation_offset (xs : List ℝ) (μ c : ℝ) :
     medianAbsoluteDeviation (xs.map (· + c)) (μ + c) = medianAbsoluteDeviation xs μ := by
@@ -226,6 +249,18 @@ theorem medianAbsoluteDeviation_neg (xs : List ℝ) (μ : ℝ) :
   intro x _
   rw [← abs_neg]
   ring_nf
+
+/-- `level`: unit. -/
+theorem medianAbsoluteDeviation_level (xs : List ℝ) (μ : ℝ) {level : ℝ} (h : 0 < level) :
+    medianAbsoluteDeviation (xs.map (level * ·)) (level * μ) =
+      level * medianAbsoluteDeviation xs μ := by
+  unfold medianAbsoluteDeviation
+  rw [List.map_map, ← median_level _ h, List.map_map]
+  congr 1
+  apply List.map_congr_left
+  intro x _
+  simp only [Function.comp_apply]
+  rw [← mul_sub, abs_mul, abs_of_pos h]
 
 /-- `order`: unchanged. -/
 theorem medianAbsoluteDeviation_perm {xs ys : List ℝ} (μ : ℝ) (h : xs.Perm ys) :
