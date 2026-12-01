@@ -32,6 +32,10 @@ library gives no result.
 others are, and is zero where no value has its partner in the grid. The
 library gives no result there, and refuses a value that is not a whole
 number from zero to below the count of levels.
+
+The level of the data does not reach these features: `cooccurrence_matrix`
+takes a grid of levels and each statistic a co-occurrence matrix, neither in
+the unit of the data, so none has a theorem for its level law.
 -/
 
 namespace XtractSpec
