@@ -9,7 +9,7 @@ import XtractSpec.Interval
 import XtractSpec.Trigonometry
 
 /-!
-# Certified values of the spectrum of a series
+# Certified values of the spectrum and the coherence of a series
 
 Written by `tests/reference/generate/lean_fourier.py` with the records of
 `tests/reference/values/lean_fourier.json`. Each list is the series of that
@@ -43,6 +43,50 @@ def thirty_two_hundredths_for_the_transform : List ℚ :=
     (-6124895493223875 / 36028797018963968 : ℚ), (4368491638549381 / 2251799813685248 : ℚ),
     (-7475975381435023 / 9007199254740992 : ℚ), (6124895493223875 / 9007199254740992 : ℚ),
     (-6890507429876859 / 4503599627370496 : ℚ), (7385903388887613 / 18014398509481984 : ℚ)]
+
+def two_frames_of_eight_for_coherence : List ℚ :=
+  [(1 / 2 : ℚ), (-5404319552844595 / 4503599627370496 : ℚ),
+    (3602879701896397 / 4503599627370496 : ℚ), (3602879701896397 / 2251799813685248 : ℚ),
+    (-3602879701896397 / 9007199254740992 : ℚ), (8106479329266893 / 9007199254740992 : ℚ),
+    (-3 / 2 : ℚ), (5404319552844595 / 18014398509481984 : ℚ),
+    (3152519739159347 / 4503599627370496 : ℚ), (-5404319552844595 / 9007199254740992 : ℚ),
+    (2476979795053773 / 2251799813685248 : ℚ), (3602879701896397 / 18014398509481984 : ℚ),
+    (-5854679515581645 / 4503599627370496 : ℚ), (3602879701896397 / 9007199254740992 : ℚ),
+    (8106479329266893 / 9007199254740992 : ℚ), (-3602879701896397 / 4503599627370496 : ℚ)]
+
+def two_frames_of_thirty_two_for_coherence : List ℚ :=
+  [(-3602879701896397 / 36028797018963968 : ℚ), (-1 : ℚ),
+    (-4278419646001971 / 2251799813685248 : ℚ), (5854679515581645 / 4503599627370496 : ℚ),
+    (3602879701896397 / 9007199254740992 : ℚ), (-1 / 2 : ℚ),
+    (-3152519739159347 / 2251799813685248 : ℚ), (8106479329266893 / 4503599627370496 : ℚ),
+    (8106479329266893 / 9007199254740992 : ℚ), (0 : ℚ),
+    (-8106479329266893 / 9007199254740992 : ℚ), (-8106479329266893 / 4503599627370496 : ℚ),
+    (3152519739159347 / 2251799813685248 : ℚ), (1 / 2 : ℚ),
+    (-3602879701896397 / 9007199254740992 : ℚ), (-5854679515581645 / 4503599627370496 : ℚ),
+    (4278419646001971 / 2251799813685248 : ℚ), (1 : ℚ),
+    (3602879701896397 / 36028797018963968 : ℚ), (-3602879701896397 / 4503599627370496 : ℚ),
+    (-7656119366529843 / 4503599627370496 : ℚ), (3 / 2 : ℚ),
+    (5404319552844595 / 9007199254740992 : ℚ), (-5404319552844595 / 18014398509481984 : ℚ),
+    (-5404319552844595 / 4503599627370496 : ℚ), (2 : ℚ),
+    (2476979795053773 / 2251799813685248 : ℚ), (3602879701896397 / 18014398509481984 : ℚ),
+    (-3152519739159347 / 4503599627370496 : ℚ), (-3602879701896397 / 2251799813685248 : ℚ),
+    (3602879701896397 / 2251799813685248 : ℚ), (3152519739159347 / 4503599627370496 : ℚ),
+    (-2476979795053773 / 2251799813685248 : ℚ), (8106479329266893 / 4503599627370496 : ℚ),
+    (1 : ℚ), (3602879701896397 / 18014398509481984 : ℚ),
+    (-5404319552844595 / 9007199254740992 : ℚ), (-3152519739159347 / 2251799813685248 : ℚ),
+    (3 / 2 : ℚ), (3152519739159347 / 4503599627370496 : ℚ),
+    (-3602879701896397 / 36028797018963968 : ℚ), (-8106479329266893 / 9007199254740992 : ℚ),
+    (-7656119366529843 / 4503599627370496 : ℚ), (5404319552844595 / 4503599627370496 : ℚ),
+    (3602879701896397 / 9007199254740992 : ℚ), (-3602879701896397 / 9007199254740992 : ℚ),
+    (-5404319552844595 / 4503599627370496 : ℚ), (7656119366529843 / 4503599627370496 : ℚ),
+    (8106479329266893 / 9007199254740992 : ℚ), (3602879701896397 / 36028797018963968 : ℚ),
+    (-3152519739159347 / 4503599627370496 : ℚ), (-3 / 2 : ℚ),
+    (3152519739159347 / 2251799813685248 : ℚ), (5404319552844595 / 9007199254740992 : ℚ),
+    (-3602879701896397 / 18014398509481984 : ℚ), (-1 : ℚ),
+    (-8106479329266893 / 4503599627370496 : ℚ), (2476979795053773 / 2251799813685248 : ℚ),
+    (5404319552844595 / 18014398509481984 : ℚ), (-1 / 2 : ℚ),
+    (-5854679515581645 / 4503599627370496 : ℚ), (3602879701896397 / 2251799813685248 : ℚ),
+    (3602879701896397 / 4503599627370496 : ℚ), (0 : ℚ)]
 
 theorem turn_of_8_cosine_0 :
     Between (Real.cos (2 * Real.pi * (0 : ℕ) / (8 : ℕ))) ((1 : ℚ), (1 : ℚ)) :=
@@ -417,5 +461,57 @@ theorem spectrum_thirty_two_hundredths_for_the_transform :
     (.cons turn_of_32_cosine_0 (.cons turn_of_32_cosine_1 (.cons turn_of_32_cosine_2 (.cons turn_of_32_cosine_3 (.cons turn_of_32_cosine_4 (.cons turn_of_32_cosine_5 (.cons turn_of_32_cosine_6 (.cons turn_of_32_cosine_7 (.cons turn_of_32_cosine_8 (.cons turn_of_32_cosine_9 (.cons turn_of_32_cosine_10 (.cons turn_of_32_cosine_11 (.cons turn_of_32_cosine_12 (.cons turn_of_32_cosine_13 (.cons turn_of_32_cosine_14 (.cons turn_of_32_cosine_15 (.cons turn_of_32_cosine_16 (.cons turn_of_32_cosine_17 (.cons turn_of_32_cosine_18 (.cons turn_of_32_cosine_19 (.cons turn_of_32_cosine_20 (.cons turn_of_32_cosine_21 (.cons turn_of_32_cosine_22 (.cons turn_of_32_cosine_23 (.cons turn_of_32_cosine_24 (.cons turn_of_32_cosine_25 (.cons turn_of_32_cosine_26 (.cons turn_of_32_cosine_27 (.cons turn_of_32_cosine_28 (.cons turn_of_32_cosine_29 (.cons turn_of_32_cosine_30 (.cons turn_of_32_cosine_31 .nil))))))))))))))))))))))))))))))))
     (.cons turn_of_32_sine_0 (.cons turn_of_32_sine_1 (.cons turn_of_32_sine_2 (.cons turn_of_32_sine_3 (.cons turn_of_32_sine_4 (.cons turn_of_32_sine_5 (.cons turn_of_32_sine_6 (.cons turn_of_32_sine_7 (.cons turn_of_32_sine_8 (.cons turn_of_32_sine_9 (.cons turn_of_32_sine_10 (.cons turn_of_32_sine_11 (.cons turn_of_32_sine_12 (.cons turn_of_32_sine_13 (.cons turn_of_32_sine_14 (.cons turn_of_32_sine_15 (.cons turn_of_32_sine_16 (.cons turn_of_32_sine_17 (.cons turn_of_32_sine_18 (.cons turn_of_32_sine_19 (.cons turn_of_32_sine_20 (.cons turn_of_32_sine_21 (.cons turn_of_32_sine_22 (.cons turn_of_32_sine_23 (.cons turn_of_32_sine_24 (.cons turn_of_32_sine_25 (.cons turn_of_32_sine_26 (.cons turn_of_32_sine_27 (.cons turn_of_32_sine_28 (.cons turn_of_32_sine_29 (.cons turn_of_32_sine_30 (.cons turn_of_32_sine_31 .nil))))))))))))))))))))))))))))))))
     (by decide +kernel)
+
+theorem turn_of_4_cosine_0 :
+    Between (Real.cos (2 * Real.pi * (0 : ℕ) / (4 : ℕ))) ((1 : ℚ), (1 : ℚ)) :=
+  between_cos_turn (by decide +kernel)
+
+theorem turn_of_4_cosine_1 :
+    Between (Real.cos (2 * Real.pi * (1 : ℕ) / (4 : ℕ))) ((-1 / 100000000000000000000000000000000000 : ℚ), (1 / 100000000000000000000000000000000000 : ℚ)) :=
+  between_cos_turn (by decide +kernel)
+
+theorem turn_of_4_cosine_2 :
+    Between (Real.cos (2 * Real.pi * (2 : ℕ) / (4 : ℕ))) ((-100000000000000000000000000000000001 / 100000000000000000000000000000000000 : ℚ), (-99999999999999999999999999999999999 / 100000000000000000000000000000000000 : ℚ)) :=
+  between_cos_turn (by decide +kernel)
+
+theorem turn_of_4_cosine_3 :
+    Between (Real.cos (2 * Real.pi * (3 : ℕ) / (4 : ℕ))) ((-1 / 100000000000000000000000000000000000 : ℚ), (1 / 100000000000000000000000000000000000 : ℚ)) :=
+  between_cos_turn (by decide +kernel)
+
+theorem turn_of_4_sine_0 :
+    Between (Real.sin (2 * Real.pi * (0 : ℕ) / (4 : ℕ))) ((0 : ℚ), (0 : ℚ)) :=
+  between_sin_turn (by decide +kernel)
+
+theorem turn_of_4_sine_1 :
+    Between (Real.sin (2 * Real.pi * (1 : ℕ) / (4 : ℕ))) ((99999999999999999999999999999999999 / 100000000000000000000000000000000000 : ℚ), (100000000000000000000000000000000001 / 100000000000000000000000000000000000 : ℚ)) :=
+  between_sin_turn (by decide +kernel)
+
+theorem turn_of_4_sine_2 :
+    Between (Real.sin (2 * Real.pi * (2 : ℕ) / (4 : ℕ))) ((-1 / 100000000000000000000000000000000000 : ℚ), (1 / 100000000000000000000000000000000000 : ℚ)) :=
+  between_sin_turn (by decide +kernel)
+
+theorem turn_of_4_sine_3 :
+    Between (Real.sin (2 * Real.pi * (3 : ℕ) / (4 : ℕ))) ((-100000000000000000000000000000000001 / 100000000000000000000000000000000000 : ℚ), (-99999999999999999999999999999999999 / 100000000000000000000000000000000000 : ℚ)) :=
+  between_sin_turn (by decide +kernel)
+
+theorem coherence_two_frames_of_eight_for_coherence :
+    EachWithin (coherence (two_frames_of_eight_for_coherence.map (↑) : List ℝ) 4)
+    [((3288765451165303 / 288230376151711744 : ℚ), (1 / 1152921504606846976 : ℚ)),
+    ((8624752553411869 / 144115188075855872 : ℚ), (1 / 288230376151711744 : ℚ))] :=
+  coherence_within
+    (.cons turn_of_4_cosine_0 (.cons turn_of_4_cosine_1 (.cons turn_of_4_cosine_2 (.cons turn_of_4_cosine_3 .nil))))
+    (.cons turn_of_4_sine_0 (.cons turn_of_4_sine_1 (.cons turn_of_4_sine_2 (.cons turn_of_4_sine_3 .nil))))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+theorem coherence_two_frames_of_thirty_two_for_coherence :
+    EachWithin (coherence (two_frames_of_thirty_two_for_coherence.map (↑) : List ℝ) 8)
+    [((6701969055237003 / 1152921504606846976 : ℚ), (1 / 2305843009213693952 : ℚ)),
+    ((5043355131561025 / 9007199254740992 : ℚ), (1 / 18014398509481984 : ℚ)),
+    ((6326403093136985 / 9007199254740992 : ℚ), (1 / 18014398509481984 : ℚ)),
+    ((4342417146669603 / 18014398509481984 : ℚ), (1 / 72057594037927936 : ℚ))] :=
+  coherence_within
+    (.cons turn_of_8_cosine_0 (.cons turn_of_8_cosine_1 (.cons turn_of_8_cosine_2 (.cons turn_of_8_cosine_3 (.cons turn_of_8_cosine_4 (.cons turn_of_8_cosine_5 (.cons turn_of_8_cosine_6 (.cons turn_of_8_cosine_7 .nil))))))))
+    (.cons turn_of_8_sine_0 (.cons turn_of_8_sine_1 (.cons turn_of_8_sine_2 (.cons turn_of_8_sine_3 (.cons turn_of_8_sine_4 (.cons turn_of_8_sine_5 (.cons turn_of_8_sine_6 (.cons turn_of_8_sine_7 .nil))))))))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 end XtractSpec.Records

@@ -1564,7 +1564,7 @@
       "description": "Extract the magnitude-squared coherence of two series",
       "definition": "\\gamma^2_k = \\min\\left(1, \\frac{|\\sum_s X_s(k) Y_s(k)^*|^2}{\\sum_s |X_s(k)|^2 \\sum_s |Y_s(k)|^2}\\right), \\text{ or } 0 \\text{ when either sum of squares is } 0, \\quad X_s(k) = \\sum_{n=0}^{L-1} w_n (x_{sL/2+n} - \\bar{x}_s) e^{-2\\pi i k n/L}, \\quad w_n = \\tfrac{1}{2} - \\tfrac{1}{2}\\cos\\tfrac{2\\pi n}{L}, \\quad s = 0, \\dots, \\lfloor 2(M-L)/L \\rfloor, \\quad k = 0, \\dots, L/2-1, \\quad M = N/2, \\; x_n = d_n, \\; y_n = d_{M+n}, \\quad Y_s \\text{ the same of } y, \\quad L \\text{ the segment length given in argv}; \\text{ no result when every } \\gamma^2_k \\text{ is 0 for that reason}",
       "sources": [{"role": "origin", "authors": ["Welch"], "year": 1967, "title": "The use of fast Fourier transform for the estimation of power spectra: a method based on time averaging over short, modified periodograms", "venue": "IEEE Transactions on Audio and Electroacoustics 15(2)", "locator": "page 70, and page 73 for cross spectra", "permalink": "doi:10.1109/TAU.1967.1161901"}, {"role": "formulation", "authors": ["Carter", "Knapp", "Nuttall"], "year": 1973, "title": "Estimation of the magnitude-squared coherence function via overlapped fast Fourier transform processing", "venue": "IEEE Transactions on Audio and Electroacoustics 21(4)", "locator": "equations 11 and 12", "permalink": "doi:10.1109/TAU.1973.1162496"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "input": {"format": "subframes", "unit": "any", "length": "segment_length >= 2 && N >= 3 * segment_length && N % 2 == 0 && is_power_of_two(segment_length)"},
       "argument_type": "int",
       "arguments": [

@@ -264,6 +264,24 @@ static const double series_thirty_two_hundredths_for_the_transform_prefix[32] = 
 
 static const xttest_reference_series series_thirty_two_hundredths_for_the_transform = {.name = "thirty_two_hundredths_for_the_transform", .prefix = series_thirty_two_hundredths_for_the_transform_prefix, .prefix_count = 32, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
+static const double series_two_frames_of_eight_for_coherence_prefix[16] = {
+    0.5, -1.2, 0.80000000000000004, 1.6000000000000001, -0.40000000000000002, 0.90000000000000002, -1.5, 0.29999999999999999,
+    0.69999999999999996, -0.59999999999999998, 1.1000000000000001, 0.20000000000000001, -1.3, 0.40000000000000002, 0.90000000000000002, -0.80000000000000004};
+
+static const xttest_reference_series series_two_frames_of_eight_for_coherence = {.name = "two_frames_of_eight_for_coherence", .prefix = series_two_frames_of_eight_for_coherence_prefix, .prefix_count = 16, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_two_frames_of_thirty_two_for_coherence_prefix[64] = {
+    -0.10000000000000001, -1.0, -1.8999999999999999, 1.3, 0.40000000000000002, -0.5, -1.3999999999999999, 1.8,
+    0.90000000000000002, 0.0, -0.90000000000000002, -1.8, 1.3999999999999999, 0.5, -0.40000000000000002, -1.3,
+    1.8999999999999999, 1.0, 0.10000000000000001, -0.80000000000000004, -1.7, 1.5, 0.59999999999999998, -0.29999999999999999,
+    -1.2, 2.0, 1.1000000000000001, 0.20000000000000001, -0.69999999999999996, -1.6000000000000001, 1.6000000000000001, 0.69999999999999996,
+    -1.1000000000000001, 1.8, 1.0, 0.20000000000000001, -0.59999999999999998, -1.3999999999999999, 1.5, 0.69999999999999996,
+    -0.10000000000000001, -0.90000000000000002, -1.7, 1.2, 0.40000000000000002, -0.40000000000000002, -1.2, 1.7,
+    0.90000000000000002, 0.10000000000000001, -0.69999999999999996, -1.5, 1.3999999999999999, 0.59999999999999998, -0.20000000000000001, -1.0,
+    -1.8, 1.1000000000000001, 0.29999999999999999, -0.5, -1.3, 1.6000000000000001, 0.80000000000000004, 0.0};
+
+static const xttest_reference_series series_two_frames_of_thirty_two_for_coherence = {.name = "two_frames_of_thirty_two_for_coherence", .prefix = series_two_frames_of_thirty_two_for_coherence_prefix, .prefix_count = 64, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
 static const double series_sixteen_values_with_a_level_step_prefix[16] = {
     0.40000000000000002, 1.3, 0.90000000000000002, 0.90000000000000002, 2.1000000000000001, 1.6000000000000001, 2.3999999999999999, 3.2000000000000002,
     2.7999999999999998, 1.1000000000000001, 1.5, 0.20000000000000001, 0.69999999999999996, 1.8999999999999999, 1.3999999999999999, 2.6000000000000001};
@@ -1096,13 +1114,19 @@ static const xttest_reference_source source_lean_flatness = {.id = "lean_flatnes
 
 static const double expected_lean_fourier_0[] = {0.34375, 0.21717960838455727, 0.125, -0.092179608384557271, 0.0, -0.20645630368119416, 0.40625, -0.45645630368119416};
 static const double expected_lean_fourier_1[] = {0.044062499999999998, 0.013498329991635147, -0.02873917254473286, -0.11254400937038914, -0.067319827586988304, 0.091486393437260685, 0.053652970518443546, -0.012317805254982809, 0.090312500000000004, 0.04031007219009522, -0.20577607653073729, 0.04687102740495773, 0.17044482758698831, 0.30107813768985359, -0.04913772144297341, -0.11588214608843042, 0.0, 0.010134005795365388, -0.018042311646363867, -0.046856934811333163, 0.025565340981559388, -0.14066744478550391, 0.036699004731528588, 0.091958213876285597, 0.014375000000000002, -0.027428428361441909, 0.066078468903363843, 0.285546325809591, -0.1369346590184406, 0.2927775158246485, 0.1275871525254714, -0.063331956401475362};
+static const int arguments_lean_fourier_2[] = {4};
+static const double expected_lean_fourier_2[] = {0.011410197270235813, 0.05984624291557792};
+static const int arguments_lean_fourier_3[] = {8};
+static const double expected_lean_fourier_3[] = {0.0058130315276948659, 0.55992489884204855, 0.70237183770604894, 0.24105257493798343};
 
 static const xttest_reference_record records_lean_fourier[] = {
     {.feature = XTRACT_SPECTRUM, .series = &series_eight_quarters_for_the_transform, .arguments = NULL, .expected = expected_lean_fourier_0, .expected_count = 8, .tolerance = 1.8899999999999999e-15},
     {.feature = XTRACT_SPECTRUM, .series = &series_thirty_two_hundredths_for_the_transform, .arguments = NULL, .expected = expected_lean_fourier_1, .expected_count = 32, .tolerance = 4.8900000000000002e-15},
+    {.feature = XTRACT_COHERENCE, .series = &series_two_frames_of_eight_for_coherence, .arguments = arguments_lean_fourier_2, .expected = expected_lean_fourier_2, .expected_count = 2, .tolerance = 5.1999999999999999e-14},
+    {.feature = XTRACT_COHERENCE, .series = &series_two_frames_of_thirty_two_for_coherence, .arguments = arguments_lean_fourier_3, .expected = expected_lean_fourier_3, .expected_count = 4, .tolerance = 9.2800000000000006e-14},
 };
 
-static const xttest_reference_source source_lean_fourier = {.id = "lean_fourier", .name = "Theorems about the definitions of the spectrum of a series, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_fourier};
+static const xttest_reference_source source_lean_fourier = {.id = "lean_fourier", .name = "Theorems about the definitions of the spectrum and the coherence of a series, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_fourier};
 
 static const double expected_lean_fractal_0[] = {1.0875263190042239};
 static const double expected_lean_fractal_1[] = {2.133045059294751};
