@@ -247,7 +247,9 @@ then `lake build` in `spec`, which fetches LeanCert and compiles it the first
 time. The build fails when a proof depends on an axiom
 other than the three standard axioms of Lean, so every proof is complete and
 checked by the kernel. CI runs this on a pull request that changes `spec` or
-those values.
+those values, and on the push to `develop` that merges it. Each run starts
+from the last build kept and checks again only the modules that the change
+can affect, as `lake build` does locally.
 
 The repository has no copy of the
 [NIST Statistical Reference Datasets](https://www.itl.nist.gov/div898/strd/).

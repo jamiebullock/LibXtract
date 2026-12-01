@@ -2,9 +2,24 @@ name: Spec
 
 # Lean checks the definitions in spec and the theorems about the stored
 # reference values. Its result changes only when those files change, so it
-# runs only on a pull request that changes them.
+# runs only on a pull request that changes them and on the push to develop
+# that merges one. Each run starts from the latest build kept for its pull
+# request or for develop, and Lake checks again only the modules whose source
+# or compiled imports changed. The push to develop keeps the build that the
+# next pull request starts from.
 on:
   pull_request:
+    branches: [develop]
+    paths:
+      - 'spec/**'
+      - 'tests/reference/generate/lean_*.py'
+      - 'tests/reference/generate/certificates.py'
+      - 'tests/reference/generate/transform_bound.cpp'
+      - 'src/ooura/fftsg.c'
+      - 'tests/reference/values/lean_*.json'
+      - 'tests/reference/series/**'
+      - '.github/workflows/spec.yml'
+  push:
     branches: [develop]
     paths:
       - 'spec/**'
@@ -22,13 +37,13 @@ permissions:
 
 concurrency:
   group: spec-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   spec:
     name: Check the definitions and the certified values
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v6
         with:
@@ -63,6 +78,25 @@ jobs:
         working-directory: spec
         run: lake exe cache get
 
-      - name: Check every proof
+      # The build of LeanCert lives in the checkout of it that lake exe cache
+      # get makes, so it is restored after that step
+      - name: Restore the build that develop kept
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            spec/.lake/build
+            spec/.lake/packages/leancert/.lake/build
+          key: lean-build-${{ hashFiles('spec/lean-toolchain', 'spec/lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: lean-build-${{ hashFiles('spec/lean-toolchain', 'spec/lake-manifest.json') }}-
+
+      - name: Check every proof that the change can affect
         working-directory: spec
         run: lake build
+
+      - name: Keep the build
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            spec/.lake/build
+            spec/.lake/packages/leancert/.lake/build
+          key: lean-build-${{ hashFiles('spec/lean-toolchain', 'spec/lake-manifest.json') }}-${{ github.sha }}
