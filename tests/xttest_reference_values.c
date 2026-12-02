@@ -166,6 +166,14 @@ static const double series_two_frames_of_52_three_apart_cycle[7] = {
 
 static const xttest_reference_series series_two_frames_of_52_three_apart = {.name = "two_frames_of_52_three_apart", .prefix = series_two_frames_of_52_three_apart_prefix, .prefix_count = 6, .cycle = series_two_frames_of_52_three_apart_cycle, .cycle_count = 7, .repeats = 14};
 
+static const double series_sixteen_complex_bins_for_the_constant_q_transform_prefix[32] = {
+    -1.125, 0.625, -0.875, 0.875, -0.625, 1.125, -0.375, 1.375,
+    -0.125, -1.625, 0.125, -1.375, 0.375, -1.125, 0.625, -0.875,
+    -0.625, 0.625, -0.875, 0.375, -1.125, 0.125, -1.375, -0.125,
+    1.125, -0.375, 0.875, -0.625, 0.625, -0.875, 0.375, -1.125};
+
+static const xttest_reference_series series_sixteen_complex_bins_for_the_constant_q_transform = {.name = "sixteen_complex_bins_for_the_constant_q_transform", .prefix = series_sixteen_complex_bins_for_the_constant_q_transform_prefix, .prefix_count = 32, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
 static const double series_eight_quarters_for_the_cosine_transform_prefix[8] = {
     1.5, -0.75, 2.25, 0.5, -1.25, 1.0, -2.0, 0.25};
 
@@ -1243,6 +1251,18 @@ static const xttest_reference_record records_lean_correlation[] = {
 
 static const xttest_reference_source source_lean_correlation = {.id = "lean_correlation", .name = "Theorems about the definitions of the correlation of two frames, checked by Lean", .level = 3, .record_count = 6, .records = records_lean_correlation};
 
+static const double parameters_lean_cqt_0[] = {32, 32.0, 1.0, 1, 4, 0.0};
+static const double expected_lean_cqt_0[] = {2.2037056897779257, 4.3336294909202486, 5.6557685668979651, 4.3238721007277858, 1.0, 2.0, 4.0, 8.0};
+static const double parameters_lean_cqt_1[] = {32, 32.0, 1.0, 1, 4, 0.01};
+static const double expected_lean_cqt_1[] = {2.208825237063194, 4.3310019316305928, 5.6600824214124881, 4.3238721007277858, 1.0, 2.0, 4.0, 8.0};
+
+static const xttest_reference_record records_lean_cqt[] = {
+    {.feature = XTRACT_CQT, .series = &series_sixteen_complex_bins_for_the_constant_q_transform, .arguments = NULL, .parameters = parameters_lean_cqt_0, .expected = expected_lean_cqt_0, .expected_count = 8, .tolerance = 1.96e-13},
+    {.feature = XTRACT_CQT, .series = &series_sixteen_complex_bins_for_the_constant_q_transform, .arguments = NULL, .parameters = parameters_lean_cqt_1, .expected = expected_lean_cqt_1, .expected_count = 8, .tolerance = 1.96e-13},
+};
+
+static const xttest_reference_source source_lean_cqt = {.id = "lean_cqt", .name = "Theorems about the definitions of the constant-Q transform, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_cqt};
+
 static const double parameters_lean_dct_0[] = {8};
 static const double expected_lean_dct_0[] = {1.5, 3.3011894706849469, 0.01359823708767826, -1.4027553954303207, 0.35355339059327379, 1.1674159148200791, 6.4999857759804449, -1.1276371140818142};
 static const double expected_lean_dct_1[] = {1.5, 3.3011894706849469, 0.01359823708767826, -1.4027553954303207, 0.35355339059327379, 1.1674159148200791, 6.4999857759804449, -1.1276371140818142};
@@ -2153,9 +2173,9 @@ static const xttest_reference_record records_lean_window[] = {
 
 static const xttest_reference_source source_lean_window = {.id = "lean_window", .name = "Theorems about the definitions of a windowed frame, checked by Lean", .level = 3, .record_count = 9, .records = records_lean_window};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_contrast, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_dct, &source_lean_divergence, &source_lean_eigenvalues, &source_lean_entropy, &source_lean_filterbank, &source_lean_flatness, &source_lean_fourier, &source_lean_fractal, &source_lean_grid, &source_lean_harmonic_product, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_logarithm, &source_lean_loudness, &source_lean_mcleod, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_contrast, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_cqt, &source_lean_dct, &source_lean_divergence, &source_lean_eigenvalues, &source_lean_entropy, &source_lean_filterbank, &source_lean_flatness, &source_lean_fourier, &source_lean_fractal, &source_lean_grid, &source_lean_harmonic_product, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_logarithm, &source_lean_loudness, &source_lean_mcleod, &source_lean_moving, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
 
-const int xttest_reference_source_count = 42;
+const int xttest_reference_source_count = 43;
 
 UTEST(reference, results_agree_with_lean_bands)
 {
@@ -2185,6 +2205,11 @@ UTEST(reference, results_agree_with_lean_cooccurrence)
 UTEST(reference, results_agree_with_lean_correlation)
 {
     xttest_reference_check(&source_lean_correlation, utest_result);
+}
+
+UTEST(reference, results_agree_with_lean_cqt)
+{
+    xttest_reference_check(&source_lean_cqt, utest_result);
 }
 
 UTEST(reference, results_agree_with_lean_dct)

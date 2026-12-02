@@ -1,0 +1,69 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the constant-Q transform, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Cqt.lean; written by tests/reference/generate/lean_cqt.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "cqt",
+      "data": "sixteen_complex_bins_for_the_constant_q_transform",
+      "arguments": {
+        "kernel": {
+          "transform_size": 32,
+          "sample_rate": 32.0,
+          "fmin": 1.0,
+          "bins_per_octave": 1,
+          "n_bins": 4,
+          "threshold": 0.0
+        }
+      },
+      "expected": [
+        2.2037056897779257,
+        4.333629490920249,
+        5.655768566897965,
+        4.323872100727786,
+        1.0,
+        2.0,
+        4.0,
+        8.0
+      ],
+      "tolerance": {
+        "relative": 1.96e-13,
+        "reason": "1761 roundings, each within 2^-53 relatively: at most 1760 times the rounding of the largest value: the library's expressions carried from the exact values, through the quality, the centre frequencies, the lengths, the sums of the complex exponentials in closed form, the shifts and the kernel, the sums of the band and the magnitude, each call of sin, cos, pow and hypot taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below 1.25 units for each of these on GNU libc, Apple's library and MSVC, and no library promises a bound); a sum whose angle is 0 bounded directly, as the ratio of two sines of angles within the rounding of the library's angle of 0; and every length and every coefficient left out or kept decided by the bounds; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.cqt_of_four_octaves"
+    },
+    {
+      "feature": "cqt",
+      "data": "sixteen_complex_bins_for_the_constant_q_transform",
+      "arguments": {
+        "kernel": {
+          "transform_size": 32,
+          "sample_rate": 32.0,
+          "fmin": 1.0,
+          "bins_per_octave": 1,
+          "n_bins": 4,
+          "threshold": 0.01
+        }
+      },
+      "expected": [
+        2.208825237063194,
+        4.331001931630593,
+        5.660082421412488,
+        4.323872100727786,
+        1.0,
+        2.0,
+        4.0,
+        8.0
+      ],
+      "tolerance": {
+        "relative": 1.96e-13,
+        "reason": "1761 roundings, each within 2^-53 relatively: at most 1760 times the rounding of the largest value: the library's expressions carried from the exact values, through the quality, the centre frequencies, the lengths, the sums of the complex exponentials in closed form, the shifts and the kernel, the sums of the band and the magnitude, each call of sin, cos, pow and hypot taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below 1.25 units for each of these on GNU libc, Apple's library and MSVC, and no library promises a bound); a sum whose angle is 0 bounded directly, as the ratio of two sines of angles within the rounding of the library's angle of 0; and every length and every coefficient left out or kept decided by the bounds; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.cqt_of_four_octaves_above_a_hundredth"
+    }
+  ]
+}

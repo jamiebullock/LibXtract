@@ -2890,7 +2890,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .description = "Extract the constant-Q spectrum of a complex spectrum",
         .source_count = 2,
         .sources = sources_cqt,
-        .validation_level = 0,
+        .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_SPECTRAL_COMPLEX, XTRACT_UNIT_ANY, 1, accepted_cqt, 1, "N >= 2 && N % 2 == 0 && N == kernel_size(kernel)"},
         .argc = 1,
