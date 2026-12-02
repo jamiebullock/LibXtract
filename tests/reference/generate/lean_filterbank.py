@@ -61,6 +61,7 @@ from certificates import (
     constant,
     decimal_pi,
     exponential_of,
+    kernel_logarithm,
     lean,
     logarithm_of,
     pairs,
@@ -124,8 +125,6 @@ ENTROPIES = {
 PI_BOUNDS = (6 * Fraction(5235987755982988730771072305465838140328, 10**40), 6 * Fraction(5235987755982988730771072305465838140329, 10**40))
 # The decimal places of the bounds of a root, and of each gain and energy
 PLACES = 40
-# The degree of the kernel's Taylor sums of a logarithm
-LOG_DEGREE = 70
 PAPER = "table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101"
 TRANSFORM = (
     "the cosine transform with the table of the filterbank, each angle moved by the rounding of M_PI and of its "
@@ -205,22 +204,6 @@ def gain_bounds(points, style, size, rate, count):
     return rows
 
 
-def enclosure(value):
-    """The most the kernel's enclosure of the logarithm of a fraction above 0
-    is from the logarithm: twice 3 to the power -70 for the logarithm of the
-    fraction divided by 2 to the power k into the range from 1/2 to 2, as
-    many times that as k for the logarithm of 2, and 10 to the power -60
-    for the 70 digits of the script's logarithm."""
-    k = 0
-    while value > 2:
-        value /= 2
-        k += 1
-    while value < Fraction(1, 2):
-        value *= 2
-        k -= 1
-    return 2 * (1 + abs(k)) * Fraction(1, 3**LOG_DEGREE) + Fraction(1, 10**60)
-
-
 def log_bounds(energies):
     """The bounds of the argument of each logarithm, each energy taken as at
     least 2 to the power -52 of the largest, and the bounds of the logarithm
@@ -230,13 +213,10 @@ def log_bounds(energies):
         top = largest_of(energy, top)
     floor = Bounds.div(top, Bounds.exactly(2**52))
     result = []
-    with localcontext() as context:
-        context.prec = 70
-        for energy in energies:
-            argument = largest_of(energy, floor)
-            assert argument[0] > 0
-            ends = [Fraction((Decimal(e.numerator) / Decimal(e.denominator)).ln()) for e in argument]
-            result.append((ends[0] - enclosure(argument[0]), ends[1] + enclosure(argument[1])))
+    for energy in energies:
+        argument = largest_of(energy, floor)
+        assert argument[0] > 0
+        result.append((kernel_logarithm(argument[0])[0], kernel_logarithm(argument[1])[1]))
     return result
 
 
@@ -365,10 +345,7 @@ def logarithm_bounds(argument):
     """The bounds of the logarithm of a number between two fractions above
     0 that the kernel's enclosures are within."""
     assert argument[0] > 0
-    with localcontext() as context:
-        context.prec = 70
-        ends = [Fraction((Decimal(e.numerator) / Decimal(e.denominator)).ln()) for e in argument]
-    return (ends[0] - enclosure(argument[0]), ends[1] + enclosure(argument[1]))
+    return (kernel_logarithm(argument[0])[0], kernel_logarithm(argument[1])[1])
 
 
 def entropy_bounds(gains, pairs_of_bins):

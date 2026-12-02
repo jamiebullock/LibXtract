@@ -103,4 +103,16 @@ theorem between_logarithm {x : ℝ} {a : ℚ × ℚ} (hx : Between x a) (positiv
   exact ⟨le_trans (between_log_rat positive).1 (Real.log_le_log lower hx.1),
     le_trans (Real.log_le_log hx0 hx.2) (between_log_rat upper).2⟩
 
+/-- The logarithm of a rational between two others, the lower of them above 0, is between two
+rationals that the bounds of the logarithms of the two are within. -/
+theorem between_log_of_bounds {q below above lo hi : ℚ}
+    (h : 0 < below ∧ below ≤ q ∧ q ≤ above ∧
+      lo ≤ (logBounds below).1 ∧ (logBounds above).2 ≤ hi) :
+    Between (Real.log (q : ℝ)) (lo, hi) := by
+  obtain ⟨positive, least, most, lower, upper⟩ := h
+  have enclosed : Between (q : ℝ) (below, above) :=
+    ⟨by exact_mod_cast least, by exact_mod_cast most⟩
+  have bounds := between_logarithm enclosed positive
+  exact ⟨le_trans (by exact_mod_cast lower) bounds.1, le_trans bounds.2 (by exact_mod_cast upper)⟩
+
 end XtractSpec

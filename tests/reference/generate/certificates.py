@@ -40,6 +40,11 @@ TWO_UNITS = 4 * ROUNDING
 # logarithms is between, and of the two that a long rational is between
 LOGARITHM_PLACES = 25
 ARGUMENT_PLACES = 30
+# The degree of the Taylor sums by which the kernel bounds a logarithm, and
+# the most times it halves or doubles the argument: `logDegree` and the fuel
+# of `halved` in spec/XtractSpec/LogarithmBounds.lean
+LOG_DEGREE = 70
+LOG_HALVINGS = 1100
 # The decimal places of the two rationals that enclose a value, where a
 # generator gives no other count
 ENCLOSURE_PLACES = 20
@@ -348,6 +353,30 @@ def arctangent(ratio):
         return +value
 
 
+def kernel_logarithm(value):
+    """Two fractions that have between them the two that the kernel
+    computes for the logarithm of a fraction above 0, `logBounds` of
+    spec/XtractSpec/LogarithmBounds.lean. The kernel divides the fraction by
+    2 to the power k into the range from 1/2 to 2, and its two are within
+    twice 3 to the power -70 of the logarithm of that, and as many times
+    that as k of k times the logarithm of 2. 10 to the power -60 covers the
+    70 digits of the logarithm here."""
+    assert value > 0
+    part, k = value, 0
+    while part > 2:
+        part /= 2
+        k += 1
+    while part < Fraction(1, 2):
+        part *= 2
+        k -= 1
+    assert abs(k) <= LOG_HALVINGS
+    width = 2 * (1 + abs(k)) * Fraction(1, 3**LOG_DEGREE) + Fraction(1, 10**60)
+    with localcontext() as context:
+        context.prec = 70
+        logarithm = Fraction((Decimal(value.numerator) / Decimal(value.denominator)).ln())
+    return logarithm - width, logarithm + width
+
+
 class Bounds:
     """Two fractions that a number is between, and the two of a sum, a
     difference, a product and a quotient, as `Bounds` of
@@ -461,6 +490,7 @@ class Certificates:
         self.series_files = {}
         self.stores_series = False
         self.uses_leancert = False
+        self.bounds_logarithms = False
 
     def series(self, name, prefix, cycle, repeats):
         """Defines the series in Lean, and stores it when the records are
@@ -527,15 +557,15 @@ class Certificates:
 
     def logarithm(self, name, value):
         """A theorem under `name` that the natural logarithm of the
-        fraction is between two decimals of 25 places, and no record.
-        LeanCert bounds the logarithm of the fraction, or those of two
+        fraction is between two decimals of 25 places, and no record. The
+        kernel bounds the logarithm of the fraction, or those of two
         decimals of 30 places that have a longer fraction between them. A
         fraction of 1024 or more is first stated as a number from 1 to 2
         times a power of 2. Returns the proof of the theorem and the two
         decimals."""
         if value == 1:
             return "between_log_one", (Fraction(0), Fraction(0))
-        tactic = self.leancert()
+        self.bounds_logarithms = True
         power = 0
         if value >= 1024:
             power = value.numerator.bit_length() - value.denominator.bit_length()
@@ -557,15 +587,13 @@ class Certificates:
             hi = Fraction(
                 ((Decimal(above.numerator) / Decimal(above.denominator)).ln() + shift).quantize(place, ROUND_CEILING)
             )
-        scaled = f" + {power} * Real.log 2" if power else ""
-        lemma = f"between_log_scaled (e := {power})" if power else "between_log"
+        scale = Fraction(2) ** power
+        assert lo <= kernel_logarithm(below * scale)[0] and kernel_logarithm(above * scale)[1] <= hi
+        scaled = f" * 2 ^ {power}" if power else ""
         self.blocks.append(
-            f"{UNLIMITED}theorem {name} :\n"
-            f"    Between (Real.log {cast(value)}) (({lean(lo)} : ℚ), ({lean(hi)} : ℚ)) := by\n"
-            f"  have lower : ({lean(lo)} : ℝ) ≤ Real.log ({lean(below)}){scaled} := by\n    {tactic}\n"
-            f"  have upper : Real.log ({lean(above)}){scaled} ≤ ({lean(hi)} : ℝ) := by\n    {tactic}\n"
-            f"  exact {lemma} (below := {lean(below)}) (above := {lean(above)}) {DECIDE} {DECIDE}\n"
-            f"    (by push_cast; exact lower) (by push_cast; exact upper)\n"
+            f"theorem {name} :\n"
+            f"    Between (Real.log {cast(value)}) (({lean(lo)} : ℚ), ({lean(hi)} : ℚ)) :=\n"
+            f"  between_log_of_bounds (below := {lean(below)}{scaled}) (above := {lean(above)}{scaled}) {DECIDE}\n"
         )
         return name, (lo, hi)
 
@@ -725,6 +753,7 @@ class Certificates:
             imports="\n".join(
                 ["import LeanCert.Tactic"] * self.uses_leancert
                 + [f"import XtractSpec.{name}" for name in ["Certificate"] + imports]
+                + ["import XtractSpec.LogarithmBounds"] * self.bounds_logarithms
             ),
             title=title,
             text=textwrap.fill(text, width=78, break_long_words=False, break_on_hyphens=False),
