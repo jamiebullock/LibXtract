@@ -34,20 +34,20 @@ below it. Its two records have a sample rate of 8 with a threshold of a
 quarter of the largest value, and a sample rate of 44100 with the default
 threshold of 0.4. The decay rate is the sum of the logarithm of each value
 it keeps times a rational weight. The script writes a theorem for each
-logarithm, which LeanCert places between two decimals of 25 places, and the
-kernel computes the weights, carries the decimals through the products and
-the sum, and compares the result with the double that the script proposes.
-The script asserts that no value is within two roundings of the threshold,
-so that the library keeps the values that the definition keeps. The
-tolerance is the most that the library's own operations can move the
+logarithm, which the kernel places between two decimals of 25 places, and
+the kernel computes the weights, carries the decimals through the products
+and the sum, and compares the result with the double that the script
+proposes. The script asserts that no value is within two roundings of the
+threshold, so that the library keeps the values that the definition keeps.
+The tolerance is the most that the library's own operations can move the
 result, each carried with its bound. A call of `log` is taken as within two
 units in the last place of the logarithm of its argument, which is above
 every largest known error of `log` in Gladman, Innocente, Mather, Ozaki and
 Zimmermann, "Accuracy of Mathematical Functions in Single, Double, Double
 Extended, and Quadruple Precision" (hal-03141101, table 3): 0.520 units for
-GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's. Those are the
-largest errors a search found and no library promises a bound, so the figure
-is an assumption that the tests on the three platforms check.
+GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's. Those are
+the largest errors a search found and no library promises a bound, so the
+figure is an assumption that the tests on the three platforms check.
 """
 
 import math

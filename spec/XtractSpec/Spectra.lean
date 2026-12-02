@@ -24,12 +24,12 @@ A log coefficient is one more than the logarithm of a power over the
 logarithm of 2 to the power 104, and 0 for a power that is not above 2 to
 the power -104. A theorem about a record has a theorem for the logarithm of
 each power above that floor and for the logarithm of 2, each placed between
-two rationals by LeanCert, by interval arithmetic that the kernel checks,
-and `logSpectrum_within` takes those to the bounds of each coefficient with
-the arithmetic of `Interval.lean`. A theorem is about the exact power of
-each bin. The library compares the rounded power with the floor, and the
-generator of the records asserts that the comparison agrees with the exact
-one for the stored spectra.
+two rationals by the bounds of `LogarithmBounds.lean`, which the kernel
+computes, and `logSpectrum_within` takes those to the bounds of each
+coefficient with the arithmetic of `Interval.lean`. A theorem is about the
+exact power of each bin. The library compares the rounded power with the
+floor, and the generator of the records asserts that the comparison agrees
+with the exact one for the stored spectra.
 
 A phase is the argument of the complex number of a bin, above -π and at
 most π, and 0 for a bin of 0. For a real part above 0 it is the arctangent

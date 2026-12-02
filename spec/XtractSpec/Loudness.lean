@@ -3,7 +3,7 @@
  - SPDX-FileCopyrightText: 2026 Jamie Bullock
  - SPDX-License-Identifier: Zlib
  -/
-import LeanCert.Tactic
+import LeanCert.Core.IntervalRat.Taylor
 import XtractSpec.Interval
 
 /-!
@@ -25,10 +25,11 @@ between the sums of those rationals, which the kernel compares with the
 expected value.
 
 The exponential in the weight of each band from 15 to 26 is between two
-rationals 25 decimal places apart, which LeanCert proves by interval
-arithmetic that the kernel checks. With those and the rationals of each
-power the kernel has two rationals that the sharpness is between, and
-compares them with the expected value.
+rationals 25 decimal places apart: the kernel compares them with the two
+rationals of LeanCert's Taylor enclosure of the exponential, which it
+computes over the rationals. With those and the rationals of each power the
+kernel has two rationals that the sharpness is between, and compares them
+with the expected value.
 
 A definition is the feature's only where the feature gives a result. The
 library refuses a list of no energies and one of more than
@@ -233,234 +234,31 @@ def weightExponentials : List (ℚ × ℚ) :=
     (852851203293023441266263797 / 10000000000000000000000000,
       852851203293023441266263798 / 10000000000000000000000000)]
 
-set_option maxHeartbeats 0 in
-theorem exponential_of_band_15 :
-    Between (Real.exp (171 / 1000 * ((15 : ℕ) : ℝ))) (weightExponentials.getD 0 (0, 0)) := by
-  have lower :
-      (130006583696706374072243339 / 10000000000000000000000000 : ℝ) ≤
-        Real.exp (171 / 1000 * 15) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  have upper :
-      Real.exp (171 / 1000 * 15) ≤
-        (130006583696706374072243340 / 10000000000000000000000000 : ℝ) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  constructor
-  · simp only [weightExponentials, List.getD_cons_zero]
-    push_cast
-    exact lower
-  · simp only [weightExponentials, List.getD_cons_zero]
-    push_cast
-    exact upper
+/-- The degree of the Taylor sum that bounds an exponential. -/
+def expDegree : ℕ := 70
 
-set_option maxHeartbeats 0 in
-theorem exponential_of_band_16 :
-    Between (Real.exp (171 / 1000 * ((16 : ℕ) : ℝ))) (weightExponentials.getD 1 (0, 0)) := by
-  have lower :
-      (154251608868059004511446450 / 10000000000000000000000000 : ℝ) ≤
-        Real.exp (171 / 1000 * 16) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  have upper :
-      Real.exp (171 / 1000 * 16) ≤
-        (154251608868059004511446451 / 10000000000000000000000000 : ℝ) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  constructor
-  · simp only [weightExponentials, List.getD_cons_succ, List.getD_cons_zero]
-    push_cast
-    exact lower
-  · simp only [weightExponentials, List.getD_cons_succ, List.getD_cons_zero]
-    push_cast
-    exact upper
+/-- The bounds of the exponential of a rational. -/
+def expBounds (q : ℚ) : ℚ × ℚ :=
+  ((LeanCert.Core.IntervalRat.expPointComputable q expDegree).lo,
+    (LeanCert.Core.IntervalRat.expPointComputable q expDegree).hi)
 
-set_option maxHeartbeats 0 in
-theorem exponential_of_band_17 :
-    Between (Real.exp (171 / 1000 * ((17 : ℕ) : ℝ))) (weightExponentials.getD 2 (0, 0)) := by
-  have lower :
-      (183018106943667442169275142 / 10000000000000000000000000 : ℝ) ≤
-        Real.exp (171 / 1000 * 17) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  have upper :
-      Real.exp (171 / 1000 * 17) ≤
-        (183018106943667442169275143 / 10000000000000000000000000 : ℝ) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  constructor
-  · simp only [weightExponentials, List.getD_cons_succ, List.getD_cons_zero]
-    push_cast
-    exact lower
-  · simp only [weightExponentials, List.getD_cons_succ, List.getD_cons_zero]
-    push_cast
-    exact upper
+theorem between_exp_rat (q : ℚ) : Between (Real.exp (q : ℝ)) (expBounds q) :=
+  LeanCert.Core.IntervalRat.mem_expPointComputable q expDegree
 
-set_option maxHeartbeats 0 in
-theorem exponential_of_band_18 :
-    Between (Real.exp (171 / 1000 * ((18 : ℕ) : ℝ))) (weightExponentials.getD 3 (0, 0)) := by
-  have lower :
-      (217149290792127726892142206 / 10000000000000000000000000 : ℝ) ≤
-        Real.exp (171 / 1000 * 18) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  have upper :
-      Real.exp (171 / 1000 * 18) ≤
-        (217149290792127726892142207 / 10000000000000000000000000 : ℝ) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  constructor
-  · simp only [weightExponentials, List.getD_cons_succ, List.getD_cons_zero]
-    push_cast
-    exact lower
-  · simp only [weightExponentials, List.getD_cons_succ, List.getD_cons_zero]
-    push_cast
-    exact upper
+private theorem weightExponentials_enclose : ∀ i < 12,
+    (weightExponentials.getD i (0, 0)).1 ≤ (expBounds (171 / 1000 * ((i + 15 : ℕ) : ℚ))).1 ∧
+      (expBounds (171 / 1000 * ((i + 15 : ℕ) : ℚ))).2 ≤ (weightExponentials.getD i (0, 0)).2 := by
+  decide +kernel
 
-set_option maxHeartbeats 0 in
-theorem exponential_of_band_19 :
-    Between (Real.exp (171 / 1000 * ((19 : ℕ) : ℝ))) (weightExponentials.getD 4 (0, 0)) := by
-  have lower :
-      (257645624681485120199360936 / 10000000000000000000000000 : ℝ) ≤
-        Real.exp (171 / 1000 * 19) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  have upper :
-      Real.exp (171 / 1000 * 19) ≤
-        (257645624681485120199360937 / 10000000000000000000000000 : ℝ) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  constructor
-  · simp only [weightExponentials, List.getD_cons_succ, List.getD_cons_zero]
-    push_cast
-    exact lower
-  · simp only [weightExponentials, List.getD_cons_succ, List.getD_cons_zero]
-    push_cast
-    exact upper
-
-set_option maxHeartbeats 0 in
-theorem exponential_of_band_20 :
-    Between (Real.exp (171 / 1000 * ((20 : ℕ) : ℝ))) (weightExponentials.getD 5 (0, 0)) := by
-  have lower :
-      (305694150210502103022812411 / 10000000000000000000000000 : ℝ) ≤
-        Real.exp (171 / 1000 * 20) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  have upper :
-      Real.exp (171 / 1000 * 20) ≤
-        (305694150210502103022812412 / 10000000000000000000000000 : ℝ) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  constructor
-  · simp only [weightExponentials, List.getD_cons_succ, List.getD_cons_zero]
-    push_cast
-    exact lower
-  · simp only [weightExponentials, List.getD_cons_succ, List.getD_cons_zero]
-    push_cast
-    exact upper
-
-set_option maxHeartbeats 0 in
-theorem exponential_of_band_21 :
-    Between (Real.exp (171 / 1000 * ((21 : ℕ) : ℝ))) (weightExponentials.getD 6 (0, 0)) := by
-  have lower :
-      (362703281254814301581980434 / 10000000000000000000000000 : ℝ) ≤
-        Real.exp (171 / 1000 * 21) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  have upper :
-      Real.exp (171 / 1000 * 21) ≤
-        (362703281254814301581980435 / 10000000000000000000000000 : ℝ) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  constructor
-  · simp only [weightExponentials, List.getD_cons_succ, List.getD_cons_zero]
-    push_cast
-    exact lower
-  · simp only [weightExponentials, List.getD_cons_succ, List.getD_cons_zero]
-    push_cast
-    exact upper
-
-set_option maxHeartbeats 0 in
-theorem exponential_of_band_22 :
-    Between (Real.exp (171 / 1000 * ((22 : ℕ) : ℝ))) (weightExponentials.getD 7 (0, 0)) := by
-  have lower :
-      (430344087848657202005238383 / 10000000000000000000000000 : ℝ) ≤
-        Real.exp (171 / 1000 * 22) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  have upper :
-      Real.exp (171 / 1000 * 22) ≤
-        (430344087848657202005238384 / 10000000000000000000000000 : ℝ) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  constructor
-  · simp only [weightExponentials, List.getD_cons_succ, List.getD_cons_zero]
-    push_cast
-    exact lower
-  · simp only [weightExponentials, List.getD_cons_succ, List.getD_cons_zero]
-    push_cast
-    exact upper
-
-set_option maxHeartbeats 0 in
-theorem exponential_of_band_23 :
-    Between (Real.exp (171 / 1000 * ((23 : ℕ) : ℝ))) (weightExponentials.getD 8 (0, 0)) := by
-  have lower :
-      (510599279128618603719317278 / 10000000000000000000000000 : ℝ) ≤
-        Real.exp (171 / 1000 * 23) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  have upper :
-      Real.exp (171 / 1000 * 23) ≤
-        (510599279128618603719317279 / 10000000000000000000000000 : ℝ) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  constructor
-  · simp only [weightExponentials, List.getD_cons_succ, List.getD_cons_zero]
-    push_cast
-    exact lower
-  · simp only [weightExponentials, List.getD_cons_succ, List.getD_cons_zero]
-    push_cast
-    exact upper
-
-set_option maxHeartbeats 0 in
-theorem exponential_of_band_24 :
-    Between (Real.exp (171 / 1000 * ((24 : ℕ) : ℝ))) (weightExponentials.getD 9 (0, 0)) := by
-  have lower :
-      (605821321143260756247189585 / 10000000000000000000000000 : ℝ) ≤
-        Real.exp (171 / 1000 * 24) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  have upper :
-      Real.exp (171 / 1000 * 24) ≤
-        (605821321143260756247189586 / 10000000000000000000000000 : ℝ) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  constructor
-  · simp only [weightExponentials, List.getD_cons_succ, List.getD_cons_zero]
-    push_cast
-    exact lower
-  · simp only [weightExponentials, List.getD_cons_succ, List.getD_cons_zero]
-    push_cast
-    exact upper
-
-set_option maxHeartbeats 0 in
-theorem exponential_of_band_25 :
-    Between (Real.exp (171 / 1000 * ((25 : ℕ) : ℝ))) (weightExponentials.getD 10 (0, 0)) := by
-  have lower :
-      (718801393096590429543483298 / 10000000000000000000000000 : ℝ) ≤
-        Real.exp (171 / 1000 * 25) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  have upper :
-      Real.exp (171 / 1000 * 25) ≤
-        (718801393096590429543483299 / 10000000000000000000000000 : ℝ) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  constructor
-  · simp only [weightExponentials, List.getD_cons_succ, List.getD_cons_zero]
-    push_cast
-    exact lower
-  · simp only [weightExponentials, List.getD_cons_succ, List.getD_cons_zero]
-    push_cast
-    exact upper
-
-set_option maxHeartbeats 0 in
-theorem exponential_of_band_26 :
-    Between (Real.exp (171 / 1000 * ((26 : ℕ) : ℝ))) (weightExponentials.getD 11 (0, 0)) := by
-  have lower :
-      (852851203293023441266263797 / 10000000000000000000000000 : ℝ) ≤
-        Real.exp (171 / 1000 * 26) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  have upper :
-      Real.exp (171 / 1000 * 26) ≤
-        (852851203293023441266263798 / 10000000000000000000000000 : ℝ) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  constructor
-  · simp only [weightExponentials, List.getD_cons_succ, List.getD_cons_zero]
-    push_cast
-    exact lower
-  · simp only [weightExponentials, List.getD_cons_succ, List.getD_cons_zero]
-    push_cast
-    exact upper
-
+theorem exponential_of_band {z : ℕ} (least : 15 ≤ z) (most : z ≤ 26) :
+    Between (Real.exp (171 / 1000 * (z : ℝ))) (weightExponentials.getD (z - 15) (0, 0)) := by
+  have fits := weightExponentials_enclose (z - 15) (by omega)
+  have enclosure := between_exp_rat (171 / 1000 * ((z - 15 + 15 : ℕ) : ℚ))
+  rw [Nat.sub_add_cancel least] at fits enclosure
+  have cast : ((171 / 1000 * (z : ℚ) : ℚ) : ℝ) = 171 / 1000 * (z : ℝ) := by push_cast; ring
+  rw [cast] at enclosure
+  exact ⟨le_trans (by exact_mod_cast fits.1) enclosure.1,
+    le_trans enclosure.2 (by exact_mod_cast fits.2)⟩
 
 /-- The two rationals that the number of a band times its weight is between: the number
 itself below band 15, and from there the number times 0.066 times each of the two that the
@@ -488,20 +286,7 @@ theorem bandWeight_between {z : ℕ} (most : z ≤ 26) :
   · simp only [below, ↓reduceIte, mul_one]
     exact_mod_cast between_exactly (z : ℚ)
   · simp only [below, ↓reduceIte]
-    have least : 15 ≤ z := not_lt.mp below
-    interval_cases z
-    · exact weight_of_band exponential_of_band_15
-    · exact weight_of_band exponential_of_band_16
-    · exact weight_of_band exponential_of_band_17
-    · exact weight_of_band exponential_of_band_18
-    · exact weight_of_band exponential_of_band_19
-    · exact weight_of_band exponential_of_band_20
-    · exact weight_of_band exponential_of_band_21
-    · exact weight_of_band exponential_of_band_22
-    · exact weight_of_band exponential_of_band_23
-    · exact weight_of_band exponential_of_band_24
-    · exact weight_of_band exponential_of_band_25
-    · exact weight_of_band exponential_of_band_26
+    exact weight_of_band (exponential_of_band (not_lt.mp below) most)
 
 /-- The number of each of the first `count` bands times its weight is between the two
 rationals of the band. -/

@@ -34,10 +34,10 @@ only where the library gives a result, which is where the first frame has a
 coefficient above 0 and the second frame has one wherever the first does.
 
 The quotients compute over ℚ, so the kernel has those of a record's frames.
-A theorem about a record has a theorem for the logarithm of each, which
-LeanCert places between two rationals by interval arithmetic that the kernel
-checks, and a lemma of the feature takes those to the bounds of the sum,
-which the kernel compares with the expected value.
+A theorem about a record has a theorem for the logarithm of each, which the
+kernel places between two rationals by the bounds of `LogarithmBounds.lean`,
+and a lemma of the feature takes those to the bounds of the sum, which the
+kernel compares with the expected value.
 -/
 
 namespace XtractSpec

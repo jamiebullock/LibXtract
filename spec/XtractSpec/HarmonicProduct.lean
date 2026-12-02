@@ -27,9 +27,9 @@ A sum of logarithms is the logarithm of a product, and the logarithm keeps
 the order of two products. `chosenBin_cast` therefore has the chosen bin of
 a spectrum of rationals from the products, which the kernel compares, and
 the peaks and the fundamental bin are comparisons of rationals too. A
-theorem about a record then needs the three logarithms of the parabola,
-each placed between two rationals by LeanCert, by interval arithmetic that
-the kernel checks, and `hps_within` takes those to two rationals that the
+theorem about a record then needs the three logarithms of the parabola, each
+placed between two rationals by the bounds of `LogarithmBounds.lean`, which
+the kernel computes, and `hps_within` takes those to two rationals that the
 frequency is between. Where the frequency is not moved it is a rational,
 which `hps_of_bin` gives, and `hps_of_equal_neighbours` gives it where the
 bins either side of the fundamental bin have one counted magnitude.

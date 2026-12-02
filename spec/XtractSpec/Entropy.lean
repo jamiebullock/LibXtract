@@ -24,9 +24,10 @@ are above 0.
 
 The approximate entropy is a difference of two means of logarithms of
 rationals. A theorem about a record has a theorem for the logarithm of each
-fraction, which LeanCert places between two rationals, and
-`approximateEntropy_within` takes those to the bounds of the difference
-with the arithmetic of `Interval.lean`, which the kernel computes.
+fraction, which the kernel places between two rationals by the bounds of
+`LogarithmBounds.lean`, and `approximateEntropy_within` takes those to the
+bounds of the difference with the arithmetic of `Interval.lean`, which the
+kernel computes.
 
 A theorem about a record of those two is about the exact differences of the
 values. The library compares each rounded difference with the tolerance, and

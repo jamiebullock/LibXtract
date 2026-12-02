@@ -33,7 +33,7 @@ the magnitudes.
 than the logarithm of the power of a bin over the logarithm of 2 to the
 power 104, and 0 for a power that is not above 2 to the power -104. The
 script writes a theorem for the logarithm of each power above that floor
-and for the logarithm of 2, which LeanCert places between two decimals of
+and for the logarithm of 2, which the kernel places between two decimals of
 25 places, and the kernel carries those through the quotient and the sum
 and compares the result with the double that the script proposes. The
 first spectrum has six bins, of which one has no power and one a power

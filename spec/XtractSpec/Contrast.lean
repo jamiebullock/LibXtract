@@ -21,8 +21,8 @@ its coefficients gives, and one at least.
 
 The ratio of the two means computes over ℚ, so the kernel has the ratio of
 each band of a record's spectrum. A theorem about a record has a theorem for
-the logarithm of each ratio, which LeanCert places between two rationals, by
-interval arithmetic that the kernel checks.
+the logarithm of each ratio, which the kernel places between two rationals
+by the bounds of `LogarithmBounds.lean`.
 
 A definition is the feature's only where the feature gives a result. The
 library gives none when a band has no bin, or when the mean of the smallest

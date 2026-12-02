@@ -38,10 +38,10 @@ is, and only then. For the Katz dimension the library gives a result where
 its rounded diameter is above its rounded mean step, and the script asserts
 that the bounds of the two leave that comparison as the exact one.
 
-The Higuchi dimension is the slope of the line of least squares through
-the logarithm of the mean curve length at each scale, against the logarithm
-of one over the scale. The script writes a theorem for each logarithm,
-which LeanCert places between two decimals of 25 places. The kernel carries
+The Higuchi dimension is the slope of the line of least squares through the
+logarithm of the mean curve length at each scale, against the logarithm of
+one over the scale. The script writes a theorem for each logarithm, which
+the kernel places between two decimals of 25 places. The kernel carries
 those through the sums, the products and the quotient of the slope, and
 compares the result with the double that the script proposes. The first
 series has a record at a largest scale of 3, and the third at the default
