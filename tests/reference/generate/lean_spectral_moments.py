@@ -23,13 +23,27 @@ amplitude in the lowest and one amplitude of zero, and every value is a
 multiple of 1/4, on which the library's arithmetic is exact. The second has
 the 128 bins of a transform of 256 samples at 44100 Hz, from 0 Hz, with an
 amplitude in bin k of 1 / (k + 1) cut to four decimal places.
+
+Every feature also has a record on each spectrum of VARIATIONS, which
+lean_series.py writes. `records_on` counts the tolerance of a record from
+the values of its spectrum.
 """
 
 import math
 from decimal import Decimal
 from fractions import Fraction
 
-from certificates import Certificates, cast, rounded_up
+from certificates import Certificates, adds_exactly, cast, exact_sum, is_double, rounded_up, spread
+from lean_series import (
+    FLAT_SPECTRUM,
+    LARGE_SPECTRUM,
+    LEAST_AMPLITUDE,
+    ONE_BIN,
+    SPECTRUM,
+    SPECTRUM_DOWN,
+    SPECTRUM_UP,
+)
+from lean_series import SERIES as SHARED
 
 UNEVEN = "uneven_spectrum_with_a_zero"
 DECAYING = "decaying_spectrum_128_bins"
@@ -48,130 +62,214 @@ SERIES = {
     ),
 }
 
+# The spectra that every feature has a record on, and what each varies from
+# the first, which has the typical count of bins
+VARIATIONS = {
+    SPECTRUM: "the base",
+    FLAT_SPECTRUM: "one amplitude in every bin",
+    SPECTRUM_UP: "the level of the amplitudes, up",
+    SPECTRUM_DOWN: "the level of the amplitudes, down",
+    LARGE_SPECTRUM: "the count, to a large one",
+    ONE_BIN: "the count, to the least that a definition accepts",
+    LEAST_AMPLITUDE: "the sum of the amplitudes, to the least above 0",
+}
+# The spectra whose standard deviation is 0, for which the skewness and the
+# kurtosis have no result: they are given a mean and a standard deviation
+# that make every operation exact
+NO_DEVIATION = (ONE_BIN, LEAST_AMPLITUDE)
+GIVEN_MEAN = 99.0
+GIVEN_DEVIATION = 1.0
 
-def main():
-    out = Certificates()
-    amplitudes = {}
-    frequencies = {}
-    for series, (prefix, cycle, repeats) in SERIES.items():
-        doubles = out.series(series, prefix, cycle, repeats)
-        bins = len(doubles) // 2
-        amplitudes[series] = doubles[:bins]
-        frequencies[series] = doubles[bins:]
-        # The bound on a sum holds for terms of one sign
-        assert all(value >= 0 for value in doubles)
 
-    def data(series):
-        return f"({series}.map (↑) : List ℝ)"
+def data(series):
+    return f"({series}.map (↑) : List ℝ)"
 
-    # Multiples of 1/16 whose magnitudes sum to less than 2^53 sixteenths
-    # have an exact sum in any order
-    products = [f * a for f, a in zip(frequencies[UNEVEN], amplitudes[UNEVEN])]
-    assert all((4 * value).denominator == 1 for value in amplitudes[UNEVEN] + frequencies[UNEVEN])
-    assert 16 * sum(products) < 2**53
 
-    for series in SERIES:
-        exact = series == UNEVEN
-        bins = len(amplitudes[series])
-        total = sum(amplitudes[series])
-        centroid = sum(f * a for f, a in zip(frequencies[series], amplitudes[series])) / total
-        # A division whose quotient is a double gives that double
-        assert not exact or Fraction(float(centroid)) == centroid
-        for feature, definition in (("spectral_centroid", "spectralCentroid"), ("spectral_mean", "spectralMean")):
-            mean = out.rational(
-                feature,
-                series,
-                f"{definition} {data(series)}",
-                "spectralCentroid_cast _",
-                centroid,
-                0 if exact else 2 * bins,
-                "every amplitude and every frequency is a multiple of 1/4, so each product and each addition, "
-                "in any order, is exact, and the division gives the quotient itself, which is a double"
-                if exact
-                else "the product of a frequency and its amplitude in every term, and the M - 1 additions of "
-                "those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one "
-                "sign, in any order; the division",
-            )
+def powers_are_doubles(values, highest):
+    """Whether each power of each fraction up to the highest is a double,
+    as every product in the repeated multiplication of the power then is."""
+    return all(is_double(value**power) for value in values for power in range(1, highest + 1))
 
-        squares = [(f - Fraction(mean)) ** 2 * a for f, a in zip(frequencies[series], amplitudes[series])]
-        if exact:
-            # Multiples of 1/64 whose sum is below 2^53 sixty-fourths
-            assert (4 * Fraction(mean)).denominator == 1 and 64 * sum(squares) < 2**53
-            assert Fraction(float(sum(squares) / total)) == sum(squares) / total
-        for feature, definition in (("spectral_variance", "spectralVariance"), ("spread", "spread")):
-            variance = out.rational(
-                feature,
-                series,
-                f"{definition} {data(series)} {cast(mean)}",
-                "spectralVariance_cast _ _",
-                sum(squares) / total,
-                0 if exact else 2 * bins + 3,
-                "every amplitude, every frequency and the mean are multiples of 1/4, so each difference, each "
-                "square, each product and each addition, in any order, is exact, and the division gives the "
-                "quotient itself, which is a double"
-                if exact
-                else "the difference from the mean, which its square counts twice, the square and the product "
-                "with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in "
-                "any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division",
-                {"mean": mean},
-            )
 
-        deviation = out.root(
+def records_on(out, series, doubles, deviations):
+    """A record of every feature on the spectrum, whose values are the
+    fractions `doubles`, each with the arguments that the features before
+    it give. `deviations` holds the variances that have a record of the
+    standard deviation, which takes no data. Returns the expected values by
+    feature."""
+    bins = len(doubles) // 2
+    amplitudes = doubles[:bins]
+    frequencies = doubles[bins:]
+    # The bound on a sum holds for terms of one sign
+    assert all(value >= 0 for value in doubles)
+    total = sum(amplitudes)
+    exact_total = adds_exactly(amplitudes)
+    expected = {}
+
+    products = [f * a for f, a in zip(frequencies, amplitudes)]
+    centroid = sum(products) / total
+    exact = all(map(is_double, products)) and adds_exactly(products) and exact_total and is_double(centroid)
+    for feature, definition in (("spectral_centroid", "spectralCentroid"), ("spectral_mean", "spectralMean")):
+        mean = out.rational(
+            feature,
+            series,
+            f"{definition} {data(series)}",
+            "spectralCentroid_cast _",
+            centroid,
+            0 if exact else 2 * bins,
+            "each product of a frequency and its amplitude is a double; "
+            f"{exact_sum('product', products)}; {exact_sum('amplitude', amplitudes)}; the quotient is a double"
+            if exact
+            else "the product of a frequency and its amplitude in every term, and the M - 1 additions of "
+            "those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one "
+            "sign, in any order; the division",
+        )
+        expected[feature] = mean
+
+    differences = [f - Fraction(mean) for f in frequencies]
+    squares = [d**2 * a for d, a in zip(differences, amplitudes)]
+    exact = (
+        powers_are_doubles(differences, 2)
+        and all(map(is_double, squares))
+        and adds_exactly(squares)
+        and exact_total
+        and is_double(sum(squares) / total)
+    )
+    for feature, definition in (("spectral_variance", "spectralVariance"), ("spread", "spread")):
+        variance = out.rational(
+            feature,
+            series,
+            f"{definition} {data(series)} {cast(mean)}",
+            "spectralVariance_cast _ _",
+            sum(squares) / total,
+            0 if exact else 2 * bins + 3,
+            "each difference from the mean, each square and each product with an amplitude is a double; "
+            f"{exact_sum('product', squares)}; {exact_sum('amplitude', amplitudes)}; the quotient is a double"
+            if exact
+            else "the difference from the mean, which its square counts twice, the square and the product "
+            "with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in "
+            "any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division",
+            {"mean": mean},
+        )
+        expected[feature] = variance
+
+    if variance not in deviations:
+        deviations[variance] = out.root(
             "spectral_standard_deviation",
             series,
             f"spectralStandardDeviation {cast(variance)}",
             "rfl",
             Fraction(variance),
-            1,
-            "the square root, which is correctly rounded",
+            1 if variance else 0,
+            "the square root, which is correctly rounded" if variance else "the square root of 0 is 0",
             False,
             {"variance": variance},
         )
+    deviation = deviations[variance]
 
-        # The terms of a skewness cancel, and a kurtosis subtracts 3 from a
-        # ratio near it: a bound on the rounding is relative to what is
-        # summed or to the ratio, which is larger than the result by the
-        # factor each reason states
-        arguments = {"mean": mean, "standard_deviation": deviation}
-        given = f"{cast(mean)} {cast(deviation)}"
-        differences = [f - Fraction(mean) for f in frequencies[series]]
+    if series in NO_DEVIATION:
+        assert deviation == 0
+        mean, deviation = GIVEN_MEAN, GIVEN_DEVIATION
+        differences = [f - Fraction(mean) for f in frequencies]
+    arguments = {"mean": mean, "standard_deviation": deviation}
+    given = f"{cast(mean)} {cast(deviation)}"
+    sigma = Fraction(deviation)
 
-        cubes = [d**3 * a for d, a in zip(differences, amplitudes[series])]
-        factor = sum(abs(term) for term in cubes) / abs(sum(cubes))
-        out.rational(
-            "spectral_skewness",
-            series,
-            f"spectralSkewness {data(series)} {given}",
-            "spectralSkewness_cast _ _ _",
-            sum(cubes) / (Fraction(deviation) ** 3 * total),
-            math.ceil((bins + 5) * factor) + bins + 3,
+    def exact_ratio(terms, power, ratio):
+        return (
+            powers_are_doubles(differences + [sigma], power)
+            and all(map(is_double, terms))
+            and adds_exactly(terms)
+            and exact_total
+            and is_double(sigma**power * total)
+            and is_double(ratio)
+        )
+
+    exact_reason = (
+        "each difference from the mean, each power of it, each product with an amplitude and each power of "
+        "the standard deviation is a double; {}; {}; the product of the power of the standard deviation and "
+        "the sum of the amplitudes is a double, and so is the quotient"
+    )
+
+    # The terms of a skewness cancel, and a kurtosis subtracts 3 from a
+    # ratio near it: a bound on the rounding is relative to what is summed
+    # or to the ratio, which is larger than the result by the factor each
+    # reason states. Terms that cancel to a sum of 0 have no such factor,
+    # and their skewness has no record
+    cubes = [d**3 * a for d, a in zip(differences, amplitudes)]
+    value = sum(cubes) / (sigma**3 * total)
+    if exact_ratio(cubes, 3, value):
+        roundings, reason = 0, exact_reason.format(exact_sum("product", cubes), exact_sum("amplitude", amplitudes))
+    elif sum(cubes) == 0:
+        roundings = None
+    else:
+        factor = spread(cubes)
+        roundings = math.ceil((bins + 5) * factor) + bins + 3
+        reason = (
             "the difference from the mean, which the cube counts three times, the two multiplications of the "
             "cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in "
             f"any order, are M + 5 roundings of a sum of magnitudes that is {rounded_up(factor)} times the "
             "magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the two "
             "multiplications of the cube of the standard deviation; the product of that cube and the sum of the "
-            "amplitudes; the division",
+            "amplitudes; the division"
+        )
+    if roundings is not None:
+        expected["spectral_skewness"] = out.rational(
+            "spectral_skewness",
+            series,
+            f"spectralSkewness {data(series)} {given}",
+            "spectralSkewness_cast _ _ _",
+            value,
+            roundings,
+            reason,
             arguments,
         )
 
-        fourths = [d**4 * a for d, a in zip(differences, amplitudes[series])]
-        ratio = sum(fourths) / (Fraction(deviation) ** 4 * total)
+    fourths = [d**4 * a for d, a in zip(differences, amplitudes)]
+    ratio = sum(fourths) / (sigma**4 * total)
+    if exact_ratio(fourths, 4, ratio) and is_double(ratio - 3):
+        roundings = 0
+        reason = (
+            exact_reason.format(exact_sum("product", fourths), exact_sum("amplitude", amplitudes))
+            + ", and its difference from 3"
+        )
+    else:
         factor = ratio / abs(ratio - 3)
-        out.rational(
-            "spectral_kurtosis",
-            series,
-            f"spectralKurtosis {data(series)} {given}",
-            "spectralKurtosis_cast _ _ _",
-            ratio - 3,
-            math.ceil((2 * bins + 11) * factor) + 1,
+        roundings = math.ceil((2 * bins + 11) * factor) + 1
+        reason = (
             "the difference from the mean, which the fourth power counts four times, the three multiplications "
             "of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, "
             "which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any "
             "order, the three multiplications of the fourth power of the standard deviation, the product of "
             "that power and the sum of the amplitudes, and the division are 2M + 11 roundings of a ratio that "
-            f"is {rounded_up(factor)} times the magnitude of the result; the subtraction of 3",
-            arguments,
+            f"is {rounded_up(factor)} times the magnitude of the result; the subtraction of 3"
         )
+    expected["spectral_kurtosis"] = out.rational(
+        "spectral_kurtosis",
+        series,
+        f"spectralKurtosis {data(series)} {given}",
+        "spectralKurtosis_cast _ _ _",
+        ratio - 3,
+        roundings,
+        reason,
+        arguments,
+    )
+    return expected
+
+
+def main():
+    out = Certificates()
+    deviations = {}
+    for series, (prefix, cycle, repeats) in SERIES.items():
+        records_on(out, series, out.series(series, prefix, cycle, repeats), deviations)
+
+    varied = {}
+    for series in VARIATIONS:
+        varied[series] = records_on(out, series, out.shared(series, *SHARED[series]), deviations)
+    # A power of two times every amplitude is exact in each term and each
+    # sum, and it leaves every moment as it was
+    for series in (SPECTRUM_UP, SPECTRUM_DOWN):
+        assert varied[series] == varied[SPECTRUM], series
 
     out.store("spectral_moments", "SpectralMoments", ["SpectralMoments"], "the spectral moments")
 

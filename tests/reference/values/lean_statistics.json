@@ -989,7 +989,7 @@
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: every value is a multiple of 1/4 and their magnitudes sum to no more than 2^53, so each addition is exact, and so is the division by N, a power of two; the expected value is exact"
+        "reason": "no rounding: every value is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact, and so is the division by N, a power of two; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.mean_constant_1024"
     },
@@ -1077,7 +1077,7 @@
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: every value is a multiple of 1/4 and their magnitudes sum to no more than 2^53, so each addition is exact; the expected value is exact"
+        "reason": "no rounding: every value is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.sum_constant_1024"
     },
@@ -1089,7 +1089,7 @@
       ],
       "tolerance": {
         "relative": 1.12e-16,
-        "reason": "1 roundings, each within 2^-53 relatively: the square root, which is correctly rounded; every square is a multiple of 1/16 and their magnitudes sum to no more than 2^53, so each addition is exact, and so is the division by N, a power of two; the expected value is exact"
+        "reason": "1 roundings, each within 2^-53 relatively: the square root, which is correctly rounded; every square is a multiple of 1/16 and their magnitudes sum to no more than 2^53 times that, so each addition is exact, and so is the division by N, a power of two; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.rms_amplitude_constant_1024"
     },
@@ -1809,7 +1809,7 @@
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: every value is a multiple of 1/4 and their magnitudes sum to no more than 2^53, so each addition is exact, and so is the division by N, a power of two; the expected value is exact"
+        "reason": "no rounding: every value is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact, and so is the division by N, a power of two; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.mean_one_value"
     },
@@ -1868,7 +1868,7 @@
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: every value is a multiple of 1/4 and their magnitudes sum to no more than 2^53, so each addition is exact; the expected value is exact"
+        "reason": "no rounding: every value is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.sum_one_value"
     },
@@ -1880,7 +1880,7 @@
       ],
       "tolerance": {
         "relative": 1.12e-16,
-        "reason": "1 roundings, each within 2^-53 relatively: the square root, which is correctly rounded; every square is a multiple of 1/16 and their magnitudes sum to no more than 2^53, so each addition is exact, and so is the division by N, a power of two; the expected value is exact"
+        "reason": "1 roundings, each within 2^-53 relatively: the square root, which is correctly rounded; every square is a multiple of 1/16 and their magnitudes sum to no more than 2^53 times that, so each addition is exact, and so is the division by N, a power of two; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.rms_amplitude_one_value"
     },
@@ -1985,7 +1985,7 @@
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: every value is a multiple of 1/4 and their magnitudes sum to no more than 2^53, so each addition is exact, and so is the division by N, a power of two; the expected value is exact"
+        "reason": "no rounding: every value is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact, and so is the division by N, a power of two; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.mean_two_values"
     },
@@ -2000,7 +2000,7 @@
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: each difference from the mean and each square is a double; every square is a multiple of 1/64 and their magnitudes sum to no more than 2^53, so each addition is exact; the quotient is a double; the expected value is exact"
+        "reason": "no rounding: each difference from the mean and each square is a double; every square is a multiple of 1/64 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient is a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.variance_two_values"
     },
