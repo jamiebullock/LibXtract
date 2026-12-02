@@ -2599,6 +2599,16 @@ UTEST(scalar, spectral_slope_of_points_at_one_frequency_gives_no_result)
     ASSERT_EQ(result, 0.0);
 }
 
+UTEST(scalar, spectral_slope_of_coefficients_that_sum_to_zero_gives_no_result)
+{
+    double data[] = {0.0, 0.0, 0.0,
+                     100.0, 200.0, 300.0};
+    double result = 99.0;
+
+    ASSERT_EQ(xtract_spectral_slope(NULL, data, 6, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+}
+
 UTEST(scalar, spectral_slope_of_one_point_or_none_among_the_empty_elements_gives_no_result)
 {
     const double empty = XTRACT_EMPTY_FREQUENCY;

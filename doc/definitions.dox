@@ -305,7 +305,7 @@ Validation level 3, certified.
 
 xtract_crest()
 
-\f[ C = \frac{\max_k x_k}{\frac{1}{N} \sum_{k=0}^{N-1} x_k} \f]
+\f[ C = \frac{\max_k x_k}{\frac{1}{N} \sum_{k=0}^{N-1} x_k}, \quad \text{the maximum and the mean given in argv}; \text{ no result when the mean is } 0 \f]
 
 Sources:
 - Origin: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 9.1
@@ -316,7 +316,7 @@ Validation level 3, certified.
 
 xtract_noisiness()
 
-\f[ \frac{\sum_{k \notin H} P_k}{\sum_k P_k} \text{ over the peaks with } f_k \ge 0, \quad H = \text{for each } h \ge 1 \text{, the largest peak } k \text{ with } \mathrm{round}(f_k / f_0) = h \text{ and } |f_k / f_0 - h| \le t \f]
+\f[ \frac{\sum_{k \notin H} P_k}{\sum_k P_k} \text{ over the peaks with } f_k \ge 0, \quad H = \text{for each } h \ge 1 \text{, the largest peak } k \text{ with } \mathrm{round}(f_k / f_0) = h \text{ and } |f_k / f_0 - h| \le t; \text{ no result when } f_0 = 0 \text{ or } \sum_k P_k = 0 \f]
 
 Sources:
 - Origin: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 7.1.2
@@ -337,7 +337,7 @@ Validation level 3, certified.
 
 xtract_spectral_inharmonicity()
 
-\f[ \frac{2}{f_0} \frac{\sum_k |f_k - h_k f_0| \, a_k^2}{\sum_k a_k^2}, \quad h_k = \mathrm{round}(f_k / f_0) \text{ (the higher of two whole numbers equally near)}, \text{ over the peaks with } h_k \ge 1 \f]
+\f[ \frac{2}{f_0} \frac{\sum_k |f_k - h_k f_0| \, a_k^2}{\sum_k a_k^2}, \quad h_k = \mathrm{round}(f_k / f_0) \text{ (the higher of two whole numbers equally near)}, \text{ over the peaks with } h_k \ge 1; \text{ no result when } f_0 = 0 \text{ or } \sum_k a_k^2 = 0 \f]
 
 Sources:
 - Origin: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 7.1.3
@@ -359,7 +359,7 @@ Validation level 3, certified.
 
 xtract_sharpness()
 
-\f[ S = 0.11 \frac{\sum_{z : E_z > 0} z \, g(z) \, E_z^{0.23}}{\sum_{z : E_z > 0} E_z^{0.23}}, \quad g(z) = \begin{cases} 1 & z < 15 \\ 0.066 \, e^{0.171 z} & z \ge 15 \end{cases} \f]
+\f[ S = 0.11 \frac{\sum_{z : E_z > 0} z \, g(z) \, E_z^{0.23}}{\sum_{z : E_z > 0} E_z^{0.23}}, \quad g(z) = \begin{cases} 1 & z < 15 \\ 0.066 \, e^{0.171 z} & z \ge 15 \end{cases}; \text{ no result when no } E_z > 0 \f]
 
 Sources:
 - Origin: von Bismarck (1974). "Sharpness as an attribute of the timbre of steady sounds". Acustica 30(3), equation 1
@@ -371,7 +371,7 @@ Validation level 3, certified.
 
 xtract_spectral_slope()
 
-\f[ \frac{1}{\sum_k a_k} \frac{\sum_k (f_k - \bar{f})(a_k - \bar{a})}{\sum_k (f_k - \bar{f})^2}, \text{ over the } k \text{ with } f_k \ge 0 \f]
+\f[ \frac{1}{\sum_k a_k} \frac{\sum_k (f_k - \bar{f})(a_k - \bar{a})}{\sum_k (f_k - \bar{f})^2}, \text{ over the } k \text{ with } f_k \ge 0; \text{ no result when } \sum_k a_k = 0 \text{ or } \sum_k (f_k - \bar{f})^2 = 0 \f]
 
 Sources:
 - Origin: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 6.1.5
@@ -454,7 +454,7 @@ Validation level 3, certified.
 
 xtract_wavelet_f0()
 
-\f[ f_0 = \frac{f_s}{2^{l-1} \bar{d}_{l-1}}, \quad l = \text{the first level from 2 at which } |\bar{d}_{l-1} - 2 \bar{d}_l| \le \delta_l, \quad a_l(n) = \frac{a_{l-1}(2n) + a_{l-1}(2n+1)}{2}, \; a_0 = x, \quad \delta_l = \max\left(\left\lfloor \frac{f_s}{3000 \cdot 2^l} \right\rfloor, 1\right), \quad \bar{d}_l = \text{the mean of the distances between extrema of } a_l \text{ within } \delta_l \text{ of their mode}, \; l = 1, \dots, 5 \f]
+\f[ f_0 = \frac{f_s}{2^{l-1} \bar{d}_{l-1}}, \quad l = \text{the first level from 2 at which } |\bar{d}_{l-1} - 2 \bar{d}_l| \le \delta_l, \quad a_l(n) = \frac{a_{l-1}(2n) + a_{l-1}(2n+1)}{2}, \; a_0 = x, \quad \delta_l = \max\left(\left\lfloor \frac{f_s}{3000 \cdot 2^l} \right\rfloor, 1\right), \quad \bar{d}_l = \text{the mean of the distances between extrema of } a_l \text{ within } \delta_l \text{ of their mode}, \; l = 1, \dots, 5; \text{ no result when there is no such level} \f]
 
 Sources:
 - Origin: Larson and Maddox (2005). "Real-time time-domain pitch tracking using wavelets". Report, NSF Research Experiences for Undergraduates, Department of Physics, University of Illinois at Urbana-Champaign, section II, equations 2 and 3, table I and appendix A
@@ -486,7 +486,7 @@ Validation level 3, certified.
 
 xtract_lnorm()
 
-\f[ \|x\|_p = \left(\sum_{k \in K} |x_k|^p\right)^{1/p}, \quad K = \text{every } k \text{, the } k \text{ with } x_k > 0 \text{, or the } k \text{ with } x_k < 0 \text{, as the filter selects}, \quad p = \text{the order given when it is above 0, else } 2 \f]
+\f[ \|x\|_p = \left(\sum_{k \in K} |x_k|^p\right)^{1/p}, \quad K = \text{every } k \text{, the } k \text{ with } x_k > 0 \text{, or the } k \text{ with } x_k < 0 \text{, as the filter selects}, \quad p = \text{the order given when it is above 0, else } 2; \text{ no result when } K \text{ is empty} \f]
 
 Defined by the library: this definition is the reference.
 
@@ -496,7 +496,7 @@ Validation level 3, certified.
 
 xtract_flux()
 
-\f[ \left(\sum_{k \in K} |X_n(k) - X_{n-1}(k)|^p\right)^{1/p}, \quad K = \text{every } k \text{, the rising } k \text{, or the falling } k \text{, as the filter selects}, \quad p = \text{the order given when it is above 0, else } 2 \f]
+\f[ \left(\sum_{k \in K} |X_n(k) - X_{n-1}(k)|^p\right)^{1/p}, \quad K = \text{every } k \text{, the rising } k \text{, or the falling } k \text{, as the filter selects}, \quad p = \text{the order given when it is above 0, else } 2; \text{ no result when } K \text{ is empty} \f]
 
 Sources:
 - Origin: Scheirer and Slaney (1997). "Construction and evaluation of a robust multifeature speech/music discriminator". Proceedings of ICASSP 1997, volume 2, section 2, spectral flux. <a href="https://doi.org/10.1109/ICASSP.1997.596192">doi:10.1109/ICASSP.1997.596192</a>
@@ -614,7 +614,7 @@ Validation level 3, certified.
 
 xtract_mfcc()
 
-\f[ c_i = \sum_{m=1}^{M} \ln \max\left(E_m, \epsilon \max_j E_j\right) \cos\left(\frac{\pi i (m - \tfrac{1}{2})}{M}\right) \text{ when } \max_j E_j > 0, \text{ and } c_i = 0 \text{ otherwise}, \quad i = 0, \dots, M-1, \quad E_m = \sum_k H_m(k) P_k, \quad \epsilon = 2^{-52}, \quad H_m \text{ the gains of filter } m \text{ of xtract\_mel\_spectrogram} \f]
+\f[ c_i = \sum_{m=1}^{M} \ln \max\left(E_m, \epsilon \max_j E_j\right) \cos\left(\frac{\pi i (m - \tfrac{1}{2})}{M}\right), \quad i = 0, \dots, M-1, \quad E_m = \sum_k H_m(k) P_k, \quad \epsilon = 2^{-52}, \quad H_m \text{ the gains of filter } m \text{ of xtract\_mel\_spectrogram}; \text{ no result when } \max_j E_j \le 0 \f]
 
 Sources:
 - Origin: Davis and Mermelstein (1980). "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences". IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4), equation 1 and figure 1. <a href="https://doi.org/10.1109/TASSP.1980.1163420">doi:10.1109/TASSP.1980.1163420</a>
@@ -648,7 +648,7 @@ Validation level 3, certified.
 
 xtract_lpc()
 
-\f[ E_0 = r_0, \quad k_i = -\frac{r_i + \sum_{j=1}^{i-1} a_j^{(i-1)} r_{i-j}}{E_{i-1}}, \quad a_i^{(i)} = k_i, \quad a_j^{(i)} = a_j^{(i-1)} + k_i a_{i-j}^{(i-1)}, \quad E_i = (1 - k_i^2) E_{i-1}, \quad i = 1, \dots, p, \quad A(z) = 1 + \sum_{j=1}^{p} a_j^{(p)} z^{-j} \f]
+\f[ E_0 = r_0, \quad k_i = -\frac{r_i + \sum_{j=1}^{i-1} a_j^{(i-1)} r_{i-j}}{E_{i-1}}, \quad a_i^{(i)} = k_i, \quad a_j^{(i)} = a_j^{(i-1)} + k_i a_{i-j}^{(i-1)}, \quad E_i = (1 - k_i^2) E_{i-1}, \quad i = 1, \dots, p, \quad A(z) = 1 + \sum_{j=1}^{p} a_j^{(p)} z^{-j}; \text{ no result when some } E_{i-1} \le 0 \f]
 
 Sources:
 - Origin: Atal and Hanauer (1971). "Speech analysis and synthesis by linear prediction of the speech wave". Journal of the Acoustical Society of America 50(2B), appendix E, equations E8 to E10, with the opposite sign. <a href="https://doi.org/10.1121/1.1912679">doi:10.1121/1.1912679</a>
@@ -752,7 +752,7 @@ Validation level 3, certified.
 
 xtract_mmbses()
 
-\f[ H_b = \ln(2 \pi e) + \tfrac{1}{2} \ln \max\left(D_b, \; \epsilon \max_{c : K_c \ne \emptyset} D_c\right), \quad D_b = s_{xx,b} s_{yy,b} - s_{xy,b}^2, \quad s_{xx,b} = \frac{1}{|K_b|} \sum_{k \in K_b} (w_{bk} \operatorname{Re} X_k)^2, \; s_{yy,b} = \frac{1}{|K_b|} \sum_{k \in K_b} (w_{bk} \operatorname{Im} X_k)^2, \; s_{xy,b} = \frac{1}{|K_b|} \sum_{k \in K_b} w_{bk}^2 \operatorname{Re} X_k \operatorname{Im} X_k, \quad K_b = \{k : w_{bk} \ne 0\}, \quad w_{bk} \text{ the gain of filter } b \text{ at bin } k \text{ of xtract\_mel\_spectrogram}, \quad \epsilon = 2^{-52}, \quad H_b = 0 \text{ when } K_b \text{ is empty}, \quad \text{and every } H_b = 0 \text{ when no } D_c > 0 \f]
+\f[ H_b = \ln(2 \pi e) + \tfrac{1}{2} \ln \max\left(D_b, \; \epsilon \max_{c : K_c \ne \emptyset} D_c\right), \quad D_b = s_{xx,b} s_{yy,b} - s_{xy,b}^2, \quad s_{xx,b} = \frac{1}{|K_b|} \sum_{k \in K_b} (w_{bk} \operatorname{Re} X_k)^2, \; s_{yy,b} = \frac{1}{|K_b|} \sum_{k \in K_b} (w_{bk} \operatorname{Im} X_k)^2, \; s_{xy,b} = \frac{1}{|K_b|} \sum_{k \in K_b} w_{bk}^2 \operatorname{Re} X_k \operatorname{Im} X_k, \quad K_b = \{k : w_{bk} \ne 0\}, \quad w_{bk} \text{ the gain of filter } b \text{ at bin } k \text{ of xtract\_mel\_spectrogram}, \quad \epsilon = 2^{-52}, \quad H_b = 0 \text{ when } K_b \text{ is empty}; \text{ no result when no } D_c > 0 \f]
 
 Sources:
 - Origin: Camarena-Ibarrola and Chavez (2006). "On musical performances identification, entropy and string matching". MICAI 2006: Advances in Artificial Intelligence, Lecture Notes in Computer Science, section 1.1, equation 2. <a href="https://doi.org/10.1007/11925231_91">doi:10.1007/11925231\_91</a>
@@ -889,7 +889,7 @@ Validation level 3, certified.
 
 xtract_hjorth_mobility()
 
-\f[ M = \sqrt{\frac{\operatorname{var}(\Delta x)}{\operatorname{var}(x)}}, \quad \Delta x_n = x_{n+1} - x_n, \quad \operatorname{var}(y) = \frac{1}{K} \sum_{k=0}^{K-1} (y_k - \bar{y})^2 \text{ over the } K \text{ elements of } y \f]
+\f[ M = \sqrt{\frac{\operatorname{var}(\Delta x)}{\operatorname{var}(x)}}, \quad \Delta x_n = x_{n+1} - x_n, \quad \operatorname{var}(y) = \frac{1}{K} \sum_{k=0}^{K-1} (y_k - \bar{y})^2 \text{ over the } K \text{ elements of } y; \text{ no result when } \operatorname{var}(x) = 0 \f]
 
 Sources:
 - Origin: Hjorth (1970). "EEG analysis based on time domain properties". Electroencephalography and Clinical Neurophysiology 29(3), table I and p. 308. <a href="https://doi.org/10.1016/0013-4694(70)90143-4">doi:10.1016/0013-4694(70)90143-4</a>
@@ -900,7 +900,7 @@ Validation level 3, certified.
 
 xtract_hjorth_complexity()
 
-\f[ C = \frac{M(\Delta x)}{M(x)}, \quad M(y) = \sqrt{\frac{\operatorname{var}(\Delta y)}{\operatorname{var}(y)}}, \quad \Delta y_n = y_{n+1} - y_n \f]
+\f[ C = \frac{M(\Delta x)}{M(x)}, \quad M(y) = \sqrt{\frac{\operatorname{var}(\Delta y)}{\operatorname{var}(y)}}, \quad \Delta y_n = y_{n+1} - y_n; \text{ no result when } \operatorname{var}(x) = 0 \text{ or } \operatorname{var}(\Delta x) = 0 \f]
 
 Sources:
 - Origin: Hjorth (1970). "EEG analysis based on time domain properties". Electroencephalography and Clinical Neurophysiology 29(3), table I and p. 308. <a href="https://doi.org/10.1016/0013-4694(70)90143-4">doi:10.1016/0013-4694(70)90143-4</a>
@@ -1145,7 +1145,7 @@ Validation level 3, certified.
 
 xtract_spectral_contrast()
 
-\f[ SC_j = \ln \frac{\frac{1}{a_j} \sum_{i=1}^{a_j} x_{j,(|B_j|-i+1)}}{\frac{1}{a_j} \sum_{i=1}^{a_j} x_{j,(i)}}, \quad a_j = \max(1, \lfloor \alpha |B_j| + \tfrac{1}{2} \rfloor), \quad B_0 = \{k : 0 \le f_k < e\}, \; B_j = \{k : 2^{j-1} e \le f_k < 2^j e\}, \; B_K = \{k : f_k \ge 2^{K-1} e\}, \quad x_{j,(i)} \text{ the coefficients of } B_j \text{ in ascending order}, \; j = 0, \dots, K \f]
+\f[ SC_j = \ln \frac{\frac{1}{a_j} \sum_{i=1}^{a_j} x_{j,(|B_j|-i+1)}}{\frac{1}{a_j} \sum_{i=1}^{a_j} x_{j,(i)}}, \quad a_j = \max(1, \lfloor \alpha |B_j| + \tfrac{1}{2} \rfloor), \quad B_0 = \{k : 0 \le f_k < e\}, \; B_j = \{k : 2^{j-1} e \le f_k < 2^j e\}, \; B_K = \{k : f_k \ge 2^{K-1} e\}, \quad x_{j,(i)} \text{ the coefficients of } B_j \text{ in ascending order}, \; j = 0, \dots, K; \text{ no result when some } B_j \text{ is empty or has } \sum_{i=1}^{a_j} x_{j,(i)} \le 0 \f]
 
 Sources:
 - Origin: Jiang, Lu, Zhang, Tao and Cai (2002). "Music type classification by spectral contrast feature". Proceedings of the IEEE International Conference on Multimedia and Expo 2002, equations 1 to 3. <a href="https://doi.org/10.1109/ICME.2002.1035731">doi:10.1109/ICME.2002.1035731</a>
@@ -1265,7 +1265,7 @@ Validation level 3, certified.
 
 xtract_normalised_moments()
 
-\f[ \nu_{pq} = \frac{\mu_{pq}}{\mu_{00}^{1 + (p+q)/2}}, \quad (p, q) \in \{(2,0), (1,1), (0,2), (3,0), (2,1), (1,2), (0,3)\} \f]
+\f[ \nu_{pq} = \frac{\mu_{pq}}{\mu_{00}^{1 + (p+q)/2}}, \quad (p, q) \in \{(2,0), (1,1), (0,2), (3,0), (2,1), (1,2), (0,3)\}; \text{ no result when } \mu_{00} \le 0 \f]
 
 Sources:
 - Origin: Hu (1962). "Visual pattern recognition by moment invariants". IRE Transactions on Information Theory 8(2), equation 31. <a href="https://doi.org/10.1109/TIT.1962.1057692">doi:10.1109/TIT.1962.1057692</a>
@@ -1307,7 +1307,7 @@ Validation level 3, certified.
 
 xtract_cooccurrence_matrix()
 
-\f[ P_{ij} = \frac{\#\{(y,x) : g_{y,x} = i, \, g_{y+\Delta r, x+\Delta c} = j\} + s \, \#\{(y,x) : g_{y,x} = j, \, g_{y+\Delta r, x+\Delta c} = i\}}{(1 + s)(W - |\Delta c|)(H - |\Delta r|)}, \quad s \in \{0, 1\}, \; i, j = 0, \dots, L-1 \f]
+\f[ P_{ij} = \frac{\#\{(y,x) : g_{y,x} = i, \, g_{y+\Delta r, x+\Delta c} = j\} + s \, \#\{(y,x) : g_{y,x} = j, \, g_{y+\Delta r, x+\Delta c} = i\}}{(1 + s)(W - |\Delta c|)(H - |\Delta r|)}, \quad s \in \{0, 1\}, \; i, j = 0, \dots, L-1; \text{ no result when } |\Delta c| \ge W \text{ or } |\Delta r| \ge H \f]
 
 Sources:
 - Origin: Haralick, Shanmugam and Dinstein (1973). "Textural features for image classification". IEEE Transactions on Systems, Man, and Cybernetics SMC-3(6), equation 1 and figure 3. <a href="https://doi.org/10.1109/TSMC.1973.4309314">doi:10.1109/TSMC.1973.4309314</a>
@@ -1318,7 +1318,7 @@ Validation level 3, certified.
 
 xtract_cooccurrence_contrast()
 
-\f[ \sum_{i,j} (i - j)^2 p_{ij}, \quad p_{ij} = \frac{P_{ij}}{\sum_{k,l} P_{kl}} \f]
+\f[ \sum_{i,j} (i - j)^2 p_{ij}, \quad p_{ij} = \frac{P_{ij}}{\sum_{k,l} P_{kl}}; \text{ no result when } \sum_{k,l} P_{kl} \le 0 \f]
 
 Sources:
 - Origin: Haralick, Shanmugam and Dinstein (1973). "Textural features for image classification". IEEE Transactions on Systems, Man, and Cybernetics SMC-3(6), appendix I, feature 2. <a href="https://doi.org/10.1109/TSMC.1973.4309314">doi:10.1109/TSMC.1973.4309314</a>
@@ -1329,7 +1329,7 @@ Validation level 3, certified.
 
 xtract_cooccurrence_correlation()
 
-\f[ \frac{\sum_{i,j} (i - \mu_i)(j - \mu_j) p_{ij}}{\sigma_i \sigma_j}, \quad \mu_i = \sum_{i,j} i \, p_{ij}, \; \sigma_i^2 = \sum_{i,j} (i - \mu_i)^2 p_{ij}, \text{ and likewise for } j, \quad p_{ij} = \frac{P_{ij}}{\sum_{k,l} P_{kl}} \f]
+\f[ \frac{\sum_{i,j} (i - \mu_i)(j - \mu_j) p_{ij}}{\sigma_i \sigma_j}, \quad \mu_i = \sum_{i,j} i \, p_{ij}, \; \sigma_i^2 = \sum_{i,j} (i - \mu_i)^2 p_{ij}, \text{ and likewise for } j, \quad p_{ij} = \frac{P_{ij}}{\sum_{k,l} P_{kl}}; \text{ no result when } \sum_{k,l} P_{kl} \le 0, \; \sigma_i^2 \le 0 \text{ or } \sigma_j^2 \le 0 \f]
 
 Sources:
 - Origin: Haralick, Shanmugam and Dinstein (1973). "Textural features for image classification". IEEE Transactions on Systems, Man, and Cybernetics SMC-3(6), appendix I, feature 3. <a href="https://doi.org/10.1109/TSMC.1973.4309314">doi:10.1109/TSMC.1973.4309314</a>
@@ -1340,7 +1340,7 @@ Validation level 3, certified.
 
 xtract_angular_second_moment()
 
-\f[ \sum_{i,j} p_{ij}^2, \quad p_{ij} = \frac{P_{ij}}{\sum_{k,l} P_{kl}} \f]
+\f[ \sum_{i,j} p_{ij}^2, \quad p_{ij} = \frac{P_{ij}}{\sum_{k,l} P_{kl}}; \text{ no result when } \sum_{k,l} P_{kl} \le 0 \f]
 
 Sources:
 - Origin: Haralick, Shanmugam and Dinstein (1973). "Textural features for image classification". IEEE Transactions on Systems, Man, and Cybernetics SMC-3(6), appendix I, feature 1. <a href="https://doi.org/10.1109/TSMC.1973.4309314">doi:10.1109/TSMC.1973.4309314</a>
@@ -1351,7 +1351,7 @@ Validation level 3, certified.
 
 xtract_inverse_difference_moment()
 
-\f[ \sum_{i,j} \frac{p_{ij}}{1 + (i - j)^2}, \quad p_{ij} = \frac{P_{ij}}{\sum_{k,l} P_{kl}} \f]
+\f[ \sum_{i,j} \frac{p_{ij}}{1 + (i - j)^2}, \quad p_{ij} = \frac{P_{ij}}{\sum_{k,l} P_{kl}}; \text{ no result when } \sum_{k,l} P_{kl} \le 0 \f]
 
 Sources:
 - Origin: Haralick, Shanmugam and Dinstein (1973). "Textural features for image classification". IEEE Transactions on Systems, Man, and Cybernetics SMC-3(6), appendix I, feature 5. <a href="https://doi.org/10.1109/TSMC.1973.4309314">doi:10.1109/TSMC.1973.4309314</a>
