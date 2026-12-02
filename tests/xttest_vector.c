@@ -919,6 +919,24 @@ UTEST(vector, harmonic_spectrum_takes_a_spectrum_that_starts_above_0_hz)
     ASSERT_EQ(xtract_harmonic_spectrum(NULL, data, 6, argv, result), XTRACT_NO_RESULT);
 }
 
+UTEST(vector, harmonic_spectrum_gives_no_result_when_a_harmonic_below_the_highest_does_not_lie_among_the_elements)
+{
+    /* Bins at 100, 110 and 120 Hz and a fundamental of 70 Hz: the first
+     * element is the only one nearest to harmonic 1, 30 Hz above it, and
+     * the other two are nearest to harmonic 2 */
+    double data[6] = {0.3, 0.2, 0.1, 100.0, 110.0, 120.0};
+    double result[6] = {9.0, 9.0, 9.0, 9.0, 9.0, 9.0};
+    double argv[2] = {70.0, 0.0};
+    int n;
+
+    ASSERT_EQ(xtract_harmonic_spectrum(NULL, data, 6, argv, result), XTRACT_NO_RESULT);
+    for (n = 0; n < 3; n++)
+    {
+        ASSERT_EQ(result[n], 0.0);
+        ASSERT_EQ(result[3 + n], XTRACT_EMPTY_FREQUENCY);
+    }
+}
+
 UTEST(vector, harmonic_spectrum_of_one_element_takes_it_only_at_its_own_frequency)
 {
     double data[2] = {0.7, 100.0};
@@ -1649,6 +1667,17 @@ UTEST(scalar, hps_has_no_result_unless_two_fundamentals_have_their_harmonics_in_
     ASSERT_EQ(result, 0.0);
     ASSERT_EQ(xtract_hps(NULL, seven, 14, &HPS_HARMONICS, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 200.0, 1e-9);
+}
+
+UTEST(scalar, hps_has_no_result_when_the_fundamental_it_chooses_is_empty)
+{
+    /* With three harmonics, 7 coefficients fit bins 1 and 2, and bin 5 is a
+     * harmonic of neither, so they score the same and bin 1 is chosen */
+    double data[14] = {0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 100.0, 200.0, 300.0, 400.0, 500.0, 600.0};
+    double result = 999.0;
+
+    ASSERT_EQ(xtract_hps(NULL, data, 14, &HPS_HARMONICS, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
 }
 
 UTEST(scalar, hps_through_xtract_spectrum_finds_the_correct_bin)
@@ -3416,6 +3445,36 @@ UTEST(vector, filterbank_features_reject_a_short_input_and_a_missing_filterbank)
     ASSERT_EQ(xtract_mfcc(xttest_context(), data, 2, f, result), XTRACT_SUCCESS);
     /* The real parts alone leave the covariance of the band of rank 1 */
     ASSERT_EQ(xtract_mmbses(NULL, data, 4, f, result), XTRACT_NO_RESULT);
+    xtract_free_filterbank(f);
+}
+
+UTEST(vector, filterbank_features_have_no_result_and_a_zeroed_output_when_no_filter_passes_any_energy)
+{
+    /* The first filter passes bin 0 and the second passes neither bin */
+    const double gains[4] = {1.0, 0.0, 0.0, 0.0};
+    const double silent[2] = {0.0, 0.0};
+    const double unpassed[2] = {0.0, 3.0};
+    const double *inputs[2] = {silent, unpassed};
+    xtract_filterbank *f = xtract_init_filterbank(4, 2, gains);
+    double result[2];
+    int i;
+
+    ASSERT_TRUE(f != NULL);
+    for (i = 0; i < 2; i++)
+    {
+        result[0] = result[1] = -1.0;
+        ASSERT_EQ(xtract_mel_spectrogram(NULL, inputs[i], 2, f, result), XTRACT_NO_RESULT);
+        ASSERT_TRUE(result[0] == 0.0 && result[1] == 0.0);
+        result[0] = result[1] = -1.0;
+        ASSERT_EQ(xtract_gammatone_spectrogram(NULL, inputs[i], 2, f, result), XTRACT_NO_RESULT);
+        ASSERT_TRUE(result[0] == 0.0 && result[1] == 0.0);
+        result[0] = result[1] = -1.0;
+        ASSERT_EQ(xtract_mfcc(xttest_context(), inputs[i], 2, f, result), XTRACT_NO_RESULT);
+        ASSERT_TRUE(result[0] == 0.0 && result[1] == 0.0);
+        result[0] = result[1] = -1.0;
+        ASSERT_EQ(xtract_gfcc(xttest_context(), inputs[i], 2, f, result), XTRACT_NO_RESULT);
+        ASSERT_TRUE(result[0] == 0.0 && result[1] == 0.0);
+    }
     xtract_free_filterbank(f);
 }
 

@@ -555,6 +555,28 @@ UTEST(stateful, failsafe_f0_falls_back_to_spectral_estimate)
     xtract_context_delete(ctx);
 }
 
+UTEST(stateful, failsafe_f0_has_no_result_when_no_bin_of_the_spectrum_is_above_both_its_neighbours)
+{
+    /* Neither series has a period for xtract_f0 to find. Every magnitude
+     * of the silent one is 0 and the constant one has only that of bin 0. */
+    double silent[FAILSAFE_N] = {0.0};
+    double constant[FAILSAFE_N];
+    double samplerate = 44100.0;
+    double result = -1.0;
+    xtract_context *ctx = xtract_context_new(FAILSAFE_N);
+    int n;
+
+    for (n = 0; n < FAILSAFE_N; n++)
+        constant[n] = 0.5;
+
+    ASSERT_EQ(xtract_failsafe_f0(ctx, silent, FAILSAFE_N, &samplerate, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+    result = -1.0;
+    ASSERT_EQ(xtract_failsafe_f0(ctx, constant, FAILSAFE_N, &samplerate, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+    xtract_context_delete(ctx);
+}
+
 UTEST(stateful, failsafe_f0_fallback_leaves_the_result_untouched_without_a_context)
 {
     double table[FAILSAFE_N];

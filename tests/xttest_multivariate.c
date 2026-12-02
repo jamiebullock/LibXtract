@@ -117,6 +117,17 @@ UTEST(normalised_cross_correlation, of_a_constant_series_has_no_result_and_cross
     ASSERT_EQ(xtract_cross_correlation(NULL, data, 6, NULL, result), XTRACT_SUCCESS);
 }
 
+UTEST(normalised_cross_correlation, of_a_constant_first_series_has_no_result)
+{
+    double data[] = {5.0, 5.0, 5.0, 1.0, 2.0, 3.0};
+    double result[5] = {-1.0, -1.0, -1.0, -1.0, -1.0};
+    int k;
+
+    ASSERT_EQ(xtract_normalised_cross_correlation(NULL, data, 6, NULL, result), XTRACT_NO_RESULT);
+    for (k = 0; k < 5; k++)
+        ASSERT_EQ(result[k], 0.0);
+}
+
 UTEST(normalised_cross_correlation, of_a_constant_series_whose_sum_is_inexact_has_no_result)
 {
     double data[] = {1.0, 2.0, 3.0, 0.1, 0.1, 0.1};
