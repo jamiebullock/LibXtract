@@ -13,6 +13,7 @@ import XtractSpec.Records.Series.spectrum_2048_bins_seed_5
 import XtractSpec.Records.Series.spectrum_of_one_bin
 import XtractSpec.Records.Series.spectrum_with_the_least_amplitude_sum
 import XtractSpec.Records.Series.spectrum_with_a_small_standard_deviation
+import XtractSpec.Records.Series.spectrum_with_small_third_and_fourth_moments
 
 /-!
 # Certified values of the spectral moments
@@ -444,5 +445,13 @@ theorem spectral_skewness_spectrum_of_one_bin_at_the_least_standard_deviation :
 theorem spectral_kurtosis_spectrum_of_one_bin_at_the_least_standard_deviation :
     spectralKurtosis (spectrum_of_one_bin.map (↑) : List ℝ) ((100 : ℚ) : ℝ) ((1 / 44942328371557897693232629769725618340449424473557664318357520289433168951375240783177119330601884005280028469967848339414697442203604155623211857659868531094441973356216371319075554900311523529863270738021251442209537670585615720368478277635206809290837627671146574559986811484619929076208839082406056034304 : ℚ) : ℝ) = ((-3 : ℚ) : ℝ) :=
   eq_of_rat (spectralKurtosis_cast _ _ _) (by decide +kernel)
+
+theorem spectral_skewness_spectrum_with_small_third_and_fourth_moments :
+    |spectralSkewness (spectrum_with_small_third_and_fourth_moments.map (↑) : List ℝ) ((0 : ℚ) : ℝ) ((1 / 2839213766779714416208296124562517712318911565184836172974571090549372219192960637992933791850638927971728600024477257552869537611776 : ℚ) : ℝ) - ((1766847064778384329583297500742918515827483896875618958121606201292619776 : ℚ) : ℝ)| ≤ ((196159429230833773869868419475239575503198607639501078528 : ℚ) : ℝ) :=
+  within_of_rat (spectralSkewness_cast _ _ _) (by decide +kernel)
+
+theorem spectral_kurtosis_spectrum_with_small_third_and_fourth_moments :
+    |spectralKurtosis (spectrum_with_small_third_and_fourth_moments.map (↑) : List ℝ) ((0 : ℚ) : ℝ) ((1 / 2839213766779714416208296124562517712318911565184836172974571090549372219192960637992933791850638927971728600024477257552869537611776 : ℚ) : ℝ) - ((3121748550315992231381597229793166305748598142664971150859156959625371738819765620120306103063491971159826931121406622895447975679288285306290176 : ℚ) : ℝ)| ≤ ((346583711765101857447301773017885462929554634421977071896309947576827663475703202879996800763017447262173901370175446478621769728 : ℚ) : ℝ) :=
+  within_of_rat (spectralKurtosis_cast _ _ _) (by decide +kernel)
 
 end XtractSpec.Records

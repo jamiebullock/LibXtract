@@ -1950,6 +1950,11 @@ static const double series_spectrum_with_a_small_standard_deviation_prefix[4] = 
 
 static const xttest_reference_series series_spectrum_with_a_small_standard_deviation = {.name = "spectrum_with_a_small_standard_deviation", .prefix = series_spectrum_with_a_small_standard_deviation_prefix, .prefix_count = 4, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
+static const double series_spectrum_with_small_third_and_fourth_moments_prefix[4] = {
+    1.7668470647783843e+72, 5.6597994242666952e-73, 0.0, 6.2230152778611417e-61};
+
+static const xttest_reference_series series_spectrum_with_small_third_and_fourth_moments = {.name = "spectrum_with_small_third_and_fourth_moments", .prefix = series_spectrum_with_small_third_and_fourth_moments_prefix, .prefix_count = 4, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
 static const double series_harmonic_spectrum_with_a_zero_prefix[32] = {
     0.0, 0.0, 6.0, 0.0, 3.0, 0.0, 0.0, 1.0,
     2.5, 0.0, 1.5, 0.0, 0.25, 0.0, 2.75, 0.0,
@@ -4122,6 +4127,10 @@ static const double arguments_lean_spectral_moments_66[] = {100.0, 2.22507385850
 static const double expected_lean_spectral_moments_66[] = {0.0};
 static const double arguments_lean_spectral_moments_67[] = {100.0, 2.2250738585072014e-308};
 static const double expected_lean_spectral_moments_67[] = {-3.0};
+static const double arguments_lean_spectral_moments_68[] = {0.0, 3.5221018286841338e-133};
+static const double expected_lean_spectral_moments_68[] = {1.7668470647783843e+72};
+static const double arguments_lean_spectral_moments_69[] = {0.0, 3.5221018286841338e-133};
+static const double expected_lean_spectral_moments_69[] = {3.1217485503159922e+144};
 
 static const xttest_reference_record records_lean_spectral_moments[] = {
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_uneven_spectrum_with_a_zero, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = expected_lean_spectral_moments_0, .expected_count = 1, .tolerance = 0.0},
@@ -4192,9 +4201,11 @@ static const xttest_reference_record records_lean_spectral_moments[] = {
     {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_with_a_small_standard_deviation, .arguments = arguments_lean_spectral_moments_65, .varies = XTTEST_VARIES_THRESHOLD, .expected = expected_lean_spectral_moments_65, .expected_count = 1, .tolerance = 2.0000000000000002e-15},
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_of_one_bin, .arguments = arguments_lean_spectral_moments_66, .varies = XTTEST_VARIES_THRESHOLD, .expected = expected_lean_spectral_moments_66, .expected_count = 1, .tolerance = 0.0},
     {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_of_one_bin, .arguments = arguments_lean_spectral_moments_67, .varies = XTTEST_VARIES_THRESHOLD, .expected = expected_lean_spectral_moments_67, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_with_small_third_and_fourth_moments, .arguments = arguments_lean_spectral_moments_68, .varies = XTTEST_VARIES_THRESHOLD, .expected = expected_lean_spectral_moments_68, .expected_count = 1, .tolerance = 1.4500000000000001e-15},
+    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_with_small_third_and_fourth_moments, .arguments = arguments_lean_spectral_moments_69, .varies = XTTEST_VARIES_THRESHOLD, .expected = expected_lean_spectral_moments_69, .expected_count = 1, .tolerance = 2.0000000000000002e-15},
 };
 
-static const xttest_reference_source source_lean_spectral_moments = {.id = "lean_spectral_moments", .name = "Theorems about the definitions of the spectral moments, checked by Lean", .level = 3, .record_count = 68, .records = records_lean_spectral_moments};
+static const xttest_reference_source source_lean_spectral_moments = {.id = "lean_spectral_moments", .name = "Theorems about the definitions of the spectral moments, checked by Lean", .level = 3, .record_count = 70, .records = records_lean_spectral_moments};
 
 static const double expected_lean_spectral_shape_0[] = {0.375};
 static const double expected_lean_spectral_shape_1[] = {0.34375};

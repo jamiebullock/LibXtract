@@ -41,6 +41,7 @@ from lean_series import (
     LEAST_AMPLITUDE,
     ONE_BIN,
     SMALL_DEVIATION,
+    SMALL_MOMENTS,
     SPECTRUM,
     SPECTRUM_DOWN,
     SPECTRUM_UP,
@@ -86,10 +87,20 @@ NO_DEVIATION = (ONE_BIN, LEAST_AMPLITUDE)
 GIVEN_MEAN = 99.0
 GIVEN_DEVIATION = 1.0
 LEAST_DEVIATION = float.fromhex("0x1p-1022")
+SMALL_MOMENTS_DEVIATION = float.fromhex("0x1p-440")
 
 
 def data(series):
     return f"({series}.map (↑) : List ℝ)"
+
+
+def is_scaled_double(value):
+    """Whether the fraction is a double times a power of two, as a quotient
+    of two fractions of doubles is when it does not round."""
+    odd = abs(value.numerator)
+    while odd and odd % 2 == 0:
+        odd //= 2
+    return value.denominator & (value.denominator - 1) == 0 and odd < 2**53
 
 
 def powers_are_doubles(values, highest):
@@ -202,12 +213,14 @@ def standardised(out, series, doubles, mean, deviation, name=None):
             and all(map(is_double, terms))
             and adds_exactly(terms)
             and adds_exactly(amplitudes)
-            and all(is_double(sum(terms) / total / sigma**divisions) for divisions in range(power + 1))
+            and all(is_scaled_double(sum(terms) / total / sigma**divisions) for divisions in range(power + 1))
+            and is_double(sum(terms) / total / sigma**power)
         )
 
     exact_reason = (
         "each difference from the mean, each power of it and each product with an amplitude is a double; {}; {}; "
-        "the quotient of the two sums is a double, and so is each quotient by the standard deviation after it"
+        "the quotient of the two sums, as fractions of doubles, does not round, nor does each quotient by the "
+        "fraction of the standard deviation after it, and the result is a double"
     )
 
     # The terms of a skewness cancel, and a kurtosis subtracts 3 from a
@@ -229,7 +242,8 @@ def standardised(out, series, doubles, mean, deviation, name=None):
             "cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in "
             f"any order, are M + 5 roundings of a sum of magnitudes that is {rounded_up(factor)} times the "
             "magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the "
-            "division by their sum; the three divisions by the standard deviation"
+            "division by their sum and the three divisions by the standard deviation, each of the fraction of "
+            "a double, which a power of two then scales"
         )
     if roundings is not None:
         expected["spectral_skewness"] = out.rational(
@@ -259,7 +273,8 @@ def standardised(out, series, doubles, mean, deviation, name=None):
             "the difference from the mean, which the fourth power counts four times, the three multiplications "
             "of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, "
             "which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any "
-            "order, the division by their sum and the four divisions by the standard deviation are 2M + 11 "
+            "order, the division by their sum and the four divisions by the standard deviation, each of the "
+            "fraction of a double, which a power of two then scales, are 2M + 11 "
             f"roundings of a ratio that is {rounded_up(factor)} times the magnitude of the result; the "
             "subtraction of 3"
         )
@@ -307,6 +322,11 @@ def main():
             f"{ONE_BIN}_at_the_least_standard_deviation",
         )
     assert least == {"spectral_skewness": 0.0, "spectral_kurtosis": -3.0}
+
+    # A standard deviation whose powers are below the least double, as the
+    # quotient of each sum and the sum of the amplitudes is
+    with out.varying("threshold"):
+        standardised(out, SMALL_MOMENTS, out.shared(SMALL_MOMENTS, *SHARED[SMALL_MOMENTS]), 0.0, SMALL_MOMENTS_DEVIATION)
 
     out.store("spectral_moments", "SpectralMoments", ["SpectralMoments"], "the spectral moments")
 

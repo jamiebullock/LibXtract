@@ -286,6 +286,30 @@ int xtract_spectral_standard_deviation(xtract_context *ctx, const double *data, 
     return XTRACT_SUCCESS;
 }
 
+/* The sum over the total and over `power` factors of the deviation. Each of
+ * the three is divided as a fraction with a magnitude from one half to 1,
+ * and the quotient is then scaled by their powers of two together: the
+ * quotient of the sum and the total, and a power of the deviation, can each
+ * lie outside the range of a double when the sum and the result are in it. */
+static double standardised_moment(const double sum, const double total, const double deviation, int power)
+{
+    int exponent, of_total, of_deviation;
+    double quotient, fraction;
+
+    /* The exponent that the C library gives for a value that is not finite
+     * is unspecified */
+    if (!isfinite(sum) || !isfinite(total) || !isfinite(deviation))
+        return sum / total / deviation;
+
+    quotient = frexp(sum, &exponent) / frexp(total, &of_total);
+    fraction = frexp(deviation, &of_deviation);
+    exponent -= of_total + power * of_deviation;
+    while (power--)
+        quotient /= fraction;
+
+    return ldexp(quotient, exponent);
+}
+
 int xtract_spectral_skewness(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
 {
     const int m = N >> 1;
@@ -329,10 +353,7 @@ int xtract_spectral_skewness(xtract_context *ctx, const double *data, const int 
         return XTRACT_NO_RESULT;
     }
 
-    /* A division for each power of the standard deviation: each quotient
-     * lies between the third moment and the result, and the cube of a
-     * standard deviation below about 1e-108 is 0. */
-    *result = sum / sum_amps / arg1 / arg1 / arg1;
+    *result = standardised_moment(sum, sum_amps, arg1, 3);
 
     return XTRACT_SUCCESS;
 }
@@ -384,10 +405,7 @@ int xtract_spectral_kurtosis(xtract_context *ctx, const double *data, const int 
         return XTRACT_NO_RESULT;
     }
 
-    /* A division for each power of the standard deviation: each quotient
-     * lies between the fourth moment and the result, and the fourth power of
-     * a standard deviation below about 1e-81 is 0. */
-    *result = sum / sum_amps / arg1 / arg1 / arg1 / arg1 - 3.0;
+    *result = standardised_moment(sum, sum_amps, arg1, 4) - 3.0;
 
     return XTRACT_SUCCESS;
 }
