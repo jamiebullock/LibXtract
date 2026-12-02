@@ -13,11 +13,11 @@ A value that is no rational is known by two rationals that it is between.
 product, a quotient, a maximum and a minimum from the pairs of its operands,
 with a theorem for each that the result is between them. `Bounds.outward`
 widens a pair to a count of decimal places, which keeps the fractions of a
-long sum short. A feature whose definition combines
-several logarithms has a theorem for each logarithm, and a lemma of its own
-that takes those to the bounds of its value: rationals, which the kernel
-computes and compares with the expected value. `eachWithin_of_between` does
-that comparison for a list of values, each with bounds of its own.
+long sum short. A feature whose definition combines several logarithms has a
+theorem for each logarithm, and a lemma of its own that takes those to the
+bounds of its value: rationals, which the kernel computes and compares with
+the expected value. `eachWithin_of_between` does that comparison for a list of
+values, each with bounds of its own.
 -/
 
 namespace XtractSpec
@@ -172,40 +172,6 @@ theorem between_of {x : ℝ} {lo hi : ℚ} (lower : (lo : ℝ) ≤ x) (upper : x
 /-- The logarithm of 1 is 0. -/
 theorem between_log_one : Between (Real.log ((1 : ℚ) : ℝ)) (0, 0) := by
   simp [Between]
-
-/-- The logarithm of a rational is between a lower bound of the logarithm of a rational
-below it and an upper bound of the logarithm of a rational above it. -/
-theorem between_log {q below above lo hi : ℚ} (positive : 0 < below)
-    (enclosed : below ≤ q ∧ q ≤ above) (lower : (lo : ℝ) ≤ Real.log (below : ℝ))
-    (upper : Real.log (above : ℝ) ≤ (hi : ℝ)) : Between (Real.log (q : ℝ)) (lo, hi) := by
-  have least : (0 : ℝ) < below := by exact_mod_cast positive
-  have middle : (0 : ℝ) < q := lt_of_lt_of_le least (by exact_mod_cast enclosed.1)
-  exact ⟨le_trans lower (Real.log_le_log least (by exact_mod_cast enclosed.1)),
-    le_trans (Real.log_le_log middle (by exact_mod_cast enclosed.2)) upper⟩
-
-/-- The logarithm of a rational that is between two others, each a number times a power of
-2, is between a lower bound and an upper bound of the logarithms of those. -/
-theorem between_log_scaled {q below above lo hi : ℚ} {e : ℕ} (positive : 0 < below)
-    (enclosed : below * 2 ^ e ≤ q ∧ q ≤ above * 2 ^ e)
-    (lower : (lo : ℝ) ≤ Real.log (below : ℝ) + e * Real.log 2)
-    (upper : Real.log (above : ℝ) + e * Real.log 2 ≤ (hi : ℝ)) :
-    Between (Real.log (q : ℝ)) (lo, hi) := by
-  have product : ∀ m : ℚ, 0 < m →
-      Real.log ((m * 2 ^ e : ℚ) : ℝ) = Real.log (m : ℝ) + e * Real.log 2 := by
-    intro m hm
-    push_cast
-    rw [Real.log_mul (by exact_mod_cast hm.ne') (by positivity), Real.log_pow]
-  have least : (0 : ℚ) < below * 2 ^ e := by positivity
-  have middle : (0 : ℚ) < q := lt_of_lt_of_le least enclosed.1
-  have most : (0 : ℚ) < above :=
-    (mul_pos_iff_of_pos_right (by positivity)).mp (lt_of_lt_of_le middle enclosed.2)
-  constructor
-  · refine le_trans lower ?_
-    rw [← product below positive]
-    exact Real.log_le_log (by exact_mod_cast least) (by exact_mod_cast enclosed.1)
-  · refine le_trans ?_ upper
-    rw [← product above most]
-    exact Real.log_le_log (by exact_mod_cast middle) (by exact_mod_cast enclosed.2)
 
 /-- The sum of each weight times the logarithm of the rational paired with it is between the
 sum of the bounds of those products. -/
