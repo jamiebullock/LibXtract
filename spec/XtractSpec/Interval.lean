@@ -10,8 +10,10 @@ import XtractSpec.Certificate
 
 A value that is no rational is known by two rationals that it is between.
 `Between` states that, and `Bounds` has the pair of a sum, a difference, a
-product and a quotient from the pairs of its operands, with a theorem for
-each that the result is between them. A feature whose definition combines
+product, a quotient, a maximum and a minimum from the pairs of its operands,
+with a theorem for each that the result is between them. `Bounds.outward`
+widens a pair to a count of decimal places, which keeps the fractions of a
+long sum short. A feature whose definition combines
 several logarithms has a theorem for each logarithm, and a lemma of its own
 that takes those to the bounds of its value: rationals, which the kernel
 computes and compares with the expected value. `eachWithin_of_between` does
@@ -49,6 +51,14 @@ def sum (bounds : List (ℚ × ℚ)) : ℚ × ℚ := bounds.foldr add (0, 0)
 
 /-- The bounds of a number limited to the range from 0 to 1. -/
 def unit (a : ℚ × ℚ) : ℚ × ℚ := (max 0 (min 1 a.1), max 0 (min 1 a.2))
+
+def max (a b : ℚ × ℚ) : ℚ × ℚ := (Max.max a.1 b.1, Max.max a.2 b.2)
+
+def min (a b : ℚ × ℚ) : ℚ × ℚ := (Min.min a.1 b.1, Min.min a.2 b.2)
+
+/-- The bounds widened outward to `places` decimal places. -/
+def outward (places : ℕ) (a : ℚ × ℚ) : ℚ × ℚ :=
+  ((⌊a.1 * 10 ^ places⌋ : ℚ) / 10 ^ places, (⌈a.2 * 10 ^ places⌉ : ℚ) / 10 ^ places)
 
 end Bounds
 
@@ -117,6 +127,33 @@ theorem between_unit {x : ℝ} {a : ℚ × ℚ} (hx : Between x a) :
     Between (max 0 (min 1 x)) (Bounds.unit a) := by
   simp only [Between, Bounds.unit, Rat.cast_max, Rat.cast_min, Rat.cast_zero, Rat.cast_one]
   exact ⟨max_le_max le_rfl (min_le_min le_rfl hx.1), max_le_max le_rfl (min_le_min le_rfl hx.2)⟩
+
+theorem between_max {x y : ℝ} {a b : ℚ × ℚ} (hx : Between x a) (hy : Between y b) :
+    Between (max x y) (Bounds.max a b) := by
+  simp only [Between, Bounds.max, Rat.cast_max]
+  exact ⟨max_le_max hx.1 hy.1, max_le_max hx.2 hy.2⟩
+
+theorem between_min {x y : ℝ} {a b : ℚ × ℚ} (hx : Between x a) (hy : Between y b) :
+    Between (min x y) (Bounds.min a b) := by
+  simp only [Between, Bounds.min, Rat.cast_min]
+  exact ⟨min_le_min hx.1 hy.1, min_le_min hx.2 hy.2⟩
+
+theorem between_outward {x : ℝ} {a : ℚ × ℚ} (places : ℕ) (hx : Between x a) :
+    Between x (Bounds.outward places a) := by
+  have scale : (0 : ℚ) < 10 ^ places := by positivity
+  have below : (⌊a.1 * 10 ^ places⌋ : ℚ) / 10 ^ places ≤ a.1 := by
+    rw [div_le_iff₀ scale]
+    exact Int.floor_le _
+  have above : a.2 ≤ (⌈a.2 * 10 ^ places⌉ : ℚ) / 10 ^ places := by
+    rw [le_div_iff₀ scale]
+    exact Int.le_ceil _
+  have first : (Bounds.outward places a).1 ≤ a.1 := by
+    simp only [Bounds.outward]
+    exact below
+  have second : a.2 ≤ (Bounds.outward places a).2 := by
+    simp only [Bounds.outward]
+    exact above
+  exact ⟨le_trans (by exact_mod_cast first) hx.1, le_trans hx.2 (by exact_mod_cast second)⟩
 
 /-- A number between two rationals is within a bound of an expected value that the two are
 within the bound of. -/

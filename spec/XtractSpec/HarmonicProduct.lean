@@ -315,7 +315,7 @@ namespace Bounds
 
 /-- The two of a number limited to half a bin either way. -/
 def half (a : ℚ × ℚ) : ℚ × ℚ :=
-  (max (-(1 / 2)) (min (1 / 2) a.1), max (-(1 / 2)) (min (1 / 2) a.2))
+  (Max.max (-(1 / 2)) (Min.min (1 / 2) a.1), Max.max (-(1 / 2)) (Min.min (1 / 2) a.2))
 
 end Bounds
 
