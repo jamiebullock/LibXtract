@@ -2282,7 +2282,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .description = "Extract mel band spectral entropies from a complex spectrum",
         .source_count = 2,
         .sources = sources_mmbses,
-        .validation_level = 0,
+        .validation_level = 3,
         .tags = XTRACT_TAG_SOUND,
         .data = {XTRACT_SPECTRAL_COMPLEX, XTRACT_UNIT_ANY, 1, accepted_mmbses, 1, "N >= 2 && N % 2 == 0 && N == filterbank_size(filterbank)"},
         .argc = 1,

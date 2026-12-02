@@ -223,6 +223,67 @@
         "reason": "578 roundings, each within 2^-53 relatively: at most 577 times the rounding of the largest centroid: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotient, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point decided by the bounds; a filter that passes no bin gives 0 exactly; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_subband_centroids_of_six_filters_at_16000_hz"
+    },
+    {
+      "feature": "mmbses",
+      "data": "thirty_two_complex_bins_for_the_mel_filterbank",
+      "arguments": {
+        "filterbank": {
+          "transform_size": 64,
+          "sample_rate": 44100.0,
+          "style": 0,
+          "freq_min": 20.0,
+          "freq_max": 20000.0,
+          "n_filters": 13
+        }
+      },
+      "expected": [
+        0.0,
+        -15.987828725554367,
+        -15.987828725554367,
+        -15.987828725554367,
+        0.9164999904086939,
+        0.5082689922996426,
+        0.6686803047354848,
+        1.145634682948214,
+        1.6086378086584474,
+        1.220815521127152,
+        2.0339979690042114,
+        1.7284502399239265,
+        1.8439176096430487
+      ],
+      "tolerance": {
+        "relative": 3.07e-13,
+        "reason": "2761 roundings, each within 2^-53 relatively: at most 2760 times the rounding of the largest entropy: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotients by the count of the bins, the square roots, the correlation and one less its square, the logarithms, the floor and the constant, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point, of one less the square of a correlation with its threshold, of two log determinants and of a log determinant with the floor decided by the bounds; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.mmbses_of_equal_gain_at_44100_hz"
+    },
+    {
+      "feature": "mmbses",
+      "data": "thirty_two_complex_bins_for_the_mel_filterbank",
+      "arguments": {
+        "filterbank": {
+          "transform_size": 64,
+          "sample_rate": 16000.0,
+          "style": 1,
+          "freq_min": 0.0,
+          "freq_max": 8000.0,
+          "n_filters": 6
+        }
+      },
+      "expected": [
+        1.8771144559052682,
+        0.9540337634882431,
+        0.32990993024626736,
+        -0.4609069837260377,
+        -0.890620264433719,
+        -1.6779376380512672
+      ],
+      "tolerance": {
+        "relative": 1.44e-13,
+        "reason": "1297 roundings, each within 2^-53 relatively: at most 1296 times the rounding of the largest entropy: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotients by the count of the bins, the square roots, the correlation and one less its square, the logarithms, the floor and the constant, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point, of one less the square of a correlation with its threshold, of two log determinants and of a log determinant with the floor decided by the bounds; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.mmbses_of_six_filters_at_16000_hz"
     }
   ]
 }

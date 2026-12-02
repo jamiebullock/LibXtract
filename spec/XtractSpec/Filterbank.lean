@@ -31,6 +31,14 @@ each frequency of a spectrum of amplitudes then frequencies times the gain and
 the amplitude, over the sum of the gain times the amplitude, and 0 where that
 sum is 0.
 
+The definition of `mmbses`: for each filter, the logarithm of 2πe and half the
+logarithm of the determinant of the covariance of the real and the imaginary
+parts of the bins that it passes of a complex spectrum, each times the gain,
+taken as at least 2 to the power -52 of the largest; 0 for a filter that
+passes no bin, and for every filter where no determinant is above 0, where the
+library gives no result. The kernel decides from the bounds of the gains which
+bins a filter passes.
+
 The filters are triangles on points equally spaced on the mel scale. A point
 is 700 times one less than the exponential of a mel over 1127, and a mel is
 1127 times the logarithm of one more than a frequency over 700, so the
@@ -645,17 +653,228 @@ theorem spectralSubbandCentroids_within {size : ℕ} {rate low high : ℚ} {styl
     (between_triangles (fun _ hi => between_melPoint hlow hhigh (by omega) hr hi) increasing) qs
     hd.1) hd.2
 
+/-! ## Band entropies of a complex spectrum -/
+
+/-- The count of the bins that a filter passes: those where its gain is not 0. -/
+noncomputable def passed (g : List ℝ) : ℕ := g.countP fun w => w ≠ 0
+
+/-- The determinant of the covariance of the real and the imaginary parts of the bins that a
+filter passes, each times the gain: each second moment is a sum over the bins over their
+count. -/
+noncomputable def determinant (g : List ℝ) (ps : List (ℝ × ℝ)) : ℝ :=
+  (List.zipWith (fun w p => w * p.1 * (w * p.1)) g ps).sum / passed g *
+      ((List.zipWith (fun w p => w * p.2 * (w * p.2)) g ps).sum / passed g) -
+    (List.zipWith (fun w p => w * p.1 * (w * p.2)) g ps).sum / passed g *
+      ((List.zipWith (fun w p => w * p.1 * (w * p.2)) g ps).sum / passed g)
+
+/-- The largest determinant of the filters, or 0. -/
+noncomputable def largestDeterminant (gains : List (List ℝ)) (xs : List ℝ) : ℝ :=
+  (gains.map fun g => determinant g (bins xs)).foldr max 0
+
+/-- The entropy of the bins that each filter passes of a complex spectrum, of real parts then
+imaginary parts, taken as a Gaussian of two variables: the logarithm of 2πe and half the
+logarithm of the determinant, taken as at least 2 to the power -52 of the largest; 0 for a
+filter that passes no bin, and for every filter where no determinant is above 0. -/
+noncomputable def bandEntropies (gains : List (List ℝ)) (xs : List ℝ) : List ℝ :=
+  if 0 < largestDeterminant gains xs then
+    gains.map fun g =>
+      if passed g = 0 then 0
+      else Real.log (2 * Real.pi * Real.exp 1) + 1 / 2 * Real.log
+        (max (determinant g (bins xs)) (largestDeterminant gains xs / 2 ^ 52))
+  else List.replicate gains.length 0
+
+/-- The band entropies of a complex spectrum that the mel filterbank gives. -/
+noncomputable def mmbses (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count : ℕ)
+    (xs : List ℝ) : List ℝ :=
+  bandEntropies (melFilterbank size rate style low high count) xs
+
+/-- The count of the bounds that are not those of 0. -/
+def passedBounds (gb : List (ℚ × ℚ)) : ℕ := gb.countP fun b => b ≠ (0, 0)
+
+theorem passed_eq {g : List ℝ} {gb : List (ℚ × ℚ)} (h : List.Forall₂ Between g gb)
+    (decided : ∀ b ∈ gb, b = (0, 0) ∨ 0 < b.1) : passed g = passedBounds gb := by
+  induction h with
+  | nil => rfl
+  | @cons w b rest bs head _ ih =>
+    have tail := ih fun c member => decided c (List.mem_cons_of_mem _ member)
+    unfold passed passedBounds at *
+    rw [List.countP_cons, List.countP_cons, tail]
+    rcases decided b (by simp) with zero | positive
+    · have none : w = 0 := by
+        have lower := head.1
+        have upper := head.2
+        rw [zero] at lower upper
+        push_cast at lower upper
+        linarith
+      simp [none, zero]
+    · have some : w ≠ 0 := (lt_of_lt_of_le (by exact_mod_cast positive) head.1).ne'
+      have other : b ≠ (0, 0) := fun same => by simp [same] at positive
+      simp [some, other]
+
+/-- The bounds of a second moment's sum, from the bounds of the gains. -/
+def momentBounds (gb : List (ℚ × ℚ)) (ps : List (ℚ × ℚ)) (first second : ℚ × ℚ → ℚ) : ℚ × ℚ :=
+  Bounds.outward 40 (Bounds.sum (List.zipWith (fun b p =>
+    Bounds.mul (Bounds.mul b (Bounds.exactly (first p))) (Bounds.mul b (Bounds.exactly (second p))))
+    gb ps))
+
+/-- The bounds of the determinant of a filter, from the bounds of its gains. -/
+def determinantBounds (gb : List (ℚ × ℚ)) (ps : List (ℚ × ℚ)) : ℚ × ℚ :=
+  if passedBounds gb = 0 then Bounds.exactly 0
+  else
+    Bounds.sub
+      (Bounds.mul (Bounds.div (momentBounds gb ps Prod.fst Prod.fst) (Bounds.exactly (passedBounds gb)))
+        (Bounds.div (momentBounds gb ps Prod.snd Prod.snd) (Bounds.exactly (passedBounds gb))))
+      (Bounds.mul (Bounds.div (momentBounds gb ps Prod.fst Prod.snd) (Bounds.exactly (passedBounds gb)))
+        (Bounds.div (momentBounds gb ps Prod.fst Prod.snd) (Bounds.exactly (passedBounds gb))))
+
+theorem between_moment {g : List ℝ} {gb : List (ℚ × ℚ)} (h : List.Forall₂ Between g gb)
+    (ps : List (ℚ × ℚ)) (first second : ℚ × ℚ → ℚ) (f s : ℝ × ℝ → ℝ)
+    (hf : ∀ p : ℚ × ℚ, f ((p.1 : ℝ), (p.2 : ℝ)) = (first p : ℝ))
+    (hs : ∀ p : ℚ × ℚ, s ((p.1 : ℝ), (p.2 : ℝ)) = (second p : ℝ)) :
+    Between (List.zipWith (fun w p => w * f p * (w * s p)) g (ps.map (Prod.map (↑) (↑)))).sum
+      (momentBounds gb ps first second) := by
+  refine between_outward 40 (between_sum (between_zipWith_bins h ps fun _ _ p hg => ?_))
+  rw [hf, hs]
+  exact between_mul (between_mul hg (between_exactly _)) (between_mul hg (between_exactly _))
+
+theorem between_determinant {g : List ℝ} {gb : List (ℚ × ℚ)} (h : List.Forall₂ Between g gb)
+    (decided : ∀ b ∈ gb, b = (0, 0) ∨ 0 < b.1) (ps : List (ℚ × ℚ)) :
+    Between (determinant g (ps.map (Prod.map (↑) (↑)))) (determinantBounds gb ps) := by
+  have count := passed_eq h decided
+  unfold determinant determinantBounds
+  rw [count]
+  by_cases none : passedBounds gb = 0
+  · simp only [none, ↓reduceIte, Nat.cast_zero, div_zero, mul_zero, sub_zero]
+    have := between_exactly 0
+    push_cast at this
+    exact this
+  · simp only [none, ↓reduceIte]
+    have positive : 0 < (Bounds.exactly (passedBounds gb : ℚ)).1 := by
+      simp only [Bounds.exactly]
+      exact_mod_cast Nat.pos_of_ne_zero none
+    have scale : Between ((passedBounds gb : ℕ) : ℝ) (Bounds.exactly (passedBounds gb : ℚ)) := by
+      have := between_exactly (passedBounds gb : ℚ)
+      push_cast at this
+      exact this
+    have xx := between_moment h ps Prod.fst Prod.fst Prod.fst Prod.fst (fun _ => rfl) (fun _ => rfl)
+    have yy := between_moment h ps Prod.snd Prod.snd Prod.snd Prod.snd (fun _ => rfl) (fun _ => rfl)
+    have xy := between_moment h ps Prod.fst Prod.snd Prod.fst Prod.snd (fun _ => rfl) (fun _ => rfl)
+    exact between_sub (between_mul (between_div xx scale positive) (between_div yy scale positive))
+      (between_mul (between_div xy scale positive) (between_div xy scale positive))
+
+/-- The bounds of 2π. -/
+def twoPiBounds : ℚ × ℚ := Bounds.mul (Bounds.exactly 2) piBounds
+
+/-- The bounds of 2 to the power -52 of the largest determinant. -/
+def determinantFloor (gains : List (List (ℚ × ℚ))) (ps : List (ℚ × ℚ)) : ℚ × ℚ :=
+  Bounds.div ((gains.map fun gb => determinantBounds gb ps).foldr Bounds.max (Bounds.exactly 0))
+    (Bounds.exactly (2 ^ 52))
+
+/-- The bounds of each band entropy, from the bounds of the gains. -/
+def bandEntropyBounds (gains : List (List (ℚ × ℚ))) (ps : List (ℚ × ℚ)) : List (ℚ × ℚ) :=
+  gains.map fun gb =>
+    if passedBounds gb = 0 then Bounds.exactly 0
+    else Bounds.add (Bounds.add (Bounds.logarithm twoPiBounds) (Bounds.exactly 1))
+      (Bounds.mul (Bounds.exactly (1 / 2))
+        (Bounds.logarithm (Bounds.max (determinantBounds gb ps) (determinantFloor gains ps))))
+
+/-- Each gain is 0 or has a lower bound above 0, the lower bounds of the largest determinant,
+of every determinant taken as at least the floor and of 2π are above 0, and the bounds of the
+band entropies are within the expected values. -/
+def BandEntropyCertificate (gains : List (List (ℚ × ℚ))) (ps : List (ℚ × ℚ))
+    (expected : List (ℚ × ℚ)) : Prop :=
+  (∀ gb ∈ gains, ∀ b ∈ gb, b = (0, 0) ∨ 0 < b.1) ∧
+    0 < ((gains.map fun gb => determinantBounds gb ps).foldr Bounds.max (Bounds.exactly 0)).1 ∧
+    (∀ gb ∈ gains, 0 < (Bounds.max (determinantBounds gb ps) (determinantFloor gains ps)).1) ∧
+    0 < twoPiBounds.1 ∧ BoundsWithin (bandEntropyBounds gains ps) expected
+
+instance (gains : List (List (ℚ × ℚ))) (ps : List (ℚ × ℚ)) (expected : List (ℚ × ℚ)) :
+    Decidable (BandEntropyCertificate gains ps expected) := by
+  unfold BandEntropyCertificate
+  infer_instance
+
+theorem log_two_pi_e : Real.log (2 * Real.pi * Real.exp 1) = Real.log (2 * Real.pi) + 1 := by
+  rw [Real.log_mul (by positivity) (Real.exp_pos 1).ne', Real.log_exp]
+
+theorem bandEntropies_within {gains : List (List ℝ)} {bounds : List (List (ℚ × ℚ))}
+    {qs : List ℚ} {expected : List (ℚ × ℚ)}
+    (h : List.Forall₂ (List.Forall₂ Between) gains bounds)
+    (hd : BandEntropyCertificate bounds (bins qs) expected) :
+    EachWithin (bandEntropies gains (qs.map (↑) : List ℝ)) expected := by
+  obtain ⟨decided, largest, positive, twoPi, within⟩ := hd
+  have pairs : bins (qs.map (↑) : List ℝ) = (bins qs).map (Prod.map (↑) (↑)) := bins_map _ _
+  have dets : List.Forall₂ Between (gains.map fun g => determinant g (bins (qs.map (↑) : List ℝ)))
+      (bounds.map fun gb => determinantBounds gb (bins qs)) := by
+    rw [pairs, List.forall₂_map_left_iff, List.forall₂_map_right_iff]
+    exact forall₂_of_mem_right h fun _ gb hg member =>
+      between_determinant hg (decided gb member) (bins qs)
+  have top := between_foldr_max dets
+  have above : 0 < largestDeterminant gains (qs.map (↑) : List ℝ) :=
+    lt_of_lt_of_le (by exact_mod_cast largest) top.1
+  have power : Between ((2 : ℝ) ^ 52) (Bounds.exactly (2 ^ 52)) := by
+    have := between_exactly (2 ^ 52)
+    push_cast at this
+    exact this
+  have floor : Between (largestDeterminant gains (qs.map (↑) : List ℝ) / 2 ^ 52)
+      (determinantFloor bounds (bins qs)) :=
+    between_div top power (by norm_num [Bounds.exactly])
+  have constant : Between (Real.log (2 * Real.pi * Real.exp 1))
+      (Bounds.add (Bounds.logarithm twoPiBounds) (Bounds.exactly 1)) := by
+    rw [log_two_pi_e]
+    have one := between_exactly 1
+    push_cast at one
+    exact between_add (between_logarithm (between_mul (by
+      have := between_exactly 2
+      push_cast at this
+      exact this) between_pi) twoPi) one
+  have half : Between (1 / 2 : ℝ) (Bounds.exactly (1 / 2)) := by
+    have := between_exactly (1 / 2)
+    push_cast at this
+    exact this
+  unfold bandEntropies
+  simp only [above, ↓reduceIte]
+  refine eachWithin_of_between ?_ within
+  unfold bandEntropyBounds
+  rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff]
+  refine forall₂_of_mem_right h fun g gb hg member => ?_
+  rw [passed_eq hg (decided gb member)]
+  by_cases none : passedBounds gb = 0
+  · simp only [none, ↓reduceIte]
+    have := between_exactly 0
+    push_cast at this
+    exact this
+  · simp only [none, ↓reduceIte]
+    have det := between_determinant hg (decided gb member) (bins qs)
+    rw [← pairs] at det
+    exact between_add constant (between_mul half
+      (between_logarithm (between_max det floor) (positive gb member)))
+
+/-- The band entropies of a complex spectrum that the mel filterbank gives are within the
+expected values when the bounds that the certificate of its points gives are. -/
+theorem mmbses_within {size : ℕ} {rate low high : ℚ} {style count : ℕ} {qs : List ℚ}
+    {roots expected : List (ℚ × ℚ)} (hlow : 0 ≤ low) (hhigh : 0 ≤ high)
+    (hr : RootsCertificate (1 + low / 700) (1 + high / 700) (count + 1) roots)
+    (increasing : ∀ i < count + 1, (pointAt roots i).2 < (pointAt roots (i + 1)).1)
+    (hd : BandEntropyCertificate (trianglesBounds (pointAt roots) style size rate count) (bins qs)
+      expected) :
+    EachWithin (mmbses size (rate : ℝ) style (low : ℝ) (high : ℝ) count (qs.map (↑))) expected :=
+  bandEntropies_within
+    (between_triangles (fun _ hi => between_melPoint hlow hhigh (by omega) hr hi) increasing) hd
+
 /-!
 ## Invariance
 
-The laws that `invariance` states for `mel_spectrogram`, `mfcc` and
-`spectral_subband_centroids` in `src/features.json`: the data times a level
-above 0 times every energy and the floor by it, which adds the logarithm of
-the level to each log energy, and to each cepstral coefficient the logarithm
-times that coefficient of the cosine transform of ones; the amplitudes of a
-spectrum times a level other than 0 times both sums of a centroid by it, and
-leave the centroid. They hold for any gains, and the first two for data that
-has a result.
+The laws that `invariance` states for `mel_spectrogram`, `mfcc`,
+`spectral_subband_centroids` and `mmbses` in `src/features.json`: the data
+times a level above 0 times every energy and the floor by it, which adds the
+logarithm of the level to each log energy, and to each cepstral coefficient
+the logarithm times that coefficient of the cosine transform of ones; the
+amplitudes of a spectrum times a level other than 0 times both sums of a
+centroid by it, and leave the centroid; a complex spectrum times a level other
+than 0 times every determinant and the floor by the fourth power of the level,
+which adds twice the logarithm of its magnitude to the entropy of each filter
+that passes a bin. They hold for any gains, and all but the centroids for data
+that has a result.
 -/
 
 theorem energies_scale (gains : List (List ℝ)) (ps : List ℝ) (level : ℝ) :
@@ -781,5 +1000,76 @@ theorem spectralSubbandCentroids_level (size : ℕ) (rate : ℝ) (style : ℕ) (
     spectralSubbandCentroids size rate style low high count (amplitudesTimes level xs) =
       spectralSubbandCentroids size rate style low high count xs :=
   subbandCentroids_level _ _ h
+
+theorem pairSum_scale (g : List ℝ) (ps : List (ℝ × ℝ)) (level : ℝ) (f : ℝ → ℝ × ℝ → ℝ)
+    (quadratic : ∀ w (p : ℝ × ℝ), f w (level * p.1, level * p.2) = level ^ 2 * f w p) :
+    (List.zipWith f g (ps.map (Prod.map (level * ·) (level * ·)))).sum =
+      level ^ 2 * (List.zipWith f g ps).sum := by
+  induction g generalizing ps with
+  | nil => simp
+  | cons w rest ih =>
+    cases ps with
+    | nil => simp
+    | cons p others =>
+      simp only [List.map_cons, List.zipWith_cons_cons, List.sum_cons, ih]
+      rw [show Prod.map (level * ·) (level * ·) p = (level * p.1, level * p.2) from rfl,
+        quadratic]
+      ring
+
+theorem determinant_scale (g : List ℝ) (ps : List (ℝ × ℝ)) (level : ℝ) :
+    determinant g (ps.map (Prod.map (level * ·) (level * ·))) = level ^ 4 * determinant g ps := by
+  unfold determinant
+  rw [pairSum_scale g ps level (fun w p => w * p.1 * (w * p.1)) (fun _ _ => by ring),
+    pairSum_scale g ps level (fun w p => w * p.2 * (w * p.2)) (fun _ _ => by ring),
+    pairSum_scale g ps level (fun w p => w * p.1 * (w * p.2)) (fun _ _ => by ring)]
+  ring
+
+/-- `level`: log. -/
+theorem bandEntropies_level (gains : List (List ℝ)) (xs : List ℝ) {level : ℝ} (h : level ≠ 0)
+    (result : 0 < largestDeterminant gains xs) :
+    bandEntropies gains (xs.map (level * ·)) =
+      List.zipWith (fun e g => if passed g = 0 then e else e + 2 * Real.log |level|)
+        (bandEntropies gains xs) gains := by
+  have pairs : bins (xs.map (level * ·)) = (bins xs).map (Prod.map (level * ·) (level * ·)) :=
+    bins_map _ _
+  have power : 0 < level ^ 4 := by positivity
+  have largest : largestDeterminant gains (xs.map (level * ·)) =
+      level ^ 4 * largestDeterminant gains xs := by
+    unfold largestDeterminant
+    have each : (gains.map fun g => determinant g (bins (xs.map (level * ·)))) =
+        (gains.map fun g => determinant g (bins xs)).map (level ^ 4 * ·) := by
+      rw [List.map_map]
+      apply List.map_congr_left
+      intro g _
+      rw [pairs, determinant_scale]
+      rfl
+    rw [each, foldr_max_scale _ power.le]
+  have scaled : 0 < largestDeterminant gains (xs.map (level * ·)) := by
+    rw [largest]
+    positivity
+  unfold bandEntropies
+  simp only [scaled, result, ↓reduceIte]
+  rw [List.zipWith_map_left, List.zipWith_self]
+  apply List.map_congr_left
+  intro g _
+  by_cases none : passed g = 0
+  · simp [none]
+  · have floor : 0 < largestDeterminant gains xs / 2 ^ 52 := by positivity
+    have taken : 0 < max (determinant g (bins xs)) (largestDeterminant gains xs / 2 ^ 52) :=
+      lt_of_lt_of_le floor (le_max_right _ _)
+    simp only [none, ↓reduceIte]
+    rw [pairs, determinant_scale, largest, mul_div_assoc, ← mul_max_of_nonneg _ _ power.le,
+      Real.log_mul power.ne' taken.ne', Real.log_pow, Real.log_abs]
+    push_cast
+    ring
+
+/-- `level`: log. -/
+theorem mmbses_level (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count : ℕ) (xs : List ℝ)
+    {level : ℝ} (h : level ≠ 0)
+    (result : 0 < largestDeterminant (melFilterbank size rate style low high count) xs) :
+    mmbses size rate style low high count (xs.map (level * ·)) =
+      List.zipWith (fun e g => if passed g = 0 then e else e + 2 * Real.log |level|)
+        (mmbses size rate style low high count xs) (melFilterbank size rate style low high count) :=
+  bandEntropies_level _ _ h result
 
 end XtractSpec
