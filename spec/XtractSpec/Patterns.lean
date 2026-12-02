@@ -25,7 +25,8 @@ neighbour. A diagonal neighbour lies `√2 / 2` along both axes, so its
 difference from the element is a rational plus a rational times `√2`, and
 whether that is at least zero is decided by comparing squares of rationals.
 `localBinaryPatterns_cast` shows the result at a grid of rationals to be the
-rationals that those comparisons give, which the kernel computes.
+rationals that those comparisons give, and `localBinaryPatterns_rows` has
+the kernel compute them a row at a time.
 
 A theorem here is about the exact value of the definition at a grid of
 doubles. The library rounds each difference and each sum that it compares
@@ -436,6 +437,151 @@ theorem localBinaryPatterns_cast (xs : List ℚ) (width : ℕ) :
   congr 1
   funext row column
   exact aroundAtOrAbove_cast xs width row column
+
+/-!
+### Evaluation by rows
+
+`aroundAtOrAboveRat` finds each value by its index in the grid, which takes the kernel as many
+steps as the index. `classesByRows` takes the rows of the grid three at a time and the values of
+each row three at a time, so the kernel's work grows with the count of the values.
+-/
+
+/-- Each element of a list with the two that follow it. -/
+def triples {α : Type*} (xs : List α) : List (α × α × α) :=
+  xs.zip ((xs.drop 1).zip (xs.drop 2))
+
+theorem triples_eq_map {α : Type*} (xs : List α) (d : α) :
+    triples xs = (List.range (xs.length - 2)).map fun i =>
+      (xs.getD i d, xs.getD (i + 1) d, xs.getD (i + 2) d) := by
+  apply List.ext_getElem
+  · simp only [triples, List.length_zip, List.length_drop, List.length_map, List.length_range]
+    omega
+  · intro i h1 h2
+    simp only [triples, List.length_zip, List.length_drop] at h1
+    simp only [triples, List.getElem_zip, List.getElem_drop, List.getElem_map, List.getElem_range]
+    rw [List.getD_eq_getElem _ _ (by omega), List.getD_eq_getElem _ _ (by omega),
+      List.getD_eq_getElem _ _ (by omega)]
+    simp only [Nat.add_comm]
+
+/-- The first rows of a grid of the width given, to the count given. -/
+def gridRows {α : Type*} (width : ℕ) : ℕ → List α → List (List α)
+  | 0, _ => []
+  | count + 1, xs => xs.take width :: gridRows width count (xs.drop width)
+
+theorem length_gridRows {α : Type*} (width count : ℕ) (xs : List α) :
+    (gridRows width count xs).length = count := by
+  induction count generalizing xs with
+  | zero => rfl
+  | succ count ih => simp [gridRows, ih]
+
+theorem gridRows_getD {α : Type*} (width : ℕ) {count row : ℕ} (xs : List α) (h : row < count) :
+    (gridRows width count xs).getD row [] = (xs.drop (row * width)).take width := by
+  induction count generalizing xs row with
+  | zero => omega
+  | succ count ih =>
+    cases row with
+    | zero => simp [gridRows]
+    | succ row =>
+      simp only [gridRows, List.getD_cons_succ]
+      rw [ih _ (by omega), List.drop_drop]
+      congr 2
+      ring
+
+private theorem zip_map_three {α β γ δ : Type*} (xs : List α) (f : α → β) (g : α → γ) (h : α → δ) :
+    (xs.map f).zip ((xs.map g).zip (xs.map h)) = xs.map fun a => (f a, g a, h a) := by
+  induction xs with
+  | nil => rfl
+  | cons a xs ih => simp [ih]
+
+/-- The value in a row and a column of a grid is the value at the column in the row of
+`gridRows`. -/
+theorem gridAt_rows (xs : List ℚ) (width : ℕ) {row column : ℕ}
+    (hr : row < xs.length / width) (hc : column < width) :
+    gridAt xs width (row : ℤ) (column : ℤ) =
+      ((gridRows width (xs.length / width) xs).getD row []).getD column 0 := by
+  have inside : (0 : ℤ) ≤ (row : ℤ) ∧ (0 : ℤ) ≤ (column : ℤ) ∧ (column : ℤ) < (width : ℤ) :=
+    ⟨Int.natCast_nonneg _, Int.natCast_nonneg _, by exact_mod_cast hc⟩
+  rw [gridRows_getD _ _ hr]
+  simp only [gridAt, inside, and_self, ↓reduceIte, Int.toNat_natCast, List.getD_eq_getElem?_getD,
+    List.getElem?_take, hc, List.getElem?_drop]
+
+private theorem length_gridRow (xs : List ℚ) (width : ℕ) {row : ℕ} (hr : row < xs.length / width) :
+    ((gridRows width (xs.length / width) xs).getD row []).length = width := by
+  have whole : xs.length / width * width ≤ xs.length := Nat.div_mul_le_self _ _
+  have next : (row + 1) * width ≤ xs.length / width * width := Nat.mul_le_mul_right _ hr
+  rw [gridRows_getD _ _ hr, List.length_take, List.length_drop]
+  have : (row + 1) * width = row * width + width := by ring
+  omega
+
+/-- The comparisons of an element with its eight neighbours, from the element with the one
+before it and the one after it in its row, and the three above and the three below those. -/
+def aroundOfRows (above centre below : ℚ × ℚ × ℚ) : List Bool :=
+  let from_centre := fun (value : ℚ) => value - centre.2.1
+  [decide (0 ≤ from_centre centre.2.2),
+    diagonalAtOrAbove (from_centre above.2.1 + from_centre centre.2.2) (from_centre above.2.2),
+    decide (0 ≤ from_centre above.2.1),
+    diagonalAtOrAbove (from_centre above.2.1 + from_centre centre.1) (from_centre above.1),
+    decide (0 ≤ from_centre centre.1),
+    diagonalAtOrAbove (from_centre below.2.1 + from_centre centre.1) (from_centre below.1),
+    decide (0 ≤ from_centre below.2.1),
+    diagonalAtOrAbove (from_centre below.2.1 + from_centre centre.2.2) (from_centre below.2.2)]
+
+/-- The class of each element of a grid of rationals with a neighbour on every side, by rows. -/
+def classesByRows (xs : List ℚ) (width : ℕ) : List ℕ :=
+  (triples (gridRows width (xs.length / width) xs)).flatMap fun rows =>
+    ((triples rows.1).zip ((triples rows.2.1).zip (triples rows.2.2))).map fun window =>
+      patternClass (aroundOfRows window.1 window.2.1 window.2.2)
+
+theorem classesByRows_eq (xs : List ℚ) (width : ℕ) :
+    classesByRows xs width = (interior xs.length width).map fun centre =>
+      patternClass (aroundAtOrAboveRat xs width centre.1 centre.2) := by
+  unfold classesByRows interior
+  rw [triples_eq_map _ [], length_gridRows, List.flatMap_map, List.map_flatMap]
+  apply List.flatMap_congr
+  intro y hy
+  have hy' : y + 2 < xs.length / width := by
+    have := List.mem_range.mp hy
+    omega
+  rw [triples_eq_map _ (0 : ℚ), triples_eq_map _ (0 : ℚ), triples_eq_map _ (0 : ℚ),
+    length_gridRow xs width (show y < _ by omega), length_gridRow xs width (show y + 1 < _ by omega),
+    length_gridRow xs width hy', zip_map_three, List.map_map, List.map_map]
+  apply List.map_congr_left
+  intro x hx
+  have hx' : x + 2 < width := by
+    have := List.mem_range.mp hx
+    omega
+  have at_ : ∀ i j : ℕ, i < 3 → j < 3 →
+      gridAt xs width ((y + i : ℕ) : ℤ) ((x + j : ℕ) : ℤ) =
+        ((gridRows width (xs.length / width) xs).getD (y + i) []).getD (x + j) 0 :=
+    fun i j hi hj => gridAt_rows xs width (by omega) (by omega)
+  have r0 : ((y : ℤ) + 1 + -1) = ((y + 0 : ℕ) : ℤ) := by push_cast; ring
+  have r1 : ((y : ℤ) + 1 + 0) = ((y + 1 : ℕ) : ℤ) := by push_cast; ring
+  have r2 : ((y : ℤ) + 1 + 1) = ((y + 2 : ℕ) : ℤ) := by push_cast; ring
+  have r : ((y : ℤ) + 1) = ((y + 1 : ℕ) : ℤ) := by push_cast; ring
+  have c0 : ((x : ℤ) + 1 + -1) = ((x + 0 : ℕ) : ℤ) := by push_cast; ring
+  have c1 : ((x : ℤ) + 1 + 0) = ((x + 1 : ℕ) : ℤ) := by push_cast; ring
+  have c2 : ((x : ℤ) + 1 + 1) = ((x + 2 : ℕ) : ℤ) := by push_cast; ring
+  have c : ((x : ℤ) + 1) = ((x + 1 : ℕ) : ℤ) := by push_cast; ring
+  simp only [Function.comp_apply, aroundOfRows, aroundAtOrAboveRat]
+  simp only [r0, r1, r2, c0, c1, c2]
+  simp only [r, c]
+  simp only [at_ 0 0 (by omega) (by omega), at_ 0 1 (by omega) (by omega),
+    at_ 0 2 (by omega) (by omega), at_ 1 0 (by omega) (by omega), at_ 1 1 (by omega) (by omega),
+    at_ 1 2 (by omega) (by omega), at_ 2 0 (by omega) (by omega), at_ 2 1 (by omega) (by omega),
+    at_ 2 2 (by omega) (by omega)]
+  rfl
+
+/-- The share of each class from 0 to 9 among the classes that `classesByRows` gives. -/
+def sharesByRows (xs : List ℚ) (width : ℕ) : List ℚ :=
+  (List.range 10).map fun (c : ℕ) =>
+    (((classesByRows xs width).count c : ℕ) : ℚ) /
+      (((width - 2) * (xs.length / width - 2) : ℕ) : ℚ)
+
+/-- The shares at a grid of rationals are those that the classes by rows give. -/
+theorem localBinaryPatterns_rows (xs : List ℚ) (width : ℕ) :
+    localBinaryPatterns (xs.map (↑) : List ℝ) width = (sharesByRows xs width).map (↑) := by
+  rw [localBinaryPatterns_cast, sharesByRows, classesByRows_eq]
+  rfl
 
 /-!
 ## The order of the neighbours
