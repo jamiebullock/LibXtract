@@ -773,9 +773,9 @@ class Certificates:
                 "prefix, then its cycle taken a number of times. Every value is the double nearest the stored "
                 "decimal. "
             )
-            if self.shares_series:
-                text += f"`{SHARED_SERIES}.lean` has the series that other modules take too. "
-        else:
+        if self.shares_series:
+            text += f"`{SHARED_SERIES}.lean` has the series that other modules take too. "
+        if not self.stores_series and not self.shares_series:
             text += "A record gives its arguments and no data, and every argument is the double nearest its decimal. "
         text += "Each theorem is about the expected value of one record."
         header = HEADER.format(
