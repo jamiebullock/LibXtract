@@ -16,6 +16,7 @@ import re
 import subprocess
 import tempfile
 import textwrap
+from contextlib import contextmanager
 from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal, getcontext, localcontext
 from fractions import Fraction
 
@@ -550,6 +551,21 @@ class Certificates:
         self.shared_series = []
         self.limits = {}
         self.bounds_logarithms = False
+        self.varies = None
+        self.setting = None
+
+    @contextmanager
+    def varying(self, varies, setting=None):
+        """The records added inside state `varies` as what they vary from
+        the record of their feature that varies nothing, and for "setting"
+        the name of the setting. A record without data states a threshold
+        or a setting and nothing else, since the rest is about the data."""
+        outer = self.varies, self.setting
+        self.varies, self.setting = varies, setting
+        try:
+            yield
+        finally:
+            self.varies, self.setting = outer
 
     def series(self, name, prefix, cycle, repeats):
         """Defines the series in Lean, and stores it when the records are
@@ -582,6 +598,10 @@ class Certificates:
             record["data"] = series
         if arguments:
             record["arguments"] = arguments
+        if self.varies and (takes_data or self.varies in ("threshold", "setting")):
+            record["varies"] = self.varies
+            if self.setting:
+                record["setting"] = self.setting
         record["expected"] = expected if isinstance(expected, list) else [expected]
         record["tolerance"] = tolerance(roundings, reason, exact)
         record["call"] = f"theorem XtractSpec.Records.{name}"

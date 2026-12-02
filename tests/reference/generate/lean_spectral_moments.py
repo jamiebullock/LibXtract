@@ -25,8 +25,9 @@ the 128 bins of a transform of 256 samples at 44100 Hz, from 0 Hz, with an
 amplitude in bin k of 1 / (k + 1) cut to four decimal places.
 
 Every feature also has a record on each spectrum of VARIATIONS, which
-lean_series.py writes. `records_on` counts the tolerance of a record from
-the values of its spectrum.
+lean_series.py writes, and the record states what its spectrum varies.
+`records_on` counts the tolerance of a record from the values of its
+spectrum.
 """
 
 import math
@@ -65,13 +66,14 @@ SERIES = {
 # The spectra that every feature has a record on, and what each varies from
 # the first, which has the typical count of bins
 VARIATIONS = {
-    SPECTRUM: "the base",
-    FLAT_SPECTRUM: "one amplitude in every bin",
-    SPECTRUM_UP: "the level of the amplitudes, up",
-    SPECTRUM_DOWN: "the level of the amplitudes, down",
-    LARGE_SPECTRUM: "the count, to a large one",
-    ONE_BIN: "the count, to the least that a definition accepts",
-    LEAST_AMPLITUDE: "the sum of the amplitudes, to the least above 0",
+    SPECTRUM: "nothing",
+    FLAT_SPECTRUM: "constant",
+    SPECTRUM_UP: "level_up",
+    SPECTRUM_DOWN: "level_down",
+    LARGE_SPECTRUM: "count_large",
+    ONE_BIN: "count_least",
+    # The sum of the amplitudes, which has no result at 0
+    LEAST_AMPLITUDE: "threshold",
 }
 # The spectra whose standard deviation is 0, for which the skewness and the
 # kurtosis have no result: they are given a mean and a standard deviation
@@ -260,12 +262,14 @@ def records_on(out, series, doubles, deviations):
 def main():
     out = Certificates()
     deviations = {}
-    for series, (prefix, cycle, repeats) in SERIES.items():
-        records_on(out, series, out.series(series, prefix, cycle, repeats), deviations)
+    with out.varying("count_small"):
+        for series, (prefix, cycle, repeats) in SERIES.items():
+            records_on(out, series, out.series(series, prefix, cycle, repeats), deviations)
 
     varied = {}
-    for series in VARIATIONS:
-        varied[series] = records_on(out, series, out.shared(series, *SHARED[series]), deviations)
+    for series, varies in VARIATIONS.items():
+        with out.varying(varies):
+            varied[series] = records_on(out, series, out.shared(series, *SHARED[series]), deviations)
     # A power of two times every amplitude is exact in each term and each
     # sum, and it leaves every moment as it was
     for series in (SPECTRUM_UP, SPECTRUM_DOWN):
