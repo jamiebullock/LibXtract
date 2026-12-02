@@ -100,6 +100,11 @@ GAMMATONES = {
     "gammatone_spectrogram_at_44100_hz": (POWERS, 64, 44100, 20, 20000, 13),
     "gammatone_spectrogram_of_six_filters_at_16000_hz": (POWERS, 64, 16000, 0, 8000, 6),
 }
+# The records of gfcc, as those of gammatone_spectrogram
+GAMMATONE_CEPSTRA = {
+    "gfcc_at_44100_hz": (POWERS, 64, 44100, 20, 20000, 13),
+    "gfcc_of_six_filters_at_16000_hz": (POWERS, 64, 16000, 0, 8000, 6),
+}
 # The records of mfcc, as those of mel_spectrogram
 CEPSTRA = {
     "mfcc_of_equal_gain_at_44100_hz": (POWERS, 64, 44100, 0, 20, 20000, 13),
@@ -122,6 +127,19 @@ PLACES = 40
 # The degree of the kernel's Taylor sums of a logarithm
 LOG_DEGREE = 70
 PAPER = "table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101"
+TRANSFORM = (
+    "the cosine transform with the table of the filterbank, each angle moved by the rounding of M_PI and of its "
+    "three operations and each call of cos taken as within two units in the last place of the cosine of its rounded "
+    f"angle (the largest known errors of cos in {PAPER} are below one unit), then the products and the sums in the "
+    "library's order"
+)
+GAMMATONE = (
+    "the centres of the filterbank on the ERB-rate scale, the bandwidths, the gains, the sums, the logarithms and the "
+    "floor, with the constants 4.37, 24.7 and 1.019 as the doubles nearest them, each call of log and of exp taken as "
+    f"within two units in the last place of its value (an assumption: the largest known errors in {PAPER}, are 0.577 "
+    "units for log and 1.50 for exp, and no library promises a bound), and every comparison of two energies and of a "
+    "log energy with the floor decided by the bounds"
+)
 MEL = (
     "the points of the filterbank on the mel scale, the gains, the sums, the logarithms and the floor, each call of "
     f"log and of exp taken as within two units in the last place of its value (an assumption: the largest known "
@@ -515,6 +533,37 @@ def gammatone_parts(xs, size, rate, low, high, count):
     return roots, bounds, library
 
 
+def cepstral_parts(bounds, library, table, cosines, count):
+    """The bounds of each coefficient of the cosine transform of the log
+    energies that the kernel computes, its exact value and the library's."""
+    turns = 4 * count
+    coefficients = [
+        Bounds.sum([Bounds.mul(b, table[k * (2 * n + 1) % turns]) for n, b in enumerate(bounds)]) for k in range(count)
+    ]
+    exact = [sum(c.exact * cosines[k * (2 * n + 1) % turns] for n, c in enumerate(library)) for k in range(count)]
+    computed = []
+    for k in range(count):
+        total = Carried(0)
+        for n, logarithm in enumerate(library):
+            total = total + logarithm * library_cosine(k, n, count, cosines)
+        computed.append(total)
+    assert all(abs(c.exact - value) <= Fraction(1, 10**40) for c, value in zip(computed, exact))
+    assert all(lo - Fraction(1, 10**40) <= value <= hi + Fraction(1, 10**40) for value, (lo, hi) in zip(exact, coefficients))
+    return coefficients, exact, computed
+
+
+def gammatone_arguments(size, rate, low, high, count):
+    return {
+        "filterbank": {
+            "transform_size": size,
+            "sample_rate": float(rate),
+            "freq_min": float(low),
+            "freq_max": float(high),
+            "n_filters": count,
+        }
+    }
+
+
 def main():
     out = Certificates()
     stored = {series: out.series(series, *parts) for series, parts in SERIES.items()}
@@ -547,27 +596,12 @@ def main():
             table, _ = turn_tables(turns)
             tables[turns] = (table, cosine_theorems(out, turns, table))
         table, proof = tables[turns]
-        coefficients = [
-            Bounds.sum([Bounds.mul(b, table[k * (2 * n + 1) % turns]) for n, b in enumerate(bounds)])
-            for k in range(count)
-        ]
-        exact = [sum(c.exact * cosines[k * (2 * n + 1) % turns] for n, c in enumerate(library)) for k in range(count)]
-        computed = []
-        for k in range(count):
-            total = Carried(0)
-            for n, logarithm in enumerate(library):
-                total = total + logarithm * library_cosine(k, n, count, cosines)
-            computed.append(total)
-        assert all(abs(c.exact - value) <= Fraction(1, 10**40) for c, value in zip(computed, exact))
-        assert all(lo - Fraction(1, 10**40) <= value <= hi + Fraction(1, 10**40) for value, (lo, hi) in zip(exact, coefficients))
+        coefficients, exact, computed = cepstral_parts(bounds, library, table, cosines, count)
         expected, errors = stated_bounds(exact, coefficients)
         roundings = roundings_of(computed, expected)
         reason = (
             f"at most {roundings} times the rounding of the largest coefficient: the library's expressions carried "
-            f"from the exact values, through {MEL}; then the cosine transform with the table of the filterbank, "
-            "each angle moved by the rounding of M_PI and of its three operations and each call of cos taken as "
-            "within two units in the last place of the cosine of its rounded angle (the largest known errors of cos "
-            f"in {PAPER} are below one unit), then the products and the sums in the library's order"
+            f"from the exact values, through {MEL}; then {TRANSFORM}"
         )
         theorem = (
             f"EachWithin (mfcc {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}\n"
@@ -665,12 +699,7 @@ def main():
         roundings = roundings_of(library, expected)
         reason = (
             f"at most {roundings} times the rounding of the largest log energy: the library's expressions carried "
-            "from the exact values, through the centres of the filterbank on the ERB-rate scale, the bandwidths, "
-            "the gains, the sums, the logarithms and the floor, with the constants 4.37, 24.7 and 1.019 as the "
-            "doubles nearest them, each call of log and of exp taken as within two units in the last place of its "
-            f"value (an assumption: the largest known errors in {PAPER}, are 0.577 units for log and 1.50 for exp, "
-            "and no library promises a bound), and every comparison of two energies and of a log energy with the "
-            "floor decided by the bounds"
+            f"from the exact values, through {GAMMATONE}"
         )
         theorem = (
             f"EachWithin (gammatoneSpectrogram {size} {cast(rate)} {cast(low)} {cast(high)} {count}\n"
@@ -678,16 +707,32 @@ def main():
             f"  gammatoneSpectrogram_within (roots := {pairs_of(roots)})\n"
             f"    {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE}"
         )
-        arguments = {
-            "filterbank": {
-                "transform_size": size,
-                "sample_rate": float(rate),
-                "freq_min": float(low),
-                "freq_max": float(high),
-                "n_filters": count,
-            }
-        }
+        arguments = gammatone_arguments(size, rate, low, high, count)
         out.add("gammatone_spectrogram", series, theorem, expected, True, arguments, roundings, reason, False, name)
+
+    for name, (series, size, rate, low, high, count) in GAMMATONE_CEPSTRA.items():
+        rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
+        roots, bounds, library = gammatone_parts(stored[series], size, rate, low, high, count)
+        turns = 4 * count
+        cosines = exact_cosines(turns)
+        if turns not in tables:
+            table, _ = turn_tables(turns)
+            tables[turns] = (table, cosine_theorems(out, turns, table))
+        table, proof = tables[turns]
+        coefficients, exact, computed = cepstral_parts(bounds, library, table, cosines, count)
+        expected, errors = stated_bounds(exact, coefficients)
+        roundings = roundings_of(computed, expected)
+        reason = (
+            f"at most {roundings} times the rounding of the largest coefficient: the library's expressions carried "
+            f"from the exact values, through {GAMMATONE}; then {TRANSFORM}"
+        )
+        theorem = (
+            f"EachWithin (gfcc {size} {cast(rate)} {cast(low)} {cast(high)} {count}\n"
+            f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
+            f"  gfcc_within (roots := {pairs_of(roots)})\n"
+            f"    {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE}\n    {proof}\n    {DECIDE}"
+        )
+        out.add("gfcc", series, theorem, expected, True, gammatone_arguments(size, rate, low, high, count), roundings, reason, False, name)
 
     out.store("filterbank", "Filterbank", ["Filterbank"], "the features of a filterbank")
 
