@@ -40,6 +40,8 @@ from lean_series import (
     LARGE_SPECTRUM,
     LEAST_AMPLITUDE,
     ONE_BIN,
+    SMALL_DEVIATION,
+    SMALL_MOMENTS,
     SPECTRUM,
     SPECTRUM_DOWN,
     SPECTRUM_UP,
@@ -74,6 +76,9 @@ VARIATIONS = {
     ONE_BIN: "count_least",
     # The sum of the amplitudes, which has no result at 0
     LEAST_AMPLITUDE: "threshold",
+    # The standard deviation, whose cube and fourth power are below the
+    # least double
+    SMALL_DEVIATION: "threshold",
 }
 # The spectra whose standard deviation is 0, for which the skewness and the
 # kurtosis have no result: they are given a mean and a standard deviation
@@ -81,10 +86,21 @@ VARIATIONS = {
 NO_DEVIATION = (ONE_BIN, LEAST_AMPLITUDE)
 GIVEN_MEAN = 99.0
 GIVEN_DEVIATION = 1.0
+LEAST_DEVIATION = float.fromhex("0x1p-1022")
+SMALL_MOMENTS_DEVIATION = float.fromhex("0x1p-440")
 
 
 def data(series):
     return f"({series}.map (↑) : List ℝ)"
+
+
+def is_scaled_double(value):
+    """Whether the fraction is a double times a power of two, as a quotient
+    of two fractions of doubles is when it does not round."""
+    odd = abs(value.numerator)
+    while odd and odd % 2 == 0:
+        odd //= 2
+    return value.denominator & (value.denominator - 1) == 0 and odd < 2**53
 
 
 def powers_are_doubles(values, highest):
@@ -156,41 +172,55 @@ def records_on(out, series, doubles, deviations):
         expected[feature] = variance
 
     if variance not in deviations:
-        deviations[variance] = out.root(
-            "spectral_standard_deviation",
-            series,
-            f"spectralStandardDeviation {cast(variance)}",
-            "rfl",
-            Fraction(variance),
-            1 if variance else 0,
-            "the square root, which is correctly rounded" if variance else "the square root of 0 is 0",
-            False,
-            {"variance": variance},
-        )
+        # The variance of the spectrum is near no threshold of the root
+        with out.varying(None):
+            deviations[variance] = out.root(
+                "spectral_standard_deviation",
+                series,
+                f"spectralStandardDeviation {cast(variance)}",
+                "rfl",
+                Fraction(variance),
+                1 if variance else 0,
+                "the square root, which is correctly rounded" if variance else "the square root of 0 is 0",
+                False,
+                {"variance": variance},
+            )
     deviation = deviations[variance]
 
     if series in NO_DEVIATION:
         assert deviation == 0
         mean, deviation = GIVEN_MEAN, GIVEN_DEVIATION
-        differences = [f - Fraction(mean) for f in frequencies]
+    expected.update(standardised(out, series, doubles, mean, deviation))
+    return expected
+
+
+def standardised(out, series, doubles, mean, deviation, name=None):
+    """A record of the skewness and of the kurtosis of the spectrum about
+    the mean and the standard deviation given. `name` follows the feature
+    in the name of each theorem. Returns the expected values by feature."""
+    bins = len(doubles) // 2
+    amplitudes = doubles[:bins]
+    differences = [f - Fraction(mean) for f in doubles[bins:]]
+    total = sum(amplitudes)
     arguments = {"mean": mean, "standard_deviation": deviation}
     given = f"{cast(mean)} {cast(deviation)}"
     sigma = Fraction(deviation)
+    expected = {}
 
-    def exact_ratio(terms, power, ratio):
+    def exact_ratio(terms, power):
         return (
-            powers_are_doubles(differences + [sigma], power)
+            powers_are_doubles(differences, power)
             and all(map(is_double, terms))
             and adds_exactly(terms)
-            and exact_total
-            and is_double(sigma**power * total)
-            and is_double(ratio)
+            and adds_exactly(amplitudes)
+            and all(is_scaled_double(sum(terms) / total / sigma**divisions) for divisions in range(power + 1))
+            and is_double(sum(terms) / total / sigma**power)
         )
 
     exact_reason = (
-        "each difference from the mean, each power of it, each product with an amplitude and each power of "
-        "the standard deviation is a double; {}; {}; the product of the power of the standard deviation and "
-        "the sum of the amplitudes is a double, and so is the quotient"
+        "each difference from the mean, each power of it and each product with an amplitude is a double; {}; {}; "
+        "the quotient of the two sums, as fractions of doubles, does not round, nor does each quotient by the "
+        "fraction of the standard deviation after it, and the result is a double"
     )
 
     # The terms of a skewness cancel, and a kurtosis subtracts 3 from a
@@ -200,7 +230,7 @@ def records_on(out, series, doubles, deviations):
     # and their skewness has no record
     cubes = [d**3 * a for d, a in zip(differences, amplitudes)]
     value = sum(cubes) / (sigma**3 * total)
-    if exact_ratio(cubes, 3, value):
+    if exact_ratio(cubes, 3):
         roundings, reason = 0, exact_reason.format(exact_sum("product", cubes), exact_sum("amplitude", amplitudes))
     elif sum(cubes) == 0:
         roundings = None
@@ -211,9 +241,9 @@ def records_on(out, series, doubles, deviations):
             "the difference from the mean, which the cube counts three times, the two multiplications of the "
             "cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in "
             f"any order, are M + 5 roundings of a sum of magnitudes that is {rounded_up(factor)} times the "
-            "magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the two "
-            "multiplications of the cube of the standard deviation; the product of that cube and the sum of the "
-            "amplitudes; the division"
+            "magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the "
+            "division by their sum and the three divisions by the standard deviation, each of the fraction of "
+            "a double, which a power of two then scales"
         )
     if roundings is not None:
         expected["spectral_skewness"] = out.rational(
@@ -225,15 +255,16 @@ def records_on(out, series, doubles, deviations):
             roundings,
             reason,
             arguments,
+            name=name and f"spectral_skewness_{name}",
         )
 
     fourths = [d**4 * a for d, a in zip(differences, amplitudes)]
     ratio = sum(fourths) / (sigma**4 * total)
-    if exact_ratio(fourths, 4, ratio) and is_double(ratio - 3):
+    if exact_ratio(fourths, 4) and is_double(ratio - 3):
         roundings = 0
         reason = (
             exact_reason.format(exact_sum("product", fourths), exact_sum("amplitude", amplitudes))
-            + ", and its difference from 3"
+            + ", and the difference of the last from 3"
         )
     else:
         factor = ratio / abs(ratio - 3)
@@ -242,9 +273,10 @@ def records_on(out, series, doubles, deviations):
             "the difference from the mean, which the fourth power counts four times, the three multiplications "
             "of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, "
             "which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any "
-            "order, the three multiplications of the fourth power of the standard deviation, the product of "
-            "that power and the sum of the amplitudes, and the division are 2M + 11 roundings of a ratio that "
-            f"is {rounded_up(factor)} times the magnitude of the result; the subtraction of 3"
+            "order, the division by their sum and the four divisions by the standard deviation, each of the "
+            "fraction of a double, which a power of two then scales, are 2M + 11 "
+            f"roundings of a ratio that is {rounded_up(factor)} times the magnitude of the result; the "
+            "subtraction of 3"
         )
     expected["spectral_kurtosis"] = out.rational(
         "spectral_kurtosis",
@@ -255,6 +287,7 @@ def records_on(out, series, doubles, deviations):
         roundings,
         reason,
         arguments,
+        name=name and f"spectral_kurtosis_{name}",
     )
     return expected
 
@@ -267,13 +300,33 @@ def main():
             records_on(out, series, out.series(series, prefix, cycle, repeats), deviations)
 
     varied = {}
+    shared = {}
     for series, varies in VARIATIONS.items():
+        shared[series] = out.shared(series, *SHARED[series])
         with out.varying(varies):
-            varied[series] = records_on(out, series, out.shared(series, *SHARED[series]), deviations)
+            varied[series] = records_on(out, series, shared[series], deviations)
     # A power of two times every amplitude is exact in each term and each
     # sum, and it leaves every moment as it was
     for series in (SPECTRUM_UP, SPECTRUM_DOWN):
         assert varied[series] == varied[SPECTRUM], series
+
+    # The least standard deviation that an argument can state, about the
+    # mean of the spectrum of one bin
+    with out.varying("threshold"):
+        least = standardised(
+            out,
+            ONE_BIN,
+            shared[ONE_BIN],
+            varied[ONE_BIN]["spectral_mean"],
+            LEAST_DEVIATION,
+            f"{ONE_BIN}_at_the_least_standard_deviation",
+        )
+    assert least == {"spectral_skewness": 0.0, "spectral_kurtosis": -3.0}
+
+    # A standard deviation whose powers are below the least double, as the
+    # quotient of each sum and the sum of the amplitudes is
+    with out.varying("threshold"):
+        standardised(out, SMALL_MOMENTS, out.shared(SMALL_MOMENTS, *SHARED[SMALL_MOMENTS]), 0.0, SMALL_MOMENTS_DEVIATION)
 
     out.store("spectral_moments", "SpectralMoments", ["SpectralMoments"], "the spectral moments")
 

@@ -6,6 +6,7 @@
 
 #undef sqrt
 
+#include <float.h>
 #include <math.h>
 
 #include "verify.h"
@@ -50,6 +51,7 @@ int __builtin_isfinite(double x)
 double frexp(double x, int *exponent)
 {
     *exponent = nondet_int();
+    __CPROVER_assume(*exponent >= DBL_MIN_EXP - DBL_MANT_DIG && *exponent <= DBL_MAX_EXP);
 
     return nondet_double();
 }

@@ -24,8 +24,12 @@ A spectrum is the amplitudes of its bins, then the frequencies of the same
 bins, which are those of a transform at 44100 Hz from 0 Hz. The seeded
 spectra have seeded amplitudes, and the others are the first of them with
 its amplitudes times a power of two up and down, one amplitude in every bin,
-a spectrum of one bin, and one of two bins whose amplitudes sum to the least
-double above 0 that the script that reads a series accepts.
+a spectrum of one bin, one of two bins whose amplitudes sum to the least
+double above 0 that the script that reads a series accepts, and one of two
+bins 128 Hz apart with an amplitude of 1 in the first and of 2^-740 in the
+second, whose standard deviation is 2^-363, and one of two bins 2^-200 Hz
+apart with amplitudes of 2^240 and of 2^-240, whose third and fourth moments
+about the first are below the least double.
 """
 
 import textwrap
@@ -109,6 +113,8 @@ SPECTRUM_DOWN = f"{SPECTRUM}_over_{2**SCALE}"
 FLAT_SPECTRUM = f"flat_spectrum_{SPECTRUM_BINS}_bins"
 ONE_BIN = "spectrum_of_one_bin"
 LEAST_AMPLITUDE = "spectrum_with_the_least_amplitude_sum"
+SMALL_DEVIATION = "spectrum_with_a_small_standard_deviation"
+SMALL_MOMENTS = "spectrum_with_small_third_and_fourth_moments"
 
 AMPLITUDES = seeded(4, SPECTRUM_BINS, 1, 999)
 SERIES[SPECTRUM] = (AMPLITUDES + frequencies(SPECTRUM_BINS), [], 0)
@@ -118,6 +124,12 @@ SERIES[SPECTRUM_DOWN] = (scaled(AMPLITUDES, -SCALE) + frequencies(SPECTRUM_BINS)
 SERIES[FLAT_SPECTRUM] = (["2.75"] * SPECTRUM_BINS + frequencies(SPECTRUM_BINS), [], 0)
 SERIES[ONE_BIN] = (["1.25", "100"], [], 0)
 SERIES[LEAST_AMPLITUDE] = ([repr(float.fromhex("0x1p-1022")), "0", "100", "200"], [], 0)
+SERIES[SMALL_DEVIATION] = (["1", repr(float.fromhex("0x1p-740")), "100", "228"], [], 0)
+SERIES[SMALL_MOMENTS] = (
+    [repr(float.fromhex("0x1p240")), repr(float.fromhex("0x1p-240")), "0", repr(float.fromhex("0x1p-200"))],
+    [],
+    0,
+)
 
 # A series whose Lean list is stated from another: the other series, the
 # list, and what its values are

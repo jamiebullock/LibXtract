@@ -607,10 +607,13 @@ class Certificates:
         record["call"] = f"theorem XtractSpec.Records.{name}"
         self.records.append(record)
 
-    def rational(self, feature, series, call, lemma, value, roundings, reason, arguments=None, takes_data=True):
+    def rational(
+        self, feature, series, call, lemma, value, roundings, reason, arguments=None, takes_data=True, name=None
+    ):
         """A feature whose definition gives the fraction `value`: the
         expected double is the nearest, proved equal to it or within half a
-        unit in its last place of it."""
+        unit in its last place of it. `name` names the theorem where
+        several records of the feature have one series."""
         expected = float(value)
         exact = Fraction(expected) == value
         if exact:
@@ -619,7 +622,7 @@ class Certificates:
             theorem = (
                 f"|{call} - {cast(expected)}| ≤ {cast(half_unit(expected))} :=\n  within_of_rat ({lemma}) {DECIDE}"
             )
-        self.add(feature, series, theorem, expected, takes_data, arguments, roundings, reason, exact)
+        self.add(feature, series, theorem, expected, takes_data, arguments, roundings, reason, exact, name)
         return expected
 
     def logarithm(self, name, value):
