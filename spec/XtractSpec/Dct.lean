@@ -48,11 +48,52 @@ theorem dct_angle (k n count : ℕ) :
 
 /-! ## Evaluation over ℚ -/
 
-/-- The bounds of coefficient `k`: the bounds of each value times those of the cosine at the
-remainder of `k (2n + 1)` after division by `4N`, which `table` gives, summed. -/
+/-- The bounds of coefficient `k` of values between the bounds `bs`: the bounds of each value
+times those of the cosine at the remainder of `k (2n + 1)` after division by `4N`, which `table`
+gives, summed. -/
+def dctBoundsOf (bs : List (ℚ × ℚ)) (table : List (ℚ × ℚ)) (k : ℕ) : ℚ × ℚ :=
+  Bounds.sum (bs.zipIdx.map fun p =>
+    Bounds.mul p.1 (table.getD (k * (2 * p.2 + 1) % (4 * bs.length)) (0, 0)))
+
+/-- The bounds of coefficient `k` of rationals. -/
 def dctBounds (qs : List ℚ) (table : List (ℚ × ℚ)) (k : ℕ) : ℚ × ℚ :=
-  Bounds.sum (qs.zipIdx.map fun p =>
-    Bounds.mul (Bounds.exactly p.1) (table.getD (k * (2 * p.2 + 1) % (4 * qs.length)) (0, 0)))
+  dctBoundsOf (qs.map Bounds.exactly) table k
+
+theorem between_dctSum {xs : List ℝ} {bs : List (ℚ × ℚ)} (h : List.Forall₂ Between xs bs)
+    {table : List (ℚ × ℚ)} {count : ℕ}
+    (hcos : List.Forall₂
+      (fun (j : ℕ) (b : ℚ × ℚ) => Between (Real.cos (2 * Real.pi * j / (4 * count : ℕ))) b)
+      (List.range (4 * count)) table) (positive : 0 < count) (k start : ℕ) :
+    Between ((xs.zipIdx start).map fun p =>
+        p.1 * Real.cos (Real.pi * k * (2 * p.2 + 1) / (2 * count))).sum
+      (Bounds.sum ((bs.zipIdx start).map fun p =>
+        Bounds.mul p.1 (table.getD (k * (2 * p.2 + 1) % (4 * count)) (0, 0)))) := by
+  induction h generalizing start with
+  | nil => simp [Between, Bounds.sum]
+  | cons head _ ih =>
+    simp only [List.zipIdx_cons, List.map_cons, List.sum_cons]
+    have entry := between_of_table (f := fun j => Real.cos (2 * Real.pi * j / (4 * count : ℕ)))
+      hcos (Nat.mod_lt (k * (2 * start + 1)) (by omega))
+    have term := between_mul head entry
+    rw [← cos_turn_mod _ _ (by omega), ← dct_angle] at term
+    exact between_add term (ih (start + 1))
+
+/-- A coefficient of values between their bounds is between the bounds that the table of the
+cosines of the parts of a turn of `4N` gives. -/
+theorem between_dctAt_of {xs : List ℝ} {bs table : List (ℚ × ℚ)} (h : List.Forall₂ Between xs bs)
+    (hcos : List.Forall₂
+      (fun (j : ℕ) (b : ℚ × ℚ) => Between (Real.cos (2 * Real.pi * j / (4 * bs.length : ℕ))) b)
+      (List.range (4 * bs.length)) table) (k : ℕ) :
+    Between (dctAt xs k) (dctBoundsOf bs table k) := by
+  rcases Nat.eq_zero_or_pos bs.length with empty | positive
+  · rw [List.length_eq_zero_iff] at empty
+    subst empty
+    rw [List.forall₂_nil_right_iff] at h
+    subst h
+    simp [dctAt, dctBoundsOf, Between, Bounds.sum]
+  · unfold dctAt dctBoundsOf
+    rw [h.length_eq]
+    exact between_dctSum h hcos positive k 0
 
 /-- A coefficient is between the bounds that the table of the cosines of the parts of a turn of
 `4N` gives. -/
@@ -61,18 +102,11 @@ theorem between_dctAt {qs : List ℚ} {table : List (ℚ × ℚ)}
       (fun (j : ℕ) (b : ℚ × ℚ) => Between (Real.cos (2 * Real.pi * j / (4 * qs.length : ℕ))) b)
       (List.range (4 * qs.length)) table) (k : ℕ) :
     Between (dctAt (qs.map (↑) : List ℝ) k) (dctBounds qs table k) := by
-  unfold dctAt dctBounds
-  apply between_sum
-  rw [List.length_map, List.zipIdx_map, List.map_map, List.forall₂_map_left_iff,
-    List.forall₂_map_right_iff, List.forall₂_same]
-  intro p hp
-  have inside := List.mem_zipIdx' (x := p.1) (i := p.2) hp
-  have positive : 0 < 4 * qs.length := by omega
-  have entry := between_of_table (f := fun j => Real.cos (2 * Real.pi * j / (4 * qs.length : ℕ)))
-    hcos (Nat.mod_lt (k * (2 * p.2 + 1)) positive)
-  simp only [Function.comp_apply, Prod.map, id]
-  rw [dct_angle, cos_turn_mod _ _ positive]
-  exact between_mul (between_exactly p.1) entry
+  have exact : List.Forall₂ Between (qs.map (↑) : List ℝ) (qs.map Bounds.exactly) := by
+    rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
+    exact fun q _ => between_exactly q
+  rw [← List.length_map (f := Bounds.exactly)] at hcos
+  exact between_dctAt_of exact hcos k
 
 /-- The cosine transform is within the expected values when the bounds that the table of the
 cosines gives are. -/
