@@ -46,9 +46,9 @@ LOG_HALVINGS = 1100
 # A theorem whose proof needs more steps than Lean allows a declaration by
 # default
 UNLIMITED = "set_option maxHeartbeats 0 in\n"
-# The module of spec/XtractSpec/Records that defines the series of
-# lean_series.py
-SHARED_SERIES = "SeededSeries"
+# The directory of spec/XtractSpec/Records that has a module for each series
+# of lean_series.py
+SHARED_SERIES = "Series"
 
 HEADER = """/- Part of LibXtract
  -
@@ -532,7 +532,7 @@ class Certificates:
         self.records = []
         self.series_files = {}
         self.stores_series = False
-        self.shares_series = False
+        self.shared_series = []
         self.limits = {}
         self.bounds_logarithms = False
 
@@ -547,9 +547,9 @@ class Certificates:
 
     def shared(self, name, prefix, cycle, repeats):
         """A series of lean_series.py, which stores it and defines it in
-        Lean for every module whose records take it. Returns the doubles
-        nearest its values, as fractions."""
-        self.shares_series = True
+        a Lean module of its own, which the records module imports. Returns
+        the doubles nearest its values, as fractions."""
+        self.shared_series.append(name)
         self.limits[name] = recursion_limit(len(prefix))
         return [Fraction(float(value)) for value in prefix + cycle * repeats]
 
@@ -773,16 +773,16 @@ class Certificates:
                 "prefix, then its cycle taken a number of times. Every value is the double nearest the stored "
                 "decimal. "
             )
-        if self.shares_series:
-            text += f"`{SHARED_SERIES}.lean` has the series that other modules take too. "
-        if not self.stores_series and not self.shares_series:
+        if self.shared_series:
+            text += f"A series that other modules take too is in a module of its name in `{SHARED_SERIES}`. "
+        if not self.stores_series and not self.shared_series:
             text += "A record gives its arguments and no data, and every argument is the double nearest its decimal. "
         text += "Each theorem is about the expected value of one record."
         header = HEADER.format(
             imports="\n".join(
                 [f"import XtractSpec.{name}" for name in ["Certificate"] + imports]
                 + ["import XtractSpec.LogarithmBounds"] * self.bounds_logarithms
-                + [f"import XtractSpec.Records.{SHARED_SERIES}"] * self.shares_series
+                + [f"import XtractSpec.Records.{SHARED_SERIES}.{name}" for name in self.shared_series]
             ),
             title=title,
             text=textwrap.fill(text, width=78, break_long_words=False, break_on_hyphens=False),

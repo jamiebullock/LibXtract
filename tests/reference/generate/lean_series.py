@@ -8,10 +8,11 @@ definitions for Lean.
 
 usage: lean_series.py
 
-The series go to ../series and their definitions to
-spec/XtractSpec/Records/SeededSeries.lean. The script of each family of
-features takes a series from SERIES by its name, and its records name it as
-their data.
+The series go to ../series and the definition of each to a module of its
+name in spec/XtractSpec/Records/Series, so that a records module imports
+the series it takes and no other. The script of each family of features
+takes a series from SERIES by its name, and its records name it as their
+data.
 
 A seeded series has values of two decimal places from a recurrence that is
 written out here, so that it depends on no library's random numbers: the
@@ -24,8 +25,6 @@ import textwrap
 from fractions import Fraction
 
 from certificates import REFERENCE, ROOT, SHARED_SERIES, recursion_limit, series_definition, series_file, write
-
-MODULE = SHARED_SERIES
 
 # The multiplier and the increment of Knuth's MMIX generator
 MULTIPLIER = 6364136223846793005
@@ -90,10 +89,10 @@ HEADER = """/- Part of LibXtract
  - SPDX-FileCopyrightText: 2026 Jamie Bullock
  - SPDX-License-Identifier: Zlib
  -/
-import Mathlib
+{imports}
 
 /-!
-# Series that the records of several features share
+# The series `{name}`
 
 {text}
 -/
@@ -103,27 +102,31 @@ namespace XtractSpec.Records
 
 
 def main():
-    blocks = []
+    scaled_by = {SCALED_UP: (f"(2 ^ {SCALE} * ·)", "times"), SCALED_DOWN: (f"(· / 2 ^ {SCALE})", "over")}
     for name, (prefix, cycle, repeats) in SERIES.items():
         write(REFERENCE / "series" / f"{name}.json", series_file(prefix, cycle, repeats))
-        if name == SCALED_UP:
-            blocks.append(f"def {name} : List ℚ :=\n  {POSITIVE}.map (2 ^ {SCALE} * ·)\n")
-        elif name == SCALED_DOWN:
-            blocks.append(f"def {name} : List ℚ :=\n  {POSITIVE}.map (· / 2 ^ {SCALE})\n")
+        text = (
+            "Written by `tests/reference/generate/lean_series.py`. The list is the series of this name in "
+            "`tests/reference/series`: its prefix, then its cycle taken a number of times. Every value is the "
+            "double nearest the stored decimal."
+        )
+        if name in scaled_by:
+            imports = f"import XtractSpec.Records.{SHARED_SERIES}.{POSITIVE}"
+            scaling, word = scaled_by[name]
+            block = f"def {name} : List ℚ :=\n  {POSITIVE}.map {scaling}\n"
+            text += f" Each is the value of `{POSITIVE}` at its place {word} {2**SCALE}, which is that double."
         else:
-            blocks.append(recursion_limit(len(prefix)) + series_definition(name, prefix, cycle, repeats))
-    text = (
-        "Written by `tests/reference/generate/lean_series.py`. Each list is the series of that name in "
-        "`tests/reference/series`: its prefix, then its cycle taken a number of times. Every value is the double "
-        "nearest the stored decimal. A name gives the length of its series, and the seed of the recurrence that "
-        f"the script takes its values from. The two series that are `{POSITIVE}` times a power of two are "
-        "defined from it, since the double nearest each of their stored decimals is that product."
-    )
-    header = HEADER.format(text=textwrap.fill(text, width=78, break_long_words=False, break_on_hyphens=False))
-    write(
-        ROOT / "spec" / "XtractSpec" / "Records" / f"{MODULE}.lean",
-        header + "\n" + "\n".join(blocks) + "\nend XtractSpec.Records\n",
-    )
+            imports = "import Mathlib.Data.Rat.Defs"
+            block = recursion_limit(len(prefix)) + series_definition(name, prefix, cycle, repeats)
+        header = HEADER.format(
+            imports=imports,
+            name=name,
+            text=textwrap.fill(text, width=78, break_long_words=False, break_on_hyphens=False),
+        )
+        write(
+            ROOT / "spec" / "XtractSpec" / "Records" / SHARED_SERIES / f"{name}.lean",
+            header + "\n" + block + "\nend XtractSpec.Records\n",
+        )
 
 
 if __name__ == "__main__":

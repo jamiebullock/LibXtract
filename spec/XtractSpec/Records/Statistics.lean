@@ -6,7 +6,14 @@
 import XtractSpec.Certificate
 import XtractSpec.Median
 import XtractSpec.Statistics
-import XtractSpec.Records.SeededSeries
+import XtractSpec.Records.Series.positive_1024_seed_1
+import XtractSpec.Records.Series.signed_1024_seed_2
+import XtractSpec.Records.Series.constant_1024
+import XtractSpec.Records.Series.positive_1024_seed_1_times_65536
+import XtractSpec.Records.Series.positive_1024_seed_1_over_65536
+import XtractSpec.Records.Series.positive_4096_seed_3
+import XtractSpec.Records.Series.one_value
+import XtractSpec.Records.Series.two_values
 
 /-!
 # Certified values of the statistics
@@ -15,8 +22,8 @@ Written by `tests/reference/generate/lean_statistics.py` with the records of
 `tests/reference/values/lean_statistics.json`. Each list is the series of that
 name in `tests/reference/series`, in the form it has there: its prefix, then
 its cycle taken a number of times. Every value is the double nearest the
-stored decimal. `SeededSeries.lean` has the series that other modules take
-too. Each theorem is about the expected value of one record.
+stored decimal. A series that other modules take too is in a module of its
+name in `Series`. Each theorem is about the expected value of one record.
 -/
 
 namespace XtractSpec.Records
