@@ -323,15 +323,16 @@ int xtract_spectral_skewness(xtract_context *ctx, const double *data, const int 
         sum_amps += amps[mm];
     }
 
-    *result = sum;
-
     if (sum_amps == 0.0)
     {
         *result = 0.0;
         return XTRACT_NO_RESULT;
     }
 
-    *result /= (sum_amps * XTRACT_POW3(arg1));
+    /* A division for each power of the standard deviation: each quotient
+     * lies between the third moment and the result, and the cube of a
+     * standard deviation below about 1e-108 is 0. */
+    *result = sum / sum_amps / arg1 / arg1 / arg1;
 
     return XTRACT_SUCCESS;
 }
@@ -377,16 +378,16 @@ int xtract_spectral_kurtosis(xtract_context *ctx, const double *data, const int 
         sum_amps += amps[mm];
     }
 
-    *result = sum;
-
     if (sum_amps == 0.0)
     {
         *result = 0.0;
         return XTRACT_NO_RESULT;
     }
 
-    *result /= (sum_amps * XTRACT_POW4(arg1));
-    *result -= 3.0;
+    /* A division for each power of the standard deviation: each quotient
+     * lies between the fourth moment and the result, and the fourth power of
+     * a standard deviation below about 1e-81 is 0. */
+    *result = sum / sum_amps / arg1 / arg1 / arg1 / arg1 - 3.0;
 
     return XTRACT_SUCCESS;
 }

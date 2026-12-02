@@ -92,7 +92,7 @@
       ],
       "tolerance": {
         "relative": 2.67e-15,
-        "reason": "24 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 1.03 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the two multiplications of the cube of the standard deviation; the product of that cube and the sum of the amplitudes; the division; and the expected value"
+        "reason": "24 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 1.03 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the division by their sum; the three divisions by the standard deviation; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_skewness_uneven_spectrum_with_a_zero"
     },
@@ -109,7 +109,7 @@
       ],
       "tolerance": {
         "relative": 3.67e-15,
-        "reason": "33 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the three multiplications of the fourth power of the standard deviation, the product of that power and the sum of the amplitudes, and the division are 2M + 11 roundings of a ratio that is 1.22 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "reason": "33 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the division by their sum and the four divisions by the standard deviation are 2M + 11 roundings of a ratio that is 1.22 times the magnitude of the result; the subtraction of 3; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_kurtosis_uneven_spectrum_with_a_zero"
     },
@@ -198,7 +198,7 @@
       ],
       "tolerance": {
         "relative": 3.24e-14,
-        "reason": "291 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 1.20 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the two multiplications of the cube of the standard deviation; the product of that cube and the sum of the amplitudes; the division; and the expected value"
+        "reason": "291 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 1.20 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the division by their sum; the three divisions by the standard deviation; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_skewness_decaying_spectrum_128_bins"
     },
@@ -215,7 +215,7 @@
       ],
       "tolerance": {
         "relative": 8.05e-14,
-        "reason": "725 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the three multiplications of the fourth power of the standard deviation, the product of that power and the sum of the amplitudes, and the division are 2M + 11 roundings of a ratio that is 2.71 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "reason": "725 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the division by their sum and the four divisions by the standard deviation are 2M + 11 roundings of a ratio that is 2.71 times the magnitude of the result; the subtraction of 3; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_kurtosis_decaying_spectrum_128_bins"
     },
@@ -304,7 +304,7 @@
       ],
       "tolerance": {
         "relative": 6.26e-11,
-        "reason": "563798 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 1.09E+3 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the two multiplications of the cube of the standard deviation; the product of that cube and the sum of the amplitudes; the division; and the expected value"
+        "reason": "563798 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 1.09E+3 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the division by their sum; the three divisions by the standard deviation; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_skewness_spectrum_512_bins_seed_4"
     },
@@ -321,7 +321,7 @@
       ],
       "tolerance": {
         "relative": 1.56e-13,
-        "reason": "1397 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the three multiplications of the fourth power of the standard deviation, the product of that power and the sum of the amplitudes, and the division are 2M + 11 roundings of a ratio that is 1.35 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "reason": "1397 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the division by their sum and the four divisions by the standard deviation are 2M + 11 roundings of a ratio that is 1.35 times the magnitude of the result; the subtraction of 3; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_kurtosis_spectrum_512_bins_seed_4"
     },
@@ -410,7 +410,7 @@
       ],
       "tolerance": {
         "relative": 1.73e-13,
-        "reason": "1555 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the three multiplications of the fourth power of the standard deviation, the product of that power and the sum of the amplitudes, and the division are 2M + 11 roundings of a ratio that is 1.50 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "reason": "1555 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the division by their sum and the four divisions by the standard deviation are 2M + 11 roundings of a ratio that is 1.50 times the magnitude of the result; the subtraction of 3; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_kurtosis_flat_spectrum_512_bins"
     },
@@ -485,7 +485,7 @@
       ],
       "tolerance": {
         "relative": 6.26e-11,
-        "reason": "563798 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 1.09E+3 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the two multiplications of the cube of the standard deviation; the product of that cube and the sum of the amplitudes; the division; and the expected value"
+        "reason": "563798 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 1.09E+3 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the division by their sum; the three divisions by the standard deviation; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_skewness_spectrum_512_bins_seed_4_times_65536"
     },
@@ -502,7 +502,7 @@
       ],
       "tolerance": {
         "relative": 1.56e-13,
-        "reason": "1397 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the three multiplications of the fourth power of the standard deviation, the product of that power and the sum of the amplitudes, and the division are 2M + 11 roundings of a ratio that is 1.35 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "reason": "1397 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the division by their sum and the four divisions by the standard deviation are 2M + 11 roundings of a ratio that is 1.35 times the magnitude of the result; the subtraction of 3; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_kurtosis_spectrum_512_bins_seed_4_times_65536"
     },
@@ -577,7 +577,7 @@
       ],
       "tolerance": {
         "relative": 6.26e-11,
-        "reason": "563798 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 1.09E+3 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the two multiplications of the cube of the standard deviation; the product of that cube and the sum of the amplitudes; the division; and the expected value"
+        "reason": "563798 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 1.09E+3 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the division by their sum; the three divisions by the standard deviation; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_skewness_spectrum_512_bins_seed_4_over_65536"
     },
@@ -594,7 +594,7 @@
       ],
       "tolerance": {
         "relative": 1.56e-13,
-        "reason": "1397 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the three multiplications of the fourth power of the standard deviation, the product of that power and the sum of the amplitudes, and the division are 2M + 11 roundings of a ratio that is 1.35 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "reason": "1397 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the division by their sum and the four divisions by the standard deviation are 2M + 11 roundings of a ratio that is 1.35 times the magnitude of the result; the subtraction of 3; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_kurtosis_spectrum_512_bins_seed_4_over_65536"
     },
@@ -683,7 +683,7 @@
       ],
       "tolerance": {
         "relative": 1.03e-11,
-        "reason": "92148 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 43.9 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the two multiplications of the cube of the standard deviation; the product of that cube and the sum of the amplitudes; the division; and the expected value"
+        "reason": "92148 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 43.9 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the division by their sum; the three divisions by the standard deviation; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_skewness_spectrum_2048_bins_seed_5"
     },
@@ -700,7 +700,7 @@
       ],
       "tolerance": {
         "relative": 6.79e-13,
-        "reason": "6108 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the three multiplications of the fourth power of the standard deviation, the product of that power and the sum of the amplitudes, and the division are 2M + 11 roundings of a ratio that is 1.49 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "reason": "6108 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the division by their sum and the four divisions by the standard deviation are 2M + 11 roundings of a ratio that is 1.49 times the magnitude of the result; the subtraction of 3; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_kurtosis_spectrum_2048_bins_seed_5"
     },
@@ -789,7 +789,7 @@
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: each difference from the mean, each power of it, each product with an amplitude and each power of the standard deviation is a double; every product is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; every amplitude is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the product of the power of the standard deviation and the sum of the amplitudes is a double, and so is the quotient; the expected value is exact"
+        "reason": "no rounding: each difference from the mean, each power of it and each product with an amplitude is a double; every product is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; every amplitude is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient of the two sums is a double, and so is each quotient by the standard deviation after it; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.spectral_skewness_spectrum_of_one_bin"
     },
@@ -806,7 +806,7 @@
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: each difference from the mean, each power of it, each product with an amplitude and each power of the standard deviation is a double; every product is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; every amplitude is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the product of the power of the standard deviation and the sum of the amplitudes is a double, and so is the quotient, and its difference from 3; the expected value is exact"
+        "reason": "no rounding: each difference from the mean, each power of it and each product with an amplitude is a double; every product is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; every amplitude is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient of the two sums is a double, and so is each quotient by the standard deviation after it, and the difference of the last from 3; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.spectral_kurtosis_spectrum_of_one_bin"
     },
@@ -881,7 +881,7 @@
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: each difference from the mean, each power of it, each product with an amplitude and each power of the standard deviation is a double; every product is a multiple of 2^-1022 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; every amplitude is a multiple of 2^-1022 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the product of the power of the standard deviation and the sum of the amplitudes is a double, and so is the quotient; the expected value is exact"
+        "reason": "no rounding: each difference from the mean, each power of it and each product with an amplitude is a double; every product is a multiple of 2^-1022 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; every amplitude is a multiple of 2^-1022 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient of the two sums is a double, and so is each quotient by the standard deviation after it; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.spectral_skewness_spectrum_with_the_least_amplitude_sum"
     },
@@ -898,9 +898,149 @@
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: each difference from the mean, each power of it, each product with an amplitude and each power of the standard deviation is a double; every product is a multiple of 2^-1022 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; every amplitude is a multiple of 2^-1022 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the product of the power of the standard deviation and the sum of the amplitudes is a double, and so is the quotient, and its difference from 3; the expected value is exact"
+        "reason": "no rounding: each difference from the mean, each power of it and each product with an amplitude is a double; every product is a multiple of 2^-1022 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; every amplitude is a multiple of 2^-1022 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient of the two sums is a double, and so is each quotient by the standard deviation after it, and the difference of the last from 3; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.spectral_kurtosis_spectrum_with_the_least_amplitude_sum"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "spectrum_with_a_small_standard_deviation",
+      "varies": "threshold",
+      "expected": [
+        100.0
+      ],
+      "tolerance": {
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: the product of a frequency and its amplitude in every term, and the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_centroid_spectrum_with_a_small_standard_deviation"
+    },
+    {
+      "feature": "spectral_mean",
+      "data": "spectrum_with_a_small_standard_deviation",
+      "varies": "threshold",
+      "expected": [
+        100.0
+      ],
+      "tolerance": {
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: the product of a frequency and its amplitude in every term, and the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_mean_spectrum_with_a_small_standard_deviation"
+    },
+    {
+      "feature": "spectral_variance",
+      "data": "spectrum_with_a_small_standard_deviation",
+      "arguments": {
+        "mean": 100.0
+      },
+      "varies": "threshold",
+      "expected": [
+        2.8328471873628494e-219
+      ],
+      "tolerance": {
+        "relative": 8.89e-16,
+        "reason": "8 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, the square and the product with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_variance_spectrum_with_a_small_standard_deviation"
+    },
+    {
+      "feature": "spread",
+      "data": "spectrum_with_a_small_standard_deviation",
+      "arguments": {
+        "mean": 100.0
+      },
+      "varies": "threshold",
+      "expected": [
+        2.8328471873628494e-219
+      ],
+      "tolerance": {
+        "relative": 8.89e-16,
+        "reason": "8 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, the square and the product with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spread_spectrum_with_a_small_standard_deviation"
+    },
+    {
+      "feature": "spectral_standard_deviation",
+      "arguments": {
+        "variance": 2.8328471873628494e-219
+      },
+      "expected": [
+        5.3224498000101884e-110
+      ],
+      "tolerance": {
+        "relative": 1.12e-16,
+        "reason": "1 roundings, each within 2^-53 relatively: the square root, which is correctly rounded; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.spectral_standard_deviation_spectrum_with_a_small_standard_deviation"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "spectrum_with_a_small_standard_deviation",
+      "arguments": {
+        "mean": 100.0,
+        "standard_deviation": 5.3224498000101884e-110
+      },
+      "varies": "threshold",
+      "expected": [
+        2.4049076047604052e+111
+      ],
+      "tolerance": {
+        "relative": 1.45e-15,
+        "reason": "13 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 1.00 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the division by their sum; the three divisions by the standard deviation; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_skewness_spectrum_with_a_small_standard_deviation"
+    },
+    {
+      "feature": "spectral_kurtosis",
+      "data": "spectrum_with_a_small_standard_deviation",
+      "arguments": {
+        "mean": 100.0,
+        "standard_deviation": 5.3224498000101884e-110
+      },
+      "varies": "threshold",
+      "expected": [
+        5.78358058743443e+222
+      ],
+      "tolerance": {
+        "relative": 2e-15,
+        "reason": "18 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the division by their sum and the four divisions by the standard deviation are 2M + 11 roundings of a ratio that is 1.00 times the magnitude of the result; the subtraction of 3; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_kurtosis_spectrum_with_a_small_standard_deviation"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "spectrum_of_one_bin",
+      "arguments": {
+        "mean": 100.0,
+        "standard_deviation": 2.2250738585072014e-308
+      },
+      "varies": "threshold",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each difference from the mean, each power of it and each product with an amplitude is a double; every product is 0, so each addition is exact; every amplitude is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient of the two sums is a double, and so is each quotient by the standard deviation after it; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.spectral_skewness_spectrum_of_one_bin_at_the_least_standard_deviation"
+    },
+    {
+      "feature": "spectral_kurtosis",
+      "data": "spectrum_of_one_bin",
+      "arguments": {
+        "mean": 100.0,
+        "standard_deviation": 2.2250738585072014e-308
+      },
+      "varies": "threshold",
+      "expected": [
+        -3.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each difference from the mean, each power of it and each product with an amplitude is a double; every product is 0, so each addition is exact; every amplitude is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient of the two sums is a double, and so is each quotient by the standard deviation after it, and the difference of the last from 3; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.spectral_kurtosis_spectrum_of_one_bin_at_the_least_standard_deviation"
     }
   ]
 }
