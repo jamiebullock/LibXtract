@@ -525,6 +525,1483 @@
         "reason": "2 roundings, each within 2^-53 relatively: the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.crest_offset_1_tenths"
+    },
+    {
+      "feature": "lowest_value",
+      "data": "quarters_with_a_zero",
+      "arguments": {
+        "threshold": -1.7976931348623157e+308
+      },
+      "expected": [
+        -6.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a value of the series; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.lowest_value_quarters_with_a_zero_default_threshold"
+    },
+    {
+      "feature": "lowest_value",
+      "data": "quarters_with_a_zero",
+      "arguments": {
+        "threshold": 9.499999999999998
+      },
+      "expected": [
+        9.5
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a value of the series; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.lowest_value_quarters_with_a_zero_highest_alone"
+    },
+    {
+      "feature": "mean",
+      "data": "positive_1024_seed_1",
+      "expected": [
+        5.061923828125
+      ],
+      "tolerance": {
+        "relative": 1.14e-13,
+        "reason": "1026 roundings, each within 2^-53 relatively: the N - 1 additions of values of one sign, in any order; the division, or a reciprocal and a multiplication; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.mean_positive_1024_seed_1"
+    },
+    {
+      "feature": "variance",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "mean": 5.061923828125
+      },
+      "expected": [
+        8.344608905238116
+      ],
+      "tolerance": {
+        "relative": 1.15e-13,
+        "reason": "1028 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, and the square, in every term; the N - 1 additions of terms of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.variance_positive_1024_seed_1"
+    },
+    {
+      "feature": "standard_deviation",
+      "arguments": {
+        "variance": 8.344608905238116
+      },
+      "expected": [
+        2.8887036721059007
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the square root, which is correctly rounded; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.standard_deviation_positive_1024_seed_1"
+    },
+    {
+      "feature": "average_deviation",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "mean": 5.061923828125
+      },
+      "expected": [
+        2.499110584259033
+      ],
+      "tolerance": {
+        "relative": 1.14e-13,
+        "reason": "1026 roundings, each within 2^-53 relatively: the difference from the mean in every term; the N - 1 additions of terms of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.average_deviation_positive_1024_seed_1"
+    },
+    {
+      "feature": "skewness",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "mean": 5.061923828125,
+        "standard_deviation": 2.8887036721059007
+      },
+      "expected": [
+        -0.023111309774942728
+      ],
+      "tolerance": {
+        "relative": 6.44e-12,
+        "reason": "57940 roundings, each within 2^-53 relatively: the difference from the mean and the division, which the cube counts three times, and the two multiplications of the cube, in every term, and the N - 1 additions, in any order, are N + 7 roundings of a sum of magnitudes that is 56.2 times the magnitude of the sum; the division by N; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.skewness_positive_1024_seed_1"
+    },
+    {
+      "feature": "kurtosis",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "mean": 5.061923828125,
+        "standard_deviation": 2.8887036721059007
+      },
+      "expected": [
+        -1.1987161666823305
+      ],
+      "tolerance": {
+        "relative": 1.73e-13,
+        "reason": "1558 roundings, each within 2^-53 relatively: the difference from the mean and the division, which the fourth power counts four times, and the three multiplications of the power, in every term, the N - 1 additions, in any order, and the division by N are N + 11 roundings of a mean that is 1.51 times the magnitude of the result; the subtraction of 3; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.kurtosis_positive_1024_seed_1"
+    },
+    {
+      "feature": "sum",
+      "data": "positive_1024_seed_1",
+      "expected": [
+        5183.41
+      ],
+      "tolerance": {
+        "relative": 1.14e-13,
+        "reason": "1024 roundings, each within 2^-53 relatively: the N - 1 additions of values of one sign, in any order; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.sum_positive_1024_seed_1"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "positive_1024_seed_1",
+      "expected": [
+        5.827480820632853
+      ],
+      "tolerance": {
+        "relative": 1.15e-13,
+        "reason": "1027 roundings, each within 2^-53 relatively: the square of every value; the N - 1 additions, in any order; the division; the square root; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.rms_amplitude_positive_1024_seed_1"
+    },
+    {
+      "feature": "highest_value",
+      "data": "positive_1024_seed_1",
+      "expected": [
+        9.97
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a value of the series; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.highest_value_positive_1024_seed_1"
+    },
+    {
+      "feature": "lowest_value",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "threshold": -1.7976931348623157e+308
+      },
+      "expected": [
+        0.01
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a value of the series; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.lowest_value_positive_1024_seed_1"
+    },
+    {
+      "feature": "nonzero_count",
+      "data": "positive_1024_seed_1",
+      "expected": [
+        1024.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a count below 2^53; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.nonzero_count_positive_1024_seed_1"
+    },
+    {
+      "feature": "median",
+      "data": "positive_1024_seed_1",
+      "expected": [
+        5.035
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the sum of the halves of the two middle values, which are exact; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.median_positive_1024_seed_1"
+    },
+    {
+      "feature": "median_absolute_deviation",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "median": 5.035
+      },
+      "expected": [
+        2.5149999999999997
+      ],
+      "tolerance": {
+        "relative": 3.34e-16,
+        "reason": "3 roundings, each within 2^-53 relatively: the difference from the median in the two middle distances, which are of one sign; the sum of their halves, which are exact; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.median_absolute_deviation_positive_1024_seed_1"
+    },
+    {
+      "feature": "zcr",
+      "data": "positive_1024_seed_1",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the count is exact, and its division by N gives the quotient itself, which is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.zcr_positive_1024_seed_1"
+    },
+    {
+      "feature": "crest",
+      "arguments": {
+        "maximum": 9.97,
+        "mean": 5.061923828125
+      },
+      "expected": [
+        1.9696068804127014
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.crest_positive_1024_seed_1"
+    },
+    {
+      "feature": "mean",
+      "data": "signed_1024_seed_2",
+      "expected": [
+        0.17554687500000002
+      ],
+      "tolerance": {
+        "relative": 3.11e-12,
+        "reason": "27970 roundings, each within 2^-53 relatively: the N - 1 additions, in any order, of values whose magnitudes sum to 27.4 times the magnitude of their sum; the division, or a reciprocal and a multiplication; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.mean_signed_1024_seed_2"
+    },
+    {
+      "feature": "variance",
+      "data": "signed_1024_seed_2",
+      "arguments": {
+        "mean": 0.17554687500000002
+      },
+      "expected": [
+        31.417547110215054
+      ],
+      "tolerance": {
+        "relative": 1.15e-13,
+        "reason": "1028 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, and the square, in every term; the N - 1 additions of terms of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.variance_signed_1024_seed_2"
+    },
+    {
+      "feature": "standard_deviation",
+      "arguments": {
+        "variance": 31.417547110215054
+      },
+      "expected": [
+        5.6051357798197055
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the square root, which is correctly rounded; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.standard_deviation_signed_1024_seed_2"
+    },
+    {
+      "feature": "average_deviation",
+      "data": "signed_1024_seed_2",
+      "arguments": {
+        "mean": 0.17554687500000002
+      },
+      "expected": [
+        4.798498229980469
+      ],
+      "tolerance": {
+        "relative": 1.14e-13,
+        "reason": "1026 roundings, each within 2^-53 relatively: the difference from the mean in every term; the N - 1 additions of terms of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.average_deviation_signed_1024_seed_2"
+    },
+    {
+      "feature": "skewness",
+      "data": "signed_1024_seed_2",
+      "arguments": {
+        "mean": 0.17554687500000002,
+        "standard_deviation": 5.6051357798197055
+      },
+      "expected": [
+        0.007219203268614099
+      ],
+      "tolerance": {
+        "relative": 2.1e-11,
+        "reason": "188643 roundings, each within 2^-53 relatively: the difference from the mean and the division, which the cube counts three times, and the two multiplications of the cube, in every term, and the N - 1 additions, in any order, are N + 7 roundings of a sum of magnitudes that is 183 times the magnitude of the sum; the division by N; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.skewness_signed_1024_seed_2"
+    },
+    {
+      "feature": "kurtosis",
+      "data": "signed_1024_seed_2",
+      "arguments": {
+        "mean": 0.17554687500000002,
+        "standard_deviation": 5.6051357798197055
+      },
+      "expected": [
+        -1.1284734862197907
+      ],
+      "tolerance": {
+        "relative": 1.91e-13,
+        "reason": "1719 roundings, each within 2^-53 relatively: the difference from the mean and the division, which the fourth power counts four times, and the three multiplications of the power, in every term, the N - 1 additions, in any order, and the division by N are N + 11 roundings of a mean that is 1.66 times the magnitude of the result; the subtraction of 3; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.kurtosis_signed_1024_seed_2"
+    },
+    {
+      "feature": "sum",
+      "data": "signed_1024_seed_2",
+      "expected": [
+        179.76000000000002
+      ],
+      "tolerance": {
+        "relative": 3.11e-12,
+        "reason": "27968 roundings, each within 2^-53 relatively: the N - 1 additions, in any order, of values whose magnitudes sum to 27.4 times the magnitude of their sum; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.sum_signed_1024_seed_2"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "signed_1024_seed_2",
+      "expected": [
+        5.605147867557777
+      ],
+      "tolerance": {
+        "relative": 1.15e-13,
+        "reason": "1027 roundings, each within 2^-53 relatively: the square of every value; the N - 1 additions, in any order; the division; the square root; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.rms_amplitude_signed_1024_seed_2"
+    },
+    {
+      "feature": "highest_value",
+      "data": "signed_1024_seed_2",
+      "expected": [
+        9.94
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a value of the series; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.highest_value_signed_1024_seed_2"
+    },
+    {
+      "feature": "lowest_value",
+      "data": "signed_1024_seed_2",
+      "arguments": {
+        "threshold": -1.7976931348623157e+308
+      },
+      "expected": [
+        -9.99
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a value of the series; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.lowest_value_signed_1024_seed_2"
+    },
+    {
+      "feature": "nonzero_count",
+      "data": "signed_1024_seed_2",
+      "expected": [
+        1024.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a count below 2^53; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.nonzero_count_signed_1024_seed_2"
+    },
+    {
+      "feature": "median",
+      "data": "signed_1024_seed_2",
+      "expected": [
+        0.12
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a value of the series; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.median_signed_1024_seed_2"
+    },
+    {
+      "feature": "median_absolute_deviation",
+      "data": "signed_1024_seed_2",
+      "arguments": {
+        "median": 0.12
+      },
+      "expected": [
+        4.805
+      ],
+      "tolerance": {
+        "relative": 3.34e-16,
+        "reason": "3 roundings, each within 2^-53 relatively: the difference from the median in the two middle distances, which are of one sign; the sum of their halves, which are exact; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.median_absolute_deviation_signed_1024_seed_2"
+    },
+    {
+      "feature": "zcr",
+      "data": "signed_1024_seed_2",
+      "expected": [
+        0.486328125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the count is exact, and its division by N gives the quotient itself, which is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.zcr_signed_1024_seed_2"
+    },
+    {
+      "feature": "crest",
+      "arguments": {
+        "maximum": 9.94,
+        "mean": 0.17554687500000002
+      },
+      "expected": [
+        56.62305295950155
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.crest_signed_1024_seed_2"
+    },
+    {
+      "feature": "mean",
+      "data": "constant_1024",
+      "expected": [
+        2.75
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: every value is a multiple of 1/4 and their magnitudes sum to no more than 2^53, so each addition is exact, and so is the division by N, a power of two; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.mean_constant_1024"
+    },
+    {
+      "feature": "variance",
+      "data": "constant_1024",
+      "arguments": {
+        "mean": 2.75
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each difference from the mean and each square is a double; every square is 0, so each addition is exact; the quotient is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.variance_constant_1024"
+    },
+    {
+      "feature": "standard_deviation",
+      "arguments": {
+        "variance": 0.0
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 1.12e-16,
+        "reason": "1 roundings, each within 2^-53 relatively: the square root, which is correctly rounded; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.standard_deviation_constant_1024"
+    },
+    {
+      "feature": "average_deviation",
+      "data": "constant_1024",
+      "arguments": {
+        "mean": 2.75
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each difference from the mean is a double; every difference is 0, so each addition is exact; the quotient is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.average_deviation_constant_1024"
+    },
+    {
+      "feature": "skewness",
+      "data": "constant_1024",
+      "arguments": {
+        "mean": 2.75,
+        "standard_deviation": 2.2250738585072014e-308
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each difference from the mean, each quotient and each power of it is a double; every cube is 0, so each addition is exact; the quotient by N is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.skewness_constant_1024"
+    },
+    {
+      "feature": "kurtosis",
+      "data": "constant_1024",
+      "arguments": {
+        "mean": 2.75,
+        "standard_deviation": 2.2250738585072014e-308
+      },
+      "expected": [
+        -3.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each difference from the mean, each quotient and each power of it is a double; every fourth power is 0, so each addition is exact; the quotient by N and its difference from 3 are doubles; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.kurtosis_constant_1024"
+    },
+    {
+      "feature": "sum",
+      "data": "constant_1024",
+      "expected": [
+        2816.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: every value is a multiple of 1/4 and their magnitudes sum to no more than 2^53, so each addition is exact; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.sum_constant_1024"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "constant_1024",
+      "expected": [
+        2.75
+      ],
+      "tolerance": {
+        "relative": 1.12e-16,
+        "reason": "1 roundings, each within 2^-53 relatively: the square root, which is correctly rounded; every square is a multiple of 1/16 and their magnitudes sum to no more than 2^53, so each addition is exact, and so is the division by N, a power of two; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.rms_amplitude_constant_1024"
+    },
+    {
+      "feature": "highest_value",
+      "data": "constant_1024",
+      "expected": [
+        2.75
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a value of the series; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.highest_value_constant_1024"
+    },
+    {
+      "feature": "lowest_value",
+      "data": "constant_1024",
+      "arguments": {
+        "threshold": -1.7976931348623157e+308
+      },
+      "expected": [
+        2.75
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a value of the series; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.lowest_value_constant_1024"
+    },
+    {
+      "feature": "nonzero_count",
+      "data": "constant_1024",
+      "expected": [
+        1024.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a count below 2^53; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.nonzero_count_constant_1024"
+    },
+    {
+      "feature": "median",
+      "data": "constant_1024",
+      "expected": [
+        2.75
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a value of the series; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.median_constant_1024"
+    },
+    {
+      "feature": "median_absolute_deviation",
+      "data": "constant_1024",
+      "arguments": {
+        "median": 2.75
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each middle distance from the median is a double, and so is the result; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.median_absolute_deviation_constant_1024"
+    },
+    {
+      "feature": "zcr",
+      "data": "constant_1024",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the count is exact, and its division by N gives the quotient itself, which is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.zcr_constant_1024"
+    },
+    {
+      "feature": "crest",
+      "arguments": {
+        "maximum": 2.75,
+        "mean": 2.75
+      },
+      "expected": [
+        1.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the quotient is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.crest_constant_1024"
+    },
+    {
+      "feature": "mean",
+      "data": "positive_1024_seed_1_times_65536",
+      "expected": [
+        331738.24
+      ],
+      "tolerance": {
+        "relative": 1.14e-13,
+        "reason": "1026 roundings, each within 2^-53 relatively: the N - 1 additions of values of one sign, in any order; the division, or a reciprocal and a multiplication; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.mean_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "variance",
+      "data": "positive_1024_seed_1_times_65536",
+      "arguments": {
+        "mean": 331738.24
+      },
+      "expected": [
+        35839822345.90807
+      ],
+      "tolerance": {
+        "relative": 1.15e-13,
+        "reason": "1028 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, and the square, in every term; the N - 1 additions of terms of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.variance_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "standard_deviation",
+      "arguments": {
+        "variance": 35839822345.90807
+      },
+      "expected": [
+        189314.0838551323
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the square root, which is correctly rounded; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.standard_deviation_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "average_deviation",
+      "data": "positive_1024_seed_1_times_65536",
+      "arguments": {
+        "mean": 331738.24
+      },
+      "expected": [
+        163781.71125
+      ],
+      "tolerance": {
+        "relative": 1.14e-13,
+        "reason": "1026 roundings, each within 2^-53 relatively: the difference from the mean in every term; the N - 1 additions of terms of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.average_deviation_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "skewness",
+      "data": "positive_1024_seed_1_times_65536",
+      "arguments": {
+        "mean": 331738.24,
+        "standard_deviation": 189314.0838551323
+      },
+      "expected": [
+        -0.023111309774942728
+      ],
+      "tolerance": {
+        "relative": 6.44e-12,
+        "reason": "57940 roundings, each within 2^-53 relatively: the difference from the mean and the division, which the cube counts three times, and the two multiplications of the cube, in every term, and the N - 1 additions, in any order, are N + 7 roundings of a sum of magnitudes that is 56.2 times the magnitude of the sum; the division by N; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.skewness_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "kurtosis",
+      "data": "positive_1024_seed_1_times_65536",
+      "arguments": {
+        "mean": 331738.24,
+        "standard_deviation": 189314.0838551323
+      },
+      "expected": [
+        -1.1987161666823305
+      ],
+      "tolerance": {
+        "relative": 1.73e-13,
+        "reason": "1558 roundings, each within 2^-53 relatively: the difference from the mean and the division, which the fourth power counts four times, and the three multiplications of the power, in every term, the N - 1 additions, in any order, and the division by N are N + 11 roundings of a mean that is 1.51 times the magnitude of the result; the subtraction of 3; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.kurtosis_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "sum",
+      "data": "positive_1024_seed_1_times_65536",
+      "expected": [
+        339699957.76
+      ],
+      "tolerance": {
+        "relative": 1.14e-13,
+        "reason": "1024 roundings, each within 2^-53 relatively: the N - 1 additions of values of one sign, in any order; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.sum_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "positive_1024_seed_1_times_65536",
+      "expected": [
+        381909.78306099464
+      ],
+      "tolerance": {
+        "relative": 1.15e-13,
+        "reason": "1027 roundings, each within 2^-53 relatively: the square of every value; the N - 1 additions, in any order; the division; the square root; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.rms_amplitude_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "highest_value",
+      "data": "positive_1024_seed_1_times_65536",
+      "expected": [
+        653393.92
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a value of the series; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.highest_value_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "lowest_value",
+      "data": "positive_1024_seed_1_times_65536",
+      "arguments": {
+        "threshold": -1.7976931348623157e+308
+      },
+      "expected": [
+        655.36
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a value of the series; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.lowest_value_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "nonzero_count",
+      "data": "positive_1024_seed_1_times_65536",
+      "expected": [
+        1024.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a count below 2^53; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.nonzero_count_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "median",
+      "data": "positive_1024_seed_1_times_65536",
+      "expected": [
+        329973.76
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the sum of the halves of the two middle values, which are exact; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.median_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "median_absolute_deviation",
+      "data": "positive_1024_seed_1_times_65536",
+      "arguments": {
+        "median": 329973.76
+      },
+      "expected": [
+        164823.03999999998
+      ],
+      "tolerance": {
+        "relative": 3.34e-16,
+        "reason": "3 roundings, each within 2^-53 relatively: the difference from the median in the two middle distances, which are of one sign; the sum of their halves, which are exact; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.median_absolute_deviation_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "zcr",
+      "data": "positive_1024_seed_1_times_65536",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the count is exact, and its division by N gives the quotient itself, which is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.zcr_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "crest",
+      "arguments": {
+        "maximum": 653393.92,
+        "mean": 331738.24
+      },
+      "expected": [
+        1.9696068804127014
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.crest_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "mean",
+      "data": "positive_1024_seed_1_over_65536",
+      "expected": [
+        7.723882794380188e-05
+      ],
+      "tolerance": {
+        "relative": 1.14e-13,
+        "reason": "1026 roundings, each within 2^-53 relatively: the N - 1 additions of values of one sign, in any order; the division, or a reciprocal and a multiplication; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.mean_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "variance",
+      "data": "positive_1024_seed_1_over_65536",
+      "arguments": {
+        "mean": 7.723882794380188e-05
+      },
+      "expected": [
+        1.942880662446403e-09
+      ],
+      "tolerance": {
+        "relative": 1.15e-13,
+        "reason": "1028 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, and the square, in every term; the N - 1 additions of terms of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.variance_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "standard_deviation",
+      "arguments": {
+        "variance": 1.942880662446403e-09
+      },
+      "expected": [
+        4.4078119996733104e-05
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the square root, which is correctly rounded; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.standard_deviation_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "average_deviation",
+      "data": "positive_1024_seed_1_over_65536",
+      "arguments": {
+        "mean": 7.723882794380188e-05
+      },
+      "expected": [
+        3.813340124906972e-05
+      ],
+      "tolerance": {
+        "relative": 1.14e-13,
+        "reason": "1026 roundings, each within 2^-53 relatively: the difference from the mean in every term; the N - 1 additions of terms of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.average_deviation_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "skewness",
+      "data": "positive_1024_seed_1_over_65536",
+      "arguments": {
+        "mean": 7.723882794380188e-05,
+        "standard_deviation": 4.4078119996733104e-05
+      },
+      "expected": [
+        -0.023111309774942728
+      ],
+      "tolerance": {
+        "relative": 6.44e-12,
+        "reason": "57940 roundings, each within 2^-53 relatively: the difference from the mean and the division, which the cube counts three times, and the two multiplications of the cube, in every term, and the N - 1 additions, in any order, are N + 7 roundings of a sum of magnitudes that is 56.2 times the magnitude of the sum; the division by N; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.skewness_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "kurtosis",
+      "data": "positive_1024_seed_1_over_65536",
+      "arguments": {
+        "mean": 7.723882794380188e-05,
+        "standard_deviation": 4.4078119996733104e-05
+      },
+      "expected": [
+        -1.1987161666823305
+      ],
+      "tolerance": {
+        "relative": 1.73e-13,
+        "reason": "1558 roundings, each within 2^-53 relatively: the difference from the mean and the division, which the fourth power counts four times, and the three multiplications of the power, in every term, the N - 1 additions, in any order, and the division by N are N + 11 roundings of a mean that is 1.51 times the magnitude of the result; the subtraction of 3; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.kurtosis_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "sum",
+      "data": "positive_1024_seed_1_over_65536",
+      "expected": [
+        0.07909255981445312
+      ],
+      "tolerance": {
+        "relative": 1.14e-13,
+        "reason": "1024 roundings, each within 2^-53 relatively: the N - 1 additions of values of one sign, in any order; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.sum_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "positive_1024_seed_1_over_65536",
+      "expected": [
+        8.89203006078011e-05
+      ],
+      "tolerance": {
+        "relative": 1.15e-13,
+        "reason": "1027 roundings, each within 2^-53 relatively: the square of every value; the N - 1 additions, in any order; the division; the square root; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.rms_amplitude_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "highest_value",
+      "data": "positive_1024_seed_1_over_65536",
+      "expected": [
+        0.000152130126953125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a value of the series; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.highest_value_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "lowest_value",
+      "data": "positive_1024_seed_1_over_65536",
+      "arguments": {
+        "threshold": -1.7976931348623157e+308
+      },
+      "expected": [
+        1.52587890625e-07
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a value of the series; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.lowest_value_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "nonzero_count",
+      "data": "positive_1024_seed_1_over_65536",
+      "expected": [
+        1024.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a count below 2^53; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.nonzero_count_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "median",
+      "data": "positive_1024_seed_1_over_65536",
+      "expected": [
+        7.68280029296875e-05
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the sum of the halves of the two middle values, which are exact; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.median_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "median_absolute_deviation",
+      "data": "positive_1024_seed_1_over_65536",
+      "arguments": {
+        "median": 7.68280029296875e-05
+      },
+      "expected": [
+        3.8375854492187495e-05
+      ],
+      "tolerance": {
+        "relative": 3.34e-16,
+        "reason": "3 roundings, each within 2^-53 relatively: the difference from the median in the two middle distances, which are of one sign; the sum of their halves, which are exact; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.median_absolute_deviation_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "zcr",
+      "data": "positive_1024_seed_1_over_65536",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the count is exact, and its division by N gives the quotient itself, which is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.zcr_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "crest",
+      "arguments": {
+        "maximum": 0.000152130126953125,
+        "mean": 7.723882794380188e-05
+      },
+      "expected": [
+        1.9696068804127014
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.crest_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "mean",
+      "data": "positive_4096_seed_3",
+      "expected": [
+        5.02962646484375
+      ],
+      "tolerance": {
+        "relative": 4.55e-13,
+        "reason": "4098 roundings, each within 2^-53 relatively: the N - 1 additions of values of one sign, in any order; the division, or a reciprocal and a multiplication; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.mean_positive_4096_seed_3"
+    },
+    {
+      "feature": "variance",
+      "data": "positive_4096_seed_3",
+      "arguments": {
+        "mean": 5.02962646484375
+      },
+      "expected": [
+        8.291877394014948
+      ],
+      "tolerance": {
+        "relative": 4.56e-13,
+        "reason": "4100 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, and the square, in every term; the N - 1 additions of terms of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.variance_positive_4096_seed_3"
+    },
+    {
+      "feature": "standard_deviation",
+      "arguments": {
+        "variance": 8.291877394014948
+      },
+      "expected": [
+        2.8795620142679597
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the square root, which is correctly rounded; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.standard_deviation_positive_4096_seed_3"
+    },
+    {
+      "feature": "average_deviation",
+      "data": "positive_4096_seed_3",
+      "arguments": {
+        "mean": 5.02962646484375
+      },
+      "expected": [
+        2.4983983671665193
+      ],
+      "tolerance": {
+        "relative": 4.55e-13,
+        "reason": "4098 roundings, each within 2^-53 relatively: the difference from the mean in every term; the N - 1 additions of terms of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.average_deviation_positive_4096_seed_3"
+    },
+    {
+      "feature": "skewness",
+      "data": "positive_4096_seed_3",
+      "arguments": {
+        "mean": 5.02962646484375,
+        "standard_deviation": 2.8795620142679597
+      },
+      "expected": [
+        -0.02711173299893241
+      ],
+      "tolerance": {
+        "relative": 2.18e-11,
+        "reason": "196326 roundings, each within 2^-53 relatively: the difference from the mean and the division, which the cube counts three times, and the two multiplications of the cube, in every term, and the N - 1 additions, in any order, are N + 7 roundings of a sum of magnitudes that is 47.9 times the magnitude of the sum; the division by N; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.skewness_positive_4096_seed_3"
+    },
+    {
+      "feature": "kurtosis",
+      "data": "positive_4096_seed_3",
+      "arguments": {
+        "mean": 5.02962646484375,
+        "standard_deviation": 2.8795620142679597
+      },
+      "expected": [
+        -1.2030113900205701
+      ],
+      "tolerance": {
+        "relative": 6.82e-13,
+        "reason": "6137 roundings, each within 2^-53 relatively: the difference from the mean and the division, which the fourth power counts four times, and the three multiplications of the power, in every term, the N - 1 additions, in any order, and the division by N are N + 11 roundings of a mean that is 1.50 times the magnitude of the result; the subtraction of 3; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.kurtosis_positive_4096_seed_3"
+    },
+    {
+      "feature": "sum",
+      "data": "positive_4096_seed_3",
+      "expected": [
+        20601.35
+      ],
+      "tolerance": {
+        "relative": 4.55e-13,
+        "reason": "4096 roundings, each within 2^-53 relatively: the N - 1 additions of values of one sign, in any order; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.sum_positive_4096_seed_3"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "positive_4096_seed_3",
+      "expected": [
+        5.795428835361728
+      ],
+      "tolerance": {
+        "relative": 4.56e-13,
+        "reason": "4099 roundings, each within 2^-53 relatively: the square of every value; the N - 1 additions, in any order; the division; the square root; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.rms_amplitude_positive_4096_seed_3"
+    },
+    {
+      "feature": "highest_value",
+      "data": "positive_4096_seed_3",
+      "expected": [
+        9.99
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a value of the series; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.highest_value_positive_4096_seed_3"
+    },
+    {
+      "feature": "lowest_value",
+      "data": "positive_4096_seed_3",
+      "arguments": {
+        "threshold": -1.7976931348623157e+308
+      },
+      "expected": [
+        0.01
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a value of the series; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.lowest_value_positive_4096_seed_3"
+    },
+    {
+      "feature": "nonzero_count",
+      "data": "positive_4096_seed_3",
+      "expected": [
+        4096.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a count below 2^53; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.nonzero_count_positive_4096_seed_3"
+    },
+    {
+      "feature": "median",
+      "data": "positive_4096_seed_3",
+      "expected": [
+        5.045
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the halves of the two middle values are exact, and their sum is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.median_positive_4096_seed_3"
+    },
+    {
+      "feature": "median_absolute_deviation",
+      "data": "positive_4096_seed_3",
+      "arguments": {
+        "median": 5.045
+      },
+      "expected": [
+        2.465
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each middle distance from the median is a double, and so is the result; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.median_absolute_deviation_positive_4096_seed_3"
+    },
+    {
+      "feature": "zcr",
+      "data": "positive_4096_seed_3",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the count is exact, and its division by N gives the quotient itself, which is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.zcr_positive_4096_seed_3"
+    },
+    {
+      "feature": "crest",
+      "arguments": {
+        "maximum": 9.99,
+        "mean": 5.02962646484375
+      },
+      "expected": [
+        1.986230999424795
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.crest_positive_4096_seed_3"
+    },
+    {
+      "feature": "mean",
+      "data": "one_value",
+      "expected": [
+        1.25
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: every value is a multiple of 1/4 and their magnitudes sum to no more than 2^53, so each addition is exact, and so is the division by N, a power of two; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.mean_one_value"
+    },
+    {
+      "feature": "average_deviation",
+      "data": "one_value",
+      "arguments": {
+        "mean": 1.25
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each difference from the mean is a double; every difference is 0, so each addition is exact; the quotient is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.average_deviation_one_value"
+    },
+    {
+      "feature": "skewness",
+      "data": "one_value",
+      "arguments": {
+        "mean": 0.5,
+        "standard_deviation": 0.25
+      },
+      "expected": [
+        27.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each difference from the mean, each quotient and each power of it is a double; every cube is a whole number and their magnitudes sum to no more than 2^53, so each addition is exact; the quotient by N is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.skewness_one_value"
+    },
+    {
+      "feature": "kurtosis",
+      "data": "one_value",
+      "arguments": {
+        "mean": 0.5,
+        "standard_deviation": 0.25
+      },
+      "expected": [
+        78.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each difference from the mean, each quotient and each power of it is a double; every fourth power is a whole number and their magnitudes sum to no more than 2^53, so each addition is exact; the quotient by N and its difference from 3 are doubles; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.kurtosis_one_value"
+    },
+    {
+      "feature": "sum",
+      "data": "one_value",
+      "expected": [
+        1.25
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: every value is a multiple of 1/4 and their magnitudes sum to no more than 2^53, so each addition is exact; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.sum_one_value"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "one_value",
+      "expected": [
+        1.25
+      ],
+      "tolerance": {
+        "relative": 1.12e-16,
+        "reason": "1 roundings, each within 2^-53 relatively: the square root, which is correctly rounded; every square is a multiple of 1/16 and their magnitudes sum to no more than 2^53, so each addition is exact, and so is the division by N, a power of two; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.rms_amplitude_one_value"
+    },
+    {
+      "feature": "highest_value",
+      "data": "one_value",
+      "expected": [
+        1.25
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a value of the series; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.highest_value_one_value"
+    },
+    {
+      "feature": "lowest_value",
+      "data": "one_value",
+      "arguments": {
+        "threshold": -1.7976931348623157e+308
+      },
+      "expected": [
+        1.25
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a value of the series; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.lowest_value_one_value"
+    },
+    {
+      "feature": "nonzero_count",
+      "data": "one_value",
+      "expected": [
+        1.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a count below 2^53; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.nonzero_count_one_value"
+    },
+    {
+      "feature": "median",
+      "data": "one_value",
+      "expected": [
+        1.25
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a value of the series; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.median_one_value"
+    },
+    {
+      "feature": "median_absolute_deviation",
+      "data": "one_value",
+      "arguments": {
+        "median": 1.25
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each middle distance from the median is a double, and so is the result; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.median_absolute_deviation_one_value"
+    },
+    {
+      "feature": "zcr",
+      "data": "one_value",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the count is exact, and its division by N gives the quotient itself, which is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.zcr_one_value"
+    },
+    {
+      "feature": "crest",
+      "arguments": {
+        "maximum": 1.25,
+        "mean": 1.25
+      },
+      "expected": [
+        1.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the quotient is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.crest_one_value"
+    },
+    {
+      "feature": "mean",
+      "data": "two_values",
+      "expected": [
+        0.375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: every value is a multiple of 1/4 and their magnitudes sum to no more than 2^53, so each addition is exact, and so is the division by N, a power of two; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.mean_two_values"
+    },
+    {
+      "feature": "variance",
+      "data": "two_values",
+      "arguments": {
+        "mean": 0.375
+      },
+      "expected": [
+        1.53125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each difference from the mean and each square is a double; every square is a multiple of 1/64 and their magnitudes sum to no more than 2^53, so each addition is exact; the quotient is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.variance_two_values"
+    },
+    {
+      "feature": "standard_deviation",
+      "arguments": {
+        "variance": 1.53125
+      },
+      "expected": [
+        1.2374368670764582
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the square root, which is correctly rounded; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.standard_deviation_two_values"
     }
   ]
 }

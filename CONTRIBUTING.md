@@ -221,7 +221,10 @@ A feature's `validation_level` in `src/features.json` is the highest level
 among the sources that have a record of it, and the tests fail when the two
 differ. The script that wrote a file of values is in
 `tests/reference/generate`. It is run by hand, and the build and the tests
-read only what it wrote. A script for a feature that the library computes by
+read only what it wrote. `lean_series.py` there writes the series that the
+records of several files of values share: the values of a seeded series come
+from a recurrence that the script states, and its name gives its length and
+its seed. A script for a feature that the library computes by
 its transform compiles `transform_bound.cpp` there with the C++ compiler on
 the path, and the tolerance is the bound that the tool carries through the
 library's operations.

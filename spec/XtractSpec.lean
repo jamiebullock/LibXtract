@@ -87,6 +87,7 @@ import XtractSpec.Records.Patterns
 import XtractSpec.Records.Peaks
 import XtractSpec.Records.Pitch
 import XtractSpec.Records.Prediction
+import XtractSpec.Records.SeededSeries
 import XtractSpec.Records.Smoothing
 import XtractSpec.Records.Smoothness
 import XtractSpec.Records.Spectra
