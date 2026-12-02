@@ -32,7 +32,7 @@ extern "C"
      * \param *data: a pointer to the first element in an array of doubles comprising two successive spectral frames: the current frame in the first N/2 elements, the previous frame in the second N/2 elements. Boeck, Krebs and Schedl sum over the bins from bin 1, so each frame is the magnitudes of a spectrum from bin 1 (e.g. the first half of the array pointed to by *result from xtract_magnitude_spectrum() without its first element), or the result of xtract_log() of them
      * \param N: the total number of elements in the array pointed to by *data (twice the frame size), at least 2 and even
      * \param *argv: a pointer to an array of two doubles as for xtract_lnorm(): the norm order and the filter type (enumeration xtract_lnorm_filter_types_). XTRACT_POSITIVE_SLOPE counts only the bins that rose from the previous frame, which is the half-wave rectified flux used for onset detection, and XTRACT_NEGATIVE_SLOPE only the bins that fell
-     * \param *result: a pointer to a double representing the spectral flux: the L-p norm of the difference between the two frames
+     * \param *result: a pointer to a double representing the spectral flux: the L-p norm of the difference between the two frames, or 0 with no result when the filter type selects no bin
      */
     int xtract_flux(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
 
@@ -42,7 +42,7 @@ extern "C"
      * \param *data: a pointer to the first element in an array of doubles representing the difference between two subsequent frames of output from a vector-based feature e.g. the *result from xtract_difference_vector()
      * \param N: the length of the array pointed to by *data, at least 1
      * \param *argv: a pointer to an array of two doubles: the "norm order", and the filter type determining what values we consider from the difference vector, one of the values of the enumeration xtract_lnorm_filter_types_ (libxtract.h)
-     * \param *result: a pointer to a double representing the norm, in the unit of the elements of *data
+     * \param *result: a pointer to a double representing the norm, in the unit of the elements of *data, or 0 with no result when the filter type selects no element
      *
      */
     int xtract_lnorm(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
