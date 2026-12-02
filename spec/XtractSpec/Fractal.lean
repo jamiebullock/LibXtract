@@ -6,6 +6,7 @@
 import XtractSpec.Certificate
 import XtractSpec.Hjorth
 import XtractSpec.Interval
+import XtractSpec.LogarithmBounds
 
 /-!
 # Fractal dimensions
@@ -16,11 +17,10 @@ The definitions in `src/features.json` of `petrosian_fractal_dimension`, of
 The Petrosian dimension is a quotient of logarithms: of the count of the
 values, and of a rational that the count of the changes of sign of their
 differences gives. The count of the changes computes over ℚ, so the kernel
-counts those of a record's series, and a theorem about a record places the
-dimension by two comparisons that LeanCert proves, by interval arithmetic
-that the kernel checks: the logarithm of the count of the values is between
-two rationals, each times the logarithm of that rational. A series with no
-change has a dimension of 1. A theorem about a record is about the exact
+counts those of a record's series, and a theorem about a record compares the
+quotient of the bounds of the two logarithms, which the kernel computes by
+`LogarithmBounds.lean`, with the expected value. A series with no change has
+a dimension of 1. A theorem about a record is about the exact
 differences. The library takes each difference rounded, and the rounded
 difference of two doubles is below 0 when the exact one is, and only then:
 the generator of the records asserts it for the stored series.
@@ -29,10 +29,9 @@ The Katz dimension is the logarithm of the count of the steps of a series
 over the logarithm of its diameter over the mean length of a step. The
 diameter and the length compute over ℚ, so the kernel has those of a
 record's series. The dimension is then the logarithm of a whole number over
-the logarithm of a rational, and a theorem about a record places it by two
-comparisons that LeanCert proves, by interval arithmetic that the kernel
-checks: the logarithm of the whole number is between two rationals, each
-times the logarithm of that rational. A series whose diameter is the length
+the logarithm of a rational, and a theorem about a record compares the
+quotient of the bounds of the two logarithms with the expected value. A
+series whose diameter is the length
 of its path has a dimension of 1. The definition is the feature's only where
 the library gives a result, which is where the diameter is above the mean
 length of a step, and the generator of the records asserts that the
@@ -157,15 +156,19 @@ theorem fallChanges_of_level_step :
 
 /-! ### A value between two rationals -/
 
-/-- The dimension is within a bound of an expected value when the logarithm of the count is
-between two rationals that are within the bound, each times the logarithm of `q`, the square
-of the count over the count and 0.4 times the changes of sign. -/
-theorem petrosianFractalDimension_within {xs : List ℚ} {q d ε lo hi : ℚ} {n c : ℕ}
+/-- The bounds of the logarithm of a whole number above 0 over that of a rational whose
+logarithm has a lower bound above 0. -/
+def logQuotientBounds (n : ℕ) (q : ℚ) : ℚ × ℚ :=
+  Bounds.div (logBounds n) (logBounds q)
+
+/-- The dimension is within a bound of an expected value when the bounds are of the logarithm
+of the count over that of `q`, the square of the count over the count and 0.4 times the
+changes of sign. -/
+theorem petrosianFractalDimension_within {xs : List ℚ} {q d ε : ℚ} {n c : ℕ}
     (hn : xs.length = n) (hc : fallChanges (differences xs) = c) (positive : 0 < n)
-    (hq : (n : ℚ) ^ 2 / (n + 2 / 5 * c) = q) (h1 : 1 < q)
-    (lower : (lo : ℝ) * Real.log (q : ℝ) ≤ Real.log (n : ℝ))
-    (upper : Real.log (n : ℝ) ≤ (hi : ℝ) * Real.log (q : ℝ))
-    (hd : d - ε ≤ lo ∧ hi ≤ d + ε) :
+    (hq : (n : ℚ) ^ 2 / (n + 2 / 5 * c) = q) (above : 0 < q)
+    (hd : 0 < (logBounds q).1 ∧
+      d - ε ≤ (logQuotientBounds n q).1 ∧ (logQuotientBounds n q).2 ≤ d + ε) :
     |petrosianFractalDimension (xs.map (↑)) - (d : ℝ)| ≤ (ε : ℝ) := by
   have count : (0 : ℝ) < n := by exact_mod_cast positive
   have sum : (0 : ℝ) < (n : ℝ) + 2 / 5 * (c : ℝ) := by positivity
@@ -175,10 +178,10 @@ theorem petrosianFractalDimension_within {xs : List ℚ} {q d ε lo hi : ℚ} {n
     push_cast
     congr 1
     ring
-  have above : 0 < Real.log (q : ℝ) := Real.log_pos (by exact_mod_cast h1)
   unfold petrosianFractalDimension
   rw [differences_cast, fallChanges_cast, List.length_map, hn, hc, denominator]
-  exact within_of_between ((le_div_iff₀ above).mpr lower) ((div_le_iff₀ above).mpr upper) hd
+  exact within_of_bounds
+    (between_div (between_log_nat positive) (between_log_rat above) hd.1) hd.2
 
 /-- A series of two values or more whose differences have no change of sign has a dimension
 of 1. -/
@@ -355,16 +358,14 @@ theorem katzFractalDimension_neg (xs : List ℝ) :
 
 /-! ### A value between two rationals -/
 
-/-- The dimension is within a bound of an expected value when the logarithm of the count of
-the steps is between two rationals that are within the bound, each times the logarithm of
-`r`, the diameter over the mean length of a step. -/
-theorem katzFractalDimension_within {xs : List ℚ} {r d ε lo hi : ℚ} {m : ℕ}
-    (hm : xs.length = m + 1) (hr : pathDiameter xs / (pathLength xs / m) = r) (h1 : 1 < r)
-    (lower : (lo : ℝ) * Real.log (r : ℝ) ≤ Real.log (m : ℝ))
-    (upper : Real.log (m : ℝ) ≤ (hi : ℝ) * Real.log (r : ℝ))
-    (hd : d - ε ≤ lo ∧ hi ≤ d + ε) :
+/-- The dimension is within a bound of an expected value when the bounds are of the logarithm
+of the count of the steps over that of `r`, the diameter over the mean length of a step. -/
+theorem katzFractalDimension_within {xs : List ℚ} {r d ε : ℚ} {m : ℕ}
+    (hm : xs.length = m + 1) (positive : 0 < m)
+    (hr : pathDiameter xs / (pathLength xs / m) = r) (above : 0 < r)
+    (hd : 0 < (logBounds r).1 ∧
+      d - ε ≤ (logQuotientBounds m r).1 ∧ (logQuotientBounds m r).2 ≤ d + ε) :
     |katzFractalDimension (xs.map (↑)) - (d : ℝ)| ≤ (ε : ℝ) := by
-  have above : 0 < Real.log (r : ℝ) := Real.log_pos (by exact_mod_cast h1)
   have steps : ((m + 1 : ℕ) : ℝ) - 1 = (m : ℝ) := by push_cast; ring
   have ratio : ((pathDiameter xs : ℚ) : ℝ) / (((pathLength xs : ℚ) : ℝ) / (m : ℝ)) = (r : ℝ) := by
     rw [← hr]
@@ -372,7 +373,8 @@ theorem katzFractalDimension_within {xs : List ℚ} {r d ε lo hi : ℚ} {m : �
     rfl
   unfold katzFractalDimension
   rw [pathLength_cast, pathDiameter_cast, List.length_map, hm, steps, ratio]
-  exact within_of_between ((le_div_iff₀ above).mpr lower) ((div_le_iff₀ above).mpr upper) hd
+  exact within_of_bounds
+    (between_div (between_log_nat positive) (between_log_rat above) hd.1) hd.2
 
 /-- A series whose diameter is the length of its path, as one that only rises has, with two
 steps or more, has a dimension of 1. -/

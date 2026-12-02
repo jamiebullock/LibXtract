@@ -13,11 +13,11 @@ the theorems to spec/XtractSpec/Records/Logarithm.lean. Each series is
 stored in decimal, and the logarithms are those of the doubles nearest its
 values and nearest the factor, which is what the library is given: the
 theorems state each double as a fraction. A logarithm is no rational. For
-each value the script proposes the double nearest its logarithm and two
-decimals of 20 places that enclose it, LeanCert proves that the logarithm
-lies between the two, and the kernel compares them with the double. One
-theorem a record then states every expected value with half a unit in its
-last place. This script only proposes the values; run `lake build` in spec
+each value the script proposes the double nearest its logarithm, and the
+kernel compares the bounds that it computes for the logarithm with the
+double: the script asserts that two fractions which those bounds are between
+are within half a unit of the double. One theorem a record then states every
+expected value with half a unit in its last place. This script only proposes the values; run `lake build` in spec
 to have them checked.
 
 The first series starts at 0, whose result is 0, and has a record for a
@@ -44,7 +44,7 @@ import math
 from decimal import Decimal, localcontext
 from fractions import Fraction
 
-from certificates import DECIDE, Certificates, cast, lean
+from certificates import DECIDE, Bounds, Certificates, cast, kernel_logarithm, lean
 
 SMALL = "four_values_from_zero"
 LARGE = "three_large_values"
@@ -58,7 +58,6 @@ LOG1P = (
     f"assumption: the largest known errors of log1p in {PAPER}, are 0.899 units for GNU libc, 0.667 for Apple's "
     "library and 1.44 for Microsoft's, and no library promises a bound)"
 )
-CLOSING = f"(lo := {{lo}}) (hi := {{hi}}) {DECIDE} (by push_cast; exact lower) (by push_cast; exact upper) {DECIDE}"
 
 
 def logarithm(value):
@@ -99,8 +98,8 @@ def main():
                     expected, bound = out.term(
                         f"{name}_{place}",
                         call,
-                        f"Real.log ({lean(one_more)})",
-                        f"compressed_term_within (q := {lean(one_more)}) " + CLOSING,
+                        f"compressed_term_within (q := {lean(one_more)}) {DECIDE} {DECIDE} {DECIDE}",
+                        kernel_logarithm(one_more),
                         logarithm(one_more),
                     )
                     terms.append((f"{name}_{place}", expected, bound))
@@ -112,8 +111,11 @@ def main():
                     expected, bound = out.term(
                         f"{name}_{place}",
                         call,
-                        f"Real.log ({lean(part)}) + {power} * Real.log 2",
-                        f"compressed_large_within (m := {lean(part)}) (e := {power}) {DECIDE} " + CLOSING,
+                        f"compressed_large_within (m := {lean(part)}) (e := {power}) {DECIDE} {DECIDE} {DECIDE}",
+                        # As `scaledLogBounds` of Logarithm.lean has them
+                        Bounds.add(
+                            kernel_logarithm(part), Bounds.mul(Bounds.exactly(power), kernel_logarithm(Fraction(2)))
+                        ),
                         logarithm(product),
                         above=1 / product,
                     )

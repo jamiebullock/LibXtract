@@ -3,7 +3,6 @@
  - SPDX-FileCopyrightText: 2026 Jamie Bullock
  - SPDX-License-Identifier: Zlib
  -/
-import LeanCert.Tactic
 import XtractSpec.Certificate
 import XtractSpec.Fractal
 import XtractSpec.LogarithmBounds
@@ -30,23 +29,13 @@ def sixteen_values_with_a_level_step : List ℚ :=
     (3152519739159347 / 4503599627370496 : ℚ), (4278419646001971 / 2251799813685248 : ℚ),
     (3152519739159347 / 2251799813685248 : ℚ), (5854679515581645 / 2251799813685248 : ℚ)]
 
-set_option maxHeartbeats 0 in
 theorem petrosian_fractal_dimension_sixteen_values_with_a_level_step :
-    |petrosianFractalDimension (sixteen_values_with_a_level_step.map (↑) : List ℝ) - ((2448891562511515 / 2251799813685248 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) := by
-  have lower : (54376315950211196167 / 50000000000000000000 : ℝ) * Real.log (64 / 5) ≤ Real.log 16 := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  have upper : Real.log 16 ≤ (21750526380084478467 / 20000000000000000000 : ℝ) * Real.log (64 / 5) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  exact petrosianFractalDimension_within (n := 16) (c := 10) (q := 64 / 5) (lo := 54376315950211196167 / 50000000000000000000) (hi := 21750526380084478467 / 20000000000000000000) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by push_cast; exact lower) (by push_cast; exact upper) (by decide +kernel)
+    |petrosianFractalDimension (sixteen_values_with_a_level_step.map (↑) : List ℝ) - ((2448891562511515 / 2251799813685248 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+  petrosianFractalDimension_within (n := 16) (c := 10) (q := 64 / 5) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-set_option maxHeartbeats 0 in
 theorem katz_fractal_dimension_sixteen_values_with_a_level_step :
-    |katzFractalDimension (sixteen_values_with_a_level_step.map (↑) : List ℝ) - ((4803190467102159 / 2251799813685248 : ℚ) : ℝ)| ≤ ((1 / 4503599627370496 : ℚ) : ℝ) := by
-  have lower : (10665225296473755729 / 5000000000000000000 : ℝ) * Real.log (378302368699121685 / 106284951205943708) ≤ Real.log 15 := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  have upper : Real.log 15 ≤ (213304505929475114581 / 100000000000000000000 : ℝ) * Real.log (378302368699121685 / 106284951205943708) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  exact katzFractalDimension_within (m := 15) (r := 378302368699121685 / 106284951205943708) (lo := 10665225296473755729 / 5000000000000000000) (hi := 213304505929475114581 / 100000000000000000000) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by push_cast; exact lower) (by push_cast; exact upper) (by decide +kernel)
+    |katzFractalDimension (sixteen_values_with_a_level_step.map (↑) : List ℝ) - ((4803190467102159 / 2251799813685248 : ℚ) : ℝ)| ≤ ((1 / 4503599627370496 : ℚ) : ℝ) :=
+  katzFractalDimension_within (m := 15) (r := 378302368699121685 / 106284951205943708) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 theorem higuchi_length_1_sixteen_values_with_a_level_step :
     Between (Real.log ((26571237801485927 / 2251799813685248 : ℚ) : ℝ)) ((24680995314716190985960983 / 10000000000000000000000000 : ℚ), (3085124414339523873245123 / 1250000000000000000000000 : ℚ)) :=
@@ -102,23 +91,13 @@ def tenths_with_turns_cycle_of_120 : List ℚ :=
     (2476979795053773 / 2251799813685248 : ℚ), (1 / 2 : ℚ),
     (3152519739159347 / 4503599627370496 : ℚ), (1 : ℚ)]).flatten
 
-set_option maxHeartbeats 0 in
 theorem petrosian_fractal_dimension_tenths_with_turns_cycle_of_120 :
-    |petrosianFractalDimension (tenths_with_turns_cycle_of_120.map (↑) : List ℝ) - ((4676242918100335 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) := by
-  have lower : (103833451128306443661 / 100000000000000000000 : ℝ) * Real.log (18000 / 179) ≤ Real.log 120 := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  have upper : Real.log 120 ≤ (51916725564153221831 / 50000000000000000000 : ℝ) * Real.log (18000 / 179) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  exact petrosianFractalDimension_within (n := 120) (c := 58) (q := 18000 / 179) (lo := 103833451128306443661 / 100000000000000000000) (hi := 51916725564153221831 / 50000000000000000000) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by push_cast; exact lower) (by push_cast; exact upper) (by decide +kernel)
+    |petrosianFractalDimension (tenths_with_turns_cycle_of_120.map (↑) : List ℝ) - ((4676242918100335 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+  petrosianFractalDimension_within (n := 120) (c := 58) (q := 18000 / 179) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-set_option maxHeartbeats 0 in
 theorem katz_fractal_dimension_tenths_with_turns_cycle_of_120 :
-    |katzFractalDimension (tenths_with_turns_cycle_of_120.map (↑) : List ℝ) - ((5381805557177291 / 1125899906842624 : ℚ) : ℝ)| ≤ ((1 / 2251799813685248 : ℚ) : ℝ) := by
-  have lower : (59750044436338481147 / 12500000000000000000 : ℝ) * Real.log (3001198791679698463 / 1104282628631245571) ≤ Real.log 119 := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  have upper : Real.log 119 ≤ (478000355490707849177 / 100000000000000000000 : ℝ) * Real.log (3001198791679698463 / 1104282628631245571) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  exact katzFractalDimension_within (m := 119) (r := 3001198791679698463 / 1104282628631245571) (lo := 59750044436338481147 / 12500000000000000000) (hi := 478000355490707849177 / 100000000000000000000) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by push_cast; exact lower) (by push_cast; exact upper) (by decide +kernel)
+    |katzFractalDimension (tenths_with_turns_cycle_of_120.map (↑) : List ℝ) - ((5381805557177291 / 1125899906842624 : ℚ) : ℝ)| ≤ ((1 / 2251799813685248 : ℚ) : ℝ) :=
+  katzFractalDimension_within (m := 119) (r := 3001198791679698463 / 1104282628631245571) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 theorem higuchi_length_1_tenths_with_turns_cycle_of_120 :
     Between (Real.log ((1104282628631245571 / 18014398509481984 : ℚ) : ℝ)) ((41157798429421656717734949 / 10000000000000000000000000 : ℚ), (823155968588433134354699 / 200000000000000000000000 : ℚ)) :=

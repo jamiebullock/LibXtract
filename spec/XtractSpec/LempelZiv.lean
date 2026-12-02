@@ -4,6 +4,7 @@
  - SPDX-License-Identifier: Zlib
  -/
 import XtractSpec.Certificate
+import XtractSpec.LogarithmBounds
 
 /-!
 # The Lempel-Ziv complexity
@@ -26,9 +27,9 @@ component is.
 The history computes, so the kernel counts the components of a record's
 series. Where the count of the values is a power of 2 the logarithm is a
 whole number and the complexity is rational. For another count a theorem
-about a record places the complexity between two rationals that LeanCert
-proves it lies between, by interval arithmetic that the kernel checks, and
-compares those with the expected value.
+about a record compares the bounds that the kernel computes for the
+complexity, by those of `LogarithmBounds.lean` for the two logarithms, with
+the expected value.
 -/
 
 namespace XtractSpec
@@ -206,7 +207,7 @@ theorem lempelZivComplexity_offset (threshold c : ℝ) (xs : List ℝ) :
     lempelZivComplexity (threshold + c) (xs.map (· + c)) = lempelZivComplexity threshold xs := by
   simp [lempelZivComplexity, aboveThreshold, Function.comp_def]
 
-/-! ### Evaluation over ℚ, and in natural logarithms, which LeanCert takes -/
+/-! ### Evaluation over ℚ, and between two rationals -/
 
 theorem aboveThreshold_cast (threshold : ℚ) (xs : List ℚ) :
     aboveThreshold (threshold : ℝ) (xs.map (↑)) = aboveThreshold threshold xs := by
@@ -223,23 +224,27 @@ theorem lempelZivComplexity_of_pow {threshold : ℚ} {xs : List ℚ} {k : ℕ} (
   rw [Real.logb_pow, Real.logb_self_eq_one (by norm_num)]
   ring
 
+/-- The bounds of a rational times the logarithm to base 2 of a whole number above 0. -/
+def complexityBounds (q : ℚ) (n : ℕ) : ℚ × ℚ :=
+  Bounds.div (Bounds.mul (Bounds.exactly q) (logBounds n)) (logBounds 2)
+
 /-- For a count of values that is not a power of 2, the complexity is within a bound of an
-expected value when two rationals that have it between them are. -/
-theorem lempelZivComplexity_within {threshold q d ε lo hi : ℚ} {xs : List ℚ} {n : ℕ}
-    (hn : xs.length = n)
+expected value when its bounds are. -/
+theorem lempelZivComplexity_within {threshold q d ε : ℚ} {xs : List ℚ} {n : ℕ}
+    (hn : xs.length = n) (positive : 0 < n)
     (hq : ((exhaustiveHistory (aboveThreshold threshold xs)).length : ℚ) / n = q)
-    (lower : (lo : ℝ) ≤ (q : ℝ) * Real.log n * (Real.log 2)⁻¹)
-    (upper : (q : ℝ) * Real.log n * (Real.log 2)⁻¹ ≤ (hi : ℝ))
-    (hd : d - ε ≤ lo ∧ hi ≤ d + ε) :
+    (hd : d - ε ≤ (complexityBounds q n).1 ∧ (complexityBounds q n).2 ≤ d + ε) :
     |lempelZivComplexity (threshold : ℝ) (xs.map (↑)) - (d : ℝ)| ≤ (ε : ℝ) := by
   have form : lempelZivComplexity (threshold : ℝ) (xs.map (↑)) =
-      (q : ℝ) * Real.log n * (Real.log 2)⁻¹ := by
+      (q : ℝ) * Real.log n / Real.log 2 := by
     unfold lempelZivComplexity
     rw [aboveThreshold_cast, List.length_map, hn, ← hq, Real.logb]
     push_cast
     ring
   rw [form]
-  exact within_of_between lower upper hd
+  exact within_of_bounds
+    (between_div (between_mul (between_exactly q) (between_log_nat positive)) between_log_two
+      (by decide +kernel)) hd
 
 /-! ## The level law -/
 

@@ -24,10 +24,10 @@ which three are the threshold, and so count as not above it. The second has
 8 values below the threshold, whose history is the first value and then the
 rest. The third has 64 values. For these three the count of the values is a
 power of 2 and the complexity is rational. The fourth has 20 values and a
-complexity that is a multiple of the logarithm to base 2 of 20: the script
-proposes two decimals of 20 places that enclose it, LeanCert proves that it
-lies between the two, and the kernel compares them with the expected
-double.
+complexity that is a multiple of the logarithm to base 2 of 20: the kernel
+compares the bounds that it computes for it with the expected double, and
+the script asserts that two fractions which those bounds are between are
+within half a unit of the double.
 
 The script counts the components twice, by the definition and as the
 library's loop does, and asserts that the two counts agree.
@@ -47,7 +47,7 @@ platforms check.
 from decimal import Decimal, localcontext
 from fractions import Fraction
 
-from certificates import DECIDE, ROUNDING, Certificates, cast, lean
+from certificates import DECIDE, ROUNDING, Bounds, Certificates, cast, kernel_logarithm, lean
 
 PAPER = "sixteen_values_three_at_the_threshold"
 BELOW = "eight_values_below_the_threshold"
@@ -171,9 +171,11 @@ def main():
                 "lempel_ziv_complexity",
                 series,
                 call,
-                f"{lean(ratio)} * Real.log {n} * (Real.log 2)⁻¹",
-                f"lempelZivComplexity_within (n := {n}) (q := {lean(ratio)}) (lo := {{lo}}) (hi := {{hi}}) "
-                f"{DECIDE} {DECIDE} (by push_cast; exact lower) (by push_cast; exact upper) {DECIDE}",
+                f"lempelZivComplexity_within (n := {n}) (q := {lean(ratio)}) {DECIDE} {DECIDE} {DECIDE} {DECIDE}",
+                # As `complexityBounds` of LempelZiv.lean has them
+                Bounds.div(
+                    Bounds.mul(Bounds.exactly(ratio), kernel_logarithm(Fraction(n))), kernel_logarithm(Fraction(2))
+                ),
                 value,
                 7 + bool(product),
                 f"{LOG}; {product}{constant}its product by the count of the values; the quotient",

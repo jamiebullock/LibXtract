@@ -3,7 +3,6 @@
  - SPDX-FileCopyrightText: 2026 Jamie Bullock
  - SPDX-License-Identifier: Zlib
  -/
-import LeanCert.Tactic
 import XtractSpec.Certificate
 import XtractSpec.Entropy
 import XtractSpec.Interval
@@ -33,14 +32,9 @@ def twenty_tenths_for_templates : List ℚ :=
     (1 / 2 : ℚ), (1 : ℚ),
     (5404319552844595 / 18014398509481984 : ℚ), (5404319552844595 / 9007199254740992 : ℚ)]
 
-set_option maxHeartbeats 0 in
 theorem sample_entropy_twenty_tenths_for_templates :
-    |sampleEntropy 2 ((1 / 4 : ℚ) : ℝ) (twenty_tenths_for_templates.map (↑) : List ℝ) - ((8104892867965235 / 72057594037927936 : ℚ) : ℝ)| ≤ ((1 / 144115188075855872 : ℚ) : ℝ) := by
-  have lower : (1124779834266902809 / 10000000000000000000 : ℝ) ≤ -Real.log (42 / 47) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  have upper : -Real.log (42 / 47) ≤ (11247798342669028091 / 100000000000000000000 : ℝ) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  exact sampleEntropy_within (longer := 42) (shorter := 47) (q := 42 / 47) (lo := 1124779834266902809 / 10000000000000000000) (hi := 11247798342669028091 / 100000000000000000000) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by push_cast; exact lower) (by push_cast; exact upper) (by decide +kernel)
+    |sampleEntropy 2 ((1 / 4 : ℚ) : ℝ) (twenty_tenths_for_templates.map (↑) : List ℝ) - ((8104892867965235 / 72057594037927936 : ℚ) : ℝ)| ≤ ((1 / 144115188075855872 : ℚ) : ℝ) :=
+  sampleEntropy_within (longer := 42) (shorter := 47) (q := 42 / 47) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 theorem logarithm_of_7_over_19 :
     Between (Real.log ((7 / 19 : ℚ) : ℝ)) ((-9985288301111271549036747 / 10000000000000000000000000 : ℚ), (-4992644150555635774518373 / 5000000000000000000000000 : ℚ)) :=
@@ -108,14 +102,9 @@ def twelve_quarters_for_templates : List ℚ :=
     (1 / 2 : ℚ), (7 / 4 : ℚ),
     (5 / 4 : ℚ), (2 : ℚ)]
 
-set_option maxHeartbeats 0 in
 theorem sample_entropy_twelve_quarters_for_templates :
-    |sampleEntropy 1 ((1 / 2 : ℚ) : ℝ) (twelve_quarters_for_templates.map (↑) : List ℝ) - ((1826052509787667 / 2251799813685248 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) := by
-  have lower : (16218604324326575279 / 20000000000000000000 : ℝ) ≤ -Real.log (4 / 9) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  have upper : -Real.log (4 / 9) ≤ (20273255405408219099 / 25000000000000000000 : ℝ) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  exact sampleEntropy_within (longer := 12) (shorter := 27) (q := 4 / 9) (lo := 16218604324326575279 / 20000000000000000000) (hi := 20273255405408219099 / 25000000000000000000) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by push_cast; exact lower) (by push_cast; exact upper) (by decide +kernel)
+    |sampleEntropy 1 ((1 / 2 : ℚ) : ℝ) (twelve_quarters_for_templates.map (↑) : List ℝ) - ((1826052509787667 / 2251799813685248 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  sampleEntropy_within (longer := 12) (shorter := 27) (q := 4 / 9) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 theorem logarithm_of_7_over_12 :
     Between (Real.log ((7 / 12 : ℚ) : ℝ)) ((-336872812957929378202723 / 625000000000000000000000 : ℚ), (-5389965007326870051243567 / 10000000000000000000000000 : ℚ)) :=

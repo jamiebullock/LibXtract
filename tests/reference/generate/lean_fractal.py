@@ -23,10 +23,10 @@ number over the logarithm of a rational: for the Petrosian dimension the
 count of the values, and a rational that the count of the changes of sign
 of the differences gives, and for the Katz dimension the count of the
 steps, and the diameter of the series over the mean length of a step. The
-script proposes the double nearest the dimension and two decimals of 20
-places that enclose it, LeanCert proves that the logarithm of the whole
-number is between the two decimals, each times the logarithm of the
-rational, and the kernel compares the decimals with the double. The first
+script proposes the double nearest the dimension, and the kernel compares
+the quotient of the bounds that it computes for the two logarithms with the
+double: the script asserts that two fractions which that quotient is between
+are within half a unit of the double. The first
 series has 16 values of which two are equal and next to each other, whose
 difference of 0 counts as not below 0. The second only rises: it has no
 change of sign and its diameter is the length of its path, and both
@@ -63,19 +63,19 @@ check.
 """
 
 import math
-from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal, localcontext
+from decimal import Decimal, localcontext
 from fractions import Fraction
 
 from certificates import (
     DECIDE,
     ROUNDING,
-    UNLIMITED,
     Bounds,
     Carried,
     Certificates,
     cast,
     constant,
     half_unit,
+    kernel_logarithm,
     lean,
     logarithm_of,
 )
@@ -94,7 +94,6 @@ SERIES = {
     RISING: (["-1.5", "-0.3", "0.1", "0.8", "2.2", "2.9", "4.1", "4.6"], [], 0),
     LONG: ([], ["0.3", "0.8", "1.4", "0.9", "0.2", "0.6", "1.7", "1.2", "1.1", "0.5", "0.7", "1.0"], 10),
 }
-PLACES = 20
 # The largest scale of the Higuchi dimension that a series has a record for
 LARGEST_SCALE = {TURNS: 3, LONG: 10}
 LOG10 = (
@@ -112,19 +111,6 @@ def fall_changes(xs):
     return sum(first != second for first, second in zip(falls, falls[1:]))
 
 
-def enclosing(value):
-    """The two decimals that have the value between them, the double
-    nearest it and half a unit in its last place, which has the two within
-    it."""
-    place = Decimal(1).scaleb(-PLACES)
-    lo = Fraction(value.quantize(place, rounding=ROUND_FLOOR))
-    hi = Fraction(value.quantize(place, rounding=ROUND_CEILING))
-    expected = float(value)
-    bound = half_unit(expected)
-    assert Fraction(expected) - bound <= lo and hi <= Fraction(expected) + bound
-    return lo, hi, expected, bound
-
-
 def quotient_of_logarithms(whole, rational):
     """The logarithm of the whole number over that of the fraction, to 60
     digits."""
@@ -133,15 +119,11 @@ def quotient_of_logarithms(whole, rational):
         return Decimal(whole).ln() / (Decimal(rational.numerator) / Decimal(rational.denominator)).ln()
 
 
-def comparisons(out, whole, rational, lo, hi):
-    """The two steps in which LeanCert proves that the logarithm of the
-    whole number is between the two decimals, each times the logarithm of
-    the fraction."""
-    tactic = out.leancert()
-    return (
-        f"  have lower : ({lean(lo)} : ℝ) * Real.log ({lean(rational)}) ≤ Real.log {whole} := by\n    {tactic}\n"
-        f"  have upper : Real.log {whole} ≤ ({lean(hi)} : ℝ) * Real.log ({lean(rational)}) := by\n    {tactic}\n"
-    )
+def quotient_bounds(whole, rational):
+    """Two fractions that have between them the two that the kernel
+    computes for the logarithm of the whole number over that of the
+    fraction, as `logQuotientBounds` of Fractal.lean has them."""
+    return Bounds.div(kernel_logarithm(Fraction(whole)), kernel_logarithm(rational))
 
 
 def petrosian(out, series, xs):
@@ -166,13 +148,12 @@ def petrosian(out, series, xs):
         return
     rational = Fraction(n**2) / (n + Fraction(2, 5) * changes)
     value = quotient_of_logarithms(n, rational)
-    lo, hi, expected, bound = enclosing(value)
-    theorem = (
-        f"|{call} - {cast(expected)}| ≤ {cast(bound)} := by\n"
-        + comparisons(out, n, rational, lo, hi)
-        + f"  exact petrosianFractalDimension_within (n := {n}) (c := {changes}) (q := {lean(rational)}) "
-        f"(lo := {lean(lo)}) (hi := {lean(hi)}) {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE} "
-        f"(by push_cast; exact lower) (by push_cast; exact upper) {DECIDE}"
+    theorem, expected, _ = out.placed(
+        call,
+        f"petrosianFractalDimension_within (n := {n}) (c := {changes}) (q := {lean(rational)}) "
+        f"{DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE}",
+        quotient_bounds(n, rational),
+        value,
     )
     # The library's expressions, in its order
     log_n = logarithm_of(n, 10)
@@ -184,7 +165,7 @@ def petrosian(out, series, xs):
         f"count of the values and the count of the changes, with the constant 0.4 as its double; {LOG10}"
     )
     feature = "petrosian_fractal_dimension"
-    out.add(feature, series, theorem, expected, True, None, roundings, reason, False, limit=UNLIMITED)
+    out.add(feature, series, theorem, expected, True, None, roundings, reason, False)
 
 
 def katz(out, series, xs):
@@ -222,13 +203,12 @@ def katz(out, series, xs):
         )
         return
     value = quotient_of_logarithms(steps, rational)
-    lo, hi, expected, bound = enclosing(value)
-    theorem = (
-        f"|{call} - {cast(expected)}| ≤ {cast(bound)} := by\n"
-        + comparisons(out, steps, rational, lo, hi)
-        + f"  exact katzFractalDimension_within (m := {steps}) (r := {lean(rational)}) (lo := {lean(lo)}) "
-        f"(hi := {lean(hi)}) {DECIDE} {DECIDE} {DECIDE} (by push_cast; exact lower) (by push_cast; exact upper) "
-        f"{DECIDE}"
+    theorem, expected, _ = out.placed(
+        call,
+        f"katzFractalDimension_within (m := {steps}) (r := {lean(rational)}) "
+        f"{DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE}",
+        quotient_bounds(steps, rational),
+        value,
     )
     assert abs(library.exact - Fraction(value)) < Fraction(1, 10**40)
     roundings = math.ceil((library.bound + Fraction(1, 10**40)) / (ROUNDING * Fraction(expected)))
@@ -236,7 +216,7 @@ def katz(out, series, xs):
         f"at most {roundings} times the rounding of the result: the library's expressions carried from the "
         f"values; {LOG10}"
     )
-    out.add(feature, series, theorem, expected, True, None, roundings, reason, False, limit=UNLIMITED)
+    out.add(feature, series, theorem, expected, True, None, roundings, reason, False)
 
 
 def mean_curve_length(xs, scale):

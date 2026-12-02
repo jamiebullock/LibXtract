@@ -25,19 +25,17 @@ that of the square of an amplitude over the product of its neighbours, and
 the magnitude is the logarithm of the larger of that quotient and its
 inverse. The sum is then one logarithm of a product of rationals:
 `smoothnessOf_eq`. A theorem about a record places that product between two
-rationals, each a number from 1 to 2 times a power of 2, and LeanCert bounds
-the logarithms of those, by interval arithmetic that the kernel checks. The
-kernel divides the bounds by those of the logarithm of 10 in `Constants.lean`
-and compares the quotients with the expected value. The definition is the
-feature's only where the library gives a result, which is for three bins or
-more that are not empty and a largest amplitude above 0.
+rationals, and the kernel computes the bounds of the logarithms to base 10
+of those by `Constants.lean` and compares them with the expected value. The
+definition is the feature's only where the library gives a result, which is
+for three bins or more that are not empty and a largest amplitude above 0.
 
 `irregularity_k` takes the smoothness in decibels as its argument and no
-data, and gives its logarithm to base 10. A theorem about a record places
-it between two rationals that LeanCert proves it lies between, and compares
-those with the expected value. The definition is the feature's only where
-the feature gives a result, which is for a smoothness above 0. The library
-gives no result for a smoothness of 0, where Lean's logarithm is 0.
+data, and gives its logarithm to base 10. A theorem about a record compares
+the bounds that the kernel computes for it with the expected value. The
+definition is the feature's only where the feature gives a result, which is
+for a smoothness above 0. The library gives no result for a smoothness of 0,
+where Lean's logarithm is 0.
 -/
 
 namespace XtractSpec
@@ -84,7 +82,7 @@ noncomputable def smoothness (xs : List ℝ) : ℝ :=
 theorem smoothness_nonneg (xs : List ℝ) : 0 ≤ smoothness xs :=
   jaggedness_nonneg _
 
-/-! ### As one logarithm of a rational, which LeanCert takes -/
+/-! ### As one logarithm of a rational -/
 
 /-- The level of the larger of an amplitude and a floor, both above 0, is the larger of their
 levels, which is the form of the definition in `src/features.json`. -/
@@ -187,50 +185,29 @@ theorem smoothnessOf_eq {xs : List ℚ} (h : 0 < largest xs) :
   rw [smoothnessOf, floored_cast, List.map_map]
   exact jaggedness_levels _ (floored_pos h)
 
+/-- The bounds of the smoothness of amplitudes whose product of quotients is between two
+rationals above 0. -/
+def smoothnessBounds (a : ℚ × ℚ) : ℚ × ℚ :=
+  Bounds.mul (Bounds.exactly (20 / 3)) (Bounds.logarithmTen a)
+
 /-- The smoothness is within a bound of an expected value when the rational is between two
-others, each stated as a number times a power of 2, and two rationals that have the
-logarithms of those between them, each over a bound of the logarithm of 10, are within the
-bound. -/
-theorem smoothnessOf_within {xs : List ℚ} {below above d ε lo hi : ℚ} {e : ℕ}
+others, the lower of them above 0, and the bounds that those give are within the bound. -/
+theorem smoothnessOf_within {xs : List ℚ} {below above d ε : ℚ}
     (h : 0 < largest xs) (hb : 0 < below)
-    (enclosed : below * 2 ^ e ≤ turns (floored xs) ∧ turns (floored xs) ≤ above * 2 ^ e)
-    (lower : (lo : ℝ) ≤ Real.log (below : ℝ) + e * Real.log 2)
-    (upper : Real.log (above : ℝ) + e * Real.log 2 ≤ (hi : ℝ)) (hlo : 0 ≤ lo)
-    (hd : d - ε ≤ 20 / 3 * lo / logTenAbove ∧ 20 / 3 * hi / logTenBelow ≤ d + ε) :
+    (enclosed : below ≤ turns (floored xs) ∧ turns (floored xs) ≤ above)
+    (hd : d - ε ≤ (smoothnessBounds (below, above)).1 ∧
+      (smoothnessBounds (below, above)).2 ≤ d + ε) :
     |smoothnessOf (xs.map (↑)) - (d : ℝ)| ≤ (ε : ℝ) := by
-  have product : ∀ m : ℚ, 0 < m →
-      Real.log ((m * 2 ^ e : ℚ) : ℝ) = Real.log (m : ℝ) + e * Real.log 2 := by
-    intro m hm
+  have product : Between ((turns (floored xs) : ℚ) : ℝ) (below, above) :=
+    ⟨by exact_mod_cast enclosed.1, by exact_mod_cast enclosed.2⟩
+  have factor := between_exactly (20 / 3)
+  have level : smoothnessOf (xs.map (↑)) =
+      ((20 / 3 : ℚ) : ℝ) * Real.logb 10 (turns (floored xs) : ℝ) := by
+    rw [smoothnessOf_eq h, Real.logb, div_eq_mul_inv]
     push_cast
-    rw [Real.log_mul (by exact_mod_cast hm.ne') (by positivity), Real.log_pow]
-  have least : (0 : ℚ) < below * 2 ^ e := by positivity
-  have turned : (0 : ℚ) < turns (floored xs) := lt_of_lt_of_le least enclosed.1
-  have most : (0 : ℚ) < above :=
-    (mul_pos_iff_of_pos_right (by positivity)).mp (lt_of_lt_of_le turned enclosed.2)
-  have low : (lo : ℝ) ≤ Real.log (turns (floored xs) : ℝ) := by
-    refine le_trans lower ?_
-    rw [← product below hb]
-    exact Real.log_le_log (by exact_mod_cast least) (by exact_mod_cast enclosed.1)
-  have high : Real.log (turns (floored xs) : ℝ) ≤ (hi : ℝ) := by
-    refine le_trans ?_ upper
-    rw [← product above most]
-    exact Real.log_le_log (by exact_mod_cast turned) (by exact_mod_cast enclosed.2)
-  have floor : (0 : ℝ) ≤ lo := by exact_mod_cast hlo
-  have tenBelow : (0 : ℝ) < (logTenBelow : ℝ) := by
-    have : (0 : ℚ) < logTenBelow := by decide +kernel
-    exact_mod_cast this
-  obtain ⟨ten, tenAbove⟩ := logTen_between
-  have tenPos : 0 < Real.log 10 := lt_of_lt_of_le tenBelow ten
-  rw [smoothnessOf_eq h]
-  apply within_of_between (lo := 20 / 3 * lo / logTenAbove) (hi := 20 / 3 * hi / logTenBelow) _ _ hd
-  · push_cast
-    rw [← div_eq_mul_inv, mul_div_assoc, mul_div_assoc]
-    have nonneg : (0 : ℝ) ≤ Real.log (turns (floored xs) : ℝ) := le_trans floor low
-    gcongr
-  · push_cast
-    rw [← div_eq_mul_inv, mul_div_assoc, mul_div_assoc]
-    have nonneg : (0 : ℝ) ≤ hi := le_trans (le_trans floor low) high
-    gcongr
+    ring
+  rw [level]
+  exact within_of_bounds (between_mul factor (between_logb_ten product hb)) hd
 
 /-- The smoothness of a spectrum of doubles is that of the amplitudes of its bins that are not
 empty. -/
@@ -241,16 +218,15 @@ theorem smoothness_cast (xs : List ℚ) :
 
 /-- `smoothnessOf_within` for a spectrum: the amplitudes are those of its bins that are not
 empty. -/
-theorem smoothness_within {xs : List ℚ} {below above d ε lo hi : ℚ} {e : ℕ}
+theorem smoothness_within {xs : List ℚ} {below above d ε : ℚ}
     (h : 0 < largest ((presentBins xs).map Prod.fst)) (hb : 0 < below)
-    (enclosed : below * 2 ^ e ≤ turns (floored ((presentBins xs).map Prod.fst)) ∧
-      turns (floored ((presentBins xs).map Prod.fst)) ≤ above * 2 ^ e)
-    (lower : (lo : ℝ) ≤ Real.log (below : ℝ) + e * Real.log 2)
-    (upper : Real.log (above : ℝ) + e * Real.log 2 ≤ (hi : ℝ)) (hlo : 0 ≤ lo)
-    (hd : d - ε ≤ 20 / 3 * lo / logTenAbove ∧ 20 / 3 * hi / logTenBelow ≤ d + ε) :
+    (enclosed : below ≤ turns (floored ((presentBins xs).map Prod.fst)) ∧
+      turns (floored ((presentBins xs).map Prod.fst)) ≤ above)
+    (hd : d - ε ≤ (smoothnessBounds (below, above)).1 ∧
+      (smoothnessBounds (below, above)).2 ≤ d + ε) :
     |smoothness (xs.map (↑)) - (d : ℝ)| ≤ (ε : ℝ) := by
   rw [smoothness_cast]
-  exact smoothnessOf_within h hb enclosed lower upper hlo hd
+  exact smoothnessOf_within h hb enclosed hd
 
 /-!
 ## The irregularity
@@ -282,18 +258,14 @@ theorem irregularityK_ten_mul {smoothness : ℝ} (h : 0 < smoothness) :
   rw [Real.logb_mul (by norm_num) h.ne', Real.logb_self_eq_one (by norm_num)]
   ring
 
-/-! ### In natural logarithms, which LeanCert takes -/
+/-! ### Between two rationals -/
 
-theorem irregularityK_eq (smoothness : ℝ) :
-    irregularityK smoothness = Real.log smoothness * (Real.log 10)⁻¹ := by
-  rw [irregularityK, Real.logb, div_eq_mul_inv]
-
-theorem irregularityK_within {q d ε lo hi : ℚ}
-    (lower : (lo : ℝ) ≤ Real.log (q : ℝ) * (Real.log 10)⁻¹)
-    (upper : Real.log (q : ℝ) * (Real.log 10)⁻¹ ≤ (hi : ℝ))
-    (hd : d - ε ≤ lo ∧ hi ≤ d + ε) : |irregularityK (q : ℝ) - (d : ℝ)| ≤ (ε : ℝ) := by
-  rw [irregularityK_eq]
-  exact within_of_between lower upper hd
+/-- The irregularity of a smoothness above 0 is within a bound of an expected value when the
+bounds of its logarithm to base 10 are. -/
+theorem irregularityK_within {q d ε : ℚ} (hq : 0 < q)
+    (hd : d - ε ≤ (Bounds.logarithmTen (q, q)).1 ∧ (Bounds.logarithmTen (q, q)).2 ≤ d + ε) :
+    |irregularityK (q : ℝ) - (d : ℝ)| ≤ (ε : ℝ) :=
+  within_of_bounds (between_logb_ten_rat hq) hd
 
 /-!
 ## The level law
