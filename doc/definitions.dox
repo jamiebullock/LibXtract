@@ -1167,13 +1167,13 @@ Validation level 3, certified.
 
 xtract_cqt()
 
-\f[ X_b = \left| \sum_{j=0}^{N/2-1} X_j \, \overline{K_{bj}} \right|, \quad K_{bj} = \frac{\sum_{n=0}^{L_b-1} w_b(n) \, e^{2 \pi i f_b n / f_s} e^{-2 \pi i j (n + s_b) / N}}{\sum_{n=0}^{L_b-1} w_b(n)}, \quad w_b(n) = \tfrac{1}{2} - \tfrac{1}{2} \cos \frac{2 \pi n}{L_b - 1}, \quad L_b = \mathrm{round}\left(\frac{Q f_s}{f_b}\right), \; s_b = \left\lfloor \frac{N - L_b}{2} \right\rfloor, \; Q = \frac{1}{2^{1/B} - 1}, \; f_b = f_{\min} 2^{b/B}, \; K_{bj} = 0 \text{ where } |K_{bj}| < \theta \max_j |K_{bj}| \f]
+\f[ X_b = \left| \sum_{j=0}^{N/2-1} X_j \, \overline{K_{bj}} \right|, \quad K_{bj} = \frac{\sum_{n=0}^{L_b-1} w_b(n) \, e^{2 \pi i f_b n / f_s} e^{-2 \pi i j (n + s_b) / N}}{\sum_{n=0}^{L_b-1} w_b(n)}, \quad w_b(n) = \tfrac{1}{2} - \tfrac{1}{2} \cos \frac{2 \pi n}{L_b - 1}, \quad L_b = \mathrm{round}\left(\frac{Q f_s}{f_b}\right), \; s_b = \left\lfloor \frac{N - L_b}{2} \right\rfloor, \; Q = \frac{1}{2^{1/B} - 1}, \; f_b = f_{\min} 2^{b/B}, \; K_{bj} = 0 \text{ where } |K_{bj}| < \theta \max_j |K_{bj}|, \quad b = 0, \dots, n - 1 \text{ for } n \text{ bands, followed by } f_0, \dots, f_{n-1} \f]
 
 Sources:
 - Origin: Brown (1991). "Calculation of a constant Q spectral transform". Journal of the Acoustical Society of America 89(1), section II, equations 1 to 3 and 5. <a href="https://doi.org/10.1121/1.400476">doi:10.1121/1.400476</a>
 - Formulation: Brown and Puckette (1992). "An efficient algorithm for the calculation of a constant Q transform". Journal of the Acoustical Society of America 92(5), equations 1 to 7. <a href="https://doi.org/10.1121/1.404385">doi:10.1121/1.404385</a>
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_pearson_correlation Pearson Correlation
 
