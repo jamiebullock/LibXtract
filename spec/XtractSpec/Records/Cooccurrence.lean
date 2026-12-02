@@ -109,7 +109,7 @@ theorem cooccurrence_matrix_levels_of_5_rows_of_5 :
     ((3 / 16 : ℚ), (0 : ℚ)),
     ((0 : ℚ), (0 : ℚ)),
     ((1 / 8 : ℚ), (0 : ℚ))] :=
-  eachWithin_of_rat (cooccurrenceMatrix_cast _ _ _ _ _ _) (by decide +kernel)
+  eachWithin_of_rat (cooccurrenceMatrix_shift _ _ _ _ _ _ (by decide +kernel)) (by decide +kernel)
 
 def levels_of_30_rows_cycle : List ℚ :=
   (List.replicate 160 [(0 : ℚ), (1 : ℚ),
@@ -134,6 +134,6 @@ theorem cooccurrence_matrix_levels_of_30_rows_cycle :
     ((6004799503160661 / 72057594037927936 : ℚ), (1 / 144115188075855872 : ℚ)),
     ((0 : ℚ), (0 : ℚ)),
     ((0 : ℚ), (0 : ℚ))] :=
-  eachWithin_of_rat (cooccurrenceMatrix_cast _ _ _ _ _ _) (by decide +kernel)
+  eachWithin_of_rat (cooccurrenceMatrix_shift _ _ _ _ _ _ (by decide +kernel)) (by decide +kernel)
 
 end XtractSpec.Records
