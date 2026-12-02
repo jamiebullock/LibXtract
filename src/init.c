@@ -178,10 +178,20 @@ xtract_filterbank *xtract_init_mfcc(const int N, const double sr, const int styl
     return filterbank;
 }
 
+static double erb_rate_of_hertz(const double hz)
+{
+    return log(1.0 + 4.37 * hz / 1000.0);
+}
+
+static double hertz_of_erb_rate(const double rate)
+{
+    return (exp(rate) - 1.0) * 1000.0 / 4.37;
+}
+
 xtract_filterbank *xtract_init_gfcc(const int N, const double sr, const double freq_min, const double freq_max, const int n_filters)
 {
     xtract_filterbank *filterbank;
-    double erb_min, erb_max, erb_step;
+    double erb_min, erb_step;
     double shape[2];
     int n;
 
@@ -192,16 +202,12 @@ xtract_filterbank *xtract_init_gfcc(const int N, const double sr, const double f
     if (filterbank == NULL)
         return NULL;
 
-    /* Centre frequencies equally spaced on the ERB scale */
-    erb_min = 9.26449 * log(1.0 + freq_min / (24.7 * 9.26449));
-    erb_max = 9.26449 * log(1.0 + freq_max / (24.7 * 9.26449));
-    erb_step = (erb_max - erb_min) / (n_filters - 1);
+    erb_min = erb_rate_of_hertz(freq_min);
+    erb_step = (erb_rate_of_hertz(freq_max) - erb_min) / (n_filters - 1);
 
     for (n = 0; n < n_filters; n++)
     {
-        const double erb = erb_min + n * erb_step;
-
-        shape[0] = 24.7 * 9.26449 * (exp(erb / 9.26449) - 1.0);
+        shape[0] = hertz_of_erb_rate(erb_min + n * erb_step);
         /* ERB bandwidth: B = 24.7 * (4.37 * f / 1000 + 1) */
         shape[1] = 24.7 * (4.37 * shape[0] / 1000.0 + 1.0);
         sample_filter(xtract_filter_gains(filterbank, n), N, sr, gammatone_response, shape);

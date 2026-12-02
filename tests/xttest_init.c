@@ -189,17 +189,17 @@ UTEST(init, mfcc_rejects_a_style_outside_the_enumeration)
     ASSERT_FALSE(builds(xtract_init_mfcc(FB_N, FB_SR, XTRACT_EQUAL_AREA + 1, FB_MIN, FB_MAX, FB_BANDS)));
 }
 
-/* Glasberg and Moore ERB scale: erb(f) = 9.26449 ln(1 + f / (24.7 * 9.26449)),
- * with bandwidth 24.7 (4.37 f / 1000 + 1). Centre frequencies are spaced
- * equally on this scale from FB_MIN to FB_MAX inclusive. */
+/* Glasberg and Moore ERB-rate scale: ln(1 + 4.37 f / 1000), with bandwidth
+ * 24.7 (4.37 f / 1000 + 1). Centre frequencies are spaced equally on this
+ * scale from FB_MIN to FB_MAX inclusive. */
 static double erb_of(double hz)
 {
-    return 9.26449 * log(1.0 + hz / (24.7 * 9.26449));
+    return log(1.0 + 4.37 * hz / 1000.0);
 }
 
 static double hz_of_erb(double erb)
 {
-    return 24.7 * 9.26449 * (exp(erb / 9.26449) - 1.0);
+    return (exp(erb) - 1.0) * 1000.0 / 4.37;
 }
 
 static double erb_bandwidth(double hz)
