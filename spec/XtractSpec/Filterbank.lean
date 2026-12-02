@@ -8,9 +8,10 @@ import XtractSpec.Certificate
 import XtractSpec.Dct
 import XtractSpec.Fractal
 import XtractSpec.Interval
+import XtractSpec.SpectralMoments
 
 /-!
-# The mel filterbank and the log energies of a spectrum
+# The mel filterbank and the features on it
 
 The definition in `src/features.json` of `mel_spectrogram`: the logarithm of
 the energy that each filter of a filterbank passes of a power spectrum, each
@@ -20,6 +21,15 @@ rate, a style, the lowest and the highest frequency and the count of the
 filters. A record gives those six numbers, and the theorems here are about the
 filterbank and the logarithms together. The library gives no result for a
 spectrum whose largest energy is not above 0.
+
+The definition of `mfcc`: the cosine transform of those log energies, and 0
+for each where no energy is above 0, where the library gives no result. The
+transform of values that are each between two rationals is in `Dct.lean`.
+
+The definition of `spectral_subband_centroids`: for each filter, the sum of
+each frequency of a spectrum of amplitudes then frequencies times the gain and
+the amplitude, over the sum of the gain times the amplitude, and 0 where that
+sum is 0.
 
 The filters are triangles on points equally spaced on the mel scale. A point
 is 700 times one less than the exponential of a mel over 1127, and a mel is
@@ -532,14 +542,120 @@ theorem mfcc_within {size : ℕ} {rate low high : ℚ} {style count : ℕ} {qs :
     (between_triangles (fun _ hi => between_melPoint hlow hhigh (by omega) hr hi) increasing)
     (trianglesBounds_length _ _ _ _ _) hcos hd
 
+/-! ## Subband centroids -/
+
+/-- The centroid of the frequencies of a spectrum of amplitudes then frequencies that each
+filter passes: the sum of each frequency times the gain times the amplitude, over the sum of
+the gain times the amplitude, and 0 where that sum is 0. -/
+noncomputable def subbandCentroids (gains : List (List ℝ)) (xs : List ℝ) : List ℝ :=
+  gains.map fun g =>
+    if (List.zipWith (fun w bin => w * bin.1) g (bins xs)).sum = 0 then 0
+    else (List.zipWith (fun w bin => bin.2 * (w * bin.1)) g (bins xs)).sum /
+      (List.zipWith (fun w bin => w * bin.1) g (bins xs)).sum
+
+/-- The subband centroids of a spectrum that the mel filterbank gives. -/
+noncomputable def spectralSubbandCentroids (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ)
+    (count : ℕ) (xs : List ℝ) : List ℝ :=
+  subbandCentroids (melFilterbank size rate style low high count) xs
+
+/-- The bounds of a centroid from those of its two sums: 0 where the sum of the weights is 0,
+and their quotient otherwise. -/
+def centroidBounds (weighted weights : ℚ × ℚ) : ℚ × ℚ :=
+  if weights = (0, 0) then (0, 0) else Bounds.div weighted weights
+
+/-- The bounds of the two sums of each filter, from the bounds of its gains. -/
+def subbandSums (gains : List (List (ℚ × ℚ))) (qs : List ℚ) : List ((ℚ × ℚ) × (ℚ × ℚ)) :=
+  gains.map fun g =>
+    (Bounds.outward 40 (Bounds.sum (List.zipWith (fun b bin =>
+        Bounds.mul (Bounds.exactly bin.2) (Bounds.mul b (Bounds.exactly bin.1))) g (bins qs))),
+      Bounds.outward 40 (Bounds.sum (List.zipWith (fun b bin =>
+        Bounds.mul b (Bounds.exactly bin.1)) g (bins qs))))
+
+/-- The sum of the weights of each filter is 0 or has a lower bound above 0, and the bounds of
+the centroids are within the expected values. -/
+def SubbandCertificate (sums : List ((ℚ × ℚ) × (ℚ × ℚ))) (expected : List (ℚ × ℚ)) : Prop :=
+  (∀ s ∈ sums, s.2 = (0, 0) ∨ 0 < s.2.1) ∧
+    BoundsWithin (sums.map fun s => centroidBounds s.1 s.2) expected
+
+instance (sums : List ((ℚ × ℚ) × (ℚ × ℚ))) (expected : List (ℚ × ℚ)) :
+    Decidable (SubbandCertificate sums expected) := by
+  unfold SubbandCertificate
+  infer_instance
+
+theorem between_zipWith_bins {gs : List ℝ} {bs : List (ℚ × ℚ)} (h : List.Forall₂ Between gs bs)
+    (ps : List (ℚ × ℚ)) {f : ℝ → ℝ × ℝ → ℝ} {F : ℚ × ℚ → ℚ × ℚ → ℚ × ℚ}
+    (hf : ∀ (g : ℝ) (b p : ℚ × ℚ), Between g b → Between (f g ((p.1 : ℝ), (p.2 : ℝ))) (F b p)) :
+    List.Forall₂ Between (List.zipWith f gs (ps.map (Prod.map (↑) (↑)))) (List.zipWith F bs ps) := by
+  induction h generalizing ps with
+  | nil => simp
+  | cons head _ ih =>
+    cases ps with
+    | nil => simp
+    | cons p rest => exact List.Forall₂.cons (hf _ _ p head) (ih rest)
+
+theorem between_centroid {weighted weights : ℝ} {wb ab : ℚ × ℚ} (hw : Between weighted wb)
+    (ha : Between weights ab) (decided : ab = (0, 0) ∨ 0 < ab.1) :
+    Between (if weights = 0 then 0 else weighted / weights) (centroidBounds wb ab) := by
+  rcases decided with zero | positive
+  · have none : weights = 0 := by
+      have lower := ha.1
+      have upper := ha.2
+      rw [zero] at lower upper
+      push_cast at lower upper
+      linarith
+    simp only [none, ↓reduceIte, centroidBounds, zero]
+    simp [Between]
+  · have above : 0 < weights := lt_of_lt_of_le (by exact_mod_cast positive) ha.1
+    have some : ab ≠ (0, 0) := fun same => by simp [same] at positive
+    simp only [above.ne', ↓reduceIte, centroidBounds, some]
+    exact between_div hw ha positive
+
+theorem between_subbandCentroids {gains : List (List ℝ)} {bounds : List (List (ℚ × ℚ))}
+    (h : List.Forall₂ (List.Forall₂ Between) gains bounds) (qs : List ℚ)
+    (decided : ∀ s ∈ subbandSums bounds qs, s.2 = (0, 0) ∨ 0 < s.2.1) :
+    List.Forall₂ Between (subbandCentroids gains (qs.map (↑) : List ℝ))
+      ((subbandSums bounds qs).map fun s => centroidBounds s.1 s.2) := by
+  have weights : ∀ (g : ℝ) (b p : ℚ × ℚ), Between g b →
+      Between (g * ((p.1 : ℝ), (p.2 : ℝ)).1) (Bounds.mul b (Bounds.exactly p.1)) :=
+    fun _ _ p hg => between_mul hg (between_exactly p.1)
+  have weighted : ∀ (g : ℝ) (b p : ℚ × ℚ), Between g b →
+      Between (((p.1 : ℝ), (p.2 : ℝ)).2 * (g * ((p.1 : ℝ), (p.2 : ℝ)).1))
+        (Bounds.mul (Bounds.exactly p.2) (Bounds.mul b (Bounds.exactly p.1))) :=
+    fun _ _ p hg => between_mul (between_exactly p.2) (between_mul hg (between_exactly p.1))
+  unfold subbandCentroids subbandSums
+  rw [bins_map, List.map_map, List.forall₂_map_left_iff, List.forall₂_map_right_iff]
+  refine forall₂_of_mem_right h fun g b hg member => ?_
+  apply between_centroid
+  · exact between_outward 40 (between_sum (between_zipWith_bins hg (bins qs) weighted))
+  · exact between_outward 40 (between_sum (between_zipWith_bins hg (bins qs) weights))
+  · exact decided _ (List.mem_map_of_mem member)
+
+/-- The subband centroids of a spectrum that the mel filterbank gives are within the expected
+values when the bounds that the certificate of its points gives are. -/
+theorem spectralSubbandCentroids_within {size : ℕ} {rate low high : ℚ} {style count : ℕ}
+    {qs : List ℚ} {roots expected : List (ℚ × ℚ)} (hlow : 0 ≤ low) (hhigh : 0 ≤ high)
+    (hr : RootsCertificate (1 + low / 700) (1 + high / 700) (count + 1) roots)
+    (increasing : ∀ i < count + 1, (pointAt roots i).2 < (pointAt roots (i + 1)).1)
+    (hd : SubbandCertificate
+      (subbandSums (trianglesBounds (pointAt roots) style size rate count) qs) expected) :
+    EachWithin
+      (spectralSubbandCentroids size (rate : ℝ) style (low : ℝ) (high : ℝ) count (qs.map (↑)))
+      expected :=
+  eachWithin_of_between (between_subbandCentroids
+    (between_triangles (fun _ hi => between_melPoint hlow hhigh (by omega) hr hi) increasing) qs
+    hd.1) hd.2
+
 /-!
 ## Invariance
 
-The laws that `invariance` states for `mel_spectrogram` and `mfcc` in
-`src/features.json`: the data times a level above 0 times every energy and the
-floor by it, which adds the logarithm of the level to each log energy, and to
-each cepstral coefficient the logarithm times that coefficient of the cosine
-transform of ones. They hold for any gains, and for data that has a result.
+The laws that `invariance` states for `mel_spectrogram`, `mfcc` and
+`spectral_subband_centroids` in `src/features.json`: the data times a level
+above 0 times every energy and the floor by it, which adds the logarithm of
+the level to each log energy, and to each cepstral coefficient the logarithm
+times that coefficient of the cosine transform of ones; the amplitudes of a
+spectrum times a level other than 0 times both sums of a centroid by it, and
+leave the centroid. They hold for any gains, and the first two for data that
+has a result.
 -/
 
 theorem energies_scale (gains : List (List ℝ)) (ps : List ℝ) (level : ℝ) :
@@ -630,5 +746,40 @@ theorem mfcc_level (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (cou
         ((dct (List.replicate (melFilterbank size rate style low high count).length 1)).map
           (Real.log level * ·)) :=
   cepstrum_level _ _ h result
+
+theorem binSum_scale (g : List ℝ) (bs : List (ℝ × ℝ)) (level : ℝ) (f : ℝ → ℝ → ℝ → ℝ)
+    (linear : ∀ w a x, f w (level * a) x = level * f w a x) :
+    (List.zipWith (fun w bin => f w bin.1 bin.2) g (bs.map (Prod.map (level * ·) id))).sum =
+      level * (List.zipWith (fun w bin => f w bin.1 bin.2) g bs).sum := by
+  induction g generalizing bs with
+  | nil => simp
+  | cons w rest ih =>
+    cases bs with
+    | nil => simp
+    | cons bin others =>
+      simp only [List.map_cons, List.zipWith_cons_cons, List.sum_cons, ih, Prod.map_fst,
+        Prod.map_snd, id, linear]
+      ring
+
+/-- `level`: unit. -/
+theorem subbandCentroids_level (gains : List (List ℝ)) (xs : List ℝ) {level : ℝ}
+    (h : level ≠ 0) :
+    subbandCentroids gains (amplitudesTimes level xs) = subbandCentroids gains xs := by
+  unfold subbandCentroids
+  rw [bins_amplitudesTimes]
+  apply List.map_congr_left
+  intro g _
+  have weights := binSum_scale g (bins xs) level (fun w a _ => w * a) (fun _ _ _ => by ring)
+  have weighted := binSum_scale g (bins xs) level (fun w a x => x * (w * a)) (fun _ _ _ => by ring)
+  beta_reduce at weights weighted
+  rw [weights, weighted, mul_div_mul_left _ _ h]
+  simp only [mul_eq_zero, h, false_or]
+
+/-- `level`: unit. -/
+theorem spectralSubbandCentroids_level (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ)
+    (count : ℕ) (xs : List ℝ) {level : ℝ} (h : level ≠ 0) :
+    spectralSubbandCentroids size rate style low high count (amplitudesTimes level xs) =
+      spectralSubbandCentroids size rate style low high count xs :=
+  subbandCentroids_level _ _ h
 
 end XtractSpec

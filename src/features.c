@@ -2298,7 +2298,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .description = "Extract the centroid of each mel band from a spectrum",
         .source_count = 1,
         .sources = sources_spectral_subband_centroids,
-        .validation_level = 0,
+        .validation_level = 3,
         .tags = XTRACT_TAG_SOUND,
         .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, 2, accepted_spectral_subband_centroids, 1, "N >= 2 && N % 2 == 0 && N == filterbank_size(filterbank)"},
         .argc = 1,

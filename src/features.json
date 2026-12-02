@@ -997,9 +997,9 @@
       "name": "spectral_subband_centroids",
       "title": "Spectral Subband Centroids",
       "description": "Extract the centroid of each mel band from a spectrum",
-      "definition": "C_m = \\frac{\\sum_{k=0}^{M-1} f_k H_m(k) a_k}{\\sum_{k=0}^{M-1} H_m(k) a_k}, \\text{ or } 0 \\text{ when the denominator is } 0, \\quad m = 1, \\dots, F, \\quad H_m \\text{ the gains of filter } m, \\quad M = N/2, \\; a_k = x_k, \\; f_k = x_{M+k}",
+      "definition": "C_m = \\frac{\\sum_{k=0}^{M-1} f_k H_m(k) a_k}{\\sum_{k=0}^{M-1} H_m(k) a_k}, \\text{ or } 0 \\text{ when the denominator is } 0, \\quad m = 1, \\dots, F, \\quad H_m \\text{ the gains of filter } m \\text{ of xtract\\_mel\\_spectrogram}, \\quad M = N/2, \\; a_k = x_k, \\; f_k = x_{M+k}",
       "sources": [{"role": "origin", "authors": ["Paliwal"], "year": 1997, "title": "Spectral subband centroids as features for speech recognition", "venue": "Proceedings of the IEEE Workshop on Automatic Speech Recognition and Understanding", "locator": "equation 1", "permalink": "doi:10.1109/ASRU.1997.658996"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "tags": ["sound"],
       "input": {"format": "spectral", "unit": "any", "accepts": ["magnitude_spectrum", "power_spectrum"], "length": "N >= 2 && N % 2 == 0 && N == filterbank_size(filterbank)"},
       "arguments": [

@@ -56,8 +56,15 @@ from lean_dct import exact_cosines, library_cosine
 from lean_fourier import stated_bounds, turn_tables
 
 POWERS = "thirty_two_powers_for_the_mel_filterbank"
+BINS_AT_44100 = "thirty_two_amplitudes_and_bins_at_44100_hz"
+BINS_AT_16000 = "thirty_two_amplitudes_and_bins_at_16000_hz"
+AMPLITUDES = [f"{((n * 13 + 4) % 19 + 1) / 20:.2f}" for n in range(32)]
 # A series is a prefix, then a cycle taken a number of times
-SERIES = {POWERS: ([f"{((n * 29 + 7) % 37 + 2) / 10:.1f}" for n in range(32)], [], 0)}
+SERIES = {
+    POWERS: ([f"{((n * 29 + 7) % 37 + 2) / 10:.1f}" for n in range(32)], [], 0),
+    BINS_AT_44100: (AMPLITUDES + [f"{44100 * k / 64}" for k in range(32)], [], 0),
+    BINS_AT_16000: (AMPLITUDES + [f"{16000 * k / 64}" for k in range(32)], [], 0),
+}
 # The name of each record: its series, and the transform size, sample rate,
 # style, lowest and highest frequency and count of filters of its filterbank
 RECORDS = {
@@ -69,6 +76,11 @@ RECORDS = {
 CEPSTRA = {
     "mfcc_of_equal_gain_at_44100_hz": (POWERS, 64, 44100, 0, 20, 20000, 13),
     "mfcc_of_six_filters_at_16000_hz": (POWERS, 64, 16000, 1, 0, 8000, 6),
+}
+# The records of spectral_subband_centroids, as those of mel_spectrogram
+SUBBANDS = {
+    "spectral_subband_centroids_of_equal_gain_at_44100_hz": (BINS_AT_44100, 64, 44100, 0, 20, 20000, 13),
+    "spectral_subband_centroids_of_six_filters_at_16000_hz": (BINS_AT_16000, 64, 16000, 1, 0, 8000, 6),
 }
 # The decimal places of the bounds of a root, and of each gain and energy
 PLACES = 40
@@ -197,23 +209,35 @@ def decided(a, b):
     return difference
 
 
-def library_log_energies(xs, size, rate, style, low, high, count):
-    """The library's log energies, carried from the exact values."""
+def library_gains(size, rate, style, low, high, count):
+    """The library's gain of each filter at each of the size / 2 bins,
+    carried from the exact values, or None where the gain is 0."""
     points, first_base = library_points(low, high, count)
-    energies = []
+    rows = []
     for n in range(count):
         lower, peak, upper = points[n], points[n + 1], points[n + 2]
         height = Carried(1) if style == 0 else first_base / (upper - lower)
-        energy = Carried(0)
-        for k, x in enumerate(xs):
+        row = []
+        for k in range(size // 2):
             hz = Carried(k) / size * rate
             if decided(hz, lower) <= 0 or decided(hz, upper) >= 0:
-                continue
-            if decided(hz, peak) <= 0:
-                gain = height * ((hz - lower) / (peak - lower))
+                row.append(None)
+            elif decided(hz, peak) <= 0:
+                row.append(height * ((hz - lower) / (peak - lower)))
             else:
-                gain = height * ((upper - hz) / (upper - peak))
-            energy = energy + Carried(x) * gain
+                row.append(height * ((upper - hz) / (upper - peak)))
+        rows.append(row)
+    return rows
+
+
+def library_log_energies(xs, size, rate, style, low, high, count):
+    """The library's log energies, carried from the exact values."""
+    energies = []
+    for row in library_gains(size, rate, style, low, high, count):
+        energy = Carried(0)
+        for gain, x in zip(row, xs):
+            if gain is not None:
+                energy = energy + Carried(x) * gain
         energies.append(energy)
     ordered = sorted(energies, key=lambda e: e.exact)
     top = ordered[-1]
@@ -345,7 +369,54 @@ def main():
         arguments = arguments_of(size, rate, style, low, high, count)
         out.add("mfcc", series, theorem, expected, True, arguments, roundings, reason, False, name)
 
-    out.store("filterbank", "Filterbank", ["Filterbank"], "the log energies of a mel filterbank and their cosine transform")
+    for name, (series, size, rate, style, low, high, count) in SUBBANDS.items():
+        qs = stored[series]
+        assert len(qs) == size
+        rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
+        half = size // 2
+        amplitudes, frequencies = qs[:half], qs[half:]
+        assert frequencies == [Fraction(k) * rate / size for k in range(half)]
+        roots = roots_of(low, high, count + 1)
+        points = [(700 * (lo - 1), 700 * (hi - 1)) for lo, hi in roots]
+        bounds = []
+        for row in gain_bounds(points, style, size, rate, count):
+            weighted = outward(
+                Bounds.sum([Bounds.mul(Bounds.exactly(f), Bounds.mul(g, Bounds.exactly(a))) for g, a, f in zip(row, amplitudes, frequencies)])
+            )
+            weights = outward(Bounds.sum([Bounds.mul(g, Bounds.exactly(a)) for g, a in zip(row, amplitudes)]))
+            assert weights == (0, 0) or weights[0] > 0
+            bounds.append((0, 0) if weights == (0, 0) else Bounds.div(weighted, weights))
+        library = []
+        for row in library_gains(size, rate, style, low, high, count):
+            weighted, weights = Carried(0), Carried(0)
+            for gain, a, f in zip(row, amplitudes, frequencies):
+                if gain is not None:
+                    product = Carried(a) * gain
+                    weighted = weighted + Carried(f) * product
+                    weights = weights + product
+            library.append(Carried(0) if weights.exact == weights.bound == 0 else weighted / weights)
+        assert all(lo - Fraction(1, 10**40) <= c.exact <= hi + Fraction(1, 10**40) for c, (lo, hi) in zip(library, bounds))
+        assert (sum(bound == (0, 0) for bound in bounds) == 1) == (rate == 44100)
+        expected, errors = stated_bounds([c.exact for c in library], [tuple(map(Fraction, b)) for b in bounds])
+        roundings = roundings_of(library, expected)
+        reason = (
+            f"at most {roundings} times the rounding of the largest centroid: the library's expressions carried "
+            "from the exact values, through the points of the filterbank on the mel scale, the gains, the products, "
+            "the sums and the quotient, each call of log and of exp taken as within two units in the last place of "
+            f"its value (an assumption: the largest known errors in {PAPER}, are 0.577 units for log and 1.50 for "
+            "exp, and no library promises a bound), and every comparison of a bin's frequency with a point decided "
+            "by the bounds; a filter that passes no bin gives 0 exactly"
+        )
+        theorem = (
+            f"EachWithin (spectralSubbandCentroids {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}\n"
+            f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
+            f"  spectralSubbandCentroids_within (roots := {pairs_of(roots)})\n"
+            f"    {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE}"
+        )
+        arguments = arguments_of(size, rate, style, low, high, count)
+        out.add("spectral_subband_centroids", series, theorem, expected, True, arguments, roundings, reason, False, name)
+
+    out.store("filterbank", "Filterbank", ["Filterbank"], "the features of a mel filterbank")
 
 
 def pairs_of(roots):
