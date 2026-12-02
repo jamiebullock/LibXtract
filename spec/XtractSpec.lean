@@ -32,6 +32,7 @@ import XtractSpec.Lags
 import XtractSpec.LempelZiv
 import XtractSpec.Levels
 import XtractSpec.Logarithm
+import XtractSpec.LogarithmBounds
 import XtractSpec.Loudness
 import XtractSpec.McLeod
 import XtractSpec.Median

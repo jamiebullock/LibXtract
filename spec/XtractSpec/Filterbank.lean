@@ -3,11 +3,11 @@
  - SPDX-FileCopyrightText: 2026 Jamie Bullock
  - SPDX-License-Identifier: Zlib
  -/
-import LeanCert.Core.IntervalRat.Taylor
 import XtractSpec.Certificate
 import XtractSpec.Dct
 import XtractSpec.Fractal
 import XtractSpec.Interval
+import XtractSpec.LogarithmBounds
 import XtractSpec.SpectralMoments
 
 /-!
@@ -61,137 +61,11 @@ product.
 Each gain and each energy is between two rationals by the arithmetic of
 `Interval.lean`, widened outward to 40 decimal places so that the fractions of
 the sums stay short. The logarithm of a number between two rationals above 0
-is between the bounds of LeanCert's Taylor enclosures of the logarithms of the
-two, which the kernel computes: twice the inverse hyperbolic tangent of
-`(m - 1) / (m + 1)`, for the rational `m` from 1/2 to 2 that a power of 2
-divides it to, and that power times the logarithm of 2.
+is between the bounds of the logarithms of the two that `LogarithmBounds.lean`
+has the kernel compute.
 -/
 
 namespace XtractSpec
-
-open LeanCert.Core
-
-/-! ## Bounds of a maximum, a minimum and a logarithm -/
-
-namespace Bounds
-
-def max (a b : ℚ × ℚ) : ℚ × ℚ := (Max.max a.1 b.1, Max.max a.2 b.2)
-
-def min (a b : ℚ × ℚ) : ℚ × ℚ := (Min.min a.1 b.1, Min.min a.2 b.2)
-
-/-- The bounds widened outward to `places` decimal places. -/
-def outward (places : ℕ) (a : ℚ × ℚ) : ℚ × ℚ :=
-  ((⌊a.1 * 10 ^ places⌋ : ℚ) / 10 ^ places, (⌈a.2 * 10 ^ places⌉ : ℚ) / 10 ^ places)
-
-end Bounds
-
-theorem between_max {x y : ℝ} {a b : ℚ × ℚ} (hx : Between x a) (hy : Between y b) :
-    Between (max x y) (Bounds.max a b) := by
-  simp only [Between, Bounds.max, Rat.cast_max]
-  exact ⟨max_le_max hx.1 hy.1, max_le_max hx.2 hy.2⟩
-
-theorem between_min {x y : ℝ} {a b : ℚ × ℚ} (hx : Between x a) (hy : Between y b) :
-    Between (min x y) (Bounds.min a b) := by
-  simp only [Between, Bounds.min, Rat.cast_min]
-  exact ⟨min_le_min hx.1 hy.1, min_le_min hx.2 hy.2⟩
-
-theorem between_outward {x : ℝ} {a : ℚ × ℚ} (places : ℕ) (hx : Between x a) :
-    Between x (Bounds.outward places a) := by
-  have scale : (0 : ℚ) < 10 ^ places := by positivity
-  have below : (⌊a.1 * 10 ^ places⌋ : ℚ) / 10 ^ places ≤ a.1 := by
-    rw [div_le_iff₀ scale]
-    exact Int.floor_le _
-  have above : a.2 ≤ (⌈a.2 * 10 ^ places⌉ : ℚ) / 10 ^ places := by
-    rw [le_div_iff₀ scale]
-    exact Int.le_ceil _
-  have first : (Bounds.outward places a).1 ≤ a.1 := by
-    simp only [Bounds.outward]
-    exact below
-  have second : a.2 ≤ (Bounds.outward places a).2 := by
-    simp only [Bounds.outward]
-    exact above
-  exact ⟨le_trans (by exact_mod_cast first) hx.1, le_trans hx.2 (by exact_mod_cast second)⟩
-
-/-- The degree of the Taylor sums of the logarithms. The enclosure of the logarithm of a
-rational from 1/2 to 2, and that of the logarithm of 2, is within twice 3 to the power -70 of
-it, which is below 10 to the power -33. -/
-def logDegree : ℕ := 70
-
-/-- The rational divided or multiplied by 2 until it is from 1/2 to 2, at most `fuel` times,
-and `k` plus the power of 2 that it was divided by. -/
-def halved : ℕ → ℚ → ℤ → ℚ × ℤ
-  | 0, q, k => (q, k)
-  | fuel + 1, q, k =>
-    if 2 < q then halved fuel (q / 2) (k + 1)
-    else if q < 1 / 2 then halved fuel (q * 2) (k - 1)
-    else (q, k)
-
-theorem halved_eq (fuel : ℕ) (q : ℚ) (k : ℤ) :
-    q * 2 ^ k = (halved fuel q k).1 * 2 ^ (halved fuel q k).2 ∧
-      (0 < q → 0 < (halved fuel q k).1) := by
-  induction fuel generalizing q k with
-  | zero => exact ⟨rfl, id⟩
-  | succ fuel ih =>
-    unfold halved
-    split_ifs
-    · obtain ⟨same, positive⟩ := ih (q / 2) (k + 1)
-      refine ⟨?_, fun hq => positive (by positivity)⟩
-      rw [← same, zpow_add_one₀ two_ne_zero]
-      ring
-    · obtain ⟨same, positive⟩ := ih (q * 2) (k - 1)
-      refine ⟨?_, fun hq => positive (by positivity)⟩
-      rw [← same, zpow_sub_one₀ two_ne_zero]
-      field_simp
-    · exact ⟨rfl, id⟩
-
-/-- The bounds of the logarithm of a rational above 0. -/
-def logBounds (q : ℚ) : ℚ × ℚ :=
-  let m := (halved 1100 q 0).1
-  let enclosure := IntervalRat.add
-    (IntervalRat.scale 2 (IntervalRat.atanhPointComputable ((m - 1) / (m + 1)) logDegree))
-    (IntervalRat.scale ((halved 1100 q 0).2 : ℚ) (IntervalRat.ln2Computable logDegree))
-  (enclosure.lo, enclosure.hi)
-
-theorem between_log_rat {q : ℚ} (hq : 0 < q) : Between (Real.log q) (logBounds q) := by
-  obtain ⟨same, positive⟩ := halved_eq 1100 q 0
-  have hm : 0 < (halved 1100 q 0).1 := positive hq
-  set m := (halved 1100 q 0).1
-  set k := (halved 1100 q 0).2
-  have split : Real.log q = Real.log m + (k : ℚ) * Real.log 2 := by
-    have value : (q : ℝ) = m * 2 ^ k := by
-      have cast := congrArg (fun r : ℚ => (r : ℝ)) same
-      simpa using cast
-    rw [value, Real.log_mul (by positivity) (by positivity), Real.log_zpow]
-    push_cast
-    ring
-  have inside : |((m - 1) / (m + 1) : ℚ)| < 1 := by
-    rw [abs_lt]
-    constructor
-    · rw [lt_div_iff₀ (by linarith)]
-      linarith
-    · rw [div_lt_one (by linarith)]
-      linarith
-  have hy : |(((m - 1) / (m + 1) : ℚ) : ℝ)| < 1 := by exact_mod_cast inside
-  have atanh := IntervalRat.mem_atanhPointComputable ((m - 1) / (m + 1)) logDegree hy
-  have sum := IntervalRat.mem_add (IntervalRat.mem_scale 2 atanh)
-    (IntervalRat.mem_scale (k : ℚ) (IntervalRat.mem_ln2Computable logDegree))
-  rw [split, LogReduction.log_via_atanh hm]
-  simp only [IntervalRat.mem_def] at sum
-  push_cast at sum ⊢
-  exact sum
-
-/-- The bounds of the logarithm of a number between two rationals above 0. -/
-def Bounds.logarithm (a : ℚ × ℚ) : ℚ × ℚ := ((logBounds a.1).1, (logBounds a.2).2)
-
-theorem between_logarithm {x : ℝ} {a : ℚ × ℚ} (hx : Between x a) (positive : 0 < a.1) :
-    Between (Real.log x) (Bounds.logarithm a) := by
-  have lower : (0 : ℝ) < a.1 := by exact_mod_cast positive
-  have upper : (0 : ℚ) < a.2 := by
-    have := lt_of_lt_of_le lower (le_trans hx.1 hx.2)
-    exact_mod_cast this
-  have hx0 : 0 < x := lt_of_lt_of_le lower hx.1
-  exact ⟨le_trans (between_log_rat positive).1 (Real.log_le_log lower hx.1),
-    le_trans (Real.log_le_log hx0 hx.2) (between_log_rat upper).2⟩
 
 /-! ## A filterbank -/
 
