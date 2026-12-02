@@ -557,6 +557,21 @@
       "call": "theorem XtractSpec.Records.lowest_value_quarters_with_a_zero_highest_alone"
     },
     {
+      "feature": "crest",
+      "arguments": {
+        "maximum": 6.675221575521604e-308,
+        "mean": 2.2250738585072014e-308
+      },
+      "expected": [
+        3.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the quotient is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.crest_mean_just_above_0"
+    },
+    {
       "feature": "mean",
       "data": "positive_1024_seed_1",
       "expected": [

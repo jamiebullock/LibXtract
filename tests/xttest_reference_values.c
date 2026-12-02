@@ -3090,168 +3090,170 @@ static const double arguments_lean_statistics_38[] = {-1.7976931348623157e+308};
 static const double expected_lean_statistics_38[] = {-6.0};
 static const double arguments_lean_statistics_39[] = {9.4999999999999982};
 static const double expected_lean_statistics_39[] = {9.5};
-static const double expected_lean_statistics_40[] = {5.0619238281249999};
-static const double arguments_lean_statistics_41[] = {5.0619238281249999};
-static const double expected_lean_statistics_41[] = {8.3446089052381165};
-static const double arguments_lean_statistics_42[] = {8.3446089052381165};
-static const double expected_lean_statistics_42[] = {2.8887036721059007};
-static const double arguments_lean_statistics_43[] = {5.0619238281249999};
-static const double expected_lean_statistics_43[] = {2.4991105842590331};
-static const double arguments_lean_statistics_44[] = {5.0619238281249999, 2.8887036721059007};
-static const double expected_lean_statistics_44[] = {-0.023111309774942728};
+static const double arguments_lean_statistics_40[] = {6.6752215755216041e-308, 2.2250738585072014e-308};
+static const double expected_lean_statistics_40[] = {3.0};
+static const double expected_lean_statistics_41[] = {5.0619238281249999};
+static const double arguments_lean_statistics_42[] = {5.0619238281249999};
+static const double expected_lean_statistics_42[] = {8.3446089052381165};
+static const double arguments_lean_statistics_43[] = {8.3446089052381165};
+static const double expected_lean_statistics_43[] = {2.8887036721059007};
+static const double arguments_lean_statistics_44[] = {5.0619238281249999};
+static const double expected_lean_statistics_44[] = {2.4991105842590331};
 static const double arguments_lean_statistics_45[] = {5.0619238281249999, 2.8887036721059007};
-static const double expected_lean_statistics_45[] = {-1.1987161666823305};
-static const double expected_lean_statistics_46[] = {5183.4099999999999};
-static const double expected_lean_statistics_47[] = {5.8274808206328528};
-static const double expected_lean_statistics_48[] = {9.9700000000000006};
-static const double arguments_lean_statistics_49[] = {-1.7976931348623157e+308};
-static const double expected_lean_statistics_49[] = {0.01};
-static const double expected_lean_statistics_50[] = {1024.0};
-static const double expected_lean_statistics_51[] = {5.0350000000000001};
-static const double arguments_lean_statistics_52[] = {5.0350000000000001};
-static const double expected_lean_statistics_52[] = {2.5149999999999997};
-static const double expected_lean_statistics_53[] = {0.0};
-static const double arguments_lean_statistics_54[] = {9.9700000000000006, 5.0619238281249999};
-static const double expected_lean_statistics_54[] = {1.9696068804127014};
-static const double expected_lean_statistics_55[] = {0.17554687500000002};
-static const double arguments_lean_statistics_56[] = {0.17554687500000002};
-static const double expected_lean_statistics_56[] = {31.417547110215054};
-static const double arguments_lean_statistics_57[] = {31.417547110215054};
-static const double expected_lean_statistics_57[] = {5.6051357798197055};
-static const double arguments_lean_statistics_58[] = {0.17554687500000002};
-static const double expected_lean_statistics_58[] = {4.7984982299804688};
-static const double arguments_lean_statistics_59[] = {0.17554687500000002, 5.6051357798197055};
-static const double expected_lean_statistics_59[] = {0.0072192032686140993};
+static const double expected_lean_statistics_45[] = {-0.023111309774942728};
+static const double arguments_lean_statistics_46[] = {5.0619238281249999, 2.8887036721059007};
+static const double expected_lean_statistics_46[] = {-1.1987161666823305};
+static const double expected_lean_statistics_47[] = {5183.4099999999999};
+static const double expected_lean_statistics_48[] = {5.8274808206328528};
+static const double expected_lean_statistics_49[] = {9.9700000000000006};
+static const double arguments_lean_statistics_50[] = {-1.7976931348623157e+308};
+static const double expected_lean_statistics_50[] = {0.01};
+static const double expected_lean_statistics_51[] = {1024.0};
+static const double expected_lean_statistics_52[] = {5.0350000000000001};
+static const double arguments_lean_statistics_53[] = {5.0350000000000001};
+static const double expected_lean_statistics_53[] = {2.5149999999999997};
+static const double expected_lean_statistics_54[] = {0.0};
+static const double arguments_lean_statistics_55[] = {9.9700000000000006, 5.0619238281249999};
+static const double expected_lean_statistics_55[] = {1.9696068804127014};
+static const double expected_lean_statistics_56[] = {0.17554687500000002};
+static const double arguments_lean_statistics_57[] = {0.17554687500000002};
+static const double expected_lean_statistics_57[] = {31.417547110215054};
+static const double arguments_lean_statistics_58[] = {31.417547110215054};
+static const double expected_lean_statistics_58[] = {5.6051357798197055};
+static const double arguments_lean_statistics_59[] = {0.17554687500000002};
+static const double expected_lean_statistics_59[] = {4.7984982299804688};
 static const double arguments_lean_statistics_60[] = {0.17554687500000002, 5.6051357798197055};
-static const double expected_lean_statistics_60[] = {-1.1284734862197907};
-static const double expected_lean_statistics_61[] = {179.76000000000002};
-static const double expected_lean_statistics_62[] = {5.6051478675577773};
-static const double expected_lean_statistics_63[] = {9.9399999999999995};
-static const double arguments_lean_statistics_64[] = {-1.7976931348623157e+308};
-static const double expected_lean_statistics_64[] = {-9.9900000000000002};
-static const double expected_lean_statistics_65[] = {1024.0};
-static const double expected_lean_statistics_66[] = {0.12};
-static const double arguments_lean_statistics_67[] = {0.12};
-static const double expected_lean_statistics_67[] = {4.8049999999999997};
-static const double expected_lean_statistics_68[] = {0.486328125};
-static const double arguments_lean_statistics_69[] = {9.9399999999999995, 0.17554687500000002};
-static const double expected_lean_statistics_69[] = {56.62305295950155};
-static const double expected_lean_statistics_70[] = {2.75};
-static const double arguments_lean_statistics_71[] = {2.75};
-static const double expected_lean_statistics_71[] = {0.0};
-static const double arguments_lean_statistics_72[] = {0.0};
+static const double expected_lean_statistics_60[] = {0.0072192032686140993};
+static const double arguments_lean_statistics_61[] = {0.17554687500000002, 5.6051357798197055};
+static const double expected_lean_statistics_61[] = {-1.1284734862197907};
+static const double expected_lean_statistics_62[] = {179.76000000000002};
+static const double expected_lean_statistics_63[] = {5.6051478675577773};
+static const double expected_lean_statistics_64[] = {9.9399999999999995};
+static const double arguments_lean_statistics_65[] = {-1.7976931348623157e+308};
+static const double expected_lean_statistics_65[] = {-9.9900000000000002};
+static const double expected_lean_statistics_66[] = {1024.0};
+static const double expected_lean_statistics_67[] = {0.12};
+static const double arguments_lean_statistics_68[] = {0.12};
+static const double expected_lean_statistics_68[] = {4.8049999999999997};
+static const double expected_lean_statistics_69[] = {0.486328125};
+static const double arguments_lean_statistics_70[] = {9.9399999999999995, 0.17554687500000002};
+static const double expected_lean_statistics_70[] = {56.62305295950155};
+static const double expected_lean_statistics_71[] = {2.75};
+static const double arguments_lean_statistics_72[] = {2.75};
 static const double expected_lean_statistics_72[] = {0.0};
-static const double arguments_lean_statistics_73[] = {2.75};
+static const double arguments_lean_statistics_73[] = {0.0};
 static const double expected_lean_statistics_73[] = {0.0};
-static const double arguments_lean_statistics_74[] = {2.75, 2.2250738585072014e-308};
+static const double arguments_lean_statistics_74[] = {2.75};
 static const double expected_lean_statistics_74[] = {0.0};
 static const double arguments_lean_statistics_75[] = {2.75, 2.2250738585072014e-308};
-static const double expected_lean_statistics_75[] = {-3.0};
-static const double expected_lean_statistics_76[] = {2816.0};
-static const double expected_lean_statistics_77[] = {2.75};
+static const double expected_lean_statistics_75[] = {0.0};
+static const double arguments_lean_statistics_76[] = {2.75, 2.2250738585072014e-308};
+static const double expected_lean_statistics_76[] = {-3.0};
+static const double expected_lean_statistics_77[] = {2816.0};
 static const double expected_lean_statistics_78[] = {2.75};
-static const double arguments_lean_statistics_79[] = {-1.7976931348623157e+308};
 static const double expected_lean_statistics_79[] = {2.75};
-static const double expected_lean_statistics_80[] = {1024.0};
-static const double expected_lean_statistics_81[] = {2.75};
-static const double arguments_lean_statistics_82[] = {2.75};
-static const double expected_lean_statistics_82[] = {0.0};
+static const double arguments_lean_statistics_80[] = {-1.7976931348623157e+308};
+static const double expected_lean_statistics_80[] = {2.75};
+static const double expected_lean_statistics_81[] = {1024.0};
+static const double expected_lean_statistics_82[] = {2.75};
+static const double arguments_lean_statistics_83[] = {2.75};
 static const double expected_lean_statistics_83[] = {0.0};
-static const double arguments_lean_statistics_84[] = {2.75, 2.75};
-static const double expected_lean_statistics_84[] = {1.0};
-static const double expected_lean_statistics_85[] = {331738.23999999999};
-static const double arguments_lean_statistics_86[] = {331738.23999999999};
-static const double expected_lean_statistics_86[] = {35839822345.908073};
-static const double arguments_lean_statistics_87[] = {35839822345.908073};
-static const double expected_lean_statistics_87[] = {189314.08385513231};
-static const double arguments_lean_statistics_88[] = {331738.23999999999};
-static const double expected_lean_statistics_88[] = {163781.71124999999};
-static const double arguments_lean_statistics_89[] = {331738.23999999999, 189314.08385513231};
-static const double expected_lean_statistics_89[] = {-0.023111309774942728};
+static const double expected_lean_statistics_84[] = {0.0};
+static const double arguments_lean_statistics_85[] = {2.75, 2.75};
+static const double expected_lean_statistics_85[] = {1.0};
+static const double expected_lean_statistics_86[] = {331738.23999999999};
+static const double arguments_lean_statistics_87[] = {331738.23999999999};
+static const double expected_lean_statistics_87[] = {35839822345.908073};
+static const double arguments_lean_statistics_88[] = {35839822345.908073};
+static const double expected_lean_statistics_88[] = {189314.08385513231};
+static const double arguments_lean_statistics_89[] = {331738.23999999999};
+static const double expected_lean_statistics_89[] = {163781.71124999999};
 static const double arguments_lean_statistics_90[] = {331738.23999999999, 189314.08385513231};
-static const double expected_lean_statistics_90[] = {-1.1987161666823305};
-static const double expected_lean_statistics_91[] = {339699957.75999999};
-static const double expected_lean_statistics_92[] = {381909.78306099464};
-static const double expected_lean_statistics_93[] = {653393.92000000004};
-static const double arguments_lean_statistics_94[] = {-1.7976931348623157e+308};
-static const double expected_lean_statistics_94[] = {655.36000000000001};
-static const double expected_lean_statistics_95[] = {1024.0};
-static const double expected_lean_statistics_96[] = {329973.76000000001};
-static const double arguments_lean_statistics_97[] = {329973.76000000001};
-static const double expected_lean_statistics_97[] = {164823.03999999998};
-static const double expected_lean_statistics_98[] = {0.0};
-static const double arguments_lean_statistics_99[] = {653393.92000000004, 331738.23999999999};
-static const double expected_lean_statistics_99[] = {1.9696068804127014};
-static const double expected_lean_statistics_100[] = {7.7238827943801878e-05};
-static const double arguments_lean_statistics_101[] = {7.7238827943801878e-05};
-static const double expected_lean_statistics_101[] = {1.9428806624464031e-09};
-static const double arguments_lean_statistics_102[] = {1.9428806624464031e-09};
-static const double expected_lean_statistics_102[] = {4.4078119996733104e-05};
-static const double arguments_lean_statistics_103[] = {7.7238827943801878e-05};
-static const double expected_lean_statistics_103[] = {3.8133401249069719e-05};
-static const double arguments_lean_statistics_104[] = {7.7238827943801878e-05, 4.4078119996733104e-05};
-static const double expected_lean_statistics_104[] = {-0.023111309774942728};
+static const double expected_lean_statistics_90[] = {-0.023111309774942728};
+static const double arguments_lean_statistics_91[] = {331738.23999999999, 189314.08385513231};
+static const double expected_lean_statistics_91[] = {-1.1987161666823305};
+static const double expected_lean_statistics_92[] = {339699957.75999999};
+static const double expected_lean_statistics_93[] = {381909.78306099464};
+static const double expected_lean_statistics_94[] = {653393.92000000004};
+static const double arguments_lean_statistics_95[] = {-1.7976931348623157e+308};
+static const double expected_lean_statistics_95[] = {655.36000000000001};
+static const double expected_lean_statistics_96[] = {1024.0};
+static const double expected_lean_statistics_97[] = {329973.76000000001};
+static const double arguments_lean_statistics_98[] = {329973.76000000001};
+static const double expected_lean_statistics_98[] = {164823.03999999998};
+static const double expected_lean_statistics_99[] = {0.0};
+static const double arguments_lean_statistics_100[] = {653393.92000000004, 331738.23999999999};
+static const double expected_lean_statistics_100[] = {1.9696068804127014};
+static const double expected_lean_statistics_101[] = {7.7238827943801878e-05};
+static const double arguments_lean_statistics_102[] = {7.7238827943801878e-05};
+static const double expected_lean_statistics_102[] = {1.9428806624464031e-09};
+static const double arguments_lean_statistics_103[] = {1.9428806624464031e-09};
+static const double expected_lean_statistics_103[] = {4.4078119996733104e-05};
+static const double arguments_lean_statistics_104[] = {7.7238827943801878e-05};
+static const double expected_lean_statistics_104[] = {3.8133401249069719e-05};
 static const double arguments_lean_statistics_105[] = {7.7238827943801878e-05, 4.4078119996733104e-05};
-static const double expected_lean_statistics_105[] = {-1.1987161666823305};
-static const double expected_lean_statistics_106[] = {0.079092559814453123};
-static const double expected_lean_statistics_107[] = {8.8920300607801098e-05};
-static const double expected_lean_statistics_108[] = {0.00015213012695312501};
-static const double arguments_lean_statistics_109[] = {-1.7976931348623157e+308};
-static const double expected_lean_statistics_109[] = {1.52587890625e-07};
-static const double expected_lean_statistics_110[] = {1024.0};
-static const double expected_lean_statistics_111[] = {7.6828002929687502e-05};
-static const double arguments_lean_statistics_112[] = {7.6828002929687502e-05};
-static const double expected_lean_statistics_112[] = {3.8375854492187495e-05};
-static const double expected_lean_statistics_113[] = {0.0};
-static const double arguments_lean_statistics_114[] = {0.00015213012695312501, 7.7238827943801878e-05};
-static const double expected_lean_statistics_114[] = {1.9696068804127014};
-static const double expected_lean_statistics_115[] = {5.0296264648437496};
-static const double arguments_lean_statistics_116[] = {5.0296264648437496};
-static const double expected_lean_statistics_116[] = {8.2918773940149482};
-static const double arguments_lean_statistics_117[] = {8.2918773940149482};
-static const double expected_lean_statistics_117[] = {2.8795620142679597};
-static const double arguments_lean_statistics_118[] = {5.0296264648437496};
-static const double expected_lean_statistics_118[] = {2.4983983671665193};
-static const double arguments_lean_statistics_119[] = {5.0296264648437496, 2.8795620142679597};
-static const double expected_lean_statistics_119[] = {-0.027111732998932409};
+static const double expected_lean_statistics_105[] = {-0.023111309774942728};
+static const double arguments_lean_statistics_106[] = {7.7238827943801878e-05, 4.4078119996733104e-05};
+static const double expected_lean_statistics_106[] = {-1.1987161666823305};
+static const double expected_lean_statistics_107[] = {0.079092559814453123};
+static const double expected_lean_statistics_108[] = {8.8920300607801098e-05};
+static const double expected_lean_statistics_109[] = {0.00015213012695312501};
+static const double arguments_lean_statistics_110[] = {-1.7976931348623157e+308};
+static const double expected_lean_statistics_110[] = {1.52587890625e-07};
+static const double expected_lean_statistics_111[] = {1024.0};
+static const double expected_lean_statistics_112[] = {7.6828002929687502e-05};
+static const double arguments_lean_statistics_113[] = {7.6828002929687502e-05};
+static const double expected_lean_statistics_113[] = {3.8375854492187495e-05};
+static const double expected_lean_statistics_114[] = {0.0};
+static const double arguments_lean_statistics_115[] = {0.00015213012695312501, 7.7238827943801878e-05};
+static const double expected_lean_statistics_115[] = {1.9696068804127014};
+static const double expected_lean_statistics_116[] = {5.0296264648437496};
+static const double arguments_lean_statistics_117[] = {5.0296264648437496};
+static const double expected_lean_statistics_117[] = {8.2918773940149482};
+static const double arguments_lean_statistics_118[] = {8.2918773940149482};
+static const double expected_lean_statistics_118[] = {2.8795620142679597};
+static const double arguments_lean_statistics_119[] = {5.0296264648437496};
+static const double expected_lean_statistics_119[] = {2.4983983671665193};
 static const double arguments_lean_statistics_120[] = {5.0296264648437496, 2.8795620142679597};
-static const double expected_lean_statistics_120[] = {-1.2030113900205701};
-static const double expected_lean_statistics_121[] = {20601.349999999999};
-static const double expected_lean_statistics_122[] = {5.7954288353617276};
-static const double expected_lean_statistics_123[] = {9.9900000000000002};
-static const double arguments_lean_statistics_124[] = {-1.7976931348623157e+308};
-static const double expected_lean_statistics_124[] = {0.01};
-static const double expected_lean_statistics_125[] = {4096.0};
-static const double expected_lean_statistics_126[] = {5.0449999999999999};
-static const double arguments_lean_statistics_127[] = {5.0449999999999999};
-static const double expected_lean_statistics_127[] = {2.4649999999999999};
-static const double expected_lean_statistics_128[] = {0.0};
-static const double arguments_lean_statistics_129[] = {9.9900000000000002, 5.0296264648437496};
-static const double expected_lean_statistics_129[] = {1.9862309994247951};
-static const double expected_lean_statistics_130[] = {1.25};
-static const double arguments_lean_statistics_131[] = {1.25};
-static const double expected_lean_statistics_131[] = {0.0};
-static const double arguments_lean_statistics_132[] = {0.5, 0.25};
-static const double expected_lean_statistics_132[] = {27.0};
+static const double expected_lean_statistics_120[] = {-0.027111732998932409};
+static const double arguments_lean_statistics_121[] = {5.0296264648437496, 2.8795620142679597};
+static const double expected_lean_statistics_121[] = {-1.2030113900205701};
+static const double expected_lean_statistics_122[] = {20601.349999999999};
+static const double expected_lean_statistics_123[] = {5.7954288353617276};
+static const double expected_lean_statistics_124[] = {9.9900000000000002};
+static const double arguments_lean_statistics_125[] = {-1.7976931348623157e+308};
+static const double expected_lean_statistics_125[] = {0.01};
+static const double expected_lean_statistics_126[] = {4096.0};
+static const double expected_lean_statistics_127[] = {5.0449999999999999};
+static const double arguments_lean_statistics_128[] = {5.0449999999999999};
+static const double expected_lean_statistics_128[] = {2.4649999999999999};
+static const double expected_lean_statistics_129[] = {0.0};
+static const double arguments_lean_statistics_130[] = {9.9900000000000002, 5.0296264648437496};
+static const double expected_lean_statistics_130[] = {1.9862309994247951};
+static const double expected_lean_statistics_131[] = {1.25};
+static const double arguments_lean_statistics_132[] = {1.25};
+static const double expected_lean_statistics_132[] = {0.0};
 static const double arguments_lean_statistics_133[] = {0.5, 0.25};
-static const double expected_lean_statistics_133[] = {78.0};
-static const double expected_lean_statistics_134[] = {1.25};
+static const double expected_lean_statistics_133[] = {27.0};
+static const double arguments_lean_statistics_134[] = {0.5, 0.25};
+static const double expected_lean_statistics_134[] = {78.0};
 static const double expected_lean_statistics_135[] = {1.25};
 static const double expected_lean_statistics_136[] = {1.25};
-static const double arguments_lean_statistics_137[] = {-1.7976931348623157e+308};
 static const double expected_lean_statistics_137[] = {1.25};
-static const double expected_lean_statistics_138[] = {1.0};
-static const double expected_lean_statistics_139[] = {1.25};
-static const double arguments_lean_statistics_140[] = {1.25};
-static const double expected_lean_statistics_140[] = {0.0};
+static const double arguments_lean_statistics_138[] = {-1.7976931348623157e+308};
+static const double expected_lean_statistics_138[] = {1.25};
+static const double expected_lean_statistics_139[] = {1.0};
+static const double expected_lean_statistics_140[] = {1.25};
+static const double arguments_lean_statistics_141[] = {1.25};
 static const double expected_lean_statistics_141[] = {0.0};
-static const double arguments_lean_statistics_142[] = {1.25, 1.25};
-static const double expected_lean_statistics_142[] = {1.0};
-static const double expected_lean_statistics_143[] = {0.375};
-static const double arguments_lean_statistics_144[] = {0.375};
-static const double expected_lean_statistics_144[] = {1.53125};
-static const double arguments_lean_statistics_145[] = {1.53125};
-static const double expected_lean_statistics_145[] = {1.2374368670764582};
+static const double expected_lean_statistics_142[] = {0.0};
+static const double arguments_lean_statistics_143[] = {1.25, 1.25};
+static const double expected_lean_statistics_143[] = {1.0};
+static const double expected_lean_statistics_144[] = {0.375};
+static const double arguments_lean_statistics_145[] = {0.375};
+static const double expected_lean_statistics_145[] = {1.53125};
+static const double arguments_lean_statistics_146[] = {1.53125};
+static const double expected_lean_statistics_146[] = {1.2374368670764582};
 
 static const xttest_reference_record records_lean_statistics[] = {
     {.feature = XTRACT_MEAN, .series = &series_offset_1e7_integers, .arguments = NULL, .expected = expected_lean_statistics_0, .expected_count = 1, .tolerance = 4.4500000000000003e-16},
@@ -3294,115 +3296,116 @@ static const xttest_reference_record records_lean_statistics[] = {
     {.feature = XTRACT_CREST, .series = NULL, .arguments = arguments_lean_statistics_37, .expected = expected_lean_statistics_37, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
     {.feature = XTRACT_LOWEST_VALUE, .series = &series_quarters_with_a_zero, .arguments = arguments_lean_statistics_38, .expected = expected_lean_statistics_38, .expected_count = 1, .tolerance = 0.0},
     {.feature = XTRACT_LOWEST_VALUE, .series = &series_quarters_with_a_zero, .arguments = arguments_lean_statistics_39, .expected = expected_lean_statistics_39, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_MEAN, .series = &series_positive_1024_seed_1, .arguments = NULL, .expected = expected_lean_statistics_40, .expected_count = 1, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_statistics_41, .expected = expected_lean_statistics_41, .expected_count = 1, .tolerance = 1.1499999999999999e-13},
-    {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_42, .expected = expected_lean_statistics_42, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_statistics_43, .expected = expected_lean_statistics_43, .expected_count = 1, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_SKEWNESS, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_statistics_44, .expected = expected_lean_statistics_44, .expected_count = 1, .tolerance = 6.44e-12},
-    {.feature = XTRACT_KURTOSIS, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_statistics_45, .expected = expected_lean_statistics_45, .expected_count = 1, .tolerance = 1.7299999999999999e-13},
-    {.feature = XTRACT_SUM, .series = &series_positive_1024_seed_1, .arguments = NULL, .expected = expected_lean_statistics_46, .expected_count = 1, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_positive_1024_seed_1, .arguments = NULL, .expected = expected_lean_statistics_47, .expected_count = 1, .tolerance = 1.1499999999999999e-13},
-    {.feature = XTRACT_HIGHEST_VALUE, .series = &series_positive_1024_seed_1, .arguments = NULL, .expected = expected_lean_statistics_48, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_LOWEST_VALUE, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_statistics_49, .expected = expected_lean_statistics_49, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_NONZERO_COUNT, .series = &series_positive_1024_seed_1, .arguments = NULL, .expected = expected_lean_statistics_50, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_MEDIAN, .series = &series_positive_1024_seed_1, .arguments = NULL, .expected = expected_lean_statistics_51, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_statistics_52, .expected = expected_lean_statistics_52, .expected_count = 1, .tolerance = 3.34e-16},
-    {.feature = XTRACT_ZCR, .series = &series_positive_1024_seed_1, .arguments = NULL, .expected = expected_lean_statistics_53, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_CREST, .series = NULL, .arguments = arguments_lean_statistics_54, .expected = expected_lean_statistics_54, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_MEAN, .series = &series_signed_1024_seed_2, .arguments = NULL, .expected = expected_lean_statistics_55, .expected_count = 1, .tolerance = 3.1099999999999999e-12},
-    {.feature = XTRACT_VARIANCE, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_statistics_56, .expected = expected_lean_statistics_56, .expected_count = 1, .tolerance = 1.1499999999999999e-13},
-    {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_57, .expected = expected_lean_statistics_57, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_statistics_58, .expected = expected_lean_statistics_58, .expected_count = 1, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_SKEWNESS, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_statistics_59, .expected = expected_lean_statistics_59, .expected_count = 1, .tolerance = 2.0999999999999999e-11},
-    {.feature = XTRACT_KURTOSIS, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_statistics_60, .expected = expected_lean_statistics_60, .expected_count = 1, .tolerance = 1.9099999999999999e-13},
-    {.feature = XTRACT_SUM, .series = &series_signed_1024_seed_2, .arguments = NULL, .expected = expected_lean_statistics_61, .expected_count = 1, .tolerance = 3.1099999999999999e-12},
-    {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_signed_1024_seed_2, .arguments = NULL, .expected = expected_lean_statistics_62, .expected_count = 1, .tolerance = 1.1499999999999999e-13},
-    {.feature = XTRACT_HIGHEST_VALUE, .series = &series_signed_1024_seed_2, .arguments = NULL, .expected = expected_lean_statistics_63, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_LOWEST_VALUE, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_statistics_64, .expected = expected_lean_statistics_64, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_NONZERO_COUNT, .series = &series_signed_1024_seed_2, .arguments = NULL, .expected = expected_lean_statistics_65, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_MEDIAN, .series = &series_signed_1024_seed_2, .arguments = NULL, .expected = expected_lean_statistics_66, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_statistics_67, .expected = expected_lean_statistics_67, .expected_count = 1, .tolerance = 3.34e-16},
-    {.feature = XTRACT_ZCR, .series = &series_signed_1024_seed_2, .arguments = NULL, .expected = expected_lean_statistics_68, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_CREST, .series = NULL, .arguments = arguments_lean_statistics_69, .expected = expected_lean_statistics_69, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_MEAN, .series = &series_constant_1024, .arguments = NULL, .expected = expected_lean_statistics_70, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_VARIANCE, .series = &series_constant_1024, .arguments = arguments_lean_statistics_71, .expected = expected_lean_statistics_71, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_72, .expected = expected_lean_statistics_72, .expected_count = 1, .tolerance = 1.12e-16},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_constant_1024, .arguments = arguments_lean_statistics_73, .expected = expected_lean_statistics_73, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_SKEWNESS, .series = &series_constant_1024, .arguments = arguments_lean_statistics_74, .expected = expected_lean_statistics_74, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_KURTOSIS, .series = &series_constant_1024, .arguments = arguments_lean_statistics_75, .expected = expected_lean_statistics_75, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_SUM, .series = &series_constant_1024, .arguments = NULL, .expected = expected_lean_statistics_76, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_constant_1024, .arguments = NULL, .expected = expected_lean_statistics_77, .expected_count = 1, .tolerance = 1.12e-16},
-    {.feature = XTRACT_HIGHEST_VALUE, .series = &series_constant_1024, .arguments = NULL, .expected = expected_lean_statistics_78, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_LOWEST_VALUE, .series = &series_constant_1024, .arguments = arguments_lean_statistics_79, .expected = expected_lean_statistics_79, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_NONZERO_COUNT, .series = &series_constant_1024, .arguments = NULL, .expected = expected_lean_statistics_80, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_MEDIAN, .series = &series_constant_1024, .arguments = NULL, .expected = expected_lean_statistics_81, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_constant_1024, .arguments = arguments_lean_statistics_82, .expected = expected_lean_statistics_82, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_ZCR, .series = &series_constant_1024, .arguments = NULL, .expected = expected_lean_statistics_83, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_CREST, .series = NULL, .arguments = arguments_lean_statistics_84, .expected = expected_lean_statistics_84, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_MEAN, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .expected = expected_lean_statistics_85, .expected_count = 1, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_statistics_86, .expected = expected_lean_statistics_86, .expected_count = 1, .tolerance = 1.1499999999999999e-13},
-    {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_87, .expected = expected_lean_statistics_87, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_statistics_88, .expected = expected_lean_statistics_88, .expected_count = 1, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_SKEWNESS, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_statistics_89, .expected = expected_lean_statistics_89, .expected_count = 1, .tolerance = 6.44e-12},
-    {.feature = XTRACT_KURTOSIS, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_statistics_90, .expected = expected_lean_statistics_90, .expected_count = 1, .tolerance = 1.7299999999999999e-13},
-    {.feature = XTRACT_SUM, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .expected = expected_lean_statistics_91, .expected_count = 1, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .expected = expected_lean_statistics_92, .expected_count = 1, .tolerance = 1.1499999999999999e-13},
-    {.feature = XTRACT_HIGHEST_VALUE, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .expected = expected_lean_statistics_93, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_LOWEST_VALUE, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_statistics_94, .expected = expected_lean_statistics_94, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_NONZERO_COUNT, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .expected = expected_lean_statistics_95, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_MEDIAN, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .expected = expected_lean_statistics_96, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_statistics_97, .expected = expected_lean_statistics_97, .expected_count = 1, .tolerance = 3.34e-16},
-    {.feature = XTRACT_ZCR, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .expected = expected_lean_statistics_98, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_CREST, .series = NULL, .arguments = arguments_lean_statistics_99, .expected = expected_lean_statistics_99, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_MEAN, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .expected = expected_lean_statistics_100, .expected_count = 1, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_statistics_101, .expected = expected_lean_statistics_101, .expected_count = 1, .tolerance = 1.1499999999999999e-13},
-    {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_102, .expected = expected_lean_statistics_102, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_statistics_103, .expected = expected_lean_statistics_103, .expected_count = 1, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_SKEWNESS, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_statistics_104, .expected = expected_lean_statistics_104, .expected_count = 1, .tolerance = 6.44e-12},
-    {.feature = XTRACT_KURTOSIS, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_statistics_105, .expected = expected_lean_statistics_105, .expected_count = 1, .tolerance = 1.7299999999999999e-13},
-    {.feature = XTRACT_SUM, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .expected = expected_lean_statistics_106, .expected_count = 1, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .expected = expected_lean_statistics_107, .expected_count = 1, .tolerance = 1.1499999999999999e-13},
-    {.feature = XTRACT_HIGHEST_VALUE, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .expected = expected_lean_statistics_108, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_LOWEST_VALUE, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_statistics_109, .expected = expected_lean_statistics_109, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_NONZERO_COUNT, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .expected = expected_lean_statistics_110, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_MEDIAN, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .expected = expected_lean_statistics_111, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_statistics_112, .expected = expected_lean_statistics_112, .expected_count = 1, .tolerance = 3.34e-16},
-    {.feature = XTRACT_ZCR, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .expected = expected_lean_statistics_113, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_CREST, .series = NULL, .arguments = arguments_lean_statistics_114, .expected = expected_lean_statistics_114, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_MEAN, .series = &series_positive_4096_seed_3, .arguments = NULL, .expected = expected_lean_statistics_115, .expected_count = 1, .tolerance = 4.5499999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_statistics_116, .expected = expected_lean_statistics_116, .expected_count = 1, .tolerance = 4.5599999999999998e-13},
-    {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_117, .expected = expected_lean_statistics_117, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_statistics_118, .expected = expected_lean_statistics_118, .expected_count = 1, .tolerance = 4.5499999999999998e-13},
-    {.feature = XTRACT_SKEWNESS, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_statistics_119, .expected = expected_lean_statistics_119, .expected_count = 1, .tolerance = 2.1799999999999998e-11},
-    {.feature = XTRACT_KURTOSIS, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_statistics_120, .expected = expected_lean_statistics_120, .expected_count = 1, .tolerance = 6.8200000000000002e-13},
-    {.feature = XTRACT_SUM, .series = &series_positive_4096_seed_3, .arguments = NULL, .expected = expected_lean_statistics_121, .expected_count = 1, .tolerance = 4.5499999999999998e-13},
-    {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_positive_4096_seed_3, .arguments = NULL, .expected = expected_lean_statistics_122, .expected_count = 1, .tolerance = 4.5599999999999998e-13},
-    {.feature = XTRACT_HIGHEST_VALUE, .series = &series_positive_4096_seed_3, .arguments = NULL, .expected = expected_lean_statistics_123, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_LOWEST_VALUE, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_statistics_124, .expected = expected_lean_statistics_124, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_NONZERO_COUNT, .series = &series_positive_4096_seed_3, .arguments = NULL, .expected = expected_lean_statistics_125, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_MEDIAN, .series = &series_positive_4096_seed_3, .arguments = NULL, .expected = expected_lean_statistics_126, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_statistics_127, .expected = expected_lean_statistics_127, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_ZCR, .series = &series_positive_4096_seed_3, .arguments = NULL, .expected = expected_lean_statistics_128, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_CREST, .series = NULL, .arguments = arguments_lean_statistics_129, .expected = expected_lean_statistics_129, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_MEAN, .series = &series_one_value, .arguments = NULL, .expected = expected_lean_statistics_130, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_one_value, .arguments = arguments_lean_statistics_131, .expected = expected_lean_statistics_131, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_SKEWNESS, .series = &series_one_value, .arguments = arguments_lean_statistics_132, .expected = expected_lean_statistics_132, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_KURTOSIS, .series = &series_one_value, .arguments = arguments_lean_statistics_133, .expected = expected_lean_statistics_133, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_SUM, .series = &series_one_value, .arguments = NULL, .expected = expected_lean_statistics_134, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_one_value, .arguments = NULL, .expected = expected_lean_statistics_135, .expected_count = 1, .tolerance = 1.12e-16},
-    {.feature = XTRACT_HIGHEST_VALUE, .series = &series_one_value, .arguments = NULL, .expected = expected_lean_statistics_136, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_LOWEST_VALUE, .series = &series_one_value, .arguments = arguments_lean_statistics_137, .expected = expected_lean_statistics_137, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_NONZERO_COUNT, .series = &series_one_value, .arguments = NULL, .expected = expected_lean_statistics_138, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_MEDIAN, .series = &series_one_value, .arguments = NULL, .expected = expected_lean_statistics_139, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_one_value, .arguments = arguments_lean_statistics_140, .expected = expected_lean_statistics_140, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_ZCR, .series = &series_one_value, .arguments = NULL, .expected = expected_lean_statistics_141, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_CREST, .series = NULL, .arguments = arguments_lean_statistics_142, .expected = expected_lean_statistics_142, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_MEAN, .series = &series_two_values, .arguments = NULL, .expected = expected_lean_statistics_143, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_VARIANCE, .series = &series_two_values, .arguments = arguments_lean_statistics_144, .expected = expected_lean_statistics_144, .expected_count = 1, .tolerance = 0.0},
-    {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_145, .expected = expected_lean_statistics_145, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_CREST, .series = NULL, .arguments = arguments_lean_statistics_40, .expected = expected_lean_statistics_40, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_MEAN, .series = &series_positive_1024_seed_1, .arguments = NULL, .expected = expected_lean_statistics_41, .expected_count = 1, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_statistics_42, .expected = expected_lean_statistics_42, .expected_count = 1, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_43, .expected = expected_lean_statistics_43, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_statistics_44, .expected = expected_lean_statistics_44, .expected_count = 1, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_statistics_45, .expected = expected_lean_statistics_45, .expected_count = 1, .tolerance = 6.44e-12},
+    {.feature = XTRACT_KURTOSIS, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_statistics_46, .expected = expected_lean_statistics_46, .expected_count = 1, .tolerance = 1.7299999999999999e-13},
+    {.feature = XTRACT_SUM, .series = &series_positive_1024_seed_1, .arguments = NULL, .expected = expected_lean_statistics_47, .expected_count = 1, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_positive_1024_seed_1, .arguments = NULL, .expected = expected_lean_statistics_48, .expected_count = 1, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_HIGHEST_VALUE, .series = &series_positive_1024_seed_1, .arguments = NULL, .expected = expected_lean_statistics_49, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_LOWEST_VALUE, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_statistics_50, .expected = expected_lean_statistics_50, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_NONZERO_COUNT, .series = &series_positive_1024_seed_1, .arguments = NULL, .expected = expected_lean_statistics_51, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_MEDIAN, .series = &series_positive_1024_seed_1, .arguments = NULL, .expected = expected_lean_statistics_52, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_statistics_53, .expected = expected_lean_statistics_53, .expected_count = 1, .tolerance = 3.34e-16},
+    {.feature = XTRACT_ZCR, .series = &series_positive_1024_seed_1, .arguments = NULL, .expected = expected_lean_statistics_54, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_CREST, .series = NULL, .arguments = arguments_lean_statistics_55, .expected = expected_lean_statistics_55, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_MEAN, .series = &series_signed_1024_seed_2, .arguments = NULL, .expected = expected_lean_statistics_56, .expected_count = 1, .tolerance = 3.1099999999999999e-12},
+    {.feature = XTRACT_VARIANCE, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_statistics_57, .expected = expected_lean_statistics_57, .expected_count = 1, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_58, .expected = expected_lean_statistics_58, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_statistics_59, .expected = expected_lean_statistics_59, .expected_count = 1, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_statistics_60, .expected = expected_lean_statistics_60, .expected_count = 1, .tolerance = 2.0999999999999999e-11},
+    {.feature = XTRACT_KURTOSIS, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_statistics_61, .expected = expected_lean_statistics_61, .expected_count = 1, .tolerance = 1.9099999999999999e-13},
+    {.feature = XTRACT_SUM, .series = &series_signed_1024_seed_2, .arguments = NULL, .expected = expected_lean_statistics_62, .expected_count = 1, .tolerance = 3.1099999999999999e-12},
+    {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_signed_1024_seed_2, .arguments = NULL, .expected = expected_lean_statistics_63, .expected_count = 1, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_HIGHEST_VALUE, .series = &series_signed_1024_seed_2, .arguments = NULL, .expected = expected_lean_statistics_64, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_LOWEST_VALUE, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_statistics_65, .expected = expected_lean_statistics_65, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_NONZERO_COUNT, .series = &series_signed_1024_seed_2, .arguments = NULL, .expected = expected_lean_statistics_66, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_MEDIAN, .series = &series_signed_1024_seed_2, .arguments = NULL, .expected = expected_lean_statistics_67, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_statistics_68, .expected = expected_lean_statistics_68, .expected_count = 1, .tolerance = 3.34e-16},
+    {.feature = XTRACT_ZCR, .series = &series_signed_1024_seed_2, .arguments = NULL, .expected = expected_lean_statistics_69, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_CREST, .series = NULL, .arguments = arguments_lean_statistics_70, .expected = expected_lean_statistics_70, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_MEAN, .series = &series_constant_1024, .arguments = NULL, .expected = expected_lean_statistics_71, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_VARIANCE, .series = &series_constant_1024, .arguments = arguments_lean_statistics_72, .expected = expected_lean_statistics_72, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_73, .expected = expected_lean_statistics_73, .expected_count = 1, .tolerance = 1.12e-16},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_constant_1024, .arguments = arguments_lean_statistics_74, .expected = expected_lean_statistics_74, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_SKEWNESS, .series = &series_constant_1024, .arguments = arguments_lean_statistics_75, .expected = expected_lean_statistics_75, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_KURTOSIS, .series = &series_constant_1024, .arguments = arguments_lean_statistics_76, .expected = expected_lean_statistics_76, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_SUM, .series = &series_constant_1024, .arguments = NULL, .expected = expected_lean_statistics_77, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_constant_1024, .arguments = NULL, .expected = expected_lean_statistics_78, .expected_count = 1, .tolerance = 1.12e-16},
+    {.feature = XTRACT_HIGHEST_VALUE, .series = &series_constant_1024, .arguments = NULL, .expected = expected_lean_statistics_79, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_LOWEST_VALUE, .series = &series_constant_1024, .arguments = arguments_lean_statistics_80, .expected = expected_lean_statistics_80, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_NONZERO_COUNT, .series = &series_constant_1024, .arguments = NULL, .expected = expected_lean_statistics_81, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_MEDIAN, .series = &series_constant_1024, .arguments = NULL, .expected = expected_lean_statistics_82, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_constant_1024, .arguments = arguments_lean_statistics_83, .expected = expected_lean_statistics_83, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_ZCR, .series = &series_constant_1024, .arguments = NULL, .expected = expected_lean_statistics_84, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_CREST, .series = NULL, .arguments = arguments_lean_statistics_85, .expected = expected_lean_statistics_85, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_MEAN, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .expected = expected_lean_statistics_86, .expected_count = 1, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_statistics_87, .expected = expected_lean_statistics_87, .expected_count = 1, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_88, .expected = expected_lean_statistics_88, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_statistics_89, .expected = expected_lean_statistics_89, .expected_count = 1, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_statistics_90, .expected = expected_lean_statistics_90, .expected_count = 1, .tolerance = 6.44e-12},
+    {.feature = XTRACT_KURTOSIS, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_statistics_91, .expected = expected_lean_statistics_91, .expected_count = 1, .tolerance = 1.7299999999999999e-13},
+    {.feature = XTRACT_SUM, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .expected = expected_lean_statistics_92, .expected_count = 1, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .expected = expected_lean_statistics_93, .expected_count = 1, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_HIGHEST_VALUE, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .expected = expected_lean_statistics_94, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_LOWEST_VALUE, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_statistics_95, .expected = expected_lean_statistics_95, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_NONZERO_COUNT, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .expected = expected_lean_statistics_96, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_MEDIAN, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .expected = expected_lean_statistics_97, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_statistics_98, .expected = expected_lean_statistics_98, .expected_count = 1, .tolerance = 3.34e-16},
+    {.feature = XTRACT_ZCR, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .expected = expected_lean_statistics_99, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_CREST, .series = NULL, .arguments = arguments_lean_statistics_100, .expected = expected_lean_statistics_100, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_MEAN, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .expected = expected_lean_statistics_101, .expected_count = 1, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_statistics_102, .expected = expected_lean_statistics_102, .expected_count = 1, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_103, .expected = expected_lean_statistics_103, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_statistics_104, .expected = expected_lean_statistics_104, .expected_count = 1, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_statistics_105, .expected = expected_lean_statistics_105, .expected_count = 1, .tolerance = 6.44e-12},
+    {.feature = XTRACT_KURTOSIS, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_statistics_106, .expected = expected_lean_statistics_106, .expected_count = 1, .tolerance = 1.7299999999999999e-13},
+    {.feature = XTRACT_SUM, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .expected = expected_lean_statistics_107, .expected_count = 1, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .expected = expected_lean_statistics_108, .expected_count = 1, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_HIGHEST_VALUE, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .expected = expected_lean_statistics_109, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_LOWEST_VALUE, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_statistics_110, .expected = expected_lean_statistics_110, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_NONZERO_COUNT, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .expected = expected_lean_statistics_111, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_MEDIAN, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .expected = expected_lean_statistics_112, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_statistics_113, .expected = expected_lean_statistics_113, .expected_count = 1, .tolerance = 3.34e-16},
+    {.feature = XTRACT_ZCR, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .expected = expected_lean_statistics_114, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_CREST, .series = NULL, .arguments = arguments_lean_statistics_115, .expected = expected_lean_statistics_115, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_MEAN, .series = &series_positive_4096_seed_3, .arguments = NULL, .expected = expected_lean_statistics_116, .expected_count = 1, .tolerance = 4.5499999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_statistics_117, .expected = expected_lean_statistics_117, .expected_count = 1, .tolerance = 4.5599999999999998e-13},
+    {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_118, .expected = expected_lean_statistics_118, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_statistics_119, .expected = expected_lean_statistics_119, .expected_count = 1, .tolerance = 4.5499999999999998e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_statistics_120, .expected = expected_lean_statistics_120, .expected_count = 1, .tolerance = 2.1799999999999998e-11},
+    {.feature = XTRACT_KURTOSIS, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_statistics_121, .expected = expected_lean_statistics_121, .expected_count = 1, .tolerance = 6.8200000000000002e-13},
+    {.feature = XTRACT_SUM, .series = &series_positive_4096_seed_3, .arguments = NULL, .expected = expected_lean_statistics_122, .expected_count = 1, .tolerance = 4.5499999999999998e-13},
+    {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_positive_4096_seed_3, .arguments = NULL, .expected = expected_lean_statistics_123, .expected_count = 1, .tolerance = 4.5599999999999998e-13},
+    {.feature = XTRACT_HIGHEST_VALUE, .series = &series_positive_4096_seed_3, .arguments = NULL, .expected = expected_lean_statistics_124, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_LOWEST_VALUE, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_statistics_125, .expected = expected_lean_statistics_125, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_NONZERO_COUNT, .series = &series_positive_4096_seed_3, .arguments = NULL, .expected = expected_lean_statistics_126, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_MEDIAN, .series = &series_positive_4096_seed_3, .arguments = NULL, .expected = expected_lean_statistics_127, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_statistics_128, .expected = expected_lean_statistics_128, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_ZCR, .series = &series_positive_4096_seed_3, .arguments = NULL, .expected = expected_lean_statistics_129, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_CREST, .series = NULL, .arguments = arguments_lean_statistics_130, .expected = expected_lean_statistics_130, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_MEAN, .series = &series_one_value, .arguments = NULL, .expected = expected_lean_statistics_131, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_one_value, .arguments = arguments_lean_statistics_132, .expected = expected_lean_statistics_132, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_SKEWNESS, .series = &series_one_value, .arguments = arguments_lean_statistics_133, .expected = expected_lean_statistics_133, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_KURTOSIS, .series = &series_one_value, .arguments = arguments_lean_statistics_134, .expected = expected_lean_statistics_134, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_SUM, .series = &series_one_value, .arguments = NULL, .expected = expected_lean_statistics_135, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_one_value, .arguments = NULL, .expected = expected_lean_statistics_136, .expected_count = 1, .tolerance = 1.12e-16},
+    {.feature = XTRACT_HIGHEST_VALUE, .series = &series_one_value, .arguments = NULL, .expected = expected_lean_statistics_137, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_LOWEST_VALUE, .series = &series_one_value, .arguments = arguments_lean_statistics_138, .expected = expected_lean_statistics_138, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_NONZERO_COUNT, .series = &series_one_value, .arguments = NULL, .expected = expected_lean_statistics_139, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_MEDIAN, .series = &series_one_value, .arguments = NULL, .expected = expected_lean_statistics_140, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_one_value, .arguments = arguments_lean_statistics_141, .expected = expected_lean_statistics_141, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_ZCR, .series = &series_one_value, .arguments = NULL, .expected = expected_lean_statistics_142, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_CREST, .series = NULL, .arguments = arguments_lean_statistics_143, .expected = expected_lean_statistics_143, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_MEAN, .series = &series_two_values, .arguments = NULL, .expected = expected_lean_statistics_144, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_VARIANCE, .series = &series_two_values, .arguments = arguments_lean_statistics_145, .expected = expected_lean_statistics_145, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_146, .expected = expected_lean_statistics_146, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
 };
 
-static const xttest_reference_source source_lean_statistics = {.id = "lean_statistics", .name = "Theorems about the definitions of the statistics, checked by Lean", .level = 3, .record_count = 146, .records = records_lean_statistics};
+static const xttest_reference_source source_lean_statistics = {.id = "lean_statistics", .name = "Theorems about the definitions of the statistics, checked by Lean", .level = 3, .record_count = 147, .records = records_lean_statistics};
 
 static const double parameters_lean_stream_0[] = {5};
 static const double expected_lean_stream_0[] = {0.0, 0.0, 2.5, -1.0, 0.10000000000000001};

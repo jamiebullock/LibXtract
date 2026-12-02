@@ -628,6 +628,20 @@ def main():
             f"lowest_value_{QUARTERS}_{name}",
         )
 
+    # crest has no result at a mean of 0. At a mean just above 0 the two
+    # arguments are multiples of DBL_MIN, and their quotient is a double
+    out.rational(
+        "crest",
+        "mean_just_above_0",
+        f"crest {cast(3 * LEAST_POSITIVE)} {cast(LEAST_POSITIVE)}",
+        "crest_cast _ _",
+        Fraction(3),
+        0,
+        "the quotient is a double",
+        {"maximum": 3 * LEAST_POSITIVE, "mean": LEAST_POSITIVE},
+        False,
+    )
+
     varied = {}
     for series in VARIATIONS:
         varied[series] = records_on(out, series, out.shared(series, *SHARED[series]))
