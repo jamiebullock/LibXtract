@@ -343,6 +343,65 @@
         "reason": "656 roundings, each within 2^-53 relatively: at most 655 times the rounding of the largest log energy: the library's expressions carried from the exact values, through the centres of the filterbank on the ERB-rate scale, the bandwidths, the gains, the sums, the logarithms and the floor, with the constants 4.37, 24.7 and 1.019 as the doubles nearest them, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of two energies and of a log energy with the floor decided by the bounds; and the expected value"
       },
       "call": "theorem XtractSpec.Records.gammatone_spectrogram_of_six_filters_at_16000_hz"
+    },
+    {
+      "feature": "gfcc",
+      "data": "thirty_two_powers_for_the_mel_filterbank",
+      "arguments": {
+        "filterbank": {
+          "transform_size": 64,
+          "sample_rate": 44100.0,
+          "freq_min": 20.0,
+          "freq_max": 20000.0,
+          "n_filters": 13
+        }
+      },
+      "expected": [
+        -28.293947579168,
+        -30.336434246255383,
+        -8.558478547050884,
+        0.3722455872313288,
+        14.943455541787966,
+        15.320380635439518,
+        10.817146142890609,
+        5.948126496864458,
+        4.333569971763203,
+        4.16100831175217,
+        -1.9413018734995506,
+        -4.486294365634874,
+        -0.8330212411932892
+      ],
+      "tolerance": {
+        "relative": 3.84e-14,
+        "reason": "345 roundings, each within 2^-53 relatively: at most 344 times the rounding of the largest coefficient: the library's expressions carried from the exact values, through the centres of the filterbank on the ERB-rate scale, the bandwidths, the gains, the sums, the logarithms and the floor, with the constants 4.37, 24.7 and 1.019 as the doubles nearest them, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of two energies and of a log energy with the floor decided by the bounds; then the cosine transform with the table of the filterbank, each angle moved by the rounding of M_PI and of its three operations and each call of cos taken as within two units in the last place of the cosine of its rounded angle (the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101 are below one unit), then the products and the sums in the library's order; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.gfcc_at_44100_hz"
+    },
+    {
+      "feature": "gfcc",
+      "data": "thirty_two_powers_for_the_mel_filterbank",
+      "arguments": {
+        "filterbank": {
+          "transform_size": 64,
+          "sample_rate": 16000.0,
+          "freq_min": 0.0,
+          "freq_max": 8000.0,
+          "n_filters": 6
+        }
+      },
+      "expected": [
+        5.51309370933261,
+        -1.593357932909463,
+        -0.6202970940871093,
+        -0.22645437414984215,
+        -1.4900368276946039,
+        -0.35246175969746274
+      ],
+      "tolerance": {
+        "relative": 4.9e-14,
+        "reason": "441 roundings, each within 2^-53 relatively: at most 440 times the rounding of the largest coefficient: the library's expressions carried from the exact values, through the centres of the filterbank on the ERB-rate scale, the bandwidths, the gains, the sums, the logarithms and the floor, with the constants 4.37, 24.7 and 1.019 as the doubles nearest them, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of two energies and of a log energy with the floor decided by the bounds; then the cosine transform with the table of the filterbank, each angle moved by the rounding of M_PI and of its three operations and each call of cos taken as within two units in the last place of the cosine of its rounded angle (the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101 are below one unit), then the products and the sums in the library's order; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.gfcc_of_six_filters_at_16000_hz"
     }
   ]
 }

@@ -913,7 +913,7 @@
       "description": "Extract GFCC from a spectrum",
       "definition": "c_i = \\sum_{m=1}^{F} L_m \\cos\\left(\\frac{\\pi i (m - \\tfrac{1}{2})}{F}\\right), \\quad i = 0, \\dots, F-1, \\quad L_m \\text{ the log energies of xtract\\_gammatone\\_spectrogram}; \\text{ no result when it has none}",
       "sources": [{"role": "origin", "authors": ["Valero", "Alias"], "year": 2012, "title": "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification", "venue": "IEEE Transactions on Multimedia 14(6)", "locator": "equations 3 to 5", "permalink": "doi:10.1109/TMM.2012.2199972"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "tags": ["sound"],
       "input": {"format": "spectral_magnitudes", "unit": "any", "accepts": ["power_bins"], "length": "N >= 1 && 2 * N == filterbank_size(filterbank)"},
       "arguments": [

@@ -46,7 +46,8 @@ filters centred on points equally spaced on the ERB-rate scale
 `s + 1` is 1000 / 4.37 times one less than the `s`-th root of
 `a ^ (s - i) * b ^ i`, for `a` and `b` one more than 4.37 / 1000 times the
 lowest and the highest frequency, and a certificate places it as it does a
-point of the mel scale. A gain is never 0.
+point of the mel scale. A gain is never 0. The definition of `gfcc` is that of
+`mfcc` on the gammatone filterbank.
 
 The filters are triangles on points equally spaced on the mel scale. A point
 is 700 times one less than the exponential of a mel over 1127, and a mel is
@@ -914,6 +915,10 @@ noncomputable def gammatoneSpectrogram (size : ℕ) (rate low high : ℝ) (count
     (ps : List ℝ) : List ℝ :=
   logEnergies (gammatoneFilterbank size rate low high count) ps
 
+/-- The cepstral coefficients of a power spectrum that the gammatone filterbank gives. -/
+noncomputable def gfcc (size : ℕ) (rate low high : ℝ) (count : ℕ) (ps : List ℝ) : List ℝ :=
+  cepstrum (gammatoneFilterbank size rate low high count) ps
+
 /-- A centre on the ERB-rate scale is a root of a product of powers of rationals. -/
 theorem gammatoneCentre_eq_root {low high : ℝ} (hlow : 0 ≤ low) (hhigh : 0 ≤ high) {steps i : ℕ}
     (hs : 0 < steps) (hi : i ≤ steps) :
@@ -1051,20 +1056,41 @@ theorem gammatoneSpectrogram_within {size : ℕ} {rate low high : ℚ} {count : 
   logEnergies_within
     (between_gammatones (fun _ hn => between_gammatoneCentre hlow hhigh hs hr (by omega)) hg) hd
 
+theorem gammatonesBounds_length (centre : ℕ → ℚ × ℚ) (size : ℕ) (rate : ℚ) (count : ℕ) :
+    (gammatonesBounds centre size rate count).length = count := by
+  simp [gammatonesBounds]
+
+/-- The cepstral coefficients of a power spectrum that the gammatone filterbank gives are within
+the expected values when the bounds that the certificates of its centres and of the cosines
+give are. -/
+theorem gfcc_within {size : ℕ} {rate low high : ℚ} {count : ℕ} {qs : List ℚ}
+    {roots table expected : List (ℚ × ℚ)} (hlow : 0 ≤ low) (hhigh : 0 ≤ high) (hs : 0 < count - 1)
+    (hr : RootsCertificate (1 + 437 / 100000 * low) (1 + 437 / 100000 * high) (count - 1) roots)
+    (hg : GammatoneCertificate (centreAt roots) size rate count)
+    (hcos : List.Forall₂
+      (fun (j : ℕ) (b : ℚ × ℚ) => Between (Real.cos (2 * Real.pi * j / (4 * count : ℕ))) b)
+      (List.range (4 * count)) table)
+    (hd : CepstrumCertificate
+      (energyBounds (gammatonesBounds (centreAt roots) size rate count) qs) table expected) :
+    EachWithin (gfcc size (rate : ℝ) (low : ℝ) (high : ℝ) count (qs.map (↑))) expected :=
+  cepstrum_within
+    (between_gammatones (fun _ hn => between_gammatoneCentre hlow hhigh hs hr (by omega)) hg)
+    (gammatonesBounds_length _ _ _ _) hcos hd
+
 /-!
 ## Invariance
 
 The laws that `invariance` states for `mel_spectrogram`,
-`gammatone_spectrogram`, `mfcc`, `spectral_subband_centroids` and `mmbses` in
-`src/features.json`: the data times a level above 0 times every energy and the
-floor by it, which adds the logarithm of the level to each log energy, and to
-each cepstral coefficient the logarithm times that coefficient of the cosine
-transform of ones; the amplitudes of a spectrum times a level other than 0
-times both sums of a centroid by it, and leave the centroid; a complex
-spectrum times a level other than 0 times every determinant and the floor by
-the fourth power of the level, which adds twice the logarithm of its magnitude
-to the entropy of each filter that passes a bin. They hold for any gains, and
-all but the centroids for data that has a result.
+`gammatone_spectrogram`, `mfcc`, `gfcc`, `spectral_subband_centroids` and
+`mmbses` in `src/features.json`: the data times a level above 0 times every
+energy and the floor by it, which adds the logarithm of the level to each log
+energy, and to each cepstral coefficient the logarithm times that coefficient
+of the cosine transform of ones; the amplitudes of a spectrum times a level
+other than 0 times both sums of a centroid by it, and leave the centroid; a
+complex spectrum times a level other than 0 times every determinant and the
+floor by the fourth power of the level, which adds twice the logarithm of its
+magnitude to the entropy of each filter that passes a bin. They hold for any
+gains, and all but the centroids for data that has a result.
 -/
 
 theorem energies_scale (gains : List (List ℝ)) (ps : List ℝ) (level : ℝ) :
@@ -1269,5 +1295,15 @@ theorem gammatoneSpectrogram_level (size : ℕ) (rate low high : ℝ) (count : �
     gammatoneSpectrogram size rate low high count (ps.map (level * ·)) =
       (gammatoneSpectrogram size rate low high count ps).map (Real.log level + ·) :=
   logEnergies_level _ _ h result
+
+/-- `level`: log. -/
+theorem gfcc_level (size : ℕ) (rate low high : ℝ) (count : ℕ) (ps : List ℝ) {level : ℝ}
+    (h : 0 < level)
+    (result : 0 < (energies (gammatoneFilterbank size rate low high count) ps).foldr max 0) :
+    gfcc size rate low high count (ps.map (level * ·)) =
+      List.zipWith (· + ·) (gfcc size rate low high count ps)
+        ((dct (List.replicate (gammatoneFilterbank size rate low high count).length 1)).map
+          (Real.log level * ·)) :=
+  cepstrum_level _ _ h result
 
 end XtractSpec

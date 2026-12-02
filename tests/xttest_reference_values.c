@@ -1367,6 +1367,10 @@ static const double parameters_lean_filterbank_9[] = {64, 44100.0, 20.0, 20000.0
 static const double expected_lean_filterbank_9[] = {-1.8168682814211832, -9.9999074685429399, -12.96075889643371, -5.3472571342020316, -2.8148151196407243, 0.74734473847300142, 0.61225611698980054, -1.228823273288113, 0.4059732837786012, -0.26052133966227387, 0.7204378318078597, 1.664521225098138, 1.9844707378755713};
 static const double parameters_lean_filterbank_10[] = {64, 16000.0, 0.0, 8000.0, 6};
 static const double expected_lean_filterbank_10[] = {-0.10536047271489168, 1.1764216690416587, 0.65200187020319689, 1.0471457845915404, 1.6546341191989473, 1.0882507390121585};
+static const double parameters_lean_filterbank_11[] = {64, 44100.0, 20.0, 20000.0, 13};
+static const double expected_lean_filterbank_11[] = {-28.293947579168002, -30.336434246255383, -8.5584785470508837, 0.37224558723132878, 14.943455541787966, 15.320380635439518, 10.817146142890609, 5.9481264968644583, 4.333569971763203, 4.1610083117521697, -1.9413018734995506, -4.4862943656348744, -0.83302124119328924};
+static const double parameters_lean_filterbank_12[] = {64, 16000.0, 0.0, 8000.0, 6};
+static const double expected_lean_filterbank_12[] = {5.51309370933261, -1.5933579329094629, -0.62029709408710931, -0.22645437414984215, -1.4900368276946039, -0.35246175969746274};
 
 static const xttest_reference_record records_lean_filterbank[] = {
     {.feature = XTRACT_MEL_SPECTROGRAM, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_0, .expected = expected_lean_filterbank_0, .expected_count = 13, .tolerance = 2.45e-15},
@@ -1380,9 +1384,11 @@ static const xttest_reference_record records_lean_filterbank[] = {
     {.feature = XTRACT_MMBSES, .series = &series_thirty_two_complex_bins_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_8, .expected = expected_lean_filterbank_8, .expected_count = 6, .tolerance = 1.4399999999999999e-13},
     {.feature = XTRACT_GAMMATONE_SPECTROGRAM, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_9, .expected = expected_lean_filterbank_9, .expected_count = 13, .tolerance = 1.1400000000000001e-14},
     {.feature = XTRACT_GAMMATONE_SPECTROGRAM, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_10, .expected = expected_lean_filterbank_10, .expected_count = 6, .tolerance = 7.2899999999999997e-14},
+    {.feature = XTRACT_GFCC, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_11, .expected = expected_lean_filterbank_11, .expected_count = 13, .tolerance = 3.8399999999999999e-14},
+    {.feature = XTRACT_GFCC, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_12, .expected = expected_lean_filterbank_12, .expected_count = 6, .tolerance = 4.8999999999999999e-14},
 };
 
-static const xttest_reference_source source_lean_filterbank = {.id = "lean_filterbank", .name = "Theorems about the definitions of the features of a filterbank, checked by Lean", .level = 3, .record_count = 11, .records = records_lean_filterbank};
+static const xttest_reference_source source_lean_filterbank = {.id = "lean_filterbank", .name = "Theorems about the definitions of the features of a filterbank, checked by Lean", .level = 3, .record_count = 13, .records = records_lean_filterbank};
 
 static const double expected_lean_flatness_0[] = {0.69608597141635797};
 static const double expected_lean_flatness_1[] = {1.0};
