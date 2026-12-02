@@ -93,6 +93,13 @@ RECORDS = {
     "mel_spectrogram_of_equal_area_at_44100_hz": (POWERS, 64, 44100, 1, 20, 20000, 13),
     "mel_spectrogram_of_six_filters_at_16000_hz": (POWERS, 64, 16000, 1, 0, 8000, 6),
 }
+# The name of each record of gammatone_spectrogram: its series, and the
+# transform size, sample rate, lowest and highest frequency and count of
+# filters of its filterbank
+GAMMATONES = {
+    "gammatone_spectrogram_at_44100_hz": (POWERS, 64, 44100, 20, 20000, 13),
+    "gammatone_spectrogram_of_six_filters_at_16000_hz": (POWERS, 64, 16000, 0, 8000, 6),
+}
 # The records of mfcc, as those of mel_spectrogram
 CEPSTRA = {
     "mfcc_of_equal_gain_at_44100_hz": (POWERS, 64, 44100, 0, 20, 20000, 13),
@@ -138,10 +145,11 @@ def least_of(a, b):
     return (min(a[0], b[0]), min(a[1], b[1]))
 
 
-def roots_of(low, high, steps):
+def roots_of(low, high, steps, scale=Fraction(700)):
     """For each point, two decimals of 40 places either side of the root of
-    a ^ (steps - i) * b ^ i, checked by comparing their powers."""
-    a, b = 1 + low / 700, 1 + high / 700
+    a ^ (steps - i) * b ^ i, for a and b one more than the lowest and the
+    highest frequency over `scale`, checked by comparing their powers."""
+    a, b = 1 + low / scale, 1 + high / scale
     roots = []
     with localcontext() as context:
         context.prec = 80
@@ -258,10 +266,11 @@ def library_gains(size, rate, style, low, high, count):
     return rows
 
 
-def library_log_energies(xs, size, rate, style, low, high, count):
-    """The library's log energies, carried from the exact values."""
+def library_log_energies(xs, rows):
+    """The library's log energies for the library's gains, carried from the
+    exact values."""
     energies = []
-    for row in library_gains(size, rate, style, low, high, count):
+    for row in rows:
         energy = Carried(0)
         for gain, x in zip(row, xs):
             if gain is not None:
@@ -305,7 +314,7 @@ def mel_parts(xs, size, rate, style, low, high, count):
     gains = gain_bounds(points, style, size, rate, count)
     energies = [outward(Bounds.sum([Bounds.mul(g, Bounds.exactly(x)) for g, x in zip(row, xs)])) for row in gains]
     bounds = log_bounds(energies)
-    library = library_log_energies(xs, size, rate, style, low, high, count)
+    library = library_log_energies(xs, library_gains(size, rate, style, low, high, count))
     # The exact log energies to 50 digits are between the bounds that the kernel computes
     assert all(lo - Fraction(1, 10**45) <= c.exact <= hi + Fraction(1, 10**45) for c, (lo, hi) in zip(library, bounds))
     assert (sum(energy == (0, 0) for energy in energies) == 1) == (rate == 44100)
@@ -435,6 +444,75 @@ def library_entropies(data, size, rate, style, low, high, count):
         else:
             result.append(gaussian + Fraction(1, 2) * value)
     return result, logs
+
+
+def library_gammatone_gains(size, rate, low, high, count):
+    """The gain of each filter of the library's gammatone filterbank at each
+    of the size / 2 bins, carried from the exact values."""
+    factor = constant("4.37")
+
+    def erb_rate(hz):
+        return logarithm_of(1 + factor * hz / 1000)
+
+    def hertz(value):
+        return (exponential_of(value) - 1) * 1000 / factor
+
+    lowest = erb_rate(Carried(low))
+    step = (erb_rate(Carried(high)) - lowest) / (count - 1)
+    rows = []
+    for n in range(count):
+        centre = hertz(lowest + n * step)
+        bandwidth = constant("24.7") * (factor * centre / 1000 + 1)
+        row = []
+        for k in range(size // 2):
+            hz = Carried(k) / size * rate
+            ratio = (hz - centre) / (constant("1.019") * bandwidth)
+            gain = Carried(1) / (1 + ratio * ratio)
+            row.append((gain * gain) * (gain * gain))
+        rows.append(row)
+    return rows
+
+
+def gammatone_bounds(centres, size, rate, count):
+    """The bounds of every gain, as `gammatonesBounds` computes them."""
+    rows = []
+    for n in range(count):
+        centre = centres[n]
+        width = Bounds.mul(
+            Bounds.exactly(Fraction(1019, 1000)),
+            Bounds.mul(
+                Bounds.exactly(Fraction(247, 10)),
+                Bounds.add(Bounds.mul(Bounds.exactly(Fraction(437, 100000)), centre), Bounds.exactly(1)),
+            ),
+        )
+        assert width[0] > 0
+        row = []
+        for k in range(size // 2):
+            f = Fraction(k) * rate / size
+            ratio = Bounds.div(Bounds.sub(Bounds.exactly(f), centre), width)
+            square = Bounds.mul(ratio, ratio)
+            spread = (max(Fraction(1), 1 + square[0]), 1 + square[1])
+            power = Bounds.mul(Bounds.mul(spread, spread), Bounds.mul(spread, spread))
+            assert power[0] > 0
+            row.append(outward(Bounds.div(Bounds.exactly(1), power)))
+        rows.append(row)
+    return rows
+
+
+def gammatone_parts(xs, size, rate, low, high, count):
+    """The bounds of each root, the bounds of each energy and of each log
+    energy that the kernel computes, the library's gains and its log
+    energies."""
+    assert len(xs) == size // 2
+    roots = roots_of(low, high, count - 1, Fraction(100000, 437))
+    centres = [((lo - 1) * Fraction(100000, 437), (hi - 1) * Fraction(100000, 437)) for lo, hi in roots]
+    gains = gammatone_bounds(centres, size, rate, count)
+    energies = [outward(Bounds.sum([Bounds.mul(g, Bounds.exactly(x)) for g, x in zip(row, xs)])) for row in gains]
+    bounds = log_bounds(energies)
+    rows = library_gammatone_gains(size, rate, low, high, count)
+    library = library_log_energies(xs, rows)
+    assert all(lo - Fraction(1, 10**45) <= c.exact <= hi + Fraction(1, 10**45) for c, (lo, hi) in zip(library, bounds))
+    return roots, bounds, library
 
 
 def main():
@@ -580,7 +658,38 @@ def main():
         arguments = arguments_of(size, rate, style, low, high, count)
         out.add("mmbses", series, theorem, expected, True, arguments, roundings, reason, False, name)
 
-    out.store("filterbank", "Filterbank", ["Filterbank"], "the features of a mel filterbank")
+    for name, (series, size, rate, low, high, count) in GAMMATONES.items():
+        rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
+        roots, bounds, library = gammatone_parts(stored[series], size, rate, low, high, count)
+        expected, errors = stated_bounds([c.exact for c in library], bounds)
+        roundings = roundings_of(library, expected)
+        reason = (
+            f"at most {roundings} times the rounding of the largest log energy: the library's expressions carried "
+            "from the exact values, through the centres of the filterbank on the ERB-rate scale, the bandwidths, "
+            "the gains, the sums, the logarithms and the floor, with the constants 4.37, 24.7 and 1.019 as the "
+            "doubles nearest them, each call of log and of exp taken as within two units in the last place of its "
+            f"value (an assumption: the largest known errors in {PAPER}, are 0.577 units for log and 1.50 for exp, "
+            "and no library promises a bound), and every comparison of two energies and of a log energy with the "
+            "floor decided by the bounds"
+        )
+        theorem = (
+            f"EachWithin (gammatoneSpectrogram {size} {cast(rate)} {cast(low)} {cast(high)} {count}\n"
+            f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
+            f"  gammatoneSpectrogram_within (roots := {pairs_of(roots)})\n"
+            f"    {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE}"
+        )
+        arguments = {
+            "filterbank": {
+                "transform_size": size,
+                "sample_rate": float(rate),
+                "freq_min": float(low),
+                "freq_max": float(high),
+                "n_filters": count,
+            }
+        }
+        out.add("gammatone_spectrogram", series, theorem, expected, True, arguments, roundings, reason, False, name)
+
+    out.store("filterbank", "Filterbank", ["Filterbank"], "the features of a filterbank")
 
 
 def pairs_of(roots):

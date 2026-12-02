@@ -928,7 +928,7 @@
       "description": "Extract log gammatone energies from a spectrum",
       "definition": "L_m = \\ln \\max\\left(E_m, \\epsilon \\max_j E_j\\right), \\quad E_m = \\sum_{k=0}^{N-1} H_m(k) P_k, \\quad H_m(k) = \\left(1 + \\left(\\frac{k f_s / T - c_m}{1.019 \\, B(c_m)}\\right)^2\\right)^{-4}, \\quad B(f) = 24.7\\left(\\frac{4.37 f}{1000} + 1\\right), \\quad T = 2N, \\; f_s \\text{ the sample rate given to xtract\\_init\\_gfcc}, \\quad c_m \\text{ equally spaced on } \\ln\\left(1 + \\frac{4.37 f}{1000}\\right) \\text{ from } f_{\\min} \\text{ to } f_{\\max}, \\quad \\epsilon = 2^{-52}; \\text{ no result when } \\max_j E_j \\le 0",
       "sources": [{"role": "origin", "authors": ["Patterson", "Robinson", "Holdsworth", "McKeown", "Zhang", "Allerhand"], "year": 1992, "title": "Complex sounds and auditory images", "venue": "Auditory Physiology and Perception, Proceedings of the 9th International Symposium on Hearing, Pergamon", "locator": "equations 1 and 2", "permalink": "doi:10.1016/B978-0-08-041847-6.50054-X"}, {"role": "formulation", "authors": ["Glasberg", "Moore"], "year": 1990, "title": "Derivation of auditory filter shapes from notched-noise data", "venue": "Hearing Research 47(1-2)", "locator": "equations 3 and 4", "permalink": "doi:10.1016/0378-5955(90)90170-T"}],
-      "validation_level": 0,
+      "validation_level": 3,
       "tags": ["sound"],
       "input": {"format": "spectral_magnitudes", "unit": "any", "accepts": ["power_bins"], "length": "N >= 1 && 2 * N == filterbank_size(filterbank)"},
       "arguments": [
