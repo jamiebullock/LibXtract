@@ -216,10 +216,28 @@ and commit the result.
   `relative` to the largest magnitude among the expected values, and the
   `reason` it is that large. `call` says where the expected values come
   from: the call of a tool as it was run, or the equation of a work.
+- `varies` says what the record varies from the record of its feature that
+  varies `nothing`, which has the typical count of values and every setting
+  at its default: `count_least` for the least count the feature accepts,
+  `count_small`, `count_large`, `sign` for values of both signs, `constant`
+  for one value throughout, `level_up` and `level_down` for the values of
+  that record times a power of two, `threshold` for an input just inside a
+  comparison that decides between a result and no result, or `setting`,
+  with `setting` naming the argument. A sign, a constant and a level are
+  those of the amplitudes of a spectrum. A record may leave `varies` out,
+  and the tests check one that has it against its data and its arguments.
 
 A feature's `validation_level` in `src/features.json` is the highest level
 among the sources that have a record of it, and the tests fail when the two
-differ. The script that wrote a file of values is in
+differ. The records of a feature of level 3 vary, between them, everything
+that the table `coverage` in `tests/xttest_reference.c` requires of it,
+and every setting: a record at its least value and one at its greatest,
+where it has them, and one at another value off its default, or a record at
+each of its named values. The table gives the typical and the large count
+of each feature, and the reason for each feature that is exempt. The tests
+fail when a record is missing.
+
+The script that wrote a file of values is in
 `tests/reference/generate`. It is run by hand, and the build and the tests
 read only what it wrote. `lean_series.py` there writes the series that the
 records of several files of values share, each with a module of its name in

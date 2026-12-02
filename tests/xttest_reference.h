@@ -21,6 +21,24 @@ typedef struct xttest_reference_series_
     int repeats;
 } xttest_reference_series;
 
+/* What a record varies from the record of its feature that varies nothing,
+ * which has the typical count of values and every setting at its default */
+typedef enum xttest_varies_
+{
+    XTTEST_VARIES_UNSTATED,
+    XTTEST_VARIES_NOTHING,
+    XTTEST_VARIES_COUNT_LEAST,
+    XTTEST_VARIES_COUNT_SMALL,
+    XTTEST_VARIES_COUNT_LARGE,
+    XTTEST_VARIES_SIGN,
+    XTTEST_VARIES_CONSTANT,
+    XTTEST_VARIES_LEVEL_UP,
+    XTTEST_VARIES_LEVEL_DOWN,
+    XTTEST_VARIES_THRESHOLD,
+    XTTEST_VARIES_SETTING,
+    XTTEST_VARIATIONS
+} xttest_varies;
+
 /* One call of a feature and the result a source of reference values gives
  * for it */
 typedef struct xttest_reference_record_
@@ -32,6 +50,9 @@ typedef struct xttest_reference_record_
      * order of the feature's descriptor, as doubles or as ints, or NULL for
      * a feature that has none */
     const void *arguments;
+    xttest_varies varies;
+    /* For XTTEST_VARIES_SETTING, the index of the argument that is varied */
+    int setting;
     /* For a feature whose argument is an object, the parameters of the
      * function that builds it, in that function's order, and argv is the
      * object built from them. NULL for any other feature, and for an

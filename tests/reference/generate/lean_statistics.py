@@ -25,8 +25,9 @@ library's arithmetic is exact. The sixth repeats the powers of two from 1/4 to
 of both signs with a zero, whose two middle values differ.
 
 Every feature also has a record on each series of VARIATIONS, which
-lean_series.py writes: `records_on` counts the tolerance of such a record
-from the values of its series.
+lean_series.py writes, and the record states what its series varies:
+`records_on` counts the tolerance of such a record from the values of its
+series.
 """
 
 import math
@@ -55,14 +56,15 @@ LONG = "offset_1_tenths"
 # The series that every feature has a record on, and what each varies from
 # the first, which has the typical count of values, of one sign
 VARIATIONS = {
-    POSITIVE: "the base",
-    SIGNED: "values of both signs",
-    CONSTANT: "one value throughout",
-    SCALED_UP: "the level, up",
-    SCALED_DOWN: "the level, down",
-    LARGE: "the count, to a large one",
-    ONE_VALUE: "the count, to the least that a definition accepts",
-    TWO_VALUES: "the count, to the least that the definition of the variance accepts",
+    POSITIVE: "nothing",
+    SIGNED: "sign",
+    CONSTANT: "constant",
+    SCALED_UP: "level_up",
+    SCALED_DOWN: "level_down",
+    LARGE: "count_large",
+    ONE_VALUE: "count_least",
+    # The least count that the definition of the variance accepts
+    TWO_VALUES: "count_least",
 }
 # The power of the level that a feature's value is multiplied by when its
 # data is
@@ -122,7 +124,10 @@ def records_on(out, series, xs):
         roundings, reason = additions(xs, "values")
         roundings += 2
         reason += "; the division, or a reciprocal and a multiplication"
-    mean = out.rational("mean", series, f"mean {data(series)}", "mean_cast _", value, roundings, reason)
+    # Two values are the least count of the variance, and a small count of
+    # the mean
+    with out.varying("count_small" if series == TWO_VALUES else out.varies):
+        mean = out.rational("mean", series, f"mean {data(series)}", "mean_cast _", value, roundings, reason)
     expected["mean"] = mean
 
     if series != ONE_VALUE:
@@ -206,56 +211,59 @@ def records_on(out, series, xs):
     )
     exact_powers = "each difference from the mean, each quotient and each power of it is a double"
 
-    cubes = [r**3 for r in ratios]
-    value = sum(cubes) / n
-    if powers_exact and adds_exactly(cubes) and is_double(value):
-        roundings, reason = 0, f"{exact_powers}; {exact_sum('cube', cubes)}; the quotient by N is a double"
-    else:
-        factor = spread(cubes)
-        roundings = math.ceil((n + 7) * factor) + 1
-        reason = (
-            "the difference from the mean and the division, which the cube counts three times, and the two "
-            "multiplications of the cube, in every term, and the N - 1 additions, in any order, are N + 7 "
-            f"roundings of a sum of magnitudes that is {rounded_up(factor)} times the magnitude of the sum; "
-            "the division by N"
+    # The standard deviation given with the constant series is just above
+    # 0, where the two features have no result
+    with out.varying("threshold" if series == CONSTANT else out.varies):
+        cubes = [r**3 for r in ratios]
+        value = sum(cubes) / n
+        if powers_exact and adds_exactly(cubes) and is_double(value):
+            roundings, reason = 0, f"{exact_powers}; {exact_sum('cube', cubes)}; the quotient by N is a double"
+        else:
+            factor = spread(cubes)
+            roundings = math.ceil((n + 7) * factor) + 1
+            reason = (
+                "the difference from the mean and the division, which the cube counts three times, and the two "
+                "multiplications of the cube, in every term, and the N - 1 additions, in any order, are N + 7 "
+                f"roundings of a sum of magnitudes that is {rounded_up(factor)} times the magnitude of the sum; "
+                "the division by N"
+            )
+        expected["skewness"] = out.rational(
+            "skewness",
+            series,
+            f"skewness {data(series)} {given}",
+            "skewness_cast _ _ _",
+            value,
+            roundings,
+            reason,
+            arguments,
         )
-    expected["skewness"] = out.rational(
-        "skewness",
-        series,
-        f"skewness {data(series)} {given}",
-        "skewness_cast _ _ _",
-        value,
-        roundings,
-        reason,
-        arguments,
-    )
 
-    fourths = [r**4 for r in ratios]
-    moment = sum(fourths) / n
-    if powers_exact and adds_exactly(fourths) and is_double(moment) and is_double(moment - 3):
-        roundings, reason = 0, (
-            f"{exact_powers}; {exact_sum('fourth power', fourths)}; the quotient by N and its difference from 3 "
-            "are doubles"
+        fourths = [r**4 for r in ratios]
+        moment = sum(fourths) / n
+        if powers_exact and adds_exactly(fourths) and is_double(moment) and is_double(moment - 3):
+            roundings, reason = 0, (
+                f"{exact_powers}; {exact_sum('fourth power', fourths)}; the quotient by N and its difference from 3 "
+                "are doubles"
+            )
+        else:
+            factor = moment / abs(moment - 3)
+            roundings = math.ceil((n + 11) * factor) + 1
+            reason = (
+                "the difference from the mean and the division, which the fourth power counts four times, and "
+                "the three multiplications of the power, in every term, the N - 1 additions, in any order, and the "
+                f"division by N are N + 11 roundings of a mean that is {rounded_up(factor)} times the magnitude of "
+                "the result; the subtraction of 3"
+            )
+        expected["kurtosis"] = out.rational(
+            "kurtosis",
+            series,
+            f"kurtosis {data(series)} {given}",
+            "kurtosis_cast _ _ _",
+            moment - 3,
+            roundings,
+            reason,
+            arguments,
         )
-    else:
-        factor = moment / abs(moment - 3)
-        roundings = math.ceil((n + 11) * factor) + 1
-        reason = (
-            "the difference from the mean and the division, which the fourth power counts four times, and "
-            "the three multiplications of the power, in every term, the N - 1 additions, in any order, and the "
-            f"division by N are N + 11 roundings of a mean that is {rounded_up(factor)} times the magnitude of "
-            "the result; the subtraction of 3"
-        )
-    expected["kurtosis"] = out.rational(
-        "kurtosis",
-        series,
-        f"kurtosis {data(series)} {given}",
-        "kurtosis_cast _ _ _",
-        moment - 3,
-        roundings,
-        reason,
-        arguments,
-    )
 
     if adds_exactly(xs):
         roundings, reason = 0, exact_sum("value", xs)
@@ -368,8 +376,9 @@ def records_on(out, series, xs):
     return expected
 
 
-def main():
-    out = Certificates()
+def small_records(out):
+    """The records on the series of SERIES. Returns the doubles nearest the
+    values of each series, as fractions."""
     doubles = {}
     means = {}
     for series, (prefix, cycle, repeats) in SERIES.items():
@@ -474,15 +483,16 @@ def main():
         # A threshold that is a value of the series: the values above it leave that value out
         threshold = 0.0 if short else float("1.1")
         assert Fraction(threshold) in xs
-        out.member(
-            "lowest_value",
-            series,
-            f"lowestValue {data(series)} {cast(threshold)}",
-            f"lowestValue_eq_of_rat {DECIDE} {DECIDE} {DECIDE}",
-            min(x for x in xs if x > Fraction(threshold)),
-            "the result is a value of the series",
-            {"threshold": threshold},
-        )
+        with out.varying("setting", "threshold"):
+            out.member(
+                "lowest_value",
+                series,
+                f"lowestValue {data(series)} {cast(threshold)}",
+                f"lowestValue_eq_of_rat {DECIDE} {DECIDE} {DECIDE}",
+                min(x for x in xs if x > Fraction(threshold)),
+                "the result is a value of the series",
+                {"threshold": threshold},
+            )
         out.rational(
             "nonzero_count",
             series,
@@ -601,40 +611,54 @@ def main():
             False,
         )
 
+    return doubles
+
+
+def main():
+    out = Certificates()
+    with out.varying("count_small"):
+        doubles = small_records(out)
+
     # The settings of lowest_value on a small series: its default threshold,
     # which every value is above, and the double below the highest value,
     # which that value alone is above
     xs = doubles[QUARTERS]
     below_highest = math.nextafter(float(max(xs)), -math.inf)
-    for threshold, name in ((LOWEST, "default_threshold"), (below_highest, "highest_alone")):
-        out.member(
-            "lowest_value",
-            QUARTERS,
-            f"lowestValue {data(QUARTERS)} {cast(threshold)}",
-            f"lowestValue_eq_of_rat {DECIDE} {DECIDE} {DECIDE}",
-            min(x for x in xs if x > Fraction(threshold)),
-            "the result is a value of the series",
-            {"threshold": threshold},
-            f"lowest_value_{QUARTERS}_{name}",
-        )
+    for threshold, name, varies, setting in (
+        (LOWEST, "default_threshold", "count_small", None),
+        (below_highest, "highest_alone", "setting", "threshold"),
+    ):
+        with out.varying(varies, setting):
+            out.member(
+                "lowest_value",
+                QUARTERS,
+                f"lowestValue {data(QUARTERS)} {cast(threshold)}",
+                f"lowestValue_eq_of_rat {DECIDE} {DECIDE} {DECIDE}",
+                min(x for x in xs if x > Fraction(threshold)),
+                "the result is a value of the series",
+                {"threshold": threshold},
+                f"lowest_value_{QUARTERS}_{name}",
+            )
 
     # crest has no result at a mean of 0. At a mean just above 0 the two
     # arguments are multiples of DBL_MIN, and their quotient is a double
-    out.rational(
-        "crest",
-        "mean_just_above_0",
-        f"crest {cast(3 * LEAST_POSITIVE)} {cast(LEAST_POSITIVE)}",
-        "crest_cast _ _",
-        Fraction(3),
-        0,
-        "the quotient is a double",
-        {"maximum": 3 * LEAST_POSITIVE, "mean": LEAST_POSITIVE},
-        False,
-    )
+    with out.varying("threshold"):
+        out.rational(
+            "crest",
+            "mean_just_above_0",
+            f"crest {cast(3 * LEAST_POSITIVE)} {cast(LEAST_POSITIVE)}",
+            "crest_cast _ _",
+            Fraction(3),
+            0,
+            "the quotient is a double",
+            {"maximum": 3 * LEAST_POSITIVE, "mean": LEAST_POSITIVE},
+            False,
+        )
 
     varied = {}
-    for series in VARIATIONS:
-        varied[series] = records_on(out, series, out.shared(series, *SHARED[series]))
+    for series, varies in VARIATIONS.items():
+        with out.varying(varies):
+            varied[series] = records_on(out, series, out.shared(series, *SHARED[series]))
     # The doubles of a scaled series are those of the base times a power of
     # two, and so is every expected value, by the power of its feature
     for series, power in ((SCALED_UP, SCALE), (SCALED_DOWN, -SCALE)):

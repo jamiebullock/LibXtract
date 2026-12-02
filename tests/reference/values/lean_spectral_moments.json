@@ -10,6 +10,7 @@
     {
       "feature": "spectral_centroid",
       "data": "uneven_spectrum_with_a_zero",
+      "varies": "count_small",
       "expected": [
         368.75
       ],
@@ -22,6 +23,7 @@
     {
       "feature": "spectral_mean",
       "data": "uneven_spectrum_with_a_zero",
+      "varies": "count_small",
       "expected": [
         368.75
       ],
@@ -37,6 +39,7 @@
       "arguments": {
         "mean": 368.75
       },
+      "varies": "count_small",
       "expected": [
         349960.9375
       ],
@@ -52,6 +55,7 @@
       "arguments": {
         "mean": 368.75
       },
+      "varies": "count_small",
       "expected": [
         349960.9375
       ],
@@ -82,6 +86,7 @@
         "mean": 368.75,
         "standard_deviation": 591.5749635506899
       },
+      "varies": "count_small",
       "expected": [
         3.6831286391858105
       ],
@@ -98,6 +103,7 @@
         "mean": 368.75,
         "standard_deviation": 591.5749635506899
       },
+      "varies": "count_small",
       "expected": [
         14.021266455496848
       ],
@@ -110,6 +116,7 @@
     {
       "feature": "spectral_centroid",
       "data": "decaying_spectrum_128_bins",
+      "varies": "count_small",
       "expected": [
         3878.7535046863486
       ],
@@ -122,6 +129,7 @@
     {
       "feature": "spectral_mean",
       "data": "decaying_spectrum_128_bins",
+      "varies": "count_small",
       "expected": [
         3878.7535046863486
       ],
@@ -137,6 +145,7 @@
       "arguments": {
         "mean": 3878.7535046863486
       },
+      "varies": "count_small",
       "expected": [
         28559494.573890924
       ],
@@ -152,6 +161,7 @@
       "arguments": {
         "mean": 3878.7535046863486
       },
+      "varies": "count_small",
       "expected": [
         28559494.573890924
       ],
@@ -182,6 +192,7 @@
         "mean": 3878.7535046863486,
         "standard_deviation": 5344.108398403884
       },
+      "varies": "count_small",
       "expected": [
         1.6366275047795322
       ],
@@ -198,6 +209,7 @@
         "mean": 3878.7535046863486,
         "standard_deviation": 5344.108398403884
       },
+      "varies": "count_small",
       "expected": [
         1.758276190240314
       ],
@@ -210,6 +222,7 @@
     {
       "feature": "spectral_centroid",
       "data": "spectrum_512_bins_seed_4",
+      "varies": "nothing",
       "expected": [
         10988.862800994606
       ],
@@ -222,6 +235,7 @@
     {
       "feature": "spectral_mean",
       "data": "spectrum_512_bins_seed_4",
+      "varies": "nothing",
       "expected": [
         10988.862800994606
       ],
@@ -237,6 +251,7 @@
       "arguments": {
         "mean": 10988.862800994606
       },
+      "varies": "nothing",
       "expected": [
         42446787.46707546
       ],
@@ -252,6 +267,7 @@
       "arguments": {
         "mean": 10988.862800994606
       },
+      "varies": "nothing",
       "expected": [
         42446787.46707546
       ],
@@ -282,6 +298,7 @@
         "mean": 10988.862800994606,
         "standard_deviation": 6515.119911949086
       },
+      "varies": "nothing",
       "expected": [
         0.0011668283193139112
       ],
@@ -298,6 +315,7 @@
         "mean": 10988.862800994606,
         "standard_deviation": 6515.119911949086
       },
+      "varies": "nothing",
       "expected": [
         -1.2780145766260447
       ],
@@ -310,6 +328,7 @@
     {
       "feature": "spectral_centroid",
       "data": "flat_spectrum_512_bins",
+      "varies": "constant",
       "expected": [
         11003.466796875
       ],
@@ -322,6 +341,7 @@
     {
       "feature": "spectral_mean",
       "data": "flat_spectrum_512_bins",
+      "varies": "constant",
       "expected": [
         11003.466796875
       ],
@@ -337,6 +357,7 @@
       "arguments": {
         "mean": 11003.466796875
       },
+      "varies": "constant",
       "expected": [
         40516720.440387726
       ],
@@ -352,6 +373,7 @@
       "arguments": {
         "mean": 11003.466796875
       },
+      "varies": "constant",
       "expected": [
         40516720.440387726
       ],
@@ -382,6 +404,7 @@
         "mean": 11003.466796875,
         "standard_deviation": 6365.274576983127
       },
+      "varies": "constant",
       "expected": [
         -1.2000091553083625
       ],
@@ -394,6 +417,7 @@
     {
       "feature": "spectral_centroid",
       "data": "spectrum_512_bins_seed_4_times_65536",
+      "varies": "level_up",
       "expected": [
         10988.862800994606
       ],
@@ -406,6 +430,7 @@
     {
       "feature": "spectral_mean",
       "data": "spectrum_512_bins_seed_4_times_65536",
+      "varies": "level_up",
       "expected": [
         10988.862800994606
       ],
@@ -421,6 +446,7 @@
       "arguments": {
         "mean": 10988.862800994606
       },
+      "varies": "level_up",
       "expected": [
         42446787.46707546
       ],
@@ -436,6 +462,7 @@
       "arguments": {
         "mean": 10988.862800994606
       },
+      "varies": "level_up",
       "expected": [
         42446787.46707546
       ],
@@ -452,6 +479,7 @@
         "mean": 10988.862800994606,
         "standard_deviation": 6515.119911949086
       },
+      "varies": "level_up",
       "expected": [
         0.0011668283193139112
       ],
@@ -468,6 +496,7 @@
         "mean": 10988.862800994606,
         "standard_deviation": 6515.119911949086
       },
+      "varies": "level_up",
       "expected": [
         -1.2780145766260447
       ],
@@ -480,6 +509,7 @@
     {
       "feature": "spectral_centroid",
       "data": "spectrum_512_bins_seed_4_over_65536",
+      "varies": "level_down",
       "expected": [
         10988.862800994606
       ],
@@ -492,6 +522,7 @@
     {
       "feature": "spectral_mean",
       "data": "spectrum_512_bins_seed_4_over_65536",
+      "varies": "level_down",
       "expected": [
         10988.862800994606
       ],
@@ -507,6 +538,7 @@
       "arguments": {
         "mean": 10988.862800994606
       },
+      "varies": "level_down",
       "expected": [
         42446787.46707546
       ],
@@ -522,6 +554,7 @@
       "arguments": {
         "mean": 10988.862800994606
       },
+      "varies": "level_down",
       "expected": [
         42446787.46707546
       ],
@@ -538,6 +571,7 @@
         "mean": 10988.862800994606,
         "standard_deviation": 6515.119911949086
       },
+      "varies": "level_down",
       "expected": [
         0.0011668283193139112
       ],
@@ -554,6 +588,7 @@
         "mean": 10988.862800994606,
         "standard_deviation": 6515.119911949086
       },
+      "varies": "level_down",
       "expected": [
         -1.2780145766260447
       ],
@@ -566,6 +601,7 @@
     {
       "feature": "spectral_centroid",
       "data": "spectrum_2048_bins_seed_5",
+      "varies": "count_large",
       "expected": [
         10950.941781582855
       ],
@@ -578,6 +614,7 @@
     {
       "feature": "spectral_mean",
       "data": "spectrum_2048_bins_seed_5",
+      "varies": "count_large",
       "expected": [
         10950.941781582855
       ],
@@ -593,6 +630,7 @@
       "arguments": {
         "mean": 10950.941781582855
       },
+      "varies": "count_large",
       "expected": [
         40281662.654957525
       ],
@@ -608,6 +646,7 @@
       "arguments": {
         "mean": 10950.941781582855
       },
+      "varies": "count_large",
       "expected": [
         40281662.654957525
       ],
@@ -638,6 +677,7 @@
         "mean": 10950.941781582855,
         "standard_deviation": 6346.783646458853
       },
+      "varies": "count_large",
       "expected": [
         0.029544595688568147
       ],
@@ -654,6 +694,7 @@
         "mean": 10950.941781582855,
         "standard_deviation": 6346.783646458853
       },
+      "varies": "count_large",
       "expected": [
         -1.2065115132535575
       ],
@@ -666,6 +707,7 @@
     {
       "feature": "spectral_centroid",
       "data": "spectrum_of_one_bin",
+      "varies": "count_least",
       "expected": [
         100.0
       ],
@@ -678,6 +720,7 @@
     {
       "feature": "spectral_mean",
       "data": "spectrum_of_one_bin",
+      "varies": "count_least",
       "expected": [
         100.0
       ],
@@ -693,6 +736,7 @@
       "arguments": {
         "mean": 100.0
       },
+      "varies": "count_least",
       "expected": [
         0.0
       ],
@@ -708,6 +752,7 @@
       "arguments": {
         "mean": 100.0
       },
+      "varies": "count_least",
       "expected": [
         0.0
       ],
@@ -738,6 +783,7 @@
         "mean": 99.0,
         "standard_deviation": 1.0
       },
+      "varies": "count_least",
       "expected": [
         1.0
       ],
@@ -754,6 +800,7 @@
         "mean": 99.0,
         "standard_deviation": 1.0
       },
+      "varies": "count_least",
       "expected": [
         -2.0
       ],
@@ -766,6 +813,7 @@
     {
       "feature": "spectral_centroid",
       "data": "spectrum_with_the_least_amplitude_sum",
+      "varies": "threshold",
       "expected": [
         100.0
       ],
@@ -778,6 +826,7 @@
     {
       "feature": "spectral_mean",
       "data": "spectrum_with_the_least_amplitude_sum",
+      "varies": "threshold",
       "expected": [
         100.0
       ],
@@ -793,6 +842,7 @@
       "arguments": {
         "mean": 100.0
       },
+      "varies": "threshold",
       "expected": [
         0.0
       ],
@@ -808,6 +858,7 @@
       "arguments": {
         "mean": 100.0
       },
+      "varies": "threshold",
       "expected": [
         0.0
       ],
@@ -824,6 +875,7 @@
         "mean": 99.0,
         "standard_deviation": 1.0
       },
+      "varies": "threshold",
       "expected": [
         1.0
       ],
@@ -840,6 +892,7 @@
         "mean": 99.0,
         "standard_deviation": 1.0
       },
+      "varies": "threshold",
       "expected": [
         -2.0
       ],
