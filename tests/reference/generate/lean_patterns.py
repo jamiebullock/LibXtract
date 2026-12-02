@@ -130,7 +130,7 @@ def main():
             "local_binary_patterns",
             series,
             f"localBinaryPatterns ({series}.map (↑) : List ℝ) {width}",
-            "localBinaryPatterns_cast _ _",
+            "localBinaryPatterns_rows _ _",
             [Fraction(classes.count(c), len(classes)) for c in range(10)],
             0 if exact else 1,
             "each share is a count over 8, which is a double"

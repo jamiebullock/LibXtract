@@ -44,7 +44,7 @@ theorem local_binary_patterns_grid_of_4_rows_of_6 :
     ((1 / 8 : ℚ), (0 : ℚ)),
     ((1 / 4 : ℚ), (0 : ℚ)),
     ((1 / 8 : ℚ), (0 : ℚ))] :=
-  eachWithin_of_rat (localBinaryPatterns_cast _ _) (by decide +kernel)
+  eachWithin_of_rat (localBinaryPatterns_rows _ _) (by decide +kernel)
 
 def grid_of_30_rows_of_32_cycle : List ℚ :=
   [(3152519739159347 / 9007199254740992 : ℚ), (5404319552844595 / 9007199254740992 : ℚ),
@@ -68,6 +68,6 @@ theorem local_binary_patterns_grid_of_30_rows_of_32_cycle :
     ((6605279453476727 / 72057594037927936 : ℚ), (1 / 144115188075855872 : ℚ)),
     ((6519496603431575 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ)),
     ((1372525600722437 / 1152921504606846976 : ℚ), (1 / 9223372036854775808 : ℚ))] :=
-  eachWithin_of_rat (localBinaryPatterns_cast _ _) (by decide +kernel)
+  eachWithin_of_rat (localBinaryPatterns_rows _ _) (by decide +kernel)
 
 end XtractSpec.Records
