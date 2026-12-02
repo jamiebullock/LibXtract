@@ -1,0 +1,502 @@
+/- Part of LibXtract
+ -
+ - SPDX-FileCopyrightText: 2026 Jamie Bullock
+ - SPDX-License-Identifier: Zlib
+ -/
+import LeanCert.Core.IntervalRat.Taylor
+import XtractSpec.Certificate
+import XtractSpec.Fractal
+import XtractSpec.Interval
+
+/-!
+# The mel filterbank and the log energies of a spectrum
+
+The definition in `src/features.json` of `mel_spectrogram`: the logarithm of
+the energy that each filter of a filterbank passes of a power spectrum, each
+energy taken as at least 2 to the power -52 of the largest, with the
+filterbank as `xtract_init_mfcc()` builds it for a transform size, a sample
+rate, a style, the lowest and the highest frequency and the count of the
+filters. A record gives those six numbers, and the theorems here are about the
+filterbank and the logarithms together. The library gives no result for a
+spectrum whose largest energy is not above 0.
+
+The filters are triangles on points equally spaced on the mel scale. A point
+is 700 times one less than the exponential of a mel over 1127, and a mel is
+1127 times the logarithm of one more than a frequency over 700, so the
+exponential cancels the logarithms: point `i` of `s + 1` points from `l` to
+`h` is 700 times one less than the `s`-th root of `a ^ (s - i) * b ^ i`, for
+`a` and `b` one more than `l` and `h` over 700. A certificate gives two
+rationals for each root, whose `s`-th powers the kernel compares with that
+product.
+
+Each gain and each energy is between two rationals by the arithmetic of
+`Interval.lean`, widened outward to 40 decimal places so that the fractions of
+the sums stay short. The logarithm of a number between two rationals above 0
+is between the bounds of LeanCert's Taylor enclosures of the logarithms of the
+two, which the kernel computes: twice the inverse hyperbolic tangent of
+`(m - 1) / (m + 1)`, for the rational `m` from 1/2 to 2 that a power of 2
+divides it to, and that power times the logarithm of 2.
+-/
+
+namespace XtractSpec
+
+open LeanCert.Core
+
+/-! ## Bounds of a maximum, a minimum and a logarithm -/
+
+namespace Bounds
+
+def max (a b : ℚ × ℚ) : ℚ × ℚ := (Max.max a.1 b.1, Max.max a.2 b.2)
+
+def min (a b : ℚ × ℚ) : ℚ × ℚ := (Min.min a.1 b.1, Min.min a.2 b.2)
+
+/-- The bounds widened outward to `places` decimal places. -/
+def outward (places : ℕ) (a : ℚ × ℚ) : ℚ × ℚ :=
+  ((⌊a.1 * 10 ^ places⌋ : ℚ) / 10 ^ places, (⌈a.2 * 10 ^ places⌉ : ℚ) / 10 ^ places)
+
+end Bounds
+
+theorem between_max {x y : ℝ} {a b : ℚ × ℚ} (hx : Between x a) (hy : Between y b) :
+    Between (max x y) (Bounds.max a b) := by
+  simp only [Between, Bounds.max, Rat.cast_max]
+  exact ⟨max_le_max hx.1 hy.1, max_le_max hx.2 hy.2⟩
+
+theorem between_min {x y : ℝ} {a b : ℚ × ℚ} (hx : Between x a) (hy : Between y b) :
+    Between (min x y) (Bounds.min a b) := by
+  simp only [Between, Bounds.min, Rat.cast_min]
+  exact ⟨min_le_min hx.1 hy.1, min_le_min hx.2 hy.2⟩
+
+theorem between_outward {x : ℝ} {a : ℚ × ℚ} (places : ℕ) (hx : Between x a) :
+    Between x (Bounds.outward places a) := by
+  have scale : (0 : ℚ) < 10 ^ places := by positivity
+  have below : (⌊a.1 * 10 ^ places⌋ : ℚ) / 10 ^ places ≤ a.1 := by
+    rw [div_le_iff₀ scale]
+    exact Int.floor_le _
+  have above : a.2 ≤ (⌈a.2 * 10 ^ places⌉ : ℚ) / 10 ^ places := by
+    rw [le_div_iff₀ scale]
+    exact Int.le_ceil _
+  have first : (Bounds.outward places a).1 ≤ a.1 := by
+    simp only [Bounds.outward]
+    exact below
+  have second : a.2 ≤ (Bounds.outward places a).2 := by
+    simp only [Bounds.outward]
+    exact above
+  exact ⟨le_trans (by exact_mod_cast first) hx.1, le_trans hx.2 (by exact_mod_cast second)⟩
+
+/-- The degree of the Taylor sums of the logarithms. The enclosure of the logarithm of a
+rational from 1/2 to 2, and that of the logarithm of 2, is within twice 3 to the power -70 of
+it, which is below 10 to the power -33. -/
+def logDegree : ℕ := 70
+
+/-- The rational divided or multiplied by 2 until it is from 1/2 to 2, at most `fuel` times,
+and `k` plus the power of 2 that it was divided by. -/
+def halved : ℕ → ℚ → ℤ → ℚ × ℤ
+  | 0, q, k => (q, k)
+  | fuel + 1, q, k =>
+    if 2 < q then halved fuel (q / 2) (k + 1)
+    else if q < 1 / 2 then halved fuel (q * 2) (k - 1)
+    else (q, k)
+
+theorem halved_eq (fuel : ℕ) (q : ℚ) (k : ℤ) :
+    q * 2 ^ k = (halved fuel q k).1 * 2 ^ (halved fuel q k).2 ∧
+      (0 < q → 0 < (halved fuel q k).1) := by
+  induction fuel generalizing q k with
+  | zero => exact ⟨rfl, id⟩
+  | succ fuel ih =>
+    unfold halved
+    split_ifs
+    · obtain ⟨same, positive⟩ := ih (q / 2) (k + 1)
+      refine ⟨?_, fun hq => positive (by positivity)⟩
+      rw [← same, zpow_add_one₀ two_ne_zero]
+      ring
+    · obtain ⟨same, positive⟩ := ih (q * 2) (k - 1)
+      refine ⟨?_, fun hq => positive (by positivity)⟩
+      rw [← same, zpow_sub_one₀ two_ne_zero]
+      field_simp
+    · exact ⟨rfl, id⟩
+
+/-- The bounds of the logarithm of a rational above 0. -/
+def logBounds (q : ℚ) : ℚ × ℚ :=
+  let m := (halved 1100 q 0).1
+  let enclosure := IntervalRat.add
+    (IntervalRat.scale 2 (IntervalRat.atanhPointComputable ((m - 1) / (m + 1)) logDegree))
+    (IntervalRat.scale ((halved 1100 q 0).2 : ℚ) (IntervalRat.ln2Computable logDegree))
+  (enclosure.lo, enclosure.hi)
+
+theorem between_log_rat {q : ℚ} (hq : 0 < q) : Between (Real.log q) (logBounds q) := by
+  obtain ⟨same, positive⟩ := halved_eq 1100 q 0
+  have hm : 0 < (halved 1100 q 0).1 := positive hq
+  set m := (halved 1100 q 0).1
+  set k := (halved 1100 q 0).2
+  have split : Real.log q = Real.log m + (k : ℚ) * Real.log 2 := by
+    have value : (q : ℝ) = m * 2 ^ k := by
+      have cast := congrArg (fun r : ℚ => (r : ℝ)) same
+      simpa using cast
+    rw [value, Real.log_mul (by positivity) (by positivity), Real.log_zpow]
+    push_cast
+    ring
+  have inside : |((m - 1) / (m + 1) : ℚ)| < 1 := by
+    rw [abs_lt]
+    constructor
+    · rw [lt_div_iff₀ (by linarith)]
+      linarith
+    · rw [div_lt_one (by linarith)]
+      linarith
+  have hy : |(((m - 1) / (m + 1) : ℚ) : ℝ)| < 1 := by exact_mod_cast inside
+  have atanh := IntervalRat.mem_atanhPointComputable ((m - 1) / (m + 1)) logDegree hy
+  have sum := IntervalRat.mem_add (IntervalRat.mem_scale 2 atanh)
+    (IntervalRat.mem_scale (k : ℚ) (IntervalRat.mem_ln2Computable logDegree))
+  rw [split, LogReduction.log_via_atanh hm]
+  simp only [IntervalRat.mem_def] at sum
+  push_cast at sum ⊢
+  exact sum
+
+/-- The bounds of the logarithm of a number between two rationals above 0. -/
+def Bounds.logarithm (a : ℚ × ℚ) : ℚ × ℚ := ((logBounds a.1).1, (logBounds a.2).2)
+
+theorem between_logarithm {x : ℝ} {a : ℚ × ℚ} (hx : Between x a) (positive : 0 < a.1) :
+    Between (Real.log x) (Bounds.logarithm a) := by
+  have lower : (0 : ℝ) < a.1 := by exact_mod_cast positive
+  have upper : (0 : ℚ) < a.2 := by
+    have := lt_of_lt_of_le lower (le_trans hx.1 hx.2)
+    exact_mod_cast this
+  have hx0 : 0 < x := lt_of_lt_of_le lower hx.1
+  exact ⟨le_trans (between_log_rat positive).1 (Real.log_le_log lower hx.1),
+    le_trans (Real.log_le_log hx0 hx.2) (between_log_rat upper).2⟩
+
+/-! ## A filterbank -/
+
+section Field
+
+variable {α : Type*} [Field α]
+
+/-- The energy that each filter passes: the sum of its gain at each bin times the power of
+the bin. -/
+def energies (gains : List (List α)) (ps : List α) : List α :=
+  gains.map fun g => (List.zipWith (· * ·) g ps).sum
+
+end Field
+
+section Ordered
+
+variable {α : Type*} [Field α] [LinearOrder α]
+
+/-- The gain at `f` of a filter that rises from 0 at `lower` to `height` at `centre` and falls
+to 0 at `upper`, and is 0 outside. -/
+def triangleGain (lower centre upper height f : α) : α :=
+  height * max 0 (min ((f - lower) / (centre - lower)) ((upper - f) / (upper - centre)))
+
+/-- `count` triangles, filter `n` from `point n` through `point (n + 1)` to `point (n + 2)`,
+each with a gain at each of the `size / 2` bins of a transform of `size` points at the sample
+rate `rate`. The height is 1 for style 0, equal gain, and for style 1, equal area, the base
+of the first filter over that of the filter. -/
+def triangles (point : ℕ → α) (style size : ℕ) (rate : α) (count : ℕ) : List (List α) :=
+  (List.range count).map fun n =>
+    (List.range (size / 2)).map fun (k : ℕ) =>
+      triangleGain (point n) (point (n + 1)) (point (n + 2))
+        (if style = 1 then (point 2 - point 0) / (point (n + 2) - point n) else 1)
+        ((k : α) * rate / (size : α))
+
+end Ordered
+
+/-- The logarithm of each energy, taken as at least 2 to the power -52 of the largest. -/
+noncomputable def logEnergies (gains : List (List ℝ)) (ps : List ℝ) : List ℝ :=
+  (energies gains ps).map fun e => Real.log (max e ((energies gains ps).foldr max 0 / 2 ^ 52))
+
+/-! ## The mel filterbank -/
+
+/-- A frequency in hertz on the mel scale. -/
+noncomputable def melOfHertz (f : ℝ) : ℝ := 1127 * Real.log (1 + f / 700)
+
+/-- A mel in hertz. -/
+noncomputable def hertzOfMel (m : ℝ) : ℝ := 700 * (Real.exp (m / 1127) - 1)
+
+/-- Point `i` of the points from `low` to `high` equally spaced on the mel scale, `steps`
+steps apart. -/
+noncomputable def melPoint (low high : ℝ) (steps i : ℕ) : ℝ :=
+  hertzOfMel (melOfHertz low + i * ((melOfHertz high - melOfHertz low) / steps))
+
+/-- The filterbank that `xtract_init_mfcc()` builds: `count` triangles on `count + 2` points
+equally spaced on the mel scale from `low` to `high`. -/
+noncomputable def melFilterbank (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count : ℕ) :
+    List (List ℝ) :=
+  triangles (melPoint low high (count + 1)) style size rate count
+
+/-- The log energies of a power spectrum that the mel filterbank passes. -/
+noncomputable def melSpectrogram (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count : ℕ)
+    (ps : List ℝ) : List ℝ :=
+  logEnergies (melFilterbank size rate style low high count) ps
+
+/-- A point of the mel scale is a root of a product of powers of rationals. -/
+theorem melPoint_eq_root {low high : ℝ} (hlow : 0 ≤ low) (hhigh : 0 ≤ high) {steps i : ℕ}
+    (hs : 0 < steps) (hi : i ≤ steps) :
+    melPoint low high steps i =
+      700 * (((1 + low / 700) ^ (steps - i) * (1 + high / 700) ^ i) ^ ((1 : ℝ) / steps) - 1) := by
+  have ha : 0 < 1 + low / 700 := by positivity
+  have hb : 0 < 1 + high / 700 := by positivity
+  have hsr : (steps : ℝ) ≠ 0 := by exact_mod_cast hs.ne'
+  unfold melPoint hertzOfMel melOfHertz
+  rw [Real.rpow_def_of_pos (by positivity), Real.log_mul (by positivity) (by positivity),
+    Real.log_pow, Real.log_pow, Nat.cast_sub hi]
+  congr 2
+  field_simp
+  ring_nf
+
+/-- Two rationals at or above 0 whose `steps`-th powers are either side of
+`a ^ (steps - i) * b ^ i`. -/
+def RootCertificate (a b : ℚ) (steps i : ℕ) (r : ℚ × ℚ) : Prop :=
+  0 ≤ r.1 ∧ 0 ≤ r.2 ∧ r.1 ^ steps ≤ a ^ (steps - i) * b ^ i ∧ a ^ (steps - i) * b ^ i ≤ r.2 ^ steps
+
+instance (a b : ℚ) (steps i : ℕ) (r : ℚ × ℚ) : Decidable (RootCertificate a b steps i r) := by
+  unfold RootCertificate
+  infer_instance
+
+theorem between_root {y : ℝ} {r : ℚ × ℚ} {n : ℕ} (hn : 0 < n) (hy : 0 ≤ y) (h1 : 0 ≤ r.1)
+    (h2 : 0 ≤ r.2) (lower : (r.1 : ℝ) ^ n ≤ y) (upper : y ≤ (r.2 : ℝ) ^ n) :
+    Between (y ^ ((1 : ℝ) / n)) r := by
+  have hn' : n ≠ 0 := hn.ne'
+  have r1 : (0 : ℝ) ≤ r.1 := by exact_mod_cast h1
+  have r2 : (0 : ℝ) ≤ r.2 := by exact_mod_cast h2
+  have inverse : (1 : ℝ) / n = (n : ℝ)⁻¹ := one_div _
+  rw [inverse]
+  constructor
+  · calc (r.1 : ℝ) = ((r.1 : ℝ) ^ n) ^ (n : ℝ)⁻¹ := (Real.pow_rpow_inv_natCast r1 hn').symm
+      _ ≤ y ^ (n : ℝ)⁻¹ := Real.rpow_le_rpow (by positivity) lower (by positivity)
+  · calc y ^ (n : ℝ)⁻¹ ≤ ((r.2 : ℝ) ^ n) ^ (n : ℝ)⁻¹ := Real.rpow_le_rpow hy upper (by positivity)
+      _ = r.2 := Real.pow_rpow_inv_natCast r2 hn'
+
+/-- The bounds of point `i` that the bounds of its root give. -/
+def pointAt (roots : List (ℚ × ℚ)) (i : ℕ) : ℚ × ℚ :=
+  (700 * ((roots.getD i (0, 0)).1 - 1), 700 * ((roots.getD i (0, 0)).2 - 1))
+
+/-- Each root of the points of a mel filterbank is between its two rationals. -/
+def RootsCertificate (a b : ℚ) (steps : ℕ) (roots : List (ℚ × ℚ)) : Prop :=
+  ∀ i < steps + 1, RootCertificate a b steps i (roots.getD i (0, 0))
+
+instance (a b : ℚ) (steps : ℕ) (roots : List (ℚ × ℚ)) :
+    Decidable (RootsCertificate a b steps roots) := by
+  unfold RootsCertificate
+  infer_instance
+
+theorem between_melPoint {low high : ℚ} (hlow : 0 ≤ low) (hhigh : 0 ≤ high) {steps : ℕ}
+    (hs : 0 < steps) {roots : List (ℚ × ℚ)}
+    (h : RootsCertificate (1 + low / 700) (1 + high / 700) steps roots) {i : ℕ}
+    (hi : i < steps + 1) :
+    Between (melPoint low high steps i) (pointAt roots i) := by
+  obtain ⟨h1, h2, lower, upper⟩ := h i hi
+  have hl : (0 : ℝ) ≤ low := by exact_mod_cast hlow
+  have hh : (0 : ℝ) ≤ high := by exact_mod_cast hhigh
+  rw [melPoint_eq_root hl hh hs (by omega)]
+  have product : (0 : ℝ) ≤ (1 + (low : ℝ) / 700) ^ (steps - i) * (1 + (high : ℝ) / 700) ^ i := by
+    positivity
+  have root := between_root hs product h1 h2 (by exact_mod_cast lower) (by exact_mod_cast upper)
+  unfold pointAt
+  constructor
+  · push_cast
+    linarith [root.1]
+  · push_cast
+    linarith [root.2]
+
+/-! ## Bounds of the gains, the energies and their logarithms -/
+
+/-- The bounds of a gain of a triangle, from those of its points and its height. -/
+def triangleBounds (lower centre upper height : ℚ × ℚ) (f : ℚ) : ℚ × ℚ :=
+  Bounds.outward 40 (Bounds.mul height (Bounds.max (Bounds.exactly 0) (Bounds.min
+    (Bounds.div (Bounds.sub (Bounds.exactly f) lower) (Bounds.sub centre lower))
+    (Bounds.div (Bounds.sub upper (Bounds.exactly f)) (Bounds.sub upper centre)))))
+
+/-- The bounds of every gain of `triangles`, from the bounds of its points. -/
+def trianglesBounds (point : ℕ → ℚ × ℚ) (style size : ℕ) (rate : ℚ) (count : ℕ) :
+    List (List (ℚ × ℚ)) :=
+  (List.range count).map fun n =>
+    (List.range (size / 2)).map fun (k : ℕ) =>
+      triangleBounds (point n) (point (n + 1)) (point (n + 2))
+        (if style = 1 then Bounds.div (Bounds.sub (point 2) (point 0))
+          (Bounds.sub (point (n + 2)) (point n)) else Bounds.exactly 1)
+        ((k : ℚ) * rate / (size : ℚ))
+
+theorem between_triangles {point : ℕ → ℝ} {bounds : ℕ → ℚ × ℚ} {style size count : ℕ}
+    {rate : ℚ} (hp : ∀ i < count + 2, Between (point i) (bounds i))
+    (increasing : ∀ i < count + 1, (bounds i).2 < (bounds (i + 1)).1) :
+    List.Forall₂ (List.Forall₂ Between) (triangles point style size (rate : ℝ) count)
+      (trianglesBounds bounds style size rate count) := by
+  unfold triangles trianglesBounds
+  rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
+  intro n hn
+  rw [List.mem_range] at hn
+  rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
+  intro k _
+  have p0 := hp n (by omega)
+  have p1 := hp (n + 1) (by omega)
+  have p2 := hp (n + 2) (by omega)
+  have rising : 0 < (Bounds.sub (bounds (n + 1)) (bounds n)).1 := by
+    simp only [Bounds.sub]
+    linarith [increasing n (by omega)]
+  have falling : 0 < (Bounds.sub (bounds (n + 2)) (bounds (n + 1))).1 := by
+    simp only [Bounds.sub]
+    linarith [increasing (n + 1) (by omega)]
+  have frequency : Between ((k : ℝ) * (rate : ℝ) / (size : ℝ)) (Bounds.exactly ((k : ℚ) * rate / size)) := by
+    have := between_exactly ((k : ℚ) * rate / size)
+    push_cast at this
+    exact this
+  have height : Between (if style = 1 then (point 2 - point 0) / (point (n + 2) - point n) else 1)
+      (if style = 1 then Bounds.div (Bounds.sub (bounds 2) (bounds 0))
+        (Bounds.sub (bounds (n + 2)) (bounds n)) else Bounds.exactly 1) := by
+    split_ifs
+    · have base : 0 < (Bounds.sub (bounds (n + 2)) (bounds n)).1 := by
+        simp only [Bounds.sub]
+        linarith [increasing n (by omega), increasing (n + 1) (by omega),
+          (le_trans p1.1 p1.2 : ((bounds (n + 1)).1 : ℝ) ≤ (bounds (n + 1)).2),
+          show (bounds (n + 1)).1 ≤ (bounds (n + 1)).2 from by exact_mod_cast le_trans p1.1 p1.2]
+      exact between_div (between_sub (hp 2 (by omega)) (hp 0 (by omega))) (between_sub p2 p0) base
+    · have := between_exactly 1
+      push_cast at this
+      exact this
+  unfold triangleGain triangleBounds
+  refine between_outward 40 (between_mul height (between_max ?_ (between_min ?_ ?_)))
+  · have := between_exactly 0
+    push_cast at this
+    exact this
+  · exact between_div (between_sub frequency p0) (between_sub p1 p0) rising
+  · exact between_div (between_sub p2 frequency) (between_sub p2 p1) falling
+
+/-- The bounds of each energy, from the bounds of the gains and the powers of the bins. -/
+def energyBounds (gains : List (List (ℚ × ℚ))) (qs : List ℚ) : List (ℚ × ℚ) :=
+  gains.map fun g =>
+    Bounds.outward 40 (Bounds.sum (List.zipWith (fun b q => Bounds.mul b (Bounds.exactly q)) g qs))
+
+theorem between_zipWith {gs : List ℝ} {bounds : List (ℚ × ℚ)} (h : List.Forall₂ Between gs bounds)
+    (qs : List ℚ) :
+    List.Forall₂ Between (List.zipWith (· * ·) gs (qs.map (↑) : List ℝ))
+      (List.zipWith (fun b q => Bounds.mul b (Bounds.exactly q)) bounds qs) := by
+  induction h generalizing qs with
+  | nil => simp
+  | cons head _ ih =>
+    cases qs with
+    | nil => simp
+    | cons q rest => exact List.Forall₂.cons (between_mul head (between_exactly q)) (ih rest)
+
+theorem between_energies {gains : List (List ℝ)} {bounds : List (List (ℚ × ℚ))}
+    (h : List.Forall₂ (List.Forall₂ Between) gains bounds) (qs : List ℚ) :
+    List.Forall₂ Between (energies gains (qs.map (↑) : List ℝ)) (energyBounds bounds qs) := by
+  unfold energies energyBounds
+  rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff]
+  exact h.imp fun _ _ row => between_outward 40 (between_sum (between_zipWith row qs))
+
+/-- The bounds of 2 to the power -52 of the largest energy, and of 0 where no energy is above
+0. -/
+def floorBounds (es : List (ℚ × ℚ)) : ℚ × ℚ :=
+  Bounds.div (es.foldr Bounds.max (Bounds.exactly 0)) (Bounds.exactly (2 ^ 52))
+
+/-- The bounds of each log energy. -/
+def logEnergyBounds (es : List (ℚ × ℚ)) : List (ℚ × ℚ) :=
+  es.map fun e => Bounds.logarithm (Bounds.max e (floorBounds es))
+
+/-- The lower bound of every energy taken as at least the floor is above 0, and the bounds of
+the log energies are within the expected values. -/
+def LogEnergyCertificate (es expected : List (ℚ × ℚ)) : Prop :=
+  (∀ e ∈ es, 0 < (Bounds.max e (floorBounds es)).1) ∧ BoundsWithin (logEnergyBounds es) expected
+
+instance (es expected : List (ℚ × ℚ)) : Decidable (LogEnergyCertificate es expected) := by
+  unfold LogEnergyCertificate
+  infer_instance
+
+theorem between_foldr_max {xs : List ℝ} {bounds : List (ℚ × ℚ)} (h : List.Forall₂ Between xs bounds) :
+    Between (xs.foldr max 0) (bounds.foldr Bounds.max (Bounds.exactly 0)) := by
+  induction h with
+  | nil =>
+    have := between_exactly 0
+    push_cast at this
+    exact this
+  | cons head _ ih => exact between_max head ih
+
+theorem forall₂_of_mem_right {α β : Type*} {R S : α → β → Prop} {xs : List α} {ys : List β}
+    (h : List.Forall₂ R xs ys) (f : ∀ x y, R x y → y ∈ ys → S x y) : List.Forall₂ S xs ys := by
+  induction h with
+  | nil => exact List.Forall₂.nil
+  | cons head _ ih =>
+    exact List.Forall₂.cons (f _ _ head (by simp))
+      (ih fun x y hr member => f x y hr (List.mem_cons_of_mem _ member))
+
+theorem logEnergies_within {gains : List (List ℝ)} {bounds : List (List (ℚ × ℚ))} {qs : List ℚ}
+    {expected : List (ℚ × ℚ)} (h : List.Forall₂ (List.Forall₂ Between) gains bounds)
+    (hd : LogEnergyCertificate (energyBounds bounds qs) expected) :
+    EachWithin (logEnergies gains (qs.map (↑) : List ℝ)) expected := by
+  obtain ⟨positive, within⟩ := hd
+  have he := between_energies h qs
+  have power : Between ((2 : ℝ) ^ 52) (Bounds.exactly (2 ^ 52)) := by
+    have := between_exactly (2 ^ 52)
+    push_cast at this
+    exact this
+  have floor : Between ((energies gains (qs.map (↑) : List ℝ)).foldr max 0 / 2 ^ 52)
+      (floorBounds (energyBounds bounds qs)) :=
+    between_div (between_foldr_max he) power (by norm_num [Bounds.exactly])
+  refine eachWithin_of_between ?_ within
+  unfold logEnergies logEnergyBounds
+  rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff]
+  exact forall₂_of_mem_right he fun _ b hb member =>
+    between_logarithm (between_max hb floor) (positive b member)
+
+/-- The log energies of a power spectrum that the mel filterbank passes are within the
+expected values when the bounds that the certificate of its points gives are. -/
+theorem melSpectrogram_within {size : ℕ} {rate low high : ℚ} {style count : ℕ} {qs : List ℚ}
+    {roots expected : List (ℚ × ℚ)} (hlow : 0 ≤ low) (hhigh : 0 ≤ high)
+    (hr : RootsCertificate (1 + low / 700) (1 + high / 700) (count + 1) roots)
+    (increasing : ∀ i < count + 1, (pointAt roots i).2 < (pointAt roots (i + 1)).1)
+    (hd : LogEnergyCertificate
+      (energyBounds (trianglesBounds (pointAt roots) style size rate count) qs) expected) :
+    EachWithin (melSpectrogram size (rate : ℝ) style (low : ℝ) (high : ℝ) count (qs.map (↑)))
+      expected :=
+  logEnergies_within
+    (between_triangles (fun _ hi => between_melPoint hlow hhigh (by omega) hr hi) increasing) hd
+
+/-!
+## Invariance
+
+The law that `invariance` states for `mel_spectrogram` in `src/features.json`:
+the data times a level above 0 times every energy and the floor by it, which
+adds the logarithm of the level to each log energy. It holds for any gains,
+and for data that has a result.
+-/
+
+theorem energies_scale (gains : List (List ℝ)) (ps : List ℝ) (level : ℝ) :
+    energies gains (ps.map (level * ·)) = (energies gains ps).map (level * ·) := by
+  have row : ∀ (g ps : List ℝ),
+      (List.zipWith (· * ·) g (ps.map (level * ·))).sum = level * (List.zipWith (· * ·) g ps).sum := by
+    intro g
+    induction g with
+    | nil => simp
+    | cons a g ih =>
+      intro ps
+      cases ps with
+      | nil => simp
+      | cons p rest =>
+        simp only [List.map_cons, List.zipWith_cons_cons, List.sum_cons, ih]
+        ring
+  unfold energies
+  rw [List.map_map]
+  exact List.map_congr_left fun g _ => row g ps
+
+/-- `level`: log. -/
+theorem logEnergies_level (gains : List (List ℝ)) (ps : List ℝ) {level : ℝ} (h : 0 < level)
+    (result : 0 < (energies gains ps).foldr max 0) :
+    logEnergies gains (ps.map (level * ·)) = (logEnergies gains ps).map (Real.log level + ·) := by
+  unfold logEnergies
+  rw [energies_scale, foldr_max_scale _ h.le, List.map_map, List.map_map]
+  apply List.map_congr_left
+  intro e _
+  have floor : 0 < (energies gains ps).foldr max 0 / 2 ^ 52 := by positivity
+  have taken : 0 < max e ((energies gains ps).foldr max 0 / 2 ^ 52) :=
+    lt_of_lt_of_le floor (le_max_right _ _)
+  simp only [Function.comp_apply]
+  rw [mul_div_assoc, ← mul_max_of_nonneg _ _ h.le, Real.log_mul h.ne' taken.ne']
+
+/-- `level`: log. -/
+theorem melSpectrogram_level (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count : ℕ)
+    (ps : List ℝ) {level : ℝ} (h : 0 < level)
+    (result : 0 < (energies (melFilterbank size rate style low high count) ps).foldr max 0) :
+    melSpectrogram size rate style low high count (ps.map (level * ·)) =
+      (melSpectrogram size rate style low high count ps).map (Real.log level + ·) :=
+  logEnergies_level _ _ h result
+
+end XtractSpec
