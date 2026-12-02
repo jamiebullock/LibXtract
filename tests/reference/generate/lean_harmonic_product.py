@@ -17,10 +17,10 @@ library is given: the theorems state each double as a fraction. This script
 only proposes the values; run `lake build` in spec to have them checked.
 
 The kernel has the chosen bin from the products of the magnitudes at the
-harmonics of each candidate, the peaks below it and the fundamental bin. The
-frequency is moved from that bin to the vertex of a parabola through three
-logarithms, and the script writes a theorem for each, which LeanCert places
-between two decimals of 25 places.
+harmonics of each candidate, the peaks below it and the fundamental bin.
+The frequency is moved from that bin to the vertex of a parabola through
+three logarithms, and the script writes a theorem for each, which the
+kernel places between two decimals of 25 places.
 
 The first spectrum has 32 bins, with peaks at bins 4, 8 and 12 and three
 harmonics counted: bin 4 is chosen, the peak at bin 1 is not near half of

@@ -40,11 +40,12 @@ library's rounded values compare as the exact ones do for the stored series.
 The Higuchi dimension is the slope of a line of least squares through
 logarithms: of the mean curve length at each scale, against one over the
 scale. The mean curve lengths compute over ℚ. A theorem about a record has a
-theorem for each logarithm, which LeanCert places between two rationals,
-and `higuchiFractalDimension_within` takes those to the bounds of the slope
-with the arithmetic of `Interval.lean`, which the kernel computes. The
-definition is the feature's where no mean curve length is 0 and the largest
-scale is from 2 to half the count of the values.
+theorem for each logarithm, which the kernel places between two rationals by
+the bounds of `LogarithmBounds.lean`, and `higuchiFractalDimension_within`
+takes those to the bounds of the slope with the arithmetic of
+`Interval.lean`, which the kernel computes. The definition is the feature's
+where no mean curve length is 0 and the largest scale is from 2 to half the
+count of the values.
 -/
 
 namespace XtractSpec

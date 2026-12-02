@@ -20,8 +20,8 @@ have them checked.
 The modified Kullback-Leibler divergence is the sum, over the coefficients
 of the current frame that are above 0, of the logarithm of one more than
 the quotient of each by the coefficient at its place in the previous frame
-and the offset. The script writes a theorem for each logarithm, which
-LeanCert places between two decimals of 25 places, and the kernel compares
+and the offset. The script writes a theorem for each logarithm, which the
+kernel places between two decimals of 25 places, and the kernel compares
 the sums of the decimals with the double that the script proposes. The
 first pair of frames has 8 coefficients each and an offset of 1e-6: one
 coefficient of the current frame is below 0 and adds nothing, one is

@@ -38,14 +38,14 @@ each value from the first of the largest on that is above a fraction of the
 largest, against its time. The slope is a sum of those logarithms with
 rational weights, which `decayRate_eq_weighted` proves, and the weights
 compute over ℚ. A theorem about a record has a theorem for each logarithm,
-which LeanCert places between two rationals by interval arithmetic that the
-kernel checks, and `decayRate_within` takes those to the bounds of the sum
-with the arithmetic of `Interval.lean`. `decayRate` is zero here for fewer
-than two such values, and the library gives no result then, or when the
-largest value is zero or less. A theorem about a record is about the exact
-fraction of the largest value. The library compares each value with that
-product rounded, and the generator of the records asserts that no value of a
-stored series is within two roundings of it.
+which the kernel places between two rationals by the bounds of
+`LogarithmBounds.lean`, and `decayRate_within` takes those to the bounds of
+the sum with the arithmetic of `Interval.lean`. `decayRate` is zero here for
+fewer than two such values, and the library gives no result then, or when
+the largest value is zero or less. A theorem about a record is about the
+exact fraction of the largest value. The library compares each value with
+that product rounded, and the generator of the records asserts that no value
+of a stored series is within two roundings of it.
 -/
 
 namespace XtractSpec

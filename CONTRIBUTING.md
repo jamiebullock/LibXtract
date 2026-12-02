@@ -238,11 +238,10 @@ has no theorem for it, and its module says so. The script that writes
 such values writes a theorem for each record beside them, in
 `spec/XtractSpec/Records`, which says of every expected value of the record
 that it is the value of the definition at the stored data, or how far from it
-at most. A value that is a logarithm is placed between two decimals by
-[LeanCert](https://github.com/alerad/leancert), whose interval arithmetic
-the kernel checks, and a sine or a cosine, of a rational or of a part of a
-turn, between the two rationals of LeanCert's Taylor enclosure, which the
-kernel computes. To
+at most. The logarithm of a rational above 0, the exponential of a rational,
+and the sine or the cosine of a rational or of a part of a turn are each
+placed between the two rationals of a Taylor enclosure of
+[LeanCert](https://github.com/alerad/leancert), which the kernel computes. To
 check the theorems, install
 [elan](https://github.com/leanprover/elan) and run `lake exe cache get` and
 then `lake build` in `spec`, which fetches LeanCert and compiles it the first

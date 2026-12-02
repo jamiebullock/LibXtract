@@ -18,9 +18,9 @@ only proposes the values; run `lake build` in spec to have them checked.
 The contrast of a band is the logarithm of a rational: the mean of the
 largest coefficients of the band over the mean of the smallest. The kernel
 sorts the coefficients of each band and has the ratio. The script writes a
-theorem for the logarithm of each ratio, which LeanCert places between two
-decimals of 25 places, and the kernel compares those with the double that
-the script proposes.
+theorem for the logarithm of each ratio, which the kernel places between
+two decimals of 25 places, and the kernel compares those with the double
+that the script proposes.
 
 The first spectrum has 12 bins 100 Hz apart, for two bands from an edge of
 200 Hz and a fraction of 0.3: a bin on an edge is in the band above it, and

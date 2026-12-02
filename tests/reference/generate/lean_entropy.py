@@ -33,7 +33,7 @@ unit of the double.
 The approximate entropy is the mean, over the templates, of the logarithm
 of the fraction of the templates that match each, less the same mean at one
 value more. The script writes a theorem for the logarithm of each fraction
-that occurs, which LeanCert places between two decimals of 25 places. The
+that occurs, which the kernel places between two decimals of 25 places. The
 kernel counts the matches, carries the decimals through the two means and
 their difference, and compares the result with the double that the script
 proposes.
