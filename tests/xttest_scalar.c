@@ -2427,6 +2427,16 @@ UTEST(scalar, smoothness_has_no_result_with_fewer_than_three_partials)
     ASSERT_EQ(result, 0.0);
 }
 
+UTEST(scalar, smoothness_has_no_result_when_no_partial_is_above_zero)
+{
+    double result = 1.0;
+    double data[] = {0.0, 0.0, 0.0,
+                     100.0, 200.0, 300.0};
+
+    ASSERT_EQ(xtract_smoothness(NULL, data, 6, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+}
+
 UTEST(scalar, smoothness_takes_the_largest_amplitude_from_the_partials_alone)
 {
     /* The amplitude left in the empty element is above every partial. Were
@@ -2901,6 +2911,25 @@ UTEST(signal_confidence, no_result_exactly_when_f0_has_none)
 
     xttest_gen_noise(table, 1024, 1.0);
     ASSERT_EQ(xtract_signal_confidence(xttest_context(), table, 1024, NULL, &confidence), xtract_mcleod_f0(xttest_context(), table, 1024, &samplerate, &f0));
+}
+
+UTEST(signal_confidence, a_highest_key_maximum_below_0_01_gives_periodicity_a_result_and_mcleod_f0_and_signal_confidence_none)
+{
+    /* Beside the element of 1000 the NSDF at lag k is close to x_k / 500,
+     * so lag 2 is the only key maximum, about 0.002 high */
+    double data[8] = {1000.0, -1.0, 1.0, -1.0, 0.0, 0.0, 0.0, 0.0};
+    double samplerate = 44100.0;
+    double periodicity = -1.0;
+    double f0 = -1.0;
+    double confidence = -1.0;
+
+    ASSERT_EQ(xtract_periodicity(xttest_context(), data, 8, NULL, &periodicity), XTRACT_SUCCESS);
+    ASSERT_GT(periodicity, 0.0);
+    ASSERT_LT(periodicity, 0.01);
+    ASSERT_EQ(xtract_mcleod_f0(xttest_context(), data, 8, &samplerate, &f0), XTRACT_NO_RESULT);
+    ASSERT_EQ(f0, 0.0);
+    ASSERT_EQ(xtract_signal_confidence(xttest_context(), data, 8, NULL, &confidence), XTRACT_NO_RESULT);
+    ASSERT_EQ(confidence, 0.0);
 }
 
 UTEST(signal_confidence, n_zero_argument_error)
@@ -3888,6 +3917,19 @@ UTEST(scalar, spectral_centroid_of_a_silent_spectrum_has_no_result)
     ASSERT_EQ(result, 0.0);
     result = 1.0;
     ASSERT_EQ(xtract_spectral_mean(NULL, data, 4, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+}
+
+UTEST(scalar, spectral_variance_and_spread_of_a_silent_spectrum_have_no_result)
+{
+    double data[4] = {0.0, 0.0, 100.0, 200.0};
+    double mean = 150.0;
+    double result = 1.0;
+
+    ASSERT_EQ(xtract_spectral_variance(NULL, data, 4, &mean, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+    result = 1.0;
+    ASSERT_EQ(xtract_spread(NULL, data, 4, &mean, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
 }
 
