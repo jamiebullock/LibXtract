@@ -32,7 +32,7 @@ from the values of its series.
 import math
 from fractions import Fraction
 
-from certificates import DECIDE, Certificates, adds_exactly, cast, is_double, rounded_up, spread
+from certificates import DECIDE, Certificates, adds_exactly, cast, exact_sum, is_double, rounded_up, spread
 from lean_series import CONSTANT, LARGE, ONE_VALUE, POSITIVE, SCALE, SCALED_DOWN, SCALED_UP, SIGNED, TWO_VALUES
 from lean_series import SERIES as SHARED
 
@@ -105,16 +105,6 @@ def additions(terms, what, each=0):
     if factor == 1:
         return count, ONE_SIGN.format(what)
     return count, BOTH_SIGNS.format(what, rounded_up(factor))
-
-
-def exact_sum(what, terms):
-    """Why the terms add without rounding, for terms that `adds_exactly`
-    is true of."""
-    if not any(terms):
-        return f"every {what} is 0, so each addition is exact"
-    unit = max(term.denominator for term in terms)
-    multiple = "a whole number" if unit == 1 else f"a multiple of 1/{unit}"
-    return f"every {what} is {multiple} and their magnitudes sum to no more than 2^53, so each addition is exact"
 
 
 def records_on(out, series, xs):

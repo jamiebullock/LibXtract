@@ -467,6 +467,21 @@ def adds_exactly(terms):
     return all(is_double(term) for term in terms) and sum(abs(term) for term in terms) <= 2**53 * unit
 
 
+def exact_sum(what, terms):
+    """Why the terms add without rounding, for terms that `adds_exactly`
+    is true of. A unit below 2^-64 is written as a power of two."""
+    if not any(terms):
+        return f"every {what} is 0, so each addition is exact"
+    unit = max(term.denominator for term in terms)
+    if unit == 1:
+        return f"every {what} is a whole number and their magnitudes sum to no more than 2^53, so each addition is exact"
+    multiple = f"2^-{unit.bit_length() - 1}" if unit > 2**64 else f"1/{unit}"
+    return (
+        f"every {what} is a multiple of {multiple} and their magnitudes sum to no more than 2^53 times that, "
+        "so each addition is exact"
+    )
+
+
 def spread(terms):
     """The sum of the magnitudes of the terms over the magnitude of their
     sum, which is 1 for terms of one sign: a rounding that is relative to

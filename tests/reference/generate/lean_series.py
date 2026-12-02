@@ -19,9 +19,17 @@ written out here, so that it depends on no library's random numbers: the
 name of a series gives its length and its seed. The others are the first
 seeded series times a power of two up and down, which is exact in doubles, a
 series of one value repeated, and series of one value and of two.
+
+A spectrum is the amplitudes of its bins, then the frequencies of the same
+bins, which are those of a transform at 44100 Hz from 0 Hz. The seeded
+spectra have seeded amplitudes, and the others are the first of them with
+its amplitudes times a power of two up and down, one amplitude in every bin,
+a spectrum of one bin, and one of two bins whose amplitudes sum to the least
+double above 0 that the script that reads a series accepts.
 """
 
 import textwrap
+from decimal import Decimal
 from fractions import Fraction
 
 from certificates import REFERENCE, ROOT, SHARED_SERIES, recursion_limit, series_definition, series_file, write
@@ -84,6 +92,60 @@ SERIES[CONSTANT] = ([], ["2.75"], 1024)
 SERIES[ONE_VALUE] = (["1.25"], [], 0)
 SERIES[TWO_VALUES] = (["1.25", "-0.5"], [], 0)
 
+SAMPLE_RATE = 44100
+
+
+def frequencies(bins):
+    """The frequencies of the bins of a transform of twice as many samples,
+    from 0 Hz, each of which is a double."""
+    return [str(k * Decimal(SAMPLE_RATE) / (2 * bins)) for k in range(bins)]
+
+
+SPECTRUM_BINS = 512
+SPECTRUM = f"spectrum_{SPECTRUM_BINS}_bins_seed_4"
+LARGE_SPECTRUM = "spectrum_2048_bins_seed_5"
+SPECTRUM_UP = f"{SPECTRUM}_times_{2**SCALE}"
+SPECTRUM_DOWN = f"{SPECTRUM}_over_{2**SCALE}"
+FLAT_SPECTRUM = f"flat_spectrum_{SPECTRUM_BINS}_bins"
+ONE_BIN = "spectrum_of_one_bin"
+LEAST_AMPLITUDE = "spectrum_with_the_least_amplitude_sum"
+
+AMPLITUDES = seeded(4, SPECTRUM_BINS, 1, 999)
+SERIES[SPECTRUM] = (AMPLITUDES + frequencies(SPECTRUM_BINS), [], 0)
+SERIES[LARGE_SPECTRUM] = (seeded(5, 2048, 1, 999) + frequencies(2048), [], 0)
+SERIES[SPECTRUM_UP] = (scaled(AMPLITUDES, SCALE) + frequencies(SPECTRUM_BINS), [], 0)
+SERIES[SPECTRUM_DOWN] = (scaled(AMPLITUDES, -SCALE) + frequencies(SPECTRUM_BINS), [], 0)
+SERIES[FLAT_SPECTRUM] = (["2.75"] * SPECTRUM_BINS + frequencies(SPECTRUM_BINS), [], 0)
+SERIES[ONE_BIN] = (["1.25", "100"], [], 0)
+SERIES[LEAST_AMPLITUDE] = ([repr(float.fromhex("0x1p-1022")), "0", "100", "200"], [], 0)
+
+# A series whose Lean list is stated from another: the other series, the
+# list, and what its values are
+DERIVED = {
+    SCALED_UP: (
+        POSITIVE,
+        f"{POSITIVE}.map (2 ^ {SCALE} * ·)",
+        f"Each is the value of `{POSITIVE}` at its place times {2**SCALE}, which is that double.",
+    ),
+    SCALED_DOWN: (
+        POSITIVE,
+        f"{POSITIVE}.map (· / 2 ^ {SCALE})",
+        f"Each is the value of `{POSITIVE}` at its place over {2**SCALE}, which is that double.",
+    ),
+    SPECTRUM_UP: (
+        SPECTRUM,
+        f"({SPECTRUM}.take {SPECTRUM_BINS}).map (2 ^ {SCALE} * ·) ++ {SPECTRUM}.drop {SPECTRUM_BINS}",
+        f"Each amplitude is that of `{SPECTRUM}` at its place times {2**SCALE}, which is that double, and each "
+        "frequency is the one at its place.",
+    ),
+    SPECTRUM_DOWN: (
+        SPECTRUM,
+        f"({SPECTRUM}.take {SPECTRUM_BINS}).map (· / 2 ^ {SCALE}) ++ {SPECTRUM}.drop {SPECTRUM_BINS}",
+        f"Each amplitude is that of `{SPECTRUM}` at its place over {2**SCALE}, which is that double, and each "
+        "frequency is the one at its place.",
+    ),
+}
+
 HEADER = """/- Part of LibXtract
  -
  - SPDX-FileCopyrightText: 2026 Jamie Bullock
@@ -102,7 +164,6 @@ namespace XtractSpec.Records
 
 
 def main():
-    scaled_by = {SCALED_UP: (f"(2 ^ {SCALE} * ·)", "times"), SCALED_DOWN: (f"(· / 2 ^ {SCALE})", "over")}
     for name, (prefix, cycle, repeats) in SERIES.items():
         write(REFERENCE / "series" / f"{name}.json", series_file(prefix, cycle, repeats))
         text = (
@@ -110,11 +171,11 @@ def main():
             "`tests/reference/series`: its prefix, then its cycle taken a number of times. Every value is the "
             "double nearest the stored decimal."
         )
-        if name in scaled_by:
-            imports = f"import XtractSpec.Records.{SHARED_SERIES}.{POSITIVE}"
-            scaling, word = scaled_by[name]
-            block = f"def {name} : List ℚ :=\n  {POSITIVE}.map {scaling}\n"
-            text += f" Each is the value of `{POSITIVE}` at its place {word} {2**SCALE}, which is that double."
+        if name in DERIVED:
+            other, values, what = DERIVED[name]
+            imports = f"import XtractSpec.Records.{SHARED_SERIES}.{other}"
+            block = f"def {name} : List ℚ :=\n  {values}\n"
+            text += f" {what}"
         else:
             imports = "import Mathlib.Data.Rat.Defs"
             block = recursion_limit(len(prefix)) + series_definition(name, prefix, cycle, repeats)
