@@ -2404,6 +2404,20 @@ UTEST(scalar, spectral_skewness_and_kurtosis_reject_a_negative_or_nan_deviation)
     ASSERT_EQ(result, 0.0);
 }
 
+UTEST(scalar, spectral_skewness_and_kurtosis_at_an_infinite_deviation_are_0_and_minus_3)
+{
+    /* The sum of the amplitudes times either weighted sum is above the
+     * greatest double */
+    double data[4] = {1e200, 1e200, 100.0, 200.0};
+    double argv[2] = {100.0, INFINITY};
+    double result = 1.0;
+
+    ASSERT_EQ(xtract_spectral_skewness(NULL, data, 4, argv, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
+    ASSERT_EQ(xtract_spectral_kurtosis(NULL, data, 4, argv, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, -3.0);
+}
+
 UTEST(scalar, spectral_moments_need_a_nonzero_spread_and_nonzero_amplitudes)
 {
     double data[8] = {1.0, 3.0, 2.0, 0.5, 100.0, 200.0, 300.0, 400.0};
