@@ -217,6 +217,140 @@ theorem cooccurrenceMatrix_cast (xs : List ℚ) (width levels : ℕ) (columnOffs
   simp only [Function.comp_apply, cooccurrence, partners_cast, pairCount_cast, List.length_map]
   cases symmetric <;> push_cast <;> simp
 
+/-!
+### The pairs in one pass
+
+`partners` finds each value and its partner by their indices in the grid, which takes the kernel
+as many steps as an index. The partner of a value is a fixed count of values on from it, so
+`partnersByShift` takes the pairs from the grid beside itself moved on by that count, and the
+kernel's work grows with the count of the values.
+-/
+
+/-- The values of a function at the whole numbers below `count`, where it has one, are those
+at the `kept` numbers from `before` on when it has none at any other. -/
+private theorem filterMap_range_window {β : Type*} (f : ℕ → Option β) {count before kept : ℕ}
+    (fits : kept ≤ count - before)
+    (outside : ∀ n < count, n < before ∨ kept + before ≤ n → f n = none) :
+    (List.range count).filterMap f = (List.range kept).filterMap fun k => f (k + before) := by
+  rcases Nat.eq_zero_or_pos kept with rfl | positive
+  · rw [List.range_zero, List.filterMap_nil, List.filterMap_eq_nil_iff]
+    intro n hn
+    exact outside n (List.mem_range.mp hn) (by omega)
+  · obtain ⟨rest, rfl⟩ : ∃ rest, count = before + (kept + rest) := ⟨count - before - kept, by omega⟩
+    rw [List.range_add, List.range_add, List.filterMap_append, List.map_append,
+      List.filterMap_append, List.filterMap_map, List.map_map, List.filterMap_map]
+    have first : (List.range before).filterMap f = [] := by
+      rw [List.filterMap_eq_nil_iff]
+      intro n hn
+      exact outside n (by have := List.mem_range.mp hn; omega) (Or.inl (List.mem_range.mp hn))
+    have last : (List.range rest).filterMap (f ∘ ((fun x => before + x) ∘ fun x => kept + x)) = [] := by
+      rw [List.filterMap_eq_nil_iff]
+      intro n hn
+      have inside := List.mem_range.mp hn
+      simp only [Function.comp_apply]
+      exact outside _ (by omega) (Or.inr (by omega))
+    rw [first, last, List.nil_append, List.append_nil]
+    apply List.filterMap_congr
+    intro k _
+    simp only [Function.comp_apply, Nat.add_comm]
+
+private theorem partner_index {n width rows : ℕ} {columnOffset rowOffset : ℤ}
+    (hc0 : 0 ≤ ((n % width : ℕ) : ℤ) + columnOffset)
+    (hc1 : ((n % width : ℕ) : ℤ) + columnOffset < (width : ℤ))
+    (hr0 : 0 ≤ ((n / width : ℕ) : ℤ) + rowOffset)
+    (hr1 : ((n / width : ℕ) : ℤ) + rowOffset < (rows : ℤ)) :
+    ((((((n / width : ℕ) : ℤ) + rowOffset).toNat * width +
+        (((n % width : ℕ) : ℤ) + columnOffset).toNat : ℕ) : ℤ) =
+      (n : ℤ) + (rowOffset * width + columnOffset)) ∧
+    0 ≤ (n : ℤ) + (rowOffset * width + columnOffset) ∧
+    (n : ℤ) + (rowOffset * width + columnOffset) < (rows : ℤ) * width := by
+  have split : (n : ℤ) = (width : ℤ) * ((n / width : ℕ) : ℤ) + ((n % width : ℕ) : ℤ) := by
+    exact_mod_cast (Nat.div_add_mod n width).symm
+  have width_nonneg : (0 : ℤ) ≤ (width : ℤ) := Int.natCast_nonneg _
+  refine ⟨?_, ?_, ?_⟩
+  · rw [Nat.cast_add, Nat.cast_mul, Int.toNat_of_nonneg hr0, Int.toNat_of_nonneg hc0]
+    linear_combination -split
+  · nlinarith [mul_nonneg hr0 width_nonneg]
+  · nlinarith [mul_le_mul_of_nonneg_right (show ((n / width : ℕ) : ℤ) + rowOffset + 1 ≤ (rows : ℤ) by omega) width_nonneg]
+
+section Shift
+
+variable {α : Type*} [Field α]
+
+/-- The pairs of `partners`, from the grid beside itself moved on by the count of the values
+from one to its partner. -/
+def partnersByShift (xs : List α) (width : ℕ) (columnOffset rowOffset : ℤ) : List (α × α) :=
+  (((List.range xs.length).drop (-(rowOffset * width + columnOffset)).toNat).zip
+      ((xs.drop (-(rowOffset * width + columnOffset)).toNat).zip
+        (xs.drop (rowOffset * width + columnOffset).toNat))).filterMap fun entry =>
+    let column : ℤ := ((entry.1 % width : ℕ) : ℤ) + columnOffset
+    let row : ℤ := ((entry.1 / width : ℕ) : ℤ) + rowOffset
+    if 0 ≤ column ∧ column < (width : ℤ) ∧ 0 ≤ row ∧ row < ((xs.length / width : ℕ) : ℤ) then
+      some entry.2
+    else none
+
+theorem partnersByShift_eq (xs : List α) (width : ℕ) (columnOffset rowOffset : ℤ)
+    (whole : xs.length / width * width = xs.length) :
+    partnersByShift xs width columnOffset rowOffset =
+      partners xs width columnOffset rowOffset := by
+  generalize hshift : rowOffset * (width : ℤ) + columnOffset = shift
+  have zipped : ((List.range xs.length).drop (-shift).toNat).zip
+      ((xs.drop (-shift).toNat).zip (xs.drop shift.toNat)) =
+      (List.range (min (xs.length - (-shift).toNat) (xs.length - shift.toNat))).map fun k =>
+        (k + (-shift).toNat, xs.getD (k + (-shift).toNat) 0, xs.getD (k + shift.toNat) 0) := by
+    apply List.ext_getElem
+    · simp only [List.length_zip, List.length_drop, List.length_range, List.length_map]
+      omega
+    · intro i h1 h2
+      simp only [List.length_zip, List.length_drop, List.length_range] at h1
+      simp only [List.getElem_zip, List.getElem_drop, List.getElem_range, List.getElem_map]
+      rw [List.getD_eq_getElem _ _ (by omega), List.getD_eq_getElem _ _ (by omega)]
+      simp only [Nat.add_comm]
+  have whole' : ((xs.length / width : ℕ) : ℤ) * (width : ℤ) = (xs.length : ℤ) := by
+    exact_mod_cast whole
+  unfold partnersByShift partners
+  rw [hshift, zipped, List.filterMap_map]
+  symm
+  refine (filterMap_range_window _ (before := (-shift).toNat)
+    (kept := min (xs.length - (-shift).toNat) (xs.length - shift.toNat)) (by omega) ?_).trans ?_
+  · intro n hn outside
+    refine ite_eq_right_iff.mpr fun inside => ?_
+    obtain ⟨_, least, most⟩ := partner_index inside.1 inside.2.1 inside.2.2.1 inside.2.2.2
+    rw [hshift] at least most
+    rw [whole'] at most
+    omega
+  · apply List.filterMap_congr
+    intro k hk
+    simp only [Function.comp_apply]
+    refine ite_congr rfl (fun inside => ?_) (fun _ => rfl)
+    obtain ⟨index, least, _⟩ := partner_index inside.1 inside.2.1 inside.2.2.1 inside.2.2.2
+    rw [hshift] at index least
+    congr 3
+    omega
+
+end Shift
+
+/-- The co-occurrence matrix of a grid of rationals whose width divides the count of its
+values, from the pairs of `partnersByShift`. -/
+def cooccurrenceMatrixByShift (xs : List ℚ) (width levels : ℕ) (columnOffset rowOffset : ℤ)
+    (symmetric : Bool) : List ℚ :=
+  (List.range (levels * levels)).map fun (cell : ℕ) =>
+    ((pairCount (partnersByShift xs width columnOffset rowOffset) (cell / levels) (cell % levels) +
+        (if symmetric then
+          pairCount (partnersByShift xs width columnOffset rowOffset) (cell % levels) (cell / levels)
+        else 0) : ℕ) : ℚ) /
+      (((if symmetric then 2 else 1) * (width - columnOffset.natAbs) *
+        (xs.length / width - rowOffset.natAbs) : ℕ) : ℚ)
+
+theorem cooccurrenceMatrix_shift (xs : List ℚ) (width levels : ℕ) (columnOffset rowOffset : ℤ)
+    (symmetric : Bool) (whole : xs.length / width * width = xs.length) :
+    cooccurrenceMatrix (xs.map (↑) : List ℝ) width levels columnOffset rowOffset symmetric =
+      (cooccurrenceMatrixByShift xs width levels columnOffset rowOffset symmetric).map (↑) := by
+  rw [cooccurrenceMatrix_cast]
+  unfold cooccurrenceMatrixByShift
+  simp only [partnersByShift_eq xs width columnOffset rowOffset whole]
+  rfl
+
 theorem meanRow_cast (xs : List ℚ) : meanRow (xs.map (↑) : List ℝ) = ((meanRow xs : ℚ) : ℝ) := by
   unfold meanRow
   rw [shares_cast, List.length_map, ← weightedSum_cast]

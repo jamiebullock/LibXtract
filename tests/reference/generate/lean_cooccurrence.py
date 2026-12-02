@@ -248,7 +248,7 @@ def main():
             series,
             f"cooccurrenceMatrix {data(series)} {width} {levels} ({column_offset}) ({row_offset}) "
             f"{'true' if symmetric else 'false'}",
-            "cooccurrenceMatrix_cast _ _ _ _ _ _",
+            f"cooccurrenceMatrix_shift _ _ _ _ _ _ {DECIDE}",
             matrix,
             0 if exact else 1,
             f"a count is a whole number and there are {pairs} pairs, a power of two, so each division is exact"
