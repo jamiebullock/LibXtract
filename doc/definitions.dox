@@ -712,7 +712,7 @@ Sources:
 - Origin: Patterson, Robinson, Holdsworth, McKeown, Zhang and Allerhand (1992). "Complex sounds and auditory images". Auditory Physiology and Perception, Proceedings of the 9th International Symposium on Hearing, Pergamon, equations 1 and 2. <a href="https://doi.org/10.1016/B978-0-08-041847-6.50054-X">doi:10.1016/B978-0-08-041847-6.50054-X</a>
 - Formulation: Glasberg and Moore (1990). "Derivation of auditory filter shapes from notched-noise data". Hearing Research 47(1-2), equations 3 and 4. <a href="https://doi.org/10.1016/0378-5955(90)90170-T">doi:10.1016/0378-5955(90)90170-T</a>
 
-Validation level 0, not checked.
+Validation level 3, certified.
 
 \section definition_windowed Windowed frame
 

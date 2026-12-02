@@ -11,7 +11,7 @@ import XtractSpec.Interval
 import XtractSpec.SpectralMoments
 
 /-!
-# The mel filterbank and the features on it
+# The mel and the gammatone filterbank and the features on them
 
 The definition in `src/features.json` of `mel_spectrogram`: the logarithm of
 the energy that each filter of a filterbank passes of a power spectrum, each
@@ -38,6 +38,15 @@ taken as at least 2 to the power -52 of the largest; 0 for a filter that
 passes no bin, and for every filter where no determinant is above 0, where the
 library gives no result. The kernel decides from the bounds of the gains which
 bins a filter passes.
+
+The definition of `gammatone_spectrogram` is that of `mel_spectrogram` with
+the filterbank that `xtract_init_gfcc()` builds: fourth-order gammatone
+filters centred on points equally spaced on the ERB-rate scale
+`ln(1 + 4.37 f / 1000)` from the lowest to the highest frequency. Centre `i` of
+`s + 1` is 1000 / 4.37 times one less than the `s`-th root of
+`a ^ (s - i) * b ^ i`, for `a` and `b` one more than 4.37 / 1000 times the
+lowest and the highest frequency, and a certificate places it as it does a
+point of the mel scale. A gain is never 0.
 
 The filters are triangles on points equally spaced on the mel scale. A point
 is 700 times one less than the exponential of a mel over 1127, and a mel is
@@ -861,20 +870,201 @@ theorem mmbses_within {size : ℕ} {rate low high : ℚ} {style count : ℕ} {qs
   bandEntropies_within
     (between_triangles (fun _ hi => between_melPoint hlow hhigh (by omega) hr hi) increasing) hd
 
+/-! ## The gammatone filterbank -/
+
+/-- A frequency in hertz on the ERB-rate scale of Glasberg and Moore. -/
+noncomputable def erbRateOfHertz (f : ℝ) : ℝ := Real.log (1 + 437 / 100000 * f)
+
+/-- An ERB rate in hertz. -/
+noncomputable def hertzOfErbRate (e : ℝ) : ℝ := (Real.exp e - 1) * (100000 / 437)
+
+/-- Centre `i` of the centres from `low` to `high` equally spaced on the ERB-rate scale,
+`steps` steps apart. -/
+noncomputable def gammatoneCentre (low high : ℝ) (steps i : ℕ) : ℝ :=
+  hertzOfErbRate (erbRateOfHertz low + i * ((erbRateOfHertz high - erbRateOfHertz low) / steps))
+
+section Field
+
+variable {α : Type*} [Field α]
+
+/-- The equivalent rectangular bandwidth at a frequency. -/
+def erbBandwidth (f : α) : α := 247 / 10 * (437 / 100000 * f + 1)
+
+/-- The power response at `f` of a fourth-order gammatone filter centred at `centre`, whose
+bandwidth parameter is 1.019 times the equivalent rectangular bandwidth there. -/
+def gammatoneGain (centre f : α) : α :=
+  1 / (1 + ((f - centre) / (1019 / 1000 * erbBandwidth centre)) ^ 2) ^ 4
+
+/-- `count` gammatone filters, filter `n` centred at `centre n`, each with a gain at each of the
+`size / 2` bins of a transform of `size` points at the sample rate `rate`. -/
+def gammatones (centre : ℕ → α) (size : ℕ) (rate : α) (count : ℕ) : List (List α) :=
+  (List.range count).map fun n =>
+    (List.range (size / 2)).map fun (k : ℕ) => gammatoneGain (centre n) ((k : α) * rate / (size : α))
+
+end Field
+
+/-- The filterbank that `xtract_init_gfcc()` builds: `count` gammatone filters centred on points
+equally spaced on the ERB-rate scale from `low` to `high`. -/
+noncomputable def gammatoneFilterbank (size : ℕ) (rate low high : ℝ) (count : ℕ) :
+    List (List ℝ) :=
+  gammatones (gammatoneCentre low high (count - 1)) size rate count
+
+/-- The log energies of a power spectrum that the gammatone filterbank passes. -/
+noncomputable def gammatoneSpectrogram (size : ℕ) (rate low high : ℝ) (count : ℕ)
+    (ps : List ℝ) : List ℝ :=
+  logEnergies (gammatoneFilterbank size rate low high count) ps
+
+/-- A centre on the ERB-rate scale is a root of a product of powers of rationals. -/
+theorem gammatoneCentre_eq_root {low high : ℝ} (hlow : 0 ≤ low) (hhigh : 0 ≤ high) {steps i : ℕ}
+    (hs : 0 < steps) (hi : i ≤ steps) :
+    gammatoneCentre low high steps i =
+      (((1 + 437 / 100000 * low) ^ (steps - i) * (1 + 437 / 100000 * high) ^ i) ^
+        ((1 : ℝ) / steps) - 1) * (100000 / 437) := by
+  have ha : 0 < 1 + 437 / 100000 * low := by positivity
+  have hb : 0 < 1 + 437 / 100000 * high := by positivity
+  have hsr : (steps : ℝ) ≠ 0 := by exact_mod_cast hs.ne'
+  unfold gammatoneCentre hertzOfErbRate erbRateOfHertz
+  rw [Real.rpow_def_of_pos (by positivity), Real.log_mul (by positivity) (by positivity),
+    Real.log_pow, Real.log_pow, Nat.cast_sub hi]
+  congr 3
+  field_simp
+  ring
+
+/-- The bounds of centre `i` that the bounds of its root give. -/
+def centreAt (roots : List (ℚ × ℚ)) (i : ℕ) : ℚ × ℚ :=
+  (((roots.getD i (0, 0)).1 - 1) * (100000 / 437), ((roots.getD i (0, 0)).2 - 1) * (100000 / 437))
+
+theorem between_gammatoneCentre {low high : ℚ} (hlow : 0 ≤ low) (hhigh : 0 ≤ high) {steps : ℕ}
+    (hs : 0 < steps) {roots : List (ℚ × ℚ)}
+    (h : RootsCertificate (1 + 437 / 100000 * low) (1 + 437 / 100000 * high) steps roots) {i : ℕ}
+    (hi : i < steps + 1) :
+    Between (gammatoneCentre low high steps i) (centreAt roots i) := by
+  obtain ⟨h1, h2, lower, upper⟩ := h i hi
+  have hl : (0 : ℝ) ≤ low := by exact_mod_cast hlow
+  have hh : (0 : ℝ) ≤ high := by exact_mod_cast hhigh
+  rw [gammatoneCentre_eq_root hl hh hs (by omega)]
+  have product : (0 : ℝ) ≤ (1 + 437 / 100000 * (low : ℝ)) ^ (steps - i) *
+      (1 + 437 / 100000 * (high : ℝ)) ^ i := by positivity
+  have lower' := (Rat.cast_le (K := ℝ)).mpr lower
+  have upper' := (Rat.cast_le (K := ℝ)).mpr upper
+  push_cast at lower' upper'
+  have root := between_root hs product h1 h2 lower' upper'
+  unfold centreAt
+  constructor
+  · push_cast
+    linarith [root.1]
+  · push_cast
+    linarith [root.2]
+
+/-- The bounds of 1.019 times the equivalent rectangular bandwidth at a centre. -/
+def widthBounds (centre : ℚ × ℚ) : ℚ × ℚ :=
+  Bounds.mul (Bounds.exactly (1019 / 1000)) (Bounds.mul (Bounds.exactly (247 / 10))
+    (Bounds.add (Bounds.mul (Bounds.exactly (437 / 100000)) centre) (Bounds.exactly 1)))
+
+/-- The bounds of one more than the square of the distance of `f` from a centre over the
+width there, which is at least 1. -/
+def spreadBounds (centre : ℚ × ℚ) (f : ℚ) : ℚ × ℚ :=
+  let ratio := Bounds.div (Bounds.sub (Bounds.exactly f) centre) (widthBounds centre)
+  (max 1 (1 + (Bounds.mul ratio ratio).1), 1 + (Bounds.mul ratio ratio).2)
+
+/-- The bounds of the fourth power of the spread. -/
+def spreadPowerBounds (centre : ℚ × ℚ) (f : ℚ) : ℚ × ℚ :=
+  Bounds.mul (Bounds.mul (spreadBounds centre f) (spreadBounds centre f))
+    (Bounds.mul (spreadBounds centre f) (spreadBounds centre f))
+
+/-- The bounds of every gain of `gammatones`, from the bounds of its centres. -/
+def gammatonesBounds (centre : ℕ → ℚ × ℚ) (size : ℕ) (rate : ℚ) (count : ℕ) :
+    List (List (ℚ × ℚ)) :=
+  (List.range count).map fun n =>
+    (List.range (size / 2)).map fun (k : ℕ) =>
+      Bounds.outward 40 (Bounds.div (Bounds.exactly 1)
+        (spreadPowerBounds (centre n) ((k : ℚ) * rate / (size : ℚ))))
+
+/-- The lower bounds of each width and of each fourth power of a spread are above 0. -/
+def GammatoneCertificate (centre : ℕ → ℚ × ℚ) (size : ℕ) (rate : ℚ) (count : ℕ) : Prop :=
+  ∀ n < count, 0 < (widthBounds (centre n)).1 ∧
+    ∀ k < size / 2, 0 < (spreadPowerBounds (centre n) ((k : ℚ) * rate / (size : ℚ))).1
+
+instance (centre : ℕ → ℚ × ℚ) (size : ℕ) (rate : ℚ) (count : ℕ) :
+    Decidable (GammatoneCertificate centre size rate count) := by
+  unfold GammatoneCertificate
+  infer_instance
+
+theorem between_gammatones {centre : ℕ → ℝ} {bounds : ℕ → ℚ × ℚ} {size count : ℕ} {rate : ℚ}
+    (hc : ∀ n < count, Between (centre n) (bounds n))
+    (positive : GammatoneCertificate bounds size rate count) :
+    List.Forall₂ (List.Forall₂ Between) (gammatones centre size (rate : ℝ) count)
+      (gammatonesBounds bounds size rate count) := by
+  unfold gammatones gammatonesBounds
+  rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
+  intro n hn
+  rw [List.mem_range] at hn
+  rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
+  intro k hk
+  rw [List.mem_range] at hk
+  obtain ⟨wide, powers⟩ := positive n hn
+  have c := hc n hn
+  have constant : ∀ q : ℚ, Between (q : ℝ) (Bounds.exactly q) := between_exactly
+  have width : Between (1019 / 1000 * erbBandwidth (centre n)) (widthBounds (bounds n)) := by
+    have w := between_mul (constant (1019 / 1000)) (between_mul (constant (247 / 10))
+      (between_add (between_mul (constant (437 / 100000)) c) (constant 1)))
+    push_cast at w
+    exact w
+  have frequency : Between ((k : ℝ) * (rate : ℝ) / (size : ℝ))
+      (Bounds.exactly ((k : ℚ) * rate / size)) := by
+    have := constant ((k : ℚ) * rate / size)
+    push_cast at this
+    exact this
+  have ratio := between_div (between_sub frequency c) width wide
+  set r := ((k : ℝ) * (rate : ℝ) / (size : ℝ) - centre n) / (1019 / 1000 * erbBandwidth (centre n))
+    with hr
+  have square := between_mul ratio ratio
+  have spread : Between (1 + r * r) (spreadBounds (bounds n) ((k : ℚ) * rate / size)) := by
+    unfold spreadBounds
+    simp only
+    constructor
+    · push_cast
+      exact max_le (by nlinarith [mul_self_nonneg r]) (by linarith [square.1])
+    · push_cast
+      linarith [square.2]
+  have power := between_mul (between_mul spread spread) (between_mul spread spread)
+  have gain := between_div (constant 1) power (powers k hk)
+  have form : gammatoneGain (centre n) ((k : ℝ) * (rate : ℝ) / (size : ℝ)) =
+      ((1 : ℚ) : ℝ) / ((1 + r * r) * (1 + r * r) * ((1 + r * r) * (1 + r * r))) := by
+    rw [hr]
+    unfold gammatoneGain
+    push_cast
+    ring
+  rw [form]
+  exact between_outward 40 gain
+
+/-- The log energies of a power spectrum that the gammatone filterbank passes are within the
+expected values when the bounds that the certificate of its centres gives are. -/
+theorem gammatoneSpectrogram_within {size : ℕ} {rate low high : ℚ} {count : ℕ} {qs : List ℚ}
+    {roots expected : List (ℚ × ℚ)} (hlow : 0 ≤ low) (hhigh : 0 ≤ high) (hs : 0 < count - 1)
+    (hr : RootsCertificate (1 + 437 / 100000 * low) (1 + 437 / 100000 * high) (count - 1) roots)
+    (hg : GammatoneCertificate (centreAt roots) size rate count)
+    (hd : LogEnergyCertificate
+      (energyBounds (gammatonesBounds (centreAt roots) size rate count) qs) expected) :
+    EachWithin (gammatoneSpectrogram size (rate : ℝ) (low : ℝ) (high : ℝ) count (qs.map (↑)))
+      expected :=
+  logEnergies_within
+    (between_gammatones (fun _ hn => between_gammatoneCentre hlow hhigh hs hr (by omega)) hg) hd
+
 /-!
 ## Invariance
 
-The laws that `invariance` states for `mel_spectrogram`, `mfcc`,
-`spectral_subband_centroids` and `mmbses` in `src/features.json`: the data
-times a level above 0 times every energy and the floor by it, which adds the
-logarithm of the level to each log energy, and to each cepstral coefficient
-the logarithm times that coefficient of the cosine transform of ones; the
-amplitudes of a spectrum times a level other than 0 times both sums of a
-centroid by it, and leave the centroid; a complex spectrum times a level other
-than 0 times every determinant and the floor by the fourth power of the level,
-which adds twice the logarithm of its magnitude to the entropy of each filter
-that passes a bin. They hold for any gains, and all but the centroids for data
-that has a result.
+The laws that `invariance` states for `mel_spectrogram`,
+`gammatone_spectrogram`, `mfcc`, `spectral_subband_centroids` and `mmbses` in
+`src/features.json`: the data times a level above 0 times every energy and the
+floor by it, which adds the logarithm of the level to each log energy, and to
+each cepstral coefficient the logarithm times that coefficient of the cosine
+transform of ones; the amplitudes of a spectrum times a level other than 0
+times both sums of a centroid by it, and leave the centroid; a complex
+spectrum times a level other than 0 times every determinant and the floor by
+the fourth power of the level, which adds twice the logarithm of its magnitude
+to the entropy of each filter that passes a bin. They hold for any gains, and
+all but the centroids for data that has a result.
 -/
 
 theorem energies_scale (gains : List (List ℝ)) (ps : List ℝ) (level : ℝ) :
@@ -1071,5 +1261,13 @@ theorem mmbses_level (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (c
       List.zipWith (fun e g => if passed g = 0 then e else e + 2 * Real.log |level|)
         (mmbses size rate style low high count xs) (melFilterbank size rate style low high count) :=
   bandEntropies_level _ _ h result
+
+/-- `level`: log. -/
+theorem gammatoneSpectrogram_level (size : ℕ) (rate low high : ℝ) (count : ℕ) (ps : List ℝ)
+    {level : ℝ} (h : 0 < level)
+    (result : 0 < (energies (gammatoneFilterbank size rate low high count) ps).foldr max 0) :
+    gammatoneSpectrogram size rate low high count (ps.map (level * ·)) =
+      (gammatoneSpectrogram size rate low high count ps).map (Real.log level + ·) :=
+  logEnergies_level _ _ h result
 
 end XtractSpec
