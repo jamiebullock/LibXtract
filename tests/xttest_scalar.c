@@ -1486,6 +1486,16 @@ UTEST(scalar, lowest_value_no_qualifying_values)
     ASSERT_EQ(result, 0.0);
 }
 
+UTEST(scalar, lowest_value_has_no_result_when_the_highest_value_is_at_the_threshold)
+{
+    double result = 1.0;
+    double data[] = {3.0, -1.5, 9.5, 0.0};
+    double threshold = 9.5;
+
+    ASSERT_EQ(xtract_lowest_value(NULL, data, 4, &threshold, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+}
+
 UTEST(scalar, midicent_a4)
 {
     /* midicent = 100 * (69 + 12 * log2(440/440)) = 6900 */

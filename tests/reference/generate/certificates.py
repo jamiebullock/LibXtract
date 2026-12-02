@@ -46,6 +46,9 @@ LOG_HALVINGS = 1100
 # A theorem whose proof needs more steps than Lean allows a declaration by
 # default
 UNLIMITED = "set_option maxHeartbeats 0 in\n"
+# The directory of spec/XtractSpec/Records that has a module for each series
+# of lean_series.py
+SHARED_SERIES = "Series"
 
 HEADER = """/- Part of LibXtract
  -
@@ -444,6 +447,33 @@ def lean_list(values):
     return "[" + ",\n    ".join(rows) + "]"
 
 
+def recursion_limit(length):
+    """The line of options for a list of `length` values written out, or for
+    a theorem about one. Lean's default depth of recursion is enough for
+    1024 values and too little for 4096."""
+    return f"set_option maxRecDepth {8 * length} in\n" if length > 1024 else ""
+
+
+def is_double(value):
+    """Whether the fraction is a double."""
+    return Fraction(float(value)) == value
+
+
+def adds_exactly(terms):
+    """Whether the fractions are doubles that add without rounding in any
+    order: each is a multiple of one power of two, and their magnitudes sum
+    to at most 2^53 times it, so every sum of some of them is a double."""
+    unit = Fraction(1, max(term.denominator for term in terms))
+    return all(is_double(term) for term in terms) and sum(abs(term) for term in terms) <= 2**53 * unit
+
+
+def spread(terms):
+    """The sum of the magnitudes of the terms over the magnitude of their
+    sum, which is 1 for terms of one sign: a rounding that is relative to
+    the terms is that many times larger relative to the sum."""
+    return sum(abs(term) for term in terms) / abs(sum(terms))
+
+
 def series_definition(name, prefix, cycle, repeats):
     parts = []
     if prefix:
@@ -502,6 +532,8 @@ class Certificates:
         self.records = []
         self.series_files = {}
         self.stores_series = False
+        self.shared_series = []
+        self.limits = {}
         self.bounds_logarithms = False
 
     def series(self, name, prefix, cycle, repeats):
@@ -513,12 +545,22 @@ class Certificates:
         self.blocks.append(series_definition(name, prefix, cycle, repeats))
         return [Fraction(float(value)) for value in prefix + cycle * repeats]
 
+    def shared(self, name, prefix, cycle, repeats):
+        """A series of lean_series.py, which stores it and defines it in
+        a Lean module of its own, which the records module imports. Returns
+        the doubles nearest its values, as fractions."""
+        self.shared_series.append(name)
+        self.limits[name] = recursion_limit(len(prefix))
+        return [Fraction(float(value)) for value in prefix + cycle * repeats]
+
     def add(
         self, feature, series, theorem, expected, takes_data, arguments, roundings, reason, exact, name=None, limit=""
     ):
         """`name` names the theorem where several records of a feature
         have one series. `limit` is a line of options for the theorem."""
         name = name or f"{feature}_{series}"
+        if takes_data and not limit:
+            limit = self.limits.get(series, "")
         self.blocks.append(f"{limit}theorem {name} :\n    {theorem}\n")
         record = {"feature": feature}
         if takes_data:
@@ -650,13 +692,14 @@ class Certificates:
             )
         return self.rational(feature, series, call, bridge.format(lemma), middle, roundings, reason, arguments)
 
-    def member(self, feature, series, call, proof, value, reason, arguments=None):
+    def member(self, feature, series, call, proof, value, reason, arguments=None, name=None):
         """A feature whose definition gives a value of the series, proved by
         comparing it with every value."""
         expected = float(value)
         assert Fraction(expected) == value
         theorem = f"{call} = {cast(expected)} :=\n  {proof}"
-        self.add(feature, series, theorem, expected, True, arguments, 0, reason, True)
+        self.add(feature, series, theorem, expected, True, arguments, 0, reason, True, name)
+        return expected
 
     def root(
         self,
@@ -730,13 +773,16 @@ class Certificates:
                 "prefix, then its cycle taken a number of times. Every value is the double nearest the stored "
                 "decimal. "
             )
-        else:
+        if self.shared_series:
+            text += f"A series that other modules take too is in a module of its name in `{SHARED_SERIES}`. "
+        if not self.stores_series and not self.shared_series:
             text += "A record gives its arguments and no data, and every argument is the double nearest its decimal. "
         text += "Each theorem is about the expected value of one record."
         header = HEADER.format(
             imports="\n".join(
                 [f"import XtractSpec.{name}" for name in ["Certificate"] + imports]
                 + ["import XtractSpec.LogarithmBounds"] * self.bounds_logarithms
+                + [f"import XtractSpec.Records.{SHARED_SERIES}.{name}" for name in self.shared_series]
             ),
             title=title,
             text=textwrap.fill(text, width=78, break_long_words=False, break_on_hyphens=False),
