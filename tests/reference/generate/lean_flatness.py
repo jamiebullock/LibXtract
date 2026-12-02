@@ -39,11 +39,10 @@ The first flatness in decibels is above -60 decibels and its quotient by
 limited to 1.
 
 The level of a flatness in decibels is a logarithm. The script proposes the
-double nearest it and two decimals of 20 places that enclose it, LeanCert
-proves that the level lies between the two, and the kernel compares them
-with the double. The first flatness is 0.37. The second is 0, which the
-feature takes as 2e-42: the level is then 10 log10(2) - 420, the form that
-its theorem bounds.
+double nearest it, and the kernel compares the bounds that it computes for
+the level with the double: the script asserts that two fractions which
+those bounds are between are within half a unit of the double. The first
+flatness is 0.37. The second is 0, which the feature takes as 2e-42.
 
 The library takes each logarithm and exponential from the mathematics
 library, which the C standard gives no accuracy for. A call is taken as
@@ -62,7 +61,7 @@ import math
 from decimal import Decimal, localcontext
 from fractions import Fraction
 
-from certificates import DECIDE, Certificates, cast, half_unit, lean
+from certificates import DECIDE, Bounds, Certificates, cast, half_unit, kernel_logarithm_ten
 
 MIXED = "eight_coefficients_about_1"
 EQUAL = "eight_equal_coefficients"
@@ -99,6 +98,13 @@ def level_of(flatness):
     with localcontext() as context:
         context.prec = 60
         return 10 * (Decimal(flatness.numerator) / Decimal(flatness.denominator)).log10()
+
+
+def decibel_bounds(flatness):
+    """Two fractions that have between them the two that the kernel
+    computes for the level of a fraction above 0, as `decibelBounds` of
+    Flatness.lean has them."""
+    return Bounds.mul(Bounds.exactly(10), kernel_logarithm_ten((flatness, flatness)))
 
 
 def flatness_of(xs):
@@ -178,15 +184,14 @@ def main():
 
     for name, flatness in LEVEL_OF.items():
         given = Fraction(float(flatness))
-        closing = f"(lo := {{lo}}) (hi := {{hi}}) (by push_cast; exact lower) (by push_cast; exact upper) {DECIDE}"
         if given == 0:
             # 10 log10(2 / 10^42) is 10 log10(2) - 420
             out.enclosed(
                 "flatness_db",
                 name,
                 "flatnessDb 0",
-                "10 * Real.log 2 * (Real.log 10)⁻¹ - 420",
-                "flatnessDb_zero_within " + closing,
+                f"flatnessDb_zero_within {DECIDE}",
+                decibel_bounds(Fraction(2, 10**42)),
                 level_of(Fraction(2)) - 420,
                 6,
                 "the double nearest 2e-42, which moves the logarithm by less than one rounding; " + LOG10,
@@ -198,8 +203,8 @@ def main():
                 "flatness_db",
                 name,
                 f"flatnessDb {cast(given)}",
-                f"10 * Real.log ({lean(given)}) * (Real.log 10)⁻¹",
-                f"flatnessDb_within {DECIDE} " + closing,
+                f"flatnessDb_within {DECIDE} {DECIDE}",
+                decibel_bounds(given),
                 level_of(given),
                 5,
                 LOG10,

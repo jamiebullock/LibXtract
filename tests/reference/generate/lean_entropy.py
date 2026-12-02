@@ -25,9 +25,10 @@ match.
 The sample entropy is the opposite of the logarithm of the count of the
 pairs of templates that match at one value more than the template length,
 over the count of those that match at the template length. The script
-proposes the double nearest it and two decimals of 20 places that enclose
-it, the kernel counts the pairs, LeanCert proves that the logarithm lies
-between the two decimals, and the kernel compares them with the double.
+proposes the double nearest it, and the kernel counts the pairs and compares
+the bounds that it computes for the logarithm with the double: the script
+asserts that two fractions which those bounds are between are within half a
+unit of the double.
 
 The approximate entropy is the mean, over the templates, of the logarithm
 of the fraction of the templates that match each, less the same mean at one
@@ -78,7 +79,18 @@ import math
 from decimal import Decimal, localcontext
 from fractions import Fraction
 
-from certificates import DECIDE, ROUNDING, Bounds, Carried, Certificates, cast, half_unit, lean, logarithm_of
+from certificates import (
+    DECIDE,
+    ROUNDING,
+    Bounds,
+    Carried,
+    Certificates,
+    cast,
+    half_unit,
+    kernel_logarithm,
+    lean,
+    logarithm_of,
+)
 
 TENTHS = "twenty_tenths_for_templates"
 QUARTERS = "twelve_quarters_for_templates"
@@ -143,10 +155,9 @@ def sample_entropy(out, series, xs):
         "sample_entropy",
         series,
         f"sampleEntropy {length} {cast(tolerance)} ({series}.map (↑) : List ℝ)",
-        f"-Real.log ({lean(quotient)})",
-        f"sampleEntropy_within (longer := {longer}) (shorter := {shorter}) (q := {lean(quotient)}) (lo := {{lo}}) "
-        f"(hi := {{hi}}) {DECIDE} {DECIDE} {DECIDE} (by push_cast; exact lower) (by push_cast; exact upper) "
-        f"{DECIDE}",
+        f"sampleEntropy_within (longer := {longer}) (shorter := {shorter}) (q := {lean(quotient)}) "
+        f"{DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE}",
+        Bounds.neg(kernel_logarithm(quotient)),
         value,
         roundings,
         f"at most {roundings} times the rounding of the result: the quotient of the two counts, whose rounding "

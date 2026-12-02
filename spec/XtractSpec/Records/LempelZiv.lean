@@ -3,7 +3,6 @@
  - SPDX-FileCopyrightText: 2026 Jamie Bullock
  - SPDX-License-Identifier: Zlib
  -/
-import LeanCert.Tactic
 import XtractSpec.Certificate
 import XtractSpec.LempelZiv
 
@@ -69,13 +68,8 @@ def twenty_values_of_both_signs : List ℚ :=
     (8106479329266893 / 18014398509481984 : ℚ), (-3602879701896397 / 18014398509481984 : ℚ),
     (8106479329266893 / 9007199254740992 : ℚ), (-4728779608739021 / 4503599627370496 : ℚ)]
 
-set_option maxHeartbeats 0 in
 theorem lempel_ziv_complexity_twenty_values_of_both_signs :
-    |lempelZivComplexity ((0 : ℚ) : ℝ) (twenty_values_of_both_signs.map (↑) : List ℝ) - ((5839270127297041 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) := by
-  have lower : (32414460711655217609 / 25000000000000000000 : ℝ) ≤ 3 / 10 * Real.log 20 * (Real.log 2)⁻¹ := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  have upper : 3 / 10 * Real.log 20 * (Real.log 2)⁻¹ ≤ (129657842846620870437 / 100000000000000000000 : ℝ) := by
-    leancert (taylorDepth := 70) (trust := kernel)
-  exact lempelZivComplexity_within (n := 20) (q := 3 / 10) (lo := 32414460711655217609 / 25000000000000000000) (hi := 129657842846620870437 / 100000000000000000000) (by decide +kernel) (by decide +kernel) (by push_cast; exact lower) (by push_cast; exact upper) (by decide +kernel)
+    |lempelZivComplexity ((0 : ℚ) : ℝ) (twenty_values_of_both_signs.map (↑) : List ℝ) - ((5839270127297041 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+  lempelZivComplexity_within (n := 20) (q := 3 / 10) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 end XtractSpec.Records

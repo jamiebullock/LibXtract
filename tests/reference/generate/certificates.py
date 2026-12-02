@@ -12,6 +12,7 @@ import functools
 import json
 import math
 import pathlib
+import re
 import subprocess
 import tempfile
 import textwrap
@@ -31,9 +32,6 @@ SIGNIFICANT_BITS = 320
 # XTRACT_EMPTY_FREQUENCY, the frequency of an empty element of a spectrum
 EMPTY_FREQUENCY = Fraction(-1)
 DECIDE = "(by decide +kernel)"
-# LeanCert proves a comparison of a rational with an expression of logarithms
-# by interval arithmetic, and in this mode the kernel checks its computation
-LEANCERT = "leancert (taylorDepth := 70) (trust := kernel)"
 # Two units in the last place of a value, as a fraction of it at most
 TWO_UNITS = 4 * ROUNDING
 # The decimal places of the two rationals that a logarithm of a sum of
@@ -45,10 +43,8 @@ ARGUMENT_PLACES = 30
 # of `halved` in spec/XtractSpec/LogarithmBounds.lean
 LOG_DEGREE = 70
 LOG_HALVINGS = 1100
-# The decimal places of the two rationals that enclose a value, where a
-# generator gives no other count
-ENCLOSURE_PLACES = 20
-# LeanCert's proofs need more steps than Lean allows a declaration by default
+# A theorem whose proof needs more steps than Lean allows a declaration by
+# default
 UNLIMITED = "set_option maxHeartbeats 0 in\n"
 
 HEADER = """/- Part of LibXtract
@@ -377,6 +373,14 @@ def kernel_logarithm(value):
     return logarithm - width, logarithm + width
 
 
+def lean_constant(name):
+    """The rational that spec/XtractSpec/Constants.lean defines under the
+    name."""
+    text = (SPEC / "XtractSpec" / "Constants.lean").read_text(encoding="utf-8")
+    numerator, denominator = re.search(rf"def {name} : ℚ := (\d+) / (\d+)", text).groups()
+    return Fraction(int(numerator), int(denominator))
+
+
 class Bounds:
     """Two fractions that a number is between, and the two of a sum, a
     difference, a product and a quotient, as `Bounds` of
@@ -422,6 +426,15 @@ class Bounds:
     @staticmethod
     def lean(pair):
         return f"(({lean(pair[0])} : ℚ), ({lean(pair[1])} : ℚ))"
+
+
+def kernel_logarithm_ten(argument):
+    """Two fractions that have between them the two that the kernel
+    computes for the logarithm to base 10 of a number between the two
+    fractions of `argument`, both above 0: `Bounds.logarithmTen` of
+    spec/XtractSpec/Constants.lean."""
+    natural = (kernel_logarithm(argument[0])[0], kernel_logarithm(argument[1])[1])
+    return Bounds.div(natural, (lean_constant("logTenBelow"), lean_constant("logTenAbove")))
 
 
 def lean_list(values):
@@ -489,7 +502,6 @@ class Certificates:
         self.records = []
         self.series_files = {}
         self.stores_series = False
-        self.uses_leancert = False
         self.bounds_logarithms = False
 
     def series(self, name, prefix, cycle, repeats):
@@ -533,28 +545,6 @@ class Certificates:
         self.add(feature, series, theorem, expected, takes_data, arguments, roundings, reason, exact)
         return expected
 
-    def between(self, expression, value, upper=None, places=ENCLOSURE_PLACES):
-        """The two decimals of `places` places that have `value` between
-        them, and the two steps of a proof in which LeanCert places
-        `expression` between the two. `upper` is the expression of the
-        second step where the two steps bound two numbers that have the
-        value between them."""
-        self.uses_leancert = True
-        place = Decimal(1).scaleb(-places)
-        lo = Fraction(value.quantize(place, rounding=ROUND_FLOOR))
-        hi = Fraction(value.quantize(place, rounding=ROUND_CEILING))
-        steps = (
-            f"  have lower : ({lean(lo)} : ℝ) ≤ {expression} := by\n    {LEANCERT}\n"
-            f"  have upper : {upper or expression} ≤ ({lean(hi)} : ℝ) := by\n    {LEANCERT}\n"
-        )
-        return lo, hi, steps
-
-    def leancert(self):
-        """The tactic by which LeanCert proves a comparison, for a theorem
-        that a generator writes itself."""
-        self.uses_leancert = True
-        return LEANCERT
-
     def logarithm(self, name, value):
         """A theorem under `name` that the natural logarithm of the
         fraction is between two decimals of 25 places, and no record. The
@@ -597,40 +587,34 @@ class Certificates:
         )
         return name, (lo, hi)
 
-    def placed(self, call, expression, closing, value, above=Fraction(0)):
+    def placed(self, call, closing, bounds, value, above=Fraction(0)):
         """The statement and the proof that `call` is within half a unit in
         the last place of the double nearest `value`, and that double with
-        its bound. `expression` is a number written with logarithms of
-        rationals, `value` to more digits than the enclosure has, which
-        LeanCert proves to lie between two decimals, and `closing` is the
-        lemma that takes those two proofs to `call`, with `{lo}` and `{hi}`
-        for the decimals. `call` is at least the number and at most `above`
-        more, and the kernel compares the double and its bound with the two
-        decimals."""
-        lo, hi, steps = self.between(expression, value)
+        its bound. `call` is at least a number written with logarithms of
+        rationals and at most `above` more, `value` is that number to more
+        digits than a double has, `bounds` has between its two fractions the
+        two that the kernel computes for the number, and `closing` is the
+        lemma that takes the kernel's comparison of those two with the
+        double and its bound to `call`."""
         expected = float(value)
         bound = half_unit(expected)
-        assert Fraction(expected) - bound <= lo and hi + above <= Fraction(expected) + bound
-        theorem = (
-            f"|{call} - {cast(expected)}| ≤ {cast(bound)} := by\n"
-            + steps
-            + f"  exact {closing.format(lo=lean(lo), hi=lean(hi))}"
-        )
+        assert Fraction(expected) - bound <= bounds[0] and bounds[1] + above <= Fraction(expected) + bound
+        theorem = f"|{call} - {cast(expected)}| ≤ {cast(bound)} :=\n  {closing}"
         return theorem, expected, bound
 
-    def enclosed(self, feature, series, call, expression, closing, value, roundings, reason, arguments, takes_data):
+    def enclosed(self, feature, series, call, closing, bounds, value, roundings, reason, arguments, takes_data):
         """A feature whose definition gives a number that is no rational:
         the theorem of `placed`, and its record."""
-        theorem, expected, _ = self.placed(call, expression, closing, value)
-        self.add(feature, series, theorem, expected, takes_data, arguments, roundings, reason, False, limit=UNLIMITED)
+        theorem, expected, _ = self.placed(call, closing, bounds, value)
+        self.add(feature, series, theorem, expected, takes_data, arguments, roundings, reason, False)
         return expected
 
-    def term(self, name, call, expression, closing, value, above=Fraction(0)):
+    def term(self, name, call, closing, bounds, value, above=Fraction(0)):
         """One value of a list that a feature's definition gives, where the
         value is no rational: the theorem of `placed` under `name`, which
         is the theorem of no record. Returns the double and its bound."""
-        theorem, expected, bound = self.placed(call, expression, closing, value, above)
-        self.blocks.append(f"{UNLIMITED}theorem {name} :\n    {theorem}\n")
+        theorem, expected, bound = self.placed(call, closing, bounds, value, above)
+        self.blocks.append(f"theorem {name} :\n    {theorem}\n")
         return expected, bound
 
     def gathered(self, feature, series, call, gathering, terms, roundings, reason, arguments=None, name=None):
@@ -751,8 +735,7 @@ class Certificates:
         text += "Each theorem is about the expected value of one record."
         header = HEADER.format(
             imports="\n".join(
-                ["import LeanCert.Tactic"] * self.uses_leancert
-                + [f"import XtractSpec.{name}" for name in ["Certificate"] + imports]
+                [f"import XtractSpec.{name}" for name in ["Certificate"] + imports]
                 + ["import XtractSpec.LogarithmBounds"] * self.bounds_logarithms
             ),
             title=title,

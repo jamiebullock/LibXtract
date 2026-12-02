@@ -4,6 +4,7 @@
  - SPDX-License-Identifier: Zlib
  -/
 import XtractSpec.Certificate
+import XtractSpec.Constants
 
 /-!
 # The flatness of a spectrum
@@ -25,9 +26,9 @@ coefficient is above 0, where the definition here is 0.
 `tonality` is stated over any ordered field: over ℝ it is the specification,
 and over ℚ it computes, which gives its value at a double exactly.
 `flatness_db` is a logarithm, which has no rational value to compute. A
-theorem about a record places it between two rationals that LeanCert proves
-it lies between, by interval arithmetic that the kernel checks, and compares
-those with the expected value.
+theorem about a record places it between the two rationals that the kernel
+computes for it by the bounds of `Constants.lean`, and compares those with
+the expected value.
 -/
 
 namespace XtractSpec
@@ -195,35 +196,39 @@ theorem flatnessDb_nonpos {flatness : ℝ} (h₀ : 0 ≤ flatness) (h₁ : flatn
     · exact Real.logb_nonpos (by norm_num) h₀ h₁
   linarith
 
-/-! ### In natural logarithms, which LeanCert takes -/
+/-! ### Between two rationals -/
 
-theorem flatnessDb_of_pos {flatness : ℝ} (h : 0 < flatness) :
-    flatnessDb flatness = 10 * Real.log flatness * (Real.log 10)⁻¹ := by
-  simp only [flatnessDb, h.ne', ↓reduceIte, Real.logb, div_eq_mul_inv, mul_assoc]
+/-- The bounds of ten times the logarithm to base 10 of a rational above 0. -/
+def decibelBounds (q : ℚ) : ℚ × ℚ :=
+  Bounds.mul (Bounds.exactly 10) (Bounds.logarithmTen (q, q))
 
-theorem flatnessDb_zero : flatnessDb 0 = 10 * Real.log 2 * (Real.log 10)⁻¹ - 420 := by
-  have ten : Real.log 10 ≠ 0 := (Real.log_pos (by norm_num)).ne'
-  simp only [flatnessDb, ↓reduceIte, Real.logb]
-  rw [Real.log_div (by norm_num) (by positivity), Real.log_pow]
-  field_simp
-  ring
+theorem between_decibels {q : ℚ} (hq : 0 < q) :
+    Between (10 * Real.logb 10 (q : ℝ)) (decibelBounds q) := by
+  have ten := between_exactly 10
+  rw [Rat.cast_ofNat] at ten
+  exact between_mul ten (between_logb_ten_rat hq)
 
-/-- A flatness above 0 is within a bound of an expected value when two rationals that have
-its level in decibels between them are. -/
-theorem flatnessDb_within {q d ε lo hi : ℚ} (hq : 0 < q)
-    (lower : (lo : ℝ) ≤ 10 * Real.log (q : ℝ) * (Real.log 10)⁻¹)
-    (upper : 10 * Real.log (q : ℝ) * (Real.log 10)⁻¹ ≤ (hi : ℝ))
-    (hd : d - ε ≤ lo ∧ hi ≤ d + ε) : |flatnessDb (q : ℝ) - (d : ℝ)| ≤ (ε : ℝ) := by
-  rw [flatnessDb_of_pos (by exact_mod_cast hq)]
-  exact within_of_between lower upper hd
+/-- A flatness above 0 is within a bound of an expected value when the bounds of its level in
+decibels are. -/
+theorem flatnessDb_within {q d ε : ℚ} (hq : 0 < q)
+    (hd : d - ε ≤ (decibelBounds q).1 ∧ (decibelBounds q).2 ≤ d + ε) :
+    |flatnessDb (q : ℝ) - (d : ℝ)| ≤ (ε : ℝ) := by
+  have present : (q : ℝ) ≠ 0 := by exact_mod_cast hq.ne'
+  have level : flatnessDb (q : ℝ) = 10 * Real.logb 10 (q : ℝ) := by
+    simp only [flatnessDb, present, ↓reduceIte]
+  rw [level]
+  exact within_of_bounds (between_decibels hq) hd
 
-/-- The same for a flatness of 0. -/
-theorem flatnessDb_zero_within {d ε lo hi : ℚ}
-    (lower : (lo : ℝ) ≤ 10 * Real.log 2 * (Real.log 10)⁻¹ - 420)
-    (upper : 10 * Real.log 2 * (Real.log 10)⁻¹ - 420 ≤ (hi : ℝ))
-    (hd : d - ε ≤ lo ∧ hi ≤ d + ε) : |flatnessDb 0 - (d : ℝ)| ≤ (ε : ℝ) := by
-  rw [flatnessDb_zero]
-  exact within_of_between lower upper hd
+/-- The same for a flatness of 0, whose level is that of `2e-42`. -/
+theorem flatnessDb_zero_within {d ε : ℚ}
+    (hd : d - ε ≤ (decibelBounds (2 / 10 ^ 42)).1 ∧ (decibelBounds (2 / 10 ^ 42)).2 ≤ d + ε) :
+    |flatnessDb 0 - (d : ℝ)| ≤ (ε : ℝ) := by
+  have level : flatnessDb 0 = 10 * Real.logb 10 ((2 / 10 ^ 42 : ℚ) : ℝ) := by
+    simp only [flatnessDb, ↓reduceIte]
+    push_cast
+    rfl
+  rw [level]
+  exact within_of_bounds (between_decibels (by norm_num)) hd
 
 /-!
 ## The level law

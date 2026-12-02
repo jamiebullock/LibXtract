@@ -115,4 +115,14 @@ theorem between_log_of_bounds {q below above lo hi : ℚ}
   have bounds := between_logarithm enclosed positive
   exact ⟨le_trans (by exact_mod_cast lower) bounds.1, le_trans bounds.2 (by exact_mod_cast upper)⟩
 
+/-- The logarithm of 2 is between its bounds. -/
+theorem between_log_two : Between (Real.log 2) (logBounds 2) := by
+  have enclosure := between_log_rat (q := 2) (by norm_num)
+  rwa [Rat.cast_ofNat] at enclosure
+
+/-- The logarithm of a whole number above 0 is between its bounds. -/
+theorem between_log_nat {n : ℕ} (hn : 0 < n) : Between (Real.log (n : ℝ)) (logBounds n) := by
+  have enclosure := between_log_rat (q := (n : ℚ)) (by exact_mod_cast hn)
+  rwa [Rat.cast_natCast] at enclosure
+
 end XtractSpec

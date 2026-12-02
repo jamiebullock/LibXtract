@@ -5,6 +5,7 @@
  -/
 import XtractSpec.Certificate
 import XtractSpec.Interval
+import XtractSpec.LogarithmBounds
 
 /-!
 # Entropies
@@ -16,10 +17,10 @@ The first two count the templates of a series that match: two runs of values
 match when no value of one is further than a tolerance from the value at its
 place in the other. The counts compute over ℚ, so the kernel has those of a
 record's series. The sample entropy is then the logarithm of a rational,
-which a theorem about a record places between two rationals that LeanCert
-proves it lies between, by interval arithmetic that the kernel checks, and
-compares those with the expected value. Its definition is the feature's only
-where the library gives a result, which is where both counts are above 0.
+whose bounds by `LogarithmBounds.lean` a theorem about a record has the
+kernel compute and compare with the expected value. Its definition is the
+feature's only where the library gives a result, which is where both counts
+are above 0.
 
 The approximate entropy is a difference of two means of logarithms of
 rationals. A theorem about a record has a theorem for the logarithm of each
@@ -159,14 +160,13 @@ theorem sampleEntropy_nonneg (length : ℕ) (tolerance : ℝ) (xs : List ℝ) :
 
 /-! ### A value between two rationals -/
 
-/-- The entropy is within a bound of an expected value when two rationals that have the
-opposite of the logarithm of the quotient of the two counts between them are. -/
-theorem sampleEntropy_within {xs : List ℚ} {tolerance q d ε lo hi : ℚ} {length longer shorter : ℕ}
+/-- The entropy is within a bound of an expected value when the bounds of the opposite of the
+logarithm of the quotient of the two counts are. -/
+theorem sampleEntropy_within {xs : List ℚ} {tolerance q d ε : ℚ} {length longer shorter : ℕ}
     (hl : matchingPairs xs tolerance (xs.length - length) (length + 1) = longer)
     (hs : matchingPairs xs tolerance (xs.length - length) length = shorter)
-    (hq : (longer : ℚ) / shorter = q)
-    (lower : (lo : ℝ) ≤ -Real.log (q : ℝ)) (upper : -Real.log (q : ℝ) ≤ (hi : ℝ))
-    (hd : d - ε ≤ lo ∧ hi ≤ d + ε) :
+    (hq : (longer : ℚ) / shorter = q) (positive : 0 < q)
+    (hd : d - ε ≤ (Bounds.neg (logBounds q)).1 ∧ (Bounds.neg (logBounds q)).2 ≤ d + ε) :
     |sampleEntropy length (tolerance : ℝ) (xs.map (↑)) - (d : ℝ)| ≤ (ε : ℝ) := by
   have quotient : ((longer : ℝ) / (shorter : ℝ)) = (q : ℝ) := by
     rw [← hq]
@@ -174,7 +174,7 @@ theorem sampleEntropy_within {xs : List ℚ} {tolerance q d ε lo hi : ℚ} {len
     rfl
   unfold sampleEntropy
   rw [matchingPairs_cast, matchingPairs_cast, List.length_map, hl, hs, quotient]
-  exact within_of_between lower upper hd
+  exact within_of_bounds (between_neg (between_log_rat positive)) hd
 
 /-!
 ## The approximate entropy
