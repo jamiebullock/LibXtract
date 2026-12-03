@@ -9,19 +9,86 @@
   "records": [
     {
       "feature": "pearson_correlation",
+      "data": "positive_1024_seed_1",
+      "varies": "nothing",
+      "expected": [
+        -0.019651865137993073
+      ],
+      "tolerance": {
+        "relative": 2.04e-12,
+        "reason": "18351 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 18346 times its rounding; the two square roots, their product and the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.pearson_correlation_positive_1024_seed_1"
+    },
+    {
+      "feature": "pearson_correlation",
+      "data": "signed_1024_seed_2",
+      "varies": "sign",
+      "expected": [
+        0.04879084133385496
+      ],
+      "tolerance": {
+        "relative": 7.73e-13,
+        "reason": "6961 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 6956 times its rounding; the two square roots, their product and the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.pearson_correlation_signed_1024_seed_2"
+    },
+    {
+      "feature": "pearson_correlation",
+      "data": "positive_4096_seed_3",
+      "varies": "count_large",
+      "expected": [
+        -0.02861854991142212
+      ],
+      "tolerance": {
+        "relative": 8.58e-12,
+        "reason": "77257 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 77252 times its rounding; the two square roots, their product and the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.pearson_correlation_positive_4096_seed_3"
+    },
+    {
+      "feature": "pearson_correlation",
+      "data": "positive_1024_seed_1_times_65536",
+      "varies": "level_up",
+      "expected": [
+        -0.019651865137993073
+      ],
+      "tolerance": {
+        "relative": 2.04e-12,
+        "reason": "18351 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 18346 times its rounding; the two square roots, their product and the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.pearson_correlation_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "pearson_correlation",
+      "data": "positive_1024_seed_1_over_65536",
+      "varies": "level_down",
+      "expected": [
+        -0.019651865137993073
+      ],
+      "tolerance": {
+        "relative": 2.04e-12,
+        "reason": "18351 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 18346 times its rounding; the two square roots, their product and the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.pearson_correlation_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "pearson_correlation",
       "data": "two_frames_of_4_with_whole_means",
+      "varies": "count_small",
       "expected": [
         0.6343350474165466
       ],
       "tolerance": {
         "relative": 5.56e-16,
-        "reason": "5 roundings, each within 2^-53 relatively: the two square roots, their product and the division; every value is a multiple of 1/2 and each mean is a whole number, so each difference, each product and each addition is exact; and the expected value"
+        "reason": "5 roundings, each within 2^-53 relatively: the two square roots, their product and the division; each difference, each product and each addition of the library's on the way to its three sums is exact; and the expected value"
       },
       "call": "theorem XtractSpec.Records.pearson_correlation_two_frames_of_4_with_whole_means"
     },
     {
       "feature": "pearson_correlation",
       "data": "two_frames_of_500_for_correlation",
+      "varies": "count_small",
       "expected": [
         -0.6937708059228459
       ],
@@ -30,6 +97,32 @@
         "reason": "2452 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 2447 times its rounding; the two square roots, their product and the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.pearson_correlation_two_frames_of_500_for_correlation"
+    },
+    {
+      "feature": "pearson_correlation",
+      "data": "two_frames_of_2",
+      "varies": "count_least",
+      "expected": [
+        -1.0
+      ],
+      "tolerance": {
+        "relative": 4.45e-16,
+        "reason": "4 roundings, each within 2^-53 relatively: the two square roots, their product and the division; each difference, each product and each addition of the library's on the way to its three sums is exact; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.pearson_correlation_two_frames_of_2"
+    },
+    {
+      "feature": "pearson_correlation",
+      "data": "two_frames_of_4_with_the_first_at_the_least_normal_level",
+      "varies": "threshold",
+      "expected": [
+        0.6343350474165466
+      ],
+      "tolerance": {
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: the two square roots, their product and the division; each difference, each product and each addition of the library's on the way to its three sums is exact; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.pearson_correlation_two_frames_of_4_with_the_first_at_the_least_normal_level"
     },
     {
       "feature": "normalised_cross_correlation",
