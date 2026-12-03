@@ -4058,11 +4058,17 @@ static const double series_seven_elements_at_the_limits_of_a_harmonic_prefix[14]
 
 static const xttest_reference_series series_seven_elements_at_the_limits_of_a_harmonic = {.name = "seven_elements_at_the_limits_of_a_harmonic", .values = {.prefix = series_seven_elements_at_the_limits_of_a_harmonic_prefix, .prefix_count = 14}};
 
+static const double series_three_values_for_hjorth_prefix[3] = {1.0, 3.0, -1.0};
+static const xttest_reference_series series_three_values_for_hjorth = {.name = "three_values_for_hjorth", .values = {.prefix = series_three_values_for_hjorth_prefix, .prefix_count = 3}};
+
 static const double series_running_means_in_binary_prefix[8] = {1.0, 3.0, -1.0, 5.0, -3.0, 7.0, 2.0, 4.0};
 static const xttest_reference_series series_running_means_in_binary = {.name = "running_means_in_binary", .values = {.prefix = series_running_means_in_binary_prefix, .prefix_count = 8}};
 
 static const double series_tenths_cycle_for_hjorth_cycle[8] = {0.34999999999999998, 0.80000000000000004, 0.14999999999999999, 0.5, 0.94999999999999996, 0.25, 0.59999999999999998, 0.050000000000000003};
 static const xttest_reference_series series_tenths_cycle_for_hjorth = {.name = "tenths_cycle_for_hjorth", .values = {.cycle = series_tenths_cycle_for_hjorth_cycle, .cycle_count = 8, .repeats = 125}};
+
+static const double series_running_means_in_binary_at_the_least_level_prefix[8] = {2.2250738585072014e-308, 6.6752215755216041e-308, -2.2250738585072014e-308, 1.1125369292536007e-307, -6.6752215755216041e-308, 1.557551700955041e-307, 4.4501477170144028e-308, 8.9002954340288055e-308};
+static const xttest_reference_series series_running_means_in_binary_at_the_least_level = {.name = "running_means_in_binary_at_the_least_level", .values = {.prefix = series_running_means_in_binary_at_the_least_level_prefix, .prefix_count = 8}};
 
 static const double series_eight_quarters_of_both_signs_prefix[8] = {1.0, -2.0, 0.5, 0.0, 3.0, -1.25, 2.0, -0.75};
 static const xttest_reference_series series_eight_quarters_of_both_signs = {.name = "eight_quarters_of_both_signs", .values = {.prefix = series_eight_quarters_of_both_signs_prefix, .prefix_count = 8}};
@@ -13171,23 +13177,65 @@ static const xttest_reference_record records_lean_harmonics[11] = {
 
 static const xttest_reference_source source_lean_harmonics = {.id = "lean_harmonics", .name = "Theorems about the definitions of the harmonics of a spectrum, checked by Lean", .level = 3, .record_count = 11, .records = records_lean_harmonics};
 
-static const double expected_lean_hjorth_0[1] = {9.1875};
-static const double expected_lean_hjorth_1[1] = {1.9625820865585808};
-static const double expected_lean_hjorth_2[1] = {1.066378823230508};
-static const double expected_lean_hjorth_3[1] = {0.087148437499999995};
-static const double expected_lean_hjorth_4[1] = {1.6750808495966272};
-static const double expected_lean_hjorth_5[1] = {1.0633472396422055};
+static const double expected_lean_hjorth_0[1] = {8.3364598731040953};
+static const double expected_lean_hjorth_1[1] = {1.4405777299341975};
+static const double expected_lean_hjorth_2[1] = {1.2037168587049454};
+static const double expected_lean_hjorth_3[1] = {31.386865911865236};
+static const double expected_lean_hjorth_4[1] = {1.4065428473997079};
+static const double expected_lean_hjorth_5[1] = {1.2285023696813175};
+static const double expected_lean_hjorth_6[1] = {8.2898530098855492};
+static const double expected_lean_hjorth_7[1] = {1.4197253707797568};
+static const double expected_lean_hjorth_8[1] = {1.2178428940442099};
+static const double expected_lean_hjorth_9[1] = {35804822519.398399};
+static const double expected_lean_hjorth_10[1] = {1.4405777299341975};
+static const double expected_lean_hjorth_11[1] = {1.2037168587049454};
+static const double expected_lean_hjorth_12[1] = {1.9409833180494828e-09};
+static const double expected_lean_hjorth_13[1] = {1.4405777299341975};
+static const double expected_lean_hjorth_14[1] = {1.2037168587049454};
+static const double expected_lean_hjorth_15[1] = {0.0};
+static const double expected_lean_hjorth_16[1] = {0.0};
+static const double expected_lean_hjorth_17[1] = {0.0};
+static const double expected_lean_hjorth_18[1] = {0.0};
+static const double expected_lean_hjorth_19[1] = {9.1875};
+static const double expected_lean_hjorth_20[1] = {1.9625820865585808};
+static const double expected_lean_hjorth_21[1] = {1.066378823230508};
+static const double expected_lean_hjorth_22[1] = {0.087148437499999995};
+static const double expected_lean_hjorth_23[1] = {1.6750808495966272};
+static const double expected_lean_hjorth_24[1] = {1.0633472396422055};
+static const double expected_lean_hjorth_25[1] = {1.9625820865585808};
+static const double expected_lean_hjorth_26[1] = {1.066378823230508};
 
-static const xttest_reference_record records_lean_hjorth[6] = {
-    {.feature = XTRACT_HJORTH_ACTIVITY, .series = &series_running_means_in_binary, .arguments = NULL, .expected = {.prefix = expected_lean_hjorth_0, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_HJORTH_MOBILITY, .series = &series_running_means_in_binary, .arguments = NULL, .expected = {.prefix = expected_lean_hjorth_1, .prefix_count = 1}, .tolerance = 1.5599999999999999e-15},
-    {.feature = XTRACT_HJORTH_COMPLEXITY, .series = &series_running_means_in_binary, .arguments = NULL, .expected = {.prefix = expected_lean_hjorth_2, .prefix_count = 1}, .tolerance = 4.0000000000000003e-15},
-    {.feature = XTRACT_HJORTH_ACTIVITY, .series = &series_tenths_cycle_for_hjorth, .arguments = NULL, .expected = {.prefix = expected_lean_hjorth_3, .prefix_count = 1}, .tolerance = 9.6500000000000003e-13},
-    {.feature = XTRACT_HJORTH_MOBILITY, .series = &series_tenths_cycle_for_hjorth, .arguments = NULL, .expected = {.prefix = expected_lean_hjorth_4, .prefix_count = 1}, .tolerance = 1.24e-12},
-    {.feature = XTRACT_HJORTH_COMPLEXITY, .series = &series_tenths_cycle_for_hjorth, .arguments = NULL, .expected = {.prefix = expected_lean_hjorth_5, .prefix_count = 1}, .tolerance = 2.0900000000000002e-12},
+static const xttest_reference_record records_lean_hjorth[27] = {
+    {.feature = XTRACT_HJORTH_ACTIVITY, .series = &series_positive_1024_seed_1, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_hjorth_0, .prefix_count = 1}, .tolerance = 1.0200000000000001e-12},
+    {.feature = XTRACT_HJORTH_MOBILITY, .series = &series_positive_1024_seed_1, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_hjorth_1, .prefix_count = 1}, .tolerance = 1.1499999999999999e-12},
+    {.feature = XTRACT_HJORTH_COMPLEXITY, .series = &series_positive_1024_seed_1, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_hjorth_2, .prefix_count = 1}, .tolerance = 1.43e-12},
+    {.feature = XTRACT_HJORTH_ACTIVITY, .series = &series_signed_1024_seed_2, .arguments = NULL, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_hjorth_3, .prefix_count = 1}, .tolerance = 2.5600000000000002e-13},
+    {.feature = XTRACT_HJORTH_MOBILITY, .series = &series_signed_1024_seed_2, .arguments = NULL, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_hjorth_4, .prefix_count = 1}, .tolerance = 4.02e-13},
+    {.feature = XTRACT_HJORTH_COMPLEXITY, .series = &series_signed_1024_seed_2, .arguments = NULL, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_hjorth_5, .prefix_count = 1}, .tolerance = 7.5300000000000002e-13},
+    {.feature = XTRACT_HJORTH_ACTIVITY, .series = &series_positive_4096_seed_3, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_hjorth_6, .prefix_count = 1}, .tolerance = 5.1999999999999997e-12},
+    {.feature = XTRACT_HJORTH_MOBILITY, .series = &series_positive_4096_seed_3, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_hjorth_7, .prefix_count = 1}, .tolerance = 6.3100000000000004e-12},
+    {.feature = XTRACT_HJORTH_COMPLEXITY, .series = &series_positive_4096_seed_3, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_hjorth_8, .prefix_count = 1}, .tolerance = 8.3600000000000007e-12},
+    {.feature = XTRACT_HJORTH_ACTIVITY, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_hjorth_9, .prefix_count = 1}, .tolerance = 1.0200000000000001e-12},
+    {.feature = XTRACT_HJORTH_MOBILITY, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_hjorth_10, .prefix_count = 1}, .tolerance = 1.1499999999999999e-12},
+    {.feature = XTRACT_HJORTH_COMPLEXITY, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_hjorth_11, .prefix_count = 1}, .tolerance = 1.43e-12},
+    {.feature = XTRACT_HJORTH_ACTIVITY, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_hjorth_12, .prefix_count = 1}, .tolerance = 1.0200000000000001e-12},
+    {.feature = XTRACT_HJORTH_MOBILITY, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_hjorth_13, .prefix_count = 1}, .tolerance = 1.1499999999999999e-12},
+    {.feature = XTRACT_HJORTH_COMPLEXITY, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_hjorth_14, .prefix_count = 1}, .tolerance = 1.43e-12},
+    {.feature = XTRACT_HJORTH_ACTIVITY, .series = &series_constant_1024, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_hjorth_15, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_HJORTH_ACTIVITY, .series = &series_one_value, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_hjorth_16, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_HJORTH_MOBILITY, .series = &series_two_values, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_hjorth_17, .prefix_count = 1}, .tolerance = 1.12e-16},
+    {.feature = XTRACT_HJORTH_COMPLEXITY, .series = &series_three_values_for_hjorth, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_hjorth_18, .prefix_count = 1}, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_HJORTH_ACTIVITY, .series = &series_running_means_in_binary, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_hjorth_19, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_HJORTH_MOBILITY, .series = &series_running_means_in_binary, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_hjorth_20, .prefix_count = 1}, .tolerance = 1.5599999999999999e-15},
+    {.feature = XTRACT_HJORTH_COMPLEXITY, .series = &series_running_means_in_binary, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_hjorth_21, .prefix_count = 1}, .tolerance = 4.0000000000000003e-15},
+    {.feature = XTRACT_HJORTH_ACTIVITY, .series = &series_tenths_cycle_for_hjorth, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_hjorth_22, .prefix_count = 1}, .tolerance = 9.6500000000000003e-13},
+    {.feature = XTRACT_HJORTH_MOBILITY, .series = &series_tenths_cycle_for_hjorth, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_hjorth_23, .prefix_count = 1}, .tolerance = 1.24e-12},
+    {.feature = XTRACT_HJORTH_COMPLEXITY, .series = &series_tenths_cycle_for_hjorth, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_hjorth_24, .prefix_count = 1}, .tolerance = 2.0900000000000002e-12},
+    {.feature = XTRACT_HJORTH_MOBILITY, .series = &series_running_means_in_binary_at_the_least_level, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_hjorth_25, .prefix_count = 1}, .tolerance = 1.5599999999999999e-15},
+    {.feature = XTRACT_HJORTH_COMPLEXITY, .series = &series_running_means_in_binary_at_the_least_level, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_hjorth_26, .prefix_count = 1}, .tolerance = 4.0000000000000003e-15},
 };
 
-static const xttest_reference_source source_lean_hjorth = {.id = "lean_hjorth", .name = "Theorems about the definitions of the parameters of Hjorth, checked by Lean", .level = 3, .record_count = 6, .records = records_lean_hjorth};
+static const xttest_reference_source source_lean_hjorth = {.id = "lean_hjorth", .name = "Theorems about the definitions of the parameters of Hjorth, checked by Lean", .level = 3, .record_count = 27, .records = records_lean_hjorth};
 
 static const double expected_lean_lags_0[8] = {2.546875, -1.34375, 1.1171875, -1.109375, 0.8125, -0.703125, 0.4375, -0.09375};
 static const double expected_lean_lags_1[64] = {
