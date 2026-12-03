@@ -150,6 +150,148 @@ theorem peakSpectrum_cast (xs : List ℚ) (spacing threshold : ℚ) :
     exact peakFrequency_cast xs spacing _ n
 
 /-!
+## Evaluation in one pass
+
+`peakSpectrum` takes each coefficient by its index, which walks the list from its start for
+every bin. A check by evaluation takes the coefficients either side of a bin from the front of
+what is left of the list, so that it walks the list once, and is given the limit.
+-/
+
+/-- A value of each of `count` runs of three values with the index of its middle one, the first
+index being `index`, each run taken from the front of what is left of the list. -/
+def triplesFrom {α β : Type*} (f : ℕ → List α → β) : ℕ → ℕ → List α → List β
+  | _, 0, _ => []
+  | index, count + 1, xs => f index (xs.take 3) :: triplesFrom f (index + 1) count xs.tail
+
+theorem map_range_eq_triplesFrom {α β : Type*} (f : ℕ → List α → β) :
+    ∀ (count index : ℕ) (xs : List α),
+      ((List.range count).map fun m => f (index + m) ((xs.drop m).take 3)) =
+        triplesFrom f index count xs := by
+  intro count
+  induction count with
+  | zero => intro index xs; rfl
+  | succ count ih =>
+    intro index xs
+    rw [List.range_succ_eq_map, List.map_cons, List.map_map, triplesFrom, ← ih (index + 1) xs.tail]
+    simp [Function.comp_def, Nat.add_assoc, Nat.add_comm 1]
+
+theorem getD_take_drop {α : Type*} [Zero α] (xs : List α) (m k : ℕ) (h : k < 3) :
+    ((xs.drop m).take 3).getD k 0 = xs.getD (m + k) 0 := by
+  simp [List.getD_eq_getElem?_getD, h]
+
+section Ordered
+
+variable {α : Type*} [Field α] [LinearOrder α]
+
+/-- The middle of a run of three values is a peak: it is at least the limit and above the
+values either side of it. -/
+def IsPeakIn (limit : α) (run : List α) : Prop :=
+  run.length = 3 ∧ limit ≤ run.getD 1 0 ∧ run.getD 0 0 < run.getD 1 0 ∧ run.getD 2 0 < run.getD 1 0
+
+instance (limit : α) (run : List α) : Decidable (IsPeakIn limit run) := by
+  unfold IsPeakIn
+  infer_instance
+
+/-- The amplitude that `peakAmplitude` gives the middle of a run of three values. -/
+def amplitudeIn (limit : α) (_ : ℕ) (run : List α) : α :=
+  if IsPeakIn limit run then
+    run.getD 1 0 - 1 / 4 * (run.getD 0 0 - run.getD 2 0) *
+      vertexOffset (run.getD 0 0) (run.getD 1 0) (run.getD 2 0)
+  else 0
+
+/-- The frequency that `peakFrequency` gives the middle of a run of three values, the bin `n`. -/
+def frequencyIn (spacing limit : α) (n : ℕ) (run : List α) : α :=
+  if IsPeakIn limit run then
+    spacing * ((n : α) + vertexOffset (run.getD 0 0) (run.getD 1 0) (run.getD 2 0))
+  else emptyFrequency
+
+theorem isPeakAt_succ (xs : List α) (limit : α) (m : ℕ) :
+    IsPeakAt xs limit (m + 1) ↔ IsPeakIn limit ((xs.drop m).take 3) := by
+  unfold IsPeakAt IsPeakIn
+  rw [getD_take_drop xs m 0 (by norm_num), getD_take_drop xs m 1 (by norm_num),
+    getD_take_drop xs m 2 (by norm_num)]
+  simp only [List.length_take, List.length_drop, Nat.add_sub_cancel, Nat.add_zero]
+  constructor
+  · rintro ⟨_, inside, rest⟩
+    exact ⟨by omega, rest⟩
+  · rintro ⟨inside, rest⟩
+    exact ⟨by omega, by omega, rest⟩
+
+theorem peakAmplitude_succ (xs : List α) (limit : α) (m : ℕ) :
+    peakAmplitude xs limit (m + 1) = amplitudeIn limit (m + 1) ((xs.drop m).take 3) := by
+  unfold peakAmplitude amplitudeIn
+  simp only [isPeakAt_succ, getD_take_drop xs m 0 (by norm_num),
+    getD_take_drop xs m 1 (by norm_num), getD_take_drop xs m 2 (by norm_num), Nat.add_sub_cancel,
+    Nat.add_zero]
+
+theorem peakFrequency_succ (xs : List α) (spacing limit : α) (m : ℕ) :
+    peakFrequency xs spacing limit (m + 1) =
+      frequencyIn spacing limit (m + 1) ((xs.drop m).take 3) := by
+  unfold peakFrequency frequencyIn
+  simp only [isPeakAt_succ, getD_take_drop xs m 0 (by norm_num),
+    getD_take_drop xs m 1 (by norm_num), getD_take_drop xs m 2 (by norm_num), Nat.add_sub_cancel,
+    Nat.add_zero]
+
+/-- The peak spectrum for a limit that is given, by one walk of the list for the amplitudes and
+one for the frequencies. The first bin has no coefficient before it, so it has no peak. -/
+def peakSpectrumWalked (xs : List α) (spacing limit : α) : List α :=
+  match xs.length with
+  | 0 => []
+  | count + 1 =>
+    (0 :: triplesFrom (amplitudeIn limit) 1 count xs) ++
+      (emptyFrequency :: triplesFrom (frequencyIn spacing limit) 1 count xs)
+
+theorem peakSpectrum_eq_walked (xs : List α) (spacing threshold : α) :
+    peakSpectrum xs spacing threshold = peakSpectrumWalked xs spacing (peakLimit xs threshold) := by
+  have first (limit : α) : ¬IsPeakAt xs limit 0 := fun h => absurd h.1 (by norm_num)
+  unfold peakSpectrum peakSpectrumWalked
+  cases xs.length with
+  | zero => rfl
+  | succ count =>
+    simp only [List.range_succ_eq_map, List.map_cons, List.map_map, Function.comp_def,
+      peakAmplitude_succ, peakFrequency_succ]
+    rw [← map_range_eq_triplesFrom, ← map_range_eq_triplesFrom]
+    simp [peakAmplitude, peakFrequency, first, Nat.add_comm 1]
+
+end Ordered
+
+/-- The limit of a series of doubles, from the largest of zero and its values after the first:
+a value that is among them and that none of them is above. -/
+theorem peakLimit_eq_of_rat {qs : List ℚ} {highest : ℚ} (threshold : ℚ)
+    (hmem : highest ∈ (0 : ℚ) :: qs.drop 1) (hub : ∀ y ∈ (0 : ℚ) :: qs.drop 1, y ≤ highest) :
+    peakLimit qs threshold = threshold / 100 * highest := by
+  have largest : max 0 (highestValue ((qs.drop 1).map (↑) : List ℝ)) = (highest : ℝ) := by
+    apply le_antisymm
+    · apply max_le
+      · exact_mod_cast hub 0 List.mem_cons_self
+      · by_cases empty : ((qs.drop 1).map (↑) : List ℝ) = []
+        · rw [empty]
+          show (0 : ℝ) ≤ highest
+          exact_mod_cast hub 0 List.mem_cons_self
+        · obtain ⟨r, hr, same⟩ := List.mem_map.mp (highestValue_mem empty)
+          rw [← same]
+          exact_mod_cast hub r (List.mem_cons_of_mem _ hr)
+    · rcases List.mem_cons.mp hmem with zero | among
+      · rw [zero]
+        exact_mod_cast le_max_left _ _
+      · exact le_trans (le_highestValue (List.mem_map.mpr ⟨highest, among, rfl⟩)) (le_max_right _ _)
+  have cast : ((peakLimit qs threshold : ℚ) : ℝ) = ((threshold / 100 * highest : ℚ) : ℝ) := by
+    rw [← peakLimit_cast]
+    unfold peakLimit
+    rw [← List.map_drop, largest]
+    push_cast
+    rfl
+  exact_mod_cast cast
+
+/-- The peak spectrum of a series of doubles is the one that the walk gives with the limit of
+the series, stated by the largest of zero and its values after the first. -/
+theorem peakSpectrum_cast_walked (xs : List ℚ) (spacing threshold : ℚ) {highest : ℚ}
+    (hmem : highest ∈ (0 : ℚ) :: xs.drop 1) (hub : ∀ y ∈ (0 : ℚ) :: xs.drop 1, y ≤ highest) :
+    peakSpectrum (xs.map (↑) : List ℝ) (spacing : ℝ) (threshold : ℝ) =
+      (peakSpectrumWalked xs spacing (threshold / 100 * highest)).map (↑) := by
+  rw [peakSpectrum_cast, peakSpectrum_eq_walked, peakLimit_eq_of_rat threshold hmem hub]
+
+/-!
 ## The level law
 
 The level of the data moves each coefficient and the amplitude of each peak, and leaves the
