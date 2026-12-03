@@ -330,7 +330,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_ANGULAR_SECOND_MOMENT] = {.exception = UNSTATED},
     [XTRACT_INVERSE_DIFFERENCE_MOMENT] = {.exception = UNSTATED},
     [XTRACT_LOCAL_BINARY_PATTERNS] = {.exception = UNSTATED},
-    [XTRACT_LAST_N] = {.exception = UNSTATED},
+    [XTRACT_LAST_N] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_MAGNITUDE_SPECTRUM] = {.exception = UNSTATED},
     [XTRACT_POWER_SPECTRUM] = {.exception = UNSTATED},
     [XTRACT_LOG_SPECTRUM] = {.exception = UNSTATED},
