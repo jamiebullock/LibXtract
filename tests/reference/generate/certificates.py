@@ -468,6 +468,14 @@ def adds_exactly(terms):
     return all(is_double(term) for term in terms) and sum(abs(term) for term in terms) <= 2**53 * unit
 
 
+def mean_is_exact(values):
+    """Whether the library's mean of the fractions is their mean: they add
+    without rounding, and the sum over their count is a double that the
+    product of the sum and the reciprocal of the count rounds to as well."""
+    mean = sum(values) / len(values)
+    return adds_exactly(values) and is_double(mean) and float(sum(values)) * (1.0 / len(values)) == mean
+
+
 def exact_sum(what, terms):
     """Why the terms add without rounding, for terms that `adds_exactly`
     is true of. A unit below 2^-64 is written as a power of two."""
