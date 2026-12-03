@@ -9,16 +9,97 @@
   "records": [
     {
       "feature": "f0",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "sample_rate": 44100
+      },
+      "varies": "nothing",
+      "expected": [
+        15013.556820485168
+      ],
+      "tolerance": {
+        "relative": 1.89e-14,
+        "reason": "170 roundings, each within 2^-53 relatively: the library rounds the products of the largest magnitude by 0.8 and by 0.3, and each of its differences, sums and quotients; the rounding of each of its operations, carried through them from the exact values, moves the result by at most 169 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.f0_positive_1024_seed_1"
+    },
+    {
+      "feature": "f0",
+      "data": "signed_1024_seed_2",
+      "arguments": {
+        "sample_rate": 44100
+      },
+      "varies": "sign",
+      "expected": [
+        8875.630343549896
+      ],
+      "tolerance": {
+        "relative": 1.16e-14,
+        "reason": "104 roundings, each within 2^-53 relatively: the library rounds the products of the largest magnitude by 0.8 and by 0.3, and each of its differences, sums and quotients; the rounding of each of its operations, carried through them from the exact values, moves the result by at most 103 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.f0_signed_1024_seed_2"
+    },
+    {
+      "feature": "f0",
+      "data": "positive_4096_seed_3",
+      "arguments": {
+        "sample_rate": 44100
+      },
+      "varies": "count_large",
+      "expected": [
+        14723.659535942426
+      ],
+      "tolerance": {
+        "relative": 7.63e-14,
+        "reason": "687 roundings, each within 2^-53 relatively: the library rounds the products of the largest magnitude by 0.8 and by 0.3, and each of its differences, sums and quotients; the rounding of each of its operations, carried through them from the exact values, moves the result by at most 686 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.f0_positive_4096_seed_3"
+    },
+    {
+      "feature": "f0",
+      "data": "positive_1024_seed_1_times_65536",
+      "arguments": {
+        "sample_rate": 44100
+      },
+      "varies": "level_up",
+      "expected": [
+        15013.556820485168
+      ],
+      "tolerance": {
+        "relative": 1.89e-14,
+        "reason": "170 roundings, each within 2^-53 relatively: the library rounds the products of the largest magnitude by 0.8 and by 0.3, and each of its differences, sums and quotients; the rounding of each of its operations, carried through them from the exact values, moves the result by at most 169 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.f0_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "f0",
+      "data": "positive_1024_seed_1_over_65536",
+      "arguments": {
+        "sample_rate": 44100
+      },
+      "varies": "level_down",
+      "expected": [
+        15013.556820485168
+      ],
+      "tolerance": {
+        "relative": 1.89e-14,
+        "reason": "170 roundings, each within 2^-53 relatively: the library rounds the products of the largest magnitude by 0.8 and by 0.3, and each of its differences, sums and quotients; the rounding of each of its operations, carried through them from the exact values, moves the result by at most 169 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.f0_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "f0",
       "data": "sixteen_whole_numbers_of_period_5",
       "arguments": {
         "sample_rate": 8000
       },
+      "varies": "count_small",
       "expected": [
         1623.1884057971015
       ],
       "tolerance": {
         "relative": 4.45e-16,
-        "reason": "4 roundings, each within 2^-53 relatively: the largest magnitude is 10, its products by 0.8 and 0.3 are the doubles 8 and 3, and every difference and every sum is a whole number; the quotient of the two sums, the addition of the lag and the division move the result by at most 3 times its rounding; and the expected value"
+        "reason": "4 roundings, each within 2^-53 relatively: the largest magnitude is 10, its products by 0.8 and 0.3 are the doubles 8 and 3, and every difference and every sum is a double; the quotient of the two sums, the addition of the lag and the division move the result by at most 3 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.f0_sixteen_whole_numbers_of_period_5"
     },
@@ -28,6 +109,7 @@
       "arguments": {
         "sample_rate": 44100
       },
+      "varies": "count_small",
       "expected": [
         3997.335630621046
       ],
@@ -36,6 +118,22 @@
         "reason": "6 roundings, each within 2^-53 relatively: the library rounds the products of the largest magnitude by 0.8 and by 0.3, and each of its differences, sums and quotients; the rounding of each of its operations, carried through them from the exact values, moves the result by at most 5 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.f0_tenths_of_period_11_cycle"
+    },
+    {
+      "feature": "f0",
+      "data": "six_values_with_sums_one_unit_apart",
+      "arguments": {
+        "sample_rate": 8000
+      },
+      "varies": "threshold",
+      "expected": [
+        2666.666666666667
+      ],
+      "tolerance": {
+        "relative": 4.45e-16,
+        "reason": "4 roundings, each within 2^-53 relatively: the largest magnitude is 10, its products by 0.8 and 0.3 are the doubles 8 and 3, and every difference and every sum is a double; the quotient of the two sums, the addition of the lag and the division move the result by at most 3 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.f0_six_values_with_sums_one_unit_apart"
     },
     {
       "feature": "midicent",
@@ -56,6 +154,7 @@
       "arguments": {
         "frequency": 8.175
       },
+      "varies": "threshold",
       "expected": [
         0.0
       ],
@@ -64,6 +163,21 @@
         "reason": "no rounding: the result is a whole number of cents; the sum that the library rounds to it is within 0.4 of it, and logarithms that are right to six digits move that sum by less than 0.1; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.midicent_within_half_a_cent_below_0_cents"
+    },
+    {
+      "feature": "midicent",
+      "arguments": {
+        "frequency": 12546.0
+      },
+      "varies": "threshold",
+      "expected": [
+        12700.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is a whole number of cents; the sum that the library rounds to it is within 0.4 of it, and logarithms that are right to six digits move that sum by less than 0.1; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.midicent_within_half_a_cent_above_12700_cents"
     }
   ]
 }
