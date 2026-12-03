@@ -9,18 +9,222 @@
   "records": [
     {
       "feature": "chroma",
+      "data": "spectrum_512_bins_seed_4",
+      "arguments": {
+        "tuning": 440,
+        "lowest": 0,
+        "highest": 0
+      },
+      "varies": "nothing",
+      "expected": [
+        0.8997874278773155,
+        0.8221606437898573,
+        0.8043197692074097,
+        0.9589280291527482,
+        1.0,
+        0.7617294260552687,
+        0.5790312784694807,
+        0.5675296082599454,
+        0.7545551169146675,
+        0.7177725478287276,
+        0.7310203461888855,
+        0.8819845126024901
+      ],
+      "tolerance": {
+        "relative": 1.32e-14,
+        "reason": "118 roundings, each within 2^-53 relatively: the additions of the coefficients of a class, of one sign, in any order, those of the largest sum, and the division, each in proportion to its share; the roundings of the place of a bin among the semitones leave every bin in its class; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.chroma_spectrum_512_bins_seed_4"
+    },
+    {
+      "feature": "chroma",
+      "data": "spectrum_2048_bins_seed_5",
+      "arguments": {
+        "tuning": 440,
+        "lowest": 0,
+        "highest": 0
+      },
+      "varies": "count_large",
+      "expected": [
+        0.8549705775139301,
+        0.8149941849363814,
+        0.8800621430679234,
+        0.8803051606519815,
+        1.0,
+        0.5828950337620858,
+        0.5457740977972192,
+        0.5794667499869812,
+        0.5554427259629572,
+        0.6759013348608724,
+        0.6871061813258346,
+        0.6906038986963843
+      ],
+      "tolerance": {
+        "relative": 5.09e-14,
+        "reason": "458 roundings, each within 2^-53 relatively: the additions of the coefficients of a class, of one sign, in any order, those of the largest sum, and the division, each in proportion to its share; the roundings of the place of a bin among the semitones leave every bin in its class; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.chroma_spectrum_2048_bins_seed_5"
+    },
+    {
+      "feature": "chroma",
+      "data": "flat_spectrum_512_bins",
+      "arguments": {
+        "tuning": 440,
+        "lowest": 0,
+        "highest": 0
+      },
+      "varies": "constant",
+      "expected": [
+        0.8305084745762712,
+        0.7288135593220338,
+        0.9152542372881356,
+        0.8305084745762712,
+        1.0,
+        0.6610169491525424,
+        0.5084745762711864,
+        0.559322033898305,
+        0.5932203389830508,
+        0.6949152542372882,
+        0.6610169491525424,
+        0.6779661016949152
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the coefficients of every class add without rounding in any order; the division by the largest sum; the roundings of the place of a bin among the semitones leave every bin in its class; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.chroma_flat_spectrum_512_bins"
+    },
+    {
+      "feature": "chroma",
+      "data": "spectrum_512_bins_seed_4_times_65536",
+      "arguments": {
+        "tuning": 440,
+        "lowest": 0,
+        "highest": 0
+      },
+      "varies": "level_up",
+      "expected": [
+        0.8997874278773155,
+        0.8221606437898573,
+        0.8043197692074097,
+        0.9589280291527482,
+        1.0,
+        0.7617294260552687,
+        0.5790312784694807,
+        0.5675296082599454,
+        0.7545551169146675,
+        0.7177725478287276,
+        0.7310203461888855,
+        0.8819845126024901
+      ],
+      "tolerance": {
+        "relative": 1.32e-14,
+        "reason": "118 roundings, each within 2^-53 relatively: the additions of the coefficients of a class, of one sign, in any order, those of the largest sum, and the division, each in proportion to its share; the roundings of the place of a bin among the semitones leave every bin in its class; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.chroma_spectrum_512_bins_seed_4_times_65536"
+    },
+    {
+      "feature": "chroma",
+      "data": "spectrum_512_bins_seed_4_over_65536",
+      "arguments": {
+        "tuning": 440,
+        "lowest": 0,
+        "highest": 0
+      },
+      "varies": "level_down",
+      "expected": [
+        0.8997874278773155,
+        0.8221606437898573,
+        0.8043197692074097,
+        0.9589280291527482,
+        1.0,
+        0.7617294260552687,
+        0.5790312784694807,
+        0.5675296082599454,
+        0.7545551169146675,
+        0.7177725478287276,
+        0.7310203461888855,
+        0.8819845126024901
+      ],
+      "tolerance": {
+        "relative": 1.32e-14,
+        "reason": "118 roundings, each within 2^-53 relatively: the additions of the coefficients of a class, of one sign, in any order, those of the largest sum, and the division, each in proportion to its share; the roundings of the place of a bin among the semitones leave every bin in its class; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.chroma_spectrum_512_bins_seed_4_over_65536"
+    },
+    {
+      "feature": "chroma",
+      "data": "spectrum_of_one_bin",
+      "arguments": {
+        "tuning": 440,
+        "lowest": 0,
+        "highest": 0
+      },
+      "varies": "count_least",
+      "expected": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 1.12e-16,
+        "reason": "1 roundings, each within 2^-53 relatively: the coefficients of every class add without rounding in any order; the division by the largest sum; the roundings of the place of a bin among the semitones leave every bin in its class; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.chroma_spectrum_of_one_bin"
+    },
+    {
+      "feature": "chroma",
+      "data": "spectrum_with_the_least_amplitude_sum",
+      "arguments": {
+        "tuning": 440,
+        "lowest": 0,
+        "highest": 0
+      },
+      "varies": "threshold",
+      "expected": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 1.12e-16,
+        "reason": "1 roundings, each within 2^-53 relatively: the coefficients of every class add without rounding in any order; the division by the largest sum; the roundings of the place of a bin among the semitones leave every bin in its class; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.chroma_spectrum_with_the_least_amplitude_sum"
+    },
+    {
+      "feature": "chroma",
       "data": "eight_bins_with_four_an_octave_apart",
       "arguments": {
         "tuning": 440,
-        "lowest": 110,
-        "highest": 880
+        "lowest": 0,
+        "highest": 0
       },
+      "varies": "count_small",
       "expected": [
-        0.6666666666666666,
-        0.0,
-        0.0,
-        0.0,
         0.25,
+        0.0,
+        0.0,
+        0.0,
+        0.09375,
         0.0,
         0.0,
         0.0,
@@ -30,10 +234,10 @@
         0.0
       ],
       "tolerance": {
-        "relative": 2.23e-16,
-        "reason": "2 roundings, each within 2^-53 relatively: every coefficient is a multiple of 1/4, so each sum is exact; the division by the largest sum; every bin is further than a thousandth of a semitone from the boundary of its class, where logarithms that are right to six digits place it; and the expected value"
+        "relative": 1.12e-16,
+        "reason": "1 roundings, each within 2^-53 relatively: the coefficients of every class add without rounding in any order; the division by the largest sum; the roundings of the place of a bin among the semitones leave every bin in its class; the expected value is exact"
       },
-      "call": "theorem XtractSpec.Records.chroma_eight_bins_with_four_an_octave_apart"
+      "call": "theorem XtractSpec.Records.chroma_eight_bins_with_four_an_octave_apart_with_no_limit"
     },
     {
       "feature": "chroma",
@@ -43,6 +247,8 @@
         "lowest": 0,
         "highest": 0
       },
+      "varies": "setting",
+      "setting": "tuning",
       "expected": [
         0.9099999999999999,
         0.45,
@@ -59,9 +265,128 @@
       ],
       "tolerance": {
         "relative": 1.56e-15,
-        "reason": "14 roundings, each within 2^-53 relatively: the additions of the coefficients of a class, of one sign, in any order, those of the largest sum, and the division, each in proportion to its share; every bin is further than a thousandth of a semitone from the boundary of its class, where logarithms that are right to six digits place it; and the expected value"
+        "reason": "14 roundings, each within 2^-53 relatively: the additions of the coefficients of a class, of one sign, in any order, those of the largest sum, and the division, each in proportion to its share; the roundings of the place of a bin among the semitones leave every bin in its class; and the expected value"
       },
       "call": "theorem XtractSpec.Records.chroma_sixty_four_bins_from_0_hz"
+    },
+    {
+      "feature": "chroma",
+      "data": "eight_bins_with_four_an_octave_apart",
+      "arguments": {
+        "tuning": 2.2250738585072014e-308,
+        "lowest": 0,
+        "highest": 0
+      },
+      "varies": "setting",
+      "setting": "tuning",
+      "expected": [
+        0.0,
+        0.09375,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.25,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 1.12e-16,
+        "reason": "1 roundings, each within 2^-53 relatively: the coefficients of every class add without rounding in any order; the division by the largest sum; the roundings of the place of a bin among the semitones leave every bin in its class; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.chroma_eight_bins_with_four_an_octave_apart_at_the_least_tuning"
+    },
+    {
+      "feature": "chroma",
+      "data": "eight_bins_with_four_an_octave_apart",
+      "arguments": {
+        "tuning": 440,
+        "lowest": 220,
+        "highest": 0
+      },
+      "varies": "setting",
+      "setting": "lowest",
+      "expected": [
+        0.26666666666666666,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the coefficients of every class add without rounding in any order; the division by the largest sum; the roundings of the place of a bin among the semitones leave every bin in its class; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.chroma_eight_bins_with_four_an_octave_apart_from_220_hz"
+    },
+    {
+      "feature": "chroma",
+      "data": "eight_bins_with_four_an_octave_apart",
+      "arguments": {
+        "tuning": 440,
+        "lowest": 0,
+        "highest": 880
+      },
+      "varies": "setting",
+      "setting": "highest",
+      "expected": [
+        0.6666666666666666,
+        0.0,
+        0.0,
+        0.0,
+        0.25,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the coefficients of every class add without rounding in any order; the division by the largest sum; the roundings of the place of a bin among the semitones leave every bin in its class; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.chroma_eight_bins_with_four_an_octave_apart_to_880_hz"
+    },
+    {
+      "feature": "chroma",
+      "data": "eight_bins_with_four_an_octave_apart",
+      "arguments": {
+        "tuning": 440,
+        "lowest": 110,
+        "highest": 880
+      },
+      "varies": "threshold",
+      "expected": [
+        0.6666666666666666,
+        0.0,
+        0.0,
+        0.0,
+        0.25,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the coefficients of every class add without rounding in any order; the division by the largest sum; the roundings of the place of a bin among the semitones leave every bin in its class; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.chroma_eight_bins_with_four_an_octave_apart"
     }
   ]
 }
