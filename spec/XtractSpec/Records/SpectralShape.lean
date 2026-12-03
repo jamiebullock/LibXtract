@@ -26,6 +26,7 @@ import XtractSpec.Records.Series.spectrum_512_bins_seed_4_over_65536
 import XtractSpec.Records.Series.spectrum_2048_bins_seed_5
 import XtractSpec.Records.Series.spectrum_with_the_least_amplitude_sum
 import XtractSpec.Records.Series.spectrum_with_the_least_frequency_spread
+import XtractSpec.Records.Series.spectrum_of_two_bins_at_adjacent_frequencies
 
 /-!
 # Certified values of the features of the shape of a spectrum
@@ -795,7 +796,11 @@ theorem spectral_slope_spectrum_with_the_least_amplitude_sum :
   within_of_rat (spectralSlope_cast _) (by decide +kernel)
 
 theorem spectral_slope_spectrum_with_the_least_frequency_spread :
-    spectralSlope (spectrum_with_the_least_frequency_spread.map (↑) : List ℝ) = ((35184372088832 : ℚ) : ℝ) :=
+    spectralSlope (spectrum_with_the_least_frequency_spread.map (↑) : List ℝ) = ((112472844863579909570263462692149546471742427957547915827518889315295939516787196757976017152597271428748022765838022378080206651387357492225212879521629096378368 : ℚ) : ℝ) :=
+  eq_of_rat (spectralSlope_cast _) (by decide +kernel)
+
+theorem spectral_slope_spectrum_of_two_bins_at_adjacent_frequencies :
+    spectralSlope (spectrum_of_two_bins_at_adjacent_frequencies.map (↑) : List ℝ) = ((35184372088832 : ℚ) : ℝ) :=
   eq_of_rat (spectralSlope_cast _) (by decide +kernel)
 
 end XtractSpec.Records

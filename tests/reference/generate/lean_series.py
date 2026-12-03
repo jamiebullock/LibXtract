@@ -29,8 +29,10 @@ double above 0 that the script that reads a series accepts, and one of two
 bins 128 Hz apart with an amplitude of 1 in the first and of 2^-740 in the
 second, whose standard deviation is 2^-363, one of two bins 2^-200 Hz apart
 with amplitudes of 2^240 and of 2^-240, whose third and fourth moments about
-the first are below the least double, and one of two bins whose frequencies
-are 100 Hz and the next double above it.
+the first are below the least double, one of two bins whose frequencies are
+100 Hz and the next double above it, and one of two bins at 0 Hz and 2^-536
+Hz, whose squared deviations from their mean sum to 2^-1073, the least sum
+above 0 that two frequencies have.
 
 A harmonic spectrum is the amplitudes of its bins, then their frequencies,
 and a bin that holds no harmonic is empty, with an amplitude of 0 and a
@@ -143,8 +145,10 @@ SERIES[SMALL_MOMENTS] = (
     0,
 )
 
+ADJACENT = "spectrum_of_two_bins_at_adjacent_frequencies"
 LEAST_SPREAD = "spectrum_with_the_least_frequency_spread"
-SERIES[LEAST_SPREAD] = (["1", "3", "100", repr(math.nextafter(100.0, math.inf))], [], 0)
+SERIES[ADJACENT] = (["1", "3", "100", repr(math.nextafter(100.0, math.inf))], [], 0)
+SERIES[LEAST_SPREAD] = (["1", "3", "0", repr(float.fromhex("0x1p-536"))], [], 0)
 
 # The bins from one harmonic to the next
 HARMONIC_SPACING = 4

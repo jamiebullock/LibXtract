@@ -52,6 +52,7 @@ from fractions import Fraction
 
 from certificates import ROUNDING, Certificates, adds_exactly, cast, exact_sum, is_double, rounded_up
 from lean_series import (
+    ADJACENT,
     CONSTANT,
     FLAT_HARMONICS,
     FLAT_SPECTRUM,
@@ -157,6 +158,7 @@ SLOPE_VARIATIONS = {
     # the frequencies
     LEAST_AMPLITUDE: "threshold",
     LEAST_SPREAD: "threshold",
+    ADJACENT: "count_small",
 }
 DEFAULT_PERCENT = 95.0
 

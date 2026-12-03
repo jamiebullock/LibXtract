@@ -4082,9 +4082,14 @@ static const double series_falling_spectrum_64_bins_prefix[128] = {
 static const xttest_reference_series series_falling_spectrum_64_bins = {.name = "falling_spectrum_64_bins", .prefix = series_falling_spectrum_64_bins_prefix, .prefix_count = 128, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
 static const double series_spectrum_with_the_least_frequency_spread_prefix[4] = {
-    1.0, 3.0, 100.0, 100.00000000000001};
+    1.0, 3.0, 0.0, 4.445517498970155e-162};
 
 static const xttest_reference_series series_spectrum_with_the_least_frequency_spread = {.name = "spectrum_with_the_least_frequency_spread", .prefix = series_spectrum_with_the_least_frequency_spread_prefix, .prefix_count = 4, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
+static const double series_spectrum_of_two_bins_at_adjacent_frequencies_prefix[4] = {
+    1.0, 3.0, 100.0, 100.00000000000001};
+
+static const xttest_reference_series series_spectrum_of_two_bins_at_adjacent_frequencies = {.name = "spectrum_of_two_bins_at_adjacent_frequencies", .prefix = series_spectrum_of_two_bins_at_adjacent_frequencies_prefix, .prefix_count = 4, .cycle = NULL, .cycle_count = 0, .repeats = 0};
 
 static const double series_offset_1e7_integers_prefix[3] = {
     10000001.0, 10000003.0, 10000002.0};
@@ -5337,7 +5342,8 @@ static const double expected_lean_spectral_shape_56[] = {-7.0399156555279178e-10
 static const double expected_lean_spectral_shape_57[] = {-7.0399156555279178e-10};
 static const double expected_lean_spectral_shape_58[] = {-8.2762262937890845e-10};
 static const double expected_lean_spectral_shape_59[] = {-0.01};
-static const double expected_lean_spectral_shape_60[] = {35184372088832.0};
+static const double expected_lean_spectral_shape_60[] = {1.1247284486357991e+161};
+static const double expected_lean_spectral_shape_61[] = {35184372088832.0};
 
 static const xttest_reference_record records_lean_spectral_shape[] = {
     {.feature = XTRACT_TRISTIMULUS_1, .series = &series_harmonic_spectrum_with_a_zero, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = expected_lean_spectral_shape_0, .expected_count = 1, .tolerance = 0.0},
@@ -5401,9 +5407,10 @@ static const xttest_reference_record records_lean_spectral_shape[] = {
     {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_spectrum_2048_bins_seed_5, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = expected_lean_spectral_shape_58, .expected_count = 1, .tolerance = 4.7600000000000002e-11},
     {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_spectrum_with_the_least_amplitude_sum, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = expected_lean_spectral_shape_59, .expected_count = 1, .tolerance = 2.2300000000000002e-16},
     {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_spectrum_with_the_least_frequency_spread, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = expected_lean_spectral_shape_60, .expected_count = 1, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_spectrum_of_two_bins_at_adjacent_frequencies, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = expected_lean_spectral_shape_61, .expected_count = 1, .tolerance = 0.0},
 };
 
-static const xttest_reference_source source_lean_spectral_shape = {.id = "lean_spectral_shape", .name = "Theorems about the definitions of the features of the shape of a spectrum, checked by Lean", .level = 3, .record_count = 61, .records = records_lean_spectral_shape};
+static const xttest_reference_source source_lean_spectral_shape = {.id = "lean_spectral_shape", .name = "Theorems about the definitions of the features of the shape of a spectrum, checked by Lean", .level = 3, .record_count = 62, .records = records_lean_spectral_shape};
 
 static const double expected_lean_statistics_0[] = {10000002.0};
 static const double arguments_lean_statistics_1[] = {10000002.0};

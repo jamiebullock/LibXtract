@@ -835,13 +835,26 @@
       "data": "spectrum_with_the_least_frequency_spread",
       "varies": "threshold",
       "expected": [
-        35184372088832.0
+        1.1247284486357991e+161
       ],
       "tolerance": {
         "relative": 0.0,
         "reason": "no rounding: the offset of every frequency from the first, the sum and the mean of the offsets, the sum and the mean of the coefficients, every deviation from a mean, every product and every square of the deviations and their two sums, the reciprocal of the sum of the coefficients and its product with the sum of the products are doubles, so every operation before the division by the sum of the squared deviations is exact; the quotient is a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.spectral_slope_spectrum_with_the_least_frequency_spread"
+    },
+    {
+      "feature": "spectral_slope",
+      "data": "spectrum_of_two_bins_at_adjacent_frequencies",
+      "varies": "count_small",
+      "expected": [
+        35184372088832.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the offset of every frequency from the first, the sum and the mean of the offsets, the sum and the mean of the coefficients, every deviation from a mean, every product and every square of the deviations and their two sums, the reciprocal of the sum of the coefficients and its product with the sum of the products are doubles, so every operation before the division by the sum of the squared deviations is exact; the quotient is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.spectral_slope_spectrum_of_two_bins_at_adjacent_frequencies"
     }
   ]
 }
