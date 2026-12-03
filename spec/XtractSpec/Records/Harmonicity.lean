@@ -5,6 +5,12 @@
  -/
 import XtractSpec.Certificate
 import XtractSpec.Harmonicity
+import XtractSpec.Records.Series.spectrum_512_bins_seed_4
+import XtractSpec.Records.Series.spectrum_2048_bins_seed_5
+import XtractSpec.Records.Series.spectrum_512_bins_seed_4_times_65536
+import XtractSpec.Records.Series.spectrum_512_bins_seed_4_over_65536
+import XtractSpec.Records.Series.flat_spectrum_512_bins
+import XtractSpec.Records.Series.spectrum_of_one_bin
 
 /-!
 # Certified values of the features that measure partials against a fundamental
@@ -13,10 +19,61 @@ Written by `tests/reference/generate/lean_harmonicity.py` with the records of
 `tests/reference/values/lean_harmonicity.json`. Each list is the series of
 that name in `tests/reference/series`, in the form it has there: its prefix,
 then its cycle taken a number of times. Every value is the double nearest the
-stored decimal. Each theorem is about the expected value of one record.
+stored decimal. A series that other modules take too is in a module of its
+name in `Series`. Each theorem is about the expected value of one record.
 -/
 
 namespace XtractSpec.Records
+
+theorem spectral_inharmonicity_spectrum_512_bins_seed_4 :
+    |spectralInharmonicity (spectrum_512_bins_seed_4.map (↑) : List ℝ) ((440 : ℚ) : ℝ) - ((4544337876634715 / 9007199254740992 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  within_of_rat (spectralInharmonicity_cast _ _) (by decide +kernel)
+
+theorem noisiness_spectrum_512_bins_seed_4 :
+    |noisiness (spectrum_512_bins_seed_4.map (↑) : List ℝ) ((440 : ℚ) : ℝ) ((3602879701896397 / 36028797018963968 : ℚ) : ℝ) - ((3928300095488405 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  within_of_rat (noisiness_cast _ _ _) (by decide +kernel)
+
+set_option maxRecDepth 32768 in
+theorem spectral_inharmonicity_spectrum_2048_bins_seed_5 :
+    |spectralInharmonicity (spectrum_2048_bins_seed_5.map (↑) : List ℝ) ((440 : ℚ) : ℝ) - ((4549263213438219 / 9007199254740992 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  within_of_rat (spectralInharmonicity_cast _ _) (by decide +kernel)
+
+set_option maxRecDepth 32768 in
+theorem noisiness_spectrum_2048_bins_seed_5 :
+    |noisiness (spectrum_2048_bins_seed_5.map (↑) : List ℝ) ((440 : ℚ) : ℝ) ((3602879701896397 / 36028797018963968 : ℚ) : ℝ) - ((4306221256014839 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  within_of_rat (noisiness_cast _ _ _) (by decide +kernel)
+
+theorem spectral_inharmonicity_spectrum_512_bins_seed_4_times_65536 :
+    |spectralInharmonicity (spectrum_512_bins_seed_4_times_65536.map (↑) : List ℝ) ((440 : ℚ) : ℝ) - ((4544337876634715 / 9007199254740992 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  within_of_rat (spectralInharmonicity_cast _ _) (by decide +kernel)
+
+theorem noisiness_spectrum_512_bins_seed_4_times_65536 :
+    |noisiness (spectrum_512_bins_seed_4_times_65536.map (↑) : List ℝ) ((440 : ℚ) : ℝ) ((3602879701896397 / 36028797018963968 : ℚ) : ℝ) - ((3928300095488405 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  within_of_rat (noisiness_cast _ _ _) (by decide +kernel)
+
+theorem spectral_inharmonicity_spectrum_512_bins_seed_4_over_65536 :
+    |spectralInharmonicity (spectrum_512_bins_seed_4_over_65536.map (↑) : List ℝ) ((440 : ℚ) : ℝ) - ((4544337876634715 / 9007199254740992 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  within_of_rat (spectralInharmonicity_cast _ _) (by decide +kernel)
+
+theorem noisiness_spectrum_512_bins_seed_4_over_65536 :
+    |noisiness (spectrum_512_bins_seed_4_over_65536.map (↑) : List ℝ) ((440 : ℚ) : ℝ) ((3602879701896397 / 36028797018963968 : ℚ) : ℝ) - ((3928300095488405 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  within_of_rat (noisiness_cast _ _ _) (by decide +kernel)
+
+theorem spectral_inharmonicity_flat_spectrum_512_bins :
+    |spectralInharmonicity (flat_spectrum_512_bins.map (↑) : List ℝ) ((440 : ℚ) : ℝ) - ((140465227862877 / 281474976710656 : ℚ) : ℝ)| ≤ ((1 / 36028797018963968 : ℚ) : ℝ) :=
+  within_of_rat (spectralInharmonicity_cast _ _) (by decide +kernel)
+
+theorem noisiness_flat_spectrum_512_bins :
+    noisiness (flat_spectrum_512_bins.map (↑) : List ℝ) ((440 : ℚ) : ℝ) ((3602879701896397 / 36028797018963968 : ℚ) : ℝ) = ((231 / 256 : ℚ) : ℝ) :=
+  eq_of_rat (noisiness_cast _ _ _) (by decide +kernel)
+
+theorem spectral_inharmonicity_spectrum_of_one_bin :
+    spectralInharmonicity (spectrum_of_one_bin.map (↑) : List ℝ) ((80 : ℚ) : ℝ) = ((1 / 2 : ℚ) : ℝ) :=
+  eq_of_rat (spectralInharmonicity_cast _ _) (by decide +kernel)
+
+theorem noisiness_spectrum_of_one_bin :
+    noisiness (spectrum_of_one_bin.map (↑) : List ℝ) ((80 : ℚ) : ℝ) ((3602879701896397 / 36028797018963968 : ℚ) : ℝ) = ((1 : ℚ) : ℝ) :=
+  eq_of_rat (noisiness_cast _ _ _) (by decide +kernel)
 
 def peaks_about_100_hz : List ℚ :=
   [(1 : ℚ), (1 / 2 : ℚ),
@@ -140,6 +197,17 @@ def peaks_two_to_a_harmonic : List ℚ :=
     (-1 : ℚ), (250 : ℚ),
     (290 : ℚ), (310 : ℚ)]
 
+def peaks_either_side_of_half_the_fundamental : List ℚ :=
+  [(1 : ℚ), (2 : ℚ),
+    (1 : ℚ), (7036874417766399 / 140737488355328 : ℚ),
+    (50 : ℚ), (210 : ℚ)]
+
+def peaks_at_the_threshold_of_a_harmonic : List ℚ :=
+  [(1 : ℚ), (2 : ℚ),
+    (4 : ℚ), (1 : ℚ),
+    (100 : ℚ), (175 : ℚ),
+    (225 : ℚ), (330 : ℚ)]
+
 theorem spectral_inharmonicity_peaks_about_100_hz :
     |spectralInharmonicity (peaks_about_100_hz.map (↑) : List ℝ) ((100 : ℚ) : ℝ) - ((8177322469472721 / 36028797018963968 : ℚ) : ℝ)| ≤ ((1 / 72057594037927936 : ℚ) : ℝ) :=
   within_of_rat (spectralInharmonicity_cast _ _) (by decide +kernel)
@@ -148,12 +216,28 @@ theorem spectral_inharmonicity_stretched_partials_of_110_hz :
     |spectralInharmonicity (stretched_partials_of_110_hz.map (↑) : List ℝ) ((110 : ℚ) : ℝ) - ((5131876192960317 / 72057594037927936 : ℚ) : ℝ)| ≤ ((1 / 144115188075855872 : ℚ) : ℝ) :=
   within_of_rat (spectralInharmonicity_cast _ _) (by decide +kernel)
 
+theorem noisiness_stretched_partials_of_110_hz :
+    |noisiness (stretched_partials_of_110_hz.map (↑) : List ℝ) ((110 : ℚ) : ℝ) ((3602879701896397 / 36028797018963968 : ℚ) : ℝ) - ((2140326295880017 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 36028797018963968 : ℚ) : ℝ) :=
+  within_of_rat (noisiness_cast _ _ _) (by decide +kernel)
+
+theorem spectral_inharmonicity_peaks_either_side_of_half_the_fundamental :
+    |spectralInharmonicity (peaks_either_side_of_half_the_fundamental.map (↑) : List ℝ) ((100 : ℚ) : ℝ) - ((7566047373982433 / 9007199254740992 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  within_of_rat (spectralInharmonicity_cast _ _) (by decide +kernel)
+
+theorem noisiness_peaks_at_the_threshold_of_a_harmonic :
+    noisiness (peaks_at_the_threshold_of_a_harmonic.map (↑) : List ℝ) ((100 : ℚ) : ℝ) ((1 / 4 : ℚ) : ℝ) = ((3 / 8 : ℚ) : ℝ) :=
+  eq_of_rat (noisiness_cast _ _ _) (by decide +kernel)
+
 theorem noisiness_peaks_two_to_a_harmonic :
     |noisiness (peaks_two_to_a_harmonic.map (↑) : List ℝ) ((100 : ℚ) : ℝ) ((5404319552844595 / 36028797018963968 : ℚ) : ℝ) - ((5355631989305455 / 18014398509481984 : ℚ) : ℝ)| ≤ ((1 / 36028797018963968 : ℚ) : ℝ) :=
   within_of_rat (noisiness_cast _ _ _) (by decide +kernel)
 
-theorem noisiness_stretched_partials_of_110_hz :
-    |noisiness (stretched_partials_of_110_hz.map (↑) : List ℝ) ((110 : ℚ) : ℝ) ((3602879701896397 / 36028797018963968 : ℚ) : ℝ) - ((2140326295880017 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 36028797018963968 : ℚ) : ℝ) :=
+theorem noisiness_peaks_two_to_a_harmonic_at_a_threshold_of_0 :
+    |noisiness (peaks_two_to_a_harmonic.map (↑) : List ℝ) ((100 : ℚ) : ℝ) ((0 : ℚ) : ℝ) - ((8520323619349587 / 9007199254740992 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  within_of_rat (noisiness_cast _ _ _) (by decide +kernel)
+
+theorem noisiness_peaks_about_100_hz :
+    |noisiness (peaks_about_100_hz.map (↑) : List ℝ) ((100 : ℚ) : ℝ) ((1 : ℚ) : ℝ) - ((2573485501354569 / 9007199254740992 : ℚ) : ℝ)| ≤ ((1 / 36028797018963968 : ℚ) : ℝ) :=
   within_of_rat (noisiness_cast _ _ _) (by decide +kernel)
 
 end XtractSpec.Records
