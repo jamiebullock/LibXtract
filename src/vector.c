@@ -1243,7 +1243,7 @@ int xtract_chroma(xtract_context *ctx, const double *data, const int N, const vo
 {
     const double semitones_per_log_unit = 12.0 / log(2.0);
     int n, M, pitch_class;
-    double reference, lowest, highest, largest, position;
+    double reference, lowest, highest, largest, position, log_reference;
     const double *amps = data;
     const double *freqs;
 
@@ -1259,16 +1259,17 @@ int xtract_chroma(xtract_context *ctx, const double *data, const int N, const vo
 
     M = N >> 1;
     freqs = data + M;
+    log_reference = log(reference);
 
     memset(result, 0, XTRACT_PITCH_CLASSES * sizeof(double));
 
     for (n = 0; n < M; n++)
     {
-        if (!(freqs[n] > 0.0) || freqs[n] < lowest || (highest > 0.0 && freqs[n] > highest))
+        if (!(freqs[n] > 0.0) || isinf(freqs[n]) || freqs[n] < lowest || (highest > 0.0 && freqs[n] > highest))
             continue;
-        position = floor(log(freqs[n] / reference) * semitones_per_log_unit + 0.5) - 3.0;
-        if (!(position > -2147483648.0 && position < 2147483648.0))
-            continue;
+        /* The quotient of a frequency and the reference can lie outside the
+         * range of a double, and the difference of their logarithms cannot */
+        position = floor((log(freqs[n]) - log_reference) * semitones_per_log_unit + 0.5) - 3.0;
         pitch_class = (int)position % XTRACT_PITCH_CLASSES;
         if (pitch_class < 0)
             pitch_class += XTRACT_PITCH_CLASSES;
