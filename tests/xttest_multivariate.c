@@ -284,6 +284,76 @@ UTEST(pearson_correlation, stays_within_one_when_rounding_carries_the_quotient_p
     ASSERT_EQ(result, -1.0);
 }
 
+/* Below a level of 2^-538 and above one of 2^512 the square of a deviation
+ * of a series of small whole numbers is outside the range of a double. At
+ * 2^-1074 the series is of subnormal numbers */
+static const int correlation_levels[] = {-1074, -1000, -540, 520, 1000};
+
+/* The eight elements with the first four, or all of them, times 2^level */
+static void at_level(const double *data, const int level, const int both, double *scaled)
+{
+    int n;
+
+    for (n = 0; n < 8; n++)
+        scaled[n] = n < 4 || both ? ldexp(data[n], level) : data[n];
+}
+
+UTEST(pearson_correlation, is_the_same_at_any_level_of_a_series_that_a_double_holds)
+{
+    const double data[] = {1.0, 2.0, 3.0, 6.0, 5.0, 1.0, 2.0, 8.0};
+    double scaled[8];
+    double expected = -2.0, result;
+    size_t i;
+    int both;
+
+    ASSERT_EQ(xtract_pearson_correlation(NULL, data, 8, NULL, &expected), XTRACT_SUCCESS);
+    for (i = 0; i < sizeof correlation_levels / sizeof correlation_levels[0]; i++)
+    {
+        for (both = 0; both < 2; both++)
+        {
+            at_level(data, correlation_levels[i], both, scaled);
+            result = -2.0;
+            ASSERT_EQ(xtract_pearson_correlation(NULL, scaled, 8, NULL, &result), XTRACT_SUCCESS);
+            EXPECT_EQ(result, expected);
+        }
+    }
+}
+
+UTEST(normalised_cross_correlation, is_the_same_at_any_level_of_a_series_that_a_double_holds)
+{
+    const double data[] = {1.0, 2.0, 3.0, 6.0, 5.0, 1.0, 2.0, 8.0};
+    double scaled[8];
+    double expected[7], result[7];
+    size_t i;
+    int both, lag;
+
+    ASSERT_EQ(xtract_normalised_cross_correlation(NULL, data, 8, NULL, expected), XTRACT_SUCCESS);
+    for (i = 0; i < sizeof correlation_levels / sizeof correlation_levels[0]; i++)
+    {
+        for (both = 0; both < 2; both++)
+        {
+            at_level(data, correlation_levels[i], both, scaled);
+            ASSERT_EQ(xtract_normalised_cross_correlation(NULL, scaled, 8, NULL, result), XTRACT_SUCCESS);
+            for (lag = 0; lag < 7; lag++)
+                EXPECT_EQ(result[lag], expected[lag]);
+        }
+    }
+}
+
+UTEST(pearson_correlation, of_a_series_with_an_element_that_is_not_finite_is_not_a_number)
+{
+    double data[] = {1.0, 2.0, 3.0, 6.0, 5.0, 1.0, 2.0, 8.0};
+    double result = -2.0;
+
+    data[1] = INFINITY;
+    ASSERT_EQ(xtract_pearson_correlation(NULL, data, 8, NULL, &result), XTRACT_SUCCESS);
+    EXPECT_TRUE(isnan(result));
+    data[1] = NAN;
+    result = -2.0;
+    ASSERT_EQ(xtract_pearson_correlation(NULL, data, 8, NULL, &result), XTRACT_SUCCESS);
+    EXPECT_TRUE(isnan(result));
+}
+
 UTEST(pearson_correlation, no_result_when_either_series_is_constant)
 {
     double first_constant[] = {4.0, 4.0, 4.0, 1.0, 2.0, 3.0};

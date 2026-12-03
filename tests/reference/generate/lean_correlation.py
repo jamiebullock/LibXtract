@@ -70,7 +70,9 @@ LAGGED_SERIES = ([], SERIES[LONG][1], 5)
 
 def lagged_sums_as_the_library(first, second):
     """The sum of the products of the differences of two frames from their
-    means at each lag, by the library's operations in its order."""
+    means at each lag, by the library's operations in its order. The library
+    multiplies the differences of each frame by a power of two first, which
+    is exact and scales each sum and its bound alike."""
 
     def mean(values):
         offset = Carried(0)
@@ -92,7 +94,9 @@ def lagged_sums_as_the_library(first, second):
 def sums_as_the_library(first, second):
     """The sum of the products of the differences of two frames from their
     means, and the sum of the squares of those of each, by the library's
-    operations in its order."""
+    operations in its order. The library multiplies the differences of each
+    frame by a power of two first, which is exact and scales each sum and
+    its bound alike."""
 
     def mean(values):
         offset = Carried(0)
