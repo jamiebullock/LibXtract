@@ -55,6 +55,10 @@ not those above it. The others are the first of them times a power of two up
 and down. A seeded matrix of correlations is symmetric, with a seeded value
 in the same ranges for each pair of rows and 1 on its diagonal, and one more
 has a correlation of 1 for every pair.
+
+The energies of Bark bands are a list of 26, one for each band: energies
+from 2e-7 to 900, the same times a power of two up and down, seeded energies
+of both signs, and one energy in every band.
 """
 
 import math
@@ -251,6 +255,23 @@ SERIES[CORRELATIONS] = (correlations(13, MATRIX_ROWS, 1), [], 0)
 SERIES[SIGNED_CORRELATIONS] = (correlations(14, MATRIX_ROWS, -99), [], 0)
 SERIES[LARGE_CORRELATIONS] = (correlations(15, 64, 1), [], 0)
 SERIES[EQUAL_CORRELATIONS] = ([], ["1"], MATRIX_ROWS * MATRIX_ROWS)
+
+BANDS = "twenty_six_band_energies"
+BANDS_UP = f"{BANDS}_times_{2**SCALE}"
+BANDS_DOWN = f"{BANDS}_over_{2**SCALE}"
+SIGNED_BANDS = "signed_band_energies_26_seed_16"
+FLAT_BANDS = "flat_band_energies_26"
+
+BAND_ENERGIES = (
+    ["0.0000002", "0.00003", "0.0045", "0.12", "3.7", "58", "900", "410", "96", "22.5", "7.25", "2.1", "0.64"]
+    + ["0.19", "0.052", "0.017", "0.0061", "0.0023", "0.00088", "0.00031", "0.00012", "0.000047", "0.000019"]
+    + ["0.0000073", "0.0000026", "0.00000094"]
+)
+SERIES[BANDS] = (BAND_ENERGIES, [], 0)
+SERIES[BANDS_UP] = (scaled(BAND_ENERGIES, SCALE), [], 0)
+SERIES[BANDS_DOWN] = (scaled(BAND_ENERGIES, -SCALE), [], 0)
+SERIES[SIGNED_BANDS] = (seeded(16, len(BAND_ENERGIES), -999, 999), [], 0)
+SERIES[FLAT_BANDS] = ([], ["2.75"], len(BAND_ENERGIES))
 
 # A series whose Lean list is stated from another: the other series, the
 # list, and what its values are
