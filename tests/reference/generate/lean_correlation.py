@@ -407,9 +407,9 @@ def main():
     for series, varies in LAG_VARIATIONS.items():
         xs = out.shared(series, *SHARED[series])
         with out.varying(varies):
-            assert not correlations(out, series, xs, named=series == POSITIVE_256)
+            exact = correlations(out, series, xs, named=series == POSITIVE_256)
             lag, tied = lag_of_the_largest(out, series, xs)
-            assert lag != 0 and not tied
+            assert not exact and lag != 0 and not tied
     for series, (varies, level) in LAG_LEVELS.items():
         out.shared(series, *SHARED[series])
         with out.varying(varies):
@@ -424,16 +424,17 @@ def main():
             )
             lag_at_a_level(out, series, level)
     with out.varying("count_least"):
-        assert correlations(out, LEAST, doubles[LEAST])
-        assert lag_of_the_largest(out, LEAST, doubles[LEAST]) == (-1, True)
+        exact = correlations(out, LEAST, doubles[LEAST])
+        lag = lag_of_the_largest(out, LEAST, doubles[LEAST])
+    assert exact and lag == (-1, True)
     with out.varying("count_small"):
-        assert correlations(out, SHORT, doubles[SHORT])
-        assert not correlations(out, LAGGED, doubles[LAGGED])
-        assert lag_of_the_largest(out, TIED, doubles[TIED]) == (-2, True)
-        assert lag_of_the_largest(out, AHEAD, doubles[AHEAD]) == (3, False)
+        exact = correlations(out, SHORT, doubles[SHORT]), correlations(out, LAGGED, doubles[LAGGED])
+        lags = lag_of_the_largest(out, TIED, doubles[TIED]), lag_of_the_largest(out, AHEAD, doubles[AHEAD])
+    assert exact == (True, False) and lags == ((-2, True), (3, False))
     with out.varying("threshold"):
-        assert correlations(out, LEAST_LEVEL, doubles[LEAST_LEVEL])
-        assert lag_of_the_largest(out, LEAST_LEVEL, doubles[LEAST_LEVEL]) == (0, False)
+        exact = correlations(out, LEAST_LEVEL, doubles[LEAST_LEVEL])
+        lag = lag_of_the_largest(out, LEAST_LEVEL, doubles[LEAST_LEVEL])
+    assert exact and lag == (0, False)
 
     out.store("correlation", "Correlation", ["Correlation"], "the correlation of two frames")
 
