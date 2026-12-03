@@ -63,12 +63,12 @@ def elementFrequency (amplitudes frequencies : List α) (n : ℕ) : α :=
   else frequencies.getD n 0
 
 /-- The first of the indices given at which `key` is largest. -/
-def firstLargest (key : ℕ → α) : List ℕ → Option ℕ
+def firstLargest {ι : Type*} (key : ι → α) : List ι → Option ι
   | [] => none
   | n :: rest => some (rest.foldl (fun best m => if key best < key m then m else best) n)
 
 /-- The first of the indices given at which `key` is smallest. -/
-def firstSmallest (key : ℕ → α) : List ℕ → Option ℕ
+def firstSmallest {ι : Type*} (key : ι → α) : List ι → Option ι
   | [] => none
   | n :: rest => some (rest.foldl (fun best m => if key m < key best then m else best) n)
 
@@ -269,6 +269,301 @@ theorem harmonicSpectrum_cast (xs : List ℚ) (fundamental threshold : ℚ) :
       (harmonicSpectrum xs fundamental threshold).map (↑) := by
   unfold harmonicSpectrum
   rw [List.length_map, ← List.map_take, ← List.map_drop, harmonicSpectrumOf_cast]
+
+/-!
+## Evaluation in one pass
+
+`harmonicSpectrum` takes each amplitude and each frequency by its index, which walks a list from
+its start at every use. A check by evaluation reads what a harmonic needs of an element from a
+list of the elements, which one walk of the spectrum writes.
+-/
+
+/-- What a harmonic reads of an element of a spectrum. -/
+structure Element (α : Type*) where
+  /-- The index of the element. -/
+  index : ℕ
+  /-- The harmonic number of the element. -/
+  number : ℤ
+  /-- The frequency of the element. -/
+  frequency : α
+  /-- The distance from the element below it. -/
+  below : α
+  /-- The distance to the element above it. -/
+  above : α
+  /-- Whether it is the last element. -/
+  last : Bool
+  /-- Whether it is a local maximum. -/
+  maximum : Bool
+  /-- The amplitude that it stands for. -/
+  amplitude : α
+  /-- The frequency that it stands for. -/
+  stands : α
+
+section Elements
+
+variable {α : Type*} [Field α] [LinearOrder α] [FloorRing α]
+
+/-- The element at the index `n`, by the definitions that take an index. -/
+def elementAt (amplitudes frequencies : List α) (fundamental : α) (n : ℕ) : Element α where
+  index := n
+  number := harmonicNumber fundamental (frequencies.getD n 0)
+  frequency := frequencies.getD n 0
+  below := frequencies.getD n 0 - frequencies.getD (n - 1) 0
+  above := frequencies.getD (n + 1) 0 - frequencies.getD n 0
+  last := decide (n + 1 = frequencies.length)
+  maximum := decide (IsLocalMaximum amplitudes n)
+  amplitude := elementAmplitude amplitudes n
+  stands := elementFrequency amplitudes frequencies n
+
+/-- `spacingTowards` of an element. -/
+def Element.spacingTowards (e : Element α) (towards : α) : α :=
+  if (towards < e.frequency ∧ 0 < e.index) ∨ e.last = true then e.below else e.above
+
+/-- `harmonicMembers` as elements. -/
+def membersIn (es : List (Element α)) (h : ℤ) : List (Element α) :=
+  es.filter fun e => decide (e.number = h)
+
+/-- `nearestElement` as an element. -/
+def nearestIn (es : List (Element α)) (fundamental : α) (h : ℤ) : Option (Element α) :=
+  firstSmallest (fun e => |e.frequency - (h : α) * fundamental|) (membersIn es h)
+
+/-- `harmonicElement` as an element. -/
+def elementIn (es : List (Element α)) (fundamental threshold : α) (h : ℤ) : Option (Element α) :=
+  (firstLargest Element.amplitude
+    ((membersIn es h).filter fun e =>
+      decide (|(h : α) - e.frequency / fundamental| ≤ threshold ∧ e.maximum = true))).or
+    (nearestIn es fundamental h)
+
+/-- `LiesAmong` of the elements. -/
+def LiesAmongIn (es : List (Element α)) (fundamental : α) (h : ℤ) : Prop :=
+  ∃ e ∈ nearestIn es fundamental h,
+    |e.frequency - (h : α) * fundamental| ≤ e.spacingTowards ((h : α) * fundamental) / 2
+
+instance (es : List (Element α)) (fundamental : α) (h : ℤ) :
+    Decidable (LiesAmongIn es fundamental h) := by
+  unfold LiesAmongIn
+  infer_instance
+
+/-- `harmonicsTaken` of the elements, where `top` is the harmonic number of the last. -/
+def takenIn (es : List (Element α)) (fundamental : α) (top : ℤ) : List ℤ :=
+  ((List.range top.toNat).map fun (i : ℕ) => (i : ℤ) + 1).filter fun h =>
+    decide (h < top ∨ LiesAmongIn es fundamental h)
+
+/-- `harmonicSpectrumOf` of the elements, where `top` is the harmonic number of the last. -/
+def harmonicSpectrumIn (es : List (Element α)) (fundamental threshold : α) (top : ℤ) : List α :=
+  (es.map fun e =>
+    if e.index ∈ ((takenIn es fundamental top).filterMap
+        (elementIn es fundamental threshold)).map Element.index then
+      e.amplitude
+    else 0) ++
+  (es.map fun e =>
+    if e.index ∈ ((takenIn es fundamental top).filterMap
+        (elementIn es fundamental threshold)).map Element.index then
+      e.stands
+    else emptyFrequency)
+
+omit [Field α] [FloorRing α] in
+theorem firstLargest_map {ι κ : Type*} (key : κ → α) (g : ι → κ) (ns : List ι) :
+    firstLargest key (ns.map g) = (firstLargest (fun n => key (g n)) ns).map g := by
+  cases ns with
+  | nil => rfl
+  | cons n rest =>
+    simp only [List.map_cons, firstLargest, Option.map_some, Option.some.injEq]
+    induction rest generalizing n with
+    | nil => rfl
+    | cons m rest ih =>
+      simp only [List.map_cons, List.foldl_cons]
+      rw [← ih]
+      split_ifs <;> rfl
+
+omit [Field α] [FloorRing α] in
+theorem firstSmallest_map {ι κ : Type*} (key : κ → α) (g : ι → κ) (ns : List ι) :
+    firstSmallest key (ns.map g) = (firstSmallest (fun n => key (g n)) ns).map g := by
+  cases ns with
+  | nil => rfl
+  | cons n rest =>
+    simp only [List.map_cons, firstSmallest, Option.map_some, Option.some.injEq]
+    induction rest generalizing n with
+    | nil => rfl
+    | cons m rest ih =>
+      simp only [List.map_cons, List.foldl_cons]
+      rw [← ih]
+      split_ifs <;> rfl
+
+theorem membersIn_map (amplitudes frequencies : List α) (fundamental : α) (h : ℤ) :
+    membersIn ((List.range frequencies.length).map (elementAt amplitudes frequencies fundamental))
+      h = (harmonicMembers frequencies fundamental h).map
+        (elementAt amplitudes frequencies fundamental) := by
+  unfold membersIn harmonicMembers
+  rw [List.filter_map]
+  rfl
+
+theorem nearestIn_map (amplitudes frequencies : List α) (fundamental : α) (h : ℤ) :
+    nearestIn ((List.range frequencies.length).map (elementAt amplitudes frequencies fundamental))
+      fundamental h = (nearestElement frequencies fundamental h).map
+        (elementAt amplitudes frequencies fundamental) := by
+  unfold nearestIn nearestElement
+  rw [membersIn_map, firstSmallest_map]
+  rfl
+
+theorem elementIn_map (amplitudes frequencies : List α) (fundamental threshold : α) (h : ℤ) :
+    elementIn ((List.range frequencies.length).map (elementAt amplitudes frequencies fundamental))
+      fundamental threshold h =
+        (harmonicElement amplitudes frequencies fundamental threshold h).map
+          (elementAt amplitudes frequencies fundamental) := by
+  unfold elementIn harmonicElement
+  rw [nearestIn_map, membersIn_map, List.filter_map, firstLargest_map, Option.map_or]
+  congr 2
+
+theorem liesAmongIn_map (amplitudes frequencies : List α) (fundamental : α) (h : ℤ) :
+    LiesAmongIn ((List.range frequencies.length).map (elementAt amplitudes frequencies fundamental))
+      fundamental h ↔ LiesAmong frequencies fundamental h := by
+  unfold LiesAmongIn LiesAmong
+  rw [nearestIn_map]
+  cases nearestElement frequencies fundamental h with
+  | none => simp
+  | some n => simp [elementAt, Element.spacingTowards, spacingTowards]
+
+theorem takenIn_map (amplitudes frequencies : List α) (fundamental : α) :
+    takenIn ((List.range frequencies.length).map (elementAt amplitudes frequencies fundamental))
+      fundamental (harmonicNumber fundamental (frequencies.getLastD 0)) =
+        harmonicsTaken frequencies fundamental := by
+  unfold takenIn harmonicsTaken
+  simp only [liesAmongIn_map]
+
+/-- The harmonic spectrum is the one that the elements give. -/
+theorem harmonicSpectrumOf_eq_in (amplitudes frequencies : List α) (fundamental threshold : α)
+    (lengths : amplitudes.length = frequencies.length) :
+    harmonicSpectrumOf amplitudes frequencies fundamental threshold =
+      harmonicSpectrumIn
+        ((List.range frequencies.length).map (elementAt amplitudes frequencies fundamental))
+        fundamental threshold (harmonicNumber fundamental (frequencies.getLastD 0)) := by
+  have indices : ((takenIn ((List.range frequencies.length).map
+      (elementAt amplitudes frequencies fundamental)) fundamental
+        (harmonicNumber fundamental (frequencies.getLastD 0))).filterMap
+      (elementIn ((List.range frequencies.length).map
+        (elementAt amplitudes frequencies fundamental)) fundamental threshold)).map Element.index =
+      (harmonicsTaken frequencies fundamental).filterMap
+        (harmonicElement amplitudes frequencies fundamental threshold) := by
+    rw [takenIn_map, List.map_filterMap]
+    congr 1
+    funext h
+    rw [elementIn_map, Option.map_map]
+    cases harmonicElement amplitudes frequencies fundamental threshold h <;> rfl
+  unfold harmonicSpectrumOf harmonicSpectrumIn
+  rw [indices, List.map_map, List.map_map, lengths]
+  rfl
+
+/-- The element at the index `n` from a run of the amplitudes and frequencies of the elements at
+`n - 1`, `n` and `n + 1`, where the run of the first element opens with a pair that is not of the
+spectrum and the run of the last has no third pair. -/
+def elementOfRun (fundamental : α) (n : ℕ) (run : List (α × α)) : Element α where
+  index := n
+  number := harmonicNumber fundamental (run.getD 1 0).2
+  frequency := (run.getD 1 0).2
+  below := if n = 0 then 0 else (run.getD 1 0).2 - (run.getD 0 0).2
+  above := (run.getD 2 0).2 - (run.getD 1 0).2
+  last := decide (run.length = 2)
+  maximum := decide (1 ≤ n ∧ run.length = 3 ∧ (run.getD 0 0).1 < (run.getD 1 0).1 ∧
+    (run.getD 2 0).1 < (run.getD 1 0).1)
+  amplitude :=
+    if 1 ≤ n ∧ run.length = 3 ∧ (run.getD 0 0).1 < (run.getD 1 0).1 ∧
+        (run.getD 2 0).1 < (run.getD 1 0).1 then
+      (run.getD 1 0).1 - 1 / 4 * ((run.getD 0 0).1 - (run.getD 2 0).1) *
+        vertexOffset (run.getD 0 0).1 (run.getD 1 0).1 (run.getD 2 0).1
+    else (run.getD 1 0).1
+  stands :=
+    if 1 ≤ n ∧ run.length = 3 ∧ (run.getD 0 0).1 < (run.getD 1 0).1 ∧
+        (run.getD 2 0).1 < (run.getD 1 0).1 then
+      (run.getD 1 0).2 + vertexOffset (run.getD 0 0).1 (run.getD 1 0).1 (run.getD 2 0).1 *
+        (if vertexOffset (run.getD 0 0).1 (run.getD 1 0).1 (run.getD 2 0).1 < 0 then
+          (run.getD 1 0).2 - (run.getD 0 0).2
+        else (run.getD 2 0).2 - (run.getD 1 0).2)
+    else (run.getD 1 0).2
+
+theorem getD_zip {β : Type*} [Zero β] : ∀ (as bs : List β) (n : ℕ), as.length = bs.length →
+    (as.zip bs).getD n 0 = (as.getD n 0, bs.getD n 0)
+  | [], [], _, _ => rfl
+  | _ :: _, _ :: _, 0, _ => rfl
+  | _ :: as, _ :: bs, n + 1, h => by simpa using getD_zip as bs n (by simpa using h)
+  | [], _ :: _, _, h => by simp at h
+  | _ :: _, [], _, h => by simp at h
+
+theorem elementAt_eq_ofRun (amplitudes frequencies : List α) (fundamental : α)
+    (lengths : amplitudes.length = frequencies.length) (n : ℕ) :
+    elementAt amplitudes frequencies fundamental n =
+      elementOfRun fundamental n
+        ((((0 : α × α) :: amplitudes.zip frequencies).drop n).take 3) := by
+  have middle : ((((0 : α × α) :: amplitudes.zip frequencies).drop n).take 3).getD 1 0 =
+      (amplitudes.getD n 0, frequencies.getD n 0) := by
+    rw [getD_take_drop _ n 1 (by norm_num), List.getD_cons_succ, getD_zip _ _ _ lengths]
+  have above : ((((0 : α × α) :: amplitudes.zip frequencies).drop n).take 3).getD 2 0 =
+      (amplitudes.getD (n + 1) 0, frequencies.getD (n + 1) 0) := by
+    rw [getD_take_drop _ n 2 (by norm_num), List.getD_cons_succ, getD_zip _ _ _ lengths]
+  have below : 1 ≤ n →
+      ((((0 : α × α) :: amplitudes.zip frequencies).drop n).take 3).getD 0 0 =
+        (amplitudes.getD (n - 1) 0, frequencies.getD (n - 1) 0) := by
+    intro positive
+    obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' positive
+    rw [getD_take_drop _ (m + 1) 0 (by norm_num), Nat.add_zero, List.getD_cons_succ,
+      getD_zip _ _ _ lengths, Nat.add_sub_cancel]
+  have length : ((((0 : α × α) :: amplitudes.zip frequencies).drop n).take 3).length =
+      min 3 (frequencies.length + 1 - n) := by
+    simp [lengths]
+  have maximum : IsLocalMaximum amplitudes n ↔
+      1 ≤ n ∧ ((((0 : α × α) :: amplitudes.zip frequencies).drop n).take 3).length = 3 ∧
+        (((((0 : α × α) :: amplitudes.zip frequencies).drop n).take 3).getD 0 0).1 <
+          (((((0 : α × α) :: amplitudes.zip frequencies).drop n).take 3).getD 1 0).1 ∧
+        (((((0 : α × α) :: amplitudes.zip frequencies).drop n).take 3).getD 2 0).1 <
+          (((((0 : α × α) :: amplitudes.zip frequencies).drop n).take 3).getD 1 0).1 := by
+    unfold IsLocalMaximum
+    rw [length, middle, above, lengths]
+    constructor
+    · rintro ⟨positive, inside, rest⟩
+      rw [below positive]
+      exact ⟨positive, by omega, rest⟩
+    · rintro ⟨positive, inside, rest⟩
+      rw [below positive] at rest
+      exact ⟨positive, by omega, rest⟩
+  unfold elementAt elementOfRun elementAmplitude elementFrequency
+  simp only [maximum]
+  rcases Nat.eq_zero_or_pos n with rfl | positive
+  · simp only [middle, above, length, Element.mk.injEq, decide_eq_decide]
+    simp
+    omega
+  · have nonzero : n ≠ 0 := by omega
+    simp only [middle, above, below positive, length, nonzero, ite_false, Element.mk.injEq,
+      true_and, decide_eq_decide, and_true, Nat.min_def]
+    split_ifs <;> omega
+
+/-- The harmonic spectrum by one walk of the spectrum for its elements. -/
+def harmonicSpectrumWalked (xs : List α) (fundamental threshold : α) : List α :=
+  harmonicSpectrumIn
+    (triplesFrom (elementOfRun fundamental) 0 (xs.drop (xs.length / 2)).length
+      ((0 : α × α) :: (xs.take (xs.length / 2)).zip (xs.drop (xs.length / 2))))
+    fundamental threshold (harmonicNumber fundamental ((xs.drop (xs.length / 2)).getLastD 0))
+
+theorem harmonicSpectrum_eq_walked (xs : List α) (fundamental threshold : α)
+    (even : xs.length % 2 = 0) :
+    harmonicSpectrum xs fundamental threshold = harmonicSpectrumWalked xs fundamental threshold := by
+  have lengths : (xs.take (xs.length / 2)).length = (xs.drop (xs.length / 2)).length := by
+    simp only [List.length_take, List.length_drop]
+    omega
+  unfold harmonicSpectrum harmonicSpectrumWalked
+  rw [harmonicSpectrumOf_eq_in _ _ _ _ lengths, ← map_range_eq_triplesFrom]
+  congr 1
+  apply List.map_congr_left
+  intro n _
+  rw [Nat.zero_add, elementAt_eq_ofRun _ _ _ lengths]
+
+end Elements
+
+/-- The harmonic spectrum of a spectrum of doubles is the one that the walk gives. -/
+theorem harmonicSpectrum_cast_walked (xs : List ℚ) (fundamental threshold : ℚ)
+    (even : xs.length % 2 = 0) :
+    harmonicSpectrum (xs.map (↑) : List ℝ) (fundamental : ℝ) (threshold : ℝ) =
+      (harmonicSpectrumWalked xs fundamental threshold).map (↑) := by
+  rw [harmonicSpectrum_cast, harmonicSpectrum_eq_walked _ _ _ even]
 
 /-!
 ## The level law

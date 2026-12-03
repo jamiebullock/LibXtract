@@ -263,7 +263,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_AUTOCORRELATION_FFT] = {.exception = UNSTATED},
     [XTRACT_MFCC] = {.exception = UNSTATED},
     [XTRACT_DCT] = {.exception = UNSTATED},
-    [XTRACT_HARMONIC_SPECTRUM] = {.exception = UNSTATED},
+    [XTRACT_HARMONIC_SPECTRUM] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_LPC] = {.exception = UNSTATED},
     [XTRACT_LPCC] = {.exception = UNSTATED},
     [XTRACT_SUBBANDS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
