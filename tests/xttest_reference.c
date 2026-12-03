@@ -163,7 +163,9 @@ typedef struct xttest_coverage_
 } xttest_coverage;
 
 #define VARIES(variation) (1u << XTTEST_VARIES_##variation)
-#define COUNTS (VARIES(NOTHING) | VARIES(COUNT_LEAST) | VARIES(COUNT_SMALL) | VARIES(COUNT_LARGE))
+/* The counts of a feature whose definition has no result at its least count */
+#define COUNTS_ABOVE_THE_LEAST (VARIES(NOTHING) | VARIES(COUNT_SMALL) | VARIES(COUNT_LARGE))
+#define COUNTS (COUNTS_ABOVE_THE_LEAST | VARIES(COUNT_LEAST))
 #define LEVELS (VARIES(LEVEL_UP) | VARIES(LEVEL_DOWN))
 #define UNSTATED "its records do not state what they vary"
 
@@ -182,23 +184,23 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_SPECTRAL_SKEWNESS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(THRESHOLD)},
     [XTRACT_SPECTRAL_KURTOSIS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_SPECTRAL_CENTROID] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
-    [XTRACT_IRREGULARITY_J] = {.exception = UNSTATED},
-    [XTRACT_TRISTIMULUS_1] = {.exception = UNSTATED},
-    [XTRACT_TRISTIMULUS_2] = {.exception = UNSTATED},
-    [XTRACT_TRISTIMULUS_3] = {.exception = UNSTATED},
+    [XTRACT_IRREGULARITY_J] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
+    [XTRACT_TRISTIMULUS_1] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
+    [XTRACT_TRISTIMULUS_2] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
+    [XTRACT_TRISTIMULUS_3] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_SMOOTHNESS] = {.exception = UNSTATED},
     [XTRACT_SPREAD] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_ZCR] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
-    [XTRACT_ROLLOFF] = {.exception = UNSTATED},
+    [XTRACT_ROLLOFF] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT)},
     [XTRACT_LOUDNESS] = {.exception = UNSTATED},
     [XTRACT_FLATNESS] = {.exception = UNSTATED},
     [XTRACT_CREST] = {.required = VARIES(THRESHOLD)},
     [XTRACT_NOISINESS] = {.exception = UNSTATED},
     [XTRACT_RMS_AMPLITUDE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_SPECTRAL_INHARMONICITY] = {.exception = UNSTATED},
-    [XTRACT_ODD_EVEN_RATIO] = {.exception = UNSTATED},
+    [XTRACT_ODD_EVEN_RATIO] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_SHARPNESS] = {.exception = UNSTATED},
-    [XTRACT_SPECTRAL_SLOPE] = {.exception = UNSTATED},
+    [XTRACT_SPECTRAL_SLOPE] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_LOWEST_VALUE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_HIGHEST_VALUE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_SUM] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
@@ -329,6 +331,20 @@ static int varied_count(const xttest_reference_record *record)
     }
 }
 
+/* Whether element i of the values of the record is one that its feature
+ * passes over: a peak or a harmonic with a frequency below 0. */
+static int is_empty_element(const xttest_reference_record *record, const double *values, const int i)
+{
+    switch (xtract_descriptor(record->feature)->data.format)
+    {
+    case XTRACT_SPECTRAL_PEAKS:
+    case XTRACT_SPECTRAL_HARMONICS:
+        return values[varied_count(record) + i] < 0.0;
+    default:
+        return 0;
+    }
+}
+
 static double argument_value(const xttest_reference_record *record, const int i)
 {
     if (xtract_descriptor(record->feature)->argv[i].type == XTRACT_INT)
@@ -407,7 +423,7 @@ static int varies_as_stated(const xttest_reference_record *record, const xttest_
     int which = -1;
     const int off_default = settings_off_default(record, &which);
     double *values, *base_values;
-    int i, below = 0, above = 0, differing = 0, as_stated;
+    int i, below = 0, above = 0, differing = 0, first = -1, as_stated;
 
     if (record->varies == XTTEST_VARIES_THRESHOLD)
         return 1;
@@ -432,9 +448,13 @@ static int varies_as_stated(const xttest_reference_record *record, const xttest_
             return 0;
         for (i = 0; i < varied; i++)
         {
+            if (is_empty_element(record, values, i))
+                continue;
+            if (first < 0)
+                first = i;
             below += values[i] < 0.0;
             above += values[i] > 0.0;
-            differing += values[i] != values[0];
+            differing += values[i] != values[first];
         }
         free(values);
         if (record->varies == XTTEST_VARIES_SIGN)
@@ -516,6 +536,25 @@ UTEST(reference, a_sign_or_a_constant_is_as_stated_only_when_the_values_have_it)
     EXPECT_FALSE(stated_of(XTRACT_MEAN, of_one_sign, 4, XTTEST_VARIES_CONSTANT, NULL));
     EXPECT_TRUE(stated_of(XTRACT_SPECTRAL_CENTROID, flat_spectrum, 4, XTTEST_VARIES_CONSTANT, NULL));
     EXPECT_FALSE(stated_of(XTRACT_MEAN, flat_spectrum, 4, XTTEST_VARIES_CONSTANT, NULL));
+}
+
+UTEST(reference, a_constant_harmonic_spectrum_is_as_stated_whatever_its_empty_elements_hold)
+{
+    /* The amplitudes of three elements, then their frequencies: the second
+     * element is empty */
+    const double equal_harmonics[6] = {2.0, 0.0, 2.0, 100.0, -1.0, 200.0};
+    const double unequal_harmonics[6] = {2.0, 2.0, 3.0, 100.0, -1.0, 200.0};
+    const xttest_coverage row = {.typical = 6, .large = 12};
+    const xttest_reference_series equal = {.name = "equal", .prefix = equal_harmonics, .prefix_count = 6};
+    const xttest_reference_series unequal = {.name = "unequal", .prefix = unequal_harmonics, .prefix_count = 6};
+    xttest_reference_record record = {.feature = XTRACT_TRISTIMULUS_1, .series = &equal, .varies = XTTEST_VARIES_CONSTANT};
+
+    EXPECT_TRUE(varies_as_stated(&record, &row, NULL));
+    record.series = &unequal;
+    EXPECT_FALSE(varies_as_stated(&record, &row, NULL));
+    record.series = &equal;
+    record.feature = XTRACT_SPECTRAL_CENTROID;
+    EXPECT_FALSE(varies_as_stated(&record, &row, NULL));
 }
 
 UTEST(reference, a_level_is_as_stated_only_for_one_power_of_two_times_the_base)

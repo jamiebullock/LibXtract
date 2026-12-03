@@ -10,66 +10,72 @@
     {
       "feature": "tristimulus_1",
       "data": "harmonic_spectrum_with_a_zero",
+      "varies": "count_small",
       "expected": [
         0.375
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: every coefficient is a multiple of 1/4, so each addition is exact, and the division gives the quotient itself, which is a double; the expected value is exact"
+        "reason": "no rounding: every coefficient is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient is a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.tristimulus_1_harmonic_spectrum_with_a_zero"
     },
     {
       "feature": "tristimulus_2",
       "data": "harmonic_spectrum_with_a_zero",
+      "varies": "count_small",
       "expected": [
         0.34375
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: every coefficient is a multiple of 1/4, so each addition is exact, and the division gives the quotient itself, which is a double; the expected value is exact"
+        "reason": "no rounding: every coefficient is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient is a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.tristimulus_2_harmonic_spectrum_with_a_zero"
     },
     {
       "feature": "tristimulus_3",
       "data": "harmonic_spectrum_with_a_zero",
+      "varies": "count_small",
       "expected": [
         0.28125
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: every coefficient is a multiple of 1/4, so each addition is exact, and the division gives the quotient itself, which is a double; the expected value is exact"
+        "reason": "no rounding: every coefficient is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient is a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.tristimulus_3_harmonic_spectrum_with_a_zero"
     },
     {
       "feature": "odd_even_ratio",
       "data": "harmonic_spectrum_with_a_zero",
+      "varies": "count_small",
       "expected": [
         1.7826086956521738
       ],
       "tolerance": {
         "relative": 2.23e-16,
-        "reason": "2 roundings, each within 2^-53 relatively: the division; every coefficient is a multiple of 1/4, so each addition is exact; and the expected value"
+        "reason": "2 roundings, each within 2^-53 relatively: every coefficient is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.odd_even_ratio_harmonic_spectrum_with_a_zero"
     },
     {
       "feature": "irregularity_j",
       "data": "harmonic_spectrum_with_a_zero",
+      "varies": "count_small",
       "expected": [
         0.6646216768916156
       ],
       "tolerance": {
         "relative": 2.23e-16,
-        "reason": "2 roundings, each within 2^-53 relatively: the division; every amplitude is a multiple of 1/4, so each difference, each square and each addition is exact; and the expected value"
+        "reason": "2 roundings, each within 2^-53 relatively: each difference of two amplitudes is a double; every square of a difference is a multiple of 1/16 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; every square of an amplitude is a multiple of 1/16 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.irregularity_j_harmonic_spectrum_with_a_zero"
     },
     {
       "feature": "tristimulus_1",
       "data": "falling_harmonics_between_empty_bins",
+      "varies": "count_small",
       "expected": [
         0.01263157894736842
       ],
@@ -82,6 +88,7 @@
     {
       "feature": "tristimulus_2",
       "data": "falling_harmonics_between_empty_bins",
+      "varies": "count_small",
       "expected": [
         0.021052631578947368
       ],
@@ -94,6 +101,7 @@
     {
       "feature": "tristimulus_3",
       "data": "falling_harmonics_between_empty_bins",
+      "varies": "count_small",
       "expected": [
         0.9663157894736842
       ],
@@ -106,6 +114,7 @@
     {
       "feature": "odd_even_ratio",
       "data": "falling_harmonics_between_empty_bins",
+      "varies": "count_small",
       "expected": [
         1.4782608695652175
       ],
@@ -118,6 +127,7 @@
     {
       "feature": "irregularity_j",
       "data": "falling_harmonics_between_empty_bins",
+      "varies": "count_small",
       "expected": [
         0.4911600587371513
       ],
@@ -128,18 +138,436 @@
       "call": "theorem XtractSpec.Records.irregularity_j_falling_harmonics_between_empty_bins"
     },
     {
+      "feature": "tristimulus_1",
+      "data": "harmonics_among_512_bins_seed_6",
+      "varies": "nothing",
+      "expected": [
+        0.0021241107959000384
+      ],
+      "tolerance": {
+        "relative": 1.43e-14,
+        "reason": "128 roundings, each within 2^-53 relatively: the K - 1 additions of the coefficients of all K harmonics, of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.tristimulus_1_harmonics_among_512_bins_seed_6"
+    },
+    {
+      "feature": "tristimulus_2",
+      "data": "harmonics_among_512_bins_seed_6",
+      "varies": "nothing",
+      "expected": [
+        0.02426333271558299
+      ],
+      "tolerance": {
+        "relative": 1.45e-14,
+        "reason": "130 roundings, each within 2^-53 relatively: the two additions of the coefficients of the second, third and fourth harmonics; the K - 1 additions of the coefficients of all K harmonics, of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.tristimulus_2_harmonics_among_512_bins_seed_6"
+    },
+    {
+      "feature": "tristimulus_3",
+      "data": "harmonics_among_512_bins_seed_6",
+      "varies": "nothing",
+      "expected": [
+        0.973612556488517
+      ],
+      "tolerance": {
+        "relative": 2.78e-14,
+        "reason": "250 roundings, each within 2^-53 relatively: the K - 5 additions of the coefficients from the fifth harmonic, of one sign, in any order; the K - 1 additions of the coefficients of all K harmonics, of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.tristimulus_3_harmonics_among_512_bins_seed_6"
+    },
+    {
+      "feature": "odd_even_ratio",
+      "data": "harmonics_among_512_bins_seed_6",
+      "varies": "nothing",
+      "expected": [
+        1.2764652430713312
+      ],
+      "tolerance": {
+        "relative": 1.41e-14,
+        "reason": "127 roundings, each within 2^-53 relatively: the additions of the coefficients of the odd harmonics, one fewer than those harmonics, and of the coefficients of the even harmonics likewise, each of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.odd_even_ratio_harmonics_among_512_bins_seed_6"
+    },
+    {
+      "feature": "irregularity_j",
+      "data": "harmonics_among_512_bins_seed_6",
+      "varies": "nothing",
+      "expected": [
+        0.4333098426375472
+      ],
+      "tolerance": {
+        "relative": 2.87e-14,
+        "reason": "258 roundings, each within 2^-53 relatively: the difference of two amplitudes, which its square counts twice, and the square, in every term that is divided, and the K - 1 additions of those terms, in any order; the square of every amplitude and the K - 1 additions of the squares, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.irregularity_j_harmonics_among_512_bins_seed_6"
+    },
+    {
+      "feature": "tristimulus_1",
+      "data": "flat_harmonics_among_512_bins",
+      "varies": "constant",
+      "expected": [
+        0.007874015748031496
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: every coefficient is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.tristimulus_1_flat_harmonics_among_512_bins"
+    },
+    {
+      "feature": "tristimulus_2",
+      "data": "flat_harmonics_among_512_bins",
+      "varies": "constant",
+      "expected": [
+        0.023622047244094488
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: every coefficient is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.tristimulus_2_flat_harmonics_among_512_bins"
+    },
+    {
+      "feature": "tristimulus_3",
+      "data": "flat_harmonics_among_512_bins",
+      "varies": "constant",
+      "expected": [
+        0.968503937007874
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: every coefficient is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.tristimulus_3_flat_harmonics_among_512_bins"
+    },
+    {
+      "feature": "odd_even_ratio",
+      "data": "flat_harmonics_among_512_bins",
+      "varies": "constant",
+      "expected": [
+        1.0158730158730158
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: every coefficient is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.odd_even_ratio_flat_harmonics_among_512_bins"
+    },
+    {
+      "feature": "irregularity_j",
+      "data": "flat_harmonics_among_512_bins",
+      "varies": "constant",
+      "expected": [
+        0.007874015748031496
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: each difference of two amplitudes is a double; every square of a difference is a multiple of 1/16 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; every square of an amplitude is a multiple of 1/16 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.irregularity_j_flat_harmonics_among_512_bins"
+    },
+    {
+      "feature": "tristimulus_1",
+      "data": "harmonics_among_512_bins_seed_6_times_65536",
+      "varies": "level_up",
+      "expected": [
+        0.0021241107959000384
+      ],
+      "tolerance": {
+        "relative": 1.43e-14,
+        "reason": "128 roundings, each within 2^-53 relatively: the K - 1 additions of the coefficients of all K harmonics, of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.tristimulus_1_harmonics_among_512_bins_seed_6_times_65536"
+    },
+    {
+      "feature": "tristimulus_2",
+      "data": "harmonics_among_512_bins_seed_6_times_65536",
+      "varies": "level_up",
+      "expected": [
+        0.02426333271558299
+      ],
+      "tolerance": {
+        "relative": 1.45e-14,
+        "reason": "130 roundings, each within 2^-53 relatively: the two additions of the coefficients of the second, third and fourth harmonics; the K - 1 additions of the coefficients of all K harmonics, of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.tristimulus_2_harmonics_among_512_bins_seed_6_times_65536"
+    },
+    {
+      "feature": "tristimulus_3",
+      "data": "harmonics_among_512_bins_seed_6_times_65536",
+      "varies": "level_up",
+      "expected": [
+        0.973612556488517
+      ],
+      "tolerance": {
+        "relative": 2.78e-14,
+        "reason": "250 roundings, each within 2^-53 relatively: the K - 5 additions of the coefficients from the fifth harmonic, of one sign, in any order; the K - 1 additions of the coefficients of all K harmonics, of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.tristimulus_3_harmonics_among_512_bins_seed_6_times_65536"
+    },
+    {
+      "feature": "odd_even_ratio",
+      "data": "harmonics_among_512_bins_seed_6_times_65536",
+      "varies": "level_up",
+      "expected": [
+        1.2764652430713312
+      ],
+      "tolerance": {
+        "relative": 1.41e-14,
+        "reason": "127 roundings, each within 2^-53 relatively: the additions of the coefficients of the odd harmonics, one fewer than those harmonics, and of the coefficients of the even harmonics likewise, each of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.odd_even_ratio_harmonics_among_512_bins_seed_6_times_65536"
+    },
+    {
+      "feature": "irregularity_j",
+      "data": "harmonics_among_512_bins_seed_6_times_65536",
+      "varies": "level_up",
+      "expected": [
+        0.4333098426375472
+      ],
+      "tolerance": {
+        "relative": 2.87e-14,
+        "reason": "258 roundings, each within 2^-53 relatively: the difference of two amplitudes, which its square counts twice, and the square, in every term that is divided, and the K - 1 additions of those terms, in any order; the square of every amplitude and the K - 1 additions of the squares, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.irregularity_j_harmonics_among_512_bins_seed_6_times_65536"
+    },
+    {
+      "feature": "tristimulus_1",
+      "data": "harmonics_among_512_bins_seed_6_over_65536",
+      "varies": "level_down",
+      "expected": [
+        0.0021241107959000384
+      ],
+      "tolerance": {
+        "relative": 1.43e-14,
+        "reason": "128 roundings, each within 2^-53 relatively: the K - 1 additions of the coefficients of all K harmonics, of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.tristimulus_1_harmonics_among_512_bins_seed_6_over_65536"
+    },
+    {
+      "feature": "tristimulus_2",
+      "data": "harmonics_among_512_bins_seed_6_over_65536",
+      "varies": "level_down",
+      "expected": [
+        0.02426333271558299
+      ],
+      "tolerance": {
+        "relative": 1.45e-14,
+        "reason": "130 roundings, each within 2^-53 relatively: the two additions of the coefficients of the second, third and fourth harmonics; the K - 1 additions of the coefficients of all K harmonics, of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.tristimulus_2_harmonics_among_512_bins_seed_6_over_65536"
+    },
+    {
+      "feature": "tristimulus_3",
+      "data": "harmonics_among_512_bins_seed_6_over_65536",
+      "varies": "level_down",
+      "expected": [
+        0.973612556488517
+      ],
+      "tolerance": {
+        "relative": 2.78e-14,
+        "reason": "250 roundings, each within 2^-53 relatively: the K - 5 additions of the coefficients from the fifth harmonic, of one sign, in any order; the K - 1 additions of the coefficients of all K harmonics, of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.tristimulus_3_harmonics_among_512_bins_seed_6_over_65536"
+    },
+    {
+      "feature": "odd_even_ratio",
+      "data": "harmonics_among_512_bins_seed_6_over_65536",
+      "varies": "level_down",
+      "expected": [
+        1.2764652430713312
+      ],
+      "tolerance": {
+        "relative": 1.41e-14,
+        "reason": "127 roundings, each within 2^-53 relatively: the additions of the coefficients of the odd harmonics, one fewer than those harmonics, and of the coefficients of the even harmonics likewise, each of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.odd_even_ratio_harmonics_among_512_bins_seed_6_over_65536"
+    },
+    {
+      "feature": "irregularity_j",
+      "data": "harmonics_among_512_bins_seed_6_over_65536",
+      "varies": "level_down",
+      "expected": [
+        0.4333098426375472
+      ],
+      "tolerance": {
+        "relative": 2.87e-14,
+        "reason": "258 roundings, each within 2^-53 relatively: the difference of two amplitudes, which its square counts twice, and the square, in every term that is divided, and the K - 1 additions of those terms, in any order; the square of every amplitude and the K - 1 additions of the squares, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.irregularity_j_harmonics_among_512_bins_seed_6_over_65536"
+    },
+    {
+      "feature": "tristimulus_1",
+      "data": "harmonics_among_2048_bins_seed_7",
+      "varies": "count_large",
+      "expected": [
+        0.0020220083095108215
+      ],
+      "tolerance": {
+        "relative": 5.69e-14,
+        "reason": "512 roundings, each within 2^-53 relatively: the K - 1 additions of the coefficients of all K harmonics, of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.tristimulus_1_harmonics_among_2048_bins_seed_7"
+    },
+    {
+      "feature": "tristimulus_2",
+      "data": "harmonics_among_2048_bins_seed_7",
+      "varies": "count_large",
+      "expected": [
+        0.008752465988835889
+      ],
+      "tolerance": {
+        "relative": 5.71e-14,
+        "reason": "514 roundings, each within 2^-53 relatively: the two additions of the coefficients of the second, third and fourth harmonics; the K - 1 additions of the coefficients of all K harmonics, of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.tristimulus_2_harmonics_among_2048_bins_seed_7"
+    },
+    {
+      "feature": "tristimulus_3",
+      "data": "harmonics_among_2048_bins_seed_7",
+      "varies": "count_large",
+      "expected": [
+        0.9892255257016533
+      ],
+      "tolerance": {
+        "relative": 1.14e-13,
+        "reason": "1018 roundings, each within 2^-53 relatively: the K - 5 additions of the coefficients from the fifth harmonic, of one sign, in any order; the K - 1 additions of the coefficients of all K harmonics, of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.tristimulus_3_harmonics_among_2048_bins_seed_7"
+    },
+    {
+      "feature": "odd_even_ratio",
+      "data": "harmonics_among_2048_bins_seed_7",
+      "varies": "count_large",
+      "expected": [
+        0.9865157736931299
+      ],
+      "tolerance": {
+        "relative": 5.68e-14,
+        "reason": "511 roundings, each within 2^-53 relatively: the additions of the coefficients of the odd harmonics, one fewer than those harmonics, and of the coefficients of the even harmonics likewise, each of one sign, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.odd_even_ratio_harmonics_among_2048_bins_seed_7"
+    },
+    {
+      "feature": "irregularity_j",
+      "data": "harmonics_among_2048_bins_seed_7",
+      "varies": "count_large",
+      "expected": [
+        0.49614844457122115
+      ],
+      "tolerance": {
+        "relative": 1.14e-13,
+        "reason": "1026 roundings, each within 2^-53 relatively: the difference of two amplitudes, which its square counts twice, and the square, in every term that is divided, and the K - 1 additions of those terms, in any order; the square of every amplitude and the K - 1 additions of the squares, in any order; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.irregularity_j_harmonics_among_2048_bins_seed_7"
+    },
+    {
+      "feature": "tristimulus_1",
+      "data": "spectrum_of_one_bin",
+      "varies": "count_least",
+      "expected": [
+        1.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: every coefficient is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.tristimulus_1_spectrum_of_one_bin"
+    },
+    {
+      "feature": "irregularity_j",
+      "data": "spectrum_of_one_bin",
+      "varies": "count_least",
+      "expected": [
+        1.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each difference of two amplitudes is a double; every square of a difference is a multiple of 1/16 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; every square of an amplitude is a multiple of 1/16 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.irregularity_j_spectrum_of_one_bin"
+    },
+    {
+      "feature": "tristimulus_1",
+      "data": "harmonics_with_the_least_amplitudes",
+      "varies": "threshold",
+      "expected": [
+        0.3333333333333333
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: every coefficient is a multiple of 2^-1022 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.tristimulus_1_harmonics_with_the_least_amplitudes"
+    },
+    {
+      "feature": "tristimulus_2",
+      "data": "harmonics_with_the_least_amplitudes",
+      "varies": "threshold",
+      "expected": [
+        0.3333333333333333
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: every coefficient is a multiple of 2^-1022 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.tristimulus_2_harmonics_with_the_least_amplitudes"
+    },
+    {
+      "feature": "tristimulus_3",
+      "data": "harmonics_with_the_least_amplitudes",
+      "varies": "threshold",
+      "expected": [
+        0.3333333333333333
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: every coefficient is a multiple of 2^-1022 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.tristimulus_3_harmonics_with_the_least_amplitudes"
+    },
+    {
+      "feature": "odd_even_ratio",
+      "data": "harmonics_with_the_least_amplitudes",
+      "varies": "threshold",
+      "expected": [
+        2.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: every coefficient is a multiple of 2^-1022 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.odd_even_ratio_harmonics_with_the_least_amplitudes"
+    },
+    {
+      "feature": "irregularity_j",
+      "data": "harmonic_with_the_least_square",
+      "varies": "threshold",
+      "expected": [
+        1.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each difference of two amplitudes is a double; every square of a difference is a multiple of 2^-1074 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; every square of an amplitude is a multiple of 2^-1074 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.irregularity_j_harmonic_with_the_least_square"
+    },
+    {
       "feature": "rolloff",
       "data": "harmonics_with_a_zero",
       "arguments": {
         "bin_spacing": 172.265625,
         "threshold": 71.875
       },
+      "varies": "setting",
+      "setting": "threshold",
       "expected": [
         516.796875
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: every coefficient is a multiple of 1/4, and the share is the sum of the first four of them, 11.5, so the share and each running sum are exact, and the product of the bin number and the spacing is a double, which the multiplication gives; the expected value is exact"
+        "reason": "no rounding: every coefficient is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact, and the share is the sum of the first 4 of them, 11.5, so the share and each running sum are exact, and the product of its number and the spacing is a double, which the multiplication gives; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.rolloff_harmonics_with_a_zero"
     },
@@ -150,6 +578,7 @@
         "bin_spacing": 24.0,
         "threshold": 95.0
       },
+      "varies": "count_small",
       "expected": [
         22728.0
       ],
@@ -160,20 +589,160 @@
       "call": "theorem XtractSpec.Records.rolloff_falling_harmonics_cycle"
     },
     {
+      "feature": "rolloff",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "bin_spacing": 21.533203125,
+        "threshold": 95.0
+      },
+      "varies": "nothing",
+      "expected": [
+        20844.140625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the running sums on either side of the share differ from it by more than the roundings of the share and of the sums can amount to, so the bin is that of the definition, and the product of its number and the spacing is a double, which the multiplication gives; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.rolloff_positive_1024_seed_1"
+    },
+    {
+      "feature": "rolloff",
+      "data": "constant_1024",
+      "arguments": {
+        "bin_spacing": 21.533203125,
+        "threshold": 95.0
+      },
+      "varies": "constant",
+      "expected": [
+        20930.2734375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the running sums on either side of the share differ from it by more than the roundings of the share and of the sums can amount to, so the bin is that of the definition, and the product of its number and the spacing is a double, which the multiplication gives; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.rolloff_constant_1024"
+    },
+    {
+      "feature": "rolloff",
+      "data": "positive_1024_seed_1_times_65536",
+      "arguments": {
+        "bin_spacing": 21.533203125,
+        "threshold": 95.0
+      },
+      "varies": "level_up",
+      "expected": [
+        20844.140625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the running sums on either side of the share differ from it by more than the roundings of the share and of the sums can amount to, so the bin is that of the definition, and the product of its number and the spacing is a double, which the multiplication gives; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.rolloff_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "rolloff",
+      "data": "positive_1024_seed_1_over_65536",
+      "arguments": {
+        "bin_spacing": 21.533203125,
+        "threshold": 95.0
+      },
+      "varies": "level_down",
+      "expected": [
+        20844.140625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the running sums on either side of the share differ from it by more than the roundings of the share and of the sums can amount to, so the bin is that of the definition, and the product of its number and the spacing is a double, which the multiplication gives; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.rolloff_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "rolloff",
+      "data": "positive_4096_seed_3",
+      "arguments": {
+        "bin_spacing": 5.38330078125,
+        "threshold": 95.0
+      },
+      "varies": "count_large",
+      "expected": [
+        20989.48974609375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the running sums on either side of the share differ from it by more than the roundings of the share and of the sums can amount to, so the bin is that of the definition, and the product of its number and the spacing is a double, which the multiplication gives; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.rolloff_positive_4096_seed_3"
+    },
+    {
+      "feature": "rolloff",
+      "data": "one_value",
+      "arguments": {
+        "bin_spacing": 22050.0,
+        "threshold": 95.0
+      },
+      "varies": "count_least",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the first coefficient is above the share by more than the rounding of the share can amount to, so the bin is the first, and the product of its number and the spacing is a double, which the multiplication gives; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.rolloff_one_value"
+    },
+    {
+      "feature": "rolloff",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "bin_spacing": 21.533203125,
+        "threshold": 0.0
+      },
+      "varies": "setting",
+      "setting": "threshold",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the share is 0, which the first coefficient reaches, so the bin is the first, and the product of its number and the spacing is a double, which the multiplication gives; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.rolloff_positive_1024_seed_1_at_0_percent"
+    },
+    {
+      "feature": "rolloff",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "bin_spacing": 21.533203125,
+        "threshold": 100.0
+      },
+      "varies": "setting",
+      "setting": "threshold",
+      "expected": [
+        22028.466796875
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the share is the whole sum, which the library adds in the order of its running sum, so the running sum reaches it at the last coefficient, and that coefficient is more than the roundings of the sums before it can amount to, so the bin is that of the definition, and the product of its number and the spacing is a double, which the multiplication gives; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.rolloff_positive_1024_seed_1_at_100_percent"
+    },
+    {
       "feature": "spectral_slope",
       "data": "spectrum_with_an_empty_first_bin",
+      "varies": "count_small",
       "expected": [
         0.00025
       ],
       "tolerance": {
         "relative": 2.23e-16,
-        "reason": "2 roundings, each within 2^-53 relatively: the division by the sum of the squared deviations; the frequencies, the coefficients and their two means are whole numbers and the coefficients sum to 8, so every operation before it is exact; and the expected value"
+        "reason": "2 roundings, each within 2^-53 relatively: the offset of every frequency from the first, the sum and the mean of the offsets, the sum and the mean of the coefficients, every deviation from a mean, every product and every square of the deviations and their two sums, the reciprocal of the sum of the coefficients and its product with the sum of the products are doubles, so every operation before the division by the sum of the squared deviations is exact; that division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_slope_spectrum_with_an_empty_first_bin"
     },
     {
       "feature": "spectral_slope",
       "data": "falling_spectrum_64_bins",
+      "varies": "count_small",
       "expected": [
         -2.5277684622846678e-06
       ],
@@ -182,6 +751,110 @@
         "reason": "556 roundings, each within 2^-53 relatively: a deviation from a mean is a difference of rounded values, so the rounding of the sum of the products of the deviations is bounded term by term from the exact values, at 228 roundings of that sum, and that of the sum of the squared deviations likewise, at 261; the P - 1 additions of the coefficients of the P points, of one sign, in any order; the reciprocal of their sum, its product with the first sum and the division by the second; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_slope_falling_spectrum_64_bins"
+    },
+    {
+      "feature": "spectral_slope",
+      "data": "spectrum_512_bins_seed_4",
+      "varies": "nothing",
+      "expected": [
+        -7.039915655527918e-10
+      ],
+      "tolerance": {
+        "relative": 5.54e-11,
+        "reason": "498446 roundings, each within 2^-53 relatively: a deviation from a mean is a difference of rounded values, so the rounding of the sum of the products of the deviations is bounded term by term from the exact values, at 4.96E+5 roundings of that sum, and that of the sum of the squared deviations likewise, at 2.06E+3; the P - 1 additions of the coefficients of the P points, of one sign, in any order; the reciprocal of their sum, its product with the first sum and the division by the second; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_slope_spectrum_512_bins_seed_4"
+    },
+    {
+      "feature": "spectral_slope",
+      "data": "flat_spectrum_512_bins",
+      "varies": "constant",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the sum of the coefficients and their mean are exact, so the deviation of every coefficient from the mean is 0, and so are the sum of the products of the deviations and the slope; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.spectral_slope_flat_spectrum_512_bins"
+    },
+    {
+      "feature": "spectral_slope",
+      "data": "spectrum_512_bins_seed_4_times_65536",
+      "varies": "level_up",
+      "expected": [
+        -7.039915655527918e-10
+      ],
+      "tolerance": {
+        "relative": 5.54e-11,
+        "reason": "498446 roundings, each within 2^-53 relatively: a deviation from a mean is a difference of rounded values, so the rounding of the sum of the products of the deviations is bounded term by term from the exact values, at 4.96E+5 roundings of that sum, and that of the sum of the squared deviations likewise, at 2.06E+3; the P - 1 additions of the coefficients of the P points, of one sign, in any order; the reciprocal of their sum, its product with the first sum and the division by the second; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_slope_spectrum_512_bins_seed_4_times_65536"
+    },
+    {
+      "feature": "spectral_slope",
+      "data": "spectrum_512_bins_seed_4_over_65536",
+      "varies": "level_down",
+      "expected": [
+        -7.039915655527918e-10
+      ],
+      "tolerance": {
+        "relative": 5.54e-11,
+        "reason": "498446 roundings, each within 2^-53 relatively: a deviation from a mean is a difference of rounded values, so the rounding of the sum of the products of the deviations is bounded term by term from the exact values, at 4.96E+5 roundings of that sum, and that of the sum of the squared deviations likewise, at 2.06E+3; the P - 1 additions of the coefficients of the P points, of one sign, in any order; the reciprocal of their sum, its product with the first sum and the division by the second; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_slope_spectrum_512_bins_seed_4_over_65536"
+    },
+    {
+      "feature": "spectral_slope",
+      "data": "spectrum_2048_bins_seed_5",
+      "varies": "count_large",
+      "expected": [
+        -8.276226293789085e-10
+      ],
+      "tolerance": {
+        "relative": 4.76e-11,
+        "reason": "428428 roundings, each within 2^-53 relatively: a deviation from a mean is a difference of rounded values, so the rounding of the sum of the products of the deviations is bounded term by term from the exact values, at 4.19E+5 roundings of that sum, and that of the sum of the squared deviations likewise, at 8.20E+3; the P - 1 additions of the coefficients of the P points, of one sign, in any order; the reciprocal of their sum, its product with the first sum and the division by the second; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_slope_spectrum_2048_bins_seed_5"
+    },
+    {
+      "feature": "spectral_slope",
+      "data": "spectrum_with_the_least_amplitude_sum",
+      "varies": "threshold",
+      "expected": [
+        -0.01
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the offset of every frequency from the first, the sum and the mean of the offsets, the sum and the mean of the coefficients, every deviation from a mean, every product and every square of the deviations and their two sums, the reciprocal of the sum of the coefficients and its product with the sum of the products are doubles, so every operation before the division by the sum of the squared deviations is exact; that division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_slope_spectrum_with_the_least_amplitude_sum"
+    },
+    {
+      "feature": "spectral_slope",
+      "data": "spectrum_with_the_least_frequency_spread",
+      "varies": "threshold",
+      "expected": [
+        1.1247284486357991e+161
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the offset of every frequency from the first, the sum and the mean of the offsets, the sum and the mean of the coefficients, every deviation from a mean, every product and every square of the deviations and their two sums, the reciprocal of the sum of the coefficients and its product with the sum of the products are doubles, so every operation before the division by the sum of the squared deviations is exact; the quotient is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.spectral_slope_spectrum_with_the_least_frequency_spread"
+    },
+    {
+      "feature": "spectral_slope",
+      "data": "spectrum_of_two_bins_at_adjacent_frequencies",
+      "varies": "count_small",
+      "expected": [
+        35184372088832.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the offset of every frequency from the first, the sum and the mean of the offsets, the sum and the mean of the coefficients, every deviation from a mean, every product and every square of the deviations and their two sums, the reciprocal of the sum of the coefficients and its product with the sum of the products are doubles, so every operation before the division by the sum of the squared deviations is exact; the quotient is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.spectral_slope_spectrum_of_two_bins_at_adjacent_frequencies"
     }
   ]
 }

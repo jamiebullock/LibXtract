@@ -5,6 +5,28 @@
  -/
 import XtractSpec.Certificate
 import XtractSpec.SpectralShape
+import XtractSpec.Records.Series.harmonics_among_512_bins_seed_6
+import XtractSpec.Records.Series.flat_harmonics_among_512_bins
+import XtractSpec.Records.Series.harmonics_among_512_bins_seed_6_times_65536
+import XtractSpec.Records.Series.harmonics_among_512_bins_seed_6_over_65536
+import XtractSpec.Records.Series.harmonics_among_2048_bins_seed_7
+import XtractSpec.Records.Series.spectrum_of_one_bin
+import XtractSpec.Records.Series.harmonics_with_the_least_amplitudes
+import XtractSpec.Records.Series.harmonic_with_the_least_square
+import XtractSpec.Records.Series.positive_1024_seed_1
+import XtractSpec.Records.Series.constant_1024
+import XtractSpec.Records.Series.positive_1024_seed_1_times_65536
+import XtractSpec.Records.Series.positive_1024_seed_1_over_65536
+import XtractSpec.Records.Series.positive_4096_seed_3
+import XtractSpec.Records.Series.one_value
+import XtractSpec.Records.Series.spectrum_512_bins_seed_4
+import XtractSpec.Records.Series.flat_spectrum_512_bins
+import XtractSpec.Records.Series.spectrum_512_bins_seed_4_times_65536
+import XtractSpec.Records.Series.spectrum_512_bins_seed_4_over_65536
+import XtractSpec.Records.Series.spectrum_2048_bins_seed_5
+import XtractSpec.Records.Series.spectrum_with_the_least_amplitude_sum
+import XtractSpec.Records.Series.spectrum_with_the_least_frequency_spread
+import XtractSpec.Records.Series.spectrum_of_two_bins_at_adjacent_frequencies
 
 /-!
 # Certified values of the features of the shape of a spectrum
@@ -13,8 +35,9 @@ Written by `tests/reference/generate/lean_spectral_shape.py` with the records
 of `tests/reference/values/lean_spectral_shape.json`. Each list is the series
 of that name in `tests/reference/series`, in the form it has there: its
 prefix, then its cycle taken a number of times. Every value is the double
-nearest the stored decimal. Each theorem is about the expected value of one
-record.
+nearest the stored decimal. A series that other modules take too is in a
+module of its name in `Series`. Each theorem is about the expected value of
+one record.
 -/
 
 namespace XtractSpec.Records
@@ -36,6 +59,26 @@ def harmonic_spectrum_with_a_zero : List ℚ :=
     (500 : ℚ), (-1 : ℚ),
     (600 : ℚ), (-1 : ℚ),
     (700 : ℚ), (-1 : ℚ)]
+
+theorem tristimulus_1_harmonic_spectrum_with_a_zero :
+    tristimulus1 (harmonic_spectrum_with_a_zero.map (↑) : List ℝ) = ((3 / 8 : ℚ) : ℝ) :=
+  eq_of_rat (tristimulus1_cast _) (by decide +kernel)
+
+theorem tristimulus_2_harmonic_spectrum_with_a_zero :
+    tristimulus2 (harmonic_spectrum_with_a_zero.map (↑) : List ℝ) = ((11 / 32 : ℚ) : ℝ) :=
+  eq_of_rat (tristimulus2_cast _) (by decide +kernel)
+
+theorem tristimulus_3_harmonic_spectrum_with_a_zero :
+    tristimulus3 (harmonic_spectrum_with_a_zero.map (↑) : List ℝ) = ((9 / 32 : ℚ) : ℝ) :=
+  eq_of_rat (tristimulus3_cast _) (by decide +kernel)
+
+theorem odd_even_ratio_harmonic_spectrum_with_a_zero :
+    |oddEvenRatio (harmonic_spectrum_with_a_zero.map (↑) : List ℝ) - ((1003519482185817 / 562949953421312 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+  within_of_rat (oddEvenRatio_cast _) (by decide +kernel)
+
+theorem irregularity_j_harmonic_spectrum_with_a_zero :
+    |irregularityJ (harmonic_spectrum_with_a_zero.map (↑) : List ℝ) - ((1496594968195717 / 2251799813685248 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  within_of_rat (irregularityJ_cast _) (by decide +kernel)
 
 def falling_harmonics_between_empty_bins : List ℚ :=
   [(0 : ℚ), (0 : ℚ),
@@ -440,26 +483,6 @@ def falling_harmonics_between_empty_bins : List ℚ :=
     (-1 : ℚ), (21890 : ℚ),
     (-1 : ℚ), (22000 : ℚ)]
 
-theorem tristimulus_1_harmonic_spectrum_with_a_zero :
-    tristimulus1 (harmonic_spectrum_with_a_zero.map (↑) : List ℝ) = ((3 / 8 : ℚ) : ℝ) :=
-  eq_of_rat (tristimulus1_cast _) (by decide +kernel)
-
-theorem tristimulus_2_harmonic_spectrum_with_a_zero :
-    tristimulus2 (harmonic_spectrum_with_a_zero.map (↑) : List ℝ) = ((11 / 32 : ℚ) : ℝ) :=
-  eq_of_rat (tristimulus2_cast _) (by decide +kernel)
-
-theorem tristimulus_3_harmonic_spectrum_with_a_zero :
-    tristimulus3 (harmonic_spectrum_with_a_zero.map (↑) : List ℝ) = ((9 / 32 : ℚ) : ℝ) :=
-  eq_of_rat (tristimulus3_cast _) (by decide +kernel)
-
-theorem odd_even_ratio_harmonic_spectrum_with_a_zero :
-    |oddEvenRatio (harmonic_spectrum_with_a_zero.map (↑) : List ℝ) - ((1003519482185817 / 562949953421312 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
-  within_of_rat (oddEvenRatio_cast _) (by decide +kernel)
-
-theorem irregularity_j_harmonic_spectrum_with_a_zero :
-    |irregularityJ (harmonic_spectrum_with_a_zero.map (↑) : List ℝ) - ((1496594968195717 / 2251799813685248 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
-  within_of_rat (irregularityJ_cast _) (by decide +kernel)
-
 theorem tristimulus_1_falling_harmonics_between_empty_bins :
     |tristimulus1 (falling_harmonics_between_empty_bins.map (↑) : List ℝ) - ((3640804751390043 / 288230376151711744 : ℚ) : ℝ)| ≤ ((1 / 1152921504606846976 : ℚ) : ℝ) :=
   within_of_rat (tristimulus1_cast _) (by decide +kernel)
@@ -480,6 +503,139 @@ theorem irregularity_j_falling_harmonics_between_empty_bins :
     |irregularityJ (falling_harmonics_between_empty_bins.map (↑) : List ℝ) - ((4423976515015811 / 9007199254740992 : ℚ) : ℝ)| ≤ ((1 / 36028797018963968 : ℚ) : ℝ) :=
   within_of_rat (irregularityJ_cast _) (by decide +kernel)
 
+theorem tristimulus_1_harmonics_among_512_bins_seed_6 :
+    |tristimulus1 (harmonics_among_512_bins_seed_6.map (↑) : List ℝ) - ((4897866029521439 / 2305843009213693952 : ℚ) : ℝ)| ≤ ((1 / 4611686018427387904 : ℚ) : ℝ) :=
+  within_of_rat (tristimulus1_cast _) (by decide +kernel)
+
+theorem tristimulus_2_harmonics_among_512_bins_seed_6 :
+    |tristimulus2 (harmonics_among_512_bins_seed_6.map (↑) : List ℝ) - ((6993429515306619 / 288230376151711744 : ℚ) : ℝ)| ≤ ((1 / 576460752303423488 : ℚ) : ℝ) :=
+  within_of_rat (tristimulus2_cast _) (by decide +kernel)
+
+theorem tristimulus_3_harmonics_among_512_bins_seed_6 :
+    |tristimulus3 (harmonics_among_512_bins_seed_6.map (↑) : List ℝ) - ((4384761146604921 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  within_of_rat (tristimulus3_cast _) (by decide +kernel)
+
+theorem odd_even_ratio_harmonics_among_512_bins_seed_6 :
+    |oddEvenRatio (harmonics_among_512_bins_seed_6.map (↑) : List ℝ) - ((5748688393047437 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+  within_of_rat (oddEvenRatio_cast _) (by decide +kernel)
+
+theorem irregularity_j_harmonics_among_512_bins_seed_6 :
+    |irregularityJ (harmonics_among_512_bins_seed_6.map (↑) : List ℝ) - ((7805816183353703 / 18014398509481984 : ℚ) : ℝ)| ≤ ((1 / 36028797018963968 : ℚ) : ℝ) :=
+  within_of_rat (irregularityJ_cast _) (by decide +kernel)
+
+theorem tristimulus_1_flat_harmonics_among_512_bins :
+    |tristimulus1 (flat_harmonics_among_512_bins.map (↑) : List ℝ) - ((567382630219905 / 72057594037927936 : ℚ) : ℝ)| ≤ ((1 / 1152921504606846976 : ℚ) : ℝ) :=
+  within_of_rat (tristimulus1_cast _) (by decide +kernel)
+
+theorem tristimulus_2_flat_harmonics_among_512_bins :
+    |tristimulus2 (flat_harmonics_among_512_bins.map (↑) : List ℝ) - ((1702147890659715 / 72057594037927936 : ℚ) : ℝ)| ≤ ((1 / 576460752303423488 : ℚ) : ℝ) :=
+  within_of_rat (tristimulus2_cast _) (by decide +kernel)
+
+theorem tristimulus_3_flat_harmonics_among_512_bins :
+    |tristimulus3 (flat_harmonics_among_512_bins.map (↑) : List ℝ) - ((8723507939631039 / 9007199254740992 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  within_of_rat (tristimulus3_cast _) (by decide +kernel)
+
+theorem odd_even_ratio_flat_harmonics_among_512_bins :
+    |oddEvenRatio (flat_harmonics_among_512_bins.map (↑) : List ℝ) - ((285942833483841 / 281474976710656 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+  within_of_rat (oddEvenRatio_cast _) (by decide +kernel)
+
+theorem irregularity_j_flat_harmonics_among_512_bins :
+    |irregularityJ (flat_harmonics_among_512_bins.map (↑) : List ℝ) - ((567382630219905 / 72057594037927936 : ℚ) : ℝ)| ≤ ((1 / 1152921504606846976 : ℚ) : ℝ) :=
+  within_of_rat (irregularityJ_cast _) (by decide +kernel)
+
+theorem tristimulus_1_harmonics_among_512_bins_seed_6_times_65536 :
+    |tristimulus1 (harmonics_among_512_bins_seed_6_times_65536.map (↑) : List ℝ) - ((4897866029521439 / 2305843009213693952 : ℚ) : ℝ)| ≤ ((1 / 4611686018427387904 : ℚ) : ℝ) :=
+  within_of_rat (tristimulus1_cast _) (by decide +kernel)
+
+theorem tristimulus_2_harmonics_among_512_bins_seed_6_times_65536 :
+    |tristimulus2 (harmonics_among_512_bins_seed_6_times_65536.map (↑) : List ℝ) - ((6993429515306619 / 288230376151711744 : ℚ) : ℝ)| ≤ ((1 / 576460752303423488 : ℚ) : ℝ) :=
+  within_of_rat (tristimulus2_cast _) (by decide +kernel)
+
+theorem tristimulus_3_harmonics_among_512_bins_seed_6_times_65536 :
+    |tristimulus3 (harmonics_among_512_bins_seed_6_times_65536.map (↑) : List ℝ) - ((4384761146604921 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  within_of_rat (tristimulus3_cast _) (by decide +kernel)
+
+theorem odd_even_ratio_harmonics_among_512_bins_seed_6_times_65536 :
+    |oddEvenRatio (harmonics_among_512_bins_seed_6_times_65536.map (↑) : List ℝ) - ((5748688393047437 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+  within_of_rat (oddEvenRatio_cast _) (by decide +kernel)
+
+theorem irregularity_j_harmonics_among_512_bins_seed_6_times_65536 :
+    |irregularityJ (harmonics_among_512_bins_seed_6_times_65536.map (↑) : List ℝ) - ((7805816183353703 / 18014398509481984 : ℚ) : ℝ)| ≤ ((1 / 36028797018963968 : ℚ) : ℝ) :=
+  within_of_rat (irregularityJ_cast _) (by decide +kernel)
+
+theorem tristimulus_1_harmonics_among_512_bins_seed_6_over_65536 :
+    |tristimulus1 (harmonics_among_512_bins_seed_6_over_65536.map (↑) : List ℝ) - ((4897866029521439 / 2305843009213693952 : ℚ) : ℝ)| ≤ ((1 / 4611686018427387904 : ℚ) : ℝ) :=
+  within_of_rat (tristimulus1_cast _) (by decide +kernel)
+
+theorem tristimulus_2_harmonics_among_512_bins_seed_6_over_65536 :
+    |tristimulus2 (harmonics_among_512_bins_seed_6_over_65536.map (↑) : List ℝ) - ((6993429515306619 / 288230376151711744 : ℚ) : ℝ)| ≤ ((1 / 576460752303423488 : ℚ) : ℝ) :=
+  within_of_rat (tristimulus2_cast _) (by decide +kernel)
+
+theorem tristimulus_3_harmonics_among_512_bins_seed_6_over_65536 :
+    |tristimulus3 (harmonics_among_512_bins_seed_6_over_65536.map (↑) : List ℝ) - ((4384761146604921 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  within_of_rat (tristimulus3_cast _) (by decide +kernel)
+
+theorem odd_even_ratio_harmonics_among_512_bins_seed_6_over_65536 :
+    |oddEvenRatio (harmonics_among_512_bins_seed_6_over_65536.map (↑) : List ℝ) - ((5748688393047437 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+  within_of_rat (oddEvenRatio_cast _) (by decide +kernel)
+
+theorem irregularity_j_harmonics_among_512_bins_seed_6_over_65536 :
+    |irregularityJ (harmonics_among_512_bins_seed_6_over_65536.map (↑) : List ℝ) - ((7805816183353703 / 18014398509481984 : ℚ) : ℝ)| ≤ ((1 / 36028797018963968 : ℚ) : ℝ) :=
+  within_of_rat (irregularityJ_cast _) (by decide +kernel)
+
+set_option maxRecDepth 32768 in
+theorem tristimulus_1_harmonics_among_2048_bins_seed_7 :
+    |tristimulus1 (harmonics_among_2048_bins_seed_7.map (↑) : List ℝ) - ((4662433725057527 / 2305843009213693952 : ℚ) : ℝ)| ≤ ((1 / 4611686018427387904 : ℚ) : ℝ) :=
+  within_of_rat (tristimulus1_cast _) (by decide +kernel)
+
+set_option maxRecDepth 32768 in
+theorem tristimulus_2_harmonics_among_2048_bins_seed_7 :
+    |tristimulus2 (harmonics_among_2048_bins_seed_7.map (↑) : List ℝ) - ((157670410263577 / 18014398509481984 : ℚ) : ℝ)| ≤ ((1 / 1152921504606846976 : ℚ) : ℝ) :=
+  within_of_rat (tristimulus2_cast _) (by decide +kernel)
+
+set_option maxRecDepth 32768 in
+theorem tristimulus_3_harmonics_among_2048_bins_seed_7 :
+    |tristimulus3 (harmonics_among_2048_bins_seed_7.map (↑) : List ℝ) - ((4455075708935349 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  within_of_rat (tristimulus3_cast _) (by decide +kernel)
+
+set_option maxRecDepth 32768 in
+theorem odd_even_ratio_harmonics_among_2048_bins_seed_7 :
+    |oddEvenRatio (harmonics_among_2048_bins_seed_7.map (↑) : List ℝ) - ((8885744141598993 / 9007199254740992 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  within_of_rat (oddEvenRatio_cast _) (by decide +kernel)
+
+set_option maxRecDepth 32768 in
+theorem irregularity_j_harmonics_among_2048_bins_seed_7 :
+    |irregularityJ (harmonics_among_2048_bins_seed_7.map (↑) : List ℝ) - ((8937815800365611 / 18014398509481984 : ℚ) : ℝ)| ≤ ((1 / 36028797018963968 : ℚ) : ℝ) :=
+  within_of_rat (irregularityJ_cast _) (by decide +kernel)
+
+theorem tristimulus_1_spectrum_of_one_bin :
+    tristimulus1 (spectrum_of_one_bin.map (↑) : List ℝ) = ((1 : ℚ) : ℝ) :=
+  eq_of_rat (tristimulus1_cast _) (by decide +kernel)
+
+theorem irregularity_j_spectrum_of_one_bin :
+    irregularityJ (spectrum_of_one_bin.map (↑) : List ℝ) = ((1 : ℚ) : ℝ) :=
+  eq_of_rat (irregularityJ_cast _) (by decide +kernel)
+
+theorem tristimulus_1_harmonics_with_the_least_amplitudes :
+    |tristimulus1 (harmonics_with_the_least_amplitudes.map (↑) : List ℝ) - ((6004799503160661 / 18014398509481984 : ℚ) : ℝ)| ≤ ((1 / 36028797018963968 : ℚ) : ℝ) :=
+  within_of_rat (tristimulus1_cast _) (by decide +kernel)
+
+theorem tristimulus_2_harmonics_with_the_least_amplitudes :
+    |tristimulus2 (harmonics_with_the_least_amplitudes.map (↑) : List ℝ) - ((6004799503160661 / 18014398509481984 : ℚ) : ℝ)| ≤ ((1 / 36028797018963968 : ℚ) : ℝ) :=
+  within_of_rat (tristimulus2_cast _) (by decide +kernel)
+
+theorem tristimulus_3_harmonics_with_the_least_amplitudes :
+    |tristimulus3 (harmonics_with_the_least_amplitudes.map (↑) : List ℝ) - ((6004799503160661 / 18014398509481984 : ℚ) : ℝ)| ≤ ((1 / 36028797018963968 : ℚ) : ℝ) :=
+  within_of_rat (tristimulus3_cast _) (by decide +kernel)
+
+theorem odd_even_ratio_harmonics_with_the_least_amplitudes :
+    oddEvenRatio (harmonics_with_the_least_amplitudes.map (↑) : List ℝ) = ((2 : ℚ) : ℝ) :=
+  eq_of_rat (oddEvenRatio_cast _) (by decide +kernel)
+
+theorem irregularity_j_harmonic_with_the_least_square :
+    irregularityJ (harmonic_with_the_least_square.map (↑) : List ℝ) = ((1 : ℚ) : ℝ) :=
+  eq_of_rat (irregularityJ_cast _) (by decide +kernel)
+
 def harmonics_with_a_zero : List ℚ :=
   [(6 : ℚ), (3 : ℚ),
     (0 : ℚ), (5 / 2 : ℚ),
@@ -498,6 +654,39 @@ theorem rolloff_harmonics_with_a_zero :
 
 theorem rolloff_falling_harmonics_cycle :
     rolloff (falling_harmonics_cycle.map (↑) : List ℝ) ((24 : ℚ) : ℝ) ((95 : ℚ) : ℝ) = ((22728 : ℚ) : ℝ) :=
+  eq_of_rat (rolloff_cast _ _ _) (by decide +kernel)
+
+theorem rolloff_positive_1024_seed_1 :
+    rolloff (positive_1024_seed_1.map (↑) : List ℝ) ((11025 / 512 : ℚ) : ℝ) ((95 : ℚ) : ℝ) = ((1334025 / 64 : ℚ) : ℝ) :=
+  eq_of_rat (rolloff_cast _ _ _) (by decide +kernel)
+
+theorem rolloff_constant_1024 :
+    rolloff (constant_1024.map (↑) : List ℝ) ((11025 / 512 : ℚ) : ℝ) ((95 : ℚ) : ℝ) = ((2679075 / 128 : ℚ) : ℝ) :=
+  eq_of_rat (rolloff_cast _ _ _) (by decide +kernel)
+
+theorem rolloff_positive_1024_seed_1_times_65536 :
+    rolloff (positive_1024_seed_1_times_65536.map (↑) : List ℝ) ((11025 / 512 : ℚ) : ℝ) ((95 : ℚ) : ℝ) = ((1334025 / 64 : ℚ) : ℝ) :=
+  eq_of_rat (rolloff_cast _ _ _) (by decide +kernel)
+
+theorem rolloff_positive_1024_seed_1_over_65536 :
+    rolloff (positive_1024_seed_1_over_65536.map (↑) : List ℝ) ((11025 / 512 : ℚ) : ℝ) ((95 : ℚ) : ℝ) = ((1334025 / 64 : ℚ) : ℝ) :=
+  eq_of_rat (rolloff_cast _ _ _) (by decide +kernel)
+
+set_option maxRecDepth 32768 in
+theorem rolloff_positive_4096_seed_3 :
+    rolloff (positive_4096_seed_3.map (↑) : List ℝ) ((11025 / 2048 : ℚ) : ℝ) ((95 : ℚ) : ℝ) = ((42986475 / 2048 : ℚ) : ℝ) :=
+  eq_of_rat (rolloff_cast _ _ _) (by decide +kernel)
+
+theorem rolloff_one_value :
+    rolloff (one_value.map (↑) : List ℝ) ((22050 : ℚ) : ℝ) ((95 : ℚ) : ℝ) = ((0 : ℚ) : ℝ) :=
+  eq_of_rat (rolloff_cast _ _ _) (by decide +kernel)
+
+theorem rolloff_positive_1024_seed_1_at_0_percent :
+    rolloff (positive_1024_seed_1.map (↑) : List ℝ) ((11025 / 512 : ℚ) : ℝ) ((0 : ℚ) : ℝ) = ((0 : ℚ) : ℝ) :=
+  eq_of_rat (rolloff_cast _ _ _) (by decide +kernel)
+
+theorem rolloff_positive_1024_seed_1_at_100_percent :
+    rolloff (positive_1024_seed_1.map (↑) : List ℝ) ((11025 / 512 : ℚ) : ℝ) ((100 : ℚ) : ℝ) = ((11278575 / 512 : ℚ) : ℝ) :=
   eq_of_rat (rolloff_cast _ _ _) (by decide +kernel)
 
 def spectrum_with_an_empty_first_bin : List ℚ :=
@@ -580,5 +769,38 @@ def falling_spectrum_64_bins : List ℚ :=
 theorem spectral_slope_falling_spectrum_64_bins :
     |spectralSlope (falling_spectrum_64_bins.map (↑) : List ℝ) - ((-5968524531374029 / 2361183241434822606848 : ℚ) : ℝ)| ≤ ((1 / 4722366482869645213696 : ℚ) : ℝ) :=
   within_of_rat (spectralSlope_cast _) (by decide +kernel)
+
+theorem spectral_slope_spectrum_512_bins_seed_4 :
+    |spectralSlope (spectrum_512_bins_seed_4.map (↑) : List ℝ) - ((-3404294321550779 / 4835703278458516698824704 : ℚ) : ℝ)| ≤ ((1 / 19342813113834066795298816 : ℚ) : ℝ) :=
+  within_of_rat (spectralSlope_cast _) (by decide +kernel)
+
+theorem spectral_slope_flat_spectrum_512_bins :
+    spectralSlope (flat_spectrum_512_bins.map (↑) : List ℝ) = ((0 : ℚ) : ℝ) :=
+  eq_of_rat (spectralSlope_cast _) (by decide +kernel)
+
+theorem spectral_slope_spectrum_512_bins_seed_4_times_65536 :
+    |spectralSlope (spectrum_512_bins_seed_4_times_65536.map (↑) : List ℝ) - ((-3404294321550779 / 4835703278458516698824704 : ℚ) : ℝ)| ≤ ((1 / 19342813113834066795298816 : ℚ) : ℝ) :=
+  within_of_rat (spectralSlope_cast _) (by decide +kernel)
+
+theorem spectral_slope_spectrum_512_bins_seed_4_over_65536 :
+    |spectralSlope (spectrum_512_bins_seed_4_over_65536.map (↑) : List ℝ) - ((-3404294321550779 / 4835703278458516698824704 : ℚ) : ℝ)| ≤ ((1 / 19342813113834066795298816 : ℚ) : ℝ) :=
+  within_of_rat (spectralSlope_cast _) (by decide +kernel)
+
+set_option maxRecDepth 32768 in
+theorem spectral_slope_spectrum_2048_bins_seed_5 :
+    |spectralSlope (spectrum_2048_bins_seed_5.map (↑) : List ℝ) - ((-8004274924428091 / 9671406556917033397649408 : ℚ) : ℝ)| ≤ ((1 / 19342813113834066795298816 : ℚ) : ℝ) :=
+  within_of_rat (spectralSlope_cast _) (by decide +kernel)
+
+theorem spectral_slope_spectrum_with_the_least_amplitude_sum :
+    |spectralSlope (spectrum_with_the_least_amplitude_sum.map (↑) : List ℝ) - ((-5764607523034235 / 576460752303423488 : ℚ) : ℝ)| ≤ ((1 / 1152921504606846976 : ℚ) : ℝ) :=
+  within_of_rat (spectralSlope_cast _) (by decide +kernel)
+
+theorem spectral_slope_spectrum_with_the_least_frequency_spread :
+    spectralSlope (spectrum_with_the_least_frequency_spread.map (↑) : List ℝ) = ((112472844863579909570263462692149546471742427957547915827518889315295939516787196757976017152597271428748022765838022378080206651387357492225212879521629096378368 : ℚ) : ℝ) :=
+  eq_of_rat (spectralSlope_cast _) (by decide +kernel)
+
+theorem spectral_slope_spectrum_of_two_bins_at_adjacent_frequencies :
+    spectralSlope (spectrum_of_two_bins_at_adjacent_frequencies.map (↑) : List ℝ) = ((35184372088832 : ℚ) : ℝ) :=
+  eq_of_rat (spectralSlope_cast _) (by decide +kernel)
 
 end XtractSpec.Records

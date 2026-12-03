@@ -27,11 +27,25 @@ its amplitudes times a power of two up and down, one amplitude in every bin,
 a spectrum of one bin, one of two bins whose amplitudes sum to the least
 double above 0 that the script that reads a series accepts, and one of two
 bins 128 Hz apart with an amplitude of 1 in the first and of 2^-740 in the
-second, whose standard deviation is 2^-363, and one of two bins 2^-200 Hz
-apart with amplitudes of 2^240 and of 2^-240, whose third and fourth moments
-about the first are below the least double.
+second, whose standard deviation is 2^-363, one of two bins 2^-200 Hz apart
+with amplitudes of 2^240 and of 2^-240, whose third and fourth moments about
+the first are below the least double, one of two bins whose frequencies are
+100 Hz and the next double above it, and one of two bins at 0 Hz and 2^-536
+Hz, whose squared deviations from their mean sum to 2^-1073, the least sum
+above 0 that two frequencies have.
+
+A harmonic spectrum is the amplitudes of its bins, then their frequencies,
+and a bin that holds no harmonic is empty, with an amplitude of 0 and a
+frequency of -1. Harmonic h of a seeded one is in bin 4h, at the frequency
+of that bin, with a seeded amplitude. The others are the first of them with
+its amplitudes times a power of two up and down, one amplitude in every
+harmonic, five harmonics of which the first, the second and the fifth have
+the least amplitude that the script that reads a series accepts and the
+others an amplitude of 0, and one harmonic whose amplitude has the least
+square above 0.
 """
 
+import math
 import textwrap
 from decimal import Decimal
 from fractions import Fraction
@@ -131,6 +145,50 @@ SERIES[SMALL_MOMENTS] = (
     0,
 )
 
+ADJACENT = "spectrum_of_two_bins_at_adjacent_frequencies"
+LEAST_SPREAD = "spectrum_with_the_least_frequency_spread"
+SERIES[ADJACENT] = (["1", "3", "100", repr(math.nextafter(100.0, math.inf))], [], 0)
+SERIES[LEAST_SPREAD] = (["1", "3", "0", repr(float.fromhex("0x1p-536"))], [], 0)
+
+# The bins from one harmonic to the next
+HARMONIC_SPACING = 4
+
+
+def harmonics(amplitudes, bins):
+    """A harmonic spectrum of `bins` bins with the amplitude at place h - 1
+    in harmonic h, which is in bin h times HARMONIC_SPACING at the frequency
+    of that bin. Every other bin is empty."""
+    values = ["0"] * bins
+    places = ["-1"] * bins
+    of_bins = frequencies(bins)
+    for harmonic, amplitude in enumerate(amplitudes, start=1):
+        values[harmonic * HARMONIC_SPACING] = amplitude
+        places[harmonic * HARMONIC_SPACING] = of_bins[harmonic * HARMONIC_SPACING]
+    return values + places
+
+
+def harmonic_count(bins):
+    return (bins - 1) // HARMONIC_SPACING
+
+
+HARMONICS = f"harmonics_among_{SPECTRUM_BINS}_bins_seed_6"
+LARGE_HARMONICS = "harmonics_among_2048_bins_seed_7"
+HARMONICS_UP = f"{HARMONICS}_times_{2**SCALE}"
+HARMONICS_DOWN = f"{HARMONICS}_over_{2**SCALE}"
+FLAT_HARMONICS = f"flat_harmonics_among_{SPECTRUM_BINS}_bins"
+LEAST_HARMONICS = "harmonics_with_the_least_amplitudes"
+LEAST_SQUARE = "harmonic_with_the_least_square"
+
+HARMONIC_AMPLITUDES = seeded(6, harmonic_count(SPECTRUM_BINS), 1, 999)
+SERIES[HARMONICS] = (harmonics(HARMONIC_AMPLITUDES, SPECTRUM_BINS), [], 0)
+SERIES[LARGE_HARMONICS] = (harmonics(seeded(7, harmonic_count(2048), 1, 999), 2048), [], 0)
+SERIES[HARMONICS_UP] = (harmonics(scaled(HARMONIC_AMPLITUDES, SCALE), SPECTRUM_BINS), [], 0)
+SERIES[HARMONICS_DOWN] = (harmonics(scaled(HARMONIC_AMPLITUDES, -SCALE), SPECTRUM_BINS), [], 0)
+SERIES[FLAT_HARMONICS] = (harmonics(["2.75"] * harmonic_count(SPECTRUM_BINS), SPECTRUM_BINS), [], 0)
+LEAST = repr(float.fromhex("0x1p-1022"))
+SERIES[LEAST_HARMONICS] = ([LEAST, LEAST, "0", "0", LEAST, "100", "200", "300", "400", "500"], [], 0)
+SERIES[LEAST_SQUARE] = ([repr(float.fromhex("0x1p-537")), "100"], [], 0)
+
 # A series whose Lean list is stated from another: the other series, the
 # list, and what its values are
 DERIVED = {
@@ -154,6 +212,18 @@ DERIVED = {
         SPECTRUM,
         f"({SPECTRUM}.take {SPECTRUM_BINS}).map (· / 2 ^ {SCALE}) ++ {SPECTRUM}.drop {SPECTRUM_BINS}",
         f"Each amplitude is that of `{SPECTRUM}` at its place over {2**SCALE}, which is that double, and each "
+        "frequency is the one at its place.",
+    ),
+    HARMONICS_UP: (
+        HARMONICS,
+        f"({HARMONICS}.take {SPECTRUM_BINS}).map (2 ^ {SCALE} * ·) ++ {HARMONICS}.drop {SPECTRUM_BINS}",
+        f"Each amplitude is that of `{HARMONICS}` at its place times {2**SCALE}, which is that double, and each "
+        "frequency is the one at its place.",
+    ),
+    HARMONICS_DOWN: (
+        HARMONICS,
+        f"({HARMONICS}.take {SPECTRUM_BINS}).map (· / 2 ^ {SCALE}) ++ {HARMONICS}.drop {SPECTRUM_BINS}",
+        f"Each amplitude is that of `{HARMONICS}` at its place over {2**SCALE}, which is that double, and each "
         "frequency is the one at its place.",
     ),
 }
