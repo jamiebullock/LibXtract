@@ -59,8 +59,7 @@ static double unit_scale(const double *series, const int M, const double mean)
 
         if (!isfinite(magnitude))
             return 1.0;
-        if (magnitude > largest)
-            largest = magnitude;
+        largest = fmax(largest, magnitude);
     }
 
     if (largest == 0.0)
@@ -69,6 +68,11 @@ static double unit_scale(const double *series, const int M, const double mean)
     (void)frexp(largest, &exponent);
 
     return ldexp(1.0, exponent < DBL_MIN_EXP ? -DBL_MIN_EXP : -exponent);
+}
+
+static double scaled_difference(const double value, const double mean, const double scale)
+{
+    return scale * (value - mean);
 }
 
 /* The mean of the series, the scale of its differences from it, and the sum
@@ -81,7 +85,7 @@ static void mean_scale_and_spread(const double *series, const int M, double *mea
     *mean = series_mean(series, M);
     *scale = unit_scale(series, M, *mean);
     for (n = 0; n < M; n++)
-        squares += XTRACT_SQ(*scale * (series[n] - *mean));
+        squares += XTRACT_SQ(scaled_difference(series[n], *mean, *scale));
     *spread = squares;
 }
 
@@ -128,7 +132,7 @@ static void lagged_products(const double *data, const int M, const double mean_x
         double sum = 0.0;
 
         for (n = first; n <= last; n++)
-            sum += scale_x * (x[n + lag] - mean_x) * (scale_y * (y[n] - mean_y));
+            sum += scaled_difference(x[n + lag], mean_x, scale_x) * scaled_difference(y[n], mean_y, scale_y);
         result[lag + M - 1] = sum / divisor;
     }
 }
@@ -233,7 +237,7 @@ int xtract_pearson_correlation(xtract_context *ctx, const double *data, const in
     }
 
     for (n = 0; n < M; n++)
-        sum += scale_x * (x[n] - mean_x) * (scale_y * (y[n] - mean_y));
+        sum += scaled_difference(x[n], mean_x, scale_x) * scaled_difference(y[n], mean_y, scale_y);
     coefficient = sum / (sqrt(spread_x) * sqrt(spread_y));
 
     if (coefficient > 1.0)
