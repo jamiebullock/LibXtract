@@ -9,6 +9,271 @@
   "records": [
     {
       "feature": "subbands",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "feature": 0,
+        "bands": 4,
+        "scale": 1,
+        "start": 1
+      },
+      "varies": "nothing",
+      "expected": [
+        4.951372549019608,
+        5.128823529411765,
+        5.169529411764706,
+        5.022235294117647
+      ],
+      "tolerance": {
+        "relative": 2.86e-14,
+        "reason": "257 roundings, each within 2^-53 relatively: of the widest band, of w values, the w - 1 additions of values of one sign, in any order; the division, or a reciprocal and a multiplication; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.subbands_positive_1024_seed_1"
+    },
+    {
+      "feature": "subbands",
+      "data": "positive_4096_seed_3",
+      "arguments": {
+        "feature": 0,
+        "bands": 4,
+        "scale": 1,
+        "start": 1
+      },
+      "varies": "count_large",
+      "expected": [
+        5.088357771260997,
+        4.977302052785924,
+        5.102922776148582,
+        4.952306940371456
+      ],
+      "tolerance": {
+        "relative": 1.14e-13,
+        "reason": "1025 roundings, each within 2^-53 relatively: of the widest band, of w values, the w - 1 additions of values of one sign, in any order; the division, or a reciprocal and a multiplication; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.subbands_positive_4096_seed_3"
+    },
+    {
+      "feature": "subbands",
+      "data": "constant_1024",
+      "arguments": {
+        "feature": 0,
+        "bands": 4,
+        "scale": 1,
+        "start": 1
+      },
+      "varies": "constant",
+      "expected": [
+        2.75,
+        2.75,
+        2.75,
+        2.75
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the values of every band add without rounding in any order, and their sum over the count of the band is a double, which its product with the reciprocal of the count rounds to as well; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.subbands_constant_1024"
+    },
+    {
+      "feature": "subbands",
+      "data": "positive_1024_seed_1_times_65536",
+      "arguments": {
+        "feature": 0,
+        "bands": 4,
+        "scale": 1,
+        "start": 1
+      },
+      "varies": "level_up",
+      "expected": [
+        324493.151372549,
+        336122.5788235294,
+        338790.27952941175,
+        329137.2122352941
+      ],
+      "tolerance": {
+        "relative": 2.86e-14,
+        "reason": "257 roundings, each within 2^-53 relatively: of the widest band, of w values, the w - 1 additions of values of one sign, in any order; the division, or a reciprocal and a multiplication; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.subbands_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "subbands",
+      "data": "positive_1024_seed_1_over_65536",
+      "arguments": {
+        "feature": 0,
+        "bands": 4,
+        "scale": 1,
+        "start": 1
+      },
+      "varies": "level_down",
+      "expected": [
+        7.555194929534313e-05,
+        7.825963637408088e-05,
+        7.888075884650735e-05,
+        7.663322897518382e-05
+      ],
+      "tolerance": {
+        "relative": 2.86e-14,
+        "reason": "257 roundings, each within 2^-53 relatively: of the widest band, of w values, the w - 1 additions of values of one sign, in any order; the division, or a reciprocal and a multiplication; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.subbands_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "subbands",
+      "data": "five_quarters",
+      "arguments": {
+        "feature": 0,
+        "bands": 4,
+        "scale": 1,
+        "start": 1
+      },
+      "varies": "count_least",
+      "expected": [
+        1.25,
+        3.25,
+        5.25,
+        0.5
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the values of every band add without rounding in any order, and their sum over the count of the band is a double, which its product with the reciprocal of the count rounds to as well; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.subbands_five_quarters"
+    },
+    {
+      "feature": "subbands",
+      "data": "sixteen_quarters",
+      "arguments": {
+        "feature": 0,
+        "bands": 4,
+        "scale": 1,
+        "start": 1
+      },
+      "varies": "count_small",
+      "expected": [
+        3.25,
+        1.9166666666666667,
+        2.1666666666666665,
+        2.25
+      ],
+      "tolerance": {
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: of the widest band, of w values, the w - 1 additions of values of one sign, in any order; the division, or a reciprocal and a multiplication; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.subbands_sixteen_quarters"
+    },
+    {
+      "feature": "subbands",
+      "data": "sixteen_quarters",
+      "arguments": {
+        "feature": 0,
+        "bands": 4,
+        "scale": 0,
+        "start": 1
+      },
+      "varies": "threshold",
+      "expected": [
+        1.25,
+        4.25,
+        1.6875,
+        2.8125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the values of every band add without rounding in any order, and their sum over the count of the band is a double, which its product with the reciprocal of the count rounds to as well; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.subbands_sixteen_quarters_in_octaves"
+    },
+    {
+      "feature": "subbands",
+      "data": "sixteen_quarters",
+      "arguments": {
+        "feature": 33,
+        "bands": 4,
+        "scale": 1,
+        "start": 1
+      },
+      "varies": "setting",
+      "setting": "feature",
+      "expected": [
+        5.25,
+        4.5,
+        3.0,
+        4.25
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result of a band is one of its values, and of a band that is left out, 0; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.subbands_sixteen_quarters_highest_value"
+    },
+    {
+      "feature": "subbands",
+      "data": "sixteen_quarters",
+      "arguments": {
+        "feature": 34,
+        "bands": 4,
+        "scale": 1,
+        "start": 1
+      },
+      "varies": "setting",
+      "setting": "feature",
+      "expected": [
+        9.75,
+        5.75,
+        6.5,
+        6.75
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the values of every band add without rounding in any order; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.subbands_sixteen_quarters_sum"
+    },
+    {
+      "feature": "subbands",
+      "data": "tenths_in_four_bands_cycle",
+      "arguments": {
+        "feature": 27,
+        "bands": 4,
+        "scale": 1,
+        "start": 1
+      },
+      "varies": "setting",
+      "setting": "feature",
+      "expected": [
+        0.4944572295024403,
+        0.49757443793380357,
+        0.49430491540909277,
+        0.49494431961390595
+      ],
+      "tolerance": {
+        "relative": 2.8e-14,
+        "reason": "252 roundings, each within 2^-53 relatively: of the widest band, of w values, the square of every value; the w - 1 additions, in any order; the division; the square root; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.subbands_tenths_in_four_bands_cycle"
+    },
+    {
+      "feature": "subbands",
+      "data": "sixteen_quarters",
+      "arguments": {
+        "feature": 0,
+        "bands": 1,
+        "scale": 1,
+        "start": 1
+      },
+      "varies": "setting",
+      "setting": "bands",
+      "expected": [
+        2.6
+      ],
+      "tolerance": {
+        "relative": 1.89e-15,
+        "reason": "17 roundings, each within 2^-53 relatively: of the widest band, of w values, the w - 1 additions of values of one sign, in any order; the division, or a reciprocal and a multiplication; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.subbands_sixteen_quarters_in_one_band"
+    },
+    {
+      "feature": "subbands",
       "data": "twelve_quarters_in_five_bands",
       "arguments": {
         "feature": 0,
@@ -16,6 +281,8 @@
         "scale": 1,
         "start": 1
       },
+      "varies": "setting",
+      "setting": "bands",
       "expected": [
         2.0,
         2.125,
@@ -25,9 +292,78 @@
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: every value is a multiple of 1/4, so each addition and the halving are exact; the expected value is exact"
+        "reason": "no rounding: the values of every band add without rounding in any order, and their sum over the count of the band is a double, which its product with the reciprocal of the count rounds to as well; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.subbands_twelve_quarters_in_five_bands"
+    },
+    {
+      "feature": "subbands",
+      "data": "twelve_quarters_in_octaves",
+      "arguments": {
+        "feature": 0,
+        "bands": 4,
+        "scale": 0,
+        "start": 1
+      },
+      "varies": "setting",
+      "setting": "scale",
+      "expected": [
+        0.75,
+        1.75,
+        2.125,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the values of every band add without rounding in any order, and their sum over the count of the band is a double, which its product with the reciprocal of the count rounds to as well; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.subbands_twelve_quarters_in_octaves_mean"
+    },
+    {
+      "feature": "subbands",
+      "data": "sixteen_quarters",
+      "arguments": {
+        "feature": 0,
+        "bands": 4,
+        "scale": 1,
+        "start": 0
+      },
+      "varies": "setting",
+      "setting": "start",
+      "expected": [
+        3.125,
+        1.6875,
+        2.0,
+        3.625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the values of every band add without rounding in any order, and their sum over the count of the band is a double, which its product with the reciprocal of the count rounds to as well; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.subbands_sixteen_quarters_from_the_first"
+    },
+    {
+      "feature": "subbands",
+      "data": "sixteen_quarters",
+      "arguments": {
+        "feature": 0,
+        "bands": 4,
+        "scale": 1,
+        "start": 2
+      },
+      "varies": "setting",
+      "setting": "start",
+      "expected": [
+        3.0,
+        2.0833333333333335,
+        1.9166666666666667,
+        3.3333333333333335
+      ],
+      "tolerance": {
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: of the widest band, of w values, the w - 1 additions of values of one sign, in any order; the division, or a reciprocal and a multiplication; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.subbands_sixteen_quarters_from_the_third"
     },
     {
       "feature": "subbands",
@@ -72,30 +408,9 @@
       ],
       "tolerance": {
         "relative": 4.27e-14,
-        "reason": "384 roundings, each within 2^-53 relatively: of the widest band, of w values, the w - 1 additions of values of one sign, in any order; it has the largest sum; and the expected value"
+        "reason": "384 roundings, each within 2^-53 relatively: of the widest band, of w values, the w - 1 additions of values of one sign, in any order; and the expected value"
       },
       "call": "theorem XtractSpec.Records.subbands_tenths_in_octaves_cycle"
-    },
-    {
-      "feature": "subbands",
-      "data": "tenths_in_four_bands_cycle",
-      "arguments": {
-        "feature": 27,
-        "bands": 4,
-        "scale": 1,
-        "start": 1
-      },
-      "expected": [
-        0.4944572295024403,
-        0.49757443793380357,
-        0.49430491540909277,
-        0.49494431961390595
-      ],
-      "tolerance": {
-        "relative": 2.8e-14,
-        "reason": "252 roundings, each within 2^-53 relatively: of a band of w values, the square of every value; the w - 1 additions, in any order; the division; the square root; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.subbands_tenths_in_four_bands_cycle"
     }
   ]
 }

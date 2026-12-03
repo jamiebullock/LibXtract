@@ -226,7 +226,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_HARMONIC_SPECTRUM] = {.exception = UNSTATED},
     [XTRACT_LPC] = {.exception = UNSTATED},
     [XTRACT_LPCC] = {.exception = UNSTATED},
-    [XTRACT_SUBBANDS] = {.exception = UNSTATED},
+    [XTRACT_SUBBANDS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_MEL_SPECTROGRAM] = {.exception = UNSTATED},
     [XTRACT_GFCC] = {.exception = UNSTATED},
     [XTRACT_GAMMATONE_SPECTROGRAM] = {.exception = UNSTATED},
@@ -689,6 +689,26 @@ UTEST(reference, the_records_of_a_certified_feature_state_every_variation_its_co
 /* A setting with named values has a record at each of them. Any other has
  * one at its least value and one at its greatest, where it has them, and
  * one at a value that is neither of those nor its default */
+/* Whether a record of the feature gives the argument the value */
+static int has_record_at(const int feature, const int argument, const double value)
+{
+    int s, r;
+
+    for (s = 0; s < xttest_reference_source_count; s++)
+    {
+        const xttest_reference_source *source = xttest_reference_sources[s];
+
+        for (r = 0; r < source->record_count; r++)
+        {
+            const xttest_reference_record *record = &source->records[r];
+
+            if (record->feature == feature && record->arguments != NULL && argument_value(record, argument) == value)
+                return 1;
+        }
+    }
+    return 0;
+}
+
 UTEST(reference, the_records_of_a_certified_feature_vary_every_setting)
 {
     char where[160];
@@ -703,9 +723,15 @@ UTEST(reference, the_records_of_a_certified_feature_vary_every_setting)
             const xtract_argument_descriptor_t *argument = &descriptor->argv[i];
             const int named = argument->value_count;
             int at_least = argument->min == XTRACT_UNBOUNDED_MIN, at_greatest = argument->max == XTRACT_UNBOUNDED_MAX, between = 0;
-            unsigned at_named = 0;
 
             if (argument->kind != XTRACT_ARGUMENT_SETTING)
+                continue;
+            for (k = 0; k < named; k++)
+            {
+                snprintf(where, sizeof where, "%s has no record with %s at %s", descriptor->name, argument->name, argument->values[k] != NULL ? argument->values[k] : "");
+                EXPECT_TRUE_MSG(argument->values[k] == NULL || has_record_at(f, i, argument->min + k), where);
+            }
+            if (named > 0)
                 continue;
             for (s = 0; s < xttest_reference_source_count; s++)
             {
@@ -721,17 +747,10 @@ UTEST(reference, the_records_of_a_certified_feature_vary_every_setting)
                     at_least |= value == argument->min;
                     at_greatest |= value == argument->max;
                     between |= value != argument->min && value != argument->max && value != argument->default_value;
-                    for (k = 0; k < named; k++)
-                        at_named |= (unsigned)(value == argument->min + k) << k;
                 }
             }
-            for (k = 0; k < named; k++)
-            {
-                snprintf(where, sizeof where, "%s has no record with %s at %s", descriptor->name, argument->name, argument->values[k] != NULL ? argument->values[k] : "");
-                EXPECT_TRUE_MSG(argument->values[k] == NULL || (at_named & (1u << k)), where);
-            }
             snprintf(where, sizeof where, "%s has no record with %s at its least, at its greatest and at another value off its default", descriptor->name, argument->name);
-            EXPECT_TRUE_MSG(named > 0 || (at_least && at_greatest && between), where);
+            EXPECT_TRUE_MSG(at_least && at_greatest && between, where);
         }
     }
 }
