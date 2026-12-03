@@ -791,12 +791,13 @@ class Certificates:
         self.add(feature, series, theorem, expected, takes_data, arguments, roundings, reason, exact, name)
         return expected
 
-    def each(self, feature, series, call, proof, stated, roundings, reason, arguments, name, repeated, named):
+    def each(self, feature, series, call, proof, stated, roundings, reason, arguments, name, repeated, named, limit=""):
         """One theorem of every expected value of a record with the most
         it is from its value. `repeated` says that the values are one value
         throughout, which the theorem and the record give once with its
         count. `named` gives the list of the theorem a name, for the
-        records of the feature at a level of this one."""
+        records of the feature at a level of this one. `limit` is a line of
+        options for the theorem, which those of its series follow."""
         name = name or f"{feature}_{series}"
         expected, bounds = stated
         listed = pairs(expected, bounds)
@@ -818,6 +819,7 @@ class Certificates:
             reason,
             not any(bounds),
             name,
+            limit and limit + self.limits.get(series, ""),
         )
         return expected
 
@@ -870,15 +872,17 @@ class Certificates:
         name=None,
         repeated=False,
         named=False,
+        limit="",
     ):
         """A feature whose definition gives the fractions `values`, in
         order: each expected double is the nearest, and one theorem states
         every one of them with the most it is from its value, which is zero
         for a value that is a double. The roundings are counted against the
-        largest magnitude among the expected values."""
+        largest magnitude among the expected values. `limit` is a line of
+        options for the theorem."""
         proof = f"eachWithin_of_rat ({lemma}) {DECIDE}"
         return self.each(
-            feature, series, call, proof, stated(values), roundings, reason, arguments, name, repeated, named
+            feature, series, call, proof, stated(values), roundings, reason, arguments, name, repeated, named, limit
         )
 
     def roots(
