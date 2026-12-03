@@ -7,18 +7,24 @@
 #ifndef XTTEST_REFERENCE_H
 #define XTTEST_REFERENCE_H
 
-/* A series of data: the values of prefix, then the values of cycle taken
- * repeats times. A series that does not repeat has every value in prefix,
- * and a part that is absent has a count of 0 */
-typedef struct xttest_reference_series_
+/* Values in order: those of prefix, then those of cycle taken repeats
+ * times. Values that do not repeat are all in prefix, and a part that is
+ * absent has a count of 0 */
+typedef struct xttest_reference_values_
 {
-    /* The name of its file in tests/reference/series */
-    const char *name;
     const double *prefix;
     int prefix_count;
     const double *cycle;
     int cycle_count;
     int repeats;
+} xttest_reference_values;
+
+/* A series of data */
+typedef struct xttest_reference_series_
+{
+    /* The name of its file in tests/reference/series */
+    const char *name;
+    xttest_reference_values values;
 } xttest_reference_series;
 
 /* What a record varies from the record of its feature that varies nothing,
@@ -58,8 +64,13 @@ typedef struct xttest_reference_record_
      * object built from them. NULL for any other feature, and for an
      * optional object that the record leaves out */
     const double *parameters;
-    const double *expected;
-    int expected_count;
+    /* The elements of the result. A record whose `base` is not NULL gives
+     * none: its expected values are those of `base`, the record of its
+     * feature in the same file that varies nothing, each times `times`, a
+     * power of two */
+    xttest_reference_values expected;
+    const struct xttest_reference_record_ *base;
+    double times;
     /* The most an element of the result may differ from its expected value,
      * as a fraction of the largest magnitude among the expected values */
     double tolerance;

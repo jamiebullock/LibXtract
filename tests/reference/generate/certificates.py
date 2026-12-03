@@ -561,6 +561,8 @@ class Certificates:
         self.bounds_logarithms = False
         self.varies = None
         self.setting = None
+        self.names_lists = False
+        self.states_parts = False
 
     @contextmanager
     def varying(self, varies, setting=None):
@@ -588,7 +590,8 @@ class Certificates:
         """A series of lean_series.py, which stores it and defines it in
         a Lean module of its own, which the records module imports. Returns
         the doubles nearest its values, as fractions."""
-        self.shared_series.append(name)
+        if name not in self.shared_series:
+            self.shared_series.append(name)
         self.limits[name] = recursion_limit(len(prefix))
         return [Fraction(float(value)) for value in prefix + cycle * repeats]
 
@@ -596,11 +599,18 @@ class Certificates:
         self, feature, series, theorem, expected, takes_data, arguments, roundings, reason, exact, name=None, limit=""
     ):
         """`name` names the theorem where several records of a feature
-        have one series. `limit` is a line of options for the theorem."""
+        have one series. `limit` is a line of options for the theorem.
+        `expected` is a value, a list of values, or the prefix and the cycle
+        of a list in the form of a series file."""
         name = name or f"{feature}_{series}"
         if takes_data and not limit:
             limit = self.limits.get(series, "")
         self.blocks.append(f"{limit}theorem {name} :\n    {theorem}\n")
+        if not isinstance(expected, (list, dict)):
+            expected = [expected]
+        self.record(feature, series, name, expected, takes_data, arguments, tolerance(roundings, reason, exact))
+
+    def record(self, feature, series, name, expected, takes_data, arguments, within):
         record = {"feature": feature}
         if takes_data:
             record["data"] = series
@@ -610,8 +620,8 @@ class Certificates:
             record["varies"] = self.varies
             if self.setting:
                 record["setting"] = self.setting
-        record["expected"] = expected if isinstance(expected, list) else [expected]
-        record["tolerance"] = tolerance(roundings, reason, exact)
+        record["expected"] = expected
+        record["tolerance"] = within
         record["call"] = f"theorem XtractSpec.Records.{name}"
         self.records.append(record)
 
@@ -777,39 +787,159 @@ class Certificates:
         self.add(feature, series, theorem, expected, takes_data, arguments, roundings, reason, exact)
         return expected
 
-    def vector(self, feature, series, call, lemma, values, roundings, reason, arguments=None, name=None):
+    def each(self, feature, series, call, proof, stated, roundings, reason, arguments, name, repeated, named):
+        """One theorem of every expected value of a record with the most
+        it is from its value. `repeated` says that the values are one value
+        throughout, which the theorem and the record give once with its
+        count. `named` gives the list of the theorem a name, for the
+        records of the feature at a level of this one."""
+        name = name or f"{feature}_{series}"
+        expected, bounds = stated
+        listed = pairs(expected, bounds)
+        if repeated:
+            assert len(set(expected)) == 1 and len(set(bounds)) == 1
+            listed = f"(List.replicate {len(expected)} {pairs(expected[:1], bounds[:1])[1:-1]})"
+        if named:
+            self.names_lists = True
+            self.blocks.append(f"def {name}_expected : List (ℚ × ℚ) :=\n  {listed}\n")
+            listed = f"{name}_expected"
+        self.add(
+            feature,
+            series,
+            f"EachWithin ({call})\n    {listed} :=\n  {proof}",
+            {"cycle": expected[:1], "repeats": len(expected)} if repeated else expected,
+            True,
+            arguments,
+            roundings,
+            reason,
+            not any(bounds),
+            name,
+        )
+        return expected
+
+    def parts(self, name, series, relation, part, stated, size=1024):
+        """States the expected values of a long list in parts of `size`,
+        each a named list with a theorem of its own, so that the kernel
+        checks no more than that many values in one theorem. The values
+        are those of a feature at the series. `part` gives
+        the values of the definition for a count of expected values after
+        those skipped, and `relation` is what a theorem says of them and
+        the expected values: EachWithin or EachSquareWithin. Returns the
+        whole list as the parts appended, the proof of the relation for
+        the parts appended, and the count of each part."""
+        expected, bounds = stated
+        lists, proofs, counts = [], [], []
+        self.states_parts = True
+        for skipped in range(0, len(expected), size):
+            index = len(lists)
+            count = len(expected[skipped : skipped + size])
+            listed = pairs(expected[skipped : skipped + size], bounds[skipped : skipped + size])
+            self.blocks.append(f"def {name}_expected_{index} : List (ℚ × ℚ) :=\n  {listed}\n")
+            self.blocks.append(
+                f"{self.limits.get(series, '')}theorem {name}_part_{index} :\n    {relation} ({part(skipped, count)})\n"
+                f"    {name}_expected_{index} :=\n  by decide +kernel\n"
+            )
+            lists.append(f"{name}_expected_{index}")
+            proofs.append(f"{name}_part_{index}")
+            counts.append(count)
+        appended = {"EachWithin": "eachWithin_append", "EachSquareWithin": "eachSquareWithin_append"}[relation]
+
+        def nested(items, joined):
+            return items[0] if len(items) == 1 else joined(items[0], nested(items[1:], joined))
+
+        return (
+            nested(lists, lambda first, rest: f"({first} ++\n      {rest})"),
+            nested(proofs, lambda first, rest: f"({appended} {first}\n      {rest})"),
+            counts,
+        )
+
+    def vector(
+        self,
+        feature,
+        series,
+        call,
+        lemma,
+        values,
+        roundings,
+        reason,
+        arguments=None,
+        name=None,
+        repeated=False,
+        named=False,
+    ):
         """A feature whose definition gives the fractions `values`, in
         order: each expected double is the nearest, and one theorem states
         every one of them with the most it is from its value, which is zero
         for a value that is a double. The roundings are counted against the
         largest magnitude among the expected values."""
-        expected, bounds = stated(values)
-        theorem = f"EachWithin ({call})\n    {pairs(expected, bounds)} :=\n  eachWithin_of_rat ({lemma}) {DECIDE}"
-        self.add(feature, series, theorem, expected, True, arguments, roundings, reason, not any(bounds), name)
-        return expected
+        proof = f"eachWithin_of_rat ({lemma}) {DECIDE}"
+        return self.each(
+            feature, series, call, proof, stated(values), roundings, reason, arguments, name, repeated, named
+        )
 
-    def roots(self, feature, series, call, lemma, squares, roundings, reason, arguments=None):
+    def roots(
+        self,
+        feature,
+        series,
+        call,
+        lemma,
+        squares,
+        roundings,
+        reason,
+        arguments=None,
+        name=None,
+        repeated=False,
+        named=False,
+    ):
         """A feature whose definition gives the square roots of the
         fractions `squares`, in order: each expected double is the nearest,
         placed by comparing squares, and one theorem states every one of
         them with the most it is from its root, which is zero for a root
         that is a double. `lemma` shows the results to be the roots of
         rationals."""
-        expected, bounds = stated_roots(squares)
-        theorem = (
-            f"EachWithin ({call})\n    {pairs(expected, bounds)} :=\n  eachWithin_sqrt_of_rat ({lemma}) {DECIDE}"
+        proof = f"eachWithin_sqrt_of_rat ({lemma}) {DECIDE}"
+        return self.each(
+            feature, series, call, proof, stated_roots(squares), roundings, reason, arguments, name, repeated, named
         )
-        self.add(feature, series, theorem, expected, True, arguments, roundings, reason, not any(bounds))
-        return expected
 
-    def store(self, family, module, imports, title):
+    def level(self, feature, series, call, law, base, level, power=1, arguments=None):
+        """A record of the feature at a series of lean_series.py that is
+        the series of another record times `level`, a power of two. `base`
+        names the theorem of that record, which varies nothing and has a
+        named list. By `law`, the feature's level law with every argument
+        that the data does not give, the values of the definition are those
+        of the other record times the level to the `power`: the theorem
+        states that list times that factor, and the record gives the factor
+        in the place of its expected values, with the other's tolerance,
+        since each rounding is relative."""
+        exponent = max(level.numerator, level.denominator).bit_length() - 1
+        assert level in (Fraction(2) ** exponent, Fraction(1, 2**exponent)) and exponent > 0
+        of = next(record for record in self.records if record["call"] == f"theorem XtractSpec.Records.{base}")
+        assert of["feature"] == feature and of["varies"] == "nothing" and of.get("arguments") == arguments
+        # The series is written as the other's times the level, or over its
+        # reciprocal
+        factor, rewrite = f"2 ^ {exponent}", "map_cast_times"
+        if level < 1:
+            factor, rewrite = f"1 / 2 ^ {exponent}", "map_cast_over"
+        closing = ""
+        if power != 1:
+            factor, closing = f"({factor}) ^ {power}", "; push_cast; rfl"
+        name = f"{feature}_{series}"
+        self.blocks.append(
+            f"theorem {name} :\n    EachWithin ({call})\n    (scaled ({factor}) {base}_expected) :=\n"
+            f"  eachWithin_scaled (by rw [{series}, {rewrite}, {law}]{closing})\n    (by norm_num) {base}\n"
+        )
+        self.record(feature, series, name, {"times": float(level**power)}, True, arguments, of["tolerance"])
+
+    def store(self, family, module, imports, title, script=None):
         """Writes the theorems to the module of spec/XtractSpec/Records and
         the records to the file of values of the family. `imports` names the
         modules of XtractSpec that the theorems use, and `title` the
-        features."""
+        features. `script` is the family that the script is named for, where
+        it writes more families than its own."""
         for name, text in self.series_files.items():
             write(REFERENCE / "series" / f"{name}.json", text)
-        script = f"tests/reference/generate/lean_{family}.py"
+        script = f"tests/reference/generate/lean_{script or family}.py"
         values = f"tests/reference/values/lean_{family}.json"
         records = f"spec/XtractSpec/Records/{module}.lean"
         text = f"Written by `{script}` with the records of `{values}`. "
@@ -823,6 +953,16 @@ class Certificates:
             text += f"A series that other modules take too is in a module of its name in `{SHARED_SERIES}`. "
         if not self.stores_series and not self.shared_series:
             text += "A record gives its arguments and no data, and every argument is the double nearest its decimal. "
+        if self.names_lists:
+            text += (
+                "A list named for a theorem is the expected values of that theorem with their bounds, which the "
+                "theorem of a record at a level of its record states times a factor. "
+            )
+        if self.states_parts:
+            text += (
+                "The expected values of a record with more than 1024 of them are in lists of that many, each "
+                "with a theorem of its own, and the theorem of the record is about those lists, one after another. "
+            )
         text += "Each theorem is about the expected value of one record."
         header = HEADER.format(
             imports="\n".join(

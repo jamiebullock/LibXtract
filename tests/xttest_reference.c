@@ -15,26 +15,57 @@
 
 #include "xttest_reference.h"
 
-static int series_length(const xttest_reference_series *series)
+static int values_length(const xttest_reference_values *values)
 {
-    return series == NULL ? 0 : series->prefix_count + series->cycle_count * series->repeats;
+    return values->prefix_count + values->cycle_count * values->repeats;
 }
 
-/* The values of the series in a block of exactly their number, so that a
- * feature that reads past the end of its data reads past the end of the
- * block. NULL when there is no memory for it */
+/* The values, each times `factor`, in a block of exactly their number, so
+ * that a feature that reads past the end of its data reads past the end of
+ * the block. NULL when there is no memory for it */
+static double *values_times(const xttest_reference_values *values, const double factor)
+{
+    const int n = values_length(values);
+    double *block = (double *)malloc((size_t)n * sizeof(double));
+    int i;
+
+    if (block == NULL)
+        return NULL;
+    for (i = 0; i < n; i++)
+    {
+        const int past_prefix = i - values->prefix_count;
+
+        block[i] = factor * (past_prefix < 0 ? values->prefix[i] : values->cycle[past_prefix % values->cycle_count]);
+    }
+    return block;
+}
+
+static int series_length(const xttest_reference_series *series)
+{
+    return series == NULL ? 0 : values_length(&series->values);
+}
+
 static double *series_values(const xttest_reference_series *series)
 {
-    double *values = (double *)malloc((size_t)series_length(series) * sizeof(double));
-    int r;
+    return values_times(&series->values, 1.0);
+}
 
-    if (values == NULL)
-        return NULL;
-    if (series->prefix_count > 0)
-        memcpy(values, series->prefix, (size_t)series->prefix_count * sizeof(double));
-    for (r = 0; r < series->repeats; r++)
-        memcpy(values + series->prefix_count + r * series->cycle_count, series->cycle, (size_t)series->cycle_count * sizeof(double));
-    return values;
+/* The record that lists the expected values of the record */
+static const xttest_reference_record *expected_from(const xttest_reference_record *record)
+{
+    return record->base != NULL ? record->base : record;
+}
+
+static int expected_length(const xttest_reference_record *record)
+{
+    return values_length(&expected_from(record)->expected);
+}
+
+/* The expected values of the record in a block, or NULL when there is no
+ * memory for it */
+static double *expected_values(const xttest_reference_record *record)
+{
+    return values_times(&expected_from(record)->expected, record->base != NULL ? record->times : 1.0);
 }
 
 /* The data length of the record's call. A feature that reads one value a
@@ -42,7 +73,7 @@ static double *series_values(const xttest_reference_series *series)
 static int call_length(const xttest_reference_record *record)
 {
     if (xtract_descriptor(record->feature)->data.format == XTRACT_SINGLE_VALUE)
-        return record->expected_count;
+        return expected_length(record);
     return series_length(record->series);
 }
 
@@ -74,8 +105,8 @@ void xttest_reference_check(const xttest_reference_source *source, int *utest_re
             largest_n = series_length(source->records[r].series);
         if (call_length(&source->records[r]) > largest_n)
             largest_n = call_length(&source->records[r]);
-        if (source->records[r].expected_count > longest)
-            longest = source->records[r].expected_count;
+        if (expected_length(&source->records[r]) > longest)
+            longest = expected_length(&source->records[r]);
     }
     /* A feature may need a context for the length of its result where that
      * is above the length of its data */
@@ -90,7 +121,9 @@ void xttest_reference_check(const xttest_reference_source *source, int *utest_re
         const xtract_function_descriptor_t *descriptor = xtract_descriptor(record->feature);
         const xtract_builder_descriptor_t *builder = record->parameters != NULL ? descriptor->argv[0].builder : NULL;
         const int n = call_length(record);
+        const int expected_count = expected_length(record);
         double *data = record->series != NULL ? series_values(record->series) : NULL;
+        double *expected = expected_values(record);
         void *object = builder != NULL ? builder->build(record->parameters) : NULL;
         const void *argv = builder != NULL ? object : record->arguments;
         double largest = 0.0;
@@ -99,26 +132,28 @@ void xttest_reference_check(const xttest_reference_source *source, int *utest_re
 
         snprintf(call, sizeof call, "%s, record %d: %s of %s", source->id, r, descriptor->name, record->series != NULL ? record->series->name : "its arguments");
         EXPECT_TRUE_MSG(record->series == NULL || data != NULL, call);
+        EXPECT_TRUE_MSG(expected != NULL, call);
         EXPECT_TRUE_MSG(builder == NULL || object != NULL, call);
         length = builder == NULL || object != NULL ? xtract_result_length(record->feature, n, argv) : -1;
-        EXPECT_EQ_MSG(length, record->expected_count, call);
-        if ((record->series == NULL || data != NULL) && length == record->expected_count)
+        EXPECT_EQ_MSG(length, expected_count, call);
+        if ((record->series == NULL || data != NULL) && expected != NULL && length == expected_count)
         {
             status = call_feature(record, ctx, data, argv, result);
             EXPECT_EQ_MSG(status, XTRACT_SUCCESS, call);
             if (status == XTRACT_SUCCESS)
             {
-                for (i = 0; i < record->expected_count; i++)
-                    largest = fmax(largest, fabs(record->expected[i]));
-                for (i = 0; i < record->expected_count; i++)
+                for (i = 0; i < expected_count; i++)
+                    largest = fmax(largest, fabs(expected[i]));
+                for (i = 0; i < expected_count; i++)
                 {
-                    snprintf(element, sizeof element, "%s, element %d: %.17g against %.17g", call, i, result[i], record->expected[i]);
-                    EXPECT_TRUE_MSG(fabs(result[i] - record->expected[i]) <= record->tolerance * largest, element);
+                    snprintf(element, sizeof element, "%s, element %d: %.17g against %.17g", call, i, result[i], expected[i]);
+                    EXPECT_TRUE_MSG(fabs(result[i] - expected[i]) <= record->tolerance * largest, element);
                 }
             }
         }
         if (builder != NULL)
             builder->release(object);
+        free(expected);
         free(data);
     }
 
@@ -235,12 +270,12 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_PEAK] = {.exception = UNSTATED},
     [XTRACT_MMBSES] = {.exception = UNSTATED},
     [XTRACT_SPECTRAL_SUBBAND_CENTROIDS] = {.exception = UNSTATED},
-    [XTRACT_MOVING_SUM] = {.exception = UNSTATED},
-    [XTRACT_MOVING_AVERAGE] = {.exception = UNSTATED},
-    [XTRACT_MOVING_VARIANCE] = {.exception = UNSTATED},
-    [XTRACT_MOVING_STANDARD_DEVIATION] = {.exception = UNSTATED},
-    [XTRACT_MOVING_MAX] = {.exception = UNSTATED},
-    [XTRACT_MOVING_MIN] = {.exception = UNSTATED},
+    [XTRACT_MOVING_SUM] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
+    [XTRACT_MOVING_AVERAGE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
+    [XTRACT_MOVING_VARIANCE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
+    [XTRACT_MOVING_STANDARD_DEVIATION] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
+    [XTRACT_MOVING_MAX] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
+    [XTRACT_MOVING_MIN] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_EWMA_AVERAGE] = {.exception = UNSTATED},
     [XTRACT_EWMA_VARIANCE] = {.exception = UNSTATED},
     [XTRACT_MEDIAN] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
@@ -423,7 +458,7 @@ static int varies_as_stated(const xttest_reference_record *record, const xttest_
     int which = -1;
     const int off_default = settings_off_default(record, &which);
     double *values, *base_values;
-    int i, below = 0, above = 0, differing = 0, first = -1, as_stated;
+    int i, below = 0, above = 0, differing = 0, first = -1, as_stated, exponent;
 
     if (record->varies == XTTEST_VARIES_THRESHOLD)
         return 1;
@@ -464,6 +499,8 @@ static int varies_as_stated(const xttest_reference_record *record, const xttest_
     case XTTEST_VARIES_LEVEL_DOWN:
         if (base == NULL || series_length(base->series) != n)
             return 0;
+        if (record->base != NULL && frexp(record->times, &exponent) != 0.5)
+            return 0;
         values = series_values(record->series);
         base_values = series_values(base->series);
         as_stated = values != NULL && base_values != NULL && is_level_of(values, base_values, n, varied, record->varies == XTTEST_VARIES_LEVEL_UP);
@@ -496,8 +533,8 @@ static const xttest_reference_record *base_record(const int feature)
 static int stated_of(const int feature, const double *values, const int n, const xttest_varies varies, const double *base_values)
 {
     const xttest_coverage row = {.typical = 4, .large = 8};
-    const xttest_reference_series series = {.name = "values", .prefix = values, .prefix_count = n};
-    const xttest_reference_series base_series = {.name = "base", .prefix = base_values, .prefix_count = n};
+    const xttest_reference_series series = {.name = "values", .values = {.prefix = values, .prefix_count = n}};
+    const xttest_reference_series base_series = {.name = "base", .values = {.prefix = base_values, .prefix_count = n}};
     const xttest_reference_record record = {.feature = feature, .series = &series, .varies = varies};
     const xttest_reference_record base = {.feature = feature, .series = &base_series, .varies = XTTEST_VARIES_NOTHING};
 
@@ -545,8 +582,8 @@ UTEST(reference, a_constant_harmonic_spectrum_is_as_stated_whatever_its_empty_el
     const double equal_harmonics[6] = {2.0, 0.0, 2.0, 100.0, -1.0, 200.0};
     const double unequal_harmonics[6] = {2.0, 2.0, 3.0, 100.0, -1.0, 200.0};
     const xttest_coverage row = {.typical = 6, .large = 12};
-    const xttest_reference_series equal = {.name = "equal", .prefix = equal_harmonics, .prefix_count = 6};
-    const xttest_reference_series unequal = {.name = "unequal", .prefix = unequal_harmonics, .prefix_count = 6};
+    const xttest_reference_series equal = {.name = "equal", .values = {.prefix = equal_harmonics, .prefix_count = 6}};
+    const xttest_reference_series unequal = {.name = "unequal", .values = {.prefix = unequal_harmonics, .prefix_count = 6}};
     xttest_reference_record record = {.feature = XTRACT_TRISTIMULUS_1, .series = &equal, .varies = XTTEST_VARIES_CONSTANT};
 
     EXPECT_TRUE(varies_as_stated(&record, &row, NULL));
@@ -577,6 +614,21 @@ UTEST(reference, a_level_is_as_stated_only_for_one_power_of_two_times_the_base)
     EXPECT_FALSE(stated_of(XTRACT_MEAN, times_four, 4, XTTEST_VARIES_LEVEL_UP, NULL));
 }
 
+UTEST(reference, a_level_with_a_factor_for_its_expected_values_is_as_stated_only_when_the_factor_is_a_power_of_two)
+{
+    const double base_values[2] = {1.0, 3.0};
+    const double values[2] = {4.0, 12.0};
+    const xttest_coverage row = {.typical = 2, .large = 4};
+    const xttest_reference_series base_series = {.name = "base", .values = {.prefix = base_values, .prefix_count = 2}};
+    const xttest_reference_series series = {.name = "values", .values = {.prefix = values, .prefix_count = 2}};
+    const xttest_reference_record base = {.feature = XTRACT_VARIANCE, .series = &base_series, .varies = XTTEST_VARIES_NOTHING};
+    xttest_reference_record record = {.feature = XTRACT_VARIANCE, .series = &series, .varies = XTTEST_VARIES_LEVEL_UP, .base = &base, .times = 16.0};
+
+    EXPECT_TRUE(varies_as_stated(&record, &row, &base));
+    record.times = 12.0;
+    EXPECT_FALSE(varies_as_stated(&record, &row, &base));
+}
+
 UTEST(reference, a_level_of_a_spectrum_is_of_its_amplitudes_alone)
 {
     const double base[4] = {1.0, 3.0, 100.0, 200.0};
@@ -592,7 +644,7 @@ UTEST(reference, a_setting_is_as_stated_only_when_it_alone_is_off_its_default)
 {
     const xttest_coverage row = {.typical = 4, .large = 8};
     const double values[4] = {1.0, 2.0, 3.0, 4.0};
-    const xttest_reference_series series = {.name = "values", .prefix = values, .prefix_count = 4};
+    const xttest_reference_series series = {.name = "values", .values = {.prefix = values, .prefix_count = 4}};
     const double at_default[1] = {xtract_descriptor(XTRACT_LOWEST_VALUE)->argv[0].default_value};
     const double off_default[1] = {2.0};
     xttest_reference_record record = {.feature = XTRACT_LOWEST_VALUE, .series = &series, .arguments = off_default, .varies = XTTEST_VARIES_SETTING, .setting = 0};
@@ -634,6 +686,26 @@ UTEST(reference, a_certified_feature_that_takes_data_has_its_coverage_or_an_exce
             EXPECT_EQ_MSG(stated, 1, descriptor->name);
         else
             EXPECT_EQ_MSG(coverage[f].required & of_data, 0u, descriptor->name);
+    }
+}
+
+UTEST(reference, no_feature_has_two_records_that_vary_nothing)
+{
+    int count[XTRACT_FEATURES] = {0};
+    char where[96];
+    int s, r, f;
+
+    for (s = 0; s < xttest_reference_source_count; s++)
+    {
+        const xttest_reference_source *source = xttest_reference_sources[s];
+
+        for (r = 0; r < source->record_count; r++)
+            count[source->records[r].feature] += source->records[r].varies == XTTEST_VARIES_NOTHING;
+    }
+    for (f = 0; f < XTRACT_FEATURES; f++)
+    {
+        snprintf(where, sizeof where, "%s has %d records that vary nothing", xtract_descriptor(f)->name, count[f]);
+        EXPECT_TRUE_MSG(count[f] <= 1, where);
     }
 }
 

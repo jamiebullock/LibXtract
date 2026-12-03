@@ -209,7 +209,11 @@ and commit the result.
   object is given as the parameters of its builder, each by its name, such
   as `"window": {"length": 5, "type": 2}`, and the test builds the object
   from them. An optional object may be left out. `expected` lists every
-  element of the result. For a feature that reads one value a call, the test
+  element of the result, or gives them in the form of a series file, by
+  `prefix`, `cycle` and `repeats`. A record that varies a level may give
+  `times` there alone, a power of two: its expected values are those of the
+  record of its feature that varies `nothing`, which is in the same file,
+  each times that number. For a feature that reads one value a call, the test
   gives the values of the series one a call to one object, and `expected` is
   the result of the last call.
 - `tolerance` gives the most an element may differ from its expected value,
@@ -260,7 +264,8 @@ has no theorem for it, and its module says so. The script that writes
 such values writes a theorem for each record beside them, in
 `spec/XtractSpec/Records`, which says of every expected value of the record
 that it is the value of the definition at the stored data, or how far from it
-at most. The logarithm of a rational above 0, the exponential of a rational,
+at most. The theorem of a record that gives `times` follows from the theorem
+of the other record by the feature's level law. The logarithm of a rational above 0, the exponential of a rational,
 and the sine or the cosine of a rational or of a part of a turn are each
 placed between the two rationals of a Taylor enclosure of
 [LeanCert](https://github.com/alerad/leancert), which the kernel computes. To

@@ -81,6 +81,7 @@ import XtractSpec.Records.Logarithm
 import XtractSpec.Records.Loudness
 import XtractSpec.Records.McLeod
 import XtractSpec.Records.Moving
+import XtractSpec.Records.MovingLarge
 import XtractSpec.Records.Multivariate
 import XtractSpec.Records.Norms
 import XtractSpec.Records.Patterns
