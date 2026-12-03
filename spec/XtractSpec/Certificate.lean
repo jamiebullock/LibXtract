@@ -109,6 +109,18 @@ theorem eachWithin_sqrt_of_rat {xs : List ℝ} {squares : List ℚ} {expected : 
   obtain ⟨hε, hd, hlo, hhi⟩ := hq.2 p hp
   exact sqrt_within_of_rat rfl hε hd hlo hhi
 
+/-- The squares of two lists, one after the other, are between the squares that the bounds give
+when those of each list are. -/
+theorem eachSquareWithin_append {xs ys : List ℚ} {first second : List (ℚ × ℚ)}
+    (hx : EachSquareWithin xs first) (hy : EachSquareWithin ys second) :
+    EachSquareWithin (xs ++ ys) (first ++ second) := by
+  refine ⟨by rw [List.length_append, List.length_append, hx.1, hy.1], ?_⟩
+  intro pair hpair
+  rw [List.zip_append hx.1, List.mem_append] at hpair
+  rcases hpair with h | h
+  · exact hx.2 pair h
+  · exact hy.2 pair h
+
 /-- A certificate of two lists, one after the other, from a certificate of each. -/
 theorem eachWithin_append {α : Type*} [Field α] [LinearOrder α] {xs ys : List α}
     {first second : List (ℚ × ℚ)} (hx : EachWithin xs first) (hy : EachWithin ys second) :
@@ -119,6 +131,37 @@ theorem eachWithin_append {α : Type*} [Field α] [LinearOrder α] {xs ys : List
   rcases hpair with h | h
   · exact hx.2 pair h
   · exact hy.2 pair h
+
+/-- The expected values and their bounds, each times a factor. -/
+def scaled (factor : ℚ) (expected : List (ℚ × ℚ)) : List (ℚ × ℚ) :=
+  expected.map fun pair => (factor * pair.1, factor * pair.2)
+
+/-- A certificate of values that are each a factor times a certified value: the expected values
+and the bounds are that factor times the certified ones. A feature's level law gives its
+values at data times a level in this form. -/
+theorem eachWithin_scaled {xs scaled_xs : List ℝ} {expected : List (ℚ × ℚ)} {factor : ℚ}
+    (law : scaled_xs = xs.map ((factor : ℝ) * ·)) (h : 0 ≤ factor) (hx : EachWithin xs expected) :
+    EachWithin scaled_xs (scaled factor expected) := by
+  subst law
+  refine ⟨by simp [scaled, hx.1], ?_⟩
+  intro pair hpair
+  rw [scaled, List.zip_map] at hpair
+  obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hpair
+  have bound := hx.2 p hp
+  have nonneg : (0 : ℝ) ≤ (factor : ℝ) := by exact_mod_cast h
+  simp only [Prod.map_fst, Prod.map_snd, Rat.cast_mul]
+  rw [← mul_sub, abs_mul, abs_of_nonneg nonneg]
+  exact mul_le_mul_of_nonneg_left bound nonneg
+
+/-- Doubles times a factor, as reals: the reals times the factor. -/
+theorem map_cast_times (factor : ℚ) (xs : List ℚ) :
+    ((xs.map (factor * ·)).map (↑) : List ℝ) = (xs.map (↑)).map ((factor : ℝ) * ·) := by
+  simp [List.map_map, Function.comp_def]
+
+/-- Doubles over a divisor, as reals: the reals times the reciprocal of the divisor. -/
+theorem map_cast_over (divisor : ℚ) (xs : List ℚ) :
+    ((xs.map (· / divisor)).map (↑) : List ℝ) = (xs.map (↑)).map (((1 / divisor : ℚ) : ℝ) * ·) := by
+  simp [List.map_map, Function.comp_def, div_eq_inv_mul]
 
 /-- A sign of `1` or `-1` times the square root of a rational is within a bound of a rational
 when the rational under the root is between the squares that the bound gives for the expected

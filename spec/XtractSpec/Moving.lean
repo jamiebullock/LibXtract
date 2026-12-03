@@ -87,6 +87,34 @@ theorem windows_eq_windowsInOrder {α : Type*} (width : ℕ) (xs : List α) :
     windows width xs = windowsInOrder width xs :=
   map_range_eq_windowsFrom width _ xs
 
+theorem windowsFrom_add {α : Type*} (width : ℕ) :
+    ∀ (first rest : ℕ) (xs : List α),
+      windowsFrom width (first + rest) xs =
+        windowsFrom width first xs ++ windowsFrom width rest (xs.drop first) := by
+  intro first
+  induction first with
+  | zero => intro rest xs; simp [windowsFrom]
+  | succ first ih =>
+    intro rest xs
+    rw [Nat.add_right_comm, windowsFrom, windowsFrom, ih rest xs.tail, List.cons_append,
+      List.drop_tail]
+
+/-- A value of each of `count` windows in order, from the window that starts after `skipped`
+values of the list. A check of many windows is made in parts of this form. -/
+def windowsPart {α β : Type*} (f : List α → β) (width skipped count : ℕ) (xs : List α) : List β :=
+  (windowsFrom width count (xs.drop skipped)).map f
+
+theorem map_windowsInOrder {α β : Type*} (f : List α → β) (width : ℕ) (xs : List α) :
+    (windowsInOrder width xs).map f = windowsPart f width 0 (xs.length + 1 - width) xs := by
+  simp [windowsPart, windowsInOrder]
+
+/-- A part is its first windows, then a part of the windows that follow them. -/
+theorem windowsPart_add {α β : Type*} (f : List α → β) (width skipped first rest : ℕ)
+    (xs : List α) :
+    windowsPart f width skipped (first + rest) xs =
+      windowsPart f width skipped first xs ++ windowsPart f width (skipped + first) rest xs := by
+  simp [windowsPart, windowsFrom_add, List.drop_drop]
+
 section Field
 
 variable {α : Type*} [Field α]
