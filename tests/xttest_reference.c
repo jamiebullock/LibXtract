@@ -305,7 +305,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_ITAKURA_SAITO_DIVERGENCE] = {.exception = UNSTATED},
     [XTRACT_MODIFIED_KULLBACK_LEIBLER] = {.exception = UNSTATED},
     [XTRACT_SPECTRAL_CONTRAST] = {.exception = UNSTATED},
-    [XTRACT_CHROMA] = {.exception = UNSTATED},
+    [XTRACT_CHROMA] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_CQT] = {.exception = "its kernel is certified at one band to the octave, at the sizes of its records"},
     [XTRACT_PEARSON_CORRELATION] = {.exception = UNSTATED},
     [XTRACT_COVARIANCE_MATRIX] = {.exception = UNSTATED},
