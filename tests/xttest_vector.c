@@ -4442,6 +4442,25 @@ UTEST(chroma, the_reference_moves_every_class)
     CHECK_REL(result[2], 1.0, EPSILON);
 }
 
+UTEST(chroma, a_reference_near_either_end_of_the_range_of_a_double_places_every_bin)
+{
+    /* Each reference is a power of two, which the first frequency is whole
+     * octaves from, and the second frequency is three semitones above the
+     * first */
+    double data[] = {1.0, 0.5, 64.0, 76.10925536017415};
+    double argv[] = {DBL_MIN, 0.0, 0.0};
+    const double expected[XTRACT_PITCH_CLASSES] = {[PC_C] = 0.5, [PC_A] = 1.0};
+    double result[XTRACT_PITCH_CLASSES];
+    int n;
+    ASSERT_EQ(xtract_chroma(NULL, data, 4, argv, result), XTRACT_SUCCESS);
+    for (n = 0; n < XTRACT_PITCH_CLASSES; n++)
+        CHECK_NEAR(result[n], expected[n], EPSILON);
+    argv[0] = 0x1p1023;
+    ASSERT_EQ(xtract_chroma(NULL, data, 4, argv, result), XTRACT_SUCCESS);
+    for (n = 0; n < XTRACT_PITCH_CLASSES; n++)
+        CHECK_NEAR(result[n], expected[n], EPSILON);
+}
+
 UTEST(chroma, bins_outside_the_frequency_range_are_left_out)
 {
     double data[] = {1.0, 1.0, 1.0, 1.0, 0.0, 20.0, 440.0, 10000.0};
