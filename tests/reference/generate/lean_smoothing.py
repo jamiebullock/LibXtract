@@ -41,7 +41,7 @@ with the default weight, with a gain of 0.3 and with the default gain.
 import math
 from fractions import Fraction
 
-from certificates import DECIDE, UNLIMITED, Certificates, Dyadic, cast, coarser, rounded_up
+from certificates import DECIDE, ROUNDING, UNLIMITED, Certificates, Dyadic, cast, coarser, rounded_up
 from lean_series import CONSTANT, LARGE, ONE_VALUE, POSITIVE, SCALE, SCALED_DOWN, SCALED_UP, SIGNED
 from lean_series import SERIES as SHARED
 
@@ -82,12 +82,22 @@ def call(feature, series, setting):
 
 
 def against_largest(errors, values):
-    """The most of the errors over the largest magnitude among the values,
-    which is what the tolerance of a record is relative to, or zero where
-    no value is moved."""
+    """The most of the errors, in roundings of the largest magnitude among
+    the values, which is what the tolerance of a record is relative to, or
+    zero where no value is moved."""
     if max(errors) == 0:
         return Fraction(0)
-    return max(errors) / max(abs(value) for value in values).fraction()
+    return max(errors) / (ROUNDING * max(abs(value) for value in values).fraction())
+
+
+def rounding(exact, moved):
+    """The most that the rounding of an operation moves its result, which
+    is `exact` at the exact operands and within `moved` of it at the
+    library's: nothing where the operands are exact and the result is a
+    double, and otherwise in proportion to the largest result."""
+    if moved == 0 and Fraction(float(exact)) == exact:
+        return Fraction(0)
+    return ROUNDING * (exact.above() + moved)
 
 
 def state(out, feature, series, xs, setting, values, roundings, reason, name, form):
@@ -108,17 +118,21 @@ def state(out, feature, series, xs, setting, values, roundings, reason, name, fo
 
 
 def averages_of(xs, weight):
-    """The averages of the recursion with the bound of each, in roundings.
-    A step rounds the difference, its product with the weight and the sum,
-    and carries the error of the average before it with the factor
-    1 - weight."""
+    """The averages of the recursion and the most that the library's is
+    from each. A step rounds the difference from the average before it,
+    its product with the weight and the sum, and carries what the average
+    before it is moved by with the factor 1 - weight."""
+    by_weight, kept = abs(weight.fraction()), abs(1 - weight.fraction())
     averages = [xs[0]]
     errors = [Fraction(0)]
     for x in xs[1:]:
         difference = x - averages[-1]
-        average = averages[-1] + weight * difference
-        moved = abs(1 - weight.fraction()) * errors[-1] + 2 * (weight * difference).above() + average.above()
-        errors.append(coarser(moved))
+        product = weight * difference
+        average = averages[-1] + product
+        of_difference = rounding(difference, errors[-1])
+        of_product = rounding(product, by_weight * (errors[-1] + of_difference))
+        moved = kept * errors[-1] + by_weight * of_difference + of_product
+        errors.append(coarser(moved + rounding(average, moved)))
         averages.append(average)
     return averages, errors
 
@@ -126,8 +140,7 @@ def averages_of(xs, weight):
 def average(out, series, xs, weight, name=None, **form):
     """Adds the record of the weighted average of the series."""
     averages, errors = averages_of(xs, weight)
-    products = [weight * (x - before) for x, before in zip(xs[1:], averages)]
-    exact = all_doubles(averages) and all_doubles(products)
+    exact = all_doubles(averages) and all_doubles(weight * (x - before) for x, before in zip(xs[1:], averages))
     bound = Fraction(0) if exact else against_largest(errors, averages)
     reason = (
         "every difference, every product and every average is a double, so each operation is exact"
@@ -145,21 +158,40 @@ def variance(out, series, xs, weight, name=None, **form):
     takes the difference from the average, whose rounding it takes with it,
     and carries its own with the factor 1 - weight."""
     averages, errors = averages_of(xs, weight)
+    by_weight, kept = abs(weight.fraction()), abs(1 - weight.fraction())
+    of_kept = rounding(1 - weight, Fraction(0))
     spreads = [Dyadic(0)]
     spread_errors = [Fraction(0)]
-    # One less the weight is taken at a step, which a series of one value has none of
-    operands = [1 - weight] * (len(xs) > 1)
-    kept = abs(1 - weight.fraction())
     for x, before, error in zip(xs[1:], averages, errors):
         difference = x - before
-        term = weight * difference * difference
-        of_term = 2 * (weight * difference).above() * (error + difference.above()) + 2 * term.above()
-        of_sum = spread_errors[-1] + of_term + (spreads[-1] + term).above()
-        spread = (1 - weight) * (spreads[-1] + term)
-        spread_errors.append(coarser(kept * of_sum + 2 * spread.above()))
-        operands += [difference, weight * difference, term, spreads[-1] + term]
+        product = weight * difference
+        term = product * difference
+        total = spreads[-1] + term
+        spread = (1 - weight) * total
+        of_difference = error + rounding(difference, error)
+        moved = by_weight * of_difference
+        of_product = moved + rounding(product, moved)
+        moved = product.above() * of_difference + difference.above() * of_product + of_product * of_difference
+        of_term = moved + rounding(term, moved)
+        moved = spread_errors[-1] + of_term
+        of_total = moved + rounding(total, moved)
+        moved = kept * of_total + total.above() * of_kept + of_kept * of_total
+        spread_errors.append(coarser(moved + rounding(spread, moved)))
         spreads.append(spread)
-    exact = all_doubles(averages) and all_doubles(spreads) and all_doubles(operands)
+
+    def operands():
+        """Every operand of a step. One less the weight is taken at a
+        step, which a series of one value has none of."""
+        if len(xs) > 1:
+            yield 1 - weight
+        for x, before, spread in zip(xs[1:], averages, spreads):
+            difference = x - before
+            yield difference
+            yield weight * difference
+            yield weight * difference * difference
+            yield spread + weight * difference * difference
+
+    exact = all_doubles(averages) and all_doubles(spreads) and all_doubles(operands())
     bound = Fraction(0) if exact else against_largest(spread_errors, spreads)
     if exact:
         reason = (
@@ -183,29 +215,43 @@ def smooth(out, series, xs, gain, name=None, **form):
     products, one less the gain and the sum; the second takes the rounding
     of the first with the factor of the gain and carries its own with the
     factor 1 - gain."""
-    kept = abs(1 - gain.fraction())
+    by_gain, kept = abs(gain.fraction()), abs(1 - gain.fraction())
+    of_kept = rounding(1 - gain, Fraction(0))
     mixed = [gain * x + (1 - gain) * y for x, y in zip(xs, xs[1:])] + [xs[-1]]
-    mixed_errors = [
-        (gain * x).above() + 2 * ((1 - gain) * y).above() + u.above() for x, y, u in zip(xs, xs[1:], mixed)
-    ] + [Fraction(0)]
+    mixed_errors = []
+    for x, y, u in zip(xs, xs[1:], mixed):
+        moved = y.above() * of_kept
+        moved = rounding(gain * x, Fraction(0)) + moved + rounding((1 - gain) * y, moved)
+        mixed_errors.append(coarser(moved + rounding(u, moved)))
+    mixed_errors.append(Fraction(0))
     results = [mixed[0]]
     result_errors = [mixed_errors[0]]
-    operands = [1 - gain] * (len(xs) > 1) + mixed
     for u, error in zip(mixed[1:], mixed_errors[1:]):
-        result = gain * u + (1 - gain) * results[-1]
-        result_errors.append(
-            coarser(
-                abs(gain.fraction()) * error
-                + (gain * u).above()
-                + kept * result_errors[-1]
-                + 2 * ((1 - gain) * results[-1]).above()
-                + result.above()
-            )
-        )
-        operands += [gain * u, (1 - gain) * results[-1]]
+        before, of_before = results[-1], result_errors[-1]
+        result = gain * u + (1 - gain) * before
+        of_first = by_gain * error
+        of_first += rounding(gain * u, of_first)
+        of_second = kept * of_before + before.above() * of_kept + of_kept * of_before
+        of_second += rounding((1 - gain) * before, of_second)
+        moved = of_first + of_second
+        result_errors.append(coarser(moved + rounding(result, moved)))
         results.append(result)
-    operands += [gain * x for x in xs] + [(1 - gain) * y for y in xs[1:]]
-    exact = all_doubles(results) and all_doubles(operands)
+
+    def operands():
+        """Every operand of the two passes. One less the gain is taken at
+        a step, which a series of one value has none of."""
+        if len(xs) > 1:
+            yield 1 - gain
+        yield from mixed
+        for u, before in zip(mixed[1:], results):
+            yield gain * u
+            yield (1 - gain) * before
+        for x in xs:
+            yield gain * x
+        for y in xs[1:]:
+            yield (1 - gain) * y
+
+    exact = all_doubles(results) and all_doubles(operands())
     bound = Fraction(0) if exact else against_largest(result_errors, results)
     reason = (
         "every product and every sum of the two passes is a double, so each operation is exact"

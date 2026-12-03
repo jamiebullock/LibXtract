@@ -12335,8 +12335,8 @@
         7.3164007445277734
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "9 roundings, each within 2^-53 relatively: each pass rounds two products, one less the gain and a sum for every value; the second takes the rounding of the first with the factor of the gain and carries its own with the factor 1 - g; the bound that this gives from the exact values is at most 7.30 roundings of the largest result; and the expected value"
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: each pass rounds two products, one less the gain and a sum for every value; the second takes the rounding of the first with the factor of the gain and carries its own with the factor 1 - g; the bound that this gives from the exact values is at most 4.85 roundings of the largest result; and the expected value"
       },
       "call": "theorem XtractSpec.Records.smoothed_positive_4096_seed_3"
     }
