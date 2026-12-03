@@ -145,9 +145,12 @@ def over(value, scale):
 def scales(first, second):
     """The product of the powers of two that the library multiplies the
     differences of the two frames by."""
-    carried = [[Carried(x) for x in frame] for frame in (first, second)]
-    of_first, of_second = (scaled([value - mean(frame) for value in frame])[1] for frame in carried)
-    return of_first * of_second
+    product = Fraction(1)
+    for frame in (first, second):
+        carried = [Carried(x) for x in frame]
+        centre = mean(carried)
+        product *= scaled([value - centre for value in carried])[1]
+    return product
 
 
 def lagged_sums_as_the_library(first, second):
