@@ -9,6 +9,270 @@
   "records": [
     {
       "feature": "bark_coefficients",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "band_limits": {
+          "transform_size": 2048,
+          "sample_rate": 44100.0
+        }
+      },
+      "varies": "nothing",
+      "expected": [
+        27.580000000000002,
+        19.6,
+        25.81,
+        26.14,
+        32.2,
+        27.84,
+        34.67,
+        31.57,
+        21.72,
+        50.85,
+        44.870000000000005,
+        54.98,
+        44.28,
+        84.97,
+        93.2,
+        107.53,
+        117.95,
+        154.98,
+        225.98,
+        240.23,
+        326.35,
+        431.51,
+        569.86,
+        852.12,
+        1205.16,
+        331.46
+      ],
+      "tolerance": {
+        "relative": 2.58e-14,
+        "reason": "232 roundings, each within 2^-53 relatively: the additions of the 232 coefficients of the widest band, of one sign, after the first; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.bark_coefficients_positive_1024_seed_1"
+    },
+    {
+      "feature": "bark_coefficients",
+      "data": "positive_4096_seed_3",
+      "arguments": {
+        "band_limits": {
+          "transform_size": 8192,
+          "sample_rate": 44100.0
+        }
+      },
+      "varies": "count_large",
+      "expected": [
+        108.33,
+        80.03,
+        120.12,
+        84.48,
+        100.21,
+        87.8,
+        143.84,
+        150.26,
+        146.29,
+        192.5,
+        179.03,
+        202.46,
+        303.83,
+        303.97,
+        341.11,
+        442.9,
+        454.18,
+        654.23,
+        904.12,
+        1015.67,
+        1160.09,
+        1717.8799999999999,
+        2348.94,
+        3298.4900000000002,
+        4606.94,
+        1453.65
+      ],
+      "tolerance": {
+        "relative": 1.04e-13,
+        "reason": "929 roundings, each within 2^-53 relatively: the additions of the 929 coefficients of the widest band, of one sign, after the first; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.bark_coefficients_positive_4096_seed_3"
+    },
+    {
+      "feature": "bark_coefficients",
+      "data": "constant_1024",
+      "arguments": {
+        "band_limits": {
+          "transform_size": 2048,
+          "sample_rate": 44100.0
+        }
+      },
+      "varies": "constant",
+      "expected": [
+        13.75,
+        11.0,
+        13.75,
+        13.75,
+        13.75,
+        13.75,
+        19.25,
+        19.25,
+        19.25,
+        24.75,
+        27.5,
+        30.25,
+        35.75,
+        41.25,
+        46.75,
+        57.75,
+        71.5,
+        88.0,
+        115.5,
+        140.25,
+        167.75,
+        228.25,
+        319.0,
+        448.25,
+        638.0,
+        198.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the coefficients of every band add without rounding in any order; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.bark_coefficients_constant_1024"
+    },
+    {
+      "feature": "bark_coefficients",
+      "data": "positive_1024_seed_1_times_65536",
+      "arguments": {
+        "band_limits": {
+          "transform_size": 2048,
+          "sample_rate": 44100.0
+        }
+      },
+      "varies": "level_up",
+      "expected": [
+        1807482.8800000001,
+        1284505.6,
+        1691484.16,
+        1713111.04,
+        2110259.2,
+        1824522.24,
+        2272133.12,
+        2068971.52,
+        1423441.92,
+        3332505.6,
+        2940600.3200000003,
+        3603169.28,
+        2901934.08,
+        5568593.92,
+        6107955.2,
+        7047086.08,
+        7729971.2,
+        10156769.28,
+        14809825.28,
+        15743713.28,
+        21387673.6,
+        28279439.36,
+        37346344.96,
+        55844536.32,
+        78981365.76,
+        21722562.56
+      ],
+      "tolerance": {
+        "relative": 2.58e-14,
+        "reason": "232 roundings, each within 2^-53 relatively: the additions of the 232 coefficients of the widest band, of one sign, after the first; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.bark_coefficients_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "bark_coefficients",
+      "data": "positive_1024_seed_1_over_65536",
+      "arguments": {
+        "band_limits": {
+          "transform_size": 2048,
+          "sample_rate": 44100.0
+        }
+      },
+      "varies": "level_down",
+      "expected": [
+        0.00042083740234375003,
+        0.000299072265625,
+        0.000393829345703125,
+        0.00039886474609375,
+        0.0004913330078125,
+        0.0004248046875,
+        0.000529022216796875,
+        0.000481719970703125,
+        0.0003314208984375,
+        0.000775909423828125,
+        0.0006846618652343751,
+        0.00083892822265625,
+        0.0006756591796875,
+        0.001296539306640625,
+        0.001422119140625,
+        0.001640777587890625,
+        0.001799774169921875,
+        0.00236480712890625,
+        0.00344818115234375,
+        0.003665618896484375,
+        0.004979705810546875,
+        0.006584320068359375,
+        0.00869537353515625,
+        0.0130023193359375,
+        0.0183892822265625,
+        0.00505767822265625
+      ],
+      "tolerance": {
+        "relative": 2.58e-14,
+        "reason": "232 roundings, each within 2^-53 relatively: the additions of the 232 coefficients of the widest band, of one sign, after the first; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.bark_coefficients_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "bark_coefficients",
+      "data": "one_value",
+      "arguments": {
+        "band_limits": {
+          "transform_size": 2,
+          "sample_rate": 44100.0
+        }
+      },
+      "varies": "count_least",
+      "expected": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.25,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the coefficients of every band add without rounding in any order; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.bark_coefficients_one_value"
+    },
+    {
+      "feature": "bark_coefficients",
       "data": "thirty_two_bins_at_44100_hz",
       "arguments": {
         "band_limits": {
@@ -16,6 +280,7 @@
           "sample_rate": 44100.0
         }
       },
+      "varies": "count_small",
       "expected": [
         0.0,
         0.0,
@@ -59,6 +324,7 @@
           "sample_rate": 12800.0
         }
       },
+      "varies": "threshold",
       "expected": [
         1.4,
         0.0,
@@ -102,6 +368,7 @@
           "sample_rate": 44100.0
         }
       },
+      "varies": "count_small",
       "expected": [
         0.4,
         0.9,
