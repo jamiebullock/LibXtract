@@ -4487,6 +4487,17 @@ UTEST(chroma, a_bin_at_zero_hertz_is_never_included)
         CHECK_NEAR(result[n], n == PC_A ? 1.0 : 0.0, EPSILON);
 }
 
+UTEST(chroma, a_bin_at_an_infinite_frequency_is_left_out)
+{
+    double data[] = {5.0, 1.0, INFINITY, 440.0};
+    double argv[] = {440.0, 0.0, 0.0};
+    double result[XTRACT_PITCH_CLASSES];
+    int n;
+    ASSERT_EQ(xtract_chroma(NULL, data, 4, argv, result), XTRACT_SUCCESS);
+    for (n = 0; n < XTRACT_PITCH_CLASSES; n++)
+        CHECK_NEAR(result[n], n == PC_A ? 1.0 : 0.0, EPSILON);
+}
+
 UTEST(chroma, c_major_triad_from_a_4096_point_spectrum_at_44100_hz)
 {
     double data[4096];

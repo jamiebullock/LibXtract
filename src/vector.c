@@ -1265,7 +1265,7 @@ int xtract_chroma(xtract_context *ctx, const double *data, const int N, const vo
 
     for (n = 0; n < M; n++)
     {
-        if (!(freqs[n] > 0.0) || freqs[n] < lowest || (highest > 0.0 && freqs[n] > highest))
+        if (!(freqs[n] > 0.0) || isinf(freqs[n]) || freqs[n] < lowest || (highest > 0.0 && freqs[n] > highest))
             continue;
         /* The quotient of a frequency and the reference can lie outside the
          * range of a double, and the difference of their logarithms cannot */
