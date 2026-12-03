@@ -3515,6 +3515,9 @@ static const double series_covariances_of_6_series_prefix[36] = {
 
 static const xttest_reference_series series_covariances_of_6_series = {.name = "covariances_of_6_series", .values = {.prefix = series_covariances_of_6_series_prefix, .prefix_count = 36}};
 
+static const double series_two_values_prefix[2] = {1.25, -0.5};
+static const xttest_reference_series series_two_values = {.name = "two_values", .values = {.prefix = series_two_values_prefix, .prefix_count = 2}};
+
 static const double series_squares_that_sum_to_25_prefix[5] = {2.0, -1.0, 0.0, 4.0, -2.0};
 static const xttest_reference_series series_squares_that_sum_to_25 = {.name = "squares_that_sum_to_25", .values = {.prefix = series_squares_that_sum_to_25_prefix, .prefix_count = 5}};
 
@@ -4910,9 +4913,6 @@ static const xttest_reference_series series_powers_of_two_cycle = {.name = "powe
 
 static const double series_signs_cycle_cycle[8] = {1.0, -0.5, 0.0, 0.25, -2.0, -4.0, 0.5, 8.0};
 static const xttest_reference_series series_signs_cycle = {.name = "signs_cycle", .values = {.cycle = series_signs_cycle_cycle, .cycle_count = 8, .repeats = 125}};
-
-static const double series_two_values_prefix[2] = {1.25, -0.5};
-static const xttest_reference_series series_two_values = {.name = "two_values", .values = {.prefix = series_two_values_prefix, .prefix_count = 2}};
 
 static const double series_stream_of_3_values_prefix[3] = {2.5, -1.0, 0.10000000000000001};
 static const xttest_reference_series series_stream_of_3_values = {.name = "stream_of_3_values", .values = {.prefix = series_stream_of_3_values_prefix, .prefix_count = 3}};
@@ -11819,25 +11819,76 @@ static const xttest_reference_record records_lean_multivariate[6] = {
 static const xttest_reference_source source_lean_multivariate = {.id = "lean_multivariate", .name = "Theorems about the definitions of the statistics of several series, checked by Lean", .level = 3, .record_count = 6, .records = records_lean_multivariate};
 
 static const double arguments_lean_norms_0[] = {2.0, 0};
-static const double expected_lean_norms_0[1] = {5.0};
-static const double arguments_lean_norms_1[] = {2.0, 1};
-static const double expected_lean_norms_1[1] = {5.0};
-static const double arguments_lean_norms_2[] = {2.0, 2};
-static const double expected_lean_norms_2[1] = {10.897247358851684};
+static const double expected_lean_norms_0[1] = {186.47938626025129};
+static const double arguments_lean_norms_1[] = {2.0, 0};
+static const double expected_lean_norms_1[1] = {93.297133396476866};
+static const double arguments_lean_norms_2[] = {2.0, 0};
+static const double expected_lean_norms_2[1] = {179.36473176184887};
 static const double arguments_lean_norms_3[] = {2.0, 0};
-static const double expected_lean_norms_3[1] = {5.0};
-static const double arguments_lean_norms_4[] = {2.0, 1};
-static const double expected_lean_norms_4[1] = {7.7320760472204357};
+static const double expected_lean_norms_3[1] = {174.94168514107778};
+static const double arguments_lean_norms_4[] = {2.0, 0};
+static const double expected_lean_norms_4[1] = {370.90744546315057};
+static const double arguments_lean_norms_5[] = {2.0, 0};
+static const double expected_lean_norms_5[1] = {186.88739684633632};
+static const double arguments_lean_norms_6[] = {2.0, 0};
+static const double expected_lean_norms_6[1] = {12221113.057951828};
+static const double arguments_lean_norms_7[] = {2.0, 0};
+static const double expected_lean_norms_7[1] = {6114320.9342715079};
+static const double arguments_lean_norms_8[] = {2.0, 0};
+static const double expected_lean_norms_8[1] = {0.0028454496194496351};
+static const double arguments_lean_norms_9[] = {2.0, 0};
+static const double expected_lean_norms_9[1] = {0.0014236012786327647};
+static const double arguments_lean_norms_10[] = {2.0, 0};
+static const double expected_lean_norms_10[1] = {88.0};
+static const double arguments_lean_norms_11[] = {2.0, 0};
+static const double expected_lean_norms_11[1] = {0.0};
+static const double arguments_lean_norms_12[] = {2.0, 0};
+static const double expected_lean_norms_12[1] = {1.25};
+static const double arguments_lean_norms_13[] = {2.0, 0};
+static const double expected_lean_norms_13[1] = {1.75};
+static const double arguments_lean_norms_14[] = {2.0, 0};
+static const double expected_lean_norms_14[1] = {5.0};
+static const double arguments_lean_norms_15[] = {1.0, 0};
+static const double expected_lean_norms_15[1] = {9.0};
+static const double arguments_lean_norms_16[] = {2.0, 1};
+static const double expected_lean_norms_16[1] = {5.0};
+static const double arguments_lean_norms_17[] = {2.0, 2};
+static const double expected_lean_norms_17[1] = {10.897247358851684};
+static const double arguments_lean_norms_18[] = {2.0, 0};
+static const double expected_lean_norms_18[1] = {5.0};
+static const double arguments_lean_norms_19[] = {1.0, 0};
+static const double expected_lean_norms_19[1] = {9.0};
+static const double arguments_lean_norms_20[] = {2.0, 1};
+static const double expected_lean_norms_20[1] = {7.7320760472204357};
+static const double arguments_lean_norms_21[] = {2.0, 2};
+static const double expected_lean_norms_21[1] = {7.6991882689021187};
 
-static const xttest_reference_record records_lean_norms[5] = {
-    {.feature = XTRACT_LNORM, .series = &series_squares_that_sum_to_25, .arguments = arguments_lean_norms_0, .expected = {.prefix = expected_lean_norms_0, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_LNORM, .series = &series_squares_above_zero_that_sum_to_25, .arguments = arguments_lean_norms_1, .expected = {.prefix = expected_lean_norms_1, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_LNORM, .series = &series_tenths_of_both_signs_for_the_norm, .arguments = arguments_lean_norms_2, .expected = {.prefix = expected_lean_norms_2, .prefix_count = 1}, .tolerance = 5.58e-14},
-    {.feature = XTRACT_FLUX, .series = &series_frames_whose_differences_have_squares_that_sum_to_25, .arguments = arguments_lean_norms_3, .expected = {.prefix = expected_lean_norms_3, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_FLUX, .series = &series_two_frames_of_500_tenths, .arguments = arguments_lean_norms_4, .expected = {.prefix = expected_lean_norms_4, .prefix_count = 1}, .tolerance = 2.8199999999999999e-14},
+static const xttest_reference_record records_lean_norms[22] = {
+    {.feature = XTRACT_LNORM, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_norms_0, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_norms_0, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_FLUX, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_norms_1, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_norms_1, .prefix_count = 1}, .tolerance = 5.7300000000000006e-14},
+    {.feature = XTRACT_LNORM, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_norms_2, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_norms_2, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_FLUX, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_norms_3, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_norms_3, .prefix_count = 1}, .tolerance = 5.7300000000000006e-14},
+    {.feature = XTRACT_LNORM, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_norms_4, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_norms_4, .prefix_count = 1}, .tolerance = 4.5499999999999998e-13},
+    {.feature = XTRACT_FLUX, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_norms_5, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_norms_5, .prefix_count = 1}, .tolerance = 2.2799999999999999e-13},
+    {.feature = XTRACT_LNORM, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_norms_6, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_norms_6, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_FLUX, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_norms_7, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_norms_7, .prefix_count = 1}, .tolerance = 5.7300000000000006e-14},
+    {.feature = XTRACT_LNORM, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_norms_8, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_norms_8, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_FLUX, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_norms_9, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_norms_9, .prefix_count = 1}, .tolerance = 5.7300000000000006e-14},
+    {.feature = XTRACT_LNORM, .series = &series_constant_1024, .arguments = arguments_lean_norms_10, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_norms_10, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_FLUX, .series = &series_constant_1024, .arguments = arguments_lean_norms_11, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_norms_11, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_LNORM, .series = &series_one_value, .arguments = arguments_lean_norms_12, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_norms_12, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_FLUX, .series = &series_two_values, .arguments = arguments_lean_norms_13, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_norms_13, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_LNORM, .series = &series_squares_that_sum_to_25, .arguments = arguments_lean_norms_14, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_norms_14, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_LNORM, .series = &series_squares_that_sum_to_25, .arguments = arguments_lean_norms_15, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_norms_15, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_LNORM, .series = &series_squares_above_zero_that_sum_to_25, .arguments = arguments_lean_norms_16, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_norms_16, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_LNORM, .series = &series_tenths_of_both_signs_for_the_norm, .arguments = arguments_lean_norms_17, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_norms_17, .prefix_count = 1}, .tolerance = 5.58e-14},
+    {.feature = XTRACT_FLUX, .series = &series_frames_whose_differences_have_squares_that_sum_to_25, .arguments = arguments_lean_norms_18, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_norms_18, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_FLUX, .series = &series_frames_whose_differences_have_squares_that_sum_to_25, .arguments = arguments_lean_norms_19, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_norms_19, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_FLUX, .series = &series_two_frames_of_500_tenths, .arguments = arguments_lean_norms_20, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_norms_20, .prefix_count = 1}, .tolerance = 2.8199999999999999e-14},
+    {.feature = XTRACT_FLUX, .series = &series_two_frames_of_500_tenths, .arguments = arguments_lean_norms_21, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_norms_21, .prefix_count = 1}, .tolerance = 2.8199999999999999e-14},
 };
 
-static const xttest_reference_source source_lean_norms = {.id = "lean_norms", .name = "Theorems about the definitions of the norm of a series and the flux of two frames, checked by Lean", .level = 3, .record_count = 5, .records = records_lean_norms};
+static const xttest_reference_source source_lean_norms = {.id = "lean_norms", .name = "Theorems about the definitions of the norm of a series and the flux of two frames, checked by Lean", .level = 3, .record_count = 22, .records = records_lean_norms};
 
 static const int arguments_lean_patterns_0[] = {6};
 static const double expected_lean_patterns_0[10] = {

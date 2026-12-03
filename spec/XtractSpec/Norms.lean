@@ -38,6 +38,10 @@ def selected (filter : ℕ) (xs : List α) : List α :=
 def selectedSquares (xs : List α) (filter : ℕ) : α :=
   ((selected filter xs).map fun x => x ^ 2).sum
 
+/-- The sum of the magnitudes of the values that the filter selects. -/
+def selectedMagnitudes (xs : List α) (filter : ℕ) : α :=
+  ((selected filter xs).map fun x => |x|).sum
+
 end Ordered
 
 /-- The norm of the values that the filter selects: the sum of the powers `p` of their
@@ -62,6 +66,12 @@ theorem lnorm_two (xs : List ℝ) (filter : ℕ) :
   simp only [show (0 : ℝ) < 2 by norm_num, ↓reduceIte, squares]
   rw [Real.sqrt_eq_rpow]
 
+/-- At an order of 1 the norm is the sum of the magnitudes. -/
+theorem lnorm_one (xs : List ℝ) (filter : ℕ) :
+    lnorm xs 1 filter = selectedMagnitudes xs filter := by
+  unfold lnorm selectedMagnitudes
+  simp only [zero_lt_one, ↓reduceIte, Real.rpow_one, div_one]
+
 /-! ## Evaluation over ℚ -/
 
 theorem selected_cast (filter : ℕ) (xs : List ℚ) :
@@ -81,6 +91,20 @@ theorem selected_cast (filter : ℕ) (xs : List ℚ) :
 theorem selectedSquares_cast (xs : List ℚ) (filter : ℕ) :
     selectedSquares (xs.map (↑) : List ℝ) filter = ((selectedSquares xs filter : ℚ) : ℝ) := by
   simp [selectedSquares, selected_cast, List.map_map, Function.comp_def, Rat.cast_list_sum]
+
+theorem selectedMagnitudes_cast (xs : List ℚ) (filter : ℕ) :
+    selectedMagnitudes (xs.map (↑) : List ℝ) filter = ((selectedMagnitudes xs filter : ℚ) : ℝ) := by
+  simp [selectedMagnitudes, selected_cast, List.map_map, Function.comp_def, Rat.cast_list_sum]
+
+theorem lnorm_one_cast (xs : List ℚ) (filter : ℕ) :
+    lnorm (xs.map (↑) : List ℝ) 1 filter = ((selectedMagnitudes xs filter : ℚ) : ℝ) := by
+  rw [lnorm_one, selectedMagnitudes_cast]
+
+theorem flux_one_cast (xs : List ℚ) (filter : ℕ) :
+    flux (xs.map (↑) : List ℝ) 1 filter =
+      ((selectedMagnitudes (differenceVector xs) filter : ℚ) : ℝ) := by
+  unfold flux
+  rw [differenceVector_cast, lnorm_one_cast]
 
 theorem lnorm_two_eq_of_rat {qs : List ℚ} {filter : ℕ} {d : ℚ} (hd : 0 ≤ d)
     (hv : d ^ 2 = selectedSquares qs filter) :

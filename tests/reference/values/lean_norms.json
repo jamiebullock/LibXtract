@@ -9,19 +9,276 @@
   "records": [
     {
       "feature": "lnorm",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "varies": "nothing",
+      "expected": [
+        186.4793862602513
+      ],
+      "tolerance": {
+        "relative": 1.14e-13,
+        "reason": "1026 roundings, each within 2^-53 relatively: the square of every value that the filter selects; the additions of the squares, one fewer than the squares, in any order; the square root; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.lnorm_positive_1024_seed_1"
+    },
+    {
+      "feature": "flux",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "varies": "nothing",
+      "expected": [
+        93.29713339647687
+      ],
+      "tolerance": {
+        "relative": 5.73e-14,
+        "reason": "516 roundings, each within 2^-53 relatively: the difference, which its square counts twice, and the square, for every difference that the filter selects; the additions of the squares, one fewer than the squares, in any order; the square root; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.flux_positive_1024_seed_1"
+    },
+    {
+      "feature": "lnorm",
+      "data": "signed_1024_seed_2",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "varies": "sign",
+      "expected": [
+        179.36473176184887
+      ],
+      "tolerance": {
+        "relative": 1.14e-13,
+        "reason": "1026 roundings, each within 2^-53 relatively: the square of every value that the filter selects; the additions of the squares, one fewer than the squares, in any order; the square root; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.lnorm_signed_1024_seed_2"
+    },
+    {
+      "feature": "flux",
+      "data": "signed_1024_seed_2",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "varies": "sign",
+      "expected": [
+        174.94168514107778
+      ],
+      "tolerance": {
+        "relative": 5.73e-14,
+        "reason": "516 roundings, each within 2^-53 relatively: the difference, which its square counts twice, and the square, for every difference that the filter selects; the additions of the squares, one fewer than the squares, in any order; the square root; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.flux_signed_1024_seed_2"
+    },
+    {
+      "feature": "lnorm",
+      "data": "positive_4096_seed_3",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "varies": "count_large",
+      "expected": [
+        370.90744546315057
+      ],
+      "tolerance": {
+        "relative": 4.55e-13,
+        "reason": "4098 roundings, each within 2^-53 relatively: the square of every value that the filter selects; the additions of the squares, one fewer than the squares, in any order; the square root; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.lnorm_positive_4096_seed_3"
+    },
+    {
+      "feature": "flux",
+      "data": "positive_4096_seed_3",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "varies": "count_large",
+      "expected": [
+        186.88739684633632
+      ],
+      "tolerance": {
+        "relative": 2.28e-13,
+        "reason": "2052 roundings, each within 2^-53 relatively: the difference, which its square counts twice, and the square, for every difference that the filter selects; the additions of the squares, one fewer than the squares, in any order; the square root; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.flux_positive_4096_seed_3"
+    },
+    {
+      "feature": "lnorm",
+      "data": "positive_1024_seed_1_times_65536",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "varies": "level_up",
+      "expected": [
+        12221113.057951828
+      ],
+      "tolerance": {
+        "relative": 1.14e-13,
+        "reason": "1026 roundings, each within 2^-53 relatively: the square of every value that the filter selects; the additions of the squares, one fewer than the squares, in any order; the square root; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.lnorm_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "flux",
+      "data": "positive_1024_seed_1_times_65536",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "varies": "level_up",
+      "expected": [
+        6114320.934271508
+      ],
+      "tolerance": {
+        "relative": 5.73e-14,
+        "reason": "516 roundings, each within 2^-53 relatively: the difference, which its square counts twice, and the square, for every difference that the filter selects; the additions of the squares, one fewer than the squares, in any order; the square root; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.flux_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "lnorm",
+      "data": "positive_1024_seed_1_over_65536",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "varies": "level_down",
+      "expected": [
+        0.002845449619449635
+      ],
+      "tolerance": {
+        "relative": 1.14e-13,
+        "reason": "1026 roundings, each within 2^-53 relatively: the square of every value that the filter selects; the additions of the squares, one fewer than the squares, in any order; the square root; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.lnorm_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "flux",
+      "data": "positive_1024_seed_1_over_65536",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "varies": "level_down",
+      "expected": [
+        0.0014236012786327647
+      ],
+      "tolerance": {
+        "relative": 5.73e-14,
+        "reason": "516 roundings, each within 2^-53 relatively: the difference, which its square counts twice, and the square, for every difference that the filter selects; the additions of the squares, one fewer than the squares, in any order; the square root; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.flux_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "lnorm",
+      "data": "constant_1024",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "varies": "constant",
+      "expected": [
+        88.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each square and each addition is exact, and the sum is the square of the result; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.lnorm_constant_1024"
+    },
+    {
+      "feature": "flux",
+      "data": "constant_1024",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "varies": "constant",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each difference, each square and each addition is exact, and the sum is the square of the result; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.flux_constant_1024"
+    },
+    {
+      "feature": "lnorm",
+      "data": "one_value",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "varies": "count_least",
+      "expected": [
+        1.25
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each square and each addition is exact, and the sum is the square of the result; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.lnorm_one_value"
+    },
+    {
+      "feature": "flux",
+      "data": "two_values",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "varies": "count_least",
+      "expected": [
+        1.75
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each difference, each square and each addition is exact, and the sum is the square of the result; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.flux_two_values"
+    },
+    {
+      "feature": "lnorm",
       "data": "squares_that_sum_to_25",
       "arguments": {
         "order": 2.0,
         "filter": 0
       },
+      "varies": "count_small",
       "expected": [
         5.0
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: every value is a multiple of 1/2, so each square and each addition is exact, and the sum is the square of the result; the expected value is exact"
+        "reason": "no rounding: each square and each addition is exact, and the sum is the square of the result; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.lnorm_squares_that_sum_to_25"
+    },
+    {
+      "feature": "lnorm",
+      "data": "squares_that_sum_to_25",
+      "arguments": {
+        "order": 1.0,
+        "filter": 0
+      },
+      "varies": "setting",
+      "setting": "order",
+      "expected": [
+        9.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: every value is a multiple of 1/2, so each magnitude and each addition is exact; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.lnorm_squares_that_sum_to_25_at_order_1"
     },
     {
       "feature": "lnorm",
@@ -30,12 +287,14 @@
         "order": 2.0,
         "filter": 1
       },
+      "varies": "setting",
+      "setting": "filter",
       "expected": [
         5.0
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: every value is a multiple of 1/2, so each square and each addition is exact, and the sum is the square of the result; the expected value is exact"
+        "reason": "no rounding: each square and each addition is exact, and the sum is the square of the result; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.lnorm_squares_above_zero_that_sum_to_25"
     },
@@ -46,6 +305,8 @@
         "order": 2.0,
         "filter": 2
       },
+      "varies": "setting",
+      "setting": "filter",
       "expected": [
         10.897247358851684
       ],
@@ -62,14 +323,33 @@
         "order": 2.0,
         "filter": 0
       },
+      "varies": "count_small",
       "expected": [
         5.0
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: every value is a multiple of 1/2, so each difference, each square and each addition is exact, and the sum is the square of the result; the expected value is exact"
+        "reason": "no rounding: each difference, each square and each addition is exact, and the sum is the square of the result; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.flux_frames_whose_differences_have_squares_that_sum_to_25"
+    },
+    {
+      "feature": "flux",
+      "data": "frames_whose_differences_have_squares_that_sum_to_25",
+      "arguments": {
+        "order": 1.0,
+        "filter": 0
+      },
+      "varies": "setting",
+      "setting": "order",
+      "expected": [
+        9.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: every value is a multiple of 1/2, so each magnitude and each addition is exact; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.flux_frames_whose_differences_have_squares_that_sum_to_25_at_order_1"
     },
     {
       "feature": "flux",
@@ -78,6 +358,8 @@
         "order": 2.0,
         "filter": 1
       },
+      "varies": "setting",
+      "setting": "filter",
       "expected": [
         7.732076047220436
       ],
@@ -86,6 +368,24 @@
         "reason": "254 roundings, each within 2^-53 relatively: the difference, which its square counts twice, and the square, for every difference that the filter selects; the additions of the squares, one fewer than the squares, in any order; the square root; and the expected value"
       },
       "call": "theorem XtractSpec.Records.flux_two_frames_of_500_tenths"
+    },
+    {
+      "feature": "flux",
+      "data": "two_frames_of_500_tenths",
+      "arguments": {
+        "order": 2.0,
+        "filter": 2
+      },
+      "varies": "setting",
+      "setting": "filter",
+      "expected": [
+        7.699188268902119
+      ],
+      "tolerance": {
+        "relative": 2.82e-14,
+        "reason": "254 roundings, each within 2^-53 relatively: the difference, which its square counts twice, and the square, for every difference that the filter selects; the additions of the squares, one fewer than the squares, in any order; the square root; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.flux_two_frames_of_500_tenths_falling"
     }
   ]
 }
