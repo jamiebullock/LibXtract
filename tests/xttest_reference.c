@@ -209,7 +209,9 @@ typedef struct xttest_coverage_
 /* A feature that takes no data has an entry only when a record of it must
  * state a threshold. A feature whose standard deviation is 0 on constant
  * data has no result there, and a record with a deviation just above 0
- * states the threshold. An amplitude has one sign */
+ * states the threshold. An amplitude has one sign. A level that a
+ * histogram counts is a whole number from zero, which has one sign and no
+ * other level */
 static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_MEAN] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_VARIANCE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
@@ -319,8 +321,8 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_GRID_CENTRAL_MOMENTS] = {.exception = UNSTATED},
     [XTRACT_NORMALISED_MOMENTS] = {.exception = UNSTATED},
     [XTRACT_HU_MOMENTS] = {.exception = UNSTATED},
-    [XTRACT_QUANTISE] = {.exception = UNSTATED},
-    [XTRACT_HISTOGRAM] = {.exception = UNSTATED},
+    [XTRACT_QUANTISE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
+    [XTRACT_HISTOGRAM] = {.typical = 1024, .large = 4096, .required = COUNTS | VARIES(CONSTANT)},
     [XTRACT_COOCCURRENCE_MATRIX] = {.exception = UNSTATED},
     [XTRACT_COOCCURRENCE_CONTRAST] = {.exception = UNSTATED},
     [XTRACT_COOCCURRENCE_CORRELATION] = {.exception = UNSTATED},
