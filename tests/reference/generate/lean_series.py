@@ -20,7 +20,8 @@ name of a series gives its length and its seed. The others are the first
 seeded series times a power of two up and down, which is exact in doubles, a
 series of one value repeated, and series of one value and of two. A feature
 whose cost grows as the square of the count takes the seeded series of 256
-values, the first of which is also there times a power of two up and down.
+values, the first of which is also there times a power of two up and down,
+and a series of 256 values of one value repeated.
 
 A spectrum is the amplitudes of its bins, then the frequencies of the same
 bins, which are those of a transform at 44100 Hz from 0 Hz. The seeded
@@ -104,6 +105,7 @@ POSITIVE_256 = "positive_256_seed_8"
 SIGNED_256 = "signed_256_seed_9"
 SCALED_UP_256 = f"{POSITIVE_256}_times_{2**SCALE}"
 SCALED_DOWN_256 = f"{POSITIVE_256}_over_{2**SCALE}"
+CONSTANT_256 = "constant_256"
 
 # A series is a prefix, then a cycle taken a number of times
 SERIES = {
@@ -120,6 +122,7 @@ SERIES[POSITIVE_256] = (seeded(8, 256, 1, 999), [], 0)
 SERIES[SIGNED_256] = (seeded(9, 256, -999, 999), [], 0)
 SERIES[SCALED_UP_256] = (scaled(SERIES[POSITIVE_256][0], SCALE), [], 0)
 SERIES[SCALED_DOWN_256] = (scaled(SERIES[POSITIVE_256][0], -SCALE), [], 0)
+SERIES[CONSTANT_256] = ([], ["2.75"], 256)
 
 SAMPLE_RATE = 44100
 
