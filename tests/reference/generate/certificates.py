@@ -134,6 +134,80 @@ def coarser(bound):
     return math.ceil(bound / unit) * unit
 
 
+@functools.total_ordering
+class Dyadic:
+    """A whole number over a power of two, which every sum and every product
+    of doubles is. A Fraction takes the common divisor out after each
+    operation, which is most of the time of a recursion over thousands of
+    values; this takes none out."""
+
+    def __init__(self, numerator, power=0):
+        self.numerator = numerator
+        self.power = power
+
+    @staticmethod
+    def of(value):
+        """The fraction, whose denominator is a power of two."""
+        if isinstance(value, Dyadic):
+            return value
+        value = Fraction(value)
+        power = value.denominator.bit_length() - 1
+        assert value.denominator == 1 << power
+        return Dyadic(value.numerator, power)
+
+    def aligned(self, other):
+        """The numerators of the two over one power of two, and the power."""
+        other = Dyadic.of(other)
+        power = max(self.power, other.power)
+        return self.numerator << (power - self.power), other.numerator << (power - other.power), power
+
+    def __add__(self, other):
+        mine, others, power = self.aligned(other)
+        return Dyadic(mine + others, power)
+
+    __radd__ = __add__
+
+    def __sub__(self, other):
+        mine, others, power = self.aligned(other)
+        return Dyadic(mine - others, power)
+
+    def __rsub__(self, other):
+        return Dyadic.of(other) - self
+
+    def __mul__(self, other):
+        other = Dyadic.of(other)
+        return Dyadic(self.numerator * other.numerator, self.power + other.power)
+
+    __rmul__ = __mul__
+
+    def __neg__(self):
+        return Dyadic(-self.numerator, self.power)
+
+    def __abs__(self):
+        return Dyadic(abs(self.numerator), self.power)
+
+    def __eq__(self, other):
+        mine, others, _ = self.aligned(other)
+        return mine == others
+
+    def __lt__(self, other):
+        mine, others, _ = self.aligned(other)
+        return mine < others
+
+    def __float__(self):
+        return self.numerator / (1 << self.power)
+
+    def fraction(self):
+        return Fraction(self.numerator, 1 << self.power)
+
+    def above(self):
+        """A fraction at or above the magnitude that has at most 64
+        significant bits."""
+        magnitude = abs(self.numerator)
+        spare = max(magnitude.bit_length() - 64, 0)
+        return -(-magnitude >> spare) * Fraction(2) ** (spare - self.power)
+
+
 @functools.cache
 def transform_tool():
     """transform_bound.cpp compiled by the C++ compiler on the path, with
@@ -881,6 +955,30 @@ class Certificates:
         largest magnitude among the expected values. `limit` is a line of
         options for the theorem."""
         proof = f"eachWithin_of_rat ({lemma}) {DECIDE}"
+        return self.each(
+            feature, series, call, proof, stated(values), roundings, reason, arguments, name, repeated, named, limit
+        )
+
+    def wholes(
+        self,
+        feature,
+        series,
+        call,
+        lemma,
+        values,
+        roundings,
+        reason,
+        arguments=None,
+        name=None,
+        repeated=False,
+        named=False,
+        limit="",
+    ):
+        """A feature whose definition gives the fractions `values`, in
+        order, and whose `lemma` gives each as a whole number over a whole
+        number: the theorem states what `vector` states, and Lean checks the
+        bound of each value with every denominator multiplied out."""
+        proof = f"eachWithin_of_whole ({lemma}) {DECIDE}"
         return self.each(
             feature, series, call, proof, stated(values), roundings, reason, arguments, name, repeated, named, limit
         )
