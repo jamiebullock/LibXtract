@@ -46,6 +46,15 @@ harmonic, five harmonics of which the first, the second and the fifth have
 the least amplitude that the script that reads a series accepts and the
 others an amplitude of 0, and one harmonic whose amplitude has the least
 square above 0.
+
+A matrix is square and stored by rows. A seeded matrix of covariances has a
+seeded value between 0.01 and 0.99 in each place, or between -0.99 and 0.99,
+and 2 more than that on its diagonal, so that the square of each covariance
+is below the product of the two variances. Its values below the diagonal are
+not those above it. The others are the first of them times a power of two up
+and down. A seeded matrix of correlations is symmetric, with a seeded value
+in the same ranges for each pair of rows and 1 on its diagonal, and one more
+has a correlation of 1 for every pair.
 """
 
 import math
@@ -203,6 +212,46 @@ LEAST = repr(float.fromhex("0x1p-1022"))
 SERIES[LEAST_HARMONICS] = ([LEAST, LEAST, "0", "0", LEAST, "100", "200", "300", "400", "500"], [], 0)
 SERIES[LEAST_SQUARE] = ([repr(float.fromhex("0x1p-537")), "100"], [], 0)
 
+
+
+def covariances(seed, rows, least):
+    """A matrix of `rows` rows of seeded hundredths from `least` to 99, with
+    2 more on its diagonal."""
+    values = hundredths(seed, rows * rows, least, 99)
+    return [decimal(value + 200 * (place % (rows + 1) == 0)) for place, value in enumerate(values)]
+
+
+def correlations(seed, rows, least):
+    """A symmetric matrix of `rows` rows whose value for two rows is the
+    seeded hundredth from `least` to 99 at the place of the pair above the
+    diagonal, with 1 on its diagonal."""
+    values = hundredths(seed, rows * rows, least, 99)
+    return [
+        "1" if i == j else decimal(values[min(i, j) * rows + max(i, j)]) for i in range(rows) for j in range(rows)
+    ]
+
+
+MATRIX_ROWS = 32
+COVARIANCES = f"covariances_{MATRIX_ROWS}_rows_seed_10"
+SIGNED_COVARIANCES = f"signed_covariances_{MATRIX_ROWS}_rows_seed_11"
+LARGE_COVARIANCES = "covariances_64_rows_seed_12"
+COVARIANCES_UP = f"{COVARIANCES}_times_{2**SCALE}"
+COVARIANCES_DOWN = f"{COVARIANCES}_over_{2**SCALE}"
+CORRELATIONS = f"correlations_{MATRIX_ROWS}_rows_seed_13"
+SIGNED_CORRELATIONS = f"signed_correlations_{MATRIX_ROWS}_rows_seed_14"
+LARGE_CORRELATIONS = "correlations_64_rows_seed_15"
+EQUAL_CORRELATIONS = f"correlations_of_1_in_{MATRIX_ROWS}_rows"
+
+SERIES[COVARIANCES] = (covariances(10, MATRIX_ROWS, 1), [], 0)
+SERIES[SIGNED_COVARIANCES] = (covariances(11, MATRIX_ROWS, -99), [], 0)
+SERIES[LARGE_COVARIANCES] = (covariances(12, 64, 1), [], 0)
+SERIES[COVARIANCES_UP] = (scaled(SERIES[COVARIANCES][0], SCALE), [], 0)
+SERIES[COVARIANCES_DOWN] = (scaled(SERIES[COVARIANCES][0], -SCALE), [], 0)
+SERIES[CORRELATIONS] = (correlations(13, MATRIX_ROWS, 1), [], 0)
+SERIES[SIGNED_CORRELATIONS] = (correlations(14, MATRIX_ROWS, -99), [], 0)
+SERIES[LARGE_CORRELATIONS] = (correlations(15, 64, 1), [], 0)
+SERIES[EQUAL_CORRELATIONS] = ([], ["1"], MATRIX_ROWS * MATRIX_ROWS)
+
 # A series whose Lean list is stated from another: the other series, the
 # list, and what its values are
 DERIVED = {
@@ -225,6 +274,16 @@ DERIVED = {
         POSITIVE_256,
         f"{POSITIVE_256}.map (· / 2 ^ {SCALE})",
         f"Each is the value of `{POSITIVE_256}` at its place over {2**SCALE}, which is that double.",
+    ),
+    COVARIANCES_UP: (
+        COVARIANCES,
+        f"{COVARIANCES}.map (2 ^ {SCALE} * ·)",
+        f"Each is the value of `{COVARIANCES}` at its place times {2**SCALE}, which is that double.",
+    ),
+    COVARIANCES_DOWN: (
+        COVARIANCES,
+        f"{COVARIANCES}.map (· / 2 ^ {SCALE})",
+        f"Each is the value of `{COVARIANCES}` at its place over {2**SCALE}, which is that double.",
     ),
     SPECTRUM_UP: (
         SPECTRUM,
