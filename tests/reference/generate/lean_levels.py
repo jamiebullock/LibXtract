@@ -16,17 +16,17 @@ prefix and a cycle that follows it a number of times, and the levels are
 those of the doubles nearest its values, which is what the library is given:
 the theorems state each double as a fraction. A theorem says of each
 expected value of a record that it is the value of the feature's definition
-at its place. This script only proposes the values; run `lake build` in spec
-to have them checked.
+at its place, or within half a unit in its last place of it. This script
+only proposes the values; run `lake build` in spec to have them checked.
 
 The levels have a record at each series that lean_series.py writes at 1024
 and 4096 values: the record that varies nothing, one of both signs, one at
 4096 values, one at each level, one at a series of one value repeated and
 one at a series of one value, the least count. Each is at 256 levels between
-the bounds 1 and 9, or -8 and 8 for the series of both signs, so that the
-series has values below the lower bound, above the upper one and on the
-edge between two levels. A record at a level has the bounds at that level
-too.
+the bounds 1 and 9, or -8 and 8 for the series of both signs. Each series of
+1024 or 4096 seeded values has values below the lower bound, above the upper
+one and on the edge between two levels. A record at a level has the bounds
+at that level too.
 
 The first series of this script has eight multiples of 1/2 from 0 to 4. It
 is quantised between its lowest and its highest value to four levels, to
@@ -39,8 +39,8 @@ the series that varies nothing, of the one at 4096 values, of the one value
 repeated and of the one value, each with a histogram of 256 levels. One
 more has eight levels below 4, with a histogram of five levels, the last of
 which has no value. Another has 1001 levels below 8, and two of the eight
-have no value. The theorem of a histogram counts every level in one pass
-over the series, by `histogram_cast_of_whole`.
+have no value. The theorem of a histogram takes the count of each level
+from a digit of one sum over the series, by `histogram_cast_of_whole`.
 """
 
 import math
@@ -195,7 +195,8 @@ def main():
         with out.varying("setting", "levels"):
             # A value on the edge between two levels has the upper one
             name = None if levels == 4 else f"quantise_{SHORT}_to_{levels}"
-            assert quantise(out, SHORT, xs, min(xs), max(xs), levels, name)[1] == (levels == 4)
+            _, on_an_edge = quantise(out, SHORT, xs, min(xs), max(xs), levels, name)
+            assert on_an_edge == (levels == 4)
 
     for of, varies in COUNTED.items():
         series = f"levels_of_{of}"

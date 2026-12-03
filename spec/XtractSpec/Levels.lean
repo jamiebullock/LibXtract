@@ -73,7 +73,7 @@ theorem histogram_cast (xs : List ℚ) (levels : ℕ) :
 
 /-- The sum of the power of the base at each whole number of the list. Where the base is above the
 count of the whole numbers, the digit of the sum at each place in that base is the count of those
-equal to the place, so one pass over the list counts every level. -/
+equal to the place. -/
 def packed (base : ℕ) (ns : List ℕ) : ℕ :=
   (ns.map (base ^ ·)).sum
 
@@ -124,8 +124,7 @@ def sharesOfDigits (base : ℕ) (ns : List ℕ) (levels : ℕ) : List ℚ :=
     ((packed base ns / base ^ level % base : ℕ) : ℚ) / (ns.length : ℚ)
 
 /-- The histogram of a series whose every value is a whole number is the shares of the digits of
-its packed sum in a base above its count, which take a number of steps that grows as the count
-of the values and not as that count times the number of levels. -/
+its packed sum in a base above its count. -/
 theorem histogram_cast_of_whole {xs : List ℚ} (base levels : ℕ)
     (whole : xs = (xs.map fun x => x.num.toNat).map (↑)) (fits : xs.length < base) :
     histogram (xs.map (↑) : List ℝ) levels =
