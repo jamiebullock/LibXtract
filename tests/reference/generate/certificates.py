@@ -904,7 +904,7 @@ class Certificates:
             feature, series, call, proof, stated_roots(squares), roundings, reason, arguments, name, repeated, named
         )
 
-    def level(self, feature, series, call, law, base, level, power=1, arguments=None):
+    def level(self, feature, series, call, law, base, level, power=1, arguments=None, of_arguments=None):
         """A record of the feature at a series of lean_series.py that is
         the series of another record times `level`, a power of two. `base`
         names the theorem of that record, which varies nothing and has a
@@ -914,11 +914,14 @@ class Certificates:
         states that list times that factor, and the record gives the factor
         in the place of its expected values, with the other's tolerance,
         since each rounding is relative. With a `power` of 0 the values are
-        those of the other record, and the theorem states its list."""
+        those of the other record, and the theorem states its list.
+        `of_arguments` are the arguments of the other record, where the
+        level moves an argument with the data."""
         exponent = max(level.numerator, level.denominator).bit_length() - 1
         assert level in (Fraction(2) ** exponent, Fraction(1, 2**exponent)) and exponent > 0
         of = next(record for record in self.records if record["call"] == f"theorem XtractSpec.Records.{base}")
-        assert of["feature"] == feature and of["varies"] == "nothing" and of.get("arguments") == arguments
+        assert of["feature"] == feature and of["varies"] == "nothing"
+        assert of.get("arguments") == (arguments if of_arguments is None else of_arguments)
         # The series is written as the other's times the level, or over its
         # reciprocal
         factor, rewrite = f"2 ^ {exponent}", "map_cast_times"

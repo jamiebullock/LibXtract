@@ -209,7 +209,9 @@ typedef struct xttest_coverage_
 /* A feature that takes no data has an entry only when a record of it must
  * state a threshold. A feature whose standard deviation is 0 on constant
  * data has no result there, and a record with a deviation just above 0
- * states the threshold. An amplitude has one sign */
+ * states the threshold. An amplitude has one sign. A level that a
+ * histogram counts is a whole number from zero, which has one sign and no
+ * other level */
 static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_MEAN] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_VARIANCE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
@@ -319,8 +321,8 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_GRID_CENTRAL_MOMENTS] = {.exception = UNSTATED},
     [XTRACT_NORMALISED_MOMENTS] = {.exception = UNSTATED},
     [XTRACT_HU_MOMENTS] = {.exception = UNSTATED},
-    [XTRACT_QUANTISE] = {.exception = UNSTATED},
-    [XTRACT_HISTOGRAM] = {.exception = UNSTATED},
+    [XTRACT_QUANTISE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
+    [XTRACT_HISTOGRAM] = {.typical = 1024, .large = 4096, .required = COUNTS | VARIES(CONSTANT)},
     [XTRACT_COOCCURRENCE_MATRIX] = {.exception = UNSTATED},
     [XTRACT_COOCCURRENCE_CONTRAST] = {.exception = UNSTATED},
     [XTRACT_COOCCURRENCE_CORRELATION] = {.exception = UNSTATED},
@@ -426,10 +428,10 @@ static int is_least_count(const xttest_reference_record *record, const int n)
     return is_least;
 }
 
-/* Whether the first `varied` of the n values are those of the base times
- * one power of two, above 1 for `up` and below 1 otherwise, and the rest
- * are those of the base */
-static int is_level_of(const double *values, const double *base, const int n, const int varied, const int up)
+/* The power of two that the first `varied` of the n values are those of the
+ * base times, above 1 for `up` and below 1 otherwise, where the rest are
+ * those of the base, or 0 */
+static double level_of(const double *values, const double *base, const int n, const int varied, const int up)
 {
     double factor;
     int i, exponent;
@@ -437,13 +439,31 @@ static int is_level_of(const double *values, const double *base, const int n, co
     for (i = 0; i < varied && base[i] == 0.0; i++)
         ;
     if (i == varied)
-        return 0;
+        return 0.0;
     factor = values[i] / base[i];
     if (frexp(factor, &exponent) != 0.5 || (up ? factor <= 1.0 : factor >= 1.0))
-        return 0;
+        return 0.0;
     for (i = 0; i < n; i++)
     {
         if (values[i] != (i < varied ? base[i] * factor : base[i]))
+            return 0.0;
+    }
+    return factor;
+}
+
+/* Whether each argument of the record is that of the base, or that times
+ * the factor */
+static int arguments_are_at_level(const xttest_reference_record *record, const xttest_reference_record *base, const double factor)
+{
+    int i;
+
+    if (record->arguments == NULL || base->arguments == NULL)
+        return record->arguments == base->arguments;
+    for (i = 0; i < xtract_descriptor(record->feature)->argc; i++)
+    {
+        const double value = argument_value(record, i), of_base = argument_value(base, i);
+
+        if (value != of_base && value != of_base * factor)
             return 0;
     }
     return 1;
@@ -459,8 +479,8 @@ static int varies_as_stated(const xttest_reference_record *record, const xttest_
     const int varied = varied_count(record);
     int which = -1;
     const int off_default = settings_off_default(record, &which);
-    double *values, *base_values;
-    int i, below = 0, above = 0, differing = 0, first = -1, as_stated, exponent;
+    double *values, *base_values, factor;
+    int i, below = 0, above = 0, differing = 0, first = -1, exponent;
 
     if (record->varies == XTTEST_VARIES_THRESHOLD)
         return 1;
@@ -505,10 +525,10 @@ static int varies_as_stated(const xttest_reference_record *record, const xttest_
             return 0;
         values = series_values(record->series);
         base_values = series_values(base->series);
-        as_stated = values != NULL && base_values != NULL && is_level_of(values, base_values, n, varied, record->varies == XTTEST_VARIES_LEVEL_UP);
+        factor = values != NULL && base_values != NULL ? level_of(values, base_values, n, varied, record->varies == XTTEST_VARIES_LEVEL_UP) : 0.0;
         free(values);
         free(base_values);
-        return as_stated;
+        return factor != 0.0 && arguments_are_at_level(record, base, factor);
     default:
         return 0;
     }

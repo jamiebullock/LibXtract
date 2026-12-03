@@ -71,6 +71,84 @@ theorem histogram_cast (xs : List ℚ) (levels : ℕ) :
   push_cast
   rfl
 
+/-- The sum of the power of the base at each whole number of the list. Where the base is above the
+count of the whole numbers, the digit of the sum at each place in that base is the count of those
+equal to the place. -/
+def packed (base : ℕ) (ns : List ℕ) : ℕ :=
+  (ns.map (base ^ ·)).sum
+
+theorem packed_step (base : ℕ) (ns : List ℕ) :
+    packed base ns = ns.count 0 + base * packed base ((ns.filter (0 < ·)).map (· - 1)) := by
+  induction ns with
+  | nil => simp [packed]
+  | cons n ns ih =>
+    unfold packed at ih ⊢
+    cases n with
+    | zero =>
+      simp only [List.map_cons, List.sum_cons, pow_zero, List.count_cons_self, lt_self_iff_false,
+        decide_false, Bool.false_eq_true, not_false_eq_true, List.filter_cons_of_neg, ih]
+      omega
+    | succ k =>
+      have other : List.count 0 ((k + 1) :: ns) = List.count 0 ns := by simp
+      simp only [List.map_cons, List.sum_cons, Nat.zero_lt_succ, decide_true, List.filter_cons_of_pos,
+        Nat.add_sub_cancel, ih, other, pow_succ]
+      ring
+
+theorem count_succ_eq (ns : List ℕ) (level : ℕ) :
+    ns.count (level + 1) = ((ns.filter (0 < ·)).map (· - 1)).count level := by
+  induction ns with
+  | nil => rfl
+  | cons n ns ih =>
+    cases n with
+    | zero => simp [ih]
+    | succ k => simp [List.count_cons, ih]
+
+theorem packed_digit (base : ℕ) (ns : List ℕ) (level : ℕ) (fits : ns.length < base) :
+    packed base ns / base ^ level % base = ns.count level := by
+  induction level generalizing ns with
+  | zero =>
+    rw [packed_step, pow_zero, Nat.div_one, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt]
+    exact lt_of_le_of_lt List.count_le_length fits
+  | succ level ih =>
+    have small : ns.count 0 < base := lt_of_le_of_lt List.count_le_length fits
+    have shorter : ((ns.filter (0 < ·)).map (· - 1)).length < base := by
+      rw [List.length_map]
+      exact lt_of_le_of_lt (List.length_filter_le _ _) fits
+    rw [count_succ_eq, ← ih _ shorter, packed_step base ns, pow_succ', ← Nat.div_div_eq_div_mul,
+      Nat.add_mul_div_left _ _ (by omega), Nat.div_eq_of_lt small, zero_add]
+
+/-- For each level from zero, the digit of the packed sum at its place over the count of the whole
+numbers. -/
+def sharesOfDigits (base : ℕ) (ns : List ℕ) (levels : ℕ) : List ℚ :=
+  (List.range levels).map fun level =>
+    ((packed base ns / base ^ level % base : ℕ) : ℚ) / (ns.length : ℚ)
+
+/-- The histogram of a series whose every value is a whole number is the shares of the digits of
+its packed sum in a base above its count. -/
+theorem histogram_cast_of_whole {xs : List ℚ} (base levels : ℕ)
+    (whole : xs = (xs.map fun x => x.num.toNat).map (↑)) (fits : xs.length < base) :
+    histogram (xs.map (↑) : List ℝ) levels =
+      (sharesOfDigits base (xs.map fun x => x.num.toNat) levels).map (↑) := by
+  rw [histogram_cast]
+  congr 1
+  have shorter : (xs.map fun x => x.num.toNat).length < base := by rwa [List.length_map]
+  generalize xs.map (fun x => x.num.toNat) = ns at whole shorter
+  subst whole
+  unfold histogram sharesOfDigits
+  apply List.map_congr_left
+  intro level _
+  have same : ((ns.map (Nat.cast : ℕ → ℚ)).filter fun x => decide (x = (level : ℚ))).length =
+      ns.count level := by
+    clear shorter fits
+    induction ns with
+    | nil => rfl
+    | cons n ns ih =>
+      by_cases h : n = level
+      · simp [h, ← ih]
+      · have differs : ¬((n : ℚ) = (level : ℚ)) := by exact_mod_cast h
+        simp [h, differs, ← ih]
+  rw [packed_digit base ns level shorter, same, List.length_map]
+
 theorem levelOf_cast (lower upper : ℚ) (levels : ℕ) (x : ℚ) :
     levelOf (lower : ℝ) (upper : ℝ) levels (x : ℝ) = ((levelOf lower upper levels x : ℚ) : ℝ) := by
   have below : ((x : ℝ) ≤ (lower : ℝ)) ↔ (x ≤ lower) := by exact_mod_cast Iff.rfl
