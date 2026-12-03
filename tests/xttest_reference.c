@@ -689,6 +689,26 @@ UTEST(reference, a_certified_feature_that_takes_data_has_its_coverage_or_an_exce
     }
 }
 
+UTEST(reference, no_feature_has_two_records_that_vary_nothing)
+{
+    int count[XTRACT_FEATURES] = {0};
+    char where[96];
+    int s, r, f;
+
+    for (s = 0; s < xttest_reference_source_count; s++)
+    {
+        const xttest_reference_source *source = xttest_reference_sources[s];
+
+        for (r = 0; r < source->record_count; r++)
+            count[source->records[r].feature] += source->records[r].varies == XTTEST_VARIES_NOTHING;
+    }
+    for (f = 0; f < XTRACT_FEATURES; f++)
+    {
+        snprintf(where, sizeof where, "%s has %d records that vary nothing", xtract_descriptor(f)->name, count[f]);
+        EXPECT_TRUE_MSG(count[f] <= 1, where);
+    }
+}
+
 UTEST(reference, every_record_varies_what_it_states)
 {
     char where[192];
@@ -706,7 +726,7 @@ UTEST(reference, every_record_varies_what_it_states)
                 continue;
             snprintf(where, sizeof where, "%s, record %d: %s states %s", source->id, r, xtract_descriptor(record->feature)->name, variation_names[record->varies]);
             EXPECT_TRUE_MSG(coverage[record->feature].required != 0, where);
-            EXPECT_TRUE_MSG(varies_as_stated(record, &coverage[record->feature], record->base != NULL ? record->base : base_record(record->feature)), where);
+            EXPECT_TRUE_MSG(varies_as_stated(record, &coverage[record->feature], base_record(record->feature)), where);
         }
     }
 }
