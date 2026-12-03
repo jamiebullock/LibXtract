@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: Zlib
  */
 
+#include <float.h>
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -40,14 +41,51 @@ static double series_mean(const double *series, const int M)
     return series[0] + offset / M;
 }
 
-static void mean_and_spread(const double *series, const int M, double *mean, double *spread)
+/* A power of two that brings the largest difference of an element from the
+ * mean into [0.5, 1), or as near to it as a double allows: 0 when every
+ * element is the mean, and 1 when a difference is not finite. A correlation is a ratio of a sum of products of the
+ * differences of two series and the square roots of the sums of their
+ * squares, so it is the same for the differences of a series times any
+ * factor, and multiplying by a power of two is exact. With it every square
+ * and sum of the differences stays in the range of a double. */
+static double unit_scale(const double *series, const int M, const double mean)
+{
+    double largest = 0.0;
+    int n, exponent;
+
+    for (n = 0; n < M; n++)
+    {
+        const double magnitude = fabs(series[n] - mean);
+
+        if (!isfinite(magnitude))
+            return 1.0;
+        largest = fmax(largest, magnitude);
+    }
+
+    if (largest == 0.0)
+        return 0.0;
+
+    (void)frexp(largest, &exponent);
+
+    return ldexp(1.0, exponent < DBL_MIN_EXP ? -DBL_MIN_EXP : -exponent);
+}
+
+static double scaled_difference(const double value, const double mean, const double scale)
+{
+    return scale * (value - mean);
+}
+
+/* The mean of the series, the scale of its differences from it, and the sum
+ * of the squares of those differences at that scale */
+static void mean_scale_and_spread(const double *series, const int M, double *mean, double *scale, double *spread)
 {
     double squares = 0.0;
     int n;
 
     *mean = series_mean(series, M);
+    *scale = unit_scale(series, M, *mean);
     for (n = 0; n < M; n++)
-        squares += XTRACT_SQ(series[n] - *mean);
+        squares += XTRACT_SQ(scaled_difference(series[n], *mean, *scale));
     *spread = squares;
 }
 
@@ -79,9 +117,9 @@ static double limited_to_unit(const double coefficient)
 
 /* The sum of products of the two halves of data at each lag, the first
  * series shifted, divided by divisor. Each series has its mean taken off
- * first when the means are given */
-static void lagged_products(const double *data, const int M, const double mean_x, const double mean_y, const double divisor,
-                            double *result)
+ * first when the means are given, and is then multiplied by its scale */
+static void lagged_products(const double *data, const int M, const double mean_x, const double mean_y, const double scale_x,
+                            const double scale_y, const double divisor, double *result)
 {
     const double *x = data;
     const double *y = data + M;
@@ -94,7 +132,7 @@ static void lagged_products(const double *data, const int M, const double mean_x
         double sum = 0.0;
 
         for (n = first; n <= last; n++)
-            sum += (x[n + lag] - mean_x) * (y[n] - mean_y);
+            sum += scaled_difference(x[n + lag], mean_x, scale_x) * scaled_difference(y[n], mean_y, scale_y);
         result[lag + M - 1] = sum / divisor;
     }
 }
@@ -106,7 +144,7 @@ int xtract_cross_correlation(xtract_context *ctx, const double *data, const int 
     if (N < 2 || (N & 1))
         return XTRACT_ARGUMENT_ERROR;
 
-    lagged_products(data, M, 0.0, 0.0, M, result);
+    lagged_products(data, M, 0.0, 0.0, 1.0, 1.0, M, result);
 
     return XTRACT_SUCCESS;
 }
@@ -114,20 +152,20 @@ int xtract_cross_correlation(xtract_context *ctx, const double *data, const int 
 int xtract_normalised_cross_correlation(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
 {
     const int M = N >> 1;
-    double mean_x, mean_y, spread_x, spread_y;
+    double mean_x, mean_y, scale_x, scale_y, spread_x, spread_y;
     int lag;
 
     if (N < 4 || (N & 1))
         return XTRACT_ARGUMENT_ERROR;
 
-    mean_and_spread(data, M, &mean_x, &spread_x);
-    mean_and_spread(data + M, M, &mean_y, &spread_y);
-    if (spread_x == 0.0 || spread_y == 0.0)
+    mean_scale_and_spread(data, M, &mean_x, &scale_x, &spread_x);
+    mean_scale_and_spread(data + M, M, &mean_y, &scale_y, &spread_y);
+    if (scale_x == 0.0 || scale_y == 0.0)
     {
         memset(result, 0, (N - 1) * sizeof(double));
         return XTRACT_NO_RESULT;
     }
-    lagged_products(data, M, mean_x, mean_y, sqrt(spread_x) * sqrt(spread_y), result);
+    lagged_products(data, M, mean_x, mean_y, scale_x, scale_y, sqrt(spread_x) * sqrt(spread_y), result);
     for (lag = 0; lag < N - 1; lag++)
         result[lag] = limited_to_unit(result[lag]);
 
@@ -179,7 +217,7 @@ int xtract_pearson_correlation(xtract_context *ctx, const double *data, const in
     const int M = N >> 1;
     const double *x = data;
     const double *y;
-    double mean_x, mean_y, spread_x, spread_y, coefficient;
+    double mean_x, mean_y, scale_x, scale_y, spread_x, spread_y, coefficient;
     double sum = 0.0;
     int n;
 
@@ -190,16 +228,16 @@ int xtract_pearson_correlation(xtract_context *ctx, const double *data, const in
     }
 
     y = data + M;
-    mean_and_spread(x, M, &mean_x, &spread_x);
-    mean_and_spread(y, M, &mean_y, &spread_y);
-    if (spread_x == 0.0 || spread_y == 0.0)
+    mean_scale_and_spread(x, M, &mean_x, &scale_x, &spread_x);
+    mean_scale_and_spread(y, M, &mean_y, &scale_y, &spread_y);
+    if (scale_x == 0.0 || scale_y == 0.0)
     {
         *result = 0.0;
         return XTRACT_NO_RESULT;
     }
 
     for (n = 0; n < M; n++)
-        sum += (x[n] - mean_x) * (y[n] - mean_y);
+        sum += scaled_difference(x[n], mean_x, scale_x) * scaled_difference(y[n], mean_y, scale_y);
     coefficient = sum / (sqrt(spread_x) * sqrt(spread_y));
 
     if (coefficient > 1.0)
