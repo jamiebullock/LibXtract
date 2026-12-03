@@ -2690,6 +2690,12 @@ static const double series_stretched_partials_of_110_hz_prefix[200] = {
 
 static const xttest_reference_series series_stretched_partials_of_110_hz = {.name = "stretched_partials_of_110_hz", .values = {.prefix = series_stretched_partials_of_110_hz_prefix, .prefix_count = 200}};
 
+static const double series_peaks_either_side_of_half_the_fundamental_prefix[6] = {1.0, 2.0, 1.0, 49.999999999999993, 50.0, 210.0};
+static const xttest_reference_series series_peaks_either_side_of_half_the_fundamental = {.name = "peaks_either_side_of_half_the_fundamental", .values = {.prefix = series_peaks_either_side_of_half_the_fundamental_prefix, .prefix_count = 6}};
+
+static const double series_peaks_at_the_threshold_of_a_harmonic_prefix[8] = {1.0, 2.0, 4.0, 1.0, 100.0, 175.0, 225.0, 330.0};
+static const xttest_reference_series series_peaks_at_the_threshold_of_a_harmonic = {.name = "peaks_at_the_threshold_of_a_harmonic", .values = {.prefix = series_peaks_at_the_threshold_of_a_harmonic_prefix, .prefix_count = 8}};
+
 static const double series_peaks_two_to_a_harmonic_prefix[16] = {
     1.0, 0.5, 2.0, 1.0, 8.0, 0.5, 0.25, 4.0,
     30.0, 100.0, 190.0, 210.0, -1.0, 250.0, 290.0, 310.0};
@@ -5653,23 +5659,71 @@ static const xttest_reference_record records_lean_harmonic_product[4] = {
 
 static const xttest_reference_source source_lean_harmonic_product = {.id = "lean_harmonic_product", .name = "Theorems about the definitions of the fundamental of a spectrum by its harmonic product, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_harmonic_product};
 
-static const double arguments_lean_harmonicity_0[] = {100.0};
-static const double expected_lean_harmonicity_0[1] = {0.22696629213483147};
-static const double arguments_lean_harmonicity_1[] = {110.0};
-static const double expected_lean_harmonicity_1[1] = {0.071219088861877958};
-static const double arguments_lean_harmonicity_2[] = {100.0, 0.14999999999999999};
-static const double expected_lean_harmonicity_2[1] = {0.29729729729729731};
-static const double arguments_lean_harmonicity_3[] = {110.0, 0.10000000000000001};
-static const double expected_lean_harmonicity_3[1] = {0.47524790677933404};
+static const double arguments_lean_harmonicity_0[] = {440.0};
+static const double expected_lean_harmonicity_0[1] = {0.50452285423160548};
+static const double arguments_lean_harmonicity_1[] = {440.0, 0.10000000000000001};
+static const double expected_lean_harmonicity_1[1] = {0.87225784272968565};
+static const double arguments_lean_harmonicity_2[] = {440.0};
+static const double expected_lean_harmonicity_2[1] = {0.50506967646393386};
+static const double arguments_lean_harmonicity_3[] = {440.0, 0.10000000000000001};
+static const double expected_lean_harmonicity_3[1] = {0.95617319751158703};
+static const double arguments_lean_harmonicity_4[] = {440.0};
+static const double expected_lean_harmonicity_4[1] = {0.50452285423160548};
+static const double arguments_lean_harmonicity_5[] = {440.0, 0.10000000000000001};
+static const double expected_lean_harmonicity_5[1] = {0.87225784272968565};
+static const double arguments_lean_harmonicity_6[] = {440.0};
+static const double expected_lean_harmonicity_6[1] = {0.50452285423160548};
+static const double arguments_lean_harmonicity_7[] = {440.0, 0.10000000000000001};
+static const double expected_lean_harmonicity_7[1] = {0.87225784272968565};
+static const double arguments_lean_harmonicity_8[] = {440.0};
+static const double expected_lean_harmonicity_8[1] = {0.49903273642427237};
+static const double arguments_lean_harmonicity_9[] = {440.0, 0.10000000000000001};
+static const double expected_lean_harmonicity_9[1] = {0.90234375};
+static const double arguments_lean_harmonicity_10[] = {80.0};
+static const double expected_lean_harmonicity_10[1] = {0.5};
+static const double arguments_lean_harmonicity_11[] = {80.0, 0.10000000000000001};
+static const double expected_lean_harmonicity_11[1] = {1.0};
+static const double arguments_lean_harmonicity_12[] = {100.0};
+static const double expected_lean_harmonicity_12[1] = {0.22696629213483147};
+static const double arguments_lean_harmonicity_13[] = {110.0};
+static const double expected_lean_harmonicity_13[1] = {0.071219088861877958};
+static const double arguments_lean_harmonicity_14[] = {110.0, 0.10000000000000001};
+static const double expected_lean_harmonicity_14[1] = {0.47524790677933404};
+static const double arguments_lean_harmonicity_15[] = {100.0};
+static const double expected_lean_harmonicity_15[1] = {0.83999999999999997};
+static const double arguments_lean_harmonicity_16[] = {100.0, 0.25};
+static const double expected_lean_harmonicity_16[1] = {0.375};
+static const double arguments_lean_harmonicity_17[] = {100.0, 0.14999999999999999};
+static const double expected_lean_harmonicity_17[1] = {0.29729729729729731};
+static const double arguments_lean_harmonicity_18[] = {100.0, 0.0};
+static const double expected_lean_harmonicity_18[1] = {0.94594594594594594};
+static const double arguments_lean_harmonicity_19[] = {100.0, 1.0};
+static const double expected_lean_harmonicity_19[1] = {0.2857142857142857};
 
-static const xttest_reference_record records_lean_harmonicity[4] = {
-    {.feature = XTRACT_SPECTRAL_INHARMONICITY, .series = &series_peaks_about_100_hz, .arguments = arguments_lean_harmonicity_0, .expected = {.prefix = expected_lean_harmonicity_0, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_SPECTRAL_INHARMONICITY, .series = &series_stretched_partials_of_110_hz, .arguments = arguments_lean_harmonicity_1, .expected = {.prefix = expected_lean_harmonicity_1, .prefix_count = 1}, .tolerance = 3.3400000000000002e-14},
-    {.feature = XTRACT_NOISINESS, .series = &series_peaks_two_to_a_harmonic, .arguments = arguments_lean_harmonicity_2, .expected = {.prefix = expected_lean_harmonicity_2, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_NOISINESS, .series = &series_stretched_partials_of_110_hz, .arguments = arguments_lean_harmonicity_3, .expected = {.prefix = expected_lean_harmonicity_3, .prefix_count = 1}, .tolerance = 2.23e-14},
+static const xttest_reference_record records_lean_harmonicity[20] = {
+    {.feature = XTRACT_SPECTRAL_INHARMONICITY, .series = &series_spectrum_512_bins_seed_4, .arguments = arguments_lean_harmonicity_0, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_harmonicity_0, .prefix_count = 1}, .tolerance = 1.25e-13},
+    {.feature = XTRACT_NOISINESS, .series = &series_spectrum_512_bins_seed_4, .arguments = arguments_lean_harmonicity_1, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_harmonicity_1, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_INHARMONICITY, .series = &series_spectrum_2048_bins_seed_5, .arguments = arguments_lean_harmonicity_2, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_harmonicity_2, .prefix_count = 1}, .tolerance = 4.6199999999999995e-13},
+    {.feature = XTRACT_NOISINESS, .series = &series_spectrum_2048_bins_seed_5, .arguments = arguments_lean_harmonicity_3, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_harmonicity_3, .prefix_count = 1}, .tolerance = 4.5499999999999998e-13},
+    {.feature = XTRACT_SPECTRAL_INHARMONICITY, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = arguments_lean_harmonicity_4, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_harmonicity_4, .prefix_count = 1}, .tolerance = 1.25e-13},
+    {.feature = XTRACT_NOISINESS, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = arguments_lean_harmonicity_5, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_harmonicity_5, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_INHARMONICITY, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = arguments_lean_harmonicity_6, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_harmonicity_6, .prefix_count = 1}, .tolerance = 1.25e-13},
+    {.feature = XTRACT_NOISINESS, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = arguments_lean_harmonicity_7, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_harmonicity_7, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_INHARMONICITY, .series = &series_flat_spectrum_512_bins, .arguments = arguments_lean_harmonicity_8, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_harmonicity_8, .prefix_count = 1}, .tolerance = 1.25e-13},
+    {.feature = XTRACT_NOISINESS, .series = &series_flat_spectrum_512_bins, .arguments = arguments_lean_harmonicity_9, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_harmonicity_9, .prefix_count = 1}, .tolerance = 1.12e-16},
+    {.feature = XTRACT_SPECTRAL_INHARMONICITY, .series = &series_spectrum_of_one_bin, .arguments = arguments_lean_harmonicity_10, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_harmonicity_10, .prefix_count = 1}, .tolerance = 1.12e-16},
+    {.feature = XTRACT_NOISINESS, .series = &series_spectrum_of_one_bin, .arguments = arguments_lean_harmonicity_11, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_harmonicity_11, .prefix_count = 1}, .tolerance = 1.12e-16},
+    {.feature = XTRACT_SPECTRAL_INHARMONICITY, .series = &series_peaks_about_100_hz, .arguments = arguments_lean_harmonicity_12, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_harmonicity_12, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_SPECTRAL_INHARMONICITY, .series = &series_stretched_partials_of_110_hz, .arguments = arguments_lean_harmonicity_13, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_harmonicity_13, .prefix_count = 1}, .tolerance = 3.3400000000000002e-14},
+    {.feature = XTRACT_NOISINESS, .series = &series_stretched_partials_of_110_hz, .arguments = arguments_lean_harmonicity_14, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_harmonicity_14, .prefix_count = 1}, .tolerance = 2.23e-14},
+    {.feature = XTRACT_SPECTRAL_INHARMONICITY, .series = &series_peaks_either_side_of_half_the_fundamental, .arguments = arguments_lean_harmonicity_15, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_harmonicity_15, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_NOISINESS, .series = &series_peaks_at_the_threshold_of_a_harmonic, .arguments = arguments_lean_harmonicity_16, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_harmonicity_16, .prefix_count = 1}, .tolerance = 1.12e-16},
+    {.feature = XTRACT_NOISINESS, .series = &series_peaks_two_to_a_harmonic, .arguments = arguments_lean_harmonicity_17, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_harmonicity_17, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_NOISINESS, .series = &series_peaks_two_to_a_harmonic, .arguments = arguments_lean_harmonicity_18, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_harmonicity_18, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_NOISINESS, .series = &series_peaks_about_100_hz, .arguments = arguments_lean_harmonicity_19, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_harmonicity_19, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
 };
 
-static const xttest_reference_source source_lean_harmonicity = {.id = "lean_harmonicity", .name = "Theorems about the definitions of the features that measure partials against a fundamental, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_harmonicity};
+static const xttest_reference_source source_lean_harmonicity = {.id = "lean_harmonicity", .name = "Theorems about the definitions of the features that measure partials against a fundamental, checked by Lean", .level = 3, .record_count = 20, .records = records_lean_harmonicity};
 
 static const double arguments_lean_harmonics_0[] = {440.0, 0.10000000000000001};
 static const double expected_lean_harmonics_0[1024] = {
