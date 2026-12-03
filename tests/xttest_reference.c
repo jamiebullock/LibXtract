@@ -217,7 +217,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_AUTOCORRELATION] = {.exception = UNSTATED},
     [XTRACT_AMDF] = {.exception = UNSTATED},
     [XTRACT_ASDF] = {.exception = UNSTATED},
-    [XTRACT_BARK_COEFFICIENTS] = {.exception = UNSTATED},
+    [XTRACT_BARK_COEFFICIENTS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_PEAK_SPECTRUM] = {.exception = UNSTATED},
     [XTRACT_SPECTRUM] = {.exception = UNSTATED},
     [XTRACT_AUTOCORRELATION_FFT] = {.exception = UNSTATED},

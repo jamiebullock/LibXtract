@@ -964,6 +964,11 @@ static const double series_tenths_in_octaves_cycle_cycle[8] = {
 
 static const xttest_reference_series series_tenths_in_octaves_cycle = {.name = "tenths_in_octaves_cycle", .prefix = NULL, .prefix_count = 0, .cycle = series_tenths_in_octaves_cycle_cycle, .cycle_count = 8, .repeats = 125};
 
+static const double series_one_value_prefix[1] = {
+    1.25};
+
+static const xttest_reference_series series_one_value = {.name = "one_value", .prefix = series_one_value_prefix, .prefix_count = 1, .cycle = NULL, .cycle_count = 0, .repeats = 0};
+
 static const double series_thirty_two_bins_at_44100_hz_prefix[32] = {
     0.59999999999999998, 1.8999999999999999, 0.25, 3.1000000000000001, 0.80000000000000004, 2.3999999999999999, 0.050000000000000003, 1.3,
     0.69999999999999996, 2.2000000000000002, 0.45000000000000001, 1.6000000000000001, 0.90000000000000002, 0.14999999999999999, 2.7999999999999998, 1.1000000000000001,
@@ -4061,11 +4066,6 @@ static const double series_falling_harmonics_cycle_cycle[8] = {
 
 static const xttest_reference_series series_falling_harmonics_cycle = {.name = "falling_harmonics_cycle", .prefix = NULL, .prefix_count = 0, .cycle = series_falling_harmonics_cycle_cycle, .cycle_count = 8, .repeats = 125};
 
-static const double series_one_value_prefix[1] = {
-    1.25};
-
-static const xttest_reference_series series_one_value = {.name = "one_value", .prefix = series_one_value_prefix, .prefix_count = 1, .cycle = NULL, .cycle_count = 0, .repeats = 0};
-
 static const double series_spectrum_with_an_empty_first_bin_prefix[10] = {
     0.0, 0.0, 4.0, 3.0, 1.0, -1.0, 0.0, 100.0,
     200.0, 300.0};
@@ -4407,20 +4407,38 @@ static const xttest_reference_record records_lean_bands[] = {
 
 static const xttest_reference_source source_lean_bands = {.id = "lean_bands", .name = "Theorems about the definitions of the features of the bands of a series, checked by Lean", .level = 3, .record_count = 18, .records = records_lean_bands};
 
-static const double parameters_lean_bark_0[] = {64, 44100.0};
-static const double expected_lean_bark_0[] = {0.0, 0.0, 0.0, 0.59999999999999998, 0.0, 0.0, 0.0, 0.0, 1.8999999999999999, 0.0, 0.0, 0.0, 0.25, 0.0, 3.1000000000000001, 0.80000000000000004, 0.0, 2.3999999999999999, 1.3500000000000001, 0.69999999999999996, 2.6500000000000004, 2.6499999999999999, 4.25, 6.4500000000000002, 9.75, 2.25};
-static const double parameters_lean_bark_1[] = {64, 12800.0};
-static const double expected_lean_bark_1[] = {1.3999999999999999, 0.0, 0.20000000000000001, 0.0, 2.7000000000000002, 0.0, 0.90000000000000002, 0.34999999999999998, 0.0, 1.8, 0.59999999999999998, 3.3500000000000001, 1.1000000000000001, 3.0499999999999998, 2.1000000000000001, 2.9499999999999997, 2.5499999999999998, 4.3499999999999996, 6.3499999999999996, 5.6499999999999995, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
-static const double parameters_lean_bark_2[] = {512, 44100.0};
-static const double expected_lean_bark_2[] = {0.40000000000000002, 0.90000000000000002, 0.050000000000000003, 1.0, 0.20000000000000001, 0.59999999999999998, 0.5, 0.95000000000000007, 1.0, 0.80000000000000004, 0.5, 1.25, 1.5, 1.45, 1.7999999999999998, 2.4500000000000002, 2.25, 3.25, 4.4500000000000002, 5.25, 5.5999999999999996, 8.6500000000000004, 11.800000000000001, 16.550000000000001, 23.649999999999999, 7.2000000000000002};
+static const double parameters_lean_bark_0[] = {2048, 44100.0};
+static const double expected_lean_bark_0[] = {27.580000000000002, 19.600000000000001, 25.809999999999999, 26.140000000000001, 32.200000000000003, 27.84, 34.670000000000002, 31.57, 21.719999999999999, 50.850000000000001, 44.870000000000005, 54.979999999999997, 44.280000000000001, 84.969999999999999, 93.200000000000003, 107.53, 117.95, 154.97999999999999, 225.97999999999999, 240.22999999999999, 326.35000000000002, 431.50999999999999, 569.86000000000001, 852.12, 1205.1600000000001, 331.45999999999998};
+static const double parameters_lean_bark_1[] = {8192, 44100.0};
+static const double expected_lean_bark_1[] = {108.33, 80.030000000000001, 120.12, 84.480000000000004, 100.20999999999999, 87.799999999999997, 143.84, 150.25999999999999, 146.28999999999999, 192.5, 179.03, 202.46000000000001, 303.82999999999998, 303.97000000000003, 341.11000000000001, 442.89999999999998, 454.18000000000001, 654.23000000000002, 904.12, 1015.67, 1160.0899999999999, 1717.8799999999999, 2348.9400000000001, 3298.4900000000002, 4606.9399999999996, 1453.6500000000001};
+static const double parameters_lean_bark_2[] = {2048, 44100.0};
+static const double expected_lean_bark_2[] = {13.75, 11.0, 13.75, 13.75, 13.75, 13.75, 19.25, 19.25, 19.25, 24.75, 27.5, 30.25, 35.75, 41.25, 46.75, 57.75, 71.5, 88.0, 115.5, 140.25, 167.75, 228.25, 319.0, 448.25, 638.0, 198.0};
+static const double parameters_lean_bark_3[] = {2048, 44100.0};
+static const double expected_lean_bark_3[] = {1807482.8800000001, 1284505.6000000001, 1691484.1599999999, 1713111.04, 2110259.2000000002, 1824522.24, 2272133.1200000001, 2068971.52, 1423441.9199999999, 3332505.6000000001, 2940600.3200000003, 3603169.2799999998, 2901934.0800000001, 5568593.9199999999, 6107955.2000000002, 7047086.0800000001, 7729971.2000000002, 10156769.279999999, 14809825.279999999, 15743713.279999999, 21387673.600000001, 28279439.359999999, 37346344.960000001, 55844536.32, 78981365.760000005, 21722562.559999999};
+static const double parameters_lean_bark_4[] = {2048, 44100.0};
+static const double expected_lean_bark_4[] = {0.00042083740234375003, 0.00029907226562500002, 0.00039382934570312498, 0.00039886474609375001, 0.00049133300781250004, 0.0004248046875, 0.00052902221679687503, 0.000481719970703125, 0.00033142089843749998, 0.00077590942382812502, 0.00068466186523437507, 0.00083892822265624995, 0.00067565917968750002, 0.001296539306640625, 0.001422119140625, 0.001640777587890625, 0.001799774169921875, 0.0023648071289062498, 0.0034481811523437498, 0.0036656188964843748, 0.0049797058105468753, 0.0065843200683593749, 0.0086953735351562502, 0.0130023193359375, 0.018389282226562501, 0.0050576782226562497};
+static const double parameters_lean_bark_5[] = {2, 44100.0};
+static const double expected_lean_bark_5[] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.25, 0.0, 0.0, 0.0};
+static const double parameters_lean_bark_6[] = {64, 44100.0};
+static const double expected_lean_bark_6[] = {0.0, 0.0, 0.0, 0.59999999999999998, 0.0, 0.0, 0.0, 0.0, 1.8999999999999999, 0.0, 0.0, 0.0, 0.25, 0.0, 3.1000000000000001, 0.80000000000000004, 0.0, 2.3999999999999999, 1.3500000000000001, 0.69999999999999996, 2.6500000000000004, 2.6499999999999999, 4.25, 6.4500000000000002, 9.75, 2.25};
+static const double parameters_lean_bark_7[] = {64, 12800.0};
+static const double expected_lean_bark_7[] = {1.3999999999999999, 0.0, 0.20000000000000001, 0.0, 2.7000000000000002, 0.0, 0.90000000000000002, 0.34999999999999998, 0.0, 1.8, 0.59999999999999998, 3.3500000000000001, 1.1000000000000001, 3.0499999999999998, 2.1000000000000001, 2.9499999999999997, 2.5499999999999998, 4.3499999999999996, 6.3499999999999996, 5.6499999999999995, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+static const double parameters_lean_bark_8[] = {512, 44100.0};
+static const double expected_lean_bark_8[] = {0.40000000000000002, 0.90000000000000002, 0.050000000000000003, 1.0, 0.20000000000000001, 0.59999999999999998, 0.5, 0.95000000000000007, 1.0, 0.80000000000000004, 0.5, 1.25, 1.5, 1.45, 1.7999999999999998, 2.4500000000000002, 2.25, 3.25, 4.4500000000000002, 5.25, 5.5999999999999996, 8.6500000000000004, 11.800000000000001, 16.550000000000001, 23.649999999999999, 7.2000000000000002};
 
 static const xttest_reference_record records_lean_bark[] = {
-    {.feature = XTRACT_BARK_COEFFICIENTS, .series = &series_thirty_two_bins_at_44100_hz, .arguments = NULL, .parameters = parameters_lean_bark_0, .expected = expected_lean_bark_0, .expected_count = 26, .tolerance = 8.8900000000000005e-16},
-    {.feature = XTRACT_BARK_COEFFICIENTS, .series = &series_thirty_two_bins_at_12800_hz, .arguments = NULL, .parameters = parameters_lean_bark_1, .expected = expected_lean_bark_1, .expected_count = 26, .tolerance = 5.5599999999999996e-16},
-    {.feature = XTRACT_BARK_COEFFICIENTS, .series = &series_bins_cycle_of_256_at_44100_hz, .arguments = NULL, .parameters = parameters_lean_bark_2, .expected = expected_lean_bark_2, .expected_count = 26, .tolerance = 6.4399999999999997e-15},
+    {.feature = XTRACT_BARK_COEFFICIENTS, .series = &series_positive_1024_seed_1, .arguments = NULL, .parameters = parameters_lean_bark_0, .varies = XTTEST_VARIES_NOTHING, .expected = expected_lean_bark_0, .expected_count = 26, .tolerance = 2.5800000000000001e-14},
+    {.feature = XTRACT_BARK_COEFFICIENTS, .series = &series_positive_4096_seed_3, .arguments = NULL, .parameters = parameters_lean_bark_1, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = expected_lean_bark_1, .expected_count = 26, .tolerance = 1.04e-13},
+    {.feature = XTRACT_BARK_COEFFICIENTS, .series = &series_constant_1024, .arguments = NULL, .parameters = parameters_lean_bark_2, .varies = XTTEST_VARIES_CONSTANT, .expected = expected_lean_bark_2, .expected_count = 26, .tolerance = 0.0},
+    {.feature = XTRACT_BARK_COEFFICIENTS, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .parameters = parameters_lean_bark_3, .varies = XTTEST_VARIES_LEVEL_UP, .expected = expected_lean_bark_3, .expected_count = 26, .tolerance = 2.5800000000000001e-14},
+    {.feature = XTRACT_BARK_COEFFICIENTS, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .parameters = parameters_lean_bark_4, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = expected_lean_bark_4, .expected_count = 26, .tolerance = 2.5800000000000001e-14},
+    {.feature = XTRACT_BARK_COEFFICIENTS, .series = &series_one_value, .arguments = NULL, .parameters = parameters_lean_bark_5, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = expected_lean_bark_5, .expected_count = 26, .tolerance = 0.0},
+    {.feature = XTRACT_BARK_COEFFICIENTS, .series = &series_thirty_two_bins_at_44100_hz, .arguments = NULL, .parameters = parameters_lean_bark_6, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = expected_lean_bark_6, .expected_count = 26, .tolerance = 8.8900000000000005e-16},
+    {.feature = XTRACT_BARK_COEFFICIENTS, .series = &series_thirty_two_bins_at_12800_hz, .arguments = NULL, .parameters = parameters_lean_bark_7, .varies = XTTEST_VARIES_THRESHOLD, .expected = expected_lean_bark_7, .expected_count = 26, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_BARK_COEFFICIENTS, .series = &series_bins_cycle_of_256_at_44100_hz, .arguments = NULL, .parameters = parameters_lean_bark_8, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = expected_lean_bark_8, .expected_count = 26, .tolerance = 6.4399999999999997e-15},
 };
 
-static const xttest_reference_source source_lean_bark = {.id = "lean_bark", .name = "Theorems about the definitions of the Bark coefficients of a spectrum, checked by Lean", .level = 3, .record_count = 3, .records = records_lean_bark};
+static const xttest_reference_source source_lean_bark = {.id = "lean_bark", .name = "Theorems about the definitions of the Bark coefficients of a spectrum, checked by Lean", .level = 3, .record_count = 9, .records = records_lean_bark};
 
 static const double arguments_lean_chroma_0[] = {440, 110, 880};
 static const double expected_lean_chroma_0[] = {0.66666666666666663, 0.0, 0.0, 0.0, 0.25, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0};
