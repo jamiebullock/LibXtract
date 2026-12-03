@@ -64,10 +64,12 @@ typedef struct xttest_reference_record_
      * object built from them. NULL for any other feature, and for an
      * optional object that the record leaves out */
     const double *parameters;
-    /* The elements of the result. A record whose `times` is not 0 gives
-     * none: its expected values are those of the record of its feature
-     * that varies nothing, each times `times`, a power of two */
+    /* The elements of the result. A record whose `base` is not NULL gives
+     * none: its expected values are those of `base`, the record of its
+     * feature in the same file that varies nothing, each times `times`, a
+     * power of two */
     xttest_reference_values expected;
+    const struct xttest_reference_record_ *base;
     double times;
     /* The most an element of the result may differ from its expected value,
      * as a fraction of the largest magnitude among the expected values */

@@ -50,46 +50,22 @@ static double *series_values(const xttest_reference_series *series)
     return values_times(&series->values, 1.0);
 }
 
-/* The record of the feature that states it varies nothing, or NULL */
-static const xttest_reference_record *base_record(const int feature)
-{
-    int s, r;
-
-    for (s = 0; s < xttest_reference_source_count; s++)
-    {
-        const xttest_reference_source *source = xttest_reference_sources[s];
-
-        for (r = 0; r < source->record_count; r++)
-        {
-            if (source->records[r].feature == feature && source->records[r].varies == XTTEST_VARIES_NOTHING)
-                return &source->records[r];
-        }
-    }
-    return NULL;
-}
-
-/* The record that lists the expected values of the record: the record, or
- * for one that gives them as a level, the record of its feature that
- * varies nothing, which is NULL when there is none */
+/* The record that lists the expected values of the record */
 static const xttest_reference_record *expected_from(const xttest_reference_record *record)
 {
-    return record->times != 0.0 ? base_record(record->feature) : record;
+    return record->base != NULL ? record->base : record;
 }
 
 static int expected_length(const xttest_reference_record *record)
 {
-    const xttest_reference_record *from = expected_from(record);
-
-    return from == NULL ? 0 : values_length(&from->expected);
+    return values_length(&expected_from(record)->expected);
 }
 
 /* The expected values of the record in a block, or NULL when there is no
- * memory for it or no record to take them from */
+ * memory for it */
 static double *expected_values(const xttest_reference_record *record)
 {
-    const xttest_reference_record *from = expected_from(record);
-
-    return from == NULL ? NULL : values_times(&from->expected, record->times != 0.0 ? record->times : 1.0);
+    return values_times(&expected_from(record)->expected, record->base != NULL ? record->times : 1.0);
 }
 
 /* The data length of the record's call. A feature that reads one value a
@@ -523,7 +499,7 @@ static int varies_as_stated(const xttest_reference_record *record, const xttest_
     case XTTEST_VARIES_LEVEL_DOWN:
         if (base == NULL || series_length(base->series) != n)
             return 0;
-        if (record->times != 0.0 && frexp(record->times, &exponent) != 0.5)
+        if (record->base != NULL && frexp(record->times, &exponent) != 0.5)
             return 0;
         values = series_values(record->series);
         base_values = series_values(base->series);
@@ -534,6 +510,24 @@ static int varies_as_stated(const xttest_reference_record *record, const xttest_
     default:
         return 0;
     }
+}
+
+/* The record of the feature that states it varies nothing, or NULL */
+static const xttest_reference_record *base_record(const int feature)
+{
+    int s, r;
+
+    for (s = 0; s < xttest_reference_source_count; s++)
+    {
+        const xttest_reference_source *source = xttest_reference_sources[s];
+
+        for (r = 0; r < source->record_count; r++)
+        {
+            if (source->records[r].feature == feature && source->records[r].varies == XTTEST_VARIES_NOTHING)
+                return &source->records[r];
+        }
+    }
+    return NULL;
 }
 
 static int stated_of(const int feature, const double *values, const int n, const xttest_varies varies, const double *base_values)
@@ -628,7 +622,7 @@ UTEST(reference, a_level_with_a_factor_for_its_expected_values_is_as_stated_only
     const xttest_reference_series base_series = {.name = "base", .values = {.prefix = base_values, .prefix_count = 2}};
     const xttest_reference_series series = {.name = "values", .values = {.prefix = values, .prefix_count = 2}};
     const xttest_reference_record base = {.feature = XTRACT_VARIANCE, .series = &base_series, .varies = XTTEST_VARIES_NOTHING};
-    xttest_reference_record record = {.feature = XTRACT_VARIANCE, .series = &series, .varies = XTTEST_VARIES_LEVEL_UP, .times = 16.0};
+    xttest_reference_record record = {.feature = XTRACT_VARIANCE, .series = &series, .varies = XTTEST_VARIES_LEVEL_UP, .base = &base, .times = 16.0};
 
     EXPECT_TRUE(varies_as_stated(&record, &row, &base));
     record.times = 12.0;

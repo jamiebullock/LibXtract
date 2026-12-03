@@ -235,6 +235,7 @@ foreach(data_file ${value_files})
     set(array_text "")
     set(record_rows "")
     set(base_features "")
+    set(twice_base_features "")
     set(level_features "")
     math(EXPR last_record "${record_count} - 1")
     foreach(r RANGE ${last_record})
@@ -325,7 +326,11 @@ foreach(data_file ${value_files})
 
         optional(varies "${where}" "${record}" STRING varies "")
         if(varies STREQUAL "nothing")
+            if(name IN_LIST base_features)
+                list(APPEND twice_base_features "${name}")
+            endif()
             list(APPEND base_features "${name}")
+            set(base_index_${name} ${r})
         endif()
 
         # The elements of the result as a list, as a prefix and a cycle in
@@ -357,7 +362,7 @@ foreach(data_file ${value_files})
                 endif()
                 list(APPEND level_features "${name}")
                 set(expected_arrays "")
-                set(expected_field ".times = ${times}, ")
+                set(expected_field ".base = &records_${id}[@base_of_${name}@], .times = ${times}, ")
             endif()
         else()
             fail("${where}" "'expected' is missing, or is not a list or an object")
@@ -405,17 +410,24 @@ foreach(data_file ${value_files})
             "    {.feature = ${feature_c}, .series = ${series_c}, .arguments = ${arguments_c}, ${parameters_field}"
             "${varies_field}${expected_field}.tolerance = ${relative}},\n")
     endforeach()
+    # A record that gives 'times' points to the one record of its feature in
+    # the file that varies nothing, wherever in the file that record is
+    list(REMOVE_DUPLICATES level_features)
     foreach(name ${level_features})
         if(NOT name IN_LIST base_features)
             fail("the file" "a record of '${name}' has 'times' in 'expected', and no record of it varies 'nothing'")
         endif()
+        if(name IN_LIST twice_base_features)
+            fail("the file" "a record of '${name}' has 'times' in 'expected', and more than one record of it varies 'nothing'")
+        endif()
+        string(REPLACE "@base_of_${name}@" "${base_index_${name}}" record_rows "${record_rows}")
     endforeach()
 
     # An array of several rows already has an empty line after it
     string(REGEX REPLACE "\n\n$" "\n" array_text "${array_text}")
     string(APPEND source_text
         "${array_text}\n"
-        "static const xttest_reference_record records_${id}[] = {\n${record_rows}};\n\n"
+        "static const xttest_reference_record records_${id}[${record_count}] = {\n${record_rows}};\n\n"
         "static const xttest_reference_source source_${id} = {.id = \"${id}\", .name = ${source_name_c}, .level = ${level}, "
         ".record_count = ${record_count}, .records = records_${id}};\n\n")
     list(APPEND source_pointers "&source_${id}")
