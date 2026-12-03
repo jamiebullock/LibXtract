@@ -706,7 +706,7 @@ UTEST(reference, every_record_varies_what_it_states)
                 continue;
             snprintf(where, sizeof where, "%s, record %d: %s states %s", source->id, r, xtract_descriptor(record->feature)->name, variation_names[record->varies]);
             EXPECT_TRUE_MSG(coverage[record->feature].required != 0, where);
-            EXPECT_TRUE_MSG(varies_as_stated(record, &coverage[record->feature], base_record(record->feature)), where);
+            EXPECT_TRUE_MSG(varies_as_stated(record, &coverage[record->feature], record->base != NULL ? record->base : base_record(record->feature)), where);
         }
     }
 }
