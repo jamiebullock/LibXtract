@@ -772,12 +772,14 @@ class Certificates:
         arguments=None,
         exactly="sqrt_eq_of_rat",
         within="sqrt_within_of_rat",
+        name=None,
     ):
         """A feature whose definition gives the square root of the fraction
         `square`, placed by comparing squares. `lemma` shows what the root
         is taken of to be a rational, and `exactly` and `within` name the
         lemmas that take the comparisons, for a definition that is not
-        itself a square root."""
+        itself a square root. `name` names the theorem where several
+        records of the feature have one series."""
         expected = nearest_root(square)
         exact = Fraction(expected) ** 2 == square
         if exact:
@@ -786,7 +788,7 @@ class Certificates:
             theorem = f"|{call} - {cast(expected)}| ≤ {cast(half_unit(expected))} :=\n  " + " ".join(
                 filter(None, [within, lemma, DECIDE, DECIDE, DECIDE, DECIDE])
             )
-        self.add(feature, series, theorem, expected, takes_data, arguments, roundings, reason, exact)
+        self.add(feature, series, theorem, expected, takes_data, arguments, roundings, reason, exact, name)
         return expected
 
     def each(self, feature, series, call, proof, stated, roundings, reason, arguments, name, repeated, named):
