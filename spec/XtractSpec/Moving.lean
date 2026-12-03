@@ -61,6 +61,32 @@ theorem length_of_mem_windows {α : Type*} {width : ℕ} {xs window : List α}
   rw [List.length_take, List.length_drop]
   omega
 
+/-- The first `count` windows of `width` values, each taken from the front of what is left of
+the list. A check by evaluation takes the windows this way, so that it walks the list once. -/
+def windowsFrom {α : Type*} (width : ℕ) : ℕ → List α → List (List α)
+  | 0, _ => []
+  | count + 1, xs => xs.take width :: windowsFrom width count xs.tail
+
+theorem map_range_eq_windowsFrom {α : Type*} (width : ℕ) :
+    ∀ (count : ℕ) (xs : List α),
+      ((List.range count).map fun first => (xs.drop first).take width) =
+        windowsFrom width count xs := by
+  intro count
+  induction count with
+  | zero => intro xs; rfl
+  | succ count ih =>
+    intro xs
+    rw [List.range_succ_eq_map, List.map_cons, List.map_map, windowsFrom, ← ih xs.tail]
+    simp [Function.comp_def]
+
+/-- The windows in the order of their first values, each taken as the list is walked. -/
+def windowsInOrder {α : Type*} (width : ℕ) (xs : List α) : List (List α) :=
+  windowsFrom width (xs.length + 1 - width) xs
+
+theorem windows_eq_windowsInOrder {α : Type*} (width : ℕ) (xs : List α) :
+    windows width xs = windowsInOrder width xs :=
+  map_range_eq_windowsFrom width _ xs
+
 section Field
 
 variable {α : Type*} [Field α]
@@ -120,41 +146,49 @@ theorem leastValue_cast (qs : List ℚ) :
   | cons x rest => exact foldl_min_cast rest x
 
 theorem movingMax_cast (xs : List ℚ) (width : ℕ) :
-    movingMax (xs.map (↑) : List ℝ) width = (movingMax xs width).map (↑) := by
+    movingMax (xs.map (↑) : List ℝ) width = ((windowsInOrder width xs).map highestValue).map (↑) := by
   unfold movingMax
+  rw [← windows_eq_windowsInOrder]
   rw [windows_map, List.map_map, List.map_map]
   apply List.map_congr_left
   intro window _
   exact highestValue_cast window
 
 theorem movingMin_cast (xs : List ℚ) (width : ℕ) :
-    movingMin (xs.map (↑) : List ℝ) width = (movingMin xs width).map (↑) := by
+    movingMin (xs.map (↑) : List ℝ) width = ((windowsInOrder width xs).map leastValue).map (↑) := by
   unfold movingMin
+  rw [← windows_eq_windowsInOrder]
   rw [windows_map, List.map_map, List.map_map]
   apply List.map_congr_left
   intro window _
   exact leastValue_cast window
 
 theorem movingSum_cast (xs : List ℚ) (width : ℕ) :
-    movingSum (xs.map (↑) : List ℝ) width = (movingSum xs width).map (↑) := by
+    movingSum (xs.map (↑) : List ℝ) width = ((windowsInOrder width xs).map List.sum).map (↑) := by
   unfold movingSum
+  rw [← windows_eq_windowsInOrder]
   rw [windows_map, List.map_map, List.map_map]
   apply List.map_congr_left
   intro window _
   simp
 
 theorem movingAverage_cast (xs : List ℚ) (width : ℕ) :
-    movingAverage (xs.map (↑) : List ℝ) width = (movingAverage xs width).map (↑) := by
+    movingAverage (xs.map (↑) : List ℝ) width = ((windowsInOrder width xs).map mean).map (↑) := by
   unfold movingAverage
+  rw [← windows_eq_windowsInOrder]
   rw [windows_map, List.map_map, List.map_map]
   apply List.map_congr_left
   intro window _
   exact mean_cast window
 
+/-- The variance of each window about its mean, over the windows in order. -/
+def variancesInOrder (xs : List ℚ) (width : ℕ) : List ℚ :=
+  (windowsInOrder width xs).map fun window => variance window (mean window)
+
 theorem movingVariance_cast (xs : List ℚ) (width : ℕ) :
-    movingVariance (xs.map (↑) : List ℝ) width = (movingVariance xs width).map (↑) := by
-  unfold movingVariance
-  rw [windows_map, List.map_map, List.map_map]
+    movingVariance (xs.map (↑) : List ℝ) width = (variancesInOrder xs width).map (↑) := by
+  unfold movingVariance variancesInOrder
+  rw [← windows_eq_windowsInOrder, windows_map, List.map_map, List.map_map]
   apply List.map_congr_left
   intro window _
   simp only [Function.comp_apply]
@@ -162,7 +196,7 @@ theorem movingVariance_cast (xs : List ℚ) (width : ℕ) :
 
 theorem movingStandardDeviation_cast (xs : List ℚ) (width : ℕ) :
     movingStandardDeviation (xs.map (↑) : List ℝ) width =
-      (movingVariance xs width).map fun (v : ℚ) => Real.sqrt (v : ℝ) := by
+      (variancesInOrder xs width).map fun (v : ℚ) => Real.sqrt (v : ℝ) := by
   unfold movingStandardDeviation
   rw [movingVariance_cast, List.map_map]
   rfl
