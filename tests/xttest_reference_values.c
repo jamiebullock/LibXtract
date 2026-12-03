@@ -3575,6 +3575,9 @@ static const double series_tenths_of_period_11_cycle_cycle[11] = {
 
 static const xttest_reference_series series_tenths_of_period_11_cycle = {.name = "tenths_of_period_11_cycle", .values = {.prefix = series_tenths_of_period_11_cycle_prefix, .prefix_count = 10, .cycle = series_tenths_of_period_11_cycle_cycle, .cycle_count = 11, .repeats = 90}};
 
+static const double series_six_values_with_sums_one_unit_apart_prefix[6] = {3.0, 4.5, 3.0, 4.5, 7.4999999999999991, 10.0};
+static const xttest_reference_series series_six_values_with_sums_one_unit_apart = {.name = "six_values_with_sums_one_unit_apart", .values = {.prefix = series_six_values_with_sums_one_unit_apart_prefix, .prefix_count = 6}};
+
 static const double series_four_lags_in_binary_prefix[4] = {4.0, 2.0, 2.5, 1.0625};
 static const xttest_reference_series series_four_lags_in_binary = {.name = "four_lags_in_binary", .values = {.prefix = series_four_lags_in_binary_prefix, .prefix_count = 4}};
 
@@ -14292,23 +14295,44 @@ static const xttest_reference_record records_lean_peaks[12] = {
 
 static const xttest_reference_source source_lean_peaks = {.id = "lean_peaks", .name = "Theorems about the definitions of the peaks of a spectrum, checked by Lean", .level = 3, .record_count = 12, .records = records_lean_peaks};
 
-static const double arguments_lean_pitch_0[] = {8000};
-static const double expected_lean_pitch_0[1] = {1623.1884057971015};
+static const double arguments_lean_pitch_0[] = {44100};
+static const double expected_lean_pitch_0[1] = {15013.556820485168};
 static const double arguments_lean_pitch_1[] = {44100};
-static const double expected_lean_pitch_1[1] = {3997.3356306210462};
-static const double arguments_lean_pitch_2[] = {1000.0};
-static const double expected_lean_pitch_2[1] = {8321.0};
-static const double arguments_lean_pitch_3[] = {8.1750000000000007};
-static const double expected_lean_pitch_3[1] = {0.0};
+static const double expected_lean_pitch_1[1] = {8875.6303435498958};
+static const double arguments_lean_pitch_2[] = {44100};
+static const double expected_lean_pitch_2[1] = {14723.659535942426};
+static const double arguments_lean_pitch_3[] = {44100};
+static const double expected_lean_pitch_3[1] = {15013.556820485168};
+static const double arguments_lean_pitch_4[] = {44100};
+static const double expected_lean_pitch_4[1] = {15013.556820485168};
+static const double arguments_lean_pitch_5[] = {8000};
+static const double expected_lean_pitch_5[1] = {1623.1884057971015};
+static const double arguments_lean_pitch_6[] = {44100};
+static const double expected_lean_pitch_6[1] = {3997.3356306210462};
+static const double arguments_lean_pitch_7[] = {8000};
+static const double expected_lean_pitch_7[1] = {2666.666666666667};
+static const double arguments_lean_pitch_8[] = {1000.0};
+static const double expected_lean_pitch_8[1] = {8321.0};
+static const double arguments_lean_pitch_9[] = {8.1750000000000007};
+static const double expected_lean_pitch_9[1] = {0.0};
+static const double arguments_lean_pitch_10[] = {12546.0};
+static const double expected_lean_pitch_10[1] = {12700.0};
 
-static const xttest_reference_record records_lean_pitch[4] = {
-    {.feature = XTRACT_F0, .series = &series_sixteen_whole_numbers_of_period_5, .arguments = arguments_lean_pitch_0, .expected = {.prefix = expected_lean_pitch_0, .prefix_count = 1}, .tolerance = 4.4500000000000003e-16},
-    {.feature = XTRACT_F0, .series = &series_tenths_of_period_11_cycle, .arguments = arguments_lean_pitch_1, .expected = {.prefix = expected_lean_pitch_1, .prefix_count = 1}, .tolerance = 6.6699999999999999e-16},
-    {.feature = XTRACT_MIDICENT, .series = NULL, .arguments = arguments_lean_pitch_2, .expected = {.prefix = expected_lean_pitch_2, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_MIDICENT, .series = NULL, .arguments = arguments_lean_pitch_3, .expected = {.prefix = expected_lean_pitch_3, .prefix_count = 1}, .tolerance = 0.0},
+static const xttest_reference_record records_lean_pitch[11] = {
+    {.feature = XTRACT_F0, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_pitch_0, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_pitch_0, .prefix_count = 1}, .tolerance = 1.89e-14},
+    {.feature = XTRACT_F0, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_pitch_1, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_pitch_1, .prefix_count = 1}, .tolerance = 1.1600000000000001e-14},
+    {.feature = XTRACT_F0, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_pitch_2, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_pitch_2, .prefix_count = 1}, .tolerance = 7.6300000000000001e-14},
+    {.feature = XTRACT_F0, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_pitch_3, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_pitch_3, .prefix_count = 1}, .tolerance = 1.89e-14},
+    {.feature = XTRACT_F0, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_pitch_4, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_pitch_4, .prefix_count = 1}, .tolerance = 1.89e-14},
+    {.feature = XTRACT_F0, .series = &series_sixteen_whole_numbers_of_period_5, .arguments = arguments_lean_pitch_5, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_pitch_5, .prefix_count = 1}, .tolerance = 4.4500000000000003e-16},
+    {.feature = XTRACT_F0, .series = &series_tenths_of_period_11_cycle, .arguments = arguments_lean_pitch_6, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_pitch_6, .prefix_count = 1}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_F0, .series = &series_six_values_with_sums_one_unit_apart, .arguments = arguments_lean_pitch_7, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_pitch_7, .prefix_count = 1}, .tolerance = 4.4500000000000003e-16},
+    {.feature = XTRACT_MIDICENT, .series = NULL, .arguments = arguments_lean_pitch_8, .expected = {.prefix = expected_lean_pitch_8, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_MIDICENT, .series = NULL, .arguments = arguments_lean_pitch_9, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_pitch_9, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_MIDICENT, .series = NULL, .arguments = arguments_lean_pitch_10, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_pitch_10, .prefix_count = 1}, .tolerance = 0.0},
 };
 
-static const xttest_reference_source source_lean_pitch = {.id = "lean_pitch", .name = "Theorems about the definitions of the fundamental frequency of a series and the pitch of a frequency, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_pitch};
+static const xttest_reference_source source_lean_pitch = {.id = "lean_pitch", .name = "Theorems about the definitions of the fundamental frequency of a series and the pitch of a frequency, checked by Lean", .level = 3, .record_count = 11, .records = records_lean_pitch};
 
 static const double expected_lean_prediction_0[6] = {-0.5, -0.5, 0.25, -0.375, -0.5625, 0.25};
 static const double expected_lean_prediction_1[14] = {
