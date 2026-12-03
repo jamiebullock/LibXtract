@@ -187,7 +187,8 @@ UTEST(reference, the_validation_level_of_every_feature_is_the_highest_its_refere
 typedef struct xttest_coverage_
 {
     /* The count of values of the record that varies nothing, and the least
-     * count of a record that varies the count to a large one */
+     * count of a record that varies the count to a large one, or 0 where
+     * the feature has no such record */
     int typical;
     int large;
     /* The sum of VARIES() of each variation that some record must state.
@@ -201,6 +202,7 @@ typedef struct xttest_coverage_
 /* The counts of a feature whose definition has no result at its least count */
 #define COUNTS_ABOVE_THE_LEAST (VARIES(NOTHING) | VARIES(COUNT_SMALL) | VARIES(COUNT_LARGE))
 #define COUNTS (COUNTS_ABOVE_THE_LEAST | VARIES(COUNT_LEAST))
+#define COUNTS_TO_THE_TYPICAL (VARIES(NOTHING) | VARIES(COUNT_SMALL) | VARIES(COUNT_LEAST))
 #define LEVELS (VARIES(LEVEL_UP) | VARIES(LEVEL_DOWN))
 #define UNSTATED "its records do not state what they vary"
 
@@ -300,7 +302,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_MIN_POSITION] = {.exception = UNSTATED},
     [XTRACT_PEAK_ASYMMETRY] = {.exception = UNSTATED},
     [XTRACT_CROSS_CORRELATION] = {.exception = UNSTATED},
-    [XTRACT_CROSS_CORRELATION_LAG] = {.exception = UNSTATED},
+    [XTRACT_CROSS_CORRELATION_LAG] = {.typical = 256, .required = COUNTS_TO_THE_TYPICAL | LEVELS | VARIES(SIGN) | VARIES(THRESHOLD)},
     [XTRACT_KULLBACK_LEIBLER_DIVERGENCE] = {.exception = UNSTATED},
     [XTRACT_ITAKURA_SAITO_DIVERGENCE] = {.exception = UNSTATED},
     [XTRACT_MODIFIED_KULLBACK_LEIBLER] = {.exception = UNSTATED},
@@ -331,7 +333,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_LOG_SPECTRUM] = {.exception = UNSTATED},
     [XTRACT_PHASE_SPECTRUM] = {.exception = UNSTATED},
     [XTRACT_LOG] = {.exception = UNSTATED},
-    [XTRACT_NORMALISED_CROSS_CORRELATION] = {.exception = UNSTATED},
+    [XTRACT_NORMALISED_CROSS_CORRELATION] = {.typical = 256, .required = COUNTS_TO_THE_TYPICAL | LEVELS | VARIES(SIGN) | VARIES(THRESHOLD)},
 };
 
 static const char *const variation_names[XTTEST_VARIATIONS] = {
@@ -475,7 +477,7 @@ static int varies_as_stated(const xttest_reference_record *record, const xttest_
     case XTTEST_VARIES_COUNT_SMALL:
         return n < row->typical;
     case XTTEST_VARIES_COUNT_LARGE:
-        return n >= row->large;
+        return row->large > 0 && n >= row->large;
     case XTTEST_VARIES_SIGN:
     case XTTEST_VARIES_CONSTANT:
         values = series_values(record->series);

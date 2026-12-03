@@ -913,7 +913,8 @@ class Certificates:
         of the other record times the level to the `power`: the theorem
         states that list times that factor, and the record gives the factor
         in the place of its expected values, with the other's tolerance,
-        since each rounding is relative."""
+        since each rounding is relative. With a `power` of 0 the values are
+        those of the other record, and the theorem states its list."""
         exponent = max(level.numerator, level.denominator).bit_length() - 1
         assert level in (Fraction(2) ** exponent, Fraction(1, 2**exponent)) and exponent > 0
         of = next(record for record in self.records if record["call"] == f"theorem XtractSpec.Records.{base}")
@@ -927,10 +928,16 @@ class Certificates:
         if power != 1:
             factor, closing = f"({factor}) ^ {power}", "; push_cast; rfl"
         name = f"{feature}_{series}"
-        self.blocks.append(
-            f"theorem {name} :\n    EachWithin ({call})\n    (scaled ({factor}) {base}_expected) :=\n"
-            f"  eachWithin_scaled (by rw [{series}, {rewrite}, {law}]{closing})\n    (by norm_num) {base}\n"
-        )
+        if power == 0:
+            self.blocks.append(
+                f"theorem {name} :\n    EachWithin ({call})\n    {base}_expected :=\n"
+                f"  by rw [{series}, {rewrite}, {law}]; exact {base}\n"
+            )
+        else:
+            self.blocks.append(
+                f"theorem {name} :\n    EachWithin ({call})\n    (scaled ({factor}) {base}_expected) :=\n"
+                f"  eachWithin_scaled (by rw [{series}, {rewrite}, {law}]{closing})\n    (by norm_num) {base}\n"
+            )
         self.record(feature, series, name, {"times": float(level**power)}, True, arguments, of["tolerance"])
 
     def store(self, family, module, imports, title, script=None):

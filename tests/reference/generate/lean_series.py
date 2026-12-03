@@ -18,7 +18,9 @@ A seeded series has values of two decimal places from a recurrence that is
 written out here, so that it depends on no library's random numbers: the
 name of a series gives its length and its seed. The others are the first
 seeded series times a power of two up and down, which is exact in doubles, a
-series of one value repeated, and series of one value and of two.
+series of one value repeated, and series of one value and of two. A feature
+whose cost grows as the square of the count takes the seeded series of 256
+values, the first of which is also there times a power of two up and down.
 
 A spectrum is the amplitudes of its bins, then the frequencies of the same
 bins, which are those of a transform at 44100 Hz from 0 Hz. The seeded
@@ -97,6 +99,11 @@ SCALED_DOWN = f"{POSITIVE}_over_{2**SCALE}"
 CONSTANT = "constant_1024"
 ONE_VALUE = "one_value"
 TWO_VALUES = "two_values"
+# The series of the features whose cost grows as the square of the count
+POSITIVE_256 = "positive_256_seed_8"
+SIGNED_256 = "signed_256_seed_9"
+SCALED_UP_256 = f"{POSITIVE_256}_times_{2**SCALE}"
+SCALED_DOWN_256 = f"{POSITIVE_256}_over_{2**SCALE}"
 
 # A series is a prefix, then a cycle taken a number of times
 SERIES = {
@@ -109,6 +116,10 @@ SERIES[SCALED_DOWN] = (scaled(SERIES[POSITIVE][0], -SCALE), [], 0)
 SERIES[CONSTANT] = ([], ["2.75"], 1024)
 SERIES[ONE_VALUE] = (["1.25"], [], 0)
 SERIES[TWO_VALUES] = (["1.25", "-0.5"], [], 0)
+SERIES[POSITIVE_256] = (seeded(8, 256, 1, 999), [], 0)
+SERIES[SIGNED_256] = (seeded(9, 256, -999, 999), [], 0)
+SERIES[SCALED_UP_256] = (scaled(SERIES[POSITIVE_256][0], SCALE), [], 0)
+SERIES[SCALED_DOWN_256] = (scaled(SERIES[POSITIVE_256][0], -SCALE), [], 0)
 
 SAMPLE_RATE = 44100
 
@@ -201,6 +212,16 @@ DERIVED = {
         POSITIVE,
         f"{POSITIVE}.map (· / 2 ^ {SCALE})",
         f"Each is the value of `{POSITIVE}` at its place over {2**SCALE}, which is that double.",
+    ),
+    SCALED_UP_256: (
+        POSITIVE_256,
+        f"{POSITIVE_256}.map (2 ^ {SCALE} * ·)",
+        f"Each is the value of `{POSITIVE_256}` at its place times {2**SCALE}, which is that double.",
+    ),
+    SCALED_DOWN_256: (
+        POSITIVE_256,
+        f"{POSITIVE_256}.map (· / 2 ^ {SCALE})",
+        f"Each is the value of `{POSITIVE_256}` at its place over {2**SCALE}, which is that double.",
     ),
     SPECTRUM_UP: (
         SPECTRUM,

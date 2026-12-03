@@ -27,20 +27,24 @@ this script are short. The first pair has two frames of four multiples of
 1/2 whose means are whole numbers, on which the library's sums are exact,
 and a correlation above zero. The second has two frames of 500 values, a
 cycle of eight that the second frame starts half way through, and a
-correlation below zero. Two more are for the correlation alone: two frames
+correlation below zero. Two more have a record of each feature: two frames
 of two values, the least count, whose correlation is -1, and the first pair
 with its first frame at 2^-1022 times its level, where its first value is
 the least positive normal double, which states the threshold of a level.
 
-The third pair has two frames of 20 of the values of the second, for the
-correlation at every lag, whose result is nearly as long as its data.
+The correlation at every lag and the lag of the largest have a record at
+each series that lean_series.py writes at 256 values: the record that varies
+nothing, one of both signs, and one at each level, which the level law of
+the feature gives from the first. The correlation at every lag has one at
+the first pair as well, and one at a third pair, two frames of 20 of the
+values of the second, whose result is nearly as long as its data.
 
-The last two are for the lag of the largest correlation. One has two frames
-of eight whole numbers with a period of four, the second a quarter of the
-period behind the first, so that the correlation is as large two lags below
-zero as two above, and the library's arithmetic is exact up to the division
-that every lag shares. The other has two frames of 52 values with a period
-of seven, the second three values ahead of the first.
+The last two are for the lag of the largest correlation alone. One has two
+frames of eight whole numbers with a period of four, the second a quarter of
+the period behind the first, so that the correlation is as large two lags
+below zero as two above, and the library's arithmetic is exact up to the
+division that every lag shares. The other has two frames of 52 values with a
+period of seven, the second three values ahead of the first.
 """
 
 import math
@@ -58,7 +62,8 @@ from certificates import (
     stated_signed_roots,
 )
 
-from lean_series import LARGE, POSITIVE, SCALED_DOWN, SCALED_UP, SIGNED
+from lean_series import LARGE, POSITIVE, POSITIVE_256, SCALE, SCALED_DOWN, SCALED_DOWN_256, SCALED_UP
+from lean_series import SCALED_UP_256, SIGNED, SIGNED_256
 from lean_series import SERIES as SHARED
 
 SHORT = "two_frames_of_4_with_whole_means"
@@ -85,6 +90,14 @@ VARIATIONS = {
     SCALED_UP: "level_up",
     SCALED_DOWN: "level_down",
 }
+# What the records of the correlation at every lag and of the lag of the
+# largest vary at a series of lean_series.py of 256 values, and the level of
+# those that are the first times a power of two
+LAG_VARIATIONS = {POSITIVE_256: "nothing", SIGNED_256: "sign"}
+LAG_LEVELS = {
+    SCALED_UP_256: ("level_up", Fraction(2) ** SCALE),
+    SCALED_DOWN_256: ("level_down", Fraction(1, 2**SCALE)),
+}
 TIED = "two_frames_of_8_with_equal_lags"
 SEVENS = ["0.3", "0.8", "0.15", "0.55", "0.95", "0.2", "0.65"]
 AHEAD = "two_frames_of_52_three_apart"
@@ -94,6 +107,14 @@ LAGS = {
 }
 LAGGED = "two_frames_of_20_for_correlation"
 LAGGED_SERIES = ([], SERIES[LONG][1], 5)
+
+
+def mean(values):
+    """The mean of a frame by the library's operations in its order."""
+    offset = Carried(0)
+    for value in values[1:]:
+        offset = offset + (value - values[0])
+    return values[0] + offset / len(values)
 
 
 def scaled(differences):
@@ -121,16 +142,18 @@ def over(value, scale):
     return Carried(value.exact / scale, value.bound / scale)
 
 
+def scales(first, second):
+    """The product of the powers of two that the library multiplies the
+    differences of the two frames by."""
+    carried = [[Carried(x) for x in frame] for frame in (first, second)]
+    of_first, of_second = (scaled([value - mean(frame) for value in frame])[1] for frame in carried)
+    return of_first * of_second
+
+
 def lagged_sums_as_the_library(first, second):
     """The sum of the products of the differences of two frames from their
     means at each lag, by the library's operations in its order, over the
     powers of two that the library multiplies the differences by."""
-
-    def mean(values):
-        offset = Carried(0)
-        for value in values[1:]:
-            offset = offset + (value - values[0])
-        return values[0] + offset / len(values)
 
     count = len(first)
     mean_first, mean_second = mean(first), mean(second)
@@ -150,12 +173,6 @@ def sums_as_the_library(first, second):
     means, and the sum of the squares of those of each, by the library's
     operations in its order, over the powers of two that the library
     multiplies the differences by."""
-
-    def mean(values):
-        offset = Carried(0)
-        for value in values[1:]:
-            offset = offset + (value - values[0])
-        return values[0] + offset / len(values)
 
     def squares(differences):
         total = Carried(0)
@@ -225,6 +242,148 @@ def pearson(out, series, xs):
     return products, of_sums == 0
 
 
+def frames(xs):
+    """The two frames of a series."""
+    half = len(xs) // 2
+    return xs[:half], xs[half:]
+
+
+def lagged_products(first, second):
+    """The sum of the products of the differences of two frames from their
+    means at each lag."""
+    half = len(first)
+    mean_first, mean_second = sum(first) / half, sum(second) / half
+    return [
+        sum((first[n + lag] - mean_first) * (second[n] - mean_second) for n in range(max(0, -lag), min(half, half - lag)))
+        for lag in range(-(half - 1), half)
+    ]
+
+
+def correlations(out, series, xs, named=False):
+    """Adds the record of the correlation of the two frames of the series
+    at every lag, and returns whether the library's sums are exact. `named`
+    gives the list of the theorem a name, for the records at a level of
+    this one."""
+    first, second = frames(xs)
+    half = len(first)
+    mean_first, mean_second = sum(first) / half, sum(second) / half
+    squares = [sum((a - mean_first) ** 2 for a in first), sum((b - mean_second) ** 2 for b in second)]
+    products = lagged_products(first, second)
+    carried = lagged_sums_as_the_library([Carried(x) for x in first], [Carried(x) for x in second])
+    assert [value.exact for value in carried] == products
+    signed = [(1 if value >= 0 else -1, value**2 / (squares[0] * squares[1])) for value in products]
+    expected, bounds = stated_signed_roots(signed)
+    largest = max(abs(value) for value in expected)
+    # Two frames of two values have a correlation of 1 or -1 at a lag of
+    # zero, which the library limits its quotient to. Any other is well
+    # inside that range, and the correlations have both signs
+    assert min(expected) < 0 < max(expected) and (largest == 1) == (half == 2) and (half == 2 or largest < 0.99)
+    _, spread_first, spread_second = sums_as_the_library([Carried(x) for x in first], [Carried(x) for x in second])
+    assert [spread_first.exact, spread_second.exact] == squares
+    # A quotient moves by what its sum moves over the divisor, and by what the two sums under the
+    # square roots move, each root by no more than its sum
+    gain = 1 / ((1 - spread_first.bound / squares[0]) * (1 - spread_second.bound / squares[1]))
+    # The library's divisor is of the sums of its scaled differences
+    scale = scales(first, second)
+    divisor = Fraction(nearest_root(squares[0] * squares[1] * scale**2)) / scale * (1 - 2 * ROUNDING)
+    of_sums = math.ceil(
+        max(
+            gain * value.bound / divisor + abs(Fraction(correlation)) * (gain - 1)
+            for value, correlation in zip(carried, expected)
+        )
+        / (ROUNDING * Fraction(largest))
+    )
+    out.each(
+        "normalised_cross_correlation",
+        series,
+        f"normalisedCrossCorrelation {data(series)}",
+        f"normalisedCrossCorrelation_within {' '.join([DECIDE] * 4)}",
+        (expected, bounds),
+        of_sums + 4,
+        "the two square roots, their product and the division; each difference, each product and each addition "
+        "of the library's on the way to its sums is exact"
+        if of_sums == 0
+        else "the rounding of each of the library's operations on the way to its sums, carried through "
+        f"them from the exact values, moves a quotient by at most {of_sums} times the rounding of the "
+        "largest; the two square roots, their product and the division",
+        None,
+        None,
+        False,
+        named,
+    )
+    return of_sums == 0
+
+
+def lag_of_the_largest(out, series, xs):
+    """Adds the record of the lag of the largest correlation of the two
+    frames of the series, and returns the lag and whether another lag has a
+    correlation as large."""
+    first, second = frames(xs)
+    half = len(first)
+    products = lagged_products(first, second)
+    # The search of the library: outward from a lag of zero, the lag below zero first
+    best = half - 1
+    for distance in range(1, half):
+        for index in (half - 1 - distance, half - 1 + distance):
+            if products[index] > products[best]:
+                best = index
+    lag = best - (half - 1)
+    others = [value for index, value in enumerate(products) if index != best]
+    tied = products[best] in others
+    if tied:
+        # As large at the opposite lag, and every sum is exact, so the library's quotients are equal too
+        assert lag < 0 and products[half - 1 - lag] == products[best]
+        carried = lagged_sums_as_the_library([Carried(x) for x in first], [Carried(x) for x in second])
+        assert all(value.bound == 0 for value in carried)
+    else:
+        # Larger than at any other lag by far more than the rounding of the library's sums
+        assert all(products[best] - value > Fraction(1, 1000) * products[best] for value in others)
+    theorem = (
+        f"crossCorrelationLag {data(series)} = {cast(lag)} :=\n"
+        f"  crossCorrelationLag_eq_of_rat {best} {' '.join([DECIDE] * 5)}"
+    )
+    out.add(
+        "cross_correlation_lag",
+        series,
+        theorem,
+        float(lag),
+        True,
+        None,
+        0,
+        "the lag is a whole number; the correlation is as large at the opposite lag, and each sum of the "
+        "library's is exact, so its two quotients are equal and it keeps the lag below zero as the "
+        "definition does"
+        if tied
+        else "the lag is a whole number; the sum of the products at that lag is above the sum at any other "
+        "by more than a thousandth of itself, which is far more than the rounding of the library's sums",
+        True,
+    )
+    return lag, tied
+
+
+def lag_at_a_level(out, series, level):
+    """Adds the record of the lag of the largest correlation at a series
+    that is the first of 256 values times `level`, a power of two: by the
+    level law of the feature it is the lag of that series."""
+    rewrite = "map_cast_times" if level > 1 else "map_cast_over"
+    base = next(record for record in out.records if record["call"].endswith(f".cross_correlation_lag_{POSITIVE_256}"))
+    (lag,) = base["expected"]
+    out.add(
+        "cross_correlation_lag",
+        series,
+        f"crossCorrelationLag {data(series)} = {cast(lag)} :=\n"
+        f"  by rw [{series}, {rewrite}, crossCorrelationLag_level _ (by norm_num)]; "
+        f"exact cross_correlation_lag_{POSITIVE_256}",
+        lag,
+        True,
+        None,
+        0,
+        base["tolerance"]["reason"].removeprefix("no rounding: ").removesuffix("; the expected value is exact")
+        + f", and the sums of `{POSITIVE_256}` times a power of two are those sums times its square",
+        True,
+    )
+
+
 def main():
     out = Certificates()
 
@@ -236,113 +395,42 @@ def main():
             products, sums_are_exact = pearson(out, series, out.series(series, prefix, cycle, repeats))
         assert sums_are_exact == (series != LONG) and (products > 0) == (series in (SHORT, LEAST_LEVEL))
 
-    for series in (SHORT, LAGGED):
-        if series == SHORT:
-            xs = [Fraction(float(value)) for value in SERIES[SHORT][0]]
-        else:
-            xs = out.series(series, *LAGGED_SERIES)
-        half = len(xs) // 2
-        first, second = xs[:half], xs[half:]
-        mean_first, mean_second = sum(first) / half, sum(second) / half
-        squares = [sum((a - mean_first) ** 2 for a in first), sum((b - mean_second) ** 2 for b in second)]
-        products = [
-            sum(
-                (first[n + lag] - mean_first) * (second[n] - mean_second)
-                for n in range(max(0, -lag), min(half, half - lag))
-            )
-            for lag in range(-(half - 1), half)
-        ]
-        carried = lagged_sums_as_the_library([Carried(x) for x in first], [Carried(x) for x in second])
-        assert [value.exact for value in carried] == products
-        signed = [(1 if value >= 0 else -1, value**2 / (squares[0] * squares[1])) for value in products]
-        correlations, bounds = stated_signed_roots(signed)
-        largest = max(abs(value) for value in correlations)
-        # Both signs among the correlations, and none at a limit
-        assert min(correlations) < 0 < max(correlations) and largest < 0.99
-        _, spread_first, spread_second = sums_as_the_library(
-            [Carried(x) for x in first], [Carried(x) for x in second]
-        )
-        assert [spread_first.exact, spread_second.exact] == squares
-        # A quotient moves by what its sum moves over the divisor, and by what the two sums under the
-        # square roots move, each root by no more than its sum
-        gain = 1 / ((1 - spread_first.bound / squares[0]) * (1 - spread_second.bound / squares[1]))
-        divisor = Fraction(nearest_root(squares[0] * squares[1])) * (1 - 2 * ROUNDING)
-        of_sums = math.ceil(
-            max(
-                gain * value.bound / divisor + abs(Fraction(correlation)) * (gain - 1)
-                for value, correlation in zip(carried, correlations)
-            )
-            / (ROUNDING * Fraction(largest))
-        )
-        exact = series == SHORT
-        assert exact == (of_sums == 0)
-        out.add(
-            "normalised_cross_correlation",
-            series,
-            f"EachWithin (normalisedCrossCorrelation {data(series)})\n    {pairs(correlations, bounds)} :=\n"
-            f"  normalisedCrossCorrelation_within {' '.join([DECIDE] * 4)}",
-            correlations,
-            True,
-            None,
-            of_sums + 4,
-            "the two square roots, their product and the division; every value is a multiple of 1/2 and each "
-            "mean is a whole number, so each difference, each product and each addition is exact"
-            if exact
-            else "the rounding of each of the library's operations on the way to its sums, carried through "
-            f"them from the exact values, moves a quotient by at most {of_sums} times the rounding of the "
-            "largest; the two square roots, their product and the division",
-            False,
-        )
+    doubles = {LAGGED: out.series(LAGGED, *LAGGED_SERIES)}
+    doubles.update({series: out.series(series, *of) for series, of in LAGS.items()})
+    for series in (SHORT, LEAST, LEAST_LEVEL):
+        prefix, cycle, repeats = {**SERIES, **PEARSON_ALONE}[series]
+        doubles[series] = [Fraction(float(value)) for value in prefix + cycle * repeats]
 
-    for series, (prefix, cycle, repeats) in LAGS.items():
-        xs = out.series(series, prefix, cycle, repeats)
-        half = len(xs) // 2
-        first, second = xs[:half], xs[half:]
-        mean_first, mean_second = sum(first) / half, sum(second) / half
-        products = [
-            sum(
-                (first[n + lag] - mean_first) * (second[n] - mean_second)
-                for n in range(max(0, -lag), min(half, half - lag))
+    for series, varies in LAG_VARIATIONS.items():
+        xs = out.shared(series, *SHARED[series])
+        with out.varying(varies):
+            assert not correlations(out, series, xs, named=series == POSITIVE_256)
+            lag, tied = lag_of_the_largest(out, series, xs)
+            assert lag != 0 and not tied
+    for series, (varies, level) in LAG_LEVELS.items():
+        out.shared(series, *SHARED[series])
+        with out.varying(varies):
+            out.level(
+                "normalised_cross_correlation",
+                series,
+                f"normalisedCrossCorrelation {data(series)}",
+                "normalisedCrossCorrelation_level _ (by norm_num)",
+                f"normalised_cross_correlation_{POSITIVE_256}",
+                level,
+                0,
             )
-            for lag in range(-(half - 1), half)
-        ]
-        # The search of the library: outward from a lag of zero, the lag below zero first
-        best = half - 1
-        for distance in range(1, half):
-            for index in (half - 1 - distance, half - 1 + distance):
-                if products[index] > products[best]:
-                    best = index
-        lag = best - (half - 1)
-        others = [value for index, value in enumerate(products) if index != best]
-        tied = series == TIED
-        if tied:
-            # As large at the opposite lag, and every sum is exact, so the library's quotients are equal too
-            assert lag < 0 and products[half - 1 - lag] == products[best]
-            carried = lagged_sums_as_the_library([Carried(x) for x in first], [Carried(x) for x in second])
-            assert all(value.bound == 0 for value in carried)
-        else:
-            # Larger than at any other lag by far more than the rounding of the library's sums
-            assert lag > 0 and all(products[best] - value > Fraction(1, 1000) * products[best] for value in others)
-        theorem = (
-            f"crossCorrelationLag {data(series)} = {cast(lag)} :=\n"
-            f"  crossCorrelationLag_eq_of_rat {best} {' '.join([DECIDE] * 5)}"
-        )
-        out.add(
-            "cross_correlation_lag",
-            series,
-            theorem,
-            float(lag),
-            True,
-            None,
-            0,
-            "the lag is a whole number; the correlation is as large at the opposite lag, and each sum of the "
-            "library's is exact, so its two quotients are equal and it keeps the lag below zero as the "
-            "definition does"
-            if tied
-            else "the lag is a whole number; the sum of the products at that lag is above the sum at any other "
-            "by more than a thousandth of itself, which is far more than the rounding of the library's sums",
-            True,
-        )
+            lag_at_a_level(out, series, level)
+    with out.varying("count_least"):
+        assert correlations(out, LEAST, doubles[LEAST])
+        assert lag_of_the_largest(out, LEAST, doubles[LEAST]) == (-1, True)
+    with out.varying("count_small"):
+        assert correlations(out, SHORT, doubles[SHORT])
+        assert not correlations(out, LAGGED, doubles[LAGGED])
+        assert lag_of_the_largest(out, TIED, doubles[TIED]) == (-2, True)
+        assert lag_of_the_largest(out, AHEAD, doubles[AHEAD]) == (3, False)
+    with out.varying("threshold"):
+        assert correlations(out, LEAST_LEVEL, doubles[LEAST_LEVEL])
+        assert lag_of_the_largest(out, LEAST_LEVEL, doubles[LEAST_LEVEL]) == (0, False)
 
     out.store("correlation", "Correlation", ["Correlation"], "the correlation of two frames")
 
