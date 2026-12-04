@@ -103,11 +103,18 @@
       "output": { "outputOnFailure": true },
       "execution": { "noTestsAction": "error" }
     },
+    {
+      "name": "instrumented",
+      "hidden": true,
+      "inherits": "base",
+      "description": "Leaves the test that the reference values are the generated ones to the default preset: it runs a CMake script, which no instrumentation of the build reaches",
+      "filter": { "exclude": { "name": "^reference_values_are_generated$" } }
+    },
     { "name": "default", "inherits": "base", "configurePreset": "default", "configuration": "Release" },
-    { "name": "asan", "inherits": "base", "configurePreset": "asan", "configuration": "Debug" },
-    { "name": "coverage", "inherits": "base", "configurePreset": "coverage", "configuration": "Debug" },
+    { "name": "asan", "inherits": "instrumented", "configurePreset": "asan", "configuration": "Debug" },
+    { "name": "coverage", "inherits": "instrumented", "configurePreset": "coverage", "configuration": "Debug" },
     { "name": "fuzz", "inherits": "base", "configurePreset": "fuzz", "configuration": "Debug" },
-    { "name": "rtsan", "inherits": "base", "configurePreset": "rtsan", "configuration": "Debug" },
-    { "name": "mutation", "inherits": "base", "configurePreset": "mutation", "configuration": "Debug" }
+    { "name": "rtsan", "inherits": "instrumented", "configurePreset": "rtsan", "configuration": "Debug" },
+    { "name": "mutation", "inherits": "instrumented", "configurePreset": "mutation", "configuration": "Debug" }
   ]
 }
