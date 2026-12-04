@@ -102,13 +102,10 @@ noncomputable def cooccurrenceCorrelation (xs : List ℝ) : ℝ :=
   levelProducts xs (meanRow xs) (meanColumn xs) /
     (Real.sqrt (rowSpread xs (meanRow xs)) * Real.sqrt (columnSpread xs (meanColumn xs)))
 
-section Levels
-
-variable {α : Type*} [Field α] [DecidableEq α]
-
 /-- Each value of a grid of the width given with its partner, the value `rowOffset` rows below
 it and `columnOffset` columns to its right, for the values whose partner is in the grid. -/
-def partners (xs : List α) (width : ℕ) (columnOffset rowOffset : ℤ) : List (α × α) :=
+def partners {α : Type*} [Zero α] (xs : List α) (width : ℕ) (columnOffset rowOffset : ℤ) :
+    List (α × α) :=
   (List.range xs.length).filterMap fun (n : ℕ) =>
     let column : ℤ := ((n % width : ℕ) : ℤ) + columnOffset
     let row : ℤ := ((n / width : ℕ) : ℤ) + rowOffset
@@ -118,8 +115,12 @@ def partners (xs : List α) (width : ℕ) (columnOffset rowOffset : ℤ) : List 
 
 /-- The count of the pairs whose first value is the level `i` and whose second is the level
 `j`. -/
-def pairCount (pairs : List (α × α)) (i j : ℕ) : ℕ :=
+def pairCount {α : Type*} [NatCast α] [DecidableEq α] (pairs : List (α × α)) (i j : ℕ) : ℕ :=
   (pairs.filter fun pair => decide (pair.1 = (i : α) ∧ pair.2 = (j : α))).length
+
+section Levels
+
+variable {α : Type*} [Field α] [DecidableEq α]
 
 /-- The share of the pairs of a value and its partner that have the level `i` and then the
 level `j`. A symmetric count takes each pair in both orders. -/
@@ -273,13 +274,10 @@ private theorem partner_index {n width rows : ℕ} {columnOffset rowOffset : ℤ
   · nlinarith [mul_nonneg hr0 width_nonneg]
   · nlinarith [mul_le_mul_of_nonneg_right (show ((n / width : ℕ) : ℤ) + rowOffset + 1 ≤ (rows : ℤ) by omega) width_nonneg]
 
-section Shift
-
-variable {α : Type*} [Field α]
-
 /-- The pairs of `partners`, from the grid beside itself moved on by the count of the values
 from one to its partner. -/
-def partnersByShift (xs : List α) (width : ℕ) (columnOffset rowOffset : ℤ) : List (α × α) :=
+def partnersByShift {α : Type*} (xs : List α) (width : ℕ) (columnOffset rowOffset : ℤ) :
+    List (α × α) :=
   (((List.range xs.length).drop (-(rowOffset * width + columnOffset)).toNat).zip
       ((xs.drop (-(rowOffset * width + columnOffset)).toNat).zip
         (xs.drop (rowOffset * width + columnOffset).toNat))).filterMap fun entry =>
@@ -289,8 +287,8 @@ def partnersByShift (xs : List α) (width : ℕ) (columnOffset rowOffset : ℤ) 
       some entry.2
     else none
 
-theorem partnersByShift_eq (xs : List α) (width : ℕ) (columnOffset rowOffset : ℤ)
-    (whole : xs.length / width * width = xs.length) :
+theorem partnersByShift_eq {α : Type*} [Zero α] (xs : List α) (width : ℕ)
+    (columnOffset rowOffset : ℤ) (whole : xs.length / width * width = xs.length) :
     partnersByShift xs width columnOffset rowOffset =
       partners xs width columnOffset rowOffset := by
   generalize hshift : rowOffset * (width : ℤ) + columnOffset = shift
@@ -328,12 +326,10 @@ theorem partnersByShift_eq (xs : List α) (width : ℕ) (columnOffset rowOffset 
     congr 3
     omega
 
-end Shift
-
-/-- The co-occurrence matrix of a grid of rationals whose width divides the count of its
-values, from the pairs of `partnersByShift`. -/
-def cooccurrenceMatrixByShift (xs : List ℚ) (width levels : ℕ) (columnOffset rowOffset : ℤ)
-    (symmetric : Bool) : List ℚ :=
+/-- The co-occurrence matrix of a grid whose width divides the count of its values, from the
+pairs of `partnersByShift`. -/
+def cooccurrenceMatrixByShift {α : Type*} [NatCast α] [DecidableEq α] (xs : List α)
+    (width levels : ℕ) (columnOffset rowOffset : ℤ) (symmetric : Bool) : List ℚ :=
   (List.range (levels * levels)).map fun (cell : ℕ) =>
     ((pairCount (partnersByShift xs width columnOffset rowOffset) (cell / levels) (cell % levels) +
         (if symmetric then
@@ -350,6 +346,173 @@ theorem cooccurrenceMatrix_shift (xs : List ℚ) (width levels : ℕ) (columnOff
   unfold cooccurrenceMatrixByShift
   simp only [partnersByShift_eq xs width columnOffset rowOffset whole]
   rfl
+
+/-!
+### The pairs of whole numbers
+
+A level is a whole number, and the pairs of a grid of whole numbers are those of the grid of
+rationals. A pair of levels below the count of levels has a cell of the matrix of its own, the
+first level times the count of levels and the second. The kernel passes over the pairs once,
+adding a power of a base for the cell of each, and reads the count of each cell as a digit of
+the sum.
+-/
+
+theorem partnersByShift_map {α β : Type*} (f : α → β) (xs : List α) (width : ℕ)
+    (columnOffset rowOffset : ℤ) :
+    partnersByShift (xs.map f) width columnOffset rowOffset =
+      (partnersByShift xs width columnOffset rowOffset).map (Prod.map f f) := by
+  unfold partnersByShift
+  rw [List.length_map, ← List.map_drop, ← List.map_drop, List.zip_map, List.zip_map_right,
+    List.filterMap_map, List.map_filterMap]
+  apply List.filterMap_congr
+  intro entry _
+  simp only [Function.comp_apply, Prod.map_fst, Prod.map_snd, id_eq]
+  split <;> rfl
+
+theorem pairCount_natCast (pairs : List (ℕ × ℕ)) (i j : ℕ) :
+    pairCount (pairs.map (Prod.map (↑) (↑)) : List (ℚ × ℚ)) i j = pairCount pairs i j := by
+  have same : (fun pair : ℕ × ℕ => decide (((pair.1 : ℕ) : ℚ) = (i : ℚ) ∧ ((pair.2 : ℕ) : ℚ) = (j : ℚ))) =
+      fun pair => decide (pair.1 = i ∧ pair.2 = j) := by
+    funext pair
+    congr 1
+    exact propext (by exact_mod_cast Iff.rfl)
+  simp only [pairCount, List.filter_map, List.length_map, Function.comp_def, Prod.map_fst,
+    Prod.map_snd, same, Nat.cast_id]
+
+/-- The cell of the matrix of each pair of levels: its first level times the count of levels,
+and its second. -/
+def pairCells (levels : ℕ) (pairs : List (ℕ × ℕ)) : List ℕ :=
+  pairs.map fun pair => pair.1 * levels + pair.2
+
+/-- The pairs of the levels `i` and `j` are those in their cell, when the second level of every
+pair and `j` are below the count of levels. -/
+theorem count_pairCells {levels : ℕ} {pairs : List (ℕ × ℕ)}
+    (below : ∀ pair ∈ pairs, pair.2 < levels) (i : ℕ) {j : ℕ} (hj : j < levels) :
+    (pairCells levels pairs).count (i * levels + j) = pairCount pairs i j := by
+  unfold pairCells pairCount
+  rw [List.count_eq_countP, List.countP_map, List.countP_eq_length_filter]
+  congr 1
+  apply List.filter_congr
+  intro pair member
+  have second := below pair member
+  have positive : 0 < levels := Nat.zero_lt_of_lt hj
+  rw [Bool.eq_iff_iff]
+  simp only [Function.comp_apply, Nat.cast_id, beq_iff_eq, decide_eq_true_iff]
+  constructor
+  · intro same
+    have ofPair : (pair.1 * levels + pair.2) % levels = pair.2 := by
+      rw [Nat.add_comm, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt second]
+    have ofCell : (i * levels + j) % levels = j := by
+      rw [Nat.add_comm, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hj]
+    have seconds : pair.2 = j := by rw [← ofPair, same, ofCell]
+    rw [seconds] at same
+    exact ⟨Nat.eq_of_mul_eq_mul_right positive (Nat.add_right_cancel same), seconds⟩
+  · rintro ⟨first, seconds⟩
+    rw [first, seconds]
+
+private theorem sum_pow_split (base c : ℕ) (cells : List ℕ) :
+    (cells.map (base ^ ·)).sum =
+      ((cells.filter (· < c)).map (base ^ ·)).sum +
+        base ^ c * (cells.count c +
+          base * ((cells.filter (c < ·)).map fun x => base ^ (x - c - 1)).sum) := by
+  induction cells with
+  | nil => simp
+  | cons x rest ih =>
+    rw [List.map_cons, List.sum_cons, ih]
+    rcases Nat.lt_trichotomy x c with below | same | above
+    · have notAbove : ¬c < x := Nat.lt_asymm below
+      have differs : x ≠ c := Nat.ne_of_lt below
+      simp only [List.filter_cons, below, notAbove, decide_true, decide_false, ↓reduceIte,
+        List.map_cons, List.sum_cons, List.count_cons, beq_iff_eq, differs, Bool.false_eq_true]
+      ring
+    · subst same
+      simp only [List.filter_cons, Nat.lt_irrefl, decide_false, ↓reduceIte, List.count_cons,
+        beq_self_eq_true, Bool.false_eq_true]
+      ring
+    · have notBelow : ¬x < c := Nat.lt_asymm above
+      have differs : x ≠ c := Nat.ne_of_gt above
+      have power : base ^ x = base ^ c * (base * base ^ (x - c - 1)) := by
+        rw [← pow_succ', ← pow_add]
+        congr 1
+        omega
+      simp only [List.filter_cons, above, notBelow, decide_true, decide_false, ↓reduceIte,
+        List.map_cons, List.sum_cons, List.count_cons, beq_iff_eq, differs, Bool.false_eq_true]
+      rw [power]
+      ring
+
+/-- The sum of a power of a base for each cell has the count of a cell as its digit at that
+cell, when the base is above the count of the cells. -/
+theorem digit_sum_pow {base : ℕ} (cells : List ℕ) (short : cells.length < base) (c : ℕ) :
+    (cells.map (base ^ ·)).sum / base ^ c % base = cells.count c := by
+  have positive : 0 < base := Nat.zero_lt_of_lt short
+  have power : 0 < base ^ c := Nat.pow_pos positive
+  have low : ((cells.filter (· < c)).map (base ^ ·)).sum < base ^ c := by
+    rcases Nat.eq_zero_or_pos c with rfl | hc
+    · simp
+    · calc ((cells.filter (· < c)).map (base ^ ·)).sum
+          ≤ ((cells.filter (· < c)).map (base ^ ·)).length • base ^ (c - 1) := by
+            apply List.sum_le_length_nsmul
+            intro value member
+            obtain ⟨x, hx, rfl⟩ := List.mem_map.mp member
+            have less : x < c := by simpa using (List.mem_filter.mp hx).2
+            exact Nat.pow_le_pow_right positive (by omega)
+        _ ≤ cells.length * base ^ (c - 1) := by
+            rw [List.length_map, smul_eq_mul]
+            exact Nat.mul_le_mul_right _ (List.length_filter_le _ _)
+        _ < base * base ^ (c - 1) := Nat.mul_lt_mul_of_pos_right short (Nat.pow_pos positive)
+        _ = base ^ c := by
+            rw [← pow_succ']
+            congr 1
+            omega
+  rw [sum_pow_split base c cells, Nat.add_mul_div_left _ _ power, Nat.div_eq_of_lt low,
+    Nat.zero_add, Nat.add_mul_mod_self_left]
+  exact Nat.mod_eq_of_lt (lt_of_le_of_lt List.count_le_length short)
+
+/-- A co-occurrence matrix from the sum of a power of a base for the cell of each pair, whose
+digit at a cell is the count of the pairs in it. `count` is the count of the values of the
+grid. -/
+def cooccurrenceMatrixOfDigits (packed base count width levels : ℕ) (columnOffset rowOffset : ℤ)
+    (symmetric : Bool) : List ℚ :=
+  (List.range (levels * levels)).map fun (cell : ℕ) =>
+    ((packed / base ^ cell % base +
+        (if symmetric then packed / base ^ (cell % levels * levels + cell / levels) % base
+        else 0) : ℕ) : ℚ) /
+      (((if symmetric then 2 else 1) * (width - columnOffset.natAbs) *
+        (count / width - rowOffset.natAbs) : ℕ) : ℚ)
+
+/-- The co-occurrence matrix of a grid of levels, each a whole number below the count of
+levels, whose width divides the count of its values: `packed` is the sum of a power of a base
+above the count of the pairs for the cell of each pair. -/
+theorem cooccurrenceMatrix_digits (xs : List ℚ) (width levels : ℕ)
+    (columnOffset rowOffset : ℤ) (symmetric : Bool) {base packed : ℕ}
+    (wholeLevels : xs = (xs.map fun x : ℚ => x.num.toNat).map (↑))
+    (whole : xs.length / width * width = xs.length)
+    (below : ∀ pair ∈ partnersByShift (xs.map fun x : ℚ => x.num.toNat) width columnOffset
+      rowOffset, pair.2 < levels)
+    (short : (partnersByShift (xs.map fun x : ℚ => x.num.toNat) width columnOffset
+      rowOffset).length < base)
+    (sum : ((pairCells levels (partnersByShift (xs.map fun x : ℚ => x.num.toNat) width
+      columnOffset rowOffset)).map (base ^ ·)).sum = packed) :
+    cooccurrenceMatrix (xs.map (↑) : List ℝ) width levels columnOffset rowOffset symmetric =
+      (cooccurrenceMatrixOfDigits packed base xs.length width levels columnOffset rowOffset
+        symmetric).map (↑) := by
+  rw [cooccurrenceMatrix_shift _ _ _ _ _ _ whole]
+  congr 1
+  generalize xs.map (fun x : ℚ => x.num.toNat) = Xs at wholeLevels below short sum ⊢
+  subst wholeLevels sum
+  unfold cooccurrenceMatrixByShift cooccurrenceMatrixOfDigits
+  simp only [partnersByShift_map, pairCount_natCast, List.length_map]
+  refine List.map_congr_left fun cell member => ?_
+  have inside : cell < levels * levels := List.mem_range.mp member
+  have positive : 0 < levels := Nat.pos_of_ne_zero fun zero => by simp [zero] at inside
+  have row : cell / levels < levels := Nat.div_lt_of_lt_mul inside
+  have column : cell % levels < levels := Nat.mod_lt _ positive
+  have here : cell = cell / levels * levels + cell % levels := (Nat.div_add_mod' cell levels).symm
+  have cells : (pairCells levels (partnersByShift Xs width columnOffset rowOffset)).length < base := by
+    rw [pairCells, List.length_map]
+    exact short
+  rw [digit_sum_pow _ cells, digit_sum_pow _ cells, ← count_pairCells below (cell / levels) column,
+    ← count_pairCells below (cell % levels) row, ← here]
 
 theorem meanRow_cast (xs : List ℚ) : meanRow (xs.map (↑) : List ℝ) = ((meanRow xs : ℚ) : ℝ) := by
   unfold meanRow

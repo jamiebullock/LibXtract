@@ -9,91 +9,47 @@
   "records": [
     {
       "feature": "cooccurrence_contrast",
-      "data": "matrix_of_3_rows_with_a_zero",
+      "data": "positive_1024_seed_1",
+      "varies": "nothing",
       "expected": [
-        0.96875
-      ],
-      "tolerance": {
-        "relative": 0.0,
-        "reason": "no rounding: the values sum to 16, and every share, every product and every sum of the products is a double, so each division, each multiplication and each addition is exact; the expected value is exact"
-      },
-      "call": "theorem XtractSpec.Records.cooccurrence_contrast_matrix_of_3_rows_with_a_zero"
-    },
-    {
-      "feature": "angular_second_moment",
-      "data": "matrix_of_3_rows_with_a_zero",
-      "expected": [
-        0.158203125
-      ],
-      "tolerance": {
-        "relative": 0.0,
-        "reason": "no rounding: the values sum to 16, and every share, every square and every sum of the squares is a double, so each division, each multiplication and each addition is exact; the expected value is exact"
-      },
-      "call": "theorem XtractSpec.Records.angular_second_moment_matrix_of_3_rows_with_a_zero"
-    },
-    {
-      "feature": "inverse_difference_moment",
-      "data": "matrix_of_3_rows_with_a_zero",
-      "expected": [
-        0.703125
-      ],
-      "tolerance": {
-        "relative": 0.0,
-        "reason": "no rounding: the values sum to 16, and every share, every quotient and every sum of the quotients is a double, so each division and each addition is exact; the expected value is exact"
-      },
-      "call": "theorem XtractSpec.Records.inverse_difference_moment_matrix_of_3_rows_with_a_zero"
-    },
-    {
-      "feature": "cooccurrence_contrast",
-      "data": "matrix_of_32_rows_cycle",
-      "expected": [
-        170.44444444444446
+        173.42948753812644
       ],
       "tolerance": {
         "relative": 2.28e-13,
         "reason": "2050 roundings, each within 2^-53 relatively: the N - 1 additions of the values, of one sign, in any order, which every share has in common; the division of a value by their sum and the two multiplications by the difference of its row and its column, in every term; the N - 1 additions of the terms, of one sign, in any order; and the expected value"
       },
-      "call": "theorem XtractSpec.Records.cooccurrence_contrast_matrix_of_32_rows_cycle"
+      "call": "theorem XtractSpec.Records.cooccurrence_contrast_positive_1024_seed_1"
     },
     {
       "feature": "angular_second_moment",
-      "data": "matrix_of_32_rows_cycle",
+      "data": "positive_1024_seed_1",
+      "varies": "nothing",
       "expected": [
-        0.0012297453703703704
+        0.001294286847314289
       ],
       "tolerance": {
         "relative": 3.42e-13,
         "reason": "3073 roundings, each within 2^-53 relatively: the N - 1 additions of the values, of one sign, in any order, which every share has in common, and the division of a value by their sum, all of which the square of a share counts twice; the square, in every term; the N - 1 additions of the terms, in any order; and the expected value"
       },
-      "call": "theorem XtractSpec.Records.angular_second_moment_matrix_of_32_rows_cycle"
+      "call": "theorem XtractSpec.Records.angular_second_moment_positive_1024_seed_1"
     },
     {
       "feature": "inverse_difference_moment",
-      "data": "matrix_of_32_rows_cycle",
+      "data": "positive_1024_seed_1",
+      "varies": "nothing",
       "expected": [
-        0.09009355236112154
+        0.08813044002732227
       ],
       "tolerance": {
         "relative": 2.28e-13,
         "reason": "2049 roundings, each within 2^-53 relatively: the N - 1 additions of the values, of one sign, in any order, which every share has in common; the division of a value by their sum and the division by 1 and the square of the difference of its row and its column, which is a whole number, in every term; the N - 1 additions of the terms, of one sign, in any order; and the expected value"
       },
-      "call": "theorem XtractSpec.Records.inverse_difference_moment_matrix_of_32_rows_cycle"
-    },
-    {
-      "feature": "cooccurrence_correlation",
-      "data": "matrix_of_3_rows_with_a_zero",
-      "expected": [
-        0.21726496913195636
-      ],
-      "tolerance": {
-        "relative": 5.56e-16,
-        "reason": "5 roundings, each within 2^-53 relatively: the two square roots, their product and the division; the values sum to 16, and the exact result of each of the library's operations before them is a double; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.cooccurrence_correlation_matrix_of_3_rows_with_a_zero"
+      "call": "theorem XtractSpec.Records.inverse_difference_moment_positive_1024_seed_1"
     },
     {
       "feature": "cooccurrence_correlation",
       "data": "matrix_of_32_rows_with_a_ridge",
+      "varies": "nothing",
       "expected": [
         0.48947768762677485
       ],
@@ -104,29 +60,466 @@
       "call": "theorem XtractSpec.Records.cooccurrence_correlation_matrix_of_32_rows_with_a_ridge"
     },
     {
+      "feature": "cooccurrence_contrast",
+      "data": "constant_1024",
+      "varies": "constant",
+      "expected": [
+        170.5
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the values sum to a double, and every share, every product and every sum of the products is a double, so each division, each multiplication and each addition is exact; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.cooccurrence_contrast_constant_1024"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "constant_1024",
+      "varies": "constant",
+      "expected": [
+        0.0009765625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the values sum to a double, and every share, every square and every sum of the squares is a double, so each division, each multiplication and each addition is exact; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.angular_second_moment_constant_1024"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "constant_1024",
+      "varies": "constant",
+      "expected": [
+        0.09000437489647521
+      ],
+      "tolerance": {
+        "relative": 2.28e-13,
+        "reason": "2049 roundings, each within 2^-53 relatively: the N - 1 additions of the values, of one sign, in any order, which every share has in common; the division of a value by their sum and the division by 1 and the square of the difference of its row and its column, which is a whole number, in every term; the N - 1 additions of the terms, of one sign, in any order; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.inverse_difference_moment_constant_1024"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "constant_1024",
+      "varies": "constant",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the sum of the products about the two means is zero, and the exact result of each of the library's operations before the division is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.cooccurrence_correlation_constant_1024"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "matrix_of_2_rows",
+      "varies": "count_small",
+      "expected": [
+        0.3125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the values sum to a double, and every share, every product and every sum of the products is a double, so each division, each multiplication and each addition is exact; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.cooccurrence_contrast_matrix_of_2_rows"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "matrix_of_2_rows",
+      "varies": "count_small",
+      "expected": [
+        0.2890625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the values sum to a double, and every share, every square and every sum of the squares is a double, so each division, each multiplication and each addition is exact; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.angular_second_moment_matrix_of_2_rows"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "matrix_of_2_rows",
+      "varies": "count_small",
+      "expected": [
+        0.84375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the values sum to a double, and every share, every quotient and every sum of the quotients is a double, so each division and each addition is exact; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.inverse_difference_moment_matrix_of_2_rows"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "matrix_of_2_rows",
+      "varies": "count_small",
+      "expected": [
+        0.37796447300922725
+      ],
+      "tolerance": {
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: the two square roots, their product and the division; the exact result of each of the library's operations before them is a double; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.cooccurrence_correlation_matrix_of_2_rows"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "matrix_of_3_rows_with_a_zero",
+      "varies": "count_small",
+      "expected": [
+        0.96875
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the values sum to a double, and every share, every product and every sum of the products is a double, so each division, each multiplication and each addition is exact; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.cooccurrence_contrast_matrix_of_3_rows_with_a_zero"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "matrix_of_3_rows_with_a_zero",
+      "varies": "count_small",
+      "expected": [
+        0.158203125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the values sum to a double, and every share, every square and every sum of the squares is a double, so each division, each multiplication and each addition is exact; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.angular_second_moment_matrix_of_3_rows_with_a_zero"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "matrix_of_3_rows_with_a_zero",
+      "varies": "count_small",
+      "expected": [
+        0.703125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the values sum to a double, and every share, every quotient and every sum of the quotients is a double, so each division and each addition is exact; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.inverse_difference_moment_matrix_of_3_rows_with_a_zero"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "matrix_of_3_rows_with_a_zero",
+      "varies": "count_small",
+      "expected": [
+        0.21726496913195636
+      ],
+      "tolerance": {
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: the two square roots, their product and the division; the exact result of each of the library's operations before them is a double; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.cooccurrence_correlation_matrix_of_3_rows_with_a_zero"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "one_value",
+      "varies": "count_least",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the values sum to a double, and every share, every product and every sum of the products is a double, so each division, each multiplication and each addition is exact; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.cooccurrence_contrast_one_value"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "one_value",
+      "varies": "count_least",
+      "expected": [
+        1.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the values sum to a double, and every share, every square and every sum of the squares is a double, so each division, each multiplication and each addition is exact; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.angular_second_moment_one_value"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "one_value",
+      "varies": "count_least",
+      "expected": [
+        1.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the values sum to a double, and every share, every quotient and every sum of the quotients is a double, so each division and each addition is exact; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.inverse_difference_moment_one_value"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "positive_4096_seed_3",
+      "varies": "count_large",
+      "expected": [
+        688.6963422299995
+      ],
+      "tolerance": {
+        "relative": 9.1e-13,
+        "reason": "8194 roundings, each within 2^-53 relatively: the N - 1 additions of the values, of one sign, in any order, which every share has in common; the division of a value by their sum and the two multiplications by the difference of its row and its column, in every term; the N - 1 additions of the terms, of one sign, in any order; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.cooccurrence_contrast_positive_4096_seed_3"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "positive_4096_seed_3",
+      "varies": "count_large",
+      "expected": [
+        0.000324145309518168
+      ],
+      "tolerance": {
+        "relative": 1.37e-12,
+        "reason": "12289 roundings, each within 2^-53 relatively: the N - 1 additions of the values, of one sign, in any order, which every share has in common, and the division of a value by their sum, all of which the square of a share counts twice; the square, in every term; the N - 1 additions of the terms, in any order; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.angular_second_moment_positive_4096_seed_3"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "positive_4096_seed_3",
+      "varies": "count_large",
+      "expected": [
+        0.0458571166196695
+      ],
+      "tolerance": {
+        "relative": 9.1e-13,
+        "reason": "8193 roundings, each within 2^-53 relatively: the N - 1 additions of the values, of one sign, in any order, which every share has in common; the division of a value by their sum and the division by 1 and the square of the difference of its row and its column, which is a whole number, in every term; the N - 1 additions of the terms, of one sign, in any order; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.inverse_difference_moment_positive_4096_seed_3"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "positive_4096_seed_3",
+      "varies": "count_large",
+      "expected": [
+        -0.003922149175397208
+      ],
+      "tolerance": {
+        "relative": 3.59e-10,
+        "reason": "3227577 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 3227572 times its rounding; the two square roots, their product and the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.cooccurrence_correlation_positive_4096_seed_3"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "levels_1024_seed_20",
+      "arguments": {
+        "width": 32,
+        "levels": 8,
+        "column_offset": 1,
+        "row_offset": 0,
+        "symmetric": 1
+      },
+      "varies": "nothing",
+      "expected": [
+        0.011088709677419355,
+        0.014616935483870967,
+        0.01663306451612903,
+        0.014616935483870967,
+        0.012600806451612902,
+        0.019153225806451613,
+        0.014112903225806451,
+        0.017137096774193547,
+        0.014616935483870967,
+        0.014112903225806451,
+        0.013608870967741936,
+        0.012600806451612902,
+        0.018145161290322582,
+        0.014616935483870967,
+        0.013608870967741936,
+        0.018145161290322582,
+        0.01663306451612903,
+        0.013608870967741936,
+        0.012096774193548387,
+        0.018649193548387098,
+        0.011088709677419355,
+        0.017641129032258066,
+        0.014616935483870967,
+        0.020161290322580645,
+        0.014616935483870967,
+        0.012600806451612902,
+        0.018649193548387098,
+        0.020161290322580645,
+        0.020161290322580645,
+        0.015625,
+        0.016129032258064516,
+        0.016129032258064516,
+        0.012600806451612902,
+        0.018145161290322582,
+        0.011088709677419355,
+        0.020161290322580645,
+        0.018145161290322582,
+        0.017641129032258066,
+        0.011088709677419355,
+        0.014616935483870967,
+        0.019153225806451613,
+        0.014616935483870967,
+        0.017641129032258066,
+        0.015625,
+        0.017641129032258066,
+        0.009072580645161291,
+        0.014112903225806451,
+        0.01965725806451613,
+        0.014112903225806451,
+        0.013608870967741936,
+        0.014616935483870967,
+        0.016129032258064516,
+        0.011088709677419355,
+        0.014112903225806451,
+        0.012096774193548387,
+        0.017641129032258066,
+        0.017137096774193547,
+        0.018145161290322582,
+        0.020161290322580645,
+        0.016129032258064516,
+        0.014616935483870967,
+        0.01965725806451613,
+        0.017641129032258066,
+        0.014112903225806451
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division of a count, which is a whole number, by the 1984 pairs; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.cooccurrence_matrix_levels_1024_seed_20"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "levels_of_32_rows_at_one_level",
+      "arguments": {
+        "width": 32,
+        "levels": 8,
+        "column_offset": 1,
+        "row_offset": 0,
+        "symmetric": 1
+      },
+      "varies": "constant",
+      "expected": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: a count is a whole number and each quotient by the 1984 pairs is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.cooccurrence_matrix_levels_of_32_rows_at_one_level"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "levels_of_1_row_of_2",
+      "arguments": {
+        "width": 2,
+        "levels": 2,
+        "column_offset": 1,
+        "row_offset": 0,
+        "symmetric": 1
+      },
+      "varies": "count_small",
+      "expected": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: a count is a whole number and each quotient by the 2 pairs is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.cooccurrence_matrix_levels_of_1_row_of_2"
+    },
+    {
       "feature": "cooccurrence_matrix",
       "data": "levels_of_5_rows_of_5",
       "arguments": {
         "width": 5,
         "levels": 3,
-        "column_offset": -1,
-        "row_offset": 1,
-        "symmetric": 0
+        "column_offset": 1,
+        "row_offset": 0,
+        "symmetric": 1
       },
+      "varies": "count_small",
       "expected": [
-        0.0625,
-        0.25,
-        0.0,
+        0.1,
+        0.1,
         0.125,
-        0.0625,
-        0.1875,
-        0.1875,
-        0.0,
-        0.125
+        0.1,
+        0.15,
+        0.125,
+        0.125,
+        0.125,
+        0.05
       ],
       "tolerance": {
-        "relative": 0.0,
-        "reason": "no rounding: a count is a whole number and there are 16 pairs, a power of two, so each division is exact; the expected value is exact"
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division of a count, which is a whole number, by the 40 pairs; and the expected value"
       },
       "call": "theorem XtractSpec.Records.cooccurrence_matrix_levels_of_5_rows_of_5"
     },
@@ -136,33 +529,595 @@
       "arguments": {
         "width": 32,
         "levels": 4,
-        "column_offset": 2,
-        "row_offset": 1,
+        "column_offset": 1,
+        "row_offset": 0,
         "symmetric": 1
       },
+      "varies": "count_small",
       "expected": [
         0.0,
-        0.08333333333333333,
-        0.0,
-        0.08333333333333333,
-        0.08333333333333333,
-        0.16666666666666666,
-        0.16666666666666666,
-        0.08333333333333333,
-        0.0,
         0.16666666666666666,
         0.0,
         0.0,
-        0.08333333333333333,
-        0.08333333333333333,
+        0.16666666666666666,
+        0.17204301075268819,
+        0.08064516129032258,
+        0.08064516129032258,
         0.0,
+        0.08064516129032258,
+        0.0,
+        0.08602150537634409,
+        0.0,
+        0.08064516129032258,
+        0.08602150537634409,
         0.0
       ],
       "tolerance": {
         "relative": 2.23e-16,
-        "reason": "2 roundings, each within 2^-53 relatively: the division of a count, which is a whole number, by the 1740 pairs; and the expected value"
+        "reason": "2 roundings, each within 2^-53 relatively: the division of a count, which is a whole number, by the 1860 pairs; and the expected value"
       },
       "call": "theorem XtractSpec.Records.cooccurrence_matrix_levels_of_30_rows_cycle"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "levels_4096_seed_21",
+      "arguments": {
+        "width": 64,
+        "levels": 8,
+        "column_offset": 1,
+        "row_offset": 0,
+        "symmetric": 1
+      },
+      "varies": "count_large",
+      "expected": [
+        0.019345238095238096,
+        0.016493055555555556,
+        0.01488095238095238,
+        0.014260912698412698,
+        0.016617063492063492,
+        0.01847718253968254,
+        0.016741071428571428,
+        0.015128968253968254,
+        0.016493055555555556,
+        0.016617063492063492,
+        0.015004960317460318,
+        0.015625,
+        0.017609126984126984,
+        0.014260912698412698,
+        0.015376984126984126,
+        0.015004960317460318,
+        0.01488095238095238,
+        0.015004960317460318,
+        0.016617063492063492,
+        0.013020833333333334,
+        0.016121031746031748,
+        0.013392857142857142,
+        0.015004960317460318,
+        0.015997023809523808,
+        0.014260912698412698,
+        0.015625,
+        0.013020833333333334,
+        0.018105158730158732,
+        0.014756944444444444,
+        0.015004960317460318,
+        0.016741071428571428,
+        0.014136904761904762,
+        0.016617063492063492,
+        0.017609126984126984,
+        0.016121031746031748,
+        0.014756944444444444,
+        0.019097222222222224,
+        0.014756944444444444,
+        0.015873015873015872,
+        0.01636904761904762,
+        0.01847718253968254,
+        0.014260912698412698,
+        0.013392857142857142,
+        0.015004960317460318,
+        0.014756944444444444,
+        0.017361111111111112,
+        0.015376984126984126,
+        0.014260912698412698,
+        0.016741071428571428,
+        0.015376984126984126,
+        0.015004960317460318,
+        0.016741071428571428,
+        0.015873015873015872,
+        0.015376984126984126,
+        0.01488095238095238,
+        0.014508928571428572,
+        0.015128968253968254,
+        0.015004960317460318,
+        0.015997023809523808,
+        0.014136904761904762,
+        0.01636904761904762,
+        0.014260912698412698,
+        0.014508928571428572,
+        0.01636904761904762
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division of a count, which is a whole number, by the 8064 pairs; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.cooccurrence_matrix_levels_4096_seed_21"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "levels_1024_seed_20",
+      "arguments": {
+        "width": 32,
+        "levels": 8,
+        "column_offset": 2,
+        "row_offset": 0,
+        "symmetric": 1
+      },
+      "varies": "setting",
+      "setting": "column_offset",
+      "expected": [
+        0.0125,
+        0.014583333333333334,
+        0.015625,
+        0.011979166666666667,
+        0.016666666666666666,
+        0.019270833333333334,
+        0.0109375,
+        0.018229166666666668,
+        0.014583333333333334,
+        0.010416666666666666,
+        0.015625,
+        0.0171875,
+        0.011458333333333333,
+        0.013541666666666667,
+        0.0125,
+        0.022916666666666665,
+        0.015625,
+        0.015625,
+        0.013541666666666667,
+        0.020833333333333332,
+        0.016145833333333335,
+        0.0140625,
+        0.018229166666666668,
+        0.0125,
+        0.011979166666666667,
+        0.0171875,
+        0.020833333333333332,
+        0.023958333333333335,
+        0.014583333333333334,
+        0.014583333333333334,
+        0.019270833333333334,
+        0.015104166666666667,
+        0.016666666666666666,
+        0.011458333333333333,
+        0.016145833333333335,
+        0.014583333333333334,
+        0.015625,
+        0.0171875,
+        0.014583333333333334,
+        0.0171875,
+        0.019270833333333334,
+        0.013541666666666667,
+        0.0140625,
+        0.014583333333333334,
+        0.0171875,
+        0.013541666666666667,
+        0.014583333333333334,
+        0.017708333333333333,
+        0.0109375,
+        0.0125,
+        0.018229166666666668,
+        0.019270833333333334,
+        0.014583333333333334,
+        0.014583333333333334,
+        0.00625,
+        0.015104166666666667,
+        0.018229166666666668,
+        0.022916666666666665,
+        0.0125,
+        0.015104166666666667,
+        0.0171875,
+        0.017708333333333333,
+        0.015104166666666667,
+        0.019791666666666666
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division of a count, which is a whole number, by the 1920 pairs; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.cooccurrence_matrix_levels_1024_seed_20_with_column_offset_2"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "levels_1024_seed_20",
+      "arguments": {
+        "width": 32,
+        "levels": 8,
+        "column_offset": -1,
+        "row_offset": 0,
+        "symmetric": 1
+      },
+      "varies": "setting",
+      "setting": "column_offset",
+      "expected": [
+        0.011088709677419355,
+        0.014616935483870967,
+        0.01663306451612903,
+        0.014616935483870967,
+        0.012600806451612902,
+        0.019153225806451613,
+        0.014112903225806451,
+        0.017137096774193547,
+        0.014616935483870967,
+        0.014112903225806451,
+        0.013608870967741936,
+        0.012600806451612902,
+        0.018145161290322582,
+        0.014616935483870967,
+        0.013608870967741936,
+        0.018145161290322582,
+        0.01663306451612903,
+        0.013608870967741936,
+        0.012096774193548387,
+        0.018649193548387098,
+        0.011088709677419355,
+        0.017641129032258066,
+        0.014616935483870967,
+        0.020161290322580645,
+        0.014616935483870967,
+        0.012600806451612902,
+        0.018649193548387098,
+        0.020161290322580645,
+        0.020161290322580645,
+        0.015625,
+        0.016129032258064516,
+        0.016129032258064516,
+        0.012600806451612902,
+        0.018145161290322582,
+        0.011088709677419355,
+        0.020161290322580645,
+        0.018145161290322582,
+        0.017641129032258066,
+        0.011088709677419355,
+        0.014616935483870967,
+        0.019153225806451613,
+        0.014616935483870967,
+        0.017641129032258066,
+        0.015625,
+        0.017641129032258066,
+        0.009072580645161291,
+        0.014112903225806451,
+        0.01965725806451613,
+        0.014112903225806451,
+        0.013608870967741936,
+        0.014616935483870967,
+        0.016129032258064516,
+        0.011088709677419355,
+        0.014112903225806451,
+        0.012096774193548387,
+        0.017641129032258066,
+        0.017137096774193547,
+        0.018145161290322582,
+        0.020161290322580645,
+        0.016129032258064516,
+        0.014616935483870967,
+        0.01965725806451613,
+        0.017641129032258066,
+        0.014112903225806451
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division of a count, which is a whole number, by the 1984 pairs; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.cooccurrence_matrix_levels_1024_seed_20_with_column_offset_minus_1"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "levels_of_5_rows_of_5",
+      "arguments": {
+        "width": 5,
+        "levels": 3,
+        "column_offset": 4,
+        "row_offset": 0,
+        "symmetric": 1
+      },
+      "varies": "setting",
+      "setting": "column_offset",
+      "expected": [
+        0.2,
+        0.0,
+        0.1,
+        0.0,
+        0.2,
+        0.1,
+        0.1,
+        0.1,
+        0.2
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division of a count, which is a whole number, by the 10 pairs; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.cooccurrence_matrix_levels_of_5_rows_of_5_with_column_offset_4"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "levels_1024_seed_20",
+      "arguments": {
+        "width": 32,
+        "levels": 8,
+        "column_offset": 1,
+        "row_offset": 1,
+        "symmetric": 1
+      },
+      "varies": "setting",
+      "setting": "row_offset",
+      "expected": [
+        0.008324661810613945,
+        0.015608740894901144,
+        0.019250780437044746,
+        0.01768990634755463,
+        0.015088449531737774,
+        0.019250780437044746,
+        0.009885535900104058,
+        0.015608740894901144,
+        0.015608740894901144,
+        0.012486992715920915,
+        0.01768990634755463,
+        0.012486992715920915,
+        0.016129032258064516,
+        0.012486992715920915,
+        0.014568158168574402,
+        0.019250780437044746,
+        0.019250780437044746,
+        0.01768990634755463,
+        0.018730489073881373,
+        0.01716961498439126,
+        0.013007284079084287,
+        0.014568158168574402,
+        0.010926118626430802,
+        0.012486992715920915,
+        0.01768990634755463,
+        0.012486992715920915,
+        0.01716961498439126,
+        0.021852237252861603,
+        0.011446409989594173,
+        0.015608740894901144,
+        0.01664932362122789,
+        0.019771071800208116,
+        0.015088449531737774,
+        0.016129032258064516,
+        0.013007284079084287,
+        0.011446409989594173,
+        0.018730489073881373,
+        0.016129032258064516,
+        0.016129032258064516,
+        0.01664932362122789,
+        0.019250780437044746,
+        0.012486992715920915,
+        0.014568158168574402,
+        0.015608740894901144,
+        0.016129032258064516,
+        0.012486992715920915,
+        0.016129032258064516,
+        0.02081165452653486,
+        0.009885535900104058,
+        0.014568158168574402,
+        0.010926118626430802,
+        0.01664932362122789,
+        0.016129032258064516,
+        0.016129032258064516,
+        0.012486992715920915,
+        0.015608740894901144,
+        0.015608740894901144,
+        0.019250780437044746,
+        0.012486992715920915,
+        0.019771071800208116,
+        0.01664932362122789,
+        0.02081165452653486,
+        0.015608740894901144,
+        0.018730489073881373
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division of a count, which is a whole number, by the 1922 pairs; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.cooccurrence_matrix_levels_1024_seed_20_with_row_offset_1"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "levels_1024_seed_20",
+      "arguments": {
+        "width": 32,
+        "levels": 8,
+        "column_offset": 1,
+        "row_offset": -1,
+        "symmetric": 1
+      },
+      "varies": "setting",
+      "setting": "row_offset",
+      "expected": [
+        0.011446409989594173,
+        0.014568158168574402,
+        0.02081165452653486,
+        0.01716961498439126,
+        0.011446409989594173,
+        0.01404786680541103,
+        0.01768990634755463,
+        0.01404786680541103,
+        0.014568158168574402,
+        0.014568158168574402,
+        0.012486992715920915,
+        0.01716961498439126,
+        0.01664932362122789,
+        0.016129032258064516,
+        0.011446409989594173,
+        0.01768990634755463,
+        0.02081165452653486,
+        0.012486992715920915,
+        0.014568158168574402,
+        0.019771071800208116,
+        0.014568158168574402,
+        0.012486992715920915,
+        0.010926118626430802,
+        0.018210197710718003,
+        0.01716961498439126,
+        0.01716961498439126,
+        0.019771071800208116,
+        0.011446409989594173,
+        0.016129032258064516,
+        0.012486992715920915,
+        0.016129032258064516,
+        0.022372528616024973,
+        0.011446409989594173,
+        0.01664932362122789,
+        0.014568158168574402,
+        0.016129032258064516,
+        0.01664932362122789,
+        0.018210197710718003,
+        0.013527575442247659,
+        0.016129032258064516,
+        0.01404786680541103,
+        0.016129032258064516,
+        0.012486992715920915,
+        0.012486992715920915,
+        0.018210197710718003,
+        0.021852237252861603,
+        0.013007284079084287,
+        0.018730489073881373,
+        0.01768990634755463,
+        0.011446409989594173,
+        0.010926118626430802,
+        0.016129032258064516,
+        0.013527575442247659,
+        0.013007284079084287,
+        0.011446409989594173,
+        0.018730489073881373,
+        0.01404786680541103,
+        0.01768990634755463,
+        0.018210197710718003,
+        0.022372528616024973,
+        0.016129032258064516,
+        0.018730489073881373,
+        0.018730489073881373,
+        0.012486992715920915
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division of a count, which is a whole number, by the 1922 pairs; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.cooccurrence_matrix_levels_1024_seed_20_with_row_offset_minus_1"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "levels_of_5_rows_of_5",
+      "arguments": {
+        "width": 5,
+        "levels": 3,
+        "column_offset": 1,
+        "row_offset": 4,
+        "symmetric": 1
+      },
+      "varies": "setting",
+      "setting": "row_offset",
+      "expected": [
+        0.0,
+        0.25,
+        0.0,
+        0.25,
+        0.25,
+        0.0,
+        0.0,
+        0.0,
+        0.25
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: a count is a whole number and each quotient by the 8 pairs is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.cooccurrence_matrix_levels_of_5_rows_of_5_with_row_offset_4"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "levels_1024_seed_20",
+      "arguments": {
+        "width": 32,
+        "levels": 8,
+        "column_offset": 1,
+        "row_offset": 0,
+        "symmetric": 0
+      },
+      "varies": "setting",
+      "setting": "symmetric",
+      "expected": [
+        0.011088709677419355,
+        0.014112903225806451,
+        0.012096774193548387,
+        0.015120967741935484,
+        0.015120967741935484,
+        0.025201612903225805,
+        0.01310483870967742,
+        0.01310483870967742,
+        0.015120967741935484,
+        0.014112903225806451,
+        0.014112903225806451,
+        0.010080645161290322,
+        0.016129032258064516,
+        0.014112903225806451,
+        0.015120967741935484,
+        0.021169354838709676,
+        0.021169354838709676,
+        0.01310483870967742,
+        0.012096774193548387,
+        0.021169354838709676,
+        0.01310483870967742,
+        0.018145161290322582,
+        0.011088709677419355,
+        0.016129032258064516,
+        0.014112903225806451,
+        0.015120967741935484,
+        0.016129032258064516,
+        0.020161290322580645,
+        0.017137096774193547,
+        0.018145161290322582,
+        0.018145161290322582,
+        0.015120967741935484,
+        0.010080645161290322,
+        0.020161290322580645,
+        0.009072580645161291,
+        0.023185483870967742,
+        0.018145161290322582,
+        0.016129032258064516,
+        0.010080645161290322,
+        0.015120967741935484,
+        0.01310483870967742,
+        0.015120967741935484,
+        0.017137096774193547,
+        0.01310483870967742,
+        0.019153225806451613,
+        0.009072580645161291,
+        0.018145161290322582,
+        0.023185483870967742,
+        0.015120967741935484,
+        0.012096774193548387,
+        0.018145161290322582,
+        0.014112903225806451,
+        0.012096774193548387,
+        0.010080645161290322,
+        0.012096774193548387,
+        0.020161290322580645,
+        0.021169354838709676,
+        0.015120967741935484,
+        0.024193548387096774,
+        0.017137096774193547,
+        0.014112903225806451,
+        0.016129032258064516,
+        0.015120967741935484,
+        0.014112903225806451
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division of a count, which is a whole number, by the 992 pairs; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.cooccurrence_matrix_levels_1024_seed_20_with_symmetric_0"
     }
   ]
 }

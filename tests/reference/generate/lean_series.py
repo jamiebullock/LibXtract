@@ -49,7 +49,8 @@ difference, which has no result at a series of one sign, has a tone of 22
 periods in 1024 values: 0.9 times a sine of a period of 46.5 values, 0.3
 times a sine of half that period and 0.05 times a sine of a period of 170/13
 values, to two places. It is there at 1024 values, times a power of two up
-and down, and at 4096 values.
+and down, and at 4096 values. A feature that counts the pairs of the levels
+of a grid takes seeded grids of 1024 and of 4096 whole numbers from 0 to 7.
 
 A spectrum is the amplitudes of its bins, then the frequencies of the same
 bins, which are those of a transform at 44100 Hz from 0 Hz. The seeded
@@ -433,6 +434,13 @@ SERIES[BANDS_UP] = (scaled(BAND_ENERGIES, SCALE), [], 0)
 SERIES[BANDS_DOWN] = (scaled(BAND_ENERGIES, -SCALE), [], 0)
 SERIES[SIGNED_BANDS] = (seeded(16, len(BAND_ENERGIES), -999, 999), [], 0)
 SERIES[FLAT_BANDS] = ([], ["2.75"], len(BAND_ENERGIES))
+
+# The count of the levels of the seeded grids of levels, which run from 0
+GRID_LEVELS = 8
+LEVELS_GRID = "levels_1024_seed_20"
+LARGE_LEVELS_GRID = "levels_4096_seed_21"
+SERIES[LEVELS_GRID] = (seeded(20, 1024, 0, GRID_LEVELS - 1, step=100), [], 0)
+SERIES[LARGE_LEVELS_GRID] = (seeded(21, 4096, 0, GRID_LEVELS - 1, step=100), [], 0)
 
 # A series whose Lean list is stated from another: the other series, the
 # list, and what its values are
