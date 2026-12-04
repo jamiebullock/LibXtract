@@ -3,17 +3,25 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes two lists of the energies of Bark bands, the loudness and the
-sharpness of each, and a theorem for each value that Lean checks.
+"""Writes a list of the energies of Bark bands, the loudness and the
+sharpness of it and of the lists of lean_series.py, and a theorem for each
+value that Lean checks.
 
 usage: lean_loudness.py
 
-The lists go to ../series, the values to ../values/lean_loudness.json and
+The list goes to ../series, the values to ../values/lean_loudness.json and
 the theorems to spec/XtractSpec/Records/Loudness.lean. A list is stored in
 decimal, and the features are those of the doubles nearest its values, which
 is what the library is given: the theorems state each double as a fraction.
 This script only proposes the values; run `lake build` in spec to have them
 checked.
+
+The features take at most 26 energies, one for each band, which is their
+typical count. Each has a record at each list of 26 of lean_series.py: the
+record that varies nothing, one of both signs, and one of a constant. The
+sharpness is that of the first list at any level, and has a record at that
+list times a power of two up and down. Each has a record at the series of
+one value, the least count.
 
 The loudness is the sum of the energies above zero, each to the power of
 0.23. The script places each power between two decimals of 30 places, and
@@ -25,9 +33,8 @@ band from 15 is 0.066 times an exponential, which `Loudness.lean` has
 between two rationals, and the kernel has the two rationals that those and
 the decimals of the powers give the sharpness.
 
-The first list has nine energies, one of zero and one below zero, which add
-nothing. The second has an energy for each of the 26 bands, from 2e-7 to
-900, and so every weight.
+The list of this script has nine energies, one of zero and one below zero,
+which add nothing, and no band with a weight that is an exponential.
 
 A tolerance is the most that the library's own operations can move a value:
 each call of `pow` and of `exp` and each operation, in the library's order,
@@ -63,13 +70,21 @@ from certificates import (
     half_unit,
 )
 
+from lean_series import BANDS, BANDS_DOWN, BANDS_UP, FLAT_BANDS, ONE_VALUE, SIGNED_BANDS
+from lean_series import SERIES as SHARED
+
 NINE = "nine_band_energies_two_not_above_0"
-FULL = "twenty_six_band_energies"
-ENERGIES = {
-    NINE: ["0.8", "2.5", "0", "0.03", "14", "-0.6", "1", "0.0007", "310"],
-    FULL: ["0.0000002", "0.00003", "0.0045", "0.12", "3.7", "58", "900", "410", "96", "22.5", "7.25", "2.1", "0.64"]
-    + ["0.19", "0.052", "0.017", "0.0061", "0.0023", "0.00088", "0.00031", "0.00012", "0.000047", "0.000019"]
-    + ["0.0000073", "0.0000026", "0.00000094"],
+ENERGIES = ["0.8", "2.5", "0", "0.03", "14", "-0.6", "1", "0.0007", "310"]
+# What a record at each list varies, and the features that have one
+BOTH = ("loudness", "sharpness")
+RECORDS = {
+    BANDS: ("nothing", BOTH),
+    SIGNED_BANDS: ("sign", BOTH),
+    FLAT_BANDS: ("constant", BOTH),
+    BANDS_UP: ("level_up", ("sharpness",)),
+    BANDS_DOWN: ("level_down", ("sharpness",)),
+    ONE_VALUE: ("count_least", BOTH),
+    NINE: ("count_small", BOTH),
 }
 EXPONENT = Fraction(23, 100)
 PLACES = 30
@@ -160,38 +175,36 @@ def lean_pairs(bounds):
     return ",\n      ".join(Bounds.lean(pair) for pair in bounds)
 
 
-def main():
-    out = Certificates()
-    for series, values in ENERGIES.items():
-        xs = out.series(series, values, [], 0)
-        count = len(xs)
-        assert 1 <= count <= 26
-        assert (min(xs) < 0 and 0 in xs) == (series == NINE)
-        assert (count >= WEIGHTED_FROM) == (series == FULL)
-        terms = [power_of(x) if x > 0 else None for x in xs]
-        above = [term for term in terms if term]
-        bounds = [pair for _, _, pair in above]
-        value = sum((power for power, _, _ in above), Fraction(0))
+def records(out, series, xs, features):
+    """Adds the records of the features at the list."""
+    count = len(xs)
+    assert 1 <= count <= 26
+    terms = [power_of(x) if x > 0 else None for x in xs]
+    above = [term for term in terms if term]
+    bounds = [pair for _, _, pair in above]
+    value = sum((power for power, _, _ in above), Fraction(0))
+    # The library takes the bands from the last
+    loudness = weighted = None
+    for band in range(count, 0, -1):
+        if terms[band - 1] is None:
+            continue
+        power, logarithm, _ = terms[band - 1]
+        term = library_power(power, logarithm)
+        loudness = added(loudness, term)
+        weighted = added(weighted, band * library_weight(band) * term)
+    assert abs(loudness.exact - value) < Fraction(1, 10**40)
+    shift = max(abs(Fraction(0.23) - EXPONENT) * logarithm for _, logarithm, _ in above) / ROUNDING
+    exponent = (
+        f"the exponent that the library passes is the double nearest 0.23, which moves a power by at most "
+        f"{math.ceil(shift * 100) / 100} roundings"
+    )
+    additions = f"the {len(above) - 1} additions" if len(above) > 1 else "no addition"
+    if "loudness" in features:
         expected = float(value)
         bound = half_unit(expected)
         low, high = Bounds.sum(bounds)
         assert Fraction(expected) - bound <= low and high <= Fraction(expected) + bound
-        # The library takes the bands from the last
-        loudness = weighted = None
-        for band in range(count, 0, -1):
-            if terms[band - 1] is None:
-                continue
-            power, logarithm, _ = terms[band - 1]
-            term = library_power(power, logarithm)
-            loudness = added(loudness, term)
-            weighted = added(weighted, band * library_weight(band) * term)
-        assert abs(loudness.exact - value) < Fraction(1, 10**40)
         roundings = math.ceil((loudness.bound + Fraction(1, 10**40)) / (ROUNDING * value))
-        shift = max(abs(Fraction(0.23) - EXPONENT) * logarithm for _, logarithm, _ in above) / ROUNDING
-        exponent = (
-            f"the exponent that the library passes is the double nearest 0.23, which moves a power by at most "
-            f"{math.ceil(shift * 100) / 100} roundings"
-        )
         theorem = (
             f"|loudness ({series}.map (↑) : List ℝ) - {cast(expected)}| ≤ {cast(bound)} :=\n"
             f"  loudness_within\n"
@@ -200,11 +213,13 @@ def main():
         )
         reason = (
             f"at most {roundings} times the rounding of the loudness: the library's expressions carried from the "
-            f"{len(above)} energies above 0, through the call of pow for each and the {len(above) - 1} additions, "
+            f"{len(above)} energies above 0, through the call of pow for each and {additions}, "
             f"in the library's order; {exponent}; {POW}"
         )
         out.add("loudness", series, theorem, expected, True, None, roundings, reason, False)
 
+    if "sharpness" in features:
+        weighted_bands = count >= WEIGHTED_FROM
         powers = [term[2] if term else Bounds.exactly(0) for term in terms]
         products = [Bounds.mul(weight_bounds(band), pair) for band, pair in enumerate(powers, start=1)]
         low, high = Bounds.div(Bounds.mul(Bounds.exactly(Fraction(11, 100)), Bounds.sum(products)), Bounds.sum(powers))
@@ -223,19 +238,33 @@ def main():
         weights = (
             "the weight of each band from 15, which is the product of 0.171 and the number of the band, the call of "
             "exp and the product by 0.066, "
-            if count >= WEIGHTED_FROM
+            if weighted_bands
             else ""
+        )
+        constants = (
+            "the other constants are the doubles nearest 0.171, 0.066 and 0.11"
+            if weighted_bands
+            else "the constant of 0.11 is the double nearest it"
         )
         reason = (
             f"at most {roundings} times the rounding of the sharpness: the library's expressions carried from the "
             f"{len(above)} energies above 0, through the call of pow for each, {weights}the products of the number "
             f"of a band, its weight and its power, the two sums, in the library's order, the product by 0.11 and "
-            f"the quotient; {exponent}, and "
-            f"{'the other constants are the doubles nearest 0.171, 0.066 and 0.11' if count >= WEIGHTED_FROM else 'the constant of 0.11 is the double nearest it'}"
-            f"; {POW}"
-            f"{'; ' + EXP if count >= WEIGHTED_FROM else ''}"
+            f"the quotient; {exponent}, and {constants}; {POW}{'; ' + EXP if weighted_bands else ''}"
         )
         out.add("sharpness", series, theorem, expected, True, None, roundings, reason, False)
+
+
+def main():
+    out = Certificates()
+    for series, (varies, features) in RECORDS.items():
+        xs = out.series(series, ENERGIES, [], 0) if series == NINE else out.shared(series, *SHARED[series])
+        assert (min(xs) < 0 < max(xs)) == (varies in ("sign", "count_small"))
+        assert (len(set(xs)) == 1) == (varies in ("constant", "count_least"))
+        assert (len(xs) == 26) == (varies not in ("count_least", "count_small"))
+        assert series != NINE or 0 in xs
+        with out.varying(varies):
+            records(out, series, xs, features)
 
     out.store(
         "loudness",

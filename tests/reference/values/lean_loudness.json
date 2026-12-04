@@ -9,31 +9,8 @@
   "records": [
     {
       "feature": "loudness",
-      "data": "nine_band_energies_two_not_above_0",
-      "expected": [
-        9.395185639904486
-      ],
-      "tolerance": {
-        "relative": 1.12e-15,
-        "reason": "10 roundings, each within 2^-53 relatively: at most 9 times the rounding of the loudness: the library's expressions carried from the 7 energies above 0, through the call of pow for each and the 6 additions, in the library's order; the exponent that the library passes is the double nearest 0.23, which moves a power by at most 0.66 roundings; a call of pow is taken as within two units in the last place of the power, which is 4 roundings (an assumption: the largest known errors of pow in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.523 units for GNU libc, 0.757 for Apple's library and 0.505 for Microsoft's, and no library promises a bound); and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.loudness_nine_band_energies_two_not_above_0"
-    },
-    {
-      "feature": "sharpness",
-      "data": "nine_band_energies_two_not_above_0",
-      "expected": [
-        0.6621527812341149
-      ],
-      "tolerance": {
-        "relative": 2.56e-15,
-        "reason": "23 roundings, each within 2^-53 relatively: at most 22 times the rounding of the sharpness: the library's expressions carried from the 7 energies above 0, through the call of pow for each, the products of the number of a band, its weight and its power, the two sums, in the library's order, the product by 0.11 and the quotient; the exponent that the library passes is the double nearest 0.23, which moves a power by at most 0.66 roundings, and the constant of 0.11 is the double nearest it; a call of pow is taken as within two units in the last place of the power, which is 4 roundings (an assumption: the largest known errors of pow in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.523 units for GNU libc, 0.757 for Apple's library and 0.505 for Microsoft's, and no library promises a bound); and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.sharpness_nine_band_energies_two_not_above_0"
-    },
-    {
-      "feature": "loudness",
       "data": "twenty_six_band_energies",
+      "varies": "nothing",
       "expected": [
         25.216751078726148
       ],
@@ -46,6 +23,7 @@
     {
       "feature": "sharpness",
       "data": "twenty_six_band_energies",
+      "varies": "nothing",
       "expected": [
         1.1594185304343116
       ],
@@ -54,6 +32,136 @@
         "reason": "38 roundings, each within 2^-53 relatively: at most 37 times the rounding of the sharpness: the library's expressions carried from the 26 energies above 0, through the call of pow for each, the weight of each band from 15, which is the product of 0.171 and the number of the band, the call of exp and the product by 0.066, the products of the number of a band, its weight and its power, the two sums, in the library's order, the product by 0.11 and the quotient; the exponent that the library passes is the double nearest 0.23, which moves a power by at most 1.39 roundings, and the other constants are the doubles nearest 0.171, 0.066 and 0.11; a call of pow is taken as within two units in the last place of the power, which is 4 roundings (an assumption: the largest known errors of pow in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.523 units for GNU libc, 0.757 for Apple's library and 0.505 for Microsoft's, and no library promises a bound); a call of exp likewise (the largest known errors of exp in the same table are 0.511 units, 0.521 and 1.50); and the expected value"
       },
       "call": "theorem XtractSpec.Records.sharpness_twenty_six_band_energies"
+    },
+    {
+      "feature": "loudness",
+      "data": "signed_band_energies_26_seed_16",
+      "varies": "sign",
+      "expected": [
+        18.846546987942176
+      ],
+      "tolerance": {
+        "relative": 1.45e-15,
+        "reason": "13 roundings, each within 2^-53 relatively: at most 12 times the rounding of the loudness: the library's expressions carried from the 14 energies above 0, through the call of pow for each and the 13 additions, in the library's order; the exponent that the library passes is the double nearest 0.23, which moves a power by at most 0.21 roundings; a call of pow is taken as within two units in the last place of the power, which is 4 roundings (an assumption: the largest known errors of pow in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.523 units for GNU libc, 0.757 for Apple's library and 0.505 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.loudness_signed_band_energies_26_seed_16"
+    },
+    {
+      "feature": "sharpness",
+      "data": "signed_band_energies_26_seed_16",
+      "varies": "sign",
+      "expected": [
+        4.290030307597618
+      ],
+      "tolerance": {
+        "relative": 4.89e-15,
+        "reason": "44 roundings, each within 2^-53 relatively: at most 43 times the rounding of the sharpness: the library's expressions carried from the 14 energies above 0, through the call of pow for each, the weight of each band from 15, which is the product of 0.171 and the number of the band, the call of exp and the product by 0.066, the products of the number of a band, its weight and its power, the two sums, in the library's order, the product by 0.11 and the quotient; the exponent that the library passes is the double nearest 0.23, which moves a power by at most 0.21 roundings, and the other constants are the doubles nearest 0.171, 0.066 and 0.11; a call of pow is taken as within two units in the last place of the power, which is 4 roundings (an assumption: the largest known errors of pow in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.523 units for GNU libc, 0.757 for Apple's library and 0.505 for Microsoft's, and no library promises a bound); a call of exp likewise (the largest known errors of exp in the same table are 0.511 units, 0.521 and 1.50); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.sharpness_signed_band_energies_26_seed_16"
+    },
+    {
+      "feature": "loudness",
+      "data": "flat_band_energies_26",
+      "varies": "constant",
+      "expected": [
+        32.811030274275275
+      ],
+      "tolerance": {
+        "relative": 2.11e-15,
+        "reason": "19 roundings, each within 2^-53 relatively: at most 18 times the rounding of the loudness: the library's expressions carried from the 26 energies above 0, through the call of pow for each and the 25 additions, in the library's order; the exponent that the library passes is the double nearest 0.23, which moves a power by at most 0.1 roundings; a call of pow is taken as within two units in the last place of the power, which is 4 roundings (an assumption: the largest known errors of pow in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.523 units for GNU libc, 0.757 for Apple's library and 0.505 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.loudness_flat_band_energies_26"
+    },
+    {
+      "feature": "sharpness",
+      "data": "flat_band_energies_26",
+      "varies": "constant",
+      "expected": [
+        3.4029396022551306
+      ],
+      "tolerance": {
+        "relative": 6.44e-15,
+        "reason": "58 roundings, each within 2^-53 relatively: at most 57 times the rounding of the sharpness: the library's expressions carried from the 26 energies above 0, through the call of pow for each, the weight of each band from 15, which is the product of 0.171 and the number of the band, the call of exp and the product by 0.066, the products of the number of a band, its weight and its power, the two sums, in the library's order, the product by 0.11 and the quotient; the exponent that the library passes is the double nearest 0.23, which moves a power by at most 0.1 roundings, and the other constants are the doubles nearest 0.171, 0.066 and 0.11; a call of pow is taken as within two units in the last place of the power, which is 4 roundings (an assumption: the largest known errors of pow in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.523 units for GNU libc, 0.757 for Apple's library and 0.505 for Microsoft's, and no library promises a bound); a call of exp likewise (the largest known errors of exp in the same table are 0.511 units, 0.521 and 1.50); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.sharpness_flat_band_energies_26"
+    },
+    {
+      "feature": "sharpness",
+      "data": "twenty_six_band_energies_times_65536",
+      "varies": "level_up",
+      "expected": [
+        1.1594185304343116
+      ],
+      "tolerance": {
+        "relative": 4.45e-15,
+        "reason": "40 roundings, each within 2^-53 relatively: at most 39 times the rounding of the sharpness: the library's expressions carried from the 26 energies above 0, through the call of pow for each, the weight of each band from 15, which is the product of 0.171 and the number of the band, the call of exp and the product by 0.066, the products of the number of a band, its weight and its power, the two sums, in the library's order, the product by 0.11 and the quotient; the exponent that the library passes is the double nearest 0.23, which moves a power by at most 1.62 roundings, and the other constants are the doubles nearest 0.171, 0.066 and 0.11; a call of pow is taken as within two units in the last place of the power, which is 4 roundings (an assumption: the largest known errors of pow in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.523 units for GNU libc, 0.757 for Apple's library and 0.505 for Microsoft's, and no library promises a bound); a call of exp likewise (the largest known errors of exp in the same table are 0.511 units, 0.521 and 1.50); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.sharpness_twenty_six_band_energies_times_65536"
+    },
+    {
+      "feature": "sharpness",
+      "data": "twenty_six_band_energies_over_65536",
+      "varies": "level_down",
+      "expected": [
+        1.1594185304343116
+      ],
+      "tolerance": {
+        "relative": 4.33e-15,
+        "reason": "39 roundings, each within 2^-53 relatively: at most 38 times the rounding of the sharpness: the library's expressions carried from the 26 energies above 0, through the call of pow for each, the weight of each band from 15, which is the product of 0.171 and the number of the band, the call of exp and the product by 0.066, the products of the number of a band, its weight and its power, the two sums, in the library's order, the product by 0.11 and the quotient; the exponent that the library passes is the double nearest 0.23, which moves a power by at most 2.39 roundings, and the other constants are the doubles nearest 0.171, 0.066 and 0.11; a call of pow is taken as within two units in the last place of the power, which is 4 roundings (an assumption: the largest known errors of pow in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.523 units for GNU libc, 0.757 for Apple's library and 0.505 for Microsoft's, and no library promises a bound); a call of exp likewise (the largest known errors of exp in the same table are 0.511 units, 0.521 and 1.50); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.sharpness_twenty_six_band_energies_over_65536"
+    },
+    {
+      "feature": "loudness",
+      "data": "one_value",
+      "varies": "count_least",
+      "expected": [
+        1.0526628661646664
+      ],
+      "tolerance": {
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: at most 5 times the rounding of the loudness: the library's expressions carried from the 1 energies above 0, through the call of pow for each and no addition, in the library's order; the exponent that the library passes is the double nearest 0.23, which moves a power by at most 0.03 roundings; a call of pow is taken as within two units in the last place of the power, which is 4 roundings (an assumption: the largest known errors of pow in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.523 units for GNU libc, 0.757 for Apple's library and 0.505 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.loudness_one_value"
+    },
+    {
+      "feature": "sharpness",
+      "data": "one_value",
+      "varies": "count_least",
+      "expected": [
+        0.11
+      ],
+      "tolerance": {
+        "relative": 1.45e-15,
+        "reason": "13 roundings, each within 2^-53 relatively: at most 12 times the rounding of the sharpness: the library's expressions carried from the 1 energies above 0, through the call of pow for each, the products of the number of a band, its weight and its power, the two sums, in the library's order, the product by 0.11 and the quotient; the exponent that the library passes is the double nearest 0.23, which moves a power by at most 0.03 roundings, and the constant of 0.11 is the double nearest it; a call of pow is taken as within two units in the last place of the power, which is 4 roundings (an assumption: the largest known errors of pow in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.523 units for GNU libc, 0.757 for Apple's library and 0.505 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.sharpness_one_value"
+    },
+    {
+      "feature": "loudness",
+      "data": "nine_band_energies_two_not_above_0",
+      "varies": "count_small",
+      "expected": [
+        9.395185639904486
+      ],
+      "tolerance": {
+        "relative": 1.12e-15,
+        "reason": "10 roundings, each within 2^-53 relatively: at most 9 times the rounding of the loudness: the library's expressions carried from the 7 energies above 0, through the call of pow for each and the 6 additions, in the library's order; the exponent that the library passes is the double nearest 0.23, which moves a power by at most 0.66 roundings; a call of pow is taken as within two units in the last place of the power, which is 4 roundings (an assumption: the largest known errors of pow in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.523 units for GNU libc, 0.757 for Apple's library and 0.505 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.loudness_nine_band_energies_two_not_above_0"
+    },
+    {
+      "feature": "sharpness",
+      "data": "nine_band_energies_two_not_above_0",
+      "varies": "count_small",
+      "expected": [
+        0.6621527812341149
+      ],
+      "tolerance": {
+        "relative": 2.56e-15,
+        "reason": "23 roundings, each within 2^-53 relatively: at most 22 times the rounding of the sharpness: the library's expressions carried from the 7 energies above 0, through the call of pow for each, the products of the number of a band, its weight and its power, the two sums, in the library's order, the product by 0.11 and the quotient; the exponent that the library passes is the double nearest 0.23, which moves a power by at most 0.66 roundings, and the constant of 0.11 is the double nearest it; a call of pow is taken as within two units in the last place of the power, which is 4 roundings (an assumption: the largest known errors of pow in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.523 units for GNU libc, 0.757 for Apple's library and 0.505 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.sharpness_nine_band_energies_two_not_above_0"
     }
   ]
 }
