@@ -17,11 +17,11 @@ The definition in `src/features.json` of `dct`: for each `k` below the count
 and whole turns less, the part that the remainder of `k (2n + 1)` after
 division by `4N` gives.
 
-A theorem about a record has a theorem for the cosine of each part of a turn
-of `4N`, which places it between two decimals by the Taylor enclosure of
-`Trigonometry.lean`, and `dct_within` carries those through the sums. The
-feature takes the table of the cosines that `xtract_init_dct` builds, or no
-table, and gives the same values either way.
+A theorem about a record takes the table of `Turns.lean`, two rationals
+either side of the cosine of each part of a turn of `4N`, and `dct_within`
+carries those through the sums. The feature takes the table of the cosines
+that `xtract_init_dct` builds, or no table, and gives the same values either
+way.
 
 The library refuses a series of no values.
 -/

@@ -19,13 +19,13 @@ have them checked.
 
 The first series has eight multiples of 1/4 of both signs and the second 16
 values of two places of both signs, so that no coefficient of either is 0.
-For each part j of a turn of four times the count, the script writes a
-theorem that places the cosine of 2 pi j / (4 N) between two decimals of 35
-places, which the kernel compares with its Taylor enclosure, and the kernel
-carries those through the sum of each coefficient. The script repeats that
-arithmetic and asserts that it places every expected value. The first series
-has a record with the table that xtract_init_dct builds and one without, and
-the second a record with the table.
+The script writes the two rationals either side of the cosine of each part
+j of a turn of four times the count, the angle 2 pi j / (4 N), as Turns.lean
+defines them, with a theorem that the list is the one the kernel computes,
+and the kernel carries those through the sum of each coefficient. The script
+repeats that arithmetic and asserts that it places every expected value. The
+first series has a record with the table that xtract_init_dct builds and one
+without, and the second a record with the table.
 
 The tolerance carries the library's expressions from the exact values: each
 angle by the rounding of M_PI and of its three operations, each call of cos
@@ -40,8 +40,18 @@ import math
 from decimal import Decimal, localcontext
 from fractions import Fraction
 
-from certificates import DECIDE, ROUNDING, TWO_UNITS, Bounds, Carried, Certificates, coarser, decimal_pi, pairs
-from lean_fourier import stated_bounds, turn_tables
+from certificates import (
+    DECIDE,
+    ROUNDING,
+    TWO_UNITS,
+    Bounds,
+    Carried,
+    Certificates,
+    coarser,
+    decimal_pi,
+    pairs,
+)
+from lean_fourier import stated_bounds
 
 EIGHT = "eight_quarters_for_the_cosine_transform"
 SIXTEEN = "sixteen_hundredths_for_the_cosine_transform"
@@ -84,21 +94,6 @@ def exact_cosines(count):
     return values
 
 
-def cosine_theorems(out, count, cosines):
-    """A theorem for the cosine of each part of a turn of the count, and the
-    list of their proofs."""
-    names = []
-    for j, bounds in enumerate(cosines):
-        name = f"dct_cosine_of_{count}_{j}"
-        out.blocks.append(
-            f"theorem {name} :\n"
-            f"    Between (Real.cos (2 * Real.pi * ({j} : ℕ) / ({count} : ℕ))) {Bounds.lean(bounds)} :=\n"
-            f"  between_cos_turn {DECIDE}\n"
-        )
-        names.append(name)
-    return " ".join(f"(.cons {name}" for name in names) + " .nil" + ")" * len(names)
-
-
 def main():
     out = Certificates()
     for series, (prefix, cycle, repeats) in SERIES.items():
@@ -106,8 +101,7 @@ def main():
         count = len(xs)
         turns = 4 * count
         cosines = exact_cosines(turns)
-        table, _ = turn_tables(turns)
-        proof = cosine_theorems(out, turns, table)
+        table, proof = out.turn("dct", turns, sines=False)[::2]
 
         exact = [sum(x * cosines[k * (2 * n + 1) % turns] for n, x in enumerate(xs)) for k in range(count)]
         bounds = [

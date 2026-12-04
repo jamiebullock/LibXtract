@@ -44,6 +44,11 @@ ARGUMENT_PLACES = 30
 # of `halved` in spec/XtractSpec/LogarithmBounds.lean
 LOG_DEGREE = 70
 LOG_HALVINGS = 1100
+# The binary places of the kernel's bounds over integers, `fixedBits` of
+# spec/XtractSpec/Fixed.lean, and the degree of its Taylor sums of an angle,
+# `turnDegree` of spec/XtractSpec/Trigonometry.lean
+FIXED_BITS = 150
+TURN_DEGREE = 70
 # A theorem whose proof needs more steps than Lean allows a declaration by
 # default
 UNLIMITED = "set_option maxHeartbeats 0 in\n"
@@ -508,6 +513,74 @@ class Bounds:
         return f"(({lean(pair[0])} : ℚ), ({lean(pair[1])} : ℚ))"
 
 
+def pi_bounds():
+    """The two rationals that π is between, `piBounds` of
+    spec/XtractSpec/Trigonometry.lean."""
+    text = (SPEC / "XtractSpec" / "Trigonometry.lean").read_text(encoding="utf-8")
+    sixths = re.findall(r"def sixth(?:Below|Above) : ℚ := (\d+) / 10 \^ (\d+)", text)
+    assert len(sixths) == 2
+    below, above = (Fraction(int(numerator), 10 ** int(places)) for numerator, places in sixths)
+    return 6 * below, 6 * above
+
+
+def taylor_enclosure(coefficients, interval):
+    """The two rationals that the kernel has either side of a cosine or a
+    sine over an interval of angles, `cosComputable` and `sinComputable` of
+    LeanCert by the same arithmetic: the Taylor sum of the coefficients over
+    the interval by Horner's rule, the remainder of the next power of the
+    largest angle over its factorial either side, and the range from -1 to 1
+    where the two meet."""
+    low, high = interval
+    below = above = Fraction(0)
+    for coefficient in reversed(coefficients):
+        products = (below * low, below * high, above * low, above * high)
+        below, above = coefficient + min(products), coefficient + max(products)
+    remainder = max(abs(low), abs(high)) ** len(coefficients) / math.factorial(len(coefficients))
+    below, above = below - remainder, above + remainder
+    if max(below, Fraction(-1)) <= min(above, Fraction(1)):
+        return max(below, Fraction(-1)), min(above, Fraction(1))
+    return below, above
+
+
+def fixed_product(a, b):
+    """`FixedBounds.mul` of spec/XtractSpec/Fixed.lean: the least and the
+    greatest of the four products, each shifted back to the scale, down for
+    the lower bound and up for the upper."""
+    products = (a[0] * b[0], a[0] * b[1], a[1] * b[0], a[1] * b[1])
+    return min(products) >> FIXED_BITS, -((-max(products)) >> FIXED_BITS)
+
+
+def turn_tables(count):
+    """The two rationals that the kernel has either side of the cosine, and
+    of the sine, of each part of a turn of `count`: `turnCosines` and
+    `turnSines` of spec/XtractSpec/Turns.lean, by the same arithmetic.
+    Integers at the scale either side of the cosine and of the opposite of
+    the sine of one part come from their Taylor enclosures over the angles
+    that the bounds of π give, and each entry is the one before times
+    those."""
+    assert count > 0
+    below, above = pi_bounds()
+    angles = (Fraction(2, count) * below, Fraction(2, count) * above)
+    signs = [Fraction((-1) ** (i // 2), math.factorial(i)) for i in range(TURN_DEGREE + 1)]
+    cosine = taylor_enclosure([c if i % 2 == 0 else Fraction(0) for i, c in enumerate(signs)], angles)
+    sine = taylor_enclosure([c if i % 2 == 1 else Fraction(0) for i, c in enumerate(signs)], angles)
+    scale = 2**FIXED_BITS
+    step = (
+        (math.floor(cosine[0] * scale), math.ceil(cosine[1] * scale)),
+        (math.floor(-sine[1] * scale), math.ceil(-sine[0] * scale)),
+    )
+    real, imaginary = (scale, scale), (0, 0)
+    cosines, sines = [], []
+    for _ in range(count):
+        cosines.append((Fraction(real[0], scale), Fraction(real[1], scale)))
+        sines.append((Fraction(-imaginary[1], scale), Fraction(-imaginary[0], scale)))
+        first, second = fixed_product(real, step[0]), fixed_product(imaginary, step[1])
+        third, fourth = fixed_product(real, step[1]), fixed_product(imaginary, step[0])
+        real = (first[0] - second[1], first[1] - second[0])
+        imaginary = (third[0] + fourth[0], third[1] + fourth[1])
+    return cosines, sines
+
+
 def kernel_logarithm_ten(argument):
     """Two fractions that have between them the two that the kernel
     computes for the logarithm to base 10 of a number between the two
@@ -639,6 +712,7 @@ class Certificates:
         self.setting = None
         self.names_lists = False
         self.states_parts = False
+        self.turns = {}
 
     @contextmanager
     def varying(self, varies, setting=None):
@@ -718,6 +792,35 @@ class Certificates:
             )
         self.add(feature, series, theorem, expected, takes_data, arguments, roundings, reason, exact, name)
         return expected
+
+    def turn(self, prefix, count, sines=True):
+        """The tables of the cosines and of the sines of the parts of a turn
+        of `count` as the kernel computes them, each written once as a list
+        under a name that starts with `prefix`, with a theorem that it is
+        the kernel's, and the proof for each that a certificate takes.
+        Without `sines` only the cosines are written."""
+        if (prefix, count) not in self.turns:
+            tables = turn_tables(count)
+            names = [f"{prefix}_{kind}_of_{count}" for kind in ("cosines", "sines")][: 2 if sines else 1]
+            for name, table in zip(names, tables):
+                rows = ",\n    ".join(Bounds.lean(pair) for pair in table)
+                self.blocks.append(f"def {name} : List (ℚ × ℚ) :=\n  [{rows}]\n")
+            statement = " ∧ ".join(
+                f"turn{kind} {count} = {name}" for kind, name in zip(("Cosines", "Sines"), names)
+            )
+            self.blocks.append(
+                UNLIMITED + f"theorem {prefix}_tables_of_{count} :\n    {statement} :=\n  by decide +kernel\n"
+            )
+            computed = f"{prefix}_tables_of_{count}"
+            proofs = (
+                (f"(turnCosines_of_eq {computed}.1)", f"(turnSines_of_eq {computed}.2)")
+                if sines
+                else (f"(turnCosines_of_eq {computed})", None)
+            )
+            self.turns[(prefix, count)] = (*tables, *proofs)
+        # A count first asked for without its sines has no list of them
+        assert not sines or self.turns[(prefix, count)][3]
+        return self.turns[(prefix, count)]
 
     def logarithm(self, name, value):
         """A theorem under `name` that the natural logarithm of the
@@ -1078,11 +1181,17 @@ class Certificates:
                 "The expected values of a record with more than 1024 of them are in lists of that many, each "
                 "with a theorem of its own, and the theorem of the record is about those lists, one after another. "
             )
+        if self.turns:
+            text += (
+                "A list of the cosines or of the sines of the parts of a turn is the one that `Turns.lean` "
+                "defines for its count, by the theorem that follows it. "
+            )
         text += "Each theorem is about the expected value of one record."
         header = HEADER.format(
             imports="\n".join(
                 [f"import XtractSpec.{name}" for name in ["Certificate"] + imports]
                 + ["import XtractSpec.LogarithmBounds"] * self.bounds_logarithms
+                + ["import XtractSpec.Turns"] * bool(self.turns)
                 + [f"import XtractSpec.Records.{SHARED_SERIES}.{name}" for name in self.shared_series]
             ),
             title=title,
