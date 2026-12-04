@@ -26,7 +26,9 @@ difference from the element is a rational plus a rational times `√2`, and
 whether that is at least zero is decided by comparing squares of rationals.
 `localBinaryPatterns_cast` shows the result at a grid of rationals to be the
 rationals that those comparisons give, and `localBinaryPatterns_rows` has
-the kernel compute them a row at a time.
+the kernel compute them a row at a time. A grid of doubles is a grid of whole
+numbers over one power of two, and `localBinaryPatterns_rows_whole` has the
+kernel compare the whole numbers.
 
 A theorem here is about the exact value of the definition at a grid of
 doubles. The library rounds each difference and each sum that it compares
@@ -100,14 +102,19 @@ noncomputable def localBinaryPatterns (xs : List ℝ) (width : ℕ) : List ℝ :
 
 /-! ## Evaluation over ℚ -/
 
+section Compared
+
+variable {α : Type*} [CommRing α] [LinearOrder α]
+
 /-- Whether `(√2 / 2 - 1 / 2) * sides + 1 / 2 * corner` is at least zero, by comparing
 squares. -/
-def diagonalAtOrAbove (sides corner : ℚ) : Bool :=
+def diagonalAtOrAbove (sides corner : α) : Bool :=
   if 0 ≤ sides then decide (sides - corner ≤ 0 ∨ (sides - corner) ^ 2 ≤ 2 * sides ^ 2)
   else decide (sides - corner ≤ 0 ∧ 2 * sides ^ 2 ≤ (sides - corner) ^ 2)
 
-/-- The comparisons of an element of a grid of rationals with its eight neighbours. -/
-def aroundAtOrAboveRat (xs : List ℚ) (width : ℕ) (row column : ℤ) : List Bool :=
+/-- The comparisons of an element of a grid of rationals, or of whole numbers, with its eight
+neighbours. -/
+def aroundAtOrAboveRat (xs : List α) (width : ℕ) (row column : ℤ) : List Bool :=
   let from_centre := fun (down right : ℤ) =>
     gridAt xs width (row + down) (column + right) - gridAt xs width row column
   [decide (0 ≤ from_centre 0 1),
@@ -118,6 +125,8 @@ def aroundAtOrAboveRat (xs : List ℚ) (width : ℕ) (row column : ℤ) : List B
     diagonalAtOrAbove (from_centre 1 0 + from_centre 0 (-1)) (from_centre 1 (-1)),
     decide (0 ≤ from_centre 1 0),
     diagonalAtOrAbove (from_centre 1 0 + from_centre 0 1) (from_centre 1 1)]
+
+end Compared
 
 theorem gridAt_cast (xs : List ℚ) (width : ℕ) (row column : ℤ) :
     gridAt (xs.map (↑) : List ℝ) width row column = ((gridAt xs width row column : ℚ) : ℝ) := by
@@ -495,7 +504,7 @@ private theorem zip_map_three {α β γ δ : Type*} (xs : List α) (f : α → �
 
 /-- The value in a row and a column of a grid is the value at the column in the row of
 `gridRows`. -/
-theorem gridAt_rows (xs : List ℚ) (width : ℕ) {row column : ℕ}
+theorem gridAt_rows {α : Type*} [Zero α] (xs : List α) (width : ℕ) {row column : ℕ}
     (hr : row < xs.length / width) (hc : column < width) :
     gridAt xs width (row : ℤ) (column : ℤ) =
       ((gridRows width (xs.length / width) xs).getD row []).getD column 0 := by
@@ -505,7 +514,8 @@ theorem gridAt_rows (xs : List ℚ) (width : ℕ) {row column : ℕ}
   simp only [gridAt, inside, and_self, ↓reduceIte, Int.toNat_natCast, List.getD_eq_getElem?_getD,
     List.getElem?_take, hc, List.getElem?_drop]
 
-private theorem length_gridRow (xs : List ℚ) (width : ℕ) {row : ℕ} (hr : row < xs.length / width) :
+private theorem length_gridRow {α : Type*} (xs : List α) (width : ℕ) {row : ℕ}
+    (hr : row < xs.length / width) :
     ((gridRows width (xs.length / width) xs).getD row []).length = width := by
   have whole : xs.length / width * width ≤ xs.length := Nat.div_mul_le_self _ _
   have next : (row + 1) * width ≤ xs.length / width * width := Nat.mul_le_mul_right _ hr
@@ -513,10 +523,14 @@ private theorem length_gridRow (xs : List ℚ) (width : ℕ) {row : ℕ} (hr : r
   have : (row + 1) * width = row * width + width := by ring
   omega
 
+section Compared
+
+variable {α : Type*} [CommRing α] [LinearOrder α]
+
 /-- The comparisons of an element with its eight neighbours, from the element with the one
 before it and the one after it in its row, and the three above and the three below those. -/
-def aroundOfRows (above centre below : ℚ × ℚ × ℚ) : List Bool :=
-  let from_centre := fun (value : ℚ) => value - centre.2.1
+def aroundOfRows (above centre below : α × α × α) : List Bool :=
+  let from_centre := fun (value : α) => value - centre.2.1
   [decide (0 ≤ from_centre centre.2.2),
     diagonalAtOrAbove (from_centre above.2.1 + from_centre centre.2.2) (from_centre above.2.2),
     decide (0 ≤ from_centre above.2.1),
@@ -526,13 +540,13 @@ def aroundOfRows (above centre below : ℚ × ℚ × ℚ) : List Bool :=
     decide (0 ≤ from_centre below.2.1),
     diagonalAtOrAbove (from_centre below.2.1 + from_centre centre.2.2) (from_centre below.2.2)]
 
-/-- The class of each element of a grid of rationals with a neighbour on every side, by rows. -/
-def classesByRows (xs : List ℚ) (width : ℕ) : List ℕ :=
+/-- The class of each element of a grid with a neighbour on every side, by rows. -/
+def classesByRows (xs : List α) (width : ℕ) : List ℕ :=
   (triples (gridRows width (xs.length / width) xs)).flatMap fun rows =>
     ((triples rows.1).zip ((triples rows.2.1).zip (triples rows.2.2))).map fun window =>
       patternClass (aroundOfRows window.1 window.2.1 window.2.2)
 
-theorem classesByRows_eq (xs : List ℚ) (width : ℕ) :
+theorem classesByRows_eq (xs : List α) (width : ℕ) :
     classesByRows xs width = (interior xs.length width).map fun centre =>
       patternClass (aroundAtOrAboveRat xs width centre.1 centre.2) := by
   unfold classesByRows interior
@@ -542,7 +556,7 @@ theorem classesByRows_eq (xs : List ℚ) (width : ℕ) :
   have hy' : y + 2 < xs.length / width := by
     have := List.mem_range.mp hy
     omega
-  rw [triples_eq_map _ (0 : ℚ), triples_eq_map _ (0 : ℚ), triples_eq_map _ (0 : ℚ),
+  rw [triples_eq_map _ (0 : α), triples_eq_map _ (0 : α), triples_eq_map _ (0 : α),
     length_gridRow xs width (show y < _ by omega), length_gridRow xs width (show y + 1 < _ by omega),
     length_gridRow xs width hy', zip_map_three, List.map_map, List.map_map]
   apply List.map_congr_left
@@ -572,16 +586,59 @@ theorem classesByRows_eq (xs : List ℚ) (width : ℕ) :
   rfl
 
 /-- The share of each class from 0 to 9 among the classes that `classesByRows` gives. -/
-def sharesByRows (xs : List ℚ) (width : ℕ) : List ℚ :=
+def sharesByRows (xs : List α) (width : ℕ) : List ℚ :=
   (List.range 10).map fun (c : ℕ) =>
     (((classesByRows xs width).count c : ℕ) : ℚ) /
       (((width - 2) * (xs.length / width - 2) : ℕ) : ℚ)
+
+end Compared
 
 /-- The shares at a grid of rationals are those that the classes by rows give. -/
 theorem localBinaryPatterns_rows (xs : List ℚ) (width : ℕ) :
     localBinaryPatterns (xs.map (↑) : List ℝ) width = (sharesByRows xs width).map (↑) := by
   rw [localBinaryPatterns_cast, sharesByRows, classesByRows_eq]
   rfl
+
+/-!
+### Evaluation in whole numbers
+
+The values of a grid of doubles are each a whole number over one power of two, `K`. A level
+above zero leaves every comparison, so the classes are those of the numerators, which the
+kernel compares without the lowest terms of a fraction. `localBinaryPatterns_rows_whole` is
+stated after the level law, which it takes.
+-/
+
+theorem gridAt_intCast (Xs : List ℤ) (width : ℕ) (row column : ℤ) :
+    gridAt (Xs.map (↑) : List ℚ) width row column = ((gridAt Xs width row column : ℤ) : ℚ) := by
+  unfold gridAt
+  split_ifs
+  · rw [← Int.cast_zero, List.getD_map]
+  · simp
+
+theorem diagonalAtOrAbove_intCast (sides corner : ℤ) :
+    diagonalAtOrAbove (sides : ℚ) (corner : ℚ) = diagonalAtOrAbove sides corner := by
+  unfold diagonalAtOrAbove
+  by_cases h : 0 ≤ sides
+  · have cast : (0 : ℚ) ≤ sides := by exact_mod_cast h
+    simp only [h, cast, ↓reduceIte, decide_eq_decide]
+    norm_cast
+  · have cast : ¬(0 : ℚ) ≤ sides := by exact_mod_cast h
+    simp only [h, cast, ↓reduceIte, decide_eq_decide]
+    norm_cast
+
+theorem aroundAtOrAboveRat_intCast (Xs : List ℤ) (width : ℕ) (row column : ℤ) :
+    aroundAtOrAboveRat (Xs.map (↑) : List ℚ) width row column =
+      aroundAtOrAboveRat Xs width row column := by
+  have axis : ∀ difference : ℤ, decide (0 ≤ (difference : ℚ)) = decide (0 ≤ difference) :=
+    fun difference => decide_eq_decide.mpr (by norm_cast)
+  unfold aroundAtOrAboveRat
+  simp only [gridAt_intCast, ← Int.cast_sub, ← Int.cast_add, diagonalAtOrAbove_intCast, axis]
+
+theorem classesByRows_intCast (Xs : List ℤ) (width : ℕ) :
+    classesByRows (Xs.map (↑) : List ℚ) width = classesByRows Xs width := by
+  rw [classesByRows_eq, classesByRows_eq, List.length_map]
+  refine List.map_congr_left fun centre _ => ?_
+  rw [aroundAtOrAboveRat_intCast]
 
 /-!
 ## The order of the neighbours
@@ -642,5 +699,22 @@ theorem localBinaryPatterns_level (xs : List ℝ) (width : ℕ) {level : ℝ} (h
     funext row column
     exact aroundAtOrAbove_scale xs width h row column
   rw [around]
+
+/-- The shares at a grid of doubles that are each a whole number over `K`, from the classes of
+the numerators of the doubles times `K`. -/
+theorem localBinaryPatterns_rows_whole (xs : List ℚ) (width K : ℕ) (positive : 0 < K)
+    (whole : xs = (xs.map fun x : ℚ => (x * K).num).map fun X : ℤ => (X : ℚ) / K) :
+    localBinaryPatterns (xs.map (↑) : List ℝ) width =
+      (sharesByRows (xs.map fun x : ℚ => (x * K).num) width).map (↑) := by
+  generalize xs.map (fun x : ℚ => (x * K).num) = Xs at whole ⊢
+  subst whole
+  have level : (0 : ℝ) < 1 / K := one_div_pos.mpr (by exact_mod_cast positive)
+  have cast : (Xs.map (↑) : List ℝ) = ((Xs.map (↑) : List ℚ).map (↑) : List ℝ) := by
+    rw [List.map_map]
+    refine List.map_congr_left fun X _ => ?_
+    simp
+  rw [map_cast_over_whole, localBinaryPatterns_level _ _ level, cast, localBinaryPatterns_rows]
+  unfold sharesByRows
+  rw [classesByRows_intCast, List.length_map]
 
 end XtractSpec
