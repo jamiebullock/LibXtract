@@ -1345,7 +1345,7 @@
       "argument_type": "float",
       "arguments": [
         {"name": "sample_rate", "kind": "property", "property": "sample_rate", "unit": "hertz", "min": 2.2250738585072014e-308},
-        {"name": "threshold", "kind": "setting", "unit": "none", "min": 0, "max": 1, "default": 0.4}
+        {"name": "threshold", "kind": "setting", "unit": "none", "min": 0, "max": 0.9999999999999999, "default": 0.4}
       ],
       "result": {"kind": "scalar", "unit": "per_second"}
     },
@@ -1462,7 +1462,7 @@
       "argument_type": "float",
       "arguments": [
         {"name": "bands", "kind": "setting", "unit": "none", "min": 1, "default": 5, "whole": true},
-        {"name": "lower_edge", "kind": "setting", "unit": "hertz", "min": 0, "default": 200},
+        {"name": "lower_edge", "kind": "setting", "unit": "hertz", "min": 2.2250738585072014e-308, "default": 200},
         {"name": "fraction", "kind": "setting", "unit": "none", "min": 0, "max": 1, "default": 0.02}
       ],
       "invariance": {"order": "unchanged"},

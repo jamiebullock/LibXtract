@@ -1196,7 +1196,7 @@ int xtract_spectral_contrast(xtract_context *ctx, const double *data, const int 
     bands = xtract_argv_int(((const double *)argv)[0]);
     lowest = ((const double *)argv)[1];
     fraction = ((const double *)argv)[2];
-    if (bands < 1 || !isfinite(lowest) || lowest < 0.0 || !(fraction >= 0.0 && fraction <= 1.0))
+    if (bands < 1 || !isfinite(lowest) || lowest <= 0.0 || !(fraction >= 0.0 && fraction <= 1.0))
         return XTRACT_ARGUMENT_ERROR;
 
     M = N >> 1;

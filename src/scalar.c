@@ -2850,7 +2850,7 @@ int xtract_decay_rate(xtract_context *ctx, const double *data, const int N, cons
     double sr, peak, floor_value, mean_time, mean_log, covariance, variance;
     int peak_index, n, count;
 
-    if (N < 1 || argv == NULL || !is_sample_rate(args[0]) || !is_fraction(args[1]))
+    if (N < 1 || argv == NULL || !is_sample_rate(args[0]) || !(args[1] >= 0.0 && args[1] < 1.0))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;

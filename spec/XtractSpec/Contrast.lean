@@ -27,7 +27,7 @@ by the bounds of `LogarithmBounds.lean`.
 A definition is the feature's only where the feature gives a result. The
 library gives none when a band has no bin, or when the mean of the smallest
 coefficients of a band is not above zero. It refuses a count of bands below
-1, an edge below zero and a fraction that is not from 0 to 1. `bins` of a
+1, an edge that is not above zero and a fraction that is not from 0 to 1. `bins` of a
 list of odd length leaves the last value out, and the library refuses such a
 list.
 -/
