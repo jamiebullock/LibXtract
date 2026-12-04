@@ -411,6 +411,46 @@ def curveLength (xs : List α) (k m : ℕ) : α :=
 def meanCurveLength (xs : List α) (k : ℕ) : α :=
   ((List.range k).map fun m => curveLength xs k m).sum / (k : α)
 
+/-- The sum of the magnitudes of `count` steps through every `k`-th value of a list from its
+first. -/
+def strideSum (k : ℕ) : ℕ → List α → α
+  | 0, _ => 0
+  | count + 1, ys => |ys.getD k 0 - ys.getD 0 0| + strideSum k count (ys.drop k)
+
+/-- `meanCurveLength` by one walk of the list a curve, which the kernel evaluates in a step a
+value where a read by place takes as many steps as the place. -/
+def meanCurveLengthWalked (xs : List α) (k : ℕ) : α :=
+  ((List.range k).map fun m =>
+      strideSum k ((xs.length - m - 1) / k) (xs.drop m) * ((xs.length : α) - 1) /
+        ((((xs.length - m - 1) / k : ℕ) : α) * (k : α) ^ 2)).sum / (k : α)
+
+theorem sum_steps_eq_strideSum (k : ℕ) : ∀ (count : ℕ) (ys : List α),
+    ((List.range count).map fun j => |ys.getD ((j + 1) * k) 0 - ys.getD (j * k) 0|).sum =
+      strideSum k count ys := by
+  intro count
+  induction count with
+  | zero => intro ys; rfl
+  | succ count ih =>
+    intro ys
+    rw [List.range_succ_eq_map, List.map_cons, List.sum_cons, List.map_map, strideSum,
+      ← ih (ys.drop k)]
+    congr 1
+    · simp
+    · congr 1
+      apply List.map_congr_left
+      intro j _
+      simp only [Function.comp_apply, List.getD_eq_getElem?_getD, List.getElem?_drop]
+      rw [Nat.succ_mul (j + 1) k, Nat.succ_mul j k, Nat.add_comm k, Nat.add_comm k]
+
+theorem meanCurveLength_eq_walked (xs : List α) (k : ℕ) :
+    meanCurveLength xs k = meanCurveLengthWalked xs k := by
+  unfold meanCurveLength meanCurveLengthWalked curveLength
+  congr 2
+  apply List.map_congr_left
+  intro m _
+  rw [← sum_steps_eq_strideSum]
+  simp only [List.getD_eq_getElem?_getD, List.getElem?_drop]
+
 end Ordered
 
 /-- The slope of the line of least squares through the points. -/
@@ -501,7 +541,8 @@ rationals. -/
 theorem higuchiFractalDimension_within {xs : List ℚ} {kMax : ℕ} {scales lengths : List ℚ}
     {bounds : List ((ℚ × ℚ) × (ℚ × ℚ))} {d ε : ℚ}
     (hs : (List.range kMax).map (fun (i : ℕ) => 1 / ((i : ℚ) + 1)) = scales)
-    (hl : (List.range kMax).map (fun (i : ℕ) => meanCurveLength xs (i + 1)) = lengths)
+    (hl : List.Forall₂ (fun (i : ℕ) (length : ℚ) => meanCurveLengthWalked xs (i + 1) = length)
+      (List.range kMax) lengths)
     (h : List.Forall₂ (fun (p : ℚ × ℚ) (b : (ℚ × ℚ) × (ℚ × ℚ)) =>
       Between (Real.log (p.1 : ℝ)) b.1 ∧ Between (Real.log (p.2 : ℝ)) b.2)
       (scales.zip lengths) bounds)
@@ -512,6 +553,10 @@ theorem higuchiFractalDimension_within {xs : List ℚ} {kMax : ℕ} {scales leng
         (Bounds.mul (Bounds.sum (bounds.map Prod.fst)) (Bounds.sum (bounds.map Prod.fst)))).1)
     (hd : d - ε ≤ (slopeBounds bounds).1 ∧ (slopeBounds bounds).2 ≤ d + ε) :
     |higuchiFractalDimension kMax (xs.map (↑)) - (d : ℝ)| ≤ (ε : ℝ) := by
+  simp only [← meanCurveLength_eq_walked] at hl
+  replace hl : (List.range kMax).map (fun (i : ℕ) => meanCurveLength xs (i + 1)) = lengths := by
+    rw [← List.forall₂_eq_eq_eq]
+    exact List.forall₂_map_left_iff.mpr hl
   have points : ((List.range kMax).map fun (i : ℕ) =>
       (Real.log (1 / ((i : ℝ) + 1)), Real.log (meanCurveLength (xs.map (↑) : List ℝ) (i + 1)))) =
       (scales.zip lengths).map fun (p : ℚ × ℚ) => (Real.log (p.1 : ℝ), Real.log (p.2 : ℝ)) := by
