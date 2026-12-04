@@ -9,19 +9,177 @@
   "records": [
     {
       "feature": "temporal_centroid",
+      "data": "positive_1024_seed_1",
+      "varies": "nothing",
+      "expected": [
+        0.5018791030017542
+      ],
+      "tolerance": {
+        "relative": 9.53e-14,
+        "reason": "858 roundings, each within 2^-53 relatively: at most 857 times the rounding of the result: the library's expressions carried from the values, each with its bound, through the product of every value and its index, the additions of those products and of the values in its order, the division by the sum and the division by N - 1; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.temporal_centroid_positive_1024_seed_1"
+    },
+    {
+      "feature": "temporal_centroid",
+      "data": "signed_1024_seed_2",
+      "varies": "sign",
+      "expected": [
+        0.3890064019322385
+      ],
+      "tolerance": {
+        "relative": 1.5e-13,
+        "reason": "1351 roundings, each within 2^-53 relatively: at most 1350 times the rounding of the result: the library's expressions carried from the values, each with its bound, through the product of every value and its index, the additions of those products and of the values in its order, the division by the sum and the division by N - 1; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.temporal_centroid_signed_1024_seed_2"
+    },
+    {
+      "feature": "temporal_centroid",
+      "data": "constant_1024",
+      "varies": "constant",
+      "expected": [
+        0.5
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each product of a value and its index, each addition of those products and of the values, in the library's order, and each of the two divisions gives a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.temporal_centroid_constant_1024"
+    },
+    {
+      "feature": "temporal_centroid",
       "data": "rise_and_fall_with_ties",
+      "varies": "count_small",
       "expected": [
         0.486328125
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: every value is a multiple of 1/4, so each product with an index and each addition is exact, and each of the two divisions gives the quotient itself, which is a double; the expected value is exact"
+        "reason": "no rounding: each product of a value and its index, each addition of those products and of the values, in the library's order, and each of the two divisions gives a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.temporal_centroid_rise_and_fall_with_ties"
     },
     {
+      "feature": "temporal_centroid",
+      "data": "tenths_with_ties_cycle",
+      "varies": "count_small",
+      "expected": [
+        0.5000790263948158
+      ],
+      "tolerance": {
+        "relative": 9.32e-14,
+        "reason": "839 roundings, each within 2^-53 relatively: at most 838 times the rounding of the result: the library's expressions carried from the values, each with its bound, through the product of every value and its index, the additions of those products and of the values in its order, the division by the sum and the division by N - 1; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.temporal_centroid_tenths_with_ties_cycle"
+    },
+    {
+      "feature": "temporal_centroid",
+      "data": "two_values_rising",
+      "varies": "count_least",
+      "expected": [
+        0.75
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each product of a value and its index, each addition of those products and of the values, in the library's order, and each of the two divisions gives a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.temporal_centroid_two_values_rising"
+    },
+    {
+      "feature": "temporal_centroid",
+      "data": "positive_4096_seed_3",
+      "varies": "count_large",
+      "expected": [
+        0.4984802255496652
+      ],
+      "tolerance": {
+        "relative": 3.81e-13,
+        "reason": "3431 roundings, each within 2^-53 relatively: at most 3430 times the rounding of the result: the library's expressions carried from the values, each with its bound, through the product of every value and its index, the additions of those products and of the values in its order, the division by the sum and the division by N - 1; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.temporal_centroid_positive_4096_seed_3"
+    },
+    {
+      "feature": "temporal_centroid",
+      "data": "positive_1024_seed_1_times_65536",
+      "varies": "level_up",
+      "expected": [
+        0.5018791030017542
+      ],
+      "tolerance": {
+        "relative": 9.53e-14,
+        "reason": "858 roundings, each within 2^-53 relatively: at most 857 times the rounding of the result: the library's expressions carried from the values, each with its bound, through the product of every value and its index, the additions of those products and of the values in its order, the division by the sum and the division by N - 1; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.temporal_centroid_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "temporal_centroid",
+      "data": "positive_1024_seed_1_over_65536",
+      "varies": "level_down",
+      "expected": [
+        0.5018791030017542
+      ],
+      "tolerance": {
+        "relative": 9.53e-14,
+        "reason": "858 roundings, each within 2^-53 relatively: at most 857 times the rounding of the result: the library's expressions carried from the values, each with its bound, through the product of every value and its index, the additions of those products and of the values in its order, the division by the sum and the division by N - 1; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.temporal_centroid_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "temporal_centroid",
+      "data": "two_zeros_then_the_least_value",
+      "varies": "threshold",
+      "expected": [
+        1.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each product of a value and its index, each addition of those products and of the values, in the library's order, and each of the two divisions gives a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.temporal_centroid_two_zeros_then_the_least_value"
+    },
+    {
+      "feature": "max_position",
+      "data": "positive_1024_seed_1",
+      "varies": "nothing",
+      "expected": [
+        0.2776148582600195
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division of the index, a whole number, by N - 1; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.max_position_positive_1024_seed_1"
+    },
+    {
+      "feature": "max_position",
+      "data": "signed_1024_seed_2",
+      "varies": "sign",
+      "expected": [
+        0.6832844574780058
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division of the index, a whole number, by N - 1; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.max_position_signed_1024_seed_2"
+    },
+    {
+      "feature": "max_position",
+      "data": "constant_1024",
+      "varies": "constant",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the index is a whole number, and its division by N - 1 gives the quotient itself, which is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.max_position_constant_1024"
+    },
+    {
       "feature": "max_position",
       "data": "rise_and_fall_with_ties",
+      "varies": "count_small",
       "expected": [
         0.375
       ],
@@ -32,92 +190,9 @@
       "call": "theorem XtractSpec.Records.max_position_rise_and_fall_with_ties"
     },
     {
-      "feature": "min_position",
-      "data": "rise_and_fall_with_ties",
-      "expected": [
-        0.125
-      ],
-      "tolerance": {
-        "relative": 0.0,
-        "reason": "no rounding: the index is a whole number, and its division by N - 1 gives the quotient itself, which is a double; the expected value is exact"
-      },
-      "call": "theorem XtractSpec.Records.min_position_rise_and_fall_with_ties"
-    },
-    {
-      "feature": "peak_asymmetry",
-      "data": "rise_and_fall_with_ties",
-      "expected": [
-        1.8664688427299703
-      ],
-      "tolerance": {
-        "relative": 2.23e-16,
-        "reason": "2 roundings, each within 2^-53 relatively: the division; every value is a multiple of 1/4, so each square and each addition is exact; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.peak_asymmetry_rise_and_fall_with_ties"
-    },
-    {
-      "feature": "time_reversal_asymmetry",
-      "data": "rise_and_fall_with_ties",
-      "arguments": {
-        "lag": 1
-      },
-      "expected": [
-        -0.05859375
-      ],
-      "tolerance": {
-        "relative": 0.0,
-        "reason": "no rounding: every value is a multiple of 1/4, so each difference, each product and each addition, in any order, is exact, and the division by N - 1 gives the quotient itself, which is a double; the expected value is exact"
-      },
-      "call": "theorem XtractSpec.Records.time_reversal_asymmetry_rise_and_fall_with_ties"
-    },
-    {
-      "feature": "attack_time",
-      "data": "rise_and_fall_with_ties",
-      "arguments": {
-        "sample_rate": 16.0,
-        "start": 0.25,
-        "stop": 1.0
-      },
-      "expected": [
-        0.1875
-      ],
-      "tolerance": {
-        "relative": 0.0,
-        "reason": "no rounding: each fraction of the largest value is a double, so the library compares with the thresholds of the definition, and the division of the count by the sample rate gives the quotient itself, which is a double; the expected value is exact"
-      },
-      "call": "theorem XtractSpec.Records.attack_time_rise_and_fall_with_ties"
-    },
-    {
-      "feature": "decay_time",
-      "data": "rise_and_fall_with_ties",
-      "arguments": {
-        "sample_rate": 16.0,
-        "threshold": 0.5
-      },
-      "expected": [
-        0.125
-      ],
-      "tolerance": {
-        "relative": 0.0,
-        "reason": "no rounding: the fraction of the largest value is a double, so the library compares with the threshold of the definition, and the division of the count by the sample rate gives the quotient itself, which is a double; the expected value is exact"
-      },
-      "call": "theorem XtractSpec.Records.decay_time_rise_and_fall_with_ties"
-    },
-    {
-      "feature": "temporal_centroid",
-      "data": "tenths_with_ties_cycle",
-      "expected": [
-        0.5000790263948158
-      ],
-      "tolerance": {
-        "relative": 2.23e-13,
-        "reason": "2002 roundings, each within 2^-53 relatively: the product of a value and its index in every term, and the N - 1 additions of those terms, which are of one sign, in any order; the N - 1 additions of the values, of one sign, in any order; the division by their sum; the division by N - 1; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.temporal_centroid_tenths_with_ties_cycle"
-    },
-    {
       "feature": "max_position",
       "data": "tenths_with_ties_cycle",
+      "varies": "count_small",
       "expected": [
         0.003003003003003003
       ],
@@ -128,8 +203,113 @@
       "call": "theorem XtractSpec.Records.max_position_tenths_with_ties_cycle"
     },
     {
+      "feature": "max_position",
+      "data": "two_values",
+      "varies": "count_least",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the index is a whole number, and its division by N - 1 gives the quotient itself, which is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.max_position_two_values"
+    },
+    {
+      "feature": "max_position",
+      "data": "positive_4096_seed_3",
+      "varies": "count_large",
+      "expected": [
+        0.21807081807081807
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division of the index, a whole number, by N - 1; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.max_position_positive_4096_seed_3"
+    },
+    {
+      "feature": "max_position",
+      "data": "positive_1024_seed_1_times_65536",
+      "varies": "level_up",
+      "expected": [
+        0.2776148582600195
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division of the index, a whole number, by N - 1; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.max_position_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "max_position",
+      "data": "positive_1024_seed_1_over_65536",
+      "varies": "level_down",
+      "expected": [
+        0.2776148582600195
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division of the index, a whole number, by N - 1; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.max_position_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "min_position",
+      "data": "positive_1024_seed_1",
+      "varies": "nothing",
+      "expected": [
+        0.8592375366568915
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division of the index, a whole number, by N - 1; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.min_position_positive_1024_seed_1"
+    },
+    {
+      "feature": "min_position",
+      "data": "signed_1024_seed_2",
+      "varies": "sign",
+      "expected": [
+        0.45650048875855326
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division of the index, a whole number, by N - 1; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.min_position_signed_1024_seed_2"
+    },
+    {
+      "feature": "min_position",
+      "data": "constant_1024",
+      "varies": "constant",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the index is a whole number, and its division by N - 1 gives the quotient itself, which is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.min_position_constant_1024"
+    },
+    {
+      "feature": "min_position",
+      "data": "rise_and_fall_with_ties",
+      "varies": "count_small",
+      "expected": [
+        0.125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the index is a whole number, and its division by N - 1 gives the quotient itself, which is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.min_position_rise_and_fall_with_ties"
+    },
+    {
       "feature": "min_position",
       "data": "tenths_with_ties_cycle",
+      "varies": "count_small",
       "expected": [
         0.001001001001001001
       ],
@@ -140,8 +320,113 @@
       "call": "theorem XtractSpec.Records.min_position_tenths_with_ties_cycle"
     },
     {
+      "feature": "min_position",
+      "data": "two_values",
+      "varies": "count_least",
+      "expected": [
+        1.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the index is a whole number, and its division by N - 1 gives the quotient itself, which is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.min_position_two_values"
+    },
+    {
+      "feature": "min_position",
+      "data": "positive_4096_seed_3",
+      "varies": "count_large",
+      "expected": [
+        0.07106227106227106
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division of the index, a whole number, by N - 1; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.min_position_positive_4096_seed_3"
+    },
+    {
+      "feature": "min_position",
+      "data": "positive_1024_seed_1_times_65536",
+      "varies": "level_up",
+      "expected": [
+        0.8592375366568915
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division of the index, a whole number, by N - 1; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.min_position_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "min_position",
+      "data": "positive_1024_seed_1_over_65536",
+      "varies": "level_down",
+      "expected": [
+        0.8592375366568915
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division of the index, a whole number, by N - 1; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.min_position_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "peak_asymmetry",
+      "data": "positive_1024_seed_1",
+      "varies": "nothing",
+      "expected": [
+        2.7252323588682974
+      ],
+      "tolerance": {
+        "relative": 1.15e-13,
+        "reason": "1027 roundings, each within 2^-53 relatively: the square of every value; the additions of the squares from the peak on, one fewer than those squares, in any order, and of the squares up to the peak likewise; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.peak_asymmetry_positive_1024_seed_1"
+    },
+    {
+      "feature": "peak_asymmetry",
+      "data": "signed_1024_seed_2",
+      "varies": "sign",
+      "expected": [
+        0.453228419016793
+      ],
+      "tolerance": {
+        "relative": 1.15e-13,
+        "reason": "1027 roundings, each within 2^-53 relatively: the square of every value; the additions of the squares from the peak on, one fewer than those squares, in any order, and of the squares up to the peak likewise; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.peak_asymmetry_signed_1024_seed_2"
+    },
+    {
+      "feature": "peak_asymmetry",
+      "data": "constant_1024",
+      "varies": "constant",
+      "expected": [
+        1024.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the division gives a double; each square and each addition, in the library's order, gives a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.peak_asymmetry_constant_1024"
+    },
+    {
+      "feature": "peak_asymmetry",
+      "data": "rise_and_fall_with_ties",
+      "varies": "count_small",
+      "expected": [
+        1.8664688427299703
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the division; each square and each addition, in the library's order, gives a double; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.peak_asymmetry_rise_and_fall_with_ties"
+    },
+    {
       "feature": "peak_asymmetry",
       "data": "tenths_with_ties_cycle",
+      "varies": "count_small",
       "expected": [
         233.50714285714287
       ],
@@ -152,19 +437,268 @@
       "call": "theorem XtractSpec.Records.peak_asymmetry_tenths_with_ties_cycle"
     },
     {
+      "feature": "peak_asymmetry",
+      "data": "one_value",
+      "varies": "count_least",
+      "expected": [
+        1.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the division gives a double; each square and each addition, in the library's order, gives a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.peak_asymmetry_one_value"
+    },
+    {
+      "feature": "peak_asymmetry",
+      "data": "positive_4096_seed_3",
+      "varies": "count_large",
+      "expected": [
+        3.57439341823334
+      ],
+      "tolerance": {
+        "relative": 4.56e-13,
+        "reason": "4099 roundings, each within 2^-53 relatively: the square of every value; the additions of the squares from the peak on, one fewer than those squares, in any order, and of the squares up to the peak likewise; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.peak_asymmetry_positive_4096_seed_3"
+    },
+    {
+      "feature": "peak_asymmetry",
+      "data": "positive_1024_seed_1_times_65536",
+      "varies": "level_up",
+      "expected": [
+        2.7252323588682974
+      ],
+      "tolerance": {
+        "relative": 1.15e-13,
+        "reason": "1027 roundings, each within 2^-53 relatively: the square of every value; the additions of the squares from the peak on, one fewer than those squares, in any order, and of the squares up to the peak likewise; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.peak_asymmetry_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "peak_asymmetry",
+      "data": "positive_1024_seed_1_over_65536",
+      "varies": "level_down",
+      "expected": [
+        2.7252323588682974
+      ],
+      "tolerance": {
+        "relative": 1.15e-13,
+        "reason": "1027 roundings, each within 2^-53 relatively: the square of every value; the additions of the squares from the peak on, one fewer than those squares, in any order, and of the squares up to the peak likewise; the division; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.peak_asymmetry_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "peak_asymmetry",
+      "data": "the_least_value_with_a_square_then_zero",
+      "varies": "threshold",
+      "expected": [
+        1.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the division gives a double; each square and each addition, in the library's order, gives a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.peak_asymmetry_the_least_value_with_a_square_then_zero"
+    },
+    {
+      "feature": "time_reversal_asymmetry",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "lag": 1
+      },
+      "varies": "nothing",
+      "expected": [
+        -0.9210690166177905
+      ],
+      "tolerance": {
+        "relative": 1.1e-13,
+        "reason": "984 roundings, each within 2^-53 relatively: at most 983 times the rounding of the result: the library's expressions carried from the values, each with its bound, through the difference of the two values of a pair, their product, the product of the two results, the additions of the terms in its order and the division by the count of the pairs; the magnitudes of the terms sum to 76.2 times the magnitude of their sum; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.time_reversal_asymmetry_positive_1024_seed_1"
+    },
+    {
+      "feature": "time_reversal_asymmetry",
+      "data": "signed_1024_seed_2",
+      "arguments": {
+        "lag": 1
+      },
+      "varies": "sign",
+      "expected": [
+        -9.970953765395894
+      ],
+      "tolerance": {
+        "relative": 7.3e-14,
+        "reason": "657 roundings, each within 2^-53 relatively: at most 656 times the rounding of the result: the library's expressions carried from the values, each with its bound, through the difference of the two values of a pair, their product, the product of the two results, the additions of the terms in its order and the division by the count of the pairs; the magnitudes of the terms sum to 18.4 times the magnitude of their sum; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.time_reversal_asymmetry_signed_1024_seed_2"
+    },
+    {
+      "feature": "time_reversal_asymmetry",
+      "data": "constant_1024",
+      "arguments": {
+        "lag": 1
+      },
+      "varies": "constant",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each difference, each product and each addition, in the library's order, and the division by the count of the pairs gives a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.time_reversal_asymmetry_constant_1024"
+    },
+    {
+      "feature": "time_reversal_asymmetry",
+      "data": "rise_and_fall_with_ties",
+      "arguments": {
+        "lag": 1
+      },
+      "varies": "count_small",
+      "expected": [
+        -0.05859375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each difference, each product and each addition, in the library's order, and the division by the count of the pairs gives a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.time_reversal_asymmetry_rise_and_fall_with_ties"
+    },
+    {
+      "feature": "time_reversal_asymmetry",
+      "data": "two_values",
+      "arguments": {
+        "lag": 1
+      },
+      "varies": "count_least",
+      "expected": [
+        1.09375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each difference, each product and each addition, in the library's order, and the division by the count of the pairs gives a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.time_reversal_asymmetry_two_values"
+    },
+    {
+      "feature": "time_reversal_asymmetry",
+      "data": "positive_4096_seed_3",
+      "arguments": {
+        "lag": 1
+      },
+      "varies": "count_large",
+      "expected": [
+        0.4476969318681318
+      ],
+      "tolerance": {
+        "relative": 1.87e-13,
+        "reason": "1684 roundings, each within 2^-53 relatively: at most 1683 times the rounding of the result: the library's expressions carried from the values, each with its bound, through the difference of the two values of a pair, their product, the product of the two results, the additions of the terms in its order and the division by the count of the pairs; the magnitudes of the terms sum to 151 times the magnitude of their sum; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.time_reversal_asymmetry_positive_4096_seed_3"
+    },
+    {
+      "feature": "time_reversal_asymmetry",
+      "data": "positive_1024_seed_1_times_65536",
+      "arguments": {
+        "lag": 1
+      },
+      "varies": "level_up",
+      "expected": [
+        -259257880001399.4
+      ],
+      "tolerance": {
+        "relative": 1.1e-13,
+        "reason": "984 roundings, each within 2^-53 relatively: at most 983 times the rounding of the result: the library's expressions carried from the values, each with its bound, through the difference of the two values of a pair, their product, the product of the two results, the additions of the terms in its order and the division by the count of the pairs; the magnitudes of the terms sum to 76.2 times the magnitude of their sum; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.time_reversal_asymmetry_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "time_reversal_asymmetry",
+      "data": "positive_1024_seed_1_over_65536",
+      "arguments": {
+        "lag": 1
+      },
+      "varies": "level_down",
+      "expected": [
+        -3.2722944944573502e-15
+      ],
+      "tolerance": {
+        "relative": 1.1e-13,
+        "reason": "984 roundings, each within 2^-53 relatively: at most 983 times the rounding of the result: the library's expressions carried from the values, each with its bound, through the difference of the two values of a pair, their product, the product of the two results, the additions of the terms in its order and the division by the count of the pairs; the magnitudes of the terms sum to 76.2 times the magnitude of their sum; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.time_reversal_asymmetry_positive_1024_seed_1_over_65536"
+    },
+    {
       "feature": "time_reversal_asymmetry",
       "data": "tenths_with_ties_cycle",
       "arguments": {
         "lag": 3
       },
+      "varies": "setting",
+      "setting": "lag",
       "expected": [
         -0.0028064192577733228
       ],
       "tolerance": {
-        "relative": 2.91e-12,
-        "reason": "26139 roundings, each within 2^-53 relatively: the difference of the two values, their product and the product of the two results, in every term, and the additions of the N - 3 terms, in any order, are N - 1 roundings of a sum of magnitudes that is 26.2 times the magnitude of the sum; the division by N - 3; and the expected value"
+        "relative": 5.26e-14,
+        "reason": "473 roundings, each within 2^-53 relatively: at most 472 times the rounding of the result: the library's expressions carried from the values, each with its bound, through the difference of the two values of a pair, their product, the product of the two results, the additions of the terms in its order and the division by the count of the pairs; the magnitudes of the terms sum to 26.2 times the magnitude of their sum; and the expected value"
       },
       "call": "theorem XtractSpec.Records.time_reversal_asymmetry_tenths_with_ties_cycle"
+    },
+    {
+      "feature": "attack_time",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "start": 0.2,
+        "stop": 0.9
+      },
+      "varies": "nothing",
+      "expected": [
+        0.0004761904761904762
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the library places every value against the two fractions of the largest value as the definition does: each product is a double, or no value is within two roundings of it; the division of the count by the sample rate; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.attack_time_positive_1024_seed_1"
+    },
+    {
+      "feature": "attack_time",
+      "data": "signed_1024_seed_2",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "start": 0.2,
+        "stop": 0.9
+      },
+      "varies": "sign",
+      "expected": [
+        0.00020408163265306123
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the library places every value against the two fractions of the largest value as the definition does: each product is a double, or no value is within two roundings of it; the division of the count by the sample rate; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.attack_time_signed_1024_seed_2"
+    },
+    {
+      "feature": "attack_time",
+      "data": "constant_1024",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "start": 0.2,
+        "stop": 0.9
+      },
+      "varies": "constant",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the library places every value against the two fractions of the largest value as the definition does: each product is a double, or no value is within two roundings of it; the division of the count by the sample rate gives the quotient itself, which is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.attack_time_constant_1024"
     },
     {
       "feature": "attack_time",
@@ -174,14 +708,288 @@
         "start": 0.2,
         "stop": 0.9
       },
+      "varies": "count_small",
       "expected": [
         6.802721088435374e-05
       ],
       "tolerance": {
         "relative": 2.23e-16,
-        "reason": "2 roundings, each within 2^-53 relatively: no value is within two roundings of a threshold, so the library places every value as the definition does; the division of the count by the sample rate; and the expected value"
+        "reason": "2 roundings, each within 2^-53 relatively: the library places every value against the two fractions of the largest value as the definition does: each product is a double, or no value is within two roundings of it; the division of the count by the sample rate; and the expected value"
       },
       "call": "theorem XtractSpec.Records.attack_time_tenths_with_ties_cycle"
+    },
+    {
+      "feature": "attack_time",
+      "data": "one_value",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "start": 0.2,
+        "stop": 0.9
+      },
+      "varies": "count_least",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the library places every value against the two fractions of the largest value as the definition does: each product is a double, or no value is within two roundings of it; the division of the count by the sample rate gives the quotient itself, which is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.attack_time_one_value"
+    },
+    {
+      "feature": "attack_time",
+      "data": "positive_4096_seed_3",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "start": 0.2,
+        "stop": 0.9
+      },
+      "varies": "count_large",
+      "expected": [
+        0.00020408163265306123
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the library places every value against the two fractions of the largest value as the definition does: each product is a double, or no value is within two roundings of it; the division of the count by the sample rate; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.attack_time_positive_4096_seed_3"
+    },
+    {
+      "feature": "attack_time",
+      "data": "positive_1024_seed_1_times_65536",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "start": 0.2,
+        "stop": 0.9
+      },
+      "varies": "level_up",
+      "expected": [
+        0.0004761904761904762
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the library places every value against the two fractions of the largest value as the definition does: each product is a double, or no value is within two roundings of it; the division of the count by the sample rate; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.attack_time_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "attack_time",
+      "data": "positive_1024_seed_1_over_65536",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "start": 0.2,
+        "stop": 0.9
+      },
+      "varies": "level_down",
+      "expected": [
+        0.0004761904761904762
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the library places every value against the two fractions of the largest value as the definition does: each product is a double, or no value is within two roundings of it; the division of the count by the sample rate; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.attack_time_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "attack_time",
+      "data": "rise_and_fall_with_ties",
+      "arguments": {
+        "sample_rate": 16.0,
+        "start": 0.25,
+        "stop": 1.0
+      },
+      "varies": "threshold",
+      "expected": [
+        0.1875
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the library places every value against the two fractions of the largest value as the definition does: each product is a double, or no value is within two roundings of it; the division of the count by the sample rate gives the quotient itself, which is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.attack_time_rise_and_fall_with_ties"
+    },
+    {
+      "feature": "attack_time",
+      "data": "two_zeros_then_the_least_value",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "start": 0.2,
+        "stop": 0.9
+      },
+      "varies": "threshold",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the library places every value against the two fractions of the largest value as the definition does: each product is a double, or no value is within two roundings of it; the division of the count by the sample rate gives the quotient itself, which is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.attack_time_two_zeros_then_the_least_value"
+    },
+    {
+      "feature": "attack_time",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "start": 0.0,
+        "stop": 0.9
+      },
+      "varies": "setting",
+      "setting": "start",
+      "expected": [
+        0.0004761904761904762
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the library places every value against the two fractions of the largest value as the definition does: each product is a double, or no value is within two roundings of it; the division of the count by the sample rate; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.attack_time_positive_1024_seed_1_at_start_0_0"
+    },
+    {
+      "feature": "attack_time",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "start": 0.5,
+        "stop": 0.9
+      },
+      "varies": "setting",
+      "setting": "start",
+      "expected": [
+        0.00045351473922902497
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the library places every value against the two fractions of the largest value as the definition does: each product is a double, or no value is within two roundings of it; the division of the count by the sample rate; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.attack_time_positive_1024_seed_1_at_start_0_5"
+    },
+    {
+      "feature": "attack_time",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "start": 1.0,
+        "stop": 0.9
+      },
+      "varies": "setting",
+      "setting": "start",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the library places every value against the two fractions of the largest value as the definition does: each product is a double, or no value is within two roundings of it; the division of the count by the sample rate gives the quotient itself, which is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.attack_time_positive_1024_seed_1_at_start_1_0"
+    },
+    {
+      "feature": "attack_time",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "start": 0.2,
+        "stop": 0.0
+      },
+      "varies": "setting",
+      "setting": "stop",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the library places every value against the two fractions of the largest value as the definition does: each product is a double, or no value is within two roundings of it; the division of the count by the sample rate gives the quotient itself, which is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.attack_time_positive_1024_seed_1_at_stop_0_0"
+    },
+    {
+      "feature": "attack_time",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "start": 0.2,
+        "stop": 0.5
+      },
+      "varies": "setting",
+      "setting": "stop",
+      "expected": [
+        2.2675736961451248e-05
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the library places every value against the two fractions of the largest value as the definition does: each product is a double, or no value is within two roundings of it; the division of the count by the sample rate; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.attack_time_positive_1024_seed_1_at_stop_0_5"
+    },
+    {
+      "feature": "attack_time",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "start": 0.2,
+        "stop": 1.0
+      },
+      "varies": "setting",
+      "setting": "stop",
+      "expected": [
+        0.006439909297052154
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the library places every value against the two fractions of the largest value as the definition does: each product is a double, or no value is within two roundings of it; the division of the count by the sample rate; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.attack_time_positive_1024_seed_1_at_stop_1_0"
+    },
+    {
+      "feature": "decay_time",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "threshold": 0.4
+      },
+      "varies": "nothing",
+      "expected": [
+        9.070294784580499e-05
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the library places every value against the fraction of the largest value as the definition does: the product is a double, or no value is within two roundings of it; the division of the count by the sample rate; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.decay_time_positive_1024_seed_1"
+    },
+    {
+      "feature": "decay_time",
+      "data": "signed_1024_seed_2",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "threshold": 0.4
+      },
+      "varies": "sign",
+      "expected": [
+        4.5351473922902495e-05
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the library places every value against the fraction of the largest value as the definition does: the product is a double, or no value is within two roundings of it; the division of the count by the sample rate; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.decay_time_signed_1024_seed_2"
+    },
+    {
+      "feature": "decay_time",
+      "data": "constant_1024",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "threshold": 0.4
+      },
+      "varies": "constant",
+      "expected": [
+        0.023197278911564624
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the library places every value against the fraction of the largest value as the definition does: the product is a double, or no value is within two roundings of it; the division of the count by the sample rate; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.decay_time_constant_1024"
     },
     {
       "feature": "decay_time",
@@ -190,14 +998,299 @@
         "sample_rate": 44100.0,
         "threshold": 0.4
       },
+      "varies": "count_small",
       "expected": [
         4.5351473922902495e-05
       ],
       "tolerance": {
         "relative": 2.23e-16,
-        "reason": "2 roundings, each within 2^-53 relatively: no value is within two roundings of the threshold, so the library places every value as the definition does; the division of the count by the sample rate; and the expected value"
+        "reason": "2 roundings, each within 2^-53 relatively: the library places every value against the fraction of the largest value as the definition does: the product is a double, or no value is within two roundings of it; the division of the count by the sample rate; and the expected value"
       },
       "call": "theorem XtractSpec.Records.decay_time_tenths_with_ties_cycle"
+    },
+    {
+      "feature": "decay_time",
+      "data": "one_value",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "threshold": 0.4
+      },
+      "varies": "count_least",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the library places every value against the fraction of the largest value as the definition does: the product is a double, or no value is within two roundings of it; the division of the count by the sample rate gives the quotient itself, which is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.decay_time_one_value"
+    },
+    {
+      "feature": "decay_time",
+      "data": "positive_4096_seed_3",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "threshold": 0.4
+      },
+      "varies": "count_large",
+      "expected": [
+        0.00011337868480725624
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the library places every value against the fraction of the largest value as the definition does: the product is a double, or no value is within two roundings of it; the division of the count by the sample rate; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.decay_time_positive_4096_seed_3"
+    },
+    {
+      "feature": "decay_time",
+      "data": "positive_1024_seed_1_times_65536",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "threshold": 0.4
+      },
+      "varies": "level_up",
+      "expected": [
+        9.070294784580499e-05
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the library places every value against the fraction of the largest value as the definition does: the product is a double, or no value is within two roundings of it; the division of the count by the sample rate; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.decay_time_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "decay_time",
+      "data": "positive_1024_seed_1_over_65536",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "threshold": 0.4
+      },
+      "varies": "level_down",
+      "expected": [
+        9.070294784580499e-05
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the library places every value against the fraction of the largest value as the definition does: the product is a double, or no value is within two roundings of it; the division of the count by the sample rate; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.decay_time_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "decay_time",
+      "data": "rise_and_fall_with_ties",
+      "arguments": {
+        "sample_rate": 16.0,
+        "threshold": 0.5
+      },
+      "varies": "threshold",
+      "expected": [
+        0.125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the library places every value against the fraction of the largest value as the definition does: the product is a double, or no value is within two roundings of it; the division of the count by the sample rate gives the quotient itself, which is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.decay_time_rise_and_fall_with_ties"
+    },
+    {
+      "feature": "decay_time",
+      "data": "two_zeros_then_the_least_value",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "threshold": 0.4
+      },
+      "varies": "threshold",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the library places every value against the fraction of the largest value as the definition does: the product is a double, or no value is within two roundings of it; the division of the count by the sample rate gives the quotient itself, which is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.decay_time_two_zeros_then_the_least_value"
+    },
+    {
+      "feature": "decay_time",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "threshold": 0.0
+      },
+      "varies": "setting",
+      "setting": "threshold",
+      "expected": [
+        0.016757369614512473
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the library places every value against the fraction of the largest value as the definition does: the product is a double, or no value is within two roundings of it; the division of the count by the sample rate; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.decay_time_positive_1024_seed_1_at_threshold_0_0"
+    },
+    {
+      "feature": "decay_time",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "threshold": 0.7
+      },
+      "varies": "setting",
+      "setting": "threshold",
+      "expected": [
+        2.2675736961451248e-05
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the library places every value against the fraction of the largest value as the definition does: the product is a double, or no value is within two roundings of it; the division of the count by the sample rate; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.decay_time_positive_1024_seed_1_at_threshold_0_7"
+    },
+    {
+      "feature": "decay_time",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "threshold": 1.0
+      },
+      "varies": "setting",
+      "setting": "threshold",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the library places every value against the fraction of the largest value as the definition does: the product is a double, or no value is within two roundings of it; the division of the count by the sample rate gives the quotient itself, which is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.decay_time_positive_1024_seed_1_at_threshold_1_0"
+    },
+    {
+      "feature": "peak",
+      "data": "positive_1024_seed_26_ending_at_its_peak",
+      "arguments": {
+        "threshold": 0.0
+      },
+      "varies": "nothing",
+      "expected": [
+        9.99
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is the last value, which is above the mean and the threshold by more than the rounding of the N - 1 additions of the values, the division and the addition of the threshold, so the library compares as the definition does; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.peak_positive_1024_seed_26_ending_at_its_peak"
+    },
+    {
+      "feature": "peak",
+      "data": "signed_1024_seed_27_ending_at_its_peak",
+      "arguments": {
+        "threshold": 0.0
+      },
+      "varies": "sign",
+      "expected": [
+        9.99
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is the last value, which is above the mean and the threshold by more than the rounding of the N - 1 additions of the values, the division and the addition of the threshold, so the library compares as the definition does; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.peak_signed_1024_seed_27_ending_at_its_peak"
+    },
+    {
+      "feature": "peak",
+      "data": "constant_1024",
+      "arguments": {
+        "threshold": 0.0
+      },
+      "varies": "constant",
+      "expected": [
+        2.75
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is the last value; every value is a multiple of 1/4 and their mean is a double, as is its sum with the threshold, which is the last value, so the library compares as the definition does; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.peak_constant_1024"
+    },
+    {
+      "feature": "peak",
+      "data": "tenths_cycle_ending_at_its_peak",
+      "arguments": {
+        "threshold": 0.0
+      },
+      "varies": "count_small",
+      "expected": [
+        0.95
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is the last value, which is above the mean and the threshold by more than the rounding of the N - 1 additions of the values, the division and the addition of the threshold, so the library compares as the definition does; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.peak_tenths_cycle_ending_at_its_peak"
+    },
+    {
+      "feature": "peak",
+      "data": "one_value",
+      "arguments": {
+        "threshold": 0.0
+      },
+      "varies": "count_least",
+      "expected": [
+        1.25
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is the last value; every value is a multiple of 1/4 and their mean is a double, as is its sum with the threshold, which is the last value, so the library compares as the definition does; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.peak_one_value"
+    },
+    {
+      "feature": "peak",
+      "data": "positive_4096_seed_28_ending_at_its_peak",
+      "arguments": {
+        "threshold": 0.0
+      },
+      "varies": "count_large",
+      "expected": [
+        9.99
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is the last value, which is above the mean and the threshold by more than the rounding of the N - 1 additions of the values, the division and the addition of the threshold, so the library compares as the definition does; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.peak_positive_4096_seed_28_ending_at_its_peak"
+    },
+    {
+      "feature": "peak",
+      "data": "positive_1024_seed_26_ending_at_its_peak_times_65536",
+      "arguments": {
+        "threshold": 0.0
+      },
+      "varies": "level_up",
+      "expected": [
+        654704.64
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is the last value, which is above the mean and the threshold by more than the rounding of the N - 1 additions of the values, the division and the addition of the threshold, so the library compares as the definition does; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.peak_positive_1024_seed_26_ending_at_its_peak_times_65536"
+    },
+    {
+      "feature": "peak",
+      "data": "positive_1024_seed_26_ending_at_its_peak_over_65536",
+      "arguments": {
+        "threshold": 0.0
+      },
+      "varies": "level_down",
+      "expected": [
+        0.000152435302734375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is the last value, which is above the mean and the threshold by more than the rounding of the N - 1 additions of the values, the division and the addition of the threshold, so the library compares as the definition does; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.peak_positive_1024_seed_26_ending_at_its_peak_over_65536"
     },
     {
       "feature": "peak",
@@ -205,6 +1298,7 @@
       "arguments": {
         "threshold": 1.375
       },
+      "varies": "threshold",
       "expected": [
         3.0
       ],
@@ -220,6 +1314,8 @@
       "arguments": {
         "threshold": 0.25
       },
+      "varies": "setting",
+      "setting": "threshold",
       "expected": [
         0.95
       ],
@@ -227,7 +1323,24 @@
         "relative": 0.0,
         "reason": "no rounding: the result is the last value, which is above the mean and the threshold by more than the rounding of the N - 1 additions of the values, the division and the addition of the threshold, so the library compares as the definition does; the expected value is exact"
       },
-      "call": "theorem XtractSpec.Records.peak_tenths_cycle_ending_at_its_peak"
+      "call": "theorem XtractSpec.Records.peak_tenths_cycle_ending_at_its_peak_at_threshold_0_25"
+    },
+    {
+      "feature": "peak",
+      "data": "tenths_cycle_ending_at_its_peak",
+      "arguments": {
+        "threshold": -0.25
+      },
+      "varies": "setting",
+      "setting": "threshold",
+      "expected": [
+        0.95
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the result is the last value, which is above the mean and the threshold by more than the rounding of the N - 1 additions of the values, the division and the addition of the threshold, so the library compares as the definition does; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.peak_tenths_cycle_ending_at_its_peak_at_threshold_minus_0_25"
     },
     {
       "feature": "decay_rate",
