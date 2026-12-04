@@ -1,0 +1,128 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the spectral entropy, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/SpectralEntropy.lean; written by tests/reference/generate/lean_entropy.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "spectral_entropy",
+      "data": "positive_64_seed_22",
+      "varies": "nothing",
+      "expected": [
+        0.9432065396067058
+      ],
+      "tolerance": {
+        "relative": 6.11e-15,
+        "reason": "55 roundings, each within 2^-53 relatively: at most 54 times the rounding of the result, which the library limits to the range from 0 to 1: its expressions carried from the coefficients, through each logarithm, product, sum, quotient and difference; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_entropy_positive_64_seed_22"
+    },
+    {
+      "feature": "spectral_entropy",
+      "data": "constant_64",
+      "varies": "constant",
+      "expected": [
+        1.0
+      ],
+      "tolerance": {
+        "relative": 2.45e-15,
+        "reason": "22 roundings, each within 2^-53 relatively: at most 21 times the rounding of the result, which the library limits to the range from 0 to 1: its expressions carried from the coefficients, through each logarithm, product, sum, quotient and difference; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_entropy_constant_64"
+    },
+    {
+      "feature": "spectral_entropy",
+      "data": "eight_powers_two_of_0",
+      "varies": "count_small",
+      "expected": [
+        0.6923667479274989
+      ],
+      "tolerance": {
+        "relative": 2.34e-15,
+        "reason": "21 roundings, each within 2^-53 relatively: at most 20 times the rounding of the result, which the library limits to the range from 0 to 1: its expressions carried from the coefficients, through each logarithm, product, sum, quotient and difference; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_entropy_eight_powers_two_of_0"
+    },
+    {
+      "feature": "spectral_entropy",
+      "data": "six_equal_powers",
+      "varies": "count_small",
+      "expected": [
+        1.0
+      ],
+      "tolerance": {
+        "relative": 1.67e-15,
+        "reason": "15 roundings, each within 2^-53 relatively: at most 14 times the rounding of the result, which the library limits to the range from 0 to 1: its expressions carried from the coefficients, through each logarithm, product, sum, quotient and difference; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_entropy_six_equal_powers"
+    },
+    {
+      "feature": "spectral_entropy",
+      "data": "two_powers",
+      "varies": "count_least",
+      "expected": [
+        0.7355085815538399
+      ],
+      "tolerance": {
+        "relative": 3.22e-15,
+        "reason": "29 roundings, each within 2^-53 relatively: at most 28 times the rounding of the result, which the library limits to the range from 0 to 1: its expressions carried from the coefficients, through each logarithm, product, sum, quotient and difference; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_entropy_two_powers"
+    },
+    {
+      "feature": "spectral_entropy",
+      "data": "positive_256_seed_8",
+      "varies": "count_large",
+      "expected": [
+        0.9642986515519417
+      ],
+      "tolerance": {
+        "relative": 1.43e-14,
+        "reason": "128 roundings, each within 2^-53 relatively: at most 127 times the rounding of the result, which the library limits to the range from 0 to 1: its expressions carried from the coefficients, through each logarithm, product, sum, quotient and difference; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_entropy_positive_256_seed_8"
+    },
+    {
+      "feature": "spectral_entropy",
+      "data": "eight_powers_one_above_0",
+      "varies": "threshold",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the one coefficient above 0 is 2: the product of its logarithm by 2 and the quotient of that by 2 are exact, and the difference of the logarithm from itself is 0; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.spectral_entropy_eight_powers_one_above_0"
+    },
+    {
+      "feature": "spectral_entropy",
+      "data": "positive_64_seed_22_times_65536",
+      "varies": "level_up",
+      "expected": [
+        0.9432065396067058
+      ],
+      "tolerance": {
+        "relative": 2.98e-14,
+        "reason": "268 roundings, each within 2^-53 relatively: at most 267 times the rounding of the result, which the library limits to the range from 0 to 1: its expressions carried from the coefficients, through each logarithm, product, sum, quotient and difference; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_entropy_positive_64_seed_22_times_65536"
+    },
+    {
+      "feature": "spectral_entropy",
+      "data": "positive_64_seed_22_over_65536",
+      "varies": "level_down",
+      "expected": [
+        0.9432065396067058
+      ],
+      "tolerance": {
+        "relative": 2.13e-14,
+        "reason": "191 roundings, each within 2^-53 relatively: at most 190 times the rounding of the result, which the library limits to the range from 0 to 1: its expressions carried from the coefficients, through each logarithm, product, sum, quotient and difference; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_entropy_positive_64_seed_22_over_65536"
+    }
+  ]
+}

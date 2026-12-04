@@ -691,7 +691,7 @@ theorem spectralEntropy_within {xs fractions : List ℚ} {bounds : List (ℚ × 
 
 section Ordered
 
-variable {α : Type*} [Field α] [LinearOrder α]
+variable {α : Type*} [Zero α] [LinearOrder α]
 
 /-- The count of the values of the window that come before the one at the index `i` when the
 window is put in ascending order, equal values in the order of their places. -/
@@ -716,8 +716,8 @@ def ordinalPatterns (order delay : ℕ) (xs : List α) : List (List ℤ) :=
 end Ordered
 
 /-- The share of the windows that each pattern has, the patterns in the order in which they
-first occur. -/
-def ordinalShares (patterns : List (List ℤ)) : List ℚ :=
+last occur. -/
+def ordinalShares {β : Type*} [DecidableEq β] (patterns : List β) : List ℚ :=
   patterns.dedup.map fun pattern => (patterns.count pattern : ℚ) / patterns.length
 
 /-- The entropy of the shares of the ordinal patterns of the windows, over the logarithm of
@@ -784,6 +784,120 @@ theorem permutationEntropy_within {xs fractions : List ℚ} {bounds : List (ℚ 
   unfold permutationEntropy entropyBounds at *
   rw [ordinalPatterns_cast, hs, patterns]
   exact within_of_bounds (between_unit (between_div (between_neg total) hc positive)) hd
+
+/-!
+### Evaluation in whole numbers
+
+A double is a whole number over a power of two, and the order of the values of a window is that
+of their numerators over one such power. The kernel orders whole numbers, and reads each window
+from the values that remain after the ones before it, so that it passes over the series once. It
+compares the ranks of each window with a list that the theorem of a record gives, and counts the
+windows of each pattern in that list.
+-/
+
+section Walked
+
+variable {α β : Type*} [Zero α] [LinearOrder α] [Zero β] [LinearOrder β]
+
+/-- The rank of each value of each window of the series, each window read from the values that
+remain after the ones before it. -/
+def ordinalRanksWalked (order delay : ℕ) (xs : List α) : List (List ℕ) :=
+  (xs.tails.take (xs.length - (order - 1) * delay)).map fun rest =>
+    (List.range order).map (stableRank ((List.range order).map fun k => rest.getD (k * delay) 0))
+
+/-- The ordinal pattern of a window of `order` values from the rank of each. -/
+def patternOfRanks (order : ℕ) (ranks : List ℕ) : List ℤ :=
+  ranks.map fun rank : ℕ => 2 * (rank : ℤ) - ((order : ℤ) - 1)
+
+theorem patternOfRanks_injective (order : ℕ) : Function.Injective (patternOfRanks order) := by
+  have entry : Function.Injective fun rank : ℕ => 2 * (rank : ℤ) - ((order : ℤ) - 1) := by
+    intro a b h
+    have same : (a : ℤ) = b := by
+      simp only at h
+      linarith
+    exact_mod_cast same
+  intro first second h
+  exact List.map_injective_iff.mpr entry h
+
+theorem ordinalPatterns_ranks (order delay : ℕ) (xs : List α) :
+    ordinalPatterns order delay xs =
+      (ordinalRanksWalked order delay xs).map (patternOfRanks order) := by
+  unfold ordinalPatterns ordinalRanksWalked
+  apply List.ext_getElem
+  · simp
+    omega
+  · intro t h₁ h₂
+    have window : windowAt xs order delay t =
+        (List.range order).map fun k => (xs.drop t).getD (k * delay) 0 := by
+      unfold windowAt
+      refine List.map_congr_left fun k _ => ?_
+      simp [List.getD_eq_getElem?_getD, List.getElem?_drop]
+    simp only [List.getElem_map, List.getElem_range, List.getElem_take, List.getElem_tails, window]
+    unfold ordinalPattern patternOfRanks
+    simp only [List.length_map, List.length_range, List.map_map]
+    rfl
+
+theorem stableRank_map {f : α → β} (mono : StrictMono f) (zero : f 0 = 0) (w : List α) (i : ℕ) :
+    stableRank (w.map f) i = stableRank w i := by
+  have at_i : (w.map f).getD i 0 = f (w.getD i 0) := by
+    have mapped := List.getD_map (f := f) (l := w) (n := i) (d := 0)
+    rwa [zero] at mapped
+  unfold stableRank
+  rw [at_i, ← List.map_take, List.countP_map, List.count_map_of_injective _ _ mono.injective]
+  congr 1
+  apply List.countP_congr
+  intro y _
+  simp [mono.lt_iff_lt]
+
+theorem ordinalPattern_map {f : α → β} (mono : StrictMono f) (zero : f 0 = 0) (w : List α) :
+    ordinalPattern (w.map f) = ordinalPattern w := by
+  unfold ordinalPattern
+  simp only [List.length_map, stableRank_map mono zero]
+
+omit [LinearOrder α] [LinearOrder β] in
+theorem windowAt_map_of_zero {f : α → β} (zero : f 0 = 0) (xs : List α) (order delay t : ℕ) :
+    windowAt (xs.map f) order delay t = (windowAt xs order delay t).map f := by
+  unfold windowAt
+  rw [List.map_map]
+  refine List.map_congr_left fun k _ => ?_
+  have mapped := List.getD_map (f := f) (l := xs) (n := t + k * delay) (d := 0)
+  rwa [zero] at mapped
+
+theorem ordinalPatterns_map {f : α → β} (mono : StrictMono f) (zero : f 0 = 0)
+    (order delay : ℕ) (xs : List α) :
+    ordinalPatterns order delay (xs.map f) = ordinalPatterns order delay xs := by
+  unfold ordinalPatterns
+  simp only [List.length_map, windowAt_map_of_zero zero, ordinalPattern_map mono zero]
+
+end Walked
+
+/-- The shares of a list are those of the list under a map that takes no two values to one. -/
+theorem ordinalShares_map {β γ : Type*} [DecidableEq β] [DecidableEq γ] {f : β → γ}
+    (injective : Function.Injective f) (patterns : List β) :
+    ordinalShares (patterns.map f) = ordinalShares patterns := by
+  unfold ordinalShares
+  rw [List.dedup_map_of_injective injective, List.map_map, List.length_map]
+  refine List.map_congr_left fun pattern _ => ?_
+  simp [List.count_map_of_injective _ _ injective]
+
+/-- The shares of the ordinal patterns of a series of doubles that are each a whole number over
+`K`, from a list that is the ranks of each window of the whole numbers. -/
+theorem ordinalShares_listed {order delay : ℕ} {xs fractions : List ℚ} {K : ℕ}
+    {listed : List (List ℕ)} (positive : 0 < K)
+    (whole : xs = (xs.map fun x : ℚ => (x * K).num).map fun X : ℤ => (X : ℚ) / K)
+    (ranks : ordinalRanksWalked order delay (xs.map fun x : ℚ => (x * K).num) = listed)
+    (shares : ordinalShares listed = fractions) :
+    ordinalShares (ordinalPatterns order delay xs) = fractions := by
+  have scale : (0 : ℚ) < K := by exact_mod_cast positive
+  have mono : StrictMono fun X : ℤ => (X : ℚ) / K := by
+    intro a b h
+    have cast : (a : ℚ) < b := by exact_mod_cast h
+    exact div_lt_div_of_pos_right cast scale
+  generalize xs.map (fun x : ℚ => (x * K).num) = Xs at whole ranks
+  subst whole
+  rw [ordinalPatterns_map mono (by simp), ordinalPatterns_ranks, ranks,
+    ordinalShares_map (patternOfRanks_injective order)]
+  exact shares
 
 /-!
 ### Laws
@@ -923,22 +1037,10 @@ theorem permutationEntropy_offset (order delay : ℕ) (xs : List ℝ) (c : ℝ) 
     rw [windowAt_map _ (Nat.add_lt_of_lt_sub (List.mem_range.mp ht)), ordinalPattern_offset]
   rw [permutationEntropy, same, permutationEntropy]
 
-theorem ordinalShares_map {g : List ℤ → List ℤ} (hg : Function.Injective g)
-    (patterns : List (List ℤ)) : ordinalShares (patterns.map g) = ordinalShares patterns := by
-  unfold ordinalShares
-  rw [List.dedup_map_of_injective hg, List.map_map, List.length_map]
-  apply List.map_congr_left
-  intro pattern _
-  simp [List.count_map_of_injective _ _ hg]
-
 theorem ordinalShares_reverse (patterns : List (List ℤ)) :
     (ordinalShares patterns.reverse).Perm (ordinalShares patterns) := by
-  have same : (fun pattern => ((patterns.reverse.count pattern : ℚ) / patterns.reverse.length)) =
-      fun pattern => ((patterns.count pattern : ℚ) / patterns.length) := by
-    funext pattern
-    simp
   unfold ordinalShares
-  rw [same]
+  simp only [List.count_reverse, List.length_reverse]
   exact ((List.reverse_perm patterns).dedup).map _
 
 /-- `sign`: unchanged when `no_equal_values`, for a delay of 1 or more. -/

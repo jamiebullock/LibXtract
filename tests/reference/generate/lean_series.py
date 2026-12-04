@@ -25,7 +25,10 @@ and a series of 256 values of one value repeated. The entropies that count
 matching templates take seeded series of whole numbers of steps of 0.03,
 where many values are within their default tolerance of 0.2 of each other
 and no two are that far apart: 256 values from 0 to 1.2, 256 values from
--0.6 to 0.6, and 64 values from 0 to 1.2.
+-0.6 to 0.6, and 64 values from 0 to 1.2. A feature whose record has a
+theorem for the logarithm of each of its values takes a seeded series of 64
+values, which is also there times a power of two up and down, and a series of
+64 values of one value repeated.
 
 A spectrum is the amplitudes of its bins, then the frequencies of the same
 bins, which are those of a transform at 44100 Hz from 0 Hz. The seeded
@@ -129,6 +132,11 @@ CONSTANT_256 = "constant_256"
 STEPS = "steps_256_seed_17"
 SIGNED_STEPS = "signed_steps_256_seed_18"
 FEW_STEPS = "steps_64_seed_19"
+# The series of the features whose records bound a logarithm for each value
+POSITIVE_64 = "positive_64_seed_22"
+SCALED_UP_64 = f"{POSITIVE_64}_times_{2**SCALE}"
+SCALED_DOWN_64 = f"{POSITIVE_64}_over_{2**SCALE}"
+CONSTANT_64 = "constant_64"
 
 # A series is a prefix, then a cycle taken a number of times
 SERIES = {
@@ -149,6 +157,10 @@ SERIES[CONSTANT_256] = ([], ["2.75"], 256)
 SERIES[STEPS] = (seeded(17, 256, 0, 40, step=3), [], 0)
 SERIES[SIGNED_STEPS] = (seeded(18, 256, -20, 20, step=3), [], 0)
 SERIES[FEW_STEPS] = (seeded(19, 64, 0, 40, step=3), [], 0)
+SERIES[POSITIVE_64] = (seeded(22, 64, 1, 999), [], 0)
+SERIES[SCALED_UP_64] = (scaled(SERIES[POSITIVE_64][0], SCALE), [], 0)
+SERIES[SCALED_DOWN_64] = (scaled(SERIES[POSITIVE_64][0], -SCALE), [], 0)
+SERIES[CONSTANT_64] = ([], ["2.75"], 64)
 
 SAMPLE_RATE = 44100
 
@@ -308,6 +320,16 @@ DERIVED = {
         POSITIVE_256,
         f"{POSITIVE_256}.map (· / 2 ^ {SCALE})",
         f"Each is the value of `{POSITIVE_256}` at its place over {2**SCALE}, which is that double.",
+    ),
+    SCALED_UP_64: (
+        POSITIVE_64,
+        f"{POSITIVE_64}.map (2 ^ {SCALE} * ·)",
+        f"Each is the value of `{POSITIVE_64}` at its place times {2**SCALE}, which is that double.",
+    ),
+    SCALED_DOWN_64: (
+        POSITIVE_64,
+        f"{POSITIVE_64}.map (· / 2 ^ {SCALE})",
+        f"Each is the value of `{POSITIVE_64}` at its place over {2**SCALE}, which is that double.",
     ),
     COVARIANCES_UP: (
         COVARIANCES,

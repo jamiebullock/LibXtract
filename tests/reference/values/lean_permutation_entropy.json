@@ -1,0 +1,271 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the permutation entropy, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/PermutationEntropy.lean; written by tests/reference/generate/lean_entropy.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "permutation_entropy",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "varies": "nothing",
+      "expected": [
+        0.9996257171139431
+      ],
+      "tolerance": {
+        "relative": 1.89e-15,
+        "reason": "17 roundings, each within 2^-53 relatively: at most 16 times the rounding of the result, which the library limits to the range from 0 to 1: its expressions carried from the counts of the windows of each pattern, through each quotient, logarithm, product and difference; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.permutation_entropy_positive_1024_seed_1"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "signed_1024_seed_2",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "varies": "sign",
+      "expected": [
+        0.9990676965208112
+      ],
+      "tolerance": {
+        "relative": 1.89e-15,
+        "reason": "17 roundings, each within 2^-53 relatively: at most 16 times the rounding of the result, which the library limits to the range from 0 to 1: its expressions carried from the counts of the windows of each pattern, through each quotient, logarithm, product and difference; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.permutation_entropy_signed_1024_seed_2"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "constant_1024",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "varies": "constant",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: every window has one pattern, whose share is 1: its logarithm is 0, and the product, the difference from 0 and the quotient give 0; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.permutation_entropy_constant_1024"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "positive_64_seed_22",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "varies": "count_small",
+      "expected": [
+        0.9734764525527961
+      ],
+      "tolerance": {
+        "relative": 1.89e-15,
+        "reason": "17 roundings, each within 2^-53 relatively: at most 16 times the rounding of the result, which the library limits to the range from 0 to 1: its expressions carried from the counts of the windows of each pattern, through each quotient, logarithm, product and difference; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.permutation_entropy_positive_64_seed_22"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "six_rising_values_for_patterns",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "varies": "count_small",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: every window has one pattern, whose share is 1: its logarithm is 0, and the product, the difference from 0 and the quotient give 0; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.permutation_entropy_six_rising_values_for_patterns"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "twelve_values_with_equal_ones_for_patterns",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "varies": "count_small",
+      "expected": [
+        0.9172088932791937
+      ],
+      "tolerance": {
+        "relative": 1.89e-15,
+        "reason": "17 roundings, each within 2^-53 relatively: at most 16 times the rounding of the result, which the library limits to the range from 0 to 1: its expressions carried from the counts of the windows of each pattern, through each quotient, logarithm, product and difference; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.permutation_entropy_twelve_values_with_equal_ones_for_patterns"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "three_values_for_patterns",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "varies": "count_least",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: every window has one pattern, whose share is 1: its logarithm is 0, and the product, the difference from 0 and the quotient give 0; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.permutation_entropy_three_values_for_patterns"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "positive_4096_seed_3",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "varies": "count_large",
+      "expected": [
+        0.9997604191007392
+      ],
+      "tolerance": {
+        "relative": 1.89e-15,
+        "reason": "17 roundings, each within 2^-53 relatively: at most 16 times the rounding of the result, which the library limits to the range from 0 to 1: its expressions carried from the counts of the windows of each pattern, through each quotient, logarithm, product and difference; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.permutation_entropy_positive_4096_seed_3"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "order": 2,
+        "delay": 1
+      },
+      "varies": "setting",
+      "setting": "order",
+      "expected": [
+        0.9999662252031886
+      ],
+      "tolerance": {
+        "relative": 1.67e-15,
+        "reason": "15 roundings, each within 2^-53 relatively: at most 14 times the rounding of the result, which the library limits to the range from 0 to 1: its expressions carried from the counts of the windows of each pattern, through each quotient, logarithm, product and difference; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.permutation_entropy_positive_1024_seed_1_at_order_2"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "order": 4,
+        "delay": 1
+      },
+      "varies": "setting",
+      "setting": "order",
+      "expected": [
+        0.9982992183849083
+      ],
+      "tolerance": {
+        "relative": 2.78e-15,
+        "reason": "25 roundings, each within 2^-53 relatively: at most 24 times the rounding of the result, which the library limits to the range from 0 to 1: its expressions carried from the counts of the windows of each pattern, through each quotient, logarithm, product and difference; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.permutation_entropy_positive_1024_seed_1_at_order_4"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "positive_64_seed_22",
+      "arguments": {
+        "order": 8,
+        "delay": 1
+      },
+      "varies": "setting",
+      "setting": "order",
+      "expected": [
+        0.3812543765111574
+      ],
+      "tolerance": {
+        "relative": 4.67e-15,
+        "reason": "42 roundings, each within 2^-53 relatively: at most 41 times the rounding of the result, which the library limits to the range from 0 to 1: its expressions carried from the counts of the windows of each pattern, through each quotient, logarithm, product and difference; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.permutation_entropy_positive_64_seed_22_at_order_8"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "order": 3,
+        "delay": 2
+      },
+      "varies": "setting",
+      "setting": "delay",
+      "expected": [
+        0.9995003951030387
+      ],
+      "tolerance": {
+        "relative": 1.89e-15,
+        "reason": "17 roundings, each within 2^-53 relatively: at most 16 times the rounding of the result, which the library limits to the range from 0 to 1: its expressions carried from the counts of the windows of each pattern, through each quotient, logarithm, product and difference; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.permutation_entropy_positive_1024_seed_1_at_delay_2"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "twelve_values_with_equal_ones_for_patterns",
+      "arguments": {
+        "order": 3,
+        "delay": 3
+      },
+      "varies": "setting",
+      "setting": "delay",
+      "expected": [
+        0.7420981285103057
+      ],
+      "tolerance": {
+        "relative": 1.78e-15,
+        "reason": "16 roundings, each within 2^-53 relatively: at most 15 times the rounding of the result, which the library limits to the range from 0 to 1: its expressions carried from the counts of the windows of each pattern, through each quotient, logarithm, product and difference; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.permutation_entropy_twelve_values_with_equal_ones_for_patterns_at_delay_3"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "positive_1024_seed_1_times_65536",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "varies": "level_up",
+      "expected": [
+        0.9996257171139431
+      ],
+      "tolerance": {
+        "relative": 1.89e-15,
+        "reason": "17 roundings, each within 2^-53 relatively: at most 16 times the rounding of the result, which the library limits to the range from 0 to 1: its expressions carried from the counts of the windows of each pattern, through each quotient, logarithm, product and difference; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.permutation_entropy_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "positive_1024_seed_1_over_65536",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "varies": "level_down",
+      "expected": [
+        0.9996257171139431
+      ],
+      "tolerance": {
+        "relative": 1.89e-15,
+        "reason": "17 roundings, each within 2^-53 relatively: at most 16 times the rounding of the result, which the library limits to the range from 0 to 1: its expressions carried from the counts of the windows of each pattern, through each quotient, logarithm, product and difference; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.permutation_entropy_positive_1024_seed_1_over_65536"
+    }
+  ]
+}
