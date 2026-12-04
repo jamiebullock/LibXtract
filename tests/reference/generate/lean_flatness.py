@@ -3,9 +3,9 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes four spectra and the flatness of each, the level in decibels of two
-values of the flatness, the tonality of two values of that level, and a
-theorem for each that Lean checks.
+"""Writes the flatness of the spectra that RECORDS names, the level in
+decibels of two values of the flatness, the tonality of two values of that
+level, and a theorem for each that Lean checks.
 
 usage: lean_flatness.py
 
@@ -22,10 +22,17 @@ proposes the values; run `lake build` in spec to have them checked.
 
 The flatness is a geometric mean over an arithmetic mean. The script
 proposes the double nearest it, and the kernel compares the product of the
-coefficients with two powers of rationals. The first spectrum has 8
-coefficients above and below 1. The second has 8 equal coefficients, whose
-flatness is 1. The third has a coefficient of 0, whose flatness is 0, and
-the fourth has 64 coefficients.
+coefficients with two powers of rationals, which takes no logarithm. RECORDS
+gives what each record varies. The seeded series of lean_series.py are 1024
+coefficients, the same times a power of two up and down, 4096 coefficients,
+and 1024 equal ones, whose flatness is 1, as is that of one coefficient, the
+least count. The spectra of this script are 8 coefficients above and below
+1, 8 equal coefficients, and 64 coefficients. Three state a threshold: 8
+coefficients of which one is 0, whose flatness is 0, 8 of which one alone is
+above 0, and 8 of which one is DBL_MIN, the least double above 0 that is
+not subnormal. A record at another level has the theorem of
+the first record by the level law of the definition, and a tolerance of its
+own, since the library takes the logarithms of other values there.
 
 The library takes the geometric mean as the exponential of the mean of the
 logarithms. Each logarithm is within its bound of the logarithm of its
@@ -62,11 +69,15 @@ from decimal import Decimal, localcontext
 from fractions import Fraction
 
 from certificates import DECIDE, Bounds, Certificates, cast, half_unit, kernel_logarithm_ten
+from lean_series import CONSTANT, LARGE, ONE_VALUE, POSITIVE, SCALED_DOWN, SCALED_UP
+from lean_series import SERIES as SHARED
 
 MIXED = "eight_coefficients_about_1"
 EQUAL = "eight_equal_coefficients"
 EMPTY = "eight_coefficients_one_of_0"
 LONG = "coefficients_cycle_of_64"
+ALONE = "eight_coefficients_one_above_0"
+LEAST = "eight_coefficients_one_at_the_least_value"
 # A spectrum is a prefix, then a cycle taken a number of times
 SPECTRA = {
     MIXED: (["0.4", "1.9", "0.75", "3.2", "0.15", "1.1", "2.6", "0.9"], [], 0),
@@ -77,7 +88,25 @@ SPECTRA = {
         ["0.7", "1.3", "0.25", "0.9", "2.1", "0.45", "1.05", "0.6", "0.15", "1.8", "0.55", "0.3"],
         5,
     ),
+    ALONE: (["0", "0", "0.75", "0", "0", "0", "0", "0"], [], 0),
+    LEAST: (["0.4", "1.9", "0.75", repr(float.fromhex("0x1p-1022")), "0.15", "1.1", "2.6", "0.9"], [], 0),
 }
+# What each record of the flatness varies, with its spectrum
+RECORDS = [
+    ("nothing", POSITIVE),
+    ("constant", CONSTANT),
+    ("count_small", MIXED),
+    ("count_small", EQUAL),
+    ("count_small", LONG),
+    ("count_least", ONE_VALUE),
+    ("count_large", LARGE),
+    ("threshold", EMPTY),
+    ("threshold", ALONE),
+    ("threshold", LEAST),
+]
+# The spectrum of the first record times a power of two, with what the
+# record of each varies
+LEVELS = {SCALED_UP: "level_up", SCALED_DOWN: "level_down"}
 PAPER = "table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101"
 
 # The name of a record and the flatness it gives
@@ -120,62 +149,106 @@ def flatness_of(xs):
         return geometric / (Decimal(mean.numerator) / Decimal(mean.denominator)), magnitude
 
 
+def tolerance_of(xs, magnitude):
+    """The roundings of the library's flatness of coefficients above 0,
+    whose logarithms have the mean magnitude, and the reason."""
+    n = len(xs)
+    # The logarithms: n calls, n - 1 additions and the division by the count, against
+    # the mean magnitude of a logarithm, which the exponential takes to its value. Then
+    # the call of exp, the n - 1 additions of the coefficients, the division by the
+    # count and the quotient.
+    moved = math.ceil((n + 4) * magnitude)
+    return moved + 4 + n + 1, (
+        f"each call of log and of exp is taken as within two units in the last place of its value, which is "
+        f"4 roundings (an assumption: the largest known errors in {PAPER}, are 0.577 units for log and 1.50 "
+        f"for exp, and no library promises a bound); the {n} logarithms, their {n - 1} additions and the "
+        f"division by the count move the mean logarithm by at most {n + 4} roundings of the mean magnitude "
+        f"of a logarithm, which is below {math.ceil(magnitude * 100) / 100}, and the exponential by as large "
+        f"a part of its value, {moved} roundings; the call of exp; the {n - 1} additions of the coefficients "
+        f"and the division by the count; the quotient"
+    )
+
+
+def flatness(out, series, xs):
+    """Adds the record of the flatness of the spectrum, and returns the
+    double of the record and its bound where the kernel compares the product
+    of the coefficients with two powers."""
+    n = len(xs)
+    call = f"flatness ({series}.map (↑) : List ℝ)"
+    if any(x <= 0 for x in xs):
+        assert series in (EMPTY, ALONE) and (sum(x > 0 for x in xs) == 1) == (series == ALONE)
+        out.rational(
+            "flatness",
+            series,
+            call,
+            f"flatness_eq_zero_of_rat {DECIDE}",
+            Fraction(0),
+            0,
+            "a coefficient is 0, for which the library gives 0 without arithmetic",
+        )
+        return None
+    value, magnitude = flatness_of(xs)
+    mean = sum(xs, Fraction(0)) / n
+    product = math.prod(xs)
+    roundings, reason = tolerance_of(xs, magnitude)
+    if len(set(xs)) == 1:
+        assert series in (EQUAL, CONSTANT, ONE_VALUE) and mean**n == product
+        out.rational(
+            "flatness",
+            series,
+            call,
+            f"flatness_eq_of_rat (d := 1) {DECIDE} {DECIDE} {DECIDE} {DECIDE}",
+            Fraction(1),
+            roundings,
+            reason + ", limited to 1",
+        )
+        return None
+    expected = float(value)
+    bound = half_unit(expected)
+    low, high = Fraction(expected) - bound, Fraction(expected) + bound
+    assert low >= 0 and (low * mean) ** n <= product <= (high * mean) ** n
+    theorem = (
+        f"|{call} - {cast(expected)}| ≤ {cast(bound)} :=\n"
+        f"  flatness_within_of_rat {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE}"
+    )
+    out.add("flatness", series, theorem, expected, True, None, roundings, reason, False)
+    return expected, bound
+
+
+def flatness_at_a_level(out, series, xs, of):
+    """Adds the record of the flatness of the spectrum of the first record
+    times a power of two: by the level law it is the flatness of that
+    spectrum, whose record states the double and the bound `of`. The
+    tolerance is that of the library's expressions at this spectrum."""
+    expected, bound = of
+    values = [Fraction(float(value)) for value in SHARED[POSITIVE][0]]
+    factor = xs[0] / values[0]
+    assert factor > 0 and xs == [value * factor for value in values]
+    value, magnitude = flatness_of(xs)
+    assert float(value) == expected
+    roundings, reason = tolerance_of(xs, magnitude)
+    rewrite = "map_cast_times" if factor > 1 else "map_cast_over"
+    theorem = (
+        f"|flatness ({series}.map (↑) : List ℝ) - {cast(expected)}| ≤ {cast(bound)} :=\n"
+        f"  by rw [{series}, {rewrite}, flatness_level _ (by norm_num)]; exact flatness_{POSITIVE}"
+    )
+    out.add("flatness", series, theorem, expected, True, None, roundings, reason, False)
+
+
 def spectra(out):
-    for series, (prefix, cycle, repeats) in SPECTRA.items():
-        xs = out.series(series, prefix, cycle, repeats)
-        n = len(xs)
-        call = f"flatness ({series}.map (↑) : List ℝ)"
-        if any(x <= 0 for x in xs):
-            assert series == EMPTY
-            out.rational(
-                "flatness",
-                series,
-                call,
-                f"flatness_eq_zero_of_rat {DECIDE}",
-                Fraction(0),
-                0,
-                "a coefficient is 0, for which the library gives 0 without arithmetic",
-            )
-            continue
-        value, magnitude = flatness_of(xs)
-        mean = sum(xs, Fraction(0)) / n
-        product = math.prod(xs)
-        # The logarithms: n calls, n - 1 additions and the division by the count, against
-        # the mean magnitude of a logarithm, which the exponential takes to its value. Then
-        # the call of exp, the n - 1 additions of the coefficients, the division by the
-        # count and the quotient.
-        moved = math.ceil((n + 4) * magnitude)
-        roundings = moved + 4 + n + 1
-        reason = (
-            f"each call of log and of exp is taken as within two units in the last place of its value, which is "
-            f"4 roundings (an assumption: the largest known errors in {PAPER}, are 0.577 units for log and 1.50 "
-            f"for exp, and no library promises a bound); the {n} logarithms, their {n - 1} additions and the "
-            f"division by the count move the mean logarithm by at most {n + 4} roundings of the mean magnitude "
-            f"of a logarithm, which is below {math.ceil(magnitude * 100) / 100}, and the exponential by as large "
-            f"a part of its value, {moved} roundings; the call of exp; the {n - 1} additions of the coefficients "
-            f"and the division by the count; the quotient"
-        )
-        if len(set(xs)) == 1:
-            assert series == EQUAL and mean**n == product
-            out.rational(
-                "flatness",
-                series,
-                call,
-                f"flatness_eq_of_rat (d := 1) {DECIDE} {DECIDE} {DECIDE} {DECIDE}",
-                Fraction(1),
-                roundings,
-                reason + ", limited to 1",
-            )
-            continue
-        expected = float(value)
-        bound = half_unit(expected)
-        low, high = Fraction(expected) - bound, Fraction(expected) + bound
-        assert low >= 0 and (low * mean) ** n <= product <= (high * mean) ** n
-        theorem = (
-            f"|{call} - {cast(expected)}| ≤ {cast(bound)} :=\n"
-            f"  flatness_within_of_rat {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE}"
-        )
-        out.add("flatness", series, theorem, expected, True, None, roundings, reason, False)
+    def values(series):
+        if series in SHARED:
+            return out.shared(series, *SHARED[series])
+        return out.series(series, *SPECTRA[series])
+
+    for varies, series in RECORDS:
+        with out.varying(varies):
+            stated = flatness(out, series, values(series))
+        if varies == "nothing":
+            of = stated
+    for series, varies in LEVELS.items():
+        with out.varying(varies):
+            flatness_at_a_level(out, series, values(series), of)
 
 
 def main():

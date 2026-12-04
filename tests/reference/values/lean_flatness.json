@@ -9,7 +9,34 @@
   "records": [
     {
       "feature": "flatness",
+      "data": "positive_1024_seed_1",
+      "varies": "nothing",
+      "expected": [
+        0.7355881803340582
+      ],
+      "tolerance": {
+        "relative": 2.89e-13,
+        "reason": "2600 roundings, each within 2^-53 relatively: each call of log and of exp is taken as within two units in the last place of its value, which is 4 roundings (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound); the 1024 logarithms, their 1023 additions and the division by the count move the mean logarithm by at most 1028 roundings of the mean magnitude of a logarithm, which is below 1.53, and the exponential by as large a part of its value, 1570 roundings; the call of exp; the 1023 additions of the coefficients and the division by the count; the quotient; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.flatness_positive_1024_seed_1"
+    },
+    {
+      "feature": "flatness",
+      "data": "constant_1024",
+      "varies": "constant",
+      "expected": [
+        1.0
+      ],
+      "tolerance": {
+        "relative": 2.3e-13,
+        "reason": "2069 roundings, each within 2^-53 relatively: each call of log and of exp is taken as within two units in the last place of its value, which is 4 roundings (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound); the 1024 logarithms, their 1023 additions and the division by the count move the mean logarithm by at most 1028 roundings of the mean magnitude of a logarithm, which is below 1.02, and the exponential by as large a part of its value, 1040 roundings; the call of exp; the 1023 additions of the coefficients and the division by the count; the quotient, limited to 1; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.flatness_constant_1024"
+    },
+    {
+      "feature": "flatness",
       "data": "eight_coefficients_about_1",
+      "varies": "count_small",
       "expected": [
         0.696085971416358
       ],
@@ -22,6 +49,7 @@
     {
       "feature": "flatness",
       "data": "eight_equal_coefficients",
+      "varies": "count_small",
       "expected": [
         1.0
       ],
@@ -33,7 +61,47 @@
     },
     {
       "feature": "flatness",
+      "data": "coefficients_cycle_of_64",
+      "varies": "count_small",
+      "expected": [
+        0.7452465653305005
+      ],
+      "tolerance": {
+        "relative": 1.35e-14,
+        "reason": "121 roundings, each within 2^-53 relatively: each call of log and of exp is taken as within two units in the last place of its value, which is 4 roundings (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound); the 64 logarithms, their 63 additions and the division by the count move the mean logarithm by at most 68 roundings of the mean magnitude of a logarithm, which is below 0.75, and the exponential by as large a part of its value, 51 roundings; the call of exp; the 63 additions of the coefficients and the division by the count; the quotient; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.flatness_coefficients_cycle_of_64"
+    },
+    {
+      "feature": "flatness",
+      "data": "one_value",
+      "varies": "count_least",
+      "expected": [
+        1.0
+      ],
+      "tolerance": {
+        "relative": 8.89e-16,
+        "reason": "8 roundings, each within 2^-53 relatively: each call of log and of exp is taken as within two units in the last place of its value, which is 4 roundings (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound); the 1 logarithms, their 0 additions and the division by the count move the mean logarithm by at most 5 roundings of the mean magnitude of a logarithm, which is below 0.23, and the exponential by as large a part of its value, 2 roundings; the call of exp; the 0 additions of the coefficients and the division by the count; the quotient, limited to 1; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.flatness_one_value"
+    },
+    {
+      "feature": "flatness",
+      "data": "positive_4096_seed_3",
+      "varies": "count_large",
+      "expected": [
+        0.740050785516492
+      ],
+      "tolerance": {
+        "relative": 1.15e-12,
+        "reason": "10276 roundings, each within 2^-53 relatively: each call of log and of exp is taken as within two units in the last place of its value, which is 4 roundings (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound); the 4096 logarithms, their 4095 additions and the division by the count move the mean logarithm by at most 4100 roundings of the mean magnitude of a logarithm, which is below 1.51, and the exponential by as large a part of its value, 6174 roundings; the call of exp; the 4095 additions of the coefficients and the division by the count; the quotient; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.flatness_positive_4096_seed_3"
+    },
+    {
+      "feature": "flatness",
       "data": "eight_coefficients_one_of_0",
+      "varies": "threshold",
       "expected": [
         0.0
       ],
@@ -45,15 +113,55 @@
     },
     {
       "feature": "flatness",
-      "data": "coefficients_cycle_of_64",
+      "data": "eight_coefficients_one_above_0",
+      "varies": "threshold",
       "expected": [
-        0.7452465653305005
+        0.0
       ],
       "tolerance": {
-        "relative": 1.35e-14,
-        "reason": "121 roundings, each within 2^-53 relatively: each call of log and of exp is taken as within two units in the last place of its value, which is 4 roundings (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound); the 64 logarithms, their 63 additions and the division by the count move the mean logarithm by at most 68 roundings of the mean magnitude of a logarithm, which is below 0.75, and the exponential by as large a part of its value, 51 roundings; the call of exp; the 63 additions of the coefficients and the division by the count; the quotient; and the expected value"
+        "relative": 0.0,
+        "reason": "no rounding: a coefficient is 0, for which the library gives 0 without arithmetic; the expected value is exact"
       },
-      "call": "theorem XtractSpec.Records.flatness_coefficients_cycle_of_64"
+      "call": "theorem XtractSpec.Records.flatness_eight_coefficients_one_above_0"
+    },
+    {
+      "feature": "flatness",
+      "data": "eight_coefficients_one_at_the_least_value",
+      "varies": "threshold",
+      "expected": [
+        2.966437963033096e-39
+      ],
+      "tolerance": {
+        "relative": 1.21e-13,
+        "reason": "1084 roundings, each within 2^-53 relatively: each call of log and of exp is taken as within two units in the last place of its value, which is 4 roundings (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound); the 8 logarithms, their 7 additions and the division by the count move the mean logarithm by at most 12 roundings of the mean magnitude of a logarithm, which is below 89.17, and the exponential by as large a part of its value, 1070 roundings; the call of exp; the 7 additions of the coefficients and the division by the count; the quotient; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.flatness_eight_coefficients_one_at_the_least_value"
+    },
+    {
+      "feature": "flatness",
+      "data": "positive_1024_seed_1_times_65536",
+      "varies": "level_up",
+      "expected": [
+        0.7355881803340582
+      ],
+      "tolerance": {
+        "relative": 1.54e-12,
+        "reason": "13783 roundings, each within 2^-53 relatively: each call of log and of exp is taken as within two units in the last place of its value, which is 4 roundings (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound); the 1024 logarithms, their 1023 additions and the division by the count move the mean logarithm by at most 1028 roundings of the mean magnitude of a logarithm, which is below 12.41, and the exponential by as large a part of its value, 12753 roundings; the call of exp; the 1023 additions of the coefficients and the division by the count; the quotient; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.flatness_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "flatness",
+      "data": "positive_1024_seed_1_over_65536",
+      "varies": "level_down",
+      "expected": [
+        0.7355881803340582
+      ],
+      "tolerance": {
+        "relative": 1.24e-12,
+        "reason": "11080 roundings, each within 2^-53 relatively: each call of log and of exp is taken as within two units in the last place of its value, which is 4 roundings (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound); the 1024 logarithms, their 1023 additions and the division by the count move the mean logarithm by at most 1028 roundings of the mean magnitude of a logarithm, which is below 9.78, and the exponential by as large a part of its value, 10050 roundings; the call of exp; the 1023 additions of the coefficients and the division by the count; the quotient; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.flatness_positive_1024_seed_1_over_65536"
     },
     {
       "feature": "flatness_db",

@@ -2750,15 +2750,21 @@ static const xttest_reference_series series_eight_coefficients_about_1 = {.name 
 static const double series_eight_equal_coefficients_cycle[1] = {0.29999999999999999};
 static const xttest_reference_series series_eight_equal_coefficients = {.name = "eight_equal_coefficients", .values = {.cycle = series_eight_equal_coefficients_cycle, .cycle_count = 1, .repeats = 8}};
 
-static const double series_eight_coefficients_one_of_0_prefix[8] = {0.40000000000000002, 1.8999999999999999, 0.75, 0.0, 0.14999999999999999, 1.1000000000000001, 2.6000000000000001, 0.90000000000000002};
-static const xttest_reference_series series_eight_coefficients_one_of_0 = {.name = "eight_coefficients_one_of_0", .values = {.prefix = series_eight_coefficients_one_of_0_prefix, .prefix_count = 8}};
-
 static const double series_coefficients_cycle_of_64_prefix[4] = {2.3999999999999999, 0.34999999999999998, 1.6000000000000001, 0.080000000000000002};
 static const double series_coefficients_cycle_of_64_cycle[12] = {
     0.69999999999999996, 1.3, 0.25, 0.90000000000000002, 2.1000000000000001, 0.45000000000000001, 1.05, 0.59999999999999998,
     0.14999999999999999, 1.8, 0.55000000000000004, 0.29999999999999999};
 
 static const xttest_reference_series series_coefficients_cycle_of_64 = {.name = "coefficients_cycle_of_64", .values = {.prefix = series_coefficients_cycle_of_64_prefix, .prefix_count = 4, .cycle = series_coefficients_cycle_of_64_cycle, .cycle_count = 12, .repeats = 5}};
+
+static const double series_eight_coefficients_one_of_0_prefix[8] = {0.40000000000000002, 1.8999999999999999, 0.75, 0.0, 0.14999999999999999, 1.1000000000000001, 2.6000000000000001, 0.90000000000000002};
+static const xttest_reference_series series_eight_coefficients_one_of_0 = {.name = "eight_coefficients_one_of_0", .values = {.prefix = series_eight_coefficients_one_of_0_prefix, .prefix_count = 8}};
+
+static const double series_eight_coefficients_one_above_0_prefix[8] = {0.0, 0.0, 0.75, 0.0, 0.0, 0.0, 0.0, 0.0};
+static const xttest_reference_series series_eight_coefficients_one_above_0 = {.name = "eight_coefficients_one_above_0", .values = {.prefix = series_eight_coefficients_one_above_0_prefix, .prefix_count = 8}};
+
+static const double series_eight_coefficients_one_at_the_least_value_prefix[8] = {0.40000000000000002, 1.8999999999999999, 0.75, 2.2250738585072014e-308, 0.14999999999999999, 1.1000000000000001, 2.6000000000000001, 0.90000000000000002};
+static const xttest_reference_series series_eight_coefficients_one_at_the_least_value = {.name = "eight_coefficients_one_at_the_least_value", .values = {.prefix = series_eight_coefficients_one_at_the_least_value_prefix, .prefix_count = 8}};
 
 static const double series_eight_quarters_for_the_transform_prefix[8] = {0.5, 1.25, -0.75, 2.0, 0.0, -1.5, 0.25, 1.0};
 static const xttest_reference_series series_eight_quarters_for_the_transform = {.name = "eight_quarters_for_the_transform", .values = {.prefix = series_eight_quarters_for_the_transform_prefix, .prefix_count = 8}};
@@ -7782,31 +7788,47 @@ static const xttest_reference_record records_lean_filterbank[13] = {
 
 static const xttest_reference_source source_lean_filterbank = {.id = "lean_filterbank", .name = "Theorems about the definitions of the features of a filterbank, checked by Lean", .level = 3, .record_count = 13, .records = records_lean_filterbank};
 
-static const double expected_lean_flatness_0[1] = {0.69608597141635797};
+static const double expected_lean_flatness_0[1] = {0.73558818033405815};
 static const double expected_lean_flatness_1[1] = {1.0};
-static const double expected_lean_flatness_2[1] = {0.0};
-static const double expected_lean_flatness_3[1] = {0.74524656533050049};
-static const double arguments_lean_flatness_4[] = {0.37};
-static const double expected_lean_flatness_4[1] = {-4.3179827593300502};
-static const double arguments_lean_flatness_5[] = {0.0};
-static const double expected_lean_flatness_5[1] = {-416.98970004336019};
-static const double arguments_lean_flatness_6[] = {-7.2999999999999998};
-static const double expected_lean_flatness_6[1] = {0.12166666666666666};
-static const double arguments_lean_flatness_7[] = {-75.0};
-static const double expected_lean_flatness_7[1] = {1.0};
+static const double expected_lean_flatness_2[1] = {0.69608597141635797};
+static const double expected_lean_flatness_3[1] = {1.0};
+static const double expected_lean_flatness_4[1] = {0.74524656533050049};
+static const double expected_lean_flatness_5[1] = {1.0};
+static const double expected_lean_flatness_6[1] = {0.74005078551649195};
+static const double expected_lean_flatness_7[1] = {0.0};
+static const double expected_lean_flatness_8[1] = {0.0};
+static const double expected_lean_flatness_9[1] = {2.966437963033096e-39};
+static const double expected_lean_flatness_10[1] = {0.73558818033405815};
+static const double expected_lean_flatness_11[1] = {0.73558818033405815};
+static const double arguments_lean_flatness_12[] = {0.37};
+static const double expected_lean_flatness_12[1] = {-4.3179827593300502};
+static const double arguments_lean_flatness_13[] = {0.0};
+static const double expected_lean_flatness_13[1] = {-416.98970004336019};
+static const double arguments_lean_flatness_14[] = {-7.2999999999999998};
+static const double expected_lean_flatness_14[1] = {0.12166666666666666};
+static const double arguments_lean_flatness_15[] = {-75.0};
+static const double expected_lean_flatness_15[1] = {1.0};
 
-static const xttest_reference_record records_lean_flatness[8] = {
-    {.feature = XTRACT_FLATNESS, .series = &series_eight_coefficients_about_1, .arguments = NULL, .expected = {.prefix = expected_lean_flatness_0, .prefix_count = 1}, .tolerance = 2.67e-15},
-    {.feature = XTRACT_FLATNESS, .series = &series_eight_equal_coefficients, .arguments = NULL, .expected = {.prefix = expected_lean_flatness_1, .prefix_count = 1}, .tolerance = 3.11e-15},
-    {.feature = XTRACT_FLATNESS, .series = &series_eight_coefficients_one_of_0, .arguments = NULL, .expected = {.prefix = expected_lean_flatness_2, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_FLATNESS, .series = &series_coefficients_cycle_of_64, .arguments = NULL, .expected = {.prefix = expected_lean_flatness_3, .prefix_count = 1}, .tolerance = 1.3499999999999999e-14},
-    {.feature = XTRACT_FLATNESS_DB, .series = NULL, .arguments = arguments_lean_flatness_4, .expected = {.prefix = expected_lean_flatness_4, .prefix_count = 1}, .tolerance = 6.6699999999999999e-16},
-    {.feature = XTRACT_FLATNESS_DB, .series = NULL, .arguments = arguments_lean_flatness_5, .expected = {.prefix = expected_lean_flatness_5, .prefix_count = 1}, .tolerance = 7.7800000000000002e-16},
-    {.feature = XTRACT_TONALITY, .series = NULL, .arguments = arguments_lean_flatness_6, .expected = {.prefix = expected_lean_flatness_6, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_TONALITY, .series = NULL, .arguments = arguments_lean_flatness_7, .expected = {.prefix = expected_lean_flatness_7, .prefix_count = 1}, .tolerance = 0.0},
+static const xttest_reference_record records_lean_flatness[16] = {
+    {.feature = XTRACT_FLATNESS, .series = &series_positive_1024_seed_1, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_flatness_0, .prefix_count = 1}, .tolerance = 2.8899999999999998e-13},
+    {.feature = XTRACT_FLATNESS, .series = &series_constant_1024, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_flatness_1, .prefix_count = 1}, .tolerance = 2.2999999999999998e-13},
+    {.feature = XTRACT_FLATNESS, .series = &series_eight_coefficients_about_1, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_flatness_2, .prefix_count = 1}, .tolerance = 2.67e-15},
+    {.feature = XTRACT_FLATNESS, .series = &series_eight_equal_coefficients, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_flatness_3, .prefix_count = 1}, .tolerance = 3.11e-15},
+    {.feature = XTRACT_FLATNESS, .series = &series_coefficients_cycle_of_64, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_flatness_4, .prefix_count = 1}, .tolerance = 1.3499999999999999e-14},
+    {.feature = XTRACT_FLATNESS, .series = &series_one_value, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_flatness_5, .prefix_count = 1}, .tolerance = 8.8900000000000005e-16},
+    {.feature = XTRACT_FLATNESS, .series = &series_positive_4096_seed_3, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_flatness_6, .prefix_count = 1}, .tolerance = 1.1499999999999999e-12},
+    {.feature = XTRACT_FLATNESS, .series = &series_eight_coefficients_one_of_0, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_flatness_7, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_FLATNESS, .series = &series_eight_coefficients_one_above_0, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_flatness_8, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_FLATNESS, .series = &series_eight_coefficients_one_at_the_least_value, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_flatness_9, .prefix_count = 1}, .tolerance = 1.2099999999999999e-13},
+    {.feature = XTRACT_FLATNESS, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_flatness_10, .prefix_count = 1}, .tolerance = 1.5399999999999999e-12},
+    {.feature = XTRACT_FLATNESS, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_flatness_11, .prefix_count = 1}, .tolerance = 1.24e-12},
+    {.feature = XTRACT_FLATNESS_DB, .series = NULL, .arguments = arguments_lean_flatness_12, .expected = {.prefix = expected_lean_flatness_12, .prefix_count = 1}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_FLATNESS_DB, .series = NULL, .arguments = arguments_lean_flatness_13, .expected = {.prefix = expected_lean_flatness_13, .prefix_count = 1}, .tolerance = 7.7800000000000002e-16},
+    {.feature = XTRACT_TONALITY, .series = NULL, .arguments = arguments_lean_flatness_14, .expected = {.prefix = expected_lean_flatness_14, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_TONALITY, .series = NULL, .arguments = arguments_lean_flatness_15, .expected = {.prefix = expected_lean_flatness_15, .prefix_count = 1}, .tolerance = 0.0},
 };
 
-static const xttest_reference_source source_lean_flatness = {.id = "lean_flatness", .name = "Theorems about the definitions of the flatness in decibels and the tonality of a spectrum, checked by Lean", .level = 3, .record_count = 8, .records = records_lean_flatness};
+static const xttest_reference_source source_lean_flatness = {.id = "lean_flatness", .name = "Theorems about the definitions of the flatness in decibels and the tonality of a spectrum, checked by Lean", .level = 3, .record_count = 16, .records = records_lean_flatness};
 
 static const double expected_lean_fourier_0[8] = {0.34375, 0.21717960838455727, 0.125, -0.092179608384557271, 0.0, -0.20645630368119416, 0.40625, -0.45645630368119416};
 static const double expected_lean_fourier_1[32] = {
