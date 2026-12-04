@@ -3,8 +3,8 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes two grids, the shares of the classes of local binary pattern of
-each, and a theorem for each list of shares that Lean checks.
+"""Writes the shares of the classes of local binary pattern of grids, and
+a theorem for each list of shares that Lean checks.
 
 usage: lean_patterns.py
 
@@ -18,24 +18,37 @@ definition at its place, or within half a unit in its last place of it. This
 script only proposes the values; run `lake build` in spec to have them
 checked.
 
-The first grid has four rows of six multiples of 1/4, and so eight elements
-with a neighbour on every side, which fall in seven classes. Three of their
-neighbours beside, above or below are equal to the element, and count as at
-or above it, and six diagonal neighbours are on the other side of the
-element from the corner of the grid in their direction. The second grid has
-30 rows of 32 values between 0.05 and 0.95.
+GRIDS gives the grid of each record, its width, and what the record varies.
+Lean compares whole numbers, at doubles that are each a whole number over
+the power of two that the theorem names.
+The seeded series of lean_series.py are grids of 32 rows of 32 values, of
+one sign and of both, and of 64 rows of 64, and the first is there at two
+levels, where the level law gives the shares of the first. A grid of 1024
+values of one value has every element in the class of eight neighbours at
+or above it. The others are three grids of this script. The first has three
+rows of three values, the least with an element that has a neighbour on
+every side. The second has four rows of six multiples of 1/4, and so eight
+elements with a neighbour on every side, which fall in seven classes. Three
+of their neighbours beside, above or below are equal to the element, and
+count as at or above it, and six diagonal neighbours are on the other side
+of the element from the corner of the grid in their direction. The third
+grid has 30 rows of 32 values between 0.05 and 0.95.
 """
 
 import math
 from fractions import Fraction
 
-from certificates import Certificates
+from certificates import DECIDE, Certificates
+from lean_series import CONSTANT, LARGE, POSITIVE, SCALE, SCALED_DOWN, SCALED_UP, SIGNED
+from lean_series import SERIES as SHARED
 
+LEAST = "grid_of_3_rows_of_3"
 SHORT = "grid_of_4_rows_of_6"
 LONG = "grid_of_30_rows_of_32_cycle"
 # A grid is a prefix, then a cycle taken a number of times, and with it its
 # width
 SERIES = {
+    LEAST: ((["1.5", "0.25", "2"] + ["1", "1.25", "0.5"] + ["2.75", "1.25", "0.75"], [], 0), 3),
     SHORT: (
         (
             ["2.5", "2", "0.5", "2.25", "2.5", "2.25"]
@@ -56,6 +69,18 @@ SERIES = {
         32,
     ),
 }
+# What each record varies, with its grid and the width of the grid
+GRIDS = [
+    ("nothing", POSITIVE, 32),
+    ("sign", SIGNED, 32),
+    ("constant", CONSTANT, 32),
+    ("count_small", LEAST, 3),
+    ("count_small", SHORT, 6),
+    ("count_small", LONG, 32),
+    ("count_large", LARGE, 64),
+]
+# What the grid of each level varies, and the level
+LEVELS = {SCALED_UP: ("level_up", Fraction(2) ** SCALE), SCALED_DOWN: ("level_down", Fraction(1, 2**SCALE))}
 # The square root of 2 is between these
 ROOT_BELOW = Fraction(math.isqrt(2 * 10**60), 10**30)
 ROOT_ABOVE = ROOT_BELOW + Fraction(1, 10**30)
@@ -115,29 +140,60 @@ def pattern_classes(xs, width):
 
 def main():
     out = Certificates()
+    doubles = {series: out.series(series, *stored) for series, (stored, _) in SERIES.items()}
 
-    for series, ((prefix, cycle, repeats), width) in SERIES.items():
-        xs = out.series(series, prefix, cycle, repeats)
-        exact = series == SHORT
+    for varies, series, width in GRIDS:
+        if series not in doubles:
+            doubles[series] = out.shared(series, *SHARED[series])
+        xs = doubles[series]
         assert len(xs) % width == 0
         classes, equal, unlike_corner = pattern_classes(xs, width)
         assert len(classes) == (width - 2) * (len(xs) // width - 2)
-        assert 9 in classes and len(set(classes)) > 5
-        if exact:
+        if series == LEAST:
+            assert len(classes) == 1
+        elif varies == "constant":
+            assert set(classes) == {8}
+        else:
+            assert 9 in classes and len(set(classes)) > 5
+        if series == SHORT:
             assert all((4 * x).denominator == 1 for x in xs)
             assert len(classes) == 8 and len(set(classes)) == 7 and equal == 3 and unlike_corner == 6
-        out.vector(
-            "local_binary_patterns",
-            series,
-            f"localBinaryPatterns ({series}.map (↑) : List ℝ) {width}",
-            "localBinaryPatterns_rows _ _",
-            [Fraction(classes.count(c), len(classes)) for c in range(10)],
-            0 if exact else 1,
-            "each share is a count over 8, which is a double"
-            if exact
-            else "each share is the quotient of two whole numbers, which the division rounds once",
-            {"width": width},
-        )
+        shares = [Fraction(classes.count(c), len(classes)) for c in range(10)]
+        exact = all(Fraction(float(share)) == share for share in shares)
+        assert exact == (series in (LEAST, SHORT) or varies == "constant")
+        power = max(x.denominator.bit_length() - 1 for x in xs)
+        with out.varying(varies):
+            out.vector(
+                "local_binary_patterns",
+                series,
+                f"localBinaryPatterns ({series}.map (↑) : List ℝ) {width}",
+                f"localBinaryPatterns_rows_whole _ {width} (2 ^ {power}) {DECIDE} {DECIDE}",
+                shares,
+                0 if exact else 1,
+                f"each share is a count over {len(classes)} that is a double"
+                if exact
+                else "each share is the quotient of two whole numbers, which the division rounds once",
+                {"width": width},
+                named=varies == "nothing",
+            )
+        if varies != "nothing":
+            continue
+        for scaled, (level_varies, level) in LEVELS.items():
+            moved = out.shared(scaled, *SHARED[scaled])
+            assert moved == [x * level for x in xs]
+            # The level leaves every comparison of the library as well
+            assert pattern_classes(moved, width) == (classes, equal, unlike_corner)
+            with out.varying(level_varies):
+                out.level(
+                    "local_binary_patterns",
+                    scaled,
+                    f"localBinaryPatterns ({scaled}.map (↑) : List ℝ) {width}",
+                    f"localBinaryPatterns_level _ {width} (by norm_num)",
+                    f"local_binary_patterns_{series}",
+                    level,
+                    0,
+                    {"width": width},
+                )
 
     out.store("patterns", "Patterns", ["Patterns"], "the local binary patterns of a grid")
 

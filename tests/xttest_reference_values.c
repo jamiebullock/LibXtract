@@ -5520,6 +5520,12 @@ static const xttest_reference_series series_frames_whose_differences_have_square
 static const double series_two_frames_of_500_tenths_cycle[8] = {0.69999999999999996, 0.20000000000000001, 0.90000000000000002, 0.050000000000000003, 0.40000000000000002, 0.59999999999999998, 0.10000000000000001, 0.29999999999999999};
 static const xttest_reference_series series_two_frames_of_500_tenths = {.name = "two_frames_of_500_tenths", .values = {.cycle = series_two_frames_of_500_tenths_cycle, .cycle_count = 8, .repeats = 125}};
 
+static const double series_grid_of_3_rows_of_3_prefix[9] = {
+    1.5, 0.25, 2.0, 1.0, 1.25, 0.5, 2.75, 1.25,
+    0.75};
+
+static const xttest_reference_series series_grid_of_3_rows_of_3 = {.name = "grid_of_3_rows_of_3", .values = {.prefix = series_grid_of_3_rows_of_3_prefix, .prefix_count = 9}};
+
 static const double series_grid_of_4_rows_of_6_prefix[24] = {
     2.5, 2.0, 0.5, 2.25, 2.5, 2.25, 1.25, 0.5,
     1.0, 2.25, 3.75, 1.25, 0.25, 0.5, 3.0, 0.25,
@@ -16273,22 +16279,56 @@ static const xttest_reference_record records_lean_norms[22] = {
 
 static const xttest_reference_source source_lean_norms = {.id = "lean_norms", .name = "Theorems about the definitions of the norm of a series and the flux of two frames, checked by Lean", .level = 3, .record_count = 22, .records = records_lean_norms};
 
-static const int arguments_lean_patterns_0[] = {6};
+static const int arguments_lean_patterns_0[] = {32};
 static const double expected_lean_patterns_0[10] = {
+    0.18222222222222223, 0.1111111111111111, 0.037777777777777778, 0.021111111111111112, 0.02, 0.015555555555555555, 0.045555555555555557, 0.12,
+    0.17888888888888888, 0.26777777777777778};
+
+static const int arguments_lean_patterns_1[] = {32};
+static const int arguments_lean_patterns_2[] = {32};
+static const int arguments_lean_patterns_3[] = {32};
+static const double expected_lean_patterns_3[10] = {
+    0.17333333333333334, 0.11222222222222222, 0.03888888888888889, 0.036666666666666667, 0.028888888888888888, 0.033333333333333333, 0.057777777777777775, 0.12555555555555556,
+    0.15777777777777777, 0.23555555555555555};
+
+static const int arguments_lean_patterns_4[] = {32};
+static const double expected_lean_patterns_4[10] = {
+    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+    1.0, 0.0};
+
+static const int arguments_lean_patterns_5[] = {3};
+static const double expected_lean_patterns_5[10] = {
+    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+    0.0, 1.0};
+
+static const int arguments_lean_patterns_6[] = {6};
+static const double expected_lean_patterns_6[10] = {
     0.125, 0.125, 0.0, 0.125, 0.125, 0.0, 0.0, 0.125,
     0.25, 0.125};
 
-static const int arguments_lean_patterns_1[] = {32};
-static const double expected_lean_patterns_1[10] = {
+static const int arguments_lean_patterns_7[] = {32};
+static const double expected_lean_patterns_7[10] = {
     0.36547619047619045, 0.090476190476190474, 0.0, 0.0, 0.0, 0.089285714285714288, 0.0, 0.09166666666666666,
     0.3619047619047619, 0.0011904761904761906};
 
-static const xttest_reference_record records_lean_patterns[2] = {
-    {.feature = XTRACT_LOCAL_BINARY_PATTERNS, .series = &series_grid_of_4_rows_of_6, .arguments = arguments_lean_patterns_0, .expected = {.prefix = expected_lean_patterns_0, .prefix_count = 10}, .tolerance = 0.0},
-    {.feature = XTRACT_LOCAL_BINARY_PATTERNS, .series = &series_grid_of_30_rows_of_32_cycle, .arguments = arguments_lean_patterns_1, .expected = {.prefix = expected_lean_patterns_1, .prefix_count = 10}, .tolerance = 2.2300000000000002e-16},
+static const int arguments_lean_patterns_8[] = {64};
+static const double expected_lean_patterns_8[10] = {
+    0.18210197710718001, 0.11264308012486993, 0.040582726326742979, 0.030957336108220605, 0.023673257023933404, 0.027315296566077004, 0.045525494276795003, 0.11472424557752341,
+    0.17898022892819979, 0.24349635796045785};
+
+static const xttest_reference_record records_lean_patterns[9] = {
+    {.feature = XTRACT_LOCAL_BINARY_PATTERNS, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_patterns_0, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_patterns_0, .prefix_count = 10}, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_LOCAL_BINARY_PATTERNS, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_patterns_1, .varies = XTTEST_VARIES_LEVEL_UP, .base = &records_lean_patterns[0], .times = 1.0, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_LOCAL_BINARY_PATTERNS, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_patterns_2, .varies = XTTEST_VARIES_LEVEL_DOWN, .base = &records_lean_patterns[0], .times = 1.0, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_LOCAL_BINARY_PATTERNS, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_patterns_3, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_patterns_3, .prefix_count = 10}, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_LOCAL_BINARY_PATTERNS, .series = &series_constant_1024, .arguments = arguments_lean_patterns_4, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_patterns_4, .prefix_count = 10}, .tolerance = 0.0},
+    {.feature = XTRACT_LOCAL_BINARY_PATTERNS, .series = &series_grid_of_3_rows_of_3, .arguments = arguments_lean_patterns_5, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_patterns_5, .prefix_count = 10}, .tolerance = 0.0},
+    {.feature = XTRACT_LOCAL_BINARY_PATTERNS, .series = &series_grid_of_4_rows_of_6, .arguments = arguments_lean_patterns_6, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_patterns_6, .prefix_count = 10}, .tolerance = 0.0},
+    {.feature = XTRACT_LOCAL_BINARY_PATTERNS, .series = &series_grid_of_30_rows_of_32_cycle, .arguments = arguments_lean_patterns_7, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_patterns_7, .prefix_count = 10}, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_LOCAL_BINARY_PATTERNS, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_patterns_8, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_patterns_8, .prefix_count = 10}, .tolerance = 2.2300000000000002e-16},
 };
 
-static const xttest_reference_source source_lean_patterns = {.id = "lean_patterns", .name = "Theorems about the definitions of the local binary patterns of a grid, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_patterns};
+static const xttest_reference_source source_lean_patterns = {.id = "lean_patterns", .name = "Theorems about the definitions of the local binary patterns of a grid, checked by Lean", .level = 3, .record_count = 9, .records = records_lean_patterns};
 
 static const double arguments_lean_peaks_0[] = {0.009765625, 10.0};
 static const double expected_lean_peaks_0[2048] = {
