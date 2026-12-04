@@ -125,4 +125,16 @@ theorem between_log_nat {n : ℕ} (hn : 0 < n) : Between (Real.log (n : ℝ)) (l
   have enclosure := between_log_rat (q := (n : ℚ)) (by exact_mod_cast hn)
   rwa [Rat.cast_natCast] at enclosure
 
+/-- The sum of the logarithms of rationals above zero is the logarithm of their product. -/
+theorem sum_log_eq_log_prod {qs : List ℚ} (positive : ∀ q ∈ qs, 0 < q) :
+    (qs.map fun q : ℚ => Real.log (q : ℝ)).sum = Real.log ((qs.prod : ℚ) : ℝ) := by
+  induction qs with
+  | nil => simp
+  | cons q rest ih =>
+    have first : (0 : ℝ) < (q : ℝ) := by exact_mod_cast positive q (by simp)
+    have others : (0 : ℝ) < ((rest.prod : ℚ) : ℝ) := by
+      exact_mod_cast List.prod_pos fun x hx => positive x (by simp [hx])
+    rw [List.map_cons, List.sum_cons, List.prod_cons, Rat.cast_mul,
+      Real.log_mul first.ne' others.ne', ih fun x hx => positive x (by simp [hx])]
+
 end XtractSpec

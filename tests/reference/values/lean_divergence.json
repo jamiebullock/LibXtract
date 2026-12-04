@@ -9,10 +9,43 @@
   "records": [
     {
       "feature": "modified_kullback_leibler",
+      "data": "positive_128_seed_23",
+      "arguments": {
+        "offset": 1e-06
+      },
+      "varies": "nothing",
+      "expected": [
+        54.45749303781388
+      ],
+      "tolerance": {
+        "relative": 4.33e-15,
+        "reason": "39 roundings, each within 2^-53 relatively: at most 38 times the rounding of the result: the library's expressions carried from the coefficients, through each sum, quotient and logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.modified_kullback_leibler_positive_128_seed_23"
+    },
+    {
+      "feature": "modified_kullback_leibler",
+      "data": "constant_128",
+      "arguments": {
+        "offset": 1e-06
+      },
+      "varies": "constant",
+      "expected": [
+        44.36140791947604
+      ],
+      "tolerance": {
+        "relative": 4.56e-15,
+        "reason": "41 roundings, each within 2^-53 relatively: at most 40 times the rounding of the result: the library's expressions carried from the coefficients, through each sum, quotient and logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.modified_kullback_leibler_constant_128"
+    },
+    {
+      "feature": "modified_kullback_leibler",
       "data": "two_frames_of_8_with_a_rise_from_below_0",
       "arguments": {
         "offset": 1e-06
       },
+      "varies": "count_small",
       "expected": [
         20.224348053206477
       ],
@@ -24,10 +57,44 @@
     },
     {
       "feature": "modified_kullback_leibler",
+      "data": "two_frames_of_1",
+      "arguments": {
+        "offset": 1e-06
+      },
+      "varies": "count_least",
+      "expected": [
+        0.31365741715470125
+      ],
+      "tolerance": {
+        "relative": 1.23e-15,
+        "reason": "11 roundings, each within 2^-53 relatively: at most 10 times the rounding of the result: the library's expressions carried from the coefficients, through each sum, quotient and logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.modified_kullback_leibler_two_frames_of_1"
+    },
+    {
+      "feature": "modified_kullback_leibler",
+      "data": "positive_400_seed_24",
+      "arguments": {
+        "offset": 1e-06
+      },
+      "varies": "count_large",
+      "expected": [
+        164.66434813045612
+      ],
+      "tolerance": {
+        "relative": 1.13e-14,
+        "reason": "101 roundings, each within 2^-53 relatively: at most 100 times the rounding of the result: the library's expressions carried from the coefficients, through each sum, quotient and logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.modified_kullback_leibler_positive_400_seed_24"
+    },
+    {
+      "feature": "modified_kullback_leibler",
       "data": "two_frames_of_6_above_0",
       "arguments": {
         "offset": 0.0
       },
+      "varies": "setting",
+      "setting": "offset",
       "expected": [
         6.504662355019028
       ],
@@ -38,35 +105,13 @@
       "call": "theorem XtractSpec.Records.modified_kullback_leibler_two_frames_of_6_above_0"
     },
     {
-      "feature": "itakura_saito_divergence",
-      "data": "two_frames_of_6_above_0",
-      "expected": [
-        12.759159976074798
-      ],
-      "tolerance": {
-        "relative": 8.89e-16,
-        "reason": "8 roundings, each within 2^-53 relatively: at most 7 times the rounding of the result: the library's expressions carried from the coefficients, through each quotient, logarithm, difference and sum; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.itakura_saito_divergence_two_frames_of_6_above_0"
-    },
-    {
-      "feature": "kullback_leibler_divergence",
-      "data": "two_frames_of_6_above_0",
-      "expected": [
-        0.670612967548705
-      ],
-      "tolerance": {
-        "relative": 3.67e-15,
-        "reason": "33 roundings, each within 2^-53 relatively: at most 32 times the rounding of the result: the library's expressions carried from the coefficients, through each sum, quotient, logarithm and product; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.kullback_leibler_divergence_two_frames_of_6_above_0"
-    },
-    {
       "feature": "modified_kullback_leibler",
       "data": "two_frames_of_4_the_first_at_0",
       "arguments": {
         "offset": 0.0
       },
+      "varies": "setting",
+      "setting": "offset",
       "expected": [
         0.0
       ],
@@ -77,8 +122,97 @@
       "call": "theorem XtractSpec.Records.modified_kullback_leibler_two_frames_of_4_the_first_at_0"
     },
     {
+      "feature": "modified_kullback_leibler",
+      "data": "positive_128_seed_23",
+      "arguments": {
+        "offset": 0.001
+      },
+      "varies": "setting",
+      "setting": "offset",
+      "expected": [
+        54.43422246405034
+      ],
+      "tolerance": {
+        "relative": 4.33e-15,
+        "reason": "39 roundings, each within 2^-53 relatively: at most 38 times the rounding of the result: the library's expressions carried from the coefficients, through each sum, quotient and logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.modified_kullback_leibler_positive_128_seed_23_at_another_offset"
+    },
+    {
+      "feature": "modified_kullback_leibler",
+      "data": "two_frames_of_2_with_a_0_in_the_second",
+      "arguments": {
+        "offset": 1e-06
+      },
+      "varies": "threshold",
+      "expected": [
+        14.50865673852972
+      ],
+      "tolerance": {
+        "relative": 8.89e-16,
+        "reason": "8 roundings, each within 2^-53 relatively: at most 7 times the rounding of the result: the library's expressions carried from the coefficients, through each sum, quotient and logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.modified_kullback_leibler_two_frames_of_2_with_a_0_in_the_second"
+    },
+    {
+      "feature": "modified_kullback_leibler",
+      "data": "two_frames_of_2_with_a_least_value_in_the_second",
+      "arguments": {
+        "offset": 0.0
+      },
+      "varies": "threshold",
+      "expected": [
+        686.9088559349058
+      ],
+      "tolerance": {
+        "relative": 7.78e-16,
+        "reason": "7 roundings, each within 2^-53 relatively: at most 6 times the rounding of the result: the library's expressions carried from the coefficients, through each sum, quotient and logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.modified_kullback_leibler_two_frames_of_2_with_a_least_value_in_the_second"
+    },
+    {
+      "feature": "itakura_saito_divergence",
+      "data": "positive_128_seed_23",
+      "varies": "nothing",
+      "expected": [
+        105.59846510983925
+      ],
+      "tolerance": {
+        "relative": 4.56e-15,
+        "reason": "41 roundings, each within 2^-53 relatively: at most 40 times the rounding of the result: the library's expressions carried from the coefficients, through each quotient, logarithm, difference and sum; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.itakura_saito_divergence_positive_128_seed_23"
+    },
+    {
+      "feature": "itakura_saito_divergence",
+      "data": "constant_128",
+      "varies": "constant",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the frames are equal: each quotient is 1, whose logarithm is 0, and each term is the difference of 1 from 1; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.itakura_saito_divergence_constant_128"
+    },
+    {
+      "feature": "itakura_saito_divergence",
+      "data": "two_frames_of_6_above_0",
+      "varies": "count_small",
+      "expected": [
+        12.759159976074798
+      ],
+      "tolerance": {
+        "relative": 8.89e-16,
+        "reason": "8 roundings, each within 2^-53 relatively: at most 7 times the rounding of the result: the library's expressions carried from the coefficients, through each quotient, logarithm, difference and sum; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.itakura_saito_divergence_two_frames_of_6_above_0"
+    },
+    {
       "feature": "itakura_saito_divergence",
       "data": "two_equal_frames_of_4",
+      "varies": "count_small",
       "expected": [
         0.0
       ],
@@ -89,8 +223,126 @@
       "call": "theorem XtractSpec.Records.itakura_saito_divergence_two_equal_frames_of_4"
     },
     {
+      "feature": "itakura_saito_divergence",
+      "data": "two_frames_of_1",
+      "varies": "count_least",
+      "expected": [
+        0.3669498827427061
+      ],
+      "tolerance": {
+        "relative": 2.45e-15,
+        "reason": "22 roundings, each within 2^-53 relatively: at most 21 times the rounding of the result: the library's expressions carried from the coefficients, through each quotient, logarithm, difference and sum; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.itakura_saito_divergence_two_frames_of_1"
+    },
+    {
+      "feature": "itakura_saito_divergence",
+      "data": "positive_400_seed_24",
+      "varies": "count_large",
+      "expected": [
+        318.24621870139885
+      ],
+      "tolerance": {
+        "relative": 1.05e-14,
+        "reason": "94 roundings, each within 2^-53 relatively: at most 93 times the rounding of the result: the library's expressions carried from the coefficients, through each quotient, logarithm, difference and sum; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.itakura_saito_divergence_positive_400_seed_24"
+    },
+    {
+      "feature": "itakura_saito_divergence",
+      "data": "two_frames_of_2_with_a_least_value_in_the_first",
+      "varies": "threshold",
+      "expected": [
+        685.2348795013341
+      ],
+      "tolerance": {
+        "relative": 1.12e-15,
+        "reason": "10 roundings, each within 2^-53 relatively: at most 9 times the rounding of the result: the library's expressions carried from the coefficients, through each quotient, logarithm, difference and sum; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.itakura_saito_divergence_two_frames_of_2_with_a_least_value_in_the_first"
+    },
+    {
+      "feature": "itakura_saito_divergence",
+      "data": "two_frames_of_2_with_a_least_value_in_the_second",
+      "varies": "threshold",
+      "expected": [
+        5.231975621026696e+297
+      ],
+      "tolerance": {
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: at most 5 times the rounding of the result: the library's expressions carried from the coefficients, through each quotient, logarithm, difference and sum; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.itakura_saito_divergence_two_frames_of_2_with_a_least_value_in_the_second"
+    },
+    {
+      "feature": "itakura_saito_divergence",
+      "data": "positive_128_seed_23_times_65536",
+      "varies": "level_up",
+      "expected": [
+        105.59846510983925
+      ],
+      "tolerance": {
+        "relative": 4.56e-15,
+        "reason": "41 roundings, each within 2^-53 relatively: at most 40 times the rounding of the result: the library's expressions carried from the coefficients, through each quotient, logarithm, difference and sum; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.itakura_saito_divergence_positive_128_seed_23_times_65536"
+    },
+    {
+      "feature": "itakura_saito_divergence",
+      "data": "positive_128_seed_23_over_65536",
+      "varies": "level_down",
+      "expected": [
+        105.59846510983925
+      ],
+      "tolerance": {
+        "relative": 4.56e-15,
+        "reason": "41 roundings, each within 2^-53 relatively: at most 40 times the rounding of the result: the library's expressions carried from the coefficients, through each quotient, logarithm, difference and sum; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.itakura_saito_divergence_positive_128_seed_23_over_65536"
+    },
+    {
+      "feature": "kullback_leibler_divergence",
+      "data": "positive_128_seed_23",
+      "varies": "nothing",
+      "expected": [
+        0.5020722299853362
+      ],
+      "tolerance": {
+        "relative": 2.31e-14,
+        "reason": "208 roundings, each within 2^-53 relatively: at most 207 times the rounding of the result: the library's expressions carried from the coefficients, through each sum, quotient, logarithm and product; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.kullback_leibler_divergence_positive_128_seed_23"
+    },
+    {
+      "feature": "kullback_leibler_divergence",
+      "data": "constant_128",
+      "varies": "constant",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the frames are equal: each quotient of two coefficients is 1 and so is the quotient of the two sums, which the library adds in the same order, the logarithm of 1 is 0, and the result is a sum of products by 0; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.kullback_leibler_divergence_constant_128"
+    },
+    {
+      "feature": "kullback_leibler_divergence",
+      "data": "two_frames_of_6_above_0",
+      "varies": "count_small",
+      "expected": [
+        0.670612967548705
+      ],
+      "tolerance": {
+        "relative": 3.67e-15,
+        "reason": "33 roundings, each within 2^-53 relatively: at most 32 times the rounding of the result: the library's expressions carried from the coefficients, through each sum, quotient, logarithm and product; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.kullback_leibler_divergence_two_frames_of_6_above_0"
+    },
+    {
       "feature": "kullback_leibler_divergence",
       "data": "two_equal_frames_of_4",
+      "varies": "count_small",
       "expected": [
         0.0
       ],
@@ -103,6 +355,7 @@
     {
       "feature": "kullback_leibler_divergence",
       "data": "two_frames_of_6_with_empty_places",
+      "varies": "count_small",
       "expected": [
         0.45301719010616226
       ],
@@ -111,6 +364,84 @@
         "reason": "29 roundings, each within 2^-53 relatively: at most 28 times the rounding of the result: the library's expressions carried from the coefficients, through each sum, quotient, logarithm and product; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
       },
       "call": "theorem XtractSpec.Records.kullback_leibler_divergence_two_frames_of_6_with_empty_places"
+    },
+    {
+      "feature": "kullback_leibler_divergence",
+      "data": "two_equal_frames_of_1",
+      "varies": "count_least",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the frames are equal: each quotient of two coefficients is 1 and so is the quotient of the two sums, which the library adds in the same order, the logarithm of 1 is 0, and the result is a sum of products by 0; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.kullback_leibler_divergence_two_equal_frames_of_1"
+    },
+    {
+      "feature": "kullback_leibler_divergence",
+      "data": "positive_400_seed_24",
+      "varies": "count_large",
+      "expected": [
+        0.45502896234768947
+      ],
+      "tolerance": {
+        "relative": 6.38e-14,
+        "reason": "574 roundings, each within 2^-53 relatively: at most 573 times the rounding of the result: the library's expressions carried from the coefficients, through each sum, quotient, logarithm and product; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.kullback_leibler_divergence_positive_400_seed_24"
+    },
+    {
+      "feature": "kullback_leibler_divergence",
+      "data": "two_frames_of_2_with_one_least_value_above_0",
+      "varies": "threshold",
+      "expected": [
+        0.2876820724517809
+      ],
+      "tolerance": {
+        "relative": 2.92e-12,
+        "reason": "26238 roundings, each within 2^-53 relatively: at most 26237 times the rounding of the result: the library's expressions carried from the coefficients, through each sum, quotient, logarithm and product; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.kullback_leibler_divergence_two_frames_of_2_with_one_least_value_above_0"
+    },
+    {
+      "feature": "kullback_leibler_divergence",
+      "data": "two_frames_of_2_with_a_least_value_in_the_second",
+      "varies": "threshold",
+      "expected": [
+        273.2587540902811
+      ],
+      "tolerance": {
+        "relative": 1.23e-15,
+        "reason": "11 roundings, each within 2^-53 relatively: at most 10 times the rounding of the result: the library's expressions carried from the coefficients, through each sum, quotient, logarithm and product; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.kullback_leibler_divergence_two_frames_of_2_with_a_least_value_in_the_second"
+    },
+    {
+      "feature": "kullback_leibler_divergence",
+      "data": "positive_128_seed_23_times_65536",
+      "varies": "level_up",
+      "expected": [
+        0.5020722299853362
+      ],
+      "tolerance": {
+        "relative": 2.31e-14,
+        "reason": "208 roundings, each within 2^-53 relatively: at most 207 times the rounding of the result: the library's expressions carried from the coefficients, through each sum, quotient, logarithm and product; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.kullback_leibler_divergence_positive_128_seed_23_times_65536"
+    },
+    {
+      "feature": "kullback_leibler_divergence",
+      "data": "positive_128_seed_23_over_65536",
+      "varies": "level_down",
+      "expected": [
+        0.5020722299853362
+      ],
+      "tolerance": {
+        "relative": 2.31e-14,
+        "reason": "208 roundings, each within 2^-53 relatively: at most 207 times the rounding of the result: the library's expressions carried from the coefficients, through each sum, quotient, logarithm and product; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.kullback_leibler_divergence_positive_128_seed_23_over_65536"
     }
   ]
 }

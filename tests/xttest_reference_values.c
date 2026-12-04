@@ -2420,11 +2420,91 @@ static const double series_sixteen_hundredths_for_the_cosine_transform_prefix[16
 
 static const xttest_reference_series series_sixteen_hundredths_for_the_cosine_transform = {.name = "sixteen_hundredths_for_the_cosine_transform", .values = {.prefix = series_sixteen_hundredths_for_the_cosine_transform_prefix, .prefix_count = 16}};
 
+static const double series_positive_128_seed_23_prefix[128] = {
+    0.14000000000000001, 4.79, 5.9500000000000002, 9.7899999999999991, 8.5500000000000007, 1.73, 0.01, 6.7300000000000004,
+    6.9199999999999999, 7.3899999999999997, 2.2000000000000002, 2.8799999999999999, 9.5399999999999991, 1.52, 5.1600000000000001, 8.9800000000000004,
+    4.7300000000000004, 7.1600000000000001, 6.3700000000000001, 6.4400000000000004, 8.7799999999999994, 0.51000000000000001, 5.0, 1.3200000000000001,
+    2.4199999999999999, 1.5900000000000001, 6.8099999999999996, 7.0, 5.2400000000000002, 1.8200000000000001, 0.95999999999999996, 5.5499999999999998,
+    8.5800000000000001, 6.4800000000000004, 5.8099999999999996, 7.2199999999999998, 1.51, 2.2799999999999998, 2.4100000000000001, 2.46,
+    4.0599999999999996, 6.9000000000000004, 0.92000000000000004, 4.9800000000000004, 0.89000000000000001, 6.5499999999999998, 8.8200000000000003, 8.8100000000000005,
+    0.5, 3.9399999999999999, 9.6799999999999997, 8.1500000000000004, 4.0199999999999996, 8.1199999999999992, 0.27000000000000002, 9.7599999999999998,
+    2.6200000000000001, 0.089999999999999997, 3.8900000000000001, 5.9100000000000001, 2.7400000000000002, 5.3899999999999997, 8.8499999999999996, 6.9800000000000004,
+    4.7999999999999998, 4.5599999999999996, 7.2699999999999996, 7.7800000000000002, 8.8000000000000007, 5.0999999999999996, 8.6600000000000001, 5.6500000000000004,
+    9.2799999999999994, 3.4100000000000001, 7.0099999999999998, 4.79, 7.7699999999999996, 3.0299999999999998, 6.0199999999999996, 1.53,
+    6.4699999999999998, 2.6200000000000001, 3.04, 1.78, 3.8799999999999999, 2.9399999999999999, 0.93000000000000005, 6.3099999999999996,
+    8.3300000000000001, 5.4699999999999998, 0.17999999999999999, 2.27, 9.3599999999999994, 3.6899999999999999, 4.0099999999999998, 6.4500000000000002,
+    8.2200000000000006, 6.7400000000000002, 0.83999999999999997, 6.04, 2.6400000000000001, 4.4199999999999999, 1.6699999999999999, 4.3799999999999999,
+    9.4600000000000009, 0.27000000000000002, 8.6600000000000001, 1.1899999999999999, 0.31, 3.0699999999999998, 2.4399999999999999, 3.4300000000000002,
+    0.38, 8.25, 4.8499999999999996, 0.66000000000000003, 6.5999999999999996, 9.6199999999999992, 2.9399999999999999, 7.2000000000000002,
+    6.5199999999999996, 8.7100000000000009, 4.6699999999999999, 2.5099999999999998, 5.6200000000000001, 8.3000000000000007, 3.1000000000000001, 7.2800000000000002};
+
+static const xttest_reference_series series_positive_128_seed_23 = {.name = "positive_128_seed_23", .values = {.prefix = series_positive_128_seed_23_prefix, .prefix_count = 128}};
+
+static const double series_constant_128_cycle[1] = {2.75};
+static const xttest_reference_series series_constant_128 = {.name = "constant_128", .values = {.cycle = series_constant_128_cycle, .cycle_count = 1, .repeats = 128}};
+
 static const double series_two_frames_of_8_with_a_rise_from_below_0_prefix[16] = {
     0.59999999999999998, -0.40000000000000002, 2.2999999999999998, 0.14999999999999999, 1.1000000000000001, 0.90000000000000002, 0.45000000000000001, 3.2000000000000002,
     0.5, 0.20000000000000001, -0.20000000000000001, 0.29999999999999999, 1.1000000000000001, 2.7000000000000002, 0.050000000000000003, 1.6000000000000001};
 
 static const xttest_reference_series series_two_frames_of_8_with_a_rise_from_below_0 = {.name = "two_frames_of_8_with_a_rise_from_below_0", .values = {.prefix = series_two_frames_of_8_with_a_rise_from_below_0_prefix, .prefix_count = 16}};
+
+static const double series_two_frames_of_1_prefix[2] = {0.69999999999999996, 1.8999999999999999};
+static const xttest_reference_series series_two_frames_of_1 = {.name = "two_frames_of_1", .values = {.prefix = series_two_frames_of_1_prefix, .prefix_count = 2}};
+
+static const double series_positive_400_seed_24_prefix[400] = {
+    3.5800000000000001, 8.8599999999999994, 6.3799999999999999, 9.5999999999999996, 2.6800000000000002, 1.1299999999999999, 4.75, 3.8300000000000001,
+    0.5, 4.9100000000000001, 3.3300000000000001, 4.5899999999999999, 6.8899999999999997, 3.71, 8.4600000000000009, 4.5099999999999998,
+    3.8500000000000001, 3.1299999999999999, 0.46999999999999997, 4.3700000000000001, 0.60999999999999999, 2.8100000000000001, 1.8, 5.6399999999999997,
+    1.45, 4.9400000000000004, 0.94999999999999996, 3.21, 4.1299999999999999, 4.6799999999999997, 0.87, 1.4299999999999999,
+    5.1900000000000004, 0.17000000000000001, 4.4699999999999998, 2.4399999999999999, 2.5699999999999998, 8.6600000000000001, 7.5, 4.25,
+    5.5, 2.8399999999999999, 8.6799999999999997, 7.3200000000000003, 1.5700000000000001, 7.1699999999999999, 2.7799999999999998, 9.4100000000000001,
+    0.070000000000000007, 2.2200000000000002, 6.2800000000000002, 1.1200000000000001, 0.73999999999999999, 8.4800000000000004, 5.0, 1.5900000000000001,
+    2.1200000000000001, 7.8399999999999999, 6.8600000000000003, 2.0600000000000001, 5.46, 3.5299999999999998, 7.7800000000000002, 9.6300000000000008,
+    1.0900000000000001, 3.3599999999999999, 3.73, 5.7599999999999998, 7.4299999999999997, 0.72999999999999998, 6.5499999999999998, 5.8099999999999996,
+    0.91000000000000003, 9.4700000000000006, 1.0700000000000001, 3.6699999999999999, 5.8399999999999999, 1.6399999999999999, 0.11, 4.0599999999999996,
+    7.46, 5.8700000000000001, 1.6200000000000001, 8.1799999999999997, 3.54, 2.0499999999999998, 4.2999999999999998, 7.5,
+    4.5800000000000001, 1.8400000000000001, 1.6899999999999999, 1.4399999999999999, 8.9199999999999999, 0.28999999999999998, 4.3399999999999999, 1.97,
+    2.98, 3.9300000000000002, 3.29, 1.1200000000000001, 2.5, 7.2599999999999998, 4.1500000000000004, 2.7599999999999998,
+    9.7899999999999991, 7.25, 4.7800000000000002, 2.9300000000000002, 0.64000000000000001, 3.98, 7.0, 0.93000000000000005,
+    3.6899999999999999, 1.8600000000000001, 4.9400000000000004, 0.48999999999999999, 9.9100000000000001, 8.2699999999999996, 2.2200000000000002, 7.2400000000000002,
+    2.9100000000000001, 5.8700000000000001, 3.2000000000000002, 2.4399999999999999, 3.2999999999999998, 9.7799999999999994, 3.5899999999999999, 2.6600000000000001,
+    3.1000000000000001, 0.23999999999999999, 5.0300000000000002, 8.5500000000000007, 5.9699999999999998, 7.0199999999999996, 7.1600000000000001, 5.0199999999999996,
+    3.52, 6.21, 8.4499999999999993, 5.8600000000000003, 5.6799999999999997, 5.3700000000000001, 7.54, 9.6500000000000004,
+    9.6699999999999999, 7.6399999999999997, 0.39000000000000001, 4.0800000000000001, 6.7199999999999998, 9.0800000000000001, 5.3499999999999996, 3.1600000000000001,
+    2.1499999999999999, 1.01, 4.0199999999999996, 3.1000000000000001, 7.5199999999999996, 6.4100000000000001, 5.6699999999999999, 9.3499999999999996,
+    8.3000000000000007, 3.8300000000000001, 6.5499999999999998, 8.9199999999999999, 6.96, 9.6600000000000001, 2.7000000000000002, 6.5899999999999999,
+    7.8499999999999996, 1.48, 6.8499999999999996, 3.8300000000000001, 6.6200000000000001, 6.6200000000000001, 5.3399999999999999, 3.9199999999999999,
+    9.1899999999999995, 8.9499999999999993, 1.8799999999999999, 0.17999999999999999, 9.2100000000000009, 9.9499999999999993, 8.7799999999999994, 7.6900000000000004,
+    6.2000000000000002, 4.8700000000000001, 9.6899999999999995, 6.54, 9.1600000000000001, 8.9900000000000002, 0.050000000000000003, 9.5199999999999996,
+    7.79, 6.8099999999999996, 3.2200000000000002, 9.9600000000000009, 5.29, 8.6500000000000004, 8.8699999999999992, 0.29999999999999999,
+    7.0199999999999996, 2.8700000000000001, 7.6100000000000003, 5.0300000000000002, 5.04, 4.0199999999999996, 9.3100000000000005, 4.04,
+    1.1299999999999999, 5.96, 6.3200000000000003, 9.4000000000000004, 6.79, 8.0199999999999996, 0.22, 9.1099999999999994,
+    2.75, 5.2400000000000002, 4.0099999999999998, 4.2000000000000002, 9.6500000000000004, 4.8700000000000001, 4.0300000000000002, 1.1100000000000001,
+    5.0899999999999999, 4.7699999999999996, 5.4500000000000002, 4.5199999999999996, 4.0, 4.8099999999999996, 2.9100000000000001, 0.68000000000000005,
+    2.25, 2.96, 8.1400000000000006, 9.8300000000000001, 4.6299999999999999, 2.2400000000000002, 6.9299999999999997, 5.4199999999999999,
+    4.96, 2.2999999999999998, 5.8099999999999996, 8.6300000000000008, 6.2300000000000004, 2.6400000000000001, 5.7800000000000002, 1.9399999999999999,
+    8.9900000000000002, 0.44, 4.21, 6.0999999999999996, 2.6499999999999999, 7.6699999999999999, 7.4900000000000002, 4.4500000000000002,
+    4.6500000000000004, 1.1399999999999999, 7.6799999999999997, 3.7999999999999998, 6.7199999999999998, 1.1799999999999999, 6.2300000000000004, 6.5300000000000002,
+    6.6799999999999997, 6.2000000000000002, 5.5899999999999999, 3.54, 7.71, 5.7199999999999998, 8.9299999999999997, 8.6300000000000008,
+    0.089999999999999997, 7.4299999999999997, 4.4699999999999998, 0.78000000000000003, 7.8200000000000003, 7.6900000000000004, 3.1099999999999999, 5.5599999999999996,
+    8.3200000000000003, 8.4199999999999999, 2.5499999999999998, 9.7799999999999994, 3.5099999999999998, 6.1399999999999997, 9.8399999999999999, 1.9199999999999999,
+    4.5099999999999998, 2.3700000000000001, 6.7400000000000002, 0.11, 4.6399999999999997, 6.6299999999999999, 5.6200000000000001, 9.9399999999999995,
+    4.6500000000000004, 4.7400000000000002, 2.6600000000000001, 7.8600000000000003, 9.7300000000000004, 0.97999999999999998, 1.5700000000000001, 9.5199999999999996,
+    1.47, 4.96, 2.6499999999999999, 2.2999999999999998, 3.5, 0.42999999999999999, 1.74, 3.5600000000000001,
+    4.4000000000000004, 7.5199999999999996, 5.4900000000000002, 5.2800000000000002, 1.77, 0.39000000000000001, 3.2200000000000002, 6.9800000000000004,
+    8.6500000000000004, 3.4100000000000001, 0.050000000000000003, 0.80000000000000004, 1.1100000000000001, 8.8300000000000001, 9.5700000000000003, 1.21,
+    1.23, 5.0599999999999996, 1.77, 1.4099999999999999, 2.77, 9.2599999999999998, 5.8099999999999996, 6.1100000000000003,
+    6.79, 6.9299999999999997, 9.4800000000000004, 4.0099999999999998, 9.8100000000000005, 2.4100000000000001, 6.96, 0.85999999999999999,
+    7.6900000000000004, 8.7599999999999998, 7.6900000000000004, 5.79, 2.6600000000000001, 7.54, 4.21, 6.0899999999999999,
+    6.3899999999999997, 8.8699999999999992, 8.1300000000000008, 9.0, 7.3099999999999996, 6.7000000000000002, 0.66000000000000003, 6.8099999999999996,
+    6.3200000000000003, 5.29, 2.4300000000000002, 4.6500000000000004, 4.5800000000000001, 2.9300000000000002, 6.7699999999999996, 3.9500000000000002,
+    4.7000000000000002, 9.2400000000000002, 4.4299999999999997, 7.0599999999999996, 4.5499999999999998, 6.2199999999999998, 0.56999999999999995, 7.9000000000000004,
+    9.0099999999999998, 3.0499999999999998, 5.7199999999999998, 2.1299999999999999, 9.8000000000000007, 0.17999999999999999, 6.6699999999999999, 4.9900000000000002,
+    0.57999999999999996, 7.9100000000000001, 0.92000000000000004, 6.6100000000000003, 8.3699999999999992, 8.0999999999999996, 7.5999999999999996, 2.3500000000000001,
+    8.1600000000000001, 3.98, 9.3599999999999994, 6.5700000000000003, 6.4100000000000001, 8.1300000000000008, 2.7999999999999998, 2.6400000000000001};
+
+static const xttest_reference_series series_positive_400_seed_24 = {.name = "positive_400_seed_24", .values = {.prefix = series_positive_400_seed_24_prefix, .prefix_count = 400}};
 
 static const double series_two_frames_of_6_above_0_prefix[12] = {
     1.2, 0.40000000000000002, 2.5, 0.69999999999999996, 0.90000000000000002, 3.1000000000000001, 0.59999999999999998, 0.80000000000000004,
@@ -2435,14 +2515,69 @@ static const xttest_reference_series series_two_frames_of_6_above_0 = {.name = "
 static const double series_two_frames_of_4_the_first_at_0_prefix[8] = {0.0, 0.0, 0.0, 0.0, 0.5, 1.2, 0.0, 0.29999999999999999};
 static const xttest_reference_series series_two_frames_of_4_the_first_at_0 = {.name = "two_frames_of_4_the_first_at_0", .values = {.prefix = series_two_frames_of_4_the_first_at_0_prefix, .prefix_count = 8}};
 
+static const double series_two_frames_of_2_with_a_0_in_the_second_prefix[4] = {0.5, 0.75, 0.0, 0.25};
+static const xttest_reference_series series_two_frames_of_2_with_a_0_in_the_second = {.name = "two_frames_of_2_with_a_0_in_the_second", .values = {.prefix = series_two_frames_of_2_with_a_0_in_the_second_prefix, .prefix_count = 4}};
+
+static const double series_two_frames_of_2_with_a_least_value_in_the_second_prefix[4] = {0.5, 0.75, 9.5566194534729613e-299, 0.25};
+static const xttest_reference_series series_two_frames_of_2_with_a_least_value_in_the_second = {.name = "two_frames_of_2_with_a_least_value_in_the_second", .values = {.prefix = series_two_frames_of_2_with_a_least_value_in_the_second_prefix, .prefix_count = 4}};
+
 static const double series_two_equal_frames_of_4_prefix[8] = {0.69999999999999996, 1.8999999999999999, 0.25, 3.2000000000000002, 0.69999999999999996, 1.8999999999999999, 0.25, 3.2000000000000002};
 static const xttest_reference_series series_two_equal_frames_of_4 = {.name = "two_equal_frames_of_4", .values = {.prefix = series_two_equal_frames_of_4_prefix, .prefix_count = 8}};
+
+static const double series_two_frames_of_2_with_a_least_value_in_the_first_prefix[4] = {9.5566194534729613e-299, 0.5, 0.75, 0.25};
+static const xttest_reference_series series_two_frames_of_2_with_a_least_value_in_the_first = {.name = "two_frames_of_2_with_a_least_value_in_the_first", .values = {.prefix = series_two_frames_of_2_with_a_least_value_in_the_first_prefix, .prefix_count = 4}};
+
+static const double series_positive_128_seed_23_times_65536_prefix[128] = {
+    9175.0400000000009, 313917.44, 389939.20000000001, 641597.43999999994, 560332.80000000005, 113377.28, 655.36000000000001, 441057.28000000003,
+    453509.12, 484311.03999999998, 144179.20000000001, 188743.67999999999, 625213.43999999994, 99614.720000000001, 338165.76000000001, 588513.28000000003,
+    309985.28000000003, 469237.76000000001, 417464.32000000001, 422051.84000000003, 575406.07999999996, 33423.360000000001, 327680.0, 86507.520000000004,
+    158597.12, 104202.24000000001, 446300.15999999997, 458752.0, 343408.64000000001, 119275.52, 62914.559999999998, 363724.79999999999,
+    562298.88, 424673.28000000003, 380764.15999999997, 473169.91999999998, 98959.360000000001, 149422.07999999999, 157941.76000000001, 161218.56,
+    266076.15999999997, 452198.40000000002, 60293.120000000003, 326369.28000000003, 58327.040000000001, 429260.79999999999, 578027.52000000002, 577372.16000000003,
+    32768.0, 258211.84, 634388.47999999998, 534118.40000000002, 263454.71999999997, 532152.31999999995, 17694.720000000001, 639631.35999999999,
+    171704.32000000001, 5898.2399999999998, 254935.04000000001, 387317.76000000001, 179568.64000000001, 353239.03999999998, 579993.59999999998, 457441.28000000003,
+    314572.79999999999, 298844.15999999997, 476446.71999999997, 509870.08000000002, 576716.80000000005, 334233.59999999998, 567541.76000000001, 370278.40000000002,
+    608174.07999999996, 223477.76000000001, 459407.35999999999, 313917.44, 509214.71999999997, 198574.07999999999, 394526.71999999997, 100270.08,
+    424017.91999999998, 171704.32000000001, 199229.44, 116654.08, 254279.67999999999, 192675.84, 60948.480000000003, 413532.15999999997,
+    545914.88, 358481.91999999998, 11796.48, 148766.72, 613416.95999999996, 241827.84, 262799.35999999999, 422707.20000000001,
+    538705.92000000004, 441712.64000000001, 55050.239999999998, 395837.44, 173015.04000000001, 289669.12, 109445.12, 287047.67999999999,
+    619970.56000000006, 17694.720000000001, 567541.76000000001, 77987.839999999997, 20316.16, 201195.51999999999, 159907.84, 224788.48000000001,
+    24903.68, 540672.0, 317849.59999999998, 43253.760000000002, 432537.59999999998, 630456.31999999995, 192675.84, 471859.20000000001,
+    427294.71999999997, 570818.56000000006, 306053.12, 164495.35999999999, 368312.32000000001, 543948.80000000005, 203161.60000000001, 477102.08000000002};
+
+static const xttest_reference_series series_positive_128_seed_23_times_65536 = {.name = "positive_128_seed_23_times_65536", .values = {.prefix = series_positive_128_seed_23_times_65536_prefix, .prefix_count = 128}};
+
+static const double series_positive_128_seed_23_over_65536_prefix[128] = {
+    2.1362304687500002e-06, 7.3089599609375001e-05, 9.0789794921875003e-05, 0.00014938354492187499, 0.00013046264648437501, 2.6397705078125e-05, 1.52587890625e-07, 0.00010269165039062501,
+    0.0001055908203125, 0.000112762451171875, 3.3569335937500003e-05, 4.3945312499999998e-05, 0.00014556884765624999, 2.3193359375e-05, 7.8735351562500002e-05, 0.00013702392578125001,
+    7.2174072265625007e-05, 0.0001092529296875, 9.7198486328125002e-05, 9.8266601562500006e-05, 0.00013397216796874999, 7.7819824218750001e-06, 7.62939453125e-05, 2.0141601562500001e-05,
+    3.6926269531249999e-05, 2.4261474609375001e-05, 0.00010391235351562499, 0.0001068115234375, 7.9956054687500003e-05, 2.7770996093750001e-05, 1.4648437499999999e-05, 8.4686279296874997e-05,
+    0.00013092041015625, 9.8876953125000007e-05, 8.8653564453124994e-05, 0.00011016845703125, 2.3040771484375e-05, 3.4790039062499997e-05, 3.6773681640625002e-05, 3.7536621093749999e-05,
+    6.1950683593749994e-05, 0.00010528564453125001, 1.4038085937500001e-05, 7.5988769531250007e-05, 1.3580322265625e-05, 9.9945068359374997e-05, 0.00013458251953125, 0.00013442993164062501,
+    7.62939453125e-06, 6.0119628906249999e-05, 0.000147705078125, 0.00012435913085937501, 6.1340332031249993e-05, 0.00012390136718749999, 4.1198730468750003e-06, 0.00014892578125,
+    3.9978027343750002e-05, 1.3732910156249999e-06, 5.9356689453125002e-05, 9.0179443359375002e-05, 4.1809082031250003e-05, 8.2244873046874995e-05, 0.00013504028320312499, 0.00010650634765625001,
+    7.3242187499999997e-05, 6.9580078124999994e-05, 0.00011093139648437499, 0.00011871337890625, 0.00013427734375000001, 7.7819824218749995e-05, 0.00013214111328125, 8.6212158203125005e-05,
+    0.00014160156249999999, 5.2032470703125002e-05, 0.000106964111328125, 7.3089599609375001e-05, 0.00011856079101562499, 4.6234130859374997e-05, 9.1857910156249993e-05, 2.3345947265625e-05,
+    9.8724365234374996e-05, 3.9978027343750002e-05, 4.6386718750000001e-05, 2.716064453125e-05, 5.9204101562499998e-05, 4.4860839843749999e-05, 1.4190673828125001e-05, 9.6282958984374994e-05,
+    0.000127105712890625, 8.3465576171874996e-05, 2.7465820312499999e-06, 3.4637451171875e-05, 0.00014282226562499999, 5.6304931640624999e-05, 6.1187744140624997e-05, 9.8419189453125003e-05,
+    0.00012542724609375001, 0.00010284423828125, 1.28173828125e-05, 9.2163085937500001e-05, 4.0283203125000002e-05, 6.7443847656249999e-05, 2.5482177734374999e-05, 6.6833496093749998e-05,
+    0.00014434814453125001, 4.1198730468750003e-06, 0.00013214111328125, 1.8157958984374999e-05, 4.730224609375e-06, 4.6844482421874998e-05, 3.7231445312499999e-05, 5.2337646484375002e-05,
+    5.7983398437500001e-06, 0.000125885009765625, 7.4005126953124995e-05, 1.007080078125e-05, 0.00010070800781249999, 0.00014678955078124999, 4.4860839843749999e-05, 0.00010986328125,
+    9.9487304687499993e-05, 0.00013290405273437501, 7.1258544921874999e-05, 3.8299560546874997e-05, 8.5754394531250002e-05, 0.00012664794921875001, 4.7302246093750001e-05, 0.000111083984375};
+
+static const xttest_reference_series series_positive_128_seed_23_over_65536 = {.name = "positive_128_seed_23_over_65536", .values = {.prefix = series_positive_128_seed_23_over_65536_prefix, .prefix_count = 128}};
 
 static const double series_two_frames_of_6_with_empty_places_prefix[12] = {
     0.90000000000000002, 0.0, 1.6000000000000001, -0.29999999999999999, 2.3999999999999999, 0.5, 1.8, 0.69999999999999996,
     0.40000000000000002, 0.20000000000000001, 2.3999999999999999, 1.5};
 
 static const xttest_reference_series series_two_frames_of_6_with_empty_places = {.name = "two_frames_of_6_with_empty_places", .values = {.prefix = series_two_frames_of_6_with_empty_places_prefix, .prefix_count = 12}};
+
+static const double series_two_equal_frames_of_1_prefix[2] = {0.69999999999999996, 0.69999999999999996};
+static const xttest_reference_series series_two_equal_frames_of_1 = {.name = "two_equal_frames_of_1", .values = {.prefix = series_two_equal_frames_of_1_prefix, .prefix_count = 2}};
+
+static const double series_two_frames_of_2_with_one_least_value_above_0_prefix[4] = {9.5566194534729613e-299, 0.0, 0.75, 0.25};
+static const xttest_reference_series series_two_frames_of_2_with_one_least_value_above_0 = {.name = "two_frames_of_2_with_one_least_value_above_0", .values = {.prefix = series_two_frames_of_2_with_one_least_value_above_0_prefix, .prefix_count = 4}};
 
 static const double series_covariances_of_2_series_in_quarters_prefix[4] = {2.5, 0.75, 0.75, 1.25};
 static const xttest_reference_series series_covariances_of_2_series_in_quarters = {.name = "covariances_of_2_series_in_quarters", .values = {.prefix = series_covariances_of_2_series_in_quarters_prefix, .prefix_count = 4}};
@@ -7428,29 +7563,82 @@ static const xttest_reference_record records_lean_dct[3] = {
 static const xttest_reference_source source_lean_dct = {.id = "lean_dct", .name = "Theorems about the definitions of the cosine transform, checked by Lean", .level = 3, .record_count = 3, .records = records_lean_dct};
 
 static const double arguments_lean_divergence_0[] = {9.9999999999999995e-07};
-static const double expected_lean_divergence_0[1] = {20.224348053206477};
-static const double arguments_lean_divergence_1[] = {0.0};
-static const double expected_lean_divergence_1[1] = {6.5046623550190281};
-static const double expected_lean_divergence_2[1] = {12.759159976074798};
-static const double expected_lean_divergence_3[1] = {0.67061296754870503};
-static const double arguments_lean_divergence_4[] = {0.0};
-static const double expected_lean_divergence_4[1] = {0.0};
-static const double expected_lean_divergence_5[1] = {0.0};
+static const double expected_lean_divergence_0[1] = {54.457493037813883};
+static const double arguments_lean_divergence_1[] = {9.9999999999999995e-07};
+static const double expected_lean_divergence_1[1] = {44.361407919476036};
+static const double arguments_lean_divergence_2[] = {9.9999999999999995e-07};
+static const double expected_lean_divergence_2[1] = {20.224348053206477};
+static const double arguments_lean_divergence_3[] = {9.9999999999999995e-07};
+static const double expected_lean_divergence_3[1] = {0.31365741715470125};
+static const double arguments_lean_divergence_4[] = {9.9999999999999995e-07};
+static const double expected_lean_divergence_4[1] = {164.66434813045612};
+static const double arguments_lean_divergence_5[] = {0.0};
+static const double expected_lean_divergence_5[1] = {6.5046623550190281};
+static const double arguments_lean_divergence_6[] = {0.0};
 static const double expected_lean_divergence_6[1] = {0.0};
-static const double expected_lean_divergence_7[1] = {0.45301719010616226};
+static const double arguments_lean_divergence_7[] = {0.001};
+static const double expected_lean_divergence_7[1] = {54.434222464050343};
+static const double arguments_lean_divergence_8[] = {9.9999999999999995e-07};
+static const double expected_lean_divergence_8[1] = {14.508656738529719};
+static const double arguments_lean_divergence_9[] = {0.0};
+static const double expected_lean_divergence_9[1] = {686.90885593490577};
+static const double expected_lean_divergence_10[1] = {105.59846510983925};
+static const double expected_lean_divergence_11[1] = {0.0};
+static const double expected_lean_divergence_12[1] = {12.759159976074798};
+static const double expected_lean_divergence_13[1] = {0.0};
+static const double expected_lean_divergence_14[1] = {0.36694988274270612};
+static const double expected_lean_divergence_15[1] = {318.24621870139885};
+static const double expected_lean_divergence_16[1] = {685.23487950133415};
+static const double expected_lean_divergence_17[1] = {5.2319756210266959e+297};
+static const double expected_lean_divergence_18[1] = {105.59846510983925};
+static const double expected_lean_divergence_19[1] = {105.59846510983925};
+static const double expected_lean_divergence_20[1] = {0.50207222998533618};
+static const double expected_lean_divergence_21[1] = {0.0};
+static const double expected_lean_divergence_22[1] = {0.67061296754870503};
+static const double expected_lean_divergence_23[1] = {0.0};
+static const double expected_lean_divergence_24[1] = {0.45301719010616226};
+static const double expected_lean_divergence_25[1] = {0.0};
+static const double expected_lean_divergence_26[1] = {0.45502896234768947};
+static const double expected_lean_divergence_27[1] = {0.2876820724517809};
+static const double expected_lean_divergence_28[1] = {273.25875409028112};
+static const double expected_lean_divergence_29[1] = {0.50207222998533618};
+static const double expected_lean_divergence_30[1] = {0.50207222998533618};
 
-static const xttest_reference_record records_lean_divergence[8] = {
-    {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_two_frames_of_8_with_a_rise_from_below_0, .arguments = arguments_lean_divergence_0, .expected = {.prefix = expected_lean_divergence_0, .prefix_count = 1}, .tolerance = 1.2300000000000001e-15},
-    {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_two_frames_of_6_above_0, .arguments = arguments_lean_divergence_1, .expected = {.prefix = expected_lean_divergence_1, .prefix_count = 1}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_ITAKURA_SAITO_DIVERGENCE, .series = &series_two_frames_of_6_above_0, .arguments = NULL, .expected = {.prefix = expected_lean_divergence_2, .prefix_count = 1}, .tolerance = 8.8900000000000005e-16},
-    {.feature = XTRACT_KULLBACK_LEIBLER_DIVERGENCE, .series = &series_two_frames_of_6_above_0, .arguments = NULL, .expected = {.prefix = expected_lean_divergence_3, .prefix_count = 1}, .tolerance = 3.6700000000000001e-15},
-    {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_two_frames_of_4_the_first_at_0, .arguments = arguments_lean_divergence_4, .expected = {.prefix = expected_lean_divergence_4, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_ITAKURA_SAITO_DIVERGENCE, .series = &series_two_equal_frames_of_4, .arguments = NULL, .expected = {.prefix = expected_lean_divergence_5, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_KULLBACK_LEIBLER_DIVERGENCE, .series = &series_two_equal_frames_of_4, .arguments = NULL, .expected = {.prefix = expected_lean_divergence_6, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_KULLBACK_LEIBLER_DIVERGENCE, .series = &series_two_frames_of_6_with_empty_places, .arguments = NULL, .expected = {.prefix = expected_lean_divergence_7, .prefix_count = 1}, .tolerance = 3.2199999999999999e-15},
+static const xttest_reference_record records_lean_divergence[31] = {
+    {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_positive_128_seed_23, .arguments = arguments_lean_divergence_0, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_divergence_0, .prefix_count = 1}, .tolerance = 4.3299999999999998e-15},
+    {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_constant_128, .arguments = arguments_lean_divergence_1, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_divergence_1, .prefix_count = 1}, .tolerance = 4.5599999999999999e-15},
+    {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_two_frames_of_8_with_a_rise_from_below_0, .arguments = arguments_lean_divergence_2, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_divergence_2, .prefix_count = 1}, .tolerance = 1.2300000000000001e-15},
+    {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_two_frames_of_1, .arguments = arguments_lean_divergence_3, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_divergence_3, .prefix_count = 1}, .tolerance = 1.2300000000000001e-15},
+    {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_positive_400_seed_24, .arguments = arguments_lean_divergence_4, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_divergence_4, .prefix_count = 1}, .tolerance = 1.13e-14},
+    {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_two_frames_of_6_above_0, .arguments = arguments_lean_divergence_5, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_divergence_5, .prefix_count = 1}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_two_frames_of_4_the_first_at_0, .arguments = arguments_lean_divergence_6, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_divergence_6, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_positive_128_seed_23, .arguments = arguments_lean_divergence_7, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_divergence_7, .prefix_count = 1}, .tolerance = 4.3299999999999998e-15},
+    {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_two_frames_of_2_with_a_0_in_the_second, .arguments = arguments_lean_divergence_8, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_divergence_8, .prefix_count = 1}, .tolerance = 8.8900000000000005e-16},
+    {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_two_frames_of_2_with_a_least_value_in_the_second, .arguments = arguments_lean_divergence_9, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_divergence_9, .prefix_count = 1}, .tolerance = 7.7800000000000002e-16},
+    {.feature = XTRACT_ITAKURA_SAITO_DIVERGENCE, .series = &series_positive_128_seed_23, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_divergence_10, .prefix_count = 1}, .tolerance = 4.5599999999999999e-15},
+    {.feature = XTRACT_ITAKURA_SAITO_DIVERGENCE, .series = &series_constant_128, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_divergence_11, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_ITAKURA_SAITO_DIVERGENCE, .series = &series_two_frames_of_6_above_0, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_divergence_12, .prefix_count = 1}, .tolerance = 8.8900000000000005e-16},
+    {.feature = XTRACT_ITAKURA_SAITO_DIVERGENCE, .series = &series_two_equal_frames_of_4, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_divergence_13, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_ITAKURA_SAITO_DIVERGENCE, .series = &series_two_frames_of_1, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_divergence_14, .prefix_count = 1}, .tolerance = 2.45e-15},
+    {.feature = XTRACT_ITAKURA_SAITO_DIVERGENCE, .series = &series_positive_400_seed_24, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_divergence_15, .prefix_count = 1}, .tolerance = 1.0499999999999999e-14},
+    {.feature = XTRACT_ITAKURA_SAITO_DIVERGENCE, .series = &series_two_frames_of_2_with_a_least_value_in_the_first, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_divergence_16, .prefix_count = 1}, .tolerance = 1.1200000000000001e-15},
+    {.feature = XTRACT_ITAKURA_SAITO_DIVERGENCE, .series = &series_two_frames_of_2_with_a_least_value_in_the_second, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_divergence_17, .prefix_count = 1}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_ITAKURA_SAITO_DIVERGENCE, .series = &series_positive_128_seed_23_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_divergence_18, .prefix_count = 1}, .tolerance = 4.5599999999999999e-15},
+    {.feature = XTRACT_ITAKURA_SAITO_DIVERGENCE, .series = &series_positive_128_seed_23_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_divergence_19, .prefix_count = 1}, .tolerance = 4.5599999999999999e-15},
+    {.feature = XTRACT_KULLBACK_LEIBLER_DIVERGENCE, .series = &series_positive_128_seed_23, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_divergence_20, .prefix_count = 1}, .tolerance = 2.3100000000000001e-14},
+    {.feature = XTRACT_KULLBACK_LEIBLER_DIVERGENCE, .series = &series_constant_128, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_divergence_21, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_KULLBACK_LEIBLER_DIVERGENCE, .series = &series_two_frames_of_6_above_0, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_divergence_22, .prefix_count = 1}, .tolerance = 3.6700000000000001e-15},
+    {.feature = XTRACT_KULLBACK_LEIBLER_DIVERGENCE, .series = &series_two_equal_frames_of_4, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_divergence_23, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_KULLBACK_LEIBLER_DIVERGENCE, .series = &series_two_frames_of_6_with_empty_places, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_divergence_24, .prefix_count = 1}, .tolerance = 3.2199999999999999e-15},
+    {.feature = XTRACT_KULLBACK_LEIBLER_DIVERGENCE, .series = &series_two_equal_frames_of_1, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_divergence_25, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_KULLBACK_LEIBLER_DIVERGENCE, .series = &series_positive_400_seed_24, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_divergence_26, .prefix_count = 1}, .tolerance = 6.3800000000000003e-14},
+    {.feature = XTRACT_KULLBACK_LEIBLER_DIVERGENCE, .series = &series_two_frames_of_2_with_one_least_value_above_0, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_divergence_27, .prefix_count = 1}, .tolerance = 2.9200000000000001e-12},
+    {.feature = XTRACT_KULLBACK_LEIBLER_DIVERGENCE, .series = &series_two_frames_of_2_with_a_least_value_in_the_second, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_divergence_28, .prefix_count = 1}, .tolerance = 1.2300000000000001e-15},
+    {.feature = XTRACT_KULLBACK_LEIBLER_DIVERGENCE, .series = &series_positive_128_seed_23_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_divergence_29, .prefix_count = 1}, .tolerance = 2.3100000000000001e-14},
+    {.feature = XTRACT_KULLBACK_LEIBLER_DIVERGENCE, .series = &series_positive_128_seed_23_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_divergence_30, .prefix_count = 1}, .tolerance = 2.3100000000000001e-14},
 };
 
-static const xttest_reference_source source_lean_divergence = {.id = "lean_divergence", .name = "Theorems about the definitions of the modified Kullback-Leibler, the Itakura-Saito and the Kullback-Leibler divergence of two frames, checked by Lean", .level = 3, .record_count = 8, .records = records_lean_divergence};
+static const xttest_reference_source source_lean_divergence = {.id = "lean_divergence", .name = "Theorems about the definitions of the modified Kullback-Leibler, the Itakura-Saito and the Kullback-Leibler divergence of two frames, checked by Lean", .level = 3, .record_count = 31, .records = records_lean_divergence};
 
 static const double expected_lean_eigenvalues_0[2] = {2.8512812094883317, 0.89871879051166825};
 static const double expected_lean_eigenvalues_1[3] = {4.9318424049386813, 2.628197290191435, 1.139960304869883};
