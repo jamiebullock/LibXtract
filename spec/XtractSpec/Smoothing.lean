@@ -3,7 +3,7 @@
  - SPDX-FileCopyrightText: 2026 Jamie Bullock
  - SPDX-License-Identifier: Zlib
  -/
-import Mathlib
+import XtractSpec.Certificate
 
 /-!
 # Smoothing by a weighted recursion
@@ -508,17 +508,6 @@ theorem smoothed_eq_ewmaAverage {α : Type*} [Field α] (xs : List α) (gain : �
   cases mixedWithNext gain xs with
   | nil => rfl
   | cons first rest => simp only [ewmaAverage, mixedWithBefore_eq_ewmaFrom]
-
-theorem cast_eq_num_over_den (q : ℚ) : (q : ℝ) = (q.num : ℝ) / ((q.den : ℤ) : ℝ) := by
-  rw [Int.cast_natCast]
-  exact Rat.cast_def q
-
-theorem map_cast_over_whole (K : ℕ) (Xs : List ℤ) :
-    ((Xs.map fun X : ℤ => (X : ℚ) / K).map (↑) : List ℝ) =
-      (Xs.map (↑) : List ℝ).map ((1 / K : ℝ) * ·) := by
-  rw [List.map_map, List.map_map]
-  refine List.map_congr_left fun X _ => ?_
-  simp [Function.comp, div_eq_inv_mul]
 
 /-- The averages of doubles that are each a whole number over `K`, from the recursion in whole
 numbers at the numerators of the doubles times `K`. -/
