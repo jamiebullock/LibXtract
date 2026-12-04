@@ -80,6 +80,8 @@ import XtractSpec.Records.Hjorth
 import XtractSpec.Records.Lags
 import XtractSpec.Records.LempelZiv
 import XtractSpec.Records.Levels
+import XtractSpec.Records.LogSpectrum
+import XtractSpec.Records.LogSpectrumLarge
 import XtractSpec.Records.Logarithm
 import XtractSpec.Records.Loudness
 import XtractSpec.Records.McLeod
@@ -91,6 +93,7 @@ import XtractSpec.Records.Patterns
 import XtractSpec.Records.Peaks
 import XtractSpec.Records.Pitch
 import XtractSpec.Records.PermutationEntropy
+import XtractSpec.Records.PhaseSpectrum
 import XtractSpec.Records.Prediction
 import XtractSpec.Records.Smoothing
 import XtractSpec.Records.SmoothingLarge

@@ -138,6 +138,34 @@ theorem logCoefficient_between {power : ℚ} {lp two : ℚ × ℚ} (above : logF
   rw [value]
   exact between_add (between_exactly 1) (between_div hp (between_mul (between_exactly 104) h2) positive)
 
+/-- The logarithm of a rational above 0 times a power of 2 is between the bounds that those of
+its logarithm and of the logarithm of 2 give. -/
+theorem between_log_mul_two_pow {q : ℚ} {b two : ℚ × ℚ} (k : ℕ) (positive : 0 < q)
+    (hb : Between (Real.log (q : ℝ)) b) (h2 : Between (Real.log ((2 : ℚ) : ℝ)) two) :
+    Between (Real.log ((q * 2 ^ k : ℚ) : ℝ))
+      (Bounds.add b (Bounds.mul (Bounds.exactly k) two)) := by
+  have nonzero : (q : ℝ) ≠ 0 := by exact_mod_cast positive.ne'
+  have value : Real.log ((q * 2 ^ k : ℚ) : ℝ) =
+      Real.log (q : ℝ) + ((k : ℚ) : ℝ) * Real.log ((2 : ℚ) : ℝ) := by
+    push_cast
+    rw [Real.log_mul nonzero (by positivity), Real.log_pow]
+  rw [value]
+  exact between_add hb (between_mul (between_exactly k) h2)
+
+/-- The logarithm of a rational above 0 over a power of 2 is between the bounds that those of
+its logarithm and of the logarithm of 2 give. -/
+theorem between_log_div_two_pow {q : ℚ} {b two : ℚ × ℚ} (k : ℕ) (positive : 0 < q)
+    (hb : Between (Real.log (q : ℝ)) b) (h2 : Between (Real.log ((2 : ℚ) : ℝ)) two) :
+    Between (Real.log ((q / 2 ^ k : ℚ) : ℝ))
+      (Bounds.sub b (Bounds.mul (Bounds.exactly k) two)) := by
+  have nonzero : (q : ℝ) ≠ 0 := by exact_mod_cast positive.ne'
+  have value : Real.log ((q / 2 ^ k : ℚ) : ℝ) =
+      Real.log (q : ℝ) - ((k : ℚ) : ℝ) * Real.log ((2 : ℚ) : ℝ) := by
+    push_cast
+    rw [Real.log_div nonzero (by positivity), Real.log_pow]
+  rw [value]
+  exact between_sub hb (between_mul (between_exactly k) h2)
+
 /-- The log coefficient of a power that is not above the floor is 0. -/
 theorem logCoefficient_zero {power : ℚ} (below : power ≤ logFloor) :
     Between (logCoefficient (power : ℝ)) (0, 0) := by

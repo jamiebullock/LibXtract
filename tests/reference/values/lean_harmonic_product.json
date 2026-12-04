@@ -9,10 +9,43 @@
   "records": [
     {
       "feature": "hps",
+      "data": "spectrum_512_bins_seed_4",
+      "arguments": {
+        "harmonics": 3.0
+      },
+      "varies": "nothing",
+      "expected": [
+        254.45796303348456
+      ],
+      "tolerance": {
+        "relative": 3.34e-16,
+        "reason": "3 roundings, each within 2^-53 relatively: at most 2 times the rounding of the frequency: the library's expressions carried from the magnitudes of bins 5, 6 and 7, through their logarithms, the two differences, the quotient, its product with the bin spacing and the sum with the frequency of bin 6; the bin is the one of the definition, since the sum of logarithms of the chosen bin is clear of the others by far more than the rounding; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.hps_spectrum_512_bins_seed_4"
+    },
+    {
+      "feature": "hps",
+      "data": "flat_spectrum_512_bins",
+      "arguments": {
+        "harmonics": 3.0
+      },
+      "varies": "constant",
+      "expected": [
+        43.06640625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: bin 1 is chosen, whose frequency is not moved, and the library gives the frequency of the bin as it is stored; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.hps_flat_spectrum_512_bins"
+    },
+    {
+      "feature": "hps",
       "data": "peaks_at_bins_4_8_and_12",
       "arguments": {
         "harmonics": 3.0
       },
+      "varies": "count_small",
       "expected": [
         178.0637358235859
       ],
@@ -24,25 +57,11 @@
     },
     {
       "feature": "hps",
-      "data": "a_peak_at_half_the_chosen_bin",
-      "arguments": {
-        "harmonics": 2.0
-      },
-      "expected": [
-        177.13846796968429
-      ],
-      "tolerance": {
-        "relative": 4.45e-16,
-        "reason": "4 roundings, each within 2^-53 relatively: at most 3 times the rounding of the frequency: the library's expressions carried from the magnitudes of bins 3, 4 and 5, through their logarithms, the two differences, the quotient, its product with the bin spacing and the sum with the frequency of bin 4; the bin is the one of the definition, since the sum of logarithms of the chosen bin is clear of the others by far more than the rounding; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.hps_a_peak_at_half_the_chosen_bin"
-    },
-    {
-      "feature": "hps",
       "data": "eight_bins_falling_from_bin_1",
       "arguments": {
         "harmonics": 3.0
       },
+      "varies": "count_small",
       "expected": [
         43.06640625
       ],
@@ -54,10 +73,77 @@
     },
     {
       "feature": "hps",
+      "data": "spectrum_2048_bins_seed_5",
+      "arguments": {
+        "harmonics": 3.0
+      },
+      "varies": "count_large",
+      "expected": [
+        256.65395303553436
+      ],
+      "tolerance": {
+        "relative": 3.34e-16,
+        "reason": "3 roundings, each within 2^-53 relatively: at most 2 times the rounding of the frequency: the library's expressions carried from the magnitudes of bins 23, 24 and 25, through their logarithms, the two differences, the quotient, its product with the bin spacing and the sum with the frequency of bin 24; the bin is the one of the definition, since the sum of logarithms of the chosen bin is clear of the others by far more than the rounding; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.hps_spectrum_2048_bins_seed_5"
+    },
+    {
+      "feature": "hps",
+      "data": "spectrum_512_bins_seed_4_times_65536",
+      "arguments": {
+        "harmonics": 3.0
+      },
+      "varies": "level_up",
+      "expected": [
+        254.45796303348456
+      ],
+      "tolerance": {
+        "relative": 7.78e-16,
+        "reason": "7 roundings, each within 2^-53 relatively: at most 6 times the rounding of the frequency: the library's expressions carried from the magnitudes of bins 5, 6 and 7, through their logarithms, the two differences, the quotient, its product with the bin spacing and the sum with the frequency of bin 6; the bin is the one of the definition, since the sum of logarithms of the chosen bin is clear of the others by far more than the rounding; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.hps_spectrum_512_bins_seed_4_times_65536"
+    },
+    {
+      "feature": "hps",
+      "data": "spectrum_512_bins_seed_4_over_65536",
+      "arguments": {
+        "harmonics": 3.0
+      },
+      "varies": "level_down",
+      "expected": [
+        254.45796303348456
+      ],
+      "tolerance": {
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: at most 5 times the rounding of the frequency: the library's expressions carried from the magnitudes of bins 5, 6 and 7, through their logarithms, the two differences, the quotient, its product with the bin spacing and the sum with the frequency of bin 6; the bin is the one of the definition, since the sum of logarithms of the chosen bin is clear of the others by far more than the rounding; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.hps_spectrum_512_bins_seed_4_over_65536"
+    },
+    {
+      "feature": "hps",
+      "data": "a_peak_at_half_the_chosen_bin",
+      "arguments": {
+        "harmonics": 2.0
+      },
+      "varies": "setting",
+      "setting": "harmonics",
+      "expected": [
+        177.13846796968429
+      ],
+      "tolerance": {
+        "relative": 4.45e-16,
+        "reason": "4 roundings, each within 2^-53 relatively: at most 3 times the rounding of the frequency: the library's expressions carried from the magnitudes of bins 3, 4 and 5, through their logarithms, the two differences, the quotient, its product with the bin spacing and the sum with the frequency of bin 4; the bin is the one of the definition, since the sum of logarithms of the chosen bin is clear of the others by far more than the rounding; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.hps_a_peak_at_half_the_chosen_bin"
+    },
+    {
+      "feature": "hps",
       "data": "a_peak_with_equal_neighbours",
       "arguments": {
         "harmonics": 2.0
       },
+      "varies": "setting",
+      "setting": "harmonics",
       "expected": [
         129.19921875
       ],
@@ -66,6 +152,72 @@
         "reason": "no rounding: the bins either side of bin 3 have one magnitude, so the library has one logarithm for both, a difference of 0 and a shift of 0, and the product of 0 and the bin spacing added to the frequency of bin 3 leaves the frequency as it is stored; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.hps_a_peak_with_equal_neighbours"
+    },
+    {
+      "feature": "hps",
+      "data": "spectrum_512_bins_seed_4",
+      "arguments": {
+        "harmonics": 5.0
+      },
+      "varies": "setting",
+      "setting": "harmonics",
+      "expected": [
+        559.86328125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: bin 13 is chosen, whose frequency is not moved, and the library gives the frequency of the bin as it is stored; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.hps_spectrum_512_bins_seed_4_of_5_harmonics"
+    },
+    {
+      "feature": "hps",
+      "data": "spectrum_512_bins_seed_4",
+      "arguments": {
+        "harmonics": 16.0
+      },
+      "varies": "setting",
+      "setting": "harmonics",
+      "expected": [
+        559.86328125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: bin 13 is chosen, whose frequency is not moved, and the library gives the frequency of the bin as it is stored; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.hps_spectrum_512_bins_seed_4_of_16_harmonics"
+    },
+    {
+      "feature": "hps",
+      "data": "seven_bins_with_two_candidates",
+      "arguments": {
+        "harmonics": 3.0
+      },
+      "varies": "threshold",
+      "expected": [
+        83.21113960615433
+      ],
+      "tolerance": {
+        "relative": 4.45e-16,
+        "reason": "4 roundings, each within 2^-53 relatively: at most 3 times the rounding of the frequency: the library's expressions carried from the magnitudes of bins 1, 2 and 3, through their logarithms, the two differences, the quotient, its product with the bin spacing and the sum with the frequency of bin 2; the bin is the one of the definition, since the sum of logarithms of the chosen bin is clear of the others by far more than the rounding; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.hps_seven_bins_with_two_candidates"
+    },
+    {
+      "feature": "hps",
+      "data": "eight_bins_one_at_the_least_magnitude",
+      "arguments": {
+        "harmonics": 3.0
+      },
+      "varies": "threshold",
+      "expected": [
+        43.06640625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: bin 1 is chosen, whose frequency is not moved, and the library gives the frequency of the bin as it is stored; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.hps_eight_bins_one_at_the_least_magnitude"
     }
   ]
 }
