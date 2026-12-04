@@ -2583,6 +2583,9 @@ static const double series_thirty_two_hundredths_of_period_5_3_prefix[32] = {
 
 static const xttest_reference_series series_thirty_two_hundredths_of_period_5_3 = {.name = "thirty_two_hundredths_of_period_5_3", .values = {.prefix = series_thirty_two_hundredths_of_period_5_3_prefix, .prefix_count = 32}};
 
+static const double series_two_values_prefix[2] = {1.25, -0.5};
+static const xttest_reference_series series_two_values = {.name = "two_values", .values = {.prefix = series_two_values_prefix, .prefix_count = 2}};
+
 static const double series_sixteen_values_with_a_level_step_prefix[16] = {
     0.40000000000000002, 1.3, 0.90000000000000002, 0.90000000000000002, 2.1000000000000001, 1.6000000000000001, 2.3999999999999999, 3.2000000000000002,
     2.7999999999999998, 1.1000000000000001, 1.5, 0.20000000000000001, 0.69999999999999996, 1.8999999999999999, 1.3999999999999999, 2.6000000000000001};
@@ -2597,6 +2600,13 @@ static const double series_tenths_with_turns_cycle_of_120_cycle[12] = {
     1.1000000000000001, 0.5, 0.69999999999999996, 1.0};
 
 static const xttest_reference_series series_tenths_with_turns_cycle_of_120 = {.name = "tenths_with_turns_cycle_of_120", .values = {.cycle = series_tenths_with_turns_cycle_of_120_cycle, .cycle_count = 12, .repeats = 10}};
+
+static const double series_twenty_tenths_with_turns_prefix[8] = {1.6000000000000001, 0.40000000000000002, 0.90000000000000002, 1.3, 0.10000000000000001, 0.80000000000000004, 1.8999999999999999, 1.5};
+static const double series_twenty_tenths_with_turns_cycle[12] = {
+    0.29999999999999999, 0.80000000000000004, 1.3999999999999999, 0.90000000000000002, 0.20000000000000001, 0.59999999999999998, 1.7, 1.2,
+    1.1000000000000001, 0.5, 0.69999999999999996, 1.0};
+
+static const xttest_reference_series series_twenty_tenths_with_turns = {.name = "twenty_tenths_with_turns", .values = {.prefix = series_twenty_tenths_with_turns_prefix, .prefix_count = 8, .cycle = series_twenty_tenths_with_turns_cycle, .cycle_count = 12, .repeats = 1}};
 
 static const double series_grid_of_3_rows_of_4_prefix[12] = {
     1.0, 0.0, 2.5, 0.5, 3.0, 1.5, 0.0, 2.0,
@@ -2740,9 +2750,6 @@ static const xttest_reference_series series_constant_256 = {.name = "constant_25
 
 static const double series_tenths_of_both_signs_cycle_cycle[8] = {0.59999999999999998, -0.10000000000000001, 0.90000000000000002, -0.29999999999999999, 0.050000000000000003, -0.69999999999999996, 0.20000000000000001, -0.80000000000000004};
 static const xttest_reference_series series_tenths_of_both_signs_cycle = {.name = "tenths_of_both_signs_cycle", .values = {.cycle = series_tenths_of_both_signs_cycle_cycle, .cycle_count = 8, .repeats = 5}};
-
-static const double series_two_values_prefix[2] = {1.25, -0.5};
-static const xttest_reference_series series_two_values = {.name = "two_values", .values = {.prefix = series_two_values_prefix, .prefix_count = 2}};
 
 static const double series_sixteen_values_three_at_the_threshold_prefix[16] = {
     0.29999999999999999, 1.2, 0.75, 2.6000000000000001, 1.8999999999999999, 1.2, 3.1000000000000001, 0.40000000000000002,
@@ -7442,29 +7449,80 @@ static const xttest_reference_record records_lean_fourier[6] = {
 
 static const xttest_reference_source source_lean_fourier = {.id = "lean_fourier", .name = "Theorems about the definitions of the spectrum, the coherence and the fallback fundamental frequency of a series, checked by Lean", .level = 3, .record_count = 6, .records = records_lean_fourier};
 
-static const double expected_lean_fractal_0[1] = {1.0875263190042239};
-static const double expected_lean_fractal_1[1] = {2.133045059294751};
-static const int arguments_lean_fractal_2[] = {3};
-static const double expected_lean_fractal_2[1] = {1.6402172266128812};
-static const double expected_lean_fractal_3[1] = {1.0};
-static const double expected_lean_fractal_4[1] = {1.0};
-static const double expected_lean_fractal_5[1] = {1.0383345112830644};
-static const double expected_lean_fractal_6[1] = {4.7800035549070783};
-static const int arguments_lean_fractal_7[] = {10};
-static const double expected_lean_fractal_7[1] = {2.0216470548611531};
+static const double expected_lean_fractal_0[1] = {1.0359902934185325};
+static const double expected_lean_fractal_1[1] = {13.689179901950402};
+static const int arguments_lean_fractal_2[] = {10};
+static const double expected_lean_fractal_2[1] = {2.008155906203938};
+static const double expected_lean_fractal_3[1] = {1.0347507526835062};
+static const double expected_lean_fractal_4[1] = {7.8819862502461326};
+static const int arguments_lean_fractal_5[] = {10};
+static const double expected_lean_fractal_5[1] = {1.9994355352997046};
+static const double expected_lean_fractal_6[1] = {1.0};
+static const double expected_lean_fractal_7[1] = {1.0359902934185325};
+static const double expected_lean_fractal_8[1] = {13.689179901950402};
+static const int arguments_lean_fractal_9[] = {10};
+static const double expected_lean_fractal_9[1] = {2.008155906203938};
+static const double expected_lean_fractal_10[1] = {1.0359902934185325};
+static const double expected_lean_fractal_11[1] = {13.689179901950402};
+static const int arguments_lean_fractal_12[] = {10};
+static const double expected_lean_fractal_12[1] = {2.008155906203938};
+static const double expected_lean_fractal_13[1] = {1.0};
+static const double expected_lean_fractal_14[1] = {1.0875263190042239};
+static const double expected_lean_fractal_15[1] = {2.133045059294751};
+static const int arguments_lean_fractal_16[] = {3};
+static const double expected_lean_fractal_16[1] = {1.6402172266128812};
+static const int arguments_lean_fractal_17[] = {2};
+static const double expected_lean_fractal_17[1] = {1.7278249403097372};
+static const double expected_lean_fractal_18[1] = {1.0};
+static const double expected_lean_fractal_19[1] = {1.0};
+static const double expected_lean_fractal_20[1] = {1.0383345112830644};
+static const double expected_lean_fractal_21[1] = {4.7800035549070783};
+static const int arguments_lean_fractal_22[] = {10};
+static const double expected_lean_fractal_22[1] = {2.0216470548611531};
+static const int arguments_lean_fractal_23[] = {10};
+static const double expected_lean_fractal_23[1] = {2.1194289915022613};
 
-static const xttest_reference_record records_lean_fractal[8] = {
-    {.feature = XTRACT_PETROSIAN_FRACTAL_DIMENSION, .series = &series_sixteen_values_with_a_level_step, .arguments = NULL, .expected = {.prefix = expected_lean_fractal_0, .prefix_count = 1}, .tolerance = 1.4500000000000001e-15},
-    {.feature = XTRACT_KATZ_FRACTAL_DIMENSION, .series = &series_sixteen_values_with_a_level_step, .arguments = NULL, .expected = {.prefix = expected_lean_fractal_1, .prefix_count = 1}, .tolerance = 2.11e-15},
-    {.feature = XTRACT_HIGUCHI_FRACTAL_DIMENSION, .series = &series_sixteen_values_with_a_level_step, .arguments = arguments_lean_fractal_2, .expected = {.prefix = expected_lean_fractal_2, .prefix_count = 1}, .tolerance = 1.5299999999999999e-14},
-    {.feature = XTRACT_PETROSIAN_FRACTAL_DIMENSION, .series = &series_eight_rising_values, .arguments = NULL, .expected = {.prefix = expected_lean_fractal_3, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_KATZ_FRACTAL_DIMENSION, .series = &series_eight_rising_values, .arguments = NULL, .expected = {.prefix = expected_lean_fractal_4, .prefix_count = 1}, .tolerance = 1.4500000000000001e-15},
-    {.feature = XTRACT_PETROSIAN_FRACTAL_DIMENSION, .series = &series_tenths_with_turns_cycle_of_120, .arguments = NULL, .expected = {.prefix = expected_lean_fractal_5, .prefix_count = 1}, .tolerance = 1.3400000000000001e-15},
-    {.feature = XTRACT_KATZ_FRACTAL_DIMENSION, .series = &series_tenths_with_turns_cycle_of_120, .arguments = NULL, .expected = {.prefix = expected_lean_fractal_6, .prefix_count = 1}, .tolerance = 8.3299999999999993e-15},
-    {.feature = XTRACT_HIGUCHI_FRACTAL_DIMENSION, .series = &series_tenths_with_turns_cycle_of_120, .arguments = arguments_lean_fractal_7, .expected = {.prefix = expected_lean_fractal_7, .prefix_count = 1}, .tolerance = 3.17e-14},
+static const xttest_reference_record records_lean_fractal[24] = {
+    {.feature = XTRACT_PETROSIAN_FRACTAL_DIMENSION, .series = &series_positive_1024_seed_1, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_fractal_0, .prefix_count = 1}, .tolerance = 1.3400000000000001e-15},
+    {.feature = XTRACT_KATZ_FRACTAL_DIMENSION, .series = &series_positive_1024_seed_1, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_fractal_1, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_HIGUCHI_FRACTAL_DIMENSION, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_fractal_2, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_fractal_2, .prefix_count = 1}, .tolerance = 9.0800000000000002e-14},
+    {.feature = XTRACT_PETROSIAN_FRACTAL_DIMENSION, .series = &series_signed_1024_seed_2, .arguments = NULL, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_fractal_3, .prefix_count = 1}, .tolerance = 1.3400000000000001e-15},
+    {.feature = XTRACT_KATZ_FRACTAL_DIMENSION, .series = &series_signed_1024_seed_2, .arguments = NULL, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_fractal_4, .prefix_count = 1}, .tolerance = 6.5299999999999997e-14},
+    {.feature = XTRACT_HIGUCHI_FRACTAL_DIMENSION, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_fractal_5, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_fractal_5, .prefix_count = 1}, .tolerance = 9.5200000000000001e-14},
+    {.feature = XTRACT_PETROSIAN_FRACTAL_DIMENSION, .series = &series_constant_1024, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_fractal_6, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_PETROSIAN_FRACTAL_DIMENSION, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_fractal_7, .prefix_count = 1}, .tolerance = 1.3400000000000001e-15},
+    {.feature = XTRACT_KATZ_FRACTAL_DIMENSION, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_fractal_8, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_HIGUCHI_FRACTAL_DIMENSION, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_fractal_9, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_fractal_9, .prefix_count = 1}, .tolerance = 1.54e-13},
+    {.feature = XTRACT_PETROSIAN_FRACTAL_DIMENSION, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_fractal_10, .prefix_count = 1}, .tolerance = 1.3400000000000001e-15},
+    {.feature = XTRACT_KATZ_FRACTAL_DIMENSION, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_fractal_11, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_HIGUCHI_FRACTAL_DIMENSION, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_fractal_12, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_fractal_12, .prefix_count = 1}, .tolerance = 9.66e-14},
+    {.feature = XTRACT_PETROSIAN_FRACTAL_DIMENSION, .series = &series_two_values, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_fractal_13, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_PETROSIAN_FRACTAL_DIMENSION, .series = &series_sixteen_values_with_a_level_step, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_fractal_14, .prefix_count = 1}, .tolerance = 1.4500000000000001e-15},
+    {.feature = XTRACT_KATZ_FRACTAL_DIMENSION, .series = &series_sixteen_values_with_a_level_step, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_fractal_15, .prefix_count = 1}, .tolerance = 2.11e-15},
+    {.feature = XTRACT_HIGUCHI_FRACTAL_DIMENSION, .series = &series_sixteen_values_with_a_level_step, .arguments = arguments_lean_fractal_16, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_fractal_16, .prefix_count = 1}, .tolerance = 1.5299999999999999e-14},
+    {.feature = XTRACT_HIGUCHI_FRACTAL_DIMENSION, .series = &series_sixteen_values_with_a_level_step, .arguments = arguments_lean_fractal_17, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_fractal_17, .prefix_count = 1}, .tolerance = 1.41e-14},
+    {.feature = XTRACT_PETROSIAN_FRACTAL_DIMENSION, .series = &series_eight_rising_values, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_fractal_18, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_KATZ_FRACTAL_DIMENSION, .series = &series_eight_rising_values, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_fractal_19, .prefix_count = 1}, .tolerance = 1.4500000000000001e-15},
+    {.feature = XTRACT_PETROSIAN_FRACTAL_DIMENSION, .series = &series_tenths_with_turns_cycle_of_120, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_fractal_20, .prefix_count = 1}, .tolerance = 1.3400000000000001e-15},
+    {.feature = XTRACT_KATZ_FRACTAL_DIMENSION, .series = &series_tenths_with_turns_cycle_of_120, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_fractal_21, .prefix_count = 1}, .tolerance = 8.3299999999999993e-15},
+    {.feature = XTRACT_HIGUCHI_FRACTAL_DIMENSION, .series = &series_tenths_with_turns_cycle_of_120, .arguments = arguments_lean_fractal_22, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_fractal_22, .prefix_count = 1}, .tolerance = 3.17e-14},
+    {.feature = XTRACT_HIGUCHI_FRACTAL_DIMENSION, .series = &series_twenty_tenths_with_turns, .arguments = arguments_lean_fractal_23, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_fractal_23, .prefix_count = 1}, .tolerance = 2.6699999999999999e-14},
 };
 
-static const xttest_reference_source source_lean_fractal = {.id = "lean_fractal", .name = "Theorems about the definitions of the Petrosian, the Katz and the Higuchi fractal dimension, checked by Lean", .level = 3, .record_count = 8, .records = records_lean_fractal};
+static const xttest_reference_source source_lean_fractal = {.id = "lean_fractal", .name = "Theorems about the definitions of the Petrosian, the Katz and the Higuchi fractal dimension, checked by Lean", .level = 3, .record_count = 24, .records = records_lean_fractal};
+
+static const double expected_lean_fractal_large_0[1] = {1.0290873189112768};
+static const double expected_lean_fractal_large_1[1] = {8.5279223664920494};
+static const int arguments_lean_fractal_large_2[] = {10};
+static const double expected_lean_fractal_large_2[1] = {1.9999008579968234};
+
+static const xttest_reference_record records_lean_fractal_large[3] = {
+    {.feature = XTRACT_PETROSIAN_FRACTAL_DIMENSION, .series = &series_positive_4096_seed_3, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_fractal_large_0, .prefix_count = 1}, .tolerance = 1.3400000000000001e-15},
+    {.feature = XTRACT_KATZ_FRACTAL_DIMENSION, .series = &series_positive_4096_seed_3, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_fractal_large_1, .prefix_count = 1}, .tolerance = 2.3400000000000001e-13},
+    {.feature = XTRACT_HIGUCHI_FRACTAL_DIMENSION, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_fractal_large_2, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_fractal_large_2, .prefix_count = 1}, .tolerance = 2.24e-13},
+};
+
+static const xttest_reference_source source_lean_fractal_large = {.id = "lean_fractal_large", .name = "Theorems about the definitions of the Petrosian, the Katz and the Higuchi fractal dimension at a large count of values, checked by Lean", .level = 3, .record_count = 3, .records = records_lean_fractal_large};
 
 static const int arguments_lean_grid_0[] = {4};
 static const double expected_lean_grid_0[10] = {
@@ -22418,9 +22476,9 @@ static const xttest_reference_record records_lean_window[9] = {
 
 static const xttest_reference_source source_lean_window = {.id = "lean_window", .name = "Theorems about the definitions of a windowed frame, checked by Lean", .level = 3, .record_count = 9, .records = records_lean_window};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_contrast, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_cqt, &source_lean_dct, &source_lean_divergence, &source_lean_eigenvalues, &source_lean_entropy, &source_lean_filterbank, &source_lean_flatness, &source_lean_fourier, &source_lean_fractal, &source_lean_grid, &source_lean_harmonic_product, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_logarithm, &source_lean_loudness, &source_lean_mcleod, &source_lean_moving, &source_lean_moving_large, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothing_large, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_contrast, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_cqt, &source_lean_dct, &source_lean_divergence, &source_lean_eigenvalues, &source_lean_entropy, &source_lean_filterbank, &source_lean_flatness, &source_lean_fourier, &source_lean_fractal, &source_lean_fractal_large, &source_lean_grid, &source_lean_harmonic_product, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_logarithm, &source_lean_loudness, &source_lean_mcleod, &source_lean_moving, &source_lean_moving_large, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothing_large, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
 
-const int xttest_reference_source_count = 45;
+const int xttest_reference_source_count = 46;
 
 UTEST(reference, results_agree_with_lean_bands)
 {
@@ -22495,6 +22553,11 @@ UTEST(reference, results_agree_with_lean_fourier)
 UTEST(reference, results_agree_with_lean_fractal)
 {
     xttest_reference_check(&source_lean_fractal, utest_result);
+}
+
+UTEST(reference, results_agree_with_lean_fractal_large)
+{
+    xttest_reference_check(&source_lean_fractal_large, utest_result);
 }
 
 UTEST(reference, results_agree_with_lean_grid)

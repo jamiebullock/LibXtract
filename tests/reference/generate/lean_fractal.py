@@ -3,20 +3,33 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes three series, the Petrosian, the Katz and the Higuchi fractal
-dimension of each, and a theorem for each that Lean checks.
+"""Writes four series, the Petrosian, the Katz and the Higuchi fractal
+dimension of them and of the series of lean_series.py, and a theorem for
+each that Lean checks.
 
 usage: lean_fractal.py
 
 The series go to ../series, the values to ../values/lean_fractal.json and
-the theorems to spec/XtractSpec/Records/Fractal.lean. Each series is stored
-in decimal, as a prefix and a cycle that follows it a number of times, and
-a dimension is that of the doubles nearest its values, which is what the
-library is given: the theorems state each double as a fraction. A theorem
+../values/lean_fractal_large.json, and the theorems to
+spec/XtractSpec/Records/Fractal.lean and FractalLarge.lean, the second of
+each for the series of 4096 values. The logarithm of each scale of the
+Higuchi dimension has one theorem, in Fractal.lean, which FractalLarge.lean
+imports. Each series is stored in decimal, as a prefix and a cycle that
+follows it a number of times, and a dimension is that of the doubles nearest
+its values, which is what the library is given: the theorems state each
+double as a fraction. A theorem
 says of the expected value of a record that it is the value of the
 feature's definition, or within half a unit in its last place of it. This
 script only proposes the values; run `lake build` in spec to have them
 checked.
+
+The series of lean_series.py have 1024 values, and the large one 4096. A
+record at a level has the series of the record that varies nothing times a
+power of two. A constant has a Petrosian dimension of 1, as the series of
+two values has, and neither has a Katz or a Higuchi dimension: the diameter
+is not above the mean step, and the mean curve length is 0. The Higuchi
+dimension at its default largest scale of 10 takes 20 values at least,
+which the fourth series of this script has.
 
 The Petrosian and the Katz dimension are each the logarithm of a whole
 number over the logarithm of a rational: for the Petrosian dimension the
@@ -44,8 +57,8 @@ one over the scale. The script writes a theorem for each logarithm, which
 the kernel places between two decimals of 25 places. The kernel carries
 those through the sums, the products and the quotient of the slope, and
 compares the result with the double that the script proposes. The first
-series has a record at a largest scale of 3, and the third at the default
-largest scale of 10.
+series has a record at a largest scale of 3 and one at the least, 2, and
+the third at the default largest scale of 10.
 
 A tolerance is the most that the library's own operations can move the
 result: each constant, difference, sum, product and quotient, and each
@@ -69,6 +82,7 @@ from fractions import Fraction
 from certificates import (
     DECIDE,
     ROUNDING,
+    UNLIMITED,
     Bounds,
     Carried,
     Certificates,
@@ -80,9 +94,13 @@ from certificates import (
     logarithm_of,
 )
 
+from lean_series import CONSTANT, LARGE, POSITIVE, SCALED_DOWN, SCALED_UP, SIGNED, TWO_VALUES
+from lean_series import SERIES as SHARED
+
 TURNS = "sixteen_values_with_a_level_step"
 RISING = "eight_rising_values"
 LONG = "tenths_with_turns_cycle_of_120"
+TWENTY = "twenty_tenths_with_turns"
 # A series is a prefix, then a cycle taken a number of times
 SERIES = {
     TURNS: (
@@ -93,15 +111,43 @@ SERIES = {
     ),
     RISING: (["-1.5", "-0.3", "0.1", "0.8", "2.2", "2.9", "4.1", "4.6"], [], 0),
     LONG: ([], ["0.3", "0.8", "1.4", "0.9", "0.2", "0.6", "1.7", "1.2", "1.1", "0.5", "0.7", "1.0"], 10),
+    TWENTY: (
+        ["1.6", "0.4", "0.9", "1.3", "0.1", "0.8", "1.9", "1.5"],
+        ["0.3", "0.8", "1.4", "0.9", "0.2", "0.6", "1.7", "1.2", "1.1", "0.5", "0.7", "1.0"],
+        1,
+    ),
 }
-# The largest scale of the Higuchi dimension that a series has a record for
-LARGEST_SCALE = {TURNS: 3, LONG: 10}
+# What the records of each series of lean_series.py vary
+VARIATIONS = {
+    POSITIVE: "nothing",
+    SIGNED: "sign",
+    CONSTANT: "constant",
+    SCALED_UP: "level_up",
+    SCALED_DOWN: "level_down",
+    LARGE: "count_large",
+    TWO_VALUES: "count_least",
+}
+# The series whose differences are all 0 or are one, which have no Katz and
+# no Higuchi dimension
+WITHOUT_A_PATH = (CONSTANT, TWO_VALUES)
+DEFAULT_SCALE = 10
+LEAST_SCALE = 2
 LOG10 = (
     "a call of log10 is taken as within two units in the last place of the logarithm, which is 4 roundings (an "
     "assumption: the largest known errors of log10 in table 3 of Gladman, Innocente, Mather, Ozaki and "
     "Zimmermann, hal-03141101, are 1.62 units for GNU libc and below one unit for the libraries of Apple and "
     "Microsoft, and no library promises a bound)"
 )
+
+
+def limit(xs):
+    """The line of options for a theorem about the path of a series or its
+    curves: the fold of the diameter is deeper than Lean's default depth of
+    recursion allows from 1024 values, and 4096 values take more steps than
+    it allows a declaration by default."""
+    if len(xs) < 1024:
+        return ""
+    return f"set_option maxRecDepth {16 * len(xs)} in\n" + UNLIMITED * (len(xs) > 1024)
 
 
 def fall_changes(xs):
@@ -131,8 +177,8 @@ def petrosian(out, series, xs):
     # The library's rounded difference has the sign of the exact one
     assert all((float(after) - float(before) < 0) == (after < before) for before, after in zip(xs, xs[1:]))
     changes = fall_changes(xs)
-    assert (changes == 0) == (series == RISING)
-    assert any(before == after for before, after in zip(xs, xs[1:])) == (series == TURNS)
+    assert (changes == 0) == (series in (RISING, *WITHOUT_A_PATH))
+    assert series not in SERIES or any(before == after for before, after in zip(xs, xs[1:])) == (series == TURNS)
     call = f"petrosianFractalDimension ({series}.map (↑) : List ℝ)"
     if changes == 0:
         out.rational(
@@ -216,7 +262,7 @@ def katz(out, series, xs):
         f"at most {roundings} times the rounding of the result: the library's expressions carried from the "
         f"values; {LOG10}"
     )
-    out.add(feature, series, theorem, expected, True, None, roundings, reason, False)
+    out.add(feature, series, theorem, expected, True, None, roundings, reason, False, limit=limit(xs))
 
 
 def mean_curve_length(xs, scale):
@@ -270,18 +316,30 @@ def slope_bounds(bounds):
     return Bounds.div(numerator, denominator), denominator
 
 
-def higuchi(out, series, xs, largest, scale_logarithms):
-    assert 2 <= largest <= len(xs) // 2
+def higuchi(out, series, xs, largest, logarithms, name=None):
+    """Adds the record of the series at a largest scale. `logarithms` has
+    the theorem of each logarithm that a record before this one took, which
+    a scale has one of and a series one a scale, and `(series, scale)` the
+    theorem of the mean curve length of the series at the scale."""
+    assert LEAST_SCALE <= largest <= len(xs) // 2
     scales = [Fraction(1, scale) for scale in range(1, largest + 1)]
     lengths = [mean_curve_length(xs, scale) for scale in range(1, largest + 1)]
     assert all(length > 0 for length in lengths)
-    proofs, bounds = [], []
+    proofs, bounds, curves = [], [], []
     for scale, (inverse, length) in enumerate(zip(scales, lengths), start=1):
-        # The logarithm of one over a scale is the same in every record
-        if scale not in scale_logarithms:
-            scale_logarithms[scale] = out.logarithm(f"higuchi_scale_{scale}", inverse)
-        of_scale, scale_bounds = scale_logarithms[scale]
-        of_length, length_bounds = out.logarithm(f"higuchi_length_{scale}_{series}", length)
+        if (series, scale) not in logarithms:
+            logarithms[series, scale] = f"higuchi_curve_{scale}_{series}"
+            out.blocks.append(
+                f"{limit(xs)}theorem {logarithms[series, scale]} :\n"
+                f"    meanCurveLengthWalked {series} {scale} = {lean(length)} := by\n  decide +kernel\n"
+            )
+        curves.append(logarithms[series, scale])
+        if scale not in logarithms:
+            logarithms[scale] = out.logarithm(f"higuchi_scale_{scale}", inverse)
+        if (scale, series) not in logarithms:
+            logarithms[scale, series] = out.logarithm(f"higuchi_length_{scale}_{series}", length)
+        of_scale, scale_bounds = logarithms[scale]
+        of_length, length_bounds = logarithms[scale, series]
         proofs.append(f"⟨{of_scale}, {of_length}⟩")
         bounds.append((scale_bounds, length_bounds))
     with localcontext() as context:
@@ -307,6 +365,7 @@ def higuchi(out, series, xs, largest, scale_logarithms):
     assert abs(library.exact - Fraction(value)) < Fraction(1, 10**40)
     roundings = math.ceil((library.bound + Fraction(1, 10**40)) / (ROUNDING * abs(Fraction(expected))))
     gathered = " ".join(f"(.cons {proof}" for proof in proofs) + " .nil" + ")" * len(proofs)
+    each_curve = " ".join(f"(.cons {curve}" for curve in curves) + " .nil" + ")" * len(curves)
     pairs = ",\n      ".join(f"({Bounds.lean(first)}, {Bounds.lean(second)})" for first, second in bounds)
     theorem = (
         f"|higuchiFractalDimension {largest} ({series}.map (↑) : List ℝ) - {cast(expected)}| ≤ {cast(bound)} :=\n"
@@ -314,7 +373,7 @@ def higuchi(out, series, xs, largest, scale_logarithms):
         f"    (scales := [{', '.join(lean(inverse) for inverse in scales)}])\n"
         f"    (lengths := [{', '.join(lean(length) for length in lengths)}])\n"
         f"    (bounds := [{pairs}])\n"
-        f"    {DECIDE} {DECIDE}\n    {gathered}\n    {DECIDE} {DECIDE}"
+        f"    {DECIDE}\n    {each_curve}\n    {gathered}\n    {DECIDE} {DECIDE}"
     )
     reason = (
         f"at most {roundings} times the rounding of the result: the library's expressions carried from the "
@@ -324,19 +383,48 @@ def higuchi(out, series, xs, largest, scale_logarithms):
         f"for Microsoft's, and no library promises a bound)"
     )
     feature = "higuchi_fractal_dimension"
-    out.add(feature, series, theorem, expected, True, {"k_max": largest}, roundings, reason, False)
+    out.add(feature, series, theorem, expected, True, {"k_max": largest}, roundings, reason, False, name)
 
 
 def main():
-    out = Certificates()
-    scale_logarithms = {}
+    out, large = Certificates(), Certificates()
+    # The logarithm of each scale has one theorem, in the module that the other imports
+    logarithms = {
+        scale: out.logarithm(f"higuchi_scale_{scale}", Fraction(1, scale)) for scale in range(1, DEFAULT_SCALE + 1)
+    }
+    large_logarithms = dict(logarithms)
+    for series, varies in VARIATIONS.items():
+        into, taken = (large, large_logarithms) if series == LARGE else (out, logarithms)
+        xs = into.shared(series, *SHARED[series])
+        with into.varying(varies):
+            petrosian(into, series, xs)
+            if series not in WITHOUT_A_PATH:
+                katz(into, series, xs)
+                higuchi(into, series, xs, DEFAULT_SCALE, taken)
     for series, (prefix, cycle, repeats) in SERIES.items():
         xs = out.series(series, prefix, cycle, repeats)
-        petrosian(out, series, xs)
-        katz(out, series, xs)
-        if series in LARGEST_SCALE:
-            higuchi(out, series, xs, LARGEST_SCALE[series], scale_logarithms)
+        if series == TWENTY:
+            assert len(xs) == 2 * DEFAULT_SCALE
+            with out.varying("count_least"):
+                higuchi(out, series, xs, DEFAULT_SCALE, logarithms)
+            continue
+        with out.varying("count_small"):
+            petrosian(out, series, xs)
+            katz(out, series, xs)
+            if series == LONG:
+                higuchi(out, series, xs, DEFAULT_SCALE, logarithms)
+        if series == TURNS:
+            with out.varying("setting", "k_max"):
+                higuchi(out, series, xs, 3, logarithms)
+                higuchi(out, series, xs, LEAST_SCALE, logarithms, f"higuchi_fractal_dimension_{series}_to_scale_2")
     out.store("fractal", "Fractal", ["Fractal"], "the Petrosian, the Katz and the Higuchi fractal dimension")
+    large.store(
+        "fractal_large",
+        "FractalLarge",
+        ["Fractal", "Records.Fractal"],
+        "the Petrosian, the Katz and the Higuchi fractal dimension at a large count of values",
+        script="fractal",
+    )
 
 
 if __name__ == "__main__":
