@@ -39,11 +39,9 @@ TWO_UNITS = 4 * ROUNDING
 # logarithms is between, and of the two that a long rational is between
 LOGARITHM_PLACES = 25
 ARGUMENT_PLACES = 30
-# The degree of the Taylor sums by which the kernel bounds a logarithm, and
-# the most times it halves or doubles the argument: `logDegree` and the fuel
-# of `halved` in spec/XtractSpec/LogarithmBounds.lean
+# The degree of the Taylor sums by which the kernel bounds a logarithm:
+# `logDegree` of spec/XtractSpec/LogarithmBounds.lean
 LOG_DEGREE = 70
-LOG_HALVINGS = 1100
 # The binary places of the kernel's bounds over integers, `fixedBits` of
 # spec/XtractSpec/Fixed.lean, and the degree of its Taylor sums of an angle,
 # `turnDegree` of spec/XtractSpec/Trigonometry.lean
@@ -450,7 +448,8 @@ def kernel_logarithm(value):
     while part < Fraction(1, 2):
         part *= 2
         k -= 1
-    assert abs(k) <= LOG_HALVINGS
+    # `halvings` of spec/XtractSpec/LogarithmBounds.lean
+    assert abs(k) <= value.numerator.bit_length() + value.denominator.bit_length()
     width = 2 * (1 + abs(k)) * Fraction(1, 3**LOG_DEGREE) + Fraction(1, 10**60)
     with localcontext() as context:
         context.prec = 70
@@ -893,18 +892,21 @@ class Certificates:
         self.blocks.append(f"theorem {name} :\n    {theorem}\n")
         return expected, bound
 
-    def gathered(self, feature, series, call, gathering, terms, roundings, reason, arguments=None, name=None):
+    def gathered(
+        self, feature, series, call, gathering, terms, roundings, reason, arguments=None, name=None, limit=""
+    ):
         """A feature whose definition gives a list of values that each have
         a theorem of their own. `terms` gives for each value the proof that
         it is within its bound of its expected double, with the double and
         the bound, and `gathering` is the lemma that takes those proofs, in
         order, to the list. The roundings are counted against the largest
-        magnitude among the expected values."""
+        magnitude among the expected values. `limit` is a line of options
+        for the theorem."""
         proofs = " ".join(f"(.cons {proof}" for proof, _, _ in terms) + " .nil" + ")" * len(terms)
         expected = [d for _, d, _ in terms]
         bounds = [bound for _, _, bound in terms]
         theorem = f"EachWithin ({call})\n    {pairs(expected, bounds)} :=\n  {gathering} {proofs}"
-        self.add(feature, series, theorem, expected, True, arguments, roundings, reason, not any(bounds), name)
+        self.add(feature, series, theorem, expected, True, arguments, roundings, reason, not any(bounds), name, limit)
         return expected
 
     def middle(self, feature, series, call, bridge, values, roundings, reason, arguments=None):

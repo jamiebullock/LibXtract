@@ -5,6 +5,12 @@
  -/
 import XtractSpec.Certificate
 import XtractSpec.Smoothness
+import XtractSpec.Records.Series.harmonics_among_512_bins_seed_6
+import XtractSpec.Records.Series.flat_harmonics_among_512_bins
+import XtractSpec.Records.Series.harmonics_among_2048_bins_seed_7
+import XtractSpec.Records.Series.harmonics_with_the_least_amplitudes
+import XtractSpec.Records.Series.harmonics_among_512_bins_seed_6_times_65536
+import XtractSpec.Records.Series.harmonics_among_512_bins_seed_6_over_65536
 
 /-!
 # Certified values of the smoothness of a spectrum and its irregularity
@@ -13,10 +19,19 @@ Written by `tests/reference/generate/lean_smoothness.py` with the records of
 `tests/reference/values/lean_smoothness.json`. Each list is the series of that
 name in `tests/reference/series`, in the form it has there: its prefix, then
 its cycle taken a number of times. Every value is the double nearest the
-stored decimal. Each theorem is about the expected value of one record.
+stored decimal. A series that other modules take too is in a module of its
+name in `Series`. Each theorem is about the expected value of one record.
 -/
 
 namespace XtractSpec.Records
+
+theorem smoothness_harmonics_among_512_bins_seed_6 :
+    |smoothness (harmonics_among_512_bins_seed_6.map (↑) : List ℝ) - ((1176495383188373 / 2199023255552 : ℚ) : ℝ)| ≤ ((1 / 17592186044416 : ℚ) : ℝ) :=
+  smoothness_within (below := 187998762982810721892186965571 / 125000000000000000000000000000 * 2 ^ 266) (above := 1503990103862485775137495724569 / 1000000000000000000000000000000 * 2 ^ 266) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+theorem smoothness_flat_harmonics_among_512_bins :
+    smoothness (flat_harmonics_among_512_bins.map (↑) : List ℝ) = ((0 : ℚ) : ℝ) :=
+  eq_of_rat (smoothness_eq_zero (by decide +kernel) (by decide +kernel)) (by decide +kernel)
 
 def five_partials_among_eight_elements : List ℚ :=
   [(0 : ℚ), (3602879701896397 / 4503599627370496 : ℚ),
@@ -65,6 +80,32 @@ def sixteen_partials : List ℚ :=
 theorem smoothness_sixteen_partials :
     |smoothness (sixteen_partials.map (↑) : List ℝ) - ((7464026613242707 / 70368744177664 : ℚ) : ℝ)| ≤ ((1 / 140737488355328 : ℚ) : ℝ) :=
   smoothness_within (below := 903524427367522048730857324297 / 500000000000000000000000000000 * 2 ^ 52) (above := 361409770947008819492342929719 / 200000000000000000000000000000 * 2 ^ 52) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+def three_partials : List ℚ :=
+  [(5404319552844595 / 9007199254740992 : ℚ), (2589569785738035 / 1125899906842624 : ℚ),
+    (2476979795053773 / 2251799813685248 : ℚ), (100 : ℚ),
+    (200 : ℚ), (300 : ℚ)]
+
+theorem smoothness_three_partials :
+    |smoothness (three_partials.map (↑) : List ℝ) - ((6784760932745201 / 1125899906842624 : ℚ) : ℝ)| ≤ ((1 / 2251799813685248 : ℚ) : ℝ) :=
+  smoothness_within (below := 1001893939393939195362140940983 / 1000000000000000000000000000000 * 2 ^ 3) (above := 125236742424242399420267617623 / 125000000000000000000000000000 * 2 ^ 3) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+set_option maxRecDepth 32768 in
+theorem smoothness_harmonics_among_2048_bins_seed_7 :
+    |smoothness (harmonics_among_2048_bins_seed_7.map (↑) : List ℝ) - ((5246858235754911 / 2199023255552 : ℚ) : ℝ)| ≤ ((1 / 4398046511104 : ℚ) : ℝ) :=
+  smoothness_within (below := 117890184259263899518667781701 / 62500000000000000000000000000 * 2 ^ 1188) (above := 1886242948148222392298684507217 / 1000000000000000000000000000000 * 2 ^ 1188) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+theorem smoothness_harmonics_with_the_least_amplitudes :
+    |smoothness (harmonics_with_the_least_amplitudes.map (↑) : List ℝ) - ((5507606716217319 / 17592186044416 : ℚ) : ℝ)| ≤ ((1 / 35184372088832 : ℚ) : ℝ) :=
+  smoothness_within (below := 1 * 2 ^ 156) (above := 1 * 2 ^ 156) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+theorem smoothness_harmonics_among_512_bins_seed_6_times_65536 :
+    |smoothness (harmonics_among_512_bins_seed_6_times_65536.map (↑) : List ℝ) - ((1176495383188373 / 2199023255552 : ℚ) : ℝ)| ≤ ((1 / 17592186044416 : ℚ) : ℝ) :=
+  smoothness_within (below := 187998762982810721892186965571 / 125000000000000000000000000000 * 2 ^ 266) (above := 1503990103862485775137495724569 / 1000000000000000000000000000000 * 2 ^ 266) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+theorem smoothness_harmonics_among_512_bins_seed_6_over_65536 :
+    |smoothness (harmonics_among_512_bins_seed_6_over_65536.map (↑) : List ℝ) - ((1176495383188373 / 2199023255552 : ℚ) : ℝ)| ≤ ((1 / 17592186044416 : ℚ) : ℝ) :=
+  smoothness_within (below := 187998762982810721892186965571 / 125000000000000000000000000000 * 2 ^ 266) (above := 1503990103862485775137495724569 / 1000000000000000000000000000000 * 2 ^ 266) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 theorem irregularity_k_smoothness_of_11_48_decibels :
     |irregularityK ((3231332732638331 / 281474976710656 : ℚ) : ℝ) - ((4773553892110199 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=

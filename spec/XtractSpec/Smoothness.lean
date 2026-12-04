@@ -228,6 +228,19 @@ theorem smoothness_within {xs : List ℚ} {below above d ε : ℚ}
   rw [smoothness_cast]
   exact smoothnessOf_within h hb enclosed hd
 
+/-- The smoothness of amplitudes whose product of quotients is 1 is 0. -/
+theorem smoothnessOf_eq_zero {xs : List ℚ} (h : 0 < largest xs) (one : turns (floored xs) = 1) :
+    smoothnessOf (xs.map (↑)) = ((0 : ℚ) : ℝ) := by
+  rw [smoothnessOf_eq h, one]
+  simp
+
+/-- `smoothnessOf_eq_zero` for a spectrum. -/
+theorem smoothness_eq_zero {xs : List ℚ} (h : 0 < largest ((presentBins xs).map Prod.fst))
+    (one : turns (floored ((presentBins xs).map Prod.fst)) = 1) :
+    smoothness (xs.map (↑)) = ((0 : ℚ) : ℝ) := by
+  rw [smoothness_cast]
+  exact smoothnessOf_eq_zero h one
+
 /-!
 ## The irregularity
 -/

@@ -3,8 +3,9 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes three spectra and the smoothness of each, the irregularity of two
-values of the smoothness, and a theorem for each that Lean checks.
+"""Writes the smoothness of the spectra that RECORDS names, the
+irregularity of two values of the smoothness, and a theorem for each that
+Lean checks.
 
 usage: lean_smoothness.py
 
@@ -25,12 +26,20 @@ number between two decimals of 30 places where it is longer, and proposes
 the double nearest the smoothness. The kernel compares the product with the
 two numbers, and the bounds that it computes for the smoothness from them
 with the double: the script asserts that two fractions which those bounds
-are between are within half a unit of the double.
-The first spectrum has 5 partials among 8 elements: the first element is
-empty, and another empty one has an amplitude left in it that is above
-every partial. The second has 6 partials, of which one is 0 and one is
-below 2^-52 times the largest: both count as that product. The third has
-16.
+are between are within half a unit of the double. A record has one
+logarithm, whatever the count of its partials.
+
+RECORDS gives what each record varies. The harmonic spectra of
+lean_series.py have 127 partials among 512 bins, the same with each
+amplitude times a power of two up and down, 511 partials among 2048 bins,
+and 127 equal partials, whose smoothness is 0. One has 5 partials at the
+least amplitude above 0 and at 0, where the largest is just above the 0
+that gives no result. The spectra of this script are these. The first has
+5 partials among 8 elements: the first element is empty, and another empty
+one has an amplitude left in it that is above every partial. The second
+has 6 partials, of which one is 0 and one is below 2^-52 times the largest:
+both count as that product. The third has 16, and the fourth has 3, the
+least count with a result.
 
 The tolerance of a smoothness is the most that the library's own operations
 can move it: each level is carried from its value with the bound of its
@@ -73,10 +82,20 @@ from certificates import (
     kernel_logarithm_ten,
     lean,
 )
+from lean_series import (
+    FLAT_HARMONICS,
+    HARMONICS,
+    HARMONICS_DOWN,
+    HARMONICS_UP,
+    LARGE_HARMONICS,
+    LEAST_HARMONICS,
+)
+from lean_series import SERIES as SHARED
 
 FIVE = "five_partials_among_eight_elements"
 FLOORED = "six_partials_two_at_the_floor"
 SIXTEEN = "sixteen_partials"
+THREE = "three_partials"
 # The amplitudes of the elements of a spectrum, then their frequencies
 SPECTRA = {
     FIVE: ["0", "0.8", "2.9", "9", "1.7", "0", "4.6", "3.5"] + ["-1", "110", "220", "-1", "330", "-1", "440", "550"],
@@ -84,7 +103,21 @@ SPECTRA = {
     SIXTEEN: ["1.4", "0.3", "2.2", "0.65"]
     + ["0.9", "1.8", "0.25", "3.1", "0.7", "1.15"] * 2
     + [str(100 * n) for n in range(1, 17)],
+    THREE: ["0.6", "2.3", "1.1"] + ["100", "200", "300"],
 }
+# What each record of the smoothness varies, with its spectrum
+RECORDS = [
+    ("nothing", HARMONICS),
+    ("constant", FLAT_HARMONICS),
+    ("count_small", FIVE),
+    ("count_small", FLOORED),
+    ("count_small", SIXTEEN),
+    ("count_least", THREE),
+    ("count_large", LARGE_HARMONICS),
+    ("threshold", LEAST_HARMONICS),
+    ("level_up", HARMONICS_UP),
+    ("level_down", HARMONICS_DOWN),
+]
 # The decimal places of the two numbers that have a product between them
 PRODUCT_PLACES = 30
 LOG10 = (
@@ -153,50 +186,75 @@ def library_smoothness(xs):
 
 def spectra(out):
     place = Decimal(1).scaleb(-PRODUCT_PLACES)
-    for series, values in SPECTRA.items():
-        spectrum = out.series(series, values, [], 0)
-        half = len(spectrum) // 2
-        xs = [amplitude for amplitude, frequency in zip(spectrum[:half], spectrum[half:]) if frequency >= 0]
-        # The first spectrum has an empty first element, and an amplitude above every partial in an empty one
-        assert (spectrum[half] < 0 and max(spectrum[:half]) > max(xs)) == (series == FIVE)
-        assert len(xs) >= 3 and max(xs) > 0
-        product = turns(floored(xs))
-        assert (sum(x < max(xs) / 2**52 for x in xs) == 2) == (series == FLOORED)
-        power = product.numerator.bit_length() - product.denominator.bit_length()
-        if Fraction(2) ** power > product:
-            power -= 1
-        part = product / Fraction(2) ** power
-        assert power >= 0 and 1 <= part < 2
-        with localcontext() as context:
-            context.prec = 60
-            below = Fraction(decimal(part).quantize(place, rounding=ROUND_FLOOR))
-            above = Fraction(decimal(part).quantize(place, rounding=ROUND_CEILING))
-            if Fraction(decimal(part)) == part and decimal(part) == decimal(part).quantize(place):
-                below = above = part
-            assert below <= part <= above
-            logarithm = decimal(part).ln() + power * Decimal(2).ln()
-            value = Decimal(20) / 3 * logarithm / Decimal(10).ln()
-            carried = library_smoothness(xs)
-            assert abs(decimal(carried.exact) - value) < Decimal(1).scaleb(-40)
-        expected = float(value)
-        bound = half_unit(expected)
-        scale = Fraction(2) ** power
-        # As `smoothnessBounds` of Smoothness.lean has them
-        low, high = Bounds.mul(
-            Bounds.exactly(Fraction(20, 3)), kernel_logarithm_ten((below * scale, above * scale))
+    for varies, series in RECORDS:
+        with out.varying(varies):
+            if series in SHARED:
+                spectrum = out.shared(series, *SHARED[series])
+            else:
+                spectrum = out.series(series, SPECTRA[series], [], 0)
+            smoothness(out, series, spectrum, place)
+
+
+def smoothness(out, series, spectrum, place):
+    """Adds the record of the smoothness of the spectrum. `place` is the
+    last decimal place of the two numbers that a long product is between."""
+    half = len(spectrum) // 2
+    xs = [amplitude for amplitude, frequency in zip(spectrum[:half], spectrum[half:]) if frequency >= 0]
+    # The first spectrum has an empty first element, and an amplitude above every partial in an empty one
+    assert (spectrum[half] < 0 and max(spectrum[:half]) > max(xs)) == (series == FIVE)
+    assert len(xs) >= 3 and max(xs) > 0
+    assert (len(xs) == 3) == (series == THREE)
+    product = turns(floored(xs))
+    assert (sum(x < max(xs) / 2**52 for x in xs) == 2) == (series in (FLOORED, LEAST_HARMONICS))
+    if product == 1:
+        level = 20.0 * math.log10(float(xs[0]))
+        assert series == FLAT_HARMONICS and len(set(xs)) == 1 and (level + level + level) / 3.0 == level
+        out.rational(
+            "smoothness",
+            series,
+            f"smoothness ({series}.map (↑) : List ℝ)",
+            f"smoothness_eq_zero {DECIDE} {DECIDE}",
+            Fraction(0),
+            0,
+            "the levels are one double, and the third of the sum of three of it is that double, so each "
+            "difference is 0",
         )
-        assert Fraction(expected) - bound <= low and high <= Fraction(expected) + bound
-        theorem = (
-            f"|smoothness ({series}.map (↑) : List ℝ) - {cast(expected)}| ≤ {cast(bound)} :=\n"
-            f"  smoothness_within (below := {lean(below)} * 2 ^ {power}) (above := {lean(above)} * 2 ^ {power}) "
-            f"{DECIDE} {DECIDE} {DECIDE} {DECIDE}"
-        )
-        roundings = math.ceil(carried.bound / (ROUNDING * Fraction(expected)))
-        reason = (
-            f"at most {roundings} times the rounding of the result: the library's expressions carried from the "
-            f"levels, each of which is a call of log10 and a product by 20; {LOG10}"
-        )
-        out.add("smoothness", series, theorem, expected, True, None, roundings, reason, False)
+        return
+    power = product.numerator.bit_length() - product.denominator.bit_length()
+    if Fraction(2) ** power > product:
+        power -= 1
+    part = product / Fraction(2) ** power
+    assert power >= 0 and 1 <= part < 2
+    with localcontext() as context:
+        context.prec = 60
+        below = Fraction(decimal(part).quantize(place, rounding=ROUND_FLOOR))
+        above = Fraction(decimal(part).quantize(place, rounding=ROUND_CEILING))
+        if Fraction(decimal(part)) == part and decimal(part) == decimal(part).quantize(place):
+            below = above = part
+        assert below <= part <= above
+        logarithm = decimal(part).ln() + power * Decimal(2).ln()
+        value = Decimal(20) / 3 * logarithm / Decimal(10).ln()
+        carried = library_smoothness(xs)
+        assert abs(decimal(carried.exact) - value) < Decimal(1).scaleb(-40)
+    expected = float(value)
+    bound = half_unit(expected)
+    scale = Fraction(2) ** power
+    # As `smoothnessBounds` of Smoothness.lean has them
+    low, high = Bounds.mul(
+        Bounds.exactly(Fraction(20, 3)), kernel_logarithm_ten((below * scale, above * scale))
+    )
+    assert Fraction(expected) - bound <= low and high <= Fraction(expected) + bound
+    theorem = (
+        f"|smoothness ({series}.map (↑) : List ℝ) - {cast(expected)}| ≤ {cast(bound)} :=\n"
+        f"  smoothness_within (below := {lean(below)} * 2 ^ {power}) (above := {lean(above)} * 2 ^ {power}) "
+        f"{DECIDE} {DECIDE} {DECIDE} {DECIDE}"
+    )
+    roundings = math.ceil(carried.bound / (ROUNDING * Fraction(expected)))
+    reason = (
+        f"at most {roundings} times the rounding of the result: the library's expressions carried from the "
+        f"levels, each of which is a call of log10 and a product by 20; {LOG10}"
+    )
+    out.add("smoothness", series, theorem, expected, True, None, roundings, reason, False)
 
 
 def main():

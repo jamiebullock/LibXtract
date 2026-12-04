@@ -54,19 +54,24 @@ theorem halved_eq (fuel : ℕ) (q : ℚ) (k : ℤ) :
       field_simp
     · exact ⟨rfl, id⟩
 
+/-- As many halvings or doublings as take a rational above 0 to the range from 1/2 to 2: the
+count of the digits in base 2 of its numerator and of its denominator. -/
+def halvings (q : ℚ) : ℕ :=
+  q.num.natAbs.log2 + q.den.log2 + 2
+
 /-- The bounds of the logarithm of a rational above 0. -/
 def logBounds (q : ℚ) : ℚ × ℚ :=
-  let m := (halved 1100 q 0).1
+  let m := (halved (halvings q) q 0).1
   let enclosure := IntervalRat.add
     (IntervalRat.scale 2 (IntervalRat.atanhPointComputable ((m - 1) / (m + 1)) logDegree))
-    (IntervalRat.scale ((halved 1100 q 0).2 : ℚ) (IntervalRat.ln2Computable logDegree))
+    (IntervalRat.scale ((halved (halvings q) q 0).2 : ℚ) (IntervalRat.ln2Computable logDegree))
   (enclosure.lo, enclosure.hi)
 
 theorem between_log_rat {q : ℚ} (hq : 0 < q) : Between (Real.log q) (logBounds q) := by
-  obtain ⟨same, positive⟩ := halved_eq 1100 q 0
-  have hm : 0 < (halved 1100 q 0).1 := positive hq
-  set m := (halved 1100 q 0).1
-  set k := (halved 1100 q 0).2
+  obtain ⟨same, positive⟩ := halved_eq (halvings q) q 0
+  have hm : 0 < (halved (halvings q) q 0).1 := positive hq
+  set m := (halved (halvings q) q 0).1
+  set k := (halved (halvings q) q 0).2
   have split : Real.log q = Real.log m + (k : ℚ) * Real.log 2 := by
     have value : (q : ℝ) = m * 2 ^ k := by
       have cast := congrArg (fun r : ℚ => (r : ℝ)) same
