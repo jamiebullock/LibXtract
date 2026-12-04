@@ -27,7 +27,9 @@ most.
 A sum of logarithms is the logarithm of a product, and the logarithm keeps
 the order of two products. `chosenBin_cast` therefore has the chosen bin of
 a spectrum of rationals from the products, which the kernel compares, and
-the peaks and the fundamental bin are comparisons of rationals too. A
+the peaks and the fundamental bin are comparisons of rationals too. The
+products of the candidates are `harmonicProducts`, which takes the counted
+magnitudes of one harmonic of every candidate in one pass over the list. A
 theorem about a record then needs the three logarithms of the parabola, each
 placed between two rationals by the bounds of `LogarithmBounds.lean`, which
 the kernel computes, and `hps_within` takes those to two rationals that the
@@ -66,6 +68,72 @@ def harmonicProduct (magnitudes : List α) (harmonics k : ℕ) : α :=
 /-- The candidates among `count` bins: the bins from 1 whose harmonics are all bins. -/
 def candidateBins (count harmonics : ℕ) : List ℕ :=
   (List.range ((count - 1) / harmonics)).map (· + 1)
+
+/-- The values of the list at the places `step`, twice `step` and so on, `count` of them, with 0
+for a place past its end. -/
+def strided (step : ℕ) : ℕ → List α → List α
+  | 0, _ => []
+  | count + 1, xs => (xs.drop step).headD 0 :: strided step count (xs.drop step)
+
+theorem strided_eq (step count : ℕ) (xs : List α) :
+    strided step count xs = (List.range count).map fun j => xs.getD ((j + 1) * step) 0 := by
+  induction count generalizing xs with
+  | zero => rfl
+  | succ count ih =>
+    rw [strided, ih, List.range_succ_eq_map, List.map_cons, List.map_map]
+    congr 1
+    · simp [List.getD_eq_getElem?_getD, List.head?_drop]
+    · apply List.map_congr_left
+      intro j _
+      simp only [Function.comp_apply, List.getD_eq_getElem?_getD, List.getElem?_drop]
+      congr 2
+      rw [Nat.succ_eq_add_one]
+      ring
+
+/-- The harmonic product of each bin from 1 to `count`, in order. The counted magnitudes of one
+harmonic of every bin are taken in one pass over the magnitudes. -/
+def harmonicProducts (magnitudes : List α) (harmonics count : ℕ) : List α :=
+  (List.range harmonics).foldl
+    (fun products r => List.zipWith (· * ·) products
+      ((strided (r + 1) count magnitudes).map
+        (max · (1 / 2 ^ 52 * max 0 (highestValue magnitudes)))))
+    (List.replicate count 1)
+
+theorem harmonicProducts_eq (magnitudes : List α) (harmonics count : ℕ) :
+    harmonicProducts magnitudes harmonics count =
+      ((List.range count).map (· + 1)).map (harmonicProduct magnitudes harmonics) := by
+  unfold harmonicProducts
+  induction harmonics with
+  | zero =>
+    rw [List.range_zero, List.foldl_nil, List.map_map]
+    symm
+    rw [List.eq_replicate_iff]
+    simp [harmonicProduct]
+  | succ h ih =>
+    rw [List.range_succ, List.foldl_append, ih, List.foldl_cons, List.foldl_nil, strided_eq,
+      List.map_map, List.map_map, List.zipWith_map, List.zipWith_self, List.map_map]
+    apply List.map_congr_left
+    intro j _
+    simp only [Function.comp_apply, harmonicProduct, countedMagnitude, List.range_succ,
+      List.map_append, List.prod_append, List.map_cons, List.map_nil, List.prod_cons,
+      List.prod_nil, mul_one]
+    rw [mul_comm (h + 1) (j + 1)]
+
+/-- The first index with the largest key, from the keys in order. -/
+theorem firstLargest_zip {ι : Type*} (key : ι → α) (ns : List ι) :
+    (firstLargest Prod.snd (ns.zip (ns.map key))).map Prod.fst = firstLargest key ns := by
+  rw [← List.map_prod_left_eq_zip, firstLargest_map, Option.map_map]
+  simp [Function.comp_def]
+
+/-- The first candidate with the largest harmonic product, from the products in order. -/
+theorem firstLargest_harmonicProduct (magnitudes : List α) (harmonics : ℕ) :
+    firstLargest (harmonicProduct magnitudes harmonics)
+        (candidateBins magnitudes.length harmonics) =
+      (firstLargest Prod.snd ((candidateBins magnitudes.length harmonics).zip
+        (harmonicProducts magnitudes harmonics ((magnitudes.length - 1) / harmonics)))).map
+        Prod.fst := by
+  rw [harmonicProducts_eq]
+  exact (firstLargest_zip _ _).symm
 
 /-- The first bin of the run of equal magnitudes that ends at the bin `i`, bin 0 left out. -/
 def runStart (magnitudes : List α) : ℕ → ℕ
@@ -248,8 +316,9 @@ theorem chosenBin_cast {magnitudes : List ℚ} (positive : 0 < highestValue magn
 /-- The fundamental bin of a spectrum of rationals, from the products. -/
 def rationalFundamentalBin (xs : List ℚ) (harmonics : ℕ) : ℕ :=
   fundamentalBin (xs.take (xs.length / 2))
-    ((firstLargest (harmonicProduct (xs.take (xs.length / 2)) harmonics)
-      (candidateBins (xs.take (xs.length / 2)).length harmonics)).getD 0)
+    (((firstLargest Prod.snd ((candidateBins (xs.take (xs.length / 2)).length harmonics).zip
+      (harmonicProducts (xs.take (xs.length / 2)) harmonics
+        (((xs.take (xs.length / 2)).length - 1) / harmonics)))).map Prod.fst).getD 0)
 
 /-- The bin spacing of a spectrum: its second frequency less its first. -/
 def binSpacing (xs : List ℚ) : ℚ :=
@@ -262,7 +331,7 @@ theorem hps_cast {xs : List ℚ} (positive : 0 < highestValue (xs.take (xs.lengt
         vertexShift ((xs.take (xs.length / 2)).map (↑) : List ℝ)
           (rationalFundamentalBin xs harmonics)) := by
   unfold hps rationalFundamentalBin binSpacing
-  rw [List.length_map, ← List.map_take, ← List.map_drop, chosenBin_cast positive,
+  rw [← firstLargest_harmonicProduct, List.length_map, ← List.map_take, ← List.map_drop, chosenBin_cast positive,
     fundamentalBin_cast, getD_cast, getD_cast]
   push_cast
   rfl

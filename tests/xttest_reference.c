@@ -246,7 +246,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_HIGHEST_VALUE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_SUM] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_NONZERO_COUNT] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
-    [XTRACT_HPS] = {.exception = UNSTATED},
+    [XTRACT_HPS] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_F0] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(SIGN) | VARIES(THRESHOLD)},
     [XTRACT_FAILSAFE_F0] = {.exception = UNSTATED},
     [XTRACT_MCLEOD_F0] = {.exception = UNSTATED},
