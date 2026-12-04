@@ -9,7 +9,34 @@
   "records": [
     {
       "feature": "smoothness",
+      "data": "harmonics_among_512_bins_seed_6",
+      "varies": "nothing",
+      "expected": [
+        535.0081588350681
+      ],
+      "tolerance": {
+        "relative": 1.19e-14,
+        "reason": "107 roundings, each within 2^-53 relatively: at most 106 times the rounding of the result: the library's expressions carried from the levels, each of which is a call of log10 and a product by 20; a call of log10 is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log10 in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 1.62 units for GNU libc and below one unit for the libraries of Apple and Microsoft, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.smoothness_harmonics_among_512_bins_seed_6"
+    },
+    {
+      "feature": "smoothness",
+      "data": "flat_harmonics_among_512_bins",
+      "varies": "constant",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the levels are one double, and the third of the sum of three of it is that double, so each difference is 0; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.smoothness_flat_harmonics_among_512_bins"
+    },
+    {
+      "feature": "smoothness",
       "data": "five_partials_among_eight_elements",
+      "varies": "count_small",
       "expected": [
         13.376758479241836
       ],
@@ -22,6 +49,7 @@
     {
       "feature": "smoothness",
       "data": "six_partials_two_at_the_floor",
+      "varies": "count_small",
       "expected": [
         619.6536150451699
       ],
@@ -34,6 +62,7 @@
     {
       "feature": "smoothness",
       "data": "sixteen_partials",
+      "varies": "count_small",
       "expected": [
         106.07019779119337
       ],
@@ -42,6 +71,71 @@
         "reason": "18 roundings, each within 2^-53 relatively: at most 17 times the rounding of the result: the library's expressions carried from the levels, each of which is a call of log10 and a product by 20; a call of log10 is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log10 in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 1.62 units for GNU libc and below one unit for the libraries of Apple and Microsoft, and no library promises a bound); and the expected value"
       },
       "call": "theorem XtractSpec.Records.smoothness_sixteen_partials"
+    },
+    {
+      "feature": "smoothness",
+      "data": "three_partials",
+      "varies": "count_least",
+      "expected": [
+        6.02607824328878
+      ],
+      "tolerance": {
+        "relative": 1.56e-15,
+        "reason": "14 roundings, each within 2^-53 relatively: at most 13 times the rounding of the result: the library's expressions carried from the levels, each of which is a call of log10 and a product by 20; a call of log10 is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log10 in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 1.62 units for GNU libc and below one unit for the libraries of Apple and Microsoft, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.smoothness_three_partials"
+    },
+    {
+      "feature": "smoothness",
+      "data": "harmonics_among_2048_bins_seed_7",
+      "varies": "count_large",
+      "expected": [
+        2385.9948831863726
+      ],
+      "tolerance": {
+        "relative": 3.18e-14,
+        "reason": "286 roundings, each within 2^-53 relatively: at most 285 times the rounding of the result: the library's expressions carried from the levels, each of which is a call of log10 and a product by 20; a call of log10 is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log10 in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 1.62 units for GNU libc and below one unit for the libraries of Apple and Microsoft, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.smoothness_harmonics_among_2048_bins_seed_7"
+    },
+    {
+      "feature": "smoothness",
+      "data": "harmonics_with_the_least_amplitudes",
+      "varies": "threshold",
+      "expected": [
+        313.07119549054045
+      ],
+      "tolerance": {
+        "relative": 9.44e-14,
+        "reason": "850 roundings, each within 2^-53 relatively: at most 849 times the rounding of the result: the library's expressions carried from the levels, each of which is a call of log10 and a product by 20; a call of log10 is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log10 in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 1.62 units for GNU libc and below one unit for the libraries of Apple and Microsoft, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.smoothness_harmonics_with_the_least_amplitudes"
+    },
+    {
+      "feature": "smoothness",
+      "data": "harmonics_among_512_bins_seed_6_times_65536",
+      "varies": "level_up",
+      "expected": [
+        535.0081588350681
+      ],
+      "tolerance": {
+        "relative": 4.35e-14,
+        "reason": "391 roundings, each within 2^-53 relatively: at most 390 times the rounding of the result: the library's expressions carried from the levels, each of which is a call of log10 and a product by 20; a call of log10 is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log10 in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 1.62 units for GNU libc and below one unit for the libraries of Apple and Microsoft, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.smoothness_harmonics_among_512_bins_seed_6_times_65536"
+    },
+    {
+      "feature": "smoothness",
+      "data": "harmonics_among_512_bins_seed_6_over_65536",
+      "varies": "level_down",
+      "expected": [
+        535.0081588350681
+      ],
+      "tolerance": {
+        "relative": 3.47e-14,
+        "reason": "312 roundings, each within 2^-53 relatively: at most 311 times the rounding of the result: the library's expressions carried from the levels, each of which is a call of log10 and a product by 20; a call of log10 is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log10 in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 1.62 units for GNU libc and below one unit for the libraries of Apple and Microsoft, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.smoothness_harmonics_among_512_bins_seed_6_over_65536"
     },
     {
       "feature": "irregularity_k",

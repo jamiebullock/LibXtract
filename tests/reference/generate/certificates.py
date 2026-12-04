@@ -39,11 +39,9 @@ TWO_UNITS = 4 * ROUNDING
 # logarithms is between, and of the two that a long rational is between
 LOGARITHM_PLACES = 25
 ARGUMENT_PLACES = 30
-# The degree of the Taylor sums by which the kernel bounds a logarithm, and
-# the most times it halves or doubles the argument: `logDegree` and the fuel
-# of `halved` in spec/XtractSpec/LogarithmBounds.lean
+# The degree of the Taylor sums by which the kernel bounds a logarithm:
+# `logDegree` of spec/XtractSpec/LogarithmBounds.lean
 LOG_DEGREE = 70
-LOG_HALVINGS = 1100
 # The binary places of the kernel's bounds over integers, `fixedBits` of
 # spec/XtractSpec/Fixed.lean, and the degree of its Taylor sums of an angle,
 # `turnDegree` of spec/XtractSpec/Trigonometry.lean
@@ -450,7 +448,8 @@ def kernel_logarithm(value):
     while part < Fraction(1, 2):
         part *= 2
         k -= 1
-    assert abs(k) <= LOG_HALVINGS
+    # `halvings` of spec/XtractSpec/LogarithmBounds.lean
+    assert abs(k) <= value.numerator.bit_length() + value.denominator.bit_length()
     width = 2 * (1 + abs(k)) * Fraction(1, 3**LOG_DEGREE) + Fraction(1, 10**60)
     with localcontext() as context:
         context.prec = 70
