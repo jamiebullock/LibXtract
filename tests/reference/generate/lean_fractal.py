@@ -12,10 +12,12 @@ usage: lean_fractal.py
 The series go to ../series, the values to ../values/lean_fractal.json and
 ../values/lean_fractal_large.json, and the theorems to
 spec/XtractSpec/Records/Fractal.lean and FractalLarge.lean, the second of
-each for the series of 4096 values. Each series is stored
-in decimal, as a prefix and a cycle that follows it a number of times, and
-a dimension is that of the doubles nearest its values, which is what the
-library is given: the theorems state each double as a fraction. A theorem
+each for the series of 4096 values. The logarithm of each scale of the
+Higuchi dimension has one theorem, in Fractal.lean, which FractalLarge.lean
+imports. Each series is stored in decimal, as a prefix and a cycle that
+follows it a number of times, and a dimension is that of the doubles nearest
+its values, which is what the library is given: the theorems state each
+double as a fraction. A theorem
 says of the expected value of a record that it is the value of the
 feature's definition, or within half a unit in its last place of it. This
 script only proposes the values; run `lake build` in spec to have them
@@ -386,7 +388,11 @@ def higuchi(out, series, xs, largest, logarithms, name=None):
 
 def main():
     out, large = Certificates(), Certificates()
-    logarithms, large_logarithms = {}, {}
+    # The logarithm of each scale has one theorem, in the module that the other imports
+    logarithms = {
+        scale: out.logarithm(f"higuchi_scale_{scale}", Fraction(1, scale)) for scale in range(1, DEFAULT_SCALE + 1)
+    }
+    large_logarithms = dict(logarithms)
     for series, varies in VARIATIONS.items():
         into, taken = (large, large_logarithms) if series == LARGE else (out, logarithms)
         xs = into.shared(series, *SHARED[series])
@@ -415,7 +421,7 @@ def main():
     large.store(
         "fractal_large",
         "FractalLarge",
-        ["Fractal"],
+        ["Fractal", "Records.Fractal"],
         "the Petrosian, the Katz and the Higuchi fractal dimension at a large count of values",
         script="fractal",
     )
