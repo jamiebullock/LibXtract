@@ -83,6 +83,44 @@ theorem eachWithin_of_rat {xs : List ℝ} {qs : List ℚ} {expected : List (ℚ 
   simp only [Prod.map_fst, Prod.map_snd, id]
   exact_mod_cast bound
 
+/-- There are as many values as expected values, and each value, a whole number over a positive
+whole number, is within the bound of the expected value at its place: the inequality of
+`EachWithin` times every denominator. -/
+def EachWithinWhole (values : List (ℤ × ℤ)) (expected : List (ℚ × ℚ)) : Prop :=
+  values.length = expected.length ∧
+    ∀ pair ∈ values.zip expected, 0 < pair.1.2 ∧
+      |pair.1.1 * pair.2.1.den - pair.2.1.num * pair.1.2| * pair.2.2.den ≤
+        pair.2.2.num * pair.1.2 * pair.2.1.den
+
+instance (values : List (ℤ × ℤ)) (expected : List (ℚ × ℚ)) :
+    Decidable (EachWithinWhole values expected) := by
+  unfold EachWithinWhole
+  infer_instance
+
+theorem eachWithin_of_whole {xs : List ℝ} {values : List (ℤ × ℤ)} {expected : List (ℚ × ℚ)}
+    (h : xs = values.map fun value => (value.1 : ℝ) / value.2)
+    (hw : EachWithinWhole values expected) : EachWithin xs expected := by
+  subst h
+  refine ⟨by simpa using hw.1, ?_⟩
+  intro pair hpair
+  rw [List.zip_map_left] at hpair
+  obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hpair
+  obtain ⟨positive, bound⟩ := hw.2 p hp
+  have denominator : (0 : ℝ) < p.1.2 := by exact_mod_cast positive
+  have of_expected : (0 : ℝ) < p.2.1.den := by exact_mod_cast p.2.1.den_pos
+  have of_bound : (0 : ℝ) < p.2.2.den := by exact_mod_cast p.2.2.den_pos
+  have cleared : |(p.1.1 : ℝ) * p.2.1.den - p.2.1.num * p.1.2| * p.2.2.den ≤
+      p.2.2.num * p.1.2 * p.2.1.den := by exact_mod_cast bound
+  have difference : (p.1.1 : ℝ) / p.1.2 - p.2.1.num / p.2.1.den =
+      (p.1.1 * p.2.1.den - p.2.1.num * p.1.2) / (p.1.2 * p.2.1.den) := by
+    field_simp
+  simp only [Prod.map_fst, Prod.map_snd, id]
+  rw [Rat.cast_def p.2.1, Rat.cast_def p.2.2, difference, abs_div,
+    abs_of_pos (mul_pos denominator of_expected),
+    div_le_div_iff₀ (mul_pos denominator of_expected) of_bound,
+    ← mul_assoc]
+  exact cleared
+
 /-- There are as many values as expected values, and the square of each expected value less its
 bound and of the expected value and its bound have the value at its place between them. The
 bound is at least zero and at most the expected value. -/
