@@ -37,7 +37,13 @@ and has also a seeded series of 128 values of both signs and 40 values that
 are a cycle of eight. A feature that has a result only where the last value
 is the largest takes seeded series of 1023 values from 0.01 to 9.98, and
 from -9.99 to 9.98, with 9.99 after them, the first of those times a power
-of two up and down, and one of 4095 values with 9.99 after them.
+of two up and down, and one of 4095 values with 9.99 after them. A feature
+that searches a series for a period has a wave on which the search of `f0`
+by lags finds none, since its period is above half the count: 0.9 times a
+sine of 160/123 periods in the count, 0.2 times a sine of three times as
+many and 0.03 times a sine of 10.4 periods, to two places. It is there at
+256 values and at 1024, and at 256 values plus 2, where every value is above
+0, with that series times a power of two up and down.
 
 A spectrum is the amplitudes of its bins, then the frequencies of the same
 bins, which are those of a transform at 44100 Hz from 0 Hz. The seeded
@@ -79,10 +85,19 @@ of both signs, and one energy in every band.
 
 import math
 import textwrap
-from decimal import Decimal
+from decimal import Decimal, localcontext
 from fractions import Fraction
 
-from certificates import REFERENCE, ROOT, SHARED_SERIES, recursion_limit, series_definition, series_file, write
+from certificates import (
+    REFERENCE,
+    ROOT,
+    SHARED_SERIES,
+    decimal_pi,
+    recursion_limit,
+    series_definition,
+    series_file,
+    write,
+)
 
 # The multiplier and the increment of Knuth's MMIX generator
 MULTIPLIER = 6364136223846793005
@@ -119,6 +134,43 @@ def scaled(values, power):
     for double, value in zip(doubles, values):
         assert Fraction(double) == Fraction(float(value)) * Fraction(2) ** power
     return [repr(double) for double in doubles]
+
+
+def sine_of_turns(turns, pi):
+    """The sine of a fraction of a turn to 45 digits, by its series."""
+    turns %= 1
+    if turns > Fraction(1, 2):
+        turns -= 1
+    angle = 2 * pi * turns.numerator / turns.denominator
+    term, total, power = angle, angle, 1
+    while abs(term) > Decimal(10) ** -45:
+        term = -term * angle * angle / ((power + 1) * (power + 2))
+        total += term
+        power += 2
+    return total
+
+
+def wave(count, offset):
+    """`count` values of two places: a whole number of hundredths, `offset`,
+    and three sines, of 160/123 periods in the count from 1/20 of a turn, of
+    three times as many from 1/10 of a turn, and of 10.4 periods, times 0.9,
+    0.2 and 0.03."""
+    values = []
+    with localcontext() as context:
+        context.prec = 50
+        pi = +decimal_pi()
+        for n in range(count):
+            value = (
+                offset
+                + 90 * sine_of_turns(Fraction(160 * n, 123 * count) + Fraction(1, 20), pi)
+                + 20 * sine_of_turns(Fraction(480 * n, 123 * count) + Fraction(1, 10), pi)
+                + 3 * sine_of_turns(Fraction(52 * n, 5 * count), pi)
+            )
+            hundredths_of = value.to_integral_value()
+            # Far enough from the middle of two hundredths that the digits decide the rounding
+            assert abs(abs(value - hundredths_of) - Decimal("0.5")) > Decimal(10) ** -30
+            values.append(decimal(int(hundredths_of)))
+    return values
 
 
 POSITIVE = "positive_1024_seed_1"
@@ -162,6 +214,12 @@ LARGE_PEAKED = "positive_4096_seed_28_ending_at_its_peak"
 # 64 bins of both signs, and 20 bins whose parts are a cycle of eight values
 SIGNED_128 = "signed_128_seed_25"
 COMPLEX_CYCLE = "twenty_complex_bins_cycle"
+# Waves on which a search by lags finds no period
+WAVE = "wave_256_plus_2"
+WAVE_UP = f"{WAVE}_times_{2**SCALE}"
+WAVE_DOWN = f"{WAVE}_over_{2**SCALE}"
+SIGNED_WAVE = "wave_256"
+LARGE_WAVE = "wave_1024"
 
 # A series is a prefix, then a cycle taken a number of times
 SERIES = {
@@ -198,6 +256,11 @@ SERIES[PEAKED_DOWN] = (scaled(SERIES[PEAKED][0], -SCALE), [], 0)
 SERIES[SIGNED_PEAKED] = (seeded(27, 1023, -999, 998) + ["9.99"], [], 0)
 SERIES[LARGE_PEAKED] = (seeded(28, 4095, 1, 998) + ["9.99"], [], 0)
 SERIES[COMPLEX_CYCLE] = ([], ["0.6", "-0.1", "0.9", "-0.3", "0.05", "-0.7", "0.2", "-0.8"], 5)
+SERIES[WAVE] = (wave(256, 200), [], 0)
+SERIES[WAVE_UP] = (scaled(SERIES[WAVE][0], SCALE), [], 0)
+SERIES[WAVE_DOWN] = (scaled(SERIES[WAVE][0], -SCALE), [], 0)
+SERIES[SIGNED_WAVE] = (wave(256, 0), [], 0)
+SERIES[LARGE_WAVE] = (wave(1024, 0), [], 0)
 
 SAMPLE_RATE = 44100
 
@@ -377,6 +440,16 @@ DERIVED = {
         POSITIVE_128,
         f"{POSITIVE_128}.map (· / 2 ^ {SCALE})",
         f"Each is the value of `{POSITIVE_128}` at its place over {2**SCALE}, which is that double.",
+    ),
+    WAVE_UP: (
+        WAVE,
+        f"{WAVE}.map (2 ^ {SCALE} * ·)",
+        f"Each is the value of `{WAVE}` at its place times {2**SCALE}, which is that double.",
+    ),
+    WAVE_DOWN: (
+        WAVE,
+        f"{WAVE}.map (· / 2 ^ {SCALE})",
+        f"Each is the value of `{WAVE}` at its place over {2**SCALE}, which is that double.",
     ),
     PEAKED_UP: (
         PEAKED,

@@ -577,6 +577,23 @@ UTEST(stateful, failsafe_f0_has_no_result_when_no_bin_of_the_spectrum_is_above_b
     xtract_context_delete(ctx);
 }
 
+UTEST(stateful, failsafe_f0_has_no_result_when_the_one_local_maximum_is_below_a_tenth_of_the_largest_magnitude)
+{
+    /* xtract_f0 finds no period, and the magnitude of bin 11, the one bin
+     * above both its neighbours, is 0.0999 of that of bin 1. With 1.38 for
+     * the value 1.39 it is 0.1002 and the result is its frequency. */
+    static const double series[32] = {2.28, 2.59, 2.57, 2.78, 2.99, 2.82, 2.83, 2.89, 2.57, 2.40, 2.36,
+                                      1.96, 1.72, 1.69, 1.35, 1.16, 1.25, 1.08, 1.02, 1.29, 1.32, 1.39,
+                                      1.78, 1.93, 2.03, 2.45, 2.60, 2.61, 2.90, 2.94, 2.78, 2.89};
+    double samplerate = 44100.0;
+    double result = -1.0;
+    xtract_context *ctx = xtract_context_new(32);
+
+    ASSERT_EQ(xtract_failsafe_f0(ctx, series, 32, &samplerate, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+    xtract_context_delete(ctx);
+}
+
 UTEST(stateful, failsafe_f0_fallback_leaves_the_result_untouched_without_a_context)
 {
     double table[FAILSAFE_N];
