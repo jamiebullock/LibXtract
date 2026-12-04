@@ -22,12 +22,13 @@ have them checked.
 The library takes a power of two of at least 2 values. The first series has
 eight multiples of 1/4 of both signs and the second 32 values of two places
 of both signs, with no repeating pattern, so that no bin of either is 0 but
-the imaginary part of bin 0. For each part k of a turn of a count, the
-script writes a theorem that places the cosine and one that places the sine
-of 2 pi k / N between two decimals of 35 places, which the kernel compares
-with their Taylor enclosures, and the kernel carries those through the sum
-of each bin. The script repeats that arithmetic and asserts that it places
-every expected value.
+the imaginary part of bin 0. For each count, the script writes the two
+rationals either side of the cosine and of the sine of each part k of a
+turn, the angle 2 pi k / N, as Turns.lean defines them, with a theorem that
+the lists are the ones the kernel computes, and the kernel carries those
+through the sum of each bin. The script repeats that arithmetic and asserts
+that it places every expected value. Two more theorems state an entry of the
+tables of 256 parts, which the kernel compares with its own.
 
 `coherence` has two frames of 8 values with segments of 4, and two of 32
 with segments of 8, whose values follow no pattern, so that every sum of
@@ -69,6 +70,7 @@ from fractions import Fraction
 from certificates import (
     DECIDE,
     ROUNDING,
+    UNLIMITED,
     Bounds,
     Carried,
     Certificates,
@@ -77,7 +79,9 @@ from certificates import (
     half_unit,
     lean,
     pairs,
+    recursion_limit,
     transform_bounds,
+    turn_tables,
 )
 from lean_pitch import clipped, clipped_as_the_library, half_difference, half_difference_as_the_library
 
@@ -131,11 +135,9 @@ COHERENCE = {
         8,
     ),
 }
-# The decimal places of the two rationals that a cosine or a sine of a part
-# of a turn is between, and how far beyond the value each is at least: the
-# Taylor enclosure over the angles that the bounds of π give is narrower
-TURN_PLACES = 35
-TURN_MARGIN = Fraction(1, 10**38)
+# The count of the table of which the script writes one entry of each kind for
+# the kernel to compare with its own, and the part of the turn
+TABLE_TEST = (256, 251)
 
 
 def sine_and_cosine(angle):
@@ -152,24 +154,6 @@ def sine_and_cosine(angle):
         cosine += term
         power += 2
     return sine, cosine
-
-
-def turn_tables(count):
-    """The two decimals that the cosine and the sine of each part k of a turn
-    of `count` are between: the values themselves where k is 0."""
-    cosines, sines = [Bounds.exactly(1)], [Bounds.exactly(0)]
-    with localcontext() as context:
-        context.prec = 80
-        pi = decimal_pi()
-        place = Decimal(1).scaleb(-TURN_PLACES)
-        for k in range(1, count):
-            sine, cosine = sine_and_cosine(2 * pi * k / count)
-            margin = Decimal(TURN_MARGIN.numerator) / Decimal(TURN_MARGIN.denominator)
-            for value, table in ((cosine, cosines), (sine, sines)):
-                low = Fraction((value - margin).quantize(place, rounding=ROUND_FLOOR))
-                high = Fraction((value + margin).quantize(place, rounding=ROUND_CEILING))
-                table.append((low, high))
-    return cosines, sines
 
 
 def exact_spectrum(xs):
@@ -200,38 +184,15 @@ def spectrum_bounds(xs, cosines, sines):
     ]
 
 
-def table_theorems(out, count, cosines, sines):
-    """A theorem for the cosine and one for the sine of each part of a turn
-    of the count, and the two lists of their proofs."""
-    proofs = {"cosine": [], "sine": []}
-    for kind, table, function, lemma in (
-        ("cosine", cosines, "Real.cos", "between_cos_turn"),
-        ("sine", sines, "Real.sin", "between_sin_turn"),
-    ):
-        for k, bounds in enumerate(table):
-            name = f"turn_of_{count}_{kind}_{k}"
-            out.blocks.append(
-                f"theorem {name} :\n"
-                f"    Between ({function} (2 * Real.pi * ({k} : ℕ) / ({count} : ℕ))) {Bounds.lean(bounds)} :=\n"
-                f"  {lemma} {DECIDE}\n"
-            )
-            proofs[kind].append(name)
-    return [" ".join(f"(.cons {name}" for name in proofs[kind]) + " .nil" + ")" * len(proofs[kind]) for kind in proofs]
-
-
-class Tables:
-    """The tables of the cosines and the sines of the parts of a turn of
-    each count, and the theorems for them, written once a count."""
-
-    def __init__(self, out):
-        self.out = out
-        self.tables = {}
-
-    def __call__(self, count):
-        if count not in self.tables:
-            cosines, sines = turn_tables(count)
-            self.tables[count] = (cosines, sines, *table_theorems(self.out, count, cosines, sines))
-        return self.tables[count]
+def table_test(out):
+    """A theorem that an entry of the kernel's table of cosines, and one of
+    its table of sines, is the pair that this script has there."""
+    count, k = TABLE_TEST
+    for kind, table in zip(("Cosines", "Sines"), turn_tables(count)):
+        out.blocks.append(
+            UNLIMITED + recursion_limit(8 * count) + f"theorem turn{kind}_{count}_at_{k} :\n"
+            f"    (turn{kind} {count}).getD {k} (0, 0) = {Bounds.lean(table[k])} :=\n  by decide +kernel\n"
+        )
 
 
 def stated_bounds(exact, bounds):
@@ -474,7 +435,11 @@ def main():
         doubles[series] = out.series(series, values, [], 0)
     # Every result is at most as long as its series, so the test makes its context for the longest
     longest = max(len(xs) for xs in doubles.values())
-    tables = Tables(out)
+    table_test(out)
+
+    def tables(count):
+        return out.turn("turn", count)
+
 
     for series in SERIES:
         xs = doubles[series]
@@ -592,7 +557,7 @@ def main():
     out.store(
         "fourier",
         "Fourier",
-        ["Failsafe", "Fourier", "Interval", "Trigonometry"],
+        ["Failsafe", "Fourier", "Interval"],
         "the spectrum, the coherence and the fallback fundamental frequency of a series",
     )
 

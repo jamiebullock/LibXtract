@@ -21,11 +21,13 @@ run `lake build` in spec to have them checked.
 Both records have a transform of 32 points at a sample rate of 32 Hz and
 four bands from 1 Hz, one to the octave, so that the quality is 1, the
 windows have 32, 16, 8 and 4 places and every angle of the kernel is a whole
-number of parts of a turn of 32. The script writes a theorem for the cosine
-and the sine of each part of that turn, and for the cosine of each part of a
-turn of one less than the length of each window, and repeats the arithmetic
-of `Cqt.lean` that the kernel carries from those to the bounds of each
-coefficient of the kernel, of each sum and of the square of each magnitude,
+number of parts of a turn of 32. The script writes the two rationals either
+side of the cosine and of the sine of each part of that turn, and of the
+cosine of each part of a turn of one less than the length of each window,
+as Turns.lean defines them, with a theorem a turn that the lists are the
+ones the kernel computes. The script repeats the arithmetic of `Cqt.lean`
+that the kernel carries from those to the bounds of each coefficient of the
+kernel, of each sum and of the square of each magnitude,
 which the theorem of each band compares with the square of its expected
 value less and plus its bound. The first record keeps every coefficient,
 and the second leaves out those below a hundredth of the largest of their
@@ -62,7 +64,7 @@ from certificates import (
     lean,
     root_below,
 )
-from lean_fourier import sine_and_cosine, stated_bounds, turn_tables
+from lean_fourier import sine_and_cosine, stated_bounds
 
 SIZE = 32
 RATE = Fraction(32)
@@ -264,40 +266,21 @@ def library_band(b, threshold, xs, pi):
     return magnitude, frequency, kept
 
 
-def turn_theorems(out, count, kinds):
-    """A theorem for the cosine, and for the sine where asked, of each part
-    of a turn of `count`, and the lists of their proofs."""
-    cosines, sines = turn_tables(count)
-    proofs = {}
-    for kind, table, function, lemma in (
-        ("cosine", cosines, "Real.cos", "between_cos_turn"),
-        ("sine", sines, "Real.sin", "between_sin_turn"),
-    ):
-        if kind not in kinds:
-            continue
-        names = []
-        for k, bounds in enumerate(table):
-            name = f"cqt_{kind}_of_{count}_{k}"
-            out.blocks.append(
-                f"theorem {name} :\n"
-                f"    Between ({function} (2 * Real.pi * ({k} : ℕ) / ({count} : ℕ))) {Bounds.lean(bounds)} :=\n"
-                f"  {lemma} {DECIDE}\n"
-            )
-            names.append(name)
-        proofs[kind] = " ".join(f"(.cons {name}" for name in names) + " .nil" + ")" * len(names)
-    return (cosines, sines), proofs
-
-
 def main():
     out = Certificates()
     xs = out.series(SPECTRUM, *SERIES[SPECTRUM])
     assert len(xs) == SIZE
     pi = constant(str(decimal_pi()))
     tables, proofs = {}, {}
-    tables[SIZE], proofs[SIZE] = turn_theorems(out, SIZE, ("cosine", "sine"))
+
+    def turn(count, sines):
+        cosines, sine_table, cosine, sine = out.turn("cqt", count, sines)
+        return (cosines, sine_table), {"cosine": cosine, "sine": sine}
+
+    tables[SIZE], proofs[SIZE] = turn(SIZE, True)
     for b in range(COUNT):
         count = SIZE // 2**b - 1
-        tables[count], proofs[count] = turn_theorems(out, count, ("cosine",))
+        tables[count], proofs[count] = turn(count, False)
 
     for name, threshold_text in RECORDS.items():
         threshold = Fraction(float(threshold_text))

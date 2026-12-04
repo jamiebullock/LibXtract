@@ -17,11 +17,11 @@ half the count `N` of the values, the real part of the sum of each value
 real part is the sum of each value times the cosine of `2π m n / N` and the
 imaginary part the opposite of the sum of each value times the sine.
 
-A theorem about a record has a theorem for the cosine and one for the sine
-of each part `k` of a turn of `N`, which places it between two decimals by
-the Taylor enclosure of `Trigonometry.lean`, and `spectrum_within` carries
-those through the sums: the angle of `m n` parts is that of the remainder of
-`m n` after division by `N`, whole turns less.
+A theorem about a record takes the tables of `Turns.lean`, two rationals
+either side of the cosine and of the sine of each part `k` of a turn of `N`,
+and `spectrum_within` carries those through the sums: the angle of `m n`
+parts is that of the remainder of `m n` after division by `N`, whole turns
+less.
 
 The definition of `coherence`: the series is two frames of `M` values,
 each cut into segments of `L` values that start half a segment apart, each

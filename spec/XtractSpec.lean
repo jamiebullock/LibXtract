@@ -19,6 +19,7 @@ import XtractSpec.Eigenvalues
 import XtractSpec.Entropy
 import XtractSpec.Failsafe
 import XtractSpec.Filterbank
+import XtractSpec.Fixed
 import XtractSpec.Flatness
 import XtractSpec.Fourier
 import XtractSpec.Fractal
@@ -53,6 +54,7 @@ import XtractSpec.Stream
 import XtractSpec.Subframes
 import XtractSpec.Temporal
 import XtractSpec.Trigonometry
+import XtractSpec.Turns
 import XtractSpec.Window
 import XtractSpec.Records.Bands
 import XtractSpec.Records.Bark

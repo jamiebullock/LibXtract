@@ -65,10 +65,11 @@ from certificates import (
     lean,
     logarithm_of,
     pairs,
+    pi_bounds,
     square_root_of,
 )
 from lean_dct import exact_cosines, library_cosine
-from lean_fourier import stated_bounds, turn_tables
+from lean_fourier import stated_bounds
 
 POWERS = "thirty_two_powers_for_the_mel_filterbank"
 BINS_AT_44100 = "thirty_two_amplitudes_and_bins_at_44100_hz"
@@ -122,7 +123,7 @@ ENTROPIES = {
     "mmbses_of_six_filters_at_16000_hz": (COMPLEX, 64, 16000, 1, 0, 8000, 6),
 }
 # The bounds of pi of Trigonometry.lean
-PI_BOUNDS = (6 * Fraction(5235987755982988730771072305465838140328, 10**40), 6 * Fraction(5235987755982988730771072305465838140329, 10**40))
+PI_BOUNDS = pi_bounds()
 # The decimal places of the bounds of a root, and of each gain and energy
 PLACES = 40
 PAPER = "table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101"
@@ -324,21 +325,6 @@ def roundings_of(library, expected):
     ones, in roundings of the largest expected value."""
     largest = max(abs(Fraction(d)) for d in expected)
     return math.ceil(max(c.bound + Fraction(1, 10**45) for c in library) / (ROUNDING * largest))
-
-
-def cosine_theorems(out, turns, table):
-    """A theorem for the cosine of each part of a turn of `turns`, and the
-    list of their proofs."""
-    names = []
-    for j, bounds in enumerate(table):
-        name = f"mfcc_cosine_of_{turns}_{j}"
-        out.blocks.append(
-            f"theorem {name} :\n"
-            f"    Between (Real.cos (2 * Real.pi * ({j} : ℕ) / ({turns} : ℕ))) {Bounds.lean(bounds)} :=\n"
-            f"  between_cos_turn {DECIDE}\n"
-        )
-        names.append(name)
-    return " ".join(f"(.cons {name}" for name in names) + " .nil" + ")" * len(names)
 
 
 def logarithm_bounds(argument):
@@ -563,16 +549,12 @@ def main():
         arguments = arguments_of(size, rate, style, low, high, count)
         out.add("mel_spectrogram", series, theorem, expected, True, arguments, roundings, reason, False, name)
 
-    tables = {}
     for name, (series, size, rate, style, low, high, count) in CEPSTRA.items():
         rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
         roots, bounds, library = mel_parts(stored[series], size, rate, style, low, high, count)
         turns = 4 * count
         cosines = exact_cosines(turns)
-        if turns not in tables:
-            table, _ = turn_tables(turns)
-            tables[turns] = (table, cosine_theorems(out, turns, table))
-        table, proof = tables[turns]
+        table, proof = out.turn("mfcc", turns, sines=False)[::2]
         coefficients, exact, computed = cepstral_parts(bounds, library, table, cosines, count)
         expected, errors = stated_bounds(exact, coefficients)
         roundings = roundings_of(computed, expected)
@@ -692,10 +674,7 @@ def main():
         roots, bounds, library = gammatone_parts(stored[series], size, rate, low, high, count)
         turns = 4 * count
         cosines = exact_cosines(turns)
-        if turns not in tables:
-            table, _ = turn_tables(turns)
-            tables[turns] = (table, cosine_theorems(out, turns, table))
-        table, proof = tables[turns]
+        table, proof = out.turn("mfcc", turns, sines=False)[::2]
         coefficients, exact, computed = cepstral_parts(bounds, library, table, cosines, count)
         expected, errors = stated_bounds(exact, coefficients)
         roundings = roundings_of(computed, expected)
