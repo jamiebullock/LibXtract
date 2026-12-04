@@ -201,6 +201,19 @@ theorem map_cast_over (divisor : ℚ) (xs : List ℚ) :
     ((xs.map (· / divisor)).map (↑) : List ℝ) = (xs.map (↑)).map (((1 / divisor : ℚ) : ℝ) * ·) := by
   simp [List.map_map, Function.comp_def, div_eq_inv_mul]
 
+/-- A rational as a real: its numerator over its denominator. -/
+theorem cast_eq_num_over_den (q : ℚ) : (q : ℝ) = (q.num : ℝ) / ((q.den : ℤ) : ℝ) := by
+  rw [Int.cast_natCast]
+  exact Rat.cast_def q
+
+/-- Whole numbers over a whole number, as reals: the whole numbers times its reciprocal. -/
+theorem map_cast_over_whole (K : ℕ) (Xs : List ℤ) :
+    ((Xs.map fun X : ℤ => (X : ℚ) / K).map (↑) : List ℝ) =
+      (Xs.map (↑) : List ℝ).map ((1 / K : ℝ) * ·) := by
+  rw [List.map_map, List.map_map]
+  refine List.map_congr_left fun X _ => ?_
+  simp [Function.comp, div_eq_inv_mul]
+
 /-- A sign of `1` or `-1` times the square root of a rational is within a bound of a rational
 when the rational under the root is between the squares that the bound gives for the expected
 value times the sign. -/

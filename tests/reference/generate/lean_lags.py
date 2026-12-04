@@ -3,8 +3,9 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes two series, features of each against itself at every lag, and a
-theorem for every list of those values that Lean checks.
+"""Writes two series, features of each and of the series of
+lean_series.py against itself at every lag, and a theorem for every list of
+those values that Lean checks.
 
 usage: lean_lags.py
 
@@ -18,10 +19,16 @@ definition at its place, or within half a unit in its last place of it. This
 script only proposes the values; run `lake build` in spec to have them
 checked.
 
-A result is as long as its series, so the series are short. The first has
-eight multiples of 1/4 of both signs with a zero, on which the library's
-arithmetic is exact. The second repeats eight values of both signs between
--0.8 and 0.9 five times.
+A result is as long as its series, and the cost of one grows as the square
+of the count, so each feature takes the series of 256 values of
+lean_series.py: the record that varies nothing, one of both signs, one of a
+constant, one at each level, which gives the power of two that the expected
+values of the first record are each times, and one at the series of one
+value, the least count.
+
+The first series of this script has eight multiples of 1/4 of both signs
+with a zero, on which the library's arithmetic is exact. The second repeats
+eight values of both signs between -0.8 and 0.9 five times.
 
 `autocorrelation_fft` has the definition of `autocorrelation`, and records
 on the first series and on a third, which repeats the eight values of the
@@ -44,7 +51,17 @@ assumption that the tests on the three platforms check.
 import math
 from fractions import Fraction
 
-from certificates import ROUNDING, Certificates, transform_bounds
+from certificates import DECIDE, ROUNDING, Carried, Certificates, transform_bounds
+from lean_series import (
+    CONSTANT_256,
+    ONE_VALUE,
+    POSITIVE_256,
+    SCALE,
+    SCALED_DOWN_256,
+    SCALED_UP_256,
+    SIGNED_256,
+)
+from lean_series import SERIES as SHARED
 
 SHORT = "eight_quarters_of_both_signs"
 LONG = "tenths_of_both_signs_cycle"
@@ -59,8 +76,60 @@ SERIES = {
 TRANSFORMED = [SHORT, POWER]
 
 
-def all_doubles(values):
-    return all(Fraction(float(value)) == value for value in values)
+# For each feature: its definition in spec/XtractSpec/Lags.lean, the term of
+# its sum for a value and the value a lag after it, as the library computes
+# it, its level law, the power of the level that its values are times, and
+# what its evaluation in whole numbers takes after the power of two
+FEATURES = {
+    "autocorrelation": ("autocorrelation", lambda a, b: a * b, "autocorrelation_level", 2, ""),
+    "amdf": ("amdf", lambda a, b: abs(a - b), "amdf_level _ (by norm_num)", 1, " (by norm_num)"),
+    "asdf": ("asdf", lambda a, b: (a - b) * (a - b), "asdf_level", 2, ""),
+}
+# What a record at each series of lean_series.py varies
+VARIATIONS = {POSITIVE_256: "nothing", SIGNED_256: "sign", CONSTANT_256: "constant"}
+LEVELS = {
+    SCALED_UP_256: ("level_up", Fraction(2**SCALE)),
+    SCALED_DOWN_256: ("level_down", Fraction(1, 2**SCALE)),
+}
+
+
+def data(series):
+    return f"({series}.map (↑) : List ℝ)"
+
+
+def at_every_lag(out, feature, series, xs, **form):
+    """Adds the record of the feature at the series, and returns whether the
+    library's operations are exact. The library adds the terms of a lag in
+    order and divides the sum by the count of the values. Lean takes the
+    sums in whole numbers, at doubles that are each a whole number over the
+    power of two that the theorem names."""
+    definition, term, _, _, positive = FEATURES[feature]
+    n = len(xs)
+    carried = []
+    for lag in range(n):
+        total = Carried(0)
+        for a, b in zip(xs, xs[lag:]):
+            total = total + term(Carried(a), Carried(b))
+        carried.append(total / n)
+    values = [value.exact for value in carried]
+    assert values == [sum(term(a, b) for a, b in zip(xs, xs[lag:])) / n for lag in range(n)]
+    moved = max(value.bound for value in carried)
+    roundings = math.ceil(moved / (ROUNDING * max(abs(value) for value in values))) if moved else 0
+    power = max(x.denominator.bit_length() - 1 for x in xs)
+    out.wholes(
+        feature,
+        series,
+        f"{definition} {data(series)}",
+        f"{definition}_cast_whole _ (2 ^ {power}){positive} {DECIDE}",
+        values,
+        roundings,
+        "each term and each addition is exact, and each division gives the quotient itself, which is a double"
+        if roundings == 0
+        else "the rounding of each term, of each addition and of the division, carried through the library's "
+        f"operations from the exact values, moves a result by at most {roundings} times the rounding of the largest",
+        **form,
+    )
+    return roundings == 0
 
 
 def main():
@@ -69,12 +138,10 @@ def main():
     for series, (prefix, cycle, repeats) in SERIES.items():
         doubles[series] = out.series(series, prefix, cycle, repeats)
 
-    def data(series):
-        return f"({series}.map (↑) : List ℝ)"
-
     assert all((4 * value).denominator == 1 for value in doubles[SHORT])
     # Every result is as long as its series, so the test makes its context for the longest
-    longest = max(len(xs) for xs in doubles.values())
+    shared = [prefix + cycle * repeats for prefix, cycle, repeats in (SHARED[series] for series in VARIATIONS)]
+    longest = max(len(xs) for xs in list(doubles.values()) + shared)
     for series in TRANSFORMED:
         xs = doubles[series]
         n = len(xs)
@@ -101,62 +168,26 @@ def main():
             f"unit, and no library promises a bound)",
         )
 
-    for series in [SHORT, LONG]:
-        xs = doubles[series]
-        n = len(xs)
-        exact = series == SHORT
-
-        products = [[a * b for a, b in zip(xs, xs[lag:])] for lag in range(n)]
-        correlations = [sum(terms) / n for terms in products]
-        # The terms have both signs, and their magnitudes at any lag sum to
-        # at most the sum at lag zero, which is N times the largest result
-        assert all(sum(abs(term) for term in terms) <= n * correlations[0] for terms in products)
-        assert correlations[0] == max(abs(value) for value in correlations)
-        assert not exact or all_doubles(correlations)
-        out.vector(
-            "autocorrelation",
-            series,
-            f"autocorrelation {data(series)}",
-            "autocorrelation_cast _",
-            correlations,
-            0 if exact else n + 1,
-            "every value is a multiple of 1/4, so each product and each addition is exact, and the division by "
-            "8 gives the quotient itself, which is a double"
-            if exact
-            else "the product in every term and at most N - 1 additions, in a sum whose magnitudes are at most "
-            "those of the sum at lag zero, which gives the largest result; the division",
-        )
-
-        distances = [sum(abs(a - b) for a, b in zip(xs, xs[lag:])) / n for lag in range(n)]
-        assert not exact or all_doubles(distances)
-        out.vector(
-            "amdf",
-            series,
-            f"amdf {data(series)}",
-            "amdf_cast _",
-            distances,
-            0 if exact else n + 1,
-            "every value is a multiple of 1/4, so each difference and each addition is exact, and the division "
-            "by 8 gives the quotient itself, which is a double"
-            if exact
-            else "the difference in every term and at most N - 1 additions of terms of one sign; the division",
-        )
-
-        squares = [sum((a - b) ** 2 for a, b in zip(xs, xs[lag:])) / n for lag in range(n)]
-        assert not exact or all_doubles(squares)
-        out.vector(
-            "asdf",
-            series,
-            f"asdf {data(series)}",
-            "asdf_cast _",
-            squares,
-            0 if exact else n + 3,
-            "every value is a multiple of 1/4, so each difference, each square and each addition is exact, and "
-            "the division by 8 gives the quotient itself, which is a double"
-            if exact
-            else "the difference, which its square counts twice, and the square, in every term, and at most "
-            "N - 1 additions of terms of one sign; the division",
-        )
+    for feature, (definition, _, law, power, _) in FEATURES.items():
+        for series, varies in VARIATIONS.items():
+            xs = out.shared(series, *SHARED[series])
+            assert (min(xs) < 0 < max(xs)) == (varies == "sign")
+            with out.varying(varies):
+                # A difference of two values of the constant is 0 at every lag
+                flat = varies == "constant" and feature != "autocorrelation"
+                exact = at_every_lag(out, feature, series, xs, named=varies == "nothing", repeated=flat)
+            assert exact == (varies == "constant")
+        for series, (varies, level) in LEVELS.items():
+            out.shared(series, *SHARED[series])
+            with out.varying(varies):
+                call = f"{definition} {data(series)}"
+                out.level(feature, series, call, law, f"{feature}_{POSITIVE_256}", level, power)
+        with out.varying("count_least"):
+            exact = at_every_lag(out, feature, ONE_VALUE, out.shared(ONE_VALUE, *SHARED[ONE_VALUE]))
+        assert exact
+        with out.varying("count_small"):
+            exact = at_every_lag(out, feature, SHORT, doubles[SHORT]), at_every_lag(out, feature, LONG, doubles[LONG])
+        assert exact == (True, False)
 
     out.store("lags", "Lags", ["Lags"], "the features of a series against itself at every lag")
 

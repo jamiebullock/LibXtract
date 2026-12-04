@@ -180,4 +180,88 @@ theorem asdf_level (xs : List ℝ) (level : ℝ) :
     asdf (xs.map (level * ·)) = (asdf xs).map (level ^ 2 * ·) :=
   atEveryLag_scale _ _ _ (by intro a b; ring) xs
 
+/-!
+## Evaluation in whole numbers
+
+The values of a series of doubles are each a whole number over one power of two, `K`. A term
+of a sum is then a whole number over `K` or over its square, so each result is a sum of whole
+numbers over a whole number, which the kernel takes without the lowest terms of a fraction.
+-/
+
+/-- For each lag, the sum of the terms that `term` gives for each whole number and the one that
+lag after it. -/
+def sumsAtEveryLag (term : ℤ → ℤ → ℤ) (Xs : List ℤ) : List ℤ :=
+  (List.range Xs.length).map fun lag =>
+    ((Xs.zip (Xs.drop lag)).map fun pair => term pair.1 pair.2).sum
+
+theorem atEveryLag_whole (term : ℤ → ℤ → ℤ) (real : ℝ → ℝ → ℝ)
+    (same : ∀ A B : ℤ, real (A : ℝ) (B : ℝ) = ((term A B : ℤ) : ℝ)) (Xs : List ℤ) :
+    atEveryLag real (Xs.map (↑) : List ℝ) =
+      (sumsAtEveryLag term Xs).map fun S : ℤ => (S : ℝ) / (Xs.length : ℝ) := by
+  unfold atEveryLag sumsAtEveryLag
+  rw [List.length_map, List.map_map]
+  apply List.map_congr_left
+  intro lag _
+  simp only [Function.comp_apply]
+  rw [← List.map_drop, List.zip_map, List.map_map]
+  simp [Function.comp_def, same]
+
+/-- The autocorrelation of doubles that are each a whole number over `K`, from the sums of the
+products of the numerators of the doubles times `K`. -/
+theorem autocorrelation_cast_whole (xs : List ℚ) (K : ℕ)
+    (whole : xs = (xs.map fun x : ℚ => (x * K).num).map fun X : ℤ => (X : ℚ) / K) :
+    autocorrelation (xs.map (↑) : List ℝ) =
+      ((sumsAtEveryLag (fun A B => A * B) (xs.map fun x : ℚ => (x * K).num)).map
+        fun S : ℤ => ((S, (K : ℤ) ^ 2 * (xs.length : ℤ)) : ℤ × ℤ)).map
+          fun value => (value.1 : ℝ) / value.2 := by
+  generalize xs.map (fun x : ℚ => (x * K).num) = Xs at whole ⊢
+  subst whole
+  rw [map_cast_over_whole, autocorrelation_level]
+  unfold autocorrelation
+  rw [atEveryLag_whole (fun A B => A * B) _ (by intro A B; push_cast; rfl), List.map_map,
+    List.map_map]
+  refine List.map_congr_left fun S _ => ?_
+  simp only [Function.comp, List.length_map]
+  push_cast
+  ring
+
+/-- The squared differences of doubles that are each a whole number over `K`, from the sums of
+the squared differences of the numerators of the doubles times `K`. -/
+theorem asdf_cast_whole (xs : List ℚ) (K : ℕ)
+    (whole : xs = (xs.map fun x : ℚ => (x * K).num).map fun X : ℤ => (X : ℚ) / K) :
+    asdf (xs.map (↑) : List ℝ) =
+      ((sumsAtEveryLag (fun A B => (A - B) ^ 2) (xs.map fun x : ℚ => (x * K).num)).map
+        fun S : ℤ => ((S, (K : ℤ) ^ 2 * (xs.length : ℤ)) : ℤ × ℤ)).map
+          fun value => (value.1 : ℝ) / value.2 := by
+  generalize xs.map (fun x : ℚ => (x * K).num) = Xs at whole ⊢
+  subst whole
+  rw [map_cast_over_whole, asdf_level]
+  unfold asdf
+  rw [atEveryLag_whole (fun A B => (A - B) ^ 2) _ (by intro A B; push_cast; rfl), List.map_map,
+    List.map_map]
+  refine List.map_congr_left fun S _ => ?_
+  simp only [Function.comp, List.length_map]
+  push_cast
+  ring
+
+/-- The distances of doubles that are each a whole number over `K`, which is above zero, from
+the sums of the distances of the numerators of the doubles times `K`. -/
+theorem amdf_cast_whole (xs : List ℚ) (K : ℕ) (positive : 0 < K)
+    (whole : xs = (xs.map fun x : ℚ => (x * K).num).map fun X : ℤ => (X : ℚ) / K) :
+    amdf (xs.map (↑) : List ℝ) =
+      ((sumsAtEveryLag (fun A B => |A - B|) (xs.map fun x : ℚ => (x * K).num)).map
+        fun S : ℤ => ((S, (K : ℤ) * (xs.length : ℤ)) : ℤ × ℤ)).map
+          fun value => (value.1 : ℝ) / value.2 := by
+  have level : (0 : ℝ) < 1 / K := by positivity
+  generalize xs.map (fun x : ℚ => (x * K).num) = Xs at whole ⊢
+  subst whole
+  rw [map_cast_over_whole, amdf_level _ level]
+  unfold amdf
+  rw [atEveryLag_whole (fun A B => |A - B|) _ (by intro A B; push_cast; rfl), List.map_map,
+    List.map_map]
+  refine List.map_congr_left fun S _ => ?_
+  simp only [Function.comp, List.length_map]
+  push_cast
+  ring
+
 end XtractSpec
