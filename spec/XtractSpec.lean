@@ -49,6 +49,7 @@ import XtractSpec.Smoothness
 import XtractSpec.Spectra
 import XtractSpec.SpectralMoments
 import XtractSpec.SpectralShape
+import XtractSpec.Split
 import XtractSpec.Statistics
 import XtractSpec.Stream
 import XtractSpec.Subframes

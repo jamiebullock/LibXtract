@@ -45,9 +45,17 @@ def mul (a b : FixedBounds) : FixedBounds :=
 /-- The integers either side of two rationals at the scale. -/
 def ofBounds (b : ℚ × ℚ) : FixedBounds := (⌊b.1 * 2 ^ fixedBits⌋, ⌈b.2 * 2 ^ fixedBits⌉)
 
+/-- The two rationals that the integers stand for, over `count`. -/
+def overCount (count : ℕ) (a : FixedBounds) : ℚ × ℚ :=
+  ((a.1 : ℚ) / 2 ^ fixedBits / count, (a.2 : ℚ) / 2 ^ fixedBits / count)
+
 end FixedBounds
 
 namespace ComplexFixed
+
+def add (a b : ComplexFixed) : ComplexFixed := (FixedBounds.add a.1 b.1, FixedBounds.add a.2 b.2)
+
+def sub (a b : ComplexFixed) : ComplexFixed := (FixedBounds.sub a.1 b.1, FixedBounds.sub a.2 b.2)
 
 def mul (a b : ComplexFixed) : ComplexFixed :=
   (FixedBounds.sub (FixedBounds.mul a.1 b.1) (FixedBounds.mul a.2 b.2),
@@ -148,8 +156,27 @@ theorem fixed_ofBounds {x : ℝ} {b : ℚ × ℚ} (hx : Between x b) :
     exact Int.le_ceil _
   exact ⟨le_trans (Rat.cast_le.2 below) hx.1, le_trans hx.2 (Rat.cast_le.2 above)⟩
 
+theorem between_over {x : ℝ} {a : FixedBounds} (count : ℕ) (hx : Fixed x a) :
+    Between (x / (count : ℝ)) (FixedBounds.overCount count a) := by
+  have hc : (0 : ℝ) ≤ count := Nat.cast_nonneg _
+  refine ⟨?_, ?_⟩
+  · simp only [FixedBounds.overCount]; push_cast
+    exact div_le_div_of_nonneg_right (fixed_lower hx) hc
+  · simp only [FixedBounds.overCount]; push_cast
+    exact div_le_div_of_nonneg_right (fixed_upper hx) hc
+
 /-- The real part and the imaginary part of a complex number are between their bounds. -/
 def InFixed (z : ℂ) (b : ComplexFixed) : Prop := Fixed z.re b.1 ∧ Fixed z.im b.2
+
+theorem inFixed_add {z w : ℂ} {a b : ComplexFixed} (hz : InFixed z a) (hw : InFixed w b) :
+    InFixed (z + w) (ComplexFixed.add a b) :=
+  ⟨by rw [Complex.add_re]; exact fixed_add hz.1 hw.1,
+    by rw [Complex.add_im]; exact fixed_add hz.2 hw.2⟩
+
+theorem inFixed_sub {z w : ℂ} {a b : ComplexFixed} (hz : InFixed z a) (hw : InFixed w b) :
+    InFixed (z - w) (ComplexFixed.sub a b) :=
+  ⟨by rw [Complex.sub_re]; exact fixed_sub hz.1 hw.1,
+    by rw [Complex.sub_im]; exact fixed_sub hz.2 hw.2⟩
 
 theorem inFixed_mul {z w : ℂ} {a b : ComplexFixed} (hz : InFixed z a) (hw : InFixed w b) :
     InFixed (z * w) (ComplexFixed.mul a b) :=
@@ -158,5 +185,11 @@ theorem inFixed_mul {z w : ℂ} {a b : ComplexFixed} (hz : InFixed z a) (hw : In
 
 theorem inFixed_one : InFixed 1 ComplexFixed.one := by
   refine ⟨fixed_of ?_ ?_, fixed_of ?_ ?_⟩ <;> simp [ComplexFixed.one]
+
+theorem inFixed_ofReal (q : ℚ) : InFixed ((q : ℝ) : ℂ) (FixedBounds.ofBounds (q, q), (0, 0)) := by
+  refine ⟨fixed_ofBounds ?_, fixed_of ?_ ?_⟩
+  · simpa [Bounds.exactly] using between_exactly q
+  · simp
+  · simp
 
 end XtractSpec

@@ -549,14 +549,23 @@ def fixed_product(a, b):
     return min(products) >> FIXED_BITS, -((-max(products)) >> FIXED_BITS)
 
 
-def turn_tables(count):
-    """The two rationals that the kernel has either side of the cosine, and
-    of the sine, of each part of a turn of `count`: `turnCosines` and
-    `turnSines` of spec/XtractSpec/Turns.lean, by the same arithmetic.
-    Integers at the scale either side of the cosine and of the opposite of
-    the sine of one part come from their Taylor enclosures over the angles
-    that the bounds of π give, and each entry is the one before times
-    those."""
+def fixed_complex_product(a, b):
+    """`ComplexFixed.mul` of spec/XtractSpec/Fixed.lean: the bounds of the
+    real part and of the imaginary part of a product of two complex
+    numbers."""
+    first, second = fixed_product(a[0], b[0]), fixed_product(a[1], b[1])
+    third, fourth = fixed_product(a[0], b[1]), fixed_product(a[1], b[0])
+    return (first[0] - second[1], first[1] - second[0]), (third[0] + fourth[0], third[1] + fourth[1])
+
+
+def fixed_turns(count, length):
+    """The first `length` powers of the bounds of `e^{-2 pi i / count}`, as
+    the kernel has them: `powersFrom ComplexFixed.mul (fixedOneTurn count)`
+    of spec/XtractSpec/Turns.lean from 1, by the same arithmetic. Integers
+    at the scale either side of the cosine and of the opposite of the sine
+    of one part of the turn come from their Taylor enclosures over the
+    angles that the bounds of π give, and each power is the one before
+    times those."""
     assert count > 0
     below, above = pi_bounds()
     angles = (Fraction(2, count) * below, Fraction(2, count) * above)
@@ -568,16 +577,47 @@ def turn_tables(count):
         (math.floor(cosine[0] * scale), math.ceil(cosine[1] * scale)),
         (math.floor(-sine[1] * scale), math.ceil(-sine[0] * scale)),
     )
-    real, imaginary = (scale, scale), (0, 0)
-    cosines, sines = [], []
-    for _ in range(count):
-        cosines.append((Fraction(real[0], scale), Fraction(real[1], scale)))
-        sines.append((Fraction(-imaginary[1], scale), Fraction(-imaginary[0], scale)))
-        first, second = fixed_product(real, step[0]), fixed_product(imaginary, step[1])
-        third, fourth = fixed_product(real, step[1]), fixed_product(imaginary, step[0])
-        real = (first[0] - second[1], first[1] - second[0])
-        imaginary = (third[0] + fourth[0], third[1] + fourth[1])
-    return cosines, sines
+    powers = [((scale, scale), (0, 0))]
+    while len(powers) < length:
+        powers.append(fixed_complex_product(powers[-1], step))
+    return powers[:length]
+
+
+def turn_tables(count):
+    """The two rationals that the kernel has either side of the cosine, and
+    of the sine, of each part of a turn of `count`: `turnCosines` and
+    `turnSines` of spec/XtractSpec/Turns.lean."""
+    scale = 2**FIXED_BITS
+    turns = fixed_turns(count, count)
+    return (
+        [(Fraction(real[0], scale), Fraction(real[1], scale)) for real, _ in turns],
+        [(Fraction(-imaginary[1], scale), Fraction(-imaginary[0], scale)) for _, imaginary in turns],
+    )
+
+
+def fixed_spectrum_bounds(xs):
+    """The two rationals that the kernel has either side of each value of
+    the spectrum of the fractions `xs`, a power of two of them:
+    `fixedSpectrumBounds` of spec/XtractSpec/Split.lean, by the same
+    arithmetic. The transform of the values is that of the values at the
+    even places plus and minus each power of the root times that of the
+    values at the odd places."""
+    count = len(xs)
+    assert count >= 2 and count & (count - 1) == 0
+    scale = 2**FIXED_BITS
+
+    def transform(turns, values):
+        if len(values) == 1:
+            return values
+        even = transform(turns[::2], values[::2])
+        odd = [fixed_complex_product(turn, value) for turn, value in zip(turns, transform(turns[::2], values[1::2]))]
+        return [
+            ((e[0][0] + o[0][0], e[0][1] + o[0][1]), (e[1][0] + o[1][0], e[1][1] + o[1][1])) for e, o in zip(even, odd)
+        ] + [((e[0][0] - o[0][1], e[0][1] - o[0][0]), (e[1][0] - o[1][1], e[1][1] - o[1][0])) for e, o in zip(even, odd)]
+
+    values = [((math.floor(x * scale), math.ceil(x * scale)), (0, 0)) for x in xs]
+    bins = transform(fixed_turns(count, count // 2), values)[: count // 2]
+    return [(Fraction(z[part][0], scale) / count, Fraction(z[part][1], scale) / count) for part in (0, 1) for z in bins]
 
 
 def kernel_logarithm_ten(argument):
