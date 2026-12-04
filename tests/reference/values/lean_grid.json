@@ -9,10 +9,219 @@
   "records": [
     {
       "feature": "grid_moments",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "width": 32
+      },
+      "varies": "nothing",
+      "expected": [
+        5183.41,
+        79445.44,
+        80682.28,
+        1651792.58,
+        1222528.72,
+        1692221.0,
+        38726942.86,
+        25189845.6,
+        25505097.0,
+        39851020.06
+      ],
+      "tolerance": {
+        "relative": 7.67e-15,
+        "reason": "69 roundings, each within 2^-53 relatively: for a moment, at most three multiplications by a column in every term, the W - 1 additions along a row, at most three multiplications of the sum of a row by its row and the H - 1 additions of the rows: at most 68 roundings of the sum of the magnitudes of its terms, which is at most 68 of the largest moment; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.grid_moments_positive_1024_seed_1"
+    },
+    {
+      "feature": "grid_central_moments",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "width": 32
+      },
+      "varies": "nothing",
+      "expected": [
+        5183.41,
+        434142.8210973471,
+        -14077.922114592517,
+        436362.3459482464,
+        102037.01680502827,
+        -89562.7447235187,
+        6908.700308386009,
+        -73598.38584676248
+      ],
+      "tolerance": {
+        "relative": 7.54e-13,
+        "reason": "6791 roundings, each within 2^-53 relatively: the centre is a ratio of rounded sums and a deviation from it is a difference of rounded values; the bound that this, the products and the additions give for a moment, term by term from the exact values, is at most 6790 roundings of the largest moment; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.grid_central_moments_positive_1024_seed_1"
+    },
+    {
+      "feature": "grid_moments",
+      "data": "positive_1024_seed_1_times_65536",
+      "arguments": {
+        "width": 32
+      },
+      "varies": "level_up",
+      "expected": {
+        "times": 65536.0
+      },
+      "tolerance": {
+        "relative": 7.67e-15,
+        "reason": "69 roundings, each within 2^-53 relatively: for a moment, at most three multiplications by a column in every term, the W - 1 additions along a row, at most three multiplications of the sum of a row by its row and the H - 1 additions of the rows: at most 68 roundings of the sum of the magnitudes of its terms, which is at most 68 of the largest moment; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.grid_moments_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "grid_central_moments",
+      "data": "positive_1024_seed_1_times_65536",
+      "arguments": {
+        "width": 32
+      },
+      "varies": "level_up",
+      "expected": {
+        "times": 65536.0
+      },
+      "tolerance": {
+        "relative": 7.54e-13,
+        "reason": "6791 roundings, each within 2^-53 relatively: the centre is a ratio of rounded sums and a deviation from it is a difference of rounded values; the bound that this, the products and the additions give for a moment, term by term from the exact values, is at most 6790 roundings of the largest moment; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.grid_central_moments_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "grid_moments",
+      "data": "positive_1024_seed_1_over_65536",
+      "arguments": {
+        "width": 32
+      },
+      "varies": "level_down",
+      "expected": {
+        "times": 1.52587890625e-05
+      },
+      "tolerance": {
+        "relative": 7.67e-15,
+        "reason": "69 roundings, each within 2^-53 relatively: for a moment, at most three multiplications by a column in every term, the W - 1 additions along a row, at most three multiplications of the sum of a row by its row and the H - 1 additions of the rows: at most 68 roundings of the sum of the magnitudes of its terms, which is at most 68 of the largest moment; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.grid_moments_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "grid_central_moments",
+      "data": "positive_1024_seed_1_over_65536",
+      "arguments": {
+        "width": 32
+      },
+      "varies": "level_down",
+      "expected": {
+        "times": 1.52587890625e-05
+      },
+      "tolerance": {
+        "relative": 7.54e-13,
+        "reason": "6791 roundings, each within 2^-53 relatively: the centre is a ratio of rounded sums and a deviation from it is a difference of rounded values; the bound that this, the products and the additions give for a moment, term by term from the exact values, is at most 6790 roundings of the largest moment; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.grid_central_moments_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "grid_moments",
+      "data": "signed_1024_seed_2",
+      "arguments": {
+        "width": 32
+      },
+      "varies": "sign",
+      "expected": [
+        179.76000000000002,
+        -46.91000000000018,
+        2236.9700000000003,
+        -26615.690000000006,
+        13851.589999999997,
+        28280.47,
+        -1156414.0100000002,
+        102134.48999999989,
+        69683.36999999994,
+        440600.2100000001
+      ],
+      "tolerance": {
+        "relative": 2.45e-13,
+        "reason": "2204 roundings, each within 2^-53 relatively: for a moment, at most three multiplications by a column in every term, the W - 1 additions along a row, at most three multiplications of the sum of a row by its row and the H - 1 additions of the rows: at most 68 roundings of the sum of the magnitudes of its terms, which is at most 2203 of the largest moment; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.grid_moments_signed_1024_seed_2"
+    },
+    {
+      "feature": "grid_central_moments",
+      "data": "signed_1024_seed_2",
+      "arguments": {
+        "width": 32
+      },
+      "varies": "sign",
+      "expected": [
+        179.76000000000002,
+        -26627.93158934135,
+        14435.347580663105,
+        443.16035992434496,
+        -1177257.2151602807,
+        440879.618890286,
+        -282209.3876064302,
+        77642.73427358746
+      ],
+      "tolerance": {
+        "relative": 1.26e-11,
+        "reason": "112891 roundings, each within 2^-53 relatively: the centre is a ratio of rounded sums and a deviation from it is a difference of rounded values; the bound that this, the products and the additions give for a moment, term by term from the exact values, is at most 112890 roundings of the largest moment; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.grid_central_moments_signed_1024_seed_2"
+    },
+    {
+      "feature": "grid_moments",
+      "data": "constant_1024",
+      "arguments": {
+        "width": 32
+      },
+      "varies": "constant",
+      "expected": [
+        2816.0,
+        43648.0,
+        43648.0,
+        916608.0,
+        676544.0,
+        916608.0,
+        21649408.0,
+        14207424.0,
+        14207424.0,
+        21649408.0
+      ],
+      "tolerance": {
+        "relative": 7.55e-15,
+        "reason": "68 roundings, each within 2^-53 relatively: for a moment, at most three multiplications by a column in every term, the W - 1 additions along a row, at most three multiplications of the sum of a row by its row and the H - 1 additions of the rows: at most 68 roundings of the sum of the magnitudes of its terms, which is at most 68 of the largest moment; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.grid_moments_constant_1024"
+    },
+    {
+      "feature": "grid_central_moments",
+      "data": "constant_1024",
+      "arguments": {
+        "width": 32
+      },
+      "varies": "constant",
+      "expected": [
+        2816.0,
+        240064.0,
+        0.0,
+        240064.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 7.52e-13,
+        "reason": "6768 roundings, each within 2^-53 relatively: the centre is a ratio of rounded sums and a deviation from it is a difference of rounded values; the bound that this, the products and the additions give for a moment, term by term from the exact values, is at most 6768 roundings of the largest moment; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.grid_central_moments_constant_1024"
+    },
+    {
+      "feature": "grid_moments",
       "data": "grid_of_3_rows_of_4",
       "arguments": {
         "width": 4
       },
+      "varies": "count_small",
       "expected": [
         16.0,
         20.75,
@@ -37,6 +246,7 @@
       "arguments": {
         "width": 4
       },
+      "varies": "count_small",
       "expected": [
         16.0,
         17.33984375,
@@ -49,7 +259,7 @@
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: the values sum to 16, and every value that the library's operations give on the way, repeated in doubles, is the exact one; the expected value is exact"
+        "reason": "no rounding: every value that the library's operations give on the way, repeated in doubles, is the exact one; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.grid_central_moments_grid_of_3_rows_of_4"
     },
@@ -59,6 +269,7 @@
       "arguments": {
         "width": 32
       },
+      "varies": "count_small",
       "expected": [
         440.0,
         6688.0,
@@ -73,7 +284,7 @@
       ],
       "tolerance": {
         "relative": 7.44e-15,
-        "reason": "67 roundings, each within 2^-53 relatively: for a moment, at most three multiplications by a column in every term, the W - 1 additions along a row, at most three multiplications of the sum of a row by its row and the H - 1 additions of the rows, all of one sign; and the expected value"
+        "reason": "67 roundings, each within 2^-53 relatively: for a moment, at most three multiplications by a column in every term, the W - 1 additions along a row, at most three multiplications of the sum of a row by its row and the H - 1 additions of the rows: at most 66 roundings of the sum of the magnitudes of its terms, which is at most 66 of the largest moment; and the expected value"
       },
       "call": "theorem XtractSpec.Records.grid_moments_grid_of_30_rows_cycle"
     },
@@ -83,6 +294,7 @@
       "arguments": {
         "width": 32
       },
+      "varies": "count_small",
       "expected": [
         440.0,
         37470.4,
@@ -100,8 +312,124 @@
       "call": "theorem XtractSpec.Records.grid_central_moments_grid_of_30_rows_cycle"
     },
     {
+      "feature": "grid_moments",
+      "data": "one_value",
+      "arguments": {
+        "width": 1
+      },
+      "varies": "count_least",
+      "expected": [
+        1.25,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: every value is a multiple of 1/4 and every column and row is a whole number, so each product and each addition is exact; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.grid_moments_one_value"
+    },
+    {
+      "feature": "grid_central_moments",
+      "data": "one_value",
+      "arguments": {
+        "width": 1
+      },
+      "varies": "count_least",
+      "expected": [
+        1.25,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: every value that the library's operations give on the way, repeated in doubles, is the exact one; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.grid_central_moments_one_value"
+    },
+    {
+      "feature": "grid_moments",
+      "data": "positive_4096_seed_3",
+      "arguments": {
+        "width": 64
+      },
+      "varies": "count_large",
+      "expected": [
+        20601.35,
+        639182.03,
+        647091.72,
+        26953142.17,
+        20049102.12,
+        27333136.46,
+        1282626844.85,
+        845498804.52,
+        845172830.82,
+        1299354639.24
+      ],
+      "tolerance": {
+        "relative": 1.48e-14,
+        "reason": "133 roundings, each within 2^-53 relatively: for a moment, at most three multiplications by a column in every term, the W - 1 additions along a row, at most three multiplications of the sum of a row by its row and the H - 1 additions of the rows: at most 132 roundings of the sum of the magnitudes of its terms, which is at most 132 of the largest moment; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.grid_moments_positive_4096_seed_3"
+    },
+    {
+      "feature": "grid_central_moments",
+      "data": "positive_4096_seed_3",
+      "arguments": {
+        "width": 64
+      },
+      "varies": "count_large",
+      "expected": [
+        20601.35,
+        7121739.496149941,
+        -27708.340760658884,
+        7007881.363001094,
+        4451388.209546882,
+        615640.1060575636,
+        -1130444.111375471,
+        579059.2718543921
+      ],
+      "tolerance": {
+        "relative": 3e-12,
+        "reason": "27006 roundings, each within 2^-53 relatively: the centre is a ratio of rounded sums and a deviation from it is a difference of rounded values; the bound that this, the products and the additions give for a moment, term by term from the exact values, is at most 27005 roundings of the largest moment; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.grid_central_moments_positive_4096_seed_3"
+    },
+    {
+      "feature": "normalised_moments",
+      "data": "central_moments_above_zero",
+      "varies": "nothing",
+      "expected": [
+        0.19370092975206613,
+        0.004195506198347108,
+        0.17019679752066114,
+        0.0002956792882326046,
+        0.00015767099584038035,
+        7.655772701354716e-05,
+        2.3541070127034768e-05
+      ],
+      "tolerance": {
+        "relative": 3.34e-16,
+        "reason": "3 roundings, each within 2^-53 relatively: the two divisions by the sum, for a moment of the second order; the square root of the sum and the three divisions, for one of the third, which is smaller; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.normalised_moments_central_moments_above_zero"
+    },
+    {
       "feature": "normalised_moments",
       "data": "central_moments_of_a_sum_of_16",
+      "varies": "sign",
       "expected": [
         0.068359375,
         -0.0068359375,
@@ -120,6 +448,7 @@
     {
       "feature": "normalised_moments",
       "data": "central_moments_in_decimal",
+      "varies": "sign",
       "expected": [
         0.19370092975206613,
         -0.004195506198347108,
@@ -136,8 +465,47 @@
       "call": "theorem XtractSpec.Records.normalised_moments_central_moments_in_decimal"
     },
     {
+      "feature": "normalised_moments",
+      "data": "central_moments_of_4",
+      "varies": "constant",
+      "expected": [
+        0.25,
+        0.25,
+        0.25,
+        0.125,
+        0.125,
+        0.125,
+        0.125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the sum is 4 and its square root 2, and every moment is a multiple of a power of two, so each division is exact; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.normalised_moments_central_moments_of_4"
+    },
+    {
+      "feature": "hu_moments",
+      "data": "moments_above_zero",
+      "varies": "nothing",
+      "expected": [
+        0.3,
+        0.007076,
+        0.0011890000000000002,
+        0.006845,
+        1.6977437000000002e-05,
+        0.00016858400000000005,
+        -9.648715999999997e-06
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the rounding of each of the library's operations, carried through its expressions from the exact values, moves an invariant by at most 1 times the rounding of the largest invariant; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.hu_moments_moments_above_zero"
+    },
+    {
       "feature": "hu_moments",
       "data": "moments_in_powers_of_two",
+      "varies": "sign",
       "expected": [
         0.75,
         0.125,
@@ -156,6 +524,7 @@
     {
       "feature": "hu_moments",
       "data": "moments_in_decimal",
+      "varies": "sign",
       "expected": [
         0.3,
         0.007076,
@@ -170,6 +539,25 @@
         "reason": "2 roundings, each within 2^-53 relatively: the rounding of each of the library's operations, carried through its expressions from the exact values, moves an invariant by at most 1 times the rounding of the largest invariant; and the expected value"
       },
       "call": "theorem XtractSpec.Records.hu_moments_moments_in_decimal"
+    },
+    {
+      "feature": "hu_moments",
+      "data": "moments_of_a_quarter",
+      "varies": "constant",
+      "expected": [
+        0.5,
+        0.25,
+        0.5,
+        0.5,
+        0.25,
+        0.25,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: every moment is a small multiple of a power of two, and so is the exact result of each of the library's operations, which is then a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.hu_moments_moments_of_a_quarter"
     }
   ]
 }

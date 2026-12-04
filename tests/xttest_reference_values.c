@@ -2716,17 +2716,29 @@ static const xttest_reference_series series_grid_of_3_rows_of_4 = {.name = "grid
 static const double series_grid_of_30_rows_cycle_cycle[6] = {0.5, 0.050000000000000003, 0.80000000000000004, 0.20000000000000001, 0.90000000000000002, 0.29999999999999999};
 static const xttest_reference_series series_grid_of_30_rows_cycle = {.name = "grid_of_30_rows_cycle", .values = {.cycle = series_grid_of_30_rows_cycle_cycle, .cycle_count = 6, .repeats = 160}};
 
+static const double series_central_moments_above_zero_prefix[8] = {440.0, 37500.5, 812.25, 32950.099999999999, 1200.75, 640.29999999999995, 310.89999999999998, 95.599999999999994};
+static const xttest_reference_series series_central_moments_above_zero = {.name = "central_moments_above_zero", .values = {.prefix = series_central_moments_above_zero_prefix, .prefix_count = 8}};
+
 static const double series_central_moments_of_a_sum_of_16_prefix[8] = {16.0, 17.5, -1.75, 9.25, 5.5, 0.0, 1.25, -1.0};
 static const xttest_reference_series series_central_moments_of_a_sum_of_16 = {.name = "central_moments_of_a_sum_of_16", .values = {.prefix = series_central_moments_of_a_sum_of_16_prefix, .prefix_count = 8}};
 
 static const double series_central_moments_in_decimal_prefix[8] = {440.0, 37500.5, -812.25, 32950.099999999999, 1200.75, -640.29999999999995, 310.89999999999998, -95.599999999999994};
 static const xttest_reference_series series_central_moments_in_decimal = {.name = "central_moments_in_decimal", .values = {.prefix = series_central_moments_in_decimal_prefix, .prefix_count = 8}};
 
+static const double series_central_moments_of_4_cycle[1] = {4.0};
+static const xttest_reference_series series_central_moments_of_4 = {.name = "central_moments_of_4", .values = {.cycle = series_central_moments_of_4_cycle, .cycle_count = 1, .repeats = 8}};
+
+static const double series_moments_above_zero_prefix[7] = {0.19, 0.012999999999999999, 0.11, 0.041000000000000002, 0.023, 0.017000000000000001, 0.035999999999999997};
+static const xttest_reference_series series_moments_above_zero = {.name = "moments_above_zero", .values = {.prefix = series_moments_above_zero_prefix, .prefix_count = 7}};
+
 static const double series_moments_in_powers_of_two_prefix[7] = {0.5, 0.125, 0.25, 0.25, -0.125, 0.0625, -0.375};
 static const xttest_reference_series series_moments_in_powers_of_two = {.name = "moments_in_powers_of_two", .values = {.prefix = series_moments_in_powers_of_two_prefix, .prefix_count = 7}};
 
 static const double series_moments_in_decimal_prefix[7] = {0.19, 0.012999999999999999, 0.11, 0.041000000000000002, -0.023, 0.017000000000000001, -0.035999999999999997};
 static const xttest_reference_series series_moments_in_decimal = {.name = "moments_in_decimal", .values = {.prefix = series_moments_in_decimal_prefix, .prefix_count = 7}};
+
+static const double series_moments_of_a_quarter_cycle[1] = {0.25};
+static const xttest_reference_series series_moments_of_a_quarter = {.name = "moments_of_a_quarter", .values = {.cycle = series_moments_of_a_quarter_cycle, .cycle_count = 1, .repeats = 7}};
 
 static const double series_peaks_at_bins_4_8_and_12_prefix[64] = {
     0.01, 0.050000000000000003, 0.02, 0.29999999999999999, 1.0, 0.5, 0.040000000000000001, 0.25,
@@ -7668,37 +7680,98 @@ static const xttest_reference_record records_lean_fractal_large[3] = {
 
 static const xttest_reference_source source_lean_fractal_large = {.id = "lean_fractal_large", .name = "Theorems about the definitions of the Petrosian, the Katz and the Higuchi fractal dimension at a large count of values, checked by Lean", .level = 3, .record_count = 3, .records = records_lean_fractal_large};
 
-static const int arguments_lean_grid_0[] = {4};
+static const int arguments_lean_grid_0[] = {32};
 static const double expected_lean_grid_0[10] = {
+    5183.4099999999999, 79445.440000000002, 80682.279999999999, 1651792.5800000001, 1222528.72, 1692221.0, 38726942.859999999, 25189845.600000001,
+    25505097.0, 39851020.060000002};
+
+static const int arguments_lean_grid_1[] = {32};
+static const double expected_lean_grid_1[8] = {5183.4099999999999, 434142.82109734713, -14077.922114592517, 436362.34594824642, 102037.01680502827, -89562.744723518699, 6908.7003083860091, -73598.385846762481};
+static const int arguments_lean_grid_2[] = {32};
+static const int arguments_lean_grid_3[] = {32};
+static const int arguments_lean_grid_4[] = {32};
+static const int arguments_lean_grid_5[] = {32};
+static const int arguments_lean_grid_6[] = {32};
+static const double expected_lean_grid_6[10] = {
+    179.76000000000002, -46.910000000000181, 2236.9700000000003, -26615.690000000006, 13851.589999999997, 28280.470000000001, -1156414.0100000002, 102134.48999999989,
+    69683.369999999937, 440600.21000000008};
+
+static const int arguments_lean_grid_7[] = {32};
+static const double expected_lean_grid_7[8] = {179.76000000000002, -26627.931589341351, 14435.347580663105, 443.16035992434496, -1177257.2151602807, 440879.61889028602, -282209.38760643022, 77642.734273587455};
+static const int arguments_lean_grid_8[] = {32};
+static const double expected_lean_grid_8[10] = {
+    2816.0, 43648.0, 43648.0, 916608.0, 676544.0, 916608.0, 21649408.0, 14207424.0,
+    14207424.0, 21649408.0};
+
+static const int arguments_lean_grid_9[] = {32};
+static const double expected_lean_grid_9[8] = {2816.0, 240064.0, 0.0, 240064.0, 0.0, 0.0, 0.0, 0.0};
+static const int arguments_lean_grid_10[] = {4};
+static const double expected_lean_grid_10[10] = {
     16.0, 20.75, 17.5, 44.25, 21.0, 28.5, 107.75, 40.0,
     34.5, 50.5};
 
-static const int arguments_lean_grid_1[] = {4};
-static const double expected_lean_grid_1[8] = {16.0, 17.33984375, -1.6953125, 9.359375, 5.3880615234375, -4.001220703125, 1.24755859375, -1.1455078125};
-static const int arguments_lean_grid_2[] = {32};
-static const double expected_lean_grid_2[10] = {
+static const int arguments_lean_grid_11[] = {4};
+static const double expected_lean_grid_11[8] = {16.0, 17.33984375, -1.6953125, 9.359375, 5.3880615234375, -4.001220703125, 1.24755859375, -1.1455078125};
+static const int arguments_lean_grid_12[] = {32};
+static const double expected_lean_grid_12[10] = {
     440.0, 6688.0, 6386.5, 139128.0, 97088.5, 125661.0, 3253888.0, 2020998.5,
     1910477.0, 2780818.0};
 
-static const int arguments_lean_grid_3[] = {32};
-static const double expected_lean_grid_3[8] = {440.0, 37470.400000000001, 13.700000000000005, 32962.403977272726, 42.240000000000002, 1170.72, 32.095227272727271, -6.4602311466942153};
-static const double expected_lean_grid_4[7] = {0.068359375, -0.0068359375, 0.0361328125, 0.00537109375, 0.0, 0.001220703125, -0.0009765625};
-static const double expected_lean_grid_5[7] = {0.19370092975206613, -0.0041955061983471077, 0.17019679752066114, 0.00029567928823260459, -0.00015767099584038035, 7.6557727013547161e-05, -2.3541070127034768e-05};
-static const double expected_lean_grid_6[7] = {0.75, 0.125, 0.00390625, 0.34765625, -0.0127410888671875, -0.1162109375, 0.0013427734375};
-static const double expected_lean_grid_7[7] = {0.29999999999999999, 0.0070759999999999998, 0.0011890000000000002, 0.0068450000000000004, 1.6977437000000002e-05, -0.00018730399999999993, 9.6487159999999967e-06};
+static const int arguments_lean_grid_13[] = {32};
+static const double expected_lean_grid_13[8] = {440.0, 37470.400000000001, 13.700000000000005, 32962.403977272726, 42.240000000000002, 1170.72, 32.095227272727271, -6.4602311466942153};
+static const int arguments_lean_grid_14[] = {1};
+static const double expected_lean_grid_14[10] = {
+    1.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+    0.0, 0.0};
 
-static const xttest_reference_record records_lean_grid[8] = {
-    {.feature = XTRACT_GRID_MOMENTS, .series = &series_grid_of_3_rows_of_4, .arguments = arguments_lean_grid_0, .expected = {.prefix = expected_lean_grid_0, .prefix_count = 10}, .tolerance = 0.0},
-    {.feature = XTRACT_GRID_CENTRAL_MOMENTS, .series = &series_grid_of_3_rows_of_4, .arguments = arguments_lean_grid_1, .expected = {.prefix = expected_lean_grid_1, .prefix_count = 8}, .tolerance = 0.0},
-    {.feature = XTRACT_GRID_MOMENTS, .series = &series_grid_of_30_rows_cycle, .arguments = arguments_lean_grid_2, .expected = {.prefix = expected_lean_grid_2, .prefix_count = 10}, .tolerance = 7.4399999999999994e-15},
-    {.feature = XTRACT_GRID_CENTRAL_MOMENTS, .series = &series_grid_of_30_rows_cycle, .arguments = arguments_lean_grid_3, .expected = {.prefix = expected_lean_grid_3, .prefix_count = 8}, .tolerance = 7.1599999999999998e-13},
-    {.feature = XTRACT_NORMALISED_MOMENTS, .series = &series_central_moments_of_a_sum_of_16, .arguments = NULL, .expected = {.prefix = expected_lean_grid_4, .prefix_count = 7}, .tolerance = 0.0},
-    {.feature = XTRACT_NORMALISED_MOMENTS, .series = &series_central_moments_in_decimal, .arguments = NULL, .expected = {.prefix = expected_lean_grid_5, .prefix_count = 7}, .tolerance = 3.34e-16},
-    {.feature = XTRACT_HU_MOMENTS, .series = &series_moments_in_powers_of_two, .arguments = NULL, .expected = {.prefix = expected_lean_grid_6, .prefix_count = 7}, .tolerance = 0.0},
-    {.feature = XTRACT_HU_MOMENTS, .series = &series_moments_in_decimal, .arguments = NULL, .expected = {.prefix = expected_lean_grid_7, .prefix_count = 7}, .tolerance = 2.2300000000000002e-16},
+static const int arguments_lean_grid_15[] = {1};
+static const double expected_lean_grid_15[8] = {1.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+static const int arguments_lean_grid_16[] = {64};
+static const double expected_lean_grid_16[10] = {
+    20601.349999999999, 639182.03000000003, 647091.71999999997, 26953142.170000002, 20049102.120000001, 27333136.460000001, 1282626844.8499999, 845498804.51999998,
+    845172830.82000005, 1299354639.24};
+
+static const int arguments_lean_grid_17[] = {64};
+static const double expected_lean_grid_17[8] = {20601.349999999999, 7121739.4961499413, -27708.340760658884, 7007881.3630010942, 4451388.2095468817, 615640.10605756356, -1130444.1113754711, 579059.27185439214};
+static const double expected_lean_grid_18[7] = {0.19370092975206613, 0.0041955061983471077, 0.17019679752066114, 0.00029567928823260459, 0.00015767099584038035, 7.6557727013547161e-05, 2.3541070127034768e-05};
+static const double expected_lean_grid_19[7] = {0.068359375, -0.0068359375, 0.0361328125, 0.00537109375, 0.0, 0.001220703125, -0.0009765625};
+static const double expected_lean_grid_20[7] = {0.19370092975206613, -0.0041955061983471077, 0.17019679752066114, 0.00029567928823260459, -0.00015767099584038035, 7.6557727013547161e-05, -2.3541070127034768e-05};
+static const double expected_lean_grid_21[7] = {0.25, 0.25, 0.25, 0.125, 0.125, 0.125, 0.125};
+static const double expected_lean_grid_22[7] = {0.29999999999999999, 0.0070759999999999998, 0.0011890000000000002, 0.0068450000000000004, 1.6977437000000002e-05, 0.00016858400000000005, -9.6487159999999967e-06};
+static const double expected_lean_grid_23[7] = {0.75, 0.125, 0.00390625, 0.34765625, -0.0127410888671875, -0.1162109375, 0.0013427734375};
+static const double expected_lean_grid_24[7] = {0.29999999999999999, 0.0070759999999999998, 0.0011890000000000002, 0.0068450000000000004, 1.6977437000000002e-05, -0.00018730399999999993, 9.6487159999999967e-06};
+static const double expected_lean_grid_25[7] = {0.5, 0.25, 0.5, 0.5, 0.25, 0.25, 0.0};
+
+static const xttest_reference_record records_lean_grid[26] = {
+    {.feature = XTRACT_GRID_MOMENTS, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_grid_0, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_grid_0, .prefix_count = 10}, .tolerance = 7.6700000000000004e-15},
+    {.feature = XTRACT_GRID_CENTRAL_MOMENTS, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_grid_1, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_grid_1, .prefix_count = 8}, .tolerance = 7.5400000000000002e-13},
+    {.feature = XTRACT_GRID_MOMENTS, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_grid_2, .varies = XTTEST_VARIES_LEVEL_UP, .base = &records_lean_grid[0], .times = 65536.0, .tolerance = 7.6700000000000004e-15},
+    {.feature = XTRACT_GRID_CENTRAL_MOMENTS, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_grid_3, .varies = XTTEST_VARIES_LEVEL_UP, .base = &records_lean_grid[1], .times = 65536.0, .tolerance = 7.5400000000000002e-13},
+    {.feature = XTRACT_GRID_MOMENTS, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_grid_4, .varies = XTTEST_VARIES_LEVEL_DOWN, .base = &records_lean_grid[0], .times = 1.52587890625e-05, .tolerance = 7.6700000000000004e-15},
+    {.feature = XTRACT_GRID_CENTRAL_MOMENTS, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_grid_5, .varies = XTTEST_VARIES_LEVEL_DOWN, .base = &records_lean_grid[1], .times = 1.52587890625e-05, .tolerance = 7.5400000000000002e-13},
+    {.feature = XTRACT_GRID_MOMENTS, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_grid_6, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_grid_6, .prefix_count = 10}, .tolerance = 2.4500000000000002e-13},
+    {.feature = XTRACT_GRID_CENTRAL_MOMENTS, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_grid_7, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_grid_7, .prefix_count = 8}, .tolerance = 1.26e-11},
+    {.feature = XTRACT_GRID_MOMENTS, .series = &series_constant_1024, .arguments = arguments_lean_grid_8, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_grid_8, .prefix_count = 10}, .tolerance = 7.55e-15},
+    {.feature = XTRACT_GRID_CENTRAL_MOMENTS, .series = &series_constant_1024, .arguments = arguments_lean_grid_9, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_grid_9, .prefix_count = 8}, .tolerance = 7.5200000000000003e-13},
+    {.feature = XTRACT_GRID_MOMENTS, .series = &series_grid_of_3_rows_of_4, .arguments = arguments_lean_grid_10, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_grid_10, .prefix_count = 10}, .tolerance = 0.0},
+    {.feature = XTRACT_GRID_CENTRAL_MOMENTS, .series = &series_grid_of_3_rows_of_4, .arguments = arguments_lean_grid_11, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_grid_11, .prefix_count = 8}, .tolerance = 0.0},
+    {.feature = XTRACT_GRID_MOMENTS, .series = &series_grid_of_30_rows_cycle, .arguments = arguments_lean_grid_12, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_grid_12, .prefix_count = 10}, .tolerance = 7.4399999999999994e-15},
+    {.feature = XTRACT_GRID_CENTRAL_MOMENTS, .series = &series_grid_of_30_rows_cycle, .arguments = arguments_lean_grid_13, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_grid_13, .prefix_count = 8}, .tolerance = 7.1599999999999998e-13},
+    {.feature = XTRACT_GRID_MOMENTS, .series = &series_one_value, .arguments = arguments_lean_grid_14, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_grid_14, .prefix_count = 10}, .tolerance = 0.0},
+    {.feature = XTRACT_GRID_CENTRAL_MOMENTS, .series = &series_one_value, .arguments = arguments_lean_grid_15, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_grid_15, .prefix_count = 8}, .tolerance = 0.0},
+    {.feature = XTRACT_GRID_MOMENTS, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_grid_16, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_grid_16, .prefix_count = 10}, .tolerance = 1.4800000000000001e-14},
+    {.feature = XTRACT_GRID_CENTRAL_MOMENTS, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_grid_17, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_grid_17, .prefix_count = 8}, .tolerance = 3.0000000000000001e-12},
+    {.feature = XTRACT_NORMALISED_MOMENTS, .series = &series_central_moments_above_zero, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_grid_18, .prefix_count = 7}, .tolerance = 3.34e-16},
+    {.feature = XTRACT_NORMALISED_MOMENTS, .series = &series_central_moments_of_a_sum_of_16, .arguments = NULL, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_grid_19, .prefix_count = 7}, .tolerance = 0.0},
+    {.feature = XTRACT_NORMALISED_MOMENTS, .series = &series_central_moments_in_decimal, .arguments = NULL, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_grid_20, .prefix_count = 7}, .tolerance = 3.34e-16},
+    {.feature = XTRACT_NORMALISED_MOMENTS, .series = &series_central_moments_of_4, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_grid_21, .prefix_count = 7}, .tolerance = 0.0},
+    {.feature = XTRACT_HU_MOMENTS, .series = &series_moments_above_zero, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_grid_22, .prefix_count = 7}, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_HU_MOMENTS, .series = &series_moments_in_powers_of_two, .arguments = NULL, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_grid_23, .prefix_count = 7}, .tolerance = 0.0},
+    {.feature = XTRACT_HU_MOMENTS, .series = &series_moments_in_decimal, .arguments = NULL, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_grid_24, .prefix_count = 7}, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_HU_MOMENTS, .series = &series_moments_of_a_quarter, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_grid_25, .prefix_count = 7}, .tolerance = 0.0},
 };
 
-static const xttest_reference_source source_lean_grid = {.id = "lean_grid", .name = "Theorems about the definitions of the moments of a grid and the invariants of Hu, checked by Lean", .level = 3, .record_count = 8, .records = records_lean_grid};
+static const xttest_reference_source source_lean_grid = {.id = "lean_grid", .name = "Theorems about the definitions of the moments of a grid and the invariants of Hu, checked by Lean", .level = 3, .record_count = 26, .records = records_lean_grid};
 
 static const double arguments_lean_harmonic_product_0[] = {3.0};
 static const double expected_lean_harmonic_product_0[1] = {178.06373582358589};
