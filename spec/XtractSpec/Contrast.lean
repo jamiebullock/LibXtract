@@ -20,9 +20,10 @@ over the mean of its smallest, as many of each as a fraction of the count of
 its coefficients gives, and one at least.
 
 The ratio of the two means computes over ℚ, so the kernel has the ratio of
-each band of a record's spectrum. A theorem about a record has a theorem for
-the logarithm of each ratio, which the kernel places between two rationals
-by the bounds of `LogarithmBounds.lean`.
+each band of a record's spectrum, in one pass over the coefficients of the
+band from two of them that the theorem names. A theorem about a record has a
+theorem for the logarithm of each ratio, which the kernel places between two
+rationals by the bounds of `LogarithmBounds.lean`.
 
 A definition is the feature's only where the feature gives a result. The
 library gives none when a band has no bin, or when the mean of the smallest
@@ -133,6 +134,178 @@ theorem spectralContrast_within {qs : List ℚ} {bands : ℕ} {edge fraction : �
   refine eachWithin_of_between ?_ hd
   rw [List.forall₂_map_left_iff]
   exact h
+
+/-!
+## The ratio of a band in one pass
+
+Putting the coefficients of a band in order takes the kernel a time that grows as the square of
+their count. The sum of the smallest of them is the sum of those below one of them, and that
+coefficient for each of the rest of the count, which takes one pass. The sum of the largest is
+the sum of them all less the sum of the smallest of the others. A theorem about a record names
+the two coefficients of each band, and the kernel checks each by two counts.
+-/
+
+section Smallest
+
+variable {α : Type*} [Field α] [LinearOrder α]
+
+/-- The sum of the `count` smallest of the values, where at most `count` of them are below `v`
+and at least `count` are at most `v`: the sum of those below `v`, and `v` for each of the rest
+of the count. -/
+def smallestSum (values : List α) (count : ℕ) (v : α) : α :=
+  (values.filter fun x => decide (x < v)).sum +
+    ((count - values.countP fun x => decide (x < v) : ℕ) : α) * v
+
+/-- At most `count` of the values are below `v` and at least `count` are at most `v`. -/
+def PlacedAt (values : List α) (count : ℕ) (v : α) : Prop :=
+  values.countP (fun x => decide (x < v)) ≤ count ∧
+    count ≤ values.countP (fun x => decide (x ≤ v))
+
+instance (values : List α) (count : ℕ) (v : α) : Decidable (PlacedAt values count v) := by
+  unfold PlacedAt
+  infer_instance
+
+theorem sum_take_of_pairwise {s : List α} (hs : s.Pairwise (· ≤ ·)) {count : ℕ} {v : α}
+    (h : PlacedAt s count v) : (s.take count).sum = smallestSum s count v := by
+  obtain ⟨below, atMost⟩ := h
+  induction s generalizing count with
+  | nil =>
+    have : count = 0 := by simpa using atMost
+    subst this
+    simp [smallestSum]
+  | cons x t ih =>
+    obtain ⟨first, rest⟩ := List.pairwise_cons.mp hs
+    cases count with
+    | zero =>
+      have none : (x :: t).countP (fun y => decide (y < v)) = 0 := Nat.le_zero.mp below
+      have empty : (x :: t).filter (fun y => decide (y < v)) = [] :=
+        List.filter_eq_nil_iff.mpr (List.countP_eq_zero.mp none)
+      simp [smallestSum, empty, none]
+    | succ k =>
+      by_cases hx : x < v
+      · have below' : t.countP (fun y => decide (y < v)) ≤ k := by
+          simpa [List.countP_cons, hx] using below
+        have atMost' : k ≤ t.countP (fun y => decide (y ≤ v)) := by
+          simpa [List.countP_cons, hx.le] using atMost
+        have step := ih rest below' atMost'
+        simp only [smallestSum] at step ⊢
+        rw [List.take_succ_cons, List.sum_cons, step]
+        simp [hx]
+        ring
+      · have none : ∀ y ∈ t, ¬decide (y < v) = true := by
+          intro y hy
+          simpa using le_trans (not_lt.mp hx) (first y hy)
+        have zero : t.countP (fun y => decide (y < v)) = 0 := List.countP_eq_zero.mpr none
+        have empty : t.filter (fun y => decide (y < v)) = [] := List.filter_eq_nil_iff.mpr none
+        have hxv : x ≤ v := by
+          by_contra hnot
+          have : (x :: t).countP (fun y => decide (y ≤ v)) = 0 := by
+            apply List.countP_eq_zero.mpr
+            intro y hy
+            rcases List.mem_cons.mp hy with rfl | hy
+            · simpa using hnot
+            · simpa using lt_of_lt_of_le (not_le.mp hnot) (first y hy)
+          omega
+        have eq : x = v := le_antisymm hxv (not_lt.mp hx)
+        have atMost' : k ≤ t.countP (fun y => decide (y ≤ v)) := by
+          simpa [List.countP_cons, hxv] using atMost
+        have step := ih rest (by omega) atMost'
+        simp only [smallestSum] at step ⊢
+        rw [List.take_succ_cons, List.sum_cons, step]
+        simp [empty, zero, eq]
+        ring
+
+omit [Field α] in
+theorem placedAt_insertionSort {values : List α} {count : ℕ} {v : α}
+    (h : PlacedAt values count v) : PlacedAt (values.insertionSort (· ≤ ·)) count v := by
+  unfold PlacedAt
+  rw [(List.perm_insertionSort (· ≤ ·) values).countP_eq,
+    (List.perm_insertionSort (· ≤ ·) values).countP_eq]
+  exact h
+
+theorem sum_take_insertionSort {values : List α} {count : ℕ} {v : α}
+    (h : PlacedAt values count v) :
+    ((values.insertionSort (· ≤ ·)).take count).sum = smallestSum values count v := by
+  have perm := List.perm_insertionSort (· ≤ ·) values
+  rw [sum_take_of_pairwise (List.pairwise_insertionSort _ _) (placedAt_insertionSort h)]
+  unfold smallestSum
+  rw [(perm.filter _).sum_eq, perm.countP_eq]
+
+theorem sum_drop_insertionSort {values : List α} {count : ℕ} {v : α}
+    (h : PlacedAt values count v) :
+    ((values.insertionSort (· ≤ ·)).drop count).sum = values.sum - smallestSum values count v := by
+  rw [← sum_take_insertionSort h, ← (List.perm_insertionSort (· ≤ ·) values).sum_eq,
+    ← List.sum_take_add_sum_drop (values.insertionSort (· ≤ ·)) count]
+  ring
+
+end Smallest
+
+section InOnePass
+
+variable {α : Type*} [Field α] [LinearOrder α] [FloorRing α]
+
+/-- The ratio of a band from two of its coefficients: the largest of the smallest that are
+averaged, and the largest of those that are not among the largest averaged, or the smallest of
+all where every coefficient is. -/
+def contrastRatioAt (fraction : α) (coefficients : List α) (marks : α × α) : α :=
+  ((coefficients.sum - smallestSum coefficients
+        (coefficients.length - averagedCount fraction coefficients.length) marks.2) /
+      averagedCount fraction coefficients.length) /
+    (smallestSum coefficients (averagedCount fraction coefficients.length) marks.1 /
+      averagedCount fraction coefficients.length)
+
+/-- The two coefficients are where the counts of a band put them. -/
+def BandPlaced (fraction : α) (coefficients : List α) (marks : α × α) : Prop :=
+  PlacedAt coefficients (averagedCount fraction coefficients.length) marks.1 ∧
+    PlacedAt coefficients (coefficients.length - averagedCount fraction coefficients.length)
+      marks.2
+
+instance (fraction : α) (coefficients : List α) (marks : α × α) :
+    Decidable (BandPlaced fraction coefficients marks) := by
+  unfold BandPlaced
+  infer_instance
+
+theorem contrastRatio_eq_at {fraction : α} {coefficients : List α} {marks : α × α}
+    (h : BandPlaced fraction coefficients marks) :
+    contrastRatio fraction coefficients = contrastRatioAt fraction coefficients marks := by
+  unfold contrastRatio contrastRatioAt
+  rw [sum_take_insertionSort h.1, sum_drop_insertionSort h.2]
+
+/-- The ratio of each of the `bands + 1` bands, from the two coefficients given for each. -/
+def contrastRatiosAt (xs : List α) (bands : ℕ) (edge fraction : α) (marks : List (α × α)) :
+    List α :=
+  (List.range (bands + 1)).map fun j =>
+    contrastRatioAt fraction (bandCoefficients xs bands edge j) (marks.getD j (0, 0))
+
+/-- The two coefficients given for each band are where its counts put them. -/
+def BandsPlaced (xs : List α) (bands : ℕ) (edge fraction : α) (marks : List (α × α)) : Prop :=
+  ∀ j ∈ List.range (bands + 1),
+    BandPlaced fraction (bandCoefficients xs bands edge j) (marks.getD j (0, 0))
+
+instance (xs : List α) (bands : ℕ) (edge fraction : α) (marks : List (α × α)) :
+    Decidable (BandsPlaced xs bands edge fraction marks) := by
+  unfold BandsPlaced
+  infer_instance
+
+theorem contrastRatios_eq_at {xs : List α} {bands : ℕ} {edge fraction : α}
+    {marks : List (α × α)} (h : BandsPlaced xs bands edge fraction marks) :
+    contrastRatios xs bands edge fraction = contrastRatiosAt xs bands edge fraction marks :=
+  List.map_congr_left fun j hj => contrastRatio_eq_at (h j hj)
+
+end InOnePass
+
+/-- The contrast of each band is within its bound when the bounds of the logarithm of each
+ratio are, with the ratio of each band from the two coefficients given for it. -/
+theorem spectralContrast_within_at {qs : List ℚ} {bands : ℕ} {edge fraction : ℚ}
+    {marks : List (ℚ × ℚ)} {ratios : List ℚ} {bounds expected : List (ℚ × ℚ)}
+    (hp : BandsPlaced qs bands edge fraction marks)
+    (hr : contrastRatiosAt qs bands edge fraction marks = ratios)
+    (h : List.Forall₂ (fun (ratio : ℚ) (b : ℚ × ℚ) => Between (Real.log (ratio : ℝ)) b)
+      ratios bounds)
+    (hd : BoundsWithin bounds expected) :
+    EachWithin (spectralContrast (qs.map (↑) : List ℝ) bands (edge : ℝ) (fraction : ℝ))
+      expected :=
+  spectralContrast_within ((contrastRatios_eq_at hp).trans hr) h hd
 
 /-!
 ## Invariance

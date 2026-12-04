@@ -9,22 +9,49 @@
   "records": [
     {
       "feature": "spectral_contrast",
-      "data": "twelve_bins_100_hz_apart",
+      "data": "spectrum_512_bins_seed_4",
       "arguments": {
-        "bands": 2.0,
+        "bands": 5.0,
         "lower_edge": 200.0,
-        "fraction": 0.3
+        "fraction": 0.02
       },
+      "varies": "nothing",
       "expected": [
-        0.8109302162163288,
-        0.826678573184468,
-        1.9636097261547143
+        3.221453145882501,
+        1.617651510971489,
+        3.024481686839977,
+        2.2683204990199495,
+        5.721404076006021,
+        4.844412033034728
       ],
       "tolerance": {
         "relative": 7.78e-16,
         "reason": "7 roundings, each within 2^-53 relatively: at most 6 times the rounding of the largest contrast: the library's expressions carried from the coefficients of each band, through the two sums, the two means, their quotient and its logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
       },
-      "call": "theorem XtractSpec.Records.spectral_contrast_twelve_bins_100_hz_apart"
+      "call": "theorem XtractSpec.Records.spectral_contrast_spectrum_512_bins_seed_4"
+    },
+    {
+      "feature": "spectral_contrast",
+      "data": "flat_spectrum_512_bins",
+      "arguments": {
+        "bands": 5.0,
+        "lower_edge": 200.0,
+        "fraction": 0.02
+      },
+      "varies": "constant",
+      "expected": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the coefficients averaged at the two ends of each band are the same, so the library has one mean twice, a quotient of 1 and a logarithm of 0; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.spectral_contrast_flat_spectrum_512_bins"
     },
     {
       "feature": "spectral_contrast",
@@ -34,6 +61,7 @@
         "lower_edge": 200.0,
         "fraction": 0.02
       },
+      "varies": "count_small",
       "expected": [
         0.6190392084062235,
         0.0,
@@ -47,6 +75,355 @@
         "reason": "6 roundings, each within 2^-53 relatively: at most 5 times the rounding of the largest contrast: the library's expressions carried from the coefficients of each band, through the two sums, the two means, their quotient and its logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_contrast_twenty_four_bins_after_an_empty_element"
+    },
+    {
+      "feature": "spectral_contrast",
+      "data": "sixteen_bins_two_to_the_octave",
+      "arguments": {
+        "bands": 5.0,
+        "lower_edge": 200.0,
+        "fraction": 0.02
+      },
+      "varies": "count_small",
+      "expected": [
+        0.8472978603872036,
+        0.9954280524328789,
+        1.329135947279942,
+        1.4190841839428816,
+        0.8157495026522777,
+        1.7676619176489945
+      ],
+      "tolerance": {
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: at most 5 times the rounding of the largest contrast: the library's expressions carried from the coefficients of each band, through the two sums, the two means, their quotient and its logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_contrast_sixteen_bins_two_to_the_octave"
+    },
+    {
+      "feature": "spectral_contrast",
+      "data": "spectrum_2048_bins_seed_5",
+      "arguments": {
+        "bands": 5.0,
+        "lower_edge": 200.0,
+        "fraction": 0.02
+      },
+      "varies": "count_large",
+      "expected": [
+        2.6194791669209336,
+        6.211603589401893,
+        4.5058519847862275,
+        5.799092654460526,
+        5.092385944114948,
+        4.529539091180351
+      ],
+      "tolerance": {
+        "relative": 1.12e-15,
+        "reason": "10 roundings, each within 2^-53 relatively: at most 9 times the rounding of the largest contrast: the library's expressions carried from the coefficients of each band, through the two sums, the two means, their quotient and its logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_contrast_spectrum_2048_bins_seed_5"
+    },
+    {
+      "feature": "spectral_contrast",
+      "data": "spectrum_512_bins_seed_4_times_65536",
+      "arguments": {
+        "bands": 5.0,
+        "lower_edge": 200.0,
+        "fraction": 0.02
+      },
+      "varies": "level_up",
+      "expected": [
+        3.221453145882501,
+        1.617651510971489,
+        3.024481686839977,
+        2.2683204990199495,
+        5.721404076006021,
+        4.844412033034728
+      ],
+      "tolerance": {
+        "relative": 7.78e-16,
+        "reason": "7 roundings, each within 2^-53 relatively: at most 6 times the rounding of the largest contrast: the library's expressions carried from the coefficients of each band, through the two sums, the two means, their quotient and its logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_contrast_spectrum_512_bins_seed_4_times_65536"
+    },
+    {
+      "feature": "spectral_contrast",
+      "data": "spectrum_512_bins_seed_4_over_65536",
+      "arguments": {
+        "bands": 5.0,
+        "lower_edge": 200.0,
+        "fraction": 0.02
+      },
+      "varies": "level_down",
+      "expected": [
+        3.221453145882501,
+        1.617651510971489,
+        3.024481686839977,
+        2.2683204990199495,
+        5.721404076006021,
+        4.844412033034728
+      ],
+      "tolerance": {
+        "relative": 7.78e-16,
+        "reason": "7 roundings, each within 2^-53 relatively: at most 6 times the rounding of the largest contrast: the library's expressions carried from the coefficients of each band, through the two sums, the two means, their quotient and its logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_contrast_spectrum_512_bins_seed_4_over_65536"
+    },
+    {
+      "feature": "spectral_contrast",
+      "data": "six_bins_one_in_each_band",
+      "arguments": {
+        "bands": 5.0,
+        "lower_edge": 200.0,
+        "fraction": 0.02
+      },
+      "varies": "threshold",
+      "expected": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the coefficients averaged at the two ends of each band are the same, so the library has one mean twice, a quotient of 1 and a logarithm of 0; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.spectral_contrast_six_bins_one_in_each_band"
+    },
+    {
+      "feature": "spectral_contrast",
+      "data": "twelve_bins_one_of_the_least_coefficient",
+      "arguments": {
+        "bands": 5.0,
+        "lower_edge": 200.0,
+        "fraction": 0.02
+      },
+      "varies": "threshold",
+      "expected": [
+        0.8754687373538999,
+        0.9808292530117262,
+        652.9446440874685,
+        0.9614111671546246,
+        1.2992829841302609,
+        0.9886113934537811
+      ],
+      "tolerance": {
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: at most 4 times the rounding of the largest contrast: the library's expressions carried from the coefficients of each band, through the two sums, the two means, their quotient and its logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_contrast_twelve_bins_one_of_the_least_coefficient"
+    },
+    {
+      "feature": "spectral_contrast",
+      "data": "twelve_bins_100_hz_apart",
+      "arguments": {
+        "bands": 2.0,
+        "lower_edge": 200.0,
+        "fraction": 0.02
+      },
+      "varies": "setting",
+      "setting": "bands",
+      "expected": [
+        0.8109302162163288,
+        0.826678573184468,
+        2.367123614131617
+      ],
+      "tolerance": {
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: at most 5 times the rounding of the largest contrast: the library's expressions carried from the coefficients of each band, through the two sums, the two means, their quotient and its logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_contrast_twelve_bins_100_hz_apart"
+    },
+    {
+      "feature": "spectral_contrast",
+      "data": "sixteen_bins_two_to_the_octave",
+      "arguments": {
+        "bands": 1.0,
+        "lower_edge": 200.0,
+        "fraction": 0.02
+      },
+      "varies": "setting",
+      "setting": "bands",
+      "expected": [
+        0.8472978603872036,
+        2.181224235989778
+      ],
+      "tolerance": {
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: at most 5 times the rounding of the largest contrast: the library's expressions carried from the coefficients of each band, through the two sums, the two means, their quotient and its logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_contrast_sixteen_bins_two_to_the_octave_in_two_bands"
+    },
+    {
+      "feature": "spectral_contrast",
+      "data": "sixteen_bins_two_to_the_octave",
+      "arguments": {
+        "bands": 7.0,
+        "lower_edge": 200.0,
+        "fraction": 0.02
+      },
+      "varies": "setting",
+      "setting": "bands",
+      "expected": [
+        0.8472978603872036,
+        0.9954280524328789,
+        1.329135947279942,
+        1.4190841839428816,
+        0.8157495026522777,
+        0.9985288301111271,
+        0.49469624183610694,
+        1.239690886928015
+      ],
+      "tolerance": {
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: at most 5 times the rounding of the largest contrast: the library's expressions carried from the coefficients of each band, through the two sums, the two means, their quotient and its logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_contrast_sixteen_bins_two_to_the_octave_in_eight_bands"
+    },
+    {
+      "feature": "spectral_contrast",
+      "data": "sixteen_bins_two_to_the_octave",
+      "arguments": {
+        "bands": 5.0,
+        "lower_edge": 100.0,
+        "fraction": 0.02
+      },
+      "varies": "setting",
+      "setting": "lower_edge",
+      "expected": [
+        0.0,
+        0.0,
+        0.9954280524328789,
+        1.329135947279942,
+        1.4190841839428816,
+        2.005333569526114
+      ],
+      "tolerance": {
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: at most 5 times the rounding of the largest contrast: the library's expressions carried from the coefficients of each band, through the two sums, the two means, their quotient and its logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_contrast_sixteen_bins_two_to_the_octave_from_100_hz"
+    },
+    {
+      "feature": "spectral_contrast",
+      "data": "sixteen_bins_two_to_the_octave",
+      "arguments": {
+        "bands": 5.0,
+        "lower_edge": 400.0,
+        "fraction": 0.02
+      },
+      "varies": "setting",
+      "setting": "lower_edge",
+      "expected": [
+        1.3437347467010947,
+        1.329135947279942,
+        1.4190841839428816,
+        0.8157495026522777,
+        0.9985288301111271,
+        1.315676793905937
+      ],
+      "tolerance": {
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: at most 5 times the rounding of the largest contrast: the library's expressions carried from the coefficients of each band, through the two sums, the two means, their quotient and its logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_contrast_sixteen_bins_two_to_the_octave_from_400_hz"
+    },
+    {
+      "feature": "spectral_contrast",
+      "data": "eleven_bins_two_to_the_octave_from_the_least_edge",
+      "arguments": {
+        "bands": 5.0,
+        "lower_edge": 2.2250738585072014e-308,
+        "fraction": 0.02
+      },
+      "varies": "setting",
+      "setting": "lower_edge",
+      "expected": [
+        0.0,
+        1.4403615823901663,
+        0.5260930958967792,
+        0.4054651081081645,
+        1.5404450409471488,
+        1.2809338454620642
+      ],
+      "tolerance": {
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: at most 5 times the rounding of the largest contrast: the library's expressions carried from the coefficients of each band, through the two sums, the two means, their quotient and its logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_contrast_eleven_bins_two_to_the_octave_from_the_least_edge"
+    },
+    {
+      "feature": "spectral_contrast",
+      "data": "twenty_four_bins_after_an_empty_element",
+      "arguments": {
+        "bands": 5.0,
+        "lower_edge": 200.0,
+        "fraction": 0.0
+      },
+      "varies": "setting",
+      "setting": "fraction",
+      "expected": [
+        0.6190392084062235,
+        0.0,
+        1.504077396776274,
+        1.8870696490323797,
+        2.3307559699607423,
+        0.3158529494184772
+      ],
+      "tolerance": {
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: at most 5 times the rounding of the largest contrast: the library's expressions carried from the coefficients of each band, through the two sums, the two means, their quotient and its logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_contrast_twenty_four_bins_after_an_empty_element_at_a_fraction_of_0"
+    },
+    {
+      "feature": "spectral_contrast",
+      "data": "twenty_four_bins_after_an_empty_element",
+      "arguments": {
+        "bands": 5.0,
+        "lower_edge": 200.0,
+        "fraction": 0.35
+      },
+      "varies": "setting",
+      "setting": "fraction",
+      "expected": [
+        0.6190392084062235,
+        0.0,
+        1.504077396776274,
+        1.6964492894237302,
+        1.4679723921341579,
+        0.3158529494184772
+      ],
+      "tolerance": {
+        "relative": 7.78e-16,
+        "reason": "7 roundings, each within 2^-53 relatively: at most 6 times the rounding of the largest contrast: the library's expressions carried from the coefficients of each band, through the two sums, the two means, their quotient and its logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_contrast_twenty_four_bins_after_an_empty_element_at_a_fraction_of_0_35"
+    },
+    {
+      "feature": "spectral_contrast",
+      "data": "twenty_four_bins_after_an_empty_element",
+      "arguments": {
+        "bands": 5.0,
+        "lower_edge": 200.0,
+        "fraction": 1.0
+      },
+      "varies": "setting",
+      "setting": "fraction",
+      "expected": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the coefficients averaged at the two ends of each band are the same, so the library has one mean twice, a quotient of 1 and a logarithm of 0; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.spectral_contrast_twenty_four_bins_after_an_empty_element_at_a_fraction_of_1"
     }
   ]
 }

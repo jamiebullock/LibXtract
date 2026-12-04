@@ -311,7 +311,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_KULLBACK_LEIBLER_DIVERGENCE] = {.typical = 128, .large = 400, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_ITAKURA_SAITO_DIVERGENCE] = {.typical = 128, .large = 400, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_MODIFIED_KULLBACK_LEIBLER] = {.typical = 128, .large = 400, .required = COUNTS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
-    [XTRACT_SPECTRAL_CONTRAST] = {.exception = UNSTATED},
+    [XTRACT_SPECTRAL_CONTRAST] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_CHROMA] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_CQT] = {.exception = "its kernel is certified at one band to the octave, at the sizes of its records"},
     [XTRACT_PEARSON_CORRELATION] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(THRESHOLD)},
