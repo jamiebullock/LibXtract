@@ -1341,38 +1341,6 @@
         "reason": "no rounding: the result is the last value, which is above the mean and the threshold by more than the rounding of the N - 1 additions of the values, the division and the addition of the threshold, so the library compares as the definition does; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.peak_tenths_cycle_ending_at_its_peak_at_threshold_minus_0_25"
-    },
-    {
-      "feature": "decay_rate",
-      "data": "envelope_of_12_with_a_bump",
-      "arguments": {
-        "sample_rate": 8.0,
-        "threshold": 0.25
-      },
-      "expected": [
-        -1.3736105022789593
-      ],
-      "tolerance": {
-        "relative": 3.89e-15,
-        "reason": "35 roundings, each within 2^-53 relatively: at most 34 times the rounding of the result: no value is within two roundings of the threshold, so the library keeps the values that the definition keeps, and its expressions are carried from them through each quotient, sum, difference, product and logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.decay_rate_at_8_hz_envelope_of_12_with_a_bump"
-    },
-    {
-      "feature": "decay_rate",
-      "data": "envelope_of_12_with_a_bump",
-      "arguments": {
-        "sample_rate": 44100.0,
-        "threshold": 0.4
-      },
-      "expected": [
-        -6896.819435583506
-      ],
-      "tolerance": {
-        "relative": 7.55e-15,
-        "reason": "68 roundings, each within 2^-53 relatively: at most 67 times the rounding of the result: no value is within two roundings of the threshold, so the library keeps the values that the definition keeps, and its expressions are carried from them through each quotient, sum, difference, product and logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.decay_rate_at_44100_hz_envelope_of_12_with_a_bump"
     }
   ]
 }

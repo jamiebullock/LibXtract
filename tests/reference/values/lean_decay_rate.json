@@ -1,0 +1,201 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the decay rate of a series, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/DecayRate.lean; written by tests/reference/generate/lean_temporal.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "decay_rate",
+      "data": "positive_128_seed_23",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "threshold": 0.4
+      },
+      "varies": "nothing",
+      "expected": [
+        -11.432190669899985
+      ],
+      "tolerance": {
+        "relative": 1.08e-12,
+        "reason": "9665 roundings, each within 2^-53 relatively: at most 9664 times the rounding of the result: no value is within two roundings of the threshold, so the library keeps the values that the definition keeps, and its expressions are carried from them through each quotient, sum, difference, product and logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.decay_rate_positive_128_seed_23"
+    },
+    {
+      "feature": "decay_rate",
+      "data": "signed_128_seed_25",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "threshold": 0.4
+      },
+      "varies": "sign",
+      "expected": [
+        -91.41812852244543
+      ],
+      "tolerance": {
+        "relative": 9.38e-14,
+        "reason": "844 roundings, each within 2^-53 relatively: at most 843 times the rounding of the result: no value is within two roundings of the threshold, so the library keeps the values that the definition keeps, and its expressions are carried from them through each quotient, sum, difference, product and logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.decay_rate_signed_128_seed_25"
+    },
+    {
+      "feature": "decay_rate",
+      "data": "envelope_of_12_with_a_bump",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "threshold": 0.4
+      },
+      "varies": "count_small",
+      "expected": [
+        -6896.819435583506
+      ],
+      "tolerance": {
+        "relative": 7.55e-15,
+        "reason": "68 roundings, each within 2^-53 relatively: at most 67 times the rounding of the result: no value is within two roundings of the threshold, so the library keeps the values that the definition keeps, and its expressions are carried from them through each quotient, sum, difference, product and logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.decay_rate_envelope_of_12_with_a_bump"
+    },
+    {
+      "feature": "decay_rate",
+      "data": "positive_400_seed_24",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "threshold": 0.4
+      },
+      "varies": "count_large",
+      "expected": [
+        31.552061487841716
+      ],
+      "tolerance": {
+        "relative": 5.83e-13,
+        "reason": "5246 roundings, each within 2^-53 relatively: at most 5245 times the rounding of the result: no value is within two roundings of the threshold, so the library keeps the values that the definition keeps, and its expressions are carried from them through each quotient, sum, difference, product and logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.decay_rate_positive_400_seed_24"
+    },
+    {
+      "feature": "decay_rate",
+      "data": "positive_128_seed_23_times_65536",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "threshold": 0.4
+      },
+      "varies": "level_up",
+      "expected": [
+        -11.432190669899985
+      ],
+      "tolerance": {
+        "relative": 6.38e-12,
+        "reason": "57448 roundings, each within 2^-53 relatively: at most 57447 times the rounding of the result: no value is within two roundings of the threshold, so the library keeps the values that the definition keeps, and its expressions are carried from them through each quotient, sum, difference, product and logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.decay_rate_positive_128_seed_23_times_65536"
+    },
+    {
+      "feature": "decay_rate",
+      "data": "positive_128_seed_23_over_65536",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "threshold": 0.4
+      },
+      "varies": "level_down",
+      "expected": [
+        -11.432190669899985
+      ],
+      "tolerance": {
+        "relative": 4.56e-12,
+        "reason": "41022 roundings, each within 2^-53 relatively: at most 41021 times the rounding of the result: no value is within two roundings of the threshold, so the library keeps the values that the definition keeps, and its expressions are carried from them through each quotient, sum, difference, product and logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.decay_rate_positive_128_seed_23_over_65536"
+    },
+    {
+      "feature": "decay_rate",
+      "data": "four_values_two_above_the_threshold",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "threshold": 0.4
+      },
+      "varies": "threshold",
+      "expected": [
+        -14419.07860631694
+      ],
+      "tolerance": {
+        "relative": 6.22e-15,
+        "reason": "56 roundings, each within 2^-53 relatively: at most 55 times the rounding of the result: no value is within two roundings of the threshold, so the library keeps the values that the definition keeps, and its expressions are carried from them through each quotient, sum, difference, product and logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.decay_rate_four_values_two_above_the_threshold"
+    },
+    {
+      "feature": "decay_rate",
+      "data": "the_least_value_twice_after_zeros",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "threshold": 0.4
+      },
+      "varies": "threshold",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the two values kept are one value, so the library has their mean logarithm without rounding, a difference of 0 from it for each, and a result of 0; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.decay_rate_the_least_value_twice_after_zeros"
+    },
+    {
+      "feature": "decay_rate",
+      "data": "envelope_of_12_with_a_bump",
+      "arguments": {
+        "sample_rate": 8.0,
+        "threshold": 0.25
+      },
+      "varies": "setting",
+      "setting": "threshold",
+      "expected": [
+        -1.3736105022789593
+      ],
+      "tolerance": {
+        "relative": 3.89e-15,
+        "reason": "35 roundings, each within 2^-53 relatively: at most 34 times the rounding of the result: no value is within two roundings of the threshold, so the library keeps the values that the definition keeps, and its expressions are carried from them through each quotient, sum, difference, product and logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.decay_rate_envelope_of_12_with_a_bump_at_threshold_0_25"
+    },
+    {
+      "feature": "decay_rate",
+      "data": "envelope_of_12_with_a_bump",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "threshold": 0.0
+      },
+      "varies": "setting",
+      "setting": "threshold",
+      "expected": [
+        -9539.269715592683
+      ],
+      "tolerance": {
+        "relative": 8.11e-15,
+        "reason": "73 roundings, each within 2^-53 relatively: at most 72 times the rounding of the result: no value is within two roundings of the threshold, so the library keeps the values that the definition keeps, and its expressions are carried from them through each quotient, sum, difference, product and logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.decay_rate_envelope_of_12_with_a_bump_at_threshold_0_0"
+    },
+    {
+      "feature": "decay_rate",
+      "data": "envelope_of_7_with_its_peak_twice",
+      "arguments": {
+        "sample_rate": 44100.0,
+        "threshold": 0.9999999999999999
+      },
+      "varies": "setting",
+      "setting": "threshold",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the two values kept are one value, so the library has their mean logarithm without rounding, a difference of 0 from it for each, and a result of 0; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.decay_rate_envelope_of_7_with_its_peak_twice"
+    }
+  ]
+}

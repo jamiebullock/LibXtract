@@ -64,6 +64,7 @@ import XtractSpec.Records.Cooccurrence
 import XtractSpec.Records.Correlation
 import XtractSpec.Records.Cqt
 import XtractSpec.Records.Dct
+import XtractSpec.Records.DecayRate
 import XtractSpec.Records.Divergence
 import XtractSpec.Records.Eigenvalues
 import XtractSpec.Records.Entropy

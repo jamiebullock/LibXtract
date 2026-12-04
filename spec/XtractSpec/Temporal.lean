@@ -468,6 +468,23 @@ theorem decayRate_within {xs : List ℚ} {rate threshold d ε : ℚ} {terms : Li
   rw [decayRate_eq_weighted, decayWeights_cast, ht, List.map_map]
   exact within_of_bounds (between_weighted_logs h) hd
 
+/-- The decay rate is zero where the values it keeps are one value: the weights sum to zero. -/
+theorem decayRate_eq_zero_of_rat {xs : List ℚ} {rate threshold c : ℚ}
+    (h : ∀ t ∈ decayWeights xs rate threshold, t.2 = c)
+    (hs : ((decayWeights xs rate threshold).map Prod.fst).sum = 0) :
+    decayRate (xs.map (↑) : List ℝ) (rate : ℝ) (threshold : ℝ) = ((0 : ℚ) : ℝ) := by
+  rw [decayRate_eq_weighted, decayWeights_cast, List.map_map]
+  have each : ∀ t ∈ decayWeights xs rate threshold,
+      ((fun t : ℝ × ℝ => t.1 * Real.log t.2) ∘ fun t : ℚ × ℚ => ((t.1 : ℝ), (t.2 : ℝ))) t =
+        (t.1 : ℝ) * Real.log (c : ℝ) := by
+    intro t ht
+    simp [h t ht]
+  rw [List.map_congr_left each, List.sum_map_mul_right]
+  have weights : ((decayWeights xs rate threshold).map fun t => (t.1 : ℝ)).sum = 0 := by
+    have cast := congrArg (Rat.cast : ℚ → ℝ) hs
+    simpa [Rat.cast_list_sum, List.map_map, Function.comp_def] using cast
+  rw [weights, zero_mul, Rat.cast_zero]
+
 /-!
 ## The level law
 
