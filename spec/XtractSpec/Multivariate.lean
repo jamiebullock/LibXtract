@@ -81,19 +81,29 @@ noncomputable def correlationMatrix (xs : List ℝ) : List ℝ :=
   (List.range (Nat.sqrt xs.length * Nat.sqrt xs.length)).map fun (n : ℕ) =>
     correlationAt xs (Nat.sqrt xs.length) (n / Nat.sqrt xs.length) (n % Nat.sqrt xs.length)
 
-/-- The sign of a correlation and its square, which are 1 and 1 for a series with itself. -/
-def correlationSquareAt (qs : List ℚ) (rows i j : ℕ) : ℚ × ℚ :=
+/-- The rows of a square matrix of `rows` rows stored by rows. -/
+def rowsOf {α : Type*} (xs : List α) (rows : ℕ) : List (List α) :=
+  (List.range rows).map fun (i : ℕ) => (xs.drop (i * rows)).take rows
+
+/-- The value that a square matrix given as its rows has for the pair of `i` and `j` in its
+upper triangle. -/
+def upperOf {α : Type*} [Zero α] (matrix : List (List α)) (i j : ℕ) : α :=
+  (matrix.getD (min i j) []).getD (max i j) 0
+
+/-- The sign of a correlation and its square, which are 1 and 1 for a series with itself, from
+a matrix of covariances given as its rows. -/
+def correlationSquareAt (matrix : List (List ℚ)) (i j : ℕ) : ℚ × ℚ :=
   if i = j then (1, 1)
-  else (if 0 ≤ upperAt qs rows i j then 1 else -1,
-    upperAt qs rows i j ^ 2 / (upperAt qs rows i i * upperAt qs rows j j))
+  else (if 0 ≤ upperOf matrix i j then 1 else -1,
+    upperOf matrix i j ^ 2 / (upperOf matrix i i * upperOf matrix j j))
 
 /-- The two variances are above zero and the square of the covariance is at most their
-product, for two series. -/
-def CorrelationDefined (qs : List ℚ) (rows i j : ℕ) : Prop :=
-  i = j ∨ (0 < upperAt qs rows i i ∧ 0 < upperAt qs rows j j ∧
-    upperAt qs rows i j ^ 2 ≤ upperAt qs rows i i * upperAt qs rows j j)
+product, for two series of a matrix of covariances given as its rows. -/
+def CorrelationDefined (matrix : List (List ℚ)) (i j : ℕ) : Prop :=
+  i = j ∨ (0 < upperOf matrix i i ∧ 0 < upperOf matrix j j ∧
+    upperOf matrix i j ^ 2 ≤ upperOf matrix i i * upperOf matrix j j)
 
-instance (qs : List ℚ) (rows i j : ℕ) : Decidable (CorrelationDefined qs rows i j) := by
+instance (matrix : List (List ℚ)) (i j : ℕ) : Decidable (CorrelationDefined matrix i j) := by
   unfold CorrelationDefined
   infer_instance
 
@@ -146,27 +156,53 @@ theorem upperAt_cast (qs : List ℚ) (rows i j : ℕ) :
   unfold upperAt
   simpa using List.getD_map (f := ((↑) : ℚ → ℝ)) (l := qs) (n := min i j * rows + max i j) (d := 0)
 
-theorem correlationAt_eq_of_rat {qs : List ℚ} {rows i j : ℕ}
-    (h : CorrelationDefined qs rows i j) :
+theorem upperAt_eq_upperOf {α : Type*} [Zero α] (xs : List α) {rows i j : ℕ} (hi : i < rows)
+    (hj : j < rows) : upperAt xs rows i j = upperOf (rowsOf xs rows) i j := by
+  have hmin : min i j < rows := lt_of_le_of_lt (min_le_left i j) hi
+  have hmax : max i j < rows := max_lt hi hj
+  unfold upperAt upperOf rowsOf
+  simp only [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range hmin,
+    Option.map_some, Option.getD_some, List.getElem?_take_of_lt hmax, List.getElem?_drop]
+
+theorem correlationSquareAt_rows (qs : List ℚ) {rows i j : ℕ} (hi : i < rows) (hj : j < rows) :
+    correlationSquareAt (rowsOf qs rows) i j =
+      if i = j then (1, 1)
+      else (if 0 ≤ upperAt qs rows i j then 1 else -1,
+        upperAt qs rows i j ^ 2 / (upperAt qs rows i i * upperAt qs rows j j)) := by
+  rw [upperAt_eq_upperOf qs hi hj, upperAt_eq_upperOf qs hi hi, upperAt_eq_upperOf qs hj hj]
+  rfl
+
+theorem correlationDefined_rows (qs : List ℚ) {rows i j : ℕ} (hi : i < rows) (hj : j < rows)
+    (h : CorrelationDefined (rowsOf qs rows) i j) :
+    i = j ∨ (0 < upperAt qs rows i i ∧ 0 < upperAt qs rows j j ∧
+      upperAt qs rows i j ^ 2 ≤ upperAt qs rows i i * upperAt qs rows j j) := by
+  rw [upperAt_eq_upperOf qs hi hj, upperAt_eq_upperOf qs hi hi, upperAt_eq_upperOf qs hj hj]
+  exact h
+
+theorem correlationAt_eq_of_rat {qs : List ℚ} {rows i j : ℕ} (hi : i < rows) (hj : j < rows)
+    (h : CorrelationDefined (rowsOf qs rows) i j) :
     correlationAt (qs.map (↑) : List ℝ) rows i j =
-      ((correlationSquareAt qs rows i j).1 : ℝ) *
-        Real.sqrt ((correlationSquareAt qs rows i j).2 : ℝ) := by
-  unfold correlationAt correlationSquareAt
+      ((correlationSquareAt (rowsOf qs rows) i j).1 : ℝ) *
+        Real.sqrt ((correlationSquareAt (rowsOf qs rows) i j).2 : ℝ) := by
+  rw [correlationSquareAt_rows qs hi hj]
+  unfold correlationAt
   by_cases same : i = j
   · simp [same]
-  · rcases h with h | ⟨hu, hv, hone⟩
+  · rcases correlationDefined_rows qs hi hj h with h | ⟨hu, hv, hone⟩
     · exact absurd h same
     · simp only [same, ↓reduceIte, upperAt_cast]
       exact limited_quotient_eq_of_rat _ _ _ hu hv hone
 
 /-- The correlations are within the bounds of the expected values when every correlation is
-defined and its square is between the squares that its bound gives. -/
+defined and its square is between the squares that its bound gives. The matrix is taken as
+its rows, so that a value is found in its row. -/
 theorem correlationMatrix_within {qs : List ℚ} {expected : List (ℚ × ℚ)}
     (hdefined : ∀ n ∈ List.range (Nat.sqrt qs.length * Nat.sqrt qs.length),
-      CorrelationDefined qs (Nat.sqrt qs.length) (n / Nat.sqrt qs.length) (n % Nat.sqrt qs.length))
+      CorrelationDefined (rowsOf qs (Nat.sqrt qs.length)) (n / Nat.sqrt qs.length)
+        (n % Nat.sqrt qs.length))
     (hsquares : EachSignedSquareWithin
       ((List.range (Nat.sqrt qs.length * Nat.sqrt qs.length)).map fun (n : ℕ) =>
-        correlationSquareAt qs (Nat.sqrt qs.length) (n / Nat.sqrt qs.length)
+        correlationSquareAt (rowsOf qs (Nat.sqrt qs.length)) (n / Nat.sqrt qs.length)
           (n % Nat.sqrt qs.length)) expected) :
     EachWithin (correlationMatrix (qs.map (↑) : List ℝ)) expected := by
   refine eachWithin_signed_sqrt_of_rat ?_ hsquares
@@ -174,7 +210,13 @@ theorem correlationMatrix_within {qs : List ℚ} {expected : List (ℚ × ℚ)}
   rw [List.length_map, List.map_map]
   apply List.map_congr_left
   intro n hn
-  exact correlationAt_eq_of_rat (hdefined n hn)
+  have hrows : 0 < Nat.sqrt qs.length := by
+    rcases Nat.eq_zero_or_pos (Nat.sqrt qs.length) with none | some
+    · rw [none] at hn
+      simp at hn
+    · exact some
+  exact correlationAt_eq_of_rat (Nat.div_lt_of_lt_mul (List.mem_range.mp hn))
+    (Nat.mod_lt _ hrows) (hdefined n hn)
 
 /-!
 ## The level law
