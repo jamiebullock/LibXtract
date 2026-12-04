@@ -3049,6 +3049,7 @@ UTEST(decay_rate, rejects_bad_arguments)
     double negative_rate[] = {-1.0, 0.4};
     double zero_rate[] = {0.0, 0.4};
     double threshold_above_one[] = {1.0, 2.0};
+    double threshold_of_one[] = {1.0, 1.0};
     double good[] = {1.0, 0.4};
     double result = 1.0;
 
@@ -3062,6 +3063,9 @@ UTEST(decay_rate, rejects_bad_arguments)
     ASSERT_EQ(result, 0.0);
     result = 1.0;
     ASSERT_EQ(xtract_decay_rate(NULL, data, 2, threshold_above_one, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+    result = 1.0;
+    ASSERT_EQ(xtract_decay_rate(NULL, data, 2, threshold_of_one, &result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result, 0.0);
     result = 1.0;
     ASSERT_EQ(xtract_decay_rate(NULL, data, 0, good, &result), XTRACT_ARGUMENT_ERROR);

@@ -4318,16 +4318,6 @@ UTEST(spectral_contrast, a_band_with_no_bin_has_no_result_and_zeroes_the_output)
         ASSERT_EQ(result[n], 0.0);
 }
 
-UTEST(spectral_contrast, an_edge_of_zero_has_no_result)
-{
-    double data[] = {1.0, 2.0, 3.0, 4.0, 100.0, 200.0, 300.0, 400.0};
-    double argv[] = {1.0, 0.0, 0.0};
-    double result[2] = {-1.0, -1.0};
-    ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 8, argv, result), XTRACT_NO_RESULT);
-    ASSERT_EQ(result[0], 0.0);
-    ASSERT_EQ(result[1], 0.0);
-}
-
 UTEST(spectral_contrast, a_valley_that_is_not_positive_has_no_result)
 {
     double data[] = {0.0, 2.0, 3.0, 4.0, 100.0, 200.0, 300.0, 400.0};
@@ -4367,6 +4357,8 @@ UTEST(spectral_contrast, rejects_bad_arguments)
     ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 8, argv, result), XTRACT_ARGUMENT_ERROR);
     argv[0] = 1.0;
     argv[1] = -1.0;
+    ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 8, argv, result), XTRACT_ARGUMENT_ERROR);
+    argv[1] = 0.0;
     ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 8, argv, result), XTRACT_ARGUMENT_ERROR);
     argv[1] = NAN;
     ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 8, argv, result), XTRACT_ARGUMENT_ERROR);
