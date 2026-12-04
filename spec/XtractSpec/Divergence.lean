@@ -5,6 +5,7 @@
  -/
 import XtractSpec.Certificate
 import XtractSpec.Interval
+import XtractSpec.LogarithmBounds
 
 /-!
 # Divergences of two frames
@@ -34,10 +35,13 @@ only where the library gives a result, which is where the first frame has a
 coefficient above 0 and the second frame has one wherever the first does.
 
 The quotients compute over ℚ, so the kernel has those of a record's frames.
-A theorem about a record has a theorem for the logarithm of each, which the
-kernel places between two rationals by the bounds of `LogarithmBounds.lean`,
-and a lemma of the feature takes those to the bounds of the sum, which the
-kernel compares with the expected value.
+A theorem about a record of the Kullback-Leibler divergence has a theorem for
+the logarithm of each, which the kernel places between two rationals by the
+bounds of `LogarithmBounds.lean`, and a lemma of the feature takes those to
+the bounds of the sum, which the kernel compares with the expected value. The
+logarithms of the other two divergences sum to the logarithm of the product
+of their arguments, which the kernel takes, and a record has one theorem for
+that logarithm.
 -/
 
 namespace XtractSpec
@@ -89,18 +93,24 @@ theorem risingRatios_cast (offset : ℚ) (xs : List ℚ) :
   intro p _
   simp
 
-/-- The divergence is within a bound of an expected value when the sum of the bounds of the
-logarithms of the ratios is. -/
-theorem modifiedKullbackLeibler_within {xs ratios : List ℚ} {bounds : List (ℚ × ℚ)}
-    {offset d ε : ℚ} (hr : risingRatios offset xs = ratios)
-    (h : List.Forall₂ (fun (q : ℚ) (b : ℚ × ℚ) => Between (Real.log (q : ℝ)) b) ratios bounds)
-    (hd : d - ε ≤ (Bounds.sum bounds).1 ∧ (Bounds.sum bounds).2 ≤ d + ε) :
+/-- The logarithms of rationals above 0, as reals, sum to the logarithm of their product. -/
+theorem sum_log_cast {ratios : List ℚ} {product : ℚ} (positive : ∀ r ∈ ratios, 0 < r)
+    (hp : ratios.prod = product) :
+    ((ratios.map ((↑) : ℚ → ℝ)).map Real.log).sum = Real.log (product : ℝ) := by
+  rw [List.map_map, ← hp, ← sum_log_eq_log_prod positive]
+  rfl
+
+/-- The divergence is within a bound of an expected value when the bounds of the logarithm of
+the product of the ratios are: the logarithms of the ratios sum to that logarithm. -/
+theorem modifiedKullbackLeibler_within {xs : List ℚ} {bounds : ℚ × ℚ} {offset product d ε : ℚ}
+    (positive : ∀ r ∈ risingRatios offset xs, 0 < r)
+    (hp : (risingRatios offset xs).prod = product)
+    (h : Between (Real.log (product : ℝ)) bounds)
+    (hd : d - ε ≤ bounds.1 ∧ bounds.2 ≤ d + ε) :
     |modifiedKullbackLeibler (offset : ℝ) (xs.map (↑)) - (d : ℝ)| ≤ (ε : ℝ) := by
   unfold modifiedKullbackLeibler
-  rw [risingRatios_cast, hr, List.map_map]
-  apply within_of_bounds (between_sum _) hd
-  rw [List.forall₂_map_left_iff]
-  exact h
+  rw [risingRatios_cast, sum_log_cast positive hp]
+  exact within_of_bounds h hd
 
 /-!
 ## The Itakura-Saito divergence
@@ -138,36 +148,32 @@ theorem frameRatios_cast (xs : List ℚ) :
   intro p _
   simp
 
-/-- The sum of each quotient less its logarithm and less 1 is between the sum of the bounds of
-those terms. -/
-theorem between_ratio_terms {ratios : List ℚ} {bounds : List (ℚ × ℚ)}
-    (h : List.Forall₂ (fun (q : ℚ) (b : ℚ × ℚ) => Between (Real.log (q : ℝ)) b) ratios bounds) :
-    Between ((ratios.map fun (q : ℚ) => (q : ℝ) - Real.log (q : ℝ) - 1).sum)
-      (Bounds.sum ((ratios.zip bounds).map fun t => Bounds.sub (Bounds.exactly (t.1 - 1)) t.2)) := by
-  induction h with
-  | nil => simp [Between, Bounds.sum]
-  | @cons q b _ _ head _ ih =>
-    have term : Between ((q : ℝ) - Real.log (q : ℝ) - 1) (Bounds.sub (Bounds.exactly (q - 1)) b) := by
-      have := between_sub (between_exactly (q - 1)) head
-      have same : ((q - 1 : ℚ) : ℝ) - Real.log (q : ℝ) = (q : ℝ) - Real.log (q : ℝ) - 1 := by
-        push_cast
-        ring
-      rwa [same] at this
-    exact between_add term ih
-
-/-- The divergence is within a bound of an expected value when the sum of the bounds of its
-terms is. -/
-theorem itakuraSaitoDivergence_within {xs ratios : List ℚ} {bounds : List (ℚ × ℚ)} {d ε : ℚ}
-    (hr : frameRatios xs = ratios)
-    (h : List.Forall₂ (fun (q : ℚ) (b : ℚ × ℚ) => Between (Real.log (q : ℝ)) b) ratios bounds)
-    (hd : d - ε ≤
-        (Bounds.sum ((ratios.zip bounds).map fun t => Bounds.sub (Bounds.exactly (t.1 - 1)) t.2)).1 ∧
-      (Bounds.sum ((ratios.zip bounds).map fun t => Bounds.sub (Bounds.exactly (t.1 - 1)) t.2)).2 ≤
-        d + ε) :
+/-- The divergence is within a bound of an expected value when the sum of the quotients each
+less 1, less the bounds of the logarithm of the product of the quotients, is: the logarithms of
+the quotients sum to that logarithm. -/
+theorem itakuraSaitoDivergence_within {xs : List ℚ} {bounds : ℚ × ℚ} {product excess d ε : ℚ}
+    (positive : ∀ r ∈ frameRatios xs, 0 < r)
+    (hp : (frameRatios xs).prod = product)
+    (he : ((frameRatios xs).map (· - 1)).sum = excess)
+    (h : Between (Real.log (product : ℝ)) bounds)
+    (hd : d - ε ≤ (Bounds.sub (Bounds.exactly excess) bounds).1 ∧
+      (Bounds.sub (Bounds.exactly excess) bounds).2 ≤ d + ε) :
     |itakuraSaitoDivergence (xs.map (↑)) - (d : ℝ)| ≤ (ε : ℝ) := by
+  have split : ∀ l : List ℝ, (l.map fun r => r - Real.log r - 1).sum =
+      (l.map (· - 1)).sum - (l.map Real.log).sum := by
+    intro l
+    induction l with
+    | nil => simp
+    | cons x rest ih =>
+      simp only [List.map_cons, List.sum_cons, ih]
+      ring
+  have excess_cast : (((frameRatios xs).map ((↑) : ℚ → ℝ)).map (· - 1)).sum = (excess : ℝ) := by
+    rw [← he, Rat.cast_list_sum, List.map_map, List.map_map]
+    refine congrArg List.sum (List.map_congr_left fun r _ => ?_)
+    simp
   unfold itakuraSaitoDivergence
-  rw [frameRatios_cast, hr, List.map_map]
-  exact within_of_bounds (between_ratio_terms h) hd
+  rw [frameRatios_cast, split, excess_cast, sum_log_cast positive hp]
+  exact within_of_bounds (between_sub (between_exactly excess) h) hd
 
 /-!
 ## The Kullback-Leibler divergence

@@ -5,6 +5,7 @@
  -/
 import XtractSpec.Harmonics
 import XtractSpec.Interval
+import XtractSpec.LogarithmBounds
 import XtractSpec.Peaks
 import XtractSpec.Statistics
 
@@ -195,18 +196,6 @@ theorem fundamentalBin_cast (magnitudes : List ℚ) (chosen : ℕ) :
 theorem isMoved_cast (magnitudes : List ℚ) (k : ℕ) :
     IsMoved (magnitudes.map (↑) : List ℝ) k ↔ IsMoved magnitudes k := by
   simp only [IsMoved, getD_cast, Rat.cast_le, List.length_map]
-
-/-- The sum of the logarithms of rationals above zero is the logarithm of their product. -/
-theorem sum_log_eq_log_prod {qs : List ℚ} (positive : ∀ q ∈ qs, 0 < q) :
-    (qs.map fun q : ℚ => Real.log (q : ℝ)).sum = Real.log ((qs.prod : ℚ) : ℝ) := by
-  induction qs with
-  | nil => simp
-  | cons q rest ih =>
-    have first : (0 : ℝ) < (q : ℝ) := by exact_mod_cast positive q (by simp)
-    have others : (0 : ℝ) < ((rest.prod : ℚ) : ℝ) := by
-      exact_mod_cast List.prod_pos fun x hx => positive x (by simp [hx])
-    rw [List.map_cons, List.sum_cons, List.prod_cons, Rat.cast_mul,
-      Real.log_mul first.ne' others.ne', ih fun x hx => positive x (by simp [hx])]
 
 theorem harmonicScore_cast {magnitudes : List ℚ} (positive : 0 < highestValue magnitudes)
     (harmonics k : ℕ) :

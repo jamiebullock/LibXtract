@@ -211,7 +211,9 @@ typedef struct xttest_coverage_
  * data has no result there, and a record with a deviation just above 0
  * states the threshold. An amplitude has one sign. A level that a
  * histogram counts is a whole number from zero, which has one sign and no
- * other level */
+ * other level. The level law of the modified Kullback-Leibler divergence
+ * moves its offset with the data, so a record of it at another level would
+ * have a setting off its default */
 static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_MEAN] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_VARIANCE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
@@ -289,11 +291,11 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_HJORTH_MOBILITY] = {.exception = UNSTATED},
     [XTRACT_HJORTH_COMPLEXITY] = {.exception = UNSTATED},
     [XTRACT_TIME_REVERSAL_ASYMMETRY] = {.exception = UNSTATED},
-    [XTRACT_SPECTRAL_ENTROPY] = {.exception = UNSTATED},
+    [XTRACT_SPECTRAL_ENTROPY] = {.typical = 64, .large = 256, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_PETROSIAN_FRACTAL_DIMENSION] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_KATZ_FRACTAL_DIMENSION] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(SIGN)},
     [XTRACT_HIGUCHI_FRACTAL_DIMENSION] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN)},
-    [XTRACT_PERMUTATION_ENTROPY] = {.exception = UNSTATED},
+    [XTRACT_PERMUTATION_ENTROPY] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_LEMPEL_ZIV_COMPLEXITY] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_SAMPLE_ENTROPY] = {.typical = 256, .required = COUNTS_TO_THE_TYPICAL | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_APPROXIMATE_ENTROPY] = {.typical = 256, .required = COUNTS_TO_THE_TYPICAL | VARIES(SIGN) | VARIES(CONSTANT)},
@@ -306,9 +308,9 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_PEAK_ASYMMETRY] = {.exception = UNSTATED},
     [XTRACT_CROSS_CORRELATION] = {.typical = 256, .required = COUNTS_TO_THE_TYPICAL | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_CROSS_CORRELATION_LAG] = {.typical = 256, .required = COUNTS_TO_THE_TYPICAL | LEVELS | VARIES(SIGN) | VARIES(THRESHOLD)},
-    [XTRACT_KULLBACK_LEIBLER_DIVERGENCE] = {.exception = UNSTATED},
-    [XTRACT_ITAKURA_SAITO_DIVERGENCE] = {.exception = UNSTATED},
-    [XTRACT_MODIFIED_KULLBACK_LEIBLER] = {.exception = UNSTATED},
+    [XTRACT_KULLBACK_LEIBLER_DIVERGENCE] = {.typical = 128, .large = 400, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
+    [XTRACT_ITAKURA_SAITO_DIVERGENCE] = {.typical = 128, .large = 400, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
+    [XTRACT_MODIFIED_KULLBACK_LEIBLER] = {.typical = 128, .large = 400, .required = COUNTS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_SPECTRAL_CONTRAST] = {.exception = UNSTATED},
     [XTRACT_CHROMA] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_CQT] = {.exception = "its kernel is certified at one band to the octave, at the sizes of its records"},

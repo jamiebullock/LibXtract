@@ -4,18 +4,22 @@
 # SPDX-License-Identifier: Zlib
 
 """Writes the sample entropy and the approximate entropy of ten series each,
-three spectra with the spectral entropy of each, three series with the
-permutation entropy of each, and a theorem for each that Lean checks.
+the spectral entropy of nine lists of coefficients, the permutation entropy
+of ten series and of five more records at other settings, and a theorem for
+each that Lean checks.
 
 usage: lean_entropy.py
 
-The series and the spectra go to ../series, the values to
-../values/lean_entropy.json and the theorems to
-spec/XtractSpec/Records/Entropy.lean. Each is stored in decimal, and an
-entropy is that of the doubles nearest the stored values and nearest the
-tolerance, which is what the library is given: the theorems state each
-double as a fraction. This script only proposes the values; run `lake
-build` in spec to have them checked.
+The series and the spectra go to ../series. The values of the sample entropy
+and of the approximate entropy go to ../values/lean_entropy.json and their
+theorems to spec/XtractSpec/Records/Entropy.lean. Those of the spectral
+entropy go to ../values/lean_spectral_entropy.json and to
+SpectralEntropy.lean beside it, and those of the permutation entropy to
+../values/lean_permutation_entropy.json and to PermutationEntropy.lean. Each
+is stored in decimal, and an entropy is that of the doubles nearest the
+stored values and nearest the tolerance, which is what the library is given:
+the theorems state each double as a fraction. This script only proposes the
+values; run `lake build` in spec to have them checked.
 
 The sample entropy and the approximate entropy have the records of
 TEMPLATE_RECORDS, which gives what each varies. Those at the default
@@ -53,21 +57,35 @@ their own.
 The spectral entropy is that of the shares of the coefficients above 0,
 over the logarithm of the count of the coefficients. The script writes a
 theorem for the logarithm of each share and of the count, and the kernel
-carries their decimals through the products, the sum and the quotient. The
-first spectrum has 8 coefficients of which two are 0. The second has 6
-equal coefficients, whose entropy is 1. The third has one coefficient above
-0, the double 2, whose entropy is 0: the library's products and quotients
-by 2 round nothing, and its result is 0.
+carries their decimals through the products, the sum and the quotient. Its
+records are those of SPECTRAL_RECORDS, which gives what each varies: the
+seeded series of 64 values and of 256 values from lean_series.py, 64 equal
+coefficients and 6 equal ones, whose entropy is 1, 8 coefficients of which
+two are 0, two coefficients, the least count, and 8 coefficients of which
+one is above 0, the double 2, whose entropy is 0: the library's products and
+quotients by 2 round nothing, and its result is 0. The first series times a
+power of two up and down has the entropy of the first by the level law of
+the definition, and a tolerance of its own, since the library takes the
+logarithms of other values there.
 
 The permutation entropy is that of the shares of the windows that each
 ordinal pattern has, over the logarithm of the count of the patterns of the
-order. The kernel finds the patterns and counts them, and the script writes
-a theorem for the logarithm of each share and of the count of the patterns,
-as for the spectral entropy. The first series of 20 values has a record at
-the default order of 3 and delay of 1. The second, of 12 quarters, has one
-at an order of 4 and a delay of 2, where a window has two equal values,
-which are ordered by their places. The third only rises: every window has
-one pattern, whose share is 1, and the entropy is 0.
+order. A double is a whole number over a power of two: the kernel orders the
+whole numbers of each window, compares the rank of each with a list that the
+script writes, and counts the windows of each pattern in that list. The
+script writes a theorem for the logarithm of each share and of the count of
+the patterns, as for the spectral entropy. Its records are those of
+PATTERN_RECORDS, which gives what each varies. At the default order of 3 and
+delay of 1 they take the seeded series of 1024 values of one sign and of
+both, of 4096 values and of 64 values, 1024 values of one value, six values
+that only rise, twelve values with equal ones, and three values, the least
+count. Equal values are ordered by their places. Every window of the series
+of one value, of the rising one and of the three values has one pattern,
+whose share is 1, and the entropy is 0. The orders of 2 and of 4 and the
+delay of 2 have records at the first series, the order of 8 at the series
+of 64 values, and the delay of 3 at the twelve values. The first series
+times a power of two up and down has the entropy of the first by the level
+law of the definition, and the library counts the same windows there.
 
 The library compares each rounded difference of two values with the
 tolerance. The script asserts that every such comparison agrees with the
@@ -94,6 +112,7 @@ from fractions import Fraction
 from certificates import (
     DECIDE,
     ROUNDING,
+    UNLIMITED,
     Bounds,
     Carried,
     Certificates,
@@ -103,7 +122,23 @@ from certificates import (
     lean,
     logarithm_of,
 )
-from lean_series import CONSTANT_256, FEW_STEPS, SIGNED_STEPS, STEPS
+from lean_series import (
+    CONSTANT,
+    CONSTANT_64,
+    CONSTANT_256,
+    FEW_STEPS,
+    LARGE,
+    POSITIVE,
+    POSITIVE_64,
+    POSITIVE_256,
+    SCALED_DOWN,
+    SCALED_DOWN_64,
+    SCALED_UP,
+    SCALED_UP_64,
+    SIGNED,
+    SIGNED_STEPS,
+    STEPS,
+)
 from lean_series import SERIES as SHARED
 
 TENTHS = "twenty_tenths_for_templates"
@@ -116,12 +151,27 @@ SERIES = {
 MIXED = "eight_powers_two_of_0"
 FLAT = "six_equal_powers"
 SINGLE = "eight_powers_one_above_0"
+TWO = "two_powers"
 # A spectrum is a prefix, then a cycle taken a number of times
 SPECTRA = {
     MIXED: (["0.6", "0", "2.3", "0.15", "1.1", "0", "0.45", "3.2"], [], 0),
     FLAT: ([], ["0.7"], 6),
     SINGLE: (["0", "0", "2", "0", "0", "0", "0", "0"], [], 0),
+    TWO: (["0.6", "2.3"], [], 0),
 }
+# What each record of the spectral entropy varies, with its coefficients
+SPECTRAL_RECORDS = [
+    ("nothing", POSITIVE_64),
+    ("constant", CONSTANT_64),
+    ("count_small", MIXED),
+    ("count_small", FLAT),
+    ("count_least", TWO),
+    ("count_large", POSITIVE_256),
+    ("threshold", SINGLE),
+]
+# The coefficients of the first record times a power of two, with what the
+# record of each varies
+SPECTRAL_LEVELS = {SCALED_UP_64: "level_up", SCALED_DOWN_64: "level_down"}
 REPEATS = "sixteen_tenths_with_repeated_runs"
 WITHIN = "four_values_within_the_tolerance"
 FOUR = "four_values_for_templates"
@@ -152,9 +202,39 @@ LEAST = {"sample_entropy": WITHIN, "approximate_entropy": FOUR}
 # The series that have values exactly the tolerance of a record apart
 AT_THE_TOLERANCE = (QUARTERS, REPEATS)
 RISING = "six_rising_values_for_patterns"
-PATTERN_SERIES = {RISING: ["0.1", "0.2", "0.4", "0.7", "1.1", "1.6"]}
-# The order and the delay of the permutation entropy that each series has a record for
-WINDOWS = {TENTHS: (3, 1), QUARTERS: (4, 2), RISING: (3, 1)}
+TIES = "twelve_values_with_equal_ones_for_patterns"
+THREE = "three_values_for_patterns"
+PATTERN_SERIES = {
+    RISING: ["0.1", "0.2", "0.4", "0.7", "1.1", "1.6"],
+    TIES: ["0.5", "0.5", "0.2", "0.9", "0.5", "0.9", "0.4", "0.2", "0.7", "0.7", "0.1", "0.5"],
+    THREE: ["0.4", "0.1", "0.7"],
+}
+DEFAULT_ORDER, DEFAULT_DELAY = 3, 1
+GREATEST_ORDER = 8
+# What each record of the permutation entropy varies, with its setting, its
+# series, its order and its delay
+PATTERN_RECORDS = [
+    ("nothing", None, POSITIVE, DEFAULT_ORDER, DEFAULT_DELAY),
+    ("sign", None, SIGNED, DEFAULT_ORDER, DEFAULT_DELAY),
+    ("constant", None, CONSTANT, DEFAULT_ORDER, DEFAULT_DELAY),
+    ("count_small", None, POSITIVE_64, DEFAULT_ORDER, DEFAULT_DELAY),
+    ("count_small", None, RISING, DEFAULT_ORDER, DEFAULT_DELAY),
+    ("count_small", None, TIES, DEFAULT_ORDER, DEFAULT_DELAY),
+    ("count_least", None, THREE, DEFAULT_ORDER, DEFAULT_DELAY),
+    ("count_large", None, LARGE, DEFAULT_ORDER, DEFAULT_DELAY),
+    ("setting", "order", POSITIVE, 2, DEFAULT_DELAY),
+    ("setting", "order", POSITIVE, 4, DEFAULT_DELAY),
+    ("setting", "order", POSITIVE_64, GREATEST_ORDER, DEFAULT_DELAY),
+    ("setting", "delay", POSITIVE, DEFAULT_ORDER, 2),
+    ("setting", "delay", TIES, DEFAULT_ORDER, 3),
+]
+# The series of the first record times a power of two, with what the record
+# of each varies
+PATTERN_LEVELS = {SCALED_UP: "level_up", SCALED_DOWN: "level_down"}
+# The series made to have equal values in a window, and those whose windows
+# have one pattern
+WITH_EQUAL_VALUES = (TIES, CONSTANT)
+OF_ONE_PATTERN = (RISING, THREE, CONSTANT)
 LOG = (
     "a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an "
     "assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, "
@@ -329,70 +409,121 @@ def approximate_entropy(out, series, xs, length, tolerance, name, logarithms):
     )
 
 
-def spectral_entropy(out, series, xs, logarithms):
-    positive = [x for x in xs if x > 0]
-    total = sum(positive, Fraction(0))
-    shares = [x / total for x in positive]
-    n = len(xs)
-    proofs, bounds = [], []
-    named = {}
-    for share in shares:
-        # Equal shares have one theorem
-        if share not in named:
-            named[share] = out.logarithm(f"spectral_entropy_share_{len(named)}_{series}", share)
-        proof, pair = named[share]
-        proofs.append(proof)
-        bounds.append(pair)
-    if Fraction(n) not in logarithms:
-        logarithms[Fraction(n)] = out.logarithm(f"logarithm_of_{n}_over_1", Fraction(n))
-    count_proof, count_bounds = logarithms[Fraction(n)]
-    weighted = Bounds.sum(Bounds.mul(Bounds.exactly(share), pair) for share, pair in zip(shares, bounds))
+def logarithm(out, logarithms, fraction, name):
+    """The proof and the bounds of the logarithm of a share or of a count,
+    which has one theorem under `name` however often it occurs."""
+    if fraction not in logarithms:
+        logarithms[fraction] = out.logarithm(name, fraction)
+    return logarithms[fraction]
+
+
+def gather(out, name, shares, proved):
+    """Writes the theorem that the logarithm of each share is between its
+    bounds, from the theorem of each."""
+    chain = " ".join(f"(.cons {proof}" for proof, _ in proved) + " .nil" + ")" * len(proved)
+    # A chain of the logarithms of 64 shares or more takes more than Lean's default steps and depth of recursion
+    limit = f"set_option maxRecDepth {64 * len(shares)} in\n{UNLIMITED}" if len(shares) >= 64 else ""
+    out.blocks.append(
+        f"{limit}theorem {name}_logarithms :\n"
+        f"    List.Forall₂ (fun (p : ℚ) (b : ℚ × ℚ) => Between (Real.log (p : ℝ)) b)\n"
+        f"      [{', '.join(lean(share) for share in shares)}]\n"
+        f"      [{', '.join(Bounds.lean(pair) for _, pair in proved)}] :=\n"
+        f"  {chain}\n"
+    )
+
+
+def entropy_of_shares(shares, proved, count_bounds, count):
+    """The entropy of the shares over the logarithm of the count to 50
+    digits, the double nearest it, and the bound that the theorem states for
+    that double, which the bounds of the logarithms are asserted to give."""
+    weighted = Bounds.sum(Bounds.mul(Bounds.exactly(share), pair) for share, (_, pair) in zip(shares, proved))
     low, high = Bounds.unit(Bounds.div(Bounds.neg(weighted), count_bounds))
     with localcontext() as context:
         context.prec = 60
         value = -sum(
             (Decimal(p.numerator) / Decimal(p.denominator)) * (Decimal(p.numerator) / Decimal(p.denominator)).ln()
             for p in shares
-        ) / Decimal(n).ln()
+        ) / Decimal(count).ln()
     expected = float(value)
     bound = Fraction(0) if low == high else half_unit(expected)
     assert Fraction(expected) - bound <= low and high <= Fraction(expected) + bound
+    return value, expected, bound
+
+
+def spectral_tolerance(series, xs, value, expected):
+    """The roundings of the library's spectral entropy of the coefficients,
+    and the reason."""
+    positive = [x for x in xs if x > 0]
     # The library's expressions, in its order
     total_carried = Carried(0)
     weighted_log = Carried(0)
     for x in positive:
         total_carried = total_carried + x
         weighted_log = weighted_log + Carried(x) * logarithm_of(x)
-    library = (logarithm_of(total_carried) - weighted_log / total_carried) / logarithm_of(n)
+    library = (logarithm_of(total_carried) - weighted_log / total_carried) / logarithm_of(len(xs))
     assert abs(library.exact - Fraction(value)) < Fraction(1, 10**40)
-    assert (len(positive) == 1) == (series == SINGLE) and (len(set(xs)) == 1) == (series == FLAT)
+    assert (len(positive) == 1) == (series == SINGLE) and (len(set(xs)) == 1) == (series in (FLAT, CONSTANT_64))
     if series == SINGLE:
         # One coefficient of 2: its logarithm times 2, over 2, is that logarithm again
         assert positive == [2] and expected == 0
-        roundings = 0
-        reason = (
+        return 0, (
             "the one coefficient above 0 is 2: the product of its logarithm by 2 and the quotient of that by 2 "
             "are exact, and the difference of the logarithm from itself is 0"
         )
-    else:
-        roundings = math.ceil((library.bound + Fraction(1, 10**40)) / (ROUNDING * Fraction(expected)))
-        reason = (
-            f"at most {roundings} times the rounding of the result, which the library limits to the range from 0 "
-            f"to 1: its expressions carried from the coefficients, through each logarithm, product, sum, "
-            f"quotient and difference; {LOG}"
-        )
+    roundings = math.ceil((library.bound + Fraction(1, 10**40)) / (ROUNDING * Fraction(expected)))
+    return roundings, (
+        f"at most {roundings} times the rounding of the result, which the library limits to the range from 0 "
+        f"to 1: its expressions carried from the coefficients, through each logarithm, product, sum, "
+        f"quotient and difference; {LOG}"
+    )
 
-    def listed(values):
-        return "[" + ", ".join(values) + "]"
 
-    gathered = " ".join(f"(.cons {proof}" for proof in proofs) + " .nil" + ")" * len(proofs)
+def positive_shares(xs):
+    positive = [x for x in xs if x > 0]
+    return [x / sum(positive, Fraction(0)) for x in positive]
+
+
+def spectral_entropy(out, series, xs, logarithms):
+    """Adds the record of the spectral entropy of the coefficients, and
+    returns the double of the record and its bound."""
+    shares = positive_shares(xs)
+    n = len(xs)
+    names = {share: f"spectral_entropy_{series}_share_{place}" for place, share in enumerate(dict.fromkeys(shares))}
+    proved = [logarithm(out, logarithms, share, names[share]) for share in shares]
+    count_proof, count_bounds = logarithm(out, logarithms, Fraction(n), f"spectral_entropy_logarithm_of_{n}")
+    value, expected, bound = entropy_of_shares(shares, proved, count_bounds, n)
+    roundings, reason = spectral_tolerance(series, xs, value, expected)
+    gather(out, f"spectral_entropy_{series}", shares, proved)
     theorem = (
         f"|spectralEntropy ({series}.map (↑) : List ℝ) - {cast(expected)}| ≤ {cast(bound)} :=\n"
-        f"  spectralEntropy_within (n := {n})\n"
-        f"    (fractions := {listed(lean(share) for share in shares)})\n"
-        f"    (bounds := {listed(Bounds.lean(pair) for pair in bounds)})\n"
-        f"    (count := {Bounds.lean(count_bounds)})\n"
-        f"    {DECIDE} {DECIDE}\n    {gathered}\n    {count_proof} {DECIDE} {DECIDE}"
+        f"  spectralEntropy_within (n := {n}) (count := {Bounds.lean(count_bounds)})\n"
+        f"    {DECIDE} {DECIDE} spectral_entropy_{series}_logarithms\n"
+        f"    {count_proof} {DECIDE} {DECIDE}"
+    )
+    limit = f"set_option maxRecDepth {64 * n} in\n" if n >= 64 else ""
+    out.add("spectral_entropy", series, theorem, expected, True, None, roundings, reason, bound == 0, None, limit)
+    return expected, bound
+
+
+def spectral_entropy_at_a_level(out, series, xs, base, of):
+    """Adds the record of the spectral entropy of the coefficients of
+    `base` times a power of two: by the level law it is the entropy of
+    those coefficients, whose record states the double and the bound `of`."""
+    expected, bound = of
+    shares = positive_shares(xs)
+    assert shares == positive_shares([Fraction(float(value)) for value in SHARED[base][0]])
+    with localcontext() as context:
+        context.prec = 60
+        value = -sum(
+            (Decimal(p.numerator) / Decimal(p.denominator)) * (Decimal(p.numerator) / Decimal(p.denominator)).ln()
+            for p in shares
+        ) / Decimal(len(xs)).ln()
+    assert expected == float(value)
+    roundings, reason = spectral_tolerance(series, xs, value, expected)
+    rewrite = "map_cast_times" if xs[0] > 1 else "map_cast_over"
+    theorem = (
+        f"|spectralEntropy ({series}.map (↑) : List ℝ) - {cast(expected)}| ≤ {cast(bound)} :=\n"
+        f"  by rw [{series}, {rewrite}, spectralEntropy_level _ (by norm_num)]; exact spectral_entropy_{base}"
     )
     out.add("spectral_entropy", series, theorem, expected, True, None, roundings, reason, bound == 0)
 
@@ -415,50 +546,47 @@ def library_code(places):
     return code
 
 
-def permutation_entropy(out, series, xs, logarithms):
-    order, delay = WINDOWS[series]
+def ranks_of(places):
+    """The rank of the value at each place of a window from its places in
+    ascending order of the values."""
+    ranks = [0] * len(places)
+    for rank, place in enumerate(places):
+        ranks[place] = rank
+    return ranks
+
+
+def permutation_entropy(out, series, xs, order, delay, name, logarithms):
+    """Adds the record of the permutation entropy of the series under
+    `name`, and returns the double of the record, its bound, its roundings
+    and the reason."""
     count = len(xs) - (order - 1) * delay
     windows = [[xs[t + k * delay] for k in range(order)] for t in range(count)]
-    # The windows of each pattern, the patterns in the order in which they first occur
-    occurrences = {}
-    for window in windows:
-        places = tuple(sorted_places(window))
-        occurrences[places] = occurrences.get(places, 0) + 1
-    assert any(len(set(window)) < order for window in windows) == (series == QUARTERS)
-    assert (len(occurrences) == 1) == (series == RISING)
-    shares = [Fraction(occurrence, count) for occurrence in occurrences.values()]
+    places = [tuple(sorted_places(window)) for window in windows]
+    occurrences, last = {}, {}
+    for t, pattern in enumerate(places):
+        occurrences[pattern] = occurrences.get(pattern, 0) + 1
+        last[pattern] = t
+    assert series not in WITH_EQUAL_VALUES or any(len(set(window)) < order for window in windows)
+    assert (len(occurrences) == 1) == (series in OF_ONE_PATTERN)
+    # The definition lists the share of each pattern in the order of the last window of each
+    shares = [Fraction(occurrences[pattern], count) for pattern in sorted(last, key=last.get)]
     patterns = math.factorial(order)
-    proofs, bounds = [], []
-    named = {}
-    for share in shares:
-        # Equal shares have one theorem
-        if share not in named:
-            named[share] = out.logarithm(f"permutation_entropy_share_{len(named)}_{series}", share)
-        proof, pair = named[share]
-        proofs.append(proof)
-        bounds.append(pair)
-    if Fraction(patterns) not in logarithms:
-        logarithms[Fraction(patterns)] = out.logarithm(f"logarithm_of_{patterns}_over_1", Fraction(patterns))
-    count_proof, count_bounds = logarithms[Fraction(patterns)]
-    weighted = Bounds.sum(Bounds.mul(Bounds.exactly(share), pair) for share, pair in zip(shares, bounds))
-    low, high = Bounds.unit(Bounds.div(Bounds.neg(weighted), count_bounds))
-    with localcontext() as context:
-        context.prec = 60
-        value = -sum(
-            (Decimal(p.numerator) / Decimal(p.denominator)) * (Decimal(p.numerator) / Decimal(p.denominator)).ln()
-            for p in shares
-        ) / Decimal(patterns).ln()
-    expected = float(value)
-    bound = Fraction(0) if low == high else half_unit(expected)
-    assert Fraction(expected) - bound <= low and high <= Fraction(expected) + bound
+    proved = [
+        logarithm(out, logarithms, share, f"permutation_entropy_logarithm_of_{share.numerator}_over_{share.denominator}")
+        for share in shares
+    ]
+    count_proof, count_bounds = logarithm(
+        out, logarithms, Fraction(patterns), f"permutation_entropy_logarithm_of_{patterns}"
+    )
+    value, expected, bound = entropy_of_shares(shares, proved, count_bounds, patterns)
     # The library's expressions, in its order: the patterns in the order of their whole numbers
     entropy = Carried(0)
-    for places in sorted(occurrences, key=library_code):
-        share = Carried(occurrences[places]) / count
+    for pattern in sorted(occurrences, key=library_code):
+        share = Carried(occurrences[pattern]) / count
         entropy = entropy - share * logarithm_of(share)
     library = entropy / logarithm_of(patterns)
     assert abs(library.exact - Fraction(value)) < Fraction(1, 10**40)
-    if series == RISING:
+    if len(occurrences) == 1:
         assert expected == 0
         roundings = 0
         reason = (
@@ -472,26 +600,57 @@ def permutation_entropy(out, series, xs, logarithms):
             f"to 1: its expressions carried from the counts of the windows of each pattern, through each "
             f"quotient, logarithm, product and difference; {LOG}"
         )
-
-    def listed(values):
-        return "[" + ", ".join(values) + "]"
-
-    gathered = " ".join(f"(.cons {proof}" for proof in proofs) + " .nil" + ")" * len(proofs)
+    rows = ["[" + ", ".join(str(rank) for rank in ranks_of(pattern)) + "]" for pattern in places]
+    listed = ",\n    ".join(", ".join(rows[at : at + 8]) for at in range(0, len(rows), 8))
+    # The kernel takes more than Lean's default steps and depth of recursion for a series of 256 values or more
+    limit = f"set_option maxRecDepth {16 * len(xs)} in\n{UNLIMITED}" if len(xs) >= 256 else ""
+    power = max(x.denominator.bit_length() - 1 for x in xs)
+    out.blocks.append(
+        f"{UNLIMITED if len(xs) >= 256 else ''}def {name}_ranks : List (List ℕ) :=\n  [{listed}]\n"
+    )
+    out.blocks.append(
+        f"{limit}theorem {name}_shares :\n"
+        f"    ordinalShares (ordinalPatterns {order} {delay} {series}) =\n"
+        f"      [{', '.join(lean(share) for share in shares)}] :=\n"
+        f"  ordinalShares_listed (K := 2 ^ {power}) (listed := {name}_ranks) {DECIDE} {DECIDE}\n"
+        f"    {DECIDE} {DECIDE}\n"
+    )
+    gather(out, name, shares, proved)
     theorem = (
         f"|permutationEntropy {order} {delay} ({series}.map (↑) : List ℝ) - {cast(expected)}| ≤ {cast(bound)} :=\n"
-        f"  permutationEntropy_within (n := {patterns})\n"
-        f"    (fractions := {listed(lean(share) for share in shares)})\n"
-        f"    (bounds := {listed(Bounds.lean(pair) for pair in bounds)})\n"
-        f"    (count := {Bounds.lean(count_bounds)})\n"
-        f"    {DECIDE} {DECIDE}\n    {gathered}\n    {count_proof} {DECIDE} {DECIDE}"
+        f"  permutationEntropy_within (n := {patterns}) (count := {Bounds.lean(count_bounds)})\n"
+        f"    {name}_shares {DECIDE} {name}_logarithms\n"
+        f"    {count_proof} {DECIDE} {DECIDE}"
     )
     arguments = {"order": order, "delay": delay}
+    out.add("permutation_entropy", series, theorem, expected, True, arguments, roundings, reason, bound == 0, name)
+    return expected, bound, roundings, reason
+
+
+def permutation_entropy_at_a_level(out, series, xs, base, of):
+    """Adds the record of the permutation entropy of the series of `base`
+    times a power of two, at the default order and delay: by the level law
+    it is the entropy of that series, whose record states the double, the
+    bound, the roundings and the reason `of`. The library counts the same
+    windows of each pattern at both."""
+    expected, bound, roundings, reason = of
+    values = [Fraction(float(value)) for value in SHARED[base][0]]
+    factor = xs[0] / values[0]
+    assert factor > 0 and xs == [value * factor for value in values]
+    rewrite = "map_cast_times" if factor > 1 else "map_cast_over"
+    theorem = (
+        f"|permutationEntropy {DEFAULT_ORDER} {DEFAULT_DELAY} ({series}.map (↑) : List ℝ) - {cast(expected)}| ≤ "
+        f"{cast(bound)} :=\n"
+        f"  by rw [{series}, {rewrite}, permutationEntropy_level _ _ _ (by norm_num)]; "
+        f"exact permutation_entropy_{base}"
+    )
+    arguments = {"order": DEFAULT_ORDER, "delay": DEFAULT_DELAY}
     out.add("permutation_entropy", series, theorem, expected, True, arguments, roundings, reason, bound == 0)
 
 
 def main():
-    out = Certificates()
-    logarithms = {}
+    out, spectral, patterns = Certificates(), Certificates(), Certificates()
+    logarithms, spectral_logarithms, pattern_logarithms = {}, {}, {}
     values_of = {}
     for series, values in (SERIES | TEMPLATE_SERIES).items():
         values_of[series] = out.series(series, values, [], 0)
@@ -508,19 +667,55 @@ def main():
             seen.add((feature, series))
             with out.varying(varies, setting):
                 entropy(out, series, values_of[series], length, Fraction(float(tolerance)), name)
-    for series in SERIES:
-        permutation_entropy(out, series, values_of[series], logarithms)
-    for series, values in PATTERN_SERIES.items():
-        permutation_entropy(out, series, out.series(series, values, [], 0), logarithms)
-    for series, (prefix, cycle, repeats) in SPECTRA.items():
-        xs = out.series(series, prefix, cycle, repeats)
-        spectral_entropy(out, series, xs, logarithms)
-    out.store(
-        "entropy",
-        "Entropy",
-        ["Entropy", "Interval"],
-        "the sample entropy, the approximate entropy, the spectral entropy and the permutation entropy",
+    out.store("entropy", "Entropy", ["Entropy", "Interval"], "the sample entropy and the approximate entropy")
+
+
+    def values(to, series, own):
+        """The doubles of a series of lean_series.py, or of one of `own`, which the module of `to` defines."""
+        if series in SHARED:
+            return to.shared(series, *SHARED[series])
+        if series not in to.series_files:
+            values_of[series] = to.series(series, *own[series])
+        return values_of[series]
+
+    for varies, series in SPECTRAL_RECORDS:
+        with spectral.varying(varies):
+            stated = spectral_entropy(spectral, series, values(spectral, series, SPECTRA), spectral_logarithms)
+        if varies == "nothing":
+            of = stated
+    for series, varies in SPECTRAL_LEVELS.items():
+        with spectral.varying(varies):
+            spectral_entropy_at_a_level(spectral, series, values(spectral, series, SPECTRA), POSITIVE_64, of)
+    spectral.store(
+        "spectral_entropy", "SpectralEntropy", ["Entropy", "Interval"], "the spectral entropy", script="entropy"
     )
+
+    own = {series: (prefix, [], 0) for series, prefix in PATTERN_SERIES.items()}
+    for varies, setting, series, order, delay in PATTERN_RECORDS:
+        name = f"permutation_entropy_{series}"
+        if setting:
+            name += f"_at_{setting}_{order if setting == 'order' else delay}"
+        xs = values(patterns, series, own)
+        with patterns.varying(varies, setting):
+            stated = permutation_entropy(patterns, series, xs, order, delay, name, pattern_logarithms)
+        if varies == "nothing":
+            of = stated
+    for series, varies in PATTERN_LEVELS.items():
+        with patterns.varying(varies):
+            permutation_entropy_at_a_level(patterns, series, values(patterns, series, own), POSITIVE, of)
+    patterns.store(
+        "permutation_entropy",
+        "PermutationEntropy",
+        ["Entropy", "Interval"],
+        "the permutation entropy",
+        script="entropy",
+    )
+    # No theorem of a logarithm has one name in two modules
+    named = [
+        {proof for proof, _ in table.values()} - {"between_log_one"}
+        for table in (logarithms, spectral_logarithms, pattern_logarithms)
+    ]
+    assert len(named[0] | named[1] | named[2]) == sum(len(names) for names in named)
 
 
 if __name__ == "__main__":

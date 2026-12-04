@@ -88,11 +88,13 @@ import XtractSpec.Records.Norms
 import XtractSpec.Records.Patterns
 import XtractSpec.Records.Peaks
 import XtractSpec.Records.Pitch
+import XtractSpec.Records.PermutationEntropy
 import XtractSpec.Records.Prediction
 import XtractSpec.Records.Smoothing
 import XtractSpec.Records.SmoothingLarge
 import XtractSpec.Records.Smoothness
 import XtractSpec.Records.Spectra
+import XtractSpec.Records.SpectralEntropy
 import XtractSpec.Records.SpectralMoments
 import XtractSpec.Records.SpectralShape
 import XtractSpec.Records.Statistics
