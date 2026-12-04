@@ -21,7 +21,11 @@ seeded series times a power of two up and down, which is exact in doubles, a
 series of one value repeated, and series of one value and of two. A feature
 whose cost grows as the square of the count takes the seeded series of 256
 values, the first of which is also there times a power of two up and down,
-and a series of 256 values of one value repeated.
+and a series of 256 values of one value repeated. The entropies that count
+matching templates take seeded series of whole numbers of steps of 0.03,
+where many values are within their default tolerance of 0.2 of each other
+and no two are that far apart: 256 values from 0 to 1.2, 256 values from
+-0.6 to 0.6, and 64 values from 0 to 1.2.
 
 A spectrum is the amplitudes of its bins, then the frequencies of the same
 bins, which are those of a transform at 44100 Hz from 0 Hz. The seeded
@@ -90,8 +94,10 @@ def decimal(value):
     return f"{'-' if value < 0 else ''}{abs(value) // 100}.{abs(value) % 100:02d}"
 
 
-def seeded(seed, count, least, greatest):
-    return [decimal(value) for value in hundredths(seed, count, least, greatest)]
+def seeded(seed, count, least, greatest, step=1):
+    """Seeded whole numbers from `least` to `greatest`, each times `step`
+    hundredths."""
+    return [decimal(step * value) for value in hundredths(seed, count, least, greatest)]
 
 
 def scaled(values, power):
@@ -119,6 +125,10 @@ SIGNED_256 = "signed_256_seed_9"
 SCALED_UP_256 = f"{POSITIVE_256}_times_{2**SCALE}"
 SCALED_DOWN_256 = f"{POSITIVE_256}_over_{2**SCALE}"
 CONSTANT_256 = "constant_256"
+# The series of the entropies that count matching templates
+STEPS = "steps_256_seed_17"
+SIGNED_STEPS = "signed_steps_256_seed_18"
+FEW_STEPS = "steps_64_seed_19"
 
 # A series is a prefix, then a cycle taken a number of times
 SERIES = {
@@ -136,6 +146,9 @@ SERIES[SIGNED_256] = (seeded(9, 256, -999, 999), [], 0)
 SERIES[SCALED_UP_256] = (scaled(SERIES[POSITIVE_256][0], SCALE), [], 0)
 SERIES[SCALED_DOWN_256] = (scaled(SERIES[POSITIVE_256][0], -SCALE), [], 0)
 SERIES[CONSTANT_256] = ([], ["2.75"], 256)
+SERIES[STEPS] = (seeded(17, 256, 0, 40, step=3), [], 0)
+SERIES[SIGNED_STEPS] = (seeded(18, 256, -20, 20, step=3), [], 0)
+SERIES[FEW_STEPS] = (seeded(19, 64, 0, 40, step=3), [], 0)
 
 SAMPLE_RATE = 44100
 
