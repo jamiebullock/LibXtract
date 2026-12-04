@@ -31,7 +31,10 @@ values, which is also there times a power of two up and down, and a series of
 64 values of one value repeated. A feature of two frames with such
 theorems takes a seeded series of 128 values, two frames of 64, which is
 also there times a power of two up and down, 128 values of one value
-repeated, and a seeded series of 400 values.
+repeated, and a seeded series of 400 values. A feature of a complex spectrum
+takes a series as the real parts of its bins and then the imaginary parts,
+and has also a seeded series of 128 values of both signs and 40 values that
+are a cycle of eight.
 
 A spectrum is the amplitudes of its bins, then the frequencies of the same
 bins, which are those of a transform at 44100 Hz from 0 Hz. The seeded
@@ -146,6 +149,10 @@ SCALED_UP_128 = f"{POSITIVE_128}_times_{2**SCALE}"
 SCALED_DOWN_128 = f"{POSITIVE_128}_over_{2**SCALE}"
 CONSTANT_128 = "constant_128"
 POSITIVE_400 = "positive_400_seed_24"
+# Complex spectra, the real parts of the bins and then the imaginary parts:
+# 64 bins of both signs, and 20 bins whose parts are a cycle of eight values
+SIGNED_128 = "signed_128_seed_25"
+COMPLEX_CYCLE = "twenty_complex_bins_cycle"
 
 # A series is a prefix, then a cycle taken a number of times
 SERIES = {
@@ -175,6 +182,8 @@ SERIES[SCALED_UP_128] = (scaled(SERIES[POSITIVE_128][0], SCALE), [], 0)
 SERIES[SCALED_DOWN_128] = (scaled(SERIES[POSITIVE_128][0], -SCALE), [], 0)
 SERIES[CONSTANT_128] = ([], ["2.75"], 128)
 SERIES[POSITIVE_400] = (seeded(24, 400, 1, 999), [], 0)
+SERIES[SIGNED_128] = (seeded(25, 128, -999, 999), [], 0)
+SERIES[COMPLEX_CYCLE] = ([], ["0.6", "-0.1", "0.9", "-0.3", "0.05", "-0.7", "0.2", "-0.8"], 5)
 
 SAMPLE_RATE = 44100
 
