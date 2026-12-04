@@ -38,7 +38,10 @@ the frequencies below its largest coefficient, so that the tolerance is that
 of the coefficients. A record of `power_spectrum` or of `magnitude_spectrum`
 at another level has the spacing of the first record times the level, and
 one of `log_spectrum` or of `phase_spectrum` has the spacing of the first
-record.
+record. Where a frequency of a record of `power_spectrum` is above its
+largest coefficient, the tolerance is the roundings of that coefficient as a
+part of the largest frequency: each frequency is a double, which the library
+has without rounding.
 
 `log_spectrum` takes the seeded series of 64 bins and of 200, and has three
 spectra of its own. A log coefficient is one more than the logarithm of the
@@ -50,8 +53,8 @@ those through the quotient and the sum and compares the result with the
 double that the script proposes. The first spectrum has six bins, of which
 one has no power and one a power below the floor. The second has eight bins
 whose parts repeat four values. The third has four bins: one whose power is
-the floor, one whose power is 2.25 times the floor, and two with powers of 1
-and of 0.5. The library compares the rounded power of a bin with the floor,
+the floor, one whose power is the floor times 1 + 2^-20, and two with powers
+of 1 and of 0.5. The library compares the rounded power of a bin with the floor,
 and the script asserts that the comparison agrees with the exact one. The
 power of a bin at another level is that of the first record times or over 2
 to the power 32, and its logarithm is between the two decimals of the first
@@ -103,6 +106,7 @@ from certificates import (
     logarithm_of,
     pairs,
     recursion_limit,
+    rounded_up,
     stated,
     stated_roots,
 )
@@ -156,12 +160,18 @@ LEVELS = {
 FLOORED = "six_complex_bins_two_below_the_floor"
 REPEATED = "eight_complex_bins_cycle"
 AT_FLOOR = "four_complex_bins_one_at_the_floor"
-# The square root of the floor, 2 to the power -52, and that times 1.5
+# The square root of the floor, 2 to the power -52, and the imaginary part that
+# gives a bin with that real part a power of the floor times 1 + 2^-20
 ROOT_OF_FLOOR = float.fromhex("0x1p-52")
+ABOVE_FLOOR = float.fromhex("0x1p-62")
 LOG_SERIES = {
     FLOORED: (["0.6", "0", "1.5", "-0.2", "1e-17", "2.4"] + ["0.8", "0", "-0.7", "0.05", "0", "1.0"], [], 0),
     REPEATED: ([], ["0.9", "-0.35", "0.05", "1.7"], 4),
-    AT_FLOOR: ([repr(ROOT_OF_FLOOR), repr(1.5 * ROOT_OF_FLOOR), "1", "0.5"] + ["0", "0", "0", "-0.5"], [], 0),
+    AT_FLOOR: (
+        [repr(ROOT_OF_FLOOR), repr(ROOT_OF_FLOOR), "1", "0.5"] + ["0", repr(ABOVE_FLOOR), "0", "-0.5"],
+        [],
+        0,
+    ),
 }
 LOG_SPACING = {FLOORED: Fraction(0.25), REPEATED: Fraction(0.125), AT_FLOOR: Fraction(0.25)}
 # The count of the bins of a spectrum that have a log coefficient of 0
@@ -278,6 +288,22 @@ def phase_of(re, im):
     return value
 
 
+def against_the_coefficients(record, half):
+    """Restates the tolerance of a record whose largest expected value is a
+    frequency, where every frequency is a double: the roundings are those
+    of the coefficients, and the tolerance is theirs as a part of the
+    largest frequency."""
+    expected = [Fraction(value) for value in record["expected"]]
+    part = max(expected[:half]) / max(expected[half:])
+    assert 0 < part < 1
+    tolerance = record["tolerance"]
+    tolerance["relative"] = float(rounded_up(Fraction(tolerance["relative"]) * part))
+    tolerance["reason"] += (
+        "; the roundings are of the largest coefficient, and the tolerance is that part of the largest expected "
+        "value, which is a frequency"
+    )
+
+
 def power_spectrum(out, series, xs, spacing):
     half = len(xs) // 2
     powers = [a**2 + b**2 for a, b in zip(xs[:half], xs[half:])]
@@ -300,6 +326,8 @@ def power_spectrum(out, series, xs, spacing):
         "spacing is a double",
         {"bin_spacing": float(spacing)},
     )
+    if not exact and max(frequencies) > max(powers):
+        against_the_coefficients(out.records[-1], half)
     return max(powers)
 
 

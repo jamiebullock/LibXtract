@@ -6337,8 +6337,8 @@
         20947.5
       ],
       "tolerance": {
-        "relative": 4.45e-16,
-        "reason": "4 roundings, each within 2^-53 relatively: the two squares and their addition, for a coefficient; each product of a bin number and the spacing is a double; and the expected value"
+        "relative": 1.81e-20,
+        "reason": "4 roundings, each within 2^-53 relatively: the two squares and their addition, for a coefficient; each product of a bin number and the spacing is a double; and the expected value; the roundings are of the largest coefficient, and the tolerance is that part of the largest expected value, which is a frequency"
       },
       "call": "theorem XtractSpec.Records.power_spectrum_twenty_complex_bins_cycle"
     },
@@ -17765,8 +17765,8 @@
         0.001949310302734375
       ],
       "tolerance": {
-        "relative": 4.45e-16,
-        "reason": "4 roundings, each within 2^-53 relatively: the two squares and their addition, for a coefficient; each product of a bin number and the spacing is a double; and the expected value"
+        "relative": 9.78e-21,
+        "reason": "4 roundings, each within 2^-53 relatively: the two squares and their addition, for a coefficient; each product of a bin number and the spacing is a double; and the expected value; the roundings are of the largest coefficient, and the tolerance is that part of the largest expected value, which is a frequency"
       },
       "call": "theorem XtractSpec.Records.power_spectrum_positive_1024_seed_1_over_65536"
     },

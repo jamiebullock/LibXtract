@@ -3719,7 +3719,7 @@ static const double series_six_complex_bins_two_below_the_floor_prefix[12] = {
 
 static const xttest_reference_series series_six_complex_bins_two_below_the_floor = {.name = "six_complex_bins_two_below_the_floor", .values = {.prefix = series_six_complex_bins_two_below_the_floor_prefix, .prefix_count = 12}};
 
-static const double series_four_complex_bins_one_at_the_floor_prefix[8] = {2.2204460492503131e-16, 3.3306690738754696e-16, 1.0, 0.5, 0.0, 0.0, 0.0, -0.5};
+static const double series_four_complex_bins_one_at_the_floor_prefix[8] = {2.2204460492503131e-16, 2.2204460492503131e-16, 1.0, 0.5, 0.0, 2.1684043449710089e-19, 0.0, -0.5};
 static const xttest_reference_series series_four_complex_bins_one_at_the_floor = {.name = "four_complex_bins_one_at_the_floor", .values = {.prefix = series_four_complex_bins_one_at_the_floor_prefix, .prefix_count = 8}};
 
 static const double series_positive_64_seed_22_prefix[64] = {
@@ -10835,7 +10835,7 @@ static const double expected_lean_log_spectrum_7[12] = {
     0.5, 0.75, 1.0, 1.25};
 
 static const double arguments_lean_log_spectrum_8[] = {0.25};
-static const double expected_lean_log_spectrum_8[8] = {0.0, 0.011249278860022234, 1.0, 0.99038461538461542, 0.0, 0.25, 0.5, 0.75};
+static const double expected_lean_log_spectrum_8[8] = {0.0, 1.3229428373472483e-08, 1.0, 0.99038461538461542, 0.0, 0.25, 0.5, 0.75};
 
 static const xttest_reference_record records_lean_log_spectrum[9] = {
     {.feature = XTRACT_LOG_SPECTRUM, .series = &series_positive_128_seed_23, .arguments = arguments_lean_log_spectrum_0, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_log_spectrum_0, .prefix_count = 128}, .tolerance = 3.34e-16},
@@ -24407,7 +24407,7 @@ static const xttest_reference_record records_lean_spectra[18] = {
     {.feature = XTRACT_MAGNITUDE_SPECTRUM, .series = &series_constant_1024, .arguments = arguments_lean_spectra_5, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_spectra_5, .prefix_count = 1024}, .tolerance = 2.2300000000000002e-16},
     {.feature = XTRACT_POWER_SPECTRUM, .series = &series_four_complex_bins, .arguments = arguments_lean_spectra_6, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectra_6, .prefix_count = 8}, .tolerance = 0.0},
     {.feature = XTRACT_MAGNITUDE_SPECTRUM, .series = &series_four_complex_bins, .arguments = arguments_lean_spectra_7, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectra_7, .prefix_count = 8}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_POWER_SPECTRUM, .series = &series_twenty_complex_bins_cycle, .arguments = arguments_lean_spectra_8, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectra_8, .prefix_count = 40}, .tolerance = 4.4500000000000003e-16},
+    {.feature = XTRACT_POWER_SPECTRUM, .series = &series_twenty_complex_bins_cycle, .arguments = arguments_lean_spectra_8, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectra_8, .prefix_count = 40}, .tolerance = 1.8099999999999999e-20},
     {.feature = XTRACT_MAGNITUDE_SPECTRUM, .series = &series_twenty_complex_bins_cycle, .arguments = arguments_lean_spectra_9, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectra_9, .prefix_count = 40}, .tolerance = 5.5599999999999996e-16},
     {.feature = XTRACT_POWER_SPECTRUM, .series = &series_two_values, .arguments = arguments_lean_spectra_10, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectra_10, .prefix_count = 2}, .tolerance = 0.0},
     {.feature = XTRACT_MAGNITUDE_SPECTRUM, .series = &series_two_values, .arguments = arguments_lean_spectra_11, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectra_11, .prefix_count = 2}, .tolerance = 2.2300000000000002e-16},
@@ -24415,7 +24415,7 @@ static const xttest_reference_record records_lean_spectra[18] = {
     {.feature = XTRACT_MAGNITUDE_SPECTRUM, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_spectra_13, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectra_13, .prefix_count = 4096}, .tolerance = 5.5599999999999996e-16},
     {.feature = XTRACT_POWER_SPECTRUM, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_spectra_14, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectra_14, .prefix_count = 1024}, .tolerance = 4.4500000000000003e-16},
     {.feature = XTRACT_MAGNITUDE_SPECTRUM, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_spectra_15, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectra_15, .prefix_count = 1024}, .tolerance = 5.5599999999999996e-16},
-    {.feature = XTRACT_POWER_SPECTRUM, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_spectra_16, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectra_16, .prefix_count = 1024}, .tolerance = 4.4500000000000003e-16},
+    {.feature = XTRACT_POWER_SPECTRUM, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_spectra_16, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectra_16, .prefix_count = 1024}, .tolerance = 9.7800000000000006e-21},
     {.feature = XTRACT_MAGNITUDE_SPECTRUM, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_spectra_17, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectra_17, .prefix_count = 1024}, .tolerance = 5.5599999999999996e-16},
 };
 

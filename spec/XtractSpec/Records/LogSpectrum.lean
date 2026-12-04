@@ -1343,14 +1343,14 @@ theorem log_spectrum_six_complex_bins_two_below_the_floor :
     (by decide +kernel) (by decide +kernel)
 
 def four_complex_bins_one_at_the_floor : List ℚ :=
-  [(1 / 4503599627370496 : ℚ), (3 / 9007199254740992 : ℚ),
+  [(1 / 4503599627370496 : ℚ), (1 / 4503599627370496 : ℚ),
     (1 : ℚ), (1 / 2 : ℚ),
-    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (1 / 4611686018427387904 : ℚ),
     (0 : ℚ), (-1 / 2 : ℚ)]
 
 theorem log_spectrum_power_0_four_complex_bins_one_at_the_floor :
-    Between (Real.log ((9 / 81129638414606681695789005144064 : ℚ) : ℝ)) ((-142552753124035966830872229 / 2000000000000000000000000 : ℚ), (-89095470702522479269295143 / 1250000000000000000000000 : ℚ)) :=
-  between_log_of_bounds (below := 9 / 8 / 2 ^ 103) (above := 9 / 8 / 2 ^ 103) (by decide +kernel)
+    Between (Real.log ((1048577 / 21267647932558653966460912964485513216 : ℚ) : ℝ)) ((-180218264561401126300509767 / 2500000000000000000000000 : ℚ), (-720873058245604505202039067 / 10000000000000000000000000 : ℚ)) :=
+  between_log_of_bounds (below := 1048577 / 1048576 / 2 ^ 104) (above := 1048577 / 1048576 / 2 ^ 104) (by decide +kernel)
 
 theorem log_spectrum_power_2_four_complex_bins_one_at_the_floor :
     Between (Real.log ((1 / 2 : ℚ) : ℝ)) ((-3465735902799726547086161 / 5000000000000000000000000 : ℚ), (-6931471805599453094172321 / 10000000000000000000000000 : ℚ)) :=
@@ -1360,7 +1360,7 @@ set_option maxHeartbeats 0 in
 theorem log_spectrum_four_complex_bins_one_at_the_floor :
     EachWithin (logSpectrum (four_complex_bins_one_at_the_floor.map (↑) : List ℝ) ((1 / 4 : ℚ) : ℝ))
     ([((0 : ℚ), (0 : ℚ)),
-    ((6484767754519415 / 576460752303423488 : ℚ), (1 / 1152921504606846976 : ℚ)),
+    ((3998349384858313 / 302231454903657293676544 : ℚ), (1 / 1208925819614629174706176 : ℚ)),
     ((1 : ℚ), (1 / 9007199254740992 : ℚ)),
     ((2230147892399813 / 2251799813685248 : ℚ), (1 / 18014398509481984 : ℚ))] ++
     [((0 : ℚ), (0 : ℚ)),
@@ -1368,7 +1368,7 @@ theorem log_spectrum_four_complex_bins_one_at_the_floor :
     ((1 / 2 : ℚ), (0 : ℚ)),
     ((3 / 4 : ℚ), (0 : ℚ))]) :=
   logSpectrum_within
-    (powers := [1 / 20282409603651670423947251286016, 9 / 81129638414606681695789005144064, 1, 1 / 2])
+    (powers := [1 / 20282409603651670423947251286016, 1048577 / 21267647932558653966460912964485513216, 1, 1 / 2])
     (by decide +kernel)
     (.cons (logCoefficient_zero (by decide +kernel)) (.cons (logCoefficient_between (by decide +kernel) log_spectrum_power_0_four_complex_bins_one_at_the_floor log_spectrum_logarithm_of_2 (by decide +kernel)) (.cons (logCoefficient_between (by decide +kernel) between_log_one log_spectrum_logarithm_of_2 (by decide +kernel)) (.cons (logCoefficient_between (by decide +kernel) log_spectrum_power_2_four_complex_bins_one_at_the_floor log_spectrum_logarithm_of_2 (by decide +kernel)) .nil))))
     (by decide +kernel) (by decide +kernel)
