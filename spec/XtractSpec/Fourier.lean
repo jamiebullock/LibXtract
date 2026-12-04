@@ -17,9 +17,10 @@ half the count `N` of the values, the real part of the sum of each value
 real part is the sum of each value times the cosine of `2π m n / N` and the
 imaginary part the opposite of the sum of each value times the sine.
 
-A theorem about a record takes the tables of `Turns.lean`, two rationals
-either side of the cosine and of the sine of each part `k` of a turn of `N`,
-and `spectrum_within` carries those through the sums: the angle of `m n`
+The theorem that a record of `spectrum` takes is in `Split.lean`.
+`between_binReal` and `between_binImaginary` place one bin by the tables of
+`Turns.lean`, two rationals either side of the cosine and of the sine of
+each part `k` of a turn of `N`, carried through the sum: the angle of `m n`
 parts is that of the remainder of `m n` after division by `N`, whole turns
 less.
 
@@ -93,7 +94,7 @@ theorem spectrum_neg (xs : List ℝ) : spectrum (xs.map (-·)) = (spectrum xs).m
   rw [negated]
   exact spectrum_level xs (-1)
 
-/-! ## Bounds of a spectrum of rationals -/
+/-! ## Bounds of a bin of rationals -/
 
 /-- The bounds of the sum of each value times the function of its angle, for bin `m`: the bounds
 of the function at the part `m n` of a turn of the count, which `table` gives at the remainder
@@ -101,14 +102,6 @@ of `m n` after division by the count. -/
 def turnSumBounds (qs : List ℚ) (table : List (ℚ × ℚ)) (m : ℕ) : ℚ × ℚ :=
   Bounds.sum (qs.zipIdx.map fun p =>
     Bounds.mul (Bounds.exactly p.1) (table.getD (m * p.2 % qs.length) (0, 0)))
-
-/-- The bounds of the real part of each bin, then those of the imaginary part of each, from the
-bounds of the cosine and of the sine of each part of a turn of the count. -/
-def spectrumBounds (qs : List ℚ) (cosines sines : List (ℚ × ℚ)) : List (ℚ × ℚ) :=
-  (List.range (qs.length / 2)).map (fun m =>
-      Bounds.mul (turnSumBounds qs cosines m) (Bounds.exactly (1 / qs.length))) ++
-    (List.range (qs.length / 2)).map (fun m =>
-      Bounds.neg (Bounds.mul (turnSumBounds qs sines m) (Bounds.exactly (1 / qs.length))))
 
 theorem between_of_table {f : ℕ → ℝ} {table : List (ℚ × ℚ)} {count : ℕ}
     (h : List.Forall₂ (fun (k : ℕ) (b : ℚ × ℚ) => Between (f k) b) (List.range count) table)
@@ -168,30 +161,6 @@ theorem between_binImaginary {qs : List ℚ} {sines : List (ℚ × ℚ)}
   unfold binImaginary
   rw [neg_div, div_eq_mul_inv]
   simpa using scaled
-
-/-- The spectrum is within the expected values when the bounds that the tables of the cosines
-and the sines give are. -/
-theorem spectrum_within {qs : List ℚ} {count : ℕ} {cosines sines expected : List (ℚ × ℚ)}
-    (hcount : qs.length = count)
-    (hcos : List.Forall₂
-      (fun (k : ℕ) (b : ℚ × ℚ) => Between (Real.cos (2 * Real.pi * k / count)) b)
-      (List.range count) cosines)
-    (hsin : List.Forall₂
-      (fun (k : ℕ) (b : ℚ × ℚ) => Between (Real.sin (2 * Real.pi * k / count)) b)
-      (List.range count) sines)
-    (hd : BoundsWithin (spectrumBounds qs cosines sines) expected) :
-    EachWithin (spectrum (qs.map (↑) : List ℝ)) expected := by
-  subst hcount
-  refine eachWithin_of_between ?_ hd
-  unfold spectrum spectrumBounds
-  rw [List.length_map]
-  apply List.rel_append
-  · rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
-    intro m _
-    exact between_binReal hcos m
-  · rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
-    intro m _
-    exact between_binImaginary hsin m
 
 /-! ## Sums over the parts of a turn of values with bounds -/
 

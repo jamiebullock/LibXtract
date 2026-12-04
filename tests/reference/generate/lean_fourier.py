@@ -3,9 +3,9 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes six series, the spectrum of two, the coherence of two and the
-fallback fundamental frequency of two, and a theorem for every value or list
-of values that Lean checks.
+"""Writes six series, the spectrum of two and of seven of lean_series.py,
+the coherence of two and the fallback fundamental frequency of two, and a
+theorem for every value or list of values that Lean checks.
 
 usage: lean_fourier.py
 
@@ -22,12 +22,21 @@ have them checked.
 The library takes a power of two of at least 2 values. The first series has
 eight multiples of 1/4 of both signs and the second 32 values of two places
 of both signs, with no repeating pattern, so that no bin of either is 0 but
-the imaginary part of bin 0. For each count, the script writes the two
-rationals either side of the cosine and of the sine of each part k of a
-turn, the angle 2 pi k / N, as Turns.lean defines them, with a theorem that
-the lists are the ones the kernel computes, and the kernel carries those
-through the sum of each bin. The script repeats that arithmetic and asserts
-that it places every expected value. Two more theorems state an entry of the
+the imaginary part of bin 0. `spectrum` has those two, two values, the
+seeded series of 256 values and of 1024, the first of them of both signs,
+and that of 256 times and over 2^16, whose values follow from the first by
+the level law. The kernel places each value by the split of Split.lean over
+integers at a scale: the transform of the values at the even places plus
+and minus each power of e^{-2 pi i / N} times that of the values at the odd
+places. The script repeats that arithmetic and asserts that it places every
+expected value. A constant series of 256 values has its value for the real
+part of bin 0 and 0 elsewhere, by a theorem about every count.
+
+For each count that `coherence` or `failsafe_f0` reads, the script writes
+the two rationals either side of the cosine and of the sine of each part k
+of a turn, the angle 2 pi k / N, as Turns.lean defines them, with a theorem
+that the lists are the ones the kernel computes, and the kernel carries
+those through the sum of each bin. Two more theorems state an entry of the
 tables of 256 parts, which the kernel compares with its own.
 
 `coherence` has two frames of 8 values with segments of 4, and two of 32
@@ -76,6 +85,7 @@ from certificates import (
     Certificates,
     cast,
     decimal_pi,
+    fixed_spectrum_bounds,
     half_unit,
     lean,
     pairs,
@@ -84,6 +94,17 @@ from certificates import (
     turn_tables,
 )
 from lean_pitch import clipped, clipped_as_the_library, half_difference, half_difference_as_the_library
+from lean_series import (
+    CONSTANT_256,
+    POSITIVE,
+    POSITIVE_256,
+    SCALE,
+    SCALED_DOWN_256,
+    SCALED_UP_256,
+    SIGNED_256,
+    TWO_VALUES,
+)
+from lean_series import SERIES as SHARED
 
 SHORT = "eight_quarters_for_the_transform"
 FRAMES = "two_frames_of_eight_for_coherence"
@@ -102,6 +123,20 @@ SERIES = {
         [],
         0,
     ),
+}
+# What each record of spectrum that the split places varies
+SPECTRA = {
+    POSITIVE_256: "nothing",
+    SIGNED_256: "sign",
+    TWO_VALUES: "count_least",
+    SHORT: "count_small",
+    LONG: "count_small",
+    POSITIVE: "count_large",
+}
+# What a record of spectrum at the first series times a level varies, and the level
+LEVELS = {
+    SCALED_UP_256: ("level_up", Fraction(2) ** SCALE),
+    SCALED_DOWN_256: ("level_down", Fraction(1, 2**SCALE)),
 }
 # The series of failsafe_f0, and the sample rate of each
 FAILSAFE = {
@@ -171,8 +206,9 @@ def exact_spectrum(xs):
 
 
 def spectrum_bounds(xs, cosines, sines):
-    """The bounds of each value that the kernel computes, as `spectrumBounds`
-    of Fourier.lean has them."""
+    """The bounds of each value that the kernel computes from the tables, as
+    `between_binReal` and `between_binImaginary` of Fourier.lean have
+    them."""
     n = len(xs)
 
     def turn_sum(table, m):
@@ -221,9 +257,10 @@ def tolerance_of(computed, exact, expected):
     the tool is, after asserting that every value the tool computes is within
     its bound of the exact one."""
     assert len(computed) == len(exact)
-    # The values to 70 digits are within 10 to the power -60 of the exact ones, and 0 is exact
+    # The values to 70 digits are within 10 to the power -60 of the exact ones, and a fraction is exact, as is 0
     assert all(
-        abs(library - Fraction(value)) + (Fraction(1, 10**60) if value else 0) <= bound
+        abs(library - Fraction(value)) + (0 if isinstance(value, Fraction) or not value else Fraction(1, 10**60))
+        <= bound
         for (library, bound), value in zip(computed, exact)
     )
     largest = Fraction(max(abs(d) for d in expected))
@@ -433,6 +470,9 @@ def main():
         doubles[series] = out.series(series, values, [], 0)
     for series, (values, _) in FAILSAFE.items():
         doubles[series] = out.series(series, values, [], 0)
+    for series in list(SPECTRA) + [CONSTANT_256]:
+        if series in SHARED:
+            doubles[series] = out.shared(series, *SHARED[series])
     # Every result is at most as long as its series, so the test makes its context for the longest
     longest = max(len(xs) for xs in doubles.values())
     table_test(out)
@@ -441,29 +481,53 @@ def main():
         return out.turn("turn", count)
 
 
-    for series in SERIES:
+    def spectrum(series):
+        return f"spectrum ({series}.map (↑) : List ℝ)"
+
+    def reason(roundings):
+        return REASON.format(roundings=roundings, operations="the transform and the scaling by 1/N", longest=longest)
+
+    for series, varies in SPECTRA.items():
         xs = doubles[series]
         n = len(xs)
-        assert n >= 2 and n & (n - 1) == 0
-        cosines, sines, cosine_proofs, sine_proofs = tables(n)
         exact = exact_spectrum(xs)
-        expected, errors = stated_bounds(exact, spectrum_bounds(xs, cosines, sines))
-        roundings = tolerance_of(transform_bounds("spectrum", xs, longest), exact, expected)
-        theorem = (
-            f"EachWithin (spectrum ({series}.map (↑) : List ℝ))\n"
-            f"    {pairs(expected, errors)} :=\n"
-            f"  spectrum_within (count := {n}) {DECIDE}\n    {cosine_proofs}\n    {sine_proofs}\n    {DECIDE}"
-        )
-        out.add(
+        stated = stated_bounds(exact, fixed_spectrum_bounds(xs))
+        roundings = tolerance_of(transform_bounds("spectrum", xs, longest), exact, stated[0])
+        proof = f"fixedSpectrum_within (q := {n.bit_length() - 2}) {DECIDE} {DECIDE}"
+        with out.varying(varies):
+            out.each(
+                "spectrum",
+                series,
+                spectrum(series),
+                proof,
+                stated,
+                roundings,
+                reason(roundings),
+                None,
+                None,
+                False,
+                series == POSITIVE_256,
+                # From 1024 values the kernel's recursion through the lists is deeper than the default allows
+                UNLIMITED + (recursion_limit(64 * n) if n >= 1024 else ""),
+            )
+    for series, (varies, level) in LEVELS.items():
+        out.shared(series, *SHARED[series])
+        with out.varying(varies):
+            out.level("spectrum", series, spectrum(series), "spectrum_level", f"spectrum_{POSITIVE_256}", level)
+    # Every value of a constant series is in the real part of bin 0
+    xs = doubles[CONSTANT_256]
+    values = [xs[0]] + [Fraction(0)] * (len(xs) - 1)
+    assert set(xs) == {xs[0]}
+    roundings = tolerance_of(transform_bounds("spectrum", xs, longest), values, [float(value) for value in values])
+    with out.varying("constant"):
+        out.vector(
             "spectrum",
-            series,
-            theorem,
-            expected,
-            True,
-            None,
+            CONSTANT_256,
+            spectrum(CONSTANT_256),
+            f"spectrum_constant (N := {len(xs)}) (c := {lean(xs[0])}) {DECIDE} {DECIDE}",
+            values,
             roundings,
-            REASON.format(roundings=roundings, operations="the transform and the scaling by 1/N", longest=longest),
-            not any(errors),
+            reason(roundings),
         )
 
     for series, (_, segment) in COHERENCE.items():
@@ -557,7 +621,7 @@ def main():
     out.store(
         "fourier",
         "Fourier",
-        ["Failsafe", "Fourier", "Interval"],
+        ["Failsafe", "Fourier", "Interval", "Split"],
         "the spectrum, the coherence and the fallback fundamental frequency of a series",
     )
 
