@@ -3,9 +3,9 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes two series with the sample entropy and the approximate entropy of
-each, three spectra with the spectral entropy of each, three series with
-the permutation entropy of each, and a theorem for each that Lean checks.
+"""Writes the sample entropy and the approximate entropy of ten series each,
+three spectra with the spectral entropy of each, three series with the
+permutation entropy of each, and a theorem for each that Lean checks.
 
 usage: lean_entropy.py
 
@@ -17,10 +17,17 @@ tolerance, which is what the library is given: the theorems state each
 double as a fraction. This script only proposes the values; run `lake
 build` in spec to have them checked.
 
-The first series has 20 values, for a template length of 2 and a tolerance
-of 0.25. The second has 12 quarters, for a template length of 1 and a
-tolerance of a half, which 13 pairs of its values are exactly apart: those
-match.
+The sample entropy and the approximate entropy have the records of
+TEMPLATE_RECORDS, which gives what each varies. Those at the default
+template length of 2 and tolerance of 0.2 take the seeded series of steps of
+0.03 from lean_series.py, of 256 values of one sign and of both and of 64
+values, 256 values of one value, and four values, the least count. The
+sample entropy has a result at four values only where its two templates
+match, and is then 0; the approximate entropy has four values of its own
+there. The settings have records of their own: template lengths of 1 and of
+3, a tolerance of 0 at a series whose runs of values repeat, one of 0.25 at
+20 tenths, and one of a half at 12 quarters, which 13 pairs of its values
+are exactly apart: those match.
 
 The sample entropy is the opposite of the logarithm of the count of the
 pairs of templates that match at one value more than the template length,
@@ -37,6 +44,11 @@ that occurs, which the kernel places between two decimals of 25 places. The
 kernel counts the matches, carries the decimals through the two means and
 their difference, and compares the result with the double that the script
 proposes.
+
+The kernel counts the matches of both entropies from whole numbers: the
+values and the tolerance times a power of two that leaves no fraction. The
+counts of the approximate entropy at each template length have a theorem of
+their own.
 
 The spectral entropy is that of the shares of the coefficients above 0,
 over the logarithm of the count of the coefficients. The script writes a
@@ -91,6 +103,8 @@ from certificates import (
     lean,
     logarithm_of,
 )
+from lean_series import CONSTANT_256, FEW_STEPS, SIGNED_STEPS, STEPS
+from lean_series import SERIES as SHARED
 
 TENTHS = "twenty_tenths_for_templates"
 QUARTERS = "twelve_quarters_for_templates"
@@ -108,8 +122,35 @@ SPECTRA = {
     FLAT: ([], ["0.7"], 6),
     SINGLE: (["0", "0", "2", "0", "0", "0", "0", "0"], [], 0),
 }
-# The template length and the tolerance that each series has a record for
-ARGUMENTS = {TENTHS: (2, "0.25"), QUARTERS: (1, "0.5")}
+REPEATS = "sixteen_tenths_with_repeated_runs"
+WITHIN = "four_values_within_the_tolerance"
+FOUR = "four_values_for_templates"
+TEMPLATE_SERIES = {
+    REPEATS: ["0.3", "0.9", "0.4", "0.3", "0.9", "0.4", "0.3", "0.9", "1.1", "0.6", "0.3", "0.9", "0.4", "1.1"]
+    + ["0.6", "0.3"],
+    WITHIN: ["0.21", "0.36", "0.3", "0.45"],
+    FOUR: ["0.21", "0.36", "0.3", "0.6"],
+}
+DEFAULT_LENGTH, DEFAULT_TOLERANCE = 2, "0.2"
+# What each record of the sample entropy and of the approximate entropy
+# varies, with its setting, its series, its template length and its tolerance
+TEMPLATE_RECORDS = [
+    ("nothing", None, STEPS, DEFAULT_LENGTH, DEFAULT_TOLERANCE),
+    ("sign", None, SIGNED_STEPS, DEFAULT_LENGTH, DEFAULT_TOLERANCE),
+    ("constant", None, CONSTANT_256, DEFAULT_LENGTH, DEFAULT_TOLERANCE),
+    ("count_small", None, FEW_STEPS, DEFAULT_LENGTH, DEFAULT_TOLERANCE),
+    ("count_least", None, None, DEFAULT_LENGTH, DEFAULT_TOLERANCE),
+    ("setting", "template_length", FEW_STEPS, 1, DEFAULT_TOLERANCE),
+    ("setting", "template_length", FEW_STEPS, 3, DEFAULT_TOLERANCE),
+    ("setting", "tolerance", REPEATS, DEFAULT_LENGTH, "0"),
+    ("setting", "tolerance", TENTHS, DEFAULT_LENGTH, "0.25"),
+    ("setting", "tolerance", QUARTERS, DEFAULT_LENGTH, "0.5"),
+]
+# The series of the least count: the sample entropy has a result there only
+# where its two templates match, and the approximate entropy is 0 there
+LEAST = {"sample_entropy": WITHIN, "approximate_entropy": FOUR}
+# The series that have values exactly the tolerance of a record apart
+AT_THE_TOLERANCE = (QUARTERS, REPEATS)
 RISING = "six_rising_values_for_patterns"
 PATTERN_SERIES = {RISING: ["0.1", "0.2", "0.4", "0.7", "1.1", "1.6"]}
 # The order and the delay of the permutation entropy that each series has a record for
@@ -132,18 +173,41 @@ def matching_pairs(xs, tolerance, templates, length):
     return sum(templates_match(xs, tolerance, length, i, j) for j in range(templates) for i in range(j))
 
 
-def sample_entropy(out, series, xs):
-    length, tolerance = ARGUMENTS[series]
-    tolerance = Fraction(float(tolerance))
-    # The library's comparison of a rounded difference agrees with the exact one
-    assert all(
-        (abs(float(a) - float(b)) <= float(tolerance)) == (abs(a - b) <= tolerance) for a in xs for b in xs
-    )
-    assert (sum(abs(a - b) == tolerance for a in xs for b in xs) == 26) == (series == QUARTERS)
+def whole_power(xs, tolerance):
+    """The power of two that the values and the tolerance times it are whole
+    numbers."""
+    return max(value.denominator.bit_length() - 1 for value in xs + [tolerance])
+
+
+def compares_exactly(series, xs, tolerance):
+    """Asserts that the library's comparison of each rounded difference
+    with the tolerance agrees with the exact one, and that only the series
+    made for it have values exactly the tolerance apart."""
+    values = sorted(set(xs))
+    assert all((abs(float(a) - float(b)) <= float(tolerance)) == (abs(a - b) <= tolerance) for a in values for b in values)
+    apart = sum(abs(a - b) == tolerance for a in xs for b in xs)
+    assert (apart > 0) == (series in AT_THE_TOLERANCE)
+    assert series != QUARTERS or apart == 26
+
+
+def sample_entropy(out, series, xs, length, tolerance, name):
+    compares_exactly(series, xs, tolerance)
     templates = len(xs) - length
     longer = matching_pairs(xs, tolerance, templates, length + 1)
     shorter = matching_pairs(xs, tolerance, templates, length)
-    assert 0 < longer < shorter
+    assert 0 < longer <= shorter
+    call = f"sampleEntropy {length} {cast(tolerance)} ({series}.map (↑) : List ℝ)"
+    whole = f"(K := 2 ^ {whole_power(xs, tolerance)})"
+    arguments = {"template_length": float(length), "tolerance": float(tolerance)}
+    if longer == shorter:
+        theorem = (
+            f"{call} = {cast(0.0)} :=\n"
+            f"  sampleEntropy_eq_zero_of_whole {whole} (count := {longer})\n"
+            f"    {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE}"
+        )
+        reason = "the two counts are equal: their quotient is 1, whose logarithm is 0"
+        out.add("sample_entropy", series, theorem, 0.0, True, arguments, 0, reason, True, name)
+        return
     quotient = Fraction(longer, shorter)
     with localcontext() as context:
         context.prec = 60
@@ -151,20 +215,19 @@ def sample_entropy(out, series, xs):
     library = -logarithm_of(Carried(longer) / shorter)
     assert abs(library.exact - Fraction(value)) < Fraction(1, 10**40)
     roundings = math.ceil((library.bound + Fraction(1, 10**40)) / (ROUNDING * Fraction(float(value))))
-    out.enclosed(
-        "sample_entropy",
-        series,
-        f"sampleEntropy {length} {cast(tolerance)} ({series}.map (↑) : List ℝ)",
-        f"sampleEntropy_within (longer := {longer}) (shorter := {shorter}) (q := {lean(quotient)}) "
-        f"{DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE}",
+    theorem, expected, _ = out.placed(
+        call,
+        f"sampleEntropy_within_of_whole {whole} (longer := {longer}) (shorter := {shorter}) "
+        f"(q := {lean(quotient)})\n"
+        f"    {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE}",
         Bounds.neg(kernel_logarithm(quotient)),
         value,
-        roundings,
-        f"at most {roundings} times the rounding of the result: the quotient of the two counts, whose rounding "
-        f"moves the logarithm by as much, and the logarithm; {LOG}",
-        {"template_length": float(length), "tolerance": float(tolerance)},
-        takes_data=True,
     )
+    reason = (
+        f"at most {roundings} times the rounding of the result: the quotient of the two counts, whose rounding "
+        f"moves the logarithm by as much, and the logarithm; {LOG}"
+    )
+    out.add("sample_entropy", series, theorem, expected, True, arguments, roundings, reason, False, name)
 
 
 def mean_bounds(bounds):
@@ -173,22 +236,30 @@ def mean_bounds(bounds):
     return Bounds.mul(Bounds.exactly(Fraction(1, len(bounds))), Bounds.sum(bounds))
 
 
-def approximate_entropy(out, series, xs, logarithms):
-    length, tolerance = ARGUMENTS[series]
-    tolerance = Fraction(float(tolerance))
+def approximate_entropy(out, series, xs, length, tolerance, name, logarithms):
+    compares_exactly(series, xs, tolerance)
     means, library_means, exact_means, lists = [], [], [], []
-    for template in (length, length + 1):
+    whole = f"2 ^ {whole_power(xs, tolerance)}"
+    for template, written in ((length, f"{length}"), (length + 1, f"({length} + 1)")):
         templates = len(xs) - template + 1
         counts = [
             sum(templates_match(xs, tolerance, template, i, j) for j in range(templates)) for i in range(templates)
         ]
+        # The counts of a template length have a theorem of their own: the
+        # kernel then keeps the steps of one length in memory at a time
+        out.blocks.append(
+            f"theorem {name}_counts_{template} :\n"
+            f"    wholeMatchCounts ({series}.map fun x : ℚ => (x * (({whole} : ℕ) : ℚ)).num)\n"
+            f"      ({lean(tolerance)} * (({whole} : ℕ) : ℚ)).num ({series}.length - {written} + 1) {written} =\n"
+            f"      [{', '.join(str(count) for count in counts)}] := by\n  decide +kernel\n"
+        )
         fractions = [Fraction(count, templates) for count in counts]
         proofs, bounds = [], []
         for fraction in fractions:
             # The logarithm of a fraction has one theorem, however often it occurs
             if fraction not in logarithms:
-                name = f"logarithm_of_{fraction.numerator}_over_{fraction.denominator}"
-                logarithms[fraction] = out.logarithm(name, fraction)
+                logarithm = f"logarithm_of_{fraction.numerator}_over_{fraction.denominator}"
+                logarithms[fraction] = out.logarithm(logarithm, fraction)
             proof, pair = logarithms[fraction]
             proofs.append(proof)
             bounds.append(pair)
@@ -208,36 +279,54 @@ def approximate_entropy(out, series, xs, logarithms):
         context.prec = 60
         value = exact_means[0] - exact_means[1]
     expected = float(value)
-    bound = half_unit(expected)
     low, high = Bounds.sub(means[0], means[1])
+    bound = Fraction(0) if low == high else half_unit(expected)
     assert Fraction(expected) - bound <= low and high <= Fraction(expected) + bound
     library = library_means[0] - library_means[1]
     assert abs(library.exact - Fraction(value)) < Fraction(1, 10**40)
-    roundings = math.ceil((library.bound + Fraction(1, 10**40)) / (ROUNDING * abs(Fraction(expected))))
+    if expected == 0:
+        assert library.bound == 0 and bound == 0 and len(set(xs)) == 1
+        roundings = 0
+        reason = "every template matches every other: each fraction is 1, whose logarithm is 0, and so is each mean"
+    else:
+        roundings = math.ceil((library.bound + Fraction(1, 10**40)) / (ROUNDING * abs(Fraction(expected))))
+        reason = (
+            f"at most {roundings} times the rounding of the result: the library's expressions carried from the "
+            f"counts of the matches, through each quotient, logarithm, sum and the difference of the two means; {LOG}"
+        )
 
-    def listed(values):
-        return "[" + ", ".join(values) + "]"
+    def fractions_of(template):
+        return (
+            f"matchFractions_of_whole (K := {whole}) {DECIDE} {DECIDE} {DECIDE}\n"
+            f"      (Nat.succ_le_succ (Nat.sub_le _ _)) {name}_counts_{template} rfl"
+        )
 
-    def gathered(proofs):
-        return " ".join(f"(.cons {proof}" for proof in proofs) + " .nil" + ")" * len(proofs)
-
-    (shorter, shorter_bounds, shorter_proofs), (longer, longer_bounds, longer_proofs) = lists
+    # The fractions that occur, in the order of their first places, with the
+    # theorem and the bounds of the logarithm of each
+    table = {fraction: logarithms[fraction] for fractions, _, _ in lists for fraction in fractions}
+    gathered = " ".join(f"(.cons {proof}" for proof, _ in table.values()) + " .nil" + ")" * len(table)
+    out.blocks.append(
+        f"theorem {name}_logarithms :\n"
+        f"    List.Forall₂ (fun (q : ℚ) (b : ℚ × ℚ) => Between (Real.log (q : ℝ)) b)\n"
+        f"      [{', '.join(lean(fraction) for fraction in table)}]\n"
+        f"      [{', '.join(Bounds.lean(pair) for _, pair in table.values())}] :=\n"
+        f"  {gathered}\n"
+    )
     theorem = (
         f"|approximateEntropy {length} {cast(tolerance)} ({series}.map (↑) : List ℝ) - {cast(expected)}| ≤ "
         f"{cast(bound)} :=\n"
         f"  approximateEntropy_within\n"
-        f"    (shorter := {listed(lean(f) for f in shorter)})\n"
-        f"    (longer := {listed(lean(f) for f in longer)})\n"
-        f"    (shorterBounds := {listed(Bounds.lean(pair) for pair in shorter_bounds)})\n"
-        f"    (longerBounds := {listed(Bounds.lean(pair) for pair in longer_bounds)})\n"
-        f"    {DECIDE} {DECIDE}\n    {gathered(shorter_proofs)}\n    {gathered(longer_proofs)}\n    {DECIDE}"
-    )
-    reason = (
-        f"at most {roundings} times the rounding of the result: the library's expressions carried from the counts "
-        f"of the matches, through each quotient, logarithm, sum and the difference of the two means; {LOG}"
+        f"    ({fractions_of(length)})\n    ({fractions_of(length + 1)})\n"
+        f"    (forall₂_boundsOf {name}_logarithms {DECIDE}) (forall₂_boundsOf {name}_logarithms {DECIDE})\n"
+        f"    {DECIDE}"
     )
     arguments = {"template_length": float(length), "tolerance": float(tolerance)}
-    out.add("approximate_entropy", series, theorem, expected, True, arguments, roundings, reason, False)
+    # The fractions of 256 values are a longer list than Lean's default depth
+    # of recursion allows it to take the bounds of
+    limit = f"set_option maxRecDepth {16 * len(xs)} in\n" if len(xs) >= 256 else ""
+    out.add(
+        "approximate_entropy", series, theorem, expected, True, arguments, roundings, reason, bound == 0, name, limit
+    )
 
 
 def spectral_entropy(out, series, xs, logarithms):
@@ -403,11 +492,24 @@ def permutation_entropy(out, series, xs, logarithms):
 def main():
     out = Certificates()
     logarithms = {}
-    for series, values in SERIES.items():
-        xs = out.series(series, values, [], 0)
-        sample_entropy(out, series, xs)
-        approximate_entropy(out, series, xs, logarithms)
-        permutation_entropy(out, series, xs, logarithms)
+    values_of = {}
+    for series, values in (SERIES | TEMPLATE_SERIES).items():
+        values_of[series] = out.series(series, values, [], 0)
+    for feature, entropy in (
+        ("sample_entropy", sample_entropy),
+        ("approximate_entropy", lambda *record: approximate_entropy(*record, logarithms)),
+    ):
+        seen = set()
+        for varies, setting, series, length, tolerance in TEMPLATE_RECORDS:
+            series = series or LEAST[feature]
+            if series not in values_of:
+                values_of[series] = out.shared(series, *SHARED[series])
+            name = f"{feature}_{series}" + (f"_at_length_{length}" if (feature, series) in seen else "")
+            seen.add((feature, series))
+            with out.varying(varies, setting):
+                entropy(out, series, values_of[series], length, Fraction(float(tolerance)), name)
+    for series in SERIES:
+        permutation_entropy(out, series, values_of[series], logarithms)
     for series, values in PATTERN_SERIES.items():
         permutation_entropy(out, series, out.series(series, values, [], 0), logarithms)
     for series, (prefix, cycle, repeats) in SPECTRA.items():

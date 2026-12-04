@@ -29,6 +29,12 @@ fraction, which the kernel places between two rationals by the bounds of
 bounds of the difference with the arithmetic of `Interval.lean`, which the
 kernel computes.
 
+The definitions read each template from its place, which costs the kernel
+the count of the values a template. For a record's series the counts are
+those of `wholeMatchingPairs` and `wholeMatchCounts`, which walk the series
+once a template and compare whole numbers: the values and the tolerance
+times a whole number that leaves no fraction.
+
 A theorem about a record of those two is about the exact differences of the
 values. The library compares each rounded difference with the tolerance, and
 the generator of the records asserts that every such comparison agrees with
@@ -343,6 +349,270 @@ theorem approximateEntropy_within {xs : List ℚ} {tolerance d ε : ℚ} {length
     |approximateEntropy length (tolerance : ℝ) (xs.map (↑)) - (d : ℝ)| ≤ (ε : ℝ) :=
   within_of_bounds
     (between_sub (meanLogMatchFraction_between hs bs) (meanLogMatchFraction_between hl bl)) hd
+
+/-!
+## The counts of the matching templates from whole numbers
+-/
+
+section Ordered
+
+variable {α : Type*} [Field α] [LinearOrder α]
+
+/-- Whether the first `length` values of two lists match. -/
+def startsMatch (tolerance : α) (length : ℕ) (a b : List α) : Bool :=
+  (List.zipWith (fun x y => decide (|x - y| ≤ tolerance)) (a.take length) (b.take length)).all id
+
+end Ordered
+
+/-- The count of the pairs of two lists of which `pair` holds, each list with those after
+it. -/
+def pairsWithLater {β : Type*} (pair : List β → List β → Bool) : List (List β) → ℕ
+  | [] => 0
+  | first :: later => (later.filter fun e => pair e first).length + pairsWithLater pair later
+
+theorem pairsWithLater_map {β γ : Type*} (pair : List γ → List γ → Bool) (g : List β → List γ) :
+    ∀ lists : List (List β),
+      pairsWithLater pair (lists.map g) = pairsWithLater (fun a b => pair (g a) (g b)) lists
+  | [] => rfl
+  | first :: later => by
+    simp only [List.map_cons, pairsWithLater, pairsWithLater_map pair g later, List.filter_map,
+      List.length_map]
+    rfl
+
+/-- The first lists that a list ends with are the list from each of the first places. -/
+theorem take_tails {β : Type*} (xs : List β) {count : ℕ} (h : count ≤ xs.length + 1) :
+    xs.tails.take count = (List.range count).map fun i => xs.drop i := by
+  apply List.ext_getElem
+  · simp
+    omega
+  · intro n h₁ h₂
+    simp
+
+theorem tails_map {β γ : Type*} (f : β → γ) : ∀ xs : List β,
+    (xs.map f).tails = xs.tails.map (List.map f)
+  | [] => rfl
+  | x :: xs => by simp [tails_map f xs]
+
+section Ordered
+
+variable {α : Type*} [Field α] [LinearOrder α]
+
+/-- The count of the matching pairs, from the lists that the series ends with. -/
+theorem matchingPairs_eq_walked (xs : List α) (tolerance : α) (length : ℕ) :
+    ∀ templates : ℕ, templates ≤ xs.length + 1 →
+      matchingPairs xs tolerance templates length =
+        pairsWithLater (startsMatch tolerance length) (xs.tails.take templates).reverse := by
+  intro templates
+  induction templates with
+  | zero =>
+    intro _
+    rfl
+  | succ t ih =>
+    intro h
+    have earlier := take_tails xs (by omega : t ≤ xs.length + 1)
+    have all := take_tails xs h
+    unfold matchingPairs at ih ⊢
+    rw [all, List.range_succ, List.map_append, List.map_append, List.sum_append, List.reverse_append,
+      ih (by omega), earlier]
+    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, List.reverse_cons,
+      List.reverse_nil, List.nil_append, List.cons_append, pairsWithLater, add_zero]
+    rw [Nat.add_comm]
+    congr 1
+    rw [List.filter_reverse, List.length_reverse, List.filter_map, List.length_map]
+    rfl
+
+/-- The count of the templates that match each, from the lists that the series ends with. -/
+theorem matchCounts_eq_walked (xs : List α) (tolerance : α) (length templates : ℕ)
+    (h : templates ≤ xs.length + 1) :
+    (List.range templates).map (fun i => matchCount xs tolerance templates length i) =
+      (xs.tails.take templates).map fun a =>
+        ((xs.tails.take templates).filter fun b => startsMatch tolerance length a b).length := by
+  rw [take_tails xs h, List.map_map]
+  refine List.map_congr_left fun i _ => ?_
+  simp only [Function.comp, matchCount, List.filter_map, List.length_map]
+  rfl
+
+end Ordered
+
+/-- Whether the first `length` of two lists of whole numbers match within the whole number
+`T`. -/
+def wholeStartsMatch (T : ℤ) (length : ℕ) (a b : List ℤ) : Bool :=
+  (List.zipWith (fun x y => decide (x ≤ y + T) && decide (y ≤ x + T)) (a.take length)
+    (b.take length)).all id
+
+/-- Whole numbers over `K` match within `T` over `K` where the whole numbers match within
+`T`. -/
+theorem startsMatch_over (K : ℚ) (positive : 0 < K) (T : ℤ) (length : ℕ) (a b : List ℤ) :
+    startsMatch ((T : ℚ) / K) length (a.map fun X : ℤ => (X : ℚ) / K)
+        (b.map fun X : ℤ => (X : ℚ) / K) =
+      wholeStartsMatch T length a b := by
+  unfold startsMatch wholeStartsMatch
+  rw [← List.map_take, ← List.map_take, List.zipWith_map]
+  congr 2
+  funext X Y
+  rw [← Bool.decide_and]
+  apply decide_eq_decide.mpr
+  rw [← sub_div, abs_div, abs_of_pos positive, div_le_div_iff_of_pos_right positive, abs_sub_le_iff]
+  constructor
+  · rintro ⟨h₁, h₂⟩
+    constructor
+    · have : ((X - Y : ℤ) : ℚ) ≤ (T : ℚ) := by
+        push_cast
+        exact h₁
+      have := Int.cast_le.mp this
+      omega
+    · have : ((Y - X : ℤ) : ℚ) ≤ (T : ℚ) := by
+        push_cast
+        exact h₂
+      have := Int.cast_le.mp this
+      omega
+  · rintro ⟨h₁, h₂⟩
+    constructor
+    · have : ((X - Y : ℤ) : ℚ) ≤ (T : ℚ) := Int.cast_le.mpr (by omega)
+      push_cast at this
+      exact this
+    · have : ((Y - X : ℤ) : ℚ) ≤ (T : ℚ) := Int.cast_le.mpr (by omega)
+      push_cast at this
+      exact this
+
+/-- The count of the pairs of two of the first `templates` places of whole numbers whose
+templates of `length` values match within `T`. -/
+def wholeMatchingPairs (Xs : List ℤ) (T : ℤ) (templates length : ℕ) : ℕ :=
+  pairsWithLater (wholeStartsMatch T length) (Xs.tails.take templates).reverse
+
+/-- For each of the first `templates` places of whole numbers, the count of those places whose
+template of `length` values matches its own within `T`. -/
+def wholeMatchCounts (Xs : List ℤ) (T : ℤ) (templates length : ℕ) : List ℕ :=
+  (Xs.tails.take templates).map fun a =>
+    ((Xs.tails.take templates).filter fun b => wholeStartsMatch T length a b).length
+
+theorem matchingPairs_cast_whole (Xs : List ℤ) (T : ℤ) (K : ℚ) (positive : 0 < K)
+    (templates length : ℕ) (h : templates ≤ Xs.length + 1) :
+    matchingPairs (Xs.map fun X : ℤ => (X : ℚ) / K) ((T : ℚ) / K) templates length =
+      wholeMatchingPairs Xs T templates length := by
+  rw [matchingPairs_eq_walked _ _ _ _ (by rw [List.length_map]; exact h), tails_map, ← List.map_take,
+    ← List.map_reverse, pairsWithLater_map]
+  unfold wholeMatchingPairs
+  congr 1
+  funext a b
+  exact startsMatch_over K positive T length a b
+
+theorem matchCounts_cast_whole (Xs : List ℤ) (T : ℤ) (K : ℚ) (positive : 0 < K)
+    (templates length : ℕ) (h : templates ≤ Xs.length + 1) :
+    (List.range templates).map (fun i =>
+        matchCount (Xs.map fun X : ℤ => (X : ℚ) / K) ((T : ℚ) / K) templates length i) =
+      wholeMatchCounts Xs T templates length := by
+  rw [matchCounts_eq_walked _ _ _ _ (by rw [List.length_map]; exact h), tails_map, ← List.map_take,
+    List.map_map]
+  unfold wholeMatchCounts
+  refine List.map_congr_left fun a _ => ?_
+  simp only [Function.comp, List.filter_map, List.length_map]
+  congr 2
+  funext b
+  exact startsMatch_over K positive T length a b
+
+/-- The count of the matching pairs of a series and a tolerance that `K` times each is a whole
+number of. -/
+theorem matchingPairs_of_whole {xs : List ℚ} {tolerance : ℚ} {K : ℕ} (positive : 0 < K)
+    (whole : xs = (xs.map fun x : ℚ => (x * K).num).map fun X : ℤ => (X : ℚ) / K)
+    (wholeTolerance : tolerance = ((tolerance * K).num : ℚ) / K)
+    (templates length : ℕ) (h : templates ≤ xs.length + 1) :
+    matchingPairs xs tolerance templates length =
+      wholeMatchingPairs (xs.map fun x : ℚ => (x * K).num) (tolerance * K).num templates length := by
+  have count : templates ≤ (xs.map fun x : ℚ => (x * K).num).length + 1 := by
+    rw [List.length_map]
+    exact h
+  generalize (xs.map fun x : ℚ => (x * K).num) = Xs at whole count ⊢
+  generalize (tolerance * K).num = T at wholeTolerance ⊢
+  subst whole wholeTolerance
+  exact matchingPairs_cast_whole Xs T K (by exact_mod_cast positive) templates length count
+
+/-- The sample entropy is within a bound of an expected value when the bounds of the opposite
+of the logarithm of the quotient of the two counts are, with the counts those of whole
+numbers. -/
+theorem sampleEntropy_within_of_whole {xs : List ℚ} {tolerance q d ε : ℚ} {K : ℕ}
+    {length longer shorter : ℕ} (positiveK : 0 < K)
+    (whole : xs = (xs.map fun x : ℚ => (x * K).num).map fun X : ℤ => (X : ℚ) / K)
+    (wholeTolerance : tolerance = ((tolerance * K).num : ℚ) / K)
+    (hl : wholeMatchingPairs (xs.map fun x : ℚ => (x * K).num) (tolerance * K).num
+      (xs.length - length) (length + 1) = longer)
+    (hs : wholeMatchingPairs (xs.map fun x : ℚ => (x * K).num) (tolerance * K).num
+      (xs.length - length) length = shorter)
+    (hq : (longer : ℚ) / shorter = q) (positive : 0 < q)
+    (hd : d - ε ≤ (Bounds.neg (logBounds q)).1 ∧ (Bounds.neg (logBounds q)).2 ≤ d + ε) :
+    |sampleEntropy length (tolerance : ℝ) (xs.map (↑)) - (d : ℝ)| ≤ (ε : ℝ) :=
+  sampleEntropy_within
+    ((matchingPairs_of_whole positiveK whole wholeTolerance _ _ (by omega)).trans hl)
+    ((matchingPairs_of_whole positiveK whole wholeTolerance _ _ (by omega)).trans hs) hq positive hd
+
+/-- The sample entropy is 0 where the two counts, those of whole numbers, are one count above
+0. -/
+theorem sampleEntropy_eq_zero_of_whole {xs : List ℚ} {tolerance : ℚ} {K : ℕ} {length count : ℕ}
+    (positiveK : 0 < K)
+    (whole : xs = (xs.map fun x : ℚ => (x * K).num).map fun X : ℤ => (X : ℚ) / K)
+    (wholeTolerance : tolerance = ((tolerance * K).num : ℚ) / K)
+    (hl : wholeMatchingPairs (xs.map fun x : ℚ => (x * K).num) (tolerance * K).num
+      (xs.length - length) (length + 1) = count)
+    (hs : wholeMatchingPairs (xs.map fun x : ℚ => (x * K).num) (tolerance * K).num
+      (xs.length - length) length = count)
+    (positive : 0 < count) :
+    sampleEntropy length (tolerance : ℝ) (xs.map (↑)) = ((0 : ℚ) : ℝ) := by
+  unfold sampleEntropy
+  rw [matchingPairs_cast, matchingPairs_cast, List.length_map,
+    (matchingPairs_of_whole positiveK whole wholeTolerance _ _ (by omega)).trans hl,
+    (matchingPairs_of_whole positiveK whole wholeTolerance _ _ (by omega)).trans hs,
+    div_self (by exact_mod_cast positive.ne'), Real.log_one]
+  simp
+
+/-- The fraction of the templates that match each, from the counts of whole numbers. -/
+theorem matchFractions_of_whole {xs : List ℚ} {tolerance : ℚ} {K : ℕ} (positive : 0 < K)
+    (whole : xs = (xs.map fun x : ℚ => (x * K).num).map fun X : ℤ => (X : ℚ) / K)
+    (wholeTolerance : tolerance = ((tolerance * K).num : ℚ) / K)
+    {templates length : ℕ} (h : templates ≤ xs.length + 1) {counts : List ℕ} {fractions : List ℚ}
+    (hc : wholeMatchCounts (xs.map fun x : ℚ => (x * K).num) (tolerance * K).num templates
+      length = counts)
+    (hf : counts.map (fun (c : ℕ) => (c : ℚ) / (templates : ℚ)) = fractions) :
+    (List.range templates).map (fun (i : ℕ) =>
+      (matchCount xs tolerance templates length i : ℚ) / (templates : ℚ)) = fractions := by
+  have count : templates ≤ (xs.map fun x : ℚ => (x * K).num).length + 1 := by
+    rw [List.length_map]
+    exact h
+  rw [← hf, ← hc]
+  generalize (xs.map fun x : ℚ => (x * K).num) = Xs at whole count ⊢
+  generalize (tolerance * K).num = T at wholeTolerance ⊢
+  subst whole wholeTolerance
+  rw [← matchCounts_cast_whole Xs T K (by exact_mod_cast positive) templates length count,
+    List.map_map]
+  rfl
+
+/-- The bounds that a table has for each fraction that it has an entry for. -/
+def boundsOf (table : List (ℚ × (ℚ × ℚ))) (fractions : List ℚ) : List (ℚ × ℚ) :=
+  fractions.filterMap fun q => (table.find? fun entry => entry.1 = q).map Prod.snd
+
+/-- The logarithm of each fraction is between the bounds that the table has for it, where the
+table has an entry for every fraction and the logarithm of each of its fractions is between its
+bounds. -/
+theorem forall₂_boundsOf {keys : List ℚ} {keyBounds : List (ℚ × ℚ)}
+    (h : List.Forall₂ (fun (q : ℚ) (b : ℚ × ℚ) => Between (Real.log (q : ℝ)) b) keys keyBounds) :
+    ∀ {fractions : List ℚ}, (boundsOf (keys.zip keyBounds) fractions).length = fractions.length →
+      List.Forall₂ (fun (q : ℚ) (b : ℚ × ℚ) => Between (Real.log (q : ℝ)) b) fractions
+        (boundsOf (keys.zip keyBounds) fractions)
+  | [], _ => .nil
+  | q :: rest, found => by
+    unfold boundsOf at found ⊢
+    rw [List.filterMap_cons] at found ⊢
+    cases entry : (keys.zip keyBounds).find? fun entry => entry.1 = q with
+    | none =>
+      have shorter := List.length_filterMap_le
+        (fun q => ((keys.zip keyBounds).find? fun entry => entry.1 = q).map Prod.snd) rest
+      simp only [entry, Option.map_none, List.length_cons] at found
+      omega
+    | some e =>
+      simp only [entry, Option.map_some, List.length_cons, Nat.add_right_cancel_iff] at found ⊢
+      refine .cons ?_ (forall₂_boundsOf h found)
+      have key : e.1 = q := by simpa using List.find?_some entry
+      rw [← key]
+      exact List.forall₂_zip h (List.mem_of_find?_eq_some entry)
 
 /-!
 ## The spectral entropy
