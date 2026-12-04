@@ -2468,17 +2468,31 @@ static const double series_positive_128_seed_23_prefix[128] = {
 
 static const xttest_reference_series series_positive_128_seed_23 = {.name = "positive_128_seed_23", .values = {.prefix = series_positive_128_seed_23_prefix, .prefix_count = 128}};
 
-static const double series_constant_128_cycle[1] = {2.75};
-static const xttest_reference_series series_constant_128 = {.name = "constant_128", .values = {.cycle = series_constant_128_cycle, .cycle_count = 1, .repeats = 128}};
+static const double series_signed_128_seed_25_prefix[128] = {
+    4.0599999999999996, -4.1100000000000003, 3.6200000000000001, 8.8399999999999999, 3.5800000000000001, -8.9499999999999993, 8.9900000000000002, -8.1600000000000001,
+    -1.8799999999999999, -5.1299999999999999, -1.1000000000000001, 2.5800000000000001, -1.5, 1.8200000000000001, -6.46, -9.9299999999999997,
+    -4.0800000000000001, 8.2100000000000009, -0.87, -5.4000000000000004, -5.1399999999999997, 0.23000000000000001, 7.1900000000000004, 9.9199999999999999,
+    -9.0600000000000005, 6.5800000000000001, 0.16, 8.8100000000000005, -3.96, 5.0800000000000001, -8.4299999999999997, 4.5800000000000001,
+    -6.4000000000000004, -2.3100000000000001, -3.75, 5.3099999999999996, -2.7200000000000002, 0.089999999999999997, -4.7800000000000002, 2.0800000000000001,
+    3.8900000000000001, 7.5300000000000002, 2.9199999999999999, 9.3000000000000007, -5.5, 5.5800000000000001, 3.4700000000000002, -9.9700000000000006,
+    9.2400000000000002, -9.0, -4.2400000000000002, -1.8300000000000001, 4.8899999999999997, 7.7000000000000002, 9.4800000000000004, -3.1800000000000002,
+    -6.75, 1.2, 9.6799999999999997, 6.3899999999999997, 6.3600000000000003, -6.6600000000000001, 3.4300000000000002, -5.3899999999999997,
+    4.7400000000000002, -5.6699999999999999, -9.6400000000000006, -2.5299999999999998, 2.1000000000000001, 2.7200000000000002, -1.1000000000000001, 1.9399999999999999,
+    -4.9199999999999999, 1.1000000000000001, 0.23000000000000001, -4.9299999999999997, -2.2000000000000002, -9.5099999999999998, -1.6200000000000001, 3.2000000000000002,
+    6.8899999999999997, 8.25, -9.6099999999999994, -0.81000000000000005, -3.6000000000000001, -7.6900000000000004, 5.3600000000000003, 7.3700000000000001,
+    -8.3399999999999999, 6.4000000000000004, -3.5800000000000001, -8.7699999999999996, 6.9800000000000004, 3.7599999999999998, -0.68000000000000005, 4.96,
+    5.46, -7.7599999999999998, 1.46, 2.3599999999999999, -5.2699999999999996, -9.7899999999999991, 3.25, -7.71,
+    -9.7400000000000002, -1.51, -8.1999999999999993, -0.67000000000000004, -8.0800000000000001, -0.20999999999999999, -6.8600000000000003, 6.8300000000000001,
+    4.0, 0.91000000000000003, 0.070000000000000007, -9.3499999999999996, -3.5499999999999998, 3.8700000000000001, -7.0, 4.5800000000000001,
+    8.5899999999999999, -3.9700000000000002, -6.5300000000000002, -5.2699999999999996, -8.0399999999999991, -7.4800000000000004, -1.8300000000000001, 6.0499999999999998};
 
-static const double series_two_frames_of_8_with_a_rise_from_below_0_prefix[16] = {
-    0.59999999999999998, -0.40000000000000002, 2.2999999999999998, 0.14999999999999999, 1.1000000000000001, 0.90000000000000002, 0.45000000000000001, 3.2000000000000002,
-    0.5, 0.20000000000000001, -0.20000000000000001, 0.29999999999999999, 1.1000000000000001, 2.7000000000000002, 0.050000000000000003, 1.6000000000000001};
+static const xttest_reference_series series_signed_128_seed_25 = {.name = "signed_128_seed_25", .values = {.prefix = series_signed_128_seed_25_prefix, .prefix_count = 128}};
 
-static const xttest_reference_series series_two_frames_of_8_with_a_rise_from_below_0 = {.name = "two_frames_of_8_with_a_rise_from_below_0", .values = {.prefix = series_two_frames_of_8_with_a_rise_from_below_0_prefix, .prefix_count = 16}};
+static const double series_envelope_of_12_with_a_bump_prefix[12] = {
+    0.20000000000000001, 0.90000000000000002, 2.5, 2.0, 1.6000000000000001, 0.59999999999999998, 1.3, 1.1000000000000001,
+    0.84999999999999998, 0.69999999999999996, 0.5, 0.20000000000000001};
 
-static const double series_two_frames_of_1_prefix[2] = {0.69999999999999996, 1.8999999999999999};
-static const xttest_reference_series series_two_frames_of_1 = {.name = "two_frames_of_1", .values = {.prefix = series_two_frames_of_1_prefix, .prefix_count = 2}};
+static const xttest_reference_series series_envelope_of_12_with_a_bump = {.name = "envelope_of_12_with_a_bump", .values = {.prefix = series_envelope_of_12_with_a_bump_prefix, .prefix_count = 12}};
 
 static const double series_positive_400_seed_24_prefix[400] = {
     3.5800000000000001, 8.8599999999999994, 6.3799999999999999, 9.5999999999999996, 2.6800000000000002, 1.1299999999999999, 4.75, 3.8300000000000001,
@@ -2534,27 +2548,6 @@ static const double series_positive_400_seed_24_prefix[400] = {
 
 static const xttest_reference_series series_positive_400_seed_24 = {.name = "positive_400_seed_24", .values = {.prefix = series_positive_400_seed_24_prefix, .prefix_count = 400}};
 
-static const double series_two_frames_of_6_above_0_prefix[12] = {
-    1.2, 0.40000000000000002, 2.5, 0.69999999999999996, 0.90000000000000002, 3.1000000000000001, 0.59999999999999998, 0.80000000000000004,
-    2.5, 0.34999999999999998, 1.8, 0.20000000000000001};
-
-static const xttest_reference_series series_two_frames_of_6_above_0 = {.name = "two_frames_of_6_above_0", .values = {.prefix = series_two_frames_of_6_above_0_prefix, .prefix_count = 12}};
-
-static const double series_two_frames_of_4_the_first_at_0_prefix[8] = {0.0, 0.0, 0.0, 0.0, 0.5, 1.2, 0.0, 0.29999999999999999};
-static const xttest_reference_series series_two_frames_of_4_the_first_at_0 = {.name = "two_frames_of_4_the_first_at_0", .values = {.prefix = series_two_frames_of_4_the_first_at_0_prefix, .prefix_count = 8}};
-
-static const double series_two_frames_of_2_with_a_0_in_the_second_prefix[4] = {0.5, 0.75, 0.0, 0.25};
-static const xttest_reference_series series_two_frames_of_2_with_a_0_in_the_second = {.name = "two_frames_of_2_with_a_0_in_the_second", .values = {.prefix = series_two_frames_of_2_with_a_0_in_the_second_prefix, .prefix_count = 4}};
-
-static const double series_two_frames_of_2_with_a_least_value_in_the_second_prefix[4] = {0.5, 0.75, 9.5566194534729613e-299, 0.25};
-static const xttest_reference_series series_two_frames_of_2_with_a_least_value_in_the_second = {.name = "two_frames_of_2_with_a_least_value_in_the_second", .values = {.prefix = series_two_frames_of_2_with_a_least_value_in_the_second_prefix, .prefix_count = 4}};
-
-static const double series_two_equal_frames_of_4_prefix[8] = {0.69999999999999996, 1.8999999999999999, 0.25, 3.2000000000000002, 0.69999999999999996, 1.8999999999999999, 0.25, 3.2000000000000002};
-static const xttest_reference_series series_two_equal_frames_of_4 = {.name = "two_equal_frames_of_4", .values = {.prefix = series_two_equal_frames_of_4_prefix, .prefix_count = 8}};
-
-static const double series_two_frames_of_2_with_a_least_value_in_the_first_prefix[4] = {9.5566194534729613e-299, 0.5, 0.75, 0.25};
-static const xttest_reference_series series_two_frames_of_2_with_a_least_value_in_the_first = {.name = "two_frames_of_2_with_a_least_value_in_the_first", .values = {.prefix = series_two_frames_of_2_with_a_least_value_in_the_first_prefix, .prefix_count = 4}};
-
 static const double series_positive_128_seed_23_times_65536_prefix[128] = {
     9175.0400000000009, 313917.44, 389939.20000000001, 641597.43999999994, 560332.80000000005, 113377.28, 655.36000000000001, 441057.28000000003,
     453509.12, 484311.03999999998, 144179.20000000001, 188743.67999999999, 625213.43999999994, 99614.720000000001, 338165.76000000001, 588513.28000000003,
@@ -2594,6 +2587,48 @@ static const double series_positive_128_seed_23_over_65536_prefix[128] = {
     9.9487304687499993e-05, 0.00013290405273437501, 7.1258544921874999e-05, 3.8299560546874997e-05, 8.5754394531250002e-05, 0.00012664794921875001, 4.7302246093750001e-05, 0.000111083984375};
 
 static const xttest_reference_series series_positive_128_seed_23_over_65536 = {.name = "positive_128_seed_23_over_65536", .values = {.prefix = series_positive_128_seed_23_over_65536_prefix, .prefix_count = 128}};
+
+static const double series_four_values_two_above_the_threshold_prefix[4] = {0.20000000000000001, 2.5, 0.59999999999999998, 1.3};
+static const xttest_reference_series series_four_values_two_above_the_threshold = {.name = "four_values_two_above_the_threshold", .values = {.prefix = series_four_values_two_above_the_threshold_prefix, .prefix_count = 4}};
+
+static const double series_the_least_value_twice_after_zeros_prefix[4] = {0.0, 2.2250738585072014e-308, 0.0, 2.2250738585072014e-308};
+static const xttest_reference_series series_the_least_value_twice_after_zeros = {.name = "the_least_value_twice_after_zeros", .values = {.prefix = series_the_least_value_twice_after_zeros_prefix, .prefix_count = 4}};
+
+static const double series_envelope_of_7_with_its_peak_twice_prefix[7] = {0.20000000000000001, 0.90000000000000002, 2.5, 2.0, 2.5, 1.6000000000000001, 0.59999999999999998};
+static const xttest_reference_series series_envelope_of_7_with_its_peak_twice = {.name = "envelope_of_7_with_its_peak_twice", .values = {.prefix = series_envelope_of_7_with_its_peak_twice_prefix, .prefix_count = 7}};
+
+static const double series_constant_128_cycle[1] = {2.75};
+static const xttest_reference_series series_constant_128 = {.name = "constant_128", .values = {.cycle = series_constant_128_cycle, .cycle_count = 1, .repeats = 128}};
+
+static const double series_two_frames_of_8_with_a_rise_from_below_0_prefix[16] = {
+    0.59999999999999998, -0.40000000000000002, 2.2999999999999998, 0.14999999999999999, 1.1000000000000001, 0.90000000000000002, 0.45000000000000001, 3.2000000000000002,
+    0.5, 0.20000000000000001, -0.20000000000000001, 0.29999999999999999, 1.1000000000000001, 2.7000000000000002, 0.050000000000000003, 1.6000000000000001};
+
+static const xttest_reference_series series_two_frames_of_8_with_a_rise_from_below_0 = {.name = "two_frames_of_8_with_a_rise_from_below_0", .values = {.prefix = series_two_frames_of_8_with_a_rise_from_below_0_prefix, .prefix_count = 16}};
+
+static const double series_two_frames_of_1_prefix[2] = {0.69999999999999996, 1.8999999999999999};
+static const xttest_reference_series series_two_frames_of_1 = {.name = "two_frames_of_1", .values = {.prefix = series_two_frames_of_1_prefix, .prefix_count = 2}};
+
+static const double series_two_frames_of_6_above_0_prefix[12] = {
+    1.2, 0.40000000000000002, 2.5, 0.69999999999999996, 0.90000000000000002, 3.1000000000000001, 0.59999999999999998, 0.80000000000000004,
+    2.5, 0.34999999999999998, 1.8, 0.20000000000000001};
+
+static const xttest_reference_series series_two_frames_of_6_above_0 = {.name = "two_frames_of_6_above_0", .values = {.prefix = series_two_frames_of_6_above_0_prefix, .prefix_count = 12}};
+
+static const double series_two_frames_of_4_the_first_at_0_prefix[8] = {0.0, 0.0, 0.0, 0.0, 0.5, 1.2, 0.0, 0.29999999999999999};
+static const xttest_reference_series series_two_frames_of_4_the_first_at_0 = {.name = "two_frames_of_4_the_first_at_0", .values = {.prefix = series_two_frames_of_4_the_first_at_0_prefix, .prefix_count = 8}};
+
+static const double series_two_frames_of_2_with_a_0_in_the_second_prefix[4] = {0.5, 0.75, 0.0, 0.25};
+static const xttest_reference_series series_two_frames_of_2_with_a_0_in_the_second = {.name = "two_frames_of_2_with_a_0_in_the_second", .values = {.prefix = series_two_frames_of_2_with_a_0_in_the_second_prefix, .prefix_count = 4}};
+
+static const double series_two_frames_of_2_with_a_least_value_in_the_second_prefix[4] = {0.5, 0.75, 9.5566194534729613e-299, 0.25};
+static const xttest_reference_series series_two_frames_of_2_with_a_least_value_in_the_second = {.name = "two_frames_of_2_with_a_least_value_in_the_second", .values = {.prefix = series_two_frames_of_2_with_a_least_value_in_the_second_prefix, .prefix_count = 4}};
+
+static const double series_two_equal_frames_of_4_prefix[8] = {0.69999999999999996, 1.8999999999999999, 0.25, 3.2000000000000002, 0.69999999999999996, 1.8999999999999999, 0.25, 3.2000000000000002};
+static const xttest_reference_series series_two_equal_frames_of_4 = {.name = "two_equal_frames_of_4", .values = {.prefix = series_two_equal_frames_of_4_prefix, .prefix_count = 8}};
+
+static const double series_two_frames_of_2_with_a_least_value_in_the_first_prefix[4] = {9.5566194534729613e-299, 0.5, 0.75, 0.25};
+static const xttest_reference_series series_two_frames_of_2_with_a_least_value_in_the_first = {.name = "two_frames_of_2_with_a_least_value_in_the_first", .values = {.prefix = series_two_frames_of_2_with_a_least_value_in_the_first_prefix, .prefix_count = 4}};
 
 static const double series_two_frames_of_6_with_empty_places_prefix[12] = {
     0.90000000000000002, 0.0, 1.6000000000000001, -0.29999999999999999, 2.3999999999999999, 0.5, 1.8, 0.69999999999999996,
@@ -3717,26 +3752,6 @@ static const xttest_reference_series series_eight_levels_below_4 = {.name = "eig
 static const double series_levels_below_8_cycle_prefix[1] = {2.0};
 static const double series_levels_below_8_cycle_cycle[8] = {0.0, 3.0, 3.0, 7.0, 1.0, 3.0, 0.0, 5.0};
 static const xttest_reference_series series_levels_below_8_cycle = {.name = "levels_below_8_cycle", .values = {.prefix = series_levels_below_8_cycle_prefix, .prefix_count = 1, .cycle = series_levels_below_8_cycle_cycle, .cycle_count = 8, .repeats = 125}};
-
-static const double series_signed_128_seed_25_prefix[128] = {
-    4.0599999999999996, -4.1100000000000003, 3.6200000000000001, 8.8399999999999999, 3.5800000000000001, -8.9499999999999993, 8.9900000000000002, -8.1600000000000001,
-    -1.8799999999999999, -5.1299999999999999, -1.1000000000000001, 2.5800000000000001, -1.5, 1.8200000000000001, -6.46, -9.9299999999999997,
-    -4.0800000000000001, 8.2100000000000009, -0.87, -5.4000000000000004, -5.1399999999999997, 0.23000000000000001, 7.1900000000000004, 9.9199999999999999,
-    -9.0600000000000005, 6.5800000000000001, 0.16, 8.8100000000000005, -3.96, 5.0800000000000001, -8.4299999999999997, 4.5800000000000001,
-    -6.4000000000000004, -2.3100000000000001, -3.75, 5.3099999999999996, -2.7200000000000002, 0.089999999999999997, -4.7800000000000002, 2.0800000000000001,
-    3.8900000000000001, 7.5300000000000002, 2.9199999999999999, 9.3000000000000007, -5.5, 5.5800000000000001, 3.4700000000000002, -9.9700000000000006,
-    9.2400000000000002, -9.0, -4.2400000000000002, -1.8300000000000001, 4.8899999999999997, 7.7000000000000002, 9.4800000000000004, -3.1800000000000002,
-    -6.75, 1.2, 9.6799999999999997, 6.3899999999999997, 6.3600000000000003, -6.6600000000000001, 3.4300000000000002, -5.3899999999999997,
-    4.7400000000000002, -5.6699999999999999, -9.6400000000000006, -2.5299999999999998, 2.1000000000000001, 2.7200000000000002, -1.1000000000000001, 1.9399999999999999,
-    -4.9199999999999999, 1.1000000000000001, 0.23000000000000001, -4.9299999999999997, -2.2000000000000002, -9.5099999999999998, -1.6200000000000001, 3.2000000000000002,
-    6.8899999999999997, 8.25, -9.6099999999999994, -0.81000000000000005, -3.6000000000000001, -7.6900000000000004, 5.3600000000000003, 7.3700000000000001,
-    -8.3399999999999999, 6.4000000000000004, -3.5800000000000001, -8.7699999999999996, 6.9800000000000004, 3.7599999999999998, -0.68000000000000005, 4.96,
-    5.46, -7.7599999999999998, 1.46, 2.3599999999999999, -5.2699999999999996, -9.7899999999999991, 3.25, -7.71,
-    -9.7400000000000002, -1.51, -8.1999999999999993, -0.67000000000000004, -8.0800000000000001, -0.20999999999999999, -6.8600000000000003, 6.8300000000000001,
-    4.0, 0.91000000000000003, 0.070000000000000007, -9.3499999999999996, -3.5499999999999998, 3.8700000000000001, -7.0, 4.5800000000000001,
-    8.5899999999999999, -3.9700000000000002, -6.5300000000000002, -5.2699999999999996, -8.0399999999999991, -7.4800000000000004, -1.8300000000000001, 6.0499999999999998};
-
-static const xttest_reference_series series_signed_128_seed_25 = {.name = "signed_128_seed_25", .values = {.prefix = series_signed_128_seed_25_prefix, .prefix_count = 128}};
 
 static const double series_eight_complex_bins_cycle_cycle[4] = {0.90000000000000002, -0.34999999999999998, 0.050000000000000003, 1.7};
 static const xttest_reference_series series_eight_complex_bins_cycle = {.name = "eight_complex_bins_cycle", .values = {.cycle = series_eight_complex_bins_cycle_cycle, .cycle_count = 4, .repeats = 4}};
@@ -8254,12 +8269,6 @@ static const xttest_reference_series series_positive_1024_seed_26_ending_at_its_
 static const double series_quarters_ending_at_a_tied_peak_prefix[6] = {1.0, 0.25, 3.0, 0.5, 2.0, 3.0};
 static const xttest_reference_series series_quarters_ending_at_a_tied_peak = {.name = "quarters_ending_at_a_tied_peak", .values = {.prefix = series_quarters_ending_at_a_tied_peak_prefix, .prefix_count = 6}};
 
-static const double series_envelope_of_12_with_a_bump_prefix[12] = {
-    0.20000000000000001, 0.90000000000000002, 2.5, 2.0, 1.6000000000000001, 0.59999999999999998, 1.3, 1.1000000000000001,
-    0.84999999999999998, 0.69999999999999996, 0.5, 0.20000000000000001};
-
-static const xttest_reference_series series_envelope_of_12_with_a_bump = {.name = "envelope_of_12_with_a_bump", .values = {.prefix = series_envelope_of_12_with_a_bump_prefix, .prefix_count = 12}};
-
 static const double series_seven_values_of_both_signs_prefix[7] = {0.80000000000000004, -1.3, 2.5, 0.45000000000000001, -0.69999999999999996, 1.8999999999999999, -2.2000000000000002};
 static const xttest_reference_series series_seven_values_of_both_signs = {.name = "seven_values_of_both_signs", .values = {.prefix = series_seven_values_of_both_signs_prefix, .prefix_count = 7}};
 
@@ -8737,6 +8746,45 @@ static const xttest_reference_record records_lean_dct[3] = {
 };
 
 static const xttest_reference_source source_lean_dct = {.id = "lean_dct", .name = "Theorems about the definitions of the cosine transform, checked by Lean", .level = 3, .record_count = 3, .records = records_lean_dct};
+
+static const double arguments_lean_decay_rate_0[] = {44100.0, 0.40000000000000002};
+static const double expected_lean_decay_rate_0[1] = {-11.432190669899985};
+static const double arguments_lean_decay_rate_1[] = {44100.0, 0.40000000000000002};
+static const double expected_lean_decay_rate_1[1] = {-91.418128522445429};
+static const double arguments_lean_decay_rate_2[] = {44100.0, 0.40000000000000002};
+static const double expected_lean_decay_rate_2[1] = {-6896.8194355835058};
+static const double arguments_lean_decay_rate_3[] = {44100.0, 0.40000000000000002};
+static const double expected_lean_decay_rate_3[1] = {31.552061487841716};
+static const double arguments_lean_decay_rate_4[] = {44100.0, 0.40000000000000002};
+static const double expected_lean_decay_rate_4[1] = {-11.432190669899985};
+static const double arguments_lean_decay_rate_5[] = {44100.0, 0.40000000000000002};
+static const double expected_lean_decay_rate_5[1] = {-11.432190669899985};
+static const double arguments_lean_decay_rate_6[] = {44100.0, 0.40000000000000002};
+static const double expected_lean_decay_rate_6[1] = {-14419.07860631694};
+static const double arguments_lean_decay_rate_7[] = {44100.0, 0.40000000000000002};
+static const double expected_lean_decay_rate_7[1] = {0.0};
+static const double arguments_lean_decay_rate_8[] = {8.0, 0.25};
+static const double expected_lean_decay_rate_8[1] = {-1.3736105022789593};
+static const double arguments_lean_decay_rate_9[] = {44100.0, 0.0};
+static const double expected_lean_decay_rate_9[1] = {-9539.2697155926835};
+static const double arguments_lean_decay_rate_10[] = {44100.0, 0.99999999999999989};
+static const double expected_lean_decay_rate_10[1] = {0.0};
+
+static const xttest_reference_record records_lean_decay_rate[11] = {
+    {.feature = XTRACT_DECAY_RATE, .series = &series_positive_128_seed_23, .arguments = arguments_lean_decay_rate_0, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_decay_rate_0, .prefix_count = 1}, .tolerance = 1.08e-12},
+    {.feature = XTRACT_DECAY_RATE, .series = &series_signed_128_seed_25, .arguments = arguments_lean_decay_rate_1, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_decay_rate_1, .prefix_count = 1}, .tolerance = 9.3800000000000002e-14},
+    {.feature = XTRACT_DECAY_RATE, .series = &series_envelope_of_12_with_a_bump, .arguments = arguments_lean_decay_rate_2, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_decay_rate_2, .prefix_count = 1}, .tolerance = 7.55e-15},
+    {.feature = XTRACT_DECAY_RATE, .series = &series_positive_400_seed_24, .arguments = arguments_lean_decay_rate_3, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_decay_rate_3, .prefix_count = 1}, .tolerance = 5.8300000000000004e-13},
+    {.feature = XTRACT_DECAY_RATE, .series = &series_positive_128_seed_23_times_65536, .arguments = arguments_lean_decay_rate_4, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_decay_rate_4, .prefix_count = 1}, .tolerance = 6.3799999999999999e-12},
+    {.feature = XTRACT_DECAY_RATE, .series = &series_positive_128_seed_23_over_65536, .arguments = arguments_lean_decay_rate_5, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_decay_rate_5, .prefix_count = 1}, .tolerance = 4.56e-12},
+    {.feature = XTRACT_DECAY_RATE, .series = &series_four_values_two_above_the_threshold, .arguments = arguments_lean_decay_rate_6, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_decay_rate_6, .prefix_count = 1}, .tolerance = 6.2200000000000001e-15},
+    {.feature = XTRACT_DECAY_RATE, .series = &series_the_least_value_twice_after_zeros, .arguments = arguments_lean_decay_rate_7, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_decay_rate_7, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_DECAY_RATE, .series = &series_envelope_of_12_with_a_bump, .arguments = arguments_lean_decay_rate_8, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_decay_rate_8, .prefix_count = 1}, .tolerance = 3.8899999999999997e-15},
+    {.feature = XTRACT_DECAY_RATE, .series = &series_envelope_of_12_with_a_bump, .arguments = arguments_lean_decay_rate_9, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_decay_rate_9, .prefix_count = 1}, .tolerance = 8.1099999999999996e-15},
+    {.feature = XTRACT_DECAY_RATE, .series = &series_envelope_of_7_with_its_peak_twice, .arguments = arguments_lean_decay_rate_10, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_decay_rate_10, .prefix_count = 1}, .tolerance = 0.0},
+};
+
+static const xttest_reference_source source_lean_decay_rate = {.id = "lean_decay_rate", .name = "Theorems about the definitions of the decay rate of a series, checked by Lean", .level = 3, .record_count = 11, .records = records_lean_decay_rate};
 
 static const double arguments_lean_divergence_0[] = {9.9999999999999995e-07};
 static const double expected_lean_divergence_0[1] = {54.457493037813883};
@@ -27033,12 +27081,8 @@ static const double arguments_lean_temporal_85[] = {0.25};
 static const double expected_lean_temporal_85[1] = {0.94999999999999996};
 static const double arguments_lean_temporal_86[] = {-0.25};
 static const double expected_lean_temporal_86[1] = {0.94999999999999996};
-static const double arguments_lean_temporal_87[] = {8.0, 0.25};
-static const double expected_lean_temporal_87[1] = {-1.3736105022789593};
-static const double arguments_lean_temporal_88[] = {44100.0, 0.40000000000000002};
-static const double expected_lean_temporal_88[1] = {-6896.8194355835058};
 
-static const xttest_reference_record records_lean_temporal[89] = {
+static const xttest_reference_record records_lean_temporal[87] = {
     {.feature = XTRACT_TEMPORAL_CENTROID, .series = &series_positive_1024_seed_1, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_temporal_0, .prefix_count = 1}, .tolerance = 9.5299999999999995e-14},
     {.feature = XTRACT_TEMPORAL_CENTROID, .series = &series_signed_1024_seed_2, .arguments = NULL, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_temporal_1, .prefix_count = 1}, .tolerance = 1.4999999999999999e-13},
     {.feature = XTRACT_TEMPORAL_CENTROID, .series = &series_constant_1024, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_temporal_2, .prefix_count = 1}, .tolerance = 0.0},
@@ -27126,11 +27170,9 @@ static const xttest_reference_record records_lean_temporal[89] = {
     {.feature = XTRACT_PEAK, .series = &series_quarters_ending_at_a_tied_peak, .arguments = arguments_lean_temporal_84, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_temporal_84, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_PEAK, .series = &series_tenths_cycle_ending_at_its_peak, .arguments = arguments_lean_temporal_85, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_temporal_85, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_PEAK, .series = &series_tenths_cycle_ending_at_its_peak, .arguments = arguments_lean_temporal_86, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_temporal_86, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_DECAY_RATE, .series = &series_envelope_of_12_with_a_bump, .arguments = arguments_lean_temporal_87, .expected = {.prefix = expected_lean_temporal_87, .prefix_count = 1}, .tolerance = 3.8899999999999997e-15},
-    {.feature = XTRACT_DECAY_RATE, .series = &series_envelope_of_12_with_a_bump, .arguments = arguments_lean_temporal_88, .expected = {.prefix = expected_lean_temporal_88, .prefix_count = 1}, .tolerance = 7.55e-15},
 };
 
-static const xttest_reference_source source_lean_temporal = {.id = "lean_temporal", .name = "Theorems about the definitions of the features of the shape of a series over time, checked by Lean", .level = 3, .record_count = 89, .records = records_lean_temporal};
+static const xttest_reference_source source_lean_temporal = {.id = "lean_temporal", .name = "Theorems about the definitions of the features of the shape of a series over time, checked by Lean", .level = 3, .record_count = 87, .records = records_lean_temporal};
 
 static const double parameters_lean_window_0[] = {7, 1};
 static const double expected_lean_window_0[7] = {0.064000000000000001, -0.40300000000000002, 1.925, 0.45000000000000001, -0.53899999999999992, 0.58899999999999997, -0.17600000000000002};
@@ -27170,9 +27212,9 @@ static const xttest_reference_record records_lean_window[9] = {
 
 static const xttest_reference_source source_lean_window = {.id = "lean_window", .name = "Theorems about the definitions of a windowed frame, checked by Lean", .level = 3, .record_count = 9, .records = records_lean_window};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_contrast, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_cqt, &source_lean_dct, &source_lean_divergence, &source_lean_eigenvalues, &source_lean_entropy, &source_lean_filterbank, &source_lean_flatness, &source_lean_fourier, &source_lean_fractal, &source_lean_fractal_large, &source_lean_grid, &source_lean_harmonic_product, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_log_spectrum, &source_lean_log_spectrum_large, &source_lean_logarithm, &source_lean_loudness, &source_lean_mcleod, &source_lean_moving, &source_lean_moving_large, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_permutation_entropy, &source_lean_phase_spectrum, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothing_large, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_entropy, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_contrast, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_cqt, &source_lean_dct, &source_lean_decay_rate, &source_lean_divergence, &source_lean_eigenvalues, &source_lean_entropy, &source_lean_filterbank, &source_lean_flatness, &source_lean_fourier, &source_lean_fractal, &source_lean_fractal_large, &source_lean_grid, &source_lean_harmonic_product, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_log_spectrum, &source_lean_log_spectrum_large, &source_lean_logarithm, &source_lean_loudness, &source_lean_mcleod, &source_lean_moving, &source_lean_moving_large, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_permutation_entropy, &source_lean_phase_spectrum, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothing_large, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_entropy, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
 
-const int xttest_reference_source_count = 51;
+const int xttest_reference_source_count = 52;
 
 UTEST(reference, results_agree_with_lean_bands)
 {
@@ -27212,6 +27254,11 @@ UTEST(reference, results_agree_with_lean_cqt)
 UTEST(reference, results_agree_with_lean_dct)
 {
     xttest_reference_check(&source_lean_dct, utest_result);
+}
+
+UTEST(reference, results_agree_with_lean_decay_rate)
+{
+    xttest_reference_check(&source_lean_decay_rate, utest_result);
 }
 
 UTEST(reference, results_agree_with_lean_divergence)

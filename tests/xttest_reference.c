@@ -213,7 +213,9 @@ typedef struct xttest_coverage_
  * histogram counts is a whole number from zero, which has one sign and no
  * other level. The level law of the modified Kullback-Leibler divergence
  * moves its offset with the data, so a record of it at another level would
- * have a setting off its default */
+ * have a setting off its default. The decay rate of constant data is 0,
+ * and the rounding of the library's mean logarithm leaves a result near 0
+ * that no tolerance in proportion to the expected value covers */
 static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_MEAN] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_VARIANCE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
@@ -301,7 +303,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_APPROXIMATE_ENTROPY] = {.typical = 256, .required = COUNTS_TO_THE_TYPICAL | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_PERIODICITY] = {.exception = UNSTATED},
     [XTRACT_SIGNAL_CONFIDENCE] = {.exception = UNSTATED},
-    [XTRACT_DECAY_RATE] = {.exception = UNSTATED},
+    [XTRACT_DECAY_RATE] = {.typical = 128, .large = 400, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(SIGN) | VARIES(THRESHOLD)},
     [XTRACT_TEMPORAL_CENTROID] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_MAX_POSITION] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_MIN_POSITION] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
