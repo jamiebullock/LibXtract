@@ -34,7 +34,10 @@ also there times a power of two up and down, 128 values of one value
 repeated, and a seeded series of 400 values. A feature of a complex spectrum
 takes a series as the real parts of its bins and then the imaginary parts,
 and has also a seeded series of 128 values of both signs and 40 values that
-are a cycle of eight.
+are a cycle of eight. A feature that has a result only where the last value
+is the largest takes seeded series of 1023 values from 0.01 to 9.98, and
+from -9.99 to 9.98, with 9.99 after them, the first of those times a power
+of two up and down, and one of 4095 values with 9.99 after them.
 
 A spectrum is the amplitudes of its bins, then the frequencies of the same
 bins, which are those of a transform at 44100 Hz from 0 Hz. The seeded
@@ -149,6 +152,12 @@ SCALED_UP_128 = f"{POSITIVE_128}_times_{2**SCALE}"
 SCALED_DOWN_128 = f"{POSITIVE_128}_over_{2**SCALE}"
 CONSTANT_128 = "constant_128"
 POSITIVE_400 = "positive_400_seed_24"
+# Series that end at their largest value
+PEAKED = "positive_1024_seed_26_ending_at_its_peak"
+PEAKED_UP = f"{PEAKED}_times_{2**SCALE}"
+PEAKED_DOWN = f"{PEAKED}_over_{2**SCALE}"
+SIGNED_PEAKED = "signed_1024_seed_27_ending_at_its_peak"
+LARGE_PEAKED = "positive_4096_seed_28_ending_at_its_peak"
 # Complex spectra, the real parts of the bins and then the imaginary parts:
 # 64 bins of both signs, and 20 bins whose parts are a cycle of eight values
 SIGNED_128 = "signed_128_seed_25"
@@ -183,6 +192,11 @@ SERIES[SCALED_DOWN_128] = (scaled(SERIES[POSITIVE_128][0], -SCALE), [], 0)
 SERIES[CONSTANT_128] = ([], ["2.75"], 128)
 SERIES[POSITIVE_400] = (seeded(24, 400, 1, 999), [], 0)
 SERIES[SIGNED_128] = (seeded(25, 128, -999, 999), [], 0)
+SERIES[PEAKED] = (seeded(26, 1023, 1, 998) + ["9.99"], [], 0)
+SERIES[PEAKED_UP] = (scaled(SERIES[PEAKED][0], SCALE), [], 0)
+SERIES[PEAKED_DOWN] = (scaled(SERIES[PEAKED][0], -SCALE), [], 0)
+SERIES[SIGNED_PEAKED] = (seeded(27, 1023, -999, 998) + ["9.99"], [], 0)
+SERIES[LARGE_PEAKED] = (seeded(28, 4095, 1, 998) + ["9.99"], [], 0)
 SERIES[COMPLEX_CYCLE] = ([], ["0.6", "-0.1", "0.9", "-0.3", "0.05", "-0.7", "0.2", "-0.8"], 5)
 
 SAMPLE_RATE = 44100
@@ -363,6 +377,16 @@ DERIVED = {
         POSITIVE_128,
         f"{POSITIVE_128}.map (· / 2 ^ {SCALE})",
         f"Each is the value of `{POSITIVE_128}` at its place over {2**SCALE}, which is that double.",
+    ),
+    PEAKED_UP: (
+        PEAKED,
+        f"{PEAKED}.map (2 ^ {SCALE} * ·)",
+        f"Each is the value of `{PEAKED}` at its place times {2**SCALE}, which is that double.",
+    ),
+    PEAKED_DOWN: (
+        PEAKED,
+        f"{PEAKED}.map (· / 2 ^ {SCALE})",
+        f"Each is the value of `{PEAKED}` at its place over {2**SCALE}, which is that double.",
     ),
     COVARIANCES_UP: (
         COVARIANCES,
