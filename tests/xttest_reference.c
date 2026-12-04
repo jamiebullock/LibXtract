@@ -337,7 +337,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_POWER_SPECTRUM] = {.exception = UNSTATED},
     [XTRACT_LOG_SPECTRUM] = {.exception = UNSTATED},
     [XTRACT_PHASE_SPECTRUM] = {.exception = UNSTATED},
-    [XTRACT_LOG] = {.exception = UNSTATED},
+    [XTRACT_LOG] = {.typical = 64, .large = 256, .required = COUNTS | VARIES(CONSTANT)},
     [XTRACT_NORMALISED_CROSS_CORRELATION] = {.typical = 256, .required = COUNTS_TO_THE_TYPICAL | LEVELS | VARIES(SIGN) | VARIES(THRESHOLD)},
 };
 

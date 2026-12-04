@@ -892,18 +892,21 @@ class Certificates:
         self.blocks.append(f"theorem {name} :\n    {theorem}\n")
         return expected, bound
 
-    def gathered(self, feature, series, call, gathering, terms, roundings, reason, arguments=None, name=None):
+    def gathered(
+        self, feature, series, call, gathering, terms, roundings, reason, arguments=None, name=None, limit=""
+    ):
         """A feature whose definition gives a list of values that each have
         a theorem of their own. `terms` gives for each value the proof that
         it is within its bound of its expected double, with the double and
         the bound, and `gathering` is the lemma that takes those proofs, in
         order, to the list. The roundings are counted against the largest
-        magnitude among the expected values."""
+        magnitude among the expected values. `limit` is a line of options
+        for the theorem."""
         proofs = " ".join(f"(.cons {proof}" for proof, _, _ in terms) + " .nil" + ")" * len(terms)
         expected = [d for _, d, _ in terms]
         bounds = [bound for _, _, bound in terms]
         theorem = f"EachWithin ({call})\n    {pairs(expected, bounds)} :=\n  {gathering} {proofs}"
-        self.add(feature, series, theorem, expected, True, arguments, roundings, reason, not any(bounds), name)
+        self.add(feature, series, theorem, expected, True, arguments, roundings, reason, not any(bounds), name, limit)
         return expected
 
     def middle(self, feature, series, call, bridge, values, roundings, reason, arguments=None):

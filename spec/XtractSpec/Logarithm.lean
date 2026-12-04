@@ -78,6 +78,30 @@ theorem compressed_term_within {factor x q d ε : ℚ} (hq : 1 + factor * x = q)
   rw [cast]
   exact within_of_bounds (between_log_rat positive) hd
 
+/-- The logarithm of one more than a product above 0 is at most the product, and at least the
+product over one more than it. -/
+theorem log_one_add_near {p : ℝ} (hp : 0 < p) :
+    p / (1 + p) ≤ Real.log (1 + p) ∧ Real.log (1 + p) ≤ p := by
+  constructor
+  · have lower := Real.one_sub_inv_le_log_of_pos (show 0 < 1 + p by positivity)
+    have same : 1 - (1 + p)⁻¹ = p / (1 + p) := by field_simp; ring
+    rw [same] at lower
+    exact lower
+  · have upper := Real.log_le_sub_one_of_pos (show 0 < 1 + p by positivity)
+    linarith
+
+/-- One result is within a bound of an expected value when the product and the product over
+one more than it are, which the logarithm of one more than the product is between. -/
+theorem compressed_small_within {factor x p d ε : ℚ} (hp : factor * x = p) (positive : 0 < p)
+    (hd : d - ε ≤ p / (1 + p) ∧ p ≤ d + ε) :
+    |Real.log (1 + (factor : ℝ) * (x : ℝ)) - (d : ℝ)| ≤ (ε : ℝ) := by
+  have cast : (factor : ℝ) * (x : ℝ) = (p : ℝ) := by exact_mod_cast hp
+  obtain ⟨below, above⟩ := log_one_add_near (show (0 : ℝ) < (p : ℝ) by exact_mod_cast positive)
+  have low : (d : ℝ) - ε ≤ (p : ℝ) / (1 + p) := by exact_mod_cast hd.1
+  have high : (p : ℝ) ≤ d + ε := by exact_mod_cast hd.2
+  rw [cast, abs_le]
+  constructor <;> linarith
+
 /-- A value of 0 has a result of 0. -/
 theorem compressed_zero_within (factor : ℚ) :
     |Real.log (1 + (factor : ℝ) * ((0 : ℚ) : ℝ)) - ((0 : ℚ) : ℝ)| ≤ ((0 : ℚ) : ℝ) := by
