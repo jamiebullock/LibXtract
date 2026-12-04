@@ -159,6 +159,100 @@ theorem f0_eq_of_rat {qs : List ℚ} {c : ℚ} (sampleRate : ℚ) (hmem : c ∈ 
   rw [largestMagnitude_eq_of_rat hmem hub, clipped_cast, periodFrequency_cast]
 
 /-!
+## The search of the lags over natural numbers
+
+The sums of the distances of a series of rationals at every lag are sums of rationals. Where no
+lag has a sum below the sum at a lag of 1, the kernel has to compute them all, and it adds
+natural numbers many times faster: a theorem about such a series states each value as a natural
+number less a shift, over a scale, and the kernel searches the numbers.
+-/
+
+/-- The sum of the distances between the numbers of two lists at each place, added to `sum`. -/
+def distanceSum : List ℕ → List ℕ → ℕ → ℕ
+  | a :: as, b :: bs, sum => distanceSum as bs (sum + ((a - b) + (b - a)))
+  | _, _, sum => sum
+
+/-- Whether the sum of the distances between `first` and each of `lags` lists is at least
+`atOne`: the lists are `tail` and what follows each number of it in turn. -/
+def noLagBelow (first : List ℕ) (atOne : ℕ) : ℕ → List ℕ → Bool
+  | 0, _ => true
+  | lags + 1, tail =>
+    !(decide (distanceSum first tail 0 < atOne)) && noLagBelow first atOne lags tail.tail
+
+theorem distanceSum_eq (as : List ℕ) : ∀ (bs : List ℕ) (sum : ℕ),
+    distanceSum as bs sum = sum + ((as.zip bs).map fun p => p.1 - p.2 + (p.2 - p.1)).sum := by
+  induction as with
+  | nil => intro bs sum; simp [distanceSum]
+  | cons a as ih =>
+    intro bs sum
+    cases bs with
+    | nil => simp [distanceSum]
+    | cons b bs =>
+      rw [distanceSum, ih]
+      simp [add_assoc]
+
+theorem not_lt_of_noLagBelow {first : List ℕ} {atOne : ℕ} : ∀ {lags : ℕ} {tail : List ℕ},
+    noLagBelow first atOne lags tail = true → ∀ j < lags,
+      ¬distanceSum first (tail.drop j) 0 < atOne := by
+  intro lags
+  induction lags with
+  | zero => intro _ _ j hj; omega
+  | succ lags ih =>
+    intro tail h j hj
+    rw [noLagBelow, Bool.and_eq_true, Bool.not_eq_true', decide_eq_false_iff_not] at h
+    cases j with
+    | zero => simpa using h.1
+    | succ j =>
+      have rest := ih h.2 j (by omega)
+      rwa [List.drop_tail] at rest
+
+theorem cast_distance (a b : ℕ) : ((a - b + (b - a) : ℕ) : ℚ) = |(a : ℚ) - (b : ℚ)| := by
+  rcases le_total a b with hab | hab
+  · rw [Nat.sub_eq_zero_of_le hab, zero_add, Nat.cast_sub hab,
+      abs_of_nonpos (sub_nonpos.mpr (by exact_mod_cast hab))]
+    ring
+  · rw [Nat.sub_eq_zero_of_le hab, add_zero, Nat.cast_sub hab,
+      abs_of_nonneg (sub_nonneg.mpr (by exact_mod_cast hab))]
+
+/-- The sum of the distances at a lag of a series of natural numbers less `shift`, over
+`scale`: the sum of the distances of the numbers, over the scale. -/
+theorem halfDifference_of_nat (ws : List ℕ) (shift : ℕ) {scale : ℕ} (hscale : 0 < scale)
+    (lag : ℕ) :
+    halfDifference (ws.map fun w : ℕ => ((w : ℚ) - shift) / scale) lag =
+      ((distanceSum (ws.take (ws.length / 2)) (ws.drop lag) 0 : ℕ) : ℚ) / scale := by
+  have positive : (0 : ℚ) < scale := by exact_mod_cast hscale
+  unfold halfDifference
+  rw [List.length_map, ← List.map_take, ← List.map_drop, List.zip_map, List.map_map,
+    distanceSum_eq, zero_add, Nat.cast_list_sum, List.map_map, div_eq_mul_inv,
+    ← List.sum_map_mul_right]
+  congr 1
+  apply List.map_congr_left
+  intro pair _
+  simp only [Function.comp_apply, Prod.map_fst, Prod.map_snd]
+  rw [cast_distance, ← sub_div, abs_div, abs_of_pos positive, div_eq_mul_inv]
+  congr 2
+  ring
+
+/-- No lag has a sum below the sum at a lag of 1 where the values are natural numbers less
+`shift`, over `scale`, and the search of those numbers finds none. -/
+theorem firstLagBelow_eq_none_of_nat {zs : List ℚ} {ws : List ℕ} {shift scale atOne : ℕ}
+    (hscale : 0 < scale) (hz : zs = ws.map fun w : ℕ => ((w : ℚ) - shift) / scale)
+    (hone : distanceSum (ws.take (ws.length / 2)) (ws.drop 1) 0 = atOne)
+    (h : noLagBelow (ws.take (ws.length / 2)) atOne (ws.length / 2 - 2) (ws.drop 2) = true) :
+    firstLagBelow zs = none := by
+  have positive : (0 : ℚ) < scale := by exact_mod_cast hscale
+  subst hz
+  unfold firstLagBelow
+  rw [List.find?_eq_none]
+  intro lag hlag
+  rw [List.length_map, List.mem_range'_1] at hlag
+  have none := not_lt_of_noLagBelow h (lag - 2) (by omega)
+  rw [List.drop_drop, show 2 + (lag - 2) = lag by omega] at none
+  rw [halfDifference_of_nat ws shift hscale, halfDifference_of_nat ws shift hscale, hone,
+    decide_eq_true_eq, div_lt_div_iff_of_pos_right positive, Nat.cast_lt]
+  exact none
+
+/-!
 ## The level law
 
 `f0` takes no `invariance` in `src/features.json` other than the level, which leaves a

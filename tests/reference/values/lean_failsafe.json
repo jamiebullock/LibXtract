@@ -1,0 +1,139 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the fundamental frequency of a series, with a spectral fallback, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Failsafe.lean; written by tests/reference/generate/lean_fourier.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "failsafe_f0",
+      "data": "wave_256_plus_2",
+      "arguments": {
+        "sample_rate": 44100
+      },
+      "varies": "nothing",
+      "expected": [
+        641.0990527102714
+      ],
+      "tolerance": {
+        "relative": 3.26e-14,
+        "reason": "293 roundings, each within 2^-53 relatively: at most 292 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the transform, the magnitudes, the comparisons that find the peaks and the vertex of each, after the comparisons of f0, which finds no period, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.failsafe_f0_wave_256_plus_2"
+    },
+    {
+      "feature": "failsafe_f0",
+      "data": "wave_256",
+      "arguments": {
+        "sample_rate": 44100
+      },
+      "varies": "sign",
+      "expected": [
+        168.10045900300815
+      ],
+      "tolerance": {
+        "relative": 3.56e-15,
+        "reason": "32 roundings, each within 2^-53 relatively: at most 31 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the transform, the magnitudes, the comparisons that find the peaks and the vertex of each, after the comparisons of f0, which finds no period, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.failsafe_f0_wave_256"
+    },
+    {
+      "feature": "failsafe_f0",
+      "data": "thirty_two_hundredths_of_period_24_6",
+      "arguments": {
+        "sample_rate": 8000
+      },
+      "varies": "count_small",
+      "expected": [
+        245.00456469120894
+      ],
+      "tolerance": {
+        "relative": 2.11e-15,
+        "reason": "19 roundings, each within 2^-53 relatively: at most 18 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the transform, the magnitudes, the comparisons that find the peaks and the vertex of each, after the comparisons of f0, which finds no period, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.failsafe_f0_thirty_two_hundredths_of_period_24_6"
+    },
+    {
+      "feature": "failsafe_f0",
+      "data": "thirty_two_hundredths_of_period_5_3",
+      "arguments": {
+        "sample_rate": 44100
+      },
+      "varies": "count_small",
+      "expected": [
+        8474.665323161076
+      ],
+      "tolerance": {
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: f0 has a result, which is the result: the library rounds the products of the largest magnitude by 0.8 and by 0.3, and each of its differences, sums and quotients; the rounding of each of its operations, carried through them from the exact values, moves the result by at most 4 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.failsafe_f0_thirty_two_hundredths_of_period_5_3"
+    },
+    {
+      "feature": "failsafe_f0",
+      "data": "wave_1024",
+      "arguments": {
+        "sample_rate": 44100
+      },
+      "varies": "count_large",
+      "expected": [
+        41.98850056438415
+      ],
+      "tolerance": {
+        "relative": 4.89e-15,
+        "reason": "44 roundings, each within 2^-53 relatively: at most 43 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the transform, the magnitudes, the comparisons that find the peaks and the vertex of each, after the comparisons of f0, which finds no period, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.failsafe_f0_wave_1024"
+    },
+    {
+      "feature": "failsafe_f0",
+      "data": "wave_256_plus_2_times_65536",
+      "arguments": {
+        "sample_rate": 44100
+      },
+      "varies": "level_up",
+      "expected": [
+        641.0990527102714
+      ],
+      "tolerance": {
+        "relative": 3.26e-14,
+        "reason": "293 roundings, each within 2^-53 relatively: at most 292 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the transform, the magnitudes, the comparisons that find the peaks and the vertex of each, after the comparisons of f0, which finds no period, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.failsafe_f0_wave_256_plus_2_times_65536"
+    },
+    {
+      "feature": "failsafe_f0",
+      "data": "wave_256_plus_2_over_65536",
+      "arguments": {
+        "sample_rate": 44100
+      },
+      "varies": "level_down",
+      "expected": [
+        641.0990527102714
+      ],
+      "tolerance": {
+        "relative": 3.26e-14,
+        "reason": "293 roundings, each within 2^-53 relatively: at most 292 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the transform, the magnitudes, the comparisons that find the peaks and the vertex of each, after the comparisons of f0, which finds no period, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.failsafe_f0_wave_256_plus_2_over_65536"
+    },
+    {
+      "feature": "failsafe_f0",
+      "data": "thirty_two_hundredths_with_a_peak_at_a_tenth_of_the_largest",
+      "arguments": {
+        "sample_rate": 44100
+      },
+      "varies": "threshold",
+      "expected": [
+        15019.0387546357
+      ],
+      "tolerance": {
+        "relative": 5.22e-15,
+        "reason": "47 roundings, each within 2^-53 relatively: at most 46 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the transform, the magnitudes, the comparisons that find the peaks and the vertex of each, after the comparisons of f0, which finds no period, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.failsafe_f0_thirty_two_hundredths_with_a_peak_at_a_tenth_of_the_largest"
+    }
+  ]
+}

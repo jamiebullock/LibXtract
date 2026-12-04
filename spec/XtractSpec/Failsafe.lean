@@ -3,9 +3,9 @@
  - SPDX-FileCopyrightText: 2026 Jamie Bullock
  - SPDX-License-Identifier: Zlib
  -/
-import XtractSpec.Fourier
 import XtractSpec.Peaks
 import XtractSpec.Pitch
+import XtractSpec.Split
 
 /-!
 # The fundamental frequency of a series, with a spectral fallback
@@ -23,7 +23,7 @@ the library refuses a count of values that is not a power of two of at least
 feature's on the counts the library accepts.
 
 A theorem about a record of the spectral path places the real and the
-imaginary part of each bin by the tables of `Fourier.lean`, each magnitude
+imaginary part of each bin by the split of `Split.lean`, each magnitude
 between two rationals whose squares are on either side of the bounds of its
 square, and decides each comparison that makes a bin a peak or not by those
 bounds; the kernel carries the bounds through the vertex of each peak and the
@@ -372,15 +372,11 @@ theorem between_lowestPeakFrequency {magnitudes : List ℝ} {bounds : List (ℚ 
 
 /-! ## The magnitudes of a spectrum of rationals -/
 
-/-- The bounds of the square of the magnitude of each bin below half the count, from the tables
-of the cosines and the sines. -/
-def powerBounds (qs : List ℚ) (cosines sines : List (ℚ × ℚ)) : List (ℚ × ℚ) :=
-  (List.range (qs.length / 2)).map fun m =>
-    Bounds.add
-      (Bounds.mul (Bounds.mul (turnSumBounds qs cosines m) (Bounds.exactly (1 / qs.length)))
-        (Bounds.mul (turnSumBounds qs cosines m) (Bounds.exactly (1 / qs.length))))
-      (Bounds.mul (Bounds.neg (Bounds.mul (turnSumBounds qs sines m) (Bounds.exactly (1 / qs.length))))
-        (Bounds.neg (Bounds.mul (turnSumBounds qs sines m) (Bounds.exactly (1 / qs.length)))))
+/-- The bounds of the square of the magnitude of each bin, from the bounds of a spectrum: those
+of the real part of each bin, then those of the imaginary part of each. -/
+def powerBounds (spectrum : List (ℚ × ℚ)) : List (ℚ × ℚ) :=
+  List.zipWith (fun re im => Bounds.add (Bounds.mul re re) (Bounds.mul im im))
+    (spectrum.take (spectrum.length / 2)) (spectrum.drop (spectrum.length / 2))
 
 /-- Two rationals at or above zero whose squares are on either side of the bounds of a square,
 the lower one being zero or its square at most the lower bound. -/
@@ -430,58 +426,60 @@ theorem forall₂_sqrt {xs : List ℝ} {squares roots : List (ℚ × ℚ)}
       rw [List.zip_cons_cons]
       exact List.mem_cons_of_mem _ hp
 
-theorem between_binMagnitudes {qs : List ℚ} {cosines sines roots : List (ℚ × ℚ)}
-    (hcos : List.Forall₂
-      (fun (k : ℕ) (b : ℚ × ℚ) => Between (Real.cos (2 * Real.pi * k / qs.length)) b)
-      (List.range qs.length) cosines)
-    (hsin : List.Forall₂
-      (fun (k : ℕ) (b : ℚ × ℚ) => Between (Real.sin (2 * Real.pi * k / qs.length)) b)
-      (List.range qs.length) sines)
-    (hroots : RootsOf (powerBounds qs cosines sines) roots) :
-    List.Forall₂ Between (binMagnitudes (qs.map (↑) : List ℝ)) roots := by
+theorem between_binMagnitudes {xs : List ℝ} {bounds roots : List (ℚ × ℚ)}
+    (h : List.Forall₂ Between (spectrum xs) bounds) (hroots : RootsOf (powerBounds bounds) roots) :
+    List.Forall₂ Between (binMagnitudes xs) roots := by
+  have half : bounds.length / 2 = xs.length / 2 := by
+    rw [← h.length_eq, spectrum, List.length_append, List.length_map, List.length_map,
+      List.length_range]
+    omega
+  have reals : List.Forall₂ Between ((List.range (xs.length / 2)).map (binReal xs))
+      (bounds.take (bounds.length / 2)) := by
+    have taken := List.forall₂_take (xs.length / 2) h
+    rw [spectrum, List.take_left' (by simp)] at taken
+    rwa [half]
+  have imaginaries : List.Forall₂ Between ((List.range (xs.length / 2)).map (binImaginary xs))
+      (bounds.drop (bounds.length / 2)) := by
+    have dropped := List.forall₂_drop (xs.length / 2) h
+    rw [spectrum, List.drop_left' (by simp)] at dropped
+    rwa [half]
   have squares : List.Forall₂ Between
-      ((List.range (qs.length / 2)).map fun m =>
-        binReal (qs.map (↑) : List ℝ) m ^ 2 + binImaginary (qs.map (↑) : List ℝ) m ^ 2)
-      (powerBounds qs cosines sines) := by
-    unfold powerBounds
-    rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
-    intro m _
-    rw [sq, sq]
-    exact between_add (between_mul (between_binReal hcos m) (between_binReal hcos m))
-      (between_mul (between_binImaginary hsin m) (between_binImaginary hsin m))
-  have mapped : binMagnitudes (qs.map (↑) : List ℝ) =
-      ((List.range (qs.length / 2)).map fun m =>
-        binReal (qs.map (↑) : List ℝ) m ^ 2 + binImaginary (qs.map (↑) : List ℝ) m ^ 2).map
-        Real.sqrt := by
+      (List.zipWith (fun re im : ℝ => re ^ 2 + im ^ 2) ((List.range (xs.length / 2)).map (binReal xs))
+        ((List.range (xs.length / 2)).map (binImaginary xs)))
+      (powerBounds bounds) :=
+    forall₂_zipWith
+      (fun hre him => by
+        rw [sq, sq]
+        exact between_add (between_mul hre hre) (between_mul him him))
+      reals imaginaries
+  have mapped : binMagnitudes xs =
+      (List.zipWith (fun re im : ℝ => re ^ 2 + im ^ 2) ((List.range (xs.length / 2)).map (binReal xs))
+        ((List.range (xs.length / 2)).map (binImaginary xs))).map Real.sqrt := by
     unfold binMagnitudes
-    rw [List.length_map, List.map_map]
+    rw [zipWith_map_map, List.map_map]
     rfl
   rw [mapped]
   exact forall₂_sqrt squares hroots
 
-/-- Where `f0` has no result at a series of rationals whose largest magnitude is given, and the
-bounds of the magnitudes decide the peaks, the value is within the bounds of the lowest frequency
-of a peak. -/
-theorem failsafeF0_spectral_within {qs : List ℚ} {c sampleRate d ε : ℚ} {count : ℕ}
-    {cosines sines roots : List (ℚ × ℚ)}
+/-- Where `f0` has no result at `2 ^ (q + 1)` rationals whose largest magnitude is given, and
+the bounds of the magnitudes decide the peaks, the value is within the bounds of the lowest
+frequency of a peak. The bounds of the magnitudes are roots of the bounds of their squares, which
+are from the spectrum that the split of `Split.lean` computes. -/
+theorem failsafeF0_spectral_within {qs : List ℚ} {c sampleRate d ε : ℚ} {q : ℕ}
+    {roots : List (ℚ × ℚ)}
     (hmem : c ∈ qs.map fun q => |q|) (hub : ∀ q ∈ qs, |q| ≤ c)
-    (missing : firstLagBelow (clipped c qs) = none) (hcount : qs.length = count)
-    (hcos : List.Forall₂
-      (fun (k : ℕ) (b : ℚ × ℚ) => Between (Real.cos (2 * Real.pi * k / count)) b)
-      (List.range count) cosines)
-    (hsin : List.Forall₂
-      (fun (k : ℕ) (b : ℚ × ℚ) => Between (Real.sin (2 * Real.pi * k / count)) b)
-      (List.range count) sines)
-    (hroots : RootsOf (powerBounds qs cosines sines) roots) (decided : PeaksDecided roots)
-    (hd : d - ε ≤ (lowestPeakBounds roots (sampleRate / count)).1 ∧
-      (lowestPeakBounds roots (sampleRate / count)).2 ≤ d + ε) :
+    (missing : firstLagBelow (clipped c qs) = none) (hlen : qs.length = 2 ^ (q + 1))
+    (hroots : RootsOf (powerBounds (fixedSpectrumBounds (q + 1) qs)) roots)
+    (decided : PeaksDecided roots)
+    (hd : d - ε ≤ (lowestPeakBounds roots (sampleRate / 2 ^ (q + 1))).1 ∧
+      (lowestPeakBounds roots (sampleRate / 2 ^ (q + 1))).2 ≤ d + ε) :
     |failsafeF0 (qs.map (↑) : List ℝ) (sampleRate : ℝ) - (d : ℝ)| ≤ (ε : ℝ) := by
-  subst hcount
-  have magnitudes := between_binMagnitudes hcos hsin hroots
+  have magnitudes := between_binMagnitudes (fixedSpectrum_between hlen) hroots
   unfold failsafeF0
   rw [largestMagnitude_eq_of_rat hmem hub, clipped_cast, firstLagBelow_cast, missing]
   simp only [Option.isSome_none, Bool.false_eq_true, ↓reduceIte, List.length_map]
-  have spacing : (sampleRate : ℝ) / (qs.length : ℝ) = ((sampleRate / qs.length : ℚ) : ℝ) := by
+  have spacing : (sampleRate : ℝ) / (qs.length : ℝ) = ((sampleRate / 2 ^ (q + 1) : ℚ) : ℝ) := by
+    rw [hlen]
     push_cast
     rfl
   rw [spacing]
