@@ -294,7 +294,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_KATZ_FRACTAL_DIMENSION] = {.exception = UNSTATED},
     [XTRACT_HIGUCHI_FRACTAL_DIMENSION] = {.exception = UNSTATED},
     [XTRACT_PERMUTATION_ENTROPY] = {.exception = UNSTATED},
-    [XTRACT_LEMPEL_ZIV_COMPLEXITY] = {.exception = UNSTATED},
+    [XTRACT_LEMPEL_ZIV_COMPLEXITY] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_SAMPLE_ENTROPY] = {.exception = UNSTATED},
     [XTRACT_APPROXIMATE_ENTROPY] = {.exception = UNSTATED},
     [XTRACT_PERIODICITY] = {.exception = UNSTATED},
