@@ -9,10 +9,123 @@
   "records": [
     {
       "feature": "lempel_ziv_complexity",
+      "data": "positive_1024_seed_1",
+      "arguments": {
+        "threshold": 5.0
+      },
+      "varies": "nothing",
+      "expected": [
+        1.0546875
+      ],
+      "tolerance": {
+        "relative": 7.78e-16,
+        "reason": "7 roundings, each within 2^-53 relatively: the call of log, taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); its product by the count of the components; the constant for the logarithm of 2, which is the double nearest it; the quotient; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.lempel_ziv_complexity_positive_1024_seed_1"
+    },
+    {
+      "feature": "lempel_ziv_complexity",
+      "data": "signed_1024_seed_2",
+      "arguments": {
+        "threshold": 0.0
+      },
+      "varies": "sign",
+      "expected": [
+        1.0546875
+      ],
+      "tolerance": {
+        "relative": 7.78e-16,
+        "reason": "7 roundings, each within 2^-53 relatively: the call of log, taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); its product by the count of the components; the constant for the logarithm of 2, which is the double nearest it; the quotient; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.lempel_ziv_complexity_signed_1024_seed_2"
+    },
+    {
+      "feature": "lempel_ziv_complexity",
+      "data": "constant_1024",
+      "arguments": {
+        "threshold": 2.75
+      },
+      "varies": "constant",
+      "expected": [
+        0.01953125
+      ],
+      "tolerance": {
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: the call of log, taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); the constant for the logarithm of 2, which is the double nearest it; the quotient; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.lempel_ziv_complexity_constant_1024"
+    },
+    {
+      "feature": "lempel_ziv_complexity",
+      "data": "positive_1024_seed_1_times_65536",
+      "arguments": {
+        "threshold": 327680.0
+      },
+      "varies": "level_up",
+      "expected": [
+        1.0546875
+      ],
+      "tolerance": {
+        "relative": 7.78e-16,
+        "reason": "7 roundings, each within 2^-53 relatively: the call of log, taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); its product by the count of the components; the constant for the logarithm of 2, which is the double nearest it; the quotient; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.lempel_ziv_complexity_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "lempel_ziv_complexity",
+      "data": "positive_1024_seed_1_over_65536",
+      "arguments": {
+        "threshold": 7.62939453125e-05
+      },
+      "varies": "level_down",
+      "expected": [
+        1.0546875
+      ],
+      "tolerance": {
+        "relative": 7.78e-16,
+        "reason": "7 roundings, each within 2^-53 relatively: the call of log, taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); its product by the count of the components; the constant for the logarithm of 2, which is the double nearest it; the quotient; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.lempel_ziv_complexity_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "lempel_ziv_complexity",
+      "data": "positive_4096_seed_3",
+      "arguments": {
+        "threshold": 5.0
+      },
+      "varies": "count_large",
+      "expected": [
+        1.048828125
+      ],
+      "tolerance": {
+        "relative": 7.78e-16,
+        "reason": "7 roundings, each within 2^-53 relatively: the call of log, taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); its product by the count of the components; the constant for the logarithm of 2, which is the double nearest it; the quotient; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.lempel_ziv_complexity_positive_4096_seed_3"
+    },
+    {
+      "feature": "lempel_ziv_complexity",
+      "data": "two_values",
+      "arguments": {
+        "threshold": 0.0
+      },
+      "varies": "count_least",
+      "expected": [
+        1.0
+      ],
+      "tolerance": {
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: the call of log, taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); the constant for the logarithm of 2, which is the double nearest it; the quotient; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.lempel_ziv_complexity_two_values"
+    },
+    {
+      "feature": "lempel_ziv_complexity",
       "data": "sixteen_values_three_at_the_threshold",
       "arguments": {
         "threshold": 1.2
       },
+      "varies": "count_small",
       "expected": [
         1.5
       ],
@@ -28,6 +141,7 @@
       "arguments": {
         "threshold": 1.5
       },
+      "varies": "count_small",
       "expected": [
         0.75
       ],
@@ -43,6 +157,7 @@
       "arguments": {
         "threshold": 0.5
       },
+      "varies": "count_small",
       "expected": [
         0.65625
       ],
@@ -58,6 +173,7 @@
       "arguments": {
         "threshold": 0.0
       },
+      "varies": "count_small",
       "expected": [
         1.2965784284662087
       ],

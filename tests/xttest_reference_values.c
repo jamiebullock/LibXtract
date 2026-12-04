@@ -2741,6 +2741,9 @@ static const xttest_reference_series series_constant_256 = {.name = "constant_25
 static const double series_tenths_of_both_signs_cycle_cycle[8] = {0.59999999999999998, -0.10000000000000001, 0.90000000000000002, -0.29999999999999999, 0.050000000000000003, -0.69999999999999996, 0.20000000000000001, -0.80000000000000004};
 static const xttest_reference_series series_tenths_of_both_signs_cycle = {.name = "tenths_of_both_signs_cycle", .values = {.cycle = series_tenths_of_both_signs_cycle_cycle, .cycle_count = 8, .repeats = 5}};
 
+static const double series_two_values_prefix[2] = {1.25, -0.5};
+static const xttest_reference_series series_two_values = {.name = "two_values", .values = {.prefix = series_two_values_prefix, .prefix_count = 2}};
+
 static const double series_sixteen_values_three_at_the_threshold_prefix[16] = {
     0.29999999999999999, 1.2, 0.75, 2.6000000000000001, 1.8999999999999999, 1.2, 3.1000000000000001, 0.40000000000000002,
     1.05, 1.25, 0.59999999999999998, 1.2, 0.90000000000000002, 2.2000000000000002, 0.14999999999999999, 1.7};
@@ -3525,9 +3528,6 @@ static const xttest_reference_series series_tenths_cycle_of_40 = {.name = "tenth
 
 static const double series_tenths_cycle_of_1000_cycle[8] = {0.40000000000000002, 0.90000000000000002, 0.050000000000000003, 0.29999999999999999, 0.69999999999999996, 0.20000000000000001, 0.59999999999999998, 0.10000000000000001};
 static const xttest_reference_series series_tenths_cycle_of_1000 = {.name = "tenths_cycle_of_1000", .values = {.cycle = series_tenths_cycle_of_1000_cycle, .cycle_count = 8, .repeats = 125}};
-
-static const double series_two_values_prefix[2] = {1.25, -0.5};
-static const xttest_reference_series series_two_values = {.name = "two_values", .values = {.prefix = series_two_values_prefix, .prefix_count = 2}};
 
 static const double series_two_series_of_4_prefix[8] = {1.0, 3.5, -0.5, 2.0, 0.25, -1.0, 2.75, 1.0};
 static const xttest_reference_series series_two_series_of_4 = {.name = "two_series_of_4", .values = {.prefix = series_two_series_of_4_prefix, .prefix_count = 8}};
@@ -9000,23 +9000,44 @@ static const xttest_reference_record records_lean_lags[26] = {
 
 static const xttest_reference_source source_lean_lags = {.id = "lean_lags", .name = "Theorems about the definitions of the features of a series against itself at every lag, checked by Lean", .level = 3, .record_count = 26, .records = records_lean_lags};
 
-static const double arguments_lean_lempel_ziv_0[] = {1.2};
-static const double expected_lean_lempel_ziv_0[1] = {1.5};
-static const double arguments_lean_lempel_ziv_1[] = {1.5};
-static const double expected_lean_lempel_ziv_1[1] = {0.75};
-static const double arguments_lean_lempel_ziv_2[] = {0.5};
-static const double expected_lean_lempel_ziv_2[1] = {0.65625};
-static const double arguments_lean_lempel_ziv_3[] = {0.0};
-static const double expected_lean_lempel_ziv_3[1] = {1.2965784284662087};
+static const double arguments_lean_lempel_ziv_0[] = {5.0};
+static const double expected_lean_lempel_ziv_0[1] = {1.0546875};
+static const double arguments_lean_lempel_ziv_1[] = {0.0};
+static const double expected_lean_lempel_ziv_1[1] = {1.0546875};
+static const double arguments_lean_lempel_ziv_2[] = {2.75};
+static const double expected_lean_lempel_ziv_2[1] = {0.01953125};
+static const double arguments_lean_lempel_ziv_3[] = {327680.0};
+static const double expected_lean_lempel_ziv_3[1] = {1.0546875};
+static const double arguments_lean_lempel_ziv_4[] = {7.62939453125e-05};
+static const double expected_lean_lempel_ziv_4[1] = {1.0546875};
+static const double arguments_lean_lempel_ziv_5[] = {5.0};
+static const double expected_lean_lempel_ziv_5[1] = {1.048828125};
+static const double arguments_lean_lempel_ziv_6[] = {0.0};
+static const double expected_lean_lempel_ziv_6[1] = {1.0};
+static const double arguments_lean_lempel_ziv_7[] = {1.2};
+static const double expected_lean_lempel_ziv_7[1] = {1.5};
+static const double arguments_lean_lempel_ziv_8[] = {1.5};
+static const double expected_lean_lempel_ziv_8[1] = {0.75};
+static const double arguments_lean_lempel_ziv_9[] = {0.5};
+static const double expected_lean_lempel_ziv_9[1] = {0.65625};
+static const double arguments_lean_lempel_ziv_10[] = {0.0};
+static const double expected_lean_lempel_ziv_10[1] = {1.2965784284662087};
 
-static const xttest_reference_record records_lean_lempel_ziv[4] = {
-    {.feature = XTRACT_LEMPEL_ZIV_COMPLEXITY, .series = &series_sixteen_values_three_at_the_threshold, .arguments = arguments_lean_lempel_ziv_0, .expected = {.prefix = expected_lean_lempel_ziv_0, .prefix_count = 1}, .tolerance = 7.7800000000000002e-16},
-    {.feature = XTRACT_LEMPEL_ZIV_COMPLEXITY, .series = &series_eight_values_below_the_threshold, .arguments = arguments_lean_lempel_ziv_1, .expected = {.prefix = expected_lean_lempel_ziv_1, .prefix_count = 1}, .tolerance = 6.6699999999999999e-16},
-    {.feature = XTRACT_LEMPEL_ZIV_COMPLEXITY, .series = &series_tenths_about_a_half_cycle_of_64, .arguments = arguments_lean_lempel_ziv_2, .expected = {.prefix = expected_lean_lempel_ziv_2, .prefix_count = 1}, .tolerance = 7.7800000000000002e-16},
-    {.feature = XTRACT_LEMPEL_ZIV_COMPLEXITY, .series = &series_twenty_values_of_both_signs, .arguments = arguments_lean_lempel_ziv_3, .expected = {.prefix = expected_lean_lempel_ziv_3, .prefix_count = 1}, .tolerance = 1.0000000000000001e-15},
+static const xttest_reference_record records_lean_lempel_ziv[11] = {
+    {.feature = XTRACT_LEMPEL_ZIV_COMPLEXITY, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_lempel_ziv_0, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_lempel_ziv_0, .prefix_count = 1}, .tolerance = 7.7800000000000002e-16},
+    {.feature = XTRACT_LEMPEL_ZIV_COMPLEXITY, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_lempel_ziv_1, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_lempel_ziv_1, .prefix_count = 1}, .tolerance = 7.7800000000000002e-16},
+    {.feature = XTRACT_LEMPEL_ZIV_COMPLEXITY, .series = &series_constant_1024, .arguments = arguments_lean_lempel_ziv_2, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_lempel_ziv_2, .prefix_count = 1}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_LEMPEL_ZIV_COMPLEXITY, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_lempel_ziv_3, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_lempel_ziv_3, .prefix_count = 1}, .tolerance = 7.7800000000000002e-16},
+    {.feature = XTRACT_LEMPEL_ZIV_COMPLEXITY, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_lempel_ziv_4, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_lempel_ziv_4, .prefix_count = 1}, .tolerance = 7.7800000000000002e-16},
+    {.feature = XTRACT_LEMPEL_ZIV_COMPLEXITY, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_lempel_ziv_5, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_lempel_ziv_5, .prefix_count = 1}, .tolerance = 7.7800000000000002e-16},
+    {.feature = XTRACT_LEMPEL_ZIV_COMPLEXITY, .series = &series_two_values, .arguments = arguments_lean_lempel_ziv_6, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_lempel_ziv_6, .prefix_count = 1}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_LEMPEL_ZIV_COMPLEXITY, .series = &series_sixteen_values_three_at_the_threshold, .arguments = arguments_lean_lempel_ziv_7, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_lempel_ziv_7, .prefix_count = 1}, .tolerance = 7.7800000000000002e-16},
+    {.feature = XTRACT_LEMPEL_ZIV_COMPLEXITY, .series = &series_eight_values_below_the_threshold, .arguments = arguments_lean_lempel_ziv_8, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_lempel_ziv_8, .prefix_count = 1}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_LEMPEL_ZIV_COMPLEXITY, .series = &series_tenths_about_a_half_cycle_of_64, .arguments = arguments_lean_lempel_ziv_9, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_lempel_ziv_9, .prefix_count = 1}, .tolerance = 7.7800000000000002e-16},
+    {.feature = XTRACT_LEMPEL_ZIV_COMPLEXITY, .series = &series_twenty_values_of_both_signs, .arguments = arguments_lean_lempel_ziv_10, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_lempel_ziv_10, .prefix_count = 1}, .tolerance = 1.0000000000000001e-15},
 };
 
-static const xttest_reference_source source_lean_lempel_ziv = {.id = "lean_lempel_ziv", .name = "Theorems about the definitions of the Lempel-Ziv complexity, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_lempel_ziv};
+static const xttest_reference_source source_lean_lempel_ziv = {.id = "lean_lempel_ziv", .name = "Theorems about the definitions of the Lempel-Ziv complexity, checked by Lean", .level = 3, .record_count = 11, .records = records_lean_lempel_ziv};
 
 static const double arguments_lean_levels_0[] = {1.0, 9.0, 256.0};
 static const double expected_lean_levels_0[1024] = {
