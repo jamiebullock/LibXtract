@@ -98,6 +98,12 @@ theorem lastN_cast (n : ℕ) (stream : List ℚ) :
     lastN n (stream.map (↑) : List ℝ) = (lastN n stream).map (↑) :=
   lastN_map _ Rat.cast_zero n stream
 
+/-- The last values of a stream of doubles that has at least `n` values: the stream less its
+values before them. -/
+theorem lastN_cast_drop (n : ℕ) (stream : List ℚ) (h : n ≤ stream.length) :
+    lastN n (stream.map (↑) : List ℝ) = (stream.drop (stream.length - n)).map (↑) := by
+  rw [lastN_cast, lastN_eq_drop h]
+
 /-! ## The level law -/
 
 /-- `level`: unit. -/

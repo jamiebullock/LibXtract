@@ -18747,20 +18747,81 @@ static const xttest_reference_record records_lean_statistics[147] = {
 
 static const xttest_reference_source source_lean_statistics = {.id = "lean_statistics", .name = "Theorems about the definitions of the statistics, checked by Lean", .level = 3, .record_count = 147, .records = records_lean_statistics};
 
-static const double parameters_lean_stream_0[] = {5};
-static const double expected_lean_stream_0[5] = {0.0, 0.0, 2.5, -1.0, 0.10000000000000001};
-static const double parameters_lean_stream_1[] = {4};
-static const double expected_lean_stream_1[4] = {-0.050000000000000003, 0.59999999999999998, -3.0, 0.20000000000000001};
-static const double parameters_lean_stream_2[] = {1};
-static const double expected_lean_stream_2[1] = {-0.40000000000000002};
+static const double parameters_lean_stream_0[] = {100};
+static const double expected_lean_stream_0[100] = {
+    7.9900000000000002, 2.7200000000000002, 0.88, 6.9299999999999997, 3.77, 2.0, 9.0500000000000007, 7.75,
+    8.3599999999999994, 9.0399999999999991, 9.7200000000000006, 6.7000000000000002, 5.75, 4.1900000000000004, 0.38, 5.0099999999999998,
+    2.7200000000000002, 8.6999999999999993, 9.4000000000000004, 3.9700000000000002, 3.8500000000000001, 9.6500000000000004, 4.2199999999999998, 9.2100000000000009,
+    6.4299999999999997, 1.5800000000000001, 9.4299999999999997, 6.5499999999999998, 9.5800000000000001, 5.79, 6.8200000000000003, 5.75,
+    0.70999999999999996, 0.80000000000000004, 3.02, 4.1900000000000004, 5.4800000000000004, 6.5, 4.8399999999999999, 0.45000000000000001,
+    4.9500000000000002, 3.4100000000000001, 3.02, 4.8300000000000001, 4.3600000000000003, 2.4900000000000002, 5.4500000000000002, 2.8399999999999999,
+    5.6100000000000003, 9.4000000000000004, 3.6400000000000001, 5.0, 8.6600000000000001, 7.0199999999999996, 0.20000000000000001, 3.7599999999999998,
+    0.52000000000000002, 1.96, 7.1900000000000004, 1.3500000000000001, 9.8200000000000003, 3.3300000000000001, 0.37, 0.47999999999999998,
+    8.0700000000000003, 8.1999999999999993, 5.0599999999999996, 7.5099999999999998, 3.1099999999999999, 6.4500000000000002, 0.39000000000000001, 5.7999999999999998,
+    7.1299999999999999, 4.8700000000000001, 7.75, 9.5700000000000003, 0.34000000000000002, 5.8499999999999996, 3.5699999999999998, 6.0599999999999996,
+    5.8499999999999996, 3.48, 8.1699999999999999, 0.62, 3.0600000000000001, 6.8399999999999999, 0.40999999999999998, 5.0499999999999998,
+    2.0699999999999998, 3.9300000000000002, 8.3499999999999996, 0.94999999999999996, 4.2000000000000002, 9.2699999999999996, 7.4199999999999999, 2.4399999999999999,
+    6.2000000000000002, 3.7000000000000002, 5.2999999999999998, 0.82999999999999996};
 
-static const xttest_reference_record records_lean_stream[3] = {
-    {.feature = XTRACT_LAST_N, .series = &series_stream_of_3_values, .arguments = NULL, .parameters = parameters_lean_stream_0, .expected = {.prefix = expected_lean_stream_0, .prefix_count = 5}, .tolerance = 0.0},
-    {.feature = XTRACT_LAST_N, .series = &series_stream_of_11_values, .arguments = NULL, .parameters = parameters_lean_stream_1, .expected = {.prefix = expected_lean_stream_1, .prefix_count = 4}, .tolerance = 0.0},
-    {.feature = XTRACT_LAST_N, .series = &series_stream_of_2_values, .arguments = NULL, .parameters = parameters_lean_stream_2, .expected = {.prefix = expected_lean_stream_2, .prefix_count = 1}, .tolerance = 0.0},
+static const double parameters_lean_stream_1[] = {100};
+static const double expected_lean_stream_1[100] = {
+    -3.5699999999999998, 9.4900000000000002, 5.9699999999999998, 3.2599999999999998, 1.3799999999999999, -4.2000000000000002, 5.3300000000000001, 6.8700000000000001,
+    -6.0199999999999996, -4.5, 5.8099999999999996, 3.79, -5.04, 6.3399999999999999, -2.3199999999999998, -0.27000000000000002,
+    2.8700000000000001, 5.6399999999999997, 7.3399999999999999, 6.9000000000000004, -4.0899999999999999, -3.9500000000000002, 5.5700000000000003, -4.4400000000000004,
+    -6.7599999999999998, 3.9900000000000002, -3.9300000000000002, -7.3099999999999996, -7.0499999999999998, -5.2000000000000002, -4.4900000000000002, -5.4000000000000004,
+    -4.3200000000000003, -4.6600000000000001, 1.8700000000000001, 6.79, 1.49, -1.74, -7.4000000000000004, -8.0299999999999994,
+    9.3800000000000008, -2.8399999999999999, -0.28000000000000003, -4.04, -1.03, 1.6899999999999999, -9.1699999999999999, -4.0899999999999999,
+    1.24, -9.1600000000000001, 4.2699999999999996, -0.87, -4.6600000000000001, 8.5999999999999996, -9.4399999999999995, 5.04,
+    -1.98, 8.5800000000000001, -5.7000000000000002, -7.5099999999999998, 3.54, -0.20999999999999999, 6.0899999999999999, 9.8800000000000008,
+    0.75, -4.6200000000000001, -3.6200000000000001, -7.5499999999999998, 4.3399999999999999, -2.0800000000000001, -0.63, 2.3300000000000001,
+    -5.5099999999999998, -5.7599999999999998, -9.3399999999999999, 7.3099999999999996, 4.9800000000000004, 4.6699999999999999, 6.7400000000000002, -2.52,
+    9.25, -5.4800000000000004, 3.0299999999999998, 5.3799999999999999, -8.5700000000000003, 5.4199999999999999, -1.97, -9.9100000000000001,
+    8.0399999999999991, 0.34000000000000002, 7.7199999999999998, -2.9700000000000002, -9.4000000000000004, 1.8200000000000001, -0.27000000000000002, -2.5299999999999998,
+    9.8100000000000005, 3.8100000000000001, 5.1399999999999997, 4.9299999999999997};
+
+static const double parameters_lean_stream_2[] = {100};
+static const double expected_lean_stream_2_cycle[1] = {2.75};
+static const double parameters_lean_stream_3[] = {100};
+static const double expected_lean_stream_3[100] = {
+    9.4399999999999995, 5.6100000000000003, 5.6200000000000001, 5.1200000000000001, 7.4299999999999997, 9.4100000000000001, 4.3300000000000001, 9.1699999999999999,
+    8.3399999999999999, 8.9000000000000004, 2.9199999999999999, 6.25, 0.95999999999999996, 5.6900000000000004, 9.2100000000000009, 1.46,
+    0.66000000000000003, 7.9299999999999997, 2.7200000000000002, 1.8100000000000001, 9.0500000000000007, 7.1500000000000004, 7.5899999999999999, 8.6600000000000001,
+    5.8799999999999999, 1.79, 6.2000000000000002, 1.28, 2.4399999999999999, 5.1600000000000001, 0.39000000000000001, 1.48,
+    2.8199999999999998, 2.3500000000000001, 7.4199999999999999, 5.9400000000000004, 7.7599999999999998, 3.4900000000000002, 0.88, 2.1600000000000001,
+    1.1499999999999999, 6.9199999999999999, 3.0699999999999998, 7.2699999999999996, 2.73, 6.7699999999999996, 1.1200000000000001, 1.3700000000000001,
+    9.9900000000000002, 3.1099999999999999, 9.5999999999999996, 0.28999999999999998, 3.0099999999999998, 8.8800000000000008, 9.7100000000000009, 1.28,
+    6.0800000000000001, 7.3600000000000003, 5.3600000000000003, 2.9199999999999999, 5.46, 6.6699999999999999, 4.5599999999999996, 6.7400000000000002,
+    4.5999999999999996, 3.1400000000000001, 9.5800000000000001, 8.2100000000000009, 5.8499999999999996, 9.5500000000000007, 1.1399999999999999, 7.75,
+    4.0700000000000003, 7.9000000000000004, 2.9900000000000002, 1.3899999999999999, 1.4199999999999999, 0.70999999999999996, 5.6799999999999997, 7.6600000000000001,
+    5.2300000000000004, 3.7400000000000002, 7.7599999999999998, 2.8199999999999998, 1.3100000000000001, 0.75, 6.96, 2.7599999999999998,
+    3.04, 6.3099999999999996, 2.6899999999999999, 5.2800000000000002, 5.9699999999999998, 7.3099999999999996, 3.5899999999999999, 8.5399999999999991,
+    4.9400000000000004, 4.5099999999999998, 2.6800000000000002, 9.3499999999999996};
+
+static const double parameters_lean_stream_4[] = {100};
+static const double parameters_lean_stream_5[] = {100};
+static const double parameters_lean_stream_6[] = {1};
+static const double expected_lean_stream_6[1] = {1.25};
+static const double parameters_lean_stream_7[] = {5};
+static const double expected_lean_stream_7[5] = {0.0, 0.0, 2.5, -1.0, 0.10000000000000001};
+static const double parameters_lean_stream_8[] = {4};
+static const double expected_lean_stream_8[4] = {-0.050000000000000003, 0.59999999999999998, -3.0, 0.20000000000000001};
+static const double parameters_lean_stream_9[] = {1};
+static const double expected_lean_stream_9[1] = {-0.40000000000000002};
+
+static const xttest_reference_record records_lean_stream[10] = {
+    {.feature = XTRACT_LAST_N, .series = &series_positive_1024_seed_1, .arguments = NULL, .parameters = parameters_lean_stream_0, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_stream_0, .prefix_count = 100}, .tolerance = 0.0},
+    {.feature = XTRACT_LAST_N, .series = &series_signed_1024_seed_2, .arguments = NULL, .parameters = parameters_lean_stream_1, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_stream_1, .prefix_count = 100}, .tolerance = 0.0},
+    {.feature = XTRACT_LAST_N, .series = &series_constant_1024, .arguments = NULL, .parameters = parameters_lean_stream_2, .varies = XTTEST_VARIES_CONSTANT, .expected = {.cycle = expected_lean_stream_2_cycle, .cycle_count = 1, .repeats = 100}, .tolerance = 0.0},
+    {.feature = XTRACT_LAST_N, .series = &series_positive_4096_seed_3, .arguments = NULL, .parameters = parameters_lean_stream_3, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_stream_3, .prefix_count = 100}, .tolerance = 0.0},
+    {.feature = XTRACT_LAST_N, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .parameters = parameters_lean_stream_4, .varies = XTTEST_VARIES_LEVEL_UP, .base = &records_lean_stream[0], .times = 65536.0, .tolerance = 0.0},
+    {.feature = XTRACT_LAST_N, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .parameters = parameters_lean_stream_5, .varies = XTTEST_VARIES_LEVEL_DOWN, .base = &records_lean_stream[0], .times = 1.52587890625e-05, .tolerance = 0.0},
+    {.feature = XTRACT_LAST_N, .series = &series_one_value, .arguments = NULL, .parameters = parameters_lean_stream_6, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_stream_6, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_LAST_N, .series = &series_stream_of_3_values, .arguments = NULL, .parameters = parameters_lean_stream_7, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_stream_7, .prefix_count = 5}, .tolerance = 0.0},
+    {.feature = XTRACT_LAST_N, .series = &series_stream_of_11_values, .arguments = NULL, .parameters = parameters_lean_stream_8, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_stream_8, .prefix_count = 4}, .tolerance = 0.0},
+    {.feature = XTRACT_LAST_N, .series = &series_stream_of_2_values, .arguments = NULL, .parameters = parameters_lean_stream_9, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_stream_9, .prefix_count = 1}, .tolerance = 0.0},
 };
 
-static const xttest_reference_source source_lean_stream = {.id = "lean_stream", .name = "Theorems about the definitions of the last values of a stream, checked by Lean", .level = 3, .record_count = 3, .records = records_lean_stream};
+static const xttest_reference_source source_lean_stream = {.id = "lean_stream", .name = "Theorems about the definitions of the last values of a stream, checked by Lean", .level = 3, .record_count = 10, .records = records_lean_stream};
 
 static const double expected_lean_subframes_0[4] = {1.5, 0.0, -0.75, 5.25};
 static const double expected_lean_subframes_1[7] = {-1.125, 1.34375, -1.265625, -0.8125, 0.46875, -1.09375, 0.375};
