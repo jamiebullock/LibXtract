@@ -13,9 +13,10 @@ The definitions in `src/features.json` of `grid_moments`,
 `grid_central_moments`, `normalised_moments` and `hu_moments`. The data of
 the first two is a grid
 stored by rows: with a width of `W`, the value at index `n` is in column
-`n % W` and row `n / W`. A definition is stated over any field: over ℝ it is
-the specification, and over ℚ it computes, which gives its values at a grid
-of doubles exactly.
+`n % W` and row `n / W`. A moment is stated over any commutative ring and
+the moments about the centre over any field: over ℝ each is the
+specification, and over ℤ a moment computes, which gives the values at a
+grid of doubles exactly, each double a whole number over one power of two.
 
 A definition is stated for any width. The library refuses a width of zero
 and one that does not divide the count of the values. Lean's division by
@@ -33,9 +34,9 @@ zero or less, and refuses any count of central moments but eight.
 
 namespace XtractSpec
 
-section Field
+section Ring
 
-variable {α : Type*} [Field α]
+variable {α : Type*} [CommRing α]
 
 /-- The moment of a grid of the width given with the order `p` in the columns and `q` in the
 rows: the sum of each value times the power `p` of its column and the power `q` of its row. -/
@@ -61,22 +62,25 @@ def momentAbout (centreColumn centreRow : α) (width : ℕ) (xs : List α) (p q 
 def centralOrders : List (ℕ × ℕ) :=
   [(0, 0), (2, 0), (1, 1), (0, 2), (3, 0), (2, 1), (1, 2), (0, 3)]
 
+/-- The moment of a grid about the column `A / T` and the row `B / T`, times the power `p + q`
+of `T`, which has no division: the sum of each value times the power `p` of `T` times its
+column less `A` and the power `q` of `T` times its row less `B`. -/
+def clearedMomentAbout (T A B : α) (width : ℕ) (xs : List α) (p q : ℕ) : α :=
+  weightedSum
+    (fun n => (T * ((n % width : ℕ) : α) - A) ^ p * (T * ((n / width : ℕ) : α) - B) ^ q) 0 xs
+
+end Ring
+
+section Field
+
+variable {α : Type*} [Field α]
+
 /-- The moments of a grid about its centre: the column and the row that its moments of the
 first order over the sum of its values give. -/
 def gridCentralMoments (xs : List α) (width : ℕ) : List α :=
   centralOrders.map fun orders =>
     momentAbout (gridMoment width xs 1 0 / gridMoment width xs 0 0)
       (gridMoment width xs 0 1 / gridMoment width xs 0 0) width xs orders.1 orders.2
-
-/-- The central moments are the moments about a column and a row that are shown to be the
-centre. -/
-theorem gridCentralMoments_eq_of_centre {xs : List α} {width : ℕ} {centreColumn centreRow : α}
-    (column : gridMoment width xs 1 0 / gridMoment width xs 0 0 = centreColumn)
-    (row : gridMoment width xs 0 1 / gridMoment width xs 0 0 = centreRow) :
-    gridCentralMoments xs width =
-      centralOrders.map fun orders => momentAbout centreColumn centreRow width xs orders.1 orders.2 := by
-  unfold gridCentralMoments
-  rw [column, row]
 
 /-- The seven invariants of Hu of the normalised moments of the orders (2, 0), (1, 1), (0, 2),
 (3, 0), (2, 1), (1, 2) and (0, 3), which is the order of the result of `normalised_moments`. -/
@@ -154,42 +158,6 @@ theorem huMoments_mirrored (nu20 nu11 nu02 nu30 nu21 nu12 nu03 : α) :
 end Field
 
 /-! ## Evaluation over ℚ -/
-
-theorem gridMoment_cast (width : ℕ) (xs : List ℚ) (p q : ℕ) :
-    gridMoment width (xs.map (↑) : List ℝ) p q = ((gridMoment width xs p q : ℚ) : ℝ) := by
-  unfold gridMoment
-  rw [← weightedSum_cast]
-  congr 1
-  funext n
-  push_cast
-  rfl
-
-theorem gridMoments_cast (xs : List ℚ) (width : ℕ) :
-    gridMoments (xs.map (↑) : List ℝ) width = (gridMoments xs width).map (↑) := by
-  unfold gridMoments
-  rw [List.map_map]
-  apply List.map_congr_left
-  intro orders _
-  exact gridMoment_cast width xs orders.1 orders.2
-
-theorem momentAbout_cast (centreColumn centreRow : ℚ) (width : ℕ) (xs : List ℚ) (p q : ℕ) :
-    momentAbout (centreColumn : ℝ) (centreRow : ℝ) width (xs.map (↑) : List ℝ) p q =
-      ((momentAbout centreColumn centreRow width xs p q : ℚ) : ℝ) := by
-  unfold momentAbout
-  rw [← weightedSum_cast]
-  congr 1
-  funext n
-  push_cast
-  rfl
-
-theorem gridCentralMoments_cast (xs : List ℚ) (width : ℕ) :
-    gridCentralMoments (xs.map (↑) : List ℝ) width = (gridCentralMoments xs width).map (↑) := by
-  unfold gridCentralMoments
-  rw [List.map_map]
-  apply List.map_congr_left
-  intro orders _
-  simp only [Function.comp_apply, gridMoment_cast]
-  rw [← Rat.cast_div, ← Rat.cast_div, momentAbout_cast]
 
 theorem huMoments_cast (moments : List ℚ) :
     huMoments (moments.map (↑) : List ℝ) = (huMoments moments).map (↑) := by
@@ -320,5 +288,108 @@ theorem gridCentralMoments_level (xs : List ℝ) (width : ℕ) (level : ℝ) :
   · rw [mul_div_mul_left _ _ zero, mul_div_mul_left _ _ zero]
     unfold momentAbout
     exact weightedSum_map_scale _ level xs 0
+
+/-!
+## Evaluation in whole numbers
+
+The values of a grid of doubles are each a whole number over one power of two, `K`. A moment is
+then a sum of whole numbers over `K`. The centre is a ratio of two such sums, so a moment about
+it is a sum of whole numbers over `K` times a power of the sum of the numerators. The kernel
+takes each sum without the lowest terms of a fraction.
+-/
+
+theorem weightedSum_intCast (weight : ℕ → ℤ) (Xs : List ℤ) :
+    ∀ start : ℕ, weightedSum (fun n => ((weight n : ℤ) : ℝ)) start (Xs.map (↑) : List ℝ) =
+      ((weightedSum weight start Xs : ℤ) : ℝ) := by
+  induction Xs with
+  | nil => intro start; simp [weightedSum]
+  | cons X rest ih =>
+    intro start
+    simp only [List.map_cons, weightedSum, ih (start + 1)]
+    push_cast
+    rfl
+
+theorem weightedSum_weight_div (weight : ℕ → ℝ) (divisor : ℝ) (xs : List ℝ) :
+    ∀ start : ℕ, weightedSum (fun n => weight n / divisor) start xs =
+      weightedSum weight start xs / divisor := by
+  induction xs with
+  | nil => intro start; simp [weightedSum]
+  | cons x rest ih =>
+    intro start
+    simp only [weightedSum, ih]
+    ring
+
+theorem gridMoment_intCast (width : ℕ) (Xs : List ℤ) (p q : ℕ) :
+    gridMoment width (Xs.map (↑) : List ℝ) p q = ((gridMoment width Xs p q : ℤ) : ℝ) := by
+  unfold gridMoment
+  rw [← weightedSum_intCast]
+  congr 1
+  funext n
+  push_cast
+  rfl
+
+theorem clearedMomentAbout_intCast (T A B : ℤ) (width : ℕ) (Xs : List ℤ) (p q : ℕ) :
+    clearedMomentAbout (T : ℝ) (A : ℝ) (B : ℝ) width (Xs.map (↑) : List ℝ) p q =
+      ((clearedMomentAbout T A B width Xs p q : ℤ) : ℝ) := by
+  unfold clearedMomentAbout
+  rw [← weightedSum_intCast]
+  congr 1
+  funext n
+  push_cast
+  rfl
+
+theorem momentAbout_div {T : ℝ} (nonzero : T ≠ 0) (A B : ℝ) (width : ℕ) (xs : List ℝ) (p q : ℕ) :
+    momentAbout (A / T) (B / T) width xs p q =
+      clearedMomentAbout T A B width xs p q / T ^ (p + q) := by
+  unfold momentAbout clearedMomentAbout
+  rw [← weightedSum_weight_div]
+  congr 1
+  funext n
+  have column : ((n % width : ℕ) : ℝ) - A / T = (T * ((n % width : ℕ) : ℝ) - A) / T := by
+    field_simp
+  have row : ((n / width : ℕ) : ℝ) - B / T = (T * ((n / width : ℕ) : ℝ) - B) / T := by
+    field_simp
+  rw [column, row, div_pow, div_pow, div_mul_div_comm, ← pow_add]
+
+/-- The moments of a grid of doubles that are each a whole number over `K`, from the moments of
+the numerators of the doubles times `K`. -/
+theorem gridMoments_cast_whole (xs : List ℚ) (width K : ℕ)
+    (whole : xs = (xs.map fun x : ℚ => (x * K).num).map fun X : ℤ => (X : ℚ) / K) :
+    gridMoments (xs.map (↑) : List ℝ) width =
+      ((gridMoments (xs.map fun x : ℚ => (x * K).num) width).map
+        fun S : ℤ => ((S, (K : ℤ)) : ℤ × ℤ)).map fun value => (value.1 : ℝ) / value.2 := by
+  generalize xs.map (fun x : ℚ => (x * K).num) = Xs at whole ⊢
+  subst whole
+  rw [map_cast_over_whole, gridMoments_level]
+  unfold gridMoments
+  simp only [List.map_map]
+  refine List.map_congr_left fun orders _ => ?_
+  simp only [Function.comp, gridMoment_intCast]
+  push_cast
+  ring
+
+/-- The central moments of a grid of doubles that are each a whole number over `K`, from the
+numerators of the doubles times `K`: `T` is the sum of the numerators, and `A` and `B` are
+their moments of the first order, so the centre is the column `A / T` and the row `B / T`. -/
+theorem gridCentralMoments_cast_whole (xs : List ℚ) (width K : ℕ) {T A B : ℤ}
+    (whole : xs = (xs.map fun x : ℚ => (x * K).num).map fun X : ℤ => (X : ℚ) / K)
+    (total : gridMoment width (xs.map fun x : ℚ => (x * K).num) 0 0 = T)
+    (column : gridMoment width (xs.map fun x : ℚ => (x * K).num) 1 0 = A)
+    (row : gridMoment width (xs.map fun x : ℚ => (x * K).num) 0 1 = B) (nonzero : T ≠ 0) :
+    gridCentralMoments (xs.map (↑) : List ℝ) width =
+      (centralOrders.map fun orders =>
+        ((clearedMomentAbout T A B width (xs.map fun x : ℚ => (x * K).num) orders.1 orders.2,
+          T ^ (orders.1 + orders.2) * (K : ℤ)) : ℤ × ℤ)).map
+        fun value => (value.1 : ℝ) / value.2 := by
+  generalize xs.map (fun x : ℚ => (x * K).num) = Xs at whole total column row ⊢
+  subst whole total column row
+  have real : ((gridMoment width Xs 0 0 : ℤ) : ℝ) ≠ 0 := by exact_mod_cast nonzero
+  rw [map_cast_over_whole, gridCentralMoments_level]
+  unfold gridCentralMoments
+  simp only [List.map_map]
+  refine List.map_congr_left fun orders _ => ?_
+  simp only [Function.comp, gridMoment_intCast, momentAbout_div real, clearedMomentAbout_intCast]
+  push_cast
+  ring
 
 end XtractSpec

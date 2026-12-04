@@ -40,15 +40,15 @@ the unit of the data, so none has a theorem for its level law.
 
 namespace XtractSpec
 
+/-- The sum of the products of each value and the weight of its index, where the first value
+has the index `start`. -/
+def weightedSum {α : Type*} [CommRing α] (weight : ℕ → α) : ℕ → List α → α
+  | _, [] => 0
+  | start, x :: rest => weight start * x + weightedSum weight (start + 1) rest
+
 section Field
 
 variable {α : Type*} [Field α]
-
-/-- The sum of the products of each value and the weight of its index, where the first value
-has the index `start`. -/
-def weightedSum (weight : ℕ → α) : ℕ → List α → α
-  | _, [] => 0
-  | start, x :: rest => weight start * x + weightedSum weight (start + 1) rest
 
 /-- Each value over the sum of the values. -/
 def shares (xs : List α) : List α :=
