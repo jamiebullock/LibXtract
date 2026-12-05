@@ -266,7 +266,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_SPECTRUM] = {.typical = 256, .large = 1024, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_AUTOCORRELATION_FFT] = {.exception = UNSTATED},
     [XTRACT_MFCC] = {.exception = UNSTATED},
-    [XTRACT_DCT] = {.exception = UNSTATED},
+    [XTRACT_DCT] = {.typical = 256, .large = 1024, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_HARMONIC_SPECTRUM] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_LPC] = {.exception = UNSTATED},
     [XTRACT_LPCC] = {.exception = UNSTATED},

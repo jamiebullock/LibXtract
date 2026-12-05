@@ -595,29 +595,54 @@ def turn_tables(count):
     )
 
 
+def fixed_values(xs):
+    """The integers either side of each fraction at the scale, as a complex
+    number with no imaginary part."""
+    scale = 2**FIXED_BITS
+    return [((math.floor(x * scale), math.ceil(x * scale)), (0, 0)) for x in xs]
+
+
+def fixed_transform(turns, values):
+    """`transformWith` of spec/XtractSpec/Split.lean over the integers of
+    Fixed.lean: the transform of the values at the even places plus and
+    minus each power of the root times that of the values at the odd
+    places. `turns` are the first half of the powers of the root."""
+    if len(values) == 1:
+        return values
+    even = fixed_transform(turns[::2], values[::2])
+    odd = [fixed_complex_product(turn, value) for turn, value in zip(turns, fixed_transform(turns[::2], values[1::2]))]
+    return [
+        ((e[0][0] + o[0][0], e[0][1] + o[0][1]), (e[1][0] + o[1][0], e[1][1] + o[1][1])) for e, o in zip(even, odd)
+    ] + [((e[0][0] - o[0][1], e[0][1] - o[0][0]), (e[1][0] - o[1][1], e[1][1] - o[1][0])) for e, o in zip(even, odd)]
+
+
 def fixed_spectrum_bounds(xs):
     """The two rationals that the kernel has either side of each value of
     the spectrum of the fractions `xs`, a power of two of them:
     `fixedSpectrumBounds` of spec/XtractSpec/Split.lean, by the same
-    arithmetic. The transform of the values is that of the values at the
-    even places plus and minus each power of the root times that of the
-    values at the odd places."""
+    arithmetic."""
     count = len(xs)
     assert count >= 2 and count & (count - 1) == 0
     scale = 2**FIXED_BITS
-
-    def transform(turns, values):
-        if len(values) == 1:
-            return values
-        even = transform(turns[::2], values[::2])
-        odd = [fixed_complex_product(turn, value) for turn, value in zip(turns, transform(turns[::2], values[1::2]))]
-        return [
-            ((e[0][0] + o[0][0], e[0][1] + o[0][1]), (e[1][0] + o[1][0], e[1][1] + o[1][1])) for e, o in zip(even, odd)
-        ] + [((e[0][0] - o[0][1], e[0][1] - o[0][0]), (e[1][0] - o[1][1], e[1][1] - o[1][0])) for e, o in zip(even, odd)]
-
-    values = [((math.floor(x * scale), math.ceil(x * scale)), (0, 0)) for x in xs]
-    bins = transform(fixed_turns(count, count // 2), values)[: count // 2]
+    bins = fixed_transform(fixed_turns(count, count // 2), fixed_values(xs))[: count // 2]
     return [(Fraction(z[part][0], scale) / count, Fraction(z[part][1], scale) / count) for part in (0, 1) for z in bins]
+
+
+def fixed_dct_bounds(xs):
+    """The two rationals that the kernel has either side of each
+    coefficient of the cosine transform of the fractions `xs`, a power of
+    two of them: `fixedDctBounds` of spec/XtractSpec/Dct.lean, by the same
+    arithmetic. The transform of the values at the even places and then
+    those at the odd places from the last gives the value of their
+    polynomial at each power of the root of the count, and a coefficient is
+    the real part of that value times a power of the root of four times the
+    count."""
+    count = len(xs)
+    assert count >= 1 and count & (count - 1) == 0
+    scale = 2**FIXED_BITS
+    values = fixed_transform(fixed_turns(count, count // 2), fixed_values(xs[::2] + xs[1::2][::-1]))
+    products = [fixed_complex_product(turn, value) for turn, value in zip(fixed_turns(4 * count, count), values)]
+    return [(Fraction(real[0], scale), Fraction(real[1], scale)) for real, _ in products]
 
 
 def kernel_logarithm_ten(argument):
