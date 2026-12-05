@@ -37,6 +37,16 @@ every filter passes its one bin. Their values go to
 ../values/lean_gammatone_spectrogram.json and their theorems to
 spec/XtractSpec/Records/GammatoneSpectrogram.lean.
 
+spectral_subband_centroids has a record at each spectrum of lean_series.py,
+amplitudes then the frequencies of the bins of a transform at 44100 Hz,
+through the default filterbank: the record that varies nothing, one at 2048
+bins, one of equal amplitudes, one at each level and one of a transform of 2
+points, the least count, whose one bin no filter passes. The record at a
+level is that of the spectrum whose amplitudes it has times the level, since
+the centroids do not change with the level. Their values go to
+../values/lean_spectral_subband_centroids.json and their theorems to
+spec/XtractSpec/Records/SpectralSubbandCentroids.lean.
+
 A point of the filterbank is 700 times one less than a root of a product of
 powers of two rationals. The script writes two decimals of 40 places for
 each root, whose powers the kernel compares with the product, and repeats
@@ -72,7 +82,12 @@ level of the first. For gammatone_spectrogram and gfcc the record of 13
 filters at 44100 Hz states a count below the typical one, and the first
 spectrum states a threshold: every filter passes its power, five of them
 less than the floor. So does that spectrum at 2 to the power -950, the least
-power of two at which each of the thirteen energies is a normal double.
+power of two at which each of the thirteen energies is a normal double. For
+spectral_subband_centroids the record of equal gain states a count below the
+typical one, and the two spectra of one power, as amplitudes with the
+frequencies of the bins, state a threshold: eleven filters have a
+denominator of 0, and at 2 to the power -1020 each product of the amplitude
+and a gain is a normal double.
 
 The tolerance carries the library's expressions from the exact values: each
 call of log and of exp is taken as within two units in the last place of its
@@ -116,7 +131,21 @@ from certificates import (
 )
 from lean_dct import exact_cosines, library_cosine
 from lean_fourier import stated_bounds
-from lean_series import CONSTANT, LARGE, ONE_VALUE, POSITIVE, SCALE, SCALED_DOWN, SCALED_UP
+from lean_series import (
+    CONSTANT,
+    FLAT_SPECTRUM,
+    LARGE,
+    LARGE_SPECTRUM,
+    ONE_BIN,
+    ONE_VALUE,
+    POSITIVE,
+    SCALE,
+    SCALED_DOWN,
+    SCALED_UP,
+    SPECTRUM,
+    SPECTRUM_DOWN,
+    SPECTRUM_UP,
+)
 from lean_series import SERIES as SHARED
 
 POWERS = "thirty_two_powers_for_the_mel_filterbank"
@@ -134,6 +163,10 @@ POWER_BIN = 20
 # the bin
 LEAST_GAMMATONE_POWER = "thirty_two_powers_with_one_at_2_to_the_minus_950"
 LEAST_GAMMATONE_LEVEL = Fraction(1, 2**950)
+# The two spectra of powers, as amplitudes then the frequencies of the bins of
+# a transform of 64 points at 44100 Hz
+ONE_AMPLITUDE = "thirty_two_bins_with_one_amplitude_above_0"
+LEAST_AMPLITUDE = "thirty_two_bins_with_one_amplitude_at_2_to_the_minus_1020"
 AMPLITUDES = [f"{((n * 13 + 4) % 19 + 1) / 20:.2f}" for n in range(32)]
 # A series is a prefix, then a cycle taken a number of times
 SERIES = {
@@ -150,6 +183,17 @@ SERIES = {
     LEAST_POWER: ([repr(float(LEAST_LEVEL)) if n == POWER_BIN else "0" for n in range(32)], [], 0),
     LEAST_GAMMATONE_POWER: (
         [repr(float(LEAST_GAMMATONE_LEVEL)) if n == POWER_BIN else "0" for n in range(32)],
+        [],
+        0,
+    ),
+    ONE_AMPLITUDE: (
+        ["1" if n == POWER_BIN else "0" for n in range(32)] + [f"{44100 * k / 64}" for k in range(32)],
+        [],
+        0,
+    ),
+    LEAST_AMPLITUDE: (
+        [repr(float(LEAST_LEVEL)) if n == POWER_BIN else "0" for n in range(32)]
+        + [f"{44100 * k / 64}" for k in range(32)],
         [],
         0,
     ),
@@ -178,13 +222,14 @@ CEPSTRA = {
     "mfcc_of_equal_gain_at_44100_hz": (POWERS, 64, 44100, 0, 20, 20000, 13),
     "mfcc_of_six_filters_at_16000_hz": (POWERS, 64, 16000, 1, 0, 8000, 6),
 }
-# What a record in RECORDS, CEPSTRA, GAMMATONES or GAMMATONE_CEPSTRA varies
-# from the record of its feature that varies nothing
+# What a record in RECORDS, CEPSTRA, GAMMATONES, GAMMATONE_CEPSTRA or SUBBANDS
+# varies from the record of its feature that varies nothing
 VARIES = {
     "mel_spectrogram_of_equal_gain_at_44100_hz": "count_small",
     "mfcc_of_equal_gain_at_44100_hz": "count_small",
     "gammatone_spectrogram_at_44100_hz": "count_small",
     "gfcc_at_44100_hz": "count_small",
+    "spectral_subband_centroids_of_equal_gain_at_44100_hz": "count_small",
 }
 # The style, the lowest and the highest frequency and the count of filters
 # that xtract_init_mfcc takes by default
@@ -211,6 +256,16 @@ LEVELS = {
 GAMMATONE_DEFAULT = (20, 20000, 13)
 GAMMATONE_GRID = {POSITIVE: "nothing", LARGE: "count_large", CONSTANT: "constant", ONE_VALUE: "count_least"}
 GAMMATONE_TABLES = "gammatone"
+# The spectra of lean_series.py, amplitudes then the frequencies of the bins
+# of a transform at 44100 Hz, that spectral_subband_centroids has a record at
+# with the default filterbank, and what each record varies. A spectrum at a
+# level is the spectrum whose amplitudes it has times the level, which the
+# theorem of `Filterbank.lean` that it gives writes it as
+CENTROID_GRID = {SPECTRUM: "nothing", LARGE_SPECTRUM: "count_large", FLAT_SPECTRUM: "constant", ONE_BIN: "count_least"}
+CENTROID_LEVELS = {
+    SPECTRUM_UP: (SPECTRUM, Fraction(2**SCALE), "amplitudes_times", "level_up"),
+    SPECTRUM_DOWN: (SPECTRUM, Fraction(1, 2**SCALE), "amplitudes_over", "level_down"),
+}
 # The series of lean_series.py that mel_spectrogram and mfcc have a record
 # at with a filterbank of this style, lowest and highest frequency and count
 # of filters, which the name of each record ends with
@@ -469,8 +524,12 @@ def mel_energies(out, written, series, xs, size, rate, style, low, high, count):
 def mel_centroids(out, written, series, qs, size, rate, style, low, high, count):
     """Writes the integers either side of the centroid of each filter of a
     spectrum of amplitudes then frequencies, a theorem for each filter that
-    its centroid is between them and one for them all. Returns the name of
-    the list and the bounds of each centroid."""
+    its centroid is between them and one for them all, once for a spectrum
+    and a filterbank. Returns the name of the list and the bounds of each
+    centroid."""
+    key = ("centroids", series, size, rate, style, low, high, count)
+    if key in written:
+        return written[key]
     half = size // 2
     amplitudes, frequencies = qs[:half], qs[half:]
     bank, points = mel_bank(out, written, low, high, count)
@@ -505,7 +564,8 @@ def mel_centroids(out, written, series, qs, size, rate, style, low, high, count)
             f"    {DECIDE}\n"
         )
     out.blocks.append(every(name, count, centroid))
-    return name, [rational(c) for c in centroids]
+    written[key] = name, [rational(c) for c in centroids]
+    return written[key]
 
 
 def mel_entropies(out, written, series, qs, size, rate, style, low, high, count):
@@ -1188,6 +1248,88 @@ def gfcc_level_record(out, written, series, xs, of, of_xs, level, rewriting, *fi
     out.add("gfcc", series, theorem, expected, True, arguments, roundings, reason, False)
 
 
+def library_centroids(qs, size, rate, style, low, high, count):
+    """The library's subband centroids of a spectrum of amplitudes then
+    frequencies, carried from the exact values."""
+    half = size // 2
+    amplitudes, frequencies = qs[:half], qs[half:]
+    library = []
+    for row in library_gains(size, rate, style, low, high, count):
+        weighted, weights = Carried(0), Carried(0)
+        for gain, a, f in zip(row, amplitudes, frequencies):
+            if gain is not None:
+                product = Carried(a) * gain
+                weighted = weighted + Carried(f) * product
+                weights = weights + product
+        library.append(Carried(0) if weights.exact == weights.bound == 0 else weighted / weights)
+    return library
+
+
+def centroid_tolerance(library, expected):
+    """The roundings of the largest expected centroid that the library's
+    centroids are within, the reason, and whether every expected value is
+    exact, as where no filter passes a bin."""
+    if not any(expected):
+        assert all(c.exact == c.bound == 0 for c in library)
+        return 0, "no filter passes a bin, and a filter that passes none gives 0 exactly", True
+    roundings = roundings_of(library, expected)
+    reason = (
+        f"at most {roundings} times the rounding of the largest centroid: the library's expressions carried "
+        "from the exact values, through the points of the filterbank on the mel scale, the gains, the products, "
+        "the sums and the quotient, each call of log and of exp taken as within two units in the last place of "
+        f"its value (an assumption: the largest known errors in {PAPER}, are 0.577 units for log and 1.50 for "
+        "exp, and no library promises a bound), and every comparison of a bin's frequency with a point decided "
+        "by the bounds; a filter that passes no bin gives 0 exactly"
+    )
+    return roundings, reason, False
+
+
+def spectral_subband_centroids_record(out, written, name, series, qs, size, rate, style, low, high, count):
+    """Adds the record of the subband centroids of a spectrum of amplitudes
+    then frequencies. Returns the bounds of each centroid."""
+    assert len(qs) == size
+    rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
+    # The one bin of a transform of 2 points is at 0 Hz, whatever frequency
+    # the spectrum gives it
+    assert size == 2 or qs[size // 2 :] == [Fraction(k) * rate / size for k in range(size // 2)]
+    centroids, bounds = mel_centroids(out, written, series, qs, size, rate, style, low, high, count)
+    library = library_centroids(qs, size, rate, style, low, high, count)
+    assert all(lo - Fraction(1, 10**40) <= c.exact <= hi + Fraction(1, 10**40) for c, (lo, hi) in zip(library, bounds))
+    expected, errors = stated_bounds([c.exact for c in library], bounds)
+    roundings, reason, exact = centroid_tolerance(library, expected)
+    theorem = (
+        f"EachWithin (spectralSubbandCentroids {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}\n"
+        f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
+        f"  spectralSubbandCentroids_within (cs := {centroids}) rfl\n    {centroids}_fixed\n    {DECIDE}"
+    )
+    arguments = arguments_of(size, rate, style, low, high, count)
+    out.add("spectral_subband_centroids", series, theorem, expected, True, arguments, roundings, reason, exact, name)
+    return bounds
+
+
+def spectral_subband_centroids_level_record(out, written, series, qs, of, of_qs, level, rewriting, *filterbank):
+    """Adds the record of the subband centroids of a spectrum whose
+    amplitudes are those of the spectrum `of` times a level, by the law of
+    the level: the centroids are those of `of`."""
+    size, rate, style, low, high, count = filterbank
+    assert qs == [level * a for a in of_qs[: size // 2]] + of_qs[size // 2 :]
+    rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
+    centroids, bounds = mel_centroids(out, written, of, of_qs, size, rate, style, low, high, count)
+    library = library_centroids(qs, size, rate, style, low, high, count)
+    assert all(lo - Fraction(1, 10**40) <= c.exact <= hi + Fraction(1, 10**40) for c, (lo, hi) in zip(library, bounds))
+    expected, errors = stated_bounds([c.exact for c in library], bounds)
+    roundings, reason, exact = centroid_tolerance(library, expected)
+    theorem = (
+        f"EachWithin (spectralSubbandCentroids {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}\n"
+        f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} := by\n"
+        f"  rw [{rewriting}]\n"
+        f"  exact spectralSubbandCentroids_within_at_level (cs := {centroids}) rfl\n"
+        f"    {centroids}_fixed\n    {DECIDE}"
+    )
+    arguments = arguments_of(size, rate, style, low, high, count)
+    out.add("spectral_subband_centroids", series, theorem, expected, True, arguments, roundings, reason, exact)
+
+
 def main():
     out = Certificates()
     stored = {series: out.series(series, *parts) for series, parts in SERIES.items()}
@@ -1250,42 +1392,55 @@ def main():
         script="filterbank",
     )
 
-    for name, (series, size, rate, style, low, high, count) in SUBBANDS.items():
-        qs = stored[series]
-        assert len(qs) == size
-        rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
-        half = size // 2
-        amplitudes, frequencies = qs[:half], qs[half:]
-        assert frequencies == [Fraction(k) * rate / size for k in range(half)]
-        centroids, bounds = mel_centroids(out, written, series, qs, size, rate, style, low, high, count)
-        library = []
-        for row in library_gains(size, rate, style, low, high, count):
-            weighted, weights = Carried(0), Carried(0)
-            for gain, a, f in zip(row, amplitudes, frequencies):
-                if gain is not None:
-                    product = Carried(a) * gain
-                    weighted = weighted + Carried(f) * product
-                    weights = weights + product
-            library.append(Carried(0) if weights.exact == weights.bound == 0 else weighted / weights)
-        assert all(lo - Fraction(1, 10**40) <= c.exact <= hi + Fraction(1, 10**40) for c, (lo, hi) in zip(library, bounds))
-        assert (sum(bound == (0, 0) for bound in bounds) == 1) == (rate == 44100)
-        expected, errors = stated_bounds([c.exact for c in library], bounds)
-        roundings = roundings_of(library, expected)
-        reason = (
-            f"at most {roundings} times the rounding of the largest centroid: the library's expressions carried "
-            "from the exact values, through the points of the filterbank on the mel scale, the gains, the products, "
-            "the sums and the quotient, each call of log and of exp taken as within two units in the last place of "
-            f"its value (an assumption: the largest known errors in {PAPER}, are 0.577 units for log and 1.50 for "
-            "exp, and no library promises a bound), and every comparison of a bin's frequency with a point decided "
-            "by the bounds; a filter that passes no bin gives 0 exactly"
+    for name, (series, *filterbank) in SUBBANDS.items():
+        with out.varying(VARIES.get(name)):
+            bounds = spectral_subband_centroids_record(out, written, name, series, stored[series], *filterbank)
+        assert (sum(bound == (0, 0) for bound in bounds) == 1) == (filterbank[1] == 44100)
+
+    # Two filters pass the one amplitude above 0, and the other eleven have
+    # a denominator of 0. At the least level each product is a normal double
+    filterbank = (64, SIZED_RATE, *DEFAULT)
+    out.blocks.append(
+        f"theorem {LEAST_AMPLITUDE}_eq :\n"
+        f"    {LEAST_AMPLITUDE} = amplitudesTimes ({lean(LEAST_LEVEL)}) {ONE_AMPLITUDE} :=\n  by decide +kernel\n"
+    )
+    with out.varying("threshold"):
+        bounds = spectral_subband_centroids_record(
+            out, written, None, ONE_AMPLITUDE, stored[ONE_AMPLITUDE], *filterbank
         )
-        theorem = (
-            f"EachWithin (spectralSubbandCentroids {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}\n"
-            f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
-            f"  spectralSubbandCentroids_within (cs := {centroids}) rfl\n    {centroids}_fixed\n    {DECIDE}"
+        assert sum(bound == (0, 0) for bound in bounds) == 11
+        spectral_subband_centroids_level_record(
+            out,
+            written,
+            LEAST_AMPLITUDE,
+            stored[LEAST_AMPLITUDE],
+            ONE_AMPLITUDE,
+            stored[ONE_AMPLITUDE],
+            LEAST_LEVEL,
+            f"{LEAST_AMPLITUDE}_eq",
+            *filterbank,
         )
-        arguments = arguments_of(size, rate, style, low, high, count)
-        out.add("spectral_subband_centroids", series, theorem, expected, True, arguments, roundings, reason, False, name)
+
+    bands = Certificates()
+    bands_written = {}
+    for series, varies in CENTROID_GRID.items():
+        qs = bands.shared(series, *SHARED[series])
+        with bands.varying(varies):
+            spectral_subband_centroids_record(bands, bands_written, None, series, qs, len(qs), SIZED_RATE, *DEFAULT)
+    for series, (of, level, law, varies) in CENTROID_LEVELS.items():
+        qs, of_qs = bands.shared(series, *SHARED[series]), bands.shared(of, *SHARED[of])
+        rewriting = f"{series}, {law} (xs := {of}) (half := {len(qs) // 2}) (by decide +kernel)"
+        with bands.varying(varies):
+            spectral_subband_centroids_level_record(
+                bands, bands_written, series, qs, of, of_qs, level, rewriting, len(qs), SIZED_RATE, *DEFAULT
+            )
+    bands.store(
+        "spectral_subband_centroids",
+        "SpectralSubbandCentroids",
+        ["Filterbank"],
+        "the subband centroids of the mel filterbank at each count of bins and at each level",
+        script="filterbank",
+    )
 
     for name, (series, size, rate, style, low, high, count) in ENTROPIES.items():
         qs = stored[series]

@@ -195,6 +195,74 @@ def thirty_two_powers_with_one_at_2_to_the_minus_950 : List ℚ :=
     (0 : ℚ), (0 : ℚ),
     (0 : ℚ), (0 : ℚ)]
 
+def thirty_two_bins_with_one_amplitude_above_0 : List ℚ :=
+  [(0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (1 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (11025 / 16 : ℚ),
+    (11025 / 8 : ℚ), (33075 / 16 : ℚ),
+    (11025 / 4 : ℚ), (55125 / 16 : ℚ),
+    (33075 / 8 : ℚ), (77175 / 16 : ℚ),
+    (11025 / 2 : ℚ), (99225 / 16 : ℚ),
+    (55125 / 8 : ℚ), (121275 / 16 : ℚ),
+    (33075 / 4 : ℚ), (143325 / 16 : ℚ),
+    (77175 / 8 : ℚ), (165375 / 16 : ℚ),
+    (11025 : ℚ), (187425 / 16 : ℚ),
+    (99225 / 8 : ℚ), (209475 / 16 : ℚ),
+    (55125 / 4 : ℚ), (231525 / 16 : ℚ),
+    (121275 / 8 : ℚ), (253575 / 16 : ℚ),
+    (33075 / 2 : ℚ), (275625 / 16 : ℚ),
+    (143325 / 8 : ℚ), (297675 / 16 : ℚ),
+    (77175 / 4 : ℚ), (319725 / 16 : ℚ),
+    (165375 / 8 : ℚ), (341775 / 16 : ℚ)]
+
+def thirty_two_bins_with_one_amplitude_at_2_to_the_minus_1020 : List ℚ :=
+  [(0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (1 / 11235582092889474423308157442431404585112356118389416079589380072358292237843810195794279832650471001320007117491962084853674360550901038905802964414967132773610493339054092829768888725077880882465817684505312860552384417646403930092119569408801702322709406917786643639996702871154982269052209770601514008576 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (11025 / 16 : ℚ),
+    (11025 / 8 : ℚ), (33075 / 16 : ℚ),
+    (11025 / 4 : ℚ), (55125 / 16 : ℚ),
+    (33075 / 8 : ℚ), (77175 / 16 : ℚ),
+    (11025 / 2 : ℚ), (99225 / 16 : ℚ),
+    (55125 / 8 : ℚ), (121275 / 16 : ℚ),
+    (33075 / 4 : ℚ), (143325 / 16 : ℚ),
+    (77175 / 8 : ℚ), (165375 / 16 : ℚ),
+    (11025 : ℚ), (187425 / 16 : ℚ),
+    (99225 / 8 : ℚ), (209475 / 16 : ℚ),
+    (55125 / 4 : ℚ), (231525 / 16 : ℚ),
+    (121275 / 8 : ℚ), (253575 / 16 : ℚ),
+    (33075 / 2 : ℚ), (275625 / 16 : ℚ),
+    (143325 / 8 : ℚ), (297675 / 16 : ℚ),
+    (77175 / 4 : ℚ), (319725 / 16 : ℚ),
+    (165375 / 8 : ℚ), (341775 / 16 : ℚ)]
+
 /-- Two rationals either side of the root that each point of 13 mel filters from 20 Hz
 to 20000 Hz is 700 times one less than. -/
 private def roots_of_13_mel_filters_from_20_hz_to_20000_hz : List (ℚ × ℚ) :=
@@ -1578,6 +1646,179 @@ theorem spectral_subband_centroids_of_six_filters_at_16000_hz :
     ((3049576181677827 / 549755813888 : ℚ), (1 / 2199023255552 : ℚ))] :=
   spectralSubbandCentroids_within (cs := centroids_of_thirty_two_amplitudes_and_bins_at_16000_hz_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz) rfl
     centroids_of_thirty_two_amplitudes_and_bins_at_16000_hz_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed
+    (by decide +kernel)
+
+theorem thirty_two_bins_with_one_amplitude_at_2_to_the_minus_1020_eq :
+    thirty_two_bins_with_one_amplitude_at_2_to_the_minus_1020 = amplitudesTimes (1 / 11235582092889474423308157442431404585112356118389416079589380072358292237843810195794279832650471001320007117491962084853674360550901038905802964414967132773610493339054092829768888725077880882465817684505312860552384417646403930092119569408801702322709406917786643639996702871154982269052209770601514008576) thirty_two_bins_with_one_amplitude_above_0 :=
+  by decide +kernel
+
+/-- The integers either side of the centroid, at the scale of `Fixed.lean`, of what each of 13
+mel filters of style 0 from 20 Hz to 20000 Hz passes of `thirty_two_bins_with_one_amplitude_above_0`, for a
+transform of 64 points at 44100 Hz. -/
+def centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz : List FixedBounds :=
+  [(0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (19669257265104009610834503516475854848273101843221, 19669257265104009610834503516475854848276351980779),
+    (19669257265104009610834503516475854848273040753116, 19669257265104009610834503516475854848276413070884)]
+
+theorem centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_0 :
+    Fixed (melCentroid 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 0
+      (thirty_two_bins_with_one_amplitude_above_0.map (↑) : List ℝ))
+    (centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 0 (0, 0)) :=
+  melCentroid_fixed (first := 1) (last := 1) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_1 :
+    Fixed (melCentroid 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 1
+      (thirty_two_bins_with_one_amplitude_above_0.map (↑) : List ℝ))
+    (centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 1 (0, 0)) :=
+  melCentroid_fixed (first := 1) (last := 2) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_2 :
+    Fixed (melCentroid 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 2
+      (thirty_two_bins_with_one_amplitude_above_0.map (↑) : List ℝ))
+    (centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 2 (0, 0)) :=
+  melCentroid_fixed (first := 1) (last := 2) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_3 :
+    Fixed (melCentroid 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 3
+      (thirty_two_bins_with_one_amplitude_above_0.map (↑) : List ℝ))
+    (centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 3 (0, 0)) :=
+  melCentroid_fixed (first := 2) (last := 3) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_4 :
+    Fixed (melCentroid 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 4
+      (thirty_two_bins_with_one_amplitude_above_0.map (↑) : List ℝ))
+    (centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 4 (0, 0)) :=
+  melCentroid_fixed (first := 2) (last := 4) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_5 :
+    Fixed (melCentroid 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 5
+      (thirty_two_bins_with_one_amplitude_above_0.map (↑) : List ℝ))
+    (centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 5 (0, 0)) :=
+  melCentroid_fixed (first := 3) (last := 5) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_6 :
+    Fixed (melCentroid 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 6
+      (thirty_two_bins_with_one_amplitude_above_0.map (↑) : List ℝ))
+    (centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 6 (0, 0)) :=
+  melCentroid_fixed (first := 4) (last := 7) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_7 :
+    Fixed (melCentroid 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 7
+      (thirty_two_bins_with_one_amplitude_above_0.map (↑) : List ℝ))
+    (centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 7 (0, 0)) :=
+  melCentroid_fixed (first := 5) (last := 9) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_8 :
+    Fixed (melCentroid 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 8
+      (thirty_two_bins_with_one_amplitude_above_0.map (↑) : List ℝ))
+    (centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 8 (0, 0)) :=
+  melCentroid_fixed (first := 7) (last := 11) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_9 :
+    Fixed (melCentroid 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 9
+      (thirty_two_bins_with_one_amplitude_above_0.map (↑) : List ℝ))
+    (centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 9 (0, 0)) :=
+  melCentroid_fixed (first := 9) (last := 14) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_10 :
+    Fixed (melCentroid 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 10
+      (thirty_two_bins_with_one_amplitude_above_0.map (↑) : List ℝ))
+    (centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 10 (0, 0)) :=
+  melCentroid_fixed (first := 11) (last := 18) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_11 :
+    Fixed (melCentroid 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 11
+      (thirty_two_bins_with_one_amplitude_above_0.map (↑) : List ℝ))
+    (centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 11 (0, 0)) :=
+  melCentroid_fixed (first := 14) (last := 23) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_12 :
+    Fixed (melCentroid 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 12
+      (thirty_two_bins_with_one_amplitude_above_0.map (↑) : List ℝ))
+    (centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 12 (0, 0)) :=
+  melCentroid_fixed (first := 18) (last := 30) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed :
+    ∀ n < 13, Fixed (melCentroid 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 n
+      (thirty_two_bins_with_one_amplitude_above_0.map (↑) : List ℝ))
+    (centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD n (0, 0)) :=
+  below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ below_zero
+    centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_0)
+    centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_1)
+    centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_2)
+    centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_3)
+    centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_4)
+    centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_5)
+    centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_6)
+    centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_7)
+    centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_8)
+    centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_9)
+    centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_10)
+    centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_11)
+    centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_12
+
+theorem spectral_subband_centroids_thirty_two_bins_with_one_amplitude_above_0 :
+    EachWithin (spectralSubbandCentroids 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+      (thirty_two_bins_with_one_amplitude_above_0.map (↑) : List ℝ))
+    [((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((55125 / 4 : ℚ), (1 / 1099511627776 : ℚ)),
+    ((55125 / 4 : ℚ), (1 / 1099511627776 : ℚ))] :=
+  spectralSubbandCentroids_within (cs := centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl
+    centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed
+    (by decide +kernel)
+
+theorem spectral_subband_centroids_thirty_two_bins_with_one_amplitude_at_2_to_the_minus_1020 :
+    EachWithin (spectralSubbandCentroids 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+      (thirty_two_bins_with_one_amplitude_at_2_to_the_minus_1020.map (↑) : List ℝ))
+    [((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((55125 / 4 : ℚ), (1 / 1099511627776 : ℚ)),
+    ((55125 / 4 : ℚ), (1 / 1099511627776 : ℚ))] := by
+  rw [thirty_two_bins_with_one_amplitude_at_2_to_the_minus_1020_eq]
+  exact spectralSubbandCentroids_within_at_level (cs := centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl
+    centroids_of_thirty_two_bins_with_one_amplitude_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed
     (by decide +kernel)
 
 /-- The count of the bins that each of 13 mel filters of style 0 from 20 Hz to
