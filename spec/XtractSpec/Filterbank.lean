@@ -59,19 +59,20 @@ exponential cancels the logarithms: point `i` of `s + 1` points from `l` to
 rationals for each root, whose `s`-th powers the kernel compares with that
 product.
 
-For `mel_spectrogram` and `mfcc`, each gain is between two natural numbers at
-the scale of `Fixed.lean`, and so is what a filter passes of the values above
-0 and of the opposites of those below, whose difference is the energy. A
-theorem is about one filter: one for its energy, which takes the gains of the
-bins between two that a certificate places outside the triangle, and one for
-its log energy, between two integers at the scale. The cosine transform of
-log energies between integers is in `Dct.lean`.
+For the features on the mel filterbank, each gain is between two natural
+numbers at the scale of `Fixed.lean`, and so is what a filter passes of the
+values above 0 and of the opposites of those below, whose difference is the
+energy. A theorem is about one filter: one for its energy, its centroid or its
+determinant, which takes the gains from the first bin to the last that a
+certificate leaves inside the triangle, and one for the logarithm of its energy
+or of its determinant, between two integers at the scale. The cosine transform
+of log energies between integers is in `Dct.lean`.
 
-For the other features, each gain and each energy is between two rationals by
-the arithmetic of `Interval.lean`, widened outward to 40 decimal places so
-that the fractions of the sums stay short. The logarithm of a number between
-two rationals above 0 is between the bounds of the logarithms of the two that
-`LogarithmBounds.lean` has the kernel compute.
+For the features on the gammatone filterbank, each gain and each energy is
+between two rationals by the arithmetic of `Interval.lean`, widened outward to
+40 decimal places so that the fractions of the sums stay short. The logarithm
+of a number between two rationals above 0 is between the bounds of the
+logarithms of the two that `LogarithmBounds.lean` has the kernel compute.
 -/
 
 namespace XtractSpec
@@ -226,67 +227,6 @@ theorem between_melPoint {low high : ℚ} (hlow : 0 ≤ low) (hhigh : 0 ≤ high
     linarith [root.2]
 
 /-! ## Bounds of the gains, the energies and their logarithms -/
-
-/-- The bounds of a gain of a triangle, from those of its points and its height. -/
-def triangleBounds (lower centre upper height : ℚ × ℚ) (f : ℚ) : ℚ × ℚ :=
-  Bounds.outward 40 (Bounds.mul height (Bounds.max (Bounds.exactly 0) (Bounds.min
-    (Bounds.div (Bounds.sub (Bounds.exactly f) lower) (Bounds.sub centre lower))
-    (Bounds.div (Bounds.sub upper (Bounds.exactly f)) (Bounds.sub upper centre)))))
-
-/-- The bounds of every gain of `triangles`, from the bounds of its points. -/
-def trianglesBounds (point : ℕ → ℚ × ℚ) (style size : ℕ) (rate : ℚ) (count : ℕ) :
-    List (List (ℚ × ℚ)) :=
-  (List.range count).map fun n =>
-    (List.range (size / 2)).map fun (k : ℕ) =>
-      triangleBounds (point n) (point (n + 1)) (point (n + 2))
-        (if style = 1 then Bounds.div (Bounds.sub (point 2) (point 0))
-          (Bounds.sub (point (n + 2)) (point n)) else Bounds.exactly 1)
-        ((k : ℚ) * rate / (size : ℚ))
-
-theorem between_triangles {point : ℕ → ℝ} {bounds : ℕ → ℚ × ℚ} {style size count : ℕ}
-    {rate : ℚ} (hp : ∀ i < count + 2, Between (point i) (bounds i))
-    (increasing : ∀ i < count + 1, (bounds i).2 < (bounds (i + 1)).1) :
-    List.Forall₂ (List.Forall₂ Between) (triangles point style size (rate : ℝ) count)
-      (trianglesBounds bounds style size rate count) := by
-  unfold triangles trianglesBounds
-  rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
-  intro n hn
-  rw [List.mem_range] at hn
-  rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
-  intro k _
-  have p0 := hp n (by omega)
-  have p1 := hp (n + 1) (by omega)
-  have p2 := hp (n + 2) (by omega)
-  have rising : 0 < (Bounds.sub (bounds (n + 1)) (bounds n)).1 := by
-    simp only [Bounds.sub]
-    linarith [increasing n (by omega)]
-  have falling : 0 < (Bounds.sub (bounds (n + 2)) (bounds (n + 1))).1 := by
-    simp only [Bounds.sub]
-    linarith [increasing (n + 1) (by omega)]
-  have frequency : Between ((k : ℝ) * (rate : ℝ) / (size : ℝ)) (Bounds.exactly ((k : ℚ) * rate / size)) := by
-    have := between_exactly ((k : ℚ) * rate / size)
-    push_cast at this
-    exact this
-  have height : Between (if style = 1 then (point 2 - point 0) / (point (n + 2) - point n) else 1)
-      (if style = 1 then Bounds.div (Bounds.sub (bounds 2) (bounds 0))
-        (Bounds.sub (bounds (n + 2)) (bounds n)) else Bounds.exactly 1) := by
-    split_ifs
-    · have base : 0 < (Bounds.sub (bounds (n + 2)) (bounds n)).1 := by
-        simp only [Bounds.sub]
-        linarith [increasing n (by omega), increasing (n + 1) (by omega),
-          (le_trans p1.1 p1.2 : ((bounds (n + 1)).1 : ℝ) ≤ (bounds (n + 1)).2),
-          show (bounds (n + 1)).1 ≤ (bounds (n + 1)).2 from by exact_mod_cast le_trans p1.1 p1.2]
-      exact between_div (between_sub (hp 2 (by omega)) (hp 0 (by omega))) (between_sub p2 p0) base
-    · have := between_exactly 1
-      push_cast at this
-      exact this
-  unfold triangleGain triangleBounds
-  refine between_outward 40 (between_mul height (between_max ?_ (between_min ?_ ?_)))
-  · have := between_exactly 0
-    push_cast at this
-    exact this
-  · exact between_div (between_sub frequency p0) (between_sub p1 p0) rising
-  · exact between_div (between_sub p2 frequency) (between_sub p2 p1) falling
 
 /-- The bounds of each energy, from the bounds of the gains and the powers of the bins. -/
 def energyBounds (gains : List (List (ℚ × ℚ))) (qs : List ℚ) : List (ℚ × ℚ) :=
@@ -667,30 +607,39 @@ instance (es : List (ℚ × ℚ)) (n : ℕ) (l : FixedBounds) :
   unfold LogEnergyAtCertificate
   infer_instance
 
+/-- The logarithm of value `n` of a list, taken as at least 2 to the power -52 of the largest,
+is between two integers at the scale that the bounds of the logarithm are between. -/
+theorem fixed_logFloored_at {vs : List ℝ} {es : List (ℚ × ℚ)} (he : List.Forall₂ Between vs es)
+    {n : ℕ} (hn : n < es.length) {l : FixedBounds} (hd : LogEnergyAtCertificate es n l) :
+    Fixed (Real.log (max (vs.getD n 0) (vs.foldr max 0 / 2 ^ 52))) l := by
+  obtain ⟨positive, lower, upper⟩ := hd
+  have power : Between ((2 : ℝ) ^ 52) (Bounds.exactly (2 ^ 52)) := by
+    have := between_exactly (2 ^ 52)
+    push_cast at this
+    exact this
+  have floor : Between (vs.foldr max 0 / 2 ^ 52) (floorBounds es) :=
+    between_div (between_foldr_max he) power (by norm_num [Bounds.exactly])
+  have place : n < vs.length := he.length_eq ▸ hn
+  have value : Between (vs.getD n 0) (es.getD n (0, 0)) := by
+    rw [List.getD_eq_getElem _ _ hn, List.getD_eq_getElem _ _ place]
+    exact (List.forall₂_iff_get.mp he).2 n place hn
+  exact fixed_widen (fixed_ofBounds (between_logarithm (between_max value floor) positive))
+    lower upper
+
 /-- Log energy `n` is between two integers at the scale that the bounds of its logarithm are
 between. -/
 theorem fixed_logEnergy_at {gains : List (List ℝ)} {ps : List ℝ} {es : List (ℚ × ℚ)}
     (he : List.Forall₂ Between (energies gains ps) es) {n : ℕ} (hn : n < es.length)
     {l : FixedBounds} (hd : LogEnergyAtCertificate es n l) :
     Fixed ((logEnergies gains ps).getD n 0) l := by
-  obtain ⟨positive, lower, upper⟩ := hd
-  have power : Between ((2 : ℝ) ^ 52) (Bounds.exactly (2 ^ 52)) := by
-    have := between_exactly (2 ^ 52)
-    push_cast at this
-    exact this
-  have floor : Between ((energies gains ps).foldr max 0 / 2 ^ 52) (floorBounds es) :=
-    between_div (between_foldr_max he) power (by norm_num [Bounds.exactly])
   have place : n < (energies gains ps).length := he.length_eq ▸ hn
-  have energy : Between ((energies gains ps)[n]) (es.getD n (0, 0)) := by
-    rw [List.getD_eq_getElem _ _ hn]
-    exact (List.forall₂_iff_get.mp he).2 n place hn
   have value : (logEnergies gains ps).getD n 0 =
-      Real.log (max ((energies gains ps)[n]) ((energies gains ps).foldr max 0 / 2 ^ 52)) := by
+      Real.log (max ((energies gains ps).getD n 0) ((energies gains ps).foldr max 0 / 2 ^ 52)) := by
     unfold logEnergies
-    rw [List.getD_eq_getElem _ _ (by simpa using place), List.getElem_map]
+    rw [List.getD_eq_getElem _ _ (by simpa using place), List.getElem_map,
+      List.getD_eq_getElem _ _ place]
   rw [value]
-  exact fixed_widen (fixed_ofBounds (between_logarithm (between_max energy floor) positive))
-    lower upper
+  exact fixed_logFloored_at he hn hd
 
 /-- Two lists of one length are related when the values at each place are. -/
 theorem forall₂_of_getD {α β : Type*} {R : α → β → Prop} {xs : List α} {bs : List β} (dx : α)
@@ -853,36 +802,6 @@ and their quotient otherwise. -/
 def centroidBounds (weighted weights : ℚ × ℚ) : ℚ × ℚ :=
   if weights = (0, 0) then (0, 0) else Bounds.div weighted weights
 
-/-- The bounds of the two sums of each filter, from the bounds of its gains. -/
-def subbandSums (gains : List (List (ℚ × ℚ))) (qs : List ℚ) : List ((ℚ × ℚ) × (ℚ × ℚ)) :=
-  gains.map fun g =>
-    (Bounds.outward 40 (Bounds.sum (List.zipWith (fun b bin =>
-        Bounds.mul (Bounds.exactly bin.2) (Bounds.mul b (Bounds.exactly bin.1))) g (bins qs))),
-      Bounds.outward 40 (Bounds.sum (List.zipWith (fun b bin =>
-        Bounds.mul b (Bounds.exactly bin.1)) g (bins qs))))
-
-/-- The sum of the weights of each filter is 0 or has a lower bound above 0, and the bounds of
-the centroids are within the expected values. -/
-def SubbandCertificate (sums : List ((ℚ × ℚ) × (ℚ × ℚ))) (expected : List (ℚ × ℚ)) : Prop :=
-  (∀ s ∈ sums, s.2 = (0, 0) ∨ 0 < s.2.1) ∧
-    BoundsWithin (sums.map fun s => centroidBounds s.1 s.2) expected
-
-instance (sums : List ((ℚ × ℚ) × (ℚ × ℚ))) (expected : List (ℚ × ℚ)) :
-    Decidable (SubbandCertificate sums expected) := by
-  unfold SubbandCertificate
-  infer_instance
-
-theorem between_zipWith_bins {gs : List ℝ} {bs : List (ℚ × ℚ)} (h : List.Forall₂ Between gs bs)
-    (ps : List (ℚ × ℚ)) {f : ℝ → ℝ × ℝ → ℝ} {F : ℚ × ℚ → ℚ × ℚ → ℚ × ℚ}
-    (hf : ∀ (g : ℝ) (b p : ℚ × ℚ), Between g b → Between (f g ((p.1 : ℝ), (p.2 : ℝ))) (F b p)) :
-    List.Forall₂ Between (List.zipWith f gs (ps.map (Prod.map (↑) (↑)))) (List.zipWith F bs ps) := by
-  induction h generalizing ps with
-  | nil => simp
-  | cons head _ ih =>
-    cases ps with
-    | nil => simp
-    | cons p rest => exact List.Forall₂.cons (hf _ _ p head) (ih rest)
-
 theorem between_centroid {weighted weights : ℝ} {wb ab : ℚ × ℚ} (hw : Between weighted wb)
     (ha : Between weights ab) (decided : ab = (0, 0) ∨ 0 < ab.1) :
     Between (if weights = 0 then 0 else weighted / weights) (centroidBounds wb ab) := by
@@ -900,40 +819,100 @@ theorem between_centroid {weighted weights : ℝ} {wb ab : ℚ × ℚ} (hw : Bet
     simp only [above.ne', ↓reduceIte, centroidBounds, some]
     exact between_div hw ha positive
 
-theorem between_subbandCentroids {gains : List (List ℝ)} {bounds : List (List (ℚ × ℚ))}
-    (h : List.Forall₂ (List.Forall₂ Between) gains bounds) (qs : List ℚ)
-    (decided : ∀ s ∈ subbandSums bounds qs, s.2 = (0, 0) ∨ 0 < s.2.1) :
-    List.Forall₂ Between (subbandCentroids gains (qs.map (↑) : List ℝ))
-      ((subbandSums bounds qs).map fun s => centroidBounds s.1 s.2) := by
-  have weights : ∀ (g : ℝ) (b p : ℚ × ℚ), Between g b →
-      Between (g * ((p.1 : ℝ), (p.2 : ℝ)).1) (Bounds.mul b (Bounds.exactly p.1)) :=
-    fun _ _ p hg => between_mul hg (between_exactly p.1)
-  have weighted : ∀ (g : ℝ) (b p : ℚ × ℚ), Between g b →
-      Between (((p.1 : ℝ), (p.2 : ℝ)).2 * (g * ((p.1 : ℝ), (p.2 : ℝ)).1))
-        (Bounds.mul (Bounds.exactly p.2) (Bounds.mul b (Bounds.exactly p.1))) :=
-    fun _ _ p hg => between_mul (between_exactly p.2) (between_mul hg (between_exactly p.1))
-  unfold subbandCentroids subbandSums
-  rw [bins_map, List.map_map, List.forall₂_map_left_iff, List.forall₂_map_right_iff]
-  refine forall₂_of_mem_right h fun g b hg member => ?_
-  apply between_centroid
-  · exact between_outward 40 (between_sum (between_zipWith_bins hg (bins qs) weighted))
-  · exact between_outward 40 (between_sum (between_zipWith_bins hg (bins qs) weights))
-  · exact decided _ (List.mem_map_of_mem member)
+theorem sum_zipWith_eq_filterEnergy {β : Type*} (g : List ℝ) (bs : List β) {f : ℝ → β → ℝ}
+    (s : ℝ → ℝ) (h : β → ℝ) (hf : ∀ w b, f w b = s w * h b) :
+    (List.zipWith f g bs).sum = filterEnergy (g.map s) (bs.map h) := by
+  have same : f = fun w b => s w * h b := funext fun w => funext fun b => hf w b
+  rw [same, filterEnergy, List.zipWith_map]
+
+/-- The centroid of filter `n` of the mel filterbank: what it passes of each frequency times
+its amplitude over what it passes of the amplitudes, and 0 where that is 0. -/
+noncomputable def melCentroid (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count n : ℕ)
+    (xs : List ℝ) : ℝ :=
+  if melEnergy size rate style low high count n ((bins xs).map Prod.fst) = 0 then 0
+  else melEnergy size rate style low high count n ((bins xs).map fun bin => bin.2 * bin.1) /
+    melEnergy size rate style low high count n ((bins xs).map Prod.fst)
+
+theorem spectralSubbandCentroids_eq_map (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ)
+    (count : ℕ) (xs : List ℝ) :
+    spectralSubbandCentroids size rate style low high count xs =
+      (List.range count).map fun n => melCentroid size rate style low high count n xs := by
+  unfold spectralSubbandCentroids subbandCentroids melFilterbank
+  rw [triangles_eq_map, List.map_map]
+  refine List.map_congr_left fun n _ => ?_
+  simp only [Function.comp, melCentroid, melEnergy]
+  rw [sum_zipWith_eq_filterEnergy (f := fun w (bin : ℝ × ℝ) => w * bin.1) _ _ id Prod.fst
+      (fun _ _ => rfl),
+    sum_zipWith_eq_filterEnergy (f := fun w (bin : ℝ × ℝ) => bin.2 * (w * bin.1)) _ _ id
+      (fun bin => bin.2 * bin.1) (fun w bin => by simp only [id]; ring), List.map_id]
+  rfl
+
+/-- The integers either side of what a row of gains passes of the amplitudes of some bins. -/
+def weightsFixed (row : List NatBounds) (bs : List (ℚ × ℚ)) : FixedBounds :=
+  energyFixed row (bs.map Prod.fst)
+
+/-- The integers either side of what a row of gains passes of each frequency times its
+amplitude. -/
+def weightedFixed (row : List NatBounds) (bs : List (ℚ × ℚ)) : FixedBounds :=
+  energyFixed row (bs.map fun bin => bin.2 * bin.1)
+
+/-- What the row passes of the amplitudes has the bounds of 0 or a lower bound above 0, and
+`c` is the integers either side of the bounds of the centroid. -/
+def CentroidCertificate (row : List NatBounds) (bs : List (ℚ × ℚ)) (c : FixedBounds) : Prop :=
+  ((weightsFixed row bs).toRat = (0, 0) ∨ 0 < (weightsFixed row bs).toRat.1) ∧
+    FixedBounds.ofBounds
+      (centroidBounds (weightedFixed row bs).toRat (weightsFixed row bs).toRat) = c
+
+instance (row : List NatBounds) (bs : List (ℚ × ℚ)) (c : FixedBounds) :
+    Decidable (CentroidCertificate row bs c) := by
+  unfold CentroidCertificate
+  infer_instance
+
+theorem map_fst_bins (qs : List ℚ) :
+    (bins (qs.map (↑) : List ℝ)).map Prod.fst = ((bins qs).map Prod.fst).map (↑) := by
+  rw [bins_map, List.map_map, List.map_map]
+  rfl
+
+theorem map_mul_bins (qs : List ℚ) (first second : ℚ × ℚ → ℚ) (f s : ℝ × ℝ → ℝ)
+    (hf : ∀ p : ℚ × ℚ, f ((p.1 : ℝ), (p.2 : ℝ)) = (first p : ℝ))
+    (hs : ∀ p : ℚ × ℚ, s ((p.1 : ℝ), (p.2 : ℝ)) = (second p : ℝ)) :
+    (bins (qs.map (↑) : List ℝ)).map (fun p => f p * s p) =
+      ((bins qs).map fun p => first p * second p).map (↑) := by
+  rw [bins_map, List.map_map, List.map_map]
+  refine List.map_congr_left fun p _ => ?_
+  simp only [Function.comp, Prod.map]
+  rw [hf, hs]
+  push_cast
+  rfl
+
+/-- The centroid of a filter of the mel filterbank is between the integers that the
+certificates of its row give. -/
+theorem melCentroid_fixed {size style count n first last : ℕ} {rate : ℚ} {low high : ℝ}
+    {qs : List ℚ} {points : ℕ → NatBounds} {c : FixedBounds}
+    (hp : ∀ i < count + 2, FixedNat (melPoint low high (count + 1) i) (points i))
+    (hd : TriangleRowCertificate points size rate count n first last)
+    (hc : CentroidCertificate (triangleRowNat points style size rate n first last)
+      (((bins qs).drop first).take (last - first)) c) :
+    Fixed (melCentroid size (rate : ℝ) style low high count n (qs.map (↑))) c := by
+  have weights := melEnergy_fixed (style := style) (qs := (bins qs).map Prod.fst) hp hd
+  have weighted := melEnergy_fixed (style := style)
+    (qs := (bins qs).map fun bin => bin.2 * bin.1) hp hd
+  rw [← List.map_drop, ← List.map_take] at weights weighted
+  unfold melCentroid
+  rw [map_fst_bins, map_mul_bins qs Prod.snd Prod.fst Prod.snd Prod.fst (fun _ => rfl) (fun _ => rfl)]
+  exact fixed_eq (fixed_ofBounds (between_centroid weighted weights hc.1)) hc.2
 
 /-- The subband centroids of a spectrum that the mel filterbank gives are within the expected
-values when the bounds that the certificate of its points gives are. -/
-theorem spectralSubbandCentroids_within {size : ℕ} {rate low high : ℚ} {style count : ℕ}
-    {qs : List ℚ} {roots expected : List (ℚ × ℚ)} (hlow : 0 ≤ low) (hhigh : 0 ≤ high)
-    (hr : RootsCertificate (1 + low / 700) (1 + high / 700) (count + 1) roots)
-    (increasing : ∀ i < count + 1, (pointAt roots i).2 < (pointAt roots (i + 1)).1)
-    (hd : SubbandCertificate
-      (subbandSums (trianglesBounds (pointAt roots) style size rate count) qs) expected) :
-    EachWithin
-      (spectralSubbandCentroids size (rate : ℝ) style (low : ℝ) (high : ℝ) count (qs.map (↑)))
-      expected :=
-  eachWithin_of_between (between_subbandCentroids
-    (between_triangles (fun _ hi => between_melPoint hlow hhigh (by omega) hr hi) increasing) qs
-    hd.1) hd.2
+values when the integers either side of each are. -/
+theorem spectralSubbandCentroids_within {size style count : ℕ} {rate low high : ℝ}
+    {xs : List ℝ} {cs : List FixedBounds} {expected : List (ℚ × ℚ)} (length : cs.length = count)
+    (h : ∀ n < count,
+      Fixed (melCentroid size rate style low high count n xs) (cs.getD n (0, 0)))
+    (hd : BoundsWithin (cs.map FixedBounds.toRat) expected) :
+    EachWithin (spectralSubbandCentroids size rate style low high count xs) expected := by
+  refine eachWithin_of_between ?_ hd
+  rw [spectralSubbandCentroids_eq_map, List.forall₂_map_right_iff]
+  exact forall₂_map_range (R := Fixed) (0, 0) length h
 
 /-! ## Band entropies of a complex spectrum -/
 
@@ -970,178 +949,281 @@ noncomputable def mmbses (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ
     (xs : List ℝ) : List ℝ :=
   bandEntropies (melFilterbank size rate style low high count) xs
 
-/-- The count of the bounds that are not those of 0. -/
-def passedBounds (gb : List (ℚ × ℚ)) : ℕ := gb.countP fun b => b ≠ (0, 0)
+/-- The determinant of filter `n` of the mel filterbank. -/
+noncomputable def melDeterminant (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ)
+    (count n : ℕ) (xs : List ℝ) : ℝ :=
+  determinant (triangleRow (melPoint low high (count + 1)) style size rate n) (bins xs)
 
-theorem passed_eq {g : List ℝ} {gb : List (ℚ × ℚ)} (h : List.Forall₂ Between g gb)
-    (decided : ∀ b ∈ gb, b = (0, 0) ∨ 0 < b.1) : passed g = passedBounds gb := by
+/-- The count of the bins that filter `n` of the mel filterbank passes. -/
+noncomputable def melPassed (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count n : ℕ) : ℕ :=
+  passed (triangleRow (melPoint low high (count + 1)) style size rate n)
+
+/-- The logarithm of the determinant of filter `n` of the mel filterbank, taken as at least 2
+to the power -52 of the largest. -/
+noncomputable def melLogDeterminant (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ)
+    (count n : ℕ) (xs : List ℝ) : ℝ :=
+  Real.log (max (melDeterminant size rate style low high count n xs)
+    (largestDeterminant (melFilterbank size rate style low high count) xs / 2 ^ 52))
+
+/-- The count of the bounds that are not those of 0. -/
+def passedCount (row : List NatBounds) : ℕ := row.countP fun b => b ≠ (0, 0)
+
+theorem passed_eq_count {g : List ℝ} {row : List NatBounds} (h : List.Forall₂ FixedNat g row)
+    (decided : ∀ b ∈ row, b = (0, 0) ∨ 0 < b.1) : passed g = passedCount row := by
   induction h with
   | nil => rfl
   | @cons w b rest bs head _ ih =>
     have tail := ih fun c member => decided c (List.mem_cons_of_mem _ member)
-    unfold passed passedBounds at *
+    unfold passed passedCount at *
     rw [List.countP_cons, List.countP_cons, tail]
-    rcases decided b (by simp) with zero | positive
-    · have none : w = 0 := by
-        have lower := head.1
-        have upper := head.2
-        rw [zero] at lower upper
-        push_cast at lower upper
-        linarith
+    rcases decided b List.mem_cons_self with zero | positive
+    · have none : w = 0 := eq_zero_of_fixedNat (zero ▸ head)
       simp [none, zero]
-    · have some : w ≠ 0 := (lt_of_lt_of_le (by exact_mod_cast positive) head.1).ne'
+    · have some : w ≠ 0 := (fixedNat_lt fixedNat_zero head positive).ne'
       have other : b ≠ (0, 0) := fun same => by simp [same] at positive
       simp [some, other]
 
-/-- The bounds of a second moment's sum, from the bounds of the gains. -/
-def momentBounds (gb : List (ℚ × ℚ)) (ps : List (ℚ × ℚ)) (first second : ℚ × ℚ → ℚ) : ℚ × ℚ :=
-  Bounds.outward 40 (Bounds.sum (List.zipWith (fun b p =>
-    Bounds.mul (Bounds.mul b (Bounds.exactly (first p))) (Bounds.mul b (Bounds.exactly (second p))))
-    gb ps))
+/-- The count of the bins that a filter passes is that of its gains from bin `first` to the
+bin before bin `last`, when its other gains are 0. -/
+theorem passed_window {g : List ℝ} {first last : ℕ} (before : ∀ x ∈ g.take first, x = 0)
+    (after : ∀ x ∈ g.drop last, x = 0) (ordered : first ≤ last) :
+    passed g = passed ((g.drop first).take (last - first)) := by
+  have whole : last = first + (last - first) := by omega
+  have none : ∀ l : List ℝ, (∀ x ∈ l, x = 0) → passed l = 0 := fun l zero =>
+    List.countP_eq_zero.mpr fun x member => by simp [zero x member]
+  have tail : passed ((g.drop first).drop (last - first)) = 0 := by
+    rw [List.drop_drop, ← whole]
+    exact none _ after
+  have split : ∀ (l : List ℝ) (k : ℕ), passed l = passed (l.take k) + passed (l.drop k) :=
+    fun l k => by
+      unfold passed
+      rw [← List.countP_append, List.take_append_drop]
+  rw [split g first, none _ before, zero_add, split (g.drop first) (last - first), tail, add_zero]
 
-/-- The bounds of the determinant of a filter, from the bounds of its gains. -/
-def determinantBounds (gb : List (ℚ × ℚ)) (ps : List (ℚ × ℚ)) : ℚ × ℚ :=
-  if passedBounds gb = 0 then Bounds.exactly 0
+/-- The bounds of the square of each gain. -/
+def squareNat (row : List NatBounds) : List NatBounds := row.map fun b => NatBounds.mul b b
+
+/-- What the squares of the gains of a filter of the mel filterbank pass is between the bounds
+that the bounds of its points and the certificate of its row give. -/
+theorem melSquareEnergy_fixed {size style count n first last : ℕ} {rate : ℚ} {low high : ℝ}
+    (qs : List ℚ) {points : ℕ → NatBounds}
+    (hp : ∀ i < count + 2, FixedNat (melPoint low high (count + 1) i) (points i))
+    (hd : TriangleRowCertificate points size rate count n first last) :
+    Fixed (filterEnergy
+        ((triangleRow (melPoint low high (count + 1)) style size (rate : ℝ) n).map fun w => w * w)
+        (qs.map (↑)))
+      (energyFixed (squareNat (triangleRowNat points style size rate n first last))
+        ((qs.drop first).take (last - first))) := by
+  obtain ⟨before, after, between⟩ := fixedNat_triangleRow (style := style) hp hd
+  have squares : ∀ l : List ℝ, (∀ x ∈ l, x = 0) → ∀ x ∈ l.map fun w => w * w, x = 0 :=
+    fun l zero x member => by
+      obtain ⟨w, hw, rfl⟩ := List.mem_map.mp member
+      rw [zero w hw, zero_mul]
+  rw [filterEnergy_window _ (by rw [← List.map_take]; exact squares _ before)
+    (by rw [← List.map_drop]; exact squares _ after) hd.2.2.2.2.2.1,
+    ← List.map_drop, ← List.map_take, ← List.map_drop, ← List.map_take]
+  refine fixed_filterEnergy ?_ _
+  unfold squareNat
+  rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff]
+  exact between.imp fun _ _ h => fixedNat_mul h h
+
+/-- The bounds of a determinant from the count of the bins and the bounds of the three sums. -/
+def determinantOf (c : ℕ) (xx yy xy : ℚ × ℚ) : ℚ × ℚ :=
+  if c = 0 then Bounds.exactly 0
   else
     Bounds.sub
-      (Bounds.mul (Bounds.div (momentBounds gb ps Prod.fst Prod.fst) (Bounds.exactly (passedBounds gb)))
-        (Bounds.div (momentBounds gb ps Prod.snd Prod.snd) (Bounds.exactly (passedBounds gb))))
-      (Bounds.mul (Bounds.div (momentBounds gb ps Prod.fst Prod.snd) (Bounds.exactly (passedBounds gb)))
-        (Bounds.div (momentBounds gb ps Prod.fst Prod.snd) (Bounds.exactly (passedBounds gb))))
+      (Bounds.mul (Bounds.div xx (Bounds.exactly c)) (Bounds.div yy (Bounds.exactly c)))
+      (Bounds.mul (Bounds.div xy (Bounds.exactly c)) (Bounds.div xy (Bounds.exactly c)))
 
-theorem between_moment {g : List ℝ} {gb : List (ℚ × ℚ)} (h : List.Forall₂ Between g gb)
-    (ps : List (ℚ × ℚ)) (first second : ℚ × ℚ → ℚ) (f s : ℝ × ℝ → ℝ)
-    (hf : ∀ p : ℚ × ℚ, f ((p.1 : ℝ), (p.2 : ℝ)) = (first p : ℝ))
-    (hs : ∀ p : ℚ × ℚ, s ((p.1 : ℝ), (p.2 : ℝ)) = (second p : ℝ)) :
-    Between (List.zipWith (fun w p => w * f p * (w * s p)) g (ps.map (Prod.map (↑) (↑)))).sum
-      (momentBounds gb ps first second) := by
-  refine between_outward 40 (between_sum (between_zipWith_bins h ps fun _ _ p hg => ?_))
-  rw [hf, hs]
-  exact between_mul (between_mul hg (between_exactly _)) (between_mul hg (between_exactly _))
+/-- The integers either side of the determinant of a row of gains, from the bounds of the
+gains. -/
+def determinantFixed (row : List NatBounds) (ps : List (ℚ × ℚ)) : FixedBounds :=
+  FixedBounds.ofBounds (determinantOf (passedCount row)
+    (energyFixed (squareNat row) (ps.map fun p => p.1 * p.1)).toRat
+    (energyFixed (squareNat row) (ps.map fun p => p.2 * p.2)).toRat
+    (energyFixed (squareNat row) (ps.map fun p => p.1 * p.2)).toRat)
 
-theorem between_determinant {g : List ℝ} {gb : List (ℚ × ℚ)} (h : List.Forall₂ Between g gb)
-    (decided : ∀ b ∈ gb, b = (0, 0) ∨ 0 < b.1) (ps : List (ℚ × ℚ)) :
-    Between (determinant g (ps.map (Prod.map (↑) (↑)))) (determinantBounds gb ps) := by
-  have count := passed_eq h decided
-  unfold determinant determinantBounds
-  rw [count]
-  by_cases none : passedBounds gb = 0
+/-- Each gain has the bounds of 0 or a lower bound above 0, `c` of them do not have the bounds
+of 0, and `d` is the integers either side of the bounds of the determinant. -/
+def DeterminantCertificate (row : List NatBounds) (ps : List (ℚ × ℚ)) (c : ℕ)
+    (d : FixedBounds) : Prop :=
+  (∀ b ∈ row, b = (0, 0) ∨ 0 < b.1) ∧ passedCount row = c ∧ determinantFixed row ps = d
+
+instance (row : List NatBounds) (ps : List (ℚ × ℚ)) (c : ℕ) (d : FixedBounds) :
+    Decidable (DeterminantCertificate row ps c d) := by
+  unfold DeterminantCertificate
+  infer_instance
+
+theorem between_determinantOf {g : List ℝ} {ps : List (ℝ × ℝ)} {c : ℕ} {xx yy xy : ℚ × ℚ}
+    (count : passed g = c)
+    (hxx : Between (filterEnergy (g.map fun w => w * w) (ps.map fun p => p.1 * p.1)) xx)
+    (hyy : Between (filterEnergy (g.map fun w => w * w) (ps.map fun p => p.2 * p.2)) yy)
+    (hxy : Between (filterEnergy (g.map fun w => w * w) (ps.map fun p => p.1 * p.2)) xy) :
+    Between (determinant g ps) (determinantOf c xx yy xy) := by
+  unfold determinant determinantOf
+  rw [count, sum_zipWith_eq_filterEnergy g ps (fun w => w * w) (fun p => p.1 * p.1)
+      (fun w p => by ring),
+    sum_zipWith_eq_filterEnergy g ps (fun w => w * w) (fun p => p.2 * p.2) (fun w p => by ring),
+    sum_zipWith_eq_filterEnergy g ps (fun w => w * w) (fun p => p.1 * p.2) (fun w p => by ring)]
+  by_cases none : c = 0
   · simp only [none, ↓reduceIte, Nat.cast_zero, div_zero, mul_zero, sub_zero]
     have := between_exactly 0
     push_cast at this
     exact this
   · simp only [none, ↓reduceIte]
-    have positive : 0 < (Bounds.exactly (passedBounds gb : ℚ)).1 := by
+    have positive : 0 < (Bounds.exactly (c : ℚ)).1 := by
       simp only [Bounds.exactly]
       exact_mod_cast Nat.pos_of_ne_zero none
-    have scale : Between ((passedBounds gb : ℕ) : ℝ) (Bounds.exactly (passedBounds gb : ℚ)) := by
-      have := between_exactly (passedBounds gb : ℚ)
+    have scale : Between ((c : ℕ) : ℝ) (Bounds.exactly (c : ℚ)) := by
+      have := between_exactly (c : ℚ)
       push_cast at this
       exact this
-    have xx := between_moment h ps Prod.fst Prod.fst Prod.fst Prod.fst (fun _ => rfl) (fun _ => rfl)
-    have yy := between_moment h ps Prod.snd Prod.snd Prod.snd Prod.snd (fun _ => rfl) (fun _ => rfl)
-    have xy := between_moment h ps Prod.fst Prod.snd Prod.fst Prod.snd (fun _ => rfl) (fun _ => rfl)
-    exact between_sub (between_mul (between_div xx scale positive) (between_div yy scale positive))
-      (between_mul (between_div xy scale positive) (between_div xy scale positive))
+    exact between_sub
+      (between_mul (between_div hxx scale positive) (between_div hyy scale positive))
+      (between_mul (between_div hxy scale positive) (between_div hxy scale positive))
+
+/-- The count of the bins that a filter of the mel filterbank passes is `c`, and its
+determinant is between the integers `d`, by the certificates of its row. -/
+theorem melDeterminant_fixed {size style count n first last : ℕ} {rate : ℚ} {low high : ℝ}
+    {qs : List ℚ} {points : ℕ → NatBounds} {c : ℕ} {d : FixedBounds}
+    (hp : ∀ i < count + 2, FixedNat (melPoint low high (count + 1) i) (points i))
+    (hd : TriangleRowCertificate points size rate count n first last)
+    (hc : DeterminantCertificate (triangleRowNat points style size rate n first last)
+      (((bins qs).drop first).take (last - first)) c d) :
+    melPassed size (rate : ℝ) style low high count n = c ∧
+      Fixed (melDeterminant size (rate : ℝ) style low high count n (qs.map (↑))) d := by
+  obtain ⟨decided, counted, same⟩ := hc
+  obtain ⟨before, after, between⟩ := fixedNat_triangleRow (style := style) hp hd
+  have count : melPassed size (rate : ℝ) style low high count n = c := by
+    unfold melPassed
+    rw [passed_window before after hd.2.2.2.2.2.1, passed_eq_count between decided, counted]
+  have xx := melSquareEnergy_fixed (style := style) ((bins qs).map fun p => p.1 * p.1) hp hd
+  have yy := melSquareEnergy_fixed (style := style) ((bins qs).map fun p => p.2 * p.2) hp hd
+  have xy := melSquareEnergy_fixed (style := style) ((bins qs).map fun p => p.1 * p.2) hp hd
+  rw [← List.map_drop, ← List.map_take] at xx yy xy
+  rw [← map_mul_bins qs Prod.fst Prod.fst Prod.fst Prod.fst (fun _ => rfl) (fun _ => rfl)] at xx
+  rw [← map_mul_bins qs Prod.snd Prod.snd Prod.snd Prod.snd (fun _ => rfl) (fun _ => rfl)] at yy
+  rw [← map_mul_bins qs Prod.fst Prod.snd Prod.fst Prod.snd (fun _ => rfl) (fun _ => rfl)] at xy
+  exact ⟨count,
+    fixed_eq (fixed_ofBounds (between_determinantOf (count.trans counted.symm) xx yy xy)) same⟩
+
+theorem largestDeterminant_mel (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count : ℕ)
+    (xs : List ℝ) :
+    largestDeterminant (melFilterbank size rate style low high count) xs =
+      ((List.range count).map fun n =>
+        melDeterminant size rate style low high count n xs).foldr max 0 := by
+  unfold largestDeterminant melFilterbank
+  rw [triangles_eq_map, List.map_map]
+  rfl
+
+/-- The log determinant of a filter of the mel filterbank is between two integers at the scale
+that the bounds of its logarithm are between. -/
+theorem melLogDeterminant_fixed_at {size style count : ℕ} {rate low high : ℝ} {xs : List ℝ}
+    {cs : List ℕ} {ds : List FixedBounds} (length : ds.length = count)
+    (h : ∀ n < count, melPassed size rate style low high count n = cs.getD n 0 ∧
+      Fixed (melDeterminant size rate style low high count n xs) (ds.getD n (0, 0)))
+    {n : ℕ} (hn : n < count) {l : FixedBounds}
+    (hd : LogEnergyAtCertificate (ds.map FixedBounds.toRat) n l) :
+    Fixed (melLogDeterminant size rate style low high count n xs) l := by
+  have he : List.Forall₂ Between
+      ((List.range count).map fun n => melDeterminant size rate style low high count n xs)
+      (ds.map FixedBounds.toRat) := by
+    rw [List.forall₂_map_right_iff]
+    exact forall₂_map_range (R := Fixed) (0, 0) length fun n hn => (h n hn).2
+  have := fixed_logFloored_at he (by simpa [length] using hn) hd
+  rw [List.getD_eq_getElem _ _ (by simpa using hn), List.getElem_map, List.getElem_range,
+    ← largestDeterminant_mel] at this
+  exact this
 
 /-- The bounds of 2π. -/
 def twoPiBounds : ℚ × ℚ := Bounds.mul (Bounds.exactly 2) piBounds
 
-/-- The bounds of 2 to the power -52 of the largest determinant. -/
-def determinantFloor (gains : List (List (ℚ × ℚ))) (ps : List (ℚ × ℚ)) : ℚ × ℚ :=
-  Bounds.div ((gains.map fun gb => determinantBounds gb ps).foldr Bounds.max (Bounds.exactly 0))
-    (Bounds.exactly (2 ^ 52))
+/-- Two rationals either side of the logarithm of 2π. -/
+def logTwoPiBounds : ℚ × ℚ :=
+  (18378770664093454835606594728112328827481 / 10 ^ 40,
+    18378770664093454835606594728112376766975 / 10 ^ 40)
 
-/-- The bounds of each band entropy, from the bounds of the gains. -/
-def bandEntropyBounds (gains : List (List (ℚ × ℚ))) (ps : List (ℚ × ℚ)) : List (ℚ × ℚ) :=
-  gains.map fun gb =>
-    if passedBounds gb = 0 then Bounds.exactly 0
-    else Bounds.add (Bounds.add (Bounds.logarithm twoPiBounds) (Bounds.exactly 1))
-      (Bounds.mul (Bounds.exactly (1 / 2))
-        (Bounds.logarithm (Bounds.max (determinantBounds gb ps) (determinantFloor gains ps))))
-
-/-- Each gain is 0 or has a lower bound above 0, the lower bounds of the largest determinant,
-of every determinant taken as at least the floor and of 2π are above 0, and the bounds of the
-band entropies are within the expected values. -/
-def BandEntropyCertificate (gains : List (List (ℚ × ℚ))) (ps : List (ℚ × ℚ))
-    (expected : List (ℚ × ℚ)) : Prop :=
-  (∀ gb ∈ gains, ∀ b ∈ gb, b = (0, 0) ∨ 0 < b.1) ∧
-    0 < ((gains.map fun gb => determinantBounds gb ps).foldr Bounds.max (Bounds.exactly 0)).1 ∧
-    (∀ gb ∈ gains, 0 < (Bounds.max (determinantBounds gb ps) (determinantFloor gains ps)).1) ∧
-    0 < twoPiBounds.1 ∧ BoundsWithin (bandEntropyBounds gains ps) expected
-
-instance (gains : List (List (ℚ × ℚ))) (ps : List (ℚ × ℚ)) (expected : List (ℚ × ℚ)) :
-    Decidable (BandEntropyCertificate gains ps expected) := by
-  unfold BandEntropyCertificate
-  infer_instance
+theorem between_logTwoPi : Between (Real.log (2 * Real.pi)) logTwoPiBounds := by
+  have two : Between (2 : ℝ) (Bounds.exactly 2) := by
+    have := between_exactly 2
+    push_cast at this
+    exact this
+  have inner := between_logarithm (between_mul two between_pi)
+    (by decide +kernel : 0 < twoPiBounds.1)
+  have below : logTwoPiBounds.1 ≤ (Bounds.logarithm twoPiBounds).1 := by decide +kernel
+  have above : (Bounds.logarithm twoPiBounds).2 ≤ logTwoPiBounds.2 := by decide +kernel
+  exact ⟨le_trans (by exact_mod_cast below) inner.1, le_trans inner.2 (by exact_mod_cast above)⟩
 
 theorem log_two_pi_e : Real.log (2 * Real.pi * Real.exp 1) = Real.log (2 * Real.pi) + 1 := by
   rw [Real.log_mul (by positivity) (Real.exp_pos 1).ne', Real.log_exp]
 
-theorem bandEntropies_within {gains : List (List ℝ)} {bounds : List (List (ℚ × ℚ))}
-    {qs : List ℚ} {expected : List (ℚ × ℚ)}
-    (h : List.Forall₂ (List.Forall₂ Between) gains bounds)
-    (hd : BandEntropyCertificate bounds (bins qs) expected) :
-    EachWithin (bandEntropies gains (qs.map (↑) : List ℝ)) expected := by
-  obtain ⟨decided, largest, positive, twoPi, within⟩ := hd
-  have pairs : bins (qs.map (↑) : List ℝ) = (bins qs).map (Prod.map (↑) (↑)) := bins_map _ _
-  have dets : List.Forall₂ Between (gains.map fun g => determinant g (bins (qs.map (↑) : List ℝ)))
-      (bounds.map fun gb => determinantBounds gb (bins qs)) := by
-    rw [pairs, List.forall₂_map_left_iff, List.forall₂_map_right_iff]
-    exact forall₂_of_mem_right h fun _ gb hg member =>
-      between_determinant hg (decided gb member) (bins qs)
-  have top := between_foldr_max dets
-  have above : 0 < largestDeterminant gains (qs.map (↑) : List ℝ) :=
-    lt_of_lt_of_le (by exact_mod_cast largest) top.1
-  have power : Between ((2 : ℝ) ^ 52) (Bounds.exactly (2 ^ 52)) := by
-    have := between_exactly (2 ^ 52)
-    push_cast at this
-    exact this
-  have floor : Between (largestDeterminant gains (qs.map (↑) : List ℝ) / 2 ^ 52)
-      (determinantFloor bounds (bins qs)) :=
-    between_div top power (by norm_num [Bounds.exactly])
+
+/-- The bounds of each band entropy from the count of the bins that its filter passes and the
+integers either side of its log determinant. -/
+def bandEntropiesOf (cs : List ℕ) (ls : List FixedBounds) : List (ℚ × ℚ) :=
+  List.zipWith (fun c l =>
+    if c = 0 then Bounds.exactly 0
+    else Bounds.add (Bounds.add logTwoPiBounds (Bounds.exactly 1))
+      (Bounds.mul (Bounds.exactly (1 / 2)) l.toRat)) cs ls
+
+theorem getD_zipWith {α β γ : Type*} (f : α → β → γ) {as : List α} {bs : List β} {n : ℕ}
+    (ha : n < as.length) (hb : n < bs.length) (da : α) (db : β) (d : γ) :
+    (List.zipWith f as bs).getD n d = f (as.getD n da) (bs.getD n db) := by
+  rw [List.getD_eq_getElem _ _ (by simp [ha, hb]), List.getD_eq_getElem _ _ ha,
+    List.getD_eq_getElem _ _ hb, List.getElem_zipWith]
+
+/-- The band entropies of a complex spectrum that the mel filterbank gives are within the
+expected values when the bounds that the count of the bins and the integers either side of
+the log determinant of each filter give are, and the lower bound of the largest determinant
+is above 0. -/
+theorem mmbses_within {size style count : ℕ} {rate low high : ℝ} {xs : List ℝ} {cs : List ℕ}
+    {ds ls : List FixedBounds} {expected : List (ℚ × ℚ)} (counts : cs.length = count)
+    (determinants : ds.length = count)
+    (h : ∀ n < count, melPassed size rate style low high count n = cs.getD n 0 ∧
+      Fixed (melDeterminant size rate style low high count n xs) (ds.getD n (0, 0)))
+    (logs : ls.length = count)
+    (hl : ∀ n < count,
+      Fixed (melLogDeterminant size rate style low high count n xs) (ls.getD n (0, 0)))
+    (hd : 0 < ((ds.map FixedBounds.toRat).foldr Bounds.max (Bounds.exactly 0)).1 ∧
+      BoundsWithin (bandEntropiesOf cs ls) expected) :
+    EachWithin (mmbses size rate style low high count xs) expected := by
+  have he : List.Forall₂ Between
+      ((List.range count).map fun n => melDeterminant size rate style low high count n xs)
+      (ds.map FixedBounds.toRat) := by
+    rw [List.forall₂_map_right_iff]
+    exact forall₂_map_range (R := Fixed) (0, 0) determinants fun n hn => (h n hn).2
+  have above : 0 < largestDeterminant (melFilterbank size rate style low high count) xs := by
+    rw [largestDeterminant_mel]
+    exact lt_of_lt_of_le (by exact_mod_cast hd.1) (between_foldr_max he).1
   have constant : Between (Real.log (2 * Real.pi * Real.exp 1))
-      (Bounds.add (Bounds.logarithm twoPiBounds) (Bounds.exactly 1)) := by
+      (Bounds.add logTwoPiBounds (Bounds.exactly 1)) := by
     rw [log_two_pi_e]
     have one := between_exactly 1
     push_cast at one
-    exact between_add (between_logarithm (between_mul (by
-      have := between_exactly 2
-      push_cast at this
-      exact this) between_pi) twoPi) one
+    exact between_add between_logTwoPi one
   have half : Between (1 / 2 : ℝ) (Bounds.exactly (1 / 2)) := by
     have := between_exactly (1 / 2)
     push_cast at this
     exact this
-  unfold bandEntropies
+  refine eachWithin_of_between ?_ hd.2
+  unfold mmbses bandEntropies
   simp only [above, ↓reduceIte]
-  refine eachWithin_of_between ?_ within
-  unfold bandEntropyBounds
-  rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff]
-  refine forall₂_of_mem_right h fun g gb hg member => ?_
-  rw [passed_eq hg (decided gb member)]
-  by_cases none : passedBounds gb = 0
+  unfold melFilterbank
+  rw [triangles_eq_map, List.map_map]
+  refine forall₂_map_range (Bounds.exactly 0) (by simp [bandEntropiesOf, counts, logs])
+    fun n hn => ?_
+  unfold bandEntropiesOf
+  rw [getD_zipWith _ (counts ▸ hn) (logs ▸ hn) 0 (0, 0)]
+  have count := (h n hn).1
+  unfold melPassed at count
+  simp only [Function.comp, count]
+  by_cases none : cs.getD n 0 = 0
   · simp only [none, ↓reduceIte]
     have := between_exactly 0
     push_cast at this
     exact this
   · simp only [none, ↓reduceIte]
-    have det := between_determinant hg (decided gb member) (bins qs)
-    rw [← pairs] at det
-    exact between_add constant (between_mul half
-      (between_logarithm (between_max det floor) (positive gb member)))
-
-/-- The band entropies of a complex spectrum that the mel filterbank gives are within the
-expected values when the bounds that the certificate of its points gives are. -/
-theorem mmbses_within {size : ℕ} {rate low high : ℚ} {style count : ℕ} {qs : List ℚ}
-    {roots expected : List (ℚ × ℚ)} (hlow : 0 ≤ low) (hhigh : 0 ≤ high)
-    (hr : RootsCertificate (1 + low / 700) (1 + high / 700) (count + 1) roots)
-    (increasing : ∀ i < count + 1, (pointAt roots i).2 < (pointAt roots (i + 1)).1)
-    (hd : BandEntropyCertificate (trianglesBounds (pointAt roots) style size rate count) (bins qs)
-      expected) :
-    EachWithin (mmbses size (rate : ℝ) style (low : ℝ) (high : ℝ) count (qs.map (↑))) expected :=
-  bandEntropies_within
-    (between_triangles (fun _ hi => between_melPoint hlow hhigh (by omega) hr hi) increasing) hd
+    exact between_add constant (between_mul half (hl n hn))
 
 /-! ## The gammatone filterbank -/
 
