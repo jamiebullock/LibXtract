@@ -3071,6 +3071,22 @@ static const double series_thirty_two_powers_for_the_mel_filterbank_prefix[32] =
 
 static const xttest_reference_series series_thirty_two_powers_for_the_mel_filterbank = {.name = "thirty_two_powers_for_the_mel_filterbank", .values = {.prefix = series_thirty_two_powers_for_the_mel_filterbank_prefix, .prefix_count = 32}};
 
+static const double series_thirty_two_powers_with_one_above_0_prefix[32] = {
+    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+    0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0,
+    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+
+static const xttest_reference_series series_thirty_two_powers_with_one_above_0 = {.name = "thirty_two_powers_with_one_above_0", .values = {.prefix = series_thirty_two_powers_with_one_above_0_prefix, .prefix_count = 32}};
+
+static const double series_thirty_two_powers_with_one_at_2_to_the_minus_1020_prefix[32] = {
+    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+    0.0, 0.0, 0.0, 0.0, 8.9002954340288055e-308, 0.0, 0.0, 0.0,
+    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+
+static const xttest_reference_series series_thirty_two_powers_with_one_at_2_to_the_minus_1020 = {.name = "thirty_two_powers_with_one_at_2_to_the_minus_1020", .values = {.prefix = series_thirty_two_powers_with_one_at_2_to_the_minus_1020_prefix, .prefix_count = 32}};
+
 static const double series_thirty_two_amplitudes_and_bins_at_44100_hz_prefix[64] = {
     0.25, 0.90000000000000002, 0.59999999999999998, 0.29999999999999999, 0.94999999999999996, 0.65000000000000002, 0.34999999999999998, 0.050000000000000003,
     0.69999999999999996, 0.40000000000000002, 0.10000000000000001, 0.75, 0.45000000000000001, 0.14999999999999999, 0.80000000000000004, 0.5,
@@ -10438,50 +10454,74 @@ static const double parameters_lean_filterbank_4[] = {64, 16000.0, 1, 0.0, 8000.
 static const double expected_lean_filterbank_4[6] = {6.9192829545832621, 0.54642108054248684, 0.45864419717828958, 0.28614430541393965, 0.070479146726798655, 0.2622281177126155};
 static const double parameters_lean_filterbank_5[] = {64, 44100.0, 0, 20.0, 20000.0, 13};
 static const double expected_lean_filterbank_5[13] = {
+    -36.699061566151208, -36.699061566151208, -36.699061566151208, -36.699061566151208, -36.699061566151208, -36.699061566151208, -36.699061566151208, -36.699061566151208,
+    -36.699061566151208, -36.699061566151208, -36.699061566151208, -0.6554081770340493, -0.73236646330168986};
+
+static const double parameters_lean_filterbank_6[] = {64, 44100.0, 0, 20.0, 20000.0, 13};
+static const double expected_lean_filterbank_6[13] = {
+    -405.077451867999, -69.405858765125473, 61.900630275077319, -50.379765051914916, 36.191509225447604, -20.974198924994479, 6.446329026921366, 5.8130147423688658,
+    -14.564878783947179, 19.066297938163697, -19.161104225710254, 15.293969717334733, -8.4459496111953296};
+
+static const double parameters_lean_filterbank_7[] = {64, 44100.0, 0, 20.0, 20000.0, 13};
+static const double expected_lean_filterbank_7[13] = {
+    -743.70918573729546, -743.70918573729546, -743.70918573729546, -743.70918573729546, -743.70918573729546, -743.70918573729546, -743.70918573729546, -743.70918573729546,
+    -743.70918573729546, -743.70918573729546, -743.70918573729546, -707.66553234817832, -707.74249063444586};
+
+static const double parameters_lean_filterbank_8[] = {64, 44100.0, 0, 20.0, 20000.0, 13};
+static const double expected_lean_filterbank_8[13] = {
+    -9596.2090660928734, -69.405858765125473, 61.900630275077319, -50.379765051914916, 36.191509225447604, -20.974198924994479, 6.446329026921366, 5.8130147423688658,
+    -14.564878783947179, 19.066297938163697, -19.161104225710254, 15.293969717334733, -8.4459496111953296};
+
+static const double parameters_lean_filterbank_9[] = {64, 44100.0, 0, 20.0, 20000.0, 13};
+static const double expected_lean_filterbank_9[13] = {
     0.0, 689.0625, 689.0625, 1378.125, 1618.3142055020737, 2568.2711375295662, 3122.8206719495174, 3977.6514242037829,
     5696.5486039855969, 7516.7279697917074, 9619.2941426126454, 12411.909613851449, 15703.652130215887};
 
-static const double parameters_lean_filterbank_6[] = {64, 16000.0, 1, 0.0, 8000.0, 6};
-static const double expected_lean_filterbank_6[6] = {326.74773444978274, 853.74598274116374, 1343.5218308757312, 2406.2610287191833, 3781.3244752504461, 5547.146759777801};
-static const double parameters_lean_filterbank_7[] = {64, 44100.0, 0, 20.0, 20000.0, 13};
-static const double expected_lean_filterbank_7[13] = {
+static const double parameters_lean_filterbank_10[] = {64, 16000.0, 1, 0.0, 8000.0, 6};
+static const double expected_lean_filterbank_10[6] = {326.74773444978274, 853.74598274116374, 1343.5218308757312, 2406.2610287191833, 3781.3244752504461, 5547.146759777801};
+static const double parameters_lean_filterbank_11[] = {64, 44100.0, 0, 20.0, 20000.0, 13};
+static const double expected_lean_filterbank_11[13] = {
     0.0, -15.987828725554367, -15.987828725554367, -15.987828725554367, 0.9164999904086939, 0.50826899229964262, 0.66868030473548479, 1.145634682948214,
     1.6086378086584474, 1.2208155211271521, 2.0339979690042114, 1.7284502399239265, 1.8439176096430487};
 
-static const double parameters_lean_filterbank_8[] = {64, 16000.0, 1, 0.0, 8000.0, 6};
-static const double expected_lean_filterbank_8[6] = {1.8771144559052682, 0.95403376348824309, 0.32990993024626736, -0.46090698372603772, -0.890620264433719, -1.6779376380512672};
-static const double parameters_lean_filterbank_9[] = {64, 44100.0, 20.0, 20000.0, 13};
-static const double expected_lean_filterbank_9[13] = {
+static const double parameters_lean_filterbank_12[] = {64, 16000.0, 1, 0.0, 8000.0, 6};
+static const double expected_lean_filterbank_12[6] = {1.8771144559052682, 0.95403376348824309, 0.32990993024626736, -0.46090698372603772, -0.890620264433719, -1.6779376380512672};
+static const double parameters_lean_filterbank_13[] = {64, 44100.0, 20.0, 20000.0, 13};
+static const double expected_lean_filterbank_13[13] = {
     -1.8168682814211832, -9.9999074685429399, -12.96075889643371, -5.3472571342020316, -2.8148151196407243, 0.74734473847300142, 0.61225611698980054, -1.228823273288113,
     0.4059732837786012, -0.26052133966227387, 0.7204378318078597, 1.664521225098138, 1.9844707378755713};
 
-static const double parameters_lean_filterbank_10[] = {64, 16000.0, 0.0, 8000.0, 6};
-static const double expected_lean_filterbank_10[6] = {-0.10536047271489168, 1.1764216690416587, 0.65200187020319689, 1.0471457845915404, 1.6546341191989473, 1.0882507390121585};
-static const double parameters_lean_filterbank_11[] = {64, 44100.0, 20.0, 20000.0, 13};
-static const double expected_lean_filterbank_11[13] = {
+static const double parameters_lean_filterbank_14[] = {64, 16000.0, 0.0, 8000.0, 6};
+static const double expected_lean_filterbank_14[6] = {-0.10536047271489168, 1.1764216690416587, 0.65200187020319689, 1.0471457845915404, 1.6546341191989473, 1.0882507390121585};
+static const double parameters_lean_filterbank_15[] = {64, 44100.0, 20.0, 20000.0, 13};
+static const double expected_lean_filterbank_15[13] = {
     -28.293947579168002, -30.336434246255383, -8.5584785470508837, 0.37224558723132878, 14.943455541787966, 15.320380635439518, 10.817146142890609, 5.9481264968644583,
     4.333569971763203, 4.1610083117521697, -1.9413018734995506, -4.4862943656348744, -0.83302124119328924};
 
-static const double parameters_lean_filterbank_12[] = {64, 16000.0, 0.0, 8000.0, 6};
-static const double expected_lean_filterbank_12[6] = {5.51309370933261, -1.5933579329094629, -0.62029709408710931, -0.22645437414984215, -1.4900368276946039, -0.35246175969746274};
+static const double parameters_lean_filterbank_16[] = {64, 16000.0, 0.0, 8000.0, 6};
+static const double expected_lean_filterbank_16[6] = {5.51309370933261, -1.5933579329094629, -0.62029709408710931, -0.22645437414984215, -1.4900368276946039, -0.35246175969746274};
 
-static const xttest_reference_record records_lean_filterbank[13] = {
-    {.feature = XTRACT_MEL_SPECTROGRAM, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_0, .expected = {.prefix = expected_lean_filterbank_0, .prefix_count = 13}, .tolerance = 2.45e-15},
+static const xttest_reference_record records_lean_filterbank[17] = {
+    {.feature = XTRACT_MEL_SPECTROGRAM, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_0, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_filterbank_0, .prefix_count = 13}, .tolerance = 2.45e-15},
     {.feature = XTRACT_MEL_SPECTROGRAM, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_1, .expected = {.prefix = expected_lean_filterbank_1, .prefix_count = 13}, .tolerance = 2.89e-15},
     {.feature = XTRACT_MEL_SPECTROGRAM, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_2, .expected = {.prefix = expected_lean_filterbank_2, .prefix_count = 6}, .tolerance = 2.9899999999999998e-14},
-    {.feature = XTRACT_MFCC, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_3, .expected = {.prefix = expected_lean_filterbank_3, .prefix_count = 13}, .tolerance = 1.8399999999999999e-14},
+    {.feature = XTRACT_MFCC, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_3, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_filterbank_3, .prefix_count = 13}, .tolerance = 1.8399999999999999e-14},
     {.feature = XTRACT_MFCC, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_4, .expected = {.prefix = expected_lean_filterbank_4, .prefix_count = 6}, .tolerance = 2.79e-14},
-    {.feature = XTRACT_SPECTRAL_SUBBAND_CENTROIDS, .series = &series_thirty_two_amplitudes_and_bins_at_44100_hz, .arguments = NULL, .parameters = parameters_lean_filterbank_5, .expected = {.prefix = expected_lean_filterbank_5, .prefix_count = 13}, .tolerance = 1.18e-13},
-    {.feature = XTRACT_SPECTRAL_SUBBAND_CENTROIDS, .series = &series_thirty_two_amplitudes_and_bins_at_16000_hz, .arguments = NULL, .parameters = parameters_lean_filterbank_6, .expected = {.prefix = expected_lean_filterbank_6, .prefix_count = 6}, .tolerance = 6.4199999999999994e-14},
-    {.feature = XTRACT_MMBSES, .series = &series_thirty_two_complex_bins_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_7, .expected = {.prefix = expected_lean_filterbank_7, .prefix_count = 13}, .tolerance = 3.07e-13},
-    {.feature = XTRACT_MMBSES, .series = &series_thirty_two_complex_bins_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_8, .expected = {.prefix = expected_lean_filterbank_8, .prefix_count = 6}, .tolerance = 1.4399999999999999e-13},
-    {.feature = XTRACT_GAMMATONE_SPECTROGRAM, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_9, .expected = {.prefix = expected_lean_filterbank_9, .prefix_count = 13}, .tolerance = 1.1400000000000001e-14},
-    {.feature = XTRACT_GAMMATONE_SPECTROGRAM, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_10, .expected = {.prefix = expected_lean_filterbank_10, .prefix_count = 6}, .tolerance = 7.2899999999999997e-14},
-    {.feature = XTRACT_GFCC, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_11, .expected = {.prefix = expected_lean_filterbank_11, .prefix_count = 13}, .tolerance = 3.8399999999999999e-14},
-    {.feature = XTRACT_GFCC, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_12, .expected = {.prefix = expected_lean_filterbank_12, .prefix_count = 6}, .tolerance = 4.8999999999999999e-14},
+    {.feature = XTRACT_MEL_SPECTROGRAM, .series = &series_thirty_two_powers_with_one_above_0, .arguments = NULL, .parameters = parameters_lean_filterbank_5, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_filterbank_5, .prefix_count = 13}, .tolerance = 2.89e-15},
+    {.feature = XTRACT_MFCC, .series = &series_thirty_two_powers_with_one_above_0, .arguments = NULL, .parameters = parameters_lean_filterbank_6, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_filterbank_6, .prefix_count = 13}, .tolerance = 9.7700000000000006e-15},
+    {.feature = XTRACT_MEL_SPECTROGRAM, .series = &series_thirty_two_powers_with_one_at_2_to_the_minus_1020, .arguments = NULL, .parameters = parameters_lean_filterbank_7, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_filterbank_7, .prefix_count = 13}, .tolerance = 7.7800000000000002e-16},
+    {.feature = XTRACT_MFCC, .series = &series_thirty_two_powers_with_one_at_2_to_the_minus_1020, .arguments = NULL, .parameters = parameters_lean_filterbank_8, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_filterbank_8, .prefix_count = 13}, .tolerance = 9.3299999999999998e-15},
+    {.feature = XTRACT_SPECTRAL_SUBBAND_CENTROIDS, .series = &series_thirty_two_amplitudes_and_bins_at_44100_hz, .arguments = NULL, .parameters = parameters_lean_filterbank_9, .expected = {.prefix = expected_lean_filterbank_9, .prefix_count = 13}, .tolerance = 1.18e-13},
+    {.feature = XTRACT_SPECTRAL_SUBBAND_CENTROIDS, .series = &series_thirty_two_amplitudes_and_bins_at_16000_hz, .arguments = NULL, .parameters = parameters_lean_filterbank_10, .expected = {.prefix = expected_lean_filterbank_10, .prefix_count = 6}, .tolerance = 6.4199999999999994e-14},
+    {.feature = XTRACT_MMBSES, .series = &series_thirty_two_complex_bins_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_11, .expected = {.prefix = expected_lean_filterbank_11, .prefix_count = 13}, .tolerance = 3.07e-13},
+    {.feature = XTRACT_MMBSES, .series = &series_thirty_two_complex_bins_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_12, .expected = {.prefix = expected_lean_filterbank_12, .prefix_count = 6}, .tolerance = 1.4399999999999999e-13},
+    {.feature = XTRACT_GAMMATONE_SPECTROGRAM, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_13, .expected = {.prefix = expected_lean_filterbank_13, .prefix_count = 13}, .tolerance = 1.1400000000000001e-14},
+    {.feature = XTRACT_GAMMATONE_SPECTROGRAM, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_14, .expected = {.prefix = expected_lean_filterbank_14, .prefix_count = 6}, .tolerance = 7.2899999999999997e-14},
+    {.feature = XTRACT_GFCC, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_15, .expected = {.prefix = expected_lean_filterbank_15, .prefix_count = 13}, .tolerance = 3.8399999999999999e-14},
+    {.feature = XTRACT_GFCC, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_16, .expected = {.prefix = expected_lean_filterbank_16, .prefix_count = 6}, .tolerance = 4.8999999999999999e-14},
 };
 
-static const xttest_reference_source source_lean_filterbank = {.id = "lean_filterbank", .name = "Theorems about the definitions of the features of a filterbank, checked by Lean", .level = 3, .record_count = 13, .records = records_lean_filterbank};
+static const xttest_reference_source source_lean_filterbank = {.id = "lean_filterbank", .name = "Theorems about the definitions of the features of a filterbank, checked by Lean", .level = 3, .record_count = 17, .records = records_lean_filterbank};
 
 static const double expected_lean_flatness_0[1] = {0.73558818033405815};
 static const double expected_lean_flatness_1[1] = {1.0};
@@ -14890,46 +14930,106 @@ static const xttest_reference_record records_lean_mcleod[27] = {
 
 static const xttest_reference_source source_lean_mcleod = {.id = "lean_mcleod", .name = "Theorems about the definitions of the period of a series by its normalised square difference, checked by Lean", .level = 3, .record_count = 27, .records = records_lean_mcleod};
 
-static const double parameters_lean_mel_spectrogram_0[] = {2048, 44100.0, 0, 20.0, 20000.0, 40};
-static const double expected_lean_mel_spectrogram_0[40] = {
+static const double parameters_lean_mel_spectrogram_0[] = {2048, 44100.0, 0, 20.0, 20000.0, 13};
+static const double expected_lean_mel_spectrogram_0[13] = {
+    3.983031176117183, 4.3328123072382541, 4.2914589028530568, 4.590976605240634, 4.8140803354213952, 5.2002954886932153, 5.3250605128274069, 5.642898104602585,
+    5.8498831885982128, 6.1250724626288928, 6.364201519464836, 6.5957009539854541, 6.8613396315783817};
+
+static const double parameters_lean_mel_spectrogram_1[] = {2048, 44100.0, 0, 20.0, 20000.0, 13};
+static const double expected_lean_mel_spectrogram_1[13] = {
+    69.976811189249503, -8.2835707673761121, 0.21218166298988825, -0.66255552428590614, 0.24216662647482218, -0.15740181425069458, -0.0041053171260756732, -0.32601203187452854,
+    -0.17973786204701456, -0.22860507774441052, -0.066846761943697042, -0.25015035219203058, -0.2967114417543017};
+
+static const double parameters_lean_mel_spectrogram_2[] = {8192, 44100.0, 0, 20.0, 20000.0, 13};
+static const double expected_lean_mel_spectrogram_2[13] = {
+    5.3919280426740785, 5.5175611440476677, 5.8543637158465653, 6.0360649138553599, 6.2987096634754653, 6.5514839562827429, 6.7351894574333722, 7.0342975444604789,
+    7.26555180887362, 7.480753624999557, 7.7245975335709671, 7.9934518907601717, 8.2131295147979753};
+
+static const double parameters_lean_mel_spectrogram_3[] = {8192, 44100.0, 0, 20.0, 20000.0, 13};
+static const double expected_lean_mel_spectrogram_3[13] = {
+    88.097082811078025, -8.1776666794437336, 0.038571063629445644, -0.87198384518180583, 0.030049627182780821, -0.29387930797949574, 0.075292692089402438, -0.06693803644352847,
+    -0.019933202503380289, 0.067495275876934865, 0.16588817859159533, 0.080797031428773938, -0.00017442259104847408};
+
+static const double parameters_lean_mel_spectrogram_4[] = {2048, 44100.0, 0, 20.0, 20000.0, 13};
+static const double expected_lean_mel_spectrogram_4[13] = {
+    3.3445627414587471, 3.5820126232213925, 3.8232947599627178, 4.0629583955611803, 4.3027602894605579, 4.5426949755989119, 4.7826645895322075, 5.0225040867828632,
+    5.2624487837378577, 5.5023330450435237, 5.7422358211145967, 5.9821391027906081, 6.2220438854189011};
+
+static const double parameters_lean_mel_spectrogram_5[] = {2048, 44100.0, 0, 20.0, 20000.0, 13};
+static const double expected_lean_mel_spectrogram_5[13] = {
+    62.174653099684065, -8.1952131036623026, 0.00061839875196513766, -0.89120765234153343, 0.00084376328556603586, -0.30489261767045073, 0.001332406145451464, -0.14027760307478712,
+    0.0019958126017826264, -0.069114334514780051, 0.0016296430895870531, -0.029238868384868191, 0.00073415421697290849};
+
+static const double parameters_lean_mel_spectrogram_6[] = {2048, 44100.0, 0, 20.0, 20000.0, 13};
+static const double expected_lean_mel_spectrogram_6[13] = {
+    15.073386065076308, 15.42316719619738, 15.381813791812181, 15.681331494199759, 15.904435224380521, 16.290650377652341, 16.415415401786532, 16.73325299356171,
+    16.940238077557339, 17.215427351588019, 17.454556408423961, 17.68605584294458, 17.951694520537508};
+
+static const double parameters_lean_mel_spectrogram_7[] = {2048, 44100.0, 0, 20.0, 20000.0, 13};
+static const double expected_lean_mel_spectrogram_7[13] = {
+    214.15142474571812, -8.2835707673761121, 0.21218166298988825, -0.66255552428590614, 0.24216662647482218, -0.15740181425069458, -0.0041053171260756732, -0.32601203187452854,
+    -0.17973786204701456, -0.22860507774441052, -0.066846761943697042, -0.25015035219203058, -0.2967114417543017};
+
+static const double parameters_lean_mel_spectrogram_8[] = {2048, 44100.0, 0, 20.0, 20000.0, 13};
+static const double expected_lean_mel_spectrogram_8[13] = {
+    -7.107323712841942, -6.7575425817208714, -6.7988959861060678, -6.4993782837184915, -6.2762745535377293, -5.8900594002659101, -5.7652943761317186, -5.4474567843565396,
+    -5.2404717003609118, -4.9652824263302326, -4.7261533694942894, -4.4946539349736714, -4.2290152573807429};
+
+static const double parameters_lean_mel_spectrogram_9[] = {2048, 44100.0, 0, 20.0, 20000.0, 13};
+static const double expected_lean_mel_spectrogram_9[13] = {
+    -74.197802367219111, -8.2835707673761121, 0.21218166298988825, -0.66255552428590614, 0.24216662647482218, -0.15740181425069458, -0.0041053171260756732, -0.32601203187452854,
+    -0.17973786204701456, -0.22860507774441052, -0.066846761943697042, -0.25015035219203058, -0.2967114417543017};
+
+static const double parameters_lean_mel_spectrogram_10[] = {2048, 44100.0, 0, 20.0, 20000.0, 40};
+static const double expected_lean_mel_spectrogram_10[40] = {
     2.8535718933362184, 2.6390869432053048, 2.99948856230283, 2.9055436106285288, 3.1606205625948975, 3.3698852951284763, 3.3134742782971447, 3.3025798201863528,
     3.0428807886718752, 3.3289727186423521, 3.1627063025195628, 3.7042804293882918, 3.5782469020796808, 3.8162589918542427, 3.4730441734349937, 3.9417262734119118,
     4.0760197754152108, 4.181559478335374, 4.2839004417085391, 4.2530348534806839, 4.1800881060055151, 4.3276575628822309, 4.4604829647725195, 4.6927898989001777,
     4.7386579782483116, 4.7185049754424107, 4.8017939396343374, 4.8322651804085845, 5.1081716365630374, 5.1154333314947804, 5.0855609479807811, 5.3291707899028058,
     5.3485499186473913, 5.3872303926182443, 5.4635075111185545, 5.6133512735364928, 5.7189515082576436, 5.7913299563552521, 5.8319471259060629, 5.8899578026703168};
 
-static const double parameters_lean_mel_spectrogram_1[] = {2048, 44100.0, 0, 20.0, 20000.0, 40};
-static const double expected_lean_mel_spectrogram_1[40] = {
+static const double parameters_lean_mel_spectrogram_11[] = {2048, 44100.0, 0, 20.0, 20000.0, 40};
+static const double expected_lean_mel_spectrogram_11[40] = {
     171.82228489596793, -26.843328107867841, 0.71837776748959614, -2.1146706665840718, 0.75072734942799269, -0.75476559971801027, -0.3834511935888501, -1.4614423742710783,
     -0.84166277861983185, -0.56181903577681269, -0.12343929485804857, -0.48267654387543185, -0.11578461868860081, 1.434329893568548, 1.2233089768460816, -0.069243263690835888,
     -0.51503654056733139, 0.026553645084928589, -0.17739524964582279, -0.0012145135665853092, 0.50815034434689277, -0.34989202812182424, -0.14038396195648595, -0.21143681891701557,
     0.064655861131182893, 0.73371015067436129, 0.24660958259262344, 0.097124316356041698, 0.21192142709053449, 0.069078766642310219, 0.71963897880862671, 0.35141824211704575,
     -0.18992203083132905, 0.496873202415064, 0.75555478963255307, 0.7922169745301435, 0.74217480671061642, -0.27977653861031432, -0.95381958888365104, -0.93099960148032301};
 
-static const double parameters_lean_mel_spectrogram_2[] = {8192, 44100.0, 0, 20.0, 20000.0, 40};
-static const double expected_lean_mel_spectrogram_2[40] = {
+static const double parameters_lean_mel_spectrogram_12[] = {8192, 44100.0, 0, 20.0, 20000.0, 40};
+static const double expected_lean_mel_spectrogram_12[40] = {
     4.2921278813082919, 4.0675437030544375, 4.3898951927076562, 4.4291738440889938, 4.325547208933278, 4.4317693440088517, 4.4673579220692723, 4.7465576744783977,
     4.8695735951658179, 4.7396660214319759, 5.0100881956406642, 4.9387704931188789, 5.0124925086564147, 5.0754724477757538, 5.3128785543109611, 5.3666037997558051,
     5.472804238556801, 5.4414171887586988, 5.5518607757277509, 5.6945746422189627, 5.6410691938325952, 5.7306497497587401, 5.8802875898091376, 6.0161272611948,
     6.1866953475500841, 6.1429706588752451, 6.2331233888431443, 6.2435381826584289, 6.3362285727971415, 6.4837277669970801, 6.596200845551647, 6.5859414296009184,
     6.7015080969983751, 6.7988607252401154, 6.9247354222787942, 6.9809536369165643, 7.0391318637534246, 7.1384516380114311, 7.1936282376759717, 7.2714161157848096};
 
-static const double parameters_lean_mel_spectrogram_3[] = {8192, 44100.0, 0, 20.0, 20000.0, 40};
-static const double expected_lean_mel_spectrogram_3[40] = {
+static const double parameters_lean_mel_spectrogram_13[] = {8192, 44100.0, 0, 20.0, 20000.0, 40};
+static const double expected_lean_mel_spectrogram_13[40] = {
     227.76142095589611, -26.413702399992275, 0.20868334249927067, -2.7615041017584772, 0.18642543430248051, -0.84461008364100543, 0.28419689032044954, -0.2257115464312722,
     -0.097622667622125736, 0.22420888980624334, 0.6759237313206744, -0.21004627844418672, -0.46975787226419968, -0.23105267399670271, -0.33189256081790153, -0.54916404652248141,
     0.33016025704705254, -0.073079380384045989, -0.24606023073745761, 0.063475105089121284, 0.38201459328030862, 0.71411934306552072, 0.34005431625181293, 0.17956114236259335,
     0.27857204006407837, 0.027577616781219665, 0.092669394114412634, 0.14784243551975285, 0.33684128871781416, 0.70493226031288214, 0.63604319374186313, 0.14172541841985001,
     0.33481995929534814, 0.1958471865553908, -0.10067429704877705, -0.37467796231776973, -0.094980632824643599, 0.12733048459577026, 0.14741781164980397, 0.38568426108452886};
 
-static const xttest_reference_record records_lean_mel_spectrogram[4] = {
-    {.feature = XTRACT_MEL_SPECTROGRAM, .series = &series_positive_1024_seed_1, .arguments = NULL, .parameters = parameters_lean_mel_spectrogram_0, .expected = {.prefix = expected_lean_mel_spectrogram_0, .prefix_count = 40}, .tolerance = 4.15e-14},
-    {.feature = XTRACT_MFCC, .series = &series_positive_1024_seed_1, .arguments = NULL, .parameters = parameters_lean_mel_spectrogram_1, .expected = {.prefix = expected_lean_mel_spectrogram_1, .prefix_count = 40}, .tolerance = 5.2300000000000002e-14},
-    {.feature = XTRACT_MEL_SPECTROGRAM, .series = &series_positive_4096_seed_3, .arguments = NULL, .parameters = parameters_lean_mel_spectrogram_2, .expected = {.prefix = expected_lean_mel_spectrogram_2, .prefix_count = 40}, .tolerance = 3.6699999999999998e-14},
-    {.feature = XTRACT_MFCC, .series = &series_positive_4096_seed_3, .arguments = NULL, .parameters = parameters_lean_mel_spectrogram_3, .expected = {.prefix = expected_lean_mel_spectrogram_3, .prefix_count = 40}, .tolerance = 4.7000000000000002e-14},
+static const xttest_reference_record records_lean_mel_spectrogram[14] = {
+    {.feature = XTRACT_MEL_SPECTROGRAM, .series = &series_positive_1024_seed_1, .arguments = NULL, .parameters = parameters_lean_mel_spectrogram_0, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_mel_spectrogram_0, .prefix_count = 13}, .tolerance = 1.3899999999999999e-14},
+    {.feature = XTRACT_MFCC, .series = &series_positive_1024_seed_1, .arguments = NULL, .parameters = parameters_lean_mel_spectrogram_1, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_mel_spectrogram_1, .prefix_count = 13}, .tolerance = 1.6499999999999999e-14},
+    {.feature = XTRACT_MEL_SPECTROGRAM, .series = &series_positive_4096_seed_3, .arguments = NULL, .parameters = parameters_lean_mel_spectrogram_2, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_mel_spectrogram_2, .prefix_count = 13}, .tolerance = 1.77e-14},
+    {.feature = XTRACT_MFCC, .series = &series_positive_4096_seed_3, .arguments = NULL, .parameters = parameters_lean_mel_spectrogram_3, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_mel_spectrogram_3, .prefix_count = 13}, .tolerance = 1.6799999999999998e-14},
+    {.feature = XTRACT_MEL_SPECTROGRAM, .series = &series_constant_1024, .arguments = NULL, .parameters = parameters_lean_mel_spectrogram_4, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_mel_spectrogram_4, .prefix_count = 13}, .tolerance = 1.51e-14},
+    {.feature = XTRACT_MFCC, .series = &series_constant_1024, .arguments = NULL, .parameters = parameters_lean_mel_spectrogram_5, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_mel_spectrogram_5, .prefix_count = 13}, .tolerance = 1.74e-14},
+    {.feature = XTRACT_MEL_SPECTROGRAM, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .parameters = parameters_lean_mel_spectrogram_6, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_mel_spectrogram_6, .prefix_count = 13}, .tolerance = 5.6700000000000002e-15},
+    {.feature = XTRACT_MFCC, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .parameters = parameters_lean_mel_spectrogram_7, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_mel_spectrogram_7, .prefix_count = 13}, .tolerance = 1.1600000000000001e-14},
+    {.feature = XTRACT_MEL_SPECTROGRAM, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .parameters = parameters_lean_mel_spectrogram_8, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_mel_spectrogram_8, .prefix_count = 13}, .tolerance = 1.3300000000000001e-14},
+    {.feature = XTRACT_MFCC, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .parameters = parameters_lean_mel_spectrogram_9, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_mel_spectrogram_9, .prefix_count = 13}, .tolerance = 1.4599999999999999e-14},
+    {.feature = XTRACT_MEL_SPECTROGRAM, .series = &series_positive_1024_seed_1, .arguments = NULL, .parameters = parameters_lean_mel_spectrogram_10, .expected = {.prefix = expected_lean_mel_spectrogram_10, .prefix_count = 40}, .tolerance = 4.15e-14},
+    {.feature = XTRACT_MFCC, .series = &series_positive_1024_seed_1, .arguments = NULL, .parameters = parameters_lean_mel_spectrogram_11, .expected = {.prefix = expected_lean_mel_spectrogram_11, .prefix_count = 40}, .tolerance = 5.2300000000000002e-14},
+    {.feature = XTRACT_MEL_SPECTROGRAM, .series = &series_positive_4096_seed_3, .arguments = NULL, .parameters = parameters_lean_mel_spectrogram_12, .expected = {.prefix = expected_lean_mel_spectrogram_12, .prefix_count = 40}, .tolerance = 3.6699999999999998e-14},
+    {.feature = XTRACT_MFCC, .series = &series_positive_4096_seed_3, .arguments = NULL, .parameters = parameters_lean_mel_spectrogram_13, .expected = {.prefix = expected_lean_mel_spectrogram_13, .prefix_count = 40}, .tolerance = 4.7000000000000002e-14},
 };
 
-static const xttest_reference_source source_lean_mel_spectrogram = {.id = "lean_mel_spectrogram", .name = "Theorems about the definitions of the log energies and the cepstral coefficients of the mel filterbank at a typical and at a large count of bins, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_mel_spectrogram};
+static const xttest_reference_source source_lean_mel_spectrogram = {.id = "lean_mel_spectrogram", .name = "Theorems about the definitions of the log energies and the cepstral coefficients of the mel filterbank at each count of bins and at each level, checked by Lean", .level = 3, .record_count = 14, .records = records_lean_mel_spectrogram};
 
 static const int arguments_lean_moving_0[] = {5};
 static const double expected_lean_moving_0[1020] = {

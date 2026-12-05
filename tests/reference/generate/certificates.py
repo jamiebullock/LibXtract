@@ -261,9 +261,10 @@ class Carried:
         result by at most `moved` before it is rounded."""
         if moved == 0 and abs(exact) < Fraction(2) ** 1000 and Fraction(float(exact)) == exact:
             return Carried(exact)
-        # The bound of a rounding is in proportion to the result where the
-        # result is a normal double
-        assert exact == 0 or Fraction(2) ** -1000 < abs(exact) < Fraction(2) ** 1000
+        # The bound of a rounding is in proportion to the most that the
+        # result can be where that is a normal double: a result below the
+        # least normal double rounds by at most 2 to the power -1075
+        assert exact == 0 or (Fraction(2) ** -1022 <= abs(exact) + moved and abs(exact) < Fraction(2) ** 1000)
         return Carried(exact, coarser(moved + ROUNDING * (abs(exact) + moved)))
 
     def __add__(self, other):

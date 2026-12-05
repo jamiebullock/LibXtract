@@ -630,6 +630,31 @@ noncomputable def mfcc (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) 
     (ps : List ℝ) : List ℝ :=
   cepstrum (melFilterbank size rate style low high count) ps
 
+/-- The largest of a list of numbers is above 0 when the lower bound of the largest of their
+bounds is. -/
+theorem largest_pos {vs : List ℝ} {es : List (ℚ × ℚ)} (he : List.Forall₂ Between vs es)
+    (hd : 0 < (es.foldr Bounds.max (Bounds.exactly 0)).1) : 0 < vs.foldr max 0 :=
+  lt_of_lt_of_le (by exact_mod_cast hd) (between_foldr_max he).1
+
+/-- The cepstral coefficients are within the expected values when the integers either side of
+the cosine transform of the log energies are, and the largest energy is above 0. -/
+theorem cepstrum_within_of_result {gains : List (List ℝ)} {ps : List ℝ}
+    {ls table : List FixedBounds} {expected : List (ℚ × ℚ)} {count : ℕ}
+    (above : 0 < (energies gains ps).foldr max 0)
+    (hl : List.Forall₂ Fixed (logEnergies gains ps) ls) (hcount : ls.length = count)
+    (hcos : List.Forall₂
+      (fun (j : ℕ) (b : FixedBounds) => Fixed (Real.cos (2 * Real.pi * j / (4 * count : ℕ))) b)
+      (List.range (4 * count)) table)
+    (hd : BoundsWithin ((List.range count).map fun k => (dctFixedOf ls table k).toRat) expected) :
+    EachWithin (cepstrum gains ps) expected := by
+  subst hcount
+  unfold cepstrum
+  simp only [above, ↓reduceIte]
+  refine eachWithin_of_between ?_ hd
+  unfold dct
+  rw [hl.length_eq, List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
+  exact fun k _ => fixed_dctAt_of hl hcos k
+
 /-- The cepstral coefficients are within the expected values when the integers either side of
 the cosine transform of the log energies are, and the lower bound of the largest energy is
 above 0. -/
@@ -642,18 +667,8 @@ theorem cepstrum_within_of_logs {gains : List (List ℝ)} {ps : List ℝ} {es : 
       (List.range (4 * count)) table)
     (hd : 0 < (es.foldr Bounds.max (Bounds.exactly 0)).1 ∧
       BoundsWithin ((List.range count).map fun k => (dctFixedOf ls table k).toRat) expected) :
-    EachWithin (cepstrum gains ps) expected := by
-  obtain ⟨largest, within⟩ := hd
-  have top := between_foldr_max he
-  have above : 0 < (energies gains ps).foldr max 0 :=
-    lt_of_lt_of_le (by exact_mod_cast largest) top.1
-  subst hcount
-  unfold cepstrum
-  simp only [above, ↓reduceIte]
-  refine eachWithin_of_between ?_ within
-  unfold dct
-  rw [hl.length_eq, List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
-  exact fun k _ => fixed_dctAt_of hl hcos k
+    EachWithin (cepstrum gains ps) expected :=
+  cepstrum_within_of_result (largest_pos he hd.1) hl hcount hcos hd.2
 
 /-- The cepstral coefficients of a power spectrum that the mel filterbank gives are within the
 expected values when the integers either side of the cosine transform of its log energies
@@ -1650,5 +1665,153 @@ theorem gfcc_level (size : ℕ) (rate low high : ℝ) (count : ℕ) (ps : List �
         ((dct (List.replicate (gammatoneFilterbank size rate low high count).length 1)).map
           (Real.log level * ·)) :=
   cepstrum_level _ _ h result
+
+/-!
+## Records at a level
+
+A record of a series times a level takes the integers either side of each log energy of the
+series and adds those either side of the logarithm of the level, by the law of the level.
+-/
+
+/-- The level is above 0, and the integers either side of the bounds of its logarithm are
+between two integers. -/
+def LevelCertificate (level : ℚ) (l : FixedBounds) : Prop :=
+  0 < level ∧ l.1 ≤ (FixedBounds.ofBounds (Bounds.logarithm (Bounds.exactly level))).1 ∧
+    (FixedBounds.ofBounds (Bounds.logarithm (Bounds.exactly level))).2 ≤ l.2
+
+instance (level : ℚ) (l : FixedBounds) : Decidable (LevelCertificate level l) := by
+  unfold LevelCertificate
+  infer_instance
+
+theorem fixed_logLevel {level : ℚ} {l : FixedBounds} (hd : LevelCertificate level l) :
+    Fixed (Real.log (level : ℝ)) l :=
+  fixed_widen (fixed_ofBounds (between_logarithm (between_exactly level) hd.1)) hd.2.1 hd.2.2
+
+theorem largest_pos_level (gains : List (List ℝ)) (ps : List ℝ) {level : ℝ} (h : 0 < level)
+    (result : 0 < (energies gains ps).foldr max 0) :
+    0 < (energies gains (ps.map (level * ·))).foldr max 0 := by
+  rw [energies_scale, foldr_max_scale _ h.le]
+  exact mul_pos h result
+
+/-- Each log energy of a power spectrum times a level is between the sums of the integers
+either side of the log energy of the spectrum and of the logarithm of the level. -/
+theorem fixed_logEnergies_level {gains : List (List ℝ)} {ps : List ℝ} {ls : List FixedBounds}
+    {level : ℚ} {shift : FixedBounds} (result : 0 < (energies gains ps).foldr max 0)
+    (hl : List.Forall₂ Fixed (logEnergies gains ps) ls) (hs : LevelCertificate level shift) :
+    List.Forall₂ Fixed (logEnergies gains (ps.map ((level : ℝ) * ·)))
+      (ls.map (FixedBounds.add shift)) := by
+  rw [logEnergies_level gains ps (by exact_mod_cast hs.1) result, List.forall₂_map_left_iff,
+    List.forall₂_map_right_iff]
+  exact hl.imp fun _ _ h => fixed_add (fixed_logLevel hs) h
+
+/-- The log energies of a power spectrum times a level are within the expected values when
+the sums of the integers either side of each log energy of the spectrum and of the logarithm
+of the level are, and the lower bound of the largest energy of the spectrum is above 0. -/
+theorem logEnergies_within_at_level {gains : List (List ℝ)} {ps : List ℝ} {es : List (ℚ × ℚ)}
+    {ls : List FixedBounds} {level : ℚ} {shift : FixedBounds} {expected : List (ℚ × ℚ)}
+    (he : List.Forall₂ Between (energies gains ps) es)
+    (hl : List.Forall₂ Fixed (logEnergies gains ps) ls)
+    (hd : LevelCertificate level shift ∧ 0 < (es.foldr Bounds.max (Bounds.exactly 0)).1 ∧
+      BoundsWithin ((ls.map (FixedBounds.add shift)).map FixedBounds.toRat) expected) :
+    EachWithin (logEnergies gains (ps.map ((level : ℝ) * ·))) expected := by
+  refine eachWithin_of_between ?_ hd.2.2
+  rw [List.forall₂_map_right_iff]
+  exact fixed_logEnergies_level (largest_pos he hd.2.1) hl hd.1
+
+/-- The cepstral coefficients of a power spectrum times a level are within the expected values
+when the integers either side of the cosine transform of those sums are. -/
+theorem cepstrum_within_at_level {gains : List (List ℝ)} {ps : List ℝ} {es : List (ℚ × ℚ)}
+    {ls table : List FixedBounds} {level : ℚ} {shift : FixedBounds} {expected : List (ℚ × ℚ)}
+    {count : ℕ} (he : List.Forall₂ Between (energies gains ps) es)
+    (hl : List.Forall₂ Fixed (logEnergies gains ps) ls) (hcount : ls.length = count)
+    (hcos : List.Forall₂
+      (fun (j : ℕ) (b : FixedBounds) => Fixed (Real.cos (2 * Real.pi * j / (4 * count : ℕ))) b)
+      (List.range (4 * count)) table)
+    (hd : LevelCertificate level shift ∧ 0 < (es.foldr Bounds.max (Bounds.exactly 0)).1 ∧
+      BoundsWithin ((List.range count).map fun k =>
+        (dctFixedOf (ls.map (FixedBounds.add shift)) table k).toRat) expected) :
+    EachWithin (cepstrum gains (ps.map ((level : ℝ) * ·))) expected :=
+  cepstrum_within_of_result
+    (largest_pos_level gains ps (by exact_mod_cast hd.1.1) (largest_pos he hd.2.1))
+    (fixed_logEnergies_level (largest_pos he hd.2.1) hl hd.1)
+    (by rw [List.length_map]; exact hcount) hcos hd.2.2
+
+theorem melSpectrogram_within_at_level {size style count : ℕ} {rate low high : ℝ} {ps : List ℝ}
+    {bounds ls : List FixedBounds} {level : ℚ} {shift : FixedBounds} {expected : List (ℚ × ℚ)}
+    (length : bounds.length = count)
+    (h : ∀ n < count, Fixed (melEnergy size rate style low high count n ps) (bounds.getD n (0, 0)))
+    (logs : ls.length = count)
+    (hl : ∀ n < count,
+      Fixed ((melSpectrogram size rate style low high count ps).getD n 0) (ls.getD n (0, 0)))
+    (hd : LevelCertificate level shift ∧
+      0 < ((bounds.map FixedBounds.toRat).foldr Bounds.max (Bounds.exactly 0)).1 ∧
+      BoundsWithin ((ls.map (FixedBounds.add shift)).map FixedBounds.toRat) expected) :
+    EachWithin (melSpectrogram size rate style low high count (ps.map ((level : ℝ) * ·)))
+      expected :=
+  logEnergies_within_at_level (between_melEnergies length h)
+    (forall₂_of_getD 0 (0, 0)
+      ((melSpectrogram_length size rate style low high count ps).trans logs.symm) (by rwa [logs]))
+    hd
+
+theorem mfcc_within_at_level {size style count : ℕ} {rate low high : ℝ} {ps : List ℝ}
+    {bounds ls table : List FixedBounds} {level : ℚ} {shift : FixedBounds}
+    {expected : List (ℚ × ℚ)} (length : bounds.length = count)
+    (h : ∀ n < count, Fixed (melEnergy size rate style low high count n ps) (bounds.getD n (0, 0)))
+    (logs : ls.length = count)
+    (hl : ∀ n < count,
+      Fixed ((melSpectrogram size rate style low high count ps).getD n 0) (ls.getD n (0, 0)))
+    (hcos : List.Forall₂
+      (fun (j : ℕ) (b : FixedBounds) => Fixed (Real.cos (2 * Real.pi * j / (4 * count : ℕ))) b)
+      (List.range (4 * count)) table)
+    (hd : LevelCertificate level shift ∧
+      0 < ((bounds.map FixedBounds.toRat).foldr Bounds.max (Bounds.exactly 0)).1 ∧
+      BoundsWithin ((List.range count).map fun k =>
+        (dctFixedOf (ls.map (FixedBounds.add shift)) table k).toRat) expected) :
+    EachWithin (mfcc size rate style low high count (ps.map ((level : ℝ) * ·))) expected :=
+  cepstrum_within_at_level (between_melEnergies length h)
+    (forall₂_of_getD 0 (0, 0)
+      ((melSpectrogram_length size rate style low high count ps).trans logs.symm) (by rwa [logs]))
+    logs hcos hd
+
+theorem gammatoneSpectrogram_within_at_level {size count : ℕ} {rate low high : ℝ} {ps : List ℝ}
+    {bounds ls : List FixedBounds} {level : ℚ} {shift : FixedBounds} {expected : List (ℚ × ℚ)}
+    (length : bounds.length = count)
+    (h : ∀ n < count,
+      Fixed (gammatoneEnergy size rate low high count n ps) (bounds.getD n (0, 0)))
+    (logs : ls.length = count)
+    (hl : ∀ n < count,
+      Fixed ((gammatoneSpectrogram size rate low high count ps).getD n 0) (ls.getD n (0, 0)))
+    (hd : LevelCertificate level shift ∧
+      0 < ((bounds.map FixedBounds.toRat).foldr Bounds.max (Bounds.exactly 0)).1 ∧
+      BoundsWithin ((ls.map (FixedBounds.add shift)).map FixedBounds.toRat) expected) :
+    EachWithin (gammatoneSpectrogram size rate low high count (ps.map ((level : ℝ) * ·)))
+      expected :=
+  logEnergies_within_at_level (between_gammatoneEnergies length h)
+    (forall₂_of_getD 0 (0, 0)
+      ((gammatoneSpectrogram_length size rate low high count ps).trans logs.symm)
+      (by rwa [logs]))
+    hd
+
+theorem gfcc_within_at_level {size count : ℕ} {rate low high : ℝ} {ps : List ℝ}
+    {bounds ls table : List FixedBounds} {level : ℚ} {shift : FixedBounds}
+    {expected : List (ℚ × ℚ)} (length : bounds.length = count)
+    (h : ∀ n < count,
+      Fixed (gammatoneEnergy size rate low high count n ps) (bounds.getD n (0, 0)))
+    (logs : ls.length = count)
+    (hl : ∀ n < count,
+      Fixed ((gammatoneSpectrogram size rate low high count ps).getD n 0) (ls.getD n (0, 0)))
+    (hcos : List.Forall₂
+      (fun (j : ℕ) (b : FixedBounds) => Fixed (Real.cos (2 * Real.pi * j / (4 * count : ℕ))) b)
+      (List.range (4 * count)) table)
+    (hd : LevelCertificate level shift ∧
+      0 < ((bounds.map FixedBounds.toRat).foldr Bounds.max (Bounds.exactly 0)).1 ∧
+      BoundsWithin ((List.range count).map fun k =>
+        (dctFixedOf (ls.map (FixedBounds.add shift)) table k).toRat) expected) :
+    EachWithin (gfcc size rate low high count (ps.map ((level : ℝ) * ·))) expected :=
+  cepstrum_within_at_level (between_gammatoneEnergies length h)
+    (forall₂_of_getD 0 (0, 0)
+      ((gammatoneSpectrogram_length size rate low high count ps).trans logs.symm)
+      (by rwa [logs]))
+    logs hcos hd
 
 end XtractSpec
