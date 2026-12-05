@@ -906,6 +906,51 @@ def mfcc_record(out, written, name, series, xs, size, rate, style, low, high, co
     out.add("mfcc", series, theorem, expected, True, arguments, roundings, reason, False, name)
 
 
+def gammatone_spectrogram_record(out, written, name, series, xs, size, rate, low, high, count):
+    """Adds the record of the log energies of the series through the
+    gammatone filterbank."""
+    rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
+    energies, _, bounds, library = gammatone_parts(out, written, series, xs, size, rate, low, high, count)
+    expected, errors = stated_bounds([c.exact for c in library], bounds)
+    roundings = roundings_of(library, expected)
+    reason = (
+        f"at most {roundings} times the rounding of the largest log energy: the library's expressions carried "
+        f"from the exact values, through {GAMMATONE}"
+    )
+    theorem = (
+        f"EachWithin (gammatoneSpectrogram {size} {cast(rate)} {cast(low)} {cast(high)} {count}\n"
+        f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
+        f"  gammatoneSpectrogram_within (ls := log_{energies}) rfl\n    log_{energies}_fixed\n    {DECIDE}"
+    )
+    arguments = gammatone_arguments(size, rate, low, high, count)
+    out.add("gammatone_spectrogram", series, theorem, expected, True, arguments, roundings, reason, False, name)
+
+
+def gfcc_record(out, written, name, series, xs, size, rate, low, high, count):
+    """Adds the record of the cepstral coefficients of the series through
+    the gammatone filterbank."""
+    rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
+    energies, logs, _, library = gammatone_parts(out, written, series, xs, size, rate, low, high, count)
+    turns = 4 * count
+    cosines = exact_cosines(turns)
+    table, proof = out.fixed_cosines("mfcc", turns)
+    coefficients, exact, computed = fixed_cepstral_parts(logs, library, table, cosines, count)
+    expected, errors = stated_bounds(exact, coefficients)
+    roundings = roundings_of(computed, expected)
+    reason = (
+        f"at most {roundings} times the rounding of the largest coefficient: the library's expressions carried "
+        f"from the exact values, through {GAMMATONE}; then {TRANSFORM}"
+    )
+    theorem = (
+        f"EachWithin (gfcc {size} {cast(rate)} {cast(low)} {cast(high)} {count}\n"
+        f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
+        f"  gfcc_within (bounds := {energies}) (ls := log_{energies}) rfl\n    {energies}_fixed rfl\n"
+        f"    log_{energies}_fixed\n    {proof}\n    {DECIDE}"
+    )
+    arguments = gammatone_arguments(size, rate, low, high, count)
+    out.add("gfcc", series, theorem, expected, True, arguments, roundings, reason, False, name)
+
+
 def main():
     out = Certificates()
     stored = {series: out.series(series, *parts) for series, parts in SERIES.items()}
@@ -1002,47 +1047,11 @@ def main():
         arguments = arguments_of(size, rate, style, low, high, count)
         out.add("mmbses", series, theorem, expected, True, arguments, roundings, reason, False, name)
 
-    for name, (series, size, rate, low, high, count) in GAMMATONES.items():
-        rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
-        energies, _, bounds, library = gammatone_parts(
-            out, written, series, stored[series], size, rate, low, high, count
-        )
-        expected, errors = stated_bounds([c.exact for c in library], bounds)
-        roundings = roundings_of(library, expected)
-        reason = (
-            f"at most {roundings} times the rounding of the largest log energy: the library's expressions carried "
-            f"from the exact values, through {GAMMATONE}"
-        )
-        theorem = (
-            f"EachWithin (gammatoneSpectrogram {size} {cast(rate)} {cast(low)} {cast(high)} {count}\n"
-            f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
-            f"  gammatoneSpectrogram_within (ls := log_{energies}) rfl\n    log_{energies}_fixed\n    {DECIDE}"
-        )
-        arguments = gammatone_arguments(size, rate, low, high, count)
-        out.add("gammatone_spectrogram", series, theorem, expected, True, arguments, roundings, reason, False, name)
+    for name, (series, *filterbank) in GAMMATONES.items():
+        gammatone_spectrogram_record(out, written, name, series, stored[series], *filterbank)
 
-    for name, (series, size, rate, low, high, count) in GAMMATONE_CEPSTRA.items():
-        rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
-        energies, logs, _, library = gammatone_parts(
-            out, written, series, stored[series], size, rate, low, high, count
-        )
-        turns = 4 * count
-        cosines = exact_cosines(turns)
-        table, proof = out.fixed_cosines("mfcc", turns)
-        coefficients, exact, computed = fixed_cepstral_parts(logs, library, table, cosines, count)
-        expected, errors = stated_bounds(exact, coefficients)
-        roundings = roundings_of(computed, expected)
-        reason = (
-            f"at most {roundings} times the rounding of the largest coefficient: the library's expressions carried "
-            f"from the exact values, through {GAMMATONE}; then {TRANSFORM}"
-        )
-        theorem = (
-            f"EachWithin (gfcc {size} {cast(rate)} {cast(low)} {cast(high)} {count}\n"
-            f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
-            f"  gfcc_within (bounds := {energies}) (ls := log_{energies}) rfl\n    {energies}_fixed rfl\n"
-            f"    log_{energies}_fixed\n    {proof}\n    {DECIDE}"
-        )
-        out.add("gfcc", series, theorem, expected, True, gammatone_arguments(size, rate, low, high, count), roundings, reason, False, name)
+    for name, (series, *filterbank) in GAMMATONE_CEPSTRA.items():
+        gfcc_record(out, written, name, series, stored[series], *filterbank)
 
     out.store("filterbank", "Filterbank", ["Filterbank"], "the features of a filterbank")
 
