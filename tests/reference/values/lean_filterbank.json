@@ -450,6 +450,7 @@
           "n_filters": 13
         }
       },
+      "varies": "count_small",
       "expected": [
         0.0,
         -15.987828725554367,
@@ -497,6 +498,76 @@
         "reason": "1297 roundings, each within 2^-53 relatively: at most 1296 times the rounding of the largest entropy: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotients by the count of the bins, the square roots, the correlation and one less its square, the logarithms, the floor and the constant, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point, of one less the square of a correlation with its threshold, of two log determinants and of a log determinant with the floor decided by the bounds; and the expected value"
       },
       "call": "theorem XtractSpec.Records.mmbses_of_six_filters_at_16000_hz"
+    },
+    {
+      "feature": "mmbses",
+      "data": "thirty_two_complex_bins_with_two_parts_above_0",
+      "arguments": {
+        "filterbank": {
+          "transform_size": 64,
+          "sample_rate": 44100.0,
+          "style": 0,
+          "freq_min": 20.0,
+          "freq_max": 20000.0,
+          "n_filters": 13
+        }
+      },
+      "varies": "threshold",
+      "expected": [
+        0.0,
+        -18.788138197918443,
+        -18.788138197918443,
+        -18.788138197918443,
+        -18.788138197918443,
+        -18.788138197918443,
+        -18.788138197918443,
+        -18.788138197918443,
+        -18.788138197918443,
+        -18.788138197918443,
+        -18.788138197918443,
+        -1.1515325987483007,
+        -0.7663115033598631
+      ],
+      "tolerance": {
+        "relative": 1.03e-14,
+        "reason": "92 roundings, each within 2^-53 relatively: at most 91 times the rounding of the largest entropy: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotients by the count of the bins, the square roots, the correlation and one less its square, the logarithms, the floor and the constant, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point, of one less the square of a correlation with its threshold, of two log determinants and of a log determinant with the floor decided by the bounds; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.mmbses_thirty_two_complex_bins_with_two_parts_above_0"
+    },
+    {
+      "feature": "mmbses",
+      "data": "thirty_two_complex_bins_with_two_parts_at_2_to_the_minus_507",
+      "arguments": {
+        "filterbank": {
+          "transform_size": 64,
+          "sample_rate": 44100.0,
+          "style": 0,
+          "freq_min": 20.0,
+          "freq_max": 20000.0,
+          "n_filters": 13
+        }
+      },
+      "varies": "threshold",
+      "expected": [
+        0.0,
+        -721.639379285703,
+        -721.639379285703,
+        -721.639379285703,
+        -721.639379285703,
+        -721.639379285703,
+        -721.639379285703,
+        -721.639379285703,
+        -721.639379285703,
+        -721.639379285703,
+        -721.639379285703,
+        -704.0027736865328,
+        -703.6175525911444
+      ],
+      "tolerance": {
+        "relative": 1.34e-15,
+        "reason": "12 roundings, each within 2^-53 relatively: at most 11 times the rounding of the largest entropy: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotients by the count of the bins, the square roots, the correlation and one less its square, the logarithms, the floor and the constant, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point, of one less the square of a correlation with its threshold, of two log determinants and of a log determinant with the floor decided by the bounds; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.mmbses_thirty_two_complex_bins_with_two_parts_at_2_to_the_minus_507"
     },
     {
       "feature": "gammatone_spectrogram",

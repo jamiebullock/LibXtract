@@ -47,6 +47,16 @@ the centroids do not change with the level. Their values go to
 ../values/lean_spectral_subband_centroids.json and their theorems to
 spec/XtractSpec/Records/SpectralSubbandCentroids.lean.
 
+mmbses has a record at each of three series of lean_series.py, taken as the
+real parts then the imaginary parts of the bins of a transform of as many
+points as the series has values, through the default filterbank: the record
+that varies nothing, one of 4096 values and one of values of both signs, and
+one at each level of the first. The record at a level takes the bounds of
+each band entropy of the series that it is a level of, and adds twice those
+of the logarithm of the level where the filter passes a bin. Their values go
+to ../values/lean_mmbses.json and their theorems to
+spec/XtractSpec/Records/Mmbses.lean.
+
 A point of the filterbank is 700 times one less than a root of a product of
 powers of two rationals. The script writes two decimals of 40 places for
 each root, whose powers the kernel compares with the product, and repeats
@@ -87,7 +97,13 @@ spectral_subband_centroids the record of equal gain states a count below the
 typical one, and the two spectra of one power, as amplitudes with the
 frequencies of the bins, state a threshold: eleven filters have a
 denominator of 0, and at 2 to the power -1020 each product of the amplitude
-and a gain is a normal double.
+and a gain is a normal double. For mmbses the record of equal gain states a
+count below the typical one, and two complex spectra of the same transform
+state a threshold. The first has two parts above 0, the real part of bin 20
+and the imaginary part of bin 21, both 1: two filters pass both, and the
+determinant of every other is 0. The second is the first at 2 to the power
+-507, the least power of two at which each second moment that the library
+forms is a normal double.
 
 The tolerance carries the library's expressions from the exact values: each
 call of log and of exp is taken as within two units in the last place of its
@@ -142,6 +158,7 @@ from lean_series import (
     SCALE,
     SCALED_DOWN,
     SCALED_UP,
+    SIGNED,
     SPECTRUM,
     SPECTRUM_DOWN,
     SPECTRUM_UP,
@@ -167,6 +184,14 @@ LEAST_GAMMATONE_LEVEL = Fraction(1, 2**950)
 # a transform of 64 points at 44100 Hz
 ONE_AMPLITUDE = "thirty_two_bins_with_one_amplitude_above_0"
 LEAST_AMPLITUDE = "thirty_two_bins_with_one_amplitude_at_2_to_the_minus_1020"
+# A complex spectrum with two parts above 0, the real part of one bin and the
+# imaginary part of the next, both 1, and the same at the least power of two
+# at which each second moment of a filter that the library forms is a normal
+# double
+TWO_PARTS = "thirty_two_complex_bins_with_two_parts_above_0"
+LEAST_PARTS = "thirty_two_complex_bins_with_two_parts_at_2_to_the_minus_507"
+LEAST_PARTS_LEVEL = Fraction(1, 2**507)
+PART_BINS = (POWER_BIN, POWER_BIN + 1)
 AMPLITUDES = [f"{((n * 13 + 4) % 19 + 1) / 20:.2f}" for n in range(32)]
 # A series is a prefix, then a cycle taken a number of times
 SERIES = {
@@ -183,6 +208,18 @@ SERIES = {
     LEAST_POWER: ([repr(float(LEAST_LEVEL)) if n == POWER_BIN else "0" for n in range(32)], [], 0),
     LEAST_GAMMATONE_POWER: (
         [repr(float(LEAST_GAMMATONE_LEVEL)) if n == POWER_BIN else "0" for n in range(32)],
+        [],
+        0,
+    ),
+    TWO_PARTS: (
+        ["1" if n == PART_BINS[0] else "0" for n in range(32)]
+        + ["1" if n == PART_BINS[1] else "0" for n in range(32)],
+        [],
+        0,
+    ),
+    LEAST_PARTS: (
+        [repr(float(LEAST_PARTS_LEVEL)) if n == PART_BINS[0] else "0" for n in range(32)]
+        + [repr(float(LEAST_PARTS_LEVEL)) if n == PART_BINS[1] else "0" for n in range(32)],
         [],
         0,
     ),
@@ -222,14 +259,15 @@ CEPSTRA = {
     "mfcc_of_equal_gain_at_44100_hz": (POWERS, 64, 44100, 0, 20, 20000, 13),
     "mfcc_of_six_filters_at_16000_hz": (POWERS, 64, 16000, 1, 0, 8000, 6),
 }
-# What a record in RECORDS, CEPSTRA, GAMMATONES, GAMMATONE_CEPSTRA or SUBBANDS
-# varies from the record of its feature that varies nothing
+# What a record in RECORDS, CEPSTRA, GAMMATONES, GAMMATONE_CEPSTRA, SUBBANDS or
+# ENTROPIES varies from the record of its feature that varies nothing
 VARIES = {
     "mel_spectrogram_of_equal_gain_at_44100_hz": "count_small",
     "mfcc_of_equal_gain_at_44100_hz": "count_small",
     "gammatone_spectrogram_at_44100_hz": "count_small",
     "gfcc_at_44100_hz": "count_small",
     "spectral_subband_centroids_of_equal_gain_at_44100_hz": "count_small",
+    "mmbses_of_equal_gain_at_44100_hz": "count_small",
 }
 # The style, the lowest and the highest frequency and the count of filters
 # that xtract_init_mfcc takes by default
@@ -261,6 +299,11 @@ GAMMATONE_TABLES = "gammatone"
 # with the default filterbank, and what each record varies. A spectrum at a
 # level is the spectrum whose amplitudes it has times the level, which the
 # theorem of `Filterbank.lean` that it gives writes it as
+# The series of lean_series.py that mmbses has a record at with the default
+# filterbank, each taken as the real parts then the imaginary parts of the
+# bins of a transform of as many points as it has values, and what each
+# record varies
+ENTROPY_GRID = {POSITIVE: "nothing", LARGE: "count_large", SIGNED: "sign"}
 CENTROID_GRID = {SPECTRUM: "nothing", LARGE_SPECTRUM: "count_large", FLAT_SPECTRUM: "constant", ONE_BIN: "count_least"}
 CENTROID_LEVELS = {
     SPECTRUM_UP: (SPECTRUM, Fraction(2**SCALE), "amplitudes_times", "level_up"),
@@ -573,8 +616,12 @@ def mel_entropies(out, written, series, qs, size, rate, style, low, high, count)
     spectrum of real parts then imaginary parts and the integers either
     side of its determinant, with a theorem for each filter and one for
     them all, then the same for the integers either side of each log
-    determinant. Returns the names of the three lists and the bounds of
-    each band entropy."""
+    determinant, once for a spectrum and a filterbank. Returns what the
+    names of the three lists end with, the bounds of each band entropy and
+    the count of the bins that each filter passes."""
+    key = ("entropies", series, size, rate, style, low, high, count)
+    if key in written:
+        return written[key]
     half = size // 2
     parts = list(zip(qs[:half], qs[half:]))
     bank, points = mel_bank(out, written, low, high, count)
@@ -654,7 +701,8 @@ def mel_entropies(out, written, series, qs, size, rate, style, low, high, count)
         Bounds.add(constant, Bounds.mul(Bounds.exactly(Fraction(1, 2)), rational(log))) if passing else Bounds.exactly(0)
         for passing, log in zip(counts, logs)
     ]
-    return setting, entropies
+    written[key] = setting, entropies, counts
+    return written[key]
 
 
 def log_bounds(energies):
@@ -797,6 +845,10 @@ def library_entropies(data, size, rate, style, low, high, count):
             logs.append(None)
             continue
         sxx, syy, sxy = sxx / passing, syy / passing, sxy / passing
+        if sxx.exact == sxx.bound == 0 or syy.exact == syy.bound == 0:
+            # Every real part or every imaginary part that the filter passes is 0
+            logs.append("rank")
+            continue
         assert sxx.exact > sxx.bound and syy.exact > syy.bound
         threshold = Carried(4 * (passing + 2) * Fraction(1, 2**52))
         if passing == 1:
@@ -1330,6 +1382,73 @@ def spectral_subband_centroids_level_record(out, written, series, qs, of, of_qs,
     out.add("spectral_subband_centroids", series, theorem, expected, True, arguments, roundings, reason, exact)
 
 
+def mmbses_record(out, written, name, series, qs, size, rate, style, low, high, count):
+    """Adds the record of the band entropies of a complex spectrum of real
+    parts then imaginary parts. Returns what the library has for the log
+    determinant of each filter, as `library_entropies` gives it."""
+    assert len(qs) == size
+    rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
+    setting, bounds, _ = mel_entropies(out, written, series, qs, size, rate, style, low, high, count)
+    library, logs = library_entropies(qs, size, rate, style, low, high, count)
+    assert all(lo - Fraction(1, 10**40) <= c.exact <= hi + Fraction(1, 10**40) for c, (lo, hi) in zip(library, bounds))
+    expected, errors = stated_bounds([c.exact for c in library], bounds)
+    roundings = roundings_of(library, expected)
+    theorem = (
+        f"EachWithin (mmbses {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}\n"
+        f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
+        f"  mmbses_within (cs := passed_of_{setting}) (ds := determinants_of_{setting})\n"
+        f"    (ls := log_determinants_of_{setting}) rfl rfl\n"
+        f"    determinants_of_{setting}_fixed rfl\n"
+        f"    log_determinants_of_{setting}_fixed\n    {DECIDE}"
+    )
+    arguments = arguments_of(size, rate, style, low, high, count)
+    out.add("mmbses", series, theorem, expected, True, arguments, roundings, entropy_reason(roundings), False, name)
+    return logs
+
+
+def mmbses_level_record(out, written, series, qs, of, of_qs, level, rewriting, *filterbank):
+    """Adds the record of the band entropies of a complex spectrum that is
+    the spectrum `of` times a level, by the law of the level: twice the
+    logarithm of the level more where the filter passes a bin."""
+    size, rate, style, low, high, count = filterbank
+    assert qs == [level * q for q in of_qs]
+    rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
+    setting, entropies, counts = mel_entropies(out, written, of, of_qs, size, rate, style, low, high, count)
+    shift = shift_of(level)
+    twice = Bounds.mul(Bounds.exactly(2), rational(shift))
+    bounds = [Bounds.add(entropy, twice) if passing else entropy for entropy, passing in zip(entropies, counts)]
+    library, _ = library_entropies(qs, size, rate, style, low, high, count)
+    assert all(lo - Fraction(1, 10**40) <= c.exact <= hi + Fraction(1, 10**40) for c, (lo, hi) in zip(library, bounds))
+    expected, errors = stated_bounds([c.exact for c in library], bounds)
+    roundings = roundings_of(library, expected)
+    theorem = (
+        f"EachWithin (mmbses {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}\n"
+        f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} := by\n"
+        f"  rw [{rewriting}]\n"
+        f"  exact mmbses_within_at_level (cs := passed_of_{setting}) (ds := determinants_of_{setting})\n"
+        f"    (ls := log_determinants_of_{setting}) (shift := ({shift[0]}, {shift[1]})) rfl rfl\n"
+        f"    determinants_of_{setting}_fixed rfl\n"
+        f"    log_determinants_of_{setting}_fixed\n    {DECIDE}"
+    )
+    arguments = arguments_of(size, rate, style, low, high, count)
+    out.add("mmbses", series, theorem, expected, True, arguments, roundings, entropy_reason(roundings), False)
+
+
+def entropy_reason(roundings):
+    """Why the library's band entropies are within a number of roundings of
+    the largest of the exact ones."""
+    return (
+        f"at most {roundings} times the rounding of the largest entropy: the library's expressions carried "
+        "from the exact values, through the points of the filterbank on the mel scale, the gains, the products, "
+        "the sums and the quotients by the count of the bins, the square roots, the correlation and one less "
+        "its square, the logarithms, the floor and the constant, each call of log and of exp taken as within two "
+        f"units in the last place of its value (an assumption: the largest known errors in {PAPER}, are 0.577 "
+        "units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's "
+        "frequency with a point, of one less the square of a correlation with its threshold, of two log "
+        "determinants and of a log determinant with the floor decided by the bounds"
+    )
+
+
 def main():
     out = Certificates()
     stored = {series: out.series(series, *parts) for series, parts in SERIES.items()}
@@ -1442,37 +1561,59 @@ def main():
         script="filterbank",
     )
 
-    for name, (series, size, rate, style, low, high, count) in ENTROPIES.items():
-        qs = stored[series]
-        assert len(qs) == size
-        rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
-        setting, bounds = mel_entropies(out, written, series, qs, size, rate, style, low, high, count)
-        library, logs = library_entropies(qs, size, rate, style, low, high, count)
-        assert all(lo - Fraction(1, 10**40) <= c.exact <= hi + Fraction(1, 10**40) for c, (lo, hi) in zip(library, bounds))
+    for name, (series, *filterbank) in ENTROPIES.items():
+        with out.varying(VARIES.get(name)):
+            logs = mmbses_record(out, written, name, series, stored[series], *filterbank)
         ranks = sum(value == "rank" for value in logs)
-        assert (logs[0] is None and ranks == 3) == (rate == 44100)
-        expected, errors = stated_bounds([c.exact for c in library], bounds)
-        roundings = roundings_of(library, expected)
-        reason = (
-            f"at most {roundings} times the rounding of the largest entropy: the library's expressions carried "
-            "from the exact values, through the points of the filterbank on the mel scale, the gains, the products, "
-            "the sums and the quotients by the count of the bins, the square roots, the correlation and one less "
-            "its square, the logarithms, the floor and the constant, each call of log and of exp taken as within two "
-            f"units in the last place of its value (an assumption: the largest known errors in {PAPER}, are 0.577 "
-            "units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's "
-            "frequency with a point, of one less the square of a correlation with its threshold, of two log "
-            "determinants and of a log determinant with the floor decided by the bounds"
+        assert (logs[0] is None and ranks == 3) == (filterbank[1] == 44100)
+
+    # Two filters pass both parts above 0, and the determinant of every other
+    # is 0. At the least level each second moment is a normal double
+    filterbank = (64, SIZED_RATE, *DEFAULT)
+    out.blocks.append(
+        f"theorem {LEAST_PARTS}_eq :\n"
+        f"    {LEAST_PARTS} = {TWO_PARTS}.map ({lean(LEAST_PARTS_LEVEL)} * ·) :=\n  by decide +kernel\n"
+    )
+    moments = []
+    for row in library_gains(64, Fraction(SIZED_RATE), DEFAULT[0], Fraction(DEFAULT[1]), Fraction(DEFAULT[2]), 13):
+        passing = sum(gain is not None for gain in row)
+        moments += [row[k].exact ** 2 / passing for k in PART_BINS if row[k] is not None]
+    least = min(moments) * LEAST_PARTS_LEVEL**2
+    assert least >= Fraction(1, 2**1022) > least / 4
+    with out.varying("threshold"):
+        logs = mmbses_record(out, written, None, TWO_PARTS, stored[TWO_PARTS], *filterbank)
+        assert sum(isinstance(value, Carried) for value in logs) == 2
+        mmbses_level_record(
+            out,
+            written,
+            LEAST_PARTS,
+            stored[LEAST_PARTS],
+            TWO_PARTS,
+            stored[TWO_PARTS],
+            LEAST_PARTS_LEVEL,
+            f"{LEAST_PARTS}_eq, map_cast_times",
+            *filterbank,
         )
-        theorem = (
-            f"EachWithin (mmbses {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}\n"
-            f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
-            f"  mmbses_within (cs := passed_of_{setting}) (ds := determinants_of_{setting})\n"
-            f"    (ls := log_determinants_of_{setting}) rfl rfl\n"
-            f"    determinants_of_{setting}_fixed rfl\n"
-            f"    log_determinants_of_{setting}_fixed\n    {DECIDE}"
-        )
-        arguments = arguments_of(size, rate, style, low, high, count)
-        out.add("mmbses", series, theorem, expected, True, arguments, roundings, reason, False, name)
+
+    entropies = Certificates()
+    entropies_written = {}
+    for series, varies in ENTROPY_GRID.items():
+        qs = entropies.shared(series, *SHARED[series])
+        with entropies.varying(varies):
+            mmbses_record(entropies, entropies_written, None, series, qs, len(qs), SIZED_RATE, *DEFAULT)
+    for series, (of, level, rewriting, varies) in LEVELS.items():
+        qs, of_qs = entropies.shared(series, *SHARED[series]), entropies.shared(of, *SHARED[of])
+        with entropies.varying(varies):
+            mmbses_level_record(
+                entropies, entropies_written, series, qs, of, of_qs, level, rewriting, len(qs), SIZED_RATE, *DEFAULT
+            )
+    entropies.store(
+        "mmbses",
+        "Mmbses",
+        ["Filterbank"],
+        "the band entropies of the mel filterbank at each count of bins and at each level",
+        script="filterbank",
+    )
 
     for name, (series, *filterbank) in GAMMATONES.items():
         with out.varying(VARIES.get(name)):
