@@ -33,6 +33,12 @@ eight values of both signs between -0.8 and 0.9 five times.
 `autocorrelation_fft` has the definition of `autocorrelation`, and records
 on the first series and on a third, which repeats the eight values of the
 second eight times: the library takes a power of two of at least 2 values.
+Its other records are at the series of 1024 values of lean_series.py, the
+one that varies nothing, one of both signs, one of a constant and one at
+each level, at the series of 4096 values and at the series of two values,
+the least count. There Lean takes the sums of the products at every lag as
+the digits of one product of two integers, each double a whole number over
+one power of two, and `lag_sums` of certificates.py is the same arithmetic.
 The library computes it by a transform, whose cosines are no rationals.
 Its tolerance is the bound that transform_bound.cpp carries through the
 library's own operations, with the tables of the transform of a context
@@ -51,15 +57,32 @@ assumption that the tests on the three platforms check.
 import math
 from fractions import Fraction
 
-from certificates import DECIDE, ROUNDING, Carried, Certificates, transform_bounds
+from certificates import (
+    DECIDE,
+    ROUNDING,
+    Carried,
+    UNLIMITED,
+    Certificates,
+    half_base_bits,
+    lag_sums,
+    transform_bounds,
+    whole_numbers,
+)
 from lean_series import (
+    CONSTANT,
     CONSTANT_256,
+    LARGE,
     ONE_VALUE,
+    POSITIVE,
     POSITIVE_256,
     SCALE,
+    SCALED_DOWN,
     SCALED_DOWN_256,
+    SCALED_UP,
     SCALED_UP_256,
+    SIGNED,
     SIGNED_256,
+    TWO_VALUES,
 )
 from lean_series import SERIES as SHARED
 
@@ -72,8 +95,20 @@ SERIES = {
     LONG: ([], ["0.6", "-0.1", "0.9", "-0.3", "0.05", "-0.7", "0.2", "-0.8"], 5),
     POWER: ([], ["0.6", "-0.1", "0.9", "-0.3", "0.05", "-0.7", "0.2", "-0.8"], 8),
 }
-# The series of autocorrelation_fft, whose length is a power of two
+# The series of autocorrelation_fft, whose length is a power of two, and what
+# the record at each varies
 TRANSFORMED = [SHORT, POWER]
+TRANSFORMED_GRID = {
+    POSITIVE: "nothing",
+    SIGNED: "sign",
+    CONSTANT: "constant",
+    LARGE: "count_large",
+    TWO_VALUES: "count_least",
+}
+TRANSFORMED_LEVELS = {
+    SCALED_UP: ("level_up", Fraction(2**SCALE)),
+    SCALED_DOWN: ("level_down", Fraction(1, 2**SCALE)),
+}
 
 
 # For each feature: its definition in spec/XtractSpec/Lags.lean, the term of
@@ -139,34 +174,58 @@ def main():
         doubles[series] = out.series(series, prefix, cycle, repeats)
 
     assert all((4 * value).denominator == 1 for value in doubles[SHORT])
+    for series in TRANSFORMED_GRID:
+        doubles[series] = out.shared(series, *SHARED[series])
     # Every result is as long as its series, so the test makes its context for the longest
     shared = [prefix + cycle * repeats for prefix, cycle, repeats in (SHARED[series] for series in VARIATIONS)]
     longest = max(len(xs) for xs in list(doubles.values()) + shared)
-    for series in TRANSFORMED:
+    for series in TRANSFORMED + list(TRANSFORMED_GRID):
         xs = doubles[series]
         n = len(xs)
-        correlations = [sum(a * b for a, b in zip(xs, xs[lag:])) / n for lag in range(n)]
+        power, wholes = whole_numbers(xs)
+        correlations = [Fraction(total, 4**power * n) for total in lag_sums(wholes)]
+        if n <= 1024:
+            assert correlations == [sum(a * b for a, b in zip(xs, xs[lag:])) / n for lag in range(n)]
         computed = transform_bounds("autocorrelation_fft", xs, longest)
         assert len(computed) == n
         assert all(abs(value - exact) <= bound for (value, bound), exact in zip(computed, correlations))
         largest = Fraction(max(abs(float(value)) for value in correlations))
         roundings = math.ceil(max(bound for _, bound in computed) / (ROUNDING * largest))
-        out.vector(
-            "autocorrelation_fft",
-            series,
-            f"autocorrelation {data(series)}",
-            "autocorrelation_cast _",
-            correlations,
-            roundings,
-            f"at most {roundings} times the rounding of the largest value: the most that the library's operations "
-            f"can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the "
-            f"transform of the series padded to twice its length by Ooura's file compiled on a type that carries "
-            f"each value with a bound, the squares, the cosine transform and the division, with the tables of a "
-            f"context made for {longest} values; each call of cos, sin and atan that makes the tables is taken as "
-            f"within two units in the last place of its value (an assumption: the largest known errors of the "
-            f"three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one "
-            f"unit, and no library promises a bound)",
-        )
+        bits, half_bits = half_base_bits(wholes)
+        # The lists are packed by halves of this depth
+        depth = (n - 1).bit_length()
+        packed = f"autocorrelation_cast_packed _ (2 ^ {power}) {depth} (H := 2 ^ {half_bits}) (M := 2 ^ {bits})"
+        varies = TRANSFORMED_GRID.get(series, "count_small")
+        add, lemma = out.vector, "autocorrelation_cast _"
+        if series in TRANSFORMED_GRID:
+            add, lemma = out.wholes, f"{packed} {DECIDE} {DECIDE} {DECIDE} {DECIDE}"
+        # Lean's default limit of work is too little to state 4096 expected values
+        limit = UNLIMITED if n > 1024 else ""
+        with out.varying(varies):
+            add(
+                "autocorrelation_fft",
+                series,
+                f"autocorrelation {data(series)}",
+                lemma,
+                correlations,
+                roundings,
+                f"at most {roundings} times the rounding of the largest value: the most that the library's operations "
+                f"can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the "
+                f"transform of the series padded to twice its length by Ooura's file compiled on a type that carries "
+                f"each value with a bound, the squares, the cosine transform and the division, with the tables of a "
+                f"context made for {longest} values; each call of cos, sin and atan that makes the tables is taken as "
+                f"within two units in the last place of its value (an assumption: the largest known errors of the "
+                f"three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one "
+                f"unit, and no library promises a bound)",
+                named=varies == "nothing",
+                limit=limit,
+            )
+
+    for series, (varies, level) in TRANSFORMED_LEVELS.items():
+        out.shared(series, *SHARED[series])
+        with out.varying(varies):
+            call, base = f"autocorrelation {data(series)}", f"autocorrelation_fft_{POSITIVE}"
+            out.level("autocorrelation_fft", series, call, "autocorrelation_level", base, level, 2)
 
     for feature, (definition, _, law, power, _) in FEATURES.items():
         for series, varies in VARIATIONS.items():

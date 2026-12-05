@@ -215,7 +215,12 @@ typedef struct xttest_coverage_
  * moves its offset with the data, so a record of it at another level would
  * have a setting off its default. The decay rate of constant data is 0,
  * and the rounding of the library's mean logarithm leaves a result near 0
- * that no tolerance in proportion to the expected value covers */
+ * that no tolerance in proportion to the expected value covers. The NSDF of
+ * a series of one sign is above zero at every lag, so no run starts and the
+ * three features that read it have no result: the record of each that
+ * varies nothing has both signs. The threshold of the signal confidence and
+ * of the McLeod fundamental frequency is the 1/100 that the highest key
+ * maximum reaches, and the periodicity has a result at any height */
 static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_MEAN] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_VARIANCE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
@@ -251,7 +256,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_HPS] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_F0] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(SIGN) | VARIES(THRESHOLD)},
     [XTRACT_FAILSAFE_F0] = {.typical = 256, .large = 1024, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(SIGN) | VARIES(THRESHOLD)},
-    [XTRACT_MCLEOD_F0] = {.exception = UNSTATED},
+    [XTRACT_MCLEOD_F0] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(THRESHOLD)},
     [XTRACT_MIDICENT] = {.required = VARIES(THRESHOLD)},
     [XTRACT_LNORM] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_FLUX] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
@@ -264,7 +269,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_BARK_COEFFICIENTS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_PEAK_SPECTRUM] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_SPECTRUM] = {.typical = 256, .large = 1024, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
-    [XTRACT_AUTOCORRELATION_FFT] = {.exception = UNSTATED},
+    [XTRACT_AUTOCORRELATION_FFT] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_MFCC] = {.exception = UNSTATED},
     [XTRACT_DCT] = {.typical = 256, .large = 1024, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_HARMONIC_SPECTRUM] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
@@ -301,8 +306,8 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_LEMPEL_ZIV_COMPLEXITY] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_SAMPLE_ENTROPY] = {.typical = 256, .required = COUNTS_TO_THE_TYPICAL | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_APPROXIMATE_ENTROPY] = {.typical = 256, .required = COUNTS_TO_THE_TYPICAL | VARIES(SIGN) | VARIES(CONSTANT)},
-    [XTRACT_PERIODICITY] = {.exception = UNSTATED},
-    [XTRACT_SIGNAL_CONFIDENCE] = {.exception = UNSTATED},
+    [XTRACT_PERIODICITY] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS},
+    [XTRACT_SIGNAL_CONFIDENCE] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(THRESHOLD)},
     [XTRACT_DECAY_RATE] = {.typical = 128, .large = 400, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(SIGN) | VARIES(THRESHOLD)},
     [XTRACT_TEMPORAL_CENTROID] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_MAX_POSITION] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
