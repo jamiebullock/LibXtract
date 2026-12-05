@@ -6,6 +6,7 @@
 import XtractSpec.Certificate
 import XtractSpec.Dct
 import XtractSpec.Fixed
+import XtractSpec.FixedLogarithm
 import XtractSpec.Fractal
 import XtractSpec.Interval
 import XtractSpec.LogarithmBounds
@@ -530,10 +531,8 @@ theorem between_melEnergies {size style count : ℕ} {rate low high : ℝ} {ps :
 either side of the bounds of its logarithm are between two integers. -/
 def LogEnergyAtCertificate (es : List (ℚ × ℚ)) (n : ℕ) (l : FixedBounds) : Prop :=
   0 < (Bounds.max (es.getD n (0, 0)) (floorBounds es)).1 ∧
-    l.1 ≤ (FixedBounds.ofBounds
-      (Bounds.logarithm (Bounds.max (es.getD n (0, 0)) (floorBounds es)))).1 ∧
-    (FixedBounds.ofBounds
-      (Bounds.logarithm (Bounds.max (es.getD n (0, 0)) (floorBounds es)))).2 ≤ l.2
+    l.1 ≤ (FixedBounds.logarithm (Bounds.max (es.getD n (0, 0)) (floorBounds es))).1 ∧
+    (FixedBounds.logarithm (Bounds.max (es.getD n (0, 0)) (floorBounds es))).2 ≤ l.2
 
 instance (es : List (ℚ × ℚ)) (n : ℕ) (l : FixedBounds) :
     Decidable (LogEnergyAtCertificate es n l) := by
@@ -556,8 +555,7 @@ theorem fixed_logFloored_at {vs : List ℝ} {es : List (ℚ × ℚ)} (he : List.
   have value : Between (vs.getD n 0) (es.getD n (0, 0)) := by
     rw [List.getD_eq_getElem _ _ hn, List.getD_eq_getElem _ _ place]
     exact (List.forall₂_iff_get.mp he).2 n place hn
-  exact fixed_widen (fixed_ofBounds (between_logarithm (between_max value floor) positive))
-    lower upper
+  exact fixed_widen (fixed_logarithm (between_max value floor) positive) lower upper
 
 /-- Log energy `n` is between two integers at the scale that the bounds of its logarithm are
 between. -/
@@ -1699,8 +1697,8 @@ series and adds those either side of the logarithm of the level, by the law of t
 /-- The level is above 0, and the integers either side of the bounds of its logarithm are
 between two integers. -/
 def LevelCertificate (level : ℚ) (l : FixedBounds) : Prop :=
-  0 < level ∧ l.1 ≤ (FixedBounds.ofBounds (Bounds.logarithm (Bounds.exactly level))).1 ∧
-    (FixedBounds.ofBounds (Bounds.logarithm (Bounds.exactly level))).2 ≤ l.2
+  0 < level ∧ l.1 ≤ (FixedBounds.logarithm (Bounds.exactly level)).1 ∧
+    (FixedBounds.logarithm (Bounds.exactly level)).2 ≤ l.2
 
 instance (level : ℚ) (l : FixedBounds) : Decidable (LevelCertificate level l) := by
   unfold LevelCertificate
@@ -1708,7 +1706,7 @@ instance (level : ℚ) (l : FixedBounds) : Decidable (LevelCertificate level l) 
 
 theorem fixed_logLevel {level : ℚ} {l : FixedBounds} (hd : LevelCertificate level l) :
     Fixed (Real.log (level : ℝ)) l :=
-  fixed_widen (fixed_ofBounds (between_logarithm (between_exactly level) hd.1)) hd.2.1 hd.2.2
+  fixed_widen (fixed_logarithm (between_exactly level) hd.1) hd.2.1 hd.2.2
 
 theorem largest_pos_level (gains : List (List ℝ)) (ps : List ℝ) {level : ℝ} (h : 0 < level)
     (result : 0 < (energies gains ps).foldr max 0) :
