@@ -37,14 +37,15 @@ the logarithm of the fraction divided by 2 to a power k into the range from
 1/2 to 2, and of the logarithm of 2 times k, each within twice 3 to the
 power -70 of its value, which the script allows for.
 
-For the features on the mel filterbank that arithmetic is over natural
-numbers at the scale of `Fixed.lean`. The script writes the integers either
-side of each energy, centroid or determinant and of each logarithm, with a
-theorem for each filter that the value is between them, and the theorem of a
-record cites those. A filter takes the gains of the bins from the first whose
+That arithmetic is over natural numbers at the scale of `Fixed.lean`. The
+script writes the integers either side of each energy, centroid or
+determinant and of each logarithm, with a theorem for each filter that the
+value is between them, and the theorem of a record cites those. A filter of
+the mel filterbank takes the gains of the bins from the first whose
 frequency can be above its lower point to the last whose frequency can be
-below its upper point. The cosine transform of mfcc is over the integers
-either side of each log energy and of each cosine.
+below its upper point, and one of the gammatone filterbank takes every bin.
+The cosine transform of mfcc and of gfcc is over the integers either side
+of each log energy and of each cosine.
 
 Two records have the default settings for a transform of 64 points at
 44100 Hz, one of each style: its bins are 689 Hz apart, so the first filter
@@ -89,7 +90,6 @@ from certificates import (
     natural_product,
     natural_reciprocal,
     pairs,
-    pi_bounds,
     square_root_of,
 )
 from lean_dct import exact_cosines, library_cosine
@@ -155,8 +155,6 @@ ENTROPIES = {
     "mmbses_of_equal_gain_at_44100_hz": (COMPLEX, 64, 44100, 0, 20, 20000, 13),
     "mmbses_of_six_filters_at_16000_hz": (COMPLEX, 64, 16000, 1, 0, 8000, 6),
 }
-# The bounds of pi of Trigonometry.lean
-PI_BOUNDS = pi_bounds()
 # The decimal places of the bounds of a root, and of each gain and energy
 PLACES = 40
 PAPER = "table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101"
@@ -180,12 +178,6 @@ MEL = (
     "comparison of a bin's frequency with a point, of two energies and of a log energy with the floor decided by "
     "the bounds"
 )
-
-
-def outward(bounds):
-    """The bounds widened outward to 40 decimal places, as `Bounds.outward`."""
-    scale = 10**PLACES
-    return (Fraction(math.floor(bounds[0] * scale), scale), Fraction(math.ceil(bounds[1] * scale), scale))
 
 
 def log_two_pi_bounds():
@@ -728,65 +720,110 @@ def library_gammatone_gains(size, rate, low, high, count):
     return rows
 
 
-def gammatone_bounds(centres, size, rate, count):
-    """The bounds of every gain, as `gammatonesBounds` computes them."""
+def gammatone_rows(centres, size, rate, count):
+    """For each filter, the natural numbers either side of its gain at each
+    bin: `gammatoneRowNat` of spec/XtractSpec/Filterbank.lean, by the same
+    arithmetic."""
+    one = natural_bounds(Fraction(1))
     rows = []
     for n in range(count):
-        centre = centres[n]
-        width = Bounds.mul(
-            Bounds.exactly(Fraction(1019, 1000)),
-            Bounds.mul(
-                Bounds.exactly(Fraction(247, 10)),
-                Bounds.add(Bounds.mul(Bounds.exactly(Fraction(437, 100000)), centre), Bounds.exactly(1)),
-            ),
+        centre = fixed_bounds(centres[n])
+        # `centreNat` takes the integers as natural numbers
+        assert centre[0] >= 0
+        scaled = natural_product(natural_bounds(Fraction(437, 100000)), centre)
+        width = natural_product(
+            natural_bounds(Fraction(1019, 1000)),
+            natural_product(natural_bounds(Fraction(247, 10)), (scaled[0] + one[0], scaled[1] + one[1])),
         )
+        # `GammatoneRowCertificate`
         assert width[0] > 0
+        inverse = natural_reciprocal(width)
         row = []
         for k in range(size // 2):
-            f = Fraction(k) * rate / size
-            ratio = Bounds.div(Bounds.sub(Bounds.exactly(f), centre), width)
-            square = Bounds.mul(ratio, ratio)
-            spread = (max(Fraction(1), 1 + square[0]), 1 + square[1])
-            power = Bounds.mul(Bounds.mul(spread, spread), Bounds.mul(spread, spread))
-            assert power[0] > 0
-            row.append(outward(Bounds.div(Bounds.exactly(1), power)))
+            f = natural_bounds(Fraction(k) * rate / size)
+            above, below = natural_difference(f, centre), natural_difference(centre, f)
+            ratio = natural_product((above[0] + below[0], above[1] + below[1]), inverse)
+            square = natural_product(ratio, ratio)
+            spread = (one[0] + square[0], one[1] + square[1])
+            second = natural_product(spread, spread)
+            row.append(natural_reciprocal(natural_product(second, second)))
         rows.append(row)
     return rows
 
 
-def gammatone_parts(xs, size, rate, low, high, count):
-    """The bounds of each root, the bounds of each energy and of each log
-    energy that the kernel computes, the library's gains and its log
-    energies."""
+def gammatone_parts(out, written, series, xs, size, rate, low, high, count):
+    """Writes, once for a filterbank, the bounds of the roots of its centres
+    with the theorem that they are, and once for a series and a filterbank
+    the integers either side of each energy and of each log energy, with a
+    theorem for each filter and one for them all. Returns the name of the
+    list of the energies, the integers of each log energy, their bounds and
+    the library's log energies."""
+    key = (series, size, rate, low, high, count)
+    if key in written:
+        return written[key]
     assert len(xs) == size // 2
+    bank = f"{count}_gammatone_filters_from_{whole(low)}_hz_to_{whole(high)}_hz"
     roots = roots_of(low, high, count - 1, Fraction(100000, 437))
+    if bank not in written:
+        written[bank] = True
+        out.blocks.append(
+            f"/-- Two rationals either side of the root that each centre of {count} gammatone filters from\n"
+            f"{lean(low)} Hz to {lean(high)} Hz is 100000 / 437 times one less than. -/\n"
+            f"def roots_of_{bank} : List (ℚ × ℚ) :=\n  {pairs_of(roots)}\n"
+        )
+        out.blocks.append(
+            f"theorem centres_of_{bank} :\n"
+            f"    ∀ i < {count}, FixedNat (gammatoneCentre {cast(low)} {cast(high)} ({count} - 1) i)\n"
+            f"      (centreNat roots_of_{bank} i) :=\n"
+            f"  fixedNat_gammatoneCentres {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE}\n"
+        )
     centres = [((lo - 1) * Fraction(100000, 437), (hi - 1) * Fraction(100000, 437)) for lo, hi in roots]
-    gains = gammatone_bounds(centres, size, rate, count)
-    energies = [outward(Bounds.sum([Bounds.mul(g, Bounds.exactly(x)) for g, x in zip(row, xs)])) for row in gains]
-    bounds = log_bounds(energies)
-    rows = library_gammatone_gains(size, rate, low, high, count)
-    library = library_log_energies(xs, rows)
+    energies = [energy_of(gains, xs) for gains in gammatone_rows(centres, size, rate, count)]
+    name = f"energies_of_{series}_through_{bank}_at_{size}_points_and_{whole(rate)}_hz"
+    out.blocks.append(
+        f"/-- The integers either side of the energy, at the scale of `Fixed.lean`, that each of {count}\n"
+        f"gammatone filters from {lean(low)} Hz to {lean(high)} Hz passes of `{series}`, for a transform of\n"
+        f"{size} points at {lean(rate)} Hz. -/\n"
+        f"def {name} : List FixedBounds :=\n  [{integers(energies)}]\n"
+    )
+    filterbank = f"{size} {cast(rate)} {cast(low)} {cast(high)} {count}"
+
+    def energy(n):
+        return (
+            f"Fixed (gammatoneEnergy {filterbank} {n}\n"
+            f"      ({series}.map (↑) : List ℝ))\n    ({name}.getD {n} (0, 0))"
+        )
+
+    limit = out.limits.get(series, "")
+    for n in range(count):
+        out.blocks.append(
+            f"{limit}theorem {name}_{n} :\n    {energy(n)} :=\n"
+            f"  fixed_eq (gammatoneEnergy_fixed centres_of_{bank} {DECIDE})\n    {DECIDE}\n"
+        )
+    out.blocks.append(every(name, count, energy))
+    logs = [fixed_bounds(bounds) for bounds in log_bounds([rational(energy) for energy in energies])]
+    out.blocks.append(
+        f"/-- The integers either side of each log energy of `{series}` through the same filters. -/\n"
+        f"def log_{name} : List FixedBounds :=\n  [{integers(logs)}]\n"
+    )
+
+    def log_energy(n):
+        return (
+            f"Fixed ((gammatoneSpectrogram {filterbank}\n"
+            f"      ({series}.map (↑) : List ℝ)).getD {n} 0)\n    (log_{name}.getD {n} (0, 0))"
+        )
+
+    for n in range(count):
+        out.blocks.append(
+            f"theorem log_{name}_{n} :\n    {log_energy(n)} :=\n"
+            f"  gammatoneSpectrogram_fixed_at (bounds := {name}) rfl {name}_fixed {DECIDE} {DECIDE}\n"
+        )
+    out.blocks.append(every(f"log_{name}", count, log_energy))
+    bounds = [rational(log) for log in logs]
+    library = library_log_energies(xs, library_gammatone_gains(size, rate, low, high, count))
     assert all(lo - Fraction(1, 10**45) <= c.exact <= hi + Fraction(1, 10**45) for c, (lo, hi) in zip(library, bounds))
-    return roots, bounds, library
-
-
-def cepstral_parts(bounds, library, table, cosines, count):
-    """The bounds of each coefficient of the cosine transform of the log
-    energies that the kernel computes, its exact value and the library's."""
-    turns = 4 * count
-    coefficients = [
-        Bounds.sum([Bounds.mul(b, table[k * (2 * n + 1) % turns]) for n, b in enumerate(bounds)]) for k in range(count)
-    ]
-    exact = [sum(c.exact * cosines[k * (2 * n + 1) % turns] for n, c in enumerate(library)) for k in range(count)]
-    computed = []
-    for k in range(count):
-        total = Carried(0)
-        for n, logarithm in enumerate(library):
-            total = total + logarithm * library_cosine(k, n, count, cosines)
-        computed.append(total)
-    assert all(abs(c.exact - value) <= Fraction(1, 10**40) for c, value in zip(computed, exact))
-    assert all(lo - Fraction(1, 10**40) <= value <= hi + Fraction(1, 10**40) for value, (lo, hi) in zip(exact, coefficients))
-    return coefficients, exact, computed
+    written[key] = name, logs, bounds, library
+    return written[key]
 
 
 def fixed_cepstral_parts(logs, library, table, cosines, count):
@@ -967,7 +1004,9 @@ def main():
 
     for name, (series, size, rate, low, high, count) in GAMMATONES.items():
         rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
-        roots, bounds, library = gammatone_parts(stored[series], size, rate, low, high, count)
+        energies, _, bounds, library = gammatone_parts(
+            out, written, series, stored[series], size, rate, low, high, count
+        )
         expected, errors = stated_bounds([c.exact for c in library], bounds)
         roundings = roundings_of(library, expected)
         reason = (
@@ -977,19 +1016,20 @@ def main():
         theorem = (
             f"EachWithin (gammatoneSpectrogram {size} {cast(rate)} {cast(low)} {cast(high)} {count}\n"
             f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
-            f"  gammatoneSpectrogram_within (roots := {pairs_of(roots)})\n"
-            f"    {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE}"
+            f"  gammatoneSpectrogram_within (ls := log_{energies}) rfl\n    log_{energies}_fixed\n    {DECIDE}"
         )
         arguments = gammatone_arguments(size, rate, low, high, count)
         out.add("gammatone_spectrogram", series, theorem, expected, True, arguments, roundings, reason, False, name)
 
     for name, (series, size, rate, low, high, count) in GAMMATONE_CEPSTRA.items():
         rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
-        roots, bounds, library = gammatone_parts(stored[series], size, rate, low, high, count)
+        energies, logs, _, library = gammatone_parts(
+            out, written, series, stored[series], size, rate, low, high, count
+        )
         turns = 4 * count
         cosines = exact_cosines(turns)
-        table, proof = out.turn("mfcc", turns, sines=False)[::2]
-        coefficients, exact, computed = cepstral_parts(bounds, library, table, cosines, count)
+        table, proof = out.fixed_cosines("mfcc", turns)
+        coefficients, exact, computed = fixed_cepstral_parts(logs, library, table, cosines, count)
         expected, errors = stated_bounds(exact, coefficients)
         roundings = roundings_of(computed, expected)
         reason = (
@@ -999,8 +1039,8 @@ def main():
         theorem = (
             f"EachWithin (gfcc {size} {cast(rate)} {cast(low)} {cast(high)} {count}\n"
             f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
-            f"  gfcc_within (roots := {pairs_of(roots)})\n"
-            f"    {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE}\n    {proof}\n    {DECIDE}"
+            f"  gfcc_within (bounds := {energies}) (ls := log_{energies}) rfl\n    {energies}_fixed rfl\n"
+            f"    log_{energies}_fixed\n    {proof}\n    {DECIDE}"
         )
         out.add("gfcc", series, theorem, expected, True, gammatone_arguments(size, rate, low, high, count), roundings, reason, False, name)
 
