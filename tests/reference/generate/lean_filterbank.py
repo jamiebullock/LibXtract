@@ -20,10 +20,15 @@ last place of the value of the feature's definition at its place. This
 script only proposes the values; run `lake build` in spec to have them
 checked.
 
-The records of mel_spectrogram and of mfcc at a typical and at a large count
-of bins take two series of lean_series.py as the bins of a transform of
-twice their count, through 40 filters. Their values go to
-../values/lean_mel_spectrogram.json and their theorems to
+mel_spectrogram and mfcc have a record at each series of positive values
+that lean_series.py writes, taken as the bins of a transform of twice their
+count at 44100 Hz through the default filterbank: the record that varies
+nothing, one at 4096 bins, one of a constant and one at each level. The
+record at a level takes the integers either side of each log energy of the
+series that it is a level of, and adds those either side of the logarithm of
+the level, by the law of the level that `Filterbank.lean` proves. Two of the
+series also have a record through 40 filters. The values of these records go
+to ../values/lean_mel_spectrogram.json and their theorems to
 spec/XtractSpec/Records/MelSpectrogram.lean.
 
 A point of the filterbank is 700 times one less than a root of a product of
@@ -51,7 +56,13 @@ Two records have the default settings for a transform of 64 points at
 44100 Hz, one of each style: its bins are 689 Hz apart, so the first filter
 passes no bin and takes the floor, 2 to the power -52 of the largest
 energy. The third has six filters from 0 Hz to 8000 Hz at 16000 Hz, where
-the first filter starts at bin 0.
+the first filter starts at bin 0. For mel_spectrogram and mfcc the record of
+equal gain states a count of bins below the typical one, and two spectra of
+the same transform state a threshold. The first has one power above 0, 1 at
+bin 20, which two filters pass, so that the other eleven take the floor. The
+second is the first at 2 to the power -1020, the least power of two at which
+each of the two energies is a normal double: its record is the record of a
+level of the first.
 
 The tolerance carries the library's expressions from the exact values: each
 call of log and of exp is taken as within two units in the last place of its
@@ -94,13 +105,20 @@ from certificates import (
 )
 from lean_dct import exact_cosines, library_cosine
 from lean_fourier import stated_bounds
-from lean_series import LARGE, POSITIVE
+from lean_series import CONSTANT, LARGE, POSITIVE, SCALE, SCALED_DOWN, SCALED_UP
 from lean_series import SERIES as SHARED
 
 POWERS = "thirty_two_powers_for_the_mel_filterbank"
 BINS_AT_44100 = "thirty_two_amplitudes_and_bins_at_44100_hz"
 BINS_AT_16000 = "thirty_two_amplitudes_and_bins_at_16000_hz"
 COMPLEX = "thirty_two_complex_bins_for_the_mel_filterbank"
+ONE_POWER = "thirty_two_powers_with_one_above_0"
+LEAST_POWER = "thirty_two_powers_with_one_at_2_to_the_minus_1020"
+# The level of LEAST_POWER, the least power of two at which each energy above
+# 0 that a filter of the default mel filterbank passes of it is a normal
+# double, and the bin of the one power above 0
+LEAST_LEVEL = Fraction(1, 2**1020)
+POWER_BIN = 20
 AMPLITUDES = [f"{((n * 13 + 4) % 19 + 1) / 20:.2f}" for n in range(32)]
 # A series is a prefix, then a cycle taken a number of times
 SERIES = {
@@ -113,6 +131,8 @@ SERIES = {
         [],
         0,
     ),
+    ONE_POWER: (["1" if n == POWER_BIN else "0" for n in range(32)], [], 0),
+    LEAST_POWER: ([repr(float(LEAST_LEVEL)) if n == POWER_BIN else "0" for n in range(32)], [], 0),
 }
 # The name of each record: its series, and the transform size, sample rate,
 # style, lowest and highest frequency and count of filters of its filterbank
@@ -138,13 +158,35 @@ CEPSTRA = {
     "mfcc_of_equal_gain_at_44100_hz": (POWERS, 64, 44100, 0, 20, 20000, 13),
     "mfcc_of_six_filters_at_16000_hz": (POWERS, 64, 16000, 1, 0, 8000, 6),
 }
+# What a record of mel_spectrogram or of mfcc in RECORDS or CEPSTRA varies
+# from the record of its feature that varies nothing
+VARIES = {
+    "mel_spectrogram_of_equal_gain_at_44100_hz": "count_small",
+    "mfcc_of_equal_gain_at_44100_hz": "count_small",
+}
+# The style, the lowest and the highest frequency and the count of filters
+# that xtract_init_mfcc takes by default
+DEFAULT = (0, 20, 20000, 13)
 # The series of lean_series.py that mel_spectrogram and mfcc have a record
-# at, as the bins of a transform of twice their count at this sample rate,
-# with the lowest and the highest frequency and the count of filters of the
-# filterbank
-SIZED = (POSITIVE, LARGE)
+# at with the default filterbank, as the bins of a transform of twice their
+# count at this sample rate, and what each record varies
 SIZED_RATE = 44100
-SIZED_FILTERS = (20, 20000, 40)
+# What the name of a table of cosines of these records starts with
+SIZED_TABLES = "mel"
+GRID = {POSITIVE: "nothing", LARGE: "count_large", CONSTANT: "constant"}
+# The series that are another at a level, a power of two: the other, the
+# level, the rewriting of the series as the other times the level, and what
+# the record varies
+LEVELS = {
+    SCALED_UP: (POSITIVE, Fraction(2**SCALE), f"{SCALED_UP}, map_cast_times", "level_up"),
+    SCALED_DOWN: (POSITIVE, Fraction(1, 2**SCALE), f"{SCALED_DOWN}, map_cast_over", "level_down"),
+}
+# The series of lean_series.py that mel_spectrogram and mfcc have a record
+# at with a filterbank of this style, lowest and highest frequency and count
+# of filters, which the name of each record ends with
+SIZED = (POSITIVE, LARGE)
+SIZED_FILTERS = (0, 20, 20000, 40)
+SIZED_NAME = "through_40_filters"
 # The records of spectral_subband_centroids, as those of mel_spectrogram
 SUBBANDS = {
     "spectral_subband_centroids_of_equal_gain_at_44100_hz": (BINS_AT_44100, 64, 44100, 0, 20, 20000, 13),
@@ -304,8 +346,9 @@ def whole(value):
 
 def mel_bank(out, written, low, high, count):
     """Writes, once for a filterbank, the bounds of the roots of its points
-    with the theorem that they are. Returns the name of the filterbank and
-    the bounds of its points."""
+    with the theorem that they are, both private to the module, since two
+    modules have records through one filterbank. Returns the name of the
+    filterbank and the bounds of its points."""
     bank = f"{count}_mel_filters_from_{whole(low)}_hz_to_{whole(high)}_hz"
     roots = roots_of(low, high, count + 1)
     if bank not in written:
@@ -313,10 +356,10 @@ def mel_bank(out, written, low, high, count):
         out.blocks.append(
             f"/-- Two rationals either side of the root that each point of {count} mel filters from {lean(low)} Hz\n"
             f"to {lean(high)} Hz is 700 times one less than. -/\n"
-            f"def roots_of_{bank} : List (ℚ × ℚ) :=\n  {pairs_of(roots)}\n"
+            f"private def roots_of_{bank} : List (ℚ × ℚ) :=\n  {pairs_of(roots)}\n"
         )
         out.blocks.append(
-            f"theorem points_of_{bank} :\n"
+            f"private theorem points_of_{bank} :\n"
             f"    ∀ i < {count} + 2, FixedNat (melPoint {cast(low)} {cast(high)} ({count} + 1) i)\n"
             f"      (pointNat roots_of_{bank} i) :=\n"
             f"  fixedNat_melPoints {DECIDE} {DECIDE} {DECIDE} {DECIDE}\n"
@@ -343,8 +386,11 @@ def mel_energies(out, written, series, xs, size, rate, style, low, high, count):
     assert len(xs) == size // 2
     rows = triangle_rows(points, style, size, rate, count)
     energies = [energy_of(gains, xs[first:last]) for gains, first, last in rows]
-    # The first filter of the transform of 64 points at 44100 Hz passes no bin
-    assert (sum(energy == (0, 0) for energy in energies) == 1) == (rate == 44100 and size == 64)
+    # The first filter of the transform of 64 points at 44100 Hz passes no
+    # bin, and two of its filters pass the bin of the one power above 0
+    empty = rate == 44100 and size == 64
+    assert (rows[0][1] == rows[0][2]) == empty
+    assert sum(energy == (0, 0) for energy in energies) == (count - 2 if series == ONE_POWER else empty)
     name = f"energies_of_{setting_of(series, bank, size, rate, style)}"
     out.blocks.append(
         f"/-- The integers either side of the energy, at the scale of `Fixed.lean`, that each of {count} mel\n"
@@ -769,10 +815,10 @@ def gammatone_parts(out, written, series, xs, size, rate, low, high, count):
         out.blocks.append(
             f"/-- Two rationals either side of the root that each centre of {count} gammatone filters from\n"
             f"{lean(low)} Hz to {lean(high)} Hz is 100000 / 437 times one less than. -/\n"
-            f"def roots_of_{bank} : List (ℚ × ℚ) :=\n  {pairs_of(roots)}\n"
+            f"private def roots_of_{bank} : List (ℚ × ℚ) :=\n  {pairs_of(roots)}\n"
         )
         out.blocks.append(
-            f"theorem centres_of_{bank} :\n"
+            f"private theorem centres_of_{bank} :\n"
             f"    ∀ i < {count}, FixedNat (gammatoneCentre {cast(low)} {cast(high)} ({count} - 1) i)\n"
             f"      (centreNat roots_of_{bank} i) :=\n"
             f"  fixedNat_gammatoneCentres {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE}\n"
@@ -861,6 +907,94 @@ def gammatone_arguments(size, rate, low, high, count):
     }
 
 
+def shift_of(level):
+    """Two integers that the integers either side of the kernel's bounds of
+    the logarithm of the level are between: `LevelCertificate` of
+    spec/XtractSpec/Filterbank.lean."""
+    return fixed_bounds(kernel_logarithm(level))
+
+
+def at_level(logs, shift):
+    """The integers either side of each log energy plus those of the
+    logarithm of a level: `FixedBounds.add`."""
+    return [(shift[0] + below, shift[1] + above) for below, above in logs]
+
+
+def mel_level_parts(out, written, xs, of, of_xs, level, size, rate, style, low, high, count):
+    """For a series that is the series `of` times a level: the name of the
+    list of the bounds of the energies of `of`, the integers either side of
+    the logarithm of the level, those either side of each log energy of the
+    series and the rationals that they stand for, and the library's log
+    energies of the series."""
+    assert xs == [level * x for x in of_xs]
+    energies, logs, _, _ = mel_parts(out, written, of, of_xs, size, rate, style, low, high, count)
+    shift = shift_of(level)
+    moved = at_level(logs, shift)
+    bounds = [rational(log) for log in moved]
+    library = library_log_energies(xs, library_gains(size, rate, style, low, high, count))
+    assert all(lo - Fraction(1, 10**45) <= c.exact <= hi + Fraction(1, 10**45) for c, (lo, hi) in zip(library, bounds))
+    return energies, shift, moved, bounds, library
+
+
+def mel_spectrogram_level_record(out, written, series, xs, of, of_xs, level, rewriting, *filterbank):
+    """Adds the record of the log energies of a series that is the series
+    `of` times a level, through the mel filterbank, by the law of the
+    level."""
+    size, rate, style, low, high, count = filterbank
+    rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
+    energies, shift, _, bounds, library = mel_level_parts(
+        out, written, xs, of, of_xs, level, size, rate, style, low, high, count
+    )
+    expected, errors = stated_bounds([c.exact for c in library], bounds)
+    roundings = roundings_of(library, expected)
+    reason = (
+        f"at most {roundings} times the rounding of the largest log energy: the library's expressions carried "
+        f"from the exact values, through {MEL}"
+    )
+    theorem = (
+        f"EachWithin (melSpectrogram {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}\n"
+        f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} := by\n"
+        f"  rw [{rewriting}]\n"
+        f"  exact melSpectrogram_within_at_level (bounds := {energies}) (ls := log_{energies})\n"
+        f"    (shift := ({shift[0]}, {shift[1]})) rfl\n    {energies}_fixed rfl\n"
+        f"    log_{energies}_fixed\n    {DECIDE}"
+    )
+    arguments = arguments_of(size, rate, style, low, high, count)
+    out.add("mel_spectrogram", series, theorem, expected, True, arguments, roundings, reason, False)
+
+
+def mfcc_level_record(out, written, series, xs, of, of_xs, level, rewriting, *filterbank, tables="mfcc"):
+    """Adds the record of the cepstral coefficients of a series that is the
+    series `of` times a level, through the mel filterbank, by the law of the
+    level. `tables` starts the name of the table of cosines, which differs
+    between two modules that have a table of one size."""
+    size, rate, style, low, high, count = filterbank
+    rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
+    energies, shift, logs, _, library = mel_level_parts(
+        out, written, xs, of, of_xs, level, size, rate, style, low, high, count
+    )
+    turns = 4 * count
+    cosines = exact_cosines(turns)
+    table, proof = out.fixed_cosines(tables, turns)
+    coefficients, exact, computed = fixed_cepstral_parts(logs, library, table, cosines, count)
+    expected, errors = stated_bounds(exact, coefficients)
+    roundings = roundings_of(computed, expected)
+    reason = (
+        f"at most {roundings} times the rounding of the largest coefficient: the library's expressions carried "
+        f"from the exact values, through {MEL}; then {TRANSFORM}"
+    )
+    theorem = (
+        f"EachWithin (mfcc {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}\n"
+        f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} := by\n"
+        f"  rw [{rewriting}]\n"
+        f"  exact mfcc_within_at_level (bounds := {energies}) (ls := log_{energies})\n"
+        f"    (shift := ({shift[0]}, {shift[1]})) rfl\n    {energies}_fixed rfl\n"
+        f"    log_{energies}_fixed\n    {proof}\n    {DECIDE}"
+    )
+    arguments = arguments_of(size, rate, style, low, high, count)
+    out.add("mfcc", series, theorem, expected, True, arguments, roundings, reason, False)
+
+
 def mel_spectrogram_record(out, written, name, series, xs, size, rate, style, low, high, count):
     """Adds the record of the log energies of the series through the mel
     filterbank."""
@@ -881,14 +1015,14 @@ def mel_spectrogram_record(out, written, name, series, xs, size, rate, style, lo
     out.add("mel_spectrogram", series, theorem, expected, True, arguments, roundings, reason, False, name)
 
 
-def mfcc_record(out, written, name, series, xs, size, rate, style, low, high, count):
+def mfcc_record(out, written, name, series, xs, size, rate, style, low, high, count, tables="mfcc"):
     """Adds the record of the cepstral coefficients of the series through
-    the mel filterbank."""
+    the mel filterbank. `tables` starts the name of the table of cosines."""
     rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
     energies, logs, _, library = mel_parts(out, written, series, xs, size, rate, style, low, high, count)
     turns = 4 * count
     cosines = exact_cosines(turns)
-    table, proof = out.fixed_cosines("mfcc", turns)
+    table, proof = out.fixed_cosines(tables, turns)
     coefficients, exact, computed = fixed_cepstral_parts(logs, library, table, cosines, count)
     expected, errors = stated_bounds(exact, coefficients)
     roundings = roundings_of(computed, expected)
@@ -957,24 +1091,59 @@ def main():
     written = {}
 
     for name, (series, *filterbank) in RECORDS.items():
-        mel_spectrogram_record(out, written, name, series, stored[series], *filterbank)
+        with out.varying(VARIES.get(name)):
+            mel_spectrogram_record(out, written, name, series, stored[series], *filterbank)
 
     for name, (series, *filterbank) in CEPSTRA.items():
-        mfcc_record(out, written, name, series, stored[series], *filterbank)
+        with out.varying(VARIES.get(name)):
+            mfcc_record(out, written, name, series, stored[series], *filterbank)
+
+    # One power above 0 leaves eleven filters at the floor, and at the least
+    # level each of the two energies above 0 is a normal double
+    filterbank = (64, SIZED_RATE, *DEFAULT)
+    out.blocks.append(
+        f"theorem {LEAST_POWER}_eq :\n    {LEAST_POWER} = {ONE_POWER}.map ({lean(LEAST_LEVEL)} * ·) :=\n  by decide +kernel\n"
+    )
+    least = (stored[LEAST_POWER], ONE_POWER, stored[ONE_POWER], LEAST_LEVEL, f"{LEAST_POWER}_eq, map_cast_times")
+    gains = library_gains(64, Fraction(SIZED_RATE), DEFAULT[0], *(Fraction(value) for value in DEFAULT[1:3]), DEFAULT[3])
+    passing = [row[POWER_BIN].exact for row in gains if row[POWER_BIN] is not None]
+    assert len(passing) == 2
+    assert min(passing) * LEAST_LEVEL >= Fraction(1, 2**1022) > min(passing) * LEAST_LEVEL / 2
+    with out.varying("threshold"):
+        mel_spectrogram_record(out, written, None, ONE_POWER, stored[ONE_POWER], *filterbank)
+        mfcc_record(out, written, None, ONE_POWER, stored[ONE_POWER], *filterbank)
+        mel_spectrogram_level_record(out, written, LEAST_POWER, *least, *filterbank)
+        mfcc_level_record(out, written, LEAST_POWER, *least, *filterbank)
 
     sized = Certificates()
     sized_written = {}
+    for series, varies in GRID.items():
+        xs = sized.shared(series, *SHARED[series])
+        filterbank = (2 * len(xs), SIZED_RATE, *DEFAULT)
+        with sized.varying(varies):
+            mel_spectrogram_record(sized, sized_written, None, series, xs, *filterbank)
+            mfcc_record(sized, sized_written, None, series, xs, *filterbank, tables=SIZED_TABLES)
+    for series, (of, level, rewriting, varies) in LEVELS.items():
+        xs, of_xs = sized.shared(series, *SHARED[series]), sized.shared(of, *SHARED[of])
+        filterbank = (2 * len(xs), SIZED_RATE, *DEFAULT)
+        with sized.varying(varies):
+            mel_spectrogram_level_record(sized, sized_written, series, xs, of, of_xs, level, rewriting, *filterbank)
+            mfcc_level_record(
+                sized, sized_written, series, xs, of, of_xs, level, rewriting, *filterbank, tables=SIZED_TABLES
+            )
     for series in SIZED:
         xs = sized.shared(series, *SHARED[series])
-        filterbank = (2 * len(xs), SIZED_RATE, 0, *SIZED_FILTERS)
-        mel_spectrogram_record(sized, sized_written, None, series, xs, *filterbank)
-        mfcc_record(sized, sized_written, None, series, xs, *filterbank)
+        filterbank = (2 * len(xs), SIZED_RATE, *SIZED_FILTERS)
+        mel_spectrogram_record(sized, sized_written, f"mel_spectrogram_{series}_{SIZED_NAME}", series, xs, *filterbank)
+        mfcc_record(
+            sized, sized_written, f"mfcc_{series}_{SIZED_NAME}", series, xs, *filterbank, tables=SIZED_TABLES
+        )
     sized.store(
         "mel_spectrogram",
         "MelSpectrogram",
         ["Filterbank"],
-        "the log energies and the cepstral coefficients of the mel filterbank at a typical and at a large count "
-        "of bins",
+        "the log energies and the cepstral coefficients of the mel filterbank at each count of bins and at each "
+        "level",
         script="filterbank",
     )
 

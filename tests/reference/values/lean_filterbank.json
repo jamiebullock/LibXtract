@@ -20,6 +20,7 @@
           "n_filters": 13
         }
       },
+      "varies": "count_small",
       "expected": [
         -33.745016605574854,
         0.0775630654643051,
@@ -115,6 +116,7 @@
           "n_filters": 13
         }
       },
+      "varies": "count_small",
       "expected": [
         -19.241881692816253,
         -39.78788566596629,
@@ -162,6 +164,146 @@
         "reason": "251 roundings, each within 2^-53 relatively: at most 250 times the rounding of the largest coefficient: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the sums, the logarithms and the floor, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point, of two energies and of a log energy with the floor decided by the bounds; then the cosine transform with the table of the filterbank, each angle moved by the rounding of M_PI and of its three operations and each call of cos taken as within two units in the last place of the cosine of its rounded angle (the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101 are below one unit), then the products and the sums in the library's order; and the expected value"
       },
       "call": "theorem XtractSpec.Records.mfcc_of_six_filters_at_16000_hz"
+    },
+    {
+      "feature": "mel_spectrogram",
+      "data": "thirty_two_powers_with_one_above_0",
+      "arguments": {
+        "filterbank": {
+          "transform_size": 64,
+          "sample_rate": 44100.0,
+          "style": 0,
+          "freq_min": 20.0,
+          "freq_max": 20000.0,
+          "n_filters": 13
+        }
+      },
+      "varies": "threshold",
+      "expected": [
+        -36.69906156615121,
+        -36.69906156615121,
+        -36.69906156615121,
+        -36.69906156615121,
+        -36.69906156615121,
+        -36.69906156615121,
+        -36.69906156615121,
+        -36.69906156615121,
+        -36.69906156615121,
+        -36.69906156615121,
+        -36.69906156615121,
+        -0.6554081770340493,
+        -0.7323664633016899
+      ],
+      "tolerance": {
+        "relative": 2.89e-15,
+        "reason": "26 roundings, each within 2^-53 relatively: at most 25 times the rounding of the largest log energy: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the sums, the logarithms and the floor, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point, of two energies and of a log energy with the floor decided by the bounds; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.mel_spectrogram_thirty_two_powers_with_one_above_0"
+    },
+    {
+      "feature": "mfcc",
+      "data": "thirty_two_powers_with_one_above_0",
+      "arguments": {
+        "filterbank": {
+          "transform_size": 64,
+          "sample_rate": 44100.0,
+          "style": 0,
+          "freq_min": 20.0,
+          "freq_max": 20000.0,
+          "n_filters": 13
+        }
+      },
+      "varies": "threshold",
+      "expected": [
+        -405.077451867999,
+        -69.40585876512547,
+        61.90063027507732,
+        -50.379765051914916,
+        36.191509225447604,
+        -20.97419892499448,
+        6.446329026921366,
+        5.813014742368866,
+        -14.56487878394718,
+        19.066297938163697,
+        -19.161104225710254,
+        15.293969717334733,
+        -8.44594961119533
+      ],
+      "tolerance": {
+        "relative": 9.77e-15,
+        "reason": "88 roundings, each within 2^-53 relatively: at most 87 times the rounding of the largest coefficient: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the sums, the logarithms and the floor, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point, of two energies and of a log energy with the floor decided by the bounds; then the cosine transform with the table of the filterbank, each angle moved by the rounding of M_PI and of its three operations and each call of cos taken as within two units in the last place of the cosine of its rounded angle (the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101 are below one unit), then the products and the sums in the library's order; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.mfcc_thirty_two_powers_with_one_above_0"
+    },
+    {
+      "feature": "mel_spectrogram",
+      "data": "thirty_two_powers_with_one_at_2_to_the_minus_1020",
+      "arguments": {
+        "filterbank": {
+          "transform_size": 64,
+          "sample_rate": 44100.0,
+          "style": 0,
+          "freq_min": 20.0,
+          "freq_max": 20000.0,
+          "n_filters": 13
+        }
+      },
+      "varies": "threshold",
+      "expected": [
+        -743.7091857372955,
+        -743.7091857372955,
+        -743.7091857372955,
+        -743.7091857372955,
+        -743.7091857372955,
+        -743.7091857372955,
+        -743.7091857372955,
+        -743.7091857372955,
+        -743.7091857372955,
+        -743.7091857372955,
+        -743.7091857372955,
+        -707.6655323481783,
+        -707.7424906344459
+      ],
+      "tolerance": {
+        "relative": 7.78e-16,
+        "reason": "7 roundings, each within 2^-53 relatively: at most 6 times the rounding of the largest log energy: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the sums, the logarithms and the floor, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point, of two energies and of a log energy with the floor decided by the bounds; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.mel_spectrogram_thirty_two_powers_with_one_at_2_to_the_minus_1020"
+    },
+    {
+      "feature": "mfcc",
+      "data": "thirty_two_powers_with_one_at_2_to_the_minus_1020",
+      "arguments": {
+        "filterbank": {
+          "transform_size": 64,
+          "sample_rate": 44100.0,
+          "style": 0,
+          "freq_min": 20.0,
+          "freq_max": 20000.0,
+          "n_filters": 13
+        }
+      },
+      "varies": "threshold",
+      "expected": [
+        -9596.209066092873,
+        -69.40585876512547,
+        61.90063027507732,
+        -50.379765051914916,
+        36.191509225447604,
+        -20.97419892499448,
+        6.446329026921366,
+        5.813014742368866,
+        -14.56487878394718,
+        19.066297938163697,
+        -19.161104225710254,
+        15.293969717334733,
+        -8.44594961119533
+      ],
+      "tolerance": {
+        "relative": 9.33e-15,
+        "reason": "84 roundings, each within 2^-53 relatively: at most 83 times the rounding of the largest coefficient: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the sums, the logarithms and the floor, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point, of two energies and of a log energy with the floor decided by the bounds; then the cosine transform with the table of the filterbank, each angle moved by the rounding of M_PI and of its three operations and each call of cos taken as within two units in the last place of the cosine of its rounded angle (the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101 are below one unit), then the products and the sums in the library's order; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.mfcc_thirty_two_powers_with_one_at_2_to_the_minus_1020"
     },
     {
       "feature": "spectral_subband_centroids",
