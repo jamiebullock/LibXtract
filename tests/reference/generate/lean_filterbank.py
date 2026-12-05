@@ -63,6 +63,7 @@ the floor, is decided by the bounds.
 """
 
 import math
+import re
 from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal, localcontext
 from fractions import Fraction
 
@@ -70,6 +71,7 @@ from certificates import (
     DECIDE,
     FIXED_BITS,
     ROUNDING,
+    SPEC,
     Bounds,
     Carried,
     Certificates,
@@ -155,11 +157,6 @@ ENTROPIES = {
 }
 # The bounds of pi of Trigonometry.lean
 PI_BOUNDS = pi_bounds()
-# `logTwoPiBounds` of spec/XtractSpec/Filterbank.lean
-LOG_TWO_PI = (
-    Fraction(18378770664093454835606594728112328827481, 10**40),
-    Fraction(18378770664093454835606594728112376766975, 10**40),
-)
 # The decimal places of the bounds of a root, and of each gain and energy
 PLACES = 40
 PAPER = "table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101"
@@ -189,6 +186,16 @@ def outward(bounds):
     """The bounds widened outward to 40 decimal places, as `Bounds.outward`."""
     scale = 10**PLACES
     return (Fraction(math.floor(bounds[0] * scale), scale), Fraction(math.ceil(bounds[1] * scale), scale))
+
+
+def log_two_pi_bounds():
+    """The two rationals that the logarithm of 2π is between,
+    `logTwoPiBounds` of spec/XtractSpec/Filterbank.lean."""
+    text = (SPEC / "XtractSpec" / "Filterbank.lean").read_text(encoding="utf-8")
+    found = re.search(r"def logTwoPiBounds : ℚ × ℚ :=\s*\((\d+) / 10 \^ (\d+),\s*(\d+) / 10 \^ (\d+)\)", text)
+    assert found is not None
+    below, below_places, above, above_places = (int(group) for group in found.groups())
+    return Fraction(below, 10**below_places), Fraction(above, 10**above_places)
 
 
 def largest_of(a, b):
@@ -514,7 +521,7 @@ def mel_entropies(out, written, series, qs, size, rate, style, low, high, count)
             f"    {name}_fixed {DECIDE} {DECIDE}\n"
         )
     out.blocks.append(every(f"log_{name}", count, log_determinant))
-    constant = Bounds.add(LOG_TWO_PI, Bounds.exactly(1))
+    constant = Bounds.add(log_two_pi_bounds(), Bounds.exactly(1))
     entropies = [
         Bounds.add(constant, Bounds.mul(Bounds.exactly(Fraction(1, 2)), rational(log))) if passing else Bounds.exactly(0)
         for passing, log in zip(counts, logs)
