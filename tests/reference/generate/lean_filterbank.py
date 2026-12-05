@@ -1330,6 +1330,45 @@ def spectral_subband_centroids_level_record(out, written, series, qs, of, of_qs,
     out.add("spectral_subband_centroids", series, theorem, expected, True, arguments, roundings, reason, exact)
 
 
+def mmbses_record(out, written, name, series, qs, size, rate, style, low, high, count):
+    """Adds the record of the band entropies of a complex spectrum of real
+    parts then imaginary parts. Returns what the library has for the log
+    determinant of each filter, as `library_entropies` gives it."""
+    assert len(qs) == size
+    rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
+    setting, bounds = mel_entropies(out, written, series, qs, size, rate, style, low, high, count)
+    library, logs = library_entropies(qs, size, rate, style, low, high, count)
+    assert all(lo - Fraction(1, 10**40) <= c.exact <= hi + Fraction(1, 10**40) for c, (lo, hi) in zip(library, bounds))
+    expected, errors = stated_bounds([c.exact for c in library], bounds)
+    roundings = roundings_of(library, expected)
+    theorem = (
+        f"EachWithin (mmbses {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}\n"
+        f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
+        f"  mmbses_within (cs := passed_of_{setting}) (ds := determinants_of_{setting})\n"
+        f"    (ls := log_determinants_of_{setting}) rfl rfl\n"
+        f"    determinants_of_{setting}_fixed rfl\n"
+        f"    log_determinants_of_{setting}_fixed\n    {DECIDE}"
+    )
+    arguments = arguments_of(size, rate, style, low, high, count)
+    out.add("mmbses", series, theorem, expected, True, arguments, roundings, entropy_reason(roundings), False, name)
+    return logs
+
+
+def entropy_reason(roundings):
+    """Why the library's band entropies are within a number of roundings of
+    the largest of the exact ones."""
+    return (
+        f"at most {roundings} times the rounding of the largest entropy: the library's expressions carried "
+        "from the exact values, through the points of the filterbank on the mel scale, the gains, the products, "
+        "the sums and the quotients by the count of the bins, the square roots, the correlation and one less "
+        "its square, the logarithms, the floor and the constant, each call of log and of exp taken as within two "
+        f"units in the last place of its value (an assumption: the largest known errors in {PAPER}, are 0.577 "
+        "units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's "
+        "frequency with a point, of one less the square of a correlation with its threshold, of two log "
+        "determinants and of a log determinant with the floor decided by the bounds"
+    )
+
+
 def main():
     out = Certificates()
     stored = {series: out.series(series, *parts) for series, parts in SERIES.items()}
@@ -1442,37 +1481,10 @@ def main():
         script="filterbank",
     )
 
-    for name, (series, size, rate, style, low, high, count) in ENTROPIES.items():
-        qs = stored[series]
-        assert len(qs) == size
-        rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
-        setting, bounds = mel_entropies(out, written, series, qs, size, rate, style, low, high, count)
-        library, logs = library_entropies(qs, size, rate, style, low, high, count)
-        assert all(lo - Fraction(1, 10**40) <= c.exact <= hi + Fraction(1, 10**40) for c, (lo, hi) in zip(library, bounds))
+    for name, (series, *filterbank) in ENTROPIES.items():
+        logs = mmbses_record(out, written, name, series, stored[series], *filterbank)
         ranks = sum(value == "rank" for value in logs)
-        assert (logs[0] is None and ranks == 3) == (rate == 44100)
-        expected, errors = stated_bounds([c.exact for c in library], bounds)
-        roundings = roundings_of(library, expected)
-        reason = (
-            f"at most {roundings} times the rounding of the largest entropy: the library's expressions carried "
-            "from the exact values, through the points of the filterbank on the mel scale, the gains, the products, "
-            "the sums and the quotients by the count of the bins, the square roots, the correlation and one less "
-            "its square, the logarithms, the floor and the constant, each call of log and of exp taken as within two "
-            f"units in the last place of its value (an assumption: the largest known errors in {PAPER}, are 0.577 "
-            "units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's "
-            "frequency with a point, of one less the square of a correlation with its threshold, of two log "
-            "determinants and of a log determinant with the floor decided by the bounds"
-        )
-        theorem = (
-            f"EachWithin (mmbses {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}\n"
-            f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
-            f"  mmbses_within (cs := passed_of_{setting}) (ds := determinants_of_{setting})\n"
-            f"    (ls := log_determinants_of_{setting}) rfl rfl\n"
-            f"    determinants_of_{setting}_fixed rfl\n"
-            f"    log_determinants_of_{setting}_fixed\n    {DECIDE}"
-        )
-        arguments = arguments_of(size, rate, style, low, high, count)
-        out.add("mmbses", series, theorem, expected, True, arguments, roundings, reason, False, name)
+        assert (logs[0] is None and ranks == 3) == (filterbank[1] == 44100)
 
     for name, (series, *filterbank) in GAMMATONES.items():
         with out.varying(VARIES.get(name)):
