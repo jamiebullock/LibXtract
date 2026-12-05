@@ -102,7 +102,7 @@ GRID = [
     ("hann", SIGNED_256, "sign"),
     ("hann", CONSTANT_256, "constant"),
     ("hann", POSITIVE, "count_large"),
-    ("hamming", TWO_VALUES, "count_small"),
+    ("hamming", TWO_VALUES, None),
     ("hamming", POSITIVE_256, None),
     ("bartlett", POSITIVE_256, None),
     ("triangular", POSITIVE_256, None),
@@ -306,7 +306,8 @@ def main():
         xs = out.series(series, values, [], 0)
         for kind in TYPES[series]:
             assert kind not in WITH_COSINES or len(xs) == 7
-            with out.varying("count_small"):
+            # A record of another type than the builder's default varies the type with the count
+            with out.varying("count_small" if kind == "hann" else None):
                 record(kind, series, xs)
     for kind, series, varies in GRID:
         xs = out.shared(series, *SHARED[series])

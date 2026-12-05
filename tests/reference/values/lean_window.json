@@ -16,7 +16,6 @@
           "type": 1
         }
       },
-      "varies": "count_small",
       "expected": [
         0.064,
         -0.403,
@@ -66,7 +65,6 @@
           "type": 3
         }
       },
-      "varies": "count_small",
       "expected": [
         0.0,
         -0.43333333333333335,
@@ -91,7 +89,6 @@
           "type": 4
         }
       },
-      "varies": "count_small",
       "expected": [
         0.1142857142857143,
         -0.5571428571428572,
@@ -116,7 +113,6 @@
           "type": 5
         }
       },
-      "varies": "count_small",
       "expected": [
         0.0,
         -0.35100000000000003,
@@ -141,7 +137,6 @@
           "type": 6
         }
       },
-      "varies": "count_small",
       "expected": [
         0.0,
         -0.169,
@@ -166,7 +161,6 @@
           "type": 8
         }
       },
-      "varies": "count_small",
       "expected": [
         4.8e-05,
         -0.0723385,
@@ -191,7 +185,6 @@
           "type": 3
         }
       },
-      "varies": "count_small",
       "expected": [
         0.0,
         -0.08888888888888889,
@@ -219,7 +212,6 @@
           "type": 4
         }
       },
-      "varies": "count_small",
       "expected": [
         0.16999999999999998,
         -0.12000000000000001,
@@ -2111,7 +2103,6 @@
           "type": 1
         }
       },
-      "varies": "count_small",
       "expected": [
         0.1,
         -0.04
