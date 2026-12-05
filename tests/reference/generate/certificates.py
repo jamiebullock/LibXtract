@@ -39,9 +39,6 @@ TWO_UNITS = 4 * ROUNDING
 # logarithms is between, and of the two that a long rational is between
 LOGARITHM_PLACES = 25
 ARGUMENT_PLACES = 30
-# The degree of the Taylor sums by which the kernel bounds a logarithm:
-# `logDegree` of spec/XtractSpec/LogarithmBounds.lean
-LOG_DEGREE = 70
 # The binary places of the kernel's bounds over integers, `fixedBits` of
 # spec/XtractSpec/Fixed.lean, and the degree of its Taylor sums of an angle,
 # `turnDegree` of spec/XtractSpec/Trigonometry.lean
@@ -433,31 +430,6 @@ def arctangent(ratio):
         return +value
 
 
-def kernel_logarithm(value):
-    """Two fractions that have between them the two that the kernel
-    computes for the logarithm of a fraction above 0, `logBounds` of
-    spec/XtractSpec/LogarithmBounds.lean. The kernel divides the fraction by
-    2 to the power k into the range from 1/2 to 2, and its two are within
-    twice 3 to the power -70 of the logarithm of that, and as many times
-    that as k of k times the logarithm of 2. 10 to the power -60 covers the
-    70 digits of the logarithm here."""
-    assert value > 0
-    part, k = value, 0
-    while part > 2:
-        part /= 2
-        k += 1
-    while part < Fraction(1, 2):
-        part *= 2
-        k -= 1
-    # `halvings` of spec/XtractSpec/LogarithmBounds.lean
-    assert abs(k) <= value.numerator.bit_length() + value.denominator.bit_length()
-    width = 2 * (1 + abs(k)) * Fraction(1, 3**LOG_DEGREE) + Fraction(1, 10**60)
-    with localcontext() as context:
-        context.prec = 70
-        logarithm = Fraction((Decimal(value.numerator) / Decimal(value.denominator)).ln())
-    return logarithm - width, logarithm + width
-
-
 # `logGuardBits`, `logBits` and `logTerms` of spec/XtractSpec/FixedLogarithm.lean
 LOG_GUARD_BITS = 16
 LOG_BITS = FIXED_BITS + LOG_GUARD_BITS
@@ -503,6 +475,13 @@ def fixed_logarithm(bounds):
     low = log_natural(bounds[0].numerator)[0] - log_natural(bounds[0].denominator)[1]
     high = log_natural(bounds[1].numerator)[1] - log_natural(bounds[1].denominator)[0]
     return low, high
+
+
+def kernel_logarithm(value):
+    """The two fractions that the kernel computes for the logarithm of a
+    fraction above 0: `logBounds` of spec/XtractSpec/LogarithmBounds.lean."""
+    low, high = fixed_logarithm((value, value))
+    return Fraction(low, 2**FIXED_BITS), Fraction(high, 2**FIXED_BITS)
 
 
 def lean_constant(name):
