@@ -44,6 +44,12 @@ sine of 160/123 periods in the count, 0.2 times a sine of three times as
 many and 0.03 times a sine of 10.4 periods, to two places. It is there at
 256 values and at 1024, and at 256 values plus 2, where every value is above
 0, with that series times a power of two up and down.
+A feature of the period that reads a series through its normalised square
+difference, which has no result at a series of one sign, has a tone of 22
+periods in 1024 values: 0.9 times a sine of a period of 46.5 values, 0.3
+times a sine of half that period and 0.05 times a sine of a period of 170/13
+values, to two places. It is there at 1024 values, times a power of two up
+and down, and at 4096 values.
 
 A spectrum is the amplitudes of its bins, then the frequencies of the same
 bins, which are those of a transform at 44100 Hz from 0 Hz. The seeded
@@ -173,6 +179,27 @@ def wave(count, offset):
     return values
 
 
+def tone(count):
+    """`count` values of two places: three sines, of a period of 93/2 values
+    from 1/20 of a turn, of half that period from 1/10 of a turn, and of a
+    period of 170/13 values, times 0.9, 0.3 and 0.05."""
+    values = []
+    with localcontext() as context:
+        context.prec = 50
+        pi = +decimal_pi()
+        for n in range(count):
+            value = (
+                90 * sine_of_turns(Fraction(2 * n, 93) + Fraction(1, 20), pi)
+                + 30 * sine_of_turns(Fraction(4 * n, 93) + Fraction(1, 10), pi)
+                + 5 * sine_of_turns(Fraction(13 * n, 170), pi)
+            )
+            hundredths_of = value.to_integral_value()
+            # Far enough from the middle of two hundredths that the digits decide the rounding
+            assert abs(abs(value - hundredths_of) - Decimal("0.5")) > Decimal(10) ** -30
+            values.append(decimal(int(hundredths_of)))
+    return values
+
+
 POSITIVE = "positive_1024_seed_1"
 SIGNED = "signed_1024_seed_2"
 LARGE = "positive_4096_seed_3"
@@ -220,6 +247,11 @@ WAVE_UP = f"{WAVE}_times_{2**SCALE}"
 WAVE_DOWN = f"{WAVE}_over_{2**SCALE}"
 SIGNED_WAVE = "wave_256"
 LARGE_WAVE = "wave_1024"
+# A tone, whose normalised square difference has a key maximum at each period
+TONE = "tone_1024"
+TONE_UP = f"{TONE}_times_{2**SCALE}"
+TONE_DOWN = f"{TONE}_over_{2**SCALE}"
+LARGE_TONE = "tone_4096"
 
 # A series is a prefix, then a cycle taken a number of times
 SERIES = {
@@ -261,6 +293,10 @@ SERIES[WAVE_UP] = (scaled(SERIES[WAVE][0], SCALE), [], 0)
 SERIES[WAVE_DOWN] = (scaled(SERIES[WAVE][0], -SCALE), [], 0)
 SERIES[SIGNED_WAVE] = (wave(256, 0), [], 0)
 SERIES[LARGE_WAVE] = (wave(1024, 0), [], 0)
+SERIES[TONE] = (tone(1024), [], 0)
+SERIES[TONE_UP] = (scaled(SERIES[TONE][0], SCALE), [], 0)
+SERIES[TONE_DOWN] = (scaled(SERIES[TONE][0], -SCALE), [], 0)
+SERIES[LARGE_TONE] = (tone(4096), [], 0)
 
 SAMPLE_RATE = 44100
 
@@ -450,6 +486,16 @@ DERIVED = {
         WAVE,
         f"{WAVE}.map (· / 2 ^ {SCALE})",
         f"Each is the value of `{WAVE}` at its place over {2**SCALE}, which is that double.",
+    ),
+    TONE_UP: (
+        TONE,
+        f"{TONE}.map (2 ^ {SCALE} * ·)",
+        f"Each is the value of `{TONE}` at its place times {2**SCALE}, which is that double.",
+    ),
+    TONE_DOWN: (
+        TONE,
+        f"{TONE}.map (· / 2 ^ {SCALE})",
+        f"Each is the value of `{TONE}` at its place over {2**SCALE}, which is that double.",
     ),
     PEAKED_UP: (
         PEAKED,

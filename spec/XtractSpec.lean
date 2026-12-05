@@ -24,6 +24,7 @@ import XtractSpec.Flatness
 import XtractSpec.Fourier
 import XtractSpec.Fractal
 import XtractSpec.Grid
+import XtractSpec.Halves
 import XtractSpec.HarmonicProduct
 import XtractSpec.Harmonicity
 import XtractSpec.Harmonics
@@ -40,6 +41,7 @@ import XtractSpec.Median
 import XtractSpec.Moving
 import XtractSpec.Multivariate
 import XtractSpec.Norms
+import XtractSpec.Packed
 import XtractSpec.Patterns
 import XtractSpec.Peaks
 import XtractSpec.Pitch

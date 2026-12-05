@@ -2952,6 +2952,24 @@ UTEST(signal_confidence, a_highest_key_maximum_below_0_01_gives_periodicity_a_re
     ASSERT_EQ(confidence, 0.0);
 }
 
+UTEST(signal_confidence, a_highest_key_maximum_just_below_0_01_gives_mcleod_f0_and_signal_confidence_no_result)
+{
+    /* Beside the element of 1000 the NSDF at lag 2 is close to 4.999 / 500,
+     * and its only key maximum is 0.0099995 high. At 5 in the place of
+     * 4.999 it is 0.0100015 high, and a certified record has that series */
+    double data[8] = {1000.0, -1.0, 4.999, -1.0, 0.0, 0.0, 0.0, 0.0};
+    double samplerate = 44100.0;
+    double periodicity = -1.0;
+    double f0 = -1.0;
+    double confidence = -1.0;
+
+    ASSERT_EQ(xtract_periodicity(xttest_context(), data, 8, NULL, &periodicity), XTRACT_SUCCESS);
+    ASSERT_GT(periodicity, 0.00999);
+    ASSERT_LT(periodicity, 0.01);
+    ASSERT_EQ(xtract_mcleod_f0(xttest_context(), data, 8, &samplerate, &f0), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_signal_confidence(xttest_context(), data, 8, NULL, &confidence), XTRACT_NO_RESULT);
+}
+
 UTEST(signal_confidence, n_zero_argument_error)
 {
     double data[] = {1.0};

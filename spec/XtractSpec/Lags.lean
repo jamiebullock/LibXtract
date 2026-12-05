@@ -3,6 +3,7 @@
  - SPDX-FileCopyrightText: 2026 Jamie Bullock
  - SPDX-License-Identifier: Zlib
  -/
+import XtractSpec.Packed
 import XtractSpec.Temporal
 
 /-!
@@ -224,6 +225,22 @@ theorem autocorrelation_cast_whole (xs : List ℚ) (K : ℕ)
   simp only [Function.comp, List.length_map]
   push_cast
   ring
+
+/-- The autocorrelation of doubles that are each a whole number over `K`, from one product of
+two integers: the numerators of the doubles times `K`, at most `M` in magnitude, packed at a
+half base `H` above the count of the values times `M` squared (`Packed.lean`). -/
+theorem autocorrelation_cast_packed (xs : List ℚ) (K depth : ℕ) {H M : ℤ}
+    (fits : xs.length ≤ 2 ^ depth)
+    (whole : xs = (xs.map fun x : ℚ => (x * K).num).map fun X : ℤ => (X : ℚ) / K)
+    (hM : ∀ X ∈ xs.map (fun x : ℚ => (x * K).num), |X| ≤ M)
+    (hH : (xs.length : ℤ) * (M * M) < H) :
+    autocorrelation (xs.map (↑) : List ℝ) =
+      ((lagSumsPacked H depth (xs.map fun x : ℚ => (x * K).num)).map
+        fun S : ℤ => ((S, (K : ℤ) ^ 2 * (xs.length : ℤ)) : ℤ × ℤ)).map
+          fun value => (value.1 : ℝ) / value.2 := by
+  rw [autocorrelation_cast_whole xs K whole, ← lagSums_eq_packed _ (by rwa [List.length_map]) hM
+    (by rwa [List.length_map])]
+  rfl
 
 /-- The squared differences of doubles that are each a whole number over `K`, from the sums of
 the squared differences of the numerators of the doubles times `K`. -/

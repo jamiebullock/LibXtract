@@ -645,6 +645,42 @@ def fixed_dct_bounds(xs):
     return [(Fraction(real[0], scale), Fraction(real[1], scale)) for real, _ in products]
 
 
+def whole_numbers(xs):
+    """The power of two that every double is a whole number over, and the
+    whole numbers."""
+    power = max(x.denominator.bit_length() - 1 for x in xs)
+    return power, [int(x * 2**power) for x in xs]
+
+
+def packed(values, base):
+    """The integer whose digits in the base are the values, lowest first."""
+    total = 0
+    for value in reversed(values):
+        total = value + base * total
+    return total
+
+
+def half_base_bits(wholes):
+    """The bits of the largest magnitude, and those of a half base above the
+    count of the values times the square of two to those bits."""
+    bits = max(abs(whole) for whole in wholes).bit_length()
+    return bits, len(wholes).bit_length() + 2 * bits
+
+
+def lag_sums(wholes):
+    """The sum at every lag of the products of each whole number and the one
+    that lag after it, as `lagSumsPacked` of spec/XtractSpec/Packed.lean
+    gives them: the digits of one product of two integers."""
+    n = len(wholes)
+    half = 2 ** half_base_bits(wholes)[1]
+    product = packed(wholes[::-1], 2 * half) * packed(wholes, 2 * half) + packed([half] * (2 * n), 2 * half)
+    digits = []
+    for _ in range(2 * n):
+        product, digit = divmod(product, 2 * half)
+        digits.append(digit)
+    return [digit - half for digit in digits[n - 1 : 2 * n - 1]]
+
+
 def kernel_logarithm_ten(argument):
     """Two fractions that have between them the two that the kernel
     computes for the logarithm to base 10 of a number between the two

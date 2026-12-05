@@ -3,9 +3,9 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes four series, the periodicity, the signal confidence and the McLeod
-fundamental frequency of each, and a theorem for every value that Lean
-checks.
+"""Writes five series, the periodicity, the signal confidence and the McLeod
+fundamental frequency of each and of four series of lean_series.py, and a
+theorem for every value that Lean checks.
 
 usage: lean_mcleod.py
 
@@ -28,7 +28,22 @@ signal confidence is not the periodicity. The third repeats 1, 0, -1, 0
 eight times: every product at an odd lag has a factor 0, so the NSDF is 0
 there by the floor, and each run is one lag. The fourth has 41 values of one
 place, a sum of two sines of periods 10.7 and 10.7/3 rounded: its last run
-is still rising at the lag before the last and has no key maximum.
+is still rising at the lag before the last and has no key maximum. The fifth
+has 1000, then -1, 5 and -1, then four zeros: beside the 1000 the NSDF at a
+lag is close to the value at that place over 500, so lag 2 is its only key
+maximum, with a height just above the 1/100 below which the signal
+confidence and the fundamental frequency have no result.
+
+The series of lean_series.py are a tone of 1024 values, which is the record
+of each feature that varies nothing, that tone times a power of two up and
+down, and the tone at 4096 values. A series of one sign has no record: its
+NSDF is above zero at every lag, so no run starts and no feature has a
+result. At those lengths Lean takes the NSDF in whole numbers, each double a
+whole number over one power of two: the sums of the products at every lag
+are the digits of one product of two integers, and the sums of the squares
+are differences of the sums of the squares from each place. `nsdf_whole`
+here is the same arithmetic, and the script asserts that it gives the NSDF
+of the definition at every series of up to 1024 values.
 
 The library computes the NSDF by its transform, whose cosines are no
 rationals. Its tolerance is the bound that transform_bound.cpp carries
@@ -51,12 +66,24 @@ three platforms check.
 import math
 from fractions import Fraction
 
-from certificates import ROUNDING, Certificates, cast, transform_bounds
+from certificates import (
+    DECIDE,
+    ROUNDING,
+    Certificates,
+    cast,
+    half_base_bits,
+    lag_sums,
+    transform_bounds,
+    whole_numbers,
+)
+from lean_series import LARGE_TONE, TONE, TONE_DOWN, TONE_UP
+from lean_series import SERIES as SHARED
 
 SUBHARMONIC = "forty_eight_hundredths_of_periods_7_3_and_14_6"
 FIRST_NOT_HIGHEST = "forty_eight_hundredths_of_periods_9_3_and_18_6"
 FLOOR = "ones_and_zeros_of_period_4"
 CUT = "forty_one_tenths_of_period_10_7"
+THRESHOLD = "one_key_maximum_just_above_a_hundredth"
 # A series is a prefix, then a cycle taken a number of times, and the sample
 # rate of its fundamental frequency
 SERIES = {
@@ -101,6 +128,15 @@ SERIES = {
         ),
         44100,
     ),
+    THRESHOLD: ((["1000", "-1", "5", "-1"], ["0"], 4), 44100),
+}
+# The series of lean_series.py, what the record at each varies, and the sample
+# rate of its fundamental frequency
+GRID = {
+    TONE: ("nothing", 44100),
+    TONE_UP: ("level_up", 44100),
+    TONE_DOWN: ("level_down", 44100),
+    LARGE_TONE: ("count_large", 44100),
 }
 EPSILON = Fraction(1, 2**52)
 
@@ -115,6 +151,24 @@ def nsdf(xs):
         product = sum(a * b for a, b in pairs)
         squares = sum(a * a + b * b for a, b in pairs)
         values.append(2 * product / squares if squares > 0 and abs(product) > floor else Fraction(0))
+    return values
+
+
+def nsdf_whole(xs):
+    """The NSDF at each lag from 0 to the last, as `nsdfWhole` of
+    spec/XtractSpec/McLeod.lean gives it."""
+    n = len(xs)
+    _, wholes = whole_numbers(xs)
+    squares_from = [0]
+    for whole in reversed(wholes):
+        squares_from.append(whole * whole + squares_from[-1])
+    squares_from.reverse()
+    total = squares_from[0]
+    values = []
+    for lag, product in enumerate(lag_sums(wholes)[: min(n // 2 + 1, n - 1) + 1]):
+        squares = squares_from[lag] + (total - squares_from[n - lag])
+        kept = squares > 0 and 4 * n * total < 2**52 * abs(product)
+        values.append(Fraction(2 * product, squares) if kept else Fraction(0))
     return values
 
 
@@ -187,11 +241,20 @@ def main():
     doubles = {}
     for series, ((prefix, cycle, repeats), _) in SERIES.items():
         doubles[series] = out.series(series, prefix, cycle, repeats)
+    for series in GRID:
+        doubles[series] = out.shared(series, *SHARED[series])
     longest = max(len(xs) for xs in doubles.values())
+    rates = {series: sample_rate for series, (_, sample_rate) in SERIES.items()}
+    rates.update({series: sample_rate for series, (_, sample_rate) in GRID.items()})
+    varies = {series: "count_small" for series in SERIES}
+    varies.update({series: varied for series, (varied, _) in GRID.items()})
+    # The features that have no result below the threshold of the fifth series
+    thresholded = ["signal_confidence", "mcleod_f0"]
 
-    for series, (_, sample_rate) in SERIES.items():
+    for series, sample_rate in rates.items():
         xs = doubles[series]
-        ns = nsdf(xs)
+        ns = nsdf_whole(xs)
+        assert len(xs) > 1024 or ns == nsdf(xs)
         keys = key_maxima(ns)
         lag = pitch_lag(ns)
         heights = [peak_height(ns, key) for key in keys]
@@ -207,39 +270,53 @@ def main():
             products = [sum(a * b for a, b in zip(xs, xs[odd:])) for odd in range(1, len(ns), 2)]
             assert all(product == 0 for product in products) and all(ns[odd] == 0 for odd in range(1, len(ns), 2))
             assert keys == list(range(4, len(ns) - 1, 4)) and lag == 4
-        else:
+        elif series == THRESHOLD:
+            assert len(keys) == 1 and Fraction(1, 100) <= heights[0] < Fraction(1001, 100000)
+        elif series == CUT:
             starts = run_starts(ns)
             assert len(xs) % 2 == 1 and len(starts) == len(keys) + 1
             assert cut_off(ns, largest_of_run(ns, starts[-1]))
+        else:
+            # A key maximum a period, the first of them taken and below the highest
+            assert min(xs) < 0 < max(xs) and len(keys) == len(xs) // 93 and lag == keys[0]
+            assert heights[0] < max(heights)
 
         values = {
             "periodicity": highest_key_height(ns),
             "signal_confidence": peak_height(ns, lag),
             "mcleod_f0": sample_rate / (lag + peak_offset(ns, lag)),
         }
-        calls = {
-            "periodicity": (f"periodicity ({series}.map (↑) : List ℝ)", "periodicity_cast _", None),
-            "signal_confidence": (f"signalConfidence ({series}.map (↑) : List ℝ)", "signalConfidence_cast _", None),
-            "mcleod_f0": (
-                f"mcleodF0 ({series}.map (↑) : List ℝ) {cast(sample_rate)}",
-                "mcleodF0_cast _ _",
-                {"sample_rate": sample_rate},
-            ),
+        lemmas = {
+            "periodicity": "periodicity_cast _",
+            "signal_confidence": "signalConfidence_cast _",
+            "mcleod_f0": "mcleodF0_cast _ _",
         }
-        for feature, (call, lemma, arguments) in calls.items():
+        if series in GRID:
+            power, wholes = whole_numbers(xs)
+            bits, half_bits = half_base_bits(wholes)
+            # The lists are packed and the NSDF is read by halves of this depth
+            depth = (len(xs) - 1).bit_length()
+            given = f"_ (2 ^ {power}) {depth}"
+            closing = f"(H := 2 ^ {half_bits}) (M := 2 ^ {bits}) (by norm_num) " + " ".join([DECIDE] * 5)
+            lemmas = {
+                "periodicity": f"periodicity_cast_whole {given} {closing}",
+                "signal_confidence": f"signalConfidence_cast_whole {given} {closing}",
+                "mcleod_f0": f"mcleodF0_cast_whole {given} _ {closing}",
+            }
+        calls = {
+            "periodicity": (f"periodicity ({series}.map (↑) : List ℝ)", None),
+            "signal_confidence": (f"signalConfidence ({series}.map (↑) : List ℝ)", None),
+            "mcleod_f0": (f"mcleodF0 ({series}.map (↑) : List ℝ) {cast(sample_rate)}", {"sample_rate": sample_rate}),
+        }
+        for feature, (call, arguments) in calls.items():
+            lemma = lemmas[feature]
             exact = values[feature]
             computed = transform_bounds(feature, xs, longest, sample_rate if feature == "mcleod_f0" else None)
             assert len(computed) == 1
             value, bound = computed[0]
             assert abs(value - exact) <= bound
             roundings = math.ceil(bound / (ROUNDING * abs(exact)))
-            out.rational(
-                feature,
-                series,
-                call,
-                lemma,
-                exact,
-                roundings,
+            reason = (
                 f"at most {roundings} times the rounding of the result: the most that the library's operations can "
                 f"move it, which tests/reference/generate/transform_bound.cpp carries through them, the series "
                 f"scaled by a power of two, its transform padded to a power of two by Ooura's file compiled on a "
@@ -249,9 +326,11 @@ def main():
                 f"takes; each call of cos, sin and atan that makes the tables is taken as within two units in the "
                 f"last place of its value (an assumption: the largest known errors of the three in table 3 of "
                 f"Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library "
-                f"promises a bound)",
-                arguments,
+                f"promises a bound)"
             )
+            varied = "threshold" if series == THRESHOLD and feature in thresholded else varies[series]
+            with out.varying(varied):
+                out.rational(feature, series, call, lemma, exact, roundings, reason, arguments)
 
     out.store("mcleod", "McLeod", ["McLeod"], "the period of a series by its normalised square difference")
 
