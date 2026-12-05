@@ -281,18 +281,22 @@ int xtract_cooccurrence_matrix(xtract_context *ctx, const double *data, const in
 }
 
 /* The rows of a co-occurrence matrix of N elements and the sum of its values,
- * with 0 rows when N is not a perfect square */
+ * with 0 rows when N is not a perfect square or a value is below 0 */
 static int cooccurrence_rows(const double *data, const int N, double *total)
 {
     const int rows = xtract_matrix_rows(N);
     double sum = 0.0;
+    int below_zero = 0;
     int n;
 
     for (n = 0; n < rows * rows; n++)
+    {
+        below_zero |= data[n] < 0.0;
         sum += data[n];
+    }
     *total = sum;
 
-    return rows;
+    return below_zero ? 0 : rows;
 }
 
 int xtract_cooccurrence_contrast(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)

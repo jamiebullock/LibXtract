@@ -741,6 +741,21 @@ UTEST(cooccurrence_statistics, do_not_change_when_the_matrix_is_scaled)
     }
 }
 
+UTEST(cooccurrence_statistics, argument_error_for_a_value_below_zero)
+{
+    /* The values sum to more than 0 */
+    double matrix[] = {0.5, -0.25, 0.25, 0.5};
+    double result;
+    int k;
+
+    for (k = 0; k < 4; k++)
+    {
+        result = -1.0;
+        ASSERT_EQ(STATISTICS[k](NULL, matrix, 4, NULL, &result), XTRACT_ARGUMENT_ERROR);
+        ASSERT_EQ(result, 0.0);
+    }
+}
+
 UTEST(cooccurrence_statistics, pairs_always_at_the_same_level)
 {
     double diagonal[] = {0.5, 0.0, 0.0, 0.0, 0.25, 0.0, 0.0, 0.0, 0.25};
