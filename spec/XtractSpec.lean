@@ -90,6 +90,7 @@ import XtractSpec.Records.LogSpectrumLarge
 import XtractSpec.Records.Logarithm
 import XtractSpec.Records.Loudness
 import XtractSpec.Records.McLeod
+import XtractSpec.Records.MelSpectrogram
 import XtractSpec.Records.Moving
 import XtractSpec.Records.MovingLarge
 import XtractSpec.Records.Multivariate

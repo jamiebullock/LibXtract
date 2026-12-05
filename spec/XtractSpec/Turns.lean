@@ -105,6 +105,31 @@ theorem fixedTurns_hold (count : ℕ) :
   rw [powersFrom_mul, List.forall₂_map_left_iff] at powers
   simpa only [one_mul, fixedTurns] using powers
 
+/-- The integers either side of the cosine of each part of a turn of the count. -/
+def fixedCosines (count : ℕ) : List FixedBounds :=
+  (fixedTurns count).map fun z => z.1
+
+/-- A list that the integers of the cosines of a count are holds each cosine. -/
+theorem fixedCosines_of_eq {count : ℕ} {table : List FixedBounds}
+    (h : fixedCosines count = table) :
+    List.Forall₂ (fun (k : ℕ) (b : FixedBounds) => Fixed (Real.cos (2 * Real.pi * k / count)) b)
+      (List.range count) table := by
+  subst h
+  rw [fixedCosines, List.forall₂_map_right_iff]
+  refine (fixedTurns_hold count).imp fun k b h => ?_
+  rw [← turnRoot_pow_re]
+  exact h.1
+
+theorem fixed_of_table {f : ℕ → ℝ} {table : List FixedBounds} {count : ℕ}
+    (h : List.Forall₂ (fun (k : ℕ) (b : FixedBounds) => Fixed (f k) b) (List.range count) table)
+    {k : ℕ} (hk : k < count) : Fixed (f k) (table.getD k (0, 0)) := by
+  have lengths := h.length_eq
+  rw [List.length_range] at lengths
+  have pointwise := List.forall₂_iff_get.mp h
+  have entry := pointwise.2 k (by simpa using hk) (by omega)
+  rw [List.getD_eq_getElem _ _ (show k < table.length by omega)]
+  simpa using entry
+
 /-- Two rationals either side of the cosine of each part of a turn of the count. -/
 def turnCosines (count : ℕ) : List (ℚ × ℚ) :=
   (fixedTurns count).map fun z => z.1.toRat

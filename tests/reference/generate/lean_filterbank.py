@@ -20,6 +20,12 @@ last place of the value of the feature's definition at its place. This
 script only proposes the values; run `lake build` in spec to have them
 checked.
 
+The records of mel_spectrogram and of mfcc at a typical and at a large count
+of bins take two series of lean_series.py as the bins of a transform of
+twice their count, through 40 filters. Their values go to
+../values/lean_mel_spectrogram.json and their theorems to
+spec/XtractSpec/Records/MelSpectrogram.lean.
+
 A point of the filterbank is 700 times one less than a root of a product of
 powers of two rationals. The script writes two decimals of 40 places for
 each root, whose powers the kernel compares with the product, and repeats
@@ -30,6 +36,16 @@ takes the logarithm of a fraction from the Taylor enclosures of degree 70 of
 the logarithm of the fraction divided by 2 to a power k into the range from
 1/2 to 2, and of the logarithm of 2 times k, each within twice 3 to the
 power -70 of its value, which the script allows for.
+
+For mel_spectrogram and mfcc that arithmetic is over natural numbers at the
+scale of `Fixed.lean`. The script writes the integers either side of each
+energy and of each log energy, with a theorem for each filter that its
+energy is between the first and one that its log energy is between the
+second, and the theorem of a record cites those. A filter's energy takes the
+gains of the bins from the first whose frequency can be above its lower
+point to the last whose frequency can be below its upper point. The cosine
+transform of mfcc is over the integers either side of each log energy and
+of each cosine.
 
 Two records have the default settings for a transform of 64 points at
 44100 Hz, one of each style: its bins are 689 Hz apart, so the first filter
@@ -53,6 +69,7 @@ from fractions import Fraction
 
 from certificates import (
     DECIDE,
+    FIXED_BITS,
     ROUNDING,
     Bounds,
     Carried,
@@ -61,15 +78,23 @@ from certificates import (
     constant,
     decimal_pi,
     exponential_of,
+    fixed_bounds,
+    fixed_product,
     kernel_logarithm,
     lean,
     logarithm_of,
+    natural_bounds,
+    natural_difference,
+    natural_product,
+    natural_reciprocal,
     pairs,
     pi_bounds,
     square_root_of,
 )
 from lean_dct import exact_cosines, library_cosine
 from lean_fourier import stated_bounds
+from lean_series import LARGE, POSITIVE
+from lean_series import SERIES as SHARED
 
 POWERS = "thirty_two_powers_for_the_mel_filterbank"
 BINS_AT_44100 = "thirty_two_amplitudes_and_bins_at_44100_hz"
@@ -112,6 +137,13 @@ CEPSTRA = {
     "mfcc_of_equal_gain_at_44100_hz": (POWERS, 64, 44100, 0, 20, 20000, 13),
     "mfcc_of_six_filters_at_16000_hz": (POWERS, 64, 16000, 1, 0, 8000, 6),
 }
+# The series of lean_series.py that mel_spectrogram and mfcc have a record
+# at, as the bins of a transform of twice their count at this sample rate,
+# with the lowest and the highest frequency and the count of filters of the
+# filterbank
+SIZED = (POSITIVE, LARGE)
+SIZED_RATE = 44100
+SIZED_FILTERS = (20, 20000, 40)
 # The records of spectral_subband_centroids, as those of mel_spectrogram
 SUBBANDS = {
     "spectral_subband_centroids_of_equal_gain_at_44100_hz": (BINS_AT_44100, 64, 44100, 0, 20, 20000, 13),
@@ -203,6 +235,151 @@ def gain_bounds(points, style, size, rate, count):
             row.append(outward(Bounds.mul(height, largest_of(Bounds.exactly(0), least_of(rising, falling)))))
         rows.append(row)
     return rows
+
+
+def passed(gains, values):
+    """`passedNat` of spec/XtractSpec/Filterbank.lean: the bounds of the sum
+    of each gain times the larger of its value and 0."""
+    below, above = 0, 0
+    for gain, value in zip(gains, values):
+        if gain != (0, 0):
+            term = natural_product(gain, natural_bounds(value))
+            below, above = below + term[0], above + term[1]
+    return below, above
+
+
+def triangle_energies(points, style, size, rate, count, xs):
+    """For each filter, the integers either side of the energy that it
+    passes of `xs`, the first bin whose gain the kernel takes and the bin
+    after the last: `energyFixed` of `triangleRowNat` of
+    spec/XtractSpec/Filterbank.lean, by the same arithmetic. The bins before
+    the first are at most the lower point of the filter and those from the
+    last are at least its upper point, which `TriangleRowCertificate`
+    checks."""
+    half = size // 2
+    assert len(xs) == half
+    fixed = [fixed_bounds(point) for point in points]
+    # `pointNat` takes the integers as natural numbers
+    assert all(below >= 0 for below, _ in fixed)
+    assert fixed[0][1] <= fixed[2][0]
+    frequencies = [natural_bounds(Fraction(k) * rate / size) for k in range(half)]
+    result = []
+    for n in range(count):
+        lower, centre, upper = fixed[n], fixed[n + 1], fixed[n + 2]
+        assert lower[1] < centre[0] and centre[1] < upper[0]
+        first = 0
+        while first < half and frequencies[first][1] <= lower[0]:
+            first += 1
+        last = first
+        while last < half and upper[1] > frequencies[last][0]:
+            last += 1
+        height = natural_bounds(Fraction(1))
+        if style == 1:
+            height = natural_product(
+                natural_difference(fixed[2], fixed[0]), natural_reciprocal(natural_difference(upper, lower))
+            )
+        rise = natural_reciprocal(natural_difference(centre, lower))
+        fall = natural_reciprocal(natural_difference(upper, centre))
+        gains = []
+        for k in range(first, last):
+            rising = natural_product(natural_difference(frequencies[k], lower), rise)
+            falling = natural_product(natural_difference(upper, frequencies[k]), fall)
+            gains.append(natural_product(height, (min(rising[0], falling[0]), min(rising[1], falling[1]))))
+        above_zero = passed(gains, xs[first:last])
+        below_zero = passed(gains, [-x for x in xs[first:last]])
+        result.append(((above_zero[0] - below_zero[1], above_zero[1] - below_zero[0]), first, last))
+    return result
+
+
+def whole(value):
+    """A whole number as part of a Lean name."""
+    assert value.denominator == 1 and value >= 0
+    return f"{value.numerator}"
+
+
+def mel_energies(out, written, series, xs, size, rate, style, low, high, count):
+    """Writes, once for a filterbank, the bounds of the roots of its points
+    with the theorem that they are, and once for a series and a filterbank
+    the integers either side of each energy, a theorem for each filter that
+    its energy is between them and one for them all, then the same for the
+    integers either side of each log energy. Returns the name of the list
+    of the energies and the integers of each log energy."""
+    key = (series, size, rate, style, low, high, count)
+    if key in written:
+        return written[key]
+    bank = f"{count}_mel_filters_from_{whole(low)}_hz_to_{whole(high)}_hz"
+    roots = roots_of(low, high, count + 1)
+    if bank not in written:
+        written[bank] = True
+        out.blocks.append(
+            f"/-- Two rationals either side of the root that each point of {count} mel filters from {lean(low)} Hz\n"
+            f"to {lean(high)} Hz is 700 times one less than. -/\n"
+            f"def roots_of_{bank} : List (ℚ × ℚ) :=\n  {pairs_of(roots)}\n"
+        )
+        out.blocks.append(
+            f"theorem points_of_{bank} :\n"
+            f"    ∀ i < {count} + 2, FixedNat (melPoint {cast(low)} {cast(high)} ({count} + 1) i)\n"
+            f"      (pointNat roots_of_{bank} i) :=\n"
+            f"  fixedNat_melPoints {DECIDE} {DECIDE} {DECIDE} {DECIDE}\n"
+        )
+    points = [(700 * (lo - 1), 700 * (hi - 1)) for lo, hi in roots]
+    energies = triangle_energies(points, style, size, rate, count, xs)
+    # The first filter of the transform of 64 points at 44100 Hz passes no bin
+    assert (sum(energy == (0, 0) for energy, _, _ in energies) == 1) == (rate == 44100 and size == 64)
+    name = f"energies_of_{series}_through_{bank}_of_style_{style}_at_{size}_points_and_{whole(rate)}_hz"
+    rows = ",\n    ".join(f"({below}, {above})" for (below, above), _, _ in energies)
+    out.blocks.append(
+        f"/-- The integers either side of the energy, at the scale of `Fixed.lean`, that each of {count} mel\n"
+        f"filters of style {style} from {lean(low)} Hz to {lean(high)} Hz passes of `{series}`, for a transform\n"
+        f"of {size} points at {lean(rate)} Hz. -/\n"
+        f"def {name} : List FixedBounds :=\n  [{rows}]\n"
+    )
+
+    def energy(n):
+        return (
+            f"Fixed (melEnergy {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count} {n}\n"
+            f"      ({series}.map (↑) : List ℝ))\n    ({name}.getD {n} (0, 0))"
+        )
+
+    limit = out.limits.get(series, "")
+    for n, (_, first, last) in enumerate(energies):
+        out.blocks.append(
+            f"{limit}theorem {name}_{n} :\n    {energy(n)} :=\n"
+            f"  fixed_eq (melEnergy_fixed (first := {first}) (last := {last}) points_of_{bank} {DECIDE})\n"
+            f"    {DECIDE}\n"
+        )
+    proof = "below_zero"
+    for n in range(count):
+        proof = f"(below_succ {proof}\n    {name}_{n})"
+    out.blocks.append(f"theorem {name}_fixed :\n    ∀ n < {count}, {energy('n')} :=\n  {proof[1:-1]}\n")
+    scale = 2**FIXED_BITS
+    logs = [
+        fixed_bounds(bounds)
+        for bounds in log_bounds([(Fraction(below, scale), Fraction(above, scale)) for (below, above), _, _ in energies])
+    ]
+    rows = ",\n    ".join(f"({below}, {above})" for below, above in logs)
+    out.blocks.append(
+        f"/-- The integers either side of each log energy of `{series}` through the same filters. -/\n"
+        f"def log_{name} : List FixedBounds :=\n  [{rows}]\n"
+    )
+
+    def log_energy(n):
+        return (
+            f"Fixed ((melSpectrogram {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}\n"
+            f"      ({series}.map (↑) : List ℝ)).getD {n} 0)\n    (log_{name}.getD {n} (0, 0))"
+        )
+
+    for n in range(count):
+        out.blocks.append(
+            f"theorem log_{name}_{n} :\n    {log_energy(n)} :=\n"
+            f"  melSpectrogram_fixed_at (bounds := {name}) rfl {name}_fixed {DECIDE} {DECIDE}\n"
+        )
+    proof = "below_zero"
+    for n in range(count):
+        proof = f"(below_succ {proof}\n    log_{name}_{n})"
+    out.blocks.append(f"theorem log_{name}_fixed :\n    ∀ n < {count}, {log_energy('n')} :=\n  {proof[1:-1]}\n")
+    written[key] = name, logs
+    return written[key]
 
 
 def log_bounds(energies):
@@ -303,21 +480,17 @@ def arguments_of(size, rate, style, low, high, count):
     }
 
 
-def mel_parts(xs, size, rate, style, low, high, count):
-    """The bounds of each root, the bounds of each energy and of each log
-    energy that the kernel computes, and the library's log energies."""
-    assert len(xs) == size // 2
-    roots = roots_of(low, high, count + 1)
-    points = [(700 * (lo - 1), 700 * (hi - 1)) for lo, hi in roots]
-    assert all(points[i][1] < points[i + 1][0] for i in range(count + 1))
-    gains = gain_bounds(points, style, size, rate, count)
-    energies = [outward(Bounds.sum([Bounds.mul(g, Bounds.exactly(x)) for g, x in zip(row, xs)])) for row in gains]
-    bounds = log_bounds(energies)
+def mel_parts(out, written, series, xs, size, rate, style, low, high, count):
+    """The name of the list of the bounds of the energies, the integers
+    either side of each log energy and the rationals that they stand for,
+    and the library's log energies."""
+    name, logs = mel_energies(out, written, series, xs, size, rate, style, low, high, count)
+    scale = 2**FIXED_BITS
+    bounds = [(Fraction(below, scale), Fraction(above, scale)) for below, above in logs]
     library = library_log_energies(xs, library_gains(size, rate, style, low, high, count))
     # The exact log energies to 50 digits are between the bounds that the kernel computes
     assert all(lo - Fraction(1, 10**45) <= c.exact <= hi + Fraction(1, 10**45) for c, (lo, hi) in zip(library, bounds))
-    assert (sum(energy == (0, 0) for energy in energies) == 1) == (rate == 44100)
-    return roots, bounds, library
+    return name, logs, bounds, library
 
 
 def roundings_of(library, expected):
@@ -515,6 +688,29 @@ def cepstral_parts(bounds, library, table, cosines, count):
     return coefficients, exact, computed
 
 
+def fixed_cepstral_parts(logs, library, table, cosines, count):
+    """The two rationals either side of each coefficient of the cosine
+    transform of the log energies that the kernel computes from the
+    integers either side of each, `dctFixedOf` of spec/XtractSpec/Dct.lean
+    by the same arithmetic, its exact value and the library's."""
+    turns = 4 * count
+    scale = 2**FIXED_BITS
+    coefficients = []
+    for k in range(count):
+        terms = [fixed_product(b, table[k * (2 * n + 1) % turns]) for n, b in enumerate(logs)]
+        coefficients.append((Fraction(sum(t[0] for t in terms), scale), Fraction(sum(t[1] for t in terms), scale)))
+    exact = [sum(c.exact * cosines[k * (2 * n + 1) % turns] for n, c in enumerate(library)) for k in range(count)]
+    computed = []
+    for k in range(count):
+        total = Carried(0)
+        for n, logarithm in enumerate(library):
+            total = total + logarithm * library_cosine(k, n, count, cosines)
+        computed.append(total)
+    assert all(abs(c.exact - value) <= Fraction(1, 10**40) for c, value in zip(computed, exact))
+    assert all(lo - Fraction(1, 10**40) <= value <= hi + Fraction(1, 10**40) for value, (lo, hi) in zip(exact, coefficients))
+    return coefficients, exact, computed
+
+
 def gammatone_arguments(size, rate, low, high, count):
     return {
         "filterbank": {
@@ -527,49 +723,77 @@ def gammatone_arguments(size, rate, low, high, count):
     }
 
 
+def mel_spectrogram_record(out, written, name, series, xs, size, rate, style, low, high, count):
+    """Adds the record of the log energies of the series through the mel
+    filterbank."""
+    rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
+    energies, _, bounds, library = mel_parts(out, written, series, xs, size, rate, style, low, high, count)
+    expected, errors = stated_bounds([c.exact for c in library], bounds)
+    roundings = roundings_of(library, expected)
+    reason = (
+        f"at most {roundings} times the rounding of the largest log energy: the library's expressions carried "
+        f"from the exact values, through {MEL}"
+    )
+    theorem = (
+        f"EachWithin (melSpectrogram {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}\n"
+        f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
+        f"  melSpectrogram_within (ls := log_{energies}) rfl\n    log_{energies}_fixed\n    {DECIDE}"
+    )
+    arguments = arguments_of(size, rate, style, low, high, count)
+    out.add("mel_spectrogram", series, theorem, expected, True, arguments, roundings, reason, False, name)
+
+
+def mfcc_record(out, written, name, series, xs, size, rate, style, low, high, count):
+    """Adds the record of the cepstral coefficients of the series through
+    the mel filterbank."""
+    rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
+    energies, logs, _, library = mel_parts(out, written, series, xs, size, rate, style, low, high, count)
+    turns = 4 * count
+    cosines = exact_cosines(turns)
+    table, proof = out.fixed_cosines("mfcc", turns)
+    coefficients, exact, computed = fixed_cepstral_parts(logs, library, table, cosines, count)
+    expected, errors = stated_bounds(exact, coefficients)
+    roundings = roundings_of(computed, expected)
+    reason = (
+        f"at most {roundings} times the rounding of the largest coefficient: the library's expressions carried "
+        f"from the exact values, through {MEL}; then {TRANSFORM}"
+    )
+    theorem = (
+        f"EachWithin (mfcc {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}\n"
+        f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
+        f"  mfcc_within (bounds := {energies}) (ls := log_{energies}) rfl\n    {energies}_fixed rfl\n"
+        f"    log_{energies}_fixed\n    {proof}\n    {DECIDE}"
+    )
+    arguments = arguments_of(size, rate, style, low, high, count)
+    out.add("mfcc", series, theorem, expected, True, arguments, roundings, reason, False, name)
+
+
 def main():
     out = Certificates()
     stored = {series: out.series(series, *parts) for series, parts in SERIES.items()}
+    written = {}
 
-    for name, (series, size, rate, style, low, high, count) in RECORDS.items():
-        rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
-        roots, bounds, library = mel_parts(stored[series], size, rate, style, low, high, count)
-        expected, errors = stated_bounds([c.exact for c in library], bounds)
-        roundings = roundings_of(library, expected)
-        reason = (
-            f"at most {roundings} times the rounding of the largest log energy: the library's expressions carried "
-            f"from the exact values, through {MEL}"
-        )
-        theorem = (
-            f"EachWithin (melSpectrogram {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}\n"
-            f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
-            f"  melSpectrogram_within (roots := {pairs_of(roots)})\n"
-            f"    {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE}"
-        )
-        arguments = arguments_of(size, rate, style, low, high, count)
-        out.add("mel_spectrogram", series, theorem, expected, True, arguments, roundings, reason, False, name)
+    for name, (series, *filterbank) in RECORDS.items():
+        mel_spectrogram_record(out, written, name, series, stored[series], *filterbank)
 
-    for name, (series, size, rate, style, low, high, count) in CEPSTRA.items():
-        rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
-        roots, bounds, library = mel_parts(stored[series], size, rate, style, low, high, count)
-        turns = 4 * count
-        cosines = exact_cosines(turns)
-        table, proof = out.turn("mfcc", turns, sines=False)[::2]
-        coefficients, exact, computed = cepstral_parts(bounds, library, table, cosines, count)
-        expected, errors = stated_bounds(exact, coefficients)
-        roundings = roundings_of(computed, expected)
-        reason = (
-            f"at most {roundings} times the rounding of the largest coefficient: the library's expressions carried "
-            f"from the exact values, through {MEL}; then {TRANSFORM}"
-        )
-        theorem = (
-            f"EachWithin (mfcc {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}\n"
-            f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
-            f"  mfcc_within (roots := {pairs_of(roots)})\n"
-            f"    {DECIDE} {DECIDE} {DECIDE} {DECIDE}\n    {proof}\n    {DECIDE}"
-        )
-        arguments = arguments_of(size, rate, style, low, high, count)
-        out.add("mfcc", series, theorem, expected, True, arguments, roundings, reason, False, name)
+    for name, (series, *filterbank) in CEPSTRA.items():
+        mfcc_record(out, written, name, series, stored[series], *filterbank)
+
+    sized = Certificates()
+    written = {}
+    for series in SIZED:
+        xs = sized.shared(series, *SHARED[series])
+        filterbank = (2 * len(xs), SIZED_RATE, 0, *SIZED_FILTERS)
+        mel_spectrogram_record(sized, written, None, series, xs, *filterbank)
+        mfcc_record(sized, written, None, series, xs, *filterbank)
+    sized.store(
+        "mel_spectrogram",
+        "MelSpectrogram",
+        ["Filterbank"],
+        "the log energies and the cepstral coefficients of the mel filterbank at a typical and at a large count "
+        "of bins",
+        script="filterbank",
+    )
 
     for name, (series, size, rate, style, low, high, count) in SUBBANDS.items():
         qs = stored[series]
