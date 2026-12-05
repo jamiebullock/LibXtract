@@ -1188,6 +1188,52 @@ def gfcc_level_record(out, written, series, xs, of, of_xs, level, rewriting, *fi
     out.add("gfcc", series, theorem, expected, True, arguments, roundings, reason, False)
 
 
+def library_centroids(qs, size, rate, style, low, high, count):
+    """The library's subband centroids of a spectrum of amplitudes then
+    frequencies, carried from the exact values."""
+    half = size // 2
+    amplitudes, frequencies = qs[:half], qs[half:]
+    library = []
+    for row in library_gains(size, rate, style, low, high, count):
+        weighted, weights = Carried(0), Carried(0)
+        for gain, a, f in zip(row, amplitudes, frequencies):
+            if gain is not None:
+                product = Carried(a) * gain
+                weighted = weighted + Carried(f) * product
+                weights = weights + product
+        library.append(Carried(0) if weights.exact == weights.bound == 0 else weighted / weights)
+    return library
+
+
+def spectral_subband_centroids_record(out, written, name, series, qs, size, rate, style, low, high, count):
+    """Adds the record of the subband centroids of a spectrum of amplitudes
+    then frequencies. Returns the bounds of each centroid."""
+    assert len(qs) == size
+    rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
+    assert qs[size // 2 :] == [Fraction(k) * rate / size for k in range(size // 2)]
+    centroids, bounds = mel_centroids(out, written, series, qs, size, rate, style, low, high, count)
+    library = library_centroids(qs, size, rate, style, low, high, count)
+    assert all(lo - Fraction(1, 10**40) <= c.exact <= hi + Fraction(1, 10**40) for c, (lo, hi) in zip(library, bounds))
+    expected, errors = stated_bounds([c.exact for c in library], bounds)
+    roundings = roundings_of(library, expected)
+    reason = (
+        f"at most {roundings} times the rounding of the largest centroid: the library's expressions carried "
+        "from the exact values, through the points of the filterbank on the mel scale, the gains, the products, "
+        "the sums and the quotient, each call of log and of exp taken as within two units in the last place of "
+        f"its value (an assumption: the largest known errors in {PAPER}, are 0.577 units for log and 1.50 for "
+        "exp, and no library promises a bound), and every comparison of a bin's frequency with a point decided "
+        "by the bounds; a filter that passes no bin gives 0 exactly"
+    )
+    theorem = (
+        f"EachWithin (spectralSubbandCentroids {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}\n"
+        f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
+        f"  spectralSubbandCentroids_within (cs := {centroids}) rfl\n    {centroids}_fixed\n    {DECIDE}"
+    )
+    arguments = arguments_of(size, rate, style, low, high, count)
+    out.add("spectral_subband_centroids", series, theorem, expected, True, arguments, roundings, reason, False, name)
+    return bounds
+
+
 def main():
     out = Certificates()
     stored = {series: out.series(series, *parts) for series, parts in SERIES.items()}
@@ -1250,42 +1296,9 @@ def main():
         script="filterbank",
     )
 
-    for name, (series, size, rate, style, low, high, count) in SUBBANDS.items():
-        qs = stored[series]
-        assert len(qs) == size
-        rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
-        half = size // 2
-        amplitudes, frequencies = qs[:half], qs[half:]
-        assert frequencies == [Fraction(k) * rate / size for k in range(half)]
-        centroids, bounds = mel_centroids(out, written, series, qs, size, rate, style, low, high, count)
-        library = []
-        for row in library_gains(size, rate, style, low, high, count):
-            weighted, weights = Carried(0), Carried(0)
-            for gain, a, f in zip(row, amplitudes, frequencies):
-                if gain is not None:
-                    product = Carried(a) * gain
-                    weighted = weighted + Carried(f) * product
-                    weights = weights + product
-            library.append(Carried(0) if weights.exact == weights.bound == 0 else weighted / weights)
-        assert all(lo - Fraction(1, 10**40) <= c.exact <= hi + Fraction(1, 10**40) for c, (lo, hi) in zip(library, bounds))
-        assert (sum(bound == (0, 0) for bound in bounds) == 1) == (rate == 44100)
-        expected, errors = stated_bounds([c.exact for c in library], bounds)
-        roundings = roundings_of(library, expected)
-        reason = (
-            f"at most {roundings} times the rounding of the largest centroid: the library's expressions carried "
-            "from the exact values, through the points of the filterbank on the mel scale, the gains, the products, "
-            "the sums and the quotient, each call of log and of exp taken as within two units in the last place of "
-            f"its value (an assumption: the largest known errors in {PAPER}, are 0.577 units for log and 1.50 for "
-            "exp, and no library promises a bound), and every comparison of a bin's frequency with a point decided "
-            "by the bounds; a filter that passes no bin gives 0 exactly"
-        )
-        theorem = (
-            f"EachWithin (spectralSubbandCentroids {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}\n"
-            f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
-            f"  spectralSubbandCentroids_within (cs := {centroids}) rfl\n    {centroids}_fixed\n    {DECIDE}"
-        )
-        arguments = arguments_of(size, rate, style, low, high, count)
-        out.add("spectral_subband_centroids", series, theorem, expected, True, arguments, roundings, reason, False, name)
+    for name, (series, *filterbank) in SUBBANDS.items():
+        bounds = spectral_subband_centroids_record(out, written, name, series, stored[series], *filterbank)
+        assert (sum(bound == (0, 0) for bound in bounds) == 1) == (filterbank[1] == 44100)
 
     for name, (series, size, rate, style, low, high, count) in ENTROPIES.items():
         qs = stored[series]
