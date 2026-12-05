@@ -439,6 +439,7 @@
           "n_filters": 13
         }
       },
+      "varies": "count_small",
       "expected": [
         -1.8168682814211832,
         -9.99990746854294,
@@ -498,6 +499,7 @@
           "n_filters": 13
         }
       },
+      "varies": "count_small",
       "expected": [
         -28.293947579168,
         -30.336434246255383,
@@ -544,6 +546,142 @@
         "reason": "441 roundings, each within 2^-53 relatively: at most 440 times the rounding of the largest coefficient: the library's expressions carried from the exact values, through the centres of the filterbank on the ERB-rate scale, the bandwidths, the gains, the sums, the logarithms and the floor, with the constants 4.37, 24.7 and 1.019 as the doubles nearest them, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of two energies and of a log energy with the floor decided by the bounds; then the cosine transform with the table of the filterbank, each angle moved by the rounding of M_PI and of its three operations and each call of cos taken as within two units in the last place of the cosine of its rounded angle (the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101 are below one unit), then the products and the sums in the library's order; and the expected value"
       },
       "call": "theorem XtractSpec.Records.gfcc_of_six_filters_at_16000_hz"
+    },
+    {
+      "feature": "gammatone_spectrogram",
+      "data": "thirty_two_powers_with_one_above_0",
+      "arguments": {
+        "filterbank": {
+          "transform_size": 64,
+          "sample_rate": 44100.0,
+          "freq_min": 20.0,
+          "freq_max": 20000.0,
+          "n_filters": 13
+        }
+      },
+      "varies": "threshold",
+      "expected": [
+        -36.0438781347214,
+        -36.0438781347214,
+        -36.0438781347214,
+        -36.0438781347214,
+        -36.0438781347214,
+        -34.30415083099431,
+        -30.91821703547665,
+        -27.283286557426067,
+        -23.217194245698725,
+        -18.313171111924344,
+        -11.35912544603344,
+        -0.00022474560424668482,
+        -8.704434502331717
+      ],
+      "tolerance": {
+        "relative": 5.11e-15,
+        "reason": "46 roundings, each within 2^-53 relatively: at most 45 times the rounding of the largest log energy: the library's expressions carried from the exact values, through the centres of the filterbank on the ERB-rate scale, the bandwidths, the gains, the sums, the logarithms and the floor, with the constants 4.37, 24.7 and 1.019 as the doubles nearest them, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of two energies and of a log energy with the floor decided by the bounds; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.gammatone_spectrogram_thirty_two_powers_with_one_above_0"
+    },
+    {
+      "feature": "gfcc",
+      "data": "thirty_two_powers_with_one_above_0",
+      "arguments": {
+        "filterbank": {
+          "transform_size": 64,
+          "sample_rate": 44100.0,
+          "freq_min": 20.0,
+          "freq_max": 20000.0,
+          "n_filters": 13
+        }
+      },
+      "varies": "threshold",
+      "expected": [
+        -334.3191951490965,
+        -100.55535646234678,
+        38.430585770150394,
+        -4.424753897066828,
+        -0.5977128848964982,
+        3.800246451011453,
+        -9.518499986875883,
+        10.32706607346461,
+        -8.98925073685187,
+        8.678426611398613,
+        -7.137246167125175,
+        4.585996051048892,
+        -2.4470099181522698
+      ],
+      "tolerance": {
+        "relative": 8.22e-15,
+        "reason": "74 roundings, each within 2^-53 relatively: at most 73 times the rounding of the largest coefficient: the library's expressions carried from the exact values, through the centres of the filterbank on the ERB-rate scale, the bandwidths, the gains, the sums, the logarithms and the floor, with the constants 4.37, 24.7 and 1.019 as the doubles nearest them, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of two energies and of a log energy with the floor decided by the bounds; then the cosine transform with the table of the filterbank, each angle moved by the rounding of M_PI and of its three operations and each call of cos taken as within two units in the last place of the cosine of its rounded angle (the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101 are below one unit), then the products and the sums in the library's order; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.gfcc_thirty_two_powers_with_one_above_0"
+    },
+    {
+      "feature": "gammatone_spectrogram",
+      "data": "thirty_two_powers_with_one_at_2_to_the_minus_950",
+      "arguments": {
+        "filterbank": {
+          "transform_size": 64,
+          "sample_rate": 44100.0,
+          "freq_min": 20.0,
+          "freq_max": 20000.0,
+          "n_filters": 13
+        }
+      },
+      "varies": "threshold",
+      "expected": [
+        -694.5336996666695,
+        -694.5336996666695,
+        -694.5336996666695,
+        -694.5336996666695,
+        -694.5336996666695,
+        -692.7939723629423,
+        -689.4080385674247,
+        -685.7731080893741,
+        -681.7070157776468,
+        -676.8029926438724,
+        -669.8489469779814,
+        -658.4900462775523,
+        -667.1942560342798
+      ],
+      "tolerance": {
+        "relative": 8.89e-16,
+        "reason": "8 roundings, each within 2^-53 relatively: at most 7 times the rounding of the largest log energy: the library's expressions carried from the exact values, through the centres of the filterbank on the ERB-rate scale, the bandwidths, the gains, the sums, the logarithms and the floor, with the constants 4.37, 24.7 and 1.019 as the doubles nearest them, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of two energies and of a log energy with the floor decided by the bounds; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.gammatone_spectrogram_thirty_two_powers_with_one_at_2_to_the_minus_950"
+    },
+    {
+      "feature": "gfcc",
+      "data": "thirty_two_powers_with_one_at_2_to_the_minus_950",
+      "arguments": {
+        "filterbank": {
+          "transform_size": 64,
+          "sample_rate": 44100.0,
+          "freq_min": 20.0,
+          "freq_max": 20000.0,
+          "n_filters": 13
+        }
+      },
+      "varies": "threshold",
+      "expected": [
+        -8894.68687506442,
+        -100.55535646234678,
+        38.430585770150394,
+        -4.424753897066828,
+        -0.5977128848964982,
+        3.800246451011453,
+        -9.518499986875883,
+        10.32706607346461,
+        -8.98925073685187,
+        8.678426611398613,
+        -7.137246167125175,
+        4.585996051048892,
+        -2.4470099181522698
+      ],
+      "tolerance": {
+        "relative": 9.22e-15,
+        "reason": "83 roundings, each within 2^-53 relatively: at most 82 times the rounding of the largest coefficient: the library's expressions carried from the exact values, through the centres of the filterbank on the ERB-rate scale, the bandwidths, the gains, the sums, the logarithms and the floor, with the constants 4.37, 24.7 and 1.019 as the doubles nearest them, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of two energies and of a log energy with the floor decided by the bounds; then the cosine transform with the table of the filterbank, each angle moved by the rounding of M_PI and of its three operations and each call of cos taken as within two units in the last place of the cosine of its rounded angle (the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101 are below one unit), then the products and the sums in the library's order; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.gfcc_thirty_two_powers_with_one_at_2_to_the_minus_950"
     }
   ]
 }
