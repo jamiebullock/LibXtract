@@ -549,6 +549,40 @@ def fixed_product(a, b):
     return min(products) >> FIXED_BITS, -((-max(products)) >> FIXED_BITS)
 
 
+def fixed_bounds(bounds):
+    """`FixedBounds.ofBounds` of spec/XtractSpec/Fixed.lean: the integers
+    either side of two fractions at the scale."""
+    scale = 2**FIXED_BITS
+    return math.floor(bounds[0] * scale), math.ceil(bounds[1] * scale)
+
+
+def natural_bounds(value):
+    """`NatBounds.ofRat` of spec/XtractSpec/Fixed.lean: the natural numbers
+    either side of the larger of a fraction and 0 at the scale."""
+    scaled = max(value.numerator, 0) << FIXED_BITS
+    return scaled // value.denominator, (scaled + value.denominator - 1) // value.denominator
+
+
+def natural_difference(a, b):
+    """`NatBounds.sub` of spec/XtractSpec/Fixed.lean: the bounds of the
+    larger of a difference and 0."""
+    return max(a[0] - b[1], 0), max(a[1] - b[0], 0)
+
+
+def natural_product(a, b):
+    """`NatBounds.mul` of spec/XtractSpec/Fixed.lean: each product shifted
+    back to the scale, down for the lower bound and up for the upper."""
+    return (a[0] * b[0]) >> FIXED_BITS, (a[1] * b[1] + 2**FIXED_BITS - 1) >> FIXED_BITS
+
+
+def natural_reciprocal(a):
+    """`NatBounds.inv` of spec/XtractSpec/Fixed.lean: the square of the
+    scale over each bound, down for the lower bound and up for the upper."""
+    assert a[0] > 0
+    square = 4**FIXED_BITS
+    return square // a[1], (square + a[0] - 1) // a[0]
+
+
 def fixed_complex_product(a, b):
     """`ComplexFixed.mul` of spec/XtractSpec/Fixed.lean: the bounds of the
     real part and of the imaginary part of a product of two complex
@@ -921,6 +955,22 @@ class Certificates:
         # A count first asked for without its sines has no list of them
         assert not sines or self.turns[(prefix, count)][3]
         return self.turns[(prefix, count)]
+
+    def fixed_cosines(self, prefix, count):
+        """The integers either side of the cosine of each part of a turn of
+        `count` at the scale, as the kernel computes them, written once as a
+        list under a name that starts with `prefix` with a theorem that it
+        is the kernel's, and the proof that a certificate takes."""
+        if (prefix, count, "fixed") not in self.turns:
+            table = [turn[0] for turn in fixed_turns(count, count)]
+            name = f"{prefix}_fixed_cosines_of_{count}"
+            rows = ",\n    ".join(f"({below}, {above})" for below, above in table)
+            self.blocks.append(f"def {name} : List FixedBounds :=\n  [{rows}]\n")
+            self.blocks.append(
+                UNLIMITED + f"theorem {name}_hold :\n    fixedCosines {count} = {name} :=\n  by decide +kernel\n"
+            )
+            self.turns[(prefix, count, "fixed")] = table, f"(fixedCosines_of_eq {name}_hold)"
+        return self.turns[(prefix, count, "fixed")]
 
     def logarithm(self, name, value):
         """A theorem under `name` that the natural logarithm of the

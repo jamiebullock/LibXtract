@@ -5,6 +5,7 @@
  -/
 import XtractSpec.Certificate
 import XtractSpec.Dct
+import XtractSpec.Fixed
 import XtractSpec.Fractal
 import XtractSpec.Interval
 import XtractSpec.LogarithmBounds
@@ -58,11 +59,19 @@ exponential cancels the logarithms: point `i` of `s + 1` points from `l` to
 rationals for each root, whose `s`-th powers the kernel compares with that
 product.
 
-Each gain and each energy is between two rationals by the arithmetic of
-`Interval.lean`, widened outward to 40 decimal places so that the fractions of
-the sums stay short. The logarithm of a number between two rationals above 0
-is between the bounds of the logarithms of the two that `LogarithmBounds.lean`
-has the kernel compute.
+For `mel_spectrogram` and `mfcc`, each gain is between two natural numbers at
+the scale of `Fixed.lean`, and so is what a filter passes of the values above
+0 and of the opposites of those below, whose difference is the energy. A
+theorem is about one filter: one for its energy, which takes the gains of the
+bins between two that a certificate places outside the triangle, and one for
+its log energy, between two integers at the scale. The cosine transform of
+log energies between integers is in `Dct.lean`.
+
+For the other features, each gain and each energy is between two rationals by
+the arithmetic of `Interval.lean`, widened outward to 40 decimal places so
+that the fractions of the sums stay short. The logarithm of a number between
+two rationals above 0 is between the bounds of the logarithms of the two that
+`LogarithmBounds.lean` has the kernel compute.
 -/
 
 namespace XtractSpec
@@ -77,6 +86,10 @@ variable {α : Type*} [Field α]
 the bin. -/
 def energies (gains : List (List α)) (ps : List α) : List α :=
   gains.map fun g => (List.zipWith (· * ·) g ps).sum
+
+/-- The energy that a filter passes: the sum of its gain at each bin times the power of the
+bin. -/
+def filterEnergy (g ps : List α) : α := (List.zipWith (· * ·) g ps).sum
 
 end Field
 
@@ -99,6 +112,18 @@ def triangles (point : ℕ → α) (style size : ℕ) (rate : α) (count : ℕ) 
       triangleGain (point n) (point (n + 1)) (point (n + 2))
         (if style = 1 then (point 2 - point 0) / (point (n + 2) - point n) else 1)
         ((k : α) * rate / (size : α))
+
+/-- Filter `n` of `triangles`: its gain at each bin. -/
+def triangleRow (point : ℕ → α) (style size : ℕ) (rate : α) (n : ℕ) : List α :=
+  (List.range (size / 2)).map fun (k : ℕ) =>
+    triangleGain (point n) (point (n + 1)) (point (n + 2))
+      (if style = 1 then (point 2 - point 0) / (point (n + 2) - point n) else 1)
+      ((k : α) * rate / (size : α))
+
+theorem triangles_eq_map (point : ℕ → α) (style size : ℕ) (rate : α) (count : ℕ) :
+    triangles point style size rate count =
+      (List.range count).map (triangleRow point style size rate) :=
+  rfl
 
 end Ordered
 
@@ -323,43 +348,392 @@ theorem forall₂_of_mem_right {α β : Type*} {R S : α → β → Prop} {xs : 
 
 /-- Each log energy is between its bounds when the lower bound of every energy taken as at
 least the floor is above 0. -/
-theorem between_logEnergies {gains : List (List ℝ)} {bounds : List (List (ℚ × ℚ))} {qs : List ℚ}
-    (h : List.Forall₂ (List.Forall₂ Between) gains bounds)
-    (positive : ∀ e ∈ energyBounds bounds qs,
-      0 < (Bounds.max e (floorBounds (energyBounds bounds qs))).1) :
-    List.Forall₂ Between (logEnergies gains (qs.map (↑) : List ℝ))
-      (logEnergyBounds (energyBounds bounds qs)) := by
-  have he := between_energies h qs
+theorem between_logEnergies {gains : List (List ℝ)} {ps : List ℝ} {es : List (ℚ × ℚ)}
+    (he : List.Forall₂ Between (energies gains ps) es)
+    (positive : ∀ e ∈ es, 0 < (Bounds.max e (floorBounds es)).1) :
+    List.Forall₂ Between (logEnergies gains ps) (logEnergyBounds es) := by
   have power : Between ((2 : ℝ) ^ 52) (Bounds.exactly (2 ^ 52)) := by
     have := between_exactly (2 ^ 52)
     push_cast at this
     exact this
-  have floor : Between ((energies gains (qs.map (↑) : List ℝ)).foldr max 0 / 2 ^ 52)
-      (floorBounds (energyBounds bounds qs)) :=
+  have floor : Between ((energies gains ps).foldr max 0 / 2 ^ 52) (floorBounds es) :=
     between_div (between_foldr_max he) power (by norm_num [Bounds.exactly])
   unfold logEnergies logEnergyBounds
   rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff]
   exact forall₂_of_mem_right he fun _ b hb member =>
     between_logarithm (between_max hb floor) (positive b member)
 
-theorem logEnergies_within {gains : List (List ℝ)} {bounds : List (List (ℚ × ℚ))} {qs : List ℚ}
-    {expected : List (ℚ × ℚ)} (h : List.Forall₂ (List.Forall₂ Between) gains bounds)
-    (hd : LogEnergyCertificate (energyBounds bounds qs) expected) :
-    EachWithin (logEnergies gains (qs.map (↑) : List ℝ)) expected :=
-  eachWithin_of_between (between_logEnergies h hd.1) hd.2
+theorem logEnergies_within {gains : List (List ℝ)} {ps : List ℝ} {es expected : List (ℚ × ℚ)}
+    (he : List.Forall₂ Between (energies gains ps) es) (hd : LogEnergyCertificate es expected) :
+    EachWithin (logEnergies gains ps) expected :=
+  eachWithin_of_between (between_logEnergies he hd.1) hd.2
+
+/-! ## Bounds over natural numbers, a filter at a time -/
+
+/-- The bounds of the height of a filter from those of its outer points and of the first and
+the third point of the filterbank. -/
+def heightNat (style : ℕ) (first third lower upper : NatBounds) : NatBounds :=
+  if style = 1 then
+    NatBounds.mul (NatBounds.sub third first) (NatBounds.inv (NatBounds.sub upper lower))
+  else NatBounds.ofRat 1
+
+/-- The bounds of a gain of a triangle, from those of its points, its height and the
+frequency. -/
+def triangleNat (lower centre upper height f : NatBounds) : NatBounds :=
+  NatBounds.mul height (NatBounds.min
+    (NatBounds.mul (NatBounds.sub f lower) (NatBounds.inv (NatBounds.sub centre lower)))
+    (NatBounds.mul (NatBounds.sub upper f) (NatBounds.inv (NatBounds.sub upper centre))))
+
+theorem max_zero_div {a d : ℝ} (positive : 0 < d) : max 0 (a / d) = max a 0 * (1 / d) := by
+  rcases le_total 0 a with h | h
+  · rw [max_eq_right (div_nonneg h positive.le), max_eq_left h, mul_one_div]
+  · rw [max_eq_left (div_nonpos_of_nonpos_of_nonneg h positive.le), max_eq_right h, zero_mul]
+
+/-- The reciprocal of a difference whose bounds are apart. -/
+theorem fixedNat_inv_sub {x y : ℝ} {a b : NatBounds} (hx : FixedNat x a) (hy : FixedNat y b)
+    (apart : b.2 < a.1) : FixedNat (1 / (x - y)) (NatBounds.inv (NatBounds.sub a b)) := by
+  have difference := fixedNat_sub hx hy
+  rw [max_eq_left (sub_nonneg.mpr (fixedNat_lt hy hx apart).le)] at difference
+  exact fixedNat_inv difference (by simp only [NatBounds.sub]; omega)
+
+theorem fixedNat_triangle {lower centre upper height f : ℝ} {l c u h b : NatBounds}
+    (hl : FixedNat lower l) (hc : FixedNat centre c) (hu : FixedNat upper u)
+    (hh : FixedNat height h) (hf : FixedNat f b) (rising : l.2 < c.1) (falling : c.2 < u.1) :
+    FixedNat (triangleGain lower centre upper height f) (triangleNat l c u h b) := by
+  unfold triangleGain triangleNat
+  rw [max_min_distrib_left, max_zero_div (sub_pos.mpr (fixedNat_lt hl hc rising)),
+    max_zero_div (sub_pos.mpr (fixedNat_lt hc hu falling))]
+  exact fixedNat_mul hh (fixedNat_min
+    (fixedNat_mul (fixedNat_sub hf hl) (fixedNat_inv_sub hc hl rising))
+    (fixedNat_mul (fixedNat_sub hu hf) (fixedNat_inv_sub hu hc falling)))
+
+theorem triangleGain_of_le {lower centre upper height f : ℝ} (rising : lower < centre)
+    (below : f ≤ lower) : triangleGain lower centre upper height f = 0 := by
+  have none : (f - lower) / (centre - lower) ≤ 0 :=
+    div_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith)
+  unfold triangleGain
+  rw [max_eq_left (le_trans (min_le_left _ _) none), mul_zero]
+
+theorem triangleGain_of_ge {lower centre upper height f : ℝ} (falling : centre < upper)
+    (above : upper ≤ f) : triangleGain lower centre upper height f = 0 := by
+  have none : (upper - f) / (upper - centre) ≤ 0 :=
+    div_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith)
+  unfold triangleGain
+  rw [max_eq_left (le_trans (min_le_right _ _) none), mul_zero]
+
+/-- The bounds of the gain of filter `n` of `triangles` at each bin from bin `first` to the bin
+before bin `last`, from the bounds of its points. -/
+def triangleRowNat (points : ℕ → NatBounds) (style size : ℕ) (rate : ℚ) (n first last : ℕ) :
+    List NatBounds :=
+  (List.range' first (last - first)).map fun (k : ℕ) =>
+    triangleNat (points n) (points (n + 1)) (points (n + 2))
+      (heightNat style (points 0) (points 2) (points n) (points (n + 2)))
+      (NatBounds.ofRat ((k : ℚ) * rate / (size : ℚ)))
+
+/-- Filter `n` is one of `count`, the bounds of its three points are apart, the third point of
+the filterbank is at least the first, bin `first` is at most bin `last`, which is at most the
+count of the bins, and the gain is 0 at each bin before bin `first` and from bin `last`: the
+frequency of the bin before `first` is at most the lower point and that of bin `last` is at
+least the upper point. -/
+def TriangleRowCertificate (points : ℕ → NatBounds) (size : ℕ) (rate : ℚ)
+    (count n first last : ℕ) : Prop :=
+  n < count ∧ 0 ≤ rate ∧ (points 0).2 ≤ (points 2).1 ∧ (points n).2 < (points (n + 1)).1 ∧
+    (points (n + 1)).2 < (points (n + 2)).1 ∧ first ≤ last ∧ last ≤ size / 2 ∧
+    (first = 0 ∨
+      (NatBounds.ofRat (((first - 1 : ℕ) : ℚ) * rate / (size : ℚ))).2 ≤ (points n).1) ∧
+    (size / 2 ≤ last ∨
+      (points (n + 2)).2 ≤ (NatBounds.ofRat ((last : ℚ) * rate / (size : ℚ))).1)
+
+instance (points : ℕ → NatBounds) (size : ℕ) (rate : ℚ) (count n first last : ℕ) :
+    Decidable (TriangleRowCertificate points size rate count n first last) := by
+  unfold TriangleRowCertificate
+  infer_instance
+
+/-- The gains of filter `n` are 0 before bin `first` and from bin `last`, and each gain between
+is between the bounds of `triangleRowNat`. -/
+theorem fixedNat_triangleRow {point : ℕ → ℝ} {points : ℕ → NatBounds}
+    {style size count n first last : ℕ} {rate : ℚ}
+    (hp : ∀ i < count + 2, FixedNat (point i) (points i))
+    (hd : TriangleRowCertificate points size rate count n first last) :
+    (∀ x ∈ (triangleRow point style size (rate : ℝ) n).take first, x = 0) ∧
+      (∀ x ∈ (triangleRow point style size (rate : ℝ) n).drop last, x = 0) ∧
+      List.Forall₂ FixedNat
+        (((triangleRow point style size (rate : ℝ) n).drop first).take (last - first))
+        (triangleRowNat points style size rate n first last) := by
+  obtain ⟨hn, hrate, third, rising, falling, ordered, within, before, after⟩ := hd
+  have p0 := hp n (by omega)
+  have p1 := hp (n + 1) (by omega)
+  have p2 := hp (n + 2) (by omega)
+  have positive : (0 : ℝ) ≤ rate := by exact_mod_cast hrate
+  have frequency : ∀ k : ℕ, FixedNat ((k : ℝ) * (rate : ℝ) / (size : ℝ))
+      (NatBounds.ofRat ((k : ℚ) * rate / (size : ℚ))) := by
+    intro k
+    have cast : (((k : ℚ) * rate / (size : ℚ) : ℚ) : ℝ) = (k : ℝ) * (rate : ℝ) / (size : ℝ) := by
+      push_cast
+      rfl
+    exact cast ▸ fixedNat_ofRat_of_nonneg
+      (div_nonneg (mul_nonneg (Nat.cast_nonneg k) hrate) (Nat.cast_nonneg size))
+  have height : FixedNat (if style = 1 then (point 2 - point 0) / (point (n + 2) - point n) else 1)
+      (heightNat style (points 0) (points 2) (points n) (points (n + 2))) := by
+    unfold heightNat
+    split_ifs
+    · have ordered := fixedNat_ordered p1
+      have difference := fixedNat_sub (hp 2 (by omega)) (hp 0 (by omega))
+      rw [max_eq_left (sub_nonneg.mpr (fixedNat_le (hp 0 (by omega)) (hp 2 (by omega)) third))]
+        at difference
+      rw [div_eq_mul_one_div]
+      exact fixedNat_mul difference (fixedNat_inv_sub p2 p0 (by omega))
+    · exact Rat.cast_one (α := ℝ) ▸ fixedNat_ofRat_of_nonneg zero_le_one
+  unfold triangleRow triangleRowNat
+  refine ⟨fun x member => ?_, fun x member => ?_, ?_⟩
+  · rw [← List.map_take, List.take_range] at member
+    obtain ⟨k, hk, rfl⟩ := List.mem_map.mp member
+    have early : k < first := lt_of_lt_of_le (List.mem_range.mp hk) (min_le_left _ _)
+    rcases before with none | bound
+    · omega
+    · have edge := fixedNat_le (frequency (first - 1)) p0 bound
+      have earlier : (k : ℝ) ≤ ((first - 1 : ℕ) : ℝ) := by exact_mod_cast (by omega : k ≤ first - 1)
+      exact triangleGain_of_le (fixedNat_lt p0 p1 rising) (le_trans
+        (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right earlier positive)
+          (Nat.cast_nonneg size)) edge)
+  · rw [← List.map_drop, List.range_eq_range', List.drop_range'] at member
+    obtain ⟨k, hk, rfl⟩ := List.mem_map.mp member
+    have late := List.mem_range'_1.mp hk
+    rcases after with all | bound
+    · omega
+    · have edge := fixedNat_le p2 (frequency last) bound
+      have later : ((last : ℕ) : ℝ) ≤ (k : ℝ) := by exact_mod_cast (by omega : last ≤ k)
+      exact triangleGain_of_ge (fixedNat_lt p1 p2 falling) (le_trans edge
+        (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right later positive)
+          (Nat.cast_nonneg size)))
+  · rw [← List.map_drop, ← List.map_take, List.range_eq_range', List.drop_range',
+      List.take_range'_of_length_ge (by omega), Nat.zero_add, Nat.mul_one,
+      List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
+    intro k _
+    exact fixedNat_triangle p0 p1 p2 height (frequency k) rising falling
+
+/-- The bounds of the sum of each gain times the larger of its value and 0. A gain with the
+bounds of 0 leaves its value unread. -/
+def passedNat (row : List NatBounds) (qs : List ℚ) : NatBounds :=
+  NatBounds.sum (List.zipWith
+    (fun g q => if g = (0, 0) then (0, 0) else NatBounds.mul g (NatBounds.ofRat q)) row qs)
+
+theorem fixedNat_passed {g : List ℝ} {row : List NatBounds} (h : List.Forall₂ FixedNat g row)
+    (qs : List ℚ) :
+    FixedNat (List.zipWith (· * ·) g (qs.map fun (q : ℚ) => max (q : ℝ) 0)).sum (passedNat row qs) := by
+  unfold passedNat
+  refine fixedNat_sum ?_
+  induction h generalizing qs with
+  | nil => simp
+  | cons head _ ih =>
+    cases qs with
+    | nil => simp
+    | cons q rest =>
+      refine List.Forall₂.cons ?_ (ih rest)
+      dsimp only
+      split_ifs with zero
+      · rw [zero] at head
+        rw [eq_zero_of_fixedNat head, zero_mul]
+        exact fixedNat_zero
+      · exact fixedNat_mul head (fixedNat_ofRat q)
+
+/-- The bounds of the energy that a filter passes, from the bounds of its gains: what it
+passes of the values above 0 less what it passes of the opposites of those below. -/
+def energyFixed (row : List NatBounds) (qs : List ℚ) : FixedBounds :=
+  NatBounds.difference (passedNat row qs) (passedNat row (qs.map fun q => -q))
+
+theorem filterEnergy_eq_sub (g : List ℝ) (qs : List ℚ) :
+    filterEnergy g (qs.map (↑) : List ℝ) =
+      (List.zipWith (· * ·) g (qs.map fun (q : ℚ) => max (q : ℝ) 0)).sum -
+        (List.zipWith (· * ·) g ((qs.map fun q => -q).map fun (q : ℚ) => max (q : ℝ) 0)).sum := by
+  unfold filterEnergy
+  induction g generalizing qs with
+  | nil => simp
+  | cons a rest ih =>
+    cases qs with
+    | nil => simp
+    | cons q tail =>
+      have split : (q : ℝ) = max (q : ℝ) 0 - max (((-q : ℚ) : ℝ)) 0 := by
+        rw [Rat.cast_neg]
+        rcases le_total 0 (q : ℝ) with h | h
+        · rw [max_eq_left h, max_eq_right (neg_nonpos.mpr h), sub_zero]
+        · rw [max_eq_right h, max_eq_left (neg_nonneg.mpr h), zero_sub, neg_neg]
+      simp only [List.map_cons, List.zipWith_cons_cons, List.sum_cons]
+      rw [ih tail]
+      nth_rewrite 1 [split]
+      ring
+
+theorem fixed_filterEnergy {g : List ℝ} {row : List NatBounds} (h : List.Forall₂ FixedNat g row)
+    (qs : List ℚ) : Fixed (filterEnergy g (qs.map (↑) : List ℝ)) (energyFixed row qs) := by
+  rw [filterEnergy_eq_sub]
+  exact fixed_difference (fixedNat_passed h qs) (fixedNat_passed h (qs.map fun q => -q))
+
+theorem sum_zipWith_mul_eq_zero {g : List ℝ} (h : ∀ x ∈ g, x = 0) (ps : List ℝ) :
+    (List.zipWith (· * ·) g ps).sum = 0 := by
+  induction g generalizing ps with
+  | nil => simp
+  | cons a rest ih =>
+    cases ps with
+    | nil => simp
+    | cons p tail =>
+      rw [List.zipWith_cons_cons, List.sum_cons, h a List.mem_cons_self, zero_mul, zero_add]
+      exact ih (fun x member => h x (List.mem_cons_of_mem a member)) tail
+
+/-- What a filter passes is what its gains from bin `first` to the bin before bin `last` pass,
+when its other gains are 0. -/
+theorem filterEnergy_window {g : List ℝ} (ps : List ℝ) {first last : ℕ}
+    (before : ∀ x ∈ g.take first, x = 0) (after : ∀ x ∈ g.drop last, x = 0)
+    (ordered : first ≤ last) :
+    filterEnergy g ps =
+      filterEnergy ((g.drop first).take (last - first)) ((ps.drop first).take (last - first)) := by
+  unfold filterEnergy
+  have whole : last = first + (last - first) := by omega
+  rw [← List.take_zipWith, ← List.drop_zipWith,
+    ← List.sum_take_add_sum_drop (List.zipWith (· * ·) g ps) first,
+    ← List.sum_take_add_sum_drop ((List.zipWith (· * ·) g ps).drop first) (last - first),
+    List.drop_drop, ← whole, List.take_zipWith, List.drop_zipWith (i := last),
+    sum_zipWith_mul_eq_zero before, sum_zipWith_mul_eq_zero after, zero_add, add_zero]
+
+/-- A list of `count` values, each related to the value at its place of another list. -/
+theorem forall₂_map_range {α β : Type*} {R : α → β → Prop} {f : ℕ → α} {bs : List β} (d : β)
+    {count : ℕ} (length : bs.length = count) (h : ∀ n < count, R (f n) (bs.getD n d)) :
+    List.Forall₂ R ((List.range count).map f) bs := by
+  rw [List.forall₂_iff_get]
+  refine ⟨by simp [length], fun i h₁ h₂ => ?_⟩
+  have below : i < count := by simpa using h₁
+  have := h i below
+  rw [List.getD_eq_getElem _ _ h₂] at this
+  simpa using this
+
+/-- The natural numbers at the scale either side of a point of the mel filterbank, from the
+bounds of its root. -/
+def pointNat (roots : List (ℚ × ℚ)) (i : ℕ) : NatBounds :=
+  NatBounds.ofFixed (FixedBounds.ofBounds (pointAt roots i))
+
+/-- Each point of the mel filterbank is between the natural numbers that the bounds of its root
+give, when the lower one of each is at least 0. -/
+theorem fixedNat_melPoints {low high : ℚ} (hlow : 0 ≤ low) (hhigh : 0 ≤ high) {count : ℕ}
+    {roots : List (ℚ × ℚ)}
+    (hr : RootsCertificate (1 + low / 700) (1 + high / 700) (count + 1) roots)
+    (positive : ∀ i < count + 2, 0 ≤ (FixedBounds.ofBounds (pointAt roots i)).1) :
+    ∀ i < count + 2,
+      FixedNat (melPoint (low : ℝ) (high : ℝ) (count + 1) i) (pointNat roots i) :=
+  fun i hi =>
+    fixedNat_ofFixed (fixed_ofBounds (between_melPoint hlow hhigh (by omega) hr hi))
+      (positive i hi)
+
+/-- The energy that filter `n` of the mel filterbank passes of a power spectrum. -/
+noncomputable def melEnergy (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count n : ℕ)
+    (ps : List ℝ) : ℝ :=
+  filterEnergy (triangleRow (melPoint low high (count + 1)) style size rate n) ps
+
+/-- The energy that a filter of the mel filterbank passes is between the bounds that the
+bounds of its points and the certificate of its row give. -/
+theorem melEnergy_fixed {size style count n first last : ℕ} {rate : ℚ} {low high : ℝ}
+    {qs : List ℚ} {points : ℕ → NatBounds}
+    (hp : ∀ i < count + 2, FixedNat (melPoint low high (count + 1) i) (points i))
+    (hd : TriangleRowCertificate points size rate count n first last) :
+    Fixed (melEnergy size (rate : ℝ) style low high count n (qs.map (↑)))
+      (energyFixed (triangleRowNat points style size rate n first last)
+        ((qs.drop first).take (last - first))) := by
+  obtain ⟨before, after, between⟩ := fixedNat_triangleRow hp hd
+  unfold melEnergy
+  rw [filterEnergy_window _ before after hd.2.2.2.2.2.1, ← List.map_drop, ← List.map_take]
+  exact fixed_filterEnergy between _
+
+/-- The energies that the mel filterbank passes are between the bounds of each. -/
+theorem between_melEnergies {size style count : ℕ} {rate low high : ℝ} {ps : List ℝ}
+    {bounds : List FixedBounds} (length : bounds.length = count)
+    (h : ∀ n < count, Fixed (melEnergy size rate style low high count n ps) (bounds.getD n (0, 0))) :
+    List.Forall₂ Between (energies (melFilterbank size rate style low high count) ps)
+      (bounds.map FixedBounds.toRat) := by
+  unfold energies melFilterbank
+  rw [triangles_eq_map, List.map_map]
+  refine forall₂_map_range (FixedBounds.toRat (0, 0)) (by simpa using length) fun n hn => ?_
+  rw [List.getD_map]
+  exact h n hn
+
+/-- The lower bound of energy `n` taken as at least the floor is above 0, and the integers
+either side of the bounds of its logarithm are between two integers. -/
+def LogEnergyAtCertificate (es : List (ℚ × ℚ)) (n : ℕ) (l : FixedBounds) : Prop :=
+  0 < (Bounds.max (es.getD n (0, 0)) (floorBounds es)).1 ∧
+    l.1 ≤ (FixedBounds.ofBounds
+      (Bounds.logarithm (Bounds.max (es.getD n (0, 0)) (floorBounds es)))).1 ∧
+    (FixedBounds.ofBounds
+      (Bounds.logarithm (Bounds.max (es.getD n (0, 0)) (floorBounds es)))).2 ≤ l.2
+
+instance (es : List (ℚ × ℚ)) (n : ℕ) (l : FixedBounds) :
+    Decidable (LogEnergyAtCertificate es n l) := by
+  unfold LogEnergyAtCertificate
+  infer_instance
+
+/-- Log energy `n` is between two integers at the scale that the bounds of its logarithm are
+between. -/
+theorem fixed_logEnergy_at {gains : List (List ℝ)} {ps : List ℝ} {es : List (ℚ × ℚ)}
+    (he : List.Forall₂ Between (energies gains ps) es) {n : ℕ} (hn : n < es.length)
+    {l : FixedBounds} (hd : LogEnergyAtCertificate es n l) :
+    Fixed ((logEnergies gains ps).getD n 0) l := by
+  obtain ⟨positive, lower, upper⟩ := hd
+  have power : Between ((2 : ℝ) ^ 52) (Bounds.exactly (2 ^ 52)) := by
+    have := between_exactly (2 ^ 52)
+    push_cast at this
+    exact this
+  have floor : Between ((energies gains ps).foldr max 0 / 2 ^ 52) (floorBounds es) :=
+    between_div (between_foldr_max he) power (by norm_num [Bounds.exactly])
+  have place : n < (energies gains ps).length := he.length_eq ▸ hn
+  have energy : Between ((energies gains ps)[n]) (es.getD n (0, 0)) := by
+    rw [List.getD_eq_getElem _ _ hn]
+    exact (List.forall₂_iff_get.mp he).2 n place hn
+  have value : (logEnergies gains ps).getD n 0 =
+      Real.log (max ((energies gains ps)[n]) ((energies gains ps).foldr max 0 / 2 ^ 52)) := by
+    unfold logEnergies
+    rw [List.getD_eq_getElem _ _ (by simpa using place), List.getElem_map]
+  rw [value]
+  exact fixed_widen (fixed_ofBounds (between_logarithm (between_max energy floor) positive))
+    lower upper
+
+/-- Two lists of one length are related when the values at each place are. -/
+theorem forall₂_of_getD {α β : Type*} {R : α → β → Prop} {xs : List α} {bs : List β} (dx : α)
+    (db : β) (length : xs.length = bs.length)
+    (h : ∀ n < bs.length, R (xs.getD n dx) (bs.getD n db)) : List.Forall₂ R xs bs := by
+  rw [List.forall₂_iff_get]
+  refine ⟨length, fun i h₁ h₂ => ?_⟩
+  have := h i h₂
+  rw [List.getD_eq_getElem _ _ h₁, List.getD_eq_getElem _ _ h₂] at this
+  simpa using this
+
+theorem melSpectrogram_length (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count : ℕ)
+    (ps : List ℝ) : (melSpectrogram size rate style low high count ps).length = count := by
+  simp [melSpectrogram, logEnergies, energies, melFilterbank, triangles]
+
+/-- Log energy `n` of a power spectrum that the mel filterbank passes is between two integers at
+the scale that the bounds of its logarithm are between. -/
+theorem melSpectrogram_fixed_at {size style count : ℕ} {rate low high : ℝ} {ps : List ℝ}
+    {bounds : List FixedBounds} (length : bounds.length = count)
+    (h : ∀ n < count, Fixed (melEnergy size rate style low high count n ps) (bounds.getD n (0, 0)))
+    {n : ℕ} (hn : n < count) {l : FixedBounds}
+    (hd : LogEnergyAtCertificate (bounds.map FixedBounds.toRat) n l) :
+    Fixed ((melSpectrogram size rate style low high count ps).getD n 0) l :=
+  fixed_logEnergy_at (between_melEnergies length h) (by simpa [length] using hn) hd
 
 /-- The log energies of a power spectrum that the mel filterbank passes are within the
-expected values when the bounds that the certificate of its points gives are. -/
-theorem melSpectrogram_within {size : ℕ} {rate low high : ℚ} {style count : ℕ} {qs : List ℚ}
-    {roots expected : List (ℚ × ℚ)} (hlow : 0 ≤ low) (hhigh : 0 ≤ high)
-    (hr : RootsCertificate (1 + low / 700) (1 + high / 700) (count + 1) roots)
-    (increasing : ∀ i < count + 1, (pointAt roots i).2 < (pointAt roots (i + 1)).1)
-    (hd : LogEnergyCertificate
-      (energyBounds (trianglesBounds (pointAt roots) style size rate count) qs) expected) :
-    EachWithin (melSpectrogram size (rate : ℝ) style (low : ℝ) (high : ℝ) count (qs.map (↑)))
-      expected :=
-  logEnergies_within
-    (between_triangles (fun _ hi => between_melPoint hlow hhigh (by omega) hr hi) increasing) hd
+expected values when the integers either side of each are. -/
+theorem melSpectrogram_within {size style count : ℕ} {rate low high : ℝ} {ps : List ℝ}
+    {ls : List FixedBounds} {expected : List (ℚ × ℚ)} (length : ls.length = count)
+    (h : ∀ n < count,
+      Fixed ((melSpectrogram size rate style low high count ps).getD n 0) (ls.getD n (0, 0)))
+    (hd : BoundsWithin (ls.map FixedBounds.toRat) expected) :
+    EachWithin (melSpectrogram size rate style low high count ps) expected := by
+  refine eachWithin_of_between ?_ hd
+  rw [List.forall₂_map_right_iff]
+  exact forall₂_of_getD (R := Fixed) 0 (0, 0) (by rw [melSpectrogram_length, length])
+    (by rwa [length])
+
+/-- Every number below `n + 1` has a property that every number below `n` and `n` have. -/
+theorem below_succ {P : ℕ → Prop} {n : ℕ} (h : ∀ i < n, P i) (hn : P n) : ∀ i < n + 1, P i :=
+  fun i hi => (Nat.lt_succ_iff_lt_or_eq.mp hi).elim (h i) fun same => same ▸ hn
+
+theorem below_zero {P : ℕ → Prop} : ∀ i < 0, P i := fun _ hi => absurd hi (Nat.not_lt_zero _)
 
 /-! ## Cepstral coefficients -/
 
@@ -387,52 +761,76 @@ instance (es table expected : List (ℚ × ℚ)) :
   unfold CepstrumCertificate
   infer_instance
 
-theorem cepstrum_within {gains : List (List ℝ)} {bounds : List (List (ℚ × ℚ))} {qs : List ℚ}
-    {table expected : List (ℚ × ℚ)} {count : ℕ}
-    (h : List.Forall₂ (List.Forall₂ Between) gains bounds) (hcount : bounds.length = count)
+theorem cepstrum_within {gains : List (List ℝ)} {ps : List ℝ} {es table expected : List (ℚ × ℚ)}
+    {count : ℕ} (he : List.Forall₂ Between (energies gains ps) es) (hcount : es.length = count)
     (hcos : List.Forall₂
       (fun (j : ℕ) (b : ℚ × ℚ) => Between (Real.cos (2 * Real.pi * j / (4 * count : ℕ))) b)
       (List.range (4 * count)) table)
-    (hd : CepstrumCertificate (energyBounds bounds qs) table expected) :
-    EachWithin (cepstrum gains (qs.map (↑) : List ℝ)) expected := by
+    (hd : CepstrumCertificate es table expected) :
+    EachWithin (cepstrum gains ps) expected := by
   obtain ⟨largest, positive, within⟩ := hd
-  have top := between_foldr_max (between_energies h qs)
-  have above : 0 < (energies gains (qs.map (↑) : List ℝ)).foldr max 0 :=
+  have top := between_foldr_max he
+  have above : 0 < (energies gains ps).foldr max 0 :=
     lt_of_lt_of_le (by exact_mod_cast largest) top.1
-  have logs := between_logEnergies h positive
-  have lengths : (logEnergyBounds (energyBounds bounds qs)).length = count := by
-    simp [logEnergyBounds, energyBounds, hcount]
+  have logs := between_logEnergies he positive
+  have lengths : (logEnergyBounds es).length = count := by
+    simp [logEnergyBounds, hcount]
   rw [← lengths] at hcos
   unfold cepstrum
   simp only [above, ↓reduceIte]
   refine eachWithin_of_between ?_ within
   unfold dct
-  have same : (energyBounds bounds qs).length = (logEnergies gains (qs.map (↑) : List ℝ)).length := by
+  have same : es.length = (logEnergies gains ps).length := by
     rw [logs.length_eq]
     simp [logEnergyBounds]
   rw [same, List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
   exact fun k _ => between_dctAt_of logs hcos k
 
-theorem trianglesBounds_length (point : ℕ → ℚ × ℚ) (style size : ℕ) (rate : ℚ) (count : ℕ) :
-    (trianglesBounds point style size rate count).length = count := by
-  simp [trianglesBounds]
+/-- The cepstral coefficients are within the expected values when the integers either side of
+the cosine transform of the log energies are, and the lower bound of the largest energy is
+above 0. -/
+theorem cepstrum_within_of_logs {gains : List (List ℝ)} {ps : List ℝ} {es : List (ℚ × ℚ)}
+    {ls table : List FixedBounds} {expected : List (ℚ × ℚ)} {count : ℕ}
+    (he : List.Forall₂ Between (energies gains ps) es)
+    (hl : List.Forall₂ Fixed (logEnergies gains ps) ls) (hcount : ls.length = count)
+    (hcos : List.Forall₂
+      (fun (j : ℕ) (b : FixedBounds) => Fixed (Real.cos (2 * Real.pi * j / (4 * count : ℕ))) b)
+      (List.range (4 * count)) table)
+    (hd : 0 < (es.foldr Bounds.max (Bounds.exactly 0)).1 ∧
+      BoundsWithin ((List.range count).map fun k => (dctFixedOf ls table k).toRat) expected) :
+    EachWithin (cepstrum gains ps) expected := by
+  obtain ⟨largest, within⟩ := hd
+  have top := between_foldr_max he
+  have above : 0 < (energies gains ps).foldr max 0 :=
+    lt_of_lt_of_le (by exact_mod_cast largest) top.1
+  subst hcount
+  unfold cepstrum
+  simp only [above, ↓reduceIte]
+  refine eachWithin_of_between ?_ within
+  unfold dct
+  rw [hl.length_eq, List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
+  exact fun k _ => fixed_dctAt_of hl hcos k
 
 /-- The cepstral coefficients of a power spectrum that the mel filterbank gives are within the
-expected values when the bounds that the certificates of its points and of the cosines give
+expected values when the integers either side of the cosine transform of its log energies
 are. -/
-theorem mfcc_within {size : ℕ} {rate low high : ℚ} {style count : ℕ} {qs : List ℚ}
-    {roots table expected : List (ℚ × ℚ)} (hlow : 0 ≤ low) (hhigh : 0 ≤ high)
-    (hr : RootsCertificate (1 + low / 700) (1 + high / 700) (count + 1) roots)
-    (increasing : ∀ i < count + 1, (pointAt roots i).2 < (pointAt roots (i + 1)).1)
+theorem mfcc_within {size style count : ℕ} {rate low high : ℝ} {ps : List ℝ}
+    {bounds ls table : List FixedBounds} {expected : List (ℚ × ℚ)}
+    (length : bounds.length = count)
+    (h : ∀ n < count, Fixed (melEnergy size rate style low high count n ps) (bounds.getD n (0, 0)))
+    (logs : ls.length = count)
+    (hl : ∀ n < count,
+      Fixed ((melSpectrogram size rate style low high count ps).getD n 0) (ls.getD n (0, 0)))
     (hcos : List.Forall₂
-      (fun (j : ℕ) (b : ℚ × ℚ) => Between (Real.cos (2 * Real.pi * j / (4 * count : ℕ))) b)
+      (fun (j : ℕ) (b : FixedBounds) => Fixed (Real.cos (2 * Real.pi * j / (4 * count : ℕ))) b)
       (List.range (4 * count)) table)
-    (hd : CepstrumCertificate
-      (energyBounds (trianglesBounds (pointAt roots) style size rate count) qs) table expected) :
-    EachWithin (mfcc size (rate : ℝ) style (low : ℝ) (high : ℝ) count (qs.map (↑))) expected :=
-  cepstrum_within
-    (between_triangles (fun _ hi => between_melPoint hlow hhigh (by omega) hr hi) increasing)
-    (trianglesBounds_length _ _ _ _ _) hcos hd
+    (hd : 0 < ((bounds.map FixedBounds.toRat).foldr Bounds.max (Bounds.exactly 0)).1 ∧
+      BoundsWithin ((List.range count).map fun k => (dctFixedOf ls table k).toRat) expected) :
+    EachWithin (mfcc size rate style low high count ps) expected :=
+  cepstrum_within_of_logs (between_melEnergies length h)
+    (forall₂_of_getD 0 (0, 0)
+      ((melSpectrogram_length size rate style low high count ps).trans logs.symm) (by rwa [logs]))
+    logs hcos hd
 
 /-! ## Subband centroids -/
 
@@ -927,8 +1325,9 @@ theorem gammatoneSpectrogram_within {size : ℕ} {rate low high : ℚ} {count : 
       (energyBounds (gammatonesBounds (centreAt roots) size rate count) qs) expected) :
     EachWithin (gammatoneSpectrogram size (rate : ℝ) (low : ℝ) (high : ℝ) count (qs.map (↑)))
       expected :=
-  logEnergies_within
-    (between_gammatones (fun _ hn => between_gammatoneCentre hlow hhigh hs hr (by omega)) hg) hd
+  logEnergies_within (between_energies
+    (between_gammatones (fun _ hn => between_gammatoneCentre hlow hhigh hs hr (by omega)) hg) qs)
+    hd
 
 theorem gammatonesBounds_length (centre : ℕ → ℚ × ℚ) (size : ℕ) (rate : ℚ) (count : ℕ) :
     (gammatonesBounds centre size rate count).length = count := by
@@ -947,9 +1346,9 @@ theorem gfcc_within {size : ℕ} {rate low high : ℚ} {count : ℕ} {qs : List 
     (hd : CepstrumCertificate
       (energyBounds (gammatonesBounds (centreAt roots) size rate count) qs) table expected) :
     EachWithin (gfcc size (rate : ℝ) (low : ℝ) (high : ℝ) count (qs.map (↑))) expected :=
-  cepstrum_within
-    (between_gammatones (fun _ hn => between_gammatoneCentre hlow hhigh hs hr (by omega)) hg)
-    (gammatonesBounds_length _ _ _ _) hcos hd
+  cepstrum_within (between_energies
+    (between_gammatones (fun _ hn => between_gammatoneCentre hlow hhigh hs hr (by omega)) hg) qs)
+    (by simp [energyBounds, gammatonesBounds_length]) hcos hd
 
 /-!
 ## Invariance

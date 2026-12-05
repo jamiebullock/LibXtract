@@ -14890,6 +14890,47 @@ static const xttest_reference_record records_lean_mcleod[27] = {
 
 static const xttest_reference_source source_lean_mcleod = {.id = "lean_mcleod", .name = "Theorems about the definitions of the period of a series by its normalised square difference, checked by Lean", .level = 3, .record_count = 27, .records = records_lean_mcleod};
 
+static const double parameters_lean_mel_spectrogram_0[] = {2048, 44100.0, 0, 20.0, 20000.0, 40};
+static const double expected_lean_mel_spectrogram_0[40] = {
+    2.8535718933362184, 2.6390869432053048, 2.99948856230283, 2.9055436106285288, 3.1606205625948975, 3.3698852951284763, 3.3134742782971447, 3.3025798201863528,
+    3.0428807886718752, 3.3289727186423521, 3.1627063025195628, 3.7042804293882918, 3.5782469020796808, 3.8162589918542427, 3.4730441734349937, 3.9417262734119118,
+    4.0760197754152108, 4.181559478335374, 4.2839004417085391, 4.2530348534806839, 4.1800881060055151, 4.3276575628822309, 4.4604829647725195, 4.6927898989001777,
+    4.7386579782483116, 4.7185049754424107, 4.8017939396343374, 4.8322651804085845, 5.1081716365630374, 5.1154333314947804, 5.0855609479807811, 5.3291707899028058,
+    5.3485499186473913, 5.3872303926182443, 5.4635075111185545, 5.6133512735364928, 5.7189515082576436, 5.7913299563552521, 5.8319471259060629, 5.8899578026703168};
+
+static const double parameters_lean_mel_spectrogram_1[] = {2048, 44100.0, 0, 20.0, 20000.0, 40};
+static const double expected_lean_mel_spectrogram_1[40] = {
+    171.82228489596793, -26.843328107867841, 0.71837776748959614, -2.1146706665840718, 0.75072734942799269, -0.75476559971801027, -0.3834511935888501, -1.4614423742710783,
+    -0.84166277861983185, -0.56181903577681269, -0.12343929485804857, -0.48267654387543185, -0.11578461868860081, 1.434329893568548, 1.2233089768460816, -0.069243263690835888,
+    -0.51503654056733139, 0.026553645084928589, -0.17739524964582279, -0.0012145135665853092, 0.50815034434689277, -0.34989202812182424, -0.14038396195648595, -0.21143681891701557,
+    0.064655861131182893, 0.73371015067436129, 0.24660958259262344, 0.097124316356041698, 0.21192142709053449, 0.069078766642310219, 0.71963897880862671, 0.35141824211704575,
+    -0.18992203083132905, 0.496873202415064, 0.75555478963255307, 0.7922169745301435, 0.74217480671061642, -0.27977653861031432, -0.95381958888365104, -0.93099960148032301};
+
+static const double parameters_lean_mel_spectrogram_2[] = {8192, 44100.0, 0, 20.0, 20000.0, 40};
+static const double expected_lean_mel_spectrogram_2[40] = {
+    4.2921278813082919, 4.0675437030544375, 4.3898951927076562, 4.4291738440889938, 4.325547208933278, 4.4317693440088517, 4.4673579220692723, 4.7465576744783977,
+    4.8695735951658179, 4.7396660214319759, 5.0100881956406642, 4.9387704931188789, 5.0124925086564147, 5.0754724477757538, 5.3128785543109611, 5.3666037997558051,
+    5.472804238556801, 5.4414171887586988, 5.5518607757277509, 5.6945746422189627, 5.6410691938325952, 5.7306497497587401, 5.8802875898091376, 6.0161272611948,
+    6.1866953475500841, 6.1429706588752451, 6.2331233888431443, 6.2435381826584289, 6.3362285727971415, 6.4837277669970801, 6.596200845551647, 6.5859414296009184,
+    6.7015080969983751, 6.7988607252401154, 6.9247354222787942, 6.9809536369165643, 7.0391318637534246, 7.1384516380114311, 7.1936282376759717, 7.2714161157848096};
+
+static const double parameters_lean_mel_spectrogram_3[] = {8192, 44100.0, 0, 20.0, 20000.0, 40};
+static const double expected_lean_mel_spectrogram_3[40] = {
+    227.76142095589611, -26.413702399992275, 0.20868334249927067, -2.7615041017584772, 0.18642543430248051, -0.84461008364100543, 0.28419689032044954, -0.2257115464312722,
+    -0.097622667622125736, 0.22420888980624334, 0.6759237313206744, -0.21004627844418672, -0.46975787226419968, -0.23105267399670271, -0.33189256081790153, -0.54916404652248141,
+    0.33016025704705254, -0.073079380384045989, -0.24606023073745761, 0.063475105089121284, 0.38201459328030862, 0.71411934306552072, 0.34005431625181293, 0.17956114236259335,
+    0.27857204006407837, 0.027577616781219665, 0.092669394114412634, 0.14784243551975285, 0.33684128871781416, 0.70493226031288214, 0.63604319374186313, 0.14172541841985001,
+    0.33481995929534814, 0.1958471865553908, -0.10067429704877705, -0.37467796231776973, -0.094980632824643599, 0.12733048459577026, 0.14741781164980397, 0.38568426108452886};
+
+static const xttest_reference_record records_lean_mel_spectrogram[4] = {
+    {.feature = XTRACT_MEL_SPECTROGRAM, .series = &series_positive_1024_seed_1, .arguments = NULL, .parameters = parameters_lean_mel_spectrogram_0, .expected = {.prefix = expected_lean_mel_spectrogram_0, .prefix_count = 40}, .tolerance = 4.15e-14},
+    {.feature = XTRACT_MFCC, .series = &series_positive_1024_seed_1, .arguments = NULL, .parameters = parameters_lean_mel_spectrogram_1, .expected = {.prefix = expected_lean_mel_spectrogram_1, .prefix_count = 40}, .tolerance = 5.2300000000000002e-14},
+    {.feature = XTRACT_MEL_SPECTROGRAM, .series = &series_positive_4096_seed_3, .arguments = NULL, .parameters = parameters_lean_mel_spectrogram_2, .expected = {.prefix = expected_lean_mel_spectrogram_2, .prefix_count = 40}, .tolerance = 3.6699999999999998e-14},
+    {.feature = XTRACT_MFCC, .series = &series_positive_4096_seed_3, .arguments = NULL, .parameters = parameters_lean_mel_spectrogram_3, .expected = {.prefix = expected_lean_mel_spectrogram_3, .prefix_count = 40}, .tolerance = 4.7000000000000002e-14},
+};
+
+static const xttest_reference_source source_lean_mel_spectrogram = {.id = "lean_mel_spectrogram", .name = "Theorems about the definitions of the log energies and the cepstral coefficients of the mel filterbank at a typical and at a large count of bins, checked by Lean", .level = 3, .record_count = 4, .records = records_lean_mel_spectrogram};
+
 static const int arguments_lean_moving_0[] = {5};
 static const double expected_lean_moving_0[1020] = {
     7.9500000000000002, 7.9500000000000002, 7.9500000000000002, 7.9500000000000002, 8.3900000000000006, 8.3900000000000006, 8.3900000000000006, 8.3900000000000006,
@@ -30334,9 +30375,9 @@ static const xttest_reference_record records_lean_window[22] = {
 
 static const xttest_reference_source source_lean_window = {.id = "lean_window", .name = "Theorems about the definitions of a windowed frame, checked by Lean", .level = 3, .record_count = 22, .records = records_lean_window};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_contrast, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_cqt, &source_lean_dct, &source_lean_decay_rate, &source_lean_divergence, &source_lean_eigenvalues, &source_lean_entropy, &source_lean_failsafe, &source_lean_filterbank, &source_lean_flatness, &source_lean_fourier, &source_lean_fractal, &source_lean_fractal_large, &source_lean_grid, &source_lean_harmonic_product, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_log_spectrum, &source_lean_log_spectrum_large, &source_lean_logarithm, &source_lean_loudness, &source_lean_mcleod, &source_lean_moving, &source_lean_moving_large, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_permutation_entropy, &source_lean_phase_spectrum, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothing_large, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_entropy, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_contrast, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_cqt, &source_lean_dct, &source_lean_decay_rate, &source_lean_divergence, &source_lean_eigenvalues, &source_lean_entropy, &source_lean_failsafe, &source_lean_filterbank, &source_lean_flatness, &source_lean_fourier, &source_lean_fractal, &source_lean_fractal_large, &source_lean_grid, &source_lean_harmonic_product, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_log_spectrum, &source_lean_log_spectrum_large, &source_lean_logarithm, &source_lean_loudness, &source_lean_mcleod, &source_lean_mel_spectrogram, &source_lean_moving, &source_lean_moving_large, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_permutation_entropy, &source_lean_phase_spectrum, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothing_large, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_entropy, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
 
-const int xttest_reference_source_count = 53;
+const int xttest_reference_source_count = 54;
 
 UTEST(reference, results_agree_with_lean_bands)
 {
@@ -30491,6 +30532,11 @@ UTEST(reference, results_agree_with_lean_loudness)
 UTEST(reference, results_agree_with_lean_mcleod)
 {
     xttest_reference_check(&source_lean_mcleod, utest_result);
+}
+
+UTEST(reference, results_agree_with_lean_mel_spectrogram)
+{
+    xttest_reference_check(&source_lean_mel_spectrogram, utest_result);
 }
 
 UTEST(reference, results_agree_with_lean_moving)

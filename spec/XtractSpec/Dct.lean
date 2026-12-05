@@ -23,9 +23,10 @@ either side of the cosine of each part of a turn of `4N`, and `dct_within`
 carries those through the sums. For a count that is a power of two,
 `fixedDct_within` takes the bounds from one transform of `Split.lean` over
 the integers of `Fixed.lean`, so that the kernel does about `N log N`
-products where the sums do `N ^ 2`. The feature takes the table of the
-cosines that `xtract_init_dct` builds, or no table, and gives the same
-values either way.
+products where the sums do `N ^ 2`. `dctFixedOf` is the sums over the
+integers of a table of the cosines, for values of any count that are each
+between two integers. The feature takes the table of the cosines that
+`xtract_init_dct` builds, or no table, and gives the same values either way.
 
 The library refuses a series of no values.
 -/
@@ -98,6 +99,49 @@ theorem between_dctAt_of {xs : List ℝ} {bs table : List (ℚ × ℚ)} (h : Lis
   · unfold dctAt dctBoundsOf
     rw [h.length_eq]
     exact between_dctSum h hcos positive k 0
+
+/-- The integers either side of coefficient `k` of values between the integers `bs`, by the sum
+of `dctBoundsOf` over the integers of a table. -/
+def dctFixedOf (bs table : List FixedBounds) (k : ℕ) : FixedBounds :=
+  FixedBounds.sum (bs.zipIdx.map fun p =>
+    FixedBounds.mul p.1 (table.getD (k * (2 * p.2 + 1) % (4 * bs.length)) (0, 0)))
+
+theorem fixed_dctSum {xs : List ℝ} {bs : List FixedBounds} (h : List.Forall₂ Fixed xs bs)
+    {table : List FixedBounds} {count : ℕ}
+    (hcos : List.Forall₂
+      (fun (j : ℕ) (b : FixedBounds) => Fixed (Real.cos (2 * Real.pi * j / (4 * count : ℕ))) b)
+      (List.range (4 * count)) table) (positive : 0 < count) (k start : ℕ) :
+    Fixed ((xs.zipIdx start).map fun p =>
+        p.1 * Real.cos (Real.pi * k * (2 * p.2 + 1) / (2 * count))).sum
+      (FixedBounds.sum ((bs.zipIdx start).map fun p =>
+        FixedBounds.mul p.1 (table.getD (k * (2 * p.2 + 1) % (4 * count)) (0, 0)))) := by
+  induction h generalizing start with
+  | nil => exact fixed_zero
+  | cons head _ ih =>
+    simp only [List.zipIdx_cons, List.map_cons, List.sum_cons]
+    have entry := fixed_of_table (f := fun j => Real.cos (2 * Real.pi * j / (4 * count : ℕ)))
+      hcos (Nat.mod_lt (k * (2 * start + 1)) (by omega))
+    have term := fixed_mul head entry
+    rw [← cos_turn_mod _ _ (by omega), ← dct_angle] at term
+    exact fixed_add term (ih (start + 1))
+
+/-- A coefficient of values between their integers is between the integers that the table of
+the cosines of the parts of a turn of `4N` gives. -/
+theorem fixed_dctAt_of {xs : List ℝ} {bs table : List FixedBounds} (h : List.Forall₂ Fixed xs bs)
+    (hcos : List.Forall₂
+      (fun (j : ℕ) (b : FixedBounds) =>
+        Fixed (Real.cos (2 * Real.pi * j / (4 * bs.length : ℕ))) b)
+      (List.range (4 * bs.length)) table) (k : ℕ) :
+    Fixed (dctAt xs k) (dctFixedOf bs table k) := by
+  rcases Nat.eq_zero_or_pos bs.length with empty | positive
+  · rw [List.length_eq_zero_iff] at empty
+    subst empty
+    rw [List.forall₂_nil_right_iff] at h
+    subst h
+    exact fixed_zero
+  · unfold dctAt dctFixedOf
+    rw [h.length_eq]
+    exact fixed_dctSum h hcos positive k 0
 
 /-- A coefficient is between the bounds that the table of the cosines of the parts of a turn of
 `4N` gives. -/
