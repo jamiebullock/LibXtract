@@ -20,6 +20,7 @@ import XtractSpec.Entropy
 import XtractSpec.Failsafe
 import XtractSpec.Filterbank
 import XtractSpec.Fixed
+import XtractSpec.FixedLogarithm
 import XtractSpec.Flatness
 import XtractSpec.Fourier
 import XtractSpec.Fractal

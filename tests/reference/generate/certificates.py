@@ -458,6 +458,53 @@ def kernel_logarithm(value):
     return logarithm - width, logarithm + width
 
 
+# `logGuardBits`, `logBits` and `logTerms` of spec/XtractSpec/FixedLogarithm.lean
+LOG_GUARD_BITS = 16
+LOG_BITS = FIXED_BITS + LOG_GUARD_BITS
+LOG_TERMS = 50
+
+
+def log_ratio(num, den):
+    """`logRatio` of spec/XtractSpec/FixedLogarithm.lean at `logBits`
+    places: the natural numbers either side of the logarithm of
+    (den + num) / (den - num), by the same steps."""
+    z_low = (num << LOG_BITS) // den
+    z_high = z_low + 1
+    square_low = (z_low * z_low) >> LOG_BITS
+    square_high = ((z_high * z_high) >> LOG_BITS) + 1
+    power_low, power_high, low, high = z_low, z_high, 0, 0
+    for n in range(LOG_TERMS):
+        low += power_low // (2 * n + 1)
+        high += power_high // (2 * n + 1) + 1
+        power_low = (power_low * square_low) >> LOG_BITS
+        power_high = ((power_high * square_high) >> LOG_BITS) + 1
+    return 2 * low, 2 * (high + power_high)
+
+
+LOG_TWO = log_ratio(1, 3)
+
+
+def log_natural(n):
+    """`logNat` of spec/XtractSpec/FixedLogarithm.lean: the natural numbers
+    either side of the logarithm of a natural number above 0, at the
+    scale."""
+    assert n > 0
+    k = n.bit_length() - 1
+    ratio = log_ratio(n - (1 << k), n + (1 << k))
+    return (k * LOG_TWO[0] + ratio[0]) >> LOG_GUARD_BITS, ((k * LOG_TWO[1] + ratio[1]) >> LOG_GUARD_BITS) + 1
+
+
+def fixed_logarithm(bounds):
+    """`FixedBounds.logarithm` of spec/XtractSpec/FixedLogarithm.lean: the
+    integers either side of the logarithm of a number between two fractions
+    above 0, at the scale. The logarithm of a fraction is that of its
+    numerator less that of its denominator."""
+    assert bounds[0] > 0
+    low = log_natural(bounds[0].numerator)[0] - log_natural(bounds[0].denominator)[1]
+    high = log_natural(bounds[1].numerator)[1] - log_natural(bounds[1].denominator)[0]
+    return low, high
+
+
 def lean_constant(name):
     """The rational that spec/XtractSpec/Constants.lean defines under the
     name."""

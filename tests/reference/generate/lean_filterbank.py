@@ -63,10 +63,9 @@ each root, whose powers the kernel compares with the product, and repeats
 the arithmetic of `Filterbank.lean` that the kernel carries from those to
 the bounds of each gain and energy, so that it can assert that the bounds of
 every log energy are within half a unit of its expected double. The kernel
-takes the logarithm of a fraction from the Taylor enclosures of degree 70 of
-the logarithm of the fraction divided by 2 to a power k into the range from
-1/2 to 2, and of the logarithm of 2 times k, each within twice 3 to the
-power -70 of its value, which the script allows for.
+takes the logarithm of a fraction as that of its numerator less that of its
+denominator, each between the two natural numbers at the scale that `logNat`
+of `FixedLogarithm.lean` gives, which the script computes by the same steps.
 
 That arithmetic is over natural numbers at the scale of `Fixed.lean`. The
 script writes the integers either side of each energy, centroid or
@@ -135,7 +134,7 @@ from certificates import (
     exponential_of,
     fixed_bounds,
     fixed_product,
-    kernel_logarithm,
+    fixed_logarithm,
     lean,
     logarithm_of,
     natural_bounds,
@@ -542,7 +541,7 @@ def mel_energies(out, written, series, xs, size, rate, style, low, high, count):
             f"    {DECIDE}\n"
         )
     out.blocks.append(every(name, count, energy))
-    logs = [fixed_bounds(bounds) for bounds in log_bounds([rational(energy) for energy in energies])]
+    logs = log_bounds([rational(energy) for energy in energies])
     out.blocks.append(
         f"/-- The integers either side of each log energy of `{series}` through the same filters. -/\n"
         f"def log_{name} : List FixedBounds :=\n  [{integers(logs)}]\n"
@@ -676,7 +675,7 @@ def mel_entropies(out, written, series, qs, size, rate, style, low, high, count)
             f"    {DECIDE}\n"
         )
     out.blocks.append(every(name, count, determinant_of))
-    logs = [fixed_bounds(bounds) for bounds in log_bounds([rational(d) for d in determinants])]
+    logs = log_bounds([rational(d) for d in determinants])
     out.blocks.append(
         f"/-- The integers either side of the logarithm of each of those determinants, taken as at least\n"
         f"2 to the power -52 of the largest. -/\n"
@@ -706,9 +705,8 @@ def mel_entropies(out, written, series, qs, size, rate, style, low, high, count)
 
 
 def log_bounds(energies):
-    """The bounds of the argument of each logarithm, each energy taken as at
-    least 2 to the power -52 of the largest, and the bounds of the logarithm
-    that the kernel's enclosures are within."""
+    """The integers either side of the logarithm of each energy, taken as at
+    least 2 to the power -52 of the largest, as the kernel has them."""
     top = (Fraction(0), Fraction(0))
     for energy in energies:
         top = largest_of(energy, top)
@@ -717,7 +715,7 @@ def log_bounds(energies):
     for energy in energies:
         argument = largest_of(energy, floor)
         assert argument[0] > 0
-        result.append((kernel_logarithm(argument[0])[0], kernel_logarithm(argument[1])[1]))
+        result.append(fixed_logarithm(argument))
     return result
 
 
@@ -991,7 +989,7 @@ def gammatone_parts(out, written, series, xs, size, rate, low, high, count):
             f"  fixed_eq (gammatoneEnergy_fixed centres_of_{bank} {DECIDE})\n    {DECIDE}\n"
         )
     out.blocks.append(every(name, count, energy))
-    logs = [fixed_bounds(bounds) for bounds in log_bounds([rational(energy) for energy in energies])]
+    logs = log_bounds([rational(energy) for energy in energies])
     out.blocks.append(
         f"/-- The integers either side of each log energy of `{series}` through the same filters. -/\n"
         f"def log_{name} : List FixedBounds :=\n  [{integers(logs)}]\n"
@@ -1055,7 +1053,7 @@ def shift_of(level):
     """Two integers that the integers either side of the kernel's bounds of
     the logarithm of the level are between: `LevelCertificate` of
     spec/XtractSpec/Filterbank.lean."""
-    return fixed_bounds(kernel_logarithm(level))
+    return fixed_logarithm((level, level))
 
 
 def at_level(logs, shift):
