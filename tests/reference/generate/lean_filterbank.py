@@ -714,8 +714,8 @@ def library_gammatone_gains(size, rate, low, high, count):
         for k in range(size // 2):
             hz = Carried(k) / size * rate
             ratio = (hz - centre) / (constant("1.019") * bandwidth)
-            gain = Carried(1) / (1 + ratio * ratio)
-            row.append((gain * gain) * (gain * gain))
+            gain = (Carried(1) / (1 + ratio * ratio)).trimmed()
+            row.append(((gain * gain) * (gain * gain)).trimmed())
         rows.append(row)
     return rows
 
