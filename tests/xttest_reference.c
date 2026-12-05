@@ -274,7 +274,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_MEL_SPECTROGRAM] = {.exception = UNSTATED},
     [XTRACT_GFCC] = {.exception = UNSTATED},
     [XTRACT_GAMMATONE_SPECTROGRAM] = {.exception = UNSTATED},
-    [XTRACT_WINDOWED] = {.exception = UNSTATED},
+    [XTRACT_WINDOWED] = {.typical = 256, .large = 1024, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_SMOOTHED] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_PEAK] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_MMBSES] = {.exception = UNSTATED},
