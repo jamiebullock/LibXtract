@@ -195,6 +195,74 @@ def thirty_two_powers_with_one_at_2_to_the_minus_950 : List ℚ :=
     (0 : ℚ), (0 : ℚ),
     (0 : ℚ), (0 : ℚ)]
 
+def thirty_two_complex_bins_with_two_parts_above_0 : List ℚ :=
+  [(0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (1 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (1 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ)]
+
+def thirty_two_complex_bins_with_two_parts_at_2_to_the_minus_507 : List ℚ :=
+  [(0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (1 / 418993997810706159361688281193932691483730181893512293053861295116305125939798343025058571817715732115313495568327689089179808837873330310826051531440128 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (1 / 418993997810706159361688281193932691483730181893512293053861295116305125939798343025058571817715732115313495568327689089179808837873330310826051531440128 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ)]
+
 def thirty_two_bins_with_one_amplitude_above_0 : List ℚ :=
   [(0 : ℚ), (0 : ℚ),
     (0 : ℚ), (0 : ℚ),
@@ -2290,6 +2358,342 @@ theorem mmbses_of_six_filters_at_16000_hz :
     (ls := log_determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz) rfl rfl
     determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed rfl
     log_determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed
+    (by decide +kernel)
+
+theorem thirty_two_complex_bins_with_two_parts_at_2_to_the_minus_507_eq :
+    thirty_two_complex_bins_with_two_parts_at_2_to_the_minus_507 = thirty_two_complex_bins_with_two_parts_above_0.map (1 / 418993997810706159361688281193932691483730181893512293053861295116305125939798343025058571817715732115313495568327689089179808837873330310826051531440128 * ·) :=
+  by decide +kernel
+
+/-- The count of the bins that each of 13 mel filters of style 0 from 20 Hz to
+20000 Hz passes, for a transform of 64 points at 44100 Hz. -/
+def passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz : List ℕ :=
+  [0, 1, 1, 1, 2, 2, 3, 4, 4, 5, 7, 9, 12]
+
+/-- The integers either side of the determinant, at the scale of `Fixed.lean`, of what each of
+those filters passes of `thirty_two_complex_bins_with_two_parts_above_0`. -/
+def determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz : List FixedBounds :=
+  [(0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (489037477141210428220969322006859889565930, 489037477141210428220969322006859889566116),
+    (1056673788077046610573933331924529271735562, 1056673788077046610573933331924529271735899)]
+
+theorem determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_0 :
+    melPassed 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 0 =
+        passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 0 0 ∧
+      Fixed (melDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 0
+        (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+      (determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 0 (0, 0)) :=
+  melDeterminant_fixed (first := 1) (last := 1) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_1 :
+    melPassed 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 1 =
+        passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 1 0 ∧
+      Fixed (melDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 1
+        (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+      (determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 1 (0, 0)) :=
+  melDeterminant_fixed (first := 1) (last := 2) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_2 :
+    melPassed 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 2 =
+        passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 2 0 ∧
+      Fixed (melDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 2
+        (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+      (determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 2 (0, 0)) :=
+  melDeterminant_fixed (first := 1) (last := 2) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_3 :
+    melPassed 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 3 =
+        passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 3 0 ∧
+      Fixed (melDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 3
+        (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+      (determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 3 (0, 0)) :=
+  melDeterminant_fixed (first := 2) (last := 3) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_4 :
+    melPassed 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 4 =
+        passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 4 0 ∧
+      Fixed (melDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 4
+        (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+      (determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 4 (0, 0)) :=
+  melDeterminant_fixed (first := 2) (last := 4) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_5 :
+    melPassed 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 5 =
+        passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 5 0 ∧
+      Fixed (melDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 5
+        (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+      (determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 5 (0, 0)) :=
+  melDeterminant_fixed (first := 3) (last := 5) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_6 :
+    melPassed 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 6 =
+        passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 6 0 ∧
+      Fixed (melDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 6
+        (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+      (determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 6 (0, 0)) :=
+  melDeterminant_fixed (first := 4) (last := 7) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_7 :
+    melPassed 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 7 =
+        passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 7 0 ∧
+      Fixed (melDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 7
+        (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+      (determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 7 (0, 0)) :=
+  melDeterminant_fixed (first := 5) (last := 9) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_8 :
+    melPassed 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 8 =
+        passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 8 0 ∧
+      Fixed (melDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 8
+        (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+      (determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 8 (0, 0)) :=
+  melDeterminant_fixed (first := 7) (last := 11) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_9 :
+    melPassed 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 9 =
+        passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 9 0 ∧
+      Fixed (melDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 9
+        (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+      (determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 9 (0, 0)) :=
+  melDeterminant_fixed (first := 9) (last := 14) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_10 :
+    melPassed 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 10 =
+        passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 10 0 ∧
+      Fixed (melDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 10
+        (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+      (determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 10 (0, 0)) :=
+  melDeterminant_fixed (first := 11) (last := 18) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_11 :
+    melPassed 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 11 =
+        passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 11 0 ∧
+      Fixed (melDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 11
+        (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+      (determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 11 (0, 0)) :=
+  melDeterminant_fixed (first := 14) (last := 23) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_12 :
+    melPassed 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 12 =
+        passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 12 0 ∧
+      Fixed (melDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 12
+        (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+      (determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 12 (0, 0)) :=
+  melDeterminant_fixed (first := 18) (last := 30) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed :
+    ∀ n < 13, melPassed 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 n =
+        passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD n 0 ∧
+      Fixed (melDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 n
+        (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+      (determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD n (0, 0)) :=
+  below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ below_zero
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_0)
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_1)
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_2)
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_3)
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_4)
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_5)
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_6)
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_7)
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_8)
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_9)
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_10)
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_11)
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_12
+
+/-- The integers either side of the logarithm of each of those determinants, taken as at least
+2 to the power -52 of the largest. -/
+def log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz : List FixedBounds :=
+  [(-61731360776871404971086605636787926144067910455, -61731360776871404971086605636787782458859786609),
+    (-61731360776871404971086605636787926144067910455, -61731360776871404971086605636787782458859786609),
+    (-61731360776871404971086605636787926144067910455, -61731360776871404971086605636787782458859786609),
+    (-61731360776871404971086605636787926144067910455, -61731360776871404971086605636787782458859786609),
+    (-61731360776871404971086605636787926144067910455, -61731360776871404971086605636787782458859786609),
+    (-61731360776871404971086605636787926144067910455, -61731360776871404971086605636787782458859786609),
+    (-61731360776871404971086605636787926144067910455, -61731360776871404971086605636787782458859786609),
+    (-61731360776871404971086605636787926144067910455, -61731360776871404971086605636787782458859786609),
+    (-61731360776871404971086605636787926144067910455, -61731360776871404971086605636787782458859786609),
+    (-61731360776871404971086605636787926144067910455, -61731360776871404971086605636787782458859786609),
+    (-61731360776871404971086605636787926144067910455, -61731360776871404971086605636787782458859786609),
+    (-11387751479710213043710856819026474415405140326, -11387751479710213043710856819026447046793612980),
+    (-10288139640560592764976910808630127897656950436, -10288139640560592764976910808630102809763092785)]
+
+theorem log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_0 :
+    Fixed (melLogDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 0
+      (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+    (log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 0 (0, 0)) :=
+  melLogDeterminant_fixed_at (cs := passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) (ds := determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_1 :
+    Fixed (melLogDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 1
+      (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+    (log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 1 (0, 0)) :=
+  melLogDeterminant_fixed_at (cs := passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) (ds := determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_2 :
+    Fixed (melLogDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 2
+      (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+    (log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 2 (0, 0)) :=
+  melLogDeterminant_fixed_at (cs := passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) (ds := determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_3 :
+    Fixed (melLogDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 3
+      (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+    (log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 3 (0, 0)) :=
+  melLogDeterminant_fixed_at (cs := passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) (ds := determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_4 :
+    Fixed (melLogDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 4
+      (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+    (log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 4 (0, 0)) :=
+  melLogDeterminant_fixed_at (cs := passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) (ds := determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_5 :
+    Fixed (melLogDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 5
+      (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+    (log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 5 (0, 0)) :=
+  melLogDeterminant_fixed_at (cs := passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) (ds := determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_6 :
+    Fixed (melLogDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 6
+      (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+    (log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 6 (0, 0)) :=
+  melLogDeterminant_fixed_at (cs := passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) (ds := determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_7 :
+    Fixed (melLogDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 7
+      (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+    (log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 7 (0, 0)) :=
+  melLogDeterminant_fixed_at (cs := passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) (ds := determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_8 :
+    Fixed (melLogDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 8
+      (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+    (log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 8 (0, 0)) :=
+  melLogDeterminant_fixed_at (cs := passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) (ds := determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_9 :
+    Fixed (melLogDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 9
+      (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+    (log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 9 (0, 0)) :=
+  melLogDeterminant_fixed_at (cs := passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) (ds := determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_10 :
+    Fixed (melLogDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 10
+      (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+    (log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 10 (0, 0)) :=
+  melLogDeterminant_fixed_at (cs := passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) (ds := determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_11 :
+    Fixed (melLogDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 11
+      (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+    (log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 11 (0, 0)) :=
+  melLogDeterminant_fixed_at (cs := passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) (ds := determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_12 :
+    Fixed (melLogDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 12
+      (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+    (log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 12 (0, 0)) :=
+  melLogDeterminant_fixed_at (cs := passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) (ds := determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed :
+    ∀ n < 13, Fixed (melLogDeterminant 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 n
+      (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+    (log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD n (0, 0)) :=
+  below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ below_zero
+    log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_0)
+    log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_1)
+    log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_2)
+    log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_3)
+    log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_4)
+    log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_5)
+    log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_6)
+    log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_7)
+    log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_8)
+    log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_9)
+    log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_10)
+    log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_11)
+    log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_12
+
+theorem mmbses_thirty_two_complex_bins_with_two_parts_above_0 :
+    EachWithin (mmbses 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+      (thirty_two_complex_bins_with_two_parts_above_0.map (↑) : List ℝ))
+    [((0 : ℚ), (0 : ℚ)),
+    ((-82631105651495 / 4398046511104 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((-82631105651495 / 4398046511104 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((-82631105651495 / 4398046511104 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((-82631105651495 / 4398046511104 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((-82631105651495 / 4398046511104 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((-82631105651495 / 4398046511104 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((-82631105651495 / 4398046511104 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((-82631105651495 / 4398046511104 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((-82631105651495 / 4398046511104 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((-82631105651495 / 4398046511104 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((-2593020891313913 / 2251799813685248 : ℚ), (1 / 9007199254740992 : ℚ)),
+    ((-862790050245301 / 1125899906842624 : ℚ), (1 / 18014398509481984 : ℚ))] :=
+  mmbses_within (cs := passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) (ds := determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz)
+    (ls := log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl rfl
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed rfl
+    log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed
+    (by decide +kernel)
+
+theorem mmbses_thirty_two_complex_bins_with_two_parts_at_2_to_the_minus_507 :
+    EachWithin (mmbses 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+      (thirty_two_complex_bins_with_two_parts_at_2_to_the_minus_507.map (↑) : List ℝ))
+    [((0 : ℚ), (0 : ℚ)),
+    ((-1586901777171371 / 2199023255552 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((-1586901777171371 / 2199023255552 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((-1586901777171371 / 2199023255552 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((-1586901777171371 / 2199023255552 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((-1586901777171371 / 2199023255552 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((-1586901777171371 / 2199023255552 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((-1586901777171371 / 2199023255552 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((-1586901777171371 / 2199023255552 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((-1586901777171371 / 2199023255552 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((-1586901777171371 / 2199023255552 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((-6192473885239189 / 8796093022208 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((-1547271361162509 / 2199023255552 : ℚ), (1 / 17592186044416 : ℚ))] := by
+  rw [thirty_two_complex_bins_with_two_parts_at_2_to_the_minus_507_eq, map_cast_times]
+  exact mmbses_within_at_level (cs := passed_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) (ds := determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz)
+    (ls := log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) (shift := (-501571406079030419009569524574538532902506860181, -501571406079030419009569524574537376578692764778)) rfl rfl
+    determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed rfl
+    log_determinants_of_thirty_two_complex_bins_with_two_parts_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed
     (by decide +kernel)
 
 /-- Two rationals either side of the root that each centre of 13 gammatone filters from
