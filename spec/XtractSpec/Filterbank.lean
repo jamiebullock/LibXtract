@@ -1814,4 +1814,38 @@ theorem gfcc_within_at_level {size count : ℕ} {rate low high : ℝ} {ps : List
       (by rwa [logs]))
     logs hcos hd
 
+/-- The amplitudes of a spectrum of doubles times a factor, as reals: the amplitudes of the reals
+times the factor. -/
+theorem map_cast_amplitudesTimes (factor : ℚ) (xs : List ℚ) :
+    ((amplitudesTimes factor xs).map (↑) : List ℝ) = amplitudesTimes (factor : ℝ) (xs.map (↑)) := by
+  simp [amplitudesTimes, List.map_take, List.map_drop, Function.comp_def]
+
+/-- The first half of a spectrum times a factor, then its second half: its amplitudes times the
+factor. -/
+theorem amplitudes_times {xs : List ℚ} {half : ℕ} (h : xs.length / 2 = half) (factor : ℚ) :
+    (xs.take half).map (factor * ·) ++ xs.drop half = amplitudesTimes factor xs := by
+  subst h
+  rfl
+
+/-- The first half of a spectrum over a divisor, then its second half: its amplitudes times the
+reciprocal of the divisor. -/
+theorem amplitudes_over {xs : List ℚ} {half : ℕ} (h : xs.length / 2 = half) (divisor : ℚ) :
+    (xs.take half).map (· / divisor) ++ xs.drop half = amplitudesTimes (1 / divisor) xs := by
+  subst h
+  simp [amplitudesTimes, div_eq_inv_mul]
+
+/-- The subband centroids of a spectrum whose amplitudes are those of another times a level are
+within the expected values when the integers either side of each centroid of the other are. -/
+theorem spectralSubbandCentroids_within_at_level {size style count : ℕ} {rate low high : ℝ}
+    {qs : List ℚ} {level : ℚ} {cs : List FixedBounds} {expected : List (ℚ × ℚ)}
+    (length : cs.length = count)
+    (h : ∀ n < count,
+      Fixed (melCentroid size rate style low high count n (qs.map (↑))) (cs.getD n (0, 0)))
+    (hd : level ≠ 0 ∧ BoundsWithin (cs.map FixedBounds.toRat) expected) :
+    EachWithin (spectralSubbandCentroids size rate style low high count
+      ((amplitudesTimes level qs).map (↑))) expected := by
+  rw [map_cast_amplitudesTimes,
+    spectralSubbandCentroids_level _ _ _ _ _ _ _ (Rat.cast_ne_zero.mpr hd.1)]
+  exact spectralSubbandCentroids_within length h hd.2
+
 end XtractSpec

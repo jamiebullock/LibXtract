@@ -1,0 +1,221 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the subband centroids of the mel filterbank at each count of bins and at each level, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/SpectralSubbandCentroids.lean; written by tests/reference/generate/lean_filterbank.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "spectral_subband_centroids",
+      "data": "spectrum_512_bins_seed_4",
+      "arguments": {
+        "filterbank": {
+          "transform_size": 1024,
+          "sample_rate": 44100.0,
+          "style": 0,
+          "freq_min": 20.0,
+          "freq_max": 20000.0,
+          "n_filters": 13
+        }
+      },
+      "varies": "nothing",
+      "expected": [
+        241.40231275279805,
+        482.5018684132617,
+        821.3938353277931,
+        1184.7257981775497,
+        1753.798320866358,
+        2420.4106364246695,
+        3233.156854874276,
+        4277.193029120833,
+        5697.961496591458,
+        7294.900646238841,
+        9532.551305684732,
+        12476.704990968803,
+        15880.5356001965
+      ],
+      "tolerance": {
+        "relative": 1.32e-13,
+        "reason": "1180 roundings, each within 2^-53 relatively: at most 1179 times the rounding of the largest centroid: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotient, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point decided by the bounds; a filter that passes no bin gives 0 exactly; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_subband_centroids_spectrum_512_bins_seed_4"
+    },
+    {
+      "feature": "spectral_subband_centroids",
+      "data": "spectrum_2048_bins_seed_5",
+      "arguments": {
+        "filterbank": {
+          "transform_size": 4096,
+          "sample_rate": 44100.0,
+          "style": 0,
+          "freq_min": 20.0,
+          "freq_max": 20000.0,
+          "n_filters": 13
+        }
+      },
+      "varies": "count_large",
+      "expected": [
+        227.0781833857197,
+        492.1282447830775,
+        816.609608873628,
+        1203.7779376491665,
+        1748.479521744036,
+        2394.6659491389937,
+        3234.0373566828825,
+        4313.910518331217,
+        5637.902199051066,
+        7410.135750683636,
+        9521.486844067043,
+        12371.336873442724,
+        15916.74990967215
+      ],
+      "tolerance": {
+        "relative": 1.67e-13,
+        "reason": "1501 roundings, each within 2^-53 relatively: at most 1500 times the rounding of the largest centroid: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotient, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point decided by the bounds; a filter that passes no bin gives 0 exactly; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_subband_centroids_spectrum_2048_bins_seed_5"
+    },
+    {
+      "feature": "spectral_subband_centroids",
+      "data": "flat_spectrum_512_bins",
+      "arguments": {
+        "filterbank": {
+          "transform_size": 1024,
+          "sample_rate": 44100.0,
+          "style": 0,
+          "freq_min": 20.0,
+          "freq_max": 20000.0,
+          "n_filters": 13
+        }
+      },
+      "varies": "constant",
+      "expected": [
+        232.41849019072478,
+        486.134248593131,
+        807.3343924712465,
+        1216.1682128628659,
+        1735.29805224875,
+        2395.749859318937,
+        3235.009515139469,
+        4301.866581408066,
+        5657.9482092378275,
+        7381.772582708087,
+        9573.018403212927,
+        12358.248370594802,
+        15898.708914195953
+      ],
+      "tolerance": {
+        "relative": 1.29e-13,
+        "reason": "1161 roundings, each within 2^-53 relatively: at most 1160 times the rounding of the largest centroid: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotient, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point decided by the bounds; a filter that passes no bin gives 0 exactly; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_subband_centroids_flat_spectrum_512_bins"
+    },
+    {
+      "feature": "spectral_subband_centroids",
+      "data": "spectrum_of_one_bin",
+      "arguments": {
+        "filterbank": {
+          "transform_size": 2,
+          "sample_rate": 44100.0,
+          "style": 0,
+          "freq_min": 20.0,
+          "freq_max": 20000.0,
+          "n_filters": 13
+        }
+      },
+      "varies": "count_least",
+      "expected": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: no filter passes a bin, and a filter that passes none gives 0 exactly; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.spectral_subband_centroids_spectrum_of_one_bin"
+    },
+    {
+      "feature": "spectral_subband_centroids",
+      "data": "spectrum_512_bins_seed_4_times_65536",
+      "arguments": {
+        "filterbank": {
+          "transform_size": 1024,
+          "sample_rate": 44100.0,
+          "style": 0,
+          "freq_min": 20.0,
+          "freq_max": 20000.0,
+          "n_filters": 13
+        }
+      },
+      "varies": "level_up",
+      "expected": [
+        241.40231275279805,
+        482.5018684132617,
+        821.3938353277931,
+        1184.7257981775497,
+        1753.798320866358,
+        2420.4106364246695,
+        3233.156854874276,
+        4277.193029120833,
+        5697.961496591458,
+        7294.900646238841,
+        9532.551305684732,
+        12476.704990968803,
+        15880.5356001965
+      ],
+      "tolerance": {
+        "relative": 1.32e-13,
+        "reason": "1180 roundings, each within 2^-53 relatively: at most 1179 times the rounding of the largest centroid: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotient, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point decided by the bounds; a filter that passes no bin gives 0 exactly; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_subband_centroids_spectrum_512_bins_seed_4_times_65536"
+    },
+    {
+      "feature": "spectral_subband_centroids",
+      "data": "spectrum_512_bins_seed_4_over_65536",
+      "arguments": {
+        "filterbank": {
+          "transform_size": 1024,
+          "sample_rate": 44100.0,
+          "style": 0,
+          "freq_min": 20.0,
+          "freq_max": 20000.0,
+          "n_filters": 13
+        }
+      },
+      "varies": "level_down",
+      "expected": [
+        241.40231275279805,
+        482.5018684132617,
+        821.3938353277931,
+        1184.7257981775497,
+        1753.798320866358,
+        2420.4106364246695,
+        3233.156854874276,
+        4277.193029120833,
+        5697.961496591458,
+        7294.900646238841,
+        9532.551305684732,
+        12476.704990968803,
+        15880.5356001965
+      ],
+      "tolerance": {
+        "relative": 1.32e-13,
+        "reason": "1180 roundings, each within 2^-53 relatively: at most 1179 times the rounding of the largest centroid: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotient, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point decided by the bounds; a filter that passes no bin gives 0 exactly; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_subband_centroids_spectrum_512_bins_seed_4_over_65536"
+    }
+  ]
+}

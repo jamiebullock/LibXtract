@@ -109,6 +109,7 @@ import XtractSpec.Records.Spectra
 import XtractSpec.Records.SpectralEntropy
 import XtractSpec.Records.SpectralMoments
 import XtractSpec.Records.SpectralShape
+import XtractSpec.Records.SpectralSubbandCentroids
 import XtractSpec.Records.Statistics
 import XtractSpec.Records.Stream
 import XtractSpec.Records.Subframes
