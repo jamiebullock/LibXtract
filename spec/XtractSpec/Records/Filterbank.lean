@@ -177,6 +177,24 @@ def thirty_two_powers_with_one_at_2_to_the_minus_1020 : List ℚ :=
     (0 : ℚ), (0 : ℚ),
     (0 : ℚ), (0 : ℚ)]
 
+def thirty_two_powers_with_one_at_2_to_the_minus_950 : List ℚ :=
+  [(0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (1 / 9516908214257811601907599988159363584840065290620124537956939899622020205826587990689077212775400643774711832257235027522909345571487396529861315719055325605011013378863743193233193022939505515969530853007049198118833591724018432564205433218231411731277088674906521042072098232413978624 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ),
+    (0 : ℚ), (0 : ℚ)]
+
 /-- Two rationals either side of the root that each point of 13 mel filters from 20 Hz
 to 20000 Hz is 700 times one less than. -/
 private def roots_of_13_mel_filters_from_20_hz_to_20000_hz : List (ℚ × ℚ) :=
@@ -2501,6 +2519,340 @@ theorem gfcc_of_six_filters_at_16000_hz :
     energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_fixed rfl
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_fixed
     (fixedCosines_of_eq mfcc_fixed_cosines_of_24_hold)
+    (by decide +kernel)
+
+theorem thirty_two_powers_with_one_at_2_to_the_minus_950_eq :
+    thirty_two_powers_with_one_at_2_to_the_minus_950 = thirty_two_powers_with_one_above_0.map (1 / 9516908214257811601907599988159363584840065290620124537956939899622020205826587990689077212775400643774711832257235027522909345571487396529861315719055325605011013378863743193233193022939505515969530853007049198118833591724018432564205433218231411731277088674906521042072098232413978624 * ·) :=
+  by decide +kernel
+
+/-- The integers either side of the energy, at the scale of `Fixed.lean`, that each of 13
+gammatone filters from 20 Hz to 20000 Hz passes of `thirty_two_powers_with_one_above_0`, for a transform of
+64 points at 44100 Hz. -/
+def energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz : List FixedBounds :=
+  [(349392137563818493045999, 349392137563818493046000),
+    (6992040057057375418309905, 6992040057057375418309906),
+    (144094267222945069430581241, 144094267222945069430581242),
+    (3101221533490582422480845873, 3101221533490582422480845874),
+    (71215559513188573671493640488, 71215559513188573671493640489),
+    (1804662264462227299960030889995, 1804662264462227299960030889996),
+    (53319774104074345242785407692408, 53319774104074345242785407692409),
+    (2020777741309938350047162812988924, 2020777741309938350047162812988925),
+    (117869109760847535634062136846111862, 117869109760847535634062136846111863),
+    (15892425694049082459531254584857057886, 15892425694049082459531254584857057887),
+    (16645385172479363607871552985797832884558, 16645385172479363607871552985797832884560),
+    (1426926961103711895936748544774900838887959641, 1426926961103711895936748544774900838887960920),
+    (236707204872389397409905069569858787550046, 236707204872389397409905069569858787550058)]
+
+theorem energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_0 :
+    Fixed (gammatoneEnergy 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 0
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ))
+    (energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 0 (0, 0)) :=
+  fixed_eq (gammatoneEnergy_fixed centres_of_13_gammatone_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_1 :
+    Fixed (gammatoneEnergy 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 1
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ))
+    (energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 1 (0, 0)) :=
+  fixed_eq (gammatoneEnergy_fixed centres_of_13_gammatone_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_2 :
+    Fixed (gammatoneEnergy 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 2
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ))
+    (energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 2 (0, 0)) :=
+  fixed_eq (gammatoneEnergy_fixed centres_of_13_gammatone_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_3 :
+    Fixed (gammatoneEnergy 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 3
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ))
+    (energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 3 (0, 0)) :=
+  fixed_eq (gammatoneEnergy_fixed centres_of_13_gammatone_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_4 :
+    Fixed (gammatoneEnergy 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 4
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ))
+    (energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 4 (0, 0)) :=
+  fixed_eq (gammatoneEnergy_fixed centres_of_13_gammatone_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_5 :
+    Fixed (gammatoneEnergy 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 5
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ))
+    (energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 5 (0, 0)) :=
+  fixed_eq (gammatoneEnergy_fixed centres_of_13_gammatone_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_6 :
+    Fixed (gammatoneEnergy 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 6
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ))
+    (energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 6 (0, 0)) :=
+  fixed_eq (gammatoneEnergy_fixed centres_of_13_gammatone_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_7 :
+    Fixed (gammatoneEnergy 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 7
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ))
+    (energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 7 (0, 0)) :=
+  fixed_eq (gammatoneEnergy_fixed centres_of_13_gammatone_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_8 :
+    Fixed (gammatoneEnergy 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 8
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ))
+    (energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 8 (0, 0)) :=
+  fixed_eq (gammatoneEnergy_fixed centres_of_13_gammatone_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_9 :
+    Fixed (gammatoneEnergy 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 9
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ))
+    (energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 9 (0, 0)) :=
+  fixed_eq (gammatoneEnergy_fixed centres_of_13_gammatone_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_10 :
+    Fixed (gammatoneEnergy 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 10
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ))
+    (energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 10 (0, 0)) :=
+  fixed_eq (gammatoneEnergy_fixed centres_of_13_gammatone_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_11 :
+    Fixed (gammatoneEnergy 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 11
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ))
+    (energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 11 (0, 0)) :=
+  fixed_eq (gammatoneEnergy_fixed centres_of_13_gammatone_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_12 :
+    Fixed (gammatoneEnergy 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 12
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ))
+    (energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 12 (0, 0)) :=
+  fixed_eq (gammatoneEnergy_fixed centres_of_13_gammatone_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed :
+    ∀ n < 13, Fixed (gammatoneEnergy 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 n
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ))
+    (energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD n (0, 0)) :=
+  below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ below_zero
+    energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_0)
+    energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_1)
+    energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_2)
+    energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_3)
+    energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_4)
+    energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_5)
+    energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_6)
+    energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_7)
+    energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_8)
+    energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_9)
+    energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_10)
+    energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_11)
+    energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_12
+
+/-- The integers either side of each log energy of `thirty_two_powers_with_one_above_0` through the same filters. -/
+def log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz : List FixedBounds :=
+  [(-51443541903955919093793803597924724354889718427, -51443541903955919093793803597924603476857868910),
+    (-51443541903955919093793803597924724354889718427, -51443541903955919093793803597924603476857868910),
+    (-51443541903955919093793803597924724354889718427, -51443541903955919093793803597924603476857868910),
+    (-51443541903955919093793803597924724354889718427, -51443541903955919093793803597924603476857868910),
+    (-51443541903955919093793803597924724354889718427, -51443541903955919093793803597924603476857868910),
+    (-48960520123773860683749919622207182956200458905, -48960520123773860683749919622206278053398048422),
+    (-44127953926466152204249914202945737674899295330, -44127953926466152204249914202945608274908564415),
+    (-38940007788521882191287789426357305518693078095, -38940007788521882191287789426357213583703467370),
+    (-33136686918279591724301489659919756077354714276, -33136686918279591724301489659919678520848173907),
+    (-26137431215623456486171672991706016874579138580, -26137431215623456486171672991705955295114616652),
+    (-16212285584008784051569504029237496717764960809, -16212285584008784051569504029237457945565894602),
+    (-320767645106887684108769766926108478758409, -320767645106887684108769766923827761175086),
+    (-12423384059763092233303827011062433927174415012, -12423384059763092233303827011062404277845776107)]
+
+theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_0 :
+    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 0 0)
+    (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 0 (0, 0)) :=
+  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_1 :
+    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 1 0)
+    (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 1 (0, 0)) :=
+  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_2 :
+    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 2 0)
+    (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 2 (0, 0)) :=
+  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_3 :
+    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 3 0)
+    (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 3 (0, 0)) :=
+  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_4 :
+    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 4 0)
+    (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 4 (0, 0)) :=
+  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_5 :
+    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 5 0)
+    (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 5 (0, 0)) :=
+  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_6 :
+    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 6 0)
+    (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 6 (0, 0)) :=
+  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_7 :
+    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 7 0)
+    (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 7 (0, 0)) :=
+  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_8 :
+    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 8 0)
+    (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 8 (0, 0)) :=
+  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_9 :
+    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 9 0)
+    (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 9 (0, 0)) :=
+  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_10 :
+    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 10 0)
+    (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 10 (0, 0)) :=
+  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_11 :
+    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 11 0)
+    (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 11 (0, 0)) :=
+  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_12 :
+    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 12 0)
+    (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 12 (0, 0)) :=
+  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed :
+    ∀ n < 13, Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD n 0)
+    (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD n (0, 0)) :=
+  below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ below_zero
+    log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_0)
+    log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_1)
+    log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_2)
+    log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_3)
+    log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_4)
+    log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_5)
+    log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_6)
+    log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_7)
+    log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_8)
+    log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_9)
+    log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_10)
+    log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_11)
+    log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_12
+
+theorem gammatone_spectrogram_thirty_two_powers_with_one_above_0 :
+    EachWithin (gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ))
+    [((-5072724879266215 / 140737488355328 : ℚ), (1 / 281474976710656 : ℚ)),
+    ((-5072724879266215 / 140737488355328 : ℚ), (1 / 281474976710656 : ℚ)),
+    ((-5072724879266215 / 140737488355328 : ℚ), (1 / 281474976710656 : ℚ)),
+    ((-5072724879266215 / 140737488355328 : ℚ), (1 / 281474976710656 : ℚ)),
+    ((-5072724879266215 / 140737488355328 : ℚ), (1 / 281474976710656 : ℚ)),
+    ((-4827880028116477 / 140737488355328 : ℚ), (1 / 281474976710656 : ℚ)),
+    ((-4351352209997899 / 140737488355328 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((-959945306042707 / 35184372088832 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((-6535059209594825 / 281474976710656 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((-5154699412227163 / 281474976710656 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((-6394619140751365 / 562949953421312 : ℚ), (1 / 1125899906842624 : ℚ)),
+    ((-8291649286459611 / 36893488147419103232 : ℚ), (1 / 73786976294838206464 : ℚ)),
+    ((-4900160997646501 / 562949953421312 : ℚ), (1 / 1125899906842624 : ℚ))] :=
+  gammatoneSpectrogram_within (ls := log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl
+    log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed
+    (by decide +kernel)
+
+theorem gfcc_thirty_two_powers_with_one_above_0 :
+    EachWithin (gfcc 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+      (thirty_two_powers_with_one_above_0.map (↑) : List ℝ))
+    [((-5881405479282325 / 17592186044416 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((-7075954154592693 / 70368744177664 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((5408624117314975 / 140737488355328 : ℚ), (1 / 281474976710656 : ℚ)),
+    ((-4981830000509079 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
+    ((-5383719051388827 / 9007199254740992 : ℚ), (1 / 18014398509481984 : ℚ)),
+    ((8557394250345615 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ)),
+    ((-5358439124252537 / 562949953421312 : ℚ), (1 / 1125899906842624 : ℚ)),
+    ((2906810682517857 / 281474976710656 : ℚ), (1 / 1125899906842624 : ℚ)),
+    ((-5060498283603255 / 562949953421312 : ℚ), (1 / 1125899906842624 : ℚ)),
+    ((1221379964164281 / 140737488355328 : ℚ), (1 / 1125899906842624 : ℚ)),
+    ((-4017912397339555 / 562949953421312 : ℚ), (1 / 2251799813685248 : ℚ)),
+    ((5163372526656589 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
+    ((-5510176477781235 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ))] :=
+  gfcc_within (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) (ls := log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl
+    energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed rfl
+    log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed
+    (fixedCosines_of_eq mfcc_fixed_cosines_of_52_hold)
+    (by decide +kernel)
+
+theorem gammatone_spectrogram_thirty_two_powers_with_one_at_2_to_the_minus_950 :
+    EachWithin (gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+      (thirty_two_powers_with_one_at_2_to_the_minus_950.map (↑) : List ℝ))
+    [((-3054591514663149 / 4398046511104 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((-3054591514663149 / 4398046511104 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((-3054591514663149 / 4398046511104 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((-3054591514663149 / 4398046511104 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((-3054591514663149 / 4398046511104 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((-6093880226129439 / 8796093022208 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((-1516024309374257 / 2199023255552 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((-1508031012720709 / 2199023255552 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((-2998179162335999 / 4398046511104 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((-2976611040502129 / 4398046511104 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((-5892053648446399 / 8796093022208 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((-5792139701255401 / 8796093022208 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((-2934351369980193 / 4398046511104 : ℚ), (1 / 17592186044416 : ℚ))] := by
+  rw [thirty_two_powers_with_one_at_2_to_the_minus_950_eq, map_cast_times]
+  exact gammatoneSpectrogram_within_at_level (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) (ls := log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz)
+    (shift := (-939828078451832146073157886283652083347892538800, -939828078451832146073157886283649916666189598697)) rfl
+    energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed rfl
+    log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed
+    (by decide +kernel)
+
+theorem gfcc_thirty_two_powers_with_one_at_2_to_the_minus_950 :
+    EachWithin (gfcc 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+      (thirty_two_powers_with_one_at_2_to_the_minus_950.map (↑) : List ℝ))
+    [((-305619113892497 / 34359738368 : ℚ), (1 / 1099511627776 : ℚ)),
+    ((-7075954154592693 / 70368744177664 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((5408624117314975 / 140737488355328 : ℚ), (1 / 281474976710656 : ℚ)),
+    ((-4981830000509079 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
+    ((-5383719051388827 / 9007199254740992 : ℚ), (1 / 18014398509481984 : ℚ)),
+    ((8557394250345615 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ)),
+    ((-5358439124252537 / 562949953421312 : ℚ), (1 / 1125899906842624 : ℚ)),
+    ((2906810682517857 / 281474976710656 : ℚ), (1 / 1125899906842624 : ℚ)),
+    ((-5060498283603255 / 562949953421312 : ℚ), (1 / 1125899906842624 : ℚ)),
+    ((1221379964164281 / 140737488355328 : ℚ), (1 / 1125899906842624 : ℚ)),
+    ((-4017912397339555 / 562949953421312 : ℚ), (1 / 2251799813685248 : ℚ)),
+    ((5163372526656589 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
+    ((-5510176477781235 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ))] := by
+  rw [thirty_two_powers_with_one_at_2_to_the_minus_950_eq, map_cast_times]
+  exact gfcc_within_at_level (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) (ls := log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz)
+    (shift := (-939828078451832146073157886283652083347892538800, -939828078451832146073157886283649916666189598697)) rfl
+    energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed rfl
+    log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed
+    (fixedCosines_of_eq mfcc_fixed_cosines_of_52_hold)
     (by decide +kernel)
 
 end XtractSpec.Records

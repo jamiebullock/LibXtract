@@ -31,6 +31,12 @@ series also have a record through 40 filters. The values of these records go
 to ../values/lean_mel_spectrogram.json and their theorems to
 spec/XtractSpec/Records/MelSpectrogram.lean.
 
+gammatone_spectrogram and gfcc have the same records through the default
+gammatone filterbank, and one of a transform of 2 points, the least count:
+every filter passes its one bin. Their values go to
+../values/lean_gammatone_spectrogram.json and their theorems to
+spec/XtractSpec/Records/GammatoneSpectrogram.lean.
+
 A point of the filterbank is 700 times one less than a root of a product of
 powers of two rationals. The script writes two decimals of 40 places for
 each root, whose powers the kernel compares with the product, and repeats
@@ -62,7 +68,11 @@ the same transform state a threshold. The first has one power above 0, 1 at
 bin 20, which two filters pass, so that the other eleven take the floor. The
 second is the first at 2 to the power -1020, the least power of two at which
 each of the two energies is a normal double: its record is the record of a
-level of the first.
+level of the first. For gammatone_spectrogram and gfcc the record of 13
+filters at 44100 Hz states a count below the typical one, and the first
+spectrum states a threshold: every filter passes its power, five of them
+less than the floor. So does that spectrum at 2 to the power -950, the least
+power of two at which each of the thirteen energies is a normal double.
 
 The tolerance carries the library's expressions from the exact values: each
 call of log and of exp is taken as within two units in the last place of its
@@ -74,6 +84,7 @@ of a filter, of the largest energy with the others and of a log energy with
 the floor, is decided by the bounds.
 """
 
+import functools
 import math
 import re
 from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal, localcontext
@@ -105,7 +116,7 @@ from certificates import (
 )
 from lean_dct import exact_cosines, library_cosine
 from lean_fourier import stated_bounds
-from lean_series import CONSTANT, LARGE, POSITIVE, SCALE, SCALED_DOWN, SCALED_UP
+from lean_series import CONSTANT, LARGE, ONE_VALUE, POSITIVE, SCALE, SCALED_DOWN, SCALED_UP
 from lean_series import SERIES as SHARED
 
 POWERS = "thirty_two_powers_for_the_mel_filterbank"
@@ -119,6 +130,10 @@ LEAST_POWER = "thirty_two_powers_with_one_at_2_to_the_minus_1020"
 # double, and the bin of the one power above 0
 LEAST_LEVEL = Fraction(1, 2**1020)
 POWER_BIN = 20
+# The same for the default gammatone filterbank, of which every filter passes
+# the bin
+LEAST_GAMMATONE_POWER = "thirty_two_powers_with_one_at_2_to_the_minus_950"
+LEAST_GAMMATONE_LEVEL = Fraction(1, 2**950)
 AMPLITUDES = [f"{((n * 13 + 4) % 19 + 1) / 20:.2f}" for n in range(32)]
 # A series is a prefix, then a cycle taken a number of times
 SERIES = {
@@ -133,6 +148,11 @@ SERIES = {
     ),
     ONE_POWER: (["1" if n == POWER_BIN else "0" for n in range(32)], [], 0),
     LEAST_POWER: ([repr(float(LEAST_LEVEL)) if n == POWER_BIN else "0" for n in range(32)], [], 0),
+    LEAST_GAMMATONE_POWER: (
+        [repr(float(LEAST_GAMMATONE_LEVEL)) if n == POWER_BIN else "0" for n in range(32)],
+        [],
+        0,
+    ),
 }
 # The name of each record: its series, and the transform size, sample rate,
 # style, lowest and highest frequency and count of filters of its filterbank
@@ -158,11 +178,13 @@ CEPSTRA = {
     "mfcc_of_equal_gain_at_44100_hz": (POWERS, 64, 44100, 0, 20, 20000, 13),
     "mfcc_of_six_filters_at_16000_hz": (POWERS, 64, 16000, 1, 0, 8000, 6),
 }
-# What a record of mel_spectrogram or of mfcc in RECORDS or CEPSTRA varies
+# What a record in RECORDS, CEPSTRA, GAMMATONES or GAMMATONE_CEPSTRA varies
 # from the record of its feature that varies nothing
 VARIES = {
     "mel_spectrogram_of_equal_gain_at_44100_hz": "count_small",
     "mfcc_of_equal_gain_at_44100_hz": "count_small",
+    "gammatone_spectrogram_at_44100_hz": "count_small",
+    "gfcc_at_44100_hz": "count_small",
 }
 # The style, the lowest and the highest frequency and the count of filters
 # that xtract_init_mfcc takes by default
@@ -181,6 +203,14 @@ LEVELS = {
     SCALED_UP: (POSITIVE, Fraction(2**SCALE), f"{SCALED_UP}, map_cast_times", "level_up"),
     SCALED_DOWN: (POSITIVE, Fraction(1, 2**SCALE), f"{SCALED_DOWN}, map_cast_over", "level_down"),
 }
+# The lowest and the highest frequency and the count of filters that
+# xtract_init_gfcc takes by default, the series of lean_series.py that
+# gammatone_spectrogram and gfcc have a record at with that filterbank, as
+# GRID has them, and what the name of a table of cosines of those records
+# starts with
+GAMMATONE_DEFAULT = (20, 20000, 13)
+GAMMATONE_GRID = {POSITIVE: "nothing", LARGE: "count_large", CONSTANT: "constant", ONE_VALUE: "count_least"}
+GAMMATONE_TABLES = "gammatone"
 # The series of lean_series.py that mel_spectrogram and mfcc have a record
 # at with a filterbank of this style, lowest and highest frequency and count
 # of filters, which the name of each record ends with
@@ -606,6 +636,7 @@ def decided(a, b):
     return difference
 
 
+@functools.cache
 def library_gains(size, rate, style, low, high, count):
     """The library's gain of each filter at each of the size / 2 bins,
     carried from the exact values, or None where the gain is 0."""
@@ -739,6 +770,7 @@ def library_entropies(data, size, rate, style, low, high, count):
     return result, logs
 
 
+@functools.cache
 def library_gammatone_gains(size, rate, low, high, count):
     """The gain of each filter of the library's gammatone filterbank at each
     of the size / 2 bins, carried from the exact values."""
@@ -1060,14 +1092,15 @@ def gammatone_spectrogram_record(out, written, name, series, xs, size, rate, low
     out.add("gammatone_spectrogram", series, theorem, expected, True, arguments, roundings, reason, False, name)
 
 
-def gfcc_record(out, written, name, series, xs, size, rate, low, high, count):
+def gfcc_record(out, written, name, series, xs, size, rate, low, high, count, tables="mfcc"):
     """Adds the record of the cepstral coefficients of the series through
-    the gammatone filterbank."""
+    the gammatone filterbank. `tables` starts the name of the table of
+    cosines."""
     rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
     energies, logs, _, library = gammatone_parts(out, written, series, xs, size, rate, low, high, count)
     turns = 4 * count
     cosines = exact_cosines(turns)
-    table, proof = out.fixed_cosines("mfcc", turns)
+    table, proof = out.fixed_cosines(tables, turns)
     coefficients, exact, computed = fixed_cepstral_parts(logs, library, table, cosines, count)
     expected, errors = stated_bounds(exact, coefficients)
     roundings = roundings_of(computed, expected)
@@ -1083,6 +1116,76 @@ def gfcc_record(out, written, name, series, xs, size, rate, low, high, count):
     )
     arguments = gammatone_arguments(size, rate, low, high, count)
     out.add("gfcc", series, theorem, expected, True, arguments, roundings, reason, False, name)
+
+
+def gammatone_level_parts(out, written, xs, of, of_xs, level, size, rate, low, high, count):
+    """As `mel_level_parts`, for the gammatone filterbank."""
+    assert xs == [level * x for x in of_xs]
+    energies, logs, _, _ = gammatone_parts(out, written, of, of_xs, size, rate, low, high, count)
+    shift = shift_of(level)
+    moved = at_level(logs, shift)
+    bounds = [rational(log) for log in moved]
+    library = library_log_energies(xs, library_gammatone_gains(size, rate, low, high, count))
+    assert all(lo - Fraction(1, 10**45) <= c.exact <= hi + Fraction(1, 10**45) for c, (lo, hi) in zip(library, bounds))
+    return energies, shift, moved, bounds, library
+
+
+def gammatone_spectrogram_level_record(out, written, series, xs, of, of_xs, level, rewriting, *filterbank):
+    """Adds the record of the log energies of a series that is the series
+    `of` times a level, through the gammatone filterbank, by the law of the
+    level."""
+    size, rate, low, high, count = filterbank
+    rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
+    energies, shift, _, bounds, library = gammatone_level_parts(
+        out, written, xs, of, of_xs, level, size, rate, low, high, count
+    )
+    expected, errors = stated_bounds([c.exact for c in library], bounds)
+    roundings = roundings_of(library, expected)
+    reason = (
+        f"at most {roundings} times the rounding of the largest log energy: the library's expressions carried "
+        f"from the exact values, through {GAMMATONE}"
+    )
+    theorem = (
+        f"EachWithin (gammatoneSpectrogram {size} {cast(rate)} {cast(low)} {cast(high)} {count}\n"
+        f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} := by\n"
+        f"  rw [{rewriting}]\n"
+        f"  exact gammatoneSpectrogram_within_at_level (bounds := {energies}) (ls := log_{energies})\n"
+        f"    (shift := ({shift[0]}, {shift[1]})) rfl\n    {energies}_fixed rfl\n"
+        f"    log_{energies}_fixed\n    {DECIDE}"
+    )
+    arguments = gammatone_arguments(size, rate, low, high, count)
+    out.add("gammatone_spectrogram", series, theorem, expected, True, arguments, roundings, reason, False)
+
+
+def gfcc_level_record(out, written, series, xs, of, of_xs, level, rewriting, *filterbank, tables="mfcc"):
+    """Adds the record of the cepstral coefficients of a series that is the
+    series `of` times a level, through the gammatone filterbank, by the law
+    of the level. `tables` starts the name of the table of cosines."""
+    size, rate, low, high, count = filterbank
+    rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
+    energies, shift, logs, _, library = gammatone_level_parts(
+        out, written, xs, of, of_xs, level, size, rate, low, high, count
+    )
+    turns = 4 * count
+    cosines = exact_cosines(turns)
+    table, proof = out.fixed_cosines(tables, turns)
+    coefficients, exact, computed = fixed_cepstral_parts(logs, library, table, cosines, count)
+    expected, errors = stated_bounds(exact, coefficients)
+    roundings = roundings_of(computed, expected)
+    reason = (
+        f"at most {roundings} times the rounding of the largest coefficient: the library's expressions carried "
+        f"from the exact values, through {GAMMATONE}; then {TRANSFORM}"
+    )
+    theorem = (
+        f"EachWithin (gfcc {size} {cast(rate)} {cast(low)} {cast(high)} {count}\n"
+        f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} := by\n"
+        f"  rw [{rewriting}]\n"
+        f"  exact gfcc_within_at_level (bounds := {energies}) (ls := log_{energies})\n"
+        f"    (shift := ({shift[0]}, {shift[1]})) rfl\n    {energies}_fixed rfl\n"
+        f"    log_{energies}_fixed\n    {proof}\n    {DECIDE}"
+    )
+    arguments = gammatone_arguments(size, rate, low, high, count)
+    out.add("gfcc", series, theorem, expected, True, arguments, roundings, reason, False)
 
 
 def main():
@@ -1217,10 +1320,63 @@ def main():
         out.add("mmbses", series, theorem, expected, True, arguments, roundings, reason, False, name)
 
     for name, (series, *filterbank) in GAMMATONES.items():
-        gammatone_spectrogram_record(out, written, name, series, stored[series], *filterbank)
+        with out.varying(VARIES.get(name)):
+            gammatone_spectrogram_record(out, written, name, series, stored[series], *filterbank)
 
     for name, (series, *filterbank) in GAMMATONE_CEPSTRA.items():
-        gfcc_record(out, written, name, series, stored[series], *filterbank)
+        with out.varying(VARIES.get(name)):
+            gfcc_record(out, written, name, series, stored[series], *filterbank)
+
+    # Every gammatone filter passes the one power above 0, five of them less
+    # than the floor, and at the least level each energy is a normal double
+    filterbank = (64, SIZED_RATE, *GAMMATONE_DEFAULT)
+    out.blocks.append(
+        f"theorem {LEAST_GAMMATONE_POWER}_eq :\n"
+        f"    {LEAST_GAMMATONE_POWER} = {ONE_POWER}.map ({lean(LEAST_GAMMATONE_LEVEL)} * ·) :=\n  by decide +kernel\n"
+    )
+    least = (
+        stored[LEAST_GAMMATONE_POWER],
+        ONE_POWER,
+        stored[ONE_POWER],
+        LEAST_GAMMATONE_LEVEL,
+        f"{LEAST_GAMMATONE_POWER}_eq, map_cast_times",
+    )
+    gains = library_gammatone_gains(64, Fraction(SIZED_RATE), *(Fraction(value) for value in GAMMATONE_DEFAULT[:2]), 13)
+    passing = [row[POWER_BIN].exact for row in gains]
+    assert sum(2**52 * gain < max(passing) for gain in passing) == 5
+    assert min(passing) * LEAST_GAMMATONE_LEVEL >= Fraction(1, 2**1022) > min(passing) * LEAST_GAMMATONE_LEVEL / 2
+    with out.varying("threshold"):
+        gammatone_spectrogram_record(out, written, None, ONE_POWER, stored[ONE_POWER], *filterbank)
+        gfcc_record(out, written, None, ONE_POWER, stored[ONE_POWER], *filterbank)
+        gammatone_spectrogram_level_record(out, written, LEAST_GAMMATONE_POWER, *least, *filterbank)
+        gfcc_level_record(out, written, LEAST_GAMMATONE_POWER, *least, *filterbank)
+
+    sized = Certificates()
+    sized_written = {}
+    for series, varies in GAMMATONE_GRID.items():
+        xs = sized.shared(series, *SHARED[series])
+        filterbank = (2 * len(xs), SIZED_RATE, *GAMMATONE_DEFAULT)
+        with sized.varying(varies):
+            gammatone_spectrogram_record(sized, sized_written, None, series, xs, *filterbank)
+            gfcc_record(sized, sized_written, None, series, xs, *filterbank, tables=GAMMATONE_TABLES)
+    for series, (of, level, rewriting, varies) in LEVELS.items():
+        xs, of_xs = sized.shared(series, *SHARED[series]), sized.shared(of, *SHARED[of])
+        filterbank = (2 * len(xs), SIZED_RATE, *GAMMATONE_DEFAULT)
+        with sized.varying(varies):
+            gammatone_spectrogram_level_record(
+                sized, sized_written, series, xs, of, of_xs, level, rewriting, *filterbank
+            )
+            gfcc_level_record(
+                sized, sized_written, series, xs, of, of_xs, level, rewriting, *filterbank, tables=GAMMATONE_TABLES
+            )
+    sized.store(
+        "gammatone_spectrogram",
+        "GammatoneSpectrogram",
+        ["Filterbank"],
+        "the log energies and the cepstral coefficients of the gammatone filterbank at each count of bins and at "
+        "each level",
+        script="filterbank",
+    )
 
     out.store("filterbank", "Filterbank", ["Filterbank"], "the features of a filterbank")
 

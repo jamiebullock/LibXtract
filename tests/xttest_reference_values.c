@@ -3123,6 +3123,14 @@ static const double series_thirty_two_complex_bins_for_the_mel_filterbank_prefix
 
 static const xttest_reference_series series_thirty_two_complex_bins_for_the_mel_filterbank = {.name = "thirty_two_complex_bins_for_the_mel_filterbank", .values = {.prefix = series_thirty_two_complex_bins_for_the_mel_filterbank_prefix, .prefix_count = 64}};
 
+static const double series_thirty_two_powers_with_one_at_2_to_the_minus_950_prefix[32] = {
+    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+    0.0, 0.0, 0.0, 0.0, 1.0507614211323843e-286, 0.0, 0.0, 0.0,
+    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+
+static const xttest_reference_series series_thirty_two_powers_with_one_at_2_to_the_minus_950 = {.name = "thirty_two_powers_with_one_at_2_to_the_minus_950", .values = {.prefix = series_thirty_two_powers_with_one_at_2_to_the_minus_950_prefix, .prefix_count = 32}};
+
 static const double series_eight_coefficients_about_1_prefix[8] = {0.40000000000000002, 1.8999999999999999, 0.75, 3.2000000000000002, 0.14999999999999999, 1.1000000000000001, 2.6000000000000001, 0.90000000000000002};
 static const xttest_reference_series series_eight_coefficients_about_1 = {.name = "eight_coefficients_about_1", .values = {.prefix = series_eight_coefficients_about_1_prefix, .prefix_count = 8}};
 
@@ -10500,8 +10508,27 @@ static const double expected_lean_filterbank_15[13] = {
 
 static const double parameters_lean_filterbank_16[] = {64, 16000.0, 0.0, 8000.0, 6};
 static const double expected_lean_filterbank_16[6] = {5.51309370933261, -1.5933579329094629, -0.62029709408710931, -0.22645437414984215, -1.4900368276946039, -0.35246175969746274};
+static const double parameters_lean_filterbank_17[] = {64, 44100.0, 20.0, 20000.0, 13};
+static const double expected_lean_filterbank_17[13] = {
+    -36.043878134721403, -36.043878134721403, -36.043878134721403, -36.043878134721403, -36.043878134721403, -34.30415083099431, -30.918217035476651, -27.283286557426067,
+    -23.217194245698725, -18.313171111924344, -11.35912544603344, -0.00022474560424668482, -8.7044345023317167};
 
-static const xttest_reference_record records_lean_filterbank[17] = {
+static const double parameters_lean_filterbank_18[] = {64, 44100.0, 20.0, 20000.0, 13};
+static const double expected_lean_filterbank_18[13] = {
+    -334.31919514909652, -100.55535646234678, 38.430585770150394, -4.4247538970668279, -0.59771288489649821, 3.8002464510114531, -9.5184999868758826, 10.327066073464611,
+    -8.9892507368518704, 8.6784266113986135, -7.1372461671251752, 4.585996051048892, -2.4470099181522698};
+
+static const double parameters_lean_filterbank_19[] = {64, 44100.0, 20.0, 20000.0, 13};
+static const double expected_lean_filterbank_19[13] = {
+    -694.53369966666946, -694.53369966666946, -694.53369966666946, -694.53369966666946, -694.53369966666946, -692.79397236294233, -689.40803856742468, -685.77310808937409,
+    -681.7070157776468, -676.80299264387236, -669.84894697798143, -658.49004627755232, -667.19425603427976};
+
+static const double parameters_lean_filterbank_20[] = {64, 44100.0, 20.0, 20000.0, 13};
+static const double expected_lean_filterbank_20[13] = {
+    -8894.6868750644207, -100.55535646234678, 38.430585770150394, -4.4247538970668279, -0.59771288489649821, 3.8002464510114531, -9.5184999868758826, 10.327066073464611,
+    -8.9892507368518704, 8.6784266113986135, -7.1372461671251752, 4.585996051048892, -2.4470099181522698};
+
+static const xttest_reference_record records_lean_filterbank[21] = {
     {.feature = XTRACT_MEL_SPECTROGRAM, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_0, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_filterbank_0, .prefix_count = 13}, .tolerance = 2.45e-15},
     {.feature = XTRACT_MEL_SPECTROGRAM, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_1, .expected = {.prefix = expected_lean_filterbank_1, .prefix_count = 13}, .tolerance = 2.89e-15},
     {.feature = XTRACT_MEL_SPECTROGRAM, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_2, .expected = {.prefix = expected_lean_filterbank_2, .prefix_count = 6}, .tolerance = 2.9899999999999998e-14},
@@ -10515,13 +10542,17 @@ static const xttest_reference_record records_lean_filterbank[17] = {
     {.feature = XTRACT_SPECTRAL_SUBBAND_CENTROIDS, .series = &series_thirty_two_amplitudes_and_bins_at_16000_hz, .arguments = NULL, .parameters = parameters_lean_filterbank_10, .expected = {.prefix = expected_lean_filterbank_10, .prefix_count = 6}, .tolerance = 6.4199999999999994e-14},
     {.feature = XTRACT_MMBSES, .series = &series_thirty_two_complex_bins_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_11, .expected = {.prefix = expected_lean_filterbank_11, .prefix_count = 13}, .tolerance = 3.07e-13},
     {.feature = XTRACT_MMBSES, .series = &series_thirty_two_complex_bins_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_12, .expected = {.prefix = expected_lean_filterbank_12, .prefix_count = 6}, .tolerance = 1.4399999999999999e-13},
-    {.feature = XTRACT_GAMMATONE_SPECTROGRAM, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_13, .expected = {.prefix = expected_lean_filterbank_13, .prefix_count = 13}, .tolerance = 1.1400000000000001e-14},
+    {.feature = XTRACT_GAMMATONE_SPECTROGRAM, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_13, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_filterbank_13, .prefix_count = 13}, .tolerance = 1.1400000000000001e-14},
     {.feature = XTRACT_GAMMATONE_SPECTROGRAM, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_14, .expected = {.prefix = expected_lean_filterbank_14, .prefix_count = 6}, .tolerance = 7.2899999999999997e-14},
-    {.feature = XTRACT_GFCC, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_15, .expected = {.prefix = expected_lean_filterbank_15, .prefix_count = 13}, .tolerance = 3.8399999999999999e-14},
+    {.feature = XTRACT_GFCC, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_15, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_filterbank_15, .prefix_count = 13}, .tolerance = 3.8399999999999999e-14},
     {.feature = XTRACT_GFCC, .series = &series_thirty_two_powers_for_the_mel_filterbank, .arguments = NULL, .parameters = parameters_lean_filterbank_16, .expected = {.prefix = expected_lean_filterbank_16, .prefix_count = 6}, .tolerance = 4.8999999999999999e-14},
+    {.feature = XTRACT_GAMMATONE_SPECTROGRAM, .series = &series_thirty_two_powers_with_one_above_0, .arguments = NULL, .parameters = parameters_lean_filterbank_17, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_filterbank_17, .prefix_count = 13}, .tolerance = 5.1099999999999998e-15},
+    {.feature = XTRACT_GFCC, .series = &series_thirty_two_powers_with_one_above_0, .arguments = NULL, .parameters = parameters_lean_filterbank_18, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_filterbank_18, .prefix_count = 13}, .tolerance = 8.2200000000000003e-15},
+    {.feature = XTRACT_GAMMATONE_SPECTROGRAM, .series = &series_thirty_two_powers_with_one_at_2_to_the_minus_950, .arguments = NULL, .parameters = parameters_lean_filterbank_19, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_filterbank_19, .prefix_count = 13}, .tolerance = 8.8900000000000005e-16},
+    {.feature = XTRACT_GFCC, .series = &series_thirty_two_powers_with_one_at_2_to_the_minus_950, .arguments = NULL, .parameters = parameters_lean_filterbank_20, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_filterbank_20, .prefix_count = 13}, .tolerance = 9.2200000000000007e-15},
 };
 
-static const xttest_reference_source source_lean_filterbank = {.id = "lean_filterbank", .name = "Theorems about the definitions of the features of a filterbank, checked by Lean", .level = 3, .record_count = 17, .records = records_lean_filterbank};
+static const xttest_reference_source source_lean_filterbank = {.id = "lean_filterbank", .name = "Theorems about the definitions of the features of a filterbank, checked by Lean", .level = 3, .record_count = 21, .records = records_lean_filterbank};
 
 static const double expected_lean_flatness_0[1] = {0.73558818033405815};
 static const double expected_lean_flatness_1[1] = {1.0};
@@ -10900,6 +10931,83 @@ static const xttest_reference_record records_lean_fractal_large[3] = {
 };
 
 static const xttest_reference_source source_lean_fractal_large = {.id = "lean_fractal_large", .name = "Theorems about the definitions of the Petrosian, the Katz and the Higuchi fractal dimension at a large count of values, checked by Lean", .level = 3, .record_count = 3, .records = records_lean_fractal_large};
+
+static const double parameters_lean_gammatone_spectrogram_0[] = {2048, 44100.0, 20.0, 20000.0, 13};
+static const double expected_lean_gammatone_spectrogram_0[13] = {
+    1.8830206123079039, 2.1005516813359968, 2.3978217719965094, 3.0788622850972414, 3.0180606260239609, 3.6334887197024588, 4.1200017038694092, 4.3923750747751553,
+    4.8574601962421573, 5.0839597120295155, 5.5505854338257592, 5.9168764626108761, 6.2393080445168474};
+
+static const double parameters_lean_gammatone_spectrogram_1[] = {2048, 44100.0, 20.0, 20000.0, 13};
+static const double expected_lean_gammatone_spectrogram_1[13] = {
+    52.272372324333794, -12.853575007481634, 0.021707357524645643, -1.112842489396292, 0.16977939056123928, -0.5395748711182311, -0.058896652205565496, 0.15554057624878492,
+    0.394526056435967, 0.28882876872748947, -0.20027862231286306, -0.63036770608043891, -0.15794845100672247};
+
+static const double parameters_lean_gammatone_spectrogram_2[] = {8192, 44100.0, 20.0, 20000.0, 13};
+static const double expected_lean_gammatone_spectrogram_2[13] = {
+    3.1561684455629866, 3.5187957633976472, 4.0520595924950706, 4.2889228847812131, 4.69065656845454, 4.9114455902894241, 5.4441726236989778, 5.8233195151500796,
+    6.1946832462460248, 6.4685311083415389, 6.8552206834881497, 7.2450550910543523, 7.5644768729808085};
+
+static const double parameters_lean_gammatone_spectrogram_3[] = {8192, 44100.0, 20.0, 20000.0, 13};
+static const double expected_lean_gammatone_spectrogram_3[13] = {
+    70.213507985940808, -12.529765604611185, -0.095824871491701713, -1.2911513854957526, -0.13676005676588535, -0.79054824698935477, -0.10239119683097168, -0.046584879935109763,
+    -0.031293822214094692, -0.074174552748112299, 0.028912492260952494, 0.14468425877068791, 0.27911836399120854};
+
+static const double parameters_lean_gammatone_spectrogram_4[] = {2048, 44100.0, 20.0, 20000.0, 13};
+static const double expected_lean_gammatone_spectrogram_4[13] = {
+    1.2671331281466875, 1.6026805273005158, 1.9659643187190172, 2.3325188348687966, 2.6990257875052452, 3.0655327101498626, 3.4320396026479894, 3.7985464841062075,
+    4.1650533606503313, 4.5315602346247719, 4.8980671027395752, 5.2645729329729445, 5.6079352821623489};
+
+static const double parameters_lean_gammatone_spectrogram_5[] = {2048, 44100.0, 20.0, 20000.0, 13};
+static const double expected_lean_gammatone_spectrogram_5[13] = {
+    44.630630306594291, -12.461107822585822, 0.013028956877241159, -1.3075964329402996, 0.010148984516214704, -0.42092786208286587, 0.0064645638975391979, -0.18150329961095116,
+    0.0031547297985293227, -0.085186021207236909, 0.0010398430482420507, -0.034962494492292752, 0.0001719134230618558};
+
+static const double parameters_lean_gammatone_spectrogram_6[] = {2, 44100.0, 20.0, 20000.0, 13};
+static const double expected_lean_gammatone_spectrogram_6[13] = {
+    -1.4883642146317528, -9.6714543776397353, -12.923279466799563, -14.609798087605771, -15.604062403796192, -16.22843358791987, -16.634718945675573, -16.904867422184946,
+    -17.086979578148746, -17.210852988229711, -17.295618447508218, -17.353857698489584, -17.39398203555745};
+
+static const double parameters_lean_gammatone_spectrogram_7[] = {2, 44100.0, 20.0, 20000.0, 13};
+static const double expected_lean_gammatone_spectrogram_7[13] = {
+    -190.40626925418712, 29.147029909510231, 19.100819074408999, 13.334542786687178, 9.6739660647380212, 7.3181497995934901, 5.5796321471913677, 4.3083663645099746,
+    3.2794453212849808, 2.4573319324250211, 1.7439082883201724, 1.1242678983539185, 0.5484096040998665};
+
+static const double parameters_lean_gammatone_spectrogram_8[] = {2048, 44100.0, 20.0, 20000.0, 13};
+static const double expected_lean_gammatone_spectrogram_8[13] = {
+    12.973375501267029, 13.190906570295121, 13.488176660955634, 14.169217174056365, 14.108415514983086, 14.723843608661584, 15.210356592828534, 15.482729963734281,
+    15.947815085201283, 16.174314600988641, 16.640940322784886, 17.007231351570002, 17.329662933475973};
+
+static const double parameters_lean_gammatone_spectrogram_9[] = {2048, 44100.0, 20.0, 20000.0, 13};
+static const double expected_lean_gammatone_spectrogram_9[13] = {
+    196.44698588080243, -12.853575007481634, 0.021707357524645643, -1.112842489396292, 0.16977939056123928, -0.5395748711182311, -0.058896652205565496, 0.15554057624878492,
+    0.394526056435967, 0.28882876872748947, -0.20027862231286306, -0.63036770608043891, -0.15794845100672247};
+
+static const double parameters_lean_gammatone_spectrogram_10[] = {2048, 44100.0, 20.0, 20000.0, 13};
+static const double expected_lean_gammatone_spectrogram_10[13] = {
+    -9.2073342766512205, -8.9898032076231278, -8.6925331169626148, -8.0114926038618837, -8.0722942629351646, -7.4568661692566662, -6.9703531850897154, -6.6979798141839693,
+    -6.2328946927169673, -6.0063951769296091, -5.5397694551333654, -5.1734784263482485, -4.8510468444422772};
+
+static const double parameters_lean_gammatone_spectrogram_11[] = {2048, 44100.0, 20.0, 20000.0, 13};
+static const double expected_lean_gammatone_spectrogram_11[13] = {
+    -91.902241232134827, -12.853575007481634, 0.021707357524645643, -1.112842489396292, 0.16977939056123928, -0.5395748711182311, -0.058896652205565496, 0.15554057624878492,
+    0.394526056435967, 0.28882876872748947, -0.20027862231286306, -0.63036770608043891, -0.15794845100672247};
+
+static const xttest_reference_record records_lean_gammatone_spectrogram[12] = {
+    {.feature = XTRACT_GAMMATONE_SPECTROGRAM, .series = &series_positive_1024_seed_1, .arguments = NULL, .parameters = parameters_lean_gammatone_spectrogram_0, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_gammatone_spectrogram_0, .prefix_count = 13}, .tolerance = 2.79e-14},
+    {.feature = XTRACT_GFCC, .series = &series_positive_1024_seed_1, .arguments = NULL, .parameters = parameters_lean_gammatone_spectrogram_1, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_gammatone_spectrogram_1, .prefix_count = 13}, .tolerance = 3.92e-14},
+    {.feature = XTRACT_GAMMATONE_SPECTROGRAM, .series = &series_positive_4096_seed_3, .arguments = NULL, .parameters = parameters_lean_gammatone_spectrogram_2, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_gammatone_spectrogram_2, .prefix_count = 13}, .tolerance = 6.5299999999999997e-14},
+    {.feature = XTRACT_GFCC, .series = &series_positive_4096_seed_3, .arguments = NULL, .parameters = parameters_lean_gammatone_spectrogram_3, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_gammatone_spectrogram_3, .prefix_count = 13}, .tolerance = 7.93e-14},
+    {.feature = XTRACT_GAMMATONE_SPECTROGRAM, .series = &series_constant_1024, .arguments = NULL, .parameters = parameters_lean_gammatone_spectrogram_4, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_gammatone_spectrogram_4, .prefix_count = 13}, .tolerance = 3.0799999999999999e-14},
+    {.feature = XTRACT_GFCC, .series = &series_constant_1024, .arguments = NULL, .parameters = parameters_lean_gammatone_spectrogram_5, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_gammatone_spectrogram_5, .prefix_count = 13}, .tolerance = 4.5600000000000003e-14},
+    {.feature = XTRACT_GAMMATONE_SPECTROGRAM, .series = &series_one_value, .arguments = NULL, .parameters = parameters_lean_gammatone_spectrogram_6, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_gammatone_spectrogram_6, .prefix_count = 13}, .tolerance = 6.1100000000000003e-15},
+    {.feature = XTRACT_GFCC, .series = &series_one_value, .arguments = NULL, .parameters = parameters_lean_gammatone_spectrogram_7, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_gammatone_spectrogram_7, .prefix_count = 13}, .tolerance = 1.32e-14},
+    {.feature = XTRACT_GAMMATONE_SPECTROGRAM, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .parameters = parameters_lean_gammatone_spectrogram_8, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_gammatone_spectrogram_8, .prefix_count = 13}, .tolerance = 1.0499999999999999e-14},
+    {.feature = XTRACT_GFCC, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .parameters = parameters_lean_gammatone_spectrogram_9, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_gammatone_spectrogram_9, .prefix_count = 13}, .tolerance = 1.6499999999999999e-14},
+    {.feature = XTRACT_GAMMATONE_SPECTROGRAM, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .parameters = parameters_lean_gammatone_spectrogram_10, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_gammatone_spectrogram_10, .prefix_count = 13}, .tolerance = 1.9000000000000001e-14},
+    {.feature = XTRACT_GFCC, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .parameters = parameters_lean_gammatone_spectrogram_11, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_gammatone_spectrogram_11, .prefix_count = 13}, .tolerance = 2.3100000000000001e-14},
+};
+
+static const xttest_reference_source source_lean_gammatone_spectrogram = {.id = "lean_gammatone_spectrogram", .name = "Theorems about the definitions of the log energies and the cepstral coefficients of the gammatone filterbank at each count of bins and at each level, checked by Lean", .level = 3, .record_count = 12, .records = records_lean_gammatone_spectrogram};
 
 static const int arguments_lean_grid_0[] = {32};
 static const double expected_lean_grid_0[10] = {
@@ -30475,9 +30583,9 @@ static const xttest_reference_record records_lean_window[22] = {
 
 static const xttest_reference_source source_lean_window = {.id = "lean_window", .name = "Theorems about the definitions of a windowed frame, checked by Lean", .level = 3, .record_count = 22, .records = records_lean_window};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_contrast, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_cqt, &source_lean_dct, &source_lean_decay_rate, &source_lean_divergence, &source_lean_eigenvalues, &source_lean_entropy, &source_lean_failsafe, &source_lean_filterbank, &source_lean_flatness, &source_lean_fourier, &source_lean_fractal, &source_lean_fractal_large, &source_lean_grid, &source_lean_harmonic_product, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_log_spectrum, &source_lean_log_spectrum_large, &source_lean_logarithm, &source_lean_loudness, &source_lean_mcleod, &source_lean_mel_spectrogram, &source_lean_moving, &source_lean_moving_large, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_permutation_entropy, &source_lean_phase_spectrum, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothing_large, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_entropy, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_contrast, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_cqt, &source_lean_dct, &source_lean_decay_rate, &source_lean_divergence, &source_lean_eigenvalues, &source_lean_entropy, &source_lean_failsafe, &source_lean_filterbank, &source_lean_flatness, &source_lean_fourier, &source_lean_fractal, &source_lean_fractal_large, &source_lean_gammatone_spectrogram, &source_lean_grid, &source_lean_harmonic_product, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_log_spectrum, &source_lean_log_spectrum_large, &source_lean_logarithm, &source_lean_loudness, &source_lean_mcleod, &source_lean_mel_spectrogram, &source_lean_moving, &source_lean_moving_large, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_permutation_entropy, &source_lean_phase_spectrum, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothing_large, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_entropy, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
 
-const int xttest_reference_source_count = 54;
+const int xttest_reference_source_count = 55;
 
 UTEST(reference, results_agree_with_lean_bands)
 {
@@ -30567,6 +30675,11 @@ UTEST(reference, results_agree_with_lean_fractal)
 UTEST(reference, results_agree_with_lean_fractal_large)
 {
     xttest_reference_check(&source_lean_fractal_large, utest_result);
+}
+
+UTEST(reference, results_agree_with_lean_gammatone_spectrogram)
+{
+    xttest_reference_check(&source_lean_gammatone_spectrogram, utest_result);
 }
 
 UTEST(reference, results_agree_with_lean_grid)
