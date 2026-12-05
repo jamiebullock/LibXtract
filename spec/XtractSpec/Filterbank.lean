@@ -59,20 +59,17 @@ exponential cancels the logarithms: point `i` of `s + 1` points from `l` to
 rationals for each root, whose `s`-th powers the kernel compares with that
 product.
 
-For the features on the mel filterbank, each gain is between two natural
-numbers at the scale of `Fixed.lean`, and so is what a filter passes of the
-values above 0 and of the opposites of those below, whose difference is the
-energy. A theorem is about one filter: one for its energy, its centroid or its
-determinant, which takes the gains from the first bin to the last that a
-certificate leaves inside the triangle, and one for the logarithm of its energy
-or of its determinant, between two integers at the scale. The cosine transform
-of log energies between integers is in `Dct.lean`.
-
-For the features on the gammatone filterbank, each gain and each energy is
-between two rationals by the arithmetic of `Interval.lean`, widened outward to
-40 decimal places so that the fractions of the sums stay short. The logarithm
-of a number between two rationals above 0 is between the bounds of the
-logarithms of the two that `LogarithmBounds.lean` has the kernel compute.
+Each gain is between two natural numbers at the scale of `Fixed.lean`, and so
+is what a filter passes of the values above 0 and of the opposites of those
+below, whose difference is the energy. A theorem is about one filter: one for
+its energy, its centroid or its determinant, and one for the logarithm of its
+energy or of its determinant, between two integers at the scale. A filter of
+the mel filterbank takes the gains from the first bin to the last that a
+certificate leaves inside the triangle, and one of the gammatone filterbank
+takes every bin. The logarithm of a number between two rationals above 0 is
+between the bounds of the logarithms of the two that `LogarithmBounds.lean`
+has the kernel compute. The cosine transform of log energies between integers
+is in `Dct.lean`.
 -/
 
 namespace XtractSpec
@@ -228,46 +225,10 @@ theorem between_melPoint {low high : ℚ} (hlow : 0 ≤ low) (hhigh : 0 ≤ high
 
 /-! ## Bounds of the gains, the energies and their logarithms -/
 
-/-- The bounds of each energy, from the bounds of the gains and the powers of the bins. -/
-def energyBounds (gains : List (List (ℚ × ℚ))) (qs : List ℚ) : List (ℚ × ℚ) :=
-  gains.map fun g =>
-    Bounds.outward 40 (Bounds.sum (List.zipWith (fun b q => Bounds.mul b (Bounds.exactly q)) g qs))
-
-theorem between_zipWith {gs : List ℝ} {bounds : List (ℚ × ℚ)} (h : List.Forall₂ Between gs bounds)
-    (qs : List ℚ) :
-    List.Forall₂ Between (List.zipWith (· * ·) gs (qs.map (↑) : List ℝ))
-      (List.zipWith (fun b q => Bounds.mul b (Bounds.exactly q)) bounds qs) := by
-  induction h generalizing qs with
-  | nil => simp
-  | cons head _ ih =>
-    cases qs with
-    | nil => simp
-    | cons q rest => exact List.Forall₂.cons (between_mul head (between_exactly q)) (ih rest)
-
-theorem between_energies {gains : List (List ℝ)} {bounds : List (List (ℚ × ℚ))}
-    (h : List.Forall₂ (List.Forall₂ Between) gains bounds) (qs : List ℚ) :
-    List.Forall₂ Between (energies gains (qs.map (↑) : List ℝ)) (energyBounds bounds qs) := by
-  unfold energies energyBounds
-  rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff]
-  exact h.imp fun _ _ row => between_outward 40 (between_sum (between_zipWith row qs))
-
 /-- The bounds of 2 to the power -52 of the largest energy, and of 0 where no energy is above
 0. -/
 def floorBounds (es : List (ℚ × ℚ)) : ℚ × ℚ :=
   Bounds.div (es.foldr Bounds.max (Bounds.exactly 0)) (Bounds.exactly (2 ^ 52))
-
-/-- The bounds of each log energy. -/
-def logEnergyBounds (es : List (ℚ × ℚ)) : List (ℚ × ℚ) :=
-  es.map fun e => Bounds.logarithm (Bounds.max e (floorBounds es))
-
-/-- The lower bound of every energy taken as at least the floor is above 0, and the bounds of
-the log energies are within the expected values. -/
-def LogEnergyCertificate (es expected : List (ℚ × ℚ)) : Prop :=
-  (∀ e ∈ es, 0 < (Bounds.max e (floorBounds es)).1) ∧ BoundsWithin (logEnergyBounds es) expected
-
-instance (es expected : List (ℚ × ℚ)) : Decidable (LogEnergyCertificate es expected) := by
-  unfold LogEnergyCertificate
-  infer_instance
 
 theorem between_foldr_max {xs : List ℝ} {bounds : List (ℚ × ℚ)} (h : List.Forall₂ Between xs bounds) :
     Between (xs.foldr max 0) (bounds.foldr Bounds.max (Bounds.exactly 0)) := by
@@ -277,36 +238,6 @@ theorem between_foldr_max {xs : List ℝ} {bounds : List (ℚ × ℚ)} (h : List
     push_cast at this
     exact this
   | cons head _ ih => exact between_max head ih
-
-theorem forall₂_of_mem_right {α β : Type*} {R S : α → β → Prop} {xs : List α} {ys : List β}
-    (h : List.Forall₂ R xs ys) (f : ∀ x y, R x y → y ∈ ys → S x y) : List.Forall₂ S xs ys := by
-  induction h with
-  | nil => exact List.Forall₂.nil
-  | cons head _ ih =>
-    exact List.Forall₂.cons (f _ _ head (by simp))
-      (ih fun x y hr member => f x y hr (List.mem_cons_of_mem _ member))
-
-/-- Each log energy is between its bounds when the lower bound of every energy taken as at
-least the floor is above 0. -/
-theorem between_logEnergies {gains : List (List ℝ)} {ps : List ℝ} {es : List (ℚ × ℚ)}
-    (he : List.Forall₂ Between (energies gains ps) es)
-    (positive : ∀ e ∈ es, 0 < (Bounds.max e (floorBounds es)).1) :
-    List.Forall₂ Between (logEnergies gains ps) (logEnergyBounds es) := by
-  have power : Between ((2 : ℝ) ^ 52) (Bounds.exactly (2 ^ 52)) := by
-    have := between_exactly (2 ^ 52)
-    push_cast at this
-    exact this
-  have floor : Between ((energies gains ps).foldr max 0 / 2 ^ 52) (floorBounds es) :=
-    between_div (between_foldr_max he) power (by norm_num [Bounds.exactly])
-  unfold logEnergies logEnergyBounds
-  rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff]
-  exact forall₂_of_mem_right he fun _ b hb member =>
-    between_logarithm (between_max hb floor) (positive b member)
-
-theorem logEnergies_within {gains : List (List ℝ)} {ps : List ℝ} {es expected : List (ℚ × ℚ)}
-    (he : List.Forall₂ Between (energies gains ps) es) (hd : LogEnergyCertificate es expected) :
-    EachWithin (logEnergies gains ps) expected :=
-  eachWithin_of_between (between_logEnergies he hd.1) hd.2
 
 /-! ## Bounds over natural numbers, a filter at a time -/
 
@@ -389,6 +320,14 @@ instance (points : ℕ → NatBounds) (size : ℕ) (rate : ℚ) (count n first l
   unfold TriangleRowCertificate
   infer_instance
 
+theorem fixedNat_frequency (k size : ℕ) {rate : ℚ} (hrate : 0 ≤ rate) :
+    FixedNat ((k : ℝ) * (rate : ℝ) / (size : ℝ)) (NatBounds.ofRat ((k : ℚ) * rate / (size : ℚ))) := by
+  have cast : (((k : ℚ) * rate / (size : ℚ) : ℚ) : ℝ) = (k : ℝ) * (rate : ℝ) / (size : ℝ) := by
+    push_cast
+    rfl
+  exact cast ▸ fixedNat_ofRat_of_nonneg
+    (div_nonneg (mul_nonneg (Nat.cast_nonneg k) hrate) (Nat.cast_nonneg size))
+
 /-- The gains of filter `n` are 0 before bin `first` and from bin `last`, and each gain between
 is between the bounds of `triangleRowNat`. -/
 theorem fixedNat_triangleRow {point : ℕ → ℝ} {points : ℕ → NatBounds}
@@ -406,13 +345,7 @@ theorem fixedNat_triangleRow {point : ℕ → ℝ} {points : ℕ → NatBounds}
   have p2 := hp (n + 2) (by omega)
   have positive : (0 : ℝ) ≤ rate := by exact_mod_cast hrate
   have frequency : ∀ k : ℕ, FixedNat ((k : ℝ) * (rate : ℝ) / (size : ℝ))
-      (NatBounds.ofRat ((k : ℚ) * rate / (size : ℚ))) := by
-    intro k
-    have cast : (((k : ℚ) * rate / (size : ℚ) : ℚ) : ℝ) = (k : ℝ) * (rate : ℝ) / (size : ℝ) := by
-      push_cast
-      rfl
-    exact cast ▸ fixedNat_ofRat_of_nonneg
-      (div_nonneg (mul_nonneg (Nat.cast_nonneg k) hrate) (Nat.cast_nonneg size))
+      (NatBounds.ofRat ((k : ℚ) * rate / (size : ℚ))) := fun k => fixedNat_frequency k size hrate
   have height : FixedNat (if style = 1 then (point 2 - point 0) / (point (n + 2) - point n) else 1)
       (heightNat style (points 0) (points 2) (points n) (points (n + 2))) := by
     unfold heightNat
@@ -696,44 +629,6 @@ noncomputable def cepstrum (gains : List (List ℝ)) (ps : List ℝ) : List ℝ 
 noncomputable def mfcc (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count : ℕ)
     (ps : List ℝ) : List ℝ :=
   cepstrum (melFilterbank size rate style low high count) ps
-
-/-- The lower bound of the largest energy is above 0, so is that of every energy taken as at
-least the floor, and the bounds of the cosine transform of the log energies are within the
-expected values. -/
-def CepstrumCertificate (es table expected : List (ℚ × ℚ)) : Prop :=
-  0 < (es.foldr Bounds.max (Bounds.exactly 0)).1 ∧
-    (∀ e ∈ es, 0 < (Bounds.max e (floorBounds es)).1) ∧
-    BoundsWithin ((List.range es.length).map (dctBoundsOf (logEnergyBounds es) table)) expected
-
-instance (es table expected : List (ℚ × ℚ)) :
-    Decidable (CepstrumCertificate es table expected) := by
-  unfold CepstrumCertificate
-  infer_instance
-
-theorem cepstrum_within {gains : List (List ℝ)} {ps : List ℝ} {es table expected : List (ℚ × ℚ)}
-    {count : ℕ} (he : List.Forall₂ Between (energies gains ps) es) (hcount : es.length = count)
-    (hcos : List.Forall₂
-      (fun (j : ℕ) (b : ℚ × ℚ) => Between (Real.cos (2 * Real.pi * j / (4 * count : ℕ))) b)
-      (List.range (4 * count)) table)
-    (hd : CepstrumCertificate es table expected) :
-    EachWithin (cepstrum gains ps) expected := by
-  obtain ⟨largest, positive, within⟩ := hd
-  have top := between_foldr_max he
-  have above : 0 < (energies gains ps).foldr max 0 :=
-    lt_of_lt_of_le (by exact_mod_cast largest) top.1
-  have logs := between_logEnergies he positive
-  have lengths : (logEnergyBounds es).length = count := by
-    simp [logEnergyBounds, hcount]
-  rw [← lengths] at hcos
-  unfold cepstrum
-  simp only [above, ↓reduceIte]
-  refine eachWithin_of_between ?_ within
-  unfold dct
-  have same : es.length = (logEnergies gains ps).length := by
-    rw [logs.length_eq]
-    simp [logEnergyBounds]
-  rw [same, List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
-  exact fun k _ => between_dctAt_of logs hcos k
 
 /-- The cepstral coefficients are within the expected values when the integers either side of
 the cosine transform of the log energies are, and the lower bound of the largest energy is
@@ -1315,122 +1210,217 @@ theorem between_gammatoneCentre {low high : ℚ} (hlow : 0 ≤ low) (hhigh : 0 �
   · push_cast
     linarith [root.2]
 
-/-- The bounds of 1.019 times the equivalent rectangular bandwidth at a centre. -/
-def widthBounds (centre : ℚ × ℚ) : ℚ × ℚ :=
-  Bounds.mul (Bounds.exactly (1019 / 1000)) (Bounds.mul (Bounds.exactly (247 / 10))
-    (Bounds.add (Bounds.mul (Bounds.exactly (437 / 100000)) centre) (Bounds.exactly 1)))
+/-- The gain of a gammatone filter centred at `centre` at each bin. -/
+def gammatoneRow {α : Type*} [Field α] (centre : α) (size : ℕ) (rate : α) : List α :=
+  (List.range (size / 2)).map fun (k : ℕ) => gammatoneGain centre ((k : α) * rate / (size : α))
 
-/-- The bounds of one more than the square of the distance of `f` from a centre over the
-width there, which is at least 1. -/
-def spreadBounds (centre : ℚ × ℚ) (f : ℚ) : ℚ × ℚ :=
-  let ratio := Bounds.div (Bounds.sub (Bounds.exactly f) centre) (widthBounds centre)
-  (max 1 (1 + (Bounds.mul ratio ratio).1), 1 + (Bounds.mul ratio ratio).2)
+theorem gammatones_eq_map {α : Type*} [Field α] (centre : ℕ → α) (size : ℕ) (rate : α) (count : ℕ) :
+    gammatones centre size rate count =
+      (List.range count).map fun n => gammatoneRow (centre n) size rate :=
+  rfl
 
-/-- The bounds of the fourth power of the spread. -/
-def spreadPowerBounds (centre : ℚ × ℚ) (f : ℚ) : ℚ × ℚ :=
-  Bounds.mul (Bounds.mul (spreadBounds centre f) (spreadBounds centre f))
-    (Bounds.mul (spreadBounds centre f) (spreadBounds centre f))
+/-- The distance of a frequency from a centre over the width of the filter there. -/
+noncomputable def gammatoneRatio (c f : ℝ) : ℝ :=
+  (max (f - c) 0 + max (c - f) 0) * (1 / (1019 / 1000 * erbBandwidth c))
 
-/-- The bounds of every gain of `gammatones`, from the bounds of its centres. -/
-def gammatonesBounds (centre : ℕ → ℚ × ℚ) (size : ℕ) (rate : ℚ) (count : ℕ) :
-    List (List (ℚ × ℚ)) :=
-  (List.range count).map fun n =>
-    (List.range (size / 2)).map fun (k : ℕ) =>
-      Bounds.outward 40 (Bounds.div (Bounds.exactly 1)
-        (spreadPowerBounds (centre n) ((k : ℚ) * rate / (size : ℚ))))
+theorem gammatoneGain_eq_ratio (c f : ℝ) :
+    gammatoneGain c f =
+      1 / ((1 + gammatoneRatio c f * gammatoneRatio c f) *
+          (1 + gammatoneRatio c f * gammatoneRatio c f) *
+        ((1 + gammatoneRatio c f * gammatoneRatio c f) *
+          (1 + gammatoneRatio c f * gammatoneRatio c f))) := by
+  have distance : max (f - c) 0 + max (c - f) 0 = |f - c| := by
+    rcases le_total c f with h | h
+    · rw [max_eq_left (sub_nonneg.mpr h), max_eq_right (sub_nonpos.mpr h), add_zero,
+        abs_of_nonneg (sub_nonneg.mpr h)]
+    · rw [max_eq_right (sub_nonpos.mpr h), max_eq_left (sub_nonneg.mpr h), zero_add,
+        abs_of_nonpos (sub_nonpos.mpr h), neg_sub]
+  have square : gammatoneRatio c f * gammatoneRatio c f =
+      ((f - c) / (1019 / 1000 * erbBandwidth c)) ^ 2 := by
+    unfold gammatoneRatio
+    rw [distance, div_pow, ← sq_abs (f - c)]
+    ring
+  rw [square]
+  unfold gammatoneGain
+  ring
 
-/-- The lower bounds of each width and of each fourth power of a spread are above 0. -/
-def GammatoneCertificate (centre : ℕ → ℚ × ℚ) (size : ℕ) (rate : ℚ) (count : ℕ) : Prop :=
-  ∀ n < count, 0 < (widthBounds (centre n)).1 ∧
-    ∀ k < size / 2, 0 < (spreadPowerBounds (centre n) ((k : ℚ) * rate / (size : ℚ))).1
+theorem width_cast (c : ℝ) :
+    1019 / 1000 * erbBandwidth c =
+      ((1019 / 1000 : ℚ) : ℝ) *
+        (((247 / 10 : ℚ) : ℝ) * (((437 / 100000 : ℚ) : ℝ) * c + ((1 : ℚ) : ℝ))) := by
+  unfold erbBandwidth
+  push_cast
+  ring
 
-instance (centre : ℕ → ℚ × ℚ) (size : ℕ) (rate : ℚ) (count : ℕ) :
-    Decidable (GammatoneCertificate centre size rate count) := by
-  unfold GammatoneCertificate
+/-- The bounds of the width of a filter from those of its centre. -/
+def widthNat (centre : NatBounds) : NatBounds :=
+  NatBounds.mul (NatBounds.ofRat (1019 / 1000)) (NatBounds.mul (NatBounds.ofRat (247 / 10))
+    (NatBounds.add (NatBounds.mul (NatBounds.ofRat (437 / 100000)) centre) (NatBounds.ofRat 1)))
+
+/-- The bounds of the distance of a frequency from a centre over the width, from the bounds
+of 1 over the width. -/
+def ratioNat (centre inverse f : NatBounds) : NatBounds :=
+  NatBounds.mul (NatBounds.add (NatBounds.sub f centre) (NatBounds.sub centre f)) inverse
+
+/-- The bounds of one more than the square of a number. -/
+def spreadNat (ratio : NatBounds) : NatBounds :=
+  NatBounds.add (NatBounds.ofRat 1) (NatBounds.mul ratio ratio)
+
+/-- The bounds of the fourth power of a number. -/
+def fourthNat (s : NatBounds) : NatBounds := NatBounds.mul (NatBounds.mul s s) (NatBounds.mul s s)
+
+/-- The bounds of a gain of a gammatone filter, from those of its centre, of 1 over its width
+and of the frequency. -/
+def gammatoneNat (centre inverse f : NatBounds) : NatBounds :=
+  NatBounds.inv (fourthNat (spreadNat (ratioNat centre inverse f)))
+
+theorem scale_le_mul {a b : NatBounds} (ha : 2 ^ fixedBits ≤ a.1) (hb : 2 ^ fixedBits ≤ b.1) :
+    2 ^ fixedBits ≤ (NatBounds.mul a b).1 := by
+  unfold NatBounds.mul
+  dsimp only
+  rw [Nat.shiftRight_eq_div_pow]
+  exact (Nat.le_div_iff_mul_le (Nat.two_pow_pos _)).mpr (Nat.mul_le_mul ha hb)
+
+theorem scale_le_spread (ratio : NatBounds) : 2 ^ fixedBits ≤ (spreadNat ratio).1 := by
+  have one : (NatBounds.ofRat 1).1 = 2 ^ fixedBits := by decide +kernel
+  unfold spreadNat NatBounds.add
+  dsimp only
+  rw [one]
+  exact Nat.le_add_right _ _
+
+theorem fixedNat_one : FixedNat (1 : ℝ) (NatBounds.ofRat 1) :=
+  Rat.cast_one (α := ℝ) ▸ fixedNat_ofRat_of_nonneg zero_le_one
+
+theorem fixedNat_gammatone {c f : ℝ} {centre inverse fb : NatBounds} (hc : FixedNat c centre)
+    (hf : FixedNat f fb) (hi : FixedNat (1 / (1019 / 1000 * erbBandwidth c)) inverse) :
+    FixedNat (gammatoneGain c f) (gammatoneNat centre inverse fb) := by
+  rw [gammatoneGain_eq_ratio]
+  have ratio : FixedNat (gammatoneRatio c f) (ratioNat centre inverse fb) :=
+    fixedNat_mul (fixedNat_add (fixedNat_sub hf hc) (fixedNat_sub hc hf)) hi
+  have spread := fixedNat_add fixedNat_one (fixedNat_mul ratio ratio)
+  have least := scale_le_spread (ratioNat centre inverse fb)
+  exact fixedNat_inv (fixedNat_mul (fixedNat_mul spread spread) (fixedNat_mul spread spread))
+    (lt_of_lt_of_le (Nat.two_pow_pos _)
+      (scale_le_mul (scale_le_mul least least) (scale_le_mul least least)))
+
+theorem fixedNat_width {c : ℝ} {centre : NatBounds} (hc : FixedNat c centre) :
+    FixedNat (1019 / 1000 * erbBandwidth c) (widthNat centre) :=
+  width_cast c ▸ fixedNat_mul (fixedNat_ofRat_of_nonneg (by norm_num))
+    (fixedNat_mul (fixedNat_ofRat_of_nonneg (by norm_num))
+      (fixedNat_add (fixedNat_mul (fixedNat_ofRat_of_nonneg (by norm_num)) hc)
+        (fixedNat_ofRat_of_nonneg (by norm_num))))
+
+/-- The bounds of the gain of a gammatone filter at each bin, from the bounds of its centre. -/
+def gammatoneRowNat (centre : NatBounds) (size : ℕ) (rate : ℚ) : List NatBounds :=
+  (List.range (size / 2)).map fun (k : ℕ) =>
+    gammatoneNat centre (NatBounds.inv (widthNat centre))
+      (NatBounds.ofRat ((k : ℚ) * rate / (size : ℚ)))
+
+theorem fixedNat_gammatoneRow {c : ℝ} {centre : NatBounds} {size : ℕ} {rate : ℚ}
+    (hc : FixedNat c centre) (hrate : 0 ≤ rate) (wide : 0 < (widthNat centre).1) :
+    List.Forall₂ FixedNat (gammatoneRow c size (rate : ℝ)) (gammatoneRowNat centre size rate) := by
+  unfold gammatoneRow gammatoneRowNat
+  rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
+  intro k _
+  exact fixedNat_gammatone hc (fixedNat_frequency k size hrate)
+    (fixedNat_inv (fixedNat_width hc) wide)
+
+/-- The natural numbers either side of centre `i` of the gammatone filterbank. -/
+def centreNat (roots : List (ℚ × ℚ)) (i : ℕ) : NatBounds :=
+  NatBounds.ofFixed (FixedBounds.ofBounds (centreAt roots i))
+
+theorem fixedNat_gammatoneCentres {low high : ℚ} (hlow : 0 ≤ low) (hhigh : 0 ≤ high) {count : ℕ}
+    (hs : 0 < count - 1) {roots : List (ℚ × ℚ)}
+    (hr : RootsCertificate (1 + 437 / 100000 * low) (1 + 437 / 100000 * high) (count - 1) roots)
+    (positive : ∀ i < count, 0 ≤ (FixedBounds.ofBounds (centreAt roots i)).1) :
+    ∀ i < count,
+      FixedNat (gammatoneCentre (low : ℝ) (high : ℝ) (count - 1) i) (centreNat roots i) :=
+  fun i hi =>
+    fixedNat_ofFixed (fixed_ofBounds (between_gammatoneCentre hlow hhigh hs hr (by omega)))
+      (positive i hi)
+
+/-- The energy that filter `n` of the gammatone filterbank passes. -/
+noncomputable def gammatoneEnergy (size : ℕ) (rate low high : ℝ) (count n : ℕ) (ps : List ℝ) : ℝ :=
+  filterEnergy (gammatoneRow (gammatoneCentre low high (count - 1) n) size rate) ps
+
+/-- Filter `n` is one of `count`, the sample rate is at least 0 and the lower bound of the
+width of the filter is above 0. -/
+def GammatoneRowCertificate (centres : ℕ → NatBounds) (rate : ℚ) (count n : ℕ) : Prop :=
+  n < count ∧ 0 ≤ rate ∧ 0 < (widthNat (centres n)).1
+
+instance (centres : ℕ → NatBounds) (rate : ℚ) (count n : ℕ) :
+    Decidable (GammatoneRowCertificate centres rate count n) := by
+  unfold GammatoneRowCertificate
   infer_instance
 
-theorem between_gammatones {centre : ℕ → ℝ} {bounds : ℕ → ℚ × ℚ} {size count : ℕ} {rate : ℚ}
-    (hc : ∀ n < count, Between (centre n) (bounds n))
-    (positive : GammatoneCertificate bounds size rate count) :
-    List.Forall₂ (List.Forall₂ Between) (gammatones centre size (rate : ℝ) count)
-      (gammatonesBounds bounds size rate count) := by
-  unfold gammatones gammatonesBounds
-  rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
-  intro n hn
-  rw [List.mem_range] at hn
-  rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
-  intro k hk
-  rw [List.mem_range] at hk
-  obtain ⟨wide, powers⟩ := positive n hn
-  have c := hc n hn
-  have constant : ∀ q : ℚ, Between (q : ℝ) (Bounds.exactly q) := between_exactly
-  have width : Between (1019 / 1000 * erbBandwidth (centre n)) (widthBounds (bounds n)) := by
-    have w := between_mul (constant (1019 / 1000)) (between_mul (constant (247 / 10))
-      (between_add (between_mul (constant (437 / 100000)) c) (constant 1)))
-    push_cast at w
-    exact w
-  have frequency : Between ((k : ℝ) * (rate : ℝ) / (size : ℝ))
-      (Bounds.exactly ((k : ℚ) * rate / size)) := by
-    have := constant ((k : ℚ) * rate / size)
-    push_cast at this
-    exact this
-  have ratio := between_div (between_sub frequency c) width wide
-  set r := ((k : ℝ) * (rate : ℝ) / (size : ℝ) - centre n) / (1019 / 1000 * erbBandwidth (centre n))
-    with hr
-  have square := between_mul ratio ratio
-  have spread : Between (1 + r * r) (spreadBounds (bounds n) ((k : ℚ) * rate / size)) := by
-    unfold spreadBounds
-    simp only
-    constructor
-    · push_cast
-      exact max_le (by nlinarith [mul_self_nonneg r]) (by linarith [square.1])
-    · push_cast
-      linarith [square.2]
-  have power := between_mul (between_mul spread spread) (between_mul spread spread)
-  have gain := between_div (constant 1) power (powers k hk)
-  have form : gammatoneGain (centre n) ((k : ℝ) * (rate : ℝ) / (size : ℝ)) =
-      ((1 : ℚ) : ℝ) / ((1 + r * r) * (1 + r * r) * ((1 + r * r) * (1 + r * r))) := by
-    rw [hr]
-    unfold gammatoneGain
-    push_cast
-    ring
-  rw [form]
-  exact between_outward 40 gain
+theorem gammatoneEnergy_fixed {size count n : ℕ} {rate : ℚ} {low high : ℝ} {qs : List ℚ}
+    {centres : ℕ → NatBounds}
+    (hp : ∀ i < count, FixedNat (gammatoneCentre low high (count - 1) i) (centres i))
+    (hd : GammatoneRowCertificate centres rate count n) :
+    Fixed (gammatoneEnergy size (rate : ℝ) low high count n (qs.map (↑)))
+      (energyFixed (gammatoneRowNat (centres n) size rate) qs) :=
+  fixed_filterEnergy (fixedNat_gammatoneRow (hp n hd.1) hd.2.1 hd.2.2) qs
 
-/-- The log energies of a power spectrum that the gammatone filterbank passes are within the
-expected values when the bounds that the certificate of its centres gives are. -/
-theorem gammatoneSpectrogram_within {size : ℕ} {rate low high : ℚ} {count : ℕ} {qs : List ℚ}
-    {roots expected : List (ℚ × ℚ)} (hlow : 0 ≤ low) (hhigh : 0 ≤ high) (hs : 0 < count - 1)
-    (hr : RootsCertificate (1 + 437 / 100000 * low) (1 + 437 / 100000 * high) (count - 1) roots)
-    (hg : GammatoneCertificate (centreAt roots) size rate count)
-    (hd : LogEnergyCertificate
-      (energyBounds (gammatonesBounds (centreAt roots) size rate count) qs) expected) :
-    EachWithin (gammatoneSpectrogram size (rate : ℝ) (low : ℝ) (high : ℝ) count (qs.map (↑)))
-      expected :=
-  logEnergies_within (between_energies
-    (between_gammatones (fun _ hn => between_gammatoneCentre hlow hhigh hs hr (by omega)) hg) qs)
-    hd
+theorem between_gammatoneEnergies {size count : ℕ} {rate low high : ℝ} {ps : List ℝ}
+    {bounds : List FixedBounds} (length : bounds.length = count)
+    (h : ∀ n < count, Fixed (gammatoneEnergy size rate low high count n ps) (bounds.getD n (0, 0))) :
+    List.Forall₂ Between (energies (gammatoneFilterbank size rate low high count) ps)
+      (bounds.map FixedBounds.toRat) := by
+  unfold energies gammatoneFilterbank
+  rw [gammatones_eq_map, List.map_map]
+  refine forall₂_map_range (FixedBounds.toRat (0, 0)) (by simpa using length) fun n hn => ?_
+  rw [List.getD_map]
+  exact h n hn
 
-theorem gammatonesBounds_length (centre : ℕ → ℚ × ℚ) (size : ℕ) (rate : ℚ) (count : ℕ) :
-    (gammatonesBounds centre size rate count).length = count := by
-  simp [gammatonesBounds]
+theorem gammatoneSpectrogram_length (size : ℕ) (rate low high : ℝ) (count : ℕ) (ps : List ℝ) :
+    (gammatoneSpectrogram size rate low high count ps).length = count := by
+  simp [gammatoneSpectrogram, logEnergies, energies, gammatoneFilterbank, gammatones]
+
+/-- A log energy of the gammatone filterbank is between two integers at the scale that the
+bounds of its logarithm are between. -/
+theorem gammatoneSpectrogram_fixed_at {size count : ℕ} {rate low high : ℝ} {ps : List ℝ}
+    {bounds : List FixedBounds} (length : bounds.length = count)
+    (h : ∀ n < count,
+      Fixed (gammatoneEnergy size rate low high count n ps) (bounds.getD n (0, 0)))
+    {n : ℕ} (hn : n < count) {l : FixedBounds}
+    (hd : LogEnergyAtCertificate (bounds.map FixedBounds.toRat) n l) :
+    Fixed ((gammatoneSpectrogram size rate low high count ps).getD n 0) l :=
+  fixed_logEnergy_at (between_gammatoneEnergies length h) (by simpa [length] using hn) hd
+
+/-- The log energies that the gammatone filterbank passes of a power spectrum are within the
+expected values when the integers either side of each are. -/
+theorem gammatoneSpectrogram_within {size count : ℕ} {rate low high : ℝ} {ps : List ℝ}
+    {ls : List FixedBounds} {expected : List (ℚ × ℚ)} (length : ls.length = count)
+    (h : ∀ n < count,
+      Fixed ((gammatoneSpectrogram size rate low high count ps).getD n 0) (ls.getD n (0, 0)))
+    (hd : BoundsWithin (ls.map FixedBounds.toRat) expected) :
+    EachWithin (gammatoneSpectrogram size rate low high count ps) expected := by
+  refine eachWithin_of_between ?_ hd
+  rw [List.forall₂_map_right_iff]
+  exact forall₂_of_getD (R := Fixed) 0 (0, 0) (by rw [gammatoneSpectrogram_length, length])
+    (by rwa [length])
 
 /-- The cepstral coefficients of a power spectrum that the gammatone filterbank gives are within
-the expected values when the bounds that the certificates of its centres and of the cosines
-give are. -/
-theorem gfcc_within {size : ℕ} {rate low high : ℚ} {count : ℕ} {qs : List ℚ}
-    {roots table expected : List (ℚ × ℚ)} (hlow : 0 ≤ low) (hhigh : 0 ≤ high) (hs : 0 < count - 1)
-    (hr : RootsCertificate (1 + 437 / 100000 * low) (1 + 437 / 100000 * high) (count - 1) roots)
-    (hg : GammatoneCertificate (centreAt roots) size rate count)
+the expected values when the cosine transform of the integers either side of each log energy
+is. -/
+theorem gfcc_within {size count : ℕ} {rate low high : ℝ} {ps : List ℝ}
+    {bounds ls table : List FixedBounds} {expected : List (ℚ × ℚ)}
+    (length : bounds.length = count)
+    (h : ∀ n < count,
+      Fixed (gammatoneEnergy size rate low high count n ps) (bounds.getD n (0, 0)))
+    (logs : ls.length = count)
+    (hl : ∀ n < count,
+      Fixed ((gammatoneSpectrogram size rate low high count ps).getD n 0) (ls.getD n (0, 0)))
     (hcos : List.Forall₂
-      (fun (j : ℕ) (b : ℚ × ℚ) => Between (Real.cos (2 * Real.pi * j / (4 * count : ℕ))) b)
+      (fun (j : ℕ) (b : FixedBounds) => Fixed (Real.cos (2 * Real.pi * j / (4 * count : ℕ))) b)
       (List.range (4 * count)) table)
-    (hd : CepstrumCertificate
-      (energyBounds (gammatonesBounds (centreAt roots) size rate count) qs) table expected) :
-    EachWithin (gfcc size (rate : ℝ) (low : ℝ) (high : ℝ) count (qs.map (↑))) expected :=
-  cepstrum_within (between_energies
-    (between_gammatones (fun _ hn => between_gammatoneCentre hlow hhigh hs hr (by omega)) hg) qs)
-    (by simp [energyBounds, gammatonesBounds_length]) hcos hd
+    (hd : 0 < ((bounds.map FixedBounds.toRat).foldr Bounds.max (Bounds.exactly 0)).1 ∧
+      BoundsWithin ((List.range count).map fun k => (dctFixedOf ls table k).toRat) expected) :
+    EachWithin (gfcc size rate low high count ps) expected :=
+  cepstrum_within_of_logs (between_gammatoneEnergies length h)
+    (forall₂_of_getD 0 (0, 0)
+      ((gammatoneSpectrogram_length size rate low high count ps).trans logs.symm) (by rwa [logs]))
+    logs hcos hd
 
 /-!
 ## Invariance
