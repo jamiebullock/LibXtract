@@ -5293,6 +5293,24 @@ UTEST(peak_asymmetry, impulse_and_single_element_are_one)
     CHECK_REL(result, 1.0, 1e-12);
 }
 
+UTEST(peak_asymmetry, the_same_at_every_power_of_two_a_double_allows)
+{
+    const double data[5] = {1.0, -2.0, 3.0, 0.5, -1.0};
+    double scaled[5];
+    int exponents[4] = {1000, 600, -600, -1070};
+    double asymmetry, scaled_asymmetry;
+    int k, i;
+
+    ASSERT_EQ(xtract_peak_asymmetry(NULL, data, 5, NULL, &asymmetry), XTRACT_SUCCESS);
+    for (k = 0; k < 4; k++)
+    {
+        for (i = 0; i < 5; i++)
+            scaled[i] = ldexp(data[i], exponents[k]);
+        ASSERT_EQ(xtract_peak_asymmetry(NULL, scaled, 5, NULL, &scaled_asymmetry), XTRACT_SUCCESS);
+        ASSERT_EQ(scaled_asymmetry, asymmetry);
+    }
+}
+
 UTEST(peak_asymmetry, no_result_when_every_element_is_zero)
 {
     double data[] = {0.0, 0.0};

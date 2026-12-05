@@ -490,7 +490,7 @@
     },
     {
       "feature": "peak_asymmetry",
-      "data": "the_least_value_with_a_square_then_zero",
+      "data": "the_least_value_then_zero",
       "varies": "threshold",
       "expected": [
         1.0
@@ -499,7 +499,7 @@
         "relative": 0.0,
         "reason": "no rounding: the division gives a double; each square and each addition, in the library's order, gives a double; the expected value is exact"
       },
-      "call": "theorem XtractSpec.Records.peak_asymmetry_the_least_value_with_a_square_then_zero"
+      "call": "theorem XtractSpec.Records.peak_asymmetry_the_least_value_then_zero"
     },
     {
       "feature": "time_reversal_asymmetry",

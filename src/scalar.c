@@ -2970,6 +2970,7 @@ int xtract_min_position(xtract_context *ctx, const double *data, const int N, co
 int xtract_peak_asymmetry(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
 {
     double before = 0.0, after = 0.0;
+    double unit;
     int peak, n;
 
     if (N < 1)
@@ -2978,11 +2979,12 @@ int xtract_peak_asymmetry(xtract_context *ctx, const double *data, const int N, 
         return XTRACT_ARGUMENT_ERROR;
     }
 
+    unit = ldexp(1.0, unit_exponent(data, N));
     peak = index_of_maximum(data, N);
     for (n = 0; n <= peak; n++)
-        before += XTRACT_SQ(data[n]);
+        before += XTRACT_SQ(unit * data[n]);
     for (n = peak; n < N; n++)
-        after += XTRACT_SQ(data[n]);
+        after += XTRACT_SQ(unit * data[n]);
 
     if (before == 0.0)
     {
