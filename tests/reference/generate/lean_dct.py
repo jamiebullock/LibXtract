@@ -44,6 +44,7 @@ and no library promises a bound), then the products and the sum in the
 library's order.
 """
 
+import functools
 import math
 from decimal import Decimal, localcontext
 from fractions import Fraction
@@ -111,6 +112,7 @@ def library_cosine(k, n, count, cosines):
     return Carried(exact, coarser(moved + TWO_UNITS * (abs(exact) + moved) + Fraction(1, 10**60)))
 
 
+@functools.cache
 def exact_cosines(count):
     """The cosine of each part j of a turn of `count`, to 70 digits."""
     with localcontext() as context:
