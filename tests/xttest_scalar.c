@@ -4259,6 +4259,45 @@ UTEST(scalar, hjorth_mobility_and_complexity_are_unchanged_by_scaling_to_the_lim
     }
 }
 
+UTEST(scalar, hjorth_mobility_and_complexity_are_the_same_at_every_power_of_two_a_double_allows)
+{
+    double data[6] = {1.0, -2.0, 0.5, 3.0, -1.0, 2.0};
+    double scaled[6];
+    int exponents[4] = {1000, 600, -600, -1070};
+    double mobility, complexity, scaled_mobility, scaled_complexity;
+    int k, i;
+
+    ASSERT_EQ(xtract_hjorth_mobility(NULL, data, 6, NULL, &mobility), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_hjorth_complexity(NULL, data, 6, NULL, &complexity), XTRACT_SUCCESS);
+    for (k = 0; k < 4; k++)
+    {
+        for (i = 0; i < 6; i++)
+            scaled[i] = ldexp(data[i], exponents[k]);
+        ASSERT_EQ(xtract_hjorth_mobility(NULL, scaled, 6, NULL, &scaled_mobility), XTRACT_SUCCESS);
+        ASSERT_EQ(xtract_hjorth_complexity(NULL, scaled, 6, NULL, &scaled_complexity), XTRACT_SUCCESS);
+        ASSERT_EQ(scaled_mobility, mobility);
+        ASSERT_EQ(scaled_complexity, complexity);
+    }
+}
+
+UTEST(scalar, hjorth_activity_is_exact_in_the_power_of_two_of_the_data_wherever_it_is_a_double)
+{
+    double data[6] = {1.0, -2.0, 0.5, 3.0, -1.0, 2.0};
+    double scaled[6];
+    int exponents[4] = {510, 300, -300, -510};
+    double activity, scaled_activity;
+    int k, i;
+
+    ASSERT_EQ(xtract_hjorth_activity(NULL, data, 6, NULL, &activity), XTRACT_SUCCESS);
+    for (k = 0; k < 4; k++)
+    {
+        for (i = 0; i < 6; i++)
+            scaled[i] = ldexp(data[i], exponents[k]);
+        ASSERT_EQ(xtract_hjorth_activity(NULL, scaled, 6, NULL, &scaled_activity), XTRACT_SUCCESS);
+        ASSERT_EQ(scaled_activity, ldexp(activity, 2 * exponents[k]));
+    }
+}
+
 UTEST(scalar, hjorth_mobility_of_a_sinusoid_is_its_frequency_and_its_complexity_is_1)
 {
     double data[2000];
