@@ -1158,14 +1158,16 @@ class Certificates:
         `square`, placed by comparing squares. `lemma` shows what the root
         is taken of to be a rational, and `exactly` and `within` name the
         lemmas that take the comparisons, for a definition that is not
-        itself a square root. `name` names the theorem where several
+        itself a square root. With no `exactly`, a root that is a double is
+        stated within a bound of 0. `name` names the theorem where several
         records of the feature have one series."""
         expected = nearest_root(square)
         exact = Fraction(expected) ** 2 == square
-        if exact:
+        if exact and exactly:
             theorem = f"{call} = {cast(expected)} :=\n  " + " ".join(filter(None, [exactly, lemma, DECIDE, DECIDE]))
         else:
-            theorem = f"|{call} - {cast(expected)}| ≤ {cast(half_unit(expected))} :=\n  " + " ".join(
+            bound = Fraction(0) if exact else half_unit(expected)
+            theorem = f"|{call} - {cast(expected)}| ≤ {cast(bound)} :=\n  " + " ".join(
                 filter(None, [within, lemma, DECIDE, DECIDE, DECIDE, DECIDE])
             )
         self.add(feature, series, theorem, expected, takes_data, arguments, roundings, reason, exact, name)
