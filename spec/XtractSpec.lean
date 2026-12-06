@@ -73,6 +73,7 @@ import XtractSpec.Records.Dct
 import XtractSpec.Records.DecayRate
 import XtractSpec.Records.Divergence
 import XtractSpec.Records.Eigenvalues
+import XtractSpec.Records.EigenvaluesLarge
 import XtractSpec.Records.Entropy
 import XtractSpec.Records.Failsafe
 import XtractSpec.Records.Filterbank
