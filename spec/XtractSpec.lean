@@ -63,6 +63,8 @@ import XtractSpec.Window
 import XtractSpec.Records.Bands
 import XtractSpec.Records.Bark
 import XtractSpec.Records.Chroma
+import XtractSpec.Records.Coherence
+import XtractSpec.Records.CoherenceLarge
 import XtractSpec.Records.Contrast
 import XtractSpec.Records.Cooccurrence
 import XtractSpec.Records.Correlation

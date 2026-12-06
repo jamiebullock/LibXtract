@@ -51,6 +51,11 @@ times a sine of half that period and 0.05 times a sine of a period of 170/13
 values, to two places. It is there at 1024 values, times a power of two up
 and down, and at 4096 values. A feature that counts the pairs of the levels
 of a grid takes seeded grids of 1024 and of 4096 whole numbers from 0 to 7.
+A feature of two frames that reads each in segments of 256 values takes
+seeded series of 768 values, the least count it accepts, of 896 and of 2048,
+and the first seeded series over the power of two that leaves its least value
+in the range of the least normal doubles, where the square of every value is
+below the least double.
 
 A spectrum is the amplitudes of its bins, then the frequencies of the same
 bins, which are those of a transform at 44100 Hz from 0 Hz. The seeded
@@ -91,6 +96,7 @@ of both signs, and one energy in every band.
 """
 
 import math
+import sys
 import textwrap
 from decimal import Decimal, localcontext
 from fractions import Fraction
@@ -253,6 +259,13 @@ TONE = "tone_1024"
 TONE_UP = f"{TONE}_times_{2**SCALE}"
 TONE_DOWN = f"{TONE}_over_{2**SCALE}"
 LARGE_TONE = "tone_4096"
+# Two frames that are read in segments of 256 values
+POSITIVE_2048 = "positive_2048_seed_29"
+POSITIVE_896 = "positive_896_seed_30"
+POSITIVE_768 = "positive_768_seed_31"
+# The power of two that the first series is over where its least value is below twice the least normal double
+LEAST_SCALE = 1015
+LEAST_LEVEL = f"{POSITIVE}_at_the_least_level"
 
 # A series is a prefix, then a cycle taken a number of times
 SERIES = {
@@ -298,6 +311,11 @@ SERIES[TONE] = (tone(1024), [], 0)
 SERIES[TONE_UP] = (scaled(SERIES[TONE][0], SCALE), [], 0)
 SERIES[TONE_DOWN] = (scaled(SERIES[TONE][0], -SCALE), [], 0)
 SERIES[LARGE_TONE] = (tone(4096), [], 0)
+SERIES[POSITIVE_2048] = (seeded(29, 2048, 1, 999), [], 0)
+SERIES[POSITIVE_896] = (seeded(30, 896, 1, 999), [], 0)
+SERIES[POSITIVE_768] = (seeded(31, 768, 1, 999), [], 0)
+SERIES[LEAST_LEVEL] = (scaled(SERIES[POSITIVE][0], -LEAST_SCALE), [], 0)
+assert sys.float_info.min <= min(float(value) for value in SERIES[LEAST_LEVEL][0]) < 2 * sys.float_info.min
 
 SAMPLE_RATE = 44100
 
@@ -445,6 +463,11 @@ SERIES[LARGE_LEVELS_GRID] = (seeded(21, 4096, 0, GRID_LEVELS - 1, step=100), [],
 # A series whose Lean list is stated from another: the other series, the
 # list, and what its values are
 DERIVED = {
+    LEAST_LEVEL: (
+        POSITIVE,
+        f"{POSITIVE}.map (· / 2 ^ {LEAST_SCALE})",
+        f"Each is the value of `{POSITIVE}` at its place over 2 to the power {LEAST_SCALE}, which is that double.",
+    ),
     SCALED_UP: (
         POSITIVE,
         f"{POSITIVE}.map (2 ^ {SCALE} * ·)",

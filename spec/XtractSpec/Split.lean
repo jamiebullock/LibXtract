@@ -21,6 +21,8 @@ keep through the same split, and `fixedSpectrum_within` does so for
 `spectrum` with the integers of `Fixed.lean`: the bounds of `e^{-2πi/N}`
 are those of `Turns.lean`, each power is the one before times them, and a
 value is the integers either side of it at the scale.
+`fixedCoherence_within_of_bins` does so for `coherence`, with the bins of
+each segment of each frame.
 -/
 
 namespace XtractSpec
@@ -473,5 +475,371 @@ theorem fixedSpectrum_within {qs : List ℚ} {q : ℕ} {expected : List (ℚ × 
     (hlen : qs.length = 2 ^ (q + 1)) (hd : BoundsWithin (fixedSpectrumBounds (q + 1) qs) expected) :
     EachWithin (spectrum (qs.map (↑) : List ℝ)) expected :=
   eachWithin_of_between (fixedSpectrum_between hlen) hd
+
+/-! ## The coherence
+
+The bins of each windowed segment by the same split, over the integers of `Fixed.lean`: the
+window is the integers either side of each of its values, a value of a segment those either side
+of it less the mean of the segment, and the sums of each bin over the segments are sums of
+integers. The quotient of each bin is taken over the rationals that the sums stand for. The
+kernel takes longer over several transforms in one theorem than over each in a theorem of its
+own, so `fixedCoherence_within_of_bins` takes the bins of each segment as a list that a theorem
+about that segment shows them to be. -/
+
+/-- A bin of a segment is the polynomial of its values at a power of the root of `L`. -/
+theorem segmentBin_eq (segment : List ℝ) (L k : ℕ) :
+    segmentBin segment L k =
+      ((polyEval (segment.map (↑)) (turnRoot L ^ k)).re,
+        (polyEval (segment.map (↑)) (turnRoot L ^ k)).im) := by
+  have real := re_polyEval segment (turnRoot L ^ k) 0
+  have imaginary := im_polyEval segment (turnRoot L ^ k) 0
+  rw [pow_zero, one_mul] at real imaginary
+  rw [real, imaginary, segmentBin, ← sum_mul_neg]
+  congr 2
+  · apply List.map_congr_left
+    intro p _
+    rw [← pow_mul, turnRoot_pow_re]
+  · apply List.map_congr_left
+    intro p _
+    rw [← pow_mul, turnRoot_pow_im]
+
+/-- The entry of a table at a place below its count has what every entry has. -/
+theorem getD_of_forall₂_range {β : Type*} {P : ℕ → β → Prop} {table : List β} {count : ℕ}
+    (h : List.Forall₂ P (List.range count) table) {k : ℕ} (hk : k < count) (d : β) :
+    P k (table.getD k d) := by
+  have lengths := h.length_eq
+  rw [List.length_range] at lengths
+  have entry := (List.forall₂_iff_get.mp h).2 k (by simpa using hk) (by omega)
+  rw [List.getD_eq_getElem _ _ (show k < table.length by omega)]
+  simpa using entry
+
+/-- The integers either side of 1/2 at the scale. -/
+def fixedHalf : FixedBounds := FixedBounds.ofBounds (1 / 2, 1 / 2)
+
+theorem fixed_half : Fixed (1 / 2) fixedHalf :=
+  fixed_ofBounds (x := 1 / 2) (b := (1 / 2, 1 / 2)) (by constructor <;> norm_num)
+
+/-- The integers either side of the window at each place of `L`. -/
+def fixedHann (L : ℕ) : List FixedBounds :=
+  (fixedCosines L).map fun c => FixedBounds.sub fixedHalf (FixedBounds.mul fixedHalf c)
+
+theorem fixedHann_hold (L : ℕ) :
+    List.Forall₂ (fun (n : ℕ) (b : FixedBounds) => Fixed (hann L n) b) (List.range L)
+      (fixedHann L) := by
+  rw [fixedHann, List.forall₂_map_right_iff]
+  exact (fixedCosines_of_eq (count := L) rfl).imp fun n c hc =>
+    fixed_sub fixed_half (fixed_mul fixed_half hc)
+
+/-- The integers either side of each value of the windowed segment from place `start`, with
+`window` those of the window. -/
+def fixedWindowed (qs : List ℚ) (window : List FixedBounds) (L start : ℕ) : List FixedBounds :=
+  List.zipWith FixedBounds.mul
+    (((qs.drop start).take L).map fun q =>
+      FixedBounds.ofBounds
+        (q - mean ((qs.drop start).take L), q - mean ((qs.drop start).take L)))
+    window
+
+/-- Values with bounds times the entries of a table, each at its place, have the products of the
+bounds. -/
+theorem fixed_zipIdx_mul {f : ℕ → ℝ} {vs : List ℝ} {bs : List FixedBounds}
+    (hv : List.Forall₂ Fixed vs bs) : ∀ (start : ℕ) {table : List FixedBounds},
+    List.Forall₂ (fun (k : ℕ) (b : FixedBounds) => Fixed (f k) b)
+      (List.range' start table.length) table →
+    vs.length ≤ table.length →
+    List.Forall₂ Fixed ((vs.zipIdx start).map fun p => p.1 * f p.2)
+      (List.zipWith FixedBounds.mul bs table) := by
+  induction hv with
+  | nil => intro _ _ _ _; simp
+  | cons hab _ ih =>
+    intro start table htable hlen
+    match table, htable, hlen with
+    | t :: ts, htable, hlen =>
+      rw [List.length_cons, List.range'_succ] at htable
+      cases htable with
+      | cons first rest =>
+        rw [List.zipIdx_cons, List.map_cons, List.zipWith_cons_cons]
+        exact .cons (fixed_mul hab first) (ih (start + 1) rest (by simpa using hlen))
+
+theorem fixedWindowed_hold {qs : List ℚ} {window : List FixedBounds} {L : ℕ}
+    (hw : List.Forall₂ (fun (n : ℕ) (b : FixedBounds) => Fixed (hann L n) b) (List.range L)
+      window) (start : ℕ) :
+    List.Forall₂ Fixed (windowedSegment (qs.map (↑) : List ℝ) L start)
+      (fixedWindowed qs window L start) := by
+  have lengths := hw.length_eq
+  rw [List.length_range] at lengths
+  have values : List.Forall₂ Fixed
+      ((((qs.drop start).take L).map (↑) : List ℝ).map
+        (· - mean (((qs.drop start).take L).map (↑) : List ℝ)))
+      (((qs.drop start).take L).map fun q =>
+        FixedBounds.ofBounds
+          (q - mean ((qs.drop start).take L), q - mean ((qs.drop start).take L))) := by
+    rw [List.map_map, List.forall₂_map_left_iff, List.forall₂_map_right_iff]
+    refine List.forall₂_same.2 fun q _ => ?_
+    refine fixed_ofBounds ?_
+    rw [Function.comp_apply, mean_cast]
+    constructor <;> simp
+  have products := fixed_zipIdx_mul (f := hann L) values 0 (table := window)
+    (by rw [← lengths, ← List.range_eq_range']; exact hw)
+    (by simp only [List.length_map, List.length_take]; omega)
+  unfold windowedSegment fixedWindowed
+  rw [← List.map_drop, ← List.map_take]
+  rw [List.zipIdx_map, List.map_map] at products
+  convert products using 2
+  funext p
+  rfl
+
+/-- The bounds of the first half of the powers of the root of unity of `2 ^ p`. -/
+def fixedHalfTurns (p : ℕ) : List ComplexFixed :=
+  powersFrom ComplexFixed.mul (fixedOneTurn (2 ^ p)) (2 ^ p / 2) ComplexFixed.one
+
+/-- The bounds of the bins below half the count of the transform of `2 ^ p` values with bounds,
+with `turns` the bounds of the first half of the powers of the root. -/
+def fixedBinsWith (p : ℕ) (turns : List ComplexFixed) (segment : List FixedBounds) :
+    List ComplexFixed :=
+  (transformWith ComplexFixed.add ComplexFixed.sub ComplexFixed.mul p turns
+    (segment.map fun b => (b, (0, 0)))).take (2 ^ p / 2)
+
+/-- The bounds of the bins below half the count of the transform of `2 ^ p` values with
+bounds. -/
+def fixedBins (p : ℕ) (segment : List FixedBounds) : List ComplexFixed :=
+  fixedBinsWith p (fixedHalfTurns p) segment
+
+/-- The bins of a windowed segment are a list that the kernel computes them to be from a list
+that the window is and one that the powers of the root are. -/
+theorem fixedBins_eq_of_tables {qs : List ℚ} {p L start : ℕ} {window : List FixedBounds}
+    {turns table : List ComplexFixed} (hL : L = 2 ^ p) (hwindow : fixedHann L = window)
+    (hturns : fixedHalfTurns p = turns)
+    (h : fixedBinsWith p turns (fixedWindowed qs window L start) = table) :
+    fixedBins p (fixedWindowed qs (fixedHann L) L start) = table := by
+  subst hL hwindow hturns
+  exact h
+
+theorem fixedBins_hold {segment : List ℝ} {bounds : List FixedBounds} {q : ℕ}
+    (hlen : segment.length = 2 ^ (q + 1)) (h : List.Forall₂ Fixed segment bounds) :
+    List.Forall₂
+      (fun (k : ℕ) (b : ComplexFixed) =>
+        InFixed (polyEval (segment.map (↑)) (turnRoot (2 ^ (q + 1)) ^ k)) b)
+      (List.range (2 ^ q)) (fixedBins (q + 1) bounds) := by
+  have hhalf : 2 ^ (q + 1) / 2 = 2 ^ q := by rw [pow_succ]; exact Nat.mul_div_cancel _ (by norm_num)
+  have hxs : List.Forall₂ InFixed (segment.map (↑)) (bounds.map fun b => (b, ((0 : ℤ), (0 : ℤ)))) := by
+    rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff]
+    exact h.imp fun x b hx => ⟨by simpa using hx, by simpa using fixed_zero⟩
+  have hturns : List.Forall₂ InFixed (powersC (turnRoot (2 ^ (q + 1))) (2 ^ q) 1)
+      (powersFrom ComplexFixed.mul (fixedOneTurn (2 ^ (q + 1))) (2 ^ q) ComplexFixed.one) :=
+    forall₂_powers (R := InFixed) (mul := (· * ·)) (mul' := ComplexFixed.mul) inFixed_mul
+      (inFixed_turnRoot (2 ^ (q + 1))) (2 ^ q) inFixed_one
+  have heq := transform_eq (q + 1) (turnRoot (2 ^ (q + 1))) (segment.map (↑))
+    (powersC (turnRoot (2 ^ (q + 1))) (2 ^ q) 1) (by rw [List.length_map, hlen])
+    (fun q' hq' => by cases Nat.succ.inj hq'; exact ⟨rfl, turnRoot_half q⟩)
+  have hin := forall₂_transform (R := InFixed) inFixed_add inFixed_sub inFixed_mul (q + 1) hturns hxs
+  rw [heq, powersC_eq_range] at hin
+  have htake := List.forall₂_take (2 ^ q) hin
+  rw [← List.map_take, ← List.map_take, List.take_range,
+    min_eq_left (Nat.pow_le_pow_right (by norm_num) (Nat.le_succ q)), List.map_map,
+    List.forall₂_map_left_iff] at htake
+  rw [fixedBins, fixedBinsWith, fixedHalfTurns, hhalf]
+  refine htake.imp fun k b hb => ?_
+  simpa using hb
+
+/-- For each segment, the bounds of the bins of the first frame and of those of the second. -/
+def fixedSegmentBins (p : ℕ) (qs : List ℚ) : List (List ComplexFixed × List ComplexFixed) :=
+  (segmentStarts (qs.length / 2) (2 ^ p)).map fun s =>
+    (fixedBins p (fixedWindowed qs (fixedHann (2 ^ p)) (2 ^ p) s),
+      fixedBins p (fixedWindowed (qs.drop (qs.length / 2)) (fixedHann (2 ^ p)) (2 ^ p) s))
+
+theorem fixed_sum {xs : List ℝ} {bounds : List FixedBounds} (h : List.Forall₂ Fixed xs bounds) :
+    Fixed xs.sum (FixedBounds.sum bounds) := by
+  induction h with
+  | nil => simpa [FixedBounds.sum] using fixed_zero
+  | cons head _ ih => exact fixed_add head ih
+
+theorem fixed_sum_map {α β : Type*} {xs : List α} {ys : List β} {R : α → β → Prop}
+    (h : List.Forall₂ R xs ys) (f : α → ℝ) (g : β → FixedBounds)
+    (hfg : ∀ a b, R a b → Fixed (f a) (g b)) : Fixed (xs.map f).sum (FixedBounds.sum (ys.map g)) :=
+  fixed_sum (by
+    rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff]
+    exact h.imp hfg)
+
+/-- Both parts of a bin are between the rationals that its integers stand for. -/
+def FixedBin (z : ℝ × ℝ) (b : ComplexFixed) : Prop := Fixed z.1 b.1 ∧ Fixed z.2 b.2
+
+/-- The integers either side of the sum of the squared magnitudes of the bins of the first
+frame. -/
+def fixedFirstPower (pairs : List (ComplexFixed × ComplexFixed)) : FixedBounds :=
+  FixedBounds.sum (pairs.map fun b =>
+    FixedBounds.add (FixedBounds.mul b.1.1 b.1.1) (FixedBounds.mul b.1.2 b.1.2))
+
+/-- The integers either side of the sum of the squared magnitudes of the bins of the second
+frame. -/
+def fixedSecondPower (pairs : List (ComplexFixed × ComplexFixed)) : FixedBounds :=
+  FixedBounds.sum (pairs.map fun b =>
+    FixedBounds.add (FixedBounds.mul b.2.1 b.2.1) (FixedBounds.mul b.2.2 b.2.2))
+
+/-- The bounds of the coherence of the pairs of bins, when the lower bound of the product of the
+sums of the squared magnitudes is above 0. The sums are over integers at the scale, and the
+quotient over the rationals that they stand for. -/
+def fixedPairCoherenceBounds (pairs : List (ComplexFixed × ComplexFixed)) : ℚ × ℚ :=
+  let real := FixedBounds.sum (pairs.map fun b =>
+    FixedBounds.add (FixedBounds.mul b.1.1 b.2.1) (FixedBounds.mul b.1.2 b.2.2))
+  let imaginary := FixedBounds.sum (pairs.map fun b =>
+    FixedBounds.sub (FixedBounds.mul b.1.2 b.2.1) (FixedBounds.mul b.1.1 b.2.2))
+  let ratio := Bounds.div
+    (FixedBounds.add (FixedBounds.mul real real) (FixedBounds.mul imaginary imaginary)).toRat
+    (FixedBounds.mul (fixedFirstPower pairs) (fixedSecondPower pairs)).toRat
+  (min 1 ratio.1, min 1 ratio.2)
+
+/-- The lower bounds of both sums of squared magnitudes and of their product are above 0. -/
+def FixedPowersAbove (pairs : List (ComplexFixed × ComplexFixed)) : Prop :=
+  0 < (fixedFirstPower pairs).1 ∧ 0 < (fixedSecondPower pairs).1 ∧
+    0 < (FixedBounds.mul (fixedFirstPower pairs) (fixedSecondPower pairs)).1
+
+instance (pairs : List (ComplexFixed × ComplexFixed)) : Decidable (FixedPowersAbove pairs) := by
+  unfold FixedPowersAbove
+  infer_instance
+
+theorem pos_of_scaled (n : ℕ) {x : ℝ} {a : ℤ} (lower : (a : ℝ) / 2 ^ n ≤ x) (positive : 0 < a) :
+    0 < x := by
+  have scale : (0 : ℝ) < 2 ^ n := by positivity
+  exact lt_of_lt_of_le (div_pos (Int.cast_pos.mpr positive) scale) lower
+
+theorem scaled_pos (n : ℕ) {a : ℤ} (positive : 0 < a) : (0 : ℚ) < (a : ℚ) / 2 ^ n := by
+  have scale : (0 : ℚ) < 2 ^ n := by positivity
+  exact div_pos (Int.cast_pos.mpr positive) scale
+
+theorem pos_of_fixed {x : ℝ} {a : FixedBounds} (hx : Fixed x a) (positive : 0 < a.1) : 0 < x :=
+  pos_of_scaled fixedBits (fixed_lower hx) positive
+
+theorem between_fixedPairCoherence {pairs : List ((ℝ × ℝ) × (ℝ × ℝ))}
+    {bounds : List (ComplexFixed × ComplexFixed)}
+    (h : List.Forall₂ (fun z b => FixedBin z.1 b.1 ∧ FixedBin z.2 b.2) pairs bounds)
+    (above : FixedPowersAbove bounds) :
+    Between (pairCoherence pairs) (fixedPairCoherenceBounds bounds) := by
+  have first : Fixed (pairs.map fun b => b.1.1 ^ 2 + b.1.2 ^ 2).sum (fixedFirstPower bounds) := by
+    refine fixed_sum_map h _ _ fun z b hzb => ?_
+    rw [sq, sq]
+    exact fixed_add (fixed_mul hzb.1.1 hzb.1.1) (fixed_mul hzb.1.2 hzb.1.2)
+  have second : Fixed (pairs.map fun b => b.2.1 ^ 2 + b.2.2 ^ 2).sum
+      (fixedSecondPower bounds) := by
+    refine fixed_sum_map h _ _ fun z b hzb => ?_
+    rw [sq, sq]
+    exact fixed_add (fixed_mul hzb.2.1 hzb.2.1) (fixed_mul hzb.2.2 hzb.2.2)
+  have real : Fixed (pairs.map fun b => b.1.1 * b.2.1 + b.1.2 * b.2.2).sum
+      (FixedBounds.sum (bounds.map fun b =>
+        FixedBounds.add (FixedBounds.mul b.1.1 b.2.1) (FixedBounds.mul b.1.2 b.2.2))) :=
+    fixed_sum_map h _ _ fun z b hzb =>
+      fixed_add (fixed_mul hzb.1.1 hzb.2.1) (fixed_mul hzb.1.2 hzb.2.2)
+  have imaginary : Fixed (pairs.map fun b => b.1.2 * b.2.1 - b.1.1 * b.2.2).sum
+      (FixedBounds.sum (bounds.map fun b =>
+        FixedBounds.sub (FixedBounds.mul b.1.2 b.2.1) (FixedBounds.mul b.1.1 b.2.2))) :=
+    fixed_sum_map h _ _ fun z b hzb =>
+      fixed_sub (fixed_mul hzb.1.2 hzb.2.1) (fixed_mul hzb.1.1 hzb.2.2)
+  have positive_first := pos_of_fixed first above.1
+  have positive_second := pos_of_fixed second above.2.1
+  have ratio := between_div
+    (fixed_add (fixed_mul real real) (fixed_mul imaginary imaginary))
+    (fixed_mul first second) (scaled_pos fixedBits above.2.2)
+  have nonzero : ¬((pairs.map fun b => b.1.1 ^ 2 + b.1.2 ^ 2).sum = 0 ∨
+      (pairs.map fun b => b.2.1 ^ 2 + b.2.2 ^ 2).sum = 0) := by
+    rintro (zero | zero) <;> linarith
+  unfold pairCoherence fixedPairCoherenceBounds
+  simp only [nonzero, ↓reduceIte]
+  simp only [Between, Rat.cast_min, Rat.cast_one] at ratio ⊢
+  rw [sq, sq]
+  exact ⟨min_le_min le_rfl ratio.1, min_le_min le_rfl ratio.2⟩
+
+/-- For each bin below half the segment length, that bin of each segment of the first frame and
+of the second. -/
+def fixedCoherencePairs (p : ℕ) (qs : List ℚ) : List (List (ComplexFixed × ComplexFixed)) :=
+  (List.range (2 ^ p / 2)).map fun k => (fixedSegmentBins p qs).map fun bins =>
+    (bins.1.getD k ((0, 0), (0, 0)), bins.2.getD k ((0, 0), (0, 0)))
+
+theorem windowedSegment_length {xs : List ℝ} {L start : ℕ} (h : start + L ≤ xs.length) :
+    (windowedSegment xs L start).length = L := by
+  simp only [windowedSegment, List.length_map, List.length_zipIdx, List.length_take,
+    List.length_drop]
+  omega
+
+/-- The bins of a segment of a frame of rationals are between the bounds that the split
+computes. -/
+theorem fixedBins_segment {qs : List ℚ} {q start : ℕ} (h : start + 2 ^ (q + 1) ≤ qs.length)
+    {k : ℕ} (hk : k < 2 ^ q) :
+    FixedBin (segmentBin (windowedSegment (qs.map (↑) : List ℝ) (2 ^ (q + 1)) start)
+        (2 ^ (q + 1)) k)
+      ((fixedBins (q + 1) (fixedWindowed qs (fixedHann (2 ^ (q + 1))) (2 ^ (q + 1)) start)).getD k
+        ((0, 0), (0, 0))) := by
+  have bins := fixedBins_hold (q := q)
+    (windowedSegment_length (xs := (qs.map (↑) : List ℝ)) (by simpa using h))
+    (fixedWindowed_hold (fixedHann_hold (2 ^ (q + 1))) start)
+  have entry := getD_of_forall₂_range bins hk ((0, 0), (0, 0))
+  rw [segmentBin_eq]
+  exact entry
+
+/-- The coherence of two frames of rationals, with segments of `2 ^ (q + 1)` values, is within
+the stated bounds of the expected values when the bounds that the split computes are, and the
+lower bounds of the sums of squared magnitudes of every bin are above 0. -/
+theorem fixedCoherence_within {qs : List ℚ} {q : ℕ} {expected : List (ℚ × ℚ)}
+    (hfit : 2 ^ (q + 1) ≤ qs.length / 2)
+    (above : ∀ pairs ∈ fixedCoherencePairs (q + 1) qs, FixedPowersAbove pairs)
+    (hd : BoundsWithin ((fixedCoherencePairs (q + 1) qs).map fixedPairCoherenceBounds)
+      expected) :
+    EachWithin (coherence (qs.map (↑) : List ℝ) (2 ^ (q + 1))) expected := by
+  have hhalf : 2 ^ (q + 1) / 2 = 2 ^ q := by rw [pow_succ]; exact Nat.mul_div_cancel _ (by norm_num)
+  refine eachWithin_of_between ?_ hd
+  unfold coherence fixedCoherencePairs
+  rw [hhalf, List.map_map, List.forall₂_map_left_iff, List.forall₂_map_right_iff,
+    List.forall₂_same]
+  intro k hk
+  rw [List.mem_range] at hk
+  refine between_fixedPairCoherence ?_ (above _ ?_)
+  · unfold segmentPairs fixedSegmentBins
+    simp only [List.length_map, List.map_map]
+    rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
+    intro s hs
+    have fits := segmentStart_add_le hfit hs
+    rw [← List.map_drop]
+    exact ⟨fixedBins_segment (by omega) hk,
+      fixedBins_segment (by rw [List.length_drop]; omega) hk⟩
+  · unfold fixedCoherencePairs
+    rw [hhalf]
+    exact List.mem_map.mpr ⟨k, List.mem_range.mpr hk, rfl⟩
+
+/-- For each bin below `count`, that bin of each list of the first frame and of the second. -/
+def tablePairs (count : ℕ) (first second : List (List ComplexFixed)) :
+    List (List (ComplexFixed × ComplexFixed)) :=
+  (List.range count).map fun k => (List.zip first second).map fun bins =>
+    (bins.1.getD k ((0, 0), (0, 0)), bins.2.getD k ((0, 0), (0, 0)))
+
+theorem map_eq_of_forall₂ {α β : Type*} {f : α → β} {l : List α} {l' : List β}
+    (h : List.Forall₂ (fun a b => f a = b) l l') : l.map f = l' := by
+  induction h with
+  | nil => rfl
+  | cons head _ ih => rw [List.map_cons, head, ih]
+
+/-- The coherence of two frames of rationals, with segments of `L` values, a power of two, is
+within the stated bounds of the expected values when the bounds are that the lists of the bins of
+each segment give, and the lower bounds of the sums of squared magnitudes of every bin are above
+0. `first` and `second` have a list for each segment of each frame, which a theorem for each
+shows to be the bins that the split computes. -/
+theorem fixedCoherence_within_of_bins {qs : List ℚ} {p L : ℕ} {expected : List (ℚ × ℚ)}
+    {starts : List ℕ} {first second : List (List ComplexFixed)}
+    (hp : 0 < p) (hL : L = 2 ^ p) (hfit : L ≤ qs.length / 2)
+    (hstarts : segmentStarts (qs.length / 2) L = starts)
+    (hfirst : List.Forall₂
+      (fun s table => fixedBins p (fixedWindowed qs (fixedHann L) L s) = table) starts first)
+    (hsecond : List.Forall₂
+      (fun s table =>
+        fixedBins p (fixedWindowed (qs.drop (qs.length / 2)) (fixedHann L) L s) = table)
+      starts second)
+    (above : ∀ pairs ∈ tablePairs (L / 2) first second, FixedPowersAbove pairs)
+    (hd : BoundsWithin ((tablePairs (L / 2) first second).map fixedPairCoherenceBounds)
+      expected) :
+    EachWithin (coherence (qs.map (↑) : List ℝ) L) expected := by
+  subst hL
+  obtain ⟨q, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero (Nat.pos_iff_ne_zero.mp hp)
+  have pairs : fixedCoherencePairs (q + 1) qs = tablePairs (2 ^ (q + 1) / 2) first second := by
+    unfold fixedCoherencePairs tablePairs fixedSegmentBins
+    rw [hstarts, ← map_eq_of_forall₂ hfirst, ← map_eq_of_forall₂ hsecond, List.zip_map']
+  rw [← pairs] at above hd
+  exact fixedCoherence_within hfit above hd
 
 end XtractSpec

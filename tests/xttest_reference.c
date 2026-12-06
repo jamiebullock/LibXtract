@@ -221,7 +221,11 @@ typedef struct xttest_coverage_
  * three features that read it have no result: the record of each that
  * varies nothing has both signs. The threshold of the signal confidence and
  * of the McLeod fundamental frequency is the 1/100 that the highest key
- * maximum reaches, and the periodicity has a result at any height */
+ * maximum reaches, and the periodicity has a result at any height. The
+ * coherence of two constant series has no result, and a sum of squared
+ * magnitudes is just above 0 only at a series within a few units in the
+ * last place of a constant one, where the bounds of a theorem of a record
+ * do not separate it from 0 */
 static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_MEAN] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_VARIANCE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
@@ -327,7 +331,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_CORRELATION_MATRIX] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_AVERAGE_CORRELATION] = {.typical = 1024, .large = 4096, .required = COUNTS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_PRINCIPAL_VARIANCES] = {.exception = UNSTATED},
-    [XTRACT_COHERENCE] = {.exception = UNSTATED},
+    [XTRACT_COHERENCE] = {.typical = 1024, .large = 2048, .required = COUNTS | LEVELS | VARIES(SIGN)},
     [XTRACT_GRID_MOMENTS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_GRID_CENTRAL_MOMENTS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_NORMALISED_MOMENTS] = {.typical = 8, .required = VARIES(NOTHING) | VARIES(SIGN) | VARIES(CONSTANT)},
