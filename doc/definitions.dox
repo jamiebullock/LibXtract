@@ -695,10 +695,10 @@ Validation level 3, certified.
 
 xtract_gfcc()
 
-\f[ c_i = \sum_{m=1}^{F} L_m \cos\left(\frac{\pi i (m - \tfrac{1}{2})}{F}\right), \quad i = 0, \dots, F-1, \quad L_m \text{ the log energies of xtract\_gammatone\_spectrogram}; \text{ no result when it has none} \f]
+\f[ c_i = \sum_{m=1}^{F} L_m \cos\left(\frac{\pi i (m - \tfrac{1}{2})}{F}\right), \quad i = 0, \dots, F-1, \text{ the transform of xtract\_dct applied to } L_m \text{, the log energies of xtract\_gammatone\_spectrogram}; \text{ no result when it has none} \f]
 
 Sources:
-- Origin: Valero and Alias (2012). "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification". IEEE Transactions on Multimedia 14(6), equations 3 to 5. <a href="https://doi.org/10.1109/TMM.2012.2199972">doi:10.1109/TMM.2012.2199972</a>
+- Origin: Valero and Alias (2012). "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification". IEEE Transactions on Multimedia 14(6), equations 3 and 4, and the discrete cosine transform of section II-D. <a href="https://doi.org/10.1109/TMM.2012.2199972">doi:10.1109/TMM.2012.2199972</a>
 
 Validation level 3, certified.
 
@@ -755,7 +755,7 @@ xtract_mmbses()
 \f[ H_b = \ln(2 \pi e) + \tfrac{1}{2} \ln \max\left(D_b, \; \epsilon \max_{c : K_c \ne \emptyset} D_c\right), \quad D_b = s_{xx,b} s_{yy,b} - s_{xy,b}^2, \quad s_{xx,b} = \frac{1}{|K_b|} \sum_{k \in K_b} (w_{bk} \operatorname{Re} X_k)^2, \; s_{yy,b} = \frac{1}{|K_b|} \sum_{k \in K_b} (w_{bk} \operatorname{Im} X_k)^2, \; s_{xy,b} = \frac{1}{|K_b|} \sum_{k \in K_b} w_{bk}^2 \operatorname{Re} X_k \operatorname{Im} X_k, \quad K_b = \{k : w_{bk} \ne 0\}, \quad w_{bk} \text{ the gain of filter } b \text{ at bin } k \text{ of xtract\_mel\_spectrogram}, \quad \epsilon = 2^{-52}, \quad H_b = 0 \text{ when } K_b \text{ is empty}; \text{ no result when no } D_c > 0 \f]
 
 Sources:
-- Origin: Camarena-Ibarrola and Chavez (2006). "On musical performances identification, entropy and string matching". MICAI 2006: Advances in Artificial Intelligence, Lecture Notes in Computer Science, section 1.1, equation 2. <a href="https://doi.org/10.1007/11925231_91">doi:10.1007/11925231\_91</a>
+- Origin: Camarena-Ibarrola and Chavez (2006). "On musical performances identification, entropy and string matching". MICAI 2006: Advances in Artificial Intelligence, Lecture Notes in Artificial Intelligence 4293, section 1.1, equation 2, page 954. <a href="https://doi.org/10.1007/11925231_91">doi:10.1007/11925231\_91</a>
 - Formulation: Rincon, Beltran, Tentori, Favela and Chavez (2013). "A context-aware baby monitor for the automatic selective archiving of the language of infants". Mexican International Conference on Computer Science (ENC 2013), section V.C, equation 5. <a href="https://doi.org/10.1109/ENC.2013.15">doi:10.1109/ENC.2013.15</a>
 
 Validation level 3, certified.

@@ -499,7 +499,7 @@ extern "C"
 
     /** \brief A function to initialise bark filter bounds
      *
-     * There are XTRACT_BARK_BANDS bands. Their edges are the critical-band limits of Zwicker (1961) from 100 Hz to 15500 Hz, as Smith and Abel (1999) tabulate them. The first band starts at 0 Hz, where Zwicker starts at 20 Hz, and two bands, from 15500 Hz to 20500 Hz and from 20500 Hz to the Nyquist frequency, extend his 24
+     * There are XTRACT_BARK_BANDS bands. Their edges are the Bark band edges from 0 Hz to 15500 Hz as Smith and Abel (1999) give them, with the edge at 20500 Hz that they add above the 24 critical bands of Zwicker (1961), whose first band starts at 20 Hz. The last two bands run from 15500 Hz to 20500 Hz and from 20500 Hz to the Nyquist frequency
      *
      * A pointer to an array of XTRACT_BARK_BANDS ints must be passed in, and is populated with the bin number at which each band starts, on the bin grid of an N-point transform with DC at bin 0. The spectrum these limits are applied to by xtract_bark_coefficients() therefore has N / 2 elements, element k being bin k
      *
