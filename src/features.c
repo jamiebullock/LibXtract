@@ -1055,7 +1055,7 @@ static const xtract_source_t sources_kullback_leibler_divergence[] = {
 static const char *const authors_itakura_saito_divergence_0[] = {"Itakura", "Saito"};
 static const char *const authors_itakura_saito_divergence_1[] = {"Fevotte", "Bertin", "Durrieu"};
 static const xtract_source_t sources_itakura_saito_divergence[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_itakura_saito_divergence_0, 1968, "Analysis synthesis telephony based on the maximum likelihood method", "Proceedings of the 6th International Congress on Acoustics, Tokyo", NULL, NULL},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_itakura_saito_divergence_0, 1968, "Analysis synthesis telephony based on the maximum likelihood method", "Proceedings of the 6th International Congress on Acoustics, Tokyo, as cited in Gray, Buzo, Gray and Matsuyama (1980), \"Distortion measures for speech processing\", IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4), equation 15", NULL, NULL},
     {XTRACT_SOURCE_FORMULATION, 3, authors_itakura_saito_divergence_1, 2009, "Nonnegative matrix factorization with the Itakura-Saito divergence: with application to music analysis", "Neural Computation 21(3)", "equations 1.3 and 1.6, theorem 1", "doi:10.1162/neco.2008.04-08-771"},
 };
 static const char *const authors_modified_kullback_leibler_0[] = {"Hainsworth", "Macleod"};
