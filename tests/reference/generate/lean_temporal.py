@@ -32,8 +32,10 @@ largest and the smallest twice in each eight.
 A feature that has no result where a sum or the largest value is not above 0
 has a record where that is the least double above 0. `temporal_centroid`,
 `attack_time` and `decay_time` take two zeros and then the least normal
-double. `peak_asymmetry` takes 2 to the power -537 and then 0: the square of
-its first value is the least double above 0. The least count of
+double. `peak_asymmetry` takes the least normal double and then 0: the
+library takes the values of each sum times the power of two that brings the
+largest magnitude among them into the range from 1/2 to 1 before it squares
+them, so the sums are doubles at every level of the data. The least count of
 `temporal_centroid` is of two values that sum above 0.
 
 `time_reversal_asymmetry` has a lag of 1 in every record but that of the
@@ -132,7 +134,7 @@ SHORT = "rise_and_fall_with_ties"
 LONG = "tenths_with_ties_cycle"
 RISING = "two_values_rising"
 LEAST = "two_zeros_then_the_least_value"
-LEAST_SQUARE = "the_least_value_with_a_square_then_zero"
+LEAST_FIRST = "the_least_value_then_zero"
 TIED_PEAK = "quarters_ending_at_a_tied_peak"
 CYCLE_PEAK = "tenths_cycle_ending_at_its_peak"
 ENVELOPE = "envelope_of_12_with_a_bump"
@@ -147,7 +149,7 @@ SERIES = {
     LONG: ([], ["0.3", "0.1", "0.7", "0.9", "0.9", "0.2", "0.1", "0.6"], 125),
     RISING: (["0.5", "1.5"], [], 0),
     LEAST: (["0", "0", repr(sys.float_info.min)], [], 0),
-    LEAST_SQUARE: ([repr(float.fromhex("0x1p-537")), "0"], [], 0),
+    LEAST_FIRST: ([repr(sys.float_info.min), "0"], [], 0),
     TIED_PEAK: (["1", "0.25", "3", "0.5", "2", "3"], [], 0),
     CYCLE_PEAK: ([], ["0.3", "0.2", "0.7", "0.1", "0.6", "0.4", "0.5", "0.95"], 125),
     ENVELOPE: (["0.2", "0.9", "2.5", "2.0", "1.6", "0.6", "1.3", "1.1", "0.85", "0.7", "0.5", "0.2"], [], 0),
@@ -191,7 +193,7 @@ PLAIN = {
         ("count_large", LARGE),
         ("level_up", SCALED_UP),
         ("level_down", SCALED_DOWN),
-        ("threshold", LEAST_SQUARE),
+        ("threshold", LEAST_FIRST),
     ],
 }
 PLAIN["min_position"] = PLAIN["max_position"]
@@ -486,14 +488,25 @@ def position(out, feature, series, xs):
 def peak_asymmetry(out, series, xs):
     n = len(xs)
     peak = xs.index(max(xs))
-    # The library's expressions, in its order
+
+    def unit_of(values):
+        exponent = math.frexp(float(max(abs(x) for x in values)))[1]
+        return Fraction(2) ** (-exponent if exponent >= sys.float_info.min_exp else -sys.float_info.min_exp)
+
+    # The library's expressions, in its order: each sum takes its values
+    # times the power of two that brings the largest magnitude among them
+    # into the range from 1/2 to 1, and the quotient of the sums times the
+    # power of two that the two scales leave, which is exact
+    units = (unit_of(xs[: peak + 1]), unit_of(xs[peak:]))
     before = after = Carried(0)
     for x in xs[: peak + 1]:
-        before = before + Carried(x) * x
+        before = before + Carried(x * units[0]) * (x * units[0])
     for x in xs[peak:]:
-        after = after + Carried(x) * x
+        after = after + Carried(x * units[1]) * (x * units[1])
     assert before.exact - before.bound > 0
-    library = after / before
+    scaled = after / before
+    factor = (units[0] / units[1]) ** 2
+    library = Carried(scaled.exact * factor, scaled.bound * factor)
     ratio = sum(x**2 for x in xs[peak:]) / sum(x**2 for x in xs[: peak + 1])
     assert library.exact == ratio
     exact = before.bound == 0 and after.bound == 0

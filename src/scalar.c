@@ -2970,7 +2970,8 @@ int xtract_min_position(xtract_context *ctx, const double *data, const int N, co
 int xtract_peak_asymmetry(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
 {
     double before = 0.0, after = 0.0;
-    int peak, n;
+    double unit;
+    int peak, before_exponent, after_exponent, n;
 
     if (N < 1)
     {
@@ -2978,11 +2979,17 @@ int xtract_peak_asymmetry(xtract_context *ctx, const double *data, const int N, 
         return XTRACT_ARGUMENT_ERROR;
     }
 
+    /* Each sum is taken at the scale of its own elements, so that no term
+     * of one is lost to the largest element of the other */
     peak = index_of_maximum(data, N);
+    before_exponent = unit_exponent(data, peak + 1);
+    after_exponent = unit_exponent(data + peak, N - peak);
+    unit = ldexp(1.0, before_exponent);
     for (n = 0; n <= peak; n++)
-        before += XTRACT_SQ(data[n]);
+        before += XTRACT_SQ(unit * data[n]);
+    unit = ldexp(1.0, after_exponent);
     for (n = peak; n < N; n++)
-        after += XTRACT_SQ(data[n]);
+        after += XTRACT_SQ(unit * data[n]);
 
     if (before == 0.0)
     {
@@ -2990,7 +2997,7 @@ int xtract_peak_asymmetry(xtract_context *ctx, const double *data, const int N, 
         return XTRACT_NO_RESULT;
     }
 
-    *result = after / before;
+    *result = ldexp(after / before, 2 * (before_exponent - after_exponent));
 
     return XTRACT_SUCCESS;
 }

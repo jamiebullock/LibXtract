@@ -9142,8 +9142,8 @@ static const xttest_reference_series series_two_values_rising = {.name = "two_va
 static const double series_two_zeros_then_the_least_value_prefix[3] = {0.0, 0.0, 2.2250738585072014e-308};
 static const xttest_reference_series series_two_zeros_then_the_least_value = {.name = "two_zeros_then_the_least_value", .values = {.prefix = series_two_zeros_then_the_least_value_prefix, .prefix_count = 3}};
 
-static const double series_the_least_value_with_a_square_then_zero_prefix[2] = {2.2227587494850775e-162, 0.0};
-static const xttest_reference_series series_the_least_value_with_a_square_then_zero = {.name = "the_least_value_with_a_square_then_zero", .values = {.prefix = series_the_least_value_with_a_square_then_zero_prefix, .prefix_count = 2}};
+static const double series_the_least_value_then_zero_prefix[2] = {2.2250738585072014e-308, 0.0};
+static const xttest_reference_series series_the_least_value_then_zero = {.name = "the_least_value_then_zero", .values = {.prefix = series_the_least_value_then_zero_prefix, .prefix_count = 2}};
 
 static const double series_positive_1024_seed_26_ending_at_its_peak_prefix[1024] = {
     0.48999999999999999, 7.0099999999999998, 7.2300000000000004, 9.2300000000000004, 0.91000000000000003, 9.9000000000000004, 4.2400000000000002, 8.0,
@@ -30970,7 +30970,7 @@ static const xttest_reference_record records_lean_temporal[87] = {
     {.feature = XTRACT_PEAK_ASYMMETRY, .series = &series_positive_4096_seed_3, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_temporal_34, .prefix_count = 1}, .tolerance = 4.5599999999999998e-13},
     {.feature = XTRACT_PEAK_ASYMMETRY, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_temporal_35, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
     {.feature = XTRACT_PEAK_ASYMMETRY, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_temporal_36, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
-    {.feature = XTRACT_PEAK_ASYMMETRY, .series = &series_the_least_value_with_a_square_then_zero, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_temporal_37, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_PEAK_ASYMMETRY, .series = &series_the_least_value_then_zero, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_temporal_37, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_TIME_REVERSAL_ASYMMETRY, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_temporal_38, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_temporal_38, .prefix_count = 1}, .tolerance = 1.1e-13},
     {.feature = XTRACT_TIME_REVERSAL_ASYMMETRY, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_temporal_39, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_temporal_39, .prefix_count = 1}, .tolerance = 7.3000000000000004e-14},
     {.feature = XTRACT_TIME_REVERSAL_ASYMMETRY, .series = &series_constant_1024, .arguments = arguments_lean_temporal_40, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_temporal_40, .prefix_count = 1}, .tolerance = 0.0},
