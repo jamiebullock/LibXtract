@@ -10,6 +10,7 @@
     {
       "feature": "principal_variances",
       "data": "covariances_of_2_series_in_quarters",
+      "varies": "count_small",
       "expected": [
         2.8512812094883317,
         0.8987187905116683
@@ -23,6 +24,7 @@
     {
       "feature": "principal_variances",
       "data": "covariances_of_3_series_in_tenths",
+      "varies": "count_small",
       "expected": [
         4.931842404938681,
         2.628197290191435,
@@ -33,6 +35,177 @@
         "reason": "27 roundings, each within 2^-53 relatively: the library's Jacobi sweeps on 3 rows, 5 or one more or fewer, carried from the exact sweeps, which keep the eigenvalues, with the sums of what they leave off the diagonal in each row: at most 1.40E-14 in all from the eigenvalue at each place; and the expected value"
       },
       "call": "theorem XtractSpec.Records.principal_variances_covariances_of_3_series_in_tenths"
+    },
+    {
+      "feature": "principal_variances",
+      "data": "covariances_32_rows_seed_10",
+      "varies": "nothing",
+      "expected": [
+        18.447348281954614,
+        4.965207562143716,
+        4.545429457571524,
+        4.179016793754889,
+        4.033133662002252,
+        3.8854144446766687,
+        3.6227840952137003,
+        3.396784574890177,
+        3.282205484504161,
+        3.035573813943137,
+        2.7921236923064194,
+        2.5041291608768095,
+        2.45461769829973,
+        2.2903492625141064,
+        2.1568977783278718,
+        2.0562762072960576,
+        1.9882043268456473,
+        1.8457012741680154,
+        1.6206156780319967,
+        1.540905691267807,
+        1.3693040533606888,
+        1.1583157627744558,
+        1.0792181231661504,
+        0.7652437338194975,
+        0.7454811747884539,
+        0.46073374499786224,
+        0.29549521059640993,
+        -0.004860296311388946,
+        -0.2574092410723509,
+        -0.4528965184695605,
+        -0.7074967734869045,
+        -0.9838479147526155
+      ],
+      "tolerance": {
+        "relative": 8.12e-12,
+        "reason": "73051 roundings, each within 2^-53 relatively: the library's Jacobi sweeps on 32 rows, 30 at most, which leave nothing above the diagonal as the 12 in doubles do: each rotation is the exact one of a matrix within a rounding of the largest eigenvalue, 5 of the root of the sum of the squares of the other values of its two rows and 129/2 of its pivot, and the eigenvalues move by at most the sum of those (Weyl): at most 1.50E-10 in all from the eigenvalue at each place; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.principal_variances_covariances_32_rows_seed_10"
+    },
+    {
+      "feature": "principal_variances",
+      "data": "signed_covariances_32_rows_seed_11",
+      "varies": "sign",
+      "expected": [
+        8.69228461521476,
+        6.828067561118835,
+        6.571175664087971,
+        6.17775667316236,
+        5.5682387997478715,
+        5.064921813350121,
+        4.743422152160964,
+        4.60700534771014,
+        4.407083062825488,
+        3.858577268787766,
+        3.553334411054224,
+        3.502321401531502,
+        3.2712320174055303,
+        3.001990571285555,
+        2.3977899210848883,
+        2.214943138623267,
+        2.0479787161583562,
+        1.7573625072257049,
+        1.2780699513631728,
+        1.1161199911626833,
+        0.9206609503940394,
+        0.4159051413845011,
+        0.27336084150054807,
+        -0.1909352544324691,
+        -0.2586903391388179,
+        -0.7529543695156893,
+        -1.2593452181124696,
+        -1.688423822151394,
+        -1.8338719460395354,
+        -2.699296209346042,
+        -2.882359828936128,
+        -3.4237255306677024
+      ],
+      "tolerance": {
+        "relative": 1.44e-11,
+        "reason": "128837 roundings, each within 2^-53 relatively: the library's Jacobi sweeps on 32 rows, 30 at most, which leave nothing above the diagonal as the 12 in doubles do: each rotation is the exact one of a matrix within a rounding of the largest eigenvalue, 5 of the root of the sum of the squares of the other values of its two rows and 129/2 of its pivot, and the eigenvalues move by at most the sum of those (Weyl): at most 1.25E-10 in all from the eigenvalue at each place; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.principal_variances_signed_covariances_32_rows_seed_11"
+    },
+    {
+      "feature": "principal_variances",
+      "data": "covariances_32_rows_seed_10_times_65536",
+      "varies": "level_up",
+      "expected": {
+        "times": 65536.0
+      },
+      "tolerance": {
+        "relative": 8.12e-12,
+        "reason": "73051 roundings, each within 2^-53 relatively: the library's Jacobi sweeps on 32 rows, 30 at most, which leave nothing above the diagonal as the 12 in doubles do: each rotation is the exact one of a matrix within a rounding of the largest eigenvalue, 5 of the root of the sum of the squares of the other values of its two rows and 129/2 of its pivot, and the eigenvalues move by at most the sum of those (Weyl): at most 1.50E-10 in all from the eigenvalue at each place; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.principal_variances_covariances_32_rows_seed_10_times_65536"
+    },
+    {
+      "feature": "principal_variances",
+      "data": "covariances_32_rows_seed_10_over_65536",
+      "varies": "level_down",
+      "expected": {
+        "times": 1.52587890625e-05
+      },
+      "tolerance": {
+        "relative": 8.12e-12,
+        "reason": "73051 roundings, each within 2^-53 relatively: the library's Jacobi sweeps on 32 rows, 30 at most, which leave nothing above the diagonal as the 12 in doubles do: each rotation is the exact one of a matrix within a rounding of the largest eigenvalue, 5 of the root of the sum of the squares of the other values of its two rows and 129/2 of its pivot, and the eigenvalues move by at most the sum of those (Weyl): at most 1.50E-10 in all from the eigenvalue at each place; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.principal_variances_covariances_32_rows_seed_10_over_65536"
+    },
+    {
+      "feature": "principal_variances",
+      "data": "constant_1024",
+      "varies": "constant",
+      "expected": [
+        88.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 8.01e-12,
+        "reason": "72144 roundings, each within 2^-53 relatively: the library's Jacobi sweeps on 32 rows, 30 at most, which leave nothing above the diagonal as the 12 in doubles do: each rotation is the exact one of a matrix within a rounding of the largest eigenvalue, 5 of the root of the sum of the squares of the other values of its two rows and 129/2 of its pivot, and the eigenvalues move by at most the sum of those (Weyl): at most 7.05E-10 in all from the eigenvalue at each place; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.principal_variances_constant_1024"
+    },
+    {
+      "feature": "principal_variances",
+      "data": "one_value",
+      "varies": "count_least",
+      "expected": [
+        1.25
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: the value of a matrix of one row is its principal variance; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.principal_variances_one_value"
     }
   ]
 }

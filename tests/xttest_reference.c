@@ -204,7 +204,6 @@ typedef struct xttest_coverage_
 #define COUNTS (COUNTS_ABOVE_THE_LEAST | VARIES(COUNT_LEAST))
 #define COUNTS_TO_THE_TYPICAL (VARIES(NOTHING) | VARIES(COUNT_SMALL) | VARIES(COUNT_LEAST))
 #define LEVELS (VARIES(LEVEL_UP) | VARIES(LEVEL_DOWN))
-#define UNSTATED "its records do not state what they vary"
 
 /* A feature that takes no data has an entry only when a record of it must
  * state a threshold. A feature whose standard deviation is 0 on constant
@@ -332,7 +331,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_COVARIANCE_MATRIX] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_CORRELATION_MATRIX] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_AVERAGE_CORRELATION] = {.typical = 1024, .large = 4096, .required = COUNTS | VARIES(SIGN) | VARIES(CONSTANT)},
-    [XTRACT_PRINCIPAL_VARIANCES] = {.exception = UNSTATED},
+    [XTRACT_PRINCIPAL_VARIANCES] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_COHERENCE] = {.typical = 1024, .large = 2048, .required = COUNTS | LEVELS | VARIES(SIGN)},
     [XTRACT_GRID_MOMENTS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_GRID_CENTRAL_MOMENTS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
