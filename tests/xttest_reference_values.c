@@ -4070,6 +4070,12 @@ static const xttest_reference_series series_tenths_cycle_for_hjorth = {.name = "
 static const double series_running_means_in_binary_at_the_least_level_prefix[8] = {2.2250738585072014e-308, 6.6752215755216041e-308, -2.2250738585072014e-308, 1.1125369292536007e-307, -6.6752215755216041e-308, 1.557551700955041e-307, 4.4501477170144028e-308, 8.9002954340288055e-308};
 static const xttest_reference_series series_running_means_in_binary_at_the_least_level = {.name = "running_means_in_binary_at_the_least_level", .values = {.prefix = series_running_means_in_binary_at_the_least_level_prefix, .prefix_count = 8}};
 
+static const double series_three_ones_then_a_value_just_above_for_hjorth_prefix[4] = {1.0, 1.0, 1.0, 1.0000000000000009};
+static const xttest_reference_series series_three_ones_then_a_value_just_above_for_hjorth = {.name = "three_ones_then_a_value_just_above_for_hjorth", .values = {.prefix = series_three_ones_then_a_value_just_above_for_hjorth_prefix, .prefix_count = 4}};
+
+static const double series_a_ramp_with_a_last_step_just_shorter_for_hjorth_prefix[4] = {0.25, 0.5, 0.75, 0.99999999999999967};
+static const xttest_reference_series series_a_ramp_with_a_last_step_just_shorter_for_hjorth = {.name = "a_ramp_with_a_last_step_just_shorter_for_hjorth", .values = {.prefix = series_a_ramp_with_a_last_step_just_shorter_for_hjorth_prefix, .prefix_count = 4}};
+
 static const double series_eight_quarters_of_both_signs_prefix[8] = {1.0, -2.0, 0.5, 0.0, 3.0, -1.25, 2.0, -0.75};
 static const xttest_reference_series series_eight_quarters_of_both_signs = {.name = "eight_quarters_of_both_signs", .values = {.prefix = series_eight_quarters_of_both_signs_prefix, .prefix_count = 8}};
 
@@ -13204,8 +13210,11 @@ static const double expected_lean_hjorth_23[1] = {1.6750808495966272};
 static const double expected_lean_hjorth_24[1] = {1.0633472396422055};
 static const double expected_lean_hjorth_25[1] = {1.9625820865585808};
 static const double expected_lean_hjorth_26[1] = {1.066378823230508};
+static const double expected_lean_hjorth_27[1] = {1.0886621079036347};
+static const double expected_lean_hjorth_28[1] = {0.9742785792574935};
+static const double expected_lean_hjorth_29[1] = {1888191545670590.2};
 
-static const xttest_reference_record records_lean_hjorth[27] = {
+static const xttest_reference_record records_lean_hjorth[30] = {
     {.feature = XTRACT_HJORTH_ACTIVITY, .series = &series_positive_1024_seed_1, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_hjorth_0, .prefix_count = 1}, .tolerance = 1.0200000000000001e-12},
     {.feature = XTRACT_HJORTH_MOBILITY, .series = &series_positive_1024_seed_1, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_hjorth_1, .prefix_count = 1}, .tolerance = 1.1499999999999999e-12},
     {.feature = XTRACT_HJORTH_COMPLEXITY, .series = &series_positive_1024_seed_1, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_hjorth_2, .prefix_count = 1}, .tolerance = 1.43e-12},
@@ -13231,11 +13240,14 @@ static const xttest_reference_record records_lean_hjorth[27] = {
     {.feature = XTRACT_HJORTH_ACTIVITY, .series = &series_tenths_cycle_for_hjorth, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_hjorth_22, .prefix_count = 1}, .tolerance = 9.6500000000000003e-13},
     {.feature = XTRACT_HJORTH_MOBILITY, .series = &series_tenths_cycle_for_hjorth, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_hjorth_23, .prefix_count = 1}, .tolerance = 1.24e-12},
     {.feature = XTRACT_HJORTH_COMPLEXITY, .series = &series_tenths_cycle_for_hjorth, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_hjorth_24, .prefix_count = 1}, .tolerance = 2.0900000000000002e-12},
-    {.feature = XTRACT_HJORTH_MOBILITY, .series = &series_running_means_in_binary_at_the_least_level, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_hjorth_25, .prefix_count = 1}, .tolerance = 1.5599999999999999e-15},
-    {.feature = XTRACT_HJORTH_COMPLEXITY, .series = &series_running_means_in_binary_at_the_least_level, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_hjorth_26, .prefix_count = 1}, .tolerance = 4.0000000000000003e-15},
+    {.feature = XTRACT_HJORTH_MOBILITY, .series = &series_running_means_in_binary_at_the_least_level, .arguments = NULL, .expected = {.prefix = expected_lean_hjorth_25, .prefix_count = 1}, .tolerance = 1.5599999999999999e-15},
+    {.feature = XTRACT_HJORTH_COMPLEXITY, .series = &series_running_means_in_binary_at_the_least_level, .arguments = NULL, .expected = {.prefix = expected_lean_hjorth_26, .prefix_count = 1}, .tolerance = 4.0000000000000003e-15},
+    {.feature = XTRACT_HJORTH_MOBILITY, .series = &series_three_ones_then_a_value_just_above_for_hjorth, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_hjorth_27, .prefix_count = 1}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_HJORTH_COMPLEXITY, .series = &series_three_ones_then_a_value_just_above_for_hjorth, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_hjorth_28, .prefix_count = 1}, .tolerance = 1.8899999999999999e-15},
+    {.feature = XTRACT_HJORTH_COMPLEXITY, .series = &series_a_ramp_with_a_last_step_just_shorter_for_hjorth, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_hjorth_29, .prefix_count = 1}, .tolerance = 1.1200000000000001e-15},
 };
 
-static const xttest_reference_source source_lean_hjorth = {.id = "lean_hjorth", .name = "Theorems about the definitions of the parameters of Hjorth, checked by Lean", .level = 3, .record_count = 27, .records = records_lean_hjorth};
+static const xttest_reference_source source_lean_hjorth = {.id = "lean_hjorth", .name = "Theorems about the definitions of the parameters of Hjorth, checked by Lean", .level = 3, .record_count = 30, .records = records_lean_hjorth};
 
 static const double expected_lean_lags_0[8] = {2.546875, -1.34375, 1.1171875, -1.109375, 0.8125, -0.703125, 0.4375, -0.09375};
 static const double expected_lean_lags_1[64] = {

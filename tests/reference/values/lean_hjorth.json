@@ -335,7 +335,6 @@
     {
       "feature": "hjorth_mobility",
       "data": "running_means_in_binary_at_the_least_level",
-      "varies": "threshold",
       "expected": [
         1.9625820865585808
       ],
@@ -348,7 +347,6 @@
     {
       "feature": "hjorth_complexity",
       "data": "running_means_in_binary_at_the_least_level",
-      "varies": "threshold",
       "expected": [
         1.066378823230508
       ],
@@ -357,6 +355,45 @@
         "reason": "36 roundings, each within 2^-53 relatively: the library takes each variance by a running mean and multiplies the square roots of two ratios of variances; the rounding of each of its operations, carried through them from the exact values, the two square roots and the product move the result by at most 35 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.hjorth_complexity_running_means_in_binary_at_the_least_level"
+    },
+    {
+      "feature": "hjorth_mobility",
+      "data": "three_ones_then_a_value_just_above_for_hjorth",
+      "varies": "threshold",
+      "expected": [
+        1.0886621079036347
+      ],
+      "tolerance": {
+        "relative": 1e-15,
+        "reason": "9 roundings, each within 2^-53 relatively: the library takes each variance by a running mean; the rounding of each of its operations, carried through them from the exact values, moves the ratio of the variances by at most 7 times its rounding, and its square root by no more; the square root, which is correctly rounded; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.hjorth_mobility_three_ones_then_a_value_just_above_for_hjorth"
+    },
+    {
+      "feature": "hjorth_complexity",
+      "data": "three_ones_then_a_value_just_above_for_hjorth",
+      "varies": "threshold",
+      "expected": [
+        0.9742785792574935
+      ],
+      "tolerance": {
+        "relative": 1.89e-15,
+        "reason": "17 roundings, each within 2^-53 relatively: the library takes each variance by a running mean and multiplies the square roots of two ratios of variances; the rounding of each of its operations, carried through them from the exact values, the two square roots and the product move the result by at most 16 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.hjorth_complexity_three_ones_then_a_value_just_above_for_hjorth"
+    },
+    {
+      "feature": "hjorth_complexity",
+      "data": "a_ramp_with_a_last_step_just_shorter_for_hjorth",
+      "varies": "threshold",
+      "expected": [
+        1888191545670590.2
+      ],
+      "tolerance": {
+        "relative": 1.12e-15,
+        "reason": "10 roundings, each within 2^-53 relatively: the library takes each variance by a running mean and multiplies the square roots of two ratios of variances; the rounding of each of its operations, carried through them from the exact values, the two square roots and the product move the result by at most 9 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.hjorth_complexity_a_ramp_with_a_last_step_just_shorter_for_hjorth"
     }
   ]
 }

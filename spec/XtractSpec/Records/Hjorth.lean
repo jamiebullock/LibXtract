@@ -124,6 +124,14 @@ def running_means_in_binary_at_the_least_level : List ℚ :=
     (-3 / 44942328371557897693232629769725618340449424473557664318357520289433168951375240783177119330601884005280028469967848339414697442203604155623211857659868531094441973356216371319075554900311523529863270738021251442209537670585615720368478277635206809290837627671146574559986811484619929076208839082406056034304 : ℚ), (7 / 44942328371557897693232629769725618340449424473557664318357520289433168951375240783177119330601884005280028469967848339414697442203604155623211857659868531094441973356216371319075554900311523529863270738021251442209537670585615720368478277635206809290837627671146574559986811484619929076208839082406056034304 : ℚ),
     (1 / 22471164185778948846616314884862809170224712236778832159178760144716584475687620391588559665300942002640014234983924169707348721101802077811605928829934265547220986678108185659537777450155761764931635369010625721104768835292807860184239138817603404645418813835573287279993405742309964538104419541203028017152 : ℚ), (1 / 11235582092889474423308157442431404585112356118389416079589380072358292237843810195794279832650471001320007117491962084853674360550901038905802964414967132773610493339054092829768888725077880882465817684505312860552384417646403930092119569408801702322709406917786643639996702871154982269052209770601514008576 : ℚ)]
 
+def three_ones_then_a_value_just_above_for_hjorth : List ℚ :=
+  [(1 : ℚ), (1 : ℚ),
+    (1 : ℚ), (1125899906842625 / 1125899906842624 : ℚ)]
+
+def a_ramp_with_a_last_step_just_shorter_for_hjorth : List ℚ :=
+  [(1 / 4 : ℚ), (1 / 2 : ℚ),
+    (3 / 4 : ℚ), (9007199254740989 / 9007199254740992 : ℚ)]
+
 theorem hjorth_complexity_three_values_for_hjorth :
     |hjorthComplexity (three_values_for_hjorth.map (↑) : List ℝ) - ((0 : ℚ) : ℝ)| ≤ ((0 : ℚ) : ℝ) :=
   hjorthComplexity_within_of_rat (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
@@ -158,6 +166,18 @@ theorem hjorth_mobility_running_means_in_binary_at_the_least_level :
 
 theorem hjorth_complexity_running_means_in_binary_at_the_least_level :
     |hjorthComplexity (running_means_in_binary_at_the_least_level.map (↑) : List ℝ) - ((37519869304193 / 35184372088832 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+  hjorthComplexity_within_of_rat (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+theorem hjorth_mobility_three_ones_then_a_value_just_above_for_hjorth :
+    |hjorthMobility (three_ones_then_a_value_just_above_for_hjorth.map (↑) : List ℝ) - ((1225724565871797 / 1125899906842624 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+  sqrt_within_of_rat (mobilityRatio_cast _) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+theorem hjorth_complexity_three_ones_then_a_value_just_above_for_hjorth :
+    |hjorthComplexity (three_ones_then_a_value_just_above_for_hjorth.map (↑) : List ℝ) - ((137117520203097 / 140737488355328 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  hjorthComplexity_within_of_rat (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+theorem hjorth_complexity_a_ramp_with_a_last_step_just_shorter_for_hjorth :
+    |hjorthComplexity (a_ramp_with_a_last_step_just_shorter_for_hjorth.map (↑) : List ℝ) - ((7552766182682361 / 4 : ℚ) : ℝ)| ≤ ((1 / 8 : ℚ) : ℝ) :=
   hjorthComplexity_within_of_rat (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 end XtractSpec.Records
