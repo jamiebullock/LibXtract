@@ -93,6 +93,12 @@ has a correlation of 1 for every pair.
 The energies of Bark bands are a list of 26, one for each band: energies
 from 2e-7 to 900, the same times a power of two up and down, seeded energies
 of both signs, and one energy in every band.
+
+An autocorrelation is the sum, at each lag from 0, of the products of the
+seeded whole numbers that lag apart: 32 lags of 16384 numbers from -45 to
+55, whose mean leaves every lag above 0, the same times a power of two up
+and down, 16 lags of as many such numbers, 32 lags of 1024 numbers from -99
+to 99, with lags of both signs, and 128 lags of 4096 such numbers.
 """
 
 import math
@@ -398,6 +404,13 @@ SERIES[LEAST_SQUARE] = ([repr(float.fromhex("0x1p-537")), "100"], [], 0)
 
 
 
+def autocorrelation(seed, count, least, greatest, lags):
+    """The sum, at each lag from 0, of the products of the seeded whole
+    numbers that lag apart."""
+    values = hundredths(seed, count, least, greatest)
+    return [str(sum(a * b for a, b in zip(values, values[lag:]))) for lag in range(lags)]
+
+
 def covariances(seed, rows, least):
     """A matrix of `rows` rows of seeded hundredths from `least` to 99, with
     2 more on its diagonal."""
@@ -453,6 +466,19 @@ SERIES[BANDS_DOWN] = (scaled(BAND_ENERGIES, -SCALE), [], 0)
 SERIES[SIGNED_BANDS] = (seeded(16, len(BAND_ENERGIES), -999, 999), [], 0)
 SERIES[FLAT_BANDS] = ([], ["2.75"], len(BAND_ENERGIES))
 
+AUTOCORRELATION = "autocorrelation_32_lags_seed_32"
+AUTOCORRELATION_UP = f"{AUTOCORRELATION}_times_{2**SCALE}"
+AUTOCORRELATION_DOWN = f"{AUTOCORRELATION}_over_{2**SCALE}"
+SIGNED_AUTOCORRELATION = "signed_autocorrelation_32_lags_seed_33"
+LARGE_AUTOCORRELATION = "autocorrelation_128_lags_seed_34"
+SMALL_AUTOCORRELATION = "autocorrelation_16_lags_seed_35"
+SERIES[AUTOCORRELATION] = (autocorrelation(32, 16384, -45, 55, 32), [], 0)
+SERIES[AUTOCORRELATION_UP] = (scaled(SERIES[AUTOCORRELATION][0], SCALE), [], 0)
+SERIES[AUTOCORRELATION_DOWN] = (scaled(SERIES[AUTOCORRELATION][0], -SCALE), [], 0)
+SERIES[SIGNED_AUTOCORRELATION] = (autocorrelation(33, 1024, -99, 99, 32), [], 0)
+SERIES[LARGE_AUTOCORRELATION] = (autocorrelation(34, 4096, -99, 99, 128), [], 0)
+SERIES[SMALL_AUTOCORRELATION] = (autocorrelation(35, 16384, -45, 55, 16), [], 0)
+
 # The count of the levels of the seeded grids of levels, which run from 0
 GRID_LEVELS = 8
 LEVELS_GRID = "levels_1024_seed_20"
@@ -467,6 +493,16 @@ DERIVED = {
         POSITIVE,
         f"{POSITIVE}.map (· / 2 ^ {LEAST_SCALE})",
         f"Each is the value of `{POSITIVE}` at its place over 2 to the power {LEAST_SCALE}, which is that double.",
+    ),
+    AUTOCORRELATION_UP: (
+        AUTOCORRELATION,
+        f"{AUTOCORRELATION}.map (2 ^ {SCALE} * ·)",
+        f"Each is the value of `{AUTOCORRELATION}` at its place times {2**SCALE}, which is that double.",
+    ),
+    AUTOCORRELATION_DOWN: (
+        AUTOCORRELATION,
+        f"{AUTOCORRELATION}.map (· / 2 ^ {SCALE})",
+        f"Each is the value of `{AUTOCORRELATION}` at its place over {2**SCALE}, which is that double.",
     ),
     SCALED_UP: (
         POSITIVE,

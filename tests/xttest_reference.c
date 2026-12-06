@@ -225,7 +225,9 @@ typedef struct xttest_coverage_
  * coherence of two constant series has no result, and a sum of squared
  * magnitudes is just above 0 only at a series within a few units in the
  * last place of a constant one, where the bounds of a theorem of a record
- * do not separate it from 0 */
+ * do not separate it from 0. A constant autocorrelation has a prediction
+ * error of 0 after one order and no result, and the coefficients of a
+ * predictor have no level */
 static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_MEAN] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_VARIANCE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
@@ -278,8 +280,8 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_MFCC] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_DCT] = {.typical = 256, .large = 1024, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_HARMONIC_SPECTRUM] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
-    [XTRACT_LPC] = {.exception = UNSTATED},
-    [XTRACT_LPCC] = {.exception = UNSTATED},
+    [XTRACT_LPC] = {.typical = 32, .large = 128, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(THRESHOLD)},
+    [XTRACT_LPCC] = {.typical = 32, .large = 128, .required = COUNTS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_SUBBANDS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_MEL_SPECTROGRAM] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_GFCC] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
