@@ -836,7 +836,7 @@ static const xtract_argument_descriptor_t arguments_mel_spectrogram[] = {
 
 static const char *const authors_gfcc_0[] = {"Valero", "Alias"};
 static const xtract_source_t sources_gfcc[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_gfcc_0, 2012, "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification", "IEEE Transactions on Multimedia 14(6)", "equations 3 to 5", "doi:10.1109/TMM.2012.2199972"},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_gfcc_0, 2012, "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification", "IEEE Transactions on Multimedia 14(6)", "equations 3 and 4, and the discrete cosine transform of section II-D", "doi:10.1109/TMM.2012.2199972"},
 };
 static const xtract_argument_descriptor_t arguments_gfcc[] = {
     {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder = &builder_init_gfcc},
@@ -879,7 +879,7 @@ static const xtract_argument_descriptor_t arguments_peak[] = {
 static const char *const authors_mmbses_0[] = {"Camarena-Ibarrola", "Chavez"};
 static const char *const authors_mmbses_1[] = {"Rincon", "Beltran", "Tentori", "Favela", "Chavez"};
 static const xtract_source_t sources_mmbses[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_mmbses_0, 2006, "On musical performances identification, entropy and string matching", "MICAI 2006: Advances in Artificial Intelligence, Lecture Notes in Computer Science", "section 1.1, equation 2", "doi:10.1007/11925231_91"},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_mmbses_0, 2006, "On musical performances identification, entropy and string matching", "MICAI 2006: Advances in Artificial Intelligence, Lecture Notes in Artificial Intelligence 4293", "section 1.1, equation 2, page 954", "doi:10.1007/11925231_91"},
     {XTRACT_SOURCE_FORMULATION, 5, authors_mmbses_1, 2013, "A context-aware baby monitor for the automatic selective archiving of the language of infants", "Mexican International Conference on Computer Science (ENC 2013)", "section V.C, equation 5", "doi:10.1109/ENC.2013.15"},
 };
 static const xtract_argument_descriptor_t arguments_mmbses[] = {
