@@ -210,8 +210,9 @@ typedef struct xttest_coverage_
  * state a threshold. A feature whose standard deviation is 0 on constant
  * data has no result there, and a record with a deviation just above 0
  * states the threshold. An amplitude has one sign. A level that a
- * histogram counts is a whole number from zero, which has one sign and no
- * other level. The level law of the modified Kullback-Leibler divergence
+ * histogram or a co-occurrence matrix counts is a whole number from zero,
+ * which has one sign and no other level, and a co-occurrence matrix has no
+ * value below 0. The level law of the modified Kullback-Leibler divergence
  * moves its offset with the data, so a record of it at another level would
  * have a setting off its default. The decay rate of constant data is 0,
  * and the rounding of the library's mean logarithm leaves a result near 0
@@ -333,11 +334,11 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_HU_MOMENTS] = {.typical = 7, .required = VARIES(NOTHING) | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_QUANTISE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_HISTOGRAM] = {.typical = 1024, .large = 4096, .required = COUNTS | VARIES(CONSTANT)},
-    [XTRACT_COOCCURRENCE_MATRIX] = {.exception = UNSTATED},
-    [XTRACT_COOCCURRENCE_CONTRAST] = {.exception = UNSTATED},
-    [XTRACT_COOCCURRENCE_CORRELATION] = {.exception = UNSTATED},
-    [XTRACT_ANGULAR_SECOND_MOMENT] = {.exception = UNSTATED},
-    [XTRACT_INVERSE_DIFFERENCE_MOMENT] = {.exception = UNSTATED},
+    [XTRACT_COOCCURRENCE_MATRIX] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | VARIES(CONSTANT)},
+    [XTRACT_COOCCURRENCE_CONTRAST] = {.typical = 1024, .large = 4096, .required = COUNTS | VARIES(CONSTANT)},
+    [XTRACT_COOCCURRENCE_CORRELATION] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | VARIES(CONSTANT)},
+    [XTRACT_ANGULAR_SECOND_MOMENT] = {.typical = 1024, .large = 4096, .required = COUNTS | VARIES(CONSTANT)},
+    [XTRACT_INVERSE_DIFFERENCE_MOMENT] = {.typical = 1024, .large = 4096, .required = COUNTS | VARIES(CONSTANT)},
     [XTRACT_LOCAL_BINARY_PATTERNS] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_LAST_N] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_MAGNITUDE_SPECTRUM] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
