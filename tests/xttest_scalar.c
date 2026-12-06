@@ -10,6 +10,7 @@
 #include "xttest_util.h"
 #include "xttest_approx.h"
 
+#include <float.h>
 #include <math.h>
 #include <string.h>
 
@@ -5309,6 +5310,41 @@ UTEST(peak_asymmetry, the_same_at_every_power_of_two_a_double_allows)
         ASSERT_EQ(xtract_peak_asymmetry(NULL, scaled, 5, NULL, &scaled_asymmetry), XTRACT_SUCCESS);
         ASSERT_EQ(scaled_asymmetry, asymmetry);
     }
+}
+
+UTEST(peak_asymmetry, a_sum_keeps_its_small_terms_beside_a_large_element_of_the_other)
+{
+    /* The squares up to the peak sum to 2^-20 (1 + 2^-50), and those from
+     * it to 2^1000 to within rounding */
+    double data[18];
+    double asymmetry;
+    int i;
+
+    for (i = 0; i < 16; i++)
+        data[i] = ldexp(1.0, -37);
+    data[16] = ldexp(1.0, -10);
+    data[17] = -ldexp(1.0, 500);
+    ASSERT_EQ(xtract_peak_asymmetry(NULL, data, 18, NULL, &asymmetry), XTRACT_SUCCESS);
+    ASSERT_EQ(asymmetry, ldexp(1.0 - ldexp(1.0, -50), 1020));
+}
+
+UTEST(peak_asymmetry, each_sum_takes_its_scale_from_its_own_elements)
+{
+    /* The four elements given lie between others that are not: the squares
+     * up to the peak sum to 2^-200 to within rounding, and those from it to
+     * 2^-200 (1 + 2^-20) */
+    double padded[12];
+    double asymmetry;
+    int i;
+
+    for (i = 0; i < 12; i++)
+        padded[i] = DBL_MAX;
+    padded[4] = ldexp(1.0, -1070);
+    padded[5] = ldexp(1.0, -1070);
+    padded[6] = ldexp(1.0, -100);
+    padded[7] = -ldexp(1.0, -110);
+    ASSERT_EQ(xtract_peak_asymmetry(NULL, padded + 4, 4, NULL, &asymmetry), XTRACT_SUCCESS);
+    ASSERT_EQ(asymmetry, 1.0 + ldexp(1.0, -20));
 }
 
 UTEST(peak_asymmetry, no_result_when_every_element_is_zero)

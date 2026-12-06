@@ -33,10 +33,10 @@ A feature that has no result where a sum or the largest value is not above 0
 has a record where that is the least double above 0. `temporal_centroid`,
 `attack_time` and `decay_time` take two zeros and then the least normal
 double. `peak_asymmetry` takes the least normal double and then 0: the
-library multiplies each value by the power of two that brings the largest
-magnitude into the range from 1/2 to 1 before it squares it, so the sums are
-doubles at every level of the data. The least count of `temporal_centroid` is
-of two values that sum above 0.
+library takes the values of each sum times the power of two that brings the
+largest magnitude among them into the range from 1/2 to 1 before it squares
+them, so the sums are doubles at every level of the data. The least count of
+`temporal_centroid` is of two values that sum above 0.
 
 `time_reversal_asymmetry` has a lag of 1 in every record but that of the
 1000 values, which has a lag of 3. `attack_time` and `decay_time` have the
@@ -488,17 +488,25 @@ def position(out, feature, series, xs):
 def peak_asymmetry(out, series, xs):
     n = len(xs)
     peak = xs.index(max(xs))
-    # The library's expressions, in its order: each value times the power of
-    # two that brings the largest magnitude into the range from 1/2 to 1
-    exponent = math.frexp(float(max(abs(x) for x in xs)))[1]
-    unit = Fraction(2) ** (-exponent if exponent >= sys.float_info.min_exp else -sys.float_info.min_exp)
+
+    def unit_of(values):
+        exponent = math.frexp(float(max(abs(x) for x in values)))[1]
+        return Fraction(2) ** (-exponent if exponent >= sys.float_info.min_exp else -sys.float_info.min_exp)
+
+    # The library's expressions, in its order: each sum takes its values
+    # times the power of two that brings the largest magnitude among them
+    # into the range from 1/2 to 1, and the quotient of the sums times the
+    # power of two that the two scales leave, which is exact
+    units = (unit_of(xs[: peak + 1]), unit_of(xs[peak:]))
     before = after = Carried(0)
     for x in xs[: peak + 1]:
-        before = before + Carried(x * unit) * (x * unit)
+        before = before + Carried(x * units[0]) * (x * units[0])
     for x in xs[peak:]:
-        after = after + Carried(x * unit) * (x * unit)
+        after = after + Carried(x * units[1]) * (x * units[1])
     assert before.exact - before.bound > 0
-    library = after / before
+    scaled = after / before
+    factor = (units[0] / units[1]) ** 2
+    library = Carried(scaled.exact * factor, scaled.bound * factor)
     ratio = sum(x**2 for x in xs[peak:]) / sum(x**2 for x in xs[: peak + 1])
     assert library.exact == ratio
     exact = before.bound == 0 and after.bound == 0
