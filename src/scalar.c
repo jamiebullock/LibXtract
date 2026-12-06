@@ -1766,12 +1766,11 @@ static int mcleod_lags(const int N)
     return XTRACT_MIN(N / 2 + 1, N - 1);
 }
 
-/* A power of two that brings the largest element of data into [0.5, 1), or
- * as near to it as a double allows. The NSDF is a ratio of sums of products
- * of two elements, so it is the same for the elements times any factor, and
- * multiplying by a power of two is exact. With it every product and sum of
- * the elements stays in the range of a double. */
-static double mcleod_unit_scale(const double *data, const int N)
+/* The exponent of the power of two that brings the largest element of data
+ * into [0.5, 1), or as near to it as a double allows. Multiplying by a power
+ * of two is exact, and with it every product and sum of the elements stays
+ * in the range of a double. */
+static int unit_exponent(const double *data, const int N)
 {
     double largest = 0.0;
     int n, exponent;
@@ -1783,11 +1782,11 @@ static double mcleod_unit_scale(const double *data, const int N)
     }
 
     if (largest == 0.0 || !isfinite(largest))
-        return 1.0;
+        return 0;
 
     (void)frexp(largest, &exponent);
 
-    return ldexp(1.0, exponent < DBL_MIN_EXP ? -DBL_MIN_EXP : -exponent);
+    return exponent < DBL_MIN_EXP ? -DBL_MIN_EXP : -exponent;
 }
 
 /* The size at or below which the cross term of a lag counts as 0: 4 N
@@ -1892,7 +1891,9 @@ static void mcleod_nsdf_by_transform(xtract_context *ctx, const double *data, co
 static double *mcleod_nsdf_take(xtract_context *ctx, const double *data, const int N, const int lags, size_t *taken)
 {
     const int limit = xtract_transform_limit(ctx);
-    const double unit = mcleod_unit_scale(data, N);
+    /* The NSDF is a ratio of sums of products of two elements, so it is the
+     * same for the elements times any factor */
+    const double unit = ldexp(1.0, unit_exponent(data, N));
     double *nsdf;
     int length = 8;
 
@@ -2175,16 +2176,18 @@ int xtract_median_absolute_deviation(xtract_context *ctx, const double *data, co
     return XTRACT_SUCCESS;
 }
 
-static double difference_of_order(const double *data, const int n, const int order)
+static double difference_of_order(const double *data, const int n, const int order, const double unit)
 {
     if (order == 0)
-        return data[n];
+        return unit * data[n];
     if (order == 1)
-        return data[n + 1] - data[n];
-    return data[n + 2] - 2.0 * data[n + 1] + data[n];
+        return unit * data[n + 1] - unit * data[n];
+    return unit * data[n + 2] - 2.0 * (unit * data[n + 1]) + unit * data[n];
 }
 
-static double population_variance_of_difference(const double *data, const int N, const int order)
+/* The population variance of the differences of the given order of the
+ * elements times unit */
+static double population_variance_of_difference(const double *data, const int N, const int order, const double unit)
 {
     const int count = N - order;
     double mean = 0.0;
@@ -2194,7 +2197,7 @@ static double population_variance_of_difference(const double *data, const int N,
 
     for (n = 0; n < count; n++)
     {
-        value = difference_of_order(data, n, order);
+        value = difference_of_order(data, n, order, unit);
         delta = value - mean;
         mean += delta / (n + 1);
         m2 += delta * (value - mean);
@@ -2205,20 +2208,23 @@ static double population_variance_of_difference(const double *data, const int N,
 
 int xtract_hjorth_activity(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
 {
+    int exponent;
+
     if (N < 1)
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
     }
 
-    *result = population_variance_of_difference(data, N, 0);
+    exponent = unit_exponent(data, N);
+    *result = ldexp(population_variance_of_difference(data, N, 0, ldexp(1.0, exponent)), -2 * exponent);
 
     return XTRACT_SUCCESS;
 }
 
 int xtract_hjorth_mobility(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
 {
-    double activity;
+    double unit, activity;
 
     if (N < 2)
     {
@@ -2226,21 +2232,22 @@ int xtract_hjorth_mobility(xtract_context *ctx, const double *data, const int N,
         return XTRACT_ARGUMENT_ERROR;
     }
 
-    activity = population_variance_of_difference(data, N, 0);
+    unit = ldexp(1.0, unit_exponent(data, N));
+    activity = population_variance_of_difference(data, N, 0, unit);
     if (activity == 0.0)
     {
         *result = 0.0;
         return XTRACT_NO_RESULT;
     }
 
-    *result = sqrt(population_variance_of_difference(data, N, 1) / activity);
+    *result = sqrt(population_variance_of_difference(data, N, 1, unit) / activity);
 
     return XTRACT_SUCCESS;
 }
 
 int xtract_hjorth_complexity(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
 {
-    double activity, first;
+    double unit, activity, first;
 
     if (N < 3)
     {
@@ -2248,15 +2255,16 @@ int xtract_hjorth_complexity(xtract_context *ctx, const double *data, const int 
         return XTRACT_ARGUMENT_ERROR;
     }
 
-    activity = population_variance_of_difference(data, N, 0);
-    first = population_variance_of_difference(data, N, 1);
+    unit = ldexp(1.0, unit_exponent(data, N));
+    activity = population_variance_of_difference(data, N, 0, unit);
+    first = population_variance_of_difference(data, N, 1, unit);
     if (activity == 0.0 || first == 0.0)
     {
         *result = 0.0;
         return XTRACT_NO_RESULT;
     }
 
-    *result = sqrt(population_variance_of_difference(data, N, 2) / first) * sqrt(activity / first);
+    *result = sqrt(population_variance_of_difference(data, N, 2, unit) / first) * sqrt(activity / first);
 
     return XTRACT_SUCCESS;
 }
