@@ -586,7 +586,7 @@ xtract_peak_spectrum()
 \f[ T = \frac{t}{100} \max(0, \max_{1 \le n < N} a_n); \text{ for } 1 \le n \le N-2 \text{ with } a_n \ge T, \; a_n > a_{n-1}, \; a_n > a_{n+1}: \; p = \frac{1}{2} \frac{a_{n-1} - a_{n+1}}{a_{n-1} - 2 a_n + a_{n+1}}, \; r_n = a_n - \frac{1}{4}(a_{n-1} - a_{n+1}) p, \; r_{N+n} = \Delta f (n + p); \text{ every other } r_n = 0, \; r_{N+n} = -1, \quad \Delta f, t \text{ the bin spacing and threshold given in argv} \f]
 
 Sources:
-- Origin: Smith and Serra (1987). "PARSHL: an analysis/synthesis program for non-harmonic sounds based on a sinusoidal representation". Technical report STAN-M-43, CCRMA, Stanford University, section 5, equations 12 to 14. <a href="https://ccrma.stanford.edu/files/papers/stanm43.pdf">https://ccrma.stanford.edu/files/papers/stanm43.pdf</a>
+- Origin: Smith and Serra (1987). "PARSHL: an analysis/synthesis program for non-harmonic sounds based on a sinusoidal representation". Proceedings of the International Computer Music Conference 1987, section V, page 293. <a href="https://hdl.handle.net/2027/spo.bbp2372.1987.042">hdl:2027/spo.bbp2372.1987.042</a>
 
 Validation level 3, certified.
 
