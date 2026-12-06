@@ -873,6 +873,7 @@ class Certificates:
         self.setting = None
         self.names_lists = False
         self.states_parts = False
+        self.states_bins = False
         self.turns = {}
 
     @contextmanager
@@ -1391,6 +1392,11 @@ class Certificates:
             text += (
                 "A list of the cosines or of the sines of the parts of a turn is the one that `Turns.lean` "
                 "defines for its count, by the theorem that follows it. "
+            )
+        if self.states_bins:
+            text += (
+                "A list of a window, of the powers of a root or of the bins of a segment has the integers that "
+                "`Split.lean` defines for it, by the theorem that follows it. "
             )
         text += "Each theorem is about the expected value of one record."
         header = HEADER.format(
