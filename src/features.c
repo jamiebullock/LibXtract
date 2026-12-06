@@ -767,7 +767,7 @@ static const xtract_argument_descriptor_t arguments_bark_coefficients[] = {
 
 static const char *const authors_peak_spectrum_0[] = {"Smith", "Serra"};
 static const xtract_source_t sources_peak_spectrum[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_peak_spectrum_0, 1987, "PARSHL: an analysis/synthesis program for non-harmonic sounds based on a sinusoidal representation", "Technical report STAN-M-43, CCRMA, Stanford University", "section 5, equations 12 to 14", "https://ccrma.stanford.edu/files/papers/stanm43.pdf"},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_peak_spectrum_0, 1987, "PARSHL: an analysis/synthesis program for non-harmonic sounds based on a sinusoidal representation", "Proceedings of the International Computer Music Conference 1987", "section V, page 293", "hdl:2027/spo.bbp2372.1987.042"},
 };
 static const xtract_argument_descriptor_t arguments_peak_spectrum[] = {
     {.name = "bin_spacing", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 2.2250738585072014e-308, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_BIN_SPACING},
