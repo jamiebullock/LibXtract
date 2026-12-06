@@ -1437,7 +1437,7 @@ int xtract_f0(xtract_context *ctx, const double *data, const int N, const void *
 
     threshold_centre *= array_max;
 
-    /* Symmetric centre clip (Sondhi 1968, Rabiner 1977) */
+    /* Symmetric centre clip (Sondhi 1968) */
     for (n = 0; n < N; n++)
     {
         if (input[n] > threshold_centre)

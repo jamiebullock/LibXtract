@@ -27,9 +27,9 @@
 #define XTRACT_FUNDAMENTAL_DEFAULT 440.0
 
 /* Clipping thresholds for the xtract_f0 time-domain tracker, as fractions of
- * the block's peak amplitude. Centre clipping spectrally flattens the signal
- * to suppress vocal-tract/formant structure (Sondhi 1968; Rabiner 1977, which
- * uses the same 0.3 centre-clip level); peak clipping caps large excursions. */
+ * the block's peak amplitude. Centre clipping is meant to remove formant
+ * structure while retaining the periodicity (Sondhi 1968, section V, with a
+ * level of about 0.3); peak clipping caps large excursions. */
 #define XTRACT_F0_PEAK_CLIP 0.8
 #define XTRACT_F0_CENTRE_CLIP 0.3
 
