@@ -10,6 +10,7 @@
 #include "xttest_approx.h"
 #include "xttest_util.h"
 
+#include <float.h>
 #include <math.h>
 #include <string.h>
 
@@ -1029,6 +1030,98 @@ UTEST(coherence, elements_after_the_last_whole_segment_are_not_used)
     int L = 4;
     xtract_context *ctx = xtract_context_new(14);
 
+    ASSERT_EQ(xtract_coherence(ctx, whole, 12, &L, expected), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_coherence(ctx, longer, 14, &L, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], expected[0]);
+    ASSERT_EQ(result[1], expected[1]);
+    xtract_context_delete(ctx);
+}
+
+UTEST(coherence, the_same_at_every_power_of_two_a_double_allows)
+{
+    const double data[20] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 0.0, 2.0, 6.0, 3.0, 2.0, 1.0, 4.0, 3.0, 6.0, 2.0, 1.0, 0.0, 3.0, 5.0};
+    const int exponents[4] = {1000, 600, -600, -1070};
+    double scaled[20];
+    double expected[2] = {0};
+    double result[2] = {0};
+    int L = 4;
+    xtract_context *ctx = xtract_context_new(20);
+    int k, n;
+
+    ASSERT_EQ(xtract_coherence(ctx, data, 20, &L, expected), XTRACT_SUCCESS);
+    for (k = 0; k < 4; k++)
+    {
+        for (n = 0; n < 20; n++)
+            scaled[n] = ldexp(data[n], exponents[k]);
+        ASSERT_EQ(xtract_coherence(ctx, scaled, 20, &L, result), XTRACT_SUCCESS);
+        ASSERT_EQ(result[0], expected[0]);
+        ASSERT_EQ(result[1], expected[1]);
+    }
+    xtract_context_delete(ctx);
+}
+
+UTEST(coherence, the_same_with_each_series_at_a_power_of_two_of_its_own)
+{
+    const double data[20] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 0.0, 2.0, 6.0, 3.0, 2.0, 1.0, 4.0, 3.0, 6.0, 2.0, 1.0, 0.0, 3.0, 5.0};
+    double scaled[20];
+    double expected[2] = {0};
+    double result[2] = {0};
+    int L = 4;
+    xtract_context *ctx = xtract_context_new(20);
+    int n;
+
+    for (n = 0; n < 20; n++)
+        scaled[n] = ldexp(data[n], n < 10 ? -1070 : 1000);
+    ASSERT_EQ(xtract_coherence(ctx, data, 20, &L, expected), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_coherence(ctx, scaled, 20, &L, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], expected[0]);
+    ASSERT_EQ(result[1], expected[1]);
+    xtract_context_delete(ctx);
+}
+
+UTEST(coherence, the_scale_of_a_series_is_that_of_the_largest_element_its_segments_read)
+{
+    /* The first five elements of the first series are 2^-770 times those
+     * that follow them, and the squares of the larger elements are out of
+     * the range of a double at the scale of the smaller ones */
+    double data[20] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 0.0, 2.0, 6.0, 3.0, 2.0, 1.0, 4.0, 3.0, 6.0, 2.0, 1.0, 0.0, 3.0, 5.0};
+    double scaled[20];
+    double expected[2] = {0};
+    double result[2] = {0};
+    int L = 4;
+    xtract_context *ctx = xtract_context_new(20);
+    int n;
+
+    for (n = 0; n < 5; n++)
+        data[n] = ldexp(data[n], -770);
+    for (n = 0; n < 20; n++)
+        scaled[n] = ldexp(data[n], -300);
+    ASSERT_EQ(xtract_coherence(ctx, data, 20, &L, expected), XTRACT_SUCCESS);
+    ASSERT_GT(expected[0], 0.0);
+    ASSERT_LE(expected[0], 1.0);
+    ASSERT_EQ(xtract_coherence(ctx, scaled, 20, &L, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], expected[0]);
+    ASSERT_EQ(result[1], expected[1]);
+    xtract_context_delete(ctx);
+}
+
+UTEST(coherence, elements_after_the_last_whole_segment_do_not_set_the_scale)
+{
+    const double whole[12] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 2.0, 1.0, 4.0, 3.0, 6.0, 2.0};
+    double longer[14];
+    double expected[2] = {0};
+    double result[2] = {0};
+    int L = 4;
+    xtract_context *ctx = xtract_context_new(14);
+    int n;
+
+    for (n = 0; n < 6; n++)
+    {
+        longer[n] = ldexp(whole[n], -1070);
+        longer[7 + n] = ldexp(whole[6 + n], -1070);
+    }
+    longer[6] = DBL_MAX;
+    longer[13] = -DBL_MAX;
     ASSERT_EQ(xtract_coherence(ctx, whole, 12, &L, expected), XTRACT_SUCCESS);
     ASSERT_EQ(xtract_coherence(ctx, longer, 14, &L, result), XTRACT_SUCCESS);
     ASSERT_EQ(result[0], expected[0]);

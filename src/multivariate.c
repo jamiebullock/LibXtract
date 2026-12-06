@@ -42,20 +42,20 @@ static double series_mean(const double *series, const int M)
 }
 
 /* A power of two that brings the largest difference of an element from the
- * mean into [0.5, 1), or as near to it as a double allows: 0 when every
- * element is the mean, and 1 when a difference is not finite. A correlation is a ratio of a sum of products of the
+ * centre into [0.5, 1), or as near to it as a double allows: 0 when every
+ * element is the centre, and 1 when a difference is not finite. A correlation is a ratio of a sum of products of the
  * differences of two series and the square roots of the sums of their
  * squares, so it is the same for the differences of a series times any
  * factor, and multiplying by a power of two is exact. With it every square
  * and sum of the differences stays in the range of a double. */
-static double unit_scale(const double *series, const int M, const double mean)
+static double unit_scale(const double *series, const int M, const double centre)
 {
     double largest = 0.0;
     int n, exponent;
 
     for (n = 0; n < M; n++)
     {
-        const double magnitude = fabs(series[n] - mean);
+        const double magnitude = fabs(series[n] - centre);
 
         if (!isfinite(magnitude))
             return 1.0;
@@ -506,13 +506,16 @@ static void segment_bins(xtract_context *ctx, double *segment, const int L, doub
     imaginary[0] = 0.0;
 }
 
-static void windowed_segment(const double *series, const double *window, const int L, double *segment)
+static void windowed_segment(const double *series, const double scale, const double *window, const int L, double *segment)
 {
-    const double mean = series_mean(series, L);
+    double mean;
     int n;
 
     for (n = 0; n < L; n++)
-        segment[n] = (series[n] - mean) * window[n];
+        segment[n] = scale * series[n];
+    mean = series_mean(segment, L);
+    for (n = 0; n < L; n++)
+        segment[n] = (segment[n] - mean) * window[n];
 }
 
 int xtract_coherence(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
@@ -520,7 +523,8 @@ int xtract_coherence(xtract_context *ctx, const double *data, const int N, const
     const int M = N >> 1;
     double *work, *window, *segment, *real_x, *imaginary_x, *real_y, *imaginary_y;
     double *power_x, *power_y, *cross_real, *cross_imaginary;
-    int L, bins, hop, start, n, k;
+    double scale_x, scale_y;
+    int L, bins, hop, read, start, n, k;
     int any_power = 0;
 
     if (N < 2 || (N & 1) || argv == NULL)
@@ -551,11 +555,19 @@ int xtract_coherence(xtract_context *ctx, const double *data, const int N, const
     for (n = 0; n < L; n++)
         window[n] = 0.5 - 0.5 * cos(2.0 * M_PI * n / L);
 
+    /* The coherence is the same for either series times any factor. Each is
+     * taken at the power of two that brings the largest of the elements its
+     * segments read into [0.5, 1), which is exact and keeps every square and
+     * sum of its transforms in the range of a double */
+    read = (M - L) / hop * hop + L;
+    scale_x = unit_scale(data, read, 0.0);
+    scale_y = unit_scale(data + M, read, 0.0);
+
     for (start = 0; start + L <= M; start += hop)
     {
-        windowed_segment(data + start, window, L, segment);
+        windowed_segment(data + start, scale_x, window, L, segment);
         segment_bins(ctx, segment, L, real_x, imaginary_x);
-        windowed_segment(data + M + start, window, L, segment);
+        windowed_segment(data + M + start, scale_y, window, L, segment);
         segment_bins(ctx, segment, L, real_y, imaginary_y);
 
         for (k = 0; k < bins; k++)

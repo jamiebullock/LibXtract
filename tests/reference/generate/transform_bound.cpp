@@ -323,16 +323,38 @@ static carried series_mean(const carried *series, const int M)
     return series[0] + offset / M;
 }
 
-/* windowed_segment() and segment_bins() of src/multivariate.c */
-static void segment_bins(tables &t, const carried *series, const std::vector<carried> &window, const int L,
-                         carried *real, carried *imaginary)
+/* unit_scale() of src/multivariate.c at a centre of 0 */
+static double unit_scale(const carried *series, const int M)
 {
-    const carried mean = series_mean(series, L);
+    double largest = 0.0;
+    int n, exponent;
+
+    for (n = 0; n < M; n++)
+    {
+        if (!std::isfinite(series[n].value))
+            return 1.0;
+        largest = std::fmax(largest, std::fabs(series[n].value));
+    }
+    if (largest == 0.0)
+        return 0.0;
+    (void)std::frexp(largest, &exponent);
+    return std::ldexp(1.0, exponent < DBL_MIN_EXP ? -DBL_MIN_EXP : -exponent);
+}
+
+/* windowed_segment() and segment_bins() of src/multivariate.c. A number
+ * times a power of two is exact, and so is its bound times it */
+static void segment_bins(tables &t, const carried *series, const double scale, const std::vector<carried> &window,
+                         const int L, carried *real, carried *imaginary)
+{
     std::vector<carried> segment((size_t)L);
+    carried mean;
     int n, k;
 
     for (n = 0; n < L; n++)
-        segment[n] = (series[n] - mean) * window[n];
+        segment[n] = carried(scale * series[n].value, scale * series[n].bound);
+    mean = series_mean(segment.data(), L);
+    for (n = 0; n < L; n++)
+        segment[n] = (segment[n] - mean) * window[n];
     transform(t, L, 1, segment.data());
     real[0] = segment[0];
     for (k = 1; k < L / 2; k++)
@@ -353,17 +375,22 @@ static std::vector<carried> coherence(tables &t, const std::vector<carried> &dat
     std::vector<carried> real_y((size_t)bins), imaginary_y((size_t)bins), power_x((size_t)bins);
     std::vector<carried> power_y((size_t)bins), cross_real((size_t)bins), cross_imaginary((size_t)bins);
     std::vector<carried> result((size_t)bins);
-    int start, n, k;
+    double scale_x, scale_y;
+    int read, start, n, k;
 
     if (N < 2 || N % 2 != 0 || L < 2 || (L & (L - 1)) != 0 || N / 3 < L)
         fail("coherence takes two frames of at least one and a half segments of a power of two");
     for (n = 0; n < L; n++)
         window[n] = 0.5 - 0.5 * cos(2.0 * pi_double * n / L);
 
+    read = (M - L) / bins * bins + L;
+    scale_x = unit_scale(data.data(), read);
+    scale_y = unit_scale(data.data() + M, read);
+
     for (start = 0; start + L <= M; start += bins)
     {
-        segment_bins(t, data.data() + start, window, L, real_x.data(), imaginary_x.data());
-        segment_bins(t, data.data() + M + start, window, L, real_y.data(), imaginary_y.data());
+        segment_bins(t, data.data() + start, scale_x, window, L, real_x.data(), imaginary_x.data());
+        segment_bins(t, data.data() + M + start, scale_y, window, L, real_y.data(), imaginary_y.data());
         for (k = 0; k < bins; k++)
         {
             power_x[k] += square(real_x[k]) + square(imaginary_x[k]);
@@ -432,7 +459,7 @@ static int mcleod_lags(const int N)
     return N / 2 + 1 < N - 1 ? N / 2 + 1 : N - 1;
 }
 
-/* mcleod_unit_scale() of src/scalar.c */
+/* The power of two of unit_exponent() of src/scalar.c */
 static double mcleod_unit_scale(const std::vector<carried> &data)
 {
     double largest = 0.0;
