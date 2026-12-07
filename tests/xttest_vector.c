@@ -1101,16 +1101,34 @@ UTEST(vector, asdf_of_1_neg1_1_neg1_at_lag_1)
 
 UTEST(vector, init_dct_table_holds_dct_ii_basis)
 {
+    /* The transform of the impulse at m is the basis evaluated at m */
     const int N = 4;
-    double *table = xtract_init_dct(N);
+    xtract_dct_table *table = xtract_init_dct(N);
+    double impulse[4], result[4];
     int n, m;
 
     ASSERT_TRUE(table != NULL);
-    for (n = 0; n < N; ++n)
+    for (m = 0; m < N; ++m)
     {
-        for (m = 0; m < N; ++m)
-            CHECK_NEAR(table[n * N + m], cos(M_PI * n * (m + 0.5) / N), 1e-12);
+        for (n = 0; n < N; ++n)
+            impulse[n] = n == m ? 1.0 : 0.0;
+        ASSERT_EQ(xtract_dct(NULL, impulse, N, table, result), XTRACT_SUCCESS);
+        for (n = 0; n < N; ++n)
+            CHECK_NEAR(result[n], cos(M_PI * n * (m + 0.5) / N), 1e-12);
     }
+    xtract_free_dct(table);
+}
+
+UTEST(vector, dct_refuses_a_table_made_for_another_size)
+{
+    double data[8] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0};
+    double result[8] = {0};
+    xtract_dct_table *table = xtract_init_dct(4);
+
+    ASSERT_TRUE(table != NULL);
+    ASSERT_EQ(xtract_dct(NULL, data, 3, table, result), XTRACT_BAD_STATE);
+    ASSERT_EQ(xtract_dct(NULL, data, 8, table, result), XTRACT_BAD_STATE);
+    ASSERT_EQ(result[0], 0.0);
     xtract_free_dct(table);
 }
 
@@ -1127,7 +1145,7 @@ UTEST(vector, dct_with_table_matches_dct_without_table)
     double data[8];
     double with_table[8];
     double without_table[8];
-    double *table = xtract_init_dct(N);
+    xtract_dct_table *table = xtract_init_dct(N);
     int n;
 
     ASSERT_TRUE(table != NULL);
@@ -1148,8 +1166,8 @@ UTEST(vector, dct_alternates_between_two_table_sizes)
     double data4[] = {1.0, 0.0, 0.0, 0.0};
     double data8[] = {1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
     double first4[4], result8[8], second4[4];
-    double *table4 = xtract_init_dct(4);
-    double *table8 = xtract_init_dct(8);
+    xtract_dct_table *table4 = xtract_init_dct(4);
+    xtract_dct_table *table8 = xtract_init_dct(8);
     int n;
 
     ASSERT_TRUE(table4 != NULL);

@@ -95,7 +95,7 @@ extern "C"
      *
      * XTRACT_NO_RESULT: the arguments are valid but the data has no answer, such as a zero amplitude sum, a zero denominator or no periodicity. The result is set to 0.
      *
-     * XTRACT_BAD_STATE: the context the function needs is missing or was created for fewer elements, or the state, kernel, filterbank or window it is given was created for a different size. The result is left untouched.
+     * XTRACT_BAD_STATE: the context the function needs is missing or was created for fewer elements, or the state, kernel, filterbank, window or cosine table it is given was created for a different size. The result is left untouched.
      */
     enum xtract_return_codes_
     {
@@ -115,14 +115,14 @@ extern "C"
     /** \brief Enumeration of the types of what argv points to: an array of XTRACT_FLOAT or XTRACT_INT values with one element for each argument, or one object of another type, which is then the only argument */
     typedef enum type_
     {
-        XTRACT_FLOAT,      /* a double */
-        XTRACT_FLOATARRAY, /* an array of doubles that a function of the library fills */
+        XTRACT_FLOAT, /* a double */
         XTRACT_INT,
         XTRACT_FILTERBANK,
         XTRACT_CQT_KERNEL,
         XTRACT_LAST_N_STATE,
         XTRACT_INTARRAY, /* an array of ints that a function of the library fills */
-        XTRACT_WINDOW
+        XTRACT_WINDOW,
+        XTRACT_DCT_TABLE
     } xtract_type_t;
 
     /** \brief Enumeration of units
@@ -546,18 +546,21 @@ extern "C"
      */
     void xtract_free_window(xtract_window *window);
 
+    /** \brief The cosine table that xtract_dct() applies, built by xtract_init_dct() and freed by xtract_free_dct() */
+    typedef struct xtract_dct_table_ xtract_dct_table;
+
     /** \brief A function to initialise a cosine table for xtract_dct()
      *
      * \param N: the transform size
      * \return a pointer to the table, or NULL if N <= 0 or allocation fails
      */
-    double *xtract_init_dct(const int N);
+    xtract_dct_table *xtract_init_dct(const int N);
 
     /** \brief Free a table as allocated by xtract_init_dct()
      *
      * \param *table: a pointer to a table as allocated by xtract_init_dct(), or NULL
      */
-    void xtract_free_dct(double *table);
+    void xtract_free_dct(xtract_dct_table *table);
 
     /** \brief The kernel xtract_cqt() applies, built by xtract_init_cqt() and freed by xtract_free_cqt() */
     typedef struct xtract_cqt_kernel_ xtract_cqt_kernel;

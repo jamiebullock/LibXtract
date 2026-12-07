@@ -178,7 +178,7 @@ extern "C"
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles representing an audio vector
      * \param N: the number of array elements to be considered, at least 1
-     * \param *argv: a pointer to a cosine table as allocated by xtract_init_dct(N), or NULL. Both give the same result but the table avoids the need to recompute the table on each call
+     * \param *argv: a pointer to a cosine table from xtract_init_dct(), made for N, or NULL. Both give the same result but the table avoids the need to recompute the cosines on each call
      * \param *result: a pointer to an array of at least N doubles to receive the DCT coefficients
      */
     int xtract_dct(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);

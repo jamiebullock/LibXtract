@@ -57,7 +57,7 @@
     },
     {
       "name": "init_dct",
-      "type": "floatarray",
+      "type": "dct_table",
       "parameters": [
         {"name": "length", "kind": "property", "property": "length", "type": "int", "min": 1}
       ]

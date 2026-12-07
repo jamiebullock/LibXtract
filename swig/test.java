@@ -112,6 +112,29 @@ public class test {
         frame.delete();
         windowed.delete();
 
+        System.out.println("Applying a DCT table...");
+
+        SWIGTYPE_p_xtract_dct_table_ table = xtract.xtract_init_dct(4);
+        doubleArray samples = new doubleArray(4);
+        doubleArray coefficientsOfTable = new doubleArray(4);
+        for (int i = 0; i < 4; i++) {
+            samples.setitem(i, 1.0);
+        }
+        int transformed = xtract.xtract_dct(null, samples.cast(), 4, xtract.dct_table_to_voidp(table), coefficientsOfTable.cast());
+        int shorterThanTable = xtract.xtract_dct(null, samples.cast(), 3, xtract.dct_table_to_voidp(table), coefficientsOfTable.cast());
+        xtract.xtract_free_dct(table);
+
+        System.out.printf("The first coefficient is %.4f%n", coefficientsOfTable.getitem(0));
+
+        if (transformed != xtract_return_codes_.XTRACT_SUCCESS.swigValue()
+                || shorterThanTable != xtract_return_codes_.XTRACT_BAD_STATE.swigValue()
+                || !(Math.abs(coefficientsOfTable.getitem(0) - 4.0) <= 1e-12)) {
+            System.exit(1);
+        }
+
+        samples.delete();
+        coefficientsOfTable.delete();
+
         System.out.println("Testing stateful functions...");
 
         int N = 4;

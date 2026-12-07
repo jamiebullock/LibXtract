@@ -20,7 +20,7 @@ struct xtract_filterbank_
     int N;
     int n_filters;
     double *gains;
-    double *dct_table;
+    xtract_dct_table *dct_table;
 };
 
 /** \brief The number of bins each filter has a gain for */

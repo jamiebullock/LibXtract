@@ -14,6 +14,7 @@
 #include "xtract/libxtract.h"
 #include "xtract_context_private.h"
 #include "xtract_cqt_private.h"
+#include "xtract_dct_private.h"
 #include "xtract_filterbank_private.h"
 #include "xtract_macros_private.h"
 #include "xtract_sort_private.h"
@@ -472,11 +473,13 @@ int xtract_spectral_subband_centroids(xtract_context *ctx, const double *data, c
 
 int xtract_dct(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
 {
-    const double *table = (const double *)argv;
+    const xtract_dct_table *table = (const xtract_dct_table *)argv;
     int n, m;
 
     if (N < 1)
         return XTRACT_ARGUMENT_ERROR;
+    if (table != NULL && table->N != N)
+        return XTRACT_BAD_STATE;
 
     for (n = 0; n < N; ++n)
     {
@@ -484,7 +487,7 @@ int xtract_dct(xtract_context *ctx, const double *data, const int N, const void 
 
         if (table != NULL)
         {
-            const double *row = table + (size_t)n * (size_t)N;
+            const double *row = table->cosines + (size_t)n * (size_t)N;
 
             for (m = 0; m < N; ++m)
                 acc += data[m] * row[m];
