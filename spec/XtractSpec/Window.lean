@@ -3,6 +3,7 @@
  - SPDX-FileCopyrightText: 2026 Jamie Bullock
  - SPDX-License-Identifier: Zlib
  -/
+import XtractSpec.Exponential
 import XtractSpec.Turns
 
 /-!
@@ -21,8 +22,12 @@ five windows with cosines are rational where the cosines are, and a window of
 seven values has its angles at multiples of a sixth of a turn, whose cosines
 are 1, 1/2, -1/2 and -1. At any other count `windowed_within` takes two
 rationals either side of each cosine from the powers of a root of unity over
-the integers of `Fixed.lean`. The Gauss and the Kaiser window are defined
-here and no theorem gives a value of theirs.
+the integers of `Fixed.lean`. A value of the Gauss window is the exponential of
+a rational, between two rationals of a table that the kernel compares with the
+bounds of `Exponential.lean`. A value of the Kaiser window is a quotient of two
+values of the modified Bessel function at 3 π times a square root: the kernel
+takes the terms of its series before `besselDegree` at the two bounds of π,
+and a geometric bound on the terms after.
 
 A definition is the library's only where the library builds a window, which
 is from a length of 2: a window of one value divides by zero here.
@@ -354,6 +359,234 @@ theorem windowed_within {qs : List ℚ} {type last : ℕ} {expected : List (ℚ 
   refine eachWithin_of_between ?_ hd
   rw [windowed, List.zipWith_map_left]
   exact between_zipWith_exactly (between_window htype hlast) qs
+
+/-! ## The Gauss and the Kaiser window -/
+
+/-- Term `k` of the series of the modified Bessel function at an argument whose square over 4 is `t`. -/
+noncomputable def besselTerm (t : ℝ) (k : ℕ) : ℝ := t ^ k / ((k.factorial : ℝ) ^ 2)
+
+theorem besselTerm_nonneg {t : ℝ} (ht : 0 ≤ t) (k : ℕ) : 0 ≤ besselTerm t k := by
+  unfold besselTerm; positivity
+
+theorem besselTerm_succ (t : ℝ) (k : ℕ) :
+    besselTerm t (k + 1) = besselTerm t k * (t / ((k + 1 : ℕ) : ℝ) ^ 2) := by
+  unfold besselTerm
+  rw [Nat.factorial_succ]
+  have hk : ((k.factorial : ℕ) : ℝ) ≠ 0 := by positivity
+  have hk1 : ((k + 1 : ℕ) : ℝ) ≠ 0 := by positivity
+  push_cast
+  field_simp
+  ring
+
+theorem besselTerm_le_div_factorial {t : ℝ} (ht : 0 ≤ t) (k : ℕ) :
+    besselTerm t k ≤ t ^ k / (k.factorial : ℝ) := by
+  unfold besselTerm
+  have h1 : (1 : ℝ) ≤ k.factorial := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (Nat.factorial_ne_zero k)
+  have hpos : (0 : ℝ) < k.factorial := by positivity
+  apply div_le_div_of_nonneg_left (by positivity) hpos
+  nlinarith
+
+theorem summable_besselTerm {t : ℝ} (ht : 0 ≤ t) : Summable (besselTerm t) :=
+  Summable.of_nonneg_of_le (besselTerm_nonneg ht) (besselTerm_le_div_factorial ht)
+    (Real.summable_pow_div_factorial t)
+
+theorem besselI0_eq_tsum (x : ℝ) : besselI0 x = ∑' k, besselTerm (x ^ 2 / 4) k := by
+  unfold besselI0 besselTerm
+  congr 1
+  funext k
+  rw [div_pow, ← pow_mul, mul_comm k 2, pow_mul]
+  ring
+
+/-- The tail from `K` is at most term `K` over one less the ratio at `K`. -/
+theorem besselTerm_add_le {t : ℝ} (ht : 0 ≤ t) (K j : ℕ) :
+    besselTerm t (K + j) ≤ besselTerm t K * (t / ((K + 1 : ℕ) : ℝ) ^ 2) ^ j := by
+  induction j with
+  | zero => simp
+  | succ j ih =>
+    rw [show K + (j + 1) = K + j + 1 by omega, besselTerm_succ]
+    have hratio : t / ((K + j + 1 : ℕ) : ℝ) ^ 2 ≤ t / ((K + 1 : ℕ) : ℝ) ^ 2 := by
+      apply div_le_div_of_nonneg_left ht (by positivity)
+      have : ((K + 1 : ℕ) : ℝ) ≤ ((K + j + 1 : ℕ) : ℝ) := by exact_mod_cast (by omega)
+      have h0 : (0 : ℝ) ≤ ((K + 1 : ℕ) : ℝ) := by positivity
+      nlinarith
+    calc besselTerm t (K + j) * (t / ((K + j + 1 : ℕ) : ℝ) ^ 2)
+        ≤ (besselTerm t K * (t / ((K + 1 : ℕ) : ℝ) ^ 2) ^ j) * (t / ((K + 1 : ℕ) : ℝ) ^ 2) :=
+          mul_le_mul ih hratio (by positivity) (by have := besselTerm_nonneg ht K; positivity)
+      _ = besselTerm t K * (t / ((K + 1 : ℕ) : ℝ) ^ 2) ^ (j + 1) := by ring
+
+theorem besselI0_between {x : ℝ} (K : ℕ) (hratio : x ^ 2 / 4 / ((K + 1 : ℕ) : ℝ) ^ 2 < 1) :
+    ∑ k ∈ Finset.range K, besselTerm (x ^ 2 / 4) k ≤ besselI0 x ∧
+      besselI0 x ≤ ∑ k ∈ Finset.range K, besselTerm (x ^ 2 / 4) k +
+        besselTerm (x ^ 2 / 4) K / (1 - x ^ 2 / 4 / ((K + 1 : ℕ) : ℝ) ^ 2) := by
+  set t := x ^ 2 / 4 with htdef
+  have ht : 0 ≤ t := by positivity
+  have hs := summable_besselTerm ht
+  rw [besselI0_eq_tsum]
+  refine ⟨hs.sum_le_tsum _ (fun k _ => besselTerm_nonneg ht k), ?_⟩
+  rw [← hs.sum_add_tsum_nat_add K]
+  gcongr
+  set r := t / ((K + 1 : ℕ) : ℝ) ^ 2
+  have hr0 : 0 ≤ r := by positivity
+  have hgeom : HasSum (fun j => besselTerm t K * r ^ j) (besselTerm t K * (1 - r)⁻¹) :=
+    (hasSum_geometric_of_lt_one hr0 hratio).mul_left _
+  calc ∑' j, besselTerm t (j + K)
+      ≤ ∑' j, besselTerm t K * r ^ j := by
+        refine ((summable_nat_add_iff K).mpr hs).tsum_le_tsum (fun j => ?_) hgeom.summable
+        rw [add_comm]; exact besselTerm_add_le ht K j
+    _ = besselTerm t K / (1 - r) := by rw [hgeom.tsum_eq, div_eq_mul_inv]
+
+/-! ## Bounds the kernel computes -/
+
+/-- The terms of the Bessel series before `K` at a rational `t`. -/
+def besselSum (t : ℚ) (K : ℕ) : ℚ := ∑ k ∈ Finset.range K, t ^ k / (k.factorial : ℚ) ^ 2
+
+/-- The bound on the terms from `K` at `t`, for `t` below `(K + 1) ^ 2`. -/
+def besselTail (t : ℚ) (K : ℕ) : ℚ := t ^ K / (K.factorial : ℚ) ^ 2 / (1 - t / ((K + 1 : ℕ) : ℚ) ^ 2)
+
+theorem cast_besselSum (t : ℚ) (K : ℕ) :
+    ((besselSum t K : ℚ) : ℝ) = ∑ k ∈ Finset.range K, besselTerm (t : ℝ) k := by
+  unfold besselSum besselTerm; push_cast; rfl
+
+theorem besselSum_mono {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (K : ℕ) :
+    ∑ k ∈ Finset.range K, besselTerm a k ≤ ∑ k ∈ Finset.range K, besselTerm b k := by
+  apply Finset.sum_le_sum
+  intro k _
+  unfold besselTerm
+  gcongr
+
+theorem cast_besselTail (t : ℚ) (K : ℕ) :
+    ((besselTail t K : ℚ) : ℝ) = besselTerm (t : ℝ) K / (1 - (t : ℝ) / ((K + 1 : ℕ) : ℝ) ^ 2) := by
+  unfold besselTail besselTerm; push_cast; rfl
+
+theorem besselUpper_mono {T H : ℝ} (hT : 0 ≤ T) (hTH : T ≤ H) (K : ℕ)
+    (hH : H / ((K + 1 : ℕ) : ℝ) ^ 2 < 1) :
+    ∑ k ∈ Finset.range K, besselTerm T k + besselTerm T K / (1 - T / ((K + 1 : ℕ) : ℝ) ^ 2) ≤
+      ∑ k ∈ Finset.range K, besselTerm H k + besselTerm H K / (1 - H / ((K + 1 : ℕ) : ℝ) ^ 2) := by
+  have hc : (0 : ℝ) < ((K + 1 : ℕ) : ℝ) ^ 2 := by positivity
+  have hd : 0 < 1 - H / ((K + 1 : ℕ) : ℝ) ^ 2 := by linarith
+  have hdd : 1 - H / ((K + 1 : ℕ) : ℝ) ^ 2 ≤ 1 - T / ((K + 1 : ℕ) : ℝ) ^ 2 := by
+    have := div_le_div_of_nonneg_right hTH hc.le; linarith
+  have hterm : besselTerm T K ≤ besselTerm H K := by unfold besselTerm; gcongr
+  gcongr ?_ + ?_
+  · exact besselSum_mono hT hTH K
+  · exact div_le_div₀ (besselTerm_nonneg (le_trans hT hTH) K) hterm hd hdd
+
+/-- The degree of the Bessel sums. -/
+def besselDegree : ℕ := 40
+
+/-- Bounds of the modified Bessel function at 3 π times the square root of `r`, for `r` from 0 to 1. -/
+def kaiserBessel (r : ℚ) : ℚ × ℚ :=
+  (besselSum (9 * piBounds.1 ^ 2 * r / 4) besselDegree,
+    besselSum (9 * piBounds.2 ^ 2 * r / 4) besselDegree + besselTail (9 * piBounds.2 ^ 2 * r / 4) besselDegree)
+
+theorem between_kaiserBessel {r : ℚ} (h0 : 0 ≤ r) (h1 : r ≤ 1) :
+    Between (besselI0 (3 * Real.pi * Real.sqrt r)) (kaiserBessel r) := by
+  have hr0 : (0 : ℝ) ≤ r := by exact_mod_cast h0
+  have hpi := between_pi
+  have hlo : (0 : ℝ) ≤ (piBounds.1 : ℝ) := by
+    have : (0 : ℚ) ≤ piBounds.1 := by simp only [piBounds, sixthBelow]; norm_num
+    exact_mod_cast this
+  have hlo2 : (piBounds.1 : ℝ) ^ 2 ≤ Real.pi ^ 2 := pow_le_pow_left₀ hlo hpi.1 2
+  have hhi2 : Real.pi ^ 2 ≤ (piBounds.2 : ℝ) ^ 2 := pow_le_pow_left₀ Real.pi_pos.le hpi.2 2
+  have square : (3 * Real.pi * Real.sqrt r) ^ 2 / 4 = 9 * Real.pi ^ 2 * r / 4 := by
+    rw [mul_pow, mul_pow, Real.sq_sqrt hr0]; ring
+  have below : ((9 * piBounds.1 ^ 2 * r / 4 : ℚ) : ℝ) ≤ 9 * Real.pi ^ 2 * r / 4 := by
+    push_cast; nlinarith
+  have above : 9 * Real.pi ^ 2 * r / 4 ≤ ((9 * piBounds.2 ^ 2 * r / 4 : ℚ) : ℝ) := by
+    push_cast; nlinarith
+  have hdeg : ((9 * piBounds.2 ^ 2 * r / 4 : ℚ) : ℝ) / ((besselDegree + 1 : ℕ) : ℝ) ^ 2 < 1 := by
+    have : (9 * piBounds.2 ^ 2 * r / 4 : ℚ) / ((besselDegree + 1 : ℕ) : ℚ) ^ 2 < 1 := by
+      have big : (9 * piBounds.2 ^ 2 * r / 4 : ℚ) ≤ 9 * piBounds.2 ^ 2 / 4 := by
+        have : (0 : ℚ) ≤ 9 * piBounds.2 ^ 2 / 4 := by positivity
+        nlinarith
+      rw [div_lt_one (by positivity)]
+      calc (9 * piBounds.2 ^ 2 * r / 4 : ℚ) ≤ 9 * piBounds.2 ^ 2 / 4 := big
+        _ < ((besselDegree + 1 : ℕ) : ℚ) ^ 2 := by simp only [piBounds, sixthAbove, besselDegree]; norm_num
+    exact_mod_cast this
+  have ratio : (3 * Real.pi * Real.sqrt r) ^ 2 / 4 / ((besselDegree + 1 : ℕ) : ℝ) ^ 2 < 1 := by
+    rw [square]
+    exact lt_of_le_of_lt (div_le_div_of_nonneg_right above (by positivity)) hdeg
+  obtain ⟨lower, upper⟩ := besselI0_between besselDegree ratio
+  rw [square] at lower upper
+  have hT : (0 : ℝ) ≤ 9 * Real.pi ^ 2 * r / 4 := by positivity
+  constructor
+  · simp only [kaiserBessel]
+    rw [cast_besselSum]
+    have hq : (0 : ℝ) ≤ ((9 * piBounds.1 ^ 2 * r / 4 : ℚ) : ℝ) := by push_cast; positivity
+    exact le_trans (besselSum_mono hq below _) lower
+  · refine le_trans upper ?_
+    simp only [kaiserBessel]
+    rw [Rat.cast_add, cast_besselSum, cast_besselTail]
+    exact besselUpper_mono hT above besselDegree hdeg
+
+/-! ## The two windows -/
+
+/-- `1 - (2 n / last - 1) ^ 2`, the square of the root in the argument of value `n` of a Kaiser window. -/
+def kaiserRatio (last n : ℕ) : ℚ := 1 - (2 * (n : ℚ) / last - 1) ^ 2
+
+theorem kaiserRatio_between {last n : ℕ} (hlast : 0 < last) (hn : n ≤ last) :
+    0 ≤ kaiserRatio last n ∧ kaiserRatio last n ≤ 1 := by
+  unfold kaiserRatio
+  have hl : (0 : ℚ) < last := by exact_mod_cast hlast
+  have hn' : (n : ℚ) ≤ last := by exact_mod_cast hn
+  have h0 : (0 : ℚ) ≤ n := by positivity
+  have hu1 : 2 * (n : ℚ) / last - 1 ≤ 1 := by
+    rw [sub_le_iff_le_add, div_le_iff₀ hl]; linarith
+  have hu0 : -1 ≤ 2 * (n : ℚ) / last - 1 := by
+    have : 0 ≤ 2 * (n : ℚ) / last := by positivity
+    linarith
+  constructor <;> nlinarith [sq_nonneg (2 * (n : ℚ) / last - 1)]
+
+/-- Bounds of each value of the Kaiser window of `last + 1` values. -/
+def kaiserBounds (last : ℕ) : List (ℚ × ℚ) :=
+  (List.range (last + 1)).map fun n => Bounds.div (kaiserBessel (kaiserRatio last n)) (kaiserBessel 1)
+
+theorem window_kaiser (last : ℕ) :
+    window 7 (last + 1) = (List.range (last + 1)).map fun n =>
+      besselI0 (3 * Real.pi * Real.sqrt (kaiserRatio last n)) / besselI0 (3 * Real.pi * Real.sqrt (1 : ℚ)) := by
+  simp only [window, List.bind_eq_flatMap, List.pure_def, ← List.map_eq_flatMap, List.map_map]
+  congr 1
+  funext n
+  simp only [Function.comp_apply, kaiserRatio]
+  push_cast
+  simp
+
+theorem between_window_kaiser {last : ℕ} (hlast : 0 < last) (positive : 0 < (kaiserBessel 1).1) :
+    List.Forall₂ Between (window 7 (last + 1)) (kaiserBounds last) := by
+  rw [window_kaiser, kaiserBounds, List.forall₂_map_left_iff, List.forall₂_map_right_iff]
+  refine List.forall₂_same.mpr fun n hn => ?_
+  have hn' : n ≤ last := Nat.lt_succ_iff.mp (List.mem_range.mp hn)
+  obtain ⟨h0, h1⟩ := kaiserRatio_between hlast hn'
+  exact between_div (between_kaiserBessel h0 h1) (between_kaiserBessel (by norm_num) le_rfl) positive
+
+/-- The exponent of value `n` of the Gauss window of `last + 1` values. -/
+def gaussExponent (last n : ℕ) : ℚ := -(1 / 2) * (((n : ℚ) - last / 2) / (2 / 5 * last / 2)) ^ 2
+
+/-- A value of the Gauss window of `last + 1` values is between the two rationals at its place
+of a table that holds the bounds of its exponential. -/
+theorem between_window_gauss {last : ℕ} {table : List (ℚ × ℚ)}
+    (h : List.Forall₂ (fun n b => b.1 ≤ (expBounds (gaussExponent last n)).1 ∧
+      (expBounds (gaussExponent last n)).2 ≤ b.2) (List.range (last + 1)) table) :
+    List.Forall₂ Between (window 0 (last + 1)) table := by
+  simp only [window, List.bind_eq_flatMap, List.pure_def, ← List.map_eq_flatMap, List.map_map,
+    List.forall₂_map_left_iff]
+  refine h.imp fun n b hb => ?_
+  have hexp := between_exp_rat (gaussExponent last n)
+  have value : Real.exp ((gaussExponent last n : ℚ) : ℝ) = Real.exp
+      (-(1 / 2) * (((n : ℝ) - (((last + 1 : ℕ) : ℝ) - 1) / 2) / (2 / 5 * (((last + 1 : ℕ) : ℝ) - 1) / 2)) ^ 2) := by
+    simp only [gaussExponent]; push_cast; ring_nf
+  simp only [Function.comp_apply]
+  rw [← value]
+  exact ⟨le_trans (by exact_mod_cast hb.1) hexp.1, le_trans hexp.2 (by exact_mod_cast hb.2)⟩
+
+/-- The data times a window is within the expected values when the bounds of the products are. -/
+theorem windowed_within_of {window : List ℝ} {bounds : List (ℚ × ℚ)} {qs : List ℚ}
+    {expected : List (ℚ × ℚ)} (h : List.Forall₂ Between window bounds)
+    (hd : BoundsWithin (List.zipWith (fun q b => Bounds.mul (Bounds.exactly q) b) qs bounds) expected) :
+    EachWithin (windowed window (qs.map (↑) : List ℝ)) expected := by
+  refine eachWithin_of_between ?_ hd
+  rw [windowed, List.zipWith_map_left]
+  exact between_zipWith_exactly h qs
 
 /-!
 ## Symmetry

@@ -32073,32 +32073,36 @@ static const xttest_reference_record records_lean_temporal[87] = {
 
 static const xttest_reference_source source_lean_temporal = {.id = "lean_temporal", .name = "Theorems about the definitions of the features of the shape of a series over time, checked by Lean", .level = 3, .record_count = 87, .records = records_lean_temporal};
 
-static const double parameters_lean_window_0[] = {7, 1};
-static const double expected_lean_window_0[7] = {0.064000000000000001, -0.40300000000000002, 1.925, 0.45000000000000001, -0.53899999999999992, 0.58899999999999997, -0.17600000000000002};
-static const double parameters_lean_window_1[] = {7, 2};
-static const double expected_lean_window_1[7] = {0.0, -0.32500000000000001, 1.875, 0.45000000000000001, -0.52499999999999991, 0.47499999999999998, 0.0};
-static const double parameters_lean_window_2[] = {7, 3};
-static const double expected_lean_window_2[7] = {0.0, -0.43333333333333335, 1.6666666666666667, 0.45000000000000001, -0.46666666666666662, 0.6333333333333333, 0.0};
-static const double parameters_lean_window_3[] = {7, 4};
-static const double expected_lean_window_3[7] = {0.1142857142857143, -0.55714285714285716, 1.7857142857142858, 0.45000000000000001, -0.49999999999999994, 0.81428571428571428, -0.31428571428571433};
-static const double parameters_lean_window_4[] = {7, 5};
-static const double expected_lean_window_4[7] = {0.0, -0.35100000000000003, 1.825, 0.45000000000000001, -0.51100000000000001, 0.51300000000000001, 0.0};
-static const double parameters_lean_window_5[] = {7, 6};
-static const double expected_lean_window_5[7] = {0.0, -0.16900000000000001, 1.575, 0.45000000000000001, -0.44099999999999995, 0.247, 0.0};
-static const double parameters_lean_window_6[] = {7, 8};
-static const double expected_lean_window_6[7] = {4.8000000000000001e-05, -0.0723385, 1.3014375, 0.45000000000000001, -0.36440249999999996, 0.1057255, -0.00013200000000000001};
-static const double parameters_lean_window_7[] = {10, 3};
-static const double expected_lean_window_7[10] = {
+static const double parameters_lean_window_0[] = {7, 0};
+static const double expected_lean_window_0[7] = {0.035149546898725938, -0.32415787141048508, 1.7666206946442906, 0.45000000000000001, -0.49465379450040137, 0.47376919667686274, -0.09666125397149633};
+static const double parameters_lean_window_1[] = {7, 7};
+static const double expected_lean_window_1[7] = {0.00048986874223692499, -0.137325387069127, 1.5032612015384736, 0.45000000000000001, -0.42091313643077255, 0.20070633494718559, -0.0013471390411515438};
+static const double parameters_lean_window_2[] = {7, 1};
+static const double expected_lean_window_2[7] = {0.064000000000000001, -0.40300000000000002, 1.925, 0.45000000000000001, -0.53899999999999992, 0.58899999999999997, -0.17600000000000002};
+static const double parameters_lean_window_3[] = {7, 2};
+static const double expected_lean_window_3[7] = {0.0, -0.32500000000000001, 1.875, 0.45000000000000001, -0.52499999999999991, 0.47499999999999998, 0.0};
+static const double parameters_lean_window_4[] = {7, 3};
+static const double expected_lean_window_4[7] = {0.0, -0.43333333333333335, 1.6666666666666667, 0.45000000000000001, -0.46666666666666662, 0.6333333333333333, 0.0};
+static const double parameters_lean_window_5[] = {7, 4};
+static const double expected_lean_window_5[7] = {0.1142857142857143, -0.55714285714285716, 1.7857142857142858, 0.45000000000000001, -0.49999999999999994, 0.81428571428571428, -0.31428571428571433};
+static const double parameters_lean_window_6[] = {7, 5};
+static const double expected_lean_window_6[7] = {0.0, -0.35100000000000003, 1.825, 0.45000000000000001, -0.51100000000000001, 0.51300000000000001, 0.0};
+static const double parameters_lean_window_7[] = {7, 6};
+static const double expected_lean_window_7[7] = {0.0, -0.16900000000000001, 1.575, 0.45000000000000001, -0.44099999999999995, 0.247, 0.0};
+static const double parameters_lean_window_8[] = {7, 8};
+static const double expected_lean_window_8[7] = {4.8000000000000001e-05, -0.0723385, 1.3014375, 0.45000000000000001, -0.36440249999999996, 0.1057255, -0.00013200000000000001};
+static const double parameters_lean_window_9[] = {10, 3};
+static const double expected_lean_window_9[10] = {
     0.0, -0.088888888888888892, 0.42222222222222222, 1.5333333333333332, -1.4222222222222223, 0.17777777777777778, -1.8666666666666665, 0.48888888888888893,
     0.14444444444444446, 0.0};
 
-static const double parameters_lean_window_8[] = {10, 4};
-static const double expected_lean_window_8[10] = {
+static const double parameters_lean_window_10[] = {10, 4};
+static const double expected_lean_window_10[10] = {
     0.16999999999999998, -0.12000000000000001, 0.47499999999999998, 1.6099999999999999, -1.4400000000000002, 0.18000000000000002, -1.96, 0.55000000000000004,
     0.19500000000000001, -0.089999999999999997};
 
-static const double parameters_lean_window_9[] = {256, 2};
-static const double expected_lean_window_9[256] = {
+static const double parameters_lean_window_11[] = {256, 2};
+static const double expected_lean_window_11[256] = {
     0.0, 0.00055245740027365701, 0.0057604670380942144, 0.0034818039331202368, 0.016451953380051593, 0.0029560012279450545, 0.047833297292524904, 0.0023740426451989596,
     0.032727237907427598, 0.056567353965191365, 0.080491165466699766, 0.13306748936919152, 0.20157247142045248, 0.2174481142465223, 0.16406643178368016, 0.2076478945816059,
     0.30799423898646022, 0.32593362468739462, 0.2375281256052536, 0.40457380698771617, 0.085076281085664077, 0.3881512742041085, 0.22006055047897066, 0.50573677675776585,
@@ -32132,8 +32136,8 @@ static const double expected_lean_window_9[256] = {
     0.2144006716411703, 0.21679155079495258, 0.14471108421786102, 0.19224242161304725, 0.11371885579836259, 0.11748991882381316, 0.069178690455266492, 0.03795584988080361,
     0.05081935037379022, 0.028361818235020469, 0.024330163953086216, 0.012836406103314589, 0.0012015637102532584, 0.0024887160017056137, 0.00016846915228125255, 0.0};
 
-static const double parameters_lean_window_10[] = {256, 2};
-static const double expected_lean_window_10[256] = {
+static const double parameters_lean_window_12[] = {256, 2};
+static const double expected_lean_window_12[256] = {
     0.0, 0.00082261513996791775, 0.0059789884431220236, -0.0072093822615195502, -0.019897642731035847, -0.036533143381269645, -0.016089877652559689, 0.035759017343309329,
     0.037762197585493387, -0.070158211736049039, 0.043945458069061222, 0.14602742317606754, 0.071168752019277082, -0.2161764878474198, 0.22827914655718512, -0.22419219837753873,
     0.16492842187319789, -0.12838499540073767, 0.38749496661875382, 0.048957734622183745, -0.20822865999987711, 0.42349725870161586, 0.69673894158162697, -0.65659797909818141,
@@ -32167,8 +32171,8 @@ static const double expected_lean_window_10[256] = {
     -0.12593929216087643, -0.24771969323173249, 0.19405018850303685, -0.022999657664766377, -0.069180491729661994, 0.074299537353876705, -0.075790459100548602, 0.049284509156451627,
     -0.035462262012659458, 0.0057814475632926342, 0.00022738470984192725, -0.0043920406516066938, 0.0095169307505286477, -0.0038544747831294264, 0.0010244745746832923, 0.0};
 
-static const double parameters_lean_window_11[] = {256, 2};
-static const double expected_lean_window_11[256] = {
+static const double parameters_lean_window_13[] = {256, 2};
+static const double expected_lean_window_13[256] = {
     0.0, 0.00041737853042652653, 0.0016692607328513264, 0.0037548865945414324, 0.0066729899402864119, 0.010421799201088332, 0.014999038489674286, 0.020401928982178557,
     0.026627190605155594, 0.033671044026899619, 0.041529212951861974, 0.050196926716773213, 0.059668923186893902, 0.06993945195063582, 0.081002277810614073, 0.092850684569010772,
     0.10547747910495214, 0.11887499574142377, 0.13303510089907281, 0.14794919803407175, 0.16360823285704632, 0.18000269882989856, 0.1971226429371887, 0.21495767172857128,
@@ -32202,8 +32206,8 @@ static const double expected_lean_window_11[256] = {
     0.092850684569010772, 0.081002277810614073, 0.06993945195063582, 0.059668923186893902, 0.050196926716773213, 0.041529212951861974, 0.033671044026899619, 0.026627190605155594,
     0.020401928982178557, 0.014999038489674286, 0.010421799201088332, 0.0066729899402864119, 0.0037548865945414324, 0.0016692607328513264, 0.00041737853042652653, 0.0};
 
-static const double parameters_lean_window_12[] = {1024, 2};
-static const double expected_lean_window_12[1024] = {
+static const double parameters_lean_window_14[] = {1024, 2};
+static const double expected_lean_window_14[1024] = {
     0.0, 4.8002614814280499e-05, 0.00024444323024779257, 0.00032507043626343375, 0.0011995372672922774, 0.0011811147171878105, 0.0018806656571539295, 0.00030494505509704801,
     0.005062942966674918, 0.0015197634141160511, 0.0070331645165513873, 0.0061141126574104617, 0.010628601579090824, 0.0050496782330624159, 0.0045074069559312528, 0.015903219636382134,
     0.010252454290774374, 0.015575706572407901, 0.019016874894659457, 0.0069373393129107891, 0.032627229173679613, 0.040660021261408531, 0.025066612564843105, 0.030929536643290036,
@@ -32333,10 +32337,10 @@ static const double expected_lean_window_12[1024] = {
     0.0064885136116439104, 0.012635517860069577, 0.00065311295758851441, 0.0068549729213804164, 0.0023612338061268011, 0.0037051389477274735, 0.0063768967376226261, 0.0005732772131515103,
     0.0019405594415266691, 0.0031468900075481815, 0.0017492756889288532, 0.0003681598656846738, 0.00052622368272409637, 0.00013957406665383217, 4.9983076329211519e-05, 0.0};
 
-static const double parameters_lean_window_13[] = {2, 1};
-static const double expected_lean_window_13[2] = {0.10000000000000001, -0.040000000000000001};
-static const double parameters_lean_window_14[] = {256, 1};
-static const double expected_lean_window_14[256] = {
+static const double parameters_lean_window_15[] = {2, 1};
+static const double expected_lean_window_15[2] = {0.10000000000000001, -0.040000000000000001};
+static const double parameters_lean_window_16[] = {256, 1};
+static const double expected_lean_window_16[256] = {
     0.67040000000000011, 0.2917082608082518, 0.7644996296750467, 0.20720325961847061, 0.55753579710964751, 0.065119521129709451, 0.74560663350912293, 0.027784119233583045,
     0.30050905887483337, 0.42164196564797607, 0.50045187222936383, 0.70562209021965616, 0.92864667370681619, 0.88405226510680057, 0.5965411172409858, 0.68303606301507747,
     0.92575469986754333, 0.90305893471240306, 0.61132587555683338, 0.97380790242869886, 0.19267017859881094, 0.83149917226777981, 0.44805570644065296, 0.98287783461714462,
@@ -32370,8 +32374,8 @@ static const double expected_lean_window_14[256] = {
     0.7052486179098767, 0.78824822673135642, 0.58833419748043214, 0.88566302788400342, 0.60302134733449364, 0.73049072531790815, 0.5156443952188452, 0.34851938189033932,
     0.59475380234388697, 0.44209287277621884, 0.53598375083683936, 0.43500949361504943, 0.071505438613433003, 0.33028961872156914, 0.088954991620098761, 0.25440000000000002};
 
-static const double parameters_lean_window_15[] = {256, 3};
-static const double expected_lean_window_15[256] = {
+static const double parameters_lean_window_17[] = {256, 3};
+static const double expected_lean_window_17[256] = {
     0.0, 0.028549019607843139, 0.14886274509803921, 0.059999999999999998, 0.21270588235294119, 0.030588235294117649, 0.41270588235294114, 0.017568627450980392,
     0.212078431372549, 0.32611764705882351, 0.4180392156862745, 0.62894117647058823, 0.87435294117647056, 0.871764705882353, 0.61160784313725491, 0.72352941176470598,
     1.0076862745098039, 1.0053333333333334, 0.69317647058823528, 1.1206274509803922, 0.22431372549019607, 0.97670588235294109, 0.5297254901960784, 1.1671372549019607,
@@ -32405,8 +32409,8 @@ static const double expected_lean_window_15[256] = {
     0.74705882352941178, 0.80815686274509813, 0.58015686274509803, 0.83388235294117641, 0.5374901960784314, 0.61019607843137258, 0.39882352941176474, 0.24596078431372548,
     0.37607843137254898, 0.24470588235294119, 0.25176470588235295, 0.16596078431372549, 0.020705882352941178, 0.064313725490196066, 0.0087058823529411779, 0.0};
 
-static const double parameters_lean_window_16[] = {256, 4};
-static const double expected_lean_window_16[256] = {
+static const double parameters_lean_window_18[] = {256, 4};
+static const double expected_lean_window_18[256] = {
     0.032734375000000003, 0.04265625, 0.18535156250000001, 0.069726562499999992, 0.23835937500000001, 0.033515625, 0.44535156249999996, 0.018749999999999999,
     0.224453125, 0.342890625, 0.43722656250000003, 0.65496093749999995, 0.90722656249999989, 0.90175781250000009, 0.6309765625, 0.74472656250000002,
     1.0351171874999998, 1.0308593749999999, 0.70964843750000006, 1.1456249999999999, 0.22902343749999998, 0.99605468749999992, 0.53964843750000002, 1.1878515624999999,
@@ -32440,8 +32444,8 @@ static const double expected_lean_window_16[256] = {
     0.76894531249999998, 0.83374999999999999, 0.60011718750000009, 0.865234375, 0.55972656250000008, 0.63820312499999998, 0.41933593750000003, 0.2603125,
     0.4013671875, 0.26406250000000003, 0.27585937500000002, 0.1859765625, 0.024062500000000001, 0.080078125, 0.0130078125, 0.012421875000000001};
 
-static const double parameters_lean_window_17[] = {256, 5};
-static const double expected_lean_window_17[256] = {
+static const double parameters_lean_window_19[] = {256, 5};
+static const double expected_lean_window_19[256] = {
     0.0, 0.0072716323300903328, 0.040105013772481019, 0.01704617098917138, 0.063552896333545092, 0.0095877374038264764, 0.13540271770702481, 0.0060207429985865034,
     0.075771524339056734, 0.12125942430766308, 0.16150269751939769, 0.25207717427352672, 0.36303978416189681, 0.37448409623912166, 0.27147637050853812, 0.33145945870554994,
     0.4759203275120627, 0.4889895547624199, 0.34688372840116921, 0.57642668154595844, 0.11849326774275175, 0.52940438015982838, 0.29438013601107649, 0.66447289151237265,
@@ -32475,8 +32479,8 @@ static const double expected_lean_window_17[256] = {
     0.34223862809434824, 0.35871922566298753, 0.24921807106439792, 0.34623600513179825, 0.21542397746557912, 0.23573939712962741, 0.14829345180482609, 0.087877034144704866,
     0.12888152981349232, 0.080284393623321446, 0.078914454016110233, 0.049586256873813205, 0.0058826001844983584, 0.017326718278943325, 0.0022174483204396344, 0.0};
 
-static const double parameters_lean_window_18[] = {256, 6};
-static const double expected_lean_window_18[256] = {
+static const double parameters_lean_window_20[] = {256, 6};
+static const double expected_lean_window_20[256] = {
     0.0, 0.00019893832725088875, 0.0020760059743375275, 0.0012564920408340158, 0.0059482528824251236, 0.0010713300365296453, 0.017386958014034171, 0.00086592750923407196,
     0.011984612198351922, 0.020807518843520598, 0.02975476511015827, 0.049458816379396295, 0.075365243122569717, 0.081820684488887893, 0.062156803805583839, 0.079240281854170189,
     0.11843841031896916, 0.12635320644305789, 0.092864208861530587, 0.15957678032838921, 0.03386683399234594, 0.15599471224913081, 0.089317255293389977, 0.20736548691468351,
@@ -32510,8 +32514,8 @@ static const double expected_lean_window_18[256] = {
     0.081817201589265143, 0.082131791024972534, 0.054451426285587384, 0.07187686265510955, 0.04226727380571179, 0.04343190854728543, 0.025446424559716747, 0.013899313555485071,
     0.018536260744541851, 0.010309256747203841, 0.00881787030066708, 0.0046410409657859737, 0.00043361293958193487, 0.00089690458322274616, 6.0665259134199595e-05, 0.0};
 
-static const double parameters_lean_window_19[] = {256, 8};
-static const double expected_lean_window_19[256] = {
+static const double parameters_lean_window_21[] = {256, 8};
+static const double expected_lean_window_21[256] = {
     0.00050280000000000008, 0.00024970580466958321, 0.00089731969646313135, 0.00035271082889976941, 0.001360426931074733, 0.00022044735638152577, 0.0033817439851777072, 0.00016360439062286587,
     0.0022361517512593642, 0.003875462062268398, 0.0055732226055955833, 0.0093664527206246719, 0.014489086468001778, 0.016018816429886829, 0.012422953028502102, 0.016199659241712922,
     0.024806296734719822, 0.027146579130699816, 0.020486842020703572, 0.036177546408486048, 0.0078950079687381425, 0.037410589642916395, 0.022042795591964568, 0.052674942776716367,
@@ -32545,35 +32549,37 @@ static const double expected_lean_window_19[256] = {
     0.016726477428435291, 0.016415248525992007, 0.010660475495445153, 0.01381843983923528, 0.0080045268106298632, 0.0081350228652033087, 0.0047394720025576726, 0.002593406764774174,
     0.003502156486770722, 0.0020051389649856418, 0.0018144513179094812, 0.0010614540509417902, 0.00012171981546344984, 0.00038767236622748555, 7.6146550325065208e-05, 0.0001908};
 
-static const double parameters_lean_window_20[] = {256, 2};
-static const double parameters_lean_window_21[] = {256, 2};
+static const double parameters_lean_window_22[] = {256, 2};
+static const double parameters_lean_window_23[] = {256, 2};
 
-static const xttest_reference_record records_lean_window[22] = {
-    {.feature = XTRACT_WINDOWED, .series = &series_seven_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_0, .expected = {.prefix = expected_lean_window_0, .prefix_count = 7}, .tolerance = 1.6699999999999999e-15},
-    {.feature = XTRACT_WINDOWED, .series = &series_seven_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_1, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_window_1, .prefix_count = 7}, .tolerance = 1.6699999999999999e-15},
-    {.feature = XTRACT_WINDOWED, .series = &series_seven_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_2, .expected = {.prefix = expected_lean_window_2, .prefix_count = 7}, .tolerance = 5.5599999999999996e-16},
-    {.feature = XTRACT_WINDOWED, .series = &series_seven_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_3, .expected = {.prefix = expected_lean_window_3, .prefix_count = 7}, .tolerance = 4.4500000000000003e-16},
-    {.feature = XTRACT_WINDOWED, .series = &series_seven_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_4, .expected = {.prefix = expected_lean_window_4, .prefix_count = 7}, .tolerance = 1.4500000000000001e-15},
-    {.feature = XTRACT_WINDOWED, .series = &series_seven_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_5, .expected = {.prefix = expected_lean_window_5, .prefix_count = 7}, .tolerance = 2.5600000000000002e-15},
-    {.feature = XTRACT_WINDOWED, .series = &series_seven_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_6, .expected = {.prefix = expected_lean_window_6, .prefix_count = 7}, .tolerance = 3.7799999999999999e-15},
-    {.feature = XTRACT_WINDOWED, .series = &series_ten_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_7, .expected = {.prefix = expected_lean_window_7, .prefix_count = 10}, .tolerance = 5.5599999999999996e-16},
-    {.feature = XTRACT_WINDOWED, .series = &series_ten_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_8, .expected = {.prefix = expected_lean_window_8, .prefix_count = 10}, .tolerance = 4.4500000000000003e-16},
-    {.feature = XTRACT_WINDOWED, .series = &series_positive_256_seed_8, .arguments = NULL, .parameters = parameters_lean_window_9, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_window_9, .prefix_count = 256}, .tolerance = 1.3400000000000001e-15},
-    {.feature = XTRACT_WINDOWED, .series = &series_signed_256_seed_9, .arguments = NULL, .parameters = parameters_lean_window_10, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_window_10, .prefix_count = 256}, .tolerance = 1.3400000000000001e-15},
-    {.feature = XTRACT_WINDOWED, .series = &series_constant_256, .arguments = NULL, .parameters = parameters_lean_window_11, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_window_11, .prefix_count = 256}, .tolerance = 1.4500000000000001e-15},
-    {.feature = XTRACT_WINDOWED, .series = &series_positive_1024_seed_1, .arguments = NULL, .parameters = parameters_lean_window_12, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_window_12, .prefix_count = 1024}, .tolerance = 1.4500000000000001e-15},
-    {.feature = XTRACT_WINDOWED, .series = &series_two_values, .arguments = NULL, .parameters = parameters_lean_window_13, .expected = {.prefix = expected_lean_window_13, .prefix_count = 2}, .tolerance = 6.6699999999999999e-15},
-    {.feature = XTRACT_WINDOWED, .series = &series_positive_256_seed_8, .arguments = NULL, .parameters = parameters_lean_window_14, .expected = {.prefix = expected_lean_window_14, .prefix_count = 256}, .tolerance = 1.3400000000000001e-15},
-    {.feature = XTRACT_WINDOWED, .series = &series_positive_256_seed_8, .arguments = NULL, .parameters = parameters_lean_window_15, .expected = {.prefix = expected_lean_window_15, .prefix_count = 256}, .tolerance = 5.5599999999999996e-16},
-    {.feature = XTRACT_WINDOWED, .series = &series_positive_256_seed_8, .arguments = NULL, .parameters = parameters_lean_window_16, .expected = {.prefix = expected_lean_window_16, .prefix_count = 256}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_WINDOWED, .series = &series_positive_256_seed_8, .arguments = NULL, .parameters = parameters_lean_window_17, .expected = {.prefix = expected_lean_window_17, .prefix_count = 256}, .tolerance = 1.2300000000000001e-15},
-    {.feature = XTRACT_WINDOWED, .series = &series_positive_256_seed_8, .arguments = NULL, .parameters = parameters_lean_window_18, .expected = {.prefix = expected_lean_window_18, .prefix_count = 256}, .tolerance = 1.7800000000000001e-15},
-    {.feature = XTRACT_WINDOWED, .series = &series_positive_256_seed_8, .arguments = NULL, .parameters = parameters_lean_window_19, .expected = {.prefix = expected_lean_window_19, .prefix_count = 256}, .tolerance = 2.11e-15},
-    {.feature = XTRACT_WINDOWED, .series = &series_positive_256_seed_8_times_65536, .arguments = NULL, .parameters = parameters_lean_window_20, .varies = XTTEST_VARIES_LEVEL_UP, .base = &records_lean_window[9], .times = 65536.0, .tolerance = 1.3400000000000001e-15},
-    {.feature = XTRACT_WINDOWED, .series = &series_positive_256_seed_8_over_65536, .arguments = NULL, .parameters = parameters_lean_window_21, .varies = XTTEST_VARIES_LEVEL_DOWN, .base = &records_lean_window[9], .times = 1.52587890625e-05, .tolerance = 1.3400000000000001e-15},
+static const xttest_reference_record records_lean_window[24] = {
+    {.feature = XTRACT_WINDOWED, .series = &series_seven_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_0, .expected = {.prefix = expected_lean_window_0, .prefix_count = 7}, .tolerance = 1.2300000000000001e-15},
+    {.feature = XTRACT_WINDOWED, .series = &series_seven_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_1, .expected = {.prefix = expected_lean_window_1, .prefix_count = 7}, .tolerance = 1.3699999999999999e-14},
+    {.feature = XTRACT_WINDOWED, .series = &series_seven_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_2, .expected = {.prefix = expected_lean_window_2, .prefix_count = 7}, .tolerance = 1.6699999999999999e-15},
+    {.feature = XTRACT_WINDOWED, .series = &series_seven_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_3, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_window_3, .prefix_count = 7}, .tolerance = 1.6699999999999999e-15},
+    {.feature = XTRACT_WINDOWED, .series = &series_seven_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_4, .expected = {.prefix = expected_lean_window_4, .prefix_count = 7}, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_WINDOWED, .series = &series_seven_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_5, .expected = {.prefix = expected_lean_window_5, .prefix_count = 7}, .tolerance = 4.4500000000000003e-16},
+    {.feature = XTRACT_WINDOWED, .series = &series_seven_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_6, .expected = {.prefix = expected_lean_window_6, .prefix_count = 7}, .tolerance = 1.4500000000000001e-15},
+    {.feature = XTRACT_WINDOWED, .series = &series_seven_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_7, .expected = {.prefix = expected_lean_window_7, .prefix_count = 7}, .tolerance = 2.5600000000000002e-15},
+    {.feature = XTRACT_WINDOWED, .series = &series_seven_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_8, .expected = {.prefix = expected_lean_window_8, .prefix_count = 7}, .tolerance = 3.7799999999999999e-15},
+    {.feature = XTRACT_WINDOWED, .series = &series_ten_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_9, .expected = {.prefix = expected_lean_window_9, .prefix_count = 10}, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_WINDOWED, .series = &series_ten_values_of_both_signs, .arguments = NULL, .parameters = parameters_lean_window_10, .expected = {.prefix = expected_lean_window_10, .prefix_count = 10}, .tolerance = 4.4500000000000003e-16},
+    {.feature = XTRACT_WINDOWED, .series = &series_positive_256_seed_8, .arguments = NULL, .parameters = parameters_lean_window_11, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_window_11, .prefix_count = 256}, .tolerance = 1.3400000000000001e-15},
+    {.feature = XTRACT_WINDOWED, .series = &series_signed_256_seed_9, .arguments = NULL, .parameters = parameters_lean_window_12, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_window_12, .prefix_count = 256}, .tolerance = 1.3400000000000001e-15},
+    {.feature = XTRACT_WINDOWED, .series = &series_constant_256, .arguments = NULL, .parameters = parameters_lean_window_13, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_window_13, .prefix_count = 256}, .tolerance = 1.4500000000000001e-15},
+    {.feature = XTRACT_WINDOWED, .series = &series_positive_1024_seed_1, .arguments = NULL, .parameters = parameters_lean_window_14, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_window_14, .prefix_count = 1024}, .tolerance = 1.4500000000000001e-15},
+    {.feature = XTRACT_WINDOWED, .series = &series_two_values, .arguments = NULL, .parameters = parameters_lean_window_15, .expected = {.prefix = expected_lean_window_15, .prefix_count = 2}, .tolerance = 6.6699999999999999e-15},
+    {.feature = XTRACT_WINDOWED, .series = &series_positive_256_seed_8, .arguments = NULL, .parameters = parameters_lean_window_16, .expected = {.prefix = expected_lean_window_16, .prefix_count = 256}, .tolerance = 1.3400000000000001e-15},
+    {.feature = XTRACT_WINDOWED, .series = &series_positive_256_seed_8, .arguments = NULL, .parameters = parameters_lean_window_17, .expected = {.prefix = expected_lean_window_17, .prefix_count = 256}, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_WINDOWED, .series = &series_positive_256_seed_8, .arguments = NULL, .parameters = parameters_lean_window_18, .expected = {.prefix = expected_lean_window_18, .prefix_count = 256}, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_WINDOWED, .series = &series_positive_256_seed_8, .arguments = NULL, .parameters = parameters_lean_window_19, .expected = {.prefix = expected_lean_window_19, .prefix_count = 256}, .tolerance = 1.2300000000000001e-15},
+    {.feature = XTRACT_WINDOWED, .series = &series_positive_256_seed_8, .arguments = NULL, .parameters = parameters_lean_window_20, .expected = {.prefix = expected_lean_window_20, .prefix_count = 256}, .tolerance = 1.7800000000000001e-15},
+    {.feature = XTRACT_WINDOWED, .series = &series_positive_256_seed_8, .arguments = NULL, .parameters = parameters_lean_window_21, .expected = {.prefix = expected_lean_window_21, .prefix_count = 256}, .tolerance = 2.11e-15},
+    {.feature = XTRACT_WINDOWED, .series = &series_positive_256_seed_8_times_65536, .arguments = NULL, .parameters = parameters_lean_window_22, .varies = XTTEST_VARIES_LEVEL_UP, .base = &records_lean_window[11], .times = 65536.0, .tolerance = 1.3400000000000001e-15},
+    {.feature = XTRACT_WINDOWED, .series = &series_positive_256_seed_8_over_65536, .arguments = NULL, .parameters = parameters_lean_window_23, .varies = XTTEST_VARIES_LEVEL_DOWN, .base = &records_lean_window[11], .times = 1.52587890625e-05, .tolerance = 1.3400000000000001e-15},
 };
 
-static const xttest_reference_source source_lean_window = {.id = "lean_window", .name = "Theorems about the definitions of a windowed frame, checked by Lean", .level = 3, .record_count = 22, .records = records_lean_window};
+static const xttest_reference_source source_lean_window = {.id = "lean_window", .name = "Theorems about the definitions of a windowed frame, checked by Lean", .level = 3, .record_count = 24, .records = records_lean_window};
 
 const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_coherence, &source_lean_coherence_large, &source_lean_contrast, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_cqt, &source_lean_dct, &source_lean_decay_rate, &source_lean_divergence, &source_lean_eigenvalues, &source_lean_eigenvalues_large, &source_lean_entropy, &source_lean_failsafe, &source_lean_filterbank, &source_lean_flatness, &source_lean_fourier, &source_lean_fractal, &source_lean_fractal_large, &source_lean_gammatone_spectrogram, &source_lean_grid, &source_lean_harmonic_product, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_log_spectrum, &source_lean_log_spectrum_large, &source_lean_logarithm, &source_lean_loudness, &source_lean_mcleod, &source_lean_mel_spectrogram, &source_lean_mmbses, &source_lean_moving, &source_lean_moving_large, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_permutation_entropy, &source_lean_phase_spectrum, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothing_large, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_entropy, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_spectral_subband_centroids, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window};
 

@@ -20,7 +20,15 @@ values; run `lake build` in spec to have them checked.
 
 The first series of this script has seven values, and a record for each of
 the seven types whose window is rational at that length: its angles are
-multiples of a sixth of a turn. The second has ten values, for the Bartlett
+multiples of a sixth of a turn. It has a record of the Gauss and of the
+Kaiser window too, whose values are not rational. A value of the Gauss
+window is the exponential of a rational, and the theorem takes a table of
+two rationals either side of each, 30 places apart, which the kernel
+compares with the bounds of the exponential in Exponential.lean. A value of
+the Kaiser window is a quotient of two values of the modified Bessel
+function, which the kernel bounds by the terms of its series before 40, at
+the two bounds of π in Trigonometry.lean, and a geometric bound on the
+terms after; the script repeats that arithmetic. The second has ten values, for the Bartlett
 and the triangular window, which have no cosine.
 
 The series of lean_series.py have 2, 256 and 1024 values. The Bartlett and
@@ -52,6 +60,7 @@ check.
 
 import json
 import math
+from decimal import Decimal, localcontext
 from fractions import Fraction
 
 from certificates import (
@@ -66,9 +75,13 @@ from certificates import (
     Certificates,
     coarser,
     constant,
+    decimal_pi,
+    exponential_of,
     fixed_complex_product,
     fixed_turns,
+    lean,
     recursion_limit,
+    square_root_of,
 )
 from lean_dct import exact_cosines
 from lean_fourier import stated_bounds
@@ -244,6 +257,163 @@ def window_bounds(kind, n, count, powers):
     )
 
 
+# The bounds of π / 6 in spec/XtractSpec/Trigonometry.lean, whose six times are those of π there
+SIXTH_BELOW = Fraction(5235987755982988730771072305465838140328, 10**40)
+PI_BOUNDS = (6 * SIXTH_BELOW, 6 * (SIXTH_BELOW + Fraction(1, 10**40)))
+# `besselDegree` of spec/XtractSpec/Window.lean
+BESSEL_DEGREE = 40
+# The places of the table of the exponentials of a Gauss window
+GAUSS_PLACES = 30
+
+
+def gauss_exponent(last, n):
+    """`gaussExponent` of spec/XtractSpec/Window.lean."""
+    return Fraction(-1, 2) * ((n - Fraction(last, 2)) / (Fraction(2, 5) * last / 2)) ** 2
+
+
+def decimal_exp(q):
+    """The exponential of a fraction to 70 digits."""
+    with localcontext() as context:
+        context.prec = 75
+        return Fraction((Decimal(q.numerator) / Decimal(q.denominator)).exp())
+
+
+def gauss_table(count):
+    """Two rationals GAUSS_PLACES places either side of each value of the
+    Gauss window, a unit of that place beyond the value to 70 digits."""
+    unit = Fraction(1, 10**GAUSS_PLACES)
+    table = []
+    for n in range(count):
+        value = decimal_exp(gauss_exponent(count - 1, n))
+        low = Fraction(math.floor(value / unit)) * unit - unit
+        table.append((low, low + 3 * unit))
+    return table
+
+
+def bessel_sum(t, terms):
+    """`besselSum` of spec/XtractSpec/Window.lean."""
+    return sum((t**k / Fraction(math.factorial(k)) ** 2 for k in range(terms)), Fraction(0))
+
+
+def bessel_tail(t, terms):
+    """`besselTail` of spec/XtractSpec/Window.lean."""
+    return t**terms / Fraction(math.factorial(terms)) ** 2 / (1 - t / Fraction(terms + 1) ** 2)
+
+
+def kaiser_ratio(last, n):
+    """`kaiserRatio` of spec/XtractSpec/Window.lean."""
+    return 1 - (Fraction(2 * n, last) - 1) ** 2
+
+
+def kaiser_bessel(r):
+    """`kaiserBessel` of spec/XtractSpec/Window.lean."""
+    low = 9 * PI_BOUNDS[0] ** 2 * r / 4
+    high = 9 * PI_BOUNDS[1] ** 2 * r / 4
+    return (bessel_sum(low, BESSEL_DEGREE), bessel_sum(high, BESSEL_DEGREE) + bessel_tail(high, BESSEL_DEGREE))
+
+
+def kaiser_bounds(count):
+    """`kaiserBounds` of spec/XtractSpec/Window.lean."""
+    last = count - 1
+    return [Bounds.div(kaiser_bessel(kaiser_ratio(last, n)), kaiser_bessel(Fraction(1))) for n in range(count)]
+
+
+def decimal_bessel(t):
+    """The modified Bessel function of the first kind and order 0 at an
+    argument whose square over 4 is the decimal t, to 70 digits."""
+    with localcontext() as context:
+        context.prec = 80
+        term, total, k = Decimal(1), Decimal(1), 0
+        while term > Decimal(10) ** -78 * total:
+            k += 1
+            term = term * t / (k * k)
+            total += term
+        return Fraction(total)
+
+
+def defined_kaiser(n, count):
+    """Value n of the Kaiser window as the definition gives it, to 70 digits."""
+    pi = decimal_pi()
+    with localcontext() as context:
+        context.prec = 80
+        r = kaiser_ratio(count - 1, n)
+        nine_quarters = 9 * pi * pi / 4
+        top = decimal_bessel(nine_quarters * Decimal(r.numerator) / Decimal(r.denominator))
+        return top / decimal_bessel(nine_quarters)
+
+
+def libm_call(value):
+    """A carried value that a call of the mathematics library returns, taken
+    as within two units in the last place of the exact function of its
+    rounded argument, and as exact where its arguments are and its exact
+    value is a double, as pow(-1, 2) is."""
+    if value.bound == 0 and Fraction(float(value.exact)) == value.exact:
+        return value
+    return Carried(value.exact, coarser(value.bound + TWO_UNITS * (abs(value.exact) + value.bound)))
+
+
+def library_gauss(n, count):
+    """Value n of the Gauss window as the library's expressions give it:
+    exp(-0.5 * pow((n - M / 2) / (0.4 * M / 2), 2))."""
+    last = Carried(count - 1)
+    ratio = (Carried(n) - last / 2) / (constant("0.4") * last / 2)
+    return exponential_of(Carried(Fraction(-1, 2)) * libm_call(ratio * ratio))
+
+
+def library_bessel(x, as_doubles):
+    """The library's bessel_i0 of a carried value: the terms it adds, until
+    one is at most DBL_EPSILON times the sum, which `as_doubles` gives the
+    count of. The terms after, and the last term itself, which a library
+    that rounds otherwise may leave out, are added to the bound."""
+    quarter_square = (x * x / 4).trimmed()
+    term = Carried(1)
+    total = Carried(1)
+    for k in range(1, as_doubles + 1):
+        term = (term * (quarter_square / (k * k))).trimmed()
+        total = (total + term).trimmed()
+    exact_t = quarter_square.exact
+    next_term = term.exact * exact_t / (as_doubles + 1) ** 2
+    tail = next_term / (1 - exact_t / Fraction(as_doubles + 2) ** 2)
+    return Carried(total.exact, coarser(total.bound + tail + abs(term.exact) + term.bound))
+
+
+def bessel_terms(x):
+    """The count of terms after the first that the library's bessel_i0 adds
+    at the double x."""
+    quarter_square = x * x / 4.0
+    term = 1.0
+    total = 1.0
+    k = 1
+    while term > 2.0**-52 * total:
+        term *= quarter_square / (float(k) * k)
+        total += term
+        k += 1
+    return k - 1
+
+
+def library_kaiser(n, count):
+    """Value n of the Kaiser window as the library's expressions give it:
+    bessel_i0(alpha * sqrt(1 - pow(2 n / M - 1, 2))) / bessel_i0(alpha), with
+    alpha 3 times the double PI."""
+    last = count - 1
+    alpha = Carried(3) * constant("3.1415926535897931")
+    step = Carried(2 * n) / last - 1
+    argument = alpha * square_root_of(1 - libm_call(step * step))
+    double_alpha = 3 * 3.1415926535897931
+    double_argument = double_alpha * math.sqrt(1.0 - math.pow(2.0 * n / last - 1, 2))
+    top = library_bessel(argument, bessel_terms(double_argument))
+    bottom = library_bessel(alpha, bessel_terms(double_alpha))
+    return top / bottom
+
+
+TRANSCENDENTAL = (
+    "the library's expressions carried from the exact values, with each call of exp and pow taken as "
+    "within two units in the last place of its value and exact where that value is a double (an "
+    "assumption: no library promises a bound), the "
+    "terms of the Bessel series that the library leaves out, and the distance of the exact values of "
+    "those expressions from the definition's"
+)
+
 COSINES = (
     "the library's expressions carried from the exact values, with each call of cos taken as "
     "within two units in the last place of the cosine of its rounded angle (an assumption: the "
@@ -302,8 +472,55 @@ def main():
         )
         out.vector("windowed", series, call, lemma, products, roundings, reason, arguments, name=name)
 
+    def transcendental(kind, series, xs):
+        """The record of the series times the Gauss or the Kaiser window, by
+        bounds of its values that the kernel computes."""
+        count = len(xs)
+        number = numbers.index(kind)
+        name = f"windowed_{kind}_{series}"
+        if kind == "gauss":
+            window = gauss_table(count)
+            defined = [decimal_exp(gauss_exponent(count - 1, n)) for n in range(count)]
+            library = [library_gauss(n, count) for n in range(count)]
+            rows = ",\n    ".join(f"(({lean(low)} : ℚ), ({lean(high)} : ℚ))" for low, high in window)
+            out.blocks.append(f"def {name}_window : List (ℚ × ℚ) :=\n  [{rows}]\n")
+            proof = f"windowed_within_of (between_window_gauss (table := {name}_window) {DECIDE}) {DECIDE}"
+        else:
+            window = kaiser_bounds(count)
+            defined = [defined_kaiser(n, count) for n in range(count)]
+            library = [library_kaiser(n, count) for n in range(count)]
+            proof = f"windowed_within_of (between_window_kaiser (by decide) {DECIDE}) {DECIDE}"
+        for value, (low, high) in zip(defined, window):
+            assert low <= value <= high and high - low < Fraction(1, 10**25)
+        products = [Fraction(x) * value for x, value in zip(xs, defined)]
+        bounds = [Bounds.mul(Bounds.exactly(x), pair) for x, pair in zip(xs, window)]
+        moved = [
+            abs(Fraction(x)) * (carried.bound + abs(carried.exact - value))
+            for x, carried, value in zip(xs, library, defined)
+        ]
+        largest = max(abs(float(product)) for product in products)
+        # The product of the data and the window rounds once more
+        roundings = math.ceil(max(moved) / (ROUNDING * largest)) + 1
+        reason = f"at most {roundings} times the rounding of the largest product: {TRANSCENDENTAL}"
+        out.each(
+            "windowed",
+            series,
+            f"windowed (window {number} {count}) ({series}.map (↑) : List ℝ)",
+            proof,
+            stated_bounds(products, bounds),
+            roundings,
+            reason,
+            {"window": {"length": count, "type": number}},
+            name,
+            False,
+            False,
+        )
+
     for series, values in SERIES.items():
         xs = out.series(series, values, [], 0)
+        if series == SEVEN:
+            for kind in ("gauss", "kaiser"):
+                transcendental(kind, series, xs)
         for kind in TYPES[series]:
             assert kind not in WITH_COSINES or len(xs) == 7
             # A record of another type than the builder's default varies the type with the count

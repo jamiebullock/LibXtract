@@ -13,6 +13,54 @@
       "arguments": {
         "window": {
           "length": 7,
+          "type": 0
+        }
+      },
+      "expected": [
+        0.03514954689872594,
+        -0.3241578714104851,
+        1.7666206946442906,
+        0.45,
+        -0.49465379450040137,
+        0.47376919667686274,
+        -0.09666125397149633
+      ],
+      "tolerance": {
+        "relative": 1.23e-15,
+        "reason": "11 roundings, each within 2^-53 relatively: at most 10 times the rounding of the largest product: the library's expressions carried from the exact values, with each call of exp and pow taken as within two units in the last place of its value and exact where that value is a double (an assumption: no library promises a bound), the terms of the Bessel series that the library leaves out, and the distance of the exact values of those expressions from the definition's; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.windowed_gauss_seven_values_of_both_signs"
+    },
+    {
+      "feature": "windowed",
+      "data": "seven_values_of_both_signs",
+      "arguments": {
+        "window": {
+          "length": 7,
+          "type": 7
+        }
+      },
+      "expected": [
+        0.000489868742236925,
+        -0.137325387069127,
+        1.5032612015384736,
+        0.45,
+        -0.42091313643077255,
+        0.2007063349471856,
+        -0.0013471390411515438
+      ],
+      "tolerance": {
+        "relative": 1.37e-14,
+        "reason": "123 roundings, each within 2^-53 relatively: at most 122 times the rounding of the largest product: the library's expressions carried from the exact values, with each call of exp and pow taken as within two units in the last place of its value and exact where that value is a double (an assumption: no library promises a bound), the terms of the Bessel series that the library leaves out, and the distance of the exact values of those expressions from the definition's; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.windowed_kaiser_seven_values_of_both_signs"
+    },
+    {
+      "feature": "windowed",
+      "data": "seven_values_of_both_signs",
+      "arguments": {
+        "window": {
+          "length": 7,
           "type": 1
         }
       },
