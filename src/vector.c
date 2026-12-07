@@ -1185,7 +1185,7 @@ static int contrast_no_result(xtract_context *ctx, double *sorted, const int M, 
 int xtract_spectral_contrast(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
 {
     int bands, band, n, M, count, averaged;
-    double lowest, fraction, low, high, valley, peak;
+    double lowest, fraction, low, high, valley, peak, quotient;
     const double *amps = data;
     const double *freqs;
     double *sorted;
@@ -1229,7 +1229,8 @@ int xtract_spectral_contrast(xtract_context *ctx, const double *data, const int 
         if (valley <= 0.0)
             return contrast_no_result(ctx, sorted, M, result, bands);
 
-        result[band] = log(peak / valley);
+        quotient = peak / valley;
+        result[band] = isfinite(quotient) ? log(quotient) : log(peak) - log(valley);
         low = high;
         high *= 2.0;
     }

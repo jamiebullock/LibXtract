@@ -4228,6 +4228,26 @@ UTEST(spectral_contrast, log_ratio_of_the_top_and_bottom_fraction_of_each_band)
     CHECK_NEAR(result[2], 0.0, EPSILON);
 }
 
+UTEST(spectral_contrast, a_quotient_above_the_largest_double_gives_the_logarithm_of_the_definition)
+{
+    double data[] = {1e-300, 1e10, 2.0, 6.0, 100.0, 150.0, 300.0, 400.0};
+    double argv[] = {1.0, 200.0, 0.0};
+    double result[2] = {-1.0, -1.0};
+    ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 8, argv, result), XTRACT_SUCCESS);
+    ASSERT_TRUE(isfinite(result[0]));
+    CHECK_REL(result[0], 310.0 * log(10.0), 1e-12);
+    CHECK_REL(result[1], log(3.0), EPSILON);
+}
+
+UTEST(spectral_contrast, a_contrast_near_zero_between_large_coefficients_keeps_its_relative_accuracy)
+{
+    double data[] = {1e300, 1e300 * (1.0 + 0x1p-45), 2.0, 6.0, 100.0, 150.0, 300.0, 400.0};
+    double argv[] = {1.0, 200.0, 0.0};
+    double result[2] = {-1.0, -1.0};
+    ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 8, argv, result), XTRACT_SUCCESS);
+    CHECK_REL(result[0], 0x1p-45, 1e-10);
+}
+
 UTEST(spectral_contrast, a_fraction_of_zero_still_averages_one_bin_at_each_end)
 {
     double data[] = {3.0, 1.0, 6.0, 2.0, 100.0, 200.0, 300.0, 400.0};
