@@ -376,7 +376,7 @@ extern "C"
             int accept_count;                        /**< the number of entries of accepts, or 0 when only the caller has such data */
             const xtract_quantity_t *const *accepts; /**< the quantities the feature's definition is stated for, the one its sources use first, or NULL when accept_count is 0. The function takes any array of the layout, and the validation level holds for these quantities only. When frames is 2, each frame is the quantity */
             int frames;                              /**< 2 when the data is two frames of equal length one after the other, successive results of one feature with the current one first, and 1 otherwise */
-            const char *lengths;                     /**< the numbers of elements N the feature accepts: an expression in N and the names of its arguments that is true for them, as xtract_length_is_accepted() evaluates it. For XTRACT_SINGLE_VALUE the feature reads one element, and N is the length of its result */
+            const char *lengths;                     /**< the numbers of elements N the feature accepts: an expression in N and the names of its arguments that is true for them, in the notation and as xtract_length_is_accepted() states. For XTRACT_SINGLE_VALUE the feature reads one element, and N is the length of its result */
         } data;
 
         int argc;                                 /**< the number of arguments */
@@ -400,7 +400,7 @@ extern "C"
             {
                 xtract_vector_t format; /**< the layout of the array */
                 xtract_unit_t unit;     /**< the unit of its elements */
-                const char *length;     /**< the number of elements the feature writes: an expression in N and the names of its arguments, as xtract_result_length() evaluates it */
+                const char *length;     /**< the number of elements the feature writes: an expression in N and the names of its arguments in the notation xtract_length_is_accepted() states, as xtract_result_length() evaluates it */
             } vector;
 
         } result;
@@ -577,6 +577,8 @@ extern "C"
     int xtract_feature_by_name(const char *name);
 
     /** \brief Report whether a feature accepts a number of elements
+     *
+     * The rules that descriptors state are written in a part of C that the Common Expression Language (CEL) and TinyExpr read with the same meaning, so that a caller can evaluate one with either: whole numbers, N, the names of the arguments and of constants of the library, parentheses, calls, - and ! before a value, *, /, %, +, -, <, <=, >, >=, ==, !=, && and ||, with the precedence of C, and with a comparison in parentheses where it is a side of another, since CEL gives the six comparisons one precedence. TinyExpr computes in doubles, so it gives the same value where every value on the way is at most 2^53 in magnitude. A value is a whole number or a truth value, and the two sides of an operator have one type: arithmetic and the comparisons take whole numbers, == and != also truth values, and !, && and || truth values. / and % take a whole number of at least 0 and one of at least 1, and / divides exactly, except that a division by 0 may stand on the right of a side that decides the result, false before && and true before ||. Apart from such a division, && and || give the same value when their sides are evaluated in either order and in full. The functions are is_power_of_two(n), is_square(n), whether n is at most INT_MAX and the square of a whole number of at least 1, root(n), that number or 0, and, of an object, filter_count and filterbank_size of a filterbank, band_count and kernel_size of a constant-Q kernel and capacity of the state of xtract_last_n(): the number of filters, the size of the transform, the number of bands, the size of the transform and the capacity that the object was built with
      *
      * \param feature: a feature, as given in the enumeration xtract_features_
      * \param N: the number of elements

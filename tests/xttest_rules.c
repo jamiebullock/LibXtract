@@ -1,0 +1,588 @@
+/* Part of LibXtract
+ *
+ * SPDX-FileCopyrightText: 2026 Jamie Bullock
+ * SPDX-License-Identifier: Zlib
+ */
+
+#include <limits.h>
+#include <math.h>
+#include <string.h>
+
+#include "xtract/libxtract.h"
+
+#include "utest.h"
+#include "xttest_driver.h"
+
+/* The rules that descriptors publish, read by the notation that CONTRIBUTING.md
+ * states and evaluated here independently of the library */
+
+typedef enum rule_type_
+{
+    RULE_WHOLE,
+    RULE_TRUTH,
+    RULE_OBJECT
+} rule_type;
+
+/* A truth value is a whole number of 0 or 1. An error is a whole number
+ * divided by 0, which && and || absorb when the side before it decides */
+typedef struct rule_value_
+{
+    rule_type type;
+    int is_error;
+    long long whole;
+} rule_value;
+
+typedef struct rule_reader_
+{
+    const char *at;
+    int refused;
+    long long n;
+    const xtract_function_descriptor_t *descriptor;
+    const xttest_call *call;
+} rule_reader;
+
+static const struct
+{
+    const char *name;
+    long long value;
+} rule_constants[] = {
+    {"XTRACT_BARK_BANDS", XTRACT_BARK_BANDS},
+    {"XTRACT_LINEAR_SUBBANDS", XTRACT_LINEAR_SUBBANDS},
+    {"XTRACT_OCTAVE_SUBBANDS", XTRACT_OCTAVE_SUBBANDS},
+    {"XTRACT_PITCH_CLASSES", XTRACT_PITCH_CLASSES},
+};
+
+/* Each function of an object, and the parameter of the object's builder
+ * that it gives */
+static const struct
+{
+    const char *function;
+    const char *parameter;
+} rule_object_functions[] = {
+    {"filter_count", "n_filters"},
+    {"filterbank_size", "transform_size"},
+    {"band_count", "n_bins"},
+    {"kernel_size", "transform_size"},
+    {"capacity", "capacity"},
+};
+
+static rule_value rule_or(rule_reader *reader);
+
+static rule_value rule_whole(long long whole)
+{
+    rule_value value = {RULE_WHOLE, 0, whole};
+
+    return value;
+}
+
+static rule_value rule_truth(int truth)
+{
+    rule_value value = {RULE_TRUTH, 0, truth != 0};
+
+    return value;
+}
+
+static rule_value rule_refuse(rule_reader *reader)
+{
+    rule_value value = {RULE_WHOLE, 1, 0};
+
+    reader->refused = 1;
+    return value;
+}
+
+static void rule_skip_spaces(rule_reader *reader)
+{
+    while (*reader->at == ' ')
+        reader->at++;
+}
+
+/* Whether the text at the reader starts with the operator, which is then
+ * passed. An operator that is the start of a longer one is not matched */
+static int rule_take(rule_reader *reader, const char *op)
+{
+    const size_t length = strlen(op);
+
+    rule_skip_spaces(reader);
+    if (strncmp(reader->at, op, length) != 0)
+        return 0;
+    if (length == 1 && strchr("<>=!&|", op[0]) != NULL && reader->at[1] == '=')
+        return 0;
+    if (length == 1 && (op[0] == '&' || op[0] == '|') && reader->at[1] == op[0])
+        return 0;
+    reader->at += length;
+    return 1;
+}
+
+static long long rule_root(long long n)
+{
+    long long r;
+
+    if (n < 1 || n > INT_MAX)
+        return 0;
+    r = (long long)floor(sqrt((double)n) + 0.5);
+    return r * r == n ? r : 0;
+}
+
+static rule_value rule_argument(rule_reader *reader, int i)
+{
+    const xtract_argument_descriptor_t *argument = &reader->descriptor->argv[i];
+    rule_value value = rule_whole(i);
+
+    if (argument->kind == XTRACT_ARGUMENT_OBJECT)
+    {
+        value.type = RULE_OBJECT;
+        return value;
+    }
+    if (argument->type == XTRACT_INT)
+        return rule_whole(reader->call->ints[i]);
+    if (!argument->is_whole || reader->call->doubles[i] != floor(reader->call->doubles[i]))
+        return rule_refuse(reader);
+    return rule_whole((long long)reader->call->doubles[i]);
+}
+
+static rule_value rule_object_function(rule_reader *reader, const char *function, const rule_value *object)
+{
+    const xtract_builder_descriptor_t *builder = reader->call->builder;
+    size_t f;
+    int i;
+
+    if (object->type != RULE_OBJECT || builder == NULL)
+        return rule_refuse(reader);
+    for (f = 0; f < sizeof rule_object_functions / sizeof rule_object_functions[0]; f++)
+    {
+        if (strcmp(function, rule_object_functions[f].function) != 0)
+            continue;
+        for (i = 0; i < builder->argc; i++)
+        {
+            if (strcmp(builder->argv[i].name, rule_object_functions[f].parameter) == 0)
+                return rule_whole((long long)reader->call->parameters[i]);
+        }
+    }
+    return rule_refuse(reader);
+}
+
+static rule_value rule_call(rule_reader *reader, const char *function)
+{
+    rule_value argument = rule_or(reader);
+
+    if (!rule_take(reader, ")"))
+        return rule_refuse(reader);
+    if (strcmp(function, "is_power_of_two") == 0 || strcmp(function, "is_square") == 0 || strcmp(function, "root") == 0)
+    {
+        if (argument.type != RULE_WHOLE)
+            return rule_refuse(reader);
+        if (argument.is_error && function[0] == 'r')
+            return argument;
+        if (argument.is_error)
+        {
+            argument = rule_truth(0);
+            argument.is_error = 1;
+            return argument;
+        }
+        if (function[0] == 'r')
+            return rule_whole(rule_root(argument.whole));
+        if (function[3] == 's')
+            return rule_truth(rule_root(argument.whole) != 0);
+        return rule_truth(argument.whole > 0 && (argument.whole & (argument.whole - 1)) == 0);
+    }
+    return rule_object_function(reader, function, &argument);
+}
+
+static rule_value rule_primary(rule_reader *reader)
+{
+    char name[64];
+    size_t length = 0;
+    size_t c;
+    int i;
+
+    if (rule_take(reader, "("))
+    {
+        rule_value value = rule_or(reader);
+
+        return rule_take(reader, ")") ? value : rule_refuse(reader);
+    }
+    rule_skip_spaces(reader);
+    if (*reader->at >= '0' && *reader->at <= '9')
+    {
+        long long whole = 0;
+
+        while (*reader->at >= '0' && *reader->at <= '9')
+            whole = 10 * whole + (*reader->at++ - '0');
+        return rule_whole(whole);
+    }
+    while ((*reader->at >= 'A' && *reader->at <= 'Z') || (*reader->at >= 'a' && *reader->at <= 'z') ||
+           (*reader->at >= '0' && *reader->at <= '9') || *reader->at == '_')
+    {
+        if (length + 1 == sizeof name)
+            return rule_refuse(reader);
+        name[length++] = *reader->at++;
+    }
+    name[length] = '\0';
+    if (length == 0)
+        return rule_refuse(reader);
+    if (rule_take(reader, "("))
+        return rule_call(reader, name);
+    if (strcmp(name, "N") == 0)
+        return rule_whole(reader->n);
+    for (c = 0; c < sizeof rule_constants / sizeof rule_constants[0]; c++)
+    {
+        if (strcmp(name, rule_constants[c].name) == 0)
+            return rule_whole(rule_constants[c].value);
+    }
+    for (i = 0; i < reader->descriptor->argc; i++)
+    {
+        if (strcmp(name, reader->descriptor->argv[i].name) == 0)
+            return rule_argument(reader, i);
+    }
+    return rule_refuse(reader);
+}
+
+static rule_value rule_unary(rule_reader *reader)
+{
+    rule_value value;
+
+    if (rule_take(reader, "-"))
+    {
+        value = rule_unary(reader);
+        if (value.type != RULE_WHOLE)
+            return rule_refuse(reader);
+        value.whole = -value.whole;
+        return value;
+    }
+    if (rule_take(reader, "!"))
+    {
+        value = rule_unary(reader);
+        if (value.type != RULE_TRUTH)
+            return rule_refuse(reader);
+        value.whole = !value.whole;
+        return value;
+    }
+    return rule_primary(reader);
+}
+
+/* Applies an arithmetic operator to two whole numbers. / and % take whole
+ * numbers of at least 0, and / only where it is exact */
+static rule_value rule_arithmetic(rule_reader *reader, char op, rule_value left, const rule_value *right)
+{
+    if (left.type != RULE_WHOLE || right->type != RULE_WHOLE)
+        return rule_refuse(reader);
+    if (left.is_error || right->is_error)
+    {
+        left.is_error = 1;
+        return left;
+    }
+    if (op == '/' || op == '%')
+    {
+        if (left.whole < 0 || right->whole < 0)
+            return rule_refuse(reader);
+        if (right->whole == 0)
+        {
+            left.is_error = 1;
+            return left;
+        }
+        if (op == '/' && left.whole % right->whole != 0)
+            return rule_refuse(reader);
+        left.whole = op == '/' ? left.whole / right->whole : left.whole % right->whole;
+        return left;
+    }
+    if (op == '*')
+        left.whole *= right->whole;
+    else if (op == '+')
+        left.whole += right->whole;
+    else
+        left.whole -= right->whole;
+    return left;
+}
+
+static rule_value rule_term(rule_reader *reader)
+{
+    rule_value value = rule_unary(reader);
+    rule_value right;
+
+    for (;;)
+    {
+        char op;
+
+        if (rule_take(reader, "*"))
+            op = '*';
+        else if (rule_take(reader, "/"))
+            op = '/';
+        else if (rule_take(reader, "%"))
+            op = '%';
+        else
+            return value;
+        right = rule_unary(reader);
+        value = rule_arithmetic(reader, op, value, &right);
+    }
+}
+
+static rule_value rule_sum(rule_reader *reader)
+{
+    rule_value value = rule_term(reader);
+    rule_value right;
+
+    for (;;)
+    {
+        char op;
+
+        if (rule_take(reader, "+"))
+            op = '+';
+        else if (rule_take(reader, "-"))
+            op = '-';
+        else
+            return value;
+        right = rule_term(reader);
+        value = rule_arithmetic(reader, op, value, &right);
+    }
+}
+
+/* Compares two values of one type: numbers by any comparison, truth values
+ * by == and != */
+static rule_value rule_compare(rule_reader *reader, const char *op, const rule_value *left, const rule_value *right)
+{
+    rule_value value;
+    int order;
+
+    if (left->type != right->type || left->type == RULE_OBJECT || (left->type == RULE_TRUTH && op[0] != '=' && op[0] != '!'))
+        return rule_refuse(reader);
+    if (left->is_error || right->is_error)
+    {
+        value = rule_truth(0);
+        value.is_error = 1;
+        return value;
+    }
+    order = (left->whole > right->whole) - (left->whole < right->whole);
+    if (strcmp(op, "==") == 0)
+        return rule_truth(order == 0);
+    if (strcmp(op, "!=") == 0)
+        return rule_truth(order != 0);
+    if (strcmp(op, "<=") == 0)
+        return rule_truth(order <= 0);
+    if (strcmp(op, ">=") == 0)
+        return rule_truth(order >= 0);
+    if (strcmp(op, "<") == 0)
+        return rule_truth(order < 0);
+    return rule_truth(order > 0);
+}
+
+/* The first of the operators that the text at the reader starts with, which
+ * is then passed, or NULL */
+static const char *rule_take_any(rule_reader *reader, const char *const *ops, size_t count)
+{
+    size_t i;
+
+    for (i = 0; i < count; i++)
+    {
+        if (rule_take(reader, ops[i]))
+            return ops[i];
+    }
+    return NULL;
+}
+
+/* One comparison at most: CEL gives the six comparisons one precedence, so a
+ * comparison as a side of another groups otherwise than in C unless it is in
+ * parentheses */
+static rule_value rule_comparison(rule_reader *reader)
+{
+    static const char *const ops[] = {"<=", ">=", "==", "!=", "<", ">"};
+    const size_t count = sizeof ops / sizeof ops[0];
+    rule_value value = rule_sum(reader);
+    rule_value right;
+    const char *op;
+
+    if ((op = rule_take_any(reader, ops, count)) == NULL)
+        return value;
+    right = rule_sum(reader);
+    value = rule_compare(reader, op, &value, &right);
+    if (rule_take_any(reader, ops, count) != NULL)
+        return rule_refuse(reader);
+    return value;
+}
+
+/* && and || of two truth values. Neither side is skipped, and an error on the
+ * right is absorbed when the left side decides, as C does not evaluate it */
+static rule_value rule_logic(rule_reader *reader, int is_and, const rule_value *left, const rule_value *right)
+{
+    const int decides = is_and ? 0 : 1;
+    rule_value value;
+
+    if (left->type != RULE_TRUTH || right->type != RULE_TRUTH)
+        return rule_refuse(reader);
+    if (!left->is_error && left->whole == decides)
+        return rule_truth(decides);
+    if (left->is_error || right->is_error)
+    {
+        value = rule_truth(0);
+        value.is_error = 1;
+        return value;
+    }
+    return rule_truth(right->whole);
+}
+
+static rule_value rule_and(rule_reader *reader)
+{
+    rule_value value = rule_comparison(reader);
+    rule_value right;
+
+    while (rule_take(reader, "&&"))
+    {
+        right = rule_comparison(reader);
+        value = rule_logic(reader, 1, &value, &right);
+    }
+    return value;
+}
+
+static rule_value rule_or(rule_reader *reader)
+{
+    rule_value value = rule_and(reader);
+    rule_value right;
+
+    while (rule_take(reader, "||"))
+    {
+        right = rule_and(reader);
+        value = rule_logic(reader, 0, &value, &right);
+    }
+    return value;
+}
+
+/* Reads the rule for a feature, with N and the arguments of the call, and
+ * gives its value. Returns 0 when the rule is outside the notation, is not
+ * of the type, or gives an error */
+static int rule_evaluate(const char *rule, rule_type type, const xtract_function_descriptor_t *descriptor, const xttest_call *call,
+                         long long n, long long *value)
+{
+    rule_reader reader;
+    rule_value result;
+
+    reader.at = rule;
+    reader.refused = 0;
+    reader.n = n;
+    reader.descriptor = descriptor;
+    reader.call = call;
+    result = rule_or(&reader);
+    rule_skip_spaces(&reader);
+    if (reader.refused || *reader.at != '\0' || result.type != type || result.is_error)
+        return 0;
+    *value = result.whole;
+    return 1;
+}
+
+static void rule_set(const xtract_function_descriptor_t *descriptor, xttest_call *call, int i, double v)
+{
+    if (descriptor->argv[i].type == XTRACT_INT)
+        call->ints[i] = (int)v;
+    else
+        call->doubles[i] = v;
+}
+
+/* Whether, for every length from 0 to 40 and either side of the call's, the
+ * rule for N reads in the notation, is true exactly where
+ * xtract_length_is_accepted() gives 1, and the length of a vector result
+ * reads in it and has the value xtract_result_length() gives */
+static int rule_agrees(const xtract_function_descriptor_t *descriptor, const xttest_call *call)
+{
+    long long n, accepted, length;
+
+    for (n = 0; n <= call->data.n + 1; n++)
+    {
+        if (n > 40 && n < call->data.n - 1)
+            n = call->data.n - 1;
+        if (!rule_evaluate(descriptor->data.lengths, RULE_TRUTH, descriptor, call, n, &accepted))
+            return 0;
+        if (accepted != xtract_length_is_accepted(descriptor->id, (int)n, call->argv))
+            return 0;
+        if (!accepted || descriptor->is_scalar)
+            continue;
+        if (!rule_evaluate(descriptor->result.vector.length, RULE_WHOLE, descriptor, call, n, &length))
+            return 0;
+        if (length >= 0 && length <= INT_MAX && length != xtract_result_length(descriptor->id, (int)n, call->argv))
+            return 0;
+    }
+    return 1;
+}
+
+UTEST(rules, every_rule_a_descriptor_states_reads_in_the_notation_with_the_value_the_library_gives)
+{
+    xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
+    xttest_call call;
+    int f, i;
+
+    ASSERT_TRUE(ctx != NULL);
+    for (f = 0; f < XTRACT_FEATURES; f++)
+    {
+        const xtract_function_descriptor_t *d = xtract_descriptor(f);
+
+        ASSERT_TRUE_MSG(xttest_call_reach(&call, f, ctx, 1.0), d->name);
+        ASSERT_TRUE_MSG(rule_agrees(d, &call), d->name);
+
+        /* Each whole-numbered value of an argument at its least, one above
+         * and its greatest */
+        for (i = 0; d->argc > 0 && d->argv[0].kind != XTRACT_ARGUMENT_OBJECT && i < d->argc; i++)
+        {
+            const xtract_argument_descriptor_t *argument = &d->argv[i];
+            const double value = argument->type == XTRACT_INT ? call.ints[i] : call.doubles[i];
+            double values[3];
+            int k, count = 0;
+
+            if (argument->type != XTRACT_INT && !argument->is_whole)
+                continue;
+            if (argument->min != XTRACT_UNBOUNDED_MIN)
+            {
+                values[count++] = argument->min;
+                values[count++] = argument->min + 1.0;
+            }
+            if (argument->max != XTRACT_UNBOUNDED_MAX && argument->max <= INT_MAX)
+                values[count++] = argument->max;
+            for (k = 0; k < count; k++)
+            {
+                rule_set(d, &call, i, values[k]);
+                ASSERT_TRUE_MSG(rule_agrees(d, &call), argument->name);
+            }
+            rule_set(d, &call, i, value);
+        }
+        xttest_call_free(&call);
+    }
+    xtract_context_delete(ctx);
+}
+
+/* Whether a rule for N of a feature without arguments reads in the notation
+ * for a length of 4 */
+static int rule_reads(const char *rule)
+{
+    xttest_call call;
+    long long value;
+
+    memset(&call, 0, sizeof call);
+    return rule_evaluate(rule, RULE_TRUTH, xtract_descriptor(XTRACT_MEAN), &call, 4, &value);
+}
+
+UTEST(rules, a_rule_outside_the_notation_does_not_read)
+{
+    ASSERT_TRUE(rule_reads("N >= 2 && N % 2 == 0"));
+    ASSERT_TRUE(rule_reads("!(N < 1) || -N > 0"));
+    ASSERT_TRUE(rule_reads("N / 2 == 2 && is_power_of_two(N) == is_square(N)"));
+    ASSERT_TRUE(rule_reads("N >= 5 && (N - 4) % (N - 4) == 0 || N >= 1"));
+    ASSERT_TRUE(rule_reads("root(-N) == 0 && root(N) == 2"));
+    ASSERT_TRUE(rule_reads("N == 4 || is_square(0 / (N - 4)) || is_power_of_two(0 / (N - 4))"));
+    ASSERT_TRUE(rule_reads("(N < 5) == (N > 3)"));
+
+    ASSERT_FALSE(rule_reads("N ^ 2 == 16"));
+    ASSERT_FALSE(rule_reads("N >= 1 ? 1 : 0"));
+    ASSERT_FALSE(rule_reads("(N & 1) == 0"));
+    ASSERT_FALSE(rule_reads("(N | 1) == 5"));
+    ASSERT_FALSE(rule_reads("N = 4"));
+    ASSERT_FALSE(rule_reads("N >= 1, N >= 2"));
+    ASSERT_FALSE(rule_reads("N >= 1 && 2"));
+    ASSERT_FALSE(rule_reads("0 < N < 8"));
+    ASSERT_FALSE(rule_reads("N >= 1 && (N - 4) % (N - 4) == 0 || N >= 1"));
+    ASSERT_FALSE(rule_reads("(N - 4) % (N - 4) == 0 && N >= 5"));
+    ASSERT_FALSE(rule_reads("N < 5 == N > 3"));
+    ASSERT_FALSE(rule_reads("N == 4 != 0 > 1"));
+    ASSERT_FALSE(rule_reads("N / 3 >= 1"));
+    ASSERT_FALSE(rule_reads("(N - 8) % 3 == 1"));
+    ASSERT_FALSE(rule_reads("N % 0 == 0"));
+    ASSERT_FALSE(rule_reads("N >= unknown"));
+    ASSERT_FALSE(rule_reads("is_power_of_two(N >= 1)"));
+    ASSERT_FALSE(rule_reads("N >= 1.5"));
+    ASSERT_FALSE(rule_reads("N"));
+}

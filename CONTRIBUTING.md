@@ -175,16 +175,19 @@ the `type` of the object and its `parameters`, which are properties and
 settings. A builder also needs the pair of functions in `src/builders.c`
 that call it with an array of values and free what it returns.
 
-A `length` is written as a C expression in `N` and the names of the
-arguments, such as `N >= 2 * lag + 1`. It can call `is_power_of_two`,
-`is_square` and `root` on a number, `filter_count` and `filterbank_size` on
-a filterbank, `band_count` and `kernel_size` on a constant-Q kernel, and
-`capacity` on the state of `xtract_last_n()`. It is evaluated as `long
-long`, and every value it computes on the way must be in range for any int
-N and arguments, as a product of two of them is. An
-argument that a rule divides by is tested first: `width >= 1 && N % width ==
-0`. The generator checks the characters and the names of an expression, and
-the compiler checks its syntax when it builds `src/features.c`.
+A `length` is written in the notation that the documentation of
+`xtract_length_is_accepted()` states, a part of C that the Common Expression
+Language and TinyExpr read with the same meaning, such as
+`N >= 2 * lag + 1`. Whole numbers are evaluated as `long long`, and every
+value a rule computes on the way must be in range for any int N and
+arguments, as a product of two of them is. An argument that a rule divides by
+is tested before it in the same `&&`, as is the number it divides:
+`N >= 0 && width >= 1 && N % width == 0`. The generator
+checks the characters, the operators and the names of a rule, and the test
+`rules.every_rule_a_descriptor_states_reads_in_the_notation_with_the_value_the_library_gives`
+reads every rule by the notation, checks its types and evaluates it with the
+arguments of a call against `xtract_length_is_accepted()` and
+`xtract_result_length()`.
 
 ### Reference values
 
