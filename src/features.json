@@ -1483,6 +1483,7 @@
         {"name": "lowest", "kind": "setting", "unit": "hertz", "min": 0, "default": 0},
         {"name": "highest", "kind": "setting", "unit": "hertz", "min": 0, "default": 0}
       ],
+      "relation": "highest == 0.0 || highest > lowest",
       "invariance": {"order": "unchanged"},
       "result": {"kind": "vector", "format": "chroma_coeffs", "unit": "none", "length": "XTRACT_PITCH_CLASSES"}
     },

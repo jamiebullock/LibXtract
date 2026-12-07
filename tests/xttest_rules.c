@@ -6,6 +6,7 @@
 
 #include <limits.h>
 #include <math.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "xtract/libxtract.h"
@@ -19,6 +20,7 @@
 typedef enum rule_type_
 {
     RULE_WHOLE,
+    RULE_REAL,
     RULE_TRUTH,
     RULE_OBJECT
 } rule_type;
@@ -30,6 +32,7 @@ typedef struct rule_value_
     rule_type type;
     int is_error;
     long long whole;
+    double real;
 } rule_value;
 
 typedef struct rule_reader_
@@ -70,21 +73,21 @@ static rule_value rule_or(rule_reader *reader);
 
 static rule_value rule_whole(long long whole)
 {
-    rule_value value = {RULE_WHOLE, 0, whole};
+    rule_value value = {RULE_WHOLE, 0, whole, 0.0};
 
     return value;
 }
 
 static rule_value rule_truth(int truth)
 {
-    rule_value value = {RULE_TRUTH, 0, truth != 0};
+    rule_value value = {RULE_TRUTH, 0, truth != 0, 0.0};
 
     return value;
 }
 
 static rule_value rule_refuse(rule_reader *reader)
 {
-    rule_value value = {RULE_WHOLE, 1, 0};
+    rule_value value = {RULE_WHOLE, 1, 0, 0.0};
 
     reader->refused = 1;
     return value;
@@ -113,6 +116,11 @@ static int rule_take(rule_reader *reader, const char *op)
     return 1;
 }
 
+static int rule_is_number(const rule_value *value)
+{
+    return value->type == RULE_WHOLE || value->type == RULE_REAL;
+}
+
 static long long rule_root(long long n)
 {
     long long r;
@@ -135,9 +143,15 @@ static rule_value rule_argument(rule_reader *reader, int i)
     }
     if (argument->type == XTRACT_INT)
         return rule_whole(reader->call->ints[i]);
-    if (!argument->is_whole || reader->call->doubles[i] != floor(reader->call->doubles[i]))
-        return rule_refuse(reader);
-    return rule_whole((long long)reader->call->doubles[i]);
+    if (argument->is_whole)
+    {
+        if (reader->call->doubles[i] != floor(reader->call->doubles[i]))
+            return rule_refuse(reader);
+        return rule_whole((long long)reader->call->doubles[i]);
+    }
+    value.type = RULE_REAL;
+    value.real = reader->call->doubles[i];
+    return value;
 }
 
 static rule_value rule_object_function(rule_reader *reader, const char *function, const rule_value *object)
@@ -191,6 +205,7 @@ static rule_value rule_call(rule_reader *reader, const char *function)
 static rule_value rule_primary(rule_reader *reader)
 {
     char name[64];
+    char *end;
     size_t length = 0;
     size_t c;
     int i;
@@ -204,11 +219,19 @@ static rule_value rule_primary(rule_reader *reader)
     rule_skip_spaces(reader);
     if (*reader->at >= '0' && *reader->at <= '9')
     {
-        long long whole = 0;
+        const char *start = reader->at;
+        rule_value value = rule_whole(0);
 
         while (*reader->at >= '0' && *reader->at <= '9')
-            whole = 10 * whole + (*reader->at++ - '0');
-        return rule_whole(whole);
+            value.whole = 10 * value.whole + (*reader->at++ - '0');
+        if (*reader->at != '.')
+            return value;
+        if (reader->at[1] < '0' || reader->at[1] > '9')
+            return rule_refuse(reader);
+        value.type = RULE_REAL;
+        value.real = strtod(start, &end);
+        reader->at = end;
+        return value;
     }
     while ((*reader->at >= 'A' && *reader->at <= 'Z') || (*reader->at >= 'a' && *reader->at <= 'z') ||
            (*reader->at >= '0' && *reader->at <= '9') || *reader->at == '_')
@@ -223,7 +246,7 @@ static rule_value rule_primary(rule_reader *reader)
     if (rule_take(reader, "("))
         return rule_call(reader, name);
     if (strcmp(name, "N") == 0)
-        return rule_whole(reader->n);
+        return reader->n >= 0 ? rule_whole(reader->n) : rule_refuse(reader);
     for (c = 0; c < sizeof rule_constants / sizeof rule_constants[0]; c++)
     {
         if (strcmp(name, rule_constants[c].name) == 0)
@@ -244,9 +267,10 @@ static rule_value rule_unary(rule_reader *reader)
     if (rule_take(reader, "-"))
     {
         value = rule_unary(reader);
-        if (value.type != RULE_WHOLE)
+        if (!rule_is_number(&value))
             return rule_refuse(reader);
         value.whole = -value.whole;
+        value.real = -value.real;
         return value;
     }
     if (rule_take(reader, "!"))
@@ -260,20 +284,26 @@ static rule_value rule_unary(rule_reader *reader)
     return rule_primary(reader);
 }
 
-/* Applies an arithmetic operator to two whole numbers. / and % take whole
- * numbers of at least 0, and / only where it is exact */
+/* Applies an arithmetic operator to two numbers of one type. % takes whole
+ * numbers of at least 0, and / two of them that it divides exactly or two
+ * real numbers */
 static rule_value rule_arithmetic(rule_reader *reader, char op, rule_value left, const rule_value *right)
 {
-    if (left.type != RULE_WHOLE || right->type != RULE_WHOLE)
+    if (!rule_is_number(&left) || left.type != right->type)
         return rule_refuse(reader);
     if (left.is_error || right->is_error)
     {
         left.is_error = 1;
         return left;
     }
+    if (op == '/' && left.type == RULE_REAL)
+    {
+        left.real /= right->real;
+        return left;
+    }
     if (op == '/' || op == '%')
     {
-        if (left.whole < 0 || right->whole < 0)
+        if (left.type != RULE_WHOLE || left.whole < 0 || right->whole < 0)
             return rule_refuse(reader);
         if (right->whole == 0)
         {
@@ -286,11 +316,20 @@ static rule_value rule_arithmetic(rule_reader *reader, char op, rule_value left,
         return left;
     }
     if (op == '*')
+    {
         left.whole *= right->whole;
+        left.real *= right->real;
+    }
     else if (op == '+')
+    {
         left.whole += right->whole;
+        left.real += right->real;
+    }
     else
+    {
         left.whole -= right->whole;
+        left.real -= right->real;
+    }
     return left;
 }
 
@@ -351,7 +390,10 @@ static rule_value rule_compare(rule_reader *reader, const char *op, const rule_v
         value.is_error = 1;
         return value;
     }
-    order = (left->whole > right->whole) - (left->whole < right->whole);
+    if (left->type == RULE_REAL)
+        order = (left->real > right->real) - (left->real < right->real);
+    else
+        order = (left->whole > right->whole) - (left->whole < right->whole);
     if (strcmp(op, "==") == 0)
         return rule_truth(order == 0);
     if (strcmp(op, "!=") == 0)
@@ -445,9 +487,9 @@ static rule_value rule_or(rule_reader *reader)
     return value;
 }
 
-/* Reads the rule for a feature, with N and the arguments of the call, and
- * gives its value. Returns 0 when the rule is outside the notation, is not
- * of the type, or gives an error */
+/* Reads the rule for a feature, with N, or none where n is below 0, and the
+ * arguments of the call, and gives its value. Returns 0 when the rule is
+ * outside the notation, is not of the type, or gives an error */
 static int rule_evaluate(const char *rule, rule_type type, const xtract_function_descriptor_t *descriptor, const xttest_call *call,
                          long long n, long long *value)
 {
@@ -475,14 +517,22 @@ static void rule_set(const xtract_function_descriptor_t *descriptor, xttest_call
         call->doubles[i] = v;
 }
 
-/* Whether, for every length from 0 to 40 and either side of the call's, the
- * rule for N reads in the notation, is true exactly where
- * xtract_length_is_accepted() gives 1, and the length of a vector result
- * reads in it and has the value xtract_result_length() gives */
+/* Whether the relation of the arguments reads in the notation without N and
+ * is true exactly where xtract_arguments_are_accepted() gives 1; and, for
+ * every length from 0 to 40 and either side of the call's, the rule for N
+ * reads in it, is true exactly where xtract_length_is_accepted() gives 1, and
+ * the length of a vector result reads in it and has the value
+ * xtract_result_length() gives */
 static int rule_agrees(const xtract_function_descriptor_t *descriptor, const xttest_call *call)
 {
     long long n, accepted, length;
 
+    if (descriptor->relation == NULL)
+        accepted = 1;
+    else if (!rule_evaluate(descriptor->relation, RULE_TRUTH, descriptor, call, -1, &accepted))
+        return 0;
+    if (accepted != xtract_arguments_are_accepted(descriptor->id, call->argv))
+        return 0;
     for (n = 0; n <= call->data.n + 1; n++)
     {
         if (n > 40 && n < call->data.n - 1)
@@ -515,17 +565,15 @@ UTEST(rules, every_rule_a_descriptor_states_reads_in_the_notation_with_the_value
         ASSERT_TRUE_MSG(xttest_call_reach(&call, f, ctx, 1.0), d->name);
         ASSERT_TRUE_MSG(rule_agrees(d, &call), d->name);
 
-        /* Each whole-numbered value of an argument at its least, one above
-         * and its greatest */
+        /* Each argument at its least, one above, its greatest, and for a
+         * setting one above twice its default */
         for (i = 0; d->argc > 0 && d->argv[0].kind != XTRACT_ARGUMENT_OBJECT && i < d->argc; i++)
         {
             const xtract_argument_descriptor_t *argument = &d->argv[i];
             const double value = argument->type == XTRACT_INT ? call.ints[i] : call.doubles[i];
-            double values[3];
+            double values[4];
             int k, count = 0;
 
-            if (argument->type != XTRACT_INT && !argument->is_whole)
-                continue;
             if (argument->min != XTRACT_UNBOUNDED_MIN)
             {
                 values[count++] = argument->min;
@@ -533,6 +581,9 @@ UTEST(rules, every_rule_a_descriptor_states_reads_in_the_notation_with_the_value
             }
             if (argument->max != XTRACT_UNBOUNDED_MAX && argument->max <= INT_MAX)
                 values[count++] = argument->max;
+            if (argument->kind == XTRACT_ARGUMENT_SETTING && 2.0 * argument->default_value + 1.0 <= argument->max &&
+                2.0 * argument->default_value + 1.0 <= INT_MAX)
+                values[count++] = 2.0 * argument->default_value + 1.0;
             for (k = 0; k < count; k++)
             {
                 rule_set(d, &call, i, values[k]);
@@ -584,5 +635,75 @@ UTEST(rules, a_rule_outside_the_notation_does_not_read)
     ASSERT_FALSE(rule_reads("N >= unknown"));
     ASSERT_FALSE(rule_reads("is_power_of_two(N >= 1)"));
     ASSERT_FALSE(rule_reads("N >= 1.5"));
+    ASSERT_FALSE(rule_reads("1.5 % 0.5 == 0.0"));
+    ASSERT_FALSE(rule_reads("N >= 1. "));
+    ASSERT_TRUE(rule_reads("1.5 / 0.5 == 3.0 && -0.5 < 0.25"));
     ASSERT_FALSE(rule_reads("N"));
+}
+
+/* Up to four values of a setting in its range that the feature takes: its
+ * least, its default, one above twice its default and its greatest */
+static int rule_setting_values(const xtract_argument_descriptor_t *argument, double *values)
+{
+    const double candidates[4] = {argument->min, argument->default_value, 2.0 * argument->default_value + 1.0, argument->max};
+    int c, k, count = 0;
+
+    for (c = 0; c < 4; c++)
+    {
+        int is_new = candidates[c] >= argument->min && candidates[c] <= argument->max && candidates[c] <= INT_MAX &&
+                     (argument->values == NULL || argument->values[(int)(candidates[c] - argument->min)] != NULL);
+
+        for (k = 0; k < count; k++)
+            is_new = is_new && values[k] != candidates[c];
+        if (is_new)
+            values[count++] = candidates[c];
+    }
+    return count;
+}
+
+UTEST(rules, a_feature_refuses_exactly_the_arguments_its_relation_refuses)
+{
+    xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
+    xttest_call call;
+    int f, related = 0, refused = 0;
+
+    ASSERT_TRUE(ctx != NULL);
+    for (f = 0; f < XTRACT_FEATURES; f++)
+    {
+        const xtract_function_descriptor_t *d = xtract_descriptor(f);
+        double values[XTRACT_MAXARGS][4];
+        int counts[XTRACT_MAXARGS];
+        int at[XTRACT_MAXARGS] = {0};
+        int i, rv;
+
+        if (d->relation == NULL)
+            continue;
+        related++;
+        ASSERT_TRUE_MSG(xttest_call_reach(&call, f, ctx, 1.0), d->name);
+        ASSERT_EQ_MSG(xtract_arguments_are_accepted(f, call.argv), 1, d->name);
+        ASSERT_EQ_MSG(xtract_arguments_are_accepted(f, NULL), 0, d->name);
+        for (i = 0; i < d->argc; i++)
+            counts[i] = d->argv[i].kind == XTRACT_ARGUMENT_SETTING ? rule_setting_values(&d->argv[i], values[i]) : 0;
+
+        /* Every combination of the values of the settings */
+        for (;;)
+        {
+            for (i = 0; i < d->argc; i++)
+            {
+                if (counts[i] > 0)
+                    rule_set(d, &call, i, values[i][at[i]]);
+            }
+            rv = xtract[f](ctx, call.data.values, call.data.n, call.argv, call.result);
+            ASSERT_EQ_MSG(rv == XTRACT_ARGUMENT_ERROR, !xtract_arguments_are_accepted(f, call.argv), d->name);
+            refused += rv == XTRACT_ARGUMENT_ERROR;
+            for (i = 0; i < d->argc && (counts[i] == 0 || ++at[i] == counts[i]); i++)
+                at[i] = 0;
+            if (i == d->argc)
+                break;
+        }
+        xttest_call_free(&call);
+    }
+    ASSERT_GE(related, 1);
+    ASSERT_GE(refused, 1);
+    xtract_context_delete(ctx);
 }

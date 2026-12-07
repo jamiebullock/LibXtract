@@ -139,6 +139,9 @@ enumeration:
     only argument of its feature;
   - a `setting` has a `default`. It can list the names of its `values`, and
     `sets` names a property of the result that its value becomes.
+- `relation` is the rule the arguments must meet together beside the range
+  of each, such as `highest == 0.0 || highest > lowest`, and is left out
+  when they need meet nothing together. It reads arguments and not N.
 - `provides` lists the quantities the result is, other than the one that
   has the name of the feature. An entry can give the `part` of the result
   that is the quantity, and the quantity the feature must be `given` as its
@@ -175,9 +178,9 @@ the `type` of the object and its `parameters`, which are properties and
 settings. A builder also needs the pair of functions in `src/builders.c`
 that call it with an array of values and free what it returns.
 
-A `length` is written in the notation that the documentation of
-`xtract_length_is_accepted()` states, a part of C that the Common Expression
-Language and TinyExpr read with the same meaning, such as
+A `length` and a `relation` are written in the notation that the
+documentation of `xtract_length_is_accepted()` states, a part of C that the
+Common Expression Language and TinyExpr read with the same meaning, such as
 `N >= 2 * lag + 1`. Whole numbers are evaluated as `long long`, and every
 value a rule computes on the way must be in range for any int N and
 arguments, as a product of two of them is. An argument that a rule divides by
@@ -186,8 +189,11 @@ is tested before it in the same `&&`, as is the number it divides:
 checks the characters, the operators and the names of a rule, and the test
 `rules.every_rule_a_descriptor_states_reads_in_the_notation_with_the_value_the_library_gives`
 reads every rule by the notation, checks its types and evaluates it with the
-arguments of a call against `xtract_length_is_accepted()` and
-`xtract_result_length()`.
+arguments of a call against `xtract_length_is_accepted()`,
+`xtract_result_length()` and `xtract_arguments_are_accepted()`. The test
+`rules.a_feature_refuses_exactly_the_arguments_its_relation_refuses` calls
+each feature that states a relation with every combination of a few values
+of its settings in their ranges.
 
 ### Reference values
 

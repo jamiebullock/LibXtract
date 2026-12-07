@@ -381,6 +381,7 @@ extern "C"
 
         int argc;                                 /**< the number of arguments */
         const xtract_argument_descriptor_t *argv; /**< one record for each argument in order, or NULL when argc is 0 */
+        const char *relation;                     /**< what the arguments must meet together beside the range of each: an expression in the names of the arguments that is true for them, in the notation xtract_length_is_accepted() states, as xtract_arguments_are_accepted() evaluates it, or NULL when the arguments need meet nothing together */
 
         xtract_bool_t is_scalar; /**< the result is one value, described by result.scalar; otherwise an array, described by result.vector */
         xtract_bool_t is_delta;  /**< the feature is declared in xtract_delta.h */
@@ -578,7 +579,7 @@ extern "C"
 
     /** \brief Report whether a feature accepts a number of elements
      *
-     * The rules that descriptors state are written in a part of C that the Common Expression Language (CEL) and TinyExpr read with the same meaning, so that a caller can evaluate one with either: whole numbers, N, the names of the arguments and of constants of the library, parentheses, calls, - and ! before a value, *, /, %, +, -, <, <=, >, >=, ==, !=, && and ||, with the precedence of C, and with a comparison in parentheses where it is a side of another, since CEL gives the six comparisons one precedence. TinyExpr computes in doubles, so it gives the same value where every value on the way is at most 2^53 in magnitude. A value is a whole number or a truth value, and the two sides of an operator have one type: arithmetic and the comparisons take whole numbers, == and != also truth values, and !, && and || truth values. / and % take a whole number of at least 0 and one of at least 1, and / divides exactly, except that a division by 0 may stand on the right of a side that decides the result, false before && and true before ||. Apart from such a division, && and || give the same value when their sides are evaluated in either order and in full. The functions are is_power_of_two(n), is_square(n), whether n is at most INT_MAX and the square of a whole number of at least 1, root(n), that number or 0, and, of an object, filter_count and filterbank_size of a filterbank, band_count and kernel_size of a constant-Q kernel and capacity of the state of xtract_last_n(): the number of filters, the size of the transform, the number of bands, the size of the transform and the capacity that the object was built with
+     * The rules that descriptors state are written in a part of C that the Common Expression Language (CEL) and TinyExpr read with the same meaning, so that a caller can evaluate one with either: whole numbers, numbers with a decimal point, N, the names of the arguments and of constants of the library, parentheses, calls, - and ! before a value, *, /, %, +, -, <, <=, >, >=, ==, !=, && and ||, with the precedence of C, and with a comparison in parentheses where it is a side of another, since CEL gives the six comparisons one precedence. TinyExpr computes in doubles, so it gives the same value where every value on the way is at most 2^53 in magnitude. A value is a whole number, a real number or a truth value. N, a whole number, a constant and an argument whose values are whole numbers are whole; a number with a point and any other argument of type XTRACT_FLOAT are real. The two sides of an operator have one type: arithmetic and the comparisons take two whole or two real numbers, == and != also truth values, and !, && and || truth values. % takes a whole number of at least 0 and one of at least 1, and / the same, which it divides exactly, or two real numbers, except that a division by 0 may stand on the right of a side that decides the result, false before && and true before ||. Apart from such a division, && and || give the same value when their sides are evaluated in either order and in full. The functions are is_power_of_two(n), is_square(n), whether n is at most INT_MAX and the square of a whole number of at least 1, root(n), that number or 0, and, of an object, filter_count and filterbank_size of a filterbank, band_count and kernel_size of a constant-Q kernel and capacity of the state of xtract_last_n(): the number of filters, the size of the transform, the number of bands, the size of the transform and the capacity that the object was built with
      *
      * \param feature: a feature, as given in the enumeration xtract_features_
      * \param N: the number of elements
@@ -586,6 +587,14 @@ extern "C"
      * \return 1 if N meets the rule that the data.lengths member of the feature's descriptor states, and 0 if it does not, if feature is not in the enumeration, or if argv is NULL and the rule reads an argument
      */
     int xtract_length_is_accepted(const int feature, const int N, const void *argv);
+
+    /** \brief Report whether the arguments of a feature meet what they must meet together
+     *
+     * \param feature: a feature, as given in the enumeration xtract_features_
+     * \param *argv: a pointer to the arguments the feature would be called with
+     * \return 1 if the arguments meet the rule that the relation member of the feature's descriptor states, or the descriptor states none, and 0 if they do not, if feature is not in the enumeration, or if argv is NULL and the descriptor states a rule. The range of each argument is not checked
+     */
+    int xtract_arguments_are_accepted(const int feature, const void *argv);
 
     /** \brief Get the number of elements a feature writes to its result
      *
