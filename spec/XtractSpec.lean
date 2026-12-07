@@ -19,6 +19,7 @@ import XtractSpec.Eigenvalues
 import XtractSpec.Entropy
 import XtractSpec.Failsafe
 import XtractSpec.Filterbank
+import XtractSpec.Exponential
 import XtractSpec.Fixed
 import XtractSpec.FixedLogarithm
 import XtractSpec.Flatness

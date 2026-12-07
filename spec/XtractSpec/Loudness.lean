@@ -3,8 +3,7 @@
  - SPDX-FileCopyrightText: 2026 Jamie Bullock
  - SPDX-License-Identifier: Zlib
  -/
-import LeanCert.Core.IntervalRat.Taylor
-import XtractSpec.Interval
+import XtractSpec.Exponential
 
 /-!
 # The loudness and the sharpness of the Bark bands of a spectrum
@@ -233,17 +232,6 @@ def weightExponentials : List (ℚ × ℚ) :=
       718801393096590429543483299 / 10000000000000000000000000),
     (852851203293023441266263797 / 10000000000000000000000000,
       852851203293023441266263798 / 10000000000000000000000000)]
-
-/-- The degree of the Taylor sum that bounds an exponential. -/
-def expDegree : ℕ := 70
-
-/-- The bounds of the exponential of a rational. -/
-def expBounds (q : ℚ) : ℚ × ℚ :=
-  ((LeanCert.Core.IntervalRat.expPointComputable q expDegree).lo,
-    (LeanCert.Core.IntervalRat.expPointComputable q expDegree).hi)
-
-theorem between_exp_rat (q : ℚ) : Between (Real.exp (q : ℝ)) (expBounds q) :=
-  LeanCert.Core.IntervalRat.mem_expPointComputable q expDegree
 
 private theorem weightExponentials_enclose : ∀ i < 12,
     (weightExponentials.getD i (0, 0)).1 ≤ (expBounds (171 / 1000 * ((i + 15 : ℕ) : ℚ))).1 ∧
