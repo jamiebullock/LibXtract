@@ -42,6 +42,8 @@ typedef struct rule_reader_
     long long n;
     const xtract_function_descriptor_t *descriptor;
     const xttest_call *call;
+    const xtract_builder_descriptor_t *builder;
+    const double *parameters;
 } rule_reader;
 
 static const struct
@@ -132,6 +134,23 @@ static long long rule_root(long long n)
     return r * r == n ? r : 0;
 }
 
+/* The value of an argument or a parameter: whole when its type is int or its
+ * values are whole numbers, and real otherwise */
+static rule_value rule_number(rule_reader *reader, const xtract_argument_descriptor_t *argument, double v)
+{
+    rule_value value = rule_whole(0);
+
+    if (argument->type == XTRACT_INT || argument->is_whole)
+    {
+        if (v != floor(v) || fabs(v) > 9007199254740992.0)
+            return rule_refuse(reader);
+        return rule_whole((long long)v);
+    }
+    value.type = RULE_REAL;
+    value.real = v;
+    return value;
+}
+
 static rule_value rule_argument(rule_reader *reader, int i)
 {
     const xtract_argument_descriptor_t *argument = &reader->descriptor->argv[i];
@@ -142,17 +161,7 @@ static rule_value rule_argument(rule_reader *reader, int i)
         value.type = RULE_OBJECT;
         return value;
     }
-    if (argument->type == XTRACT_INT)
-        return rule_whole(reader->call->ints[i]);
-    if (argument->is_whole)
-    {
-        if (reader->call->doubles[i] != floor(reader->call->doubles[i]))
-            return rule_refuse(reader);
-        return rule_whole((long long)reader->call->doubles[i]);
-    }
-    value.type = RULE_REAL;
-    value.real = reader->call->doubles[i];
-    return value;
+    return rule_number(reader, argument, argument->type == XTRACT_INT ? reader->call->ints[i] : reader->call->doubles[i]);
 }
 
 static rule_value rule_object_function(rule_reader *reader, const char *function, const rule_value *object)
@@ -176,11 +185,49 @@ static rule_value rule_object_function(rule_reader *reader, const char *function
     return rule_refuse(reader);
 }
 
+/* real(n) of a whole number, and pow(x, y) and floor(x) of real numbers */
+static rule_value rule_math(rule_reader *reader, const char *function, const rule_value *argument, int argc, const rule_value *second)
+{
+    rule_value value = *argument;
+
+    if (strcmp(function, "real") == 0 && argc == 1 && argument->type == RULE_WHOLE)
+    {
+        value.type = RULE_REAL;
+        value.real = (double)argument->whole;
+        return value;
+    }
+    if (argument->type != RULE_REAL || (argc == 2 && second->type != RULE_REAL))
+        return rule_refuse(reader);
+    if (strcmp(function, "floor") == 0 && argc == 1)
+    {
+        value.real = floor(argument->real);
+        return value;
+    }
+    if (strcmp(function, "pow") == 0 && argc == 2)
+    {
+        value.is_error = argument->is_error || second->is_error;
+        value.real = pow(argument->real, second->real);
+        return value;
+    }
+    return rule_refuse(reader);
+}
+
 static rule_value rule_call(rule_reader *reader, const char *function)
 {
     rule_value argument = rule_or(reader);
+    rule_value second = rule_whole(0);
+    int argc = 1;
 
+    if (rule_take(reader, ","))
+    {
+        second = rule_or(reader);
+        argc = 2;
+    }
     if (!rule_take(reader, ")"))
+        return rule_refuse(reader);
+    if (strcmp(function, "real") == 0 || strcmp(function, "pow") == 0 || strcmp(function, "floor") == 0)
+        return rule_math(reader, function, &argument, argc, &second);
+    if (argc != 1)
         return rule_refuse(reader);
     if (strcmp(function, "is_power_of_two") == 0 || strcmp(function, "is_square") == 0 || strcmp(function, "root") == 0)
     {
@@ -253,7 +300,12 @@ static rule_value rule_primary(rule_reader *reader)
         if (strcmp(name, rule_constants[c].name) == 0)
             return rule_whole(rule_constants[c].value);
     }
-    for (i = 0; i < reader->descriptor->argc; i++)
+    for (i = 0; reader->builder != NULL && i < reader->builder->argc; i++)
+    {
+        if (strcmp(name, reader->builder->argv[i].name) == 0)
+            return rule_number(reader, &reader->builder->argv[i], reader->parameters[i]);
+    }
+    for (i = 0; reader->builder == NULL && i < reader->descriptor->argc; i++)
     {
         if (strcmp(name, reader->descriptor->argv[i].name) == 0)
             return rule_argument(reader, i);
@@ -498,23 +550,45 @@ static rule_value rule_or(rule_reader *reader)
 /* Reads the rule for a feature, with N, or none where n is below 0, and the
  * arguments of the call, and gives its value. Returns 0 when the rule is
  * outside the notation, is not of the type, or gives an error */
+static int rule_read(rule_reader *reader, const char *rule, rule_type type, long long *value)
+{
+    rule_value result;
+
+    reader->at = rule;
+    reader->refused = 0;
+    result = rule_or(reader);
+    rule_skip_spaces(reader);
+    if (reader->refused || *reader->at != '\0' || result.type != type || result.is_error)
+        return 0;
+    *value = result.whole;
+    return 1;
+}
+
 static int rule_evaluate(const char *rule, rule_type type, const xtract_function_descriptor_t *descriptor, const xttest_call *call,
                          long long n, long long *value)
 {
     rule_reader reader;
-    rule_value result;
 
-    reader.at = rule;
-    reader.refused = 0;
     reader.n = n;
     reader.descriptor = descriptor;
     reader.call = call;
-    result = rule_or(&reader);
-    rule_skip_spaces(&reader);
-    if (reader.refused || *reader.at != '\0' || result.type != type || result.is_error)
-        return 0;
-    *value = result.whole;
-    return 1;
+    reader.builder = NULL;
+    reader.parameters = NULL;
+    return rule_read(&reader, rule, type, value);
+}
+
+/* Reads the relation of a builder with the parameters, and gives whether it
+ * holds. Returns 0 when the rule is outside the notation */
+static int rule_evaluate_builder(const xtract_builder_descriptor_t *builder, const double *parameters, long long *holds)
+{
+    rule_reader reader;
+
+    reader.n = -1;
+    reader.descriptor = NULL;
+    reader.call = NULL;
+    reader.builder = builder;
+    reader.parameters = parameters;
+    return rule_read(&reader, builder->relation, RULE_TRUTH, holds);
 }
 
 static void rule_set(const xtract_function_descriptor_t *descriptor, xttest_call *call, int i, double v)
@@ -649,6 +723,11 @@ UTEST(rules, a_rule_outside_the_notation_does_not_read)
     ASSERT_TRUE(rule_reads("(9007199254740991.0 / 9007199254740991.0) * 2048.0 == 2048.0"));
     ASSERT_TRUE(rule_reads("N == 4 || 1.0 / 0.0 > 0.0"));
     ASSERT_FALSE(rule_reads("1.0 / 0.0 > 0.0"));
+    ASSERT_TRUE(rule_reads("pow(2.0, real(N)) == 16.0 && floor(2.5) == 2.0"));
+    ASSERT_FALSE(rule_reads("pow(2, N) == 16"));
+    ASSERT_FALSE(rule_reads("floor(2.5, 1.0) == 2.0"));
+    ASSERT_FALSE(rule_reads("real(2.5) == 2.5"));
+    ASSERT_FALSE(rule_reads("is_square(N, N)"));
     ASSERT_FALSE(rule_reads("N"));
 }
 
@@ -717,4 +796,114 @@ UTEST(rules, a_feature_refuses_exactly_the_arguments_its_relation_refuses)
     ASSERT_GE(related, 1);
     ASSERT_GE(refused, 1);
     xtract_context_delete(ctx);
+}
+
+/* Up to four values of a property: its least, the value of the call, and the
+ * call's value times 1000 where that is in range */
+static int rule_property_values(const xtract_argument_descriptor_t *parameter, double value, double *values)
+{
+    int count = 0;
+
+    values[count++] = parameter->min;
+    if (value != parameter->min)
+        values[count++] = value;
+    if (parameter->type != XTRACT_INT && value * 1000.0 <= parameter->max)
+        values[count++] = value * 1000.0;
+    return count;
+}
+
+UTEST(rules, a_builder_builds_exactly_where_its_relation_holds)
+{
+    const xtract_builder_descriptor_t *seen[XTRACT_FEATURES];
+    xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
+    xttest_call call;
+    int f, k, count = 0;
+
+    ASSERT_TRUE(ctx != NULL);
+    for (f = 0; f < XTRACT_FEATURES; f++)
+    {
+        const xtract_function_descriptor_t *d = xtract_descriptor(f);
+        const xtract_builder_descriptor_t *builder;
+        double values[XTTEST_DRIVER_PARAMETERS][4];
+        int counts[XTTEST_DRIVER_PARAMETERS];
+        int at[XTTEST_DRIVER_PARAMETERS] = {0};
+        int i, is_new = 1, refused = 0, built = 0;
+
+        if (d->argc == 0 || d->argv[0].kind != XTRACT_ARGUMENT_OBJECT || d->argv[0].builder->relation == NULL)
+            continue;
+        builder = d->argv[0].builder;
+        for (k = 0; k < count; k++)
+            is_new = is_new && seen[k] != builder;
+        if (!is_new)
+            continue;
+        seen[count++] = builder;
+        ASSERT_TRUE_MSG(xttest_call_reach(&call, f, ctx, 1.0), builder->name);
+        for (i = 0; i < builder->argc; i++)
+        {
+            const xtract_argument_descriptor_t *parameter = &builder->argv[i];
+
+            if (parameter->kind == XTRACT_ARGUMENT_SETTING)
+                counts[i] = rule_setting_values(parameter, values[i]);
+            else
+                counts[i] = rule_property_values(parameter, call.parameters[i], values[i]);
+        }
+
+        /* Every combination of the values of the parameters */
+        for (;;)
+        {
+            double parameters[XTTEST_DRIVER_PARAMETERS];
+            long long holds;
+            void *object;
+
+            for (i = 0; i < builder->argc; i++)
+                parameters[i] = values[i][at[i]];
+            ASSERT_TRUE_MSG(rule_evaluate_builder(builder, parameters, &holds), builder->name);
+            object = builder->build(parameters);
+            ASSERT_EQ_MSG(object != NULL, (int)holds, builder->name);
+            builder->release(object);
+            refused += !holds;
+            built += (int)holds;
+            for (i = 0; i < builder->argc && ++at[i] == counts[i]; i++)
+                at[i] = 0;
+            if (i == builder->argc)
+                break;
+        }
+        ASSERT_GE_MSG(refused, 1, builder->name);
+        ASSERT_GE_MSG(built, 1, builder->name);
+        xttest_call_free(&call);
+    }
+    ASSERT_EQ(count, 4);
+    xtract_context_delete(ctx);
+}
+
+UTEST(rules, a_filterbank_needs_its_highest_frequency_above_its_lowest)
+{
+    /* The parameters of init_mfcc, then those of init_gfcc, from 100 Hz to
+     * 100 Hz */
+    double mfcc[6] = {64.0, 44100.0, XTRACT_EQUAL_GAIN, 100.0, 100.0, 13.0};
+    double gfcc[5] = {64.0, 44100.0, 100.0, 100.0, 13.0};
+    const xtract_builder_descriptor_t *mel = xtract_descriptor(XTRACT_MFCC)->argv[0].builder;
+    const xtract_builder_descriptor_t *gammatone = xtract_descriptor(XTRACT_GFCC)->argv[0].builder;
+    long long holds;
+    void *object;
+
+    ASSERT_TRUE(rule_evaluate_builder(mel, mfcc, &holds));
+    ASSERT_EQ(holds, 0);
+    ASSERT_TRUE(mel->build(mfcc) == NULL);
+    ASSERT_TRUE(rule_evaluate_builder(gammatone, gfcc, &holds));
+    ASSERT_EQ(holds, 0);
+    ASSERT_TRUE(gammatone->build(gfcc) == NULL);
+
+    mfcc[4] = nextafter(100.0, 200.0);
+    gfcc[3] = nextafter(100.0, 200.0);
+    ASSERT_TRUE(rule_evaluate_builder(mel, mfcc, &holds));
+    ASSERT_EQ(holds, 1);
+    object = mel->build(mfcc);
+    ASSERT_TRUE(object != NULL);
+    mel->release(object);
+    ASSERT_TRUE(rule_evaluate_builder(gammatone, gfcc, &holds));
+    ASSERT_EQ(holds, 1);
+    object = gammatone->build(gfcc);
+    ASSERT_TRUE(object != NULL);
+    gammatone->release(object);
 }

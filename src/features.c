@@ -7,6 +7,7 @@
 /* The dispatch table and the descriptor table, written from src/features.json by the build target "features" */
 
 #include <limits.h>
+#include <math.h>
 #include <stddef.h>
 
 #include "xtract/libxtract.h"
@@ -168,7 +169,7 @@ static const xtract_argument_descriptor_t parameters_init_mfcc[] = {
     {.name = "freq_max", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 20000},
     {.name = "n_filters", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .default_value = 13, .is_whole = XTRACT_TRUE},
 };
-static const xtract_builder_descriptor_t builder_init_mfcc = {"init_mfcc", XTRACT_FILTERBANK, XTRACT_FALSE, 6, parameters_init_mfcc, xtract_build_init_mfcc, xtract_release_init_mfcc};
+static const xtract_builder_descriptor_t builder_init_mfcc = {"init_mfcc", XTRACT_FILTERBANK, XTRACT_FALSE, 6, parameters_init_mfcc, "freq_max > freq_min", xtract_build_init_mfcc, xtract_release_init_mfcc};
 
 static const xtract_argument_descriptor_t parameters_init_gfcc[] = {
     {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
@@ -177,24 +178,24 @@ static const xtract_argument_descriptor_t parameters_init_gfcc[] = {
     {.name = "freq_max", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 20000},
     {.name = "n_filters", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .default_value = 13, .is_whole = XTRACT_TRUE},
 };
-static const xtract_builder_descriptor_t builder_init_gfcc = {"init_gfcc", XTRACT_FILTERBANK, XTRACT_FALSE, 5, parameters_init_gfcc, xtract_build_init_gfcc, xtract_release_init_gfcc};
+static const xtract_builder_descriptor_t builder_init_gfcc = {"init_gfcc", XTRACT_FILTERBANK, XTRACT_FALSE, 5, parameters_init_gfcc, "freq_max > freq_min", xtract_build_init_gfcc, xtract_release_init_gfcc};
 
 static const xtract_argument_descriptor_t parameters_init_bark[] = {
     {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
     {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 2.2250738585072014e-308, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
 };
-static const xtract_builder_descriptor_t builder_init_bark = {"init_bark", XTRACT_INTARRAY, XTRACT_FALSE, 2, parameters_init_bark, xtract_build_init_bark, xtract_release_init_bark};
+static const xtract_builder_descriptor_t builder_init_bark = {"init_bark", XTRACT_INTARRAY, XTRACT_FALSE, 2, parameters_init_bark, "floor(20500.0 / sample_rate * real(transform_size) + 0.5) <= 2147483647.0", xtract_build_init_bark, xtract_release_init_bark};
 
 static const xtract_argument_descriptor_t parameters_init_window[] = {
     {.name = "length", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_LENGTH},
     {.name = "type", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 8, .value_count = 9, .values = values_1, .default_value = 2, .is_whole = XTRACT_TRUE},
 };
-static const xtract_builder_descriptor_t builder_init_window = {"init_window", XTRACT_WINDOW, XTRACT_FALSE, 2, parameters_init_window, xtract_build_init_window, xtract_release_init_window};
+static const xtract_builder_descriptor_t builder_init_window = {"init_window", XTRACT_WINDOW, XTRACT_FALSE, 2, parameters_init_window, NULL, xtract_build_init_window, xtract_release_init_window};
 
 static const xtract_argument_descriptor_t parameters_init_dct[] = {
     {.name = "length", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_LENGTH},
 };
-static const xtract_builder_descriptor_t builder_init_dct = {"init_dct", XTRACT_FLOATARRAY, XTRACT_FALSE, 1, parameters_init_dct, xtract_build_init_dct, xtract_release_init_dct};
+static const xtract_builder_descriptor_t builder_init_dct = {"init_dct", XTRACT_FLOATARRAY, XTRACT_FALSE, 1, parameters_init_dct, NULL, xtract_build_init_dct, xtract_release_init_dct};
 
 static const xtract_argument_descriptor_t parameters_init_cqt[] = {
     {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
@@ -204,12 +205,12 @@ static const xtract_argument_descriptor_t parameters_init_cqt[] = {
     {.name = "n_bins", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .default_value = 84, .is_whole = XTRACT_TRUE},
     {.name = "threshold", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .default_value = 0.01},
 };
-static const xtract_builder_descriptor_t builder_init_cqt = {"init_cqt", XTRACT_CQT_KERNEL, XTRACT_FALSE, 6, parameters_init_cqt, xtract_build_init_cqt, xtract_release_init_cqt};
+static const xtract_builder_descriptor_t builder_init_cqt = {"init_cqt", XTRACT_CQT_KERNEL, XTRACT_FALSE, 6, parameters_init_cqt, "fmin * pow(2.0, real(n_bins - 1) / real(bins_per_octave)) * (1.0 + 0.5 / (1.0 / (pow(2.0, 1.0 / real(bins_per_octave)) - 1.0))) < 0.5 * sample_rate && floor(1.0 / (pow(2.0, 1.0 / real(bins_per_octave)) - 1.0) * sample_rate / fmin + 0.5) <= real(transform_size)", xtract_build_init_cqt, xtract_release_init_cqt};
 
 static const xtract_argument_descriptor_t parameters_last_n_state_new[] = {
     {.name = "capacity", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_LENGTH},
 };
-static const xtract_builder_descriptor_t builder_last_n_state_new = {"last_n_state_new", XTRACT_LAST_N_STATE, XTRACT_TRUE, 1, parameters_last_n_state_new, xtract_build_last_n_state_new, xtract_release_last_n_state_new};
+static const xtract_builder_descriptor_t builder_last_n_state_new = {"last_n_state_new", XTRACT_LAST_N_STATE, XTRACT_TRUE, 1, parameters_last_n_state_new, NULL, xtract_build_last_n_state_new, xtract_release_last_n_state_new};
 
 static const xtract_provider_t providers_power_bins[] = {
     {XTRACT_POWER_SPECTRUM, XTRACT_PART_FIRST_HALF, NULL},
