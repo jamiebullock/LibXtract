@@ -485,8 +485,10 @@ static int arguments_are_at_level(const xttest_reference_record *record, const x
     return 1;
 }
 
-/* Whether each setting of the record is at its default, or, where it is in
- * the unit of the data, at its default times the factor */
+/* Whether each setting of the record in the unit of the data is at its
+ * default times the factor, and every other setting at its default. A
+ * default of XTRACT_UNBOUNDED_MIN or XTRACT_UNBOUNDED_MAX stands for no bound
+ * at every level and stays */
 static int settings_are_at_level(const xttest_reference_record *record, const double factor)
 {
     const xtract_function_descriptor_t *descriptor = xtract_descriptor(record->feature);
@@ -498,10 +500,10 @@ static int settings_are_at_level(const xttest_reference_record *record, const do
     {
         const xtract_argument_descriptor_t *argument = &descriptor->argv[i];
         const double value = argument_value(record, i);
+        const int scales = argument->unit != XTRACT_UNIT_NONE && argument->unit == descriptor->data.unit &&
+                           argument->default_value != XTRACT_UNBOUNDED_MIN && argument->default_value != XTRACT_UNBOUNDED_MAX;
 
-        if (argument->kind != XTRACT_ARGUMENT_SETTING || value == argument->default_value)
-            continue;
-        if (argument->unit == XTRACT_UNIT_NONE || argument->unit != descriptor->data.unit || value != argument->default_value * factor)
+        if (argument->kind == XTRACT_ARGUMENT_SETTING && value != (scales ? argument->default_value * factor : argument->default_value))
             return 0;
     }
     return 1;
@@ -701,7 +703,7 @@ UTEST(reference, a_level_of_a_spectrum_is_of_its_amplitudes_alone)
     EXPECT_FALSE(stated_of(XTRACT_MEAN, amplitudes_times_four, 4, XTTEST_VARIES_LEVEL_UP, base));
 }
 
-UTEST(reference, a_level_is_as_stated_with_a_setting_in_the_unit_of_the_data_at_its_default_or_at_the_level)
+UTEST(reference, a_level_is_as_stated_only_with_each_setting_in_the_unit_of_the_data_at_the_level)
 {
     const xttest_coverage row = {.typical = 4, .large = 8};
     const double base_values[4] = {0.25, 0.5, 0.25, 0.5};
@@ -718,7 +720,7 @@ UTEST(reference, a_level_is_as_stated_with_a_setting_in_the_unit_of_the_data_at_
 
     EXPECT_TRUE(varies_as_stated(&record, &row, &base));
     record.arguments = at_default;
-    EXPECT_TRUE(varies_as_stated(&record, &row, &base));
+    EXPECT_FALSE(varies_as_stated(&record, &row, &base));
     record.arguments = at_another_value;
     EXPECT_FALSE(varies_as_stated(&record, &row, &base));
     record.arguments = with_the_length_at_the_level;
