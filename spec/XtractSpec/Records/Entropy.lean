@@ -8,6 +8,8 @@ import XtractSpec.Entropy
 import XtractSpec.Interval
 import XtractSpec.LogarithmBounds
 import XtractSpec.Records.Series.steps_256_seed_17
+import XtractSpec.Records.Series.steps_256_seed_17_times_65536
+import XtractSpec.Records.Series.steps_256_seed_17_over_65536
 import XtractSpec.Records.Series.signed_steps_256_seed_18
 import XtractSpec.Records.Series.constant_256
 import XtractSpec.Records.Series.steps_64_seed_19
@@ -67,6 +69,20 @@ theorem sample_entropy_steps_256_seed_17 :
     |sampleEntropy 2 ((3602879701896397 / 18014398509481984 : ℚ) : ℝ) (steps_256_seed_17.map (↑) : List ℝ) - ((2740968651333505 / 2251799813685248 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
   sampleEntropy_within_of_whole (K := 2 ^ 55) (longer := 794) (shorter := 2682) (q := 397 / 1341)
     (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+theorem sample_entropy_steps_256_seed_17_times_65536 :
+    |sampleEntropy 2 ((3602879701896397 / 274877906944 : ℚ) : ℝ) (steps_256_seed_17_times_65536.map (↑) : List ℝ) - ((2740968651333505 / 2251799813685248 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) := by
+  rw [steps_256_seed_17_times_65536, map_cast_times,
+    show ((3602879701896397 / 274877906944 : ℚ) : ℝ) = (((2 ^ 16 : ℚ) : ℝ) * ((3602879701896397 / 18014398509481984 : ℚ) : ℝ) : ℝ) by norm_num,
+    sampleEntropy_level _ _ _ (by norm_num)]
+  exact sample_entropy_steps_256_seed_17
+
+theorem sample_entropy_steps_256_seed_17_over_65536 :
+    |sampleEntropy 2 ((3602879701896397 / 1180591620717411303424 : ℚ) : ℝ) (steps_256_seed_17_over_65536.map (↑) : List ℝ) - ((2740968651333505 / 2251799813685248 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) := by
+  rw [steps_256_seed_17_over_65536, map_cast_over,
+    show ((3602879701896397 / 1180591620717411303424 : ℚ) : ℝ) = (((1 / 2 ^ 16 : ℚ) : ℝ) * ((3602879701896397 / 18014398509481984 : ℚ) : ℝ) : ℝ) by norm_num,
+    sampleEntropy_level _ _ _ (by norm_num)]
+  exact sample_entropy_steps_256_seed_17
 
 theorem sample_entropy_signed_steps_256_seed_18 :
     |sampleEntropy 2 ((3602879701896397 / 18014398509481984 : ℚ) : ℝ) (signed_steps_256_seed_18.map (↑) : List ℝ) - ((5554507421922819 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
@@ -305,6 +321,20 @@ theorem approximate_entropy_steps_256_seed_17 :
       (Nat.succ_le_succ (Nat.sub_le _ _)) approximate_entropy_steps_256_seed_17_counts_3 rfl)
     (forall₂_boundsOf approximate_entropy_steps_256_seed_17_logarithms (by decide +kernel)) (forall₂_boundsOf approximate_entropy_steps_256_seed_17_logarithms (by decide +kernel))
     (by decide +kernel)
+
+theorem approximate_entropy_steps_256_seed_17_times_65536 :
+    |approximateEntropy 2 ((3602879701896397 / 274877906944 : ℚ) : ℝ) (steps_256_seed_17_times_65536.map (↑) : List ℝ) - ((5262129285867241 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) := by
+  rw [steps_256_seed_17_times_65536, map_cast_times,
+    show ((3602879701896397 / 274877906944 : ℚ) : ℝ) = (((2 ^ 16 : ℚ) : ℝ) * ((3602879701896397 / 18014398509481984 : ℚ) : ℝ) : ℝ) by norm_num,
+    approximateEntropy_level _ _ _ (by norm_num)]
+  exact approximate_entropy_steps_256_seed_17
+
+theorem approximate_entropy_steps_256_seed_17_over_65536 :
+    |approximateEntropy 2 ((3602879701896397 / 1180591620717411303424 : ℚ) : ℝ) (steps_256_seed_17_over_65536.map (↑) : List ℝ) - ((5262129285867241 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) := by
+  rw [steps_256_seed_17_over_65536, map_cast_over,
+    show ((3602879701896397 / 1180591620717411303424 : ℚ) : ℝ) = (((1 / 2 ^ 16 : ℚ) : ℝ) * ((3602879701896397 / 18014398509481984 : ℚ) : ℝ) : ℝ) by norm_num,
+    approximateEntropy_level _ _ _ (by norm_num)]
+  exact approximate_entropy_steps_256_seed_17
 
 theorem approximate_entropy_signed_steps_256_seed_18_counts_2 :
     wholeMatchCounts (signed_steps_256_seed_18.map fun x : ℚ => (x * ((2 ^ 55 : ℕ) : ℚ)).num)

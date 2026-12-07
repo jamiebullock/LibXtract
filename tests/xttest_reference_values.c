@@ -5017,6 +5017,78 @@ static const double series_steps_256_seed_17_prefix[256] = {
 
 static const xttest_reference_series series_steps_256_seed_17 = {.name = "steps_256_seed_17", .values = {.prefix = series_steps_256_seed_17_prefix, .prefix_count = 256}};
 
+static const double series_steps_256_seed_17_times_65536_prefix[256] = {
+    74711.039999999994, 1966.0799999999999, 25559.040000000001, 5898.2399999999998, 29491.200000000001, 41287.68, 11796.48, 33423.360000000001,
+    43253.760000000002, 17694.720000000001, 43253.760000000002, 19660.799999999999, 43253.760000000002, 66846.720000000001, 41287.68, 47185.919999999998,
+    0.0, 9830.3999999999996, 13762.559999999999, 70778.880000000005, 62914.559999999998, 53084.160000000003, 33423.360000000001, 43253.760000000002,
+    64880.639999999999, 11796.48, 15728.639999999999, 78643.199999999997, 13762.559999999999, 37355.519999999997, 11796.48, 1966.0799999999999,
+    70778.880000000005, 33423.360000000001, 29491.200000000001, 47185.919999999998, 39321.599999999999, 31457.279999999999, 13762.559999999999, 13762.559999999999,
+    43253.760000000002, 9830.3999999999996, 33423.360000000001, 5898.2399999999998, 53084.160000000003, 21626.880000000001, 39321.599999999999, 41287.68,
+    23592.959999999999, 33423.360000000001, 0.0, 1966.0799999999999, 29491.200000000001, 47185.919999999998, 13762.559999999999, 70778.880000000005,
+    43253.760000000002, 27525.119999999999, 47185.919999999998, 72744.960000000006, 51118.080000000002, 51118.080000000002, 41287.68, 7864.3199999999997,
+    57016.32, 13762.559999999999, 68812.800000000003, 78643.199999999997, 57016.32, 9830.3999999999996, 9830.3999999999996, 37355.519999999997,
+    74711.039999999994, 55050.239999999998, 21626.880000000001, 11796.48, 74711.039999999994, 9830.3999999999996, 11796.48, 49152.0,
+    3932.1599999999999, 23592.959999999999, 11796.48, 25559.040000000001, 47185.919999999998, 66846.720000000001, 3932.1599999999999, 72744.960000000006,
+    5898.2399999999998, 57016.32, 7864.3199999999997, 57016.32, 15728.639999999999, 31457.279999999999, 15728.639999999999, 25559.040000000001,
+    76677.119999999995, 27525.119999999999, 49152.0, 45219.839999999997, 27525.119999999999, 58982.400000000001, 53084.160000000003, 31457.279999999999,
+    58982.400000000001, 66846.720000000001, 15728.639999999999, 5898.2399999999998, 66846.720000000001, 60948.480000000003, 39321.599999999999, 66846.720000000001,
+    3932.1599999999999, 53084.160000000003, 33423.360000000001, 11796.48, 53084.160000000003, 60948.480000000003, 57016.32, 55050.239999999998,
+    64880.639999999999, 45219.839999999997, 27525.119999999999, 23592.959999999999, 76677.119999999995, 74711.039999999994, 0.0, 39321.599999999999,
+    58982.400000000001, 43253.760000000002, 37355.519999999997, 51118.080000000002, 78643.199999999997, 35389.440000000002, 74711.039999999994, 15728.639999999999,
+    78643.199999999997, 3932.1599999999999, 47185.919999999998, 49152.0, 3932.1599999999999, 43253.760000000002, 53084.160000000003, 41287.68,
+    9830.3999999999996, 37355.519999999997, 53084.160000000003, 66846.720000000001, 3932.1599999999999, 43253.760000000002, 76677.119999999995, 68812.800000000003,
+    19660.799999999999, 76677.119999999995, 58982.400000000001, 55050.239999999998, 49152.0, 64880.639999999999, 33423.360000000001, 39321.599999999999,
+    62914.559999999998, 3932.1599999999999, 62914.559999999998, 55050.239999999998, 60948.480000000003, 31457.279999999999, 7864.3199999999997, 47185.919999999998,
+    17694.720000000001, 64880.639999999999, 74711.039999999994, 55050.239999999998, 58982.400000000001, 72744.960000000006, 7864.3199999999997, 15728.639999999999,
+    7864.3199999999997, 33423.360000000001, 39321.599999999999, 17694.720000000001, 9830.3999999999996, 66846.720000000001, 3932.1599999999999, 19660.799999999999,
+    49152.0, 68812.800000000003, 78643.199999999997, 74711.039999999994, 51118.080000000002, 17694.720000000001, 70778.880000000005, 13762.559999999999,
+    1966.0799999999999, 7864.3199999999997, 74711.039999999994, 41287.68, 35389.440000000002, 7864.3199999999997, 13762.559999999999, 3932.1599999999999,
+    74711.039999999994, 13762.559999999999, 3932.1599999999999, 58982.400000000001, 47185.919999999998, 15728.639999999999, 13762.559999999999, 62914.559999999998,
+    19660.799999999999, 53084.160000000003, 76677.119999999995, 43253.760000000002, 23592.959999999999, 78643.199999999997, 23592.959999999999, 31457.279999999999,
+    5898.2399999999998, 31457.279999999999, 5898.2399999999998, 58982.400000000001, 19660.799999999999, 70778.880000000005, 74711.039999999994, 58982.400000000001,
+    76677.119999999995, 43253.760000000002, 62914.559999999998, 58982.400000000001, 53084.160000000003, 7864.3199999999997, 68812.800000000003, 55050.239999999998,
+    9830.3999999999996, 47185.919999999998, 78643.199999999997, 78643.199999999997, 51118.080000000002, 3932.1599999999999, 0.0, 21626.880000000001,
+    58982.400000000001, 64880.639999999999, 29491.200000000001, 74711.039999999994, 64880.639999999999, 39321.599999999999, 15728.639999999999, 51118.080000000002,
+    68812.800000000003, 64880.639999999999, 31457.279999999999, 35389.440000000002, 74711.039999999994, 27525.119999999999, 51118.080000000002, 29491.200000000001};
+
+static const xttest_reference_series series_steps_256_seed_17_times_65536 = {.name = "steps_256_seed_17_times_65536", .values = {.prefix = series_steps_256_seed_17_times_65536_prefix, .prefix_count = 256}};
+
+static const double series_steps_256_seed_17_over_65536_prefix[256] = {
+    1.7395019531249999e-05, 4.5776367187499998e-07, 5.9509277343750002e-06, 1.3732910156249999e-06, 6.8664550781250002e-06, 9.6130371093750001e-06, 2.7465820312499999e-06, 7.7819824218750001e-06,
+    1.007080078125e-05, 4.1198730468750003e-06, 1.007080078125e-05, 4.5776367187499998e-06, 1.007080078125e-05, 1.556396484375e-05, 9.6130371093750001e-06, 1.0986328125e-05,
+    0.0, 2.2888183593749999e-06, 3.2043457031249999e-06, 1.6479492187500001e-05, 1.4648437499999999e-05, 1.2359619140625001e-05, 7.7819824218750001e-06, 1.007080078125e-05,
+    1.5106201171875e-05, 2.7465820312499999e-06, 3.6621093749999999e-06, 1.8310546874999999e-05, 3.2043457031249999e-06, 8.6975097656249993e-06, 2.7465820312499999e-06, 4.5776367187499998e-07,
+    1.6479492187500001e-05, 7.7819824218750001e-06, 6.8664550781250002e-06, 1.0986328125e-05, 9.1552734374999997e-06, 7.3242187499999997e-06, 3.2043457031249999e-06, 3.2043457031249999e-06,
+    1.007080078125e-05, 2.2888183593749999e-06, 7.7819824218750001e-06, 1.3732910156249999e-06, 1.2359619140625001e-05, 5.0354003906250002e-06, 9.1552734374999997e-06, 9.6130371093750001e-06,
+    5.4931640624999998e-06, 7.7819824218750001e-06, 0.0, 4.5776367187499998e-07, 6.8664550781250002e-06, 1.0986328125e-05, 3.2043457031249999e-06, 1.6479492187500001e-05,
+    1.007080078125e-05, 6.4086914062499998e-06, 1.0986328125e-05, 1.6937255859375001e-05, 1.190185546875e-05, 1.190185546875e-05, 9.6130371093750001e-06, 1.8310546874999999e-06,
+    1.3275146484375e-05, 3.2043457031249999e-06, 1.6021728515625001e-05, 1.8310546874999999e-05, 1.3275146484375e-05, 2.2888183593749999e-06, 2.2888183593749999e-06, 8.6975097656249993e-06,
+    1.7395019531249999e-05, 1.28173828125e-05, 5.0354003906250002e-06, 2.7465820312499999e-06, 1.7395019531249999e-05, 2.2888183593749999e-06, 2.7465820312499999e-06, 1.1444091796875e-05,
+    9.1552734374999997e-07, 5.4931640624999998e-06, 2.7465820312499999e-06, 5.9509277343750002e-06, 1.0986328125e-05, 1.556396484375e-05, 9.1552734374999997e-07, 1.6937255859375001e-05,
+    1.3732910156249999e-06, 1.3275146484375e-05, 1.8310546874999999e-06, 1.3275146484375e-05, 3.6621093749999999e-06, 7.3242187499999997e-06, 3.6621093749999999e-06, 5.9509277343750002e-06,
+    1.7852783203124999e-05, 6.4086914062499998e-06, 1.1444091796875e-05, 1.0528564453124999e-05, 6.4086914062499998e-06, 1.373291015625e-05, 1.2359619140625001e-05, 7.3242187499999997e-06,
+    1.373291015625e-05, 1.556396484375e-05, 3.6621093749999999e-06, 1.3732910156249999e-06, 1.556396484375e-05, 1.4190673828125001e-05, 9.1552734374999997e-06, 1.556396484375e-05,
+    9.1552734374999997e-07, 1.2359619140625001e-05, 7.7819824218750001e-06, 2.7465820312499999e-06, 1.2359619140625001e-05, 1.4190673828125001e-05, 1.3275146484375e-05, 1.28173828125e-05,
+    1.5106201171875e-05, 1.0528564453124999e-05, 6.4086914062499998e-06, 5.4931640624999998e-06, 1.7852783203124999e-05, 1.7395019531249999e-05, 0.0, 9.1552734374999997e-06,
+    1.373291015625e-05, 1.007080078125e-05, 8.6975097656249993e-06, 1.190185546875e-05, 1.8310546874999999e-05, 8.2397460937500005e-06, 1.7395019531249999e-05, 3.6621093749999999e-06,
+    1.8310546874999999e-05, 9.1552734374999997e-07, 1.0986328125e-05, 1.1444091796875e-05, 9.1552734374999997e-07, 1.007080078125e-05, 1.2359619140625001e-05, 9.6130371093750001e-06,
+    2.2888183593749999e-06, 8.6975097656249993e-06, 1.2359619140625001e-05, 1.556396484375e-05, 9.1552734374999997e-07, 1.007080078125e-05, 1.7852783203124999e-05, 1.6021728515625001e-05,
+    4.5776367187499998e-06, 1.7852783203124999e-05, 1.373291015625e-05, 1.28173828125e-05, 1.1444091796875e-05, 1.5106201171875e-05, 7.7819824218750001e-06, 9.1552734374999997e-06,
+    1.4648437499999999e-05, 9.1552734374999997e-07, 1.4648437499999999e-05, 1.28173828125e-05, 1.4190673828125001e-05, 7.3242187499999997e-06, 1.8310546874999999e-06, 1.0986328125e-05,
+    4.1198730468750003e-06, 1.5106201171875e-05, 1.7395019531249999e-05, 1.28173828125e-05, 1.373291015625e-05, 1.6937255859375001e-05, 1.8310546874999999e-06, 3.6621093749999999e-06,
+    1.8310546874999999e-06, 7.7819824218750001e-06, 9.1552734374999997e-06, 4.1198730468750003e-06, 2.2888183593749999e-06, 1.556396484375e-05, 9.1552734374999997e-07, 4.5776367187499998e-06,
+    1.1444091796875e-05, 1.6021728515625001e-05, 1.8310546874999999e-05, 1.7395019531249999e-05, 1.190185546875e-05, 4.1198730468750003e-06, 1.6479492187500001e-05, 3.2043457031249999e-06,
+    4.5776367187499998e-07, 1.8310546874999999e-06, 1.7395019531249999e-05, 9.6130371093750001e-06, 8.2397460937500005e-06, 1.8310546874999999e-06, 3.2043457031249999e-06, 9.1552734374999997e-07,
+    1.7395019531249999e-05, 3.2043457031249999e-06, 9.1552734374999997e-07, 1.373291015625e-05, 1.0986328125e-05, 3.6621093749999999e-06, 3.2043457031249999e-06, 1.4648437499999999e-05,
+    4.5776367187499998e-06, 1.2359619140625001e-05, 1.7852783203124999e-05, 1.007080078125e-05, 5.4931640624999998e-06, 1.8310546874999999e-05, 5.4931640624999998e-06, 7.3242187499999997e-06,
+    1.3732910156249999e-06, 7.3242187499999997e-06, 1.3732910156249999e-06, 1.373291015625e-05, 4.5776367187499998e-06, 1.6479492187500001e-05, 1.7395019531249999e-05, 1.373291015625e-05,
+    1.7852783203124999e-05, 1.007080078125e-05, 1.4648437499999999e-05, 1.373291015625e-05, 1.2359619140625001e-05, 1.8310546874999999e-06, 1.6021728515625001e-05, 1.28173828125e-05,
+    2.2888183593749999e-06, 1.0986328125e-05, 1.8310546874999999e-05, 1.8310546874999999e-05, 1.190185546875e-05, 9.1552734374999997e-07, 0.0, 5.0354003906250002e-06,
+    1.373291015625e-05, 1.5106201171875e-05, 6.8664550781250002e-06, 1.7395019531249999e-05, 1.5106201171875e-05, 9.1552734374999997e-06, 3.6621093749999999e-06, 1.190185546875e-05,
+    1.6021728515625001e-05, 1.5106201171875e-05, 7.3242187499999997e-06, 8.2397460937500005e-06, 1.7395019531249999e-05, 6.4086914062499998e-06, 1.190185546875e-05, 6.8664550781250002e-06};
+
+static const xttest_reference_series series_steps_256_seed_17_over_65536 = {.name = "steps_256_seed_17_over_65536", .values = {.prefix = series_steps_256_seed_17_over_65536_prefix, .prefix_count = 256}};
+
 static const double series_signed_steps_256_seed_18_prefix[256] = {
     -0.27000000000000002, -0.059999999999999998, -0.14999999999999999, -0.54000000000000004, 0.35999999999999999, -0.029999999999999999, 0.14999999999999999, -0.45000000000000001,
     0.51000000000000001, 0.59999999999999998, 0.17999999999999999, -0.089999999999999997, -0.27000000000000002, -0.54000000000000004, 0.45000000000000001, -0.45000000000000001,
@@ -12086,69 +12158,77 @@ static const xttest_reference_source source_lean_eigenvalues_large = {.id = "lea
 
 static const double arguments_lean_entropy_0[] = {2.0, 0.20000000000000001};
 static const double expected_lean_entropy_0[1] = {1.217234602594488};
-static const double arguments_lean_entropy_1[] = {2.0, 0.20000000000000001};
-static const double expected_lean_entropy_1[1] = {1.2333484060540065};
-static const double arguments_lean_entropy_2[] = {2.0, 0.20000000000000001};
-static const double expected_lean_entropy_2[1] = {0.0};
+static const double arguments_lean_entropy_1[] = {2.0, 13107.200000000001};
+static const double arguments_lean_entropy_2[] = {2.0, 3.0517578125000002e-06};
 static const double arguments_lean_entropy_3[] = {2.0, 0.20000000000000001};
-static const double expected_lean_entropy_3[1] = {1.1659454087366967};
+static const double expected_lean_entropy_3[1] = {1.2333484060540065};
 static const double arguments_lean_entropy_4[] = {2.0, 0.20000000000000001};
 static const double expected_lean_entropy_4[1] = {0.0};
-static const double arguments_lean_entropy_5[] = {1.0, 0.20000000000000001};
-static const double expected_lean_entropy_5[1] = {1.0283257559399379};
-static const double arguments_lean_entropy_6[] = {3.0, 0.20000000000000001};
-static const double expected_lean_entropy_6[1] = {1.2840155119994725};
-static const double arguments_lean_entropy_7[] = {2.0, 0.0};
-static const double expected_lean_entropy_7[1] = {0.60613580357031549};
-static const double arguments_lean_entropy_8[] = {2.0, 0.25};
-static const double expected_lean_entropy_8[1] = {0.11247798342669028};
-static const double arguments_lean_entropy_9[] = {2.0, 0.5};
-static const double expected_lean_entropy_9[1] = {0.51082562376599072};
-static const double arguments_lean_entropy_10[] = {2.0, 0.20000000000000001};
-static const double expected_lean_entropy_10[1] = {1.1684274183448287};
-static const double arguments_lean_entropy_11[] = {2.0, 0.20000000000000001};
-static const double expected_lean_entropy_11[1] = {1.1712360437970355};
+static const double arguments_lean_entropy_5[] = {2.0, 0.20000000000000001};
+static const double expected_lean_entropy_5[1] = {1.1659454087366967};
+static const double arguments_lean_entropy_6[] = {2.0, 0.20000000000000001};
+static const double expected_lean_entropy_6[1] = {0.0};
+static const double arguments_lean_entropy_7[] = {1.0, 0.20000000000000001};
+static const double expected_lean_entropy_7[1] = {1.0283257559399379};
+static const double arguments_lean_entropy_8[] = {3.0, 0.20000000000000001};
+static const double expected_lean_entropy_8[1] = {1.2840155119994725};
+static const double arguments_lean_entropy_9[] = {2.0, 0.0};
+static const double expected_lean_entropy_9[1] = {0.60613580357031549};
+static const double arguments_lean_entropy_10[] = {2.0, 0.25};
+static const double expected_lean_entropy_10[1] = {0.11247798342669028};
+static const double arguments_lean_entropy_11[] = {2.0, 0.5};
+static const double expected_lean_entropy_11[1] = {0.51082562376599072};
 static const double arguments_lean_entropy_12[] = {2.0, 0.20000000000000001};
-static const double expected_lean_entropy_12[1] = {0.0};
-static const double arguments_lean_entropy_13[] = {2.0, 0.20000000000000001};
-static const double expected_lean_entropy_13[1] = {0.95670606996679886};
-static const double arguments_lean_entropy_14[] = {2.0, 0.20000000000000001};
-static const double expected_lean_entropy_14[1] = {0.056633012265132489};
-static const double arguments_lean_entropy_15[] = {1.0, 0.20000000000000001};
-static const double expected_lean_entropy_15[1] = {1.0114532114038404};
-static const double arguments_lean_entropy_16[] = {3.0, 0.20000000000000001};
-static const double expected_lean_entropy_16[1] = {0.61268924032511751};
-static const double arguments_lean_entropy_17[] = {2.0, 0.0};
-static const double expected_lean_entropy_17[1] = {0.2651869583861432};
-static const double arguments_lean_entropy_18[] = {2.0, 0.25};
-static const double expected_lean_entropy_18[1] = {0.098475814283788446};
-static const double arguments_lean_entropy_19[] = {2.0, 0.5};
-static const double expected_lean_entropy_19[1] = {0.29942839658621911};
+static const double expected_lean_entropy_12[1] = {1.1684274183448287};
+static const double arguments_lean_entropy_13[] = {2.0, 13107.200000000001};
+static const double arguments_lean_entropy_14[] = {2.0, 3.0517578125000002e-06};
+static const double arguments_lean_entropy_15[] = {2.0, 0.20000000000000001};
+static const double expected_lean_entropy_15[1] = {1.1712360437970355};
+static const double arguments_lean_entropy_16[] = {2.0, 0.20000000000000001};
+static const double expected_lean_entropy_16[1] = {0.0};
+static const double arguments_lean_entropy_17[] = {2.0, 0.20000000000000001};
+static const double expected_lean_entropy_17[1] = {0.95670606996679886};
+static const double arguments_lean_entropy_18[] = {2.0, 0.20000000000000001};
+static const double expected_lean_entropy_18[1] = {0.056633012265132489};
+static const double arguments_lean_entropy_19[] = {1.0, 0.20000000000000001};
+static const double expected_lean_entropy_19[1] = {1.0114532114038404};
+static const double arguments_lean_entropy_20[] = {3.0, 0.20000000000000001};
+static const double expected_lean_entropy_20[1] = {0.61268924032511751};
+static const double arguments_lean_entropy_21[] = {2.0, 0.0};
+static const double expected_lean_entropy_21[1] = {0.2651869583861432};
+static const double arguments_lean_entropy_22[] = {2.0, 0.25};
+static const double expected_lean_entropy_22[1] = {0.098475814283788446};
+static const double arguments_lean_entropy_23[] = {2.0, 0.5};
+static const double expected_lean_entropy_23[1] = {0.29942839658621911};
 
-static const xttest_reference_record records_lean_entropy[20] = {
+static const xttest_reference_record records_lean_entropy[24] = {
     {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_steps_256_seed_17, .arguments = arguments_lean_entropy_0, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_entropy_0, .prefix_count = 1}, .tolerance = 6.6699999999999999e-16},
-    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_signed_steps_256_seed_18, .arguments = arguments_lean_entropy_1, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_entropy_1, .prefix_count = 1}, .tolerance = 6.6699999999999999e-16},
-    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_constant_256, .arguments = arguments_lean_entropy_2, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_entropy_2, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_steps_64_seed_19, .arguments = arguments_lean_entropy_3, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_entropy_3, .prefix_count = 1}, .tolerance = 6.6699999999999999e-16},
-    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_four_values_within_the_tolerance, .arguments = arguments_lean_entropy_4, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_entropy_4, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_steps_64_seed_19, .arguments = arguments_lean_entropy_5, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_entropy_5, .prefix_count = 1}, .tolerance = 6.6699999999999999e-16},
-    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_steps_64_seed_19, .arguments = arguments_lean_entropy_6, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_entropy_6, .prefix_count = 1}, .tolerance = 6.6699999999999999e-16},
-    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_sixteen_tenths_with_repeated_runs, .arguments = arguments_lean_entropy_7, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_entropy_7, .prefix_count = 1}, .tolerance = 7.7800000000000002e-16},
-    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_twenty_tenths_for_templates, .arguments = arguments_lean_entropy_8, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_entropy_8, .prefix_count = 1}, .tolerance = 1.5599999999999999e-15},
-    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_twelve_quarters_for_templates, .arguments = arguments_lean_entropy_9, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_entropy_9, .prefix_count = 1}, .tolerance = 7.7800000000000002e-16},
-    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_steps_256_seed_17, .arguments = arguments_lean_entropy_10, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_entropy_10, .prefix_count = 1}, .tolerance = 7.6799999999999998e-14},
-    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_signed_steps_256_seed_18, .arguments = arguments_lean_entropy_11, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_entropy_11, .prefix_count = 1}, .tolerance = 7.7900000000000001e-14},
-    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_constant_256, .arguments = arguments_lean_entropy_12, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_entropy_12, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_steps_64_seed_19, .arguments = arguments_lean_entropy_13, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_entropy_13, .prefix_count = 1}, .tolerance = 2.3500000000000001e-14},
-    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_four_values_for_templates, .arguments = arguments_lean_entropy_14, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_entropy_14, .prefix_count = 1}, .tolerance = 1.9400000000000001e-14},
-    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_steps_64_seed_19, .arguments = arguments_lean_entropy_15, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_entropy_15, .prefix_count = 1}, .tolerance = 1.44e-14},
-    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_steps_64_seed_19, .arguments = arguments_lean_entropy_16, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_entropy_16, .prefix_count = 1}, .tolerance = 4.61e-14},
-    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_sixteen_tenths_with_repeated_runs, .arguments = arguments_lean_entropy_17, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_entropy_17, .prefix_count = 1}, .tolerance = 2.1600000000000001e-14},
-    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_twenty_tenths_for_templates, .arguments = arguments_lean_entropy_18, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_entropy_18, .prefix_count = 1}, .tolerance = 3.9400000000000001e-14},
-    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_twelve_quarters_for_templates, .arguments = arguments_lean_entropy_19, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_entropy_19, .prefix_count = 1}, .tolerance = 1.1999999999999999e-14},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_steps_256_seed_17_times_65536, .arguments = arguments_lean_entropy_1, .varies = XTTEST_VARIES_LEVEL_UP, .base = &records_lean_entropy[0], .times = 1.0, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_steps_256_seed_17_over_65536, .arguments = arguments_lean_entropy_2, .varies = XTTEST_VARIES_LEVEL_DOWN, .base = &records_lean_entropy[0], .times = 1.0, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_signed_steps_256_seed_18, .arguments = arguments_lean_entropy_3, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_entropy_3, .prefix_count = 1}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_constant_256, .arguments = arguments_lean_entropy_4, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_entropy_4, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_steps_64_seed_19, .arguments = arguments_lean_entropy_5, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_entropy_5, .prefix_count = 1}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_four_values_within_the_tolerance, .arguments = arguments_lean_entropy_6, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_entropy_6, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_steps_64_seed_19, .arguments = arguments_lean_entropy_7, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_entropy_7, .prefix_count = 1}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_steps_64_seed_19, .arguments = arguments_lean_entropy_8, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_entropy_8, .prefix_count = 1}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_sixteen_tenths_with_repeated_runs, .arguments = arguments_lean_entropy_9, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_entropy_9, .prefix_count = 1}, .tolerance = 7.7800000000000002e-16},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_twenty_tenths_for_templates, .arguments = arguments_lean_entropy_10, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_entropy_10, .prefix_count = 1}, .tolerance = 1.5599999999999999e-15},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_twelve_quarters_for_templates, .arguments = arguments_lean_entropy_11, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_entropy_11, .prefix_count = 1}, .tolerance = 7.7800000000000002e-16},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_steps_256_seed_17, .arguments = arguments_lean_entropy_12, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_entropy_12, .prefix_count = 1}, .tolerance = 7.6799999999999998e-14},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_steps_256_seed_17_times_65536, .arguments = arguments_lean_entropy_13, .varies = XTTEST_VARIES_LEVEL_UP, .base = &records_lean_entropy[12], .times = 1.0, .tolerance = 7.6799999999999998e-14},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_steps_256_seed_17_over_65536, .arguments = arguments_lean_entropy_14, .varies = XTTEST_VARIES_LEVEL_DOWN, .base = &records_lean_entropy[12], .times = 1.0, .tolerance = 7.6799999999999998e-14},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_signed_steps_256_seed_18, .arguments = arguments_lean_entropy_15, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_entropy_15, .prefix_count = 1}, .tolerance = 7.7900000000000001e-14},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_constant_256, .arguments = arguments_lean_entropy_16, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_entropy_16, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_steps_64_seed_19, .arguments = arguments_lean_entropy_17, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_entropy_17, .prefix_count = 1}, .tolerance = 2.3500000000000001e-14},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_four_values_for_templates, .arguments = arguments_lean_entropy_18, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_entropy_18, .prefix_count = 1}, .tolerance = 1.9400000000000001e-14},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_steps_64_seed_19, .arguments = arguments_lean_entropy_19, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_entropy_19, .prefix_count = 1}, .tolerance = 1.44e-14},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_steps_64_seed_19, .arguments = arguments_lean_entropy_20, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_entropy_20, .prefix_count = 1}, .tolerance = 4.61e-14},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_sixteen_tenths_with_repeated_runs, .arguments = arguments_lean_entropy_21, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_entropy_21, .prefix_count = 1}, .tolerance = 2.1600000000000001e-14},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_twenty_tenths_for_templates, .arguments = arguments_lean_entropy_22, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_entropy_22, .prefix_count = 1}, .tolerance = 3.9400000000000001e-14},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_twelve_quarters_for_templates, .arguments = arguments_lean_entropy_23, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_entropy_23, .prefix_count = 1}, .tolerance = 1.1999999999999999e-14},
 };
 
-static const xttest_reference_source source_lean_entropy = {.id = "lean_entropy", .name = "Theorems about the definitions of the sample entropy and the approximate entropy, checked by Lean", .level = 3, .record_count = 20, .records = records_lean_entropy};
+static const xttest_reference_source source_lean_entropy = {.id = "lean_entropy", .name = "Theorems about the definitions of the sample entropy and the approximate entropy, checked by Lean", .level = 3, .record_count = 24, .records = records_lean_entropy};
 
 static const double arguments_lean_failsafe_0[] = {44100};
 static const double expected_lean_failsafe_0[1] = {641.09905271027139};

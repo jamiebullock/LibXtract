@@ -26,6 +26,40 @@
     },
     {
       "feature": "sample_entropy",
+      "data": "steps_256_seed_17_times_65536",
+      "arguments": {
+        "template_length": 2.0,
+        "tolerance": 13107.2
+      },
+      "varies": "level_up",
+      "expected": {
+        "times": 1.0
+      },
+      "tolerance": {
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: at most 5 times the rounding of the result: the quotient of the two counts, whose rounding moves the logarithm by as much, and the logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.sample_entropy_steps_256_seed_17_times_65536"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "steps_256_seed_17_over_65536",
+      "arguments": {
+        "template_length": 2.0,
+        "tolerance": 3.0517578125e-06
+      },
+      "varies": "level_down",
+      "expected": {
+        "times": 1.0
+      },
+      "tolerance": {
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: at most 5 times the rounding of the result: the quotient of the two counts, whose rounding moves the logarithm by as much, and the logarithm; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.sample_entropy_steps_256_seed_17_over_65536"
+    },
+    {
+      "feature": "sample_entropy",
       "data": "signed_steps_256_seed_18",
       "arguments": {
         "template_length": 2.0,
@@ -198,6 +232,40 @@
         "reason": "691 roundings, each within 2^-53 relatively: at most 690 times the rounding of the result: the library's expressions carried from the counts of the matches, through each quotient, logarithm, sum and the difference of the two means; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
       },
       "call": "theorem XtractSpec.Records.approximate_entropy_steps_256_seed_17"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "steps_256_seed_17_times_65536",
+      "arguments": {
+        "template_length": 2.0,
+        "tolerance": 13107.2
+      },
+      "varies": "level_up",
+      "expected": {
+        "times": 1.0
+      },
+      "tolerance": {
+        "relative": 7.68e-14,
+        "reason": "691 roundings, each within 2^-53 relatively: at most 690 times the rounding of the result: the library's expressions carried from the counts of the matches, through each quotient, logarithm, sum and the difference of the two means; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.approximate_entropy_steps_256_seed_17_times_65536"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "steps_256_seed_17_over_65536",
+      "arguments": {
+        "template_length": 2.0,
+        "tolerance": 3.0517578125e-06
+      },
+      "varies": "level_down",
+      "expected": {
+        "times": 1.0
+      },
+      "tolerance": {
+        "relative": 7.68e-14,
+        "reason": "691 roundings, each within 2^-53 relatively: at most 690 times the rounding of the result: the library's expressions carried from the counts of the matches, through each quotient, logarithm, sum and the difference of the two means; a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.approximate_entropy_steps_256_seed_17_over_65536"
     },
     {
       "feature": "approximate_entropy",
