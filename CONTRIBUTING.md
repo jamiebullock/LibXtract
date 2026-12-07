@@ -225,7 +225,9 @@ and commit the result.
   at its default: `count_least` for the least count the feature accepts,
   `count_small`, `count_large`, `sign` for values of both signs, `constant`
   for one value throughout, `level_up` and `level_down` for the values of
-  that record times a power of two, `threshold` for an input just inside a
+  that record times a power of two, with any setting in the unit of the data
+  at its default times that power unless that default is unbounded,
+  `threshold` for an input just inside a
   comparison that decides between a result and no result, or `setting`,
   with `setting` naming the argument. A sign, a constant and a level are
   those of the amplitudes of a spectrum. A record may leave `varies` out,

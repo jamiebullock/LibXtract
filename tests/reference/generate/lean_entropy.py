@@ -25,13 +25,15 @@ The sample entropy and the approximate entropy have the records of
 TEMPLATE_RECORDS, which gives what each varies. Those at the default
 template length of 2 and tolerance of 0.2 take the seeded series of steps of
 0.03 from lean_series.py, of 256 values of one sign and of both and of 64
-values, 256 values of one value, and four values, the least count. The
-sample entropy has a result at four values only where its two templates
-match, and is then 0; the approximate entropy has four values of its own
-there. The settings have records of their own: template lengths of 1 and of
-3, a tolerance of 0 at a series whose runs of values repeat, one of 0.25 at
-20 tenths, and one of a half at 12 quarters, which 13 pairs of its values
-are exactly apart: those match.
+values, 256 values of one value, and four values, the least count. The first
+of those series is there at two levels, a power of two up and down, with the
+tolerance at the same level, where the feature's level law gives what the
+definition does for the first. The sample entropy has a result at four
+values only where its two templates match, and is then 0; the approximate
+entropy has four values of its own there. The settings have records of their
+own: template lengths of 1 and of 3, a tolerance of 0 at a series whose runs
+of values repeat, one of 0.25 at 20 tenths, and one of a half at 12
+quarters, which 13 pairs of its values are exactly apart: those match.
 
 The sample entropy is the opposite of the logarithm of the count of the
 pairs of templates that match at one value more than the template length,
@@ -131,6 +133,7 @@ from lean_series import (
     POSITIVE,
     POSITIVE_64,
     POSITIVE_256,
+    SCALE,
     SCALED_DOWN,
     SCALED_DOWN_64,
     SCALED_UP,
@@ -138,6 +141,8 @@ from lean_series import (
     SIGNED,
     SIGNED_STEPS,
     STEPS,
+    STEPS_DOWN,
+    STEPS_UP,
 )
 from lean_series import SERIES as SHARED
 
@@ -201,6 +206,12 @@ TEMPLATE_RECORDS = [
 LEAST = {"sample_entropy": WITHIN, "approximate_entropy": FOUR}
 # The series that have values exactly the tolerance of a record apart
 AT_THE_TOLERANCE = (QUARTERS, REPEATS)
+# What the series of each level varies, the level as Lean writes it, and
+# the lemma that states the series from the one it is a level of
+LEVELS = {
+    STEPS_UP: ("level_up", Fraction(2) ** SCALE, f"2 ^ {SCALE}", "map_cast_times"),
+    STEPS_DOWN: ("level_down", Fraction(1, 2**SCALE), f"1 / 2 ^ {SCALE}", "map_cast_over"),
+}
 RISING = "six_rising_values_for_patterns"
 TIES = "twelve_values_with_equal_ones_for_patterns"
 THREE = "three_values_for_patterns"
@@ -271,6 +282,7 @@ def compares_exactly(series, xs, tolerance):
 
 
 def sample_entropy(out, series, xs, length, tolerance, name):
+    """Adds the record, and returns the expected value with its bound."""
     compares_exactly(series, xs, tolerance)
     templates = len(xs) - length
     longer = matching_pairs(xs, tolerance, templates, length + 1)
@@ -287,7 +299,7 @@ def sample_entropy(out, series, xs, length, tolerance, name):
         )
         reason = "the two counts are equal: their quotient is 1, whose logarithm is 0"
         out.add("sample_entropy", series, theorem, 0.0, True, arguments, 0, reason, True, name)
-        return
+        return 0.0, Fraction(0)
     quotient = Fraction(longer, shorter)
     with localcontext() as context:
         context.prec = 60
@@ -295,7 +307,7 @@ def sample_entropy(out, series, xs, length, tolerance, name):
     library = -logarithm_of(Carried(longer) / shorter)
     assert abs(library.exact - Fraction(value)) < Fraction(1, 10**40)
     roundings = math.ceil((library.bound + Fraction(1, 10**40)) / (ROUNDING * Fraction(float(value))))
-    theorem, expected, _ = out.placed(
+    theorem, expected, bound = out.placed(
         call,
         f"sampleEntropy_within_of_whole {whole} (longer := {longer}) (shorter := {shorter}) "
         f"(q := {lean(quotient)})\n"
@@ -308,6 +320,7 @@ def sample_entropy(out, series, xs, length, tolerance, name):
         f"moves the logarithm by as much, and the logarithm; {LOG}"
     )
     out.add("sample_entropy", series, theorem, expected, True, arguments, roundings, reason, False, name)
+    return expected, bound
 
 
 def mean_bounds(bounds):
@@ -317,6 +330,7 @@ def mean_bounds(bounds):
 
 
 def approximate_entropy(out, series, xs, length, tolerance, name, logarithms):
+    """Adds the record, and returns the expected value with its bound."""
     compares_exactly(series, xs, tolerance)
     means, library_means, exact_means, lists = [], [], [], []
     whole = f"2 ^ {whole_power(xs, tolerance)}"
@@ -407,6 +421,34 @@ def approximate_entropy(out, series, xs, length, tolerance, name, logarithms):
     out.add(
         "approximate_entropy", series, theorem, expected, True, arguments, roundings, reason, bound == 0, name, limit
     )
+    return expected, bound
+
+
+def at_levels(out, feature, definition, expected, bound):
+    """Adds the records of the feature at the series that are the first
+    seeded one at two levels, with the tolerance at the same level: by the
+    feature's level law its definition gives what it does for the first."""
+    tolerance = Fraction(float(DEFAULT_TOLERANCE))
+    base = next(record for record in out.records if record["call"] == f"theorem XtractSpec.Records.{feature}_{STEPS}")
+    assert base["varies"] == "nothing"
+    of = [Fraction(float(value)) for value in SHARED[STEPS][0]]
+    for series, (varies, level, factor, rewrite) in LEVELS.items():
+        moved = tolerance * level
+        xs = out.shared(series, *SHARED[series])
+        assert xs == [x * level for x in of] and Fraction(float(moved)) == moved
+        name = f"{feature}_{series}"
+        out.blocks.append(
+            f"theorem {name} :\n"
+            f"    |{definition} {DEFAULT_LENGTH} {cast(moved)} ({series}.map (↑) : List ℝ) - {cast(expected)}| ≤ "
+            f"{cast(bound)} := by\n"
+            f"  rw [{series}, {rewrite},\n"
+            f"    show {cast(moved)} = ((({factor} : ℚ) : ℝ) * {cast(tolerance)} : ℝ) by norm_num,\n"
+            f"    {definition}_level _ _ _ (by norm_num)]\n"
+            f"  exact {feature}_{STEPS}\n"
+        )
+        arguments = {"template_length": float(DEFAULT_LENGTH), "tolerance": float(moved)}
+        with out.varying(varies):
+            out.record(feature, series, name, {"times": 1.0}, True, arguments, base["tolerance"])
 
 
 def logarithm(out, logarithms, fraction, name):
@@ -654,9 +696,9 @@ def main():
     values_of = {}
     for series, values in (SERIES | TEMPLATE_SERIES).items():
         values_of[series] = out.series(series, values, [], 0)
-    for feature, entropy in (
-        ("sample_entropy", sample_entropy),
-        ("approximate_entropy", lambda *record: approximate_entropy(*record, logarithms)),
+    for feature, entropy, definition in (
+        ("sample_entropy", sample_entropy, "sampleEntropy"),
+        ("approximate_entropy", lambda *record: approximate_entropy(*record, logarithms), "approximateEntropy"),
     ):
         seen = set()
         for varies, setting, series, length, tolerance in TEMPLATE_RECORDS:
@@ -666,7 +708,9 @@ def main():
             name = f"{feature}_{series}" + (f"_at_length_{length}" if (feature, series) in seen else "")
             seen.add((feature, series))
             with out.varying(varies, setting):
-                entropy(out, series, values_of[series], length, Fraction(float(tolerance)), name)
+                stated = entropy(out, series, values_of[series], length, Fraction(float(tolerance)), name)
+            if varies == "nothing":
+                at_levels(out, feature, definition, *stated)
     out.store("entropy", "Entropy", ["Entropy", "Interval"], "the sample entropy and the approximate entropy")
 
 

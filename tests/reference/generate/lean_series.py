@@ -24,8 +24,9 @@ values, the first of which is also there times a power of two up and down,
 and a series of 256 values of one value repeated. The entropies that count
 matching templates take seeded series of whole numbers of steps of 0.03,
 where many values are within their default tolerance of 0.2 of each other
-and no two are that far apart: 256 values from 0 to 1.2, 256 values from
--0.6 to 0.6, and 64 values from 0 to 1.2. A feature whose record has a
+and no two are that far apart: 256 values from 0 to 1.2, the same times a
+power of two up and down, 256 values from -0.6 to 0.6, and 64 values from 0
+to 1.2. A feature whose record has a
 theorem for the logarithm of each of its values takes a seeded series of 64
 values, which is also there times a power of two up and down, and a series of
 64 values of one value repeated. A feature of two frames with such
@@ -232,6 +233,8 @@ CONSTANT_256 = "constant_256"
 # The series of the entropies that count matching templates
 STEPS = "steps_256_seed_17"
 SIGNED_STEPS = "signed_steps_256_seed_18"
+STEPS_UP = f"{STEPS}_times_{2**SCALE}"
+STEPS_DOWN = f"{STEPS}_over_{2**SCALE}"
 FEW_STEPS = "steps_64_seed_19"
 # The series of the features whose records bound a logarithm for each value
 POSITIVE_64 = "positive_64_seed_22"
@@ -291,6 +294,8 @@ SERIES[SCALED_DOWN_256] = (scaled(SERIES[POSITIVE_256][0], -SCALE), [], 0)
 SERIES[CONSTANT_256] = ([], ["2.75"], 256)
 SERIES[STEPS] = (seeded(17, 256, 0, 40, step=3), [], 0)
 SERIES[SIGNED_STEPS] = (seeded(18, 256, -20, 20, step=3), [], 0)
+SERIES[STEPS_UP] = (scaled(SERIES[STEPS][0], SCALE), [], 0)
+SERIES[STEPS_DOWN] = (scaled(SERIES[STEPS][0], -SCALE), [], 0)
 SERIES[FEW_STEPS] = (seeded(19, 64, 0, 40, step=3), [], 0)
 SERIES[POSITIVE_64] = (seeded(22, 64, 1, 999), [], 0)
 SERIES[SCALED_UP_64] = (scaled(SERIES[POSITIVE_64][0], SCALE), [], 0)
@@ -573,6 +578,16 @@ DERIVED = {
         PEAKED,
         f"{PEAKED}.map (· / 2 ^ {SCALE})",
         f"Each is the value of `{PEAKED}` at its place over {2**SCALE}, which is that double.",
+    ),
+    STEPS_UP: (
+        STEPS,
+        f"{STEPS}.map (2 ^ {SCALE} * ·)",
+        f"Each is the value of `{STEPS}` at its place times {2**SCALE}, which is that double.",
+    ),
+    STEPS_DOWN: (
+        STEPS,
+        f"{STEPS}.map (· / 2 ^ {SCALE})",
+        f"Each is the value of `{STEPS}` at its place over {2**SCALE}, which is that double.",
     ),
     COVARIANCES_UP: (
         COVARIANCES,

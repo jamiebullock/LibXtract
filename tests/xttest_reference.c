@@ -310,8 +310,8 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_HIGUCHI_FRACTAL_DIMENSION] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN)},
     [XTRACT_PERMUTATION_ENTROPY] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_LEMPEL_ZIV_COMPLEXITY] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
-    [XTRACT_SAMPLE_ENTROPY] = {.typical = 256, .required = COUNTS_TO_THE_TYPICAL | VARIES(SIGN) | VARIES(CONSTANT)},
-    [XTRACT_APPROXIMATE_ENTROPY] = {.typical = 256, .required = COUNTS_TO_THE_TYPICAL | VARIES(SIGN) | VARIES(CONSTANT)},
+    [XTRACT_SAMPLE_ENTROPY] = {.typical = 256, .required = COUNTS_TO_THE_TYPICAL | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
+    [XTRACT_APPROXIMATE_ENTROPY] = {.typical = 256, .required = COUNTS_TO_THE_TYPICAL | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_PERIODICITY] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS},
     [XTRACT_SIGNAL_CONFIDENCE] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(THRESHOLD)},
     [XTRACT_DECAY_RATE] = {.typical = 128, .large = 400, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(SIGN) | VARIES(THRESHOLD)},
@@ -485,6 +485,30 @@ static int arguments_are_at_level(const xttest_reference_record *record, const x
     return 1;
 }
 
+/* Whether each setting of the record in the unit of the data is at its
+ * default times the factor, and every other setting at its default. A
+ * default of XTRACT_UNBOUNDED_MIN or XTRACT_UNBOUNDED_MAX stands for no bound
+ * at every level and stays */
+static int settings_are_at_level(const xttest_reference_record *record, const double factor)
+{
+    const xtract_function_descriptor_t *descriptor = xtract_descriptor(record->feature);
+    int i;
+
+    if (record->arguments == NULL || record->parameters != NULL)
+        return 1;
+    for (i = 0; i < descriptor->argc; i++)
+    {
+        const xtract_argument_descriptor_t *argument = &descriptor->argv[i];
+        const double value = argument_value(record, i);
+        const int scales = argument->unit != XTRACT_UNIT_NONE && argument->unit == descriptor->data.unit &&
+                           argument->default_value != XTRACT_UNBOUNDED_MIN && argument->default_value != XTRACT_UNBOUNDED_MAX;
+
+        if (argument->kind == XTRACT_ARGUMENT_SETTING && value != (scales ? argument->default_value * factor : argument->default_value))
+            return 0;
+    }
+    return 1;
+}
+
 /* Whether the data and the arguments of the record are what it states it
  * varies from `base`, the record of its feature that varies nothing, which
  * may be NULL for a record that states no level. `row` is the coverage of
@@ -495,6 +519,7 @@ static int varies_as_stated(const xttest_reference_record *record, const xttest_
     const int varied = varied_count(record);
     int which = -1;
     const int off_default = settings_off_default(record, &which);
+    const int is_level = record->varies == XTTEST_VARIES_LEVEL_UP || record->varies == XTTEST_VARIES_LEVEL_DOWN;
     double *values, *base_values, factor;
     int i, below = 0, above = 0, differing = 0, first = -1, exponent;
 
@@ -502,7 +527,7 @@ static int varies_as_stated(const xttest_reference_record *record, const xttest_
         return 1;
     if (record->varies == XTTEST_VARIES_SETTING)
         return off_default == 1 && which == record->setting;
-    if (record->series == NULL || off_default != 0)
+    if (record->series == NULL || (off_default != 0 && !is_level))
         return 0;
     switch (record->varies)
     {
@@ -544,7 +569,7 @@ static int varies_as_stated(const xttest_reference_record *record, const xttest_
         factor = values != NULL && base_values != NULL ? level_of(values, base_values, n, varied, record->varies == XTTEST_VARIES_LEVEL_UP) : 0.0;
         free(values);
         free(base_values);
-        return factor != 0.0 && arguments_are_at_level(record, base, factor);
+        return factor != 0.0 && settings_are_at_level(record, factor) && arguments_are_at_level(record, base, factor);
     default:
         return 0;
     }
@@ -676,6 +701,33 @@ UTEST(reference, a_level_of_a_spectrum_is_of_its_amplitudes_alone)
     EXPECT_TRUE(stated_of(XTRACT_SPECTRAL_CENTROID, amplitudes_times_four, 4, XTTEST_VARIES_LEVEL_UP, base));
     EXPECT_FALSE(stated_of(XTRACT_SPECTRAL_CENTROID, every_value_times_four, 4, XTTEST_VARIES_LEVEL_UP, base));
     EXPECT_FALSE(stated_of(XTRACT_MEAN, amplitudes_times_four, 4, XTTEST_VARIES_LEVEL_UP, base));
+}
+
+UTEST(reference, a_level_is_as_stated_only_with_each_setting_in_the_unit_of_the_data_at_the_level)
+{
+    const xttest_coverage row = {.typical = 4, .large = 8};
+    const double base_values[4] = {0.25, 0.5, 0.25, 0.5};
+    const double values[4] = {1.0, 2.0, 1.0, 2.0};
+    const xtract_argument_descriptor_t *settings = xtract_descriptor(XTRACT_SAMPLE_ENTROPY)->argv;
+    const double at_default[2] = {settings[0].default_value, settings[1].default_value};
+    const double at_the_level[2] = {settings[0].default_value, settings[1].default_value * 4.0};
+    const double at_another_value[2] = {settings[0].default_value, settings[1].default_value * 2.0};
+    const double with_the_length_at_the_level[2] = {settings[0].default_value * 4.0, settings[1].default_value * 4.0};
+    const xttest_reference_series base_series = {.name = "base", .values = {.prefix = base_values, .prefix_count = 4}};
+    const xttest_reference_series series = {.name = "values", .values = {.prefix = values, .prefix_count = 4}};
+    const xttest_reference_record base = {.feature = XTRACT_SAMPLE_ENTROPY, .series = &base_series, .arguments = at_default, .varies = XTTEST_VARIES_NOTHING};
+    xttest_reference_record record = {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series, .arguments = at_the_level, .varies = XTTEST_VARIES_LEVEL_UP};
+
+    EXPECT_TRUE(varies_as_stated(&record, &row, &base));
+    record.arguments = at_default;
+    EXPECT_FALSE(varies_as_stated(&record, &row, &base));
+    record.arguments = at_another_value;
+    EXPECT_FALSE(varies_as_stated(&record, &row, &base));
+    record.arguments = with_the_length_at_the_level;
+    EXPECT_FALSE(varies_as_stated(&record, &row, &base));
+    record.arguments = at_the_level;
+    record.varies = XTTEST_VARIES_SIGN;
+    EXPECT_FALSE(varies_as_stated(&record, &row, &base));
 }
 
 UTEST(reference, a_setting_is_as_stated_only_when_it_alone_is_off_its_default)
