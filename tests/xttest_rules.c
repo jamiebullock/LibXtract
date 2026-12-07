@@ -267,10 +267,12 @@ static rule_value rule_unary(rule_reader *reader)
     if (rule_take(reader, "-"))
     {
         value = rule_unary(reader);
-        if (!rule_is_number(&value))
+        if (value.type == RULE_REAL)
+            value.real = -value.real;
+        else if (value.type == RULE_WHOLE)
+            value.whole = -value.whole;
+        else
             return rule_refuse(reader);
-        value.whole = -value.whole;
-        value.real = -value.real;
         return value;
     }
     if (rule_take(reader, "!"))
@@ -296,14 +298,28 @@ static rule_value rule_arithmetic(rule_reader *reader, char op, rule_value left,
         left.is_error = 1;
         return left;
     }
-    if (op == '/' && left.type == RULE_REAL)
+    if (left.type == RULE_REAL)
     {
-        left.real /= right->real;
+        if (op == '%')
+            return rule_refuse(reader);
+        if (op == '/' && right->real == 0.0)
+        {
+            left.is_error = 1;
+            return left;
+        }
+        if (op == '/')
+            left.real /= right->real;
+        else if (op == '*')
+            left.real *= right->real;
+        else if (op == '+')
+            left.real += right->real;
+        else
+            left.real -= right->real;
         return left;
     }
     if (op == '/' || op == '%')
     {
-        if (left.type != RULE_WHOLE || left.whole < 0 || right->whole < 0)
+        if (left.whole < 0 || right->whole < 0)
             return rule_refuse(reader);
         if (right->whole == 0)
         {
@@ -316,20 +332,11 @@ static rule_value rule_arithmetic(rule_reader *reader, char op, rule_value left,
         return left;
     }
     if (op == '*')
-    {
         left.whole *= right->whole;
-        left.real *= right->real;
-    }
     else if (op == '+')
-    {
         left.whole += right->whole;
-        left.real += right->real;
-    }
     else
-    {
         left.whole -= right->whole;
-        left.real -= right->real;
-    }
     return left;
 }
 
@@ -638,6 +645,9 @@ UTEST(rules, a_rule_outside_the_notation_does_not_read)
     ASSERT_FALSE(rule_reads("1.5 % 0.5 == 0.0"));
     ASSERT_FALSE(rule_reads("N >= 1. "));
     ASSERT_TRUE(rule_reads("1.5 / 0.5 == 3.0 && -0.5 < 0.25"));
+    ASSERT_TRUE(rule_reads("(9007199254740991.0 / 9007199254740991.0) * 2048.0 == 2048.0"));
+    ASSERT_TRUE(rule_reads("N == 4 || 1.0 / 0.0 > 0.0"));
+    ASSERT_FALSE(rule_reads("1.0 / 0.0 > 0.0"));
     ASSERT_FALSE(rule_reads("N"));
 }
 
