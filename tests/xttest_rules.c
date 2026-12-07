@@ -798,8 +798,9 @@ UTEST(rules, a_feature_refuses_exactly_the_arguments_its_relation_refuses)
     xtract_context_delete(ctx);
 }
 
-/* Up to four values of a property: its least, the value of the call, and the
- * call's value times 1000 where that is in range */
+/* Up to three values of a parameter: its least, the value of the call, and
+ * one above that for a whole number or 1000 times it for a real, where that
+ * is in range */
 static int rule_property_values(const xtract_argument_descriptor_t *parameter, double value, double *values)
 {
     int count = 0;
@@ -807,6 +808,8 @@ static int rule_property_values(const xtract_argument_descriptor_t *parameter, d
     values[count++] = parameter->min;
     if (value != parameter->min)
         values[count++] = value;
+    if (parameter->type == XTRACT_INT && value + 1.0 <= parameter->max)
+        values[count++] = value + 1.0;
     if (parameter->type != XTRACT_INT && value * 1000.0 <= parameter->max)
         values[count++] = value * 1000.0;
     return count;

@@ -24,7 +24,7 @@
         {"name": "freq_max", "kind": "setting", "type": "float", "unit": "hertz", "min": 0, "default": 20000},
         {"name": "n_filters", "kind": "setting", "type": "int", "min": 2, "default": 13}
       ],
-      "relation": "freq_max > freq_min"
+      "relation": "transform_size % 2 == 0 && freq_max > freq_min"
     },
     {
       "name": "init_gfcc",
@@ -36,7 +36,7 @@
         {"name": "freq_max", "kind": "setting", "type": "float", "unit": "hertz", "min": 0, "default": 20000},
         {"name": "n_filters", "kind": "setting", "type": "int", "min": 2, "default": 13}
       ],
-      "relation": "freq_max > freq_min"
+      "relation": "transform_size % 2 == 0 && freq_max > freq_min"
     },
     {
       "name": "init_bark",
@@ -73,7 +73,7 @@
         {"name": "n_bins", "kind": "setting", "type": "int", "min": 1, "default": 84},
         {"name": "threshold", "kind": "setting", "type": "float", "min": 0, "max": 1, "default": 0.01}
       ],
-      "relation": "fmin * pow(2.0, real(n_bins - 1) / real(bins_per_octave)) * (1.0 + 0.5 / (1.0 / (pow(2.0, 1.0 / real(bins_per_octave)) - 1.0))) < 0.5 * sample_rate && floor(1.0 / (pow(2.0, 1.0 / real(bins_per_octave)) - 1.0) * sample_rate / fmin + 0.5) <= real(transform_size)"
+      "relation": "transform_size % 2 == 0 && fmin * pow(2.0, real(n_bins - 1) / real(bins_per_octave)) * (1.0 + 0.5 / (1.0 / (pow(2.0, 1.0 / real(bins_per_octave)) - 1.0))) < 0.5 * sample_rate && floor(1.0 / (pow(2.0, 1.0 / real(bins_per_octave)) - 1.0) * sample_rate / fmin + 0.5) <= real(transform_size)"
     },
     {
       "name": "last_n_state_new",
