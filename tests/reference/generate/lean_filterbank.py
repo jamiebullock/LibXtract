@@ -894,17 +894,19 @@ def library_gammatone_gains(size, rate, low, high, count):
     factor = constant("4.37")
 
     def erb_rate(hz):
-        return logarithm_of(1 + factor * hz / 1000)
+        return logarithm_of(1 + factor * (hz / 1000))
 
     def hertz(value):
-        return (exponential_of(value) - 1) * 1000 / factor
+        return (exponential_of(value) - 1) / factor * 1000
 
     lowest = erb_rate(Carried(low))
     step = (erb_rate(Carried(high)) - lowest) / (count - 1)
     rows = []
     for n in range(count):
+        # The library takes the least of this and the highest frequency, which moves its value no
+        # further from the exact centre, as that is at most the highest frequency
         centre = hertz(lowest + n * step)
-        bandwidth = constant("24.7") * (factor * centre / 1000 + 1)
+        bandwidth = constant("24.7") * (factor * (centre / 1000) + 1)
         row = []
         for k in range(size // 2):
             hz = Carried(k) / size * rate

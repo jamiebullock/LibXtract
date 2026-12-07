@@ -329,6 +329,37 @@ UTEST(init, gfcc_needs_at_least_two_filters)
     ASSERT_TRUE(builds(xtract_init_gfcc(FB_N, FB_SR, FB_MIN, FB_MAX, 2)));
 }
 
+/* The power response of a gammatone filter at the frequency, by the ERB at
+ * its centre */
+static double gammatone_gain(double hz, double centre, double erb)
+{
+    const double ratio = (hz - centre) / (1.019 * erb);
+
+    return pow(1.0 + ratio * ratio, -4.0);
+}
+
+UTEST(init, gfcc_gains_follow_the_formula_up_to_a_highest_frequency_of_dbl_max)
+{
+    xtract_filterbank *filterbank = xtract_init_gfcc(FB_N, FB_SR, FB_MIN, DBL_MAX, FB_BANDS);
+    const int bin = (int)floor(FB_MIN / FB_SR * FB_N + 0.5);
+    const double hz = (double)bin / FB_N * FB_SR;
+    double spectrum[FB_M] = {0};
+    double log_gains[FB_BANDS];
+    int n, rv;
+
+    ASSERT_TRUE(filterbank != NULL);
+    spectrum[bin] = 1.0;
+    rv = xtract_mel_spectrogram(NULL, spectrum, FB_M, filterbank, log_gains);
+    xtract_free_filterbank(filterbank);
+
+    ASSERT_EQ(rv, XTRACT_SUCCESS);
+    for (n = 0; n < FB_BANDS; n++)
+        ASSERT_TRUE(isfinite(log_gains[n]));
+    CHECK_NEAR(log_gains[0], log(gammatone_gain(hz, FB_MIN, erb_bandwidth(FB_MIN))), 1e-9);
+    /* The ERB at DBL_MAX, 24.7 (4.37 f / 1000 + 1), with f / 1000 taken first */
+    CHECK_NEAR(log_gains[FB_BANDS - 1], log(gammatone_gain(hz, DBL_MAX, 24.7 * (4.37 * (DBL_MAX / 1000.0) + 1.0))), 1e-9);
+}
+
 UTEST(init, mfcc_and_gfcc_need_a_transform_size_that_is_even_and_at_least_2)
 {
     ASSERT_FALSE(builds(xtract_init_mfcc(0, FB_SR, XTRACT_EQUAL_GAIN, FB_MIN, FB_MAX, FB_BANDS)));
