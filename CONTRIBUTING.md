@@ -176,7 +176,13 @@ feature: its `name` and its `default`, the feature that usually provides it.
 `builders` has a record for each function that builds an object: its `name`,
 the `type` of the object and its `parameters`, which are properties and
 settings. A builder also needs the pair of functions in `src/builders.c`
-that call it with an array of values and free what it returns.
+that call it with an array of values and free what it returns. Its
+`relation` is the rule its parameters must meet together, as a feature's is
+for its arguments, and the test
+`rules.a_builder_builds_exactly_where_its_relation_holds` builds each builder
+that states one with every combination of a few values of its parameters in
+their ranges. A builder that states a relation has no parameter named after
+a function of a rule.
 
 A `length` and a `relation` are written in the notation that the
 documentation of `xtract_length_is_accepted()` states, a part of C that the
