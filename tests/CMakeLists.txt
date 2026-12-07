@@ -60,6 +60,7 @@ add_executable(xttest
     xttest_properties.c
     xttest_reference.c
     ${reference_values}
+    xttest_rules.c
     xttest_scalar.c
     xttest_stateful.c
     xttest_util.c
