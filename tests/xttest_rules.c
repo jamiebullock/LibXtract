@@ -19,19 +19,17 @@
 typedef enum rule_type_
 {
     RULE_WHOLE,
-    RULE_REAL,
     RULE_TRUTH,
     RULE_OBJECT
 } rule_type;
 
 /* A truth value is a whole number of 0 or 1. An error is a whole number
- * divided by 0, which && and || absorb when their other side decides */
+ * divided by 0, which && and || absorb when the side before it decides */
 typedef struct rule_value_
 {
     rule_type type;
     int is_error;
     long long whole;
-    double real;
 } rule_value;
 
 typedef struct rule_reader_
@@ -72,21 +70,21 @@ static rule_value rule_or(rule_reader *reader);
 
 static rule_value rule_whole(long long whole)
 {
-    rule_value value = {RULE_WHOLE, 0, whole, 0.0};
+    rule_value value = {RULE_WHOLE, 0, whole};
 
     return value;
 }
 
 static rule_value rule_truth(int truth)
 {
-    rule_value value = {RULE_TRUTH, 0, truth != 0, 0.0};
+    rule_value value = {RULE_TRUTH, 0, truth != 0};
 
     return value;
 }
 
 static rule_value rule_refuse(rule_reader *reader)
 {
-    rule_value value = {RULE_WHOLE, 1, 0, 0.0};
+    rule_value value = {RULE_WHOLE, 1, 0};
 
     reader->refused = 1;
     return value;
@@ -115,16 +113,14 @@ static int rule_take(rule_reader *reader, const char *op)
     return 1;
 }
 
-static int rule_is_number(const rule_value *value)
-{
-    return value->type == RULE_WHOLE || value->type == RULE_REAL;
-}
-
 static long long rule_root(long long n)
 {
-    long long r = (long long)floor(sqrt((double)n) + 0.5);
+    long long r;
 
-    return n >= 1 && r * r == n ? r : 0;
+    if (n < 1 || n > INT_MAX)
+        return 0;
+    r = (long long)floor(sqrt((double)n) + 0.5);
+    return r * r == n ? r : 0;
 }
 
 static rule_value rule_argument(rule_reader *reader, int i)
@@ -139,15 +135,9 @@ static rule_value rule_argument(rule_reader *reader, int i)
     }
     if (argument->type == XTRACT_INT)
         return rule_whole(reader->call->ints[i]);
-    if (argument->is_whole)
-    {
-        if (reader->call->doubles[i] != floor(reader->call->doubles[i]))
-            return rule_refuse(reader);
-        return rule_whole((long long)reader->call->doubles[i]);
-    }
-    value.type = RULE_REAL;
-    value.real = reader->call->doubles[i];
-    return value;
+    if (!argument->is_whole || reader->call->doubles[i] != floor(reader->call->doubles[i]))
+        return rule_refuse(reader);
+    return rule_whole((long long)reader->call->doubles[i]);
 }
 
 static rule_value rule_object_function(rule_reader *reader, const char *function, const rule_value *object)
@@ -248,10 +238,9 @@ static rule_value rule_unary(rule_reader *reader)
     if (rule_take(reader, "-"))
     {
         value = rule_unary(reader);
-        if (!rule_is_number(&value))
+        if (value.type != RULE_WHOLE)
             return rule_refuse(reader);
         value.whole = -value.whole;
-        value.real = -value.real;
         return value;
     }
     if (rule_take(reader, "!"))
@@ -265,11 +254,11 @@ static rule_value rule_unary(rule_reader *reader)
     return rule_primary(reader);
 }
 
-/* Applies an arithmetic operator to two numbers of one type. / and % take
- * whole numbers of at least 0, and / only where it is exact */
+/* Applies an arithmetic operator to two whole numbers. / and % take whole
+ * numbers of at least 0, and / only where it is exact */
 static rule_value rule_arithmetic(rule_reader *reader, char op, rule_value left, const rule_value *right)
 {
-    if (!rule_is_number(&left) || left.type != right->type)
+    if (left.type != RULE_WHOLE || right->type != RULE_WHOLE)
         return rule_refuse(reader);
     if (left.is_error || right->is_error)
     {
@@ -278,7 +267,7 @@ static rule_value rule_arithmetic(rule_reader *reader, char op, rule_value left,
     }
     if (op == '/' || op == '%')
     {
-        if (left.type != RULE_WHOLE || left.whole < 0 || right->whole < 0)
+        if (left.whole < 0 || right->whole < 0)
             return rule_refuse(reader);
         if (right->whole == 0)
         {
@@ -291,20 +280,11 @@ static rule_value rule_arithmetic(rule_reader *reader, char op, rule_value left,
         return left;
     }
     if (op == '*')
-    {
         left.whole *= right->whole;
-        left.real *= right->real;
-    }
     else if (op == '+')
-    {
         left.whole += right->whole;
-        left.real += right->real;
-    }
     else
-    {
         left.whole -= right->whole;
-        left.real -= right->real;
-    }
     return left;
 }
 
@@ -365,10 +345,7 @@ static rule_value rule_compare(rule_reader *reader, const char *op, const rule_v
         value.is_error = 1;
         return value;
     }
-    if (left->type == RULE_REAL)
-        order = (left->real > right->real) - (left->real < right->real);
-    else
-        order = (left->whole > right->whole) - (left->whole < right->whole);
+    order = (left->whole > right->whole) - (left->whole < right->whole);
     if (strcmp(op, "==") == 0)
         return rule_truth(order == 0);
     if (strcmp(op, "!=") == 0)
@@ -426,8 +403,8 @@ static rule_value rule_equality(rule_reader *reader)
     return value;
 }
 
-/* && and || of two truth values. Neither side is skipped, and an error on one
- * side is absorbed when the other side decides */
+/* && and || of two truth values. Neither side is skipped, and an error on the
+ * right is absorbed when the left side decides, as C does not evaluate it */
 static rule_value rule_logic(rule_reader *reader, int is_and, const rule_value *left, const rule_value *right)
 {
     const int decides = is_and ? 0 : 1;
@@ -435,7 +412,7 @@ static rule_value rule_logic(rule_reader *reader, int is_and, const rule_value *
 
     if (left->type != RULE_TRUTH || right->type != RULE_TRUTH)
         return rule_refuse(reader);
-    if ((!left->is_error && left->whole == decides) || (!right->is_error && right->whole == decides))
+    if (!left->is_error && left->whole == decides)
         return rule_truth(decides);
     if (left->is_error || right->is_error)
     {
@@ -443,7 +420,7 @@ static rule_value rule_logic(rule_reader *reader, int is_and, const rule_value *
         value.is_error = 1;
         return value;
     }
-    return rule_truth(!decides);
+    return rule_truth(right->whole);
 }
 
 static rule_value rule_and(rule_reader *reader)
@@ -588,7 +565,8 @@ UTEST(rules, a_rule_outside_the_notation_does_not_read)
     ASSERT_TRUE(rule_reads("N >= 2 && N % 2 == 0"));
     ASSERT_TRUE(rule_reads("!(N < 1) || -N > 0"));
     ASSERT_TRUE(rule_reads("N / 2 == 2 && is_power_of_two(N) == is_square(N)"));
-    ASSERT_TRUE(rule_reads("N >= 1 && (N - 4) % (N - 4) == 0 || N >= 1"));
+    ASSERT_TRUE(rule_reads("N >= 5 && (N - 4) % (N - 4) == 0 || N >= 1"));
+    ASSERT_TRUE(rule_reads("root(-N) == 0 && root(N) == 2"));
 
     ASSERT_FALSE(rule_reads("N ^ 2 == 16"));
     ASSERT_FALSE(rule_reads("N >= 1 ? 1 : 0"));
@@ -598,6 +576,8 @@ UTEST(rules, a_rule_outside_the_notation_does_not_read)
     ASSERT_FALSE(rule_reads("N >= 1, N >= 2"));
     ASSERT_FALSE(rule_reads("N >= 1 && 2"));
     ASSERT_FALSE(rule_reads("0 < N < 8"));
+    ASSERT_FALSE(rule_reads("N >= 1 && (N - 4) % (N - 4) == 0 || N >= 1"));
+    ASSERT_FALSE(rule_reads("(N - 4) % (N - 4) == 0 && N >= 5"));
     ASSERT_FALSE(rule_reads("N / 3 >= 1"));
     ASSERT_FALSE(rule_reads("(N - 8) % 3 == 1"));
     ASSERT_FALSE(rule_reads("N % 0 == 0"));
