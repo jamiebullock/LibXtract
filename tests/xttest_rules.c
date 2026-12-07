@@ -171,8 +171,14 @@ static rule_value rule_call(rule_reader *reader, const char *function)
     {
         if (argument.type != RULE_WHOLE)
             return rule_refuse(reader);
-        if (argument.is_error)
+        if (argument.is_error && function[0] == 'r')
             return argument;
+        if (argument.is_error)
+        {
+            argument = rule_truth(0);
+            argument.is_error = 1;
+            return argument;
+        }
         if (function[0] == 'r')
             return rule_whole(rule_root(argument.whole));
         if (function[3] == 's')
@@ -373,33 +379,23 @@ static const char *rule_take_any(rule_reader *reader, const char *const *ops, si
     return NULL;
 }
 
-static rule_value rule_relation(rule_reader *reader)
+/* One comparison at most: CEL gives the six comparisons one precedence, so a
+ * comparison as a side of another groups otherwise than in C unless it is in
+ * parentheses */
+static rule_value rule_comparison(rule_reader *reader)
 {
-    static const char *const ops[] = {"<=", ">=", "<", ">"};
+    static const char *const ops[] = {"<=", ">=", "==", "!=", "<", ">"};
+    const size_t count = sizeof ops / sizeof ops[0];
     rule_value value = rule_sum(reader);
     rule_value right;
     const char *op;
 
-    while ((op = rule_take_any(reader, ops, sizeof ops / sizeof ops[0])) != NULL)
-    {
-        right = rule_sum(reader);
-        value = rule_compare(reader, op, &value, &right);
-    }
-    return value;
-}
-
-static rule_value rule_equality(rule_reader *reader)
-{
-    static const char *const ops[] = {"==", "!="};
-    rule_value value = rule_relation(reader);
-    rule_value right;
-    const char *op;
-
-    while ((op = rule_take_any(reader, ops, sizeof ops / sizeof ops[0])) != NULL)
-    {
-        right = rule_relation(reader);
-        value = rule_compare(reader, op, &value, &right);
-    }
+    if ((op = rule_take_any(reader, ops, count)) == NULL)
+        return value;
+    right = rule_sum(reader);
+    value = rule_compare(reader, op, &value, &right);
+    if (rule_take_any(reader, ops, count) != NULL)
+        return rule_refuse(reader);
     return value;
 }
 
@@ -425,12 +421,12 @@ static rule_value rule_logic(rule_reader *reader, int is_and, const rule_value *
 
 static rule_value rule_and(rule_reader *reader)
 {
-    rule_value value = rule_equality(reader);
+    rule_value value = rule_comparison(reader);
     rule_value right;
 
     while (rule_take(reader, "&&"))
     {
-        right = rule_equality(reader);
+        right = rule_comparison(reader);
         value = rule_logic(reader, 1, &value, &right);
     }
     return value;
@@ -567,6 +563,8 @@ UTEST(rules, a_rule_outside_the_notation_does_not_read)
     ASSERT_TRUE(rule_reads("N / 2 == 2 && is_power_of_two(N) == is_square(N)"));
     ASSERT_TRUE(rule_reads("N >= 5 && (N - 4) % (N - 4) == 0 || N >= 1"));
     ASSERT_TRUE(rule_reads("root(-N) == 0 && root(N) == 2"));
+    ASSERT_TRUE(rule_reads("N == 4 || is_square(0 / (N - 4)) || is_power_of_two(0 / (N - 4))"));
+    ASSERT_TRUE(rule_reads("(N < 5) == (N > 3)"));
 
     ASSERT_FALSE(rule_reads("N ^ 2 == 16"));
     ASSERT_FALSE(rule_reads("N >= 1 ? 1 : 0"));
@@ -578,6 +576,8 @@ UTEST(rules, a_rule_outside_the_notation_does_not_read)
     ASSERT_FALSE(rule_reads("0 < N < 8"));
     ASSERT_FALSE(rule_reads("N >= 1 && (N - 4) % (N - 4) == 0 || N >= 1"));
     ASSERT_FALSE(rule_reads("(N - 4) % (N - 4) == 0 && N >= 5"));
+    ASSERT_FALSE(rule_reads("N < 5 == N > 3"));
+    ASSERT_FALSE(rule_reads("N == 4 != 0 > 1"));
     ASSERT_FALSE(rule_reads("N / 3 >= 1"));
     ASSERT_FALSE(rule_reads("(N - 8) % 3 == 1"));
     ASSERT_FALSE(rule_reads("N % 0 == 0"));
