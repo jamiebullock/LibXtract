@@ -992,9 +992,10 @@ static int has_record_built_off_its_ends(const int feature, const int parameter,
 }
 
 /* Whether the builder builds an object from the parameters of some record of
- * the feature with the parameter at the value. A least value that it builds
- * from no record's parameters is one that the other parameters exclude, as
- * a highest frequency of 0 Hz is excluded by every lowest frequency */
+ * the feature with the parameter at the value: whether its relation holds
+ * for them, as rules.a_builder_builds_exactly_where_its_relation_holds
+ * checks. freq_max > freq_min refuses a highest frequency of 0 Hz with every
+ * record */
 static int builds_at(const int feature, const xtract_builder_descriptor_t *builder, const int parameter, const double value)
 {
     double parameters[XTTEST_BUILDER_PARAMETERS];
@@ -1019,6 +1020,32 @@ static int builds_at(const int feature, const xtract_builder_descriptor_t *build
         }
     }
     return built;
+}
+
+UTEST(reference, a_builder_builds_at_a_value_only_where_some_record_allows_it)
+{
+    const xtract_function_descriptor_t *descriptor = xtract_descriptor(XTRACT_MFCC);
+    const xtract_builder_descriptor_t *builder = NULL;
+    int i, freq_max = -1, n_filters = -1;
+
+    for (i = 0; i < descriptor->argc; i++)
+    {
+        if (descriptor->argv[i].kind == XTRACT_ARGUMENT_OBJECT)
+            builder = descriptor->argv[i].builder;
+    }
+    ASSERT_TRUE(builder != NULL);
+    for (i = 0; i < builder->argc; i++)
+    {
+        if (strcmp(builder->argv[i].name, "freq_max") == 0)
+            freq_max = i;
+        if (strcmp(builder->argv[i].name, "n_filters") == 0)
+            n_filters = i;
+    }
+    ASSERT_GE(freq_max, 0);
+    ASSERT_GE(n_filters, 0);
+    EXPECT_TRUE(builds_at(XTRACT_MFCC, builder, n_filters, 2.0));
+    EXPECT_FALSE(builds_at(XTRACT_MFCC, builder, n_filters, 1.0));
+    EXPECT_FALSE(builds_at(XTRACT_MFCC, builder, freq_max, 0.0));
 }
 
 UTEST(reference, the_records_of_a_certified_feature_vary_every_setting_of_its_object)
