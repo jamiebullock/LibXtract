@@ -1221,16 +1221,17 @@ UTEST(descriptors, a_builder_gives_what_its_function_gives)
 {
     const xtract_builder_descriptor_t *builder = xtract_descriptor(XTRACT_WINDOWED)->argv[0].builder;
     const double parameters[2] = {8.0, XTRACT_BLACKMAN};
-    double *built = (double *)builder->build(parameters);
-    double *made = xtract_init_window(8, XTRACT_BLACKMAN);
+    xtract_window *built = (xtract_window *)builder->build(parameters);
+    xtract_window *made = xtract_init_window(8, XTRACT_BLACKMAN);
     int i;
 
     ASSERT_STREQ(builder->name, "init_window");
-    ASSERT_EQ(builder->type, XTRACT_FLOATARRAY);
+    ASSERT_EQ(builder->type, XTRACT_WINDOW);
     ASSERT_EQ(builder->argc, 2);
     ASSERT_TRUE(built != NULL && made != NULL);
+    ASSERT_EQ(xtract_window_length(built), 8);
     for (i = 0; i < 8; i++)
-        ASSERT_EQ(built[i], made[i]);
+        ASSERT_EQ(xtract_window_values(built)[i], xtract_window_values(made)[i]);
     builder->release(built);
     xtract_free_window(made);
 }

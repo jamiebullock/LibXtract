@@ -14,6 +14,7 @@
 #include "xtract_filterbank_private.h"
 #include "xtract_matrix_private.h"
 #include "xtract_stateful_private.h"
+#include "xtract_window_private.h"
 
 const xtract_function_descriptor_t *xtract_descriptor(const int feature)
 {
@@ -71,6 +72,11 @@ long long xtract_rule_band_count(const void *kernel)
 long long xtract_rule_kernel_size(const void *kernel)
 {
     return ((const xtract_cqt_kernel *)kernel)->N;
+}
+
+long long xtract_rule_window_length(const void *window)
+{
+    return ((const xtract_window *)window)->N;
 }
 
 long long xtract_rule_capacity(const void *state)

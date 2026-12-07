@@ -89,6 +89,29 @@ public class test {
         coefficients.delete();
         energy.delete();
 
+        System.out.println("Applying a window...");
+
+        SWIGTYPE_p_xtract_window_ window = xtract.xtract_init_window(4, xtract_window_types_.XTRACT_HANN.swigValue());
+        doubleArray frame = new doubleArray(4);
+        doubleArray windowed = new doubleArray(4);
+        for (int i = 0; i < 4; i++) {
+            frame.setitem(i, 1.0);
+        }
+        int applied = xtract.xtract_windowed(null, frame.cast(), 4, xtract.window_to_voidp(window), windowed.cast());
+        int shorter = xtract.xtract_windowed(null, frame.cast(), 3, xtract.window_to_voidp(window), windowed.cast());
+        xtract.xtract_free_window(window);
+
+        System.out.printf("The second windowed value is %.4f%n", windowed.getitem(1));
+
+        if (applied != xtract_return_codes_.XTRACT_SUCCESS.swigValue()
+                || shorter != xtract_return_codes_.XTRACT_BAD_STATE.swigValue()
+                || !(Math.abs(windowed.getitem(1) - 0.75) <= 1e-12)) {
+            System.exit(1);
+        }
+
+        frame.delete();
+        windowed.delete();
+
         System.out.println("Testing stateful functions...");
 
         int N = 4;

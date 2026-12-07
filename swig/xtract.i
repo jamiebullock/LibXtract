@@ -46,6 +46,11 @@
         return (void *)filterbank;
     }
 
+    void *window_to_voidp(xtract_window *window)
+    {
+        return (void *)window;
+    }
+
 %}
 
 %array_class(double, doubleArray);

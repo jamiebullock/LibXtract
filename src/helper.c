@@ -12,19 +12,23 @@
 
 #include "xtract/libxtract.h"
 
+#include "xtract_window_private.h"
+
 int xtract_windowed(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
 {
     int n;
-    const double *window;
+    const xtract_window *window;
 
     if (N < 1 || argv == NULL)
         return XTRACT_ARGUMENT_ERROR;
 
-    n = N;
-    window = (const double *)argv;
+    window = (const xtract_window *)argv;
+    if (window->N != N)
+        return XTRACT_BAD_STATE;
 
+    n = N;
     while (n--)
-        result[n] = data[n] * window[n];
+        result[n] = data[n] * window->values[n];
 
     return XTRACT_SUCCESS;
 }

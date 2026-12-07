@@ -40,11 +40,11 @@ extern "C"
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data a pointer to an array of doubles
-     * \param N the number of elements in the array pointed to by *data, at least 1
-     * \param *argv a pointer to a window function of at least N elements as returned by xtract_init_window(); NULL is an argument error
+     * \param N the number of elements in the array pointed to by *data, the length of the window
+     * \param *argv a pointer to a window from xtract_init_window(), made for N elements; NULL is an argument error
      * \param *result a pointer to the first element an array containing the windowed data
      *
-     * It is up to the caller to generate and free the array containing the window, and to allocate and free memory of size N to hold the data pointed to by *result
+     * It is up to the caller to make and free the window, and to allocate and free memory of size N to hold the data pointed to by *result
      *
      */
     int xtract_windowed(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);

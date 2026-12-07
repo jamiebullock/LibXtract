@@ -1005,7 +1005,7 @@ UTEST(vector, harmonic_spectrum_of_a_windowed_square_wave_has_an_element_for_eve
     };
     const double q = 44100.0 / FRAME, f0 = 20.3 * q;
     xtract_context *ctx = xtract_context_new(FRAME);
-    double *window = xtract_init_window(FRAME, XTRACT_HANN);
+    xtract_window *window = xtract_init_window(FRAME, XTRACT_HANN);
     double frame[FRAME], windowed[FRAME], spectrum[FRAME], harmonics[FRAME];
     double amplitude[BINS], frequency[BINS];
     double spectrum_argv[3] = {q, XTRACT_MAGNITUDE_SPECTRUM, 0.0};
@@ -1690,7 +1690,7 @@ UTEST(scalar, hps_through_xtract_spectrum_finds_the_correct_bin)
     const double q = sr / N;
     const double f0 = 20.0 * q;
     double signal[512], windowed[512], spectrum[512];
-    double *window = xtract_init_window(N, XTRACT_HANN);
+    xtract_window *window = xtract_init_window(N, XTRACT_HANN);
     xtract_context *ctx = xtract_context_new(N);
     double argv[3] = {q, XTRACT_MAGNITUDE_SPECTRUM, 0};
     double result = 0.0;
@@ -1725,7 +1725,7 @@ UTEST(scalar, hps_interpolates_a_fundamental_between_bins)
     const double q = sr / N;
     const double f0 = 20.3 * q;
     double signal[512], windowed[512], spectrum[512];
-    double *window = xtract_init_window(N, XTRACT_HANN);
+    xtract_window *window = xtract_init_window(N, XTRACT_HANN);
     xtract_context *ctx = xtract_context_new(N);
     double argv[3] = {q, XTRACT_MAGNITUDE_SPECTRUM, 0};
     double result = 0.0;

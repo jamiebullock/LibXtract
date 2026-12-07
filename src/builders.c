@@ -90,7 +90,7 @@ void *xtract_build_init_window(const double *parameters)
 
 void xtract_release_init_window(void *object)
 {
-    xtract_free_window((double *)object);
+    xtract_free_window((xtract_window *)object);
 }
 
 void *xtract_build_init_dct(const double *parameters)
