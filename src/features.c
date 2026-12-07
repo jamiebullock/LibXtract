@@ -189,7 +189,7 @@ static const xtract_argument_descriptor_t parameters_init_window[] = {
     {.name = "length", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_LENGTH},
     {.name = "type", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 8, .value_count = 9, .values = values_1, .default_value = 2, .is_whole = XTRACT_TRUE},
 };
-static const xtract_builder_descriptor_t builder_init_window = {"init_window", XTRACT_FLOATARRAY, XTRACT_FALSE, 2, parameters_init_window, xtract_build_init_window, xtract_release_init_window};
+static const xtract_builder_descriptor_t builder_init_window = {"init_window", XTRACT_WINDOW, XTRACT_FALSE, 2, parameters_init_window, xtract_build_init_window, xtract_release_init_window};
 
 static const xtract_argument_descriptor_t parameters_init_dct[] = {
     {.name = "length", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_LENGTH},
@@ -859,7 +859,7 @@ static const xtract_source_t sources_windowed[] = {
     {XTRACT_SOURCE_FORMULATION, 2, authors_windowed_1, 1989, "A new window and comparison to standard windows", "IEEE Transactions on Acoustics, Speech, and Signal Processing 37(2)", "equation 6, the Bartlett-Hann window", "doi:10.1109/29.21693"},
 };
 static const xtract_argument_descriptor_t arguments_windowed[] = {
-    {.name = "window", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FLOATARRAY, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder = &builder_init_window},
+    {.name = "window", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_WINDOW, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder = &builder_init_window},
 };
 
 static const xtract_argument_descriptor_t arguments_smoothed[] = {
@@ -2299,7 +2299,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .sources = sources_windowed,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 1"},
+        .data = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_ANY, 0, NULL, 1, "N == window_length(window)"},
         .argc = 1,
         .argv = arguments_windowed,
         .relation = NULL,
@@ -3564,7 +3564,7 @@ int xtract_length_is_accepted(const int feature, const int N, const void *argv)
     case XTRACT_GAMMATONE_SPECTROGRAM:
         return argv != NULL && (n >= 1LL && 2LL * n == xtract_rule_filterbank_size(argv)) != 0;
     case XTRACT_WINDOWED:
-        return (n >= 1LL) != 0;
+        return argv != NULL && (n == xtract_rule_window_length(argv)) != 0;
     case XTRACT_SMOOTHED:
         return (n >= 1LL) != 0;
     case XTRACT_PEAK:

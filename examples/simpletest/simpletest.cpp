@@ -104,7 +104,7 @@ int main(void)
     double harmonics[BLOCKSIZE] = {0};
     double log_magnitudes[BLOCKSIZE] = {0};
     double lastn[MAVG_COUNT] = {0};
-    double *window = NULL;
+    xtract_window *window = NULL;
     double mfccs[MFCC_FREQ_BANDS] = {0};
     double argd[4] = {0};
     double prev_note = 0.0;

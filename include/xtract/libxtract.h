@@ -95,7 +95,7 @@ extern "C"
      *
      * XTRACT_NO_RESULT: the arguments are valid but the data has no answer, such as a zero amplitude sum, a zero denominator or no periodicity. The result is set to 0.
      *
-     * XTRACT_BAD_STATE: the context the function needs is missing or was created for fewer elements, or the state, kernel or filterbank it is given was created for a different size. The result is left untouched.
+     * XTRACT_BAD_STATE: the context the function needs is missing or was created for fewer elements, or the state, kernel, filterbank or window it is given was created for a different size. The result is left untouched.
      */
     enum xtract_return_codes_
     {
@@ -121,7 +121,8 @@ extern "C"
         XTRACT_FILTERBANK,
         XTRACT_CQT_KERNEL,
         XTRACT_LAST_N_STATE,
-        XTRACT_INTARRAY /* an array of ints that a function of the library fills */
+        XTRACT_INTARRAY, /* an array of ints that a function of the library fills */
+        XTRACT_WINDOW
     } xtract_type_t;
 
     /** \brief Enumeration of units
@@ -511,6 +512,9 @@ extern "C"
      */
     int xtract_init_bark(int N, double sr, int *band_limits);
 
+    /** \brief The window that xtract_windowed() applies, built by xtract_init_window() and freed by xtract_free_window() */
+    typedef struct xtract_window_ xtract_window;
+
     /** \brief Make a window of a given type and return a pointer to it
      *
      * Every window is symmetric: element n of N is the window's value at n / (N - 1) of its length. The windows follow Harris (1978), and the Bartlett-Hann window Ha and Pearce (1989). The Gauss window has a standard deviation of 0.4 of half its length, and the Kaiser window an alpha of 3 pi
@@ -519,13 +523,27 @@ extern "C"
      * \param type: the type of the window as given in the enumeration xtract_window_types_
      * \return a pointer to the window, or NULL if an argument is out of range or allocation fails
      */
-    double *xtract_init_window(const int N, const int type);
+    xtract_window *xtract_init_window(const int N, const int type);
+
+    /** \brief Get the number of values of a window
+     *
+     * \param *window: a pointer to a window as allocated by xtract_init_window()
+     * \return N, the size the window was made for
+     */
+    int xtract_window_length(const xtract_window *window);
+
+    /** \brief Get the values of a window
+     *
+     * \param *window: a pointer to a window as allocated by xtract_init_window()
+     * \return a pointer to the N values of the window, element n being its value at n / (N - 1) of its length, valid until the window is freed
+     */
+    const double *xtract_window_values(const xtract_window *window);
 
     /** \brief Free a window as allocated by xtract_init_window()
      *
      * \param *window: a pointer to a window as allocated by xtract_init_window(), or NULL
      */
-    void xtract_free_window(double *window);
+    void xtract_free_window(xtract_window *window);
 
     /** \brief A function to initialise a cosine table for xtract_dct()
      *
@@ -579,7 +597,7 @@ extern "C"
 
     /** \brief Report whether a feature accepts a number of elements
      *
-     * The rules that descriptors state are written in a part of C that the Common Expression Language (CEL) and TinyExpr read with the same meaning, so that a caller can evaluate one with either: whole numbers, numbers with a decimal point, N, the names of the arguments and of constants of the library, parentheses, calls, - and ! before a value, *, /, %, +, -, <, <=, >, >=, ==, !=, && and ||, with the precedence of C, and with a comparison in parentheses where it is a side of another, since CEL gives the six comparisons one precedence. TinyExpr computes in doubles, so it gives the same value where every value on the way is at most 2^53 in magnitude. A value is a whole number, a real number or a truth value. N, a whole number, a constant and an argument whose values are whole numbers are whole; a number with a point and any other argument of type XTRACT_FLOAT are real. The two sides of an operator have one type: arithmetic and the comparisons take two whole or two real numbers, == and != also truth values, and !, && and || truth values. % takes a whole number of at least 0 and one of at least 1, and / the same, which it divides exactly, or two real numbers, except that a division by 0 may stand on the right of a side that decides the result, false before && and true before ||. Apart from such a division, && and || give the same value when their sides are evaluated in either order and in full. The functions are is_power_of_two(n), is_square(n), whether n is at most INT_MAX and the square of a whole number of at least 1, root(n), that number or 0, and, of an object, filter_count and filterbank_size of a filterbank, band_count and kernel_size of a constant-Q kernel and capacity of the state of xtract_last_n(): the number of filters, the size of the transform, the number of bands, the size of the transform and the capacity that the object was built with
+     * The rules that descriptors state are written in a part of C that the Common Expression Language (CEL) and TinyExpr read with the same meaning, so that a caller can evaluate one with either: whole numbers, numbers with a decimal point, N, the names of the arguments and of constants of the library, parentheses, calls, - and ! before a value, *, /, %, +, -, <, <=, >, >=, ==, !=, && and ||, with the precedence of C, and with a comparison in parentheses where it is a side of another, since CEL gives the six comparisons one precedence. TinyExpr computes in doubles, so it gives the same value where every value on the way is at most 2^53 in magnitude. A value is a whole number, a real number or a truth value. N, a whole number, a constant and an argument whose values are whole numbers are whole; a number with a point and any other argument of type XTRACT_FLOAT are real. The two sides of an operator have one type: arithmetic and the comparisons take two whole or two real numbers, == and != also truth values, and !, && and || truth values. % takes a whole number of at least 0 and one of at least 1, and / the same, which it divides exactly, or two real numbers, except that a division by 0 may stand on the right of a side that decides the result, false before && and true before ||. Apart from such a division, && and || give the same value when their sides are evaluated in either order and in full. The functions are is_power_of_two(n), is_square(n), whether n is at most INT_MAX and the square of a whole number of at least 1, root(n), that number or 0, and, of an object, filter_count and filterbank_size of a filterbank, band_count and kernel_size of a constant-Q kernel, window_length of a window and capacity of the state of xtract_last_n(): the number of filters, the size of the transform, the number of bands, the size of the transform, the length and the capacity that the object was built with
      *
      * \param feature: a feature, as given in the enumeration xtract_features_
      * \param N: the number of elements

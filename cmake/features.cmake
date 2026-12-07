@@ -30,7 +30,7 @@ set(FORMATS spectral spectral_magnitudes spectral_peaks spectral_peaks_magnitude
             spectral_complex chroma_coeffs channels square_matrix grid central_moment_coeffs
             normalised_moment_coeffs single_value)
 set(VALUE_TYPES float int)
-set(OBJECT_TYPES floatarray intarray filterbank cqt_kernel last_n_state)
+set(OBJECT_TYPES floatarray intarray filterbank cqt_kernel last_n_state window)
 set(PROPERTIES length sample_rate transform_size bin_spacing width series levels)
 set(SUBJECTS input source)
 set(PARTS whole first_half from_one_before_the_second_half first_half_from_one)
@@ -53,7 +53,7 @@ set(LAYOUTS_swap subframes)
 # values of a series applies to
 set(CONDITIONS default_arguments no_equal_neighbours no_equal_values values_above_the_threshold)
 set(SERIES_LAYOUTS arbitrary_series audio_samples)
-set(RULE_FUNCTIONS is_power_of_two is_square root filter_count filterbank_size band_count kernel_size capacity)
+set(RULE_FUNCTIONS is_power_of_two is_square root filter_count filterbank_size band_count kernel_size capacity window_length)
 set(MAXARGS 5)
 foreach(list VALUE_TYPES OBJECT_TYPES PROPERTIES SUBJECTS PARTS TAGS LEVELS)
     list(JOIN ${list} ", " ${list}_TEXT)

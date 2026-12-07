@@ -242,16 +242,25 @@ void xtract_free_filterbank(xtract_filterbank *filterbank)
     free(filterbank);
 }
 
-double *xtract_init_window(const int N, const int type)
+xtract_window *xtract_init_window(const int N, const int type)
 {
+    xtract_window *made;
     double *window;
 
     if (N < 2)
         return NULL;
 
+    made = (xtract_window *)malloc(sizeof(xtract_window));
+    if (made == NULL)
+        return NULL;
     window = (double *)calloc((size_t)N, sizeof(double));
     if (window == NULL)
+    {
+        free(made);
         return NULL;
+    }
+    made->N = N;
+    made->values = window;
 
     switch (type)
     {
@@ -283,15 +292,28 @@ double *xtract_init_window(const int N, const int type)
         blackman_harris(window, N);
         break;
     default:
-        free(window);
+        xtract_free_window(made);
         return NULL;
     }
 
-    return window;
+    return made;
 }
 
-void xtract_free_window(double *window)
+int xtract_window_length(const xtract_window *window)
 {
+    return window->N;
+}
+
+const double *xtract_window_values(const xtract_window *window)
+{
+    return window->values;
+}
+
+void xtract_free_window(xtract_window *window)
+{
+    if (window == NULL)
+        return;
+    free(window->values);
     free(window);
 }
 

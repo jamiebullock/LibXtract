@@ -66,6 +66,7 @@ static const struct
     {"filterbank_size", "transform_size"},
     {"band_count", "n_bins"},
     {"kernel_size", "transform_size"},
+    {"window_length", "length"},
     {"capacity", "capacity"},
 };
 

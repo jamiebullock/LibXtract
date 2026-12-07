@@ -10,6 +10,7 @@
 #include "xtract/xtract_vector.h"
 #include "xtract_cqt_private.h"
 #include "xtract_filterbank_private.h"
+#include "xtract_window_private.h"
 
 #include "verify.h"
 
@@ -122,9 +123,32 @@ VECTOR_HARNESS(peak_spectrum, nondet_length(), XTRACT_MAXARGS, 2 * N)
 VECTOR_HARNESS(harmonic_spectrum, nondet_length(), XTRACT_MAXARGS, N)
 VECTOR_HARNESS(log, nondet_length(), XTRACT_MAXARGS, N)
 VECTOR_HARNESS(lpc, nondet_length(), XTRACT_MAXARGS, 2 * at_least_zero(N - 1))
-VECTOR_HARNESS(windowed, nondet_length(), N, N)
 VECTOR_HARNESS(smoothed, nondet_length(), XTRACT_MAXARGS, N)
 VECTOR_HARNESS(chroma, nondet_small_length(), XTRACT_MAXARGS, XTRACT_PITCH_CLASSES)
+
+static xtract_window *nondet_window(void)
+{
+    xtract_window *window = (xtract_window *)malloc(sizeof(xtract_window));
+
+    __CPROVER_assume(window != NULL);
+    window->N = nondet_length();
+    window->values = nondet_doubles(window->N);
+
+    return window;
+}
+
+void verify_windowed(void)
+{
+    const int N = nondet_length();
+    double *data = nondet_doubles(N);
+    xtract_window *window = nondet_window();
+    double *result = nondet_doubles(N);
+
+    (void)xtract_windowed(NULL, data, N, nondet_argv(window), result);
+    xtract_free_window(window);
+    free(data);
+    free(result);
+}
 
 static xtract_cqt_kernel *nondet_cqt_kernel(const int N)
 {

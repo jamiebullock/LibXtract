@@ -6,7 +6,16 @@
 
 /* xtract_window_private.h: declares window generation functions */
 
+#include "xtract/libxtract.h"
+
 #define PI 3.1415926535897931
+
+/** \brief The window xtract_init_window() builds and xtract_windowed() applies: its N values */
+struct xtract_window_
+{
+    int N;
+    double *values;
+};
 
 /** \brief generate a Gaussian window
  *
