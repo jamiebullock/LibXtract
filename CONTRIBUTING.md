@@ -258,7 +258,11 @@ that the table `coverage` in `tests/xttest_reference.c` requires of it,
 and every setting: a record at its least value, unless the relation
 refuses that value with the other arguments of every record, and one at its
 greatest, where it has them, and one at another value off its default, or a
-record at each of its named values. The table gives the typical and the
+record at each of its named values. That holds for every setting of the
+function that builds an object the feature takes as well, with the
+builder's relation and the parameters of the records, and at the greatest
+value on the same terms as at the least: `xtract_init_mfcc` doesn't need a
+record with a highest frequency of 0 Hz. The table gives the typical and the
 large count of each feature, and the reason for each feature that is exempt.
 The tests fail when a record is missing.
 

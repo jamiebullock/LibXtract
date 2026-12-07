@@ -942,3 +942,122 @@ UTEST(reference, the_records_of_a_certified_feature_vary_every_setting)
         }
     }
 }
+
+#define XTTEST_BUILDER_PARAMETERS 8
+
+/* Whether a record of the feature builds its object with the parameter at
+ * the value */
+static int has_record_built_at(const int feature, const int parameter, const double value)
+{
+    int s, r;
+
+    for (s = 0; s < xttest_reference_source_count; s++)
+    {
+        const xttest_reference_source *source = xttest_reference_sources[s];
+
+        for (r = 0; r < source->record_count; r++)
+        {
+            const xttest_reference_record *record = &source->records[r];
+
+            if (record->feature == feature && record->parameters != NULL && record->parameters[parameter] == value)
+                return 1;
+        }
+    }
+    return 0;
+}
+
+/* Whether a record of the feature builds its object with the parameter at a
+ * value that is neither its least, its greatest nor its default */
+static int has_record_built_off_its_ends(const int feature, const int parameter, const xtract_argument_descriptor_t *descriptor)
+{
+    int s, r;
+
+    for (s = 0; s < xttest_reference_source_count; s++)
+    {
+        const xttest_reference_source *source = xttest_reference_sources[s];
+
+        for (r = 0; r < source->record_count; r++)
+        {
+            const xttest_reference_record *record = &source->records[r];
+            double value;
+
+            if (record->feature != feature || record->parameters == NULL)
+                continue;
+            value = record->parameters[parameter];
+            if (value != descriptor->min && value != descriptor->max && value != descriptor->default_value)
+                return 1;
+        }
+    }
+    return 0;
+}
+
+/* Whether the builder builds an object from the parameters of some record of
+ * the feature with the parameter at the value. A least value that it builds
+ * from no record's parameters is one that the other parameters exclude, as
+ * a highest frequency of 0 Hz is excluded by every lowest frequency */
+static int builds_at(const int feature, const xtract_builder_descriptor_t *builder, const int parameter, const double value)
+{
+    double parameters[XTTEST_BUILDER_PARAMETERS];
+    int s, r, built = 0;
+
+    for (s = 0; !built && s < xttest_reference_source_count; s++)
+    {
+        const xttest_reference_source *source = xttest_reference_sources[s];
+
+        for (r = 0; !built && r < source->record_count; r++)
+        {
+            const xttest_reference_record *record = &source->records[r];
+            void *object;
+
+            if (record->feature != feature || record->parameters == NULL)
+                continue;
+            memcpy(parameters, record->parameters, (size_t)builder->argc * sizeof *parameters);
+            parameters[parameter] = value;
+            object = builder->build(parameters);
+            built = object != NULL;
+            builder->release(object);
+        }
+    }
+    return built;
+}
+
+UTEST(reference, the_records_of_a_certified_feature_vary_every_setting_of_its_object)
+{
+    char where[200];
+    int f, i, p, k;
+
+    for (f = 0; f < XTRACT_FEATURES; f++)
+    {
+        const xtract_function_descriptor_t *descriptor = xtract_descriptor(f);
+
+        for (i = 0; coverage[f].required != 0 && i < descriptor->argc; i++)
+        {
+            const xtract_builder_descriptor_t *builder = descriptor->argv[i].builder;
+
+            if (descriptor->argv[i].kind != XTRACT_ARGUMENT_OBJECT || builder == NULL)
+                continue;
+            ASSERT_LE(builder->argc, XTTEST_BUILDER_PARAMETERS);
+            for (p = 0; p < builder->argc; p++)
+            {
+                const xtract_argument_descriptor_t *parameter = &builder->argv[p];
+                const int named = parameter->value_count;
+
+                if (parameter->kind != XTRACT_ARGUMENT_SETTING)
+                    continue;
+                for (k = 0; k < named; k++)
+                {
+                    snprintf(where, sizeof where, "%s has no record whose %s has %s at %s", descriptor->name, builder->name, parameter->name, parameter->values[k] != NULL ? parameter->values[k] : "");
+                    EXPECT_TRUE_MSG(parameter->values[k] == NULL || has_record_built_at(f, p, parameter->min + k), where);
+                }
+                if (named > 0)
+                    continue;
+                snprintf(where, sizeof where, "%s has no record whose %s has %s at its least", descriptor->name, builder->name, parameter->name);
+                EXPECT_TRUE_MSG(parameter->min == XTRACT_UNBOUNDED_MIN || has_record_built_at(f, p, parameter->min) || !builds_at(f, builder, p, parameter->min), where);
+                snprintf(where, sizeof where, "%s has no record whose %s has %s at its greatest", descriptor->name, builder->name, parameter->name);
+                EXPECT_TRUE_MSG(parameter->max == XTRACT_UNBOUNDED_MAX || has_record_built_at(f, p, parameter->max) || !builds_at(f, builder, p, parameter->max), where);
+                snprintf(where, sizeof where, "%s has no record whose %s has %s at another value off its default", descriptor->name, builder->name, parameter->name);
+                EXPECT_TRUE_MSG(has_record_built_off_its_ends(f, p, parameter), where);
+            }
+        }
+    }
+}
