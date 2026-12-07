@@ -1029,6 +1029,82 @@ theorem mel_spectrogram_of_six_filters_at_16000_hz :
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed
     (by decide +kernel)
 
+/-- Two rationals either side of the root that each point of 2 mel filters from 300 Hz
+to 8000 Hz is 700 times one less than. -/
+private def roots_of_2_mel_filters_from_300_hz_to_8000_hz : List (ℚ × ℚ) :=
+  [((2857142857142857142857142857142857142857 / 2000000000000000000000000000000000000000 : ℚ), (7142857142857142857142857142857142857143 / 5000000000000000000000000000000000000000 : ℚ)),
+      ((14690786544328309510360358426095780387799 / 5000000000000000000000000000000000000000 : ℚ), (29381573088656619020720716852191560775599 / 10000000000000000000000000000000000000000 : ℚ)),
+      ((30214689300742479933434461202832402674893 / 5000000000000000000000000000000000000000 : ℚ), (60429378601484959866868922405664805349787 / 10000000000000000000000000000000000000000 : ℚ)),
+      ((24857142857142857142857142857142857142857 / 2000000000000000000000000000000000000000 : ℚ), (62142857142857142857142857142857142857143 / 5000000000000000000000000000000000000000 : ℚ))]
+
+private theorem points_of_2_mel_filters_from_300_hz_to_8000_hz :
+    ∀ i < 2 + 2, FixedNat (melPoint ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) (2 + 1) i)
+      (pointNat roots_of_2_mel_filters_from_300_hz_to_8000_hz i) :=
+  fixedNat_melPoints (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+/-- The integers either side of the energy, at the scale of `Fixed.lean`, that each of 2 mel
+filters of style 0 from 300 Hz to 8000 Hz passes of `thirty_two_powers_for_the_mel_filterbank`, for a transform
+of 64 points at 16000 Hz. -/
+def energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz : List FixedBounds :=
+  [(17884745608501291487997397687040246602724465225, 17884745608501291487997397687040246602727429784),
+    (37491692456356508162277650403456292545802991059, 37491692456356508162277650403456292545806249531)]
+
+theorem energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_0 :
+    Fixed (melEnergy 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2 0
+      (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
+    (energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz.getD 0 (0, 0)) :=
+  fixed_eq (melEnergy_fixed (first := 2) (last := 15) points_of_2_mel_filters_from_300_hz_to_8000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_1 :
+    Fixed (melEnergy 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2 1
+      (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
+    (energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz.getD 1 (0, 0)) :=
+  fixed_eq (melEnergy_fixed (first := 6) (last := 32) points_of_2_mel_filters_from_300_hz_to_8000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed :
+    ∀ n < 2, Fixed (melEnergy 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2 n
+      (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
+    (energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz.getD n (0, 0)) :=
+  below_succ (below_succ below_zero
+    energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_0)
+    energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_1
+
+/-- The integers either side of each log energy of `thirty_two_powers_for_the_mel_filterbank` through the same filters. -/
+def log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz : List FixedBounds :=
+  [(3608367972961898807765001444670651891151414075, 3608367972961898807765001444670651891151650658),
+    (4664775646138828416942658672607463535452961203, 4664775646138828416942658672607463535453085251)]
+
+theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_0 :
+    Fixed ((melSpectrogram 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2
+      (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 0 0)
+    (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz.getD 0 (0, 0)) :=
+  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_1 :
+    Fixed ((melSpectrogram 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2
+      (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 1 0)
+    (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz.getD 1 (0, 0)) :=
+  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed :
+    ∀ n < 2, Fixed ((melSpectrogram 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2
+      (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD n 0)
+    (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz.getD n (0, 0)) :=
+  below_succ (below_succ below_zero
+    log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_0)
+    log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_1
+
+theorem mel_spectrogram_of_two_filters_from_300_hz_at_16000_hz :
+    EachWithin (melSpectrogram 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2
+      (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
+    [((2846500425521231 / 1125899906842624 : ℚ), (1 / 4503599627370496 : ℚ)),
+    ((7359718277732013 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ))] :=
+  melSpectrogram_within (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz) rfl
+    log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed
+    (by decide +kernel)
+
 def mfcc_fixed_cosines_of_52 : List FixedBounds :=
   [(1427247692705959881058285969449495136382746624, 1427247692705959881058285969449495136382746624),
     (1416841450085178781600024585800507777153757308, 1416841450085178781600024585800507777153761289),
@@ -1154,6 +1230,32 @@ theorem mfcc_of_six_filters_at_16000_hz :
     energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed rfl
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed
     (fixedCosines_of_eq mfcc_fixed_cosines_of_24_hold)
+    (by decide +kernel)
+
+def mfcc_fixed_cosines_of_8 : List FixedBounds :=
+  [(1427247692705959881058285969449495136382746624, 1427247692705959881058285969449495136382746624),
+    (1009216521945237994791381332037992686769559421, 1009216521945237994791381332037992686769727743),
+    (-236932, 335982),
+    (-1009216521945237994791381332037992686770097048, -1009216521945237994791381332037992686769050038),
+    (-1427247692705959881058285969449495136383605995, -1427247692705959881058285969449495136381887253),
+    (-1009216521945237994791381332037992686771013117, -1009216521945237994791381332037992686768414125),
+    (-2153774, 1856624),
+    (1009216521945237994791381332037992686766549329, 1009216521945237994791381332037992686772457679)]
+
+set_option maxHeartbeats 0 in
+theorem mfcc_fixed_cosines_of_8_hold :
+    fixedCosines 8 = mfcc_fixed_cosines_of_8 :=
+  by decide +kernel
+
+theorem mfcc_of_two_filters_from_300_hz_at_16000_hz :
+    EachWithin (mfcc 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2
+      (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
+    [((6526359564387237 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
+    ((-589273597366987 / 1125899906842624 : ℚ), (1 / 18014398509481984 : ℚ))] :=
+  mfcc_within (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz) (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz) rfl
+    energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed rfl
+    log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed
+    (fixedCosines_of_eq mfcc_fixed_cosines_of_8_hold)
     (by decide +kernel)
 
 theorem thirty_two_powers_with_one_at_2_to_the_minus_1020_eq :
@@ -1714,6 +1816,44 @@ theorem spectral_subband_centroids_of_six_filters_at_16000_hz :
     ((3049576181677827 / 549755813888 : ℚ), (1 / 2199023255552 : ℚ))] :=
   spectralSubbandCentroids_within (cs := centroids_of_thirty_two_amplitudes_and_bins_at_16000_hz_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz) rfl
     centroids_of_thirty_two_amplitudes_and_bins_at_16000_hz_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed
+    (by decide +kernel)
+
+/-- The integers either side of the centroid, at the scale of `Fixed.lean`, of what each of 2
+mel filters of style 0 from 300 Hz to 8000 Hz passes of `thirty_two_amplitudes_and_bins_at_16000_hz`, for a
+transform of 64 points at 16000 Hz. -/
+def centroids_of_thirty_two_amplitudes_and_bins_at_16000_hz_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz : List FixedBounds :=
+  [(2315327239090163249371944155897595324047852876026, 2315327239090163249371944155897595324048727979570),
+    (6235430252268807496118897567517396518578776794009, 6235430252268807496118897567517396518579788665929)]
+
+theorem centroids_of_thirty_two_amplitudes_and_bins_at_16000_hz_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_0 :
+    Fixed (melCentroid 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2 0
+      (thirty_two_amplitudes_and_bins_at_16000_hz.map (↑) : List ℝ))
+    (centroids_of_thirty_two_amplitudes_and_bins_at_16000_hz_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz.getD 0 (0, 0)) :=
+  melCentroid_fixed (first := 2) (last := 15) points_of_2_mel_filters_from_300_hz_to_8000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem centroids_of_thirty_two_amplitudes_and_bins_at_16000_hz_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_1 :
+    Fixed (melCentroid 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2 1
+      (thirty_two_amplitudes_and_bins_at_16000_hz.map (↑) : List ℝ))
+    (centroids_of_thirty_two_amplitudes_and_bins_at_16000_hz_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz.getD 1 (0, 0)) :=
+  melCentroid_fixed (first := 6) (last := 32) points_of_2_mel_filters_from_300_hz_to_8000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem centroids_of_thirty_two_amplitudes_and_bins_at_16000_hz_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed :
+    ∀ n < 2, Fixed (melCentroid 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2 n
+      (thirty_two_amplitudes_and_bins_at_16000_hz.map (↑) : List ℝ))
+    (centroids_of_thirty_two_amplitudes_and_bins_at_16000_hz_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz.getD n (0, 0)) :=
+  below_succ (below_succ below_zero
+    centroids_of_thirty_two_amplitudes_and_bins_at_16000_hz_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_0)
+    centroids_of_thirty_two_amplitudes_and_bins_at_16000_hz_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_1
+
+theorem spectral_subband_centroids_of_two_filters_from_300_hz_at_16000_hz :
+    EachWithin (spectralSubbandCentroids 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2
+      (thirty_two_amplitudes_and_bins_at_16000_hz.map (↑) : List ℝ))
+    [((7134652897310673 / 4398046511104 : ℚ), (1 / 8796093022208 : ℚ)),
+    ((4803600735593021 / 1099511627776 : ℚ), (1 / 2199023255552 : ℚ))] :=
+  spectralSubbandCentroids_within (cs := centroids_of_thirty_two_amplitudes_and_bins_at_16000_hz_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz) rfl
+    centroids_of_thirty_two_amplitudes_and_bins_at_16000_hz_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed
     (by decide +kernel)
 
 theorem thirty_two_bins_with_one_amplitude_at_2_to_the_minus_1020_eq :
@@ -2358,6 +2498,84 @@ theorem mmbses_of_six_filters_at_16000_hz :
     (ls := log_determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz) rfl rfl
     determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed rfl
     log_determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed
+    (by decide +kernel)
+
+/-- The count of the bins that each of 2 mel filters of style 0 from 300 Hz to
+8000 Hz passes, for a transform of 64 points at 16000 Hz. -/
+def passed_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz : List ℕ :=
+  [13, 26]
+
+/-- The integers either side of the determinant, at the scale of `Fixed.lean`, of what each of
+those filters passes of `thirty_two_complex_bins_for_the_mel_filterbank`. -/
+def determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz : List FixedBounds :=
+  [(235876447009603638223502899754534340177532268, 235876447009603638223502899754534340177747471),
+    (233045711037533422911026316202671840271392564, 233045711037533422911026316202671840271470327)]
+
+theorem determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_0 :
+    melPassed 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2 0 =
+        passed_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz.getD 0 0 ∧
+      Fixed (melDeterminant 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2 0
+        (thirty_two_complex_bins_for_the_mel_filterbank.map (↑) : List ℝ))
+      (determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz.getD 0 (0, 0)) :=
+  melDeterminant_fixed (first := 2) (last := 15) points_of_2_mel_filters_from_300_hz_to_8000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_1 :
+    melPassed 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2 1 =
+        passed_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz.getD 1 0 ∧
+      Fixed (melDeterminant 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2 1
+        (thirty_two_complex_bins_for_the_mel_filterbank.map (↑) : List ℝ))
+      (determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz.getD 1 (0, 0)) :=
+  melDeterminant_fixed (first := 6) (last := 32) points_of_2_mel_filters_from_300_hz_to_8000_hz (by decide +kernel)
+    (by decide +kernel)
+
+theorem determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed :
+    ∀ n < 2, melPassed 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2 n =
+        passed_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz.getD n 0 ∧
+      Fixed (melDeterminant 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2 n
+        (thirty_two_complex_bins_for_the_mel_filterbank.map (↑) : List ℝ))
+      (determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz.getD n (0, 0)) :=
+  below_succ (below_succ below_zero
+    determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_0)
+    determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_1
+
+/-- The integers either side of the logarithm of each of those determinants, taken as at least
+2 to the power -52 of the largest. -/
+def log_determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz : List FixedBounds :=
+  [(-2569324217155199422156695112032276903313858489, -2569324217155199422156695112032276903312556331),
+    (-2586556119692368663696297229400725374721552042, -2586556119692368663696297229400725374721075794)]
+
+theorem log_determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_0 :
+    Fixed (melLogDeterminant 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2 0
+      (thirty_two_complex_bins_for_the_mel_filterbank.map (↑) : List ℝ))
+    (log_determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz.getD 0 (0, 0)) :=
+  melLogDeterminant_fixed_at (cs := passed_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz) (ds := determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz) rfl
+    determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_1 :
+    Fixed (melLogDeterminant 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2 1
+      (thirty_two_complex_bins_for_the_mel_filterbank.map (↑) : List ℝ))
+    (log_determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz.getD 1 (0, 0)) :=
+  melLogDeterminant_fixed_at (cs := passed_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz) (ds := determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz) rfl
+    determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed :
+    ∀ n < 2, Fixed (melLogDeterminant 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2 n
+      (thirty_two_complex_bins_for_the_mel_filterbank.map (↑) : List ℝ))
+    (log_determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz.getD n (0, 0)) :=
+  below_succ (below_succ below_zero
+    log_determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_0)
+    log_determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_1
+
+theorem mmbses_of_two_filters_from_300_hz_at_16000_hz :
+    EachWithin (mmbses 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2
+      (thirty_two_complex_bins_for_the_mel_filterbank.map (↑) : List ℝ))
+    [((1090872905412721 / 562949953421312 : ℚ), (1 / 9007199254740992 : ℚ)),
+    ((8699796094833465 / 4503599627370496 : ℚ), (1 / 9007199254740992 : ℚ))] :=
+  mmbses_within (cs := passed_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz) (ds := determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz)
+    (ls := log_determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz) rfl rfl
+    determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed rfl
+    log_determinants_of_thirty_two_complex_bins_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed
     (by decide +kernel)
 
 theorem thirty_two_complex_bins_with_two_parts_at_2_to_the_minus_507_eq :
@@ -3129,6 +3347,80 @@ theorem gammatone_spectrogram_of_six_filters_at_16000_hz :
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_fixed
     (by decide +kernel)
 
+/-- Two rationals either side of the root that each centre of 2 gammatone filters from
+300 Hz to 8000 Hz is 100000 / 437 times one less than. -/
+private def roots_of_2_gammatone_filters_from_300_hz_to_8000_hz : List (ℚ × ℚ) :=
+  [((2311 / 1000 : ℚ), (2311 / 1000 : ℚ)),
+      ((899 / 25 : ℚ), (899 / 25 : ℚ))]
+
+private theorem centres_of_2_gammatone_filters_from_300_hz_to_8000_hz :
+    ∀ i < 2, FixedNat (gammatoneCentre ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) (2 - 1) i)
+      (centreNat roots_of_2_gammatone_filters_from_300_hz_to_8000_hz i) :=
+  fixedNat_gammatoneCentres (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+/-- The integers either side of the energy, at the scale of `Fixed.lean`, that each of 2
+gammatone filters from 300 Hz to 8000 Hz passes of `thirty_two_powers_for_the_mel_filterbank`, for a transform of
+64 points at 16000 Hz. -/
+def energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz : List FixedBounds :=
+  [(593309849574893817719229811235805907623764814, 593309849574893817719229811235805907623765154),
+    (4237606640424915723954418001621848253848338676, 4237606640424915723954418001621848253848342819)]
+
+theorem energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_0 :
+    Fixed (gammatoneEnergy 64 ((16000 : ℚ) : ℝ) ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2 0
+      (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
+    (energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz.getD 0 (0, 0)) :=
+  fixed_eq (gammatoneEnergy_fixed centres_of_2_gammatone_filters_from_300_hz_to_8000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_1 :
+    Fixed (gammatoneEnergy 64 ((16000 : ℚ) : ℝ) ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2 1
+      (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
+    (energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz.getD 1 (0, 0)) :=
+  fixed_eq (gammatoneEnergy_fixed centres_of_2_gammatone_filters_from_300_hz_to_8000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_fixed :
+    ∀ n < 2, Fixed (gammatoneEnergy 64 ((16000 : ℚ) : ℝ) ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2 n
+      (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
+    (energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz.getD n (0, 0)) :=
+  below_succ (below_succ below_zero
+    energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_0)
+    energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_1
+
+/-- The integers either side of each log energy of `thirty_two_powers_for_the_mel_filterbank` through the same filters. -/
+def log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz : List FixedBounds :=
+  [(-1252818619476954558475201073108486556231687402, -1252818619476954558475201073108486556231686582),
+    (1553203356340658987033937606122477357247765795, 1553203356340658987033937606122477357247767193)]
+
+theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_0 :
+    Fixed ((gammatoneSpectrogram 64 ((16000 : ℚ) : ℝ) ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2
+      (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 0 0)
+    (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz.getD 0 (0, 0)) :=
+  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_1 :
+    Fixed ((gammatoneSpectrogram 64 ((16000 : ℚ) : ℝ) ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2
+      (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 1 0)
+    (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz.getD 1 (0, 0)) :=
+  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
+
+theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_fixed :
+    ∀ n < 2, Fixed ((gammatoneSpectrogram 64 ((16000 : ℚ) : ℝ) ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2
+      (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD n 0)
+    (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz.getD n (0, 0)) :=
+  below_succ (below_succ below_zero
+    log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_0)
+    log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_1
+
+theorem gammatone_spectrogram_of_two_filters_from_300_hz_at_16000_hz :
+    EachWithin (gammatoneSpectrogram 64 ((16000 : ℚ) : ℝ) ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2
+      (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
+    [((-3953198520953315 / 4503599627370496 : ℚ), (1 / 18014398509481984 : ℚ)),
+    ((612630702837603 / 562949953421312 : ℚ), (1 / 9007199254740992 : ℚ))] :=
+  gammatoneSpectrogram_within (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz) rfl
+    log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_fixed
+    (by decide +kernel)
+
 theorem gfcc_at_44100_hz :
     EachWithin (gfcc 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
@@ -3164,6 +3456,17 @@ theorem gfcc_of_six_filters_at_16000_hz :
     energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_fixed rfl
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_fixed
     (fixedCosines_of_eq mfcc_fixed_cosines_of_24_hold)
+    (by decide +kernel)
+
+theorem gfcc_of_two_filters_from_300_hz_at_16000_hz :
+    EachWithin (gfcc 64 ((16000 : ℚ) : ℝ) ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2
+      (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
+    [((3791388406990037 / 18014398509481984 : ℚ), (1 / 72057594037927936 : ℚ)),
+    ((-6260896076259117 / 4503599627370496 : ℚ), (1 / 9007199254740992 : ℚ))] :=
+  gfcc_within (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz) (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz) rfl
+    energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_fixed rfl
+    log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_fixed
+    (fixedCosines_of_eq mfcc_fixed_cosines_of_8_hold)
     (by decide +kernel)
 
 theorem thirty_two_powers_with_one_at_2_to_the_minus_950_eq :

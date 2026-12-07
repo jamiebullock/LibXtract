@@ -81,7 +81,8 @@ Two records have the default settings for a transform of 64 points at
 44100 Hz, one of each style: its bins are 689 Hz apart, so the first filter
 passes no bin and takes the floor, 2 to the power -52 of the largest
 energy. The third has six filters from 0 Hz to 8000 Hz at 16000 Hz, where
-the first filter starts at bin 0. For mel_spectrogram and mfcc the record of
+the first filter starts at bin 0, and the fourth two filters, the fewest the
+builder takes, from 300 Hz to 8000 Hz at 16000 Hz. For mel_spectrogram and mfcc the record of
 equal gain states a count of bins below the typical one, and two spectra of
 the same transform state a threshold. The first has one power above 0, 1 at
 bin 20, which two filters pass, so that the other eleven take the floor. The
@@ -240,6 +241,7 @@ RECORDS = {
     "mel_spectrogram_of_equal_gain_at_44100_hz": (POWERS, 64, 44100, 0, 20, 20000, 13),
     "mel_spectrogram_of_equal_area_at_44100_hz": (POWERS, 64, 44100, 1, 20, 20000, 13),
     "mel_spectrogram_of_six_filters_at_16000_hz": (POWERS, 64, 16000, 1, 0, 8000, 6),
+    "mel_spectrogram_of_two_filters_from_300_hz_at_16000_hz": (POWERS, 64, 16000, 0, 300, 8000, 2),
 }
 # The name of each record of gammatone_spectrogram: its series, and the
 # transform size, sample rate, lowest and highest frequency and count of
@@ -247,16 +249,19 @@ RECORDS = {
 GAMMATONES = {
     "gammatone_spectrogram_at_44100_hz": (POWERS, 64, 44100, 20, 20000, 13),
     "gammatone_spectrogram_of_six_filters_at_16000_hz": (POWERS, 64, 16000, 0, 8000, 6),
+    "gammatone_spectrogram_of_two_filters_from_300_hz_at_16000_hz": (POWERS, 64, 16000, 300, 8000, 2),
 }
 # The records of gfcc, as those of gammatone_spectrogram
 GAMMATONE_CEPSTRA = {
     "gfcc_at_44100_hz": (POWERS, 64, 44100, 20, 20000, 13),
     "gfcc_of_six_filters_at_16000_hz": (POWERS, 64, 16000, 0, 8000, 6),
+    "gfcc_of_two_filters_from_300_hz_at_16000_hz": (POWERS, 64, 16000, 300, 8000, 2),
 }
 # The records of mfcc, as those of mel_spectrogram
 CEPSTRA = {
     "mfcc_of_equal_gain_at_44100_hz": (POWERS, 64, 44100, 0, 20, 20000, 13),
     "mfcc_of_six_filters_at_16000_hz": (POWERS, 64, 16000, 1, 0, 8000, 6),
+    "mfcc_of_two_filters_from_300_hz_at_16000_hz": (POWERS, 64, 16000, 0, 300, 8000, 2),
 }
 # What a record in RECORDS, CEPSTRA, GAMMATONES, GAMMATONE_CEPSTRA, SUBBANDS or
 # ENTROPIES varies from the record of its feature that varies nothing
@@ -318,11 +323,13 @@ SIZED_NAME = "through_40_filters"
 SUBBANDS = {
     "spectral_subband_centroids_of_equal_gain_at_44100_hz": (BINS_AT_44100, 64, 44100, 0, 20, 20000, 13),
     "spectral_subband_centroids_of_six_filters_at_16000_hz": (BINS_AT_16000, 64, 16000, 1, 0, 8000, 6),
+    "spectral_subband_centroids_of_two_filters_from_300_hz_at_16000_hz": (BINS_AT_16000, 64, 16000, 0, 300, 8000, 2),
 }
 # The records of mmbses, as those of mel_spectrogram
 ENTROPIES = {
     "mmbses_of_equal_gain_at_44100_hz": (COMPLEX, 64, 44100, 0, 20, 20000, 13),
     "mmbses_of_six_filters_at_16000_hz": (COMPLEX, 64, 16000, 1, 0, 8000, 6),
+    "mmbses_of_two_filters_from_300_hz_at_16000_hz": (COMPLEX, 64, 16000, 0, 300, 8000, 2),
 }
 # The decimal places of the bounds of a root, and of each gain and energy
 PLACES = 40
