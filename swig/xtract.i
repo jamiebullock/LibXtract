@@ -51,6 +51,11 @@
         return (void *)window;
     }
 
+    void *dct_table_to_voidp(xtract_dct_table *table)
+    {
+        return (void *)table;
+    }
+
 %}
 
 %array_class(double, doubleArray);

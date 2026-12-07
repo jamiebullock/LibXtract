@@ -9,6 +9,7 @@
 #include "xtract/libxtract.h"
 #include "xtract/xtract_vector.h"
 #include "xtract_cqt_private.h"
+#include "xtract_dct_private.h"
 #include "xtract_filterbank_private.h"
 #include "xtract_window_private.h"
 
@@ -35,6 +36,17 @@ static int at_least_zero(const int n)
     return n > 0 ? n : 0;
 }
 
+static xtract_dct_table *nondet_dct_table(const int N)
+{
+    xtract_dct_table *table = (xtract_dct_table *)malloc(sizeof(xtract_dct_table));
+
+    __CPROVER_assume(table != NULL);
+    table->N = N;
+    table->cosines = nondet_doubles(N * N);
+
+    return table;
+}
+
 static xtract_filterbank *nondet_filterbank(void)
 {
     xtract_filterbank *f = (xtract_filterbank *)malloc(sizeof(xtract_filterbank));
@@ -43,7 +55,7 @@ static xtract_filterbank *nondet_filterbank(void)
     f->N = 2 * nondet_between(1, VERIFY_SMALL_N);
     f->n_filters = nondet_between(1, VERIFY_MAX_FILTERS);
     f->gains = nondet_doubles(f->n_filters * (f->N / 2));
-    f->dct_table = nondet_bool() ? NULL : nondet_doubles(f->n_filters * f->n_filters);
+    f->dct_table = nondet_bool() ? NULL : nondet_dct_table(f->n_filters);
 
     return f;
 }
@@ -114,7 +126,6 @@ SPECTRUM_FROM_COMPLEX_HARNESS(phase_spectrum, 0)
         free(result);                                                     \
     }
 
-VECTOR_HARNESS(dct, nondet_length(), N *N, N)
 VECTOR_HARNESS(autocorrelation, nondet_length(), XTRACT_MAXARGS, N)
 VECTOR_HARNESS(autocorrelation_fft, nondet_length(), XTRACT_MAXARGS, N)
 VECTOR_HARNESS(amdf, nondet_length(), XTRACT_MAXARGS, N)
@@ -135,6 +146,19 @@ static xtract_window *nondet_window(void)
     window->values = nondet_doubles(window->N);
 
     return window;
+}
+
+void verify_dct(void)
+{
+    const int N = nondet_length();
+    double *data = nondet_doubles(N);
+    xtract_dct_table *table = nondet_dct_table(nondet_length());
+    double *result = nondet_doubles(N);
+
+    (void)xtract_dct(NULL, data, N, nondet_argv(table), result);
+    xtract_free_dct(table);
+    free(data);
+    free(result);
 }
 
 void verify_windowed(void)

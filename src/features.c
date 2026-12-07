@@ -195,7 +195,7 @@ static const xtract_builder_descriptor_t builder_init_window = {"init_window", X
 static const xtract_argument_descriptor_t parameters_init_dct[] = {
     {.name = "length", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_LENGTH},
 };
-static const xtract_builder_descriptor_t builder_init_dct = {"init_dct", XTRACT_FLOATARRAY, XTRACT_FALSE, 1, parameters_init_dct, NULL, xtract_build_init_dct, xtract_release_init_dct};
+static const xtract_builder_descriptor_t builder_init_dct = {"init_dct", XTRACT_DCT_TABLE, XTRACT_FALSE, 1, parameters_init_dct, NULL, xtract_build_init_dct, xtract_release_init_dct};
 
 static const xtract_argument_descriptor_t parameters_init_cqt[] = {
     {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
@@ -792,7 +792,7 @@ static const xtract_source_t sources_dct[] = {
     {XTRACT_SOURCE_ORIGIN, 3, authors_dct_0, 1974, "Discrete cosine transform", "IEEE Transactions on Computers C-23(1)", "equation 1, without its scale factors", "doi:10.1109/T-C.1974.223784"},
 };
 static const xtract_argument_descriptor_t arguments_dct[] = {
-    {.name = "table", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FLOATARRAY, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder = &builder_init_dct, .is_optional = XTRACT_TRUE},
+    {.name = "table", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_DCT_TABLE, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder = &builder_init_dct, .is_optional = XTRACT_TRUE},
 };
 
 static const xtract_argument_descriptor_t arguments_harmonic_spectrum[] = {

@@ -12,6 +12,7 @@
 
 #include "xtract/libxtract.h"
 #include "xtract_cqt_private.h"
+#include "xtract_dct_private.h"
 #include "xtract_filterbank_private.h"
 #include "xtract_window_private.h"
 #include "xtract_macros_private.h"
@@ -317,29 +318,41 @@ void xtract_free_window(xtract_window *window)
     free(window);
 }
 
-double *xtract_init_dct(const int N)
+xtract_dct_table *xtract_init_dct(const int N)
 {
-    double *table;
+    xtract_dct_table *table;
+    double *cosines;
     int n, m;
 
     if (N <= 0 || (size_t)N > SIZE_MAX / sizeof(double) / (size_t)N)
         return NULL;
 
-    table = (double *)malloc((size_t)N * (size_t)N * sizeof(double));
+    table = (xtract_dct_table *)malloc(sizeof(xtract_dct_table));
     if (table == NULL)
         return NULL;
+    cosines = (double *)malloc((size_t)N * (size_t)N * sizeof(double));
+    if (cosines == NULL)
+    {
+        free(table);
+        return NULL;
+    }
 
     for (n = 0; n < N; ++n)
     {
         for (m = 0; m < N; ++m)
-            table[(size_t)n * (size_t)N + (size_t)m] = xtract_dct_cosine(n, m, N);
+            cosines[(size_t)n * (size_t)N + (size_t)m] = xtract_dct_cosine(n, m, N);
     }
+    table->N = N;
+    table->cosines = cosines;
 
     return table;
 }
 
-void xtract_free_dct(double *table)
+void xtract_free_dct(xtract_dct_table *table)
 {
+    if (table == NULL)
+        return;
+    free(table->cosines);
     free(table);
 }
 

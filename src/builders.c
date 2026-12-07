@@ -105,7 +105,7 @@ void *xtract_build_init_dct(const double *parameters)
 
 void xtract_release_init_dct(void *object)
 {
-    xtract_free_dct((double *)object);
+    xtract_free_dct((xtract_dct_table *)object);
 }
 
 void *xtract_build_init_cqt(const double *parameters)
