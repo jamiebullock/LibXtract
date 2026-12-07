@@ -329,6 +329,25 @@ UTEST(init, gfcc_needs_at_least_two_filters)
     ASSERT_TRUE(builds(xtract_init_gfcc(FB_N, FB_SR, FB_MIN, FB_MAX, 2)));
 }
 
+UTEST(init, gfcc_gains_are_finite_up_to_a_highest_frequency_of_dbl_max)
+{
+    xtract_filterbank *filterbank = xtract_init_gfcc(FB_N, FB_SR, FB_MIN, DBL_MAX, FB_BANDS);
+    double spectrum[FB_M] = {0};
+    double log_gains[FB_BANDS];
+    int n, rv;
+
+    ASSERT_TRUE(filterbank != NULL);
+    spectrum[(int)floor(FB_MIN / FB_SR * FB_N + 0.5)] = 1.0;
+    rv = xtract_mel_spectrogram(NULL, spectrum, FB_M, filterbank, log_gains);
+    xtract_free_filterbank(filterbank);
+
+    ASSERT_EQ(rv, XTRACT_SUCCESS);
+    for (n = 0; n < FB_BANDS; n++)
+        ASSERT_TRUE(isfinite(log_gains[n]));
+    for (n = 1; n < FB_BANDS; n++)
+        ASSERT_GT(log_gains[0], log_gains[n]);
+}
+
 UTEST(init, mfcc_and_gfcc_need_a_transform_size_that_is_even_and_at_least_2)
 {
     ASSERT_FALSE(builds(xtract_init_mfcc(0, FB_SR, XTRACT_EQUAL_GAIN, FB_MIN, FB_MAX, FB_BANDS)));

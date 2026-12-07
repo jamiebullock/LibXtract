@@ -180,12 +180,12 @@ xtract_filterbank *xtract_init_mfcc(const int N, const double sr, const int styl
 
 static double erb_rate_of_hertz(const double hz)
 {
-    return log(1.0 + 4.37 * hz / 1000.0);
+    return log(1.0 + 4.37 * (hz / 1000.0));
 }
 
 static double hertz_of_erb_rate(const double rate)
 {
-    return (exp(rate) - 1.0) * 1000.0 / 4.37;
+    return (exp(rate) - 1.0) / 4.37 * 1000.0;
 }
 
 xtract_filterbank *xtract_init_gfcc(const int N, const double sr, const double freq_min, const double freq_max, const int n_filters)
@@ -207,9 +207,11 @@ xtract_filterbank *xtract_init_gfcc(const int N, const double sr, const double f
 
     for (n = 0; n < n_filters; n++)
     {
-        shape[0] = hertz_of_erb_rate(erb_min + n * erb_step);
+        /* Rounding can carry the last centre past freq_max, and so past DBL_MAX
+         * when freq_max is near it */
+        shape[0] = fmin(hertz_of_erb_rate(erb_min + n * erb_step), freq_max);
         /* ERB bandwidth: B = 24.7 * (4.37 * f / 1000 + 1) */
-        shape[1] = 24.7 * (4.37 * shape[0] / 1000.0 + 1.0);
+        shape[1] = 24.7 * (4.37 * (shape[0] / 1000.0) + 1.0);
         sample_filter(xtract_filter_gains(filterbank, n), N, sr, gammatone_response, shape);
     }
 
