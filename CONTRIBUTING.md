@@ -139,9 +139,12 @@ enumeration:
     only argument of its feature;
   - a `setting` has a `default`. It can list the names of its `values`, and
     `sets` names a property of the result that its value becomes.
-- `relation` is the rule the arguments must meet together beside the range
-  of each, such as `highest == 0.0 || highest > lowest`, and is left out
-  when they need meet nothing together. It reads arguments and not N.
+- `relation` is the rule the arguments must meet beside the range of each,
+  such as `highest == 0.0 || highest > lowest`, and is left out when they
+  need meet nothing more. A range includes both its ends, so an argument
+  that must be above a bound has the bound as its `min` and states the rest
+  in the relation, as `sample_rate > 0.0` does. It reads arguments and not
+  N.
 - `provides` lists the quantities the result is, other than the one that
   has the name of the feature. An entry can give the `part` of the result
   that is the quantity, and the quantity the feature must be `given` as its
@@ -177,8 +180,8 @@ feature: its `name` and its `default`, the feature that usually provides it.
 the `type` of the object and its `parameters`, which are properties and
 settings. A builder also needs the pair of functions in `src/builders.c`
 that call it with an array of values and free what it returns. Its
-`relation` is the rule its parameters must meet together, as a feature's is
-for its arguments, and the test
+`relation` is the rule its parameters must meet beside their ranges, as a
+feature's is for its arguments, and the test
 `rules.a_builder_builds_exactly_where_its_relation_holds` builds each builder
 that states one with every combination of a few values of its parameters in
 their ranges. A builder that states a relation has no parameter named after
@@ -252,11 +255,12 @@ A feature's `validation_level` in `src/features.json` is the highest level
 among the sources that have a record of it, and the tests fail when the two
 differ. The records of a feature of level 3 vary, between them, everything
 that the table `coverage` in `tests/xttest_reference.c` requires of it,
-and every setting: a record at its least value and one at its greatest,
-where it has them, and one at another value off its default, or a record at
-each of its named values. The table gives the typical and the large count
-of each feature, and the reason for each feature that is exempt. The tests
-fail when a record is missing.
+and every setting: a record at its least value, unless the relation
+refuses it there, and one at its greatest, where it has them, and one at
+another value off its default, or a record at each of its named values.
+The table gives the typical and the large count of each feature, and the
+reason for each feature that is exempt. The tests fail when a record is
+missing.
 
 The script that wrote a file of values is in
 `tests/reference/generate`. It is run by hand, and the build and the tests

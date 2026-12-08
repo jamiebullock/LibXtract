@@ -18,34 +18,34 @@
       "type": "filterbank",
       "parameters": [
         {"name": "transform_size", "kind": "property", "property": "transform_size", "type": "int", "min": 2},
-        {"name": "sample_rate", "kind": "property", "property": "sample_rate", "type": "float", "unit": "hertz", "min": 2.2250738585072014e-308},
+        {"name": "sample_rate", "kind": "property", "property": "sample_rate", "type": "float", "unit": "hertz", "min": 0},
         {"name": "style", "kind": "setting", "type": "int", "values": ["equal_gain", "equal_area"], "default": 0},
         {"name": "freq_min", "kind": "setting", "type": "float", "unit": "hertz", "min": 0, "default": 20},
         {"name": "freq_max", "kind": "setting", "type": "float", "unit": "hertz", "min": 0, "default": 20000},
         {"name": "n_filters", "kind": "setting", "type": "int", "min": 2, "default": 13}
       ],
-      "relation": "transform_size % 2 == 0 && freq_max > freq_min"
+      "relation": "sample_rate > 0.0 && transform_size % 2 == 0 && freq_max > freq_min"
     },
     {
       "name": "init_gfcc",
       "type": "filterbank",
       "parameters": [
         {"name": "transform_size", "kind": "property", "property": "transform_size", "type": "int", "min": 2},
-        {"name": "sample_rate", "kind": "property", "property": "sample_rate", "type": "float", "unit": "hertz", "min": 2.2250738585072014e-308},
+        {"name": "sample_rate", "kind": "property", "property": "sample_rate", "type": "float", "unit": "hertz", "min": 0},
         {"name": "freq_min", "kind": "setting", "type": "float", "unit": "hertz", "min": 0, "default": 20},
         {"name": "freq_max", "kind": "setting", "type": "float", "unit": "hertz", "min": 0, "default": 20000},
         {"name": "n_filters", "kind": "setting", "type": "int", "min": 2, "default": 13}
       ],
-      "relation": "transform_size % 2 == 0 && freq_max > freq_min"
+      "relation": "sample_rate > 0.0 && transform_size % 2 == 0 && freq_max > freq_min"
     },
     {
       "name": "init_bark",
       "type": "intarray",
       "parameters": [
         {"name": "transform_size", "kind": "property", "property": "transform_size", "type": "int", "min": 2},
-        {"name": "sample_rate", "kind": "property", "property": "sample_rate", "type": "float", "unit": "hertz", "min": 2.2250738585072014e-308}
+        {"name": "sample_rate", "kind": "property", "property": "sample_rate", "type": "float", "unit": "hertz", "min": 0}
       ],
-      "relation": "floor(20500.0 / sample_rate * real(transform_size) + 0.5) <= 2147483647.0"
+      "relation": "sample_rate > 0.0 && floor(20500.0 / sample_rate * real(transform_size) + 0.5) <= 2147483647.0"
     },
     {
       "name": "init_window",
@@ -67,13 +67,13 @@
       "type": "cqt_kernel",
       "parameters": [
         {"name": "transform_size", "kind": "property", "property": "transform_size", "type": "int", "min": 2},
-        {"name": "sample_rate", "kind": "property", "property": "sample_rate", "type": "float", "unit": "hertz", "min": 2.2250738585072014e-308},
-        {"name": "fmin", "kind": "setting", "type": "float", "unit": "hertz", "min": 2.2250738585072014e-308, "default": 32.7},
+        {"name": "sample_rate", "kind": "property", "property": "sample_rate", "type": "float", "unit": "hertz", "min": 0},
+        {"name": "fmin", "kind": "setting", "type": "float", "unit": "hertz", "min": 0, "default": 32.7},
         {"name": "bins_per_octave", "kind": "setting", "type": "int", "min": 1, "default": 12},
         {"name": "n_bins", "kind": "setting", "type": "int", "min": 1, "default": 84},
         {"name": "threshold", "kind": "setting", "type": "float", "min": 0, "max": 1, "default": 0.01}
       ],
-      "relation": "transform_size % 2 == 0 && fmin * pow(2.0, real(n_bins - 1) / real(bins_per_octave)) * (1.0 + 0.5 / (1.0 / (pow(2.0, 1.0 / real(bins_per_octave)) - 1.0))) < 0.5 * sample_rate && floor(1.0 / (pow(2.0, 1.0 / real(bins_per_octave)) - 1.0) * sample_rate / fmin + 0.5) <= real(transform_size)"
+      "relation": "sample_rate > 0.0 && fmin > 0.0 && transform_size % 2 == 0 && fmin * pow(2.0, real(n_bins - 1) / real(bins_per_octave)) * (1.0 + 0.5 / (1.0 / (pow(2.0, 1.0 / real(bins_per_octave)) - 1.0))) < 0.5 * sample_rate && floor(1.0 / (pow(2.0, 1.0 / real(bins_per_octave)) - 1.0) * sample_rate / fmin + 0.5) <= real(transform_size)"
     },
     {
       "name": "last_n_state_new",
@@ -582,8 +582,9 @@
       "input": {"format": "audio_samples", "unit": "any"},
       "argument_type": "float",
       "arguments": [
-        {"name": "sample_rate", "kind": "property", "property": "sample_rate", "unit": "hertz", "min": 2.2250738585072014e-308}
+        {"name": "sample_rate", "kind": "property", "property": "sample_rate", "unit": "hertz", "min": 0}
       ],
+      "relation": "sample_rate > 0.0",
       "result": {"kind": "scalar", "unit": "hertz", "min": 0}
     },
     {
@@ -596,8 +597,9 @@
       "input": {"format": "audio_samples", "unit": "any"},
       "argument_type": "float",
       "arguments": [
-        {"name": "sample_rate", "kind": "property", "property": "sample_rate", "unit": "hertz", "min": 2.2250738585072014e-308}
+        {"name": "sample_rate", "kind": "property", "property": "sample_rate", "unit": "hertz", "min": 0}
       ],
+      "relation": "sample_rate > 0.0",
       "result": {"kind": "scalar", "unit": "hertz", "min": 0}
     },
     {
@@ -611,8 +613,9 @@
       "input": {"format": "audio_samples", "unit": "any"},
       "argument_type": "float",
       "arguments": [
-        {"name": "sample_rate", "kind": "property", "property": "sample_rate", "unit": "hertz", "min": 2.2250738585072014e-308}
+        {"name": "sample_rate", "kind": "property", "property": "sample_rate", "unit": "hertz", "min": 0}
       ],
+      "relation": "sample_rate > 0.0",
       "result": {"kind": "scalar", "unit": "hertz", "min": 0}
     },
     {
@@ -626,8 +629,9 @@
       "input": {"format": "audio_samples", "unit": "any"},
       "argument_type": "float",
       "arguments": [
-        {"name": "sample_rate", "kind": "property", "property": "sample_rate", "unit": "hertz", "min": 2.2250738585072014e-308}
+        {"name": "sample_rate", "kind": "property", "property": "sample_rate", "unit": "hertz", "min": 0}
       ],
+      "relation": "sample_rate > 0.0",
       "invariance": {"sign": "unchanged", "reversal": "unchanged"},
       "result": {"kind": "scalar", "unit": "hertz", "min": 0}
     },
@@ -688,10 +692,11 @@
       "input": {"format": "arbitrary_series", "unit": "any"},
       "argument_type": "float",
       "arguments": [
-        {"name": "sample_rate", "kind": "property", "property": "sample_rate", "unit": "hertz", "min": 2.2250738585072014e-308},
+        {"name": "sample_rate", "kind": "property", "property": "sample_rate", "unit": "hertz", "min": 0},
         {"name": "start", "kind": "setting", "unit": "none", "min": 0, "max": 1, "default": 0.2},
         {"name": "stop", "kind": "setting", "unit": "none", "min": 0, "max": 1, "default": 0.9}
       ],
+      "relation": "sample_rate > 0.0",
       "result": {"kind": "scalar", "unit": "seconds", "min": 0}
     },
     {
@@ -703,9 +708,10 @@
       "input": {"format": "arbitrary_series", "unit": "any"},
       "argument_type": "float",
       "arguments": [
-        {"name": "sample_rate", "kind": "property", "property": "sample_rate", "unit": "hertz", "min": 2.2250738585072014e-308},
+        {"name": "sample_rate", "kind": "property", "property": "sample_rate", "unit": "hertz", "min": 0},
         {"name": "threshold", "kind": "setting", "unit": "none", "min": 0, "max": 1, "default": 0.4}
       ],
+      "relation": "sample_rate > 0.0",
       "result": {"kind": "scalar", "unit": "seconds", "min": 0}
     },
     {
@@ -780,9 +786,10 @@
       "input": {"format": "spectral_magnitudes", "unit": "any", "accepts": ["bins"]},
       "argument_type": "float",
       "arguments": [
-        {"name": "bin_spacing", "kind": "property", "property": "bin_spacing", "unit": "hertz", "min": 2.2250738585072014e-308},
+        {"name": "bin_spacing", "kind": "property", "property": "bin_spacing", "unit": "hertz", "min": 0},
         {"name": "threshold", "kind": "setting", "unit": "percent", "min": 0, "max": 100, "default": 10}
       ],
+      "relation": "bin_spacing > 0.0",
       "result": {"kind": "vector", "format": "spectral", "unit": "any", "length": "2 * N"}
     },
     {
@@ -1348,9 +1355,10 @@
       "input": {"format": "arbitrary_series", "unit": "any"},
       "argument_type": "float",
       "arguments": [
-        {"name": "sample_rate", "kind": "property", "property": "sample_rate", "unit": "hertz", "min": 2.2250738585072014e-308},
+        {"name": "sample_rate", "kind": "property", "property": "sample_rate", "unit": "hertz", "min": 0},
         {"name": "threshold", "kind": "setting", "unit": "none", "min": 0, "max": 0.9999999999999999, "default": 0.4}
       ],
+      "relation": "sample_rate > 0.0",
       "result": {"kind": "scalar", "unit": "per_second"}
     },
     {
@@ -1466,9 +1474,10 @@
       "argument_type": "float",
       "arguments": [
         {"name": "bands", "kind": "setting", "unit": "none", "min": 1, "default": 5, "whole": true},
-        {"name": "lower_edge", "kind": "setting", "unit": "hertz", "min": 2.2250738585072014e-308, "default": 200},
+        {"name": "lower_edge", "kind": "setting", "unit": "hertz", "min": 0, "default": 200},
         {"name": "fraction", "kind": "setting", "unit": "none", "min": 0, "max": 1, "default": 0.02}
       ],
+      "relation": "lower_edge > 0.0",
       "invariance": {"order": "unchanged"},
       "result": {"kind": "vector", "format": "arbitrary_series", "unit": "none", "length": "bands + 1"}
     },
@@ -1483,11 +1492,11 @@
       "input": {"format": "spectral", "unit": "any", "accepts": ["power_spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [
-        {"name": "tuning", "kind": "setting", "unit": "hertz", "min": 2.2250738585072014e-308, "default": 440},
+        {"name": "tuning", "kind": "setting", "unit": "hertz", "min": 0, "default": 440},
         {"name": "lowest", "kind": "setting", "unit": "hertz", "min": 0, "default": 0},
         {"name": "highest", "kind": "setting", "unit": "hertz", "min": 0, "default": 0}
       ],
-      "relation": "highest == 0.0 || highest > lowest",
+      "relation": "tuning > 0.0 && (highest == 0.0 || highest > lowest)",
       "invariance": {"order": "unchanged"},
       "result": {"kind": "vector", "format": "chroma_coeffs", "unit": "none", "length": "XTRACT_PITCH_CLASSES"}
     },
@@ -1757,10 +1766,11 @@
         {"quantity": "magnitude_bins", "part": "first_half"},
         {"quantity": "magnitude_bins_from_one", "part": "first_half_from_one"}
       ],
+      "relation": "bin_spacing > 0.0",
       "input": {"format": "spectral_complex", "unit": "any", "accepts": ["spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [
-        {"name": "bin_spacing", "kind": "property", "property": "bin_spacing", "unit": "hertz", "min": 2.2250738585072014e-308}
+        {"name": "bin_spacing", "kind": "property", "property": "bin_spacing", "unit": "hertz", "min": 0}
       ],
       "result": {"kind": "vector", "format": "spectral", "unit": "any", "length": "N"}
     },
@@ -1775,10 +1785,11 @@
         {"quantity": "bins", "part": "first_half"},
         {"quantity": "power_bins", "part": "first_half"}
       ],
+      "relation": "bin_spacing > 0.0",
       "input": {"format": "spectral_complex", "unit": "any", "accepts": ["spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [
-        {"name": "bin_spacing", "kind": "property", "property": "bin_spacing", "unit": "hertz", "min": 2.2250738585072014e-308}
+        {"name": "bin_spacing", "kind": "property", "property": "bin_spacing", "unit": "hertz", "min": 0}
       ],
       "result": {"kind": "vector", "format": "spectral", "unit": "any_squared", "length": "N"}
     },
@@ -1792,10 +1803,11 @@
         "coefficients_and_frequencies",
         {"quantity": "bins", "part": "first_half"}
       ],
+      "relation": "bin_spacing > 0.0",
       "input": {"format": "spectral_complex", "unit": "any", "accepts": ["spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [
-        {"name": "bin_spacing", "kind": "property", "property": "bin_spacing", "unit": "hertz", "min": 2.2250738585072014e-308}
+        {"name": "bin_spacing", "kind": "property", "property": "bin_spacing", "unit": "hertz", "min": 0}
       ],
       "invariance": {"level": "unstated"},
       "result": {"kind": "vector", "format": "spectral", "unit": "none", "length": "N"}
@@ -1809,8 +1821,9 @@
       "input": {"format": "spectral_complex", "unit": "any", "accepts": ["spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [
-        {"name": "bin_spacing", "kind": "property", "property": "bin_spacing", "unit": "hertz", "min": 2.2250738585072014e-308}
+        {"name": "bin_spacing", "kind": "property", "property": "bin_spacing", "unit": "hertz", "min": 0}
       ],
+      "relation": "bin_spacing > 0.0",
       "result": {"kind": "vector", "format": "spectral", "unit": "radians", "length": "N"}
     },
     {
@@ -1824,8 +1837,9 @@
       "input": {"format": "arbitrary_series", "unit": "any", "accepts": ["magnitude_bins_from_one"]},
       "argument_type": "float",
       "arguments": [
-        {"name": "lambda", "kind": "setting", "unit": "none", "min": 2.2250738585072014e-308, "default": 1}
+        {"name": "lambda", "kind": "setting", "unit": "none", "min": 0, "default": 1}
       ],
+      "relation": "lambda > 0.0",
       "invariance": {"level": "unstated", "order": "reordered", "reversal": "reversed"},
       "result": {"kind": "vector", "format": "arbitrary_series", "unit": "none", "length": "N"}
     },

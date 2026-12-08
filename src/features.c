@@ -163,28 +163,28 @@ static const char *const values_5[] = {"off", "on"};
 
 static const xtract_argument_descriptor_t parameters_init_mfcc[] = {
     {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
-    {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 2.2250738585072014e-308, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
+    {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
     {.name = "style", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .value_count = 2, .values = values_0, .default_value = 0, .is_whole = XTRACT_TRUE},
     {.name = "freq_min", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 20},
     {.name = "freq_max", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 20000},
     {.name = "n_filters", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .default_value = 13, .is_whole = XTRACT_TRUE},
 };
-static const xtract_builder_descriptor_t builder_init_mfcc = {"init_mfcc", XTRACT_FILTERBANK, XTRACT_FALSE, 6, parameters_init_mfcc, "transform_size % 2 == 0 && freq_max > freq_min", xtract_build_init_mfcc, xtract_release_init_mfcc};
+static const xtract_builder_descriptor_t builder_init_mfcc = {"init_mfcc", XTRACT_FILTERBANK, XTRACT_FALSE, 6, parameters_init_mfcc, "sample_rate > 0.0 && transform_size % 2 == 0 && freq_max > freq_min", xtract_build_init_mfcc, xtract_release_init_mfcc};
 
 static const xtract_argument_descriptor_t parameters_init_gfcc[] = {
     {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
-    {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 2.2250738585072014e-308, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
+    {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
     {.name = "freq_min", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 20},
     {.name = "freq_max", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 20000},
     {.name = "n_filters", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .default_value = 13, .is_whole = XTRACT_TRUE},
 };
-static const xtract_builder_descriptor_t builder_init_gfcc = {"init_gfcc", XTRACT_FILTERBANK, XTRACT_FALSE, 5, parameters_init_gfcc, "transform_size % 2 == 0 && freq_max > freq_min", xtract_build_init_gfcc, xtract_release_init_gfcc};
+static const xtract_builder_descriptor_t builder_init_gfcc = {"init_gfcc", XTRACT_FILTERBANK, XTRACT_FALSE, 5, parameters_init_gfcc, "sample_rate > 0.0 && transform_size % 2 == 0 && freq_max > freq_min", xtract_build_init_gfcc, xtract_release_init_gfcc};
 
 static const xtract_argument_descriptor_t parameters_init_bark[] = {
     {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
-    {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 2.2250738585072014e-308, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
+    {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
 };
-static const xtract_builder_descriptor_t builder_init_bark = {"init_bark", XTRACT_INTARRAY, XTRACT_FALSE, 2, parameters_init_bark, "floor(20500.0 / sample_rate * real(transform_size) + 0.5) <= 2147483647.0", xtract_build_init_bark, xtract_release_init_bark};
+static const xtract_builder_descriptor_t builder_init_bark = {"init_bark", XTRACT_INTARRAY, XTRACT_FALSE, 2, parameters_init_bark, "sample_rate > 0.0 && floor(20500.0 / sample_rate * real(transform_size) + 0.5) <= 2147483647.0", xtract_build_init_bark, xtract_release_init_bark};
 
 static const xtract_argument_descriptor_t parameters_init_window[] = {
     {.name = "length", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_LENGTH},
@@ -199,13 +199,13 @@ static const xtract_builder_descriptor_t builder_init_dct = {"init_dct", XTRACT_
 
 static const xtract_argument_descriptor_t parameters_init_cqt[] = {
     {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
-    {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 2.2250738585072014e-308, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
-    {.name = "fmin", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 2.2250738585072014e-308, .max = XTRACT_UNBOUNDED_MAX, .default_value = 32.700000000000003},
+    {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
+    {.name = "fmin", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 32.700000000000003},
     {.name = "bins_per_octave", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .default_value = 12, .is_whole = XTRACT_TRUE},
     {.name = "n_bins", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .default_value = 84, .is_whole = XTRACT_TRUE},
     {.name = "threshold", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .default_value = 0.01},
 };
-static const xtract_builder_descriptor_t builder_init_cqt = {"init_cqt", XTRACT_CQT_KERNEL, XTRACT_FALSE, 6, parameters_init_cqt, "transform_size % 2 == 0 && fmin * pow(2.0, real(n_bins - 1) / real(bins_per_octave)) * (1.0 + 0.5 / (1.0 / (pow(2.0, 1.0 / real(bins_per_octave)) - 1.0))) < 0.5 * sample_rate && floor(1.0 / (pow(2.0, 1.0 / real(bins_per_octave)) - 1.0) * sample_rate / fmin + 0.5) <= real(transform_size)", xtract_build_init_cqt, xtract_release_init_cqt};
+static const xtract_builder_descriptor_t builder_init_cqt = {"init_cqt", XTRACT_CQT_KERNEL, XTRACT_FALSE, 6, parameters_init_cqt, "sample_rate > 0.0 && fmin > 0.0 && transform_size % 2 == 0 && fmin * pow(2.0, real(n_bins - 1) / real(bins_per_octave)) * (1.0 + 0.5 / (1.0 / (pow(2.0, 1.0 / real(bins_per_octave)) - 1.0))) < 0.5 * sample_rate && floor(1.0 / (pow(2.0, 1.0 / real(bins_per_octave)) - 1.0) * sample_rate / fmin + 0.5) <= real(transform_size)", xtract_build_init_cqt, xtract_release_init_cqt};
 
 static const xtract_argument_descriptor_t parameters_last_n_state_new[] = {
     {.name = "capacity", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_LENGTH},
@@ -692,11 +692,11 @@ static const xtract_argument_descriptor_t arguments_hps[] = {
 };
 
 static const xtract_argument_descriptor_t arguments_f0[] = {
-    {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 2.2250738585072014e-308, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
+    {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
 };
 
 static const xtract_argument_descriptor_t arguments_failsafe_f0[] = {
-    {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 2.2250738585072014e-308, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
+    {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
 };
 
 static const char *const authors_wavelet_f0_0[] = {"Larson", "Maddox"};
@@ -704,7 +704,7 @@ static const xtract_source_t sources_wavelet_f0[] = {
     {XTRACT_SOURCE_ORIGIN, 2, authors_wavelet_f0_0, 2005, "Real-time time-domain pitch tracking using wavelets", "Report, NSF Research Experiences for Undergraduates, Department of Physics, University of Illinois at Urbana-Champaign", "section II, equations 2 and 3, table I and appendix A", NULL},
 };
 static const xtract_argument_descriptor_t arguments_wavelet_f0[] = {
-    {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 2.2250738585072014e-308, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
+    {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
 };
 
 static const char *const authors_mcleod_f0_0[] = {"McLeod", "Wyvill"};
@@ -712,7 +712,7 @@ static const xtract_source_t sources_mcleod_f0[] = {
     {XTRACT_SOURCE_ORIGIN, 2, authors_mcleod_f0_0, 2005, "A smarter way to find pitch", "Proceedings of the International Computer Music Conference, Barcelona", "sections 5 and 6", NULL},
 };
 static const xtract_argument_descriptor_t arguments_mcleod_f0[] = {
-    {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 2.2250738585072014e-308, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
+    {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
 };
 
 static const xtract_argument_descriptor_t arguments_midicent[] = {
@@ -742,13 +742,13 @@ static const xtract_source_t sources_attack_time[] = {
     {XTRACT_SOURCE_FORMULATION, 1, authors_attack_time_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 3.1.2.1", NULL},
 };
 static const xtract_argument_descriptor_t arguments_attack_time[] = {
-    {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 2.2250738585072014e-308, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
+    {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
     {.name = "start", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .default_value = 0.20000000000000001},
     {.name = "stop", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .default_value = 0.90000000000000002},
 };
 
 static const xtract_argument_descriptor_t arguments_decay_time[] = {
-    {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 2.2250738585072014e-308, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
+    {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
     {.name = "threshold", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .default_value = 0.40000000000000002},
 };
 
@@ -771,7 +771,7 @@ static const xtract_source_t sources_peak_spectrum[] = {
     {XTRACT_SOURCE_ORIGIN, 2, authors_peak_spectrum_0, 1987, "PARSHL: an analysis/synthesis program for non-harmonic sounds based on a sinusoidal representation", "Proceedings of the International Computer Music Conference 1987", "section V, page 293", "hdl:2027/spo.bbp2372.1987.042"},
 };
 static const xtract_argument_descriptor_t arguments_peak_spectrum[] = {
-    {.name = "bin_spacing", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 2.2250738585072014e-308, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_BIN_SPACING},
+    {.name = "bin_spacing", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_BIN_SPACING},
     {.name = "threshold", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_PERCENT, .min = 0, .max = 100, .default_value = 10},
 };
 
@@ -1039,7 +1039,7 @@ static const xtract_source_t sources_decay_rate[] = {
     {XTRACT_SOURCE_FORMULATION, 5, authors_decay_rate_1, 2011, "The Timbre Toolbox: extracting audio descriptors from musical signals", "Journal of the Acoustical Society of America 130(5)", "equation 5", "doi:10.1121/1.3642604"},
 };
 static const xtract_argument_descriptor_t arguments_decay_rate[] = {
-    {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 2.2250738585072014e-308, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
+    {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
     {.name = "threshold", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 0.99999999999999989, .default_value = 0.40000000000000002},
 };
 
@@ -1075,7 +1075,7 @@ static const xtract_source_t sources_spectral_contrast[] = {
 };
 static const xtract_argument_descriptor_t arguments_spectral_contrast[] = {
     {.name = "bands", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .default_value = 5, .is_whole = XTRACT_TRUE},
-    {.name = "lower_edge", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 2.2250738585072014e-308, .max = XTRACT_UNBOUNDED_MAX, .default_value = 200},
+    {.name = "lower_edge", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 200},
     {.name = "fraction", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .default_value = 0.02},
 };
 
@@ -1084,7 +1084,7 @@ static const xtract_source_t sources_chroma[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_chroma_0, 1999, "Realtime chord recognition of musical sound: a system using Common Lisp Music", "Proceedings of the International Computer Music Conference 1999", "section 2.2", NULL},
 };
 static const xtract_argument_descriptor_t arguments_chroma[] = {
-    {.name = "tuning", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 2.2250738585072014e-308, .max = XTRACT_UNBOUNDED_MAX, .default_value = 440},
+    {.name = "tuning", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 440},
     {.name = "lowest", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 0},
     {.name = "highest", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 0},
 };
@@ -1196,19 +1196,19 @@ static const xtract_argument_descriptor_t arguments_last_n[] = {
 };
 
 static const xtract_argument_descriptor_t arguments_magnitude_spectrum[] = {
-    {.name = "bin_spacing", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 2.2250738585072014e-308, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_BIN_SPACING},
+    {.name = "bin_spacing", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_BIN_SPACING},
 };
 
 static const xtract_argument_descriptor_t arguments_power_spectrum[] = {
-    {.name = "bin_spacing", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 2.2250738585072014e-308, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_BIN_SPACING},
+    {.name = "bin_spacing", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_BIN_SPACING},
 };
 
 static const xtract_argument_descriptor_t arguments_log_spectrum[] = {
-    {.name = "bin_spacing", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 2.2250738585072014e-308, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_BIN_SPACING},
+    {.name = "bin_spacing", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_BIN_SPACING},
 };
 
 static const xtract_argument_descriptor_t arguments_phase_spectrum[] = {
-    {.name = "bin_spacing", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 2.2250738585072014e-308, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_BIN_SPACING},
+    {.name = "bin_spacing", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_BIN_SPACING},
 };
 
 static const char *const authors_log_0[] = {"Boeck", "Krebs", "Schedl"};
@@ -1216,7 +1216,7 @@ static const xtract_source_t sources_log[] = {
     {XTRACT_SOURCE_ORIGIN, 3, authors_log_0, 2012, "Evaluating the online capabilities of onset detection methods", "Proceedings of the 13th International Society for Music Information Retrieval Conference", "equation 1", "doi:10.5281/zenodo.1416036"},
 };
 static const xtract_argument_descriptor_t arguments_log[] = {
-    {.name = "lambda", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 2.2250738585072014e-308, .max = XTRACT_UNBOUNDED_MAX, .default_value = 1},
+    {.name = "lambda", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 1},
 };
 
 const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
@@ -1861,7 +1861,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .data = {XTRACT_AUDIO_SAMPLES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 1"},
         .argc = 1,
         .argv = arguments_f0,
-        .relation = NULL,
+        .relation = "sample_rate > 0.0",
         .is_scalar = XTRACT_TRUE,
         .is_delta = XTRACT_FALSE,
         .result = {.scalar = {0, XTRACT_UNBOUNDED_MAX, XTRACT_HERTZ}},
@@ -1878,7 +1878,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .data = {XTRACT_AUDIO_SAMPLES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 1"},
         .argc = 1,
         .argv = arguments_failsafe_f0,
-        .relation = NULL,
+        .relation = "sample_rate > 0.0",
         .is_scalar = XTRACT_TRUE,
         .is_delta = XTRACT_FALSE,
         .result = {.scalar = {0, XTRACT_UNBOUNDED_MAX, XTRACT_HERTZ}},
@@ -1895,7 +1895,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .data = {XTRACT_AUDIO_SAMPLES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 1"},
         .argc = 1,
         .argv = arguments_wavelet_f0,
-        .relation = NULL,
+        .relation = "sample_rate > 0.0",
         .is_scalar = XTRACT_TRUE,
         .is_delta = XTRACT_FALSE,
         .result = {.scalar = {0, XTRACT_UNBOUNDED_MAX, XTRACT_HERTZ}},
@@ -1912,7 +1912,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .data = {XTRACT_AUDIO_SAMPLES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 1"},
         .argc = 1,
         .argv = arguments_mcleod_f0,
-        .relation = NULL,
+        .relation = "sample_rate > 0.0",
         .is_scalar = XTRACT_TRUE,
         .is_delta = XTRACT_FALSE,
         .result = {.scalar = {0, XTRACT_UNBOUNDED_MAX, XTRACT_HERTZ}},
@@ -1980,7 +1980,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .data = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 1"},
         .argc = 3,
         .argv = arguments_attack_time,
-        .relation = NULL,
+        .relation = "sample_rate > 0.0",
         .is_scalar = XTRACT_TRUE,
         .is_delta = XTRACT_FALSE,
         .result = {.scalar = {0, XTRACT_UNBOUNDED_MAX, XTRACT_SECONDS}},
@@ -1997,7 +1997,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .data = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 1"},
         .argc = 2,
         .argv = arguments_decay_time,
-        .relation = NULL,
+        .relation = "sample_rate > 0.0",
         .is_scalar = XTRACT_TRUE,
         .is_delta = XTRACT_FALSE,
         .result = {.scalar = {0, XTRACT_UNBOUNDED_MAX, XTRACT_SECONDS}},
@@ -2099,7 +2099,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .data = {XTRACT_SPECTRAL_MAGNITUDES, XTRACT_UNIT_ANY, 1, accepted_peak_spectrum, 1, "N >= 1"},
         .argc = 2,
         .argv = arguments_peak_spectrum,
-        .relation = NULL,
+        .relation = "bin_spacing > 0.0",
         .is_scalar = XTRACT_FALSE,
         .is_delta = XTRACT_FALSE,
         .result = {.vector = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, "2 * N"}},
@@ -2796,7 +2796,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .data = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 1"},
         .argc = 2,
         .argv = arguments_decay_rate,
-        .relation = NULL,
+        .relation = "sample_rate > 0.0",
         .is_scalar = XTRACT_TRUE,
         .is_delta = XTRACT_FALSE,
         .result = {.scalar = {XTRACT_UNBOUNDED_MIN, XTRACT_UNBOUNDED_MAX, XTRACT_PER_SECOND}},
@@ -2966,7 +2966,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, 1, accepted_spectral_contrast, 1, "N >= 2 && N % 2 == 0"},
         .argc = 3,
         .argv = arguments_spectral_contrast,
-        .relation = NULL,
+        .relation = "lower_edge > 0.0",
         .is_scalar = XTRACT_FALSE,
         .is_delta = XTRACT_FALSE,
         .result = {.vector = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_NONE, "bands + 1"}},
@@ -2983,7 +2983,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, 1, accepted_chroma, 1, "N >= 2 && N % 2 == 0"},
         .argc = 3,
         .argv = arguments_chroma,
-        .relation = "highest == 0.0 || highest > lowest",
+        .relation = "tuning > 0.0 && (highest == 0.0 || highest > lowest)",
         .is_scalar = XTRACT_FALSE,
         .is_delta = XTRACT_FALSE,
         .result = {.vector = {XTRACT_CHROMA_COEFFS, XTRACT_UNIT_NONE, "XTRACT_PITCH_CLASSES"}},
@@ -3340,7 +3340,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .data = {XTRACT_SPECTRAL_COMPLEX, XTRACT_UNIT_ANY, 1, accepted_magnitude_spectrum, 1, "N >= 2 && N % 2 == 0"},
         .argc = 1,
         .argv = arguments_magnitude_spectrum,
-        .relation = NULL,
+        .relation = "bin_spacing > 0.0",
         .is_scalar = XTRACT_FALSE,
         .is_delta = XTRACT_FALSE,
         .result = {.vector = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, "N"}},
@@ -3357,7 +3357,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .data = {XTRACT_SPECTRAL_COMPLEX, XTRACT_UNIT_ANY, 1, accepted_power_spectrum, 1, "N >= 2 && N % 2 == 0"},
         .argc = 1,
         .argv = arguments_power_spectrum,
-        .relation = NULL,
+        .relation = "bin_spacing > 0.0",
         .is_scalar = XTRACT_FALSE,
         .is_delta = XTRACT_FALSE,
         .result = {.vector = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY_SQUARED, "N"}},
@@ -3374,7 +3374,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .data = {XTRACT_SPECTRAL_COMPLEX, XTRACT_UNIT_ANY, 1, accepted_log_spectrum, 1, "N >= 2 && N % 2 == 0"},
         .argc = 1,
         .argv = arguments_log_spectrum,
-        .relation = NULL,
+        .relation = "bin_spacing > 0.0",
         .is_scalar = XTRACT_FALSE,
         .is_delta = XTRACT_FALSE,
         .result = {.vector = {XTRACT_SPECTRAL, XTRACT_UNIT_NONE, "N"}},
@@ -3391,7 +3391,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .data = {XTRACT_SPECTRAL_COMPLEX, XTRACT_UNIT_ANY, 1, accepted_phase_spectrum, 1, "N >= 2 && N % 2 == 0"},
         .argc = 1,
         .argv = arguments_phase_spectrum,
-        .relation = NULL,
+        .relation = "bin_spacing > 0.0",
         .is_scalar = XTRACT_FALSE,
         .is_delta = XTRACT_FALSE,
         .result = {.vector = {XTRACT_SPECTRAL, XTRACT_RADIANS, "N"}},
@@ -3408,7 +3408,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .data = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_ANY, 1, accepted_log, 1, "N >= 1"},
         .argc = 1,
         .argv = arguments_log,
-        .relation = NULL,
+        .relation = "lambda > 0.0",
         .is_scalar = XTRACT_FALSE,
         .is_delta = XTRACT_FALSE,
         .result = {.vector = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_NONE, "N"}},
@@ -3707,8 +3707,36 @@ int xtract_arguments_are_accepted(const int feature, const void *argv)
 {
     switch (feature)
     {
+    case XTRACT_F0:
+        return argv != NULL && (((const double *)argv)[0] > 0.0) != 0;
+    case XTRACT_FAILSAFE_F0:
+        return argv != NULL && (((const double *)argv)[0] > 0.0) != 0;
+    case XTRACT_WAVELET_F0:
+        return argv != NULL && (((const double *)argv)[0] > 0.0) != 0;
+    case XTRACT_MCLEOD_F0:
+        return argv != NULL && (((const double *)argv)[0] > 0.0) != 0;
+    case XTRACT_ATTACK_TIME:
+        return argv != NULL && (((const double *)argv)[0] > 0.0) != 0;
+    case XTRACT_DECAY_TIME:
+        return argv != NULL && (((const double *)argv)[0] > 0.0) != 0;
+    case XTRACT_PEAK_SPECTRUM:
+        return argv != NULL && (((const double *)argv)[0] > 0.0) != 0;
+    case XTRACT_DECAY_RATE:
+        return argv != NULL && (((const double *)argv)[0] > 0.0) != 0;
+    case XTRACT_SPECTRAL_CONTRAST:
+        return argv != NULL && (((const double *)argv)[1] > 0.0) != 0;
     case XTRACT_CHROMA:
-        return argv != NULL && (((const double *)argv)[2] == 0.0 || ((const double *)argv)[2] > ((const double *)argv)[1]) != 0;
+        return argv != NULL && (((const double *)argv)[0] > 0.0 && (((const double *)argv)[2] == 0.0 || ((const double *)argv)[2] > ((const double *)argv)[1])) != 0;
+    case XTRACT_MAGNITUDE_SPECTRUM:
+        return argv != NULL && (((const double *)argv)[0] > 0.0) != 0;
+    case XTRACT_POWER_SPECTRUM:
+        return argv != NULL && (((const double *)argv)[0] > 0.0) != 0;
+    case XTRACT_LOG_SPECTRUM:
+        return argv != NULL && (((const double *)argv)[0] > 0.0) != 0;
+    case XTRACT_PHASE_SPECTRUM:
+        return argv != NULL && (((const double *)argv)[0] > 0.0) != 0;
+    case XTRACT_LOG:
+        return argv != NULL && (((const double *)argv)[0] > 0.0) != 0;
     default:
         return feature >= 0 && feature < XTRACT_FEATURES;
     }
