@@ -380,8 +380,9 @@ UTEST(descriptors, argv_ranges_match_the_functions)
     ASSERT_EQ(xtract_descriptor(XTRACT_CREST)->argv[1].min, XTRACT_UNBOUNDED_MIN);
     ASSERT_EQ(xtract_descriptor(XTRACT_NOISINESS)->argv[0].max, XTRACT_UNBOUNDED_MAX);
 
-    ASSERT_EQ(xtract_descriptor(XTRACT_F0)->argv[0].min, DBL_MIN);
-    ASSERT_EQ(xtract_descriptor(XTRACT_MCLEOD_F0)->argv[0].min, DBL_MIN);
+    ASSERT_EQ(xtract_descriptor(XTRACT_F0)->argv[0].min, 0.0);
+    ASSERT_STREQ(xtract_descriptor(XTRACT_F0)->relation, "sample_rate > 0.0");
+    ASSERT_EQ(xtract_descriptor(XTRACT_MCLEOD_F0)->argv[0].min, 0.0);
     CHECK_REL(xtract_descriptor(XTRACT_MIDICENT)->argv[0].min, 0.0, EPSILON);
     ASSERT_EQ(xtract_descriptor(XTRACT_MIDICENT)->argv[0].max, XTRACT_UNBOUNDED_MAX);
     ASSERT_EQ(xtract_descriptor(XTRACT_MIDICENT)->argv[0].unit, XTRACT_HERTZ);
@@ -406,7 +407,8 @@ UTEST(descriptors, argv_ranges_match_the_functions)
         const xtract_function_descriptor_t *derived = xtract_descriptor(XTRACT_MAGNITUDE_SPECTRUM + i);
 
         ASSERT_EQ_MSG(derived->argc, 1, derived->name);
-        ASSERT_EQ_MSG(derived->argv[0].min, DBL_MIN, derived->name);
+        ASSERT_EQ_MSG(derived->argv[0].min, 0.0, derived->name);
+        ASSERT_STREQ(derived->relation, "bin_spacing > 0.0");
         ASSERT_EQ_MSG(derived->argv[0].max, XTRACT_UNBOUNDED_MAX, derived->name);
         ASSERT_EQ_MSG(derived->argv[0].data_property, XTRACT_PROPERTY_BIN_SPACING, derived->name);
     }
@@ -901,11 +903,9 @@ UTEST(descriptors, appended_features_are_fully_described)
     CHECK_REL(xtract_descriptor(XTRACT_CHROMA)->argv[0].default_value, 440.0, EPSILON);
     CHECK_NEAR(xtract_descriptor(XTRACT_CHROMA)->argv[1].default_value, 0.0, EPSILON);
     CHECK_NEAR(xtract_descriptor(XTRACT_CHROMA)->argv[2].default_value, 0.0, EPSILON);
-    ASSERT_EQ(xtract_descriptor(XTRACT_CHROMA)->argv[0].min, DBL_MIN);
-    ASSERT_EQ(xtract_descriptor(XTRACT_CHROMA)->argv[1].min, 0.0);
-    ASSERT_EQ(xtract_descriptor(XTRACT_CHROMA)->argv[2].min, 0.0);
     for (i = 0; i < 3; i++)
     {
+        ASSERT_EQ(xtract_descriptor(XTRACT_CHROMA)->argv[i].min, 0.0);
         ASSERT_EQ(xtract_descriptor(XTRACT_CHROMA)->argv[i].max, XTRACT_UNBOUNDED_MAX);
         ASSERT_EQ(xtract_descriptor(XTRACT_CHROMA)->argv[i].unit, XTRACT_HERTZ);
     }
@@ -1824,14 +1824,16 @@ UTEST(descriptors, every_feature_conforms_to_its_descriptor)
             if (!conf_bounds_checkable(d, i))
                 continue;
             /* A value outside the range is refused. A setting at either
-             * end of its range is taken; a property or a result at the end
-             * of its range may not be that of the data given */
+             * end of its range is taken where the relation holds; a
+             * property or a result at the end of its range may not be that
+             * of the data given */
             if (argument->min != XTRACT_UNBOUNDED_MIN)
             {
                 conf_set(d, &call, i, argument->min - 1.0);
                 ASSERT_EQ_MSG(conf_call(f, ctx, call.data.values, N, call.argv, call.result), XTRACT_ARGUMENT_ERROR, d->name);
                 conf_set(d, &call, i, argument->min);
-                if (argument->kind == XTRACT_ARGUMENT_SETTING && conf_is_taken(argument, argument->min))
+                if (argument->kind == XTRACT_ARGUMENT_SETTING && conf_is_taken(argument, argument->min) &&
+                    xtract_arguments_are_accepted(f, call.argv))
                     ASSERT_NE_MSG(conf_call(f, ctx, call.data.values, N, call.argv, call.result), XTRACT_ARGUMENT_ERROR, d->name);
             }
             if (argument->max != XTRACT_UNBOUNDED_MAX)
@@ -1839,7 +1841,8 @@ UTEST(descriptors, every_feature_conforms_to_its_descriptor)
                 conf_set(d, &call, i, argument->max + 1.0);
                 ASSERT_EQ_MSG(conf_call(f, ctx, call.data.values, N, call.argv, call.result), XTRACT_ARGUMENT_ERROR, d->name);
                 conf_set(d, &call, i, argument->max);
-                if (argument->kind == XTRACT_ARGUMENT_SETTING && conf_is_taken(argument, argument->max))
+                if (argument->kind == XTRACT_ARGUMENT_SETTING && conf_is_taken(argument, argument->max) &&
+                    xtract_arguments_are_accepted(f, call.argv))
                     ASSERT_NE_MSG(conf_call(f, ctx, call.data.values, N, call.argv, call.result), XTRACT_ARGUMENT_ERROR, d->name);
             }
             conf_set(d, &call, i, value);

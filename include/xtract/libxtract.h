@@ -321,7 +321,7 @@ extern "C"
         xtract_bool_t is_per_stream;                    /**< the object is the state of one stream of data, which the feature changes; any other object can be shared */
         int argc;                                       /**< the number of parameters the function takes */
         const struct xtract_argument_descriptor_ *argv; /**< the parameters of the function in order, each a property or a setting */
-        const char *relation;                           /**< what the parameters must meet together beside the range of each: an expression in the names of the parameters that is true for them, in the notation xtract_length_is_accepted() states, or NULL when they need meet nothing together. The function builds no object from parameters that do not meet it */
+        const char *relation;                           /**< what the parameters must meet beside the range of each: an expression in the names of the parameters that is true for them, in the notation xtract_length_is_accepted() states, or NULL when they need meet nothing more. The function builds no object from parameters that do not meet it */
 
         void *(*build)(const double *parameters); /**< calls the function with the argc values of parameters, one for each parameter in order. Returns the object, or NULL if a value is out of range, a value for a parameter of type XTRACT_INT is not a whole number, or allocation fails */
         void (*release)(void *object);            /**< frees an object that build returned; NULL is allowed */
@@ -337,8 +337,8 @@ extern "C"
         xtract_argument_kind_t kind; /**< where its value comes from */
         xtract_type_t type;          /**< the type of the element of argv that holds it, or of the object argv points to */
         xtract_unit_t unit;          /**< the unit of its value */
-        double min;                  /**< the least value, or XTRACT_UNBOUNDED_MIN when it has no lower bound */
-        double max;                  /**< the greatest value, or XTRACT_UNBOUNDED_MAX when it has no upper bound */
+        double min;                  /**< the least value of its range, or XTRACT_UNBOUNDED_MIN when it has no lower bound. The range includes both its ends, and a relation can refuse values in it */
+        double max;                  /**< the greatest value of its range, or XTRACT_UNBOUNDED_MAX when it has no upper bound */
 
         const xtract_quantity_t *accepts; /**< what the argument accepts. Its providers are where the value usually comes from: the function takes any value in the range */
         xtract_subject_t subject;         /**< the data that the result is the result of */
@@ -383,7 +383,7 @@ extern "C"
 
         int argc;                                 /**< the number of arguments */
         const xtract_argument_descriptor_t *argv; /**< one record for each argument in order, or NULL when argc is 0 */
-        const char *relation;                     /**< what the arguments must meet together beside the range of each: an expression in the names of the arguments that is true for them, in the notation xtract_length_is_accepted() states, as xtract_arguments_are_accepted() evaluates it, or NULL when the arguments need meet nothing together */
+        const char *relation;                     /**< what the arguments must meet beside the range of each: an expression in the names of the arguments that is true for them, in the notation xtract_length_is_accepted() states, as xtract_arguments_are_accepted() evaluates it, or NULL when the arguments need meet nothing more */
 
         xtract_bool_t is_scalar; /**< the result is one value, described by result.scalar; otherwise an array, described by result.vector */
         xtract_bool_t is_delta;  /**< the feature is declared in xtract_delta.h */

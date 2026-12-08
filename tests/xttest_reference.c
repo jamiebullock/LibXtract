@@ -13,6 +13,7 @@
 
 #include "xtract/libxtract.h"
 
+#include "xttest_driver.h"
 #include "xttest_reference.h"
 
 static int values_length(const xttest_reference_values *values)
@@ -405,6 +406,28 @@ static double argument_value(const xttest_reference_record *record, const int i)
     if (xtract_descriptor(record->feature)->argv[i].type == XTRACT_INT)
         return (double)((const int *)record->arguments)[i];
     return ((const double *)record->arguments)[i];
+}
+
+/* Whether the feature's relation refuses the arguments of the record with
+ * argument i at its least. A least value that the relation refuses with the
+ * arguments of every record doesn't need a record */
+static int refuses_the_least(const xttest_reference_record *record, const int i)
+{
+    const xtract_function_descriptor_t *descriptor = xtract_descriptor(record->feature);
+    double doubles[XTTEST_DRIVER_PARAMETERS];
+    int ints[XTTEST_DRIVER_PARAMETERS];
+    int k;
+
+    for (k = 0; k < descriptor->argc; k++)
+    {
+        if (descriptor->argv[k].type == XTRACT_INT)
+            ints[k] = k == i ? (int)descriptor->argv[i].min : ((const int *)record->arguments)[k];
+        else
+            doubles[k] = k == i ? descriptor->argv[i].min : ((const double *)record->arguments)[k];
+    }
+    if (descriptor->argv[i].type == XTRACT_INT)
+        return !xtract_arguments_are_accepted(record->feature, ints);
+    return !xtract_arguments_are_accepted(record->feature, doubles);
 }
 
 /* The number of settings of the record that are not at their default, and
@@ -885,6 +908,7 @@ UTEST(reference, the_records_of_a_certified_feature_vary_every_setting)
             const xtract_argument_descriptor_t *argument = &descriptor->argv[i];
             const int named = argument->value_count;
             int at_least = argument->min == XTRACT_UNBOUNDED_MIN, at_greatest = argument->max == XTRACT_UNBOUNDED_MAX, between = 0;
+            int records = 0, refused = argument->min != XTRACT_UNBOUNDED_MIN;
 
             if (argument->kind != XTRACT_ARGUMENT_SETTING)
                 continue;
@@ -907,12 +931,14 @@ UTEST(reference, the_records_of_a_certified_feature_vary_every_setting)
                         continue;
                     value = argument_value(&source->records[r], i);
                     at_least |= value == argument->min;
+                    refused = refused && refuses_the_least(&source->records[r], i);
+                    records++;
                     at_greatest |= value == argument->max;
                     between |= value != argument->min && value != argument->max && value != argument->default_value;
                 }
             }
             snprintf(where, sizeof where, "%s has no record with %s at its least, at its greatest and at another value off its default", descriptor->name, argument->name);
-            EXPECT_TRUE_MSG(at_least && at_greatest && between, where);
+            EXPECT_TRUE_MSG((at_least || (records > 0 && refused)) && at_greatest && between, where);
         }
     }
 }
