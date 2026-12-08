@@ -256,11 +256,11 @@ among the sources that have a record of it, and the tests fail when the two
 differ. The records of a feature of level 3 vary, between them, everything
 that the table `coverage` in `tests/xttest_reference.c` requires of it,
 and every setting: a record at its least value, unless the relation
-refuses it there, and one at its greatest, where it has them, and one at
-another value off its default, or a record at each of its named values.
-The table gives the typical and the large count of each feature, and the
-reason for each feature that is exempt. The tests fail when a record is
-missing.
+refuses that value with the other arguments of every record, and one at its
+greatest, where it has them, and one at another value off its default, or a
+record at each of its named values. The table gives the typical and the
+large count of each feature, and the reason for each feature that is exempt.
+The tests fail when a record is missing.
 
 The script that wrote a file of values is in
 `tests/reference/generate`. It is run by hand, and the build and the tests

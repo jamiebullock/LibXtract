@@ -409,7 +409,8 @@ static double argument_value(const xttest_reference_record *record, const int i)
 }
 
 /* Whether the feature's relation refuses the arguments of the record with
- * argument i at its least */
+ * argument i at its least. A least value that the relation refuses with the
+ * arguments of every record doesn't need a record */
 static int refuses_the_least(const xttest_reference_record *record, const int i)
 {
     const xtract_function_descriptor_t *descriptor = xtract_descriptor(record->feature);
@@ -907,6 +908,7 @@ UTEST(reference, the_records_of_a_certified_feature_vary_every_setting)
             const xtract_argument_descriptor_t *argument = &descriptor->argv[i];
             const int named = argument->value_count;
             int at_least = argument->min == XTRACT_UNBOUNDED_MIN, at_greatest = argument->max == XTRACT_UNBOUNDED_MAX, between = 0;
+            int records = 0, refused = argument->min != XTRACT_UNBOUNDED_MIN;
 
             if (argument->kind != XTRACT_ARGUMENT_SETTING)
                 continue;
@@ -928,13 +930,15 @@ UTEST(reference, the_records_of_a_certified_feature_vary_every_setting)
                     if (source->records[r].feature != f || source->records[r].arguments == NULL)
                         continue;
                     value = argument_value(&source->records[r], i);
-                    at_least = at_least || value == argument->min || refuses_the_least(&source->records[r], i);
+                    at_least |= value == argument->min;
+                    refused = refused && refuses_the_least(&source->records[r], i);
+                    records++;
                     at_greatest |= value == argument->max;
                     between |= value != argument->min && value != argument->max && value != argument->default_value;
                 }
             }
             snprintf(where, sizeof where, "%s has no record with %s at its least, at its greatest and at another value off its default", descriptor->name, argument->name);
-            EXPECT_TRUE_MSG(at_least && at_greatest && between, where);
+            EXPECT_TRUE_MSG((at_least || (records > 0 && refused)) && at_greatest && between, where);
         }
     }
 }
