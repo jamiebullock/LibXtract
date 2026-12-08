@@ -12,22 +12,65 @@
 
 UTEST_STATE();
 
-/* Runs the tests in order until one fails, and returns 1 at that one or 0
- * when every test passes. A mutation test needs only whether some test fails,
- * and a test after the first failure cannot change that */
+/* The tests that take longest under the mutation run. They run after every
+ * other test, so that a mutant an earlier test kills never reaches them */
+static const char *const slowest[] = {
+    "rules.a_builder_builds_exactly_where_its_relation_holds",
+};
+
+static int is_slowest(const char *name)
+{
+    size_t k;
+
+    for (k = 0; k < sizeof slowest / sizeof slowest[0]; k++)
+    {
+        if (strcmp(name, slowest[k]) == 0)
+            return 1;
+    }
+    return 0;
+}
+
+/* Whether every name in slowest is that of a test. A renamed test would
+ * otherwise run among the others, and nothing would fail */
+static int names_every_slowest_test(void)
+{
+    size_t k, index;
+    int named = 1;
+
+    for (k = 0; k < sizeof slowest / sizeof slowest[0]; k++)
+    {
+        int found = 0;
+
+        for (index = 0; index < utest_state.tests_length; index++)
+            found = found || strcmp(utest_state.tests[index].name, slowest[k]) == 0;
+        if (!found)
+            printf("[  FAILED  ] no test is named %s\n", slowest[k]);
+        named = named && found;
+    }
+    return named;
+}
+
+/* Runs the tests until one fails, the slowest last, and returns 1 at that one
+ * or 0 when every test passes. A mutation test needs only whether some test
+ * fails, and a test after the first failure cannot change that */
 static int run_to_the_first_failure(void)
 {
     size_t index;
-    int failed = 0;
+    int failed = !names_every_slowest_test(), last;
 
-    for (index = 0; !failed && index < utest_state.tests_length; index++)
+    for (last = 0; last < 2; last++)
     {
-        int result = UTEST_TEST_PASSED;
+        for (index = 0; !failed && index < utest_state.tests_length; index++)
+        {
+            int result = UTEST_TEST_PASSED;
 
-        utest_state.tests[index].func(&result, utest_state.tests[index].index);
-        failed = result == UTEST_TEST_FAILURE;
-        if (failed)
-            printf("[  FAILED  ] %s\n", utest_state.tests[index].name);
+            if (is_slowest(utest_state.tests[index].name) != last)
+                continue;
+            utest_state.tests[index].func(&result, utest_state.tests[index].index);
+            failed = result == UTEST_TEST_FAILURE;
+            if (failed)
+                printf("[  FAILED  ] %s\n", utest_state.tests[index].name);
+        }
     }
     for (index = 0; index < utest_state.tests_length; index++)
         free(utest_state.tests[index].name);
