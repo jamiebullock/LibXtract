@@ -78,6 +78,7 @@ set_target_properties(xttest PROPERTIES
 set_source_files_properties(xttest_context.c PROPERTIES INCLUDE_DIRECTORIES ${PROJECT_SOURCE_DIR}/src)
 
 add_test(NAME xttest COMMAND xttest)
+add_test(NAME xttest_to_the_first_failure COMMAND xttest --stop-at-first-failure)
 if(XTRACT_REALTIME_SANITIZER)
     add_executable(realtime_violation realtime_violation.c)
     set_target_properties(realtime_violation PROPERTIES
@@ -144,14 +145,17 @@ if(XTRACT_MUTATION_PLUGIN)
     set(XTRACT_MUTATION_WORKERS 4 CACHE STRING "Mutants the runner tests in parallel")
     # The runner starts with PATH as its whole environment: the instrumented
     # library reads the environment on every call of a mutated function, so
-    # the tests slow down with the number of variables in it
+    # the tests slow down with the number of variables in it. A mutant is
+    # tested only to the first test that fails, since no later test can change
+    # whether it is killed; the run without a mutant takes every test, and the
+    # timeout is for that run
     add_custom_target(mutation
         COMMAND env -i PATH=$ENV{PATH} MULL_CONFIG=${XTRACT_MULL_CONFIG} ${XTRACT_MULL_RUNNER}
             --reporters IDE --reporters Elements
             --report-dir ${PROJECT_BINARY_DIR}/reports --report-name mutation
-            --workers ${XTRACT_MUTATION_WORKERS} --timeout 10000
+            --workers ${XTRACT_MUTATION_WORKERS} --timeout 30000
             --mutation-score-threshold ${XTRACT_MUTATION_THRESHOLD}
-            $<TARGET_FILE:xttest>
+            $<TARGET_FILE:xttest> --stop-at-first-failure
         WORKING_DIRECTORY ${PROJECT_SOURCE_DIR}
         DEPENDS xttest
         USES_TERMINAL
