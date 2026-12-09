@@ -1181,7 +1181,7 @@ static double mean_of(const double *values, const int count)
 static int contrast_no_result(xtract_context *ctx, double *sorted, const int M, double *result, const int bands)
 {
     xtract_scratch_return(ctx, sorted, (size_t)M);
-    memset(result, 0, (size_t)(bands + 1) * sizeof(double));
+    memset(result, 0, ((size_t)bands + 1) * sizeof(double));
     return XTRACT_NO_RESULT;
 }
 

@@ -2282,7 +2282,7 @@ int xtract_time_reversal_asymmetry(xtract_context *ctx, const double *data, cons
     }
 
     lag = *(const int *)argv;
-    if (lag < 1 || lag > N - 1)
+    if (lag < 1 || lag >= N)
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
@@ -2621,7 +2621,7 @@ static int entropy_arguments(const int N, const void *argv, int *length, double 
     args = (const double *)argv;
     length_arg = args[0];
     *tolerance = args[1];
-    if (!(length_arg >= 1.0 && length_arg <= N - 2) || length_arg != floor(length_arg) || !(*tolerance >= 0.0))
+    if (!(length_arg >= 1.0 && length_arg <= N - 2.0) || length_arg != floor(length_arg) || !(*tolerance >= 0.0))
         return 0;
     *length = (int)length_arg;
 
