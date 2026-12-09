@@ -10,6 +10,7 @@
 #define XTRACT_MACROS_PRIVATE_H
 
 #include <math.h>
+#include <stddef.h>
 #include <stdio.h>
 
 #define XTRACT_SQ(a) ((a) * (a))
@@ -70,6 +71,19 @@ static inline double xtract_dct_cosine(int n, int m, int N)
 static inline int xtract_argv_int(double v)
 {
     return (v >= -2147483648.0 && v < 2147483648.0) ? (int)v : 0;
+}
+
+/* Whether count spans of span elements fit in room elements, tested without
+ * forming the product, which can overflow */
+static inline int xtract_spans_fit(int room, const int span, size_t count)
+{
+    for (; count > 0; count--)
+    {
+        if (room < span)
+            return 0;
+        room -= span;
+    }
+    return 1;
 }
 
 #endif

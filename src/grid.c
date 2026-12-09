@@ -10,6 +10,7 @@
 
 #include "xtract/libxtract.h"
 
+#include "xtract_macros_private.h"
 #include "xtract_matrix_private.h"
 
 enum
@@ -234,14 +235,13 @@ int xtract_cooccurrence_matrix(xtract_context *ctx, const double *data, const in
 {
     const int width = grid_width(N, argv);
     const int *args = (const int *)argv;
-    int height, levels, column_offset, row_offset, symmetric;
-    int first_x, end_x, first_y, end_y, x, y, n;
-    size_t cells, cell;
+    int levels, column_offset, row_offset, symmetric, shift;
+    int first_x, end_x, first_start, end_start, paired_rows = 0, x, start, n;
+    size_t rows_apart, cells, cell;
     double pairs;
 
     if (width == 0)
         return XTRACT_ARGUMENT_ERROR;
-    height = N / width;
     levels = args[1];
     column_offset = args[2];
     row_offset = args[3];
@@ -257,15 +257,19 @@ int xtract_cooccurrence_matrix(xtract_context *ctx, const double *data, const in
 
     cells = (size_t)levels * (size_t)levels;
     memset(result, 0, cells * sizeof(double));
-    if (column_offset <= -width || column_offset >= width || row_offset <= -height || row_offset >= height)
+    /* The magnitude of the row offset, which size_t holds for the most
+     * negative one */
+    rows_apart = row_offset < 0 ? 0 - (size_t)row_offset : (size_t)row_offset;
+    if (column_offset <= -width || column_offset >= width || !xtract_spans_fit(N - width, width, rows_apart))
         return XTRACT_NO_RESULT;
 
+    shift = row_offset * width;
     paired_span(width, column_offset, &first_x, &end_x);
-    paired_span(height, row_offset, &first_y, &end_y);
-    for (y = first_y; y < end_y; y++)
+    paired_span(N, shift, &first_start, &end_start);
+    for (start = first_start; start < end_start; start += width)
     {
-        const double *row = data + (size_t)y * (size_t)width;
-        const double *partner_row = data + (size_t)(y + row_offset) * (size_t)width;
+        const double *row = data + start;
+        const double *partner_row = data + start + shift;
 
         for (x = first_x; x < end_x; x++)
         {
@@ -276,9 +280,10 @@ int xtract_cooccurrence_matrix(xtract_context *ctx, const double *data, const in
             if (symmetric)
                 result[partner * (size_t)levels + level] += 1.0;
         }
+        paired_rows++;
     }
 
-    pairs = (double)(end_x - first_x) * (double)(end_y - first_y) * (symmetric ? 2.0 : 1.0);
+    pairs = (double)(end_x - first_x) * (double)paired_rows * (symmetric ? 2.0 : 1.0);
     for (cell = 0; cell < cells; cell++)
         result[cell] /= pairs;
 

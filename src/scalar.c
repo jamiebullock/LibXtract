@@ -2539,19 +2539,6 @@ static double entropy_of_sorted_codes(const double *codes, const int windows)
     return entropy;
 }
 
-/* Whether steps spans of delay elements fit in room elements, tested
- * without forming the product, which can overflow */
-static int spans_fit(int room, const int delay, int steps)
-{
-    for (; steps > 0; steps--)
-    {
-        if (room < delay)
-            return 0;
-        room -= delay;
-    }
-    return 1;
-}
-
 int xtract_permutation_entropy(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
 {
     const int *args;
@@ -2567,7 +2554,7 @@ int xtract_permutation_entropy(xtract_context *ctx, const double *data, const in
     args = (const int *)argv;
     order = args[0];
     delay = args[1];
-    if (order < 2 || order > 8 || delay < 1 || N < 1 || !spans_fit(N - 1, delay, order - 1))
+    if (order < 2 || order > 8 || delay < 1 || N < 1 || !xtract_spans_fit(N - 1, delay, (size_t)(order - 1)))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
