@@ -16,7 +16,7 @@
 
 void verify_sort_ascending(void)
 {
-    const int N = nondet_length();
+    const ptrdiff_t N = nondet_length();
     double *values = nondet_doubles(N);
 
     sort_ascending_as_compiled(values, N);

@@ -14,7 +14,7 @@
 #define SCALAR_HARNESS(feature, length)                                    \
     void verify_##feature(void)                                            \
     {                                                                      \
-        const int N = length;                                              \
+        const ptrdiff_t N = length;                                        \
         double *data = nondet_doubles(N);                                  \
         double *argv = nondet_doubles(XTRACT_MAXARGS);                     \
         double result;                                                     \
@@ -90,7 +90,7 @@ SCALAR_HARNESS(peak, nondet_length())
 
 void verify_failsafe_f0(void)
 {
-    const int N = nondet_length();
+    const ptrdiff_t N = nondet_length();
     double *data = nondet_doubles(N);
     double *argv = nondet_doubles(XTRACT_MAXARGS);
     double result;

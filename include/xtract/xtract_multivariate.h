@@ -32,7 +32,7 @@ extern "C"
      * \param *argv: not used
      * \param *result: a pointer to an array of N - 1 doubles, one per lag from -(N/2 - 1) to N/2 - 1 in order, lag 0 at index N/2 - 1. The value at lag k pairs element n + k of the first series with element n of the second, so a peak at a positive lag means the first series is delayed by that many elements relative to the second
      */
-    int xtract_cross_correlation(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_cross_correlation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the normalised cross-correlation of two series at every lag: the correlation coefficient at each lag
      *
@@ -44,7 +44,7 @@ extern "C"
      * \param *argv: not used
      * \param *result: a pointer to an array of N - 1 doubles, one per lag in the order xtract_cross_correlation() gives them, each from -1 to 1, zeroed with no result when either series is constant
      */
-    int xtract_normalised_cross_correlation(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_normalised_cross_correlation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the lag at which two series are most correlated: the lag of the largest correlation coefficient from xtract_normalised_cross_correlation(), taking the one nearest zero on a tie and the negative one before the positive
      *
@@ -54,7 +54,7 @@ extern "C"
      * \param *argv: not used
      * \param *result: the lag in elements, from -(N/2 - 1) to N/2 - 1, positive when the first series is delayed relative to the second, or 0 with no result when either series is constant. Swapping the two series negates the lag except where the tie rule chooses between two lags of equal correlation
      */
-    int xtract_cross_correlation_lag(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_cross_correlation_lag(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the Pearson correlation coefficient of two series
      *
@@ -64,7 +64,7 @@ extern "C"
      * \param *argv: not used
      * \param *result: the coefficient, from -1 to 1: 1 when the second series is the first scaled by a positive factor and offset, -1 when the factor is negative, or 0 with no result when either series is constant. It is the value xtract_normalised_cross_correlation() gives at lag 0
      */
-    int xtract_pearson_correlation(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_pearson_correlation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the covariance matrix of a set of series
      *
@@ -74,7 +74,7 @@ extern "C"
      * \param *argv: a pointer to an int, the number of series C, from 1 to N/2, so that every series has at least two elements
      * \param *result: a pointer to an array of C * C doubles: the covariance of series i and series j at index i * C + j, and at index i * C + i the variance of series i as xtract_variance() gives it. Every sum of products is divided by one less than the series length. The values at i * C + j and j * C + i are equal, and a constant series has zeros throughout its row and column
      */
-    int xtract_covariance_matrix(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_covariance_matrix(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the correlation matrix of a set of series from their covariance matrix
      *
@@ -84,7 +84,7 @@ extern "C"
      * \param *argv: not used
      * \param *result: a pointer to an array of N doubles: the Pearson correlation coefficient of series i and series j, from -1 to 1, at index i * C + j and at index j * C + i, and 1 at index i * C + i. The array is zeroed with no result when a value on the diagonal of the covariance matrix is zero or negative, as it is for a constant series
      */
-    int xtract_correlation_matrix(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_correlation_matrix(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the average correlation of a set of series: the mean of the correlation coefficients of every pair, from their correlation matrix
      *
@@ -94,7 +94,7 @@ extern "C"
      * \param *argv: not used
      * \param *result: the mean of the values off the diagonal of the matrix, from -1 to 1 for a correlation matrix
      */
-    int xtract_average_correlation(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_average_correlation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the variances of the principal components of a set of series: the eigenvalues of their covariance matrix, largest first
      *
@@ -104,7 +104,7 @@ extern "C"
      * \param *argv: not used
      * \param *result: a pointer to an array of C doubles: the eigenvalues of the matrix in descending order. Their sum is the sum of the diagonal of the matrix to within rounding, so when that sum is above 0 the first divided by xtract_sum() of the array is the share of the total variance that the first principal component explains
      */
-    int xtract_principal_variances(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_principal_variances(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the magnitude-squared coherence of two series: how far each frequency of one is a linear function of the same frequency of the other, from 0 to 1
      *
@@ -116,7 +116,7 @@ extern "C"
      * \param *argv: a pointer to an int: the segment length L, a power of two of at least 2
      * \param *result: a pointer to an array of L/2 doubles: the coherence at the frequencies k * samplerate / L for k from 0 to L/2 - 1, the frequencies of the coefficients xtract_magnitude_spectrum() gives for the spectrum of L elements. Each segment has its mean removed, so the value at k = 0 comes from what the window spreads there from k = 1. A frequency at which either series has no power is 0, and when that is so at every frequency there is no result
      */
-    int xtract_coherence(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_coherence(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** @} */
 

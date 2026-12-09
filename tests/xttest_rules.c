@@ -518,7 +518,7 @@ static rule_value rule_logic(rule_reader *reader, int is_and, const rule_value *
         value.is_error = 1;
         return value;
     }
-    return rule_truth(right->whole);
+    return rule_truth(right->whole != 0);
 }
 
 static rule_value rule_and(rule_reader *reader)

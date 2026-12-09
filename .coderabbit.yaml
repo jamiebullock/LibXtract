@@ -37,7 +37,7 @@ reviews:
         refers to change history.
 
         Feature functions share the signature
-        int xtract_foo(const double *data, const int N, const void *argv, double *result)
+        int xtract_foo(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
         and return an XTRACT_ status code. Check mathematical correctness
         and edge cases: division by zero, off-by-one, buffer bounds, N <= 0,
         the layout of argv. Look for copy-paste errors between sibling

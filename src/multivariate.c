@@ -30,10 +30,10 @@
 /* The mean is taken from each element's offset from the first, so that a
  * constant series has a mean equal to its elements and deviations of exactly
  * zero whatever its value */
-static double series_mean(const double *series, const int M)
+static double series_mean(const double *series, const ptrdiff_t M)
 {
     double offset = 0.0;
-    int n;
+    ptrdiff_t n;
 
     for (n = 1; n < M; n++)
         offset += series[n] - series[0];
@@ -48,10 +48,11 @@ static double series_mean(const double *series, const int M)
  * squares, so it is the same for the differences of a series times any
  * factor, and multiplying by a power of two is exact. With it every square
  * and sum of the differences stays in the range of a double. */
-static double unit_scale(const double *series, const int M, const double centre)
+static double unit_scale(const double *series, const ptrdiff_t M, const double centre)
 {
     double largest = 0.0;
-    int n, exponent;
+    ptrdiff_t n;
+    int exponent;
 
     for (n = 0; n < M; n++)
     {
@@ -77,10 +78,10 @@ static double scaled_difference(const double value, const double mean, const dou
 
 /* The mean of the series, the scale of its differences from it, and the sum
  * of the squares of those differences at that scale */
-static void mean_scale_and_spread(const double *series, const int M, double *mean, double *scale, double *spread)
+static void mean_scale_and_spread(const double *series, const ptrdiff_t M, double *mean, double *scale, double *spread)
 {
     double squares = 0.0;
-    int n;
+    ptrdiff_t n;
 
     *mean = series_mean(series, M);
     *scale = unit_scale(series, M, *mean);
@@ -91,21 +92,21 @@ static void mean_scale_and_spread(const double *series, const int M, double *mea
 
 /* The number of rows of a square matrix of N elements, or 0 when N is not a
  * positive perfect square. The root is tested against the range of N before
- * its conversion to int, and C rows of C elements against N before C is
- * squared, which keeps both in range for any value of the root */
-int xtract_matrix_rows(const int N)
+ * its conversion to ptrdiff_t. It is then at most the square root of
+ * PTRDIFF_MAX plus one, so its square is exact in size_t */
+ptrdiff_t xtract_matrix_rows(const ptrdiff_t N)
 {
     double root;
-    int C;
+    ptrdiff_t C;
 
     if (N < 1)
         return 0;
     root = sqrt((double)N) + 0.5;
     if (!(root >= 1.0 && root < (double)N + 1.0))
         return 0;
-    C = (int)root;
+    C = (ptrdiff_t)root;
 
-    return xtract_spans_fit(N, C, (size_t)C) && C * C == N ? C : 0;
+    return (size_t)C * (size_t)C == (size_t)N ? C : 0;
 }
 
 /* Rounding can take a correlation coefficient just outside [-1, 1]. NaN is
@@ -118,17 +119,17 @@ static double limited_to_unit(const double coefficient)
 /* The sum of products of the two halves of data at each lag, the first
  * series shifted, divided by divisor. Each series has its mean taken off
  * first when the means are given, and is then multiplied by its scale */
-static void lagged_products(const double *data, const int M, const double mean_x, const double mean_y, const double scale_x,
+static void lagged_products(const double *data, const ptrdiff_t M, const double mean_x, const double mean_y, const double scale_x,
                             const double scale_y, const double divisor, double *result)
 {
     const double *x = data;
     const double *y = data + M;
-    int lag, n;
+    ptrdiff_t lag, n;
 
     for (lag = -(M - 1); lag <= M - 1; lag++)
     {
-        const int first = lag < 0 ? -lag : 0;
-        const int last = lag < 0 ? M - 1 : M - 1 - lag;
+        const ptrdiff_t first = lag < 0 ? -lag : 0;
+        const ptrdiff_t last = lag < 0 ? M - 1 : M - 1 - lag;
         double sum = 0.0;
 
         for (n = first; n <= last; n++)
@@ -137,9 +138,9 @@ static void lagged_products(const double *data, const int M, const double mean_x
     }
 }
 
-int xtract_cross_correlation(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_cross_correlation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    const int M = N >> 1;
+    const ptrdiff_t M = N >> 1;
 
     if (N < 2 || (N & 1))
         return XTRACT_ARGUMENT_ERROR;
@@ -149,11 +150,11 @@ int xtract_cross_correlation(xtract_context *ctx, const double *data, const int 
     return XTRACT_SUCCESS;
 }
 
-int xtract_normalised_cross_correlation(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_normalised_cross_correlation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    const int M = N >> 1;
+    const ptrdiff_t M = N >> 1;
     double mean_x, mean_y, scale_x, scale_y, spread_x, spread_y;
-    int lag;
+    ptrdiff_t lag;
 
     if (N < 4 || (N & 1))
         return XTRACT_ARGUMENT_ERROR;
@@ -172,10 +173,11 @@ int xtract_normalised_cross_correlation(xtract_context *ctx, const double *data,
     return XTRACT_SUCCESS;
 }
 
-int xtract_cross_correlation_lag(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_cross_correlation_lag(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     double *correlation;
-    int M, distance, best, rv;
+    ptrdiff_t M, distance, best;
+    int rv;
 
     if (N < 4 || (N & 1))
     {
@@ -212,14 +214,14 @@ int xtract_cross_correlation_lag(xtract_context *ctx, const double *data, const 
     return XTRACT_SUCCESS;
 }
 
-int xtract_pearson_correlation(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_pearson_correlation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    const int M = N >> 1;
+    const ptrdiff_t M = N >> 1;
     const double *x = data;
     const double *y;
     double mean_x, mean_y, scale_x, scale_y, spread_x, spread_y, coefficient;
     double sum = 0.0;
-    int n;
+    ptrdiff_t n;
 
     if (N < 4 || (N & 1))
     {
@@ -249,10 +251,10 @@ int xtract_pearson_correlation(xtract_context *ctx, const double *data, const in
     return XTRACT_SUCCESS;
 }
 
-int xtract_covariance_matrix(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_covariance_matrix(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     size_t channels;
-    int C, M, i, j, n;
+    ptrdiff_t C, M, i, j, n;
 
     if (N < 2 || argv == NULL)
         return XTRACT_ARGUMENT_ERROR;
@@ -296,9 +298,9 @@ int xtract_covariance_matrix(xtract_context *ctx, const double *data, const int 
     return XTRACT_SUCCESS;
 }
 
-int xtract_correlation_matrix(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_correlation_matrix(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    const int C = xtract_matrix_rows(N);
+    const ptrdiff_t C = xtract_matrix_rows(N);
     const size_t rows = (size_t)C;
     size_t i, j;
 
@@ -340,9 +342,9 @@ int xtract_correlation_matrix(xtract_context *ctx, const double *data, const int
     return XTRACT_SUCCESS;
 }
 
-int xtract_average_correlation(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_average_correlation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    const int C = xtract_matrix_rows(N);
+    const ptrdiff_t C = xtract_matrix_rows(N);
     const size_t rows = (size_t)C;
     double sum = 0.0;
     size_t i, j;
@@ -366,10 +368,10 @@ int xtract_average_correlation(xtract_context *ctx, const double *data, const in
     return XTRACT_SUCCESS;
 }
 
-static void reverse(double *values, const int count)
+static void reverse(double *values, const ptrdiff_t count)
 {
     double swapped;
-    int low, high;
+    ptrdiff_t low, high;
 
     for (low = 0, high = count - 1; low < high; low++, high--)
     {
@@ -451,9 +453,9 @@ static void jacobi_rotate(double *matrix, const size_t rows, const size_t p, con
     }
 }
 
-int xtract_principal_variances(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_principal_variances(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    const int C = xtract_matrix_rows(N);
+    const ptrdiff_t C = xtract_matrix_rows(N);
     const size_t rows = (size_t)C;
     double *matrix;
     size_t p, q;
@@ -491,10 +493,10 @@ int xtract_principal_variances(xtract_context *ctx, const double *data, const in
 
 /* Bins 0 to L / 2 - 1 of the transform of one segment of L elements, which
  * is overwritten */
-static void segment_bins(xtract_context *ctx, double *segment, const int L, double *real, double *imaginary)
+static void segment_bins(xtract_context *ctx, double *segment, const ptrdiff_t L, double *real, double *imaginary)
 {
-    const int bins = L >> 1;
-    int k;
+    const ptrdiff_t bins = L >> 1;
+    ptrdiff_t k;
 
     xtract_transform(ctx, L, 1, segment);
     real[0] = segment[0];
@@ -506,10 +508,10 @@ static void segment_bins(xtract_context *ctx, double *segment, const int L, doub
     imaginary[0] = 0.0;
 }
 
-static void windowed_segment(const double *series, const double scale, const double *window, const int L, double *segment)
+static void windowed_segment(const double *series, const double scale, const double *window, const ptrdiff_t L, double *segment)
 {
     double mean;
-    int n;
+    ptrdiff_t n;
 
     for (n = 0; n < L; n++)
         segment[n] = scale * series[n];
@@ -518,20 +520,20 @@ static void windowed_segment(const double *series, const double scale, const dou
         segment[n] = (segment[n] - mean) * window[n];
 }
 
-int xtract_coherence(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_coherence(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    const int M = N >> 1;
+    const ptrdiff_t M = N >> 1;
     double *work, *window, *segment, *real_x, *imaginary_x, *real_y, *imaginary_y;
     double *power_x, *power_y, *cross_real, *cross_imaginary;
     double scale_x, scale_y;
-    int L, bins, hop, read, start, n, k;
+    ptrdiff_t L, bins, hop, read, start, n, k;
     int any_power = 0;
 
     if (N < 2 || (N & 1) || argv == NULL)
         return XTRACT_ARGUMENT_ERROR;
 
     L = *(const int *)argv;
-    if (L < 2 || !xtract_is_poweroftwo((unsigned int)L) || N / 3 < L)
+    if (L < 2 || !xtract_is_poweroftwo(L) || N / 3 < L)
         return XTRACT_ARGUMENT_ERROR;
 
     bins = L >> 1;

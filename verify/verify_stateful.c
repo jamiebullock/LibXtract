@@ -13,7 +13,7 @@
 
 void verify_last_n(void)
 {
-    const int N = nondet_length();
+    const ptrdiff_t N = nondet_length();
     const int capacity = nondet_length();
     double *data = nondet_doubles(N);
     double *result = nondet_doubles(N);

@@ -14,7 +14,7 @@
 #define MULTIVARIATE_HARNESS(feature, result_length)                      \
     void verify_##feature(void)                                           \
     {                                                                     \
-        const int N = nondet_length();                                    \
+        const ptrdiff_t N = nondet_length();                              \
         double *data = nondet_doubles(N);                                 \
         double *argv = nondet_doubles(XTRACT_MAXARGS);                    \
         double *result = nondet_doubles(result_length);                   \
@@ -36,7 +36,7 @@ MULTIVARIATE_HARNESS(average_correlation, 1)
  * outside the two rows and columns it rotates */
 void verify_principal_variances(void)
 {
-    const int N = nondet_between(0, 9);
+    const ptrdiff_t N = nondet_between(0, 9);
     double *data = nondet_doubles(N);
     double *result = nondet_doubles(N == 9 ? 3 : N == 4 ? 2
                                              : N == 1   ? 1
@@ -54,7 +54,7 @@ void verify_principal_variances(void)
  * lengths below 2 and the one that is not a power of two are refused */
 static void coherence_with_segment(const int L)
 {
-    const int N = nondet_between(0, 12);
+    const ptrdiff_t N = nondet_between(0, 12);
     double *data = nondet_doubles(N);
     double *result = nondet_doubles(L == 2 || L == 4 ? L / 2 : 0);
 
@@ -81,7 +81,7 @@ void verify_coherence(void)
 
 void verify_covariance_matrix(void)
 {
-    const int N = nondet_small_length();
+    const ptrdiff_t N = nondet_small_length();
     const int channels = nondet_between(-1, VERIFY_SMALL_N);
     double *data = nondet_doubles(N);
     int *argv = nondet_ints(1);

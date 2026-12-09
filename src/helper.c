@@ -14,9 +14,9 @@
 
 #include "xtract_window_private.h"
 
-int xtract_windowed(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_windowed(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    int n;
+    ptrdiff_t n;
     const xtract_window *window;
 
     if (N < 1 || argv == NULL)
@@ -33,14 +33,15 @@ int xtract_windowed(xtract_context *ctx, const double *data, const int N, const 
     return XTRACT_SUCCESS;
 }
 
-int xtract_features_from_subframes(xtract_context *ctx, const double *data, const int N, const int feature, const void *argv, double *result)
+int xtract_features_from_subframes(xtract_context *ctx, const double *data, const ptrdiff_t N, const int feature, const void *argv, double *result)
 {
     const double *frame1,
         *frame2;
     double *result1,
         *result2;
 
-    int n, length, rv, rv2;
+    ptrdiff_t n, length;
+    int rv, rv2;
 
     if (N < 2 || (N & 1))
         return XTRACT_ARGUMENT_ERROR;
@@ -68,12 +69,12 @@ int xtract_features_from_subframes(xtract_context *ctx, const double *data, cons
     return rv2 != XTRACT_SUCCESS ? rv2 : rv;
 }
 
-int xtract_smoothed(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_smoothed(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     double gain;
     double oneminusgain;
     double current, next;
-    int i;
+    ptrdiff_t i;
 
     if (N < 1 || argv == NULL)
         return XTRACT_ARGUMENT_ERROR;
@@ -111,7 +112,7 @@ int xtract_is_denormal(double const d)
     return exponent == 0 && d != 0.0;
 }
 
-bool xtract_is_poweroftwo(unsigned int x)
+bool xtract_is_poweroftwo(const ptrdiff_t x)
 {
-    return ((x != 0) && !(x & (x - 1)));
+    return x > 0 && (x & (x - 1)) == 0;
 }

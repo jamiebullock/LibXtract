@@ -11,8 +11,8 @@
 #include "xttest_approx.h"
 
 #include <float.h>
-#include <limits.h>
 #include <math.h>
+#include <stdint.h>
 #include <string.h>
 
 #ifndef M_PI
@@ -4467,7 +4467,7 @@ UTEST(scalar, time_reversal_asymmetry_rejects_the_most_negative_length)
     double result = -1.0;
     int lag = 1;
 
-    ASSERT_EQ(xtract_time_reversal_asymmetry(NULL, data, INT_MIN, &lag, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(xtract_time_reversal_asymmetry(NULL, data, PTRDIFF_MIN, &lag, &result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result, 0.0);
 }
 
@@ -5114,7 +5114,7 @@ UTEST(scalar, sample_and_approximate_entropy_reject_a_missing_or_out_of_range_ar
     double data[6] = {3.0, -1.5, 4.25, 0.0, 2.0, 9.5};
     double args[2] = {2.0, 1.0};
     double result;
-    int (*functions[2])(xtract_context *, const double *, const int, const void *, double *) = {xtract_sample_entropy, xtract_approximate_entropy};
+    int (*functions[2])(xtract_context *, const double *, const ptrdiff_t, const void *, double *) = {xtract_sample_entropy, xtract_approximate_entropy};
     int f;
 
     for (f = 0; f < 2; f++)
@@ -5158,16 +5158,16 @@ UTEST(scalar, sample_and_approximate_entropy_reject_the_most_negative_lengths)
     double data[6] = {3.0, -1.5, 4.25, 0.0, 2.0, 9.5};
     double args[2] = {2.0, 1.0};
     double result;
-    int (*functions[2])(xtract_context *, const double *, const int, const void *, double *) = {xtract_sample_entropy, xtract_approximate_entropy};
+    int (*functions[2])(xtract_context *, const double *, const ptrdiff_t, const void *, double *) = {xtract_sample_entropy, xtract_approximate_entropy};
     int f;
 
     for (f = 0; f < 2; f++)
     {
         result = -1.0;
-        ASSERT_EQ(functions[f](NULL, data, INT_MIN, args, &result), XTRACT_ARGUMENT_ERROR);
+        ASSERT_EQ(functions[f](NULL, data, PTRDIFF_MIN, args, &result), XTRACT_ARGUMENT_ERROR);
         ASSERT_EQ(result, 0.0);
         result = -1.0;
-        ASSERT_EQ(functions[f](NULL, data, INT_MIN + 1, args, &result), XTRACT_ARGUMENT_ERROR);
+        ASSERT_EQ(functions[f](NULL, data, PTRDIFF_MIN + 1, args, &result), XTRACT_ARGUMENT_ERROR);
         ASSERT_EQ(result, 0.0);
     }
 }
@@ -5395,7 +5395,7 @@ UTEST(peak_asymmetry, n_zero_argument_error)
     ASSERT_EQ(result, 0.0);
 }
 
-typedef int (*scalar_feature)(xtract_context *, const double *, const int, const void *, double *);
+typedef int (*scalar_feature)(xtract_context *, const double *, const ptrdiff_t, const void *, double *);
 
 enum
 {

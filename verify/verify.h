@@ -42,13 +42,13 @@ extern "C"
     }
 
     /** \brief A length anywhere in [0, VERIFY_MAX_N] */
-    static inline int nondet_length(void)
+    static inline ptrdiff_t nondet_length(void)
     {
         return nondet_between(0, VERIFY_MAX_N);
     }
 
     /** \brief A length anywhere in [0, VERIFY_SMALL_N], for the proofs whose cost grows faster than N */
-    static inline int nondet_small_length(void)
+    static inline ptrdiff_t nondet_small_length(void)
     {
         return nondet_between(0, VERIFY_SMALL_N);
     }

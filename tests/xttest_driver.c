@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: Zlib
  */
 
+#include <limits.h>
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -26,8 +27,8 @@ enum
 
 static const double DRIVER_SAMPLE_RATE = 44100.0;
 
-static int call_feature(int feature, xtract_context *ctx, const double *data, int N, const void *argv, double *result) XTTEST_REALTIME;
-static int call_feature(int feature, xtract_context *ctx, const double *data, int N, const void *argv, double *result)
+static int call_feature(int feature, xtract_context *ctx, const double *data, ptrdiff_t N, const void *argv, double *result) XTTEST_REALTIME;
+static int call_feature(int feature, xtract_context *ctx, const double *data, ptrdiff_t N, const void *argv, double *result)
 {
     return xtract[feature](ctx, data, N, argv, result);
 }
@@ -394,8 +395,10 @@ static int prepare(xttest_call *call, int feature, const xttest_source *source, 
 
     if (ok)
     {
-        call->result_length = xtract_result_length(feature, call->data.n, call->argv);
-        ok = call->result_length >= 1;
+        const ptrdiff_t result_length = xtract_result_length(feature, call->data.n, call->argv);
+
+        ok = result_length >= 1 && result_length <= INT_MAX;
+        call->result_length = (int)result_length;
     }
     if (ok)
     {

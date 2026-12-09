@@ -6,25 +6,25 @@
 
 #include "xtract_sort_private.h"
 
-static int has_child(const int parent, const int end)
+static int has_child(const ptrdiff_t parent, const ptrdiff_t end)
 {
     return parent < end / 2;
 }
 
-static int larger_child(const double *values, const int parent, const int end)
+static ptrdiff_t larger_child(const double *values, const ptrdiff_t parent, const ptrdiff_t end)
 {
-    const int left = 2 * parent + 1;
-    const int right = left + 1;
+    const ptrdiff_t left = 2 * parent + 1;
+    const ptrdiff_t right = left + 1;
 
     return right < end && values[left] < values[right] ? right : left;
 }
 
 /* The two subtrees below parent are heaps with their largest value at the
  * root, and the call makes one heap of them and the value at parent */
-static void sift_down(double *values, int parent, const int end)
+static void sift_down(double *values, ptrdiff_t parent, const ptrdiff_t end)
 {
     const double moved = values[parent];
-    int child;
+    ptrdiff_t child;
 
     while (has_child(parent, end))
     {
@@ -37,10 +37,10 @@ static void sift_down(double *values, int parent, const int end)
     values[parent] = moved;
 }
 
-void xtract_sort_ascending(double *values, const int count)
+void xtract_sort_ascending(double *values, const ptrdiff_t count)
 {
     double largest;
-    int n;
+    ptrdiff_t n;
 
     for (n = count / 2 - 1; n >= 0; n--)
         sift_down(values, n, count);

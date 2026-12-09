@@ -50,7 +50,7 @@ extern "C"
      * \param *argv: a pointer to the xtract_last_n_state of the stream the value belongs to, as allocated by xtract_last_n_state_new()
      * \param *result: a pointer to an array of N doubles: the last N input values, the current one last, with 0 for each value before the first call
      */
-    int xtract_last_n(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_last_n(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** @} */
 

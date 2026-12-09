@@ -30,9 +30,10 @@ static double xtract_pow_order(const double base, const double order)
     return pow(base, order);
 }
 
-int xtract_flux(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_flux(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    int n, M, rv;
+    ptrdiff_t n, M;
+    int rv;
     double *diff;
 
     if (N < 2 || (N & 1) || argv == NULL)
@@ -57,9 +58,9 @@ int xtract_flux(xtract_context *ctx, const double *data, const int N, const void
     return rv;
 }
 
-int xtract_lnorm(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_lnorm(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    int n,
+    ptrdiff_t n,
         type,
         k = 0;
 
@@ -135,12 +136,12 @@ int xtract_lnorm(xtract_context *ctx, const double *data, const int N, const voi
     return XTRACT_SUCCESS;
 }
 
-int xtract_difference_vector(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_difference_vector(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     const double *frame1,
         *frame2;
 
-    int n = N >> 1;
+    ptrdiff_t n = N >> 1;
 
     if (N < 2 || (N & 1))
         return XTRACT_ARGUMENT_ERROR;
@@ -154,9 +155,9 @@ int xtract_difference_vector(xtract_context *ctx, const double *data, const int 
     return XTRACT_SUCCESS;
 }
 
-int xtract_kullback_leibler_divergence(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_kullback_leibler_divergence(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    int n, M;
+    ptrdiff_t n, M;
     const double *current = data;
     const double *previous;
     double current_total = 0.0;
@@ -201,9 +202,9 @@ int xtract_kullback_leibler_divergence(xtract_context *ctx, const double *data, 
     return XTRACT_SUCCESS;
 }
 
-int xtract_itakura_saito_divergence(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_itakura_saito_divergence(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    int n, M;
+    ptrdiff_t n, M;
     double ratio;
     double sum = 0.0;
 
@@ -231,9 +232,9 @@ int xtract_itakura_saito_divergence(xtract_context *ctx, const double *data, con
     return XTRACT_SUCCESS;
 }
 
-int xtract_modified_kullback_leibler(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_modified_kullback_leibler(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    int n, M;
+    ptrdiff_t n, M;
     double epsilon, current, previous;
     double sum = 0.0;
 

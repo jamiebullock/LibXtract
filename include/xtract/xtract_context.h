@@ -8,6 +8,8 @@
 #ifndef XTRACT_CONTEXT_H
 #define XTRACT_CONTEXT_H
 
+#include <stddef.h>
+
 #ifdef __cplusplus
 extern "C"
 {

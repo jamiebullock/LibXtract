@@ -70,7 +70,7 @@ with `-DXTRACT_CLANG_FORMAT=<path>` to run the targets with a chosen binary.
 ### Conventions
 
 - Feature functions share the signature
-  `int xtract_foo(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)`
+  `int xtract_foo(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)`
   and return an `XTRACT_` status code.
 - `src/features.json` has one record for each feature. The `features`
   target writes the feature enumeration (`include/xtract/xtract_features.h`)
@@ -191,8 +191,9 @@ A `length` and a `relation` are written in the notation that the
 documentation of `xtract_length_is_accepted()` states, a part of C that the
 Common Expression Language and TinyExpr read with the same meaning, such as
 `N >= 2 * lag + 1`. Whole numbers are evaluated as `long long`, and every
-value a rule computes on the way must be in range for any int N and
-arguments, as a product of two of them is. An argument that a rule divides by
+value a rule computes on the way must be in range for any N up to
+`XTRACT_MAX_LENGTH` and any arguments, as a small multiple of N or a product
+of two arguments is. An argument that a rule divides by
 is tested before it in the same `&&`, as is the number it divides:
 `N >= 0 && width >= 1 && N % width == 0`. The generator
 checks the characters, the operators and the names of a rule, and the test

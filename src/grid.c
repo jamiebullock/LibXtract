@@ -23,9 +23,9 @@ enum
 
 /* The width that argv gives for a grid of N elements, or 0 when argv is
  * missing or the width does not divide N into whole rows */
-static int grid_width(const int N, const void *argv)
+static ptrdiff_t grid_width(const ptrdiff_t N, const void *argv)
 {
-    int width;
+    ptrdiff_t width;
 
     if (N < 1 || argv == NULL)
         return 0;
@@ -34,13 +34,13 @@ static int grid_width(const int N, const void *argv)
     return width >= 1 && width <= N && N % width == 0 ? width : 0;
 }
 
-int xtract_grid_moments(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_grid_moments(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    const int width = grid_width(N, argv);
+    const ptrdiff_t width = grid_width(N, argv);
     double m00 = 0.0, m10 = 0.0, m01 = 0.0, m20 = 0.0, m11 = 0.0, m02 = 0.0;
     double m30 = 0.0, m21 = 0.0, m12 = 0.0, m03 = 0.0;
     double sum = 0.0, sum_x = 0.0, sum_xx = 0.0, sum_xxx = 0.0;
-    int x = 0, y = 0, n;
+    ptrdiff_t x = 0, y = 0, n;
 
     if (width == 0)
         return XTRACT_ARGUMENT_ERROR;
@@ -88,13 +88,13 @@ int xtract_grid_moments(xtract_context *ctx, const double *data, const int N, co
     return XTRACT_SUCCESS;
 }
 
-int xtract_grid_central_moments(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_grid_central_moments(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    const int width = grid_width(N, argv);
+    const ptrdiff_t width = grid_width(N, argv);
     double total = 0.0, total_x = 0.0, total_y = 0.0, centre_x, centre_y;
     double mu20 = 0.0, mu11 = 0.0, mu02 = 0.0, mu30 = 0.0, mu21 = 0.0, mu12 = 0.0, mu03 = 0.0;
     double sum = 0.0, sum_x = 0.0, sum_xx = 0.0, sum_xxx = 0.0;
-    int x = 0, y = 0, n;
+    ptrdiff_t x = 0, y = 0, n;
 
     if (width == 0)
         return XTRACT_ARGUMENT_ERROR;
@@ -160,10 +160,10 @@ int xtract_grid_central_moments(xtract_context *ctx, const double *data, const i
     return XTRACT_SUCCESS;
 }
 
-int xtract_normalised_moments(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_normalised_moments(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     double sum, root;
-    int n;
+    ptrdiff_t n;
 
     (void)argv;
     if (N != CENTRAL_MOMENTS)
@@ -187,7 +187,7 @@ int xtract_normalised_moments(xtract_context *ctx, const double *data, const int
     return XTRACT_SUCCESS;
 }
 
-int xtract_hu_moments(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_hu_moments(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     double nu20, nu11, nu02, nu30, nu21, nu12, nu03;
     double spread, sum_x, sum_y, difference_x, difference_y;
@@ -225,18 +225,19 @@ int xtract_hu_moments(xtract_context *ctx, const double *data, const int N, cons
 
 /* The first and one past the last position, along an axis of the given
  * length, of an element whose partner at the offset is also on the axis */
-static void paired_span(const int length, const int offset, int *first, int *end)
+static void paired_span(const ptrdiff_t length, const ptrdiff_t offset, ptrdiff_t *first, ptrdiff_t *end)
 {
     *first = offset < 0 ? -offset : 0;
     *end = offset > 0 ? length - offset : length;
 }
 
-int xtract_cooccurrence_matrix(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_cooccurrence_matrix(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    const int width = grid_width(N, argv);
+    const ptrdiff_t width = grid_width(N, argv);
     const int *args = (const int *)argv;
-    int levels, column_offset, row_offset, symmetric, shift;
-    int first_x, end_x, first_start, end_start, paired_rows = 0, x, start, n;
+    ptrdiff_t levels, column_offset, row_offset, shift;
+    int symmetric;
+    ptrdiff_t first_x, end_x, first_start, end_start, paired_rows = 0, x, start, n;
     size_t rows_apart, cells, cell;
     double pairs;
 
@@ -292,12 +293,12 @@ int xtract_cooccurrence_matrix(xtract_context *ctx, const double *data, const in
 
 /* The rows of a co-occurrence matrix of N elements and the sum of its values,
  * with 0 rows when N is not a perfect square or a value is below 0 */
-static int cooccurrence_rows(const double *data, const int N, double *total)
+static ptrdiff_t cooccurrence_rows(const double *data, const ptrdiff_t N, double *total)
 {
-    const int rows = xtract_matrix_rows(N);
+    const ptrdiff_t rows = xtract_matrix_rows(N);
     double sum = 0.0;
     int below_zero = 0;
-    int n;
+    ptrdiff_t n;
 
     for (n = 0; n < rows * rows; n++)
     {
@@ -309,11 +310,11 @@ static int cooccurrence_rows(const double *data, const int N, double *total)
     return below_zero ? 0 : rows;
 }
 
-int xtract_cooccurrence_contrast(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_cooccurrence_contrast(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     double total, sum = 0.0;
-    const int rows = cooccurrence_rows(data, N, &total);
-    int i, j, n = 0;
+    const ptrdiff_t rows = cooccurrence_rows(data, N, &total);
+    ptrdiff_t i, j, n = 0;
 
     (void)argv;
     *result = 0.0;
@@ -336,14 +337,15 @@ int xtract_cooccurrence_contrast(xtract_context *ctx, const double *data, const 
     return XTRACT_SUCCESS;
 }
 
-int xtract_cooccurrence_correlation(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_cooccurrence_correlation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     double total, mean_i = 0.0, mean_j = 0.0, spread_i = 0.0, spread_j = 0.0, products = 0.0;
     double correlation = 0.0;
-    const int rows = cooccurrence_rows(data, N, &total);
+    const ptrdiff_t rows = cooccurrence_rows(data, N, &total);
     int status = XTRACT_NO_RESULT;
-    int first_i = -1, first_j = -1, several_i = 0, several_j = 0;
-    int i, j, n = 0;
+    ptrdiff_t first_i = -1, first_j = -1;
+    int several_i = 0, several_j = 0;
+    ptrdiff_t i, j, n = 0;
 
     (void)argv;
     *result = 0.0;
@@ -401,11 +403,11 @@ int xtract_cooccurrence_correlation(xtract_context *ctx, const double *data, con
     return status;
 }
 
-int xtract_angular_second_moment(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_angular_second_moment(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     double total, sum = 0.0;
-    const int rows = cooccurrence_rows(data, N, &total);
-    int n;
+    const ptrdiff_t rows = cooccurrence_rows(data, N, &total);
+    ptrdiff_t n;
 
     (void)argv;
     *result = 0.0;
@@ -425,11 +427,11 @@ int xtract_angular_second_moment(xtract_context *ctx, const double *data, const 
     return XTRACT_SUCCESS;
 }
 
-int xtract_inverse_difference_moment(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_inverse_difference_moment(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     double total, sum = 0.0;
-    const int rows = cooccurrence_rows(data, N, &total);
-    int i, j, n = 0;
+    const ptrdiff_t rows = cooccurrence_rows(data, N, &total);
+    ptrdiff_t i, j, n = 0;
 
     (void)argv;
     *result = 0.0;
@@ -491,7 +493,8 @@ static int pattern_class(const double *above, const double *row, const double *b
         below[0] >= centre,
         diagonal_at_or_above(centre, below[0], row[-1], below[-1]),
         row[-1] >= centre};
-    int k, at_or_above = 0, changes = 0;
+    ptrdiff_t k;
+    int at_or_above = 0, changes = 0;
 
     for (k = 0; k < NEIGHBOURS; k++)
     {
@@ -505,11 +508,11 @@ static int pattern_class(const double *above, const double *row, const double *b
     return changes <= 2 ? at_or_above : PATTERN_CLASSES - 1;
 }
 
-int xtract_local_binary_patterns(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_local_binary_patterns(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    const int width = grid_width(N, argv);
-    int counts[PATTERN_CLASSES] = {0};
-    int interior = 0, start, x, k;
+    const ptrdiff_t width = grid_width(N, argv);
+    ptrdiff_t counts[PATTERN_CLASSES] = {0};
+    ptrdiff_t interior = 0, start, x, k;
 
     if (width == 0)
         return XTRACT_ARGUMENT_ERROR;

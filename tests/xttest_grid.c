@@ -733,7 +733,7 @@ UTEST(inverse_difference_moment, diagonal_whole_and_one_level_off_halved)
     CHECK_REL(result, 0.8, EPSILON);
 }
 
-typedef int (*statistic)(xtract_context *, const double *, const int, const void *, double *);
+typedef int (*statistic)(xtract_context *, const double *, const ptrdiff_t, const void *, double *);
 
 static const statistic STATISTICS[] = {xtract_cooccurrence_contrast, xtract_cooccurrence_correlation,
                                        xtract_angular_second_moment, xtract_inverse_difference_moment};
