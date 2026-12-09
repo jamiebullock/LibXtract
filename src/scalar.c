@@ -2480,13 +2480,20 @@ int xtract_higuchi_fractal_dimension(xtract_context *ctx, const double *data, co
 
 static int ordinal_pattern(const double *window, const int order, const int delay)
 {
+    double values[8];
     int ranks[8];
-    int i, j, smaller, weight, code;
+    int i, j, at, smaller, weight, code;
 
+    values[0] = window[0];
+    for (i = 1, at = 0; i < order; i++)
+    {
+        at += delay;
+        values[i] = window[at];
+    }
     for (i = 0; i < order; i++)
     {
         ranks[i] = i;
-        for (j = i; j > 0 && window[ranks[j] * delay] < window[ranks[j - 1] * delay]; j--)
+        for (j = i; j > 0 && values[ranks[j]] < values[ranks[j - 1]]; j--)
         {
             smaller = ranks[j];
             ranks[j] = ranks[j - 1];
@@ -2535,6 +2542,19 @@ static double entropy_of_sorted_codes(const double *codes, const int windows)
     return entropy;
 }
 
+/* Whether steps spans of delay elements fit in room elements, tested
+ * without forming the product, which can overflow */
+static int spans_fit(int room, const int delay, int steps)
+{
+    for (; steps > 0; steps--)
+    {
+        if (room < delay)
+            return 0;
+        room -= delay;
+    }
+    return 1;
+}
+
 int xtract_permutation_entropy(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
 {
     const int *args;
@@ -2550,7 +2570,7 @@ int xtract_permutation_entropy(xtract_context *ctx, const double *data, const in
     args = (const int *)argv;
     order = args[0];
     delay = args[1];
-    if (order < 2 || order > 8 || delay < 1 || N < 1 || delay > (N - 1) / (order - 1))
+    if (order < 2 || order > 8 || delay < 1 || N < 1 || !spans_fit(N - 1, delay, order - 1))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
