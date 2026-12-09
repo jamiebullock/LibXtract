@@ -499,28 +499,27 @@ int xtract_local_binary_patterns(xtract_context *ctx, const double *data, const 
 {
     const int width = grid_width(N, argv);
     int counts[PATTERN_CLASSES] = {0};
-    int height, x, y, k;
-    double interior;
+    int interior = 0, start, x, k;
 
     if (width == 0)
         return XTRACT_ARGUMENT_ERROR;
-    height = N / width;
 
     memset(result, 0, PATTERN_CLASSES * sizeof(double));
-    if (width < 3 || height < 3)
+    if (width < 3 || N - width - width < width)
         return XTRACT_NO_RESULT;
 
-    for (y = 1; y < height - 1; y++)
+    for (start = width; N - start > width; start += width)
     {
-        const double *row = data + (size_t)y * (size_t)width;
+        const double *row = data + start;
 
         for (x = 1; x < width - 1; x++)
             counts[pattern_class(row - width + x, row + x, row + width + x)]++;
     }
 
-    interior = (double)(width - 2) * (double)(height - 2);
     for (k = 0; k < PATTERN_CLASSES; k++)
-        result[k] = counts[k] / interior;
+        interior += counts[k];
+    for (k = 0; k < PATTERN_CLASSES; k++)
+        result[k] = counts[k] / (double)interior;
 
     return XTRACT_SUCCESS;
 }
