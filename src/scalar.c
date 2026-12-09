@@ -1228,10 +1228,10 @@ static double log_no_lower_than(const double log_lowest, const double magnitude)
 static double hps_score(const double *data, const int i, const int R, const double log_lowest)
 {
     double score = 0.0;
-    int r;
+    int r, harmonic;
 
-    for (r = 1; r <= R; ++r)
-        score += log_no_lower_than(log_lowest, data[r * i]);
+    for (r = 1, harmonic = i; r <= R; ++r, harmonic += i)
+        score += log_no_lower_than(log_lowest, data[harmonic]);
 
     return score;
 }
@@ -1243,7 +1243,7 @@ int xtract_hps(xtract_context *ctx, const double *data, const int N, const void 
     const int M = N / 2;
     const int first = 1;
     const double *freqs;
-    int R, i, count, peak_index, lower_peak, run_start;
+    int R, i, peak_index, lower_peak, run_start;
     double harmonics, q, score, peak, largest, log_lowest, below, above, denominator, delta;
 
     if (N < 4 || (N & 1) || argv == NULL)
@@ -1300,12 +1300,9 @@ int xtract_hps(xtract_context *ctx, const double *data, const int N, const void 
     }
 
     /* Candidates are the coefficients whose harmonic R, coefficient R * i,
-     * is still in range */
-    count = (M - 1) / R + 1;
-
-    /* One candidate leaves nothing to choose between: the answer would be
-     * its frequency whatever the spectrum held */
-    if (count - first <= 1)
+     * is still in range. One candidate leaves nothing to choose between: the
+     * answer would be its frequency whatever the spectrum held */
+    if (R * (first + 1) >= M)
     {
         *result = 0;
         return XTRACT_NO_RESULT;
@@ -1313,7 +1310,7 @@ int xtract_hps(xtract_context *ctx, const double *data, const int N, const void 
 
     peak_index = first;
     peak = hps_score(data, first, R, log_lowest);
-    for (i = first + 1; i < count; ++i)
+    for (i = first + 1; R * i < M; ++i)
     {
         score = hps_score(data, i, R, log_lowest);
         if (score > peak)
