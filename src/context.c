@@ -35,7 +35,7 @@ struct xtract_context_
     size_t held;
     int max_N;
     int transform_limit;
-    int *bit_reversal;
+    ptrdiff_t *bit_reversal;
     double *cosines;
 };
 
@@ -92,7 +92,7 @@ static int build_transform(xtract_context *ctx)
     while (root * root < ctx->transform_limit / 2)
         root *= 2;
 
-    ctx->bit_reversal = (int *)calloc((size_t)root + 2, sizeof(int));
+    ctx->bit_reversal = (ptrdiff_t *)calloc((size_t)root + 2, sizeof(ptrdiff_t));
     ctx->cosines = (double *)calloc((size_t)ctx->transform_limit / 2, sizeof(double));
     if (ctx->bit_reversal == NULL || ctx->cosines == NULL)
         return 0;
@@ -109,17 +109,16 @@ static void free_transform(xtract_context *ctx)
     free(ctx->cosines);
 }
 
-/* n is at most the transform limit, which is an int */
 void xtract_transform(xtract_context *ctx, const ptrdiff_t n, const int direction, double *values)
 {
     assert(n <= ctx->transform_limit);
-    rdft((int)n, direction, values, ctx->bit_reversal, ctx->cosines);
+    rdft(n, direction, values, ctx->bit_reversal, ctx->cosines);
 }
 
 void xtract_cosine_transform(xtract_context *ctx, const ptrdiff_t n, double *values, double *work)
 {
     assert(n <= ctx->transform_limit / 2);
-    dfct((int)n, values, work, ctx->bit_reversal, ctx->cosines);
+    dfct(n, values, work, ctx->bit_reversal, ctx->cosines);
 }
 
 xtract_context *xtract_context_new(int max_N)

@@ -14,12 +14,12 @@ functions
     dfct: Cosine Transform of RDFT (Real Symmetric DFT)
     dfst: Sine Transform of RDFT (Real Anti-symmetric DFT)
 function prototypes
-    void cdft(int, int, double *, int *, double *);
-    void rdft(int, int, double *, int *, double *);
-    void ddct(int, int, double *, int *, double *);
-    void ddst(int, int, double *, int *, double *);
-    void dfct(int, double *, double *, int *, double *);
-    void dfst(int, double *, double *, int *, double *);
+    void cdft(ptrdiff_t, int, double *, ptrdiff_t *, double *);
+    void rdft(ptrdiff_t, int, double *, ptrdiff_t *, double *);
+    void ddct(ptrdiff_t, int, double *, ptrdiff_t *, double *);
+    void ddst(ptrdiff_t, int, double *, ptrdiff_t *, double *);
+    void dfct(ptrdiff_t, double *, double *, ptrdiff_t *, double *);
+    void dfst(ptrdiff_t, double *, double *, ptrdiff_t *, double *);
 macro definitions
     USE_CDFT_PTHREADS : default=not defined
         CDFT_THREADS_BEGIN_N  : must be >= 512, default=8192
@@ -44,7 +44,7 @@ macro definitions
             ip[0] = 0; // first time only
             cdft(2*n, -1, a, ip, w);
     [parameters]
-        2*n            :data length (int)
+        2*n            :data length (ptrdiff_t)
                         n >= 1, n = power of 2
         a[0...2*n-1]   :input/output data (double *)
                         input data
@@ -53,7 +53,7 @@ macro definitions
                         output data
                             a[2*k] = Re(X[k]),
                             a[2*k+1] = Im(X[k]), 0<=k<n
-        ip[0...*]      :work area for bit reversal (int *)
+        ip[0...*]      :work area for bit reversal (ptrdiff_t *)
                         length of ip >= 2+sqrt(n)
                         strictly,
                         length of ip >=
@@ -89,7 +89,7 @@ macro definitions
             ip[0] = 0; // first time only
             rdft(n, -1, a, ip, w);
     [parameters]
-        n              :data length (int)
+        n              :data length (ptrdiff_t)
                         n >= 2, n = power of 2
         a[0...n-1]     :input/output data (double *)
                         <case1>
@@ -102,7 +102,7 @@ macro definitions
                                 a[2*j] = R[j], 0<=j<n/2
                                 a[2*j+1] = I[j], 0<j<n/2
                                 a[1] = R[n/2]
-        ip[0...*]      :work area for bit reversal (int *)
+        ip[0...*]      :work area for bit reversal (ptrdiff_t *)
                         length of ip >= 2+sqrt(n/2)
                         strictly,
                         length of ip >=
@@ -135,12 +135,12 @@ macro definitions
             ip[0] = 0; // first time only
             ddct(n, -1, a, ip, w);
     [parameters]
-        n              :data length (int)
+        n              :data length (ptrdiff_t)
                         n >= 2, n = power of 2
         a[0...n-1]     :input/output data (double *)
                         output data
                             a[k] = C[k], 0<=k<n
-        ip[0...*]      :work area for bit reversal (int *)
+        ip[0...*]      :work area for bit reversal (ptrdiff_t *)
                         length of ip >= 2+sqrt(n/2)
                         strictly,
                         length of ip >=
@@ -174,7 +174,7 @@ macro definitions
             ip[0] = 0; // first time only
             ddst(n, -1, a, ip, w);
     [parameters]
-        n              :data length (int)
+        n              :data length (ptrdiff_t)
                         n >= 2, n = power of 2
         a[0...n-1]     :input/output data (double *)
                         <case1>
@@ -187,7 +187,7 @@ macro definitions
                             output data
                                 a[k] = S[k], 0<k<n
                                 a[0] = S[n]
-        ip[0...*]      :work area for bit reversal (int *)
+        ip[0...*]      :work area for bit reversal (ptrdiff_t *)
                         length of ip >= 2+sqrt(n/2)
                         strictly,
                         length of ip >=
@@ -214,13 +214,13 @@ macro definitions
         ip[0] = 0; // first time only
         dfct(n, a, t, ip, w);
     [parameters]
-        n              :data length - 1 (int)
+        n              :data length - 1 (ptrdiff_t)
                         n >= 2, n = power of 2
         a[0...n]       :input/output data (double *)
                         output data
                             a[k] = C[k], 0<=k<=n
         t[0...n/2]     :work area (double *)
-        ip[0...*]      :work area for bit reversal (int *)
+        ip[0...*]      :work area for bit reversal (ptrdiff_t *)
                         length of ip >= 2+sqrt(n/4)
                         strictly,
                         length of ip >=
@@ -250,14 +250,14 @@ macro definitions
         ip[0] = 0; // first time only
         dfst(n, a, t, ip, w);
     [parameters]
-        n              :data length + 1 (int)
+        n              :data length + 1 (ptrdiff_t)
                         n >= 2, n = power of 2
         a[0...n-1]     :input/output data (double *)
                         output data
                             a[k] = S[k], 0<k<n
                         (a[0] is used for work area)
         t[0...n/2-1]   :work area (double *)
-        ip[0...*]      :work area for bit reversal (int *)
+        ip[0...*]      :work area for bit reversal (ptrdiff_t *)
                         length of ip >= 2+sqrt(n/4)
                         strictly,
                         length of ip >=
@@ -282,12 +282,15 @@ Appendix :
 */
 
 
-void cdft(int n, int isgn, double *a, int *ip, double *w)
+#include "fftsg.h"
+
+
+void cdft(ptrdiff_t n, int isgn, double *a, ptrdiff_t *ip, double *w)
 {
-    void makewt(int nw, int *ip, double *w);
-    void cftfsub(int n, double *a, int *ip, int nw, double *w);
-    void cftbsub(int n, double *a, int *ip, int nw, double *w);
-    int nw;
+    void makewt(ptrdiff_t nw, ptrdiff_t *ip, double *w);
+    void cftfsub(ptrdiff_t n, double *a, ptrdiff_t *ip, ptrdiff_t nw, double *w);
+    void cftbsub(ptrdiff_t n, double *a, ptrdiff_t *ip, ptrdiff_t nw, double *w);
+    ptrdiff_t nw;
 
     nw = ip[0];
     if (n > (nw << 2))
@@ -306,15 +309,15 @@ void cdft(int n, int isgn, double *a, int *ip, double *w)
 }
 
 
-void rdft(int n, int isgn, double *a, int *ip, double *w)
+void rdft(ptrdiff_t n, int isgn, double *a, ptrdiff_t *ip, double *w)
 {
-    void makewt(int nw, int *ip, double *w);
-    void makect(int nc, int *ip, double *c);
-    void cftfsub(int n, double *a, int *ip, int nw, double *w);
-    void cftbsub(int n, double *a, int *ip, int nw, double *w);
-    void rftfsub(int n, double *a, int nc, double *c);
-    void rftbsub(int n, double *a, int nc, double *c);
-    int nw, nc;
+    void makewt(ptrdiff_t nw, ptrdiff_t *ip, double *w);
+    void makect(ptrdiff_t nc, ptrdiff_t *ip, double *c);
+    void cftfsub(ptrdiff_t n, double *a, ptrdiff_t *ip, ptrdiff_t nw, double *w);
+    void cftbsub(ptrdiff_t n, double *a, ptrdiff_t *ip, ptrdiff_t nw, double *w);
+    void rftfsub(ptrdiff_t n, double *a, ptrdiff_t nc, double *c);
+    void rftbsub(ptrdiff_t n, double *a, ptrdiff_t nc, double *c);
+    ptrdiff_t nw, nc;
     double xi;
 
     nw = ip[0];
@@ -361,16 +364,16 @@ void rdft(int n, int isgn, double *a, int *ip, double *w)
 }
 
 
-void ddct(int n, int isgn, double *a, int *ip, double *w)
+void ddct(ptrdiff_t n, int isgn, double *a, ptrdiff_t *ip, double *w)
 {
-    void makewt(int nw, int *ip, double *w);
-    void makect(int nc, int *ip, double *c);
-    void cftfsub(int n, double *a, int *ip, int nw, double *w);
-    void cftbsub(int n, double *a, int *ip, int nw, double *w);
-    void rftfsub(int n, double *a, int nc, double *c);
-    void rftbsub(int n, double *a, int nc, double *c);
-    void dctsub(int n, double *a, int nc, double *c);
-    int j, nw, nc;
+    void makewt(ptrdiff_t nw, ptrdiff_t *ip, double *w);
+    void makect(ptrdiff_t nc, ptrdiff_t *ip, double *c);
+    void cftfsub(ptrdiff_t n, double *a, ptrdiff_t *ip, ptrdiff_t nw, double *w);
+    void cftbsub(ptrdiff_t n, double *a, ptrdiff_t *ip, ptrdiff_t nw, double *w);
+    void rftfsub(ptrdiff_t n, double *a, ptrdiff_t nc, double *c);
+    void rftbsub(ptrdiff_t n, double *a, ptrdiff_t nc, double *c);
+    void dctsub(ptrdiff_t n, double *a, ptrdiff_t nc, double *c);
+    ptrdiff_t j, nw, nc;
     double xr;
 
     nw = ip[0];
@@ -429,16 +432,16 @@ void ddct(int n, int isgn, double *a, int *ip, double *w)
 }
 
 
-void ddst(int n, int isgn, double *a, int *ip, double *w)
+void ddst(ptrdiff_t n, int isgn, double *a, ptrdiff_t *ip, double *w)
 {
-    void makewt(int nw, int *ip, double *w);
-    void makect(int nc, int *ip, double *c);
-    void cftfsub(int n, double *a, int *ip, int nw, double *w);
-    void cftbsub(int n, double *a, int *ip, int nw, double *w);
-    void rftfsub(int n, double *a, int nc, double *c);
-    void rftbsub(int n, double *a, int nc, double *c);
-    void dstsub(int n, double *a, int nc, double *c);
-    int j, nw, nc;
+    void makewt(ptrdiff_t nw, ptrdiff_t *ip, double *w);
+    void makect(ptrdiff_t nc, ptrdiff_t *ip, double *c);
+    void cftfsub(ptrdiff_t n, double *a, ptrdiff_t *ip, ptrdiff_t nw, double *w);
+    void cftbsub(ptrdiff_t n, double *a, ptrdiff_t *ip, ptrdiff_t nw, double *w);
+    void rftfsub(ptrdiff_t n, double *a, ptrdiff_t nc, double *c);
+    void rftbsub(ptrdiff_t n, double *a, ptrdiff_t nc, double *c);
+    void dstsub(ptrdiff_t n, double *a, ptrdiff_t nc, double *c);
+    ptrdiff_t j, nw, nc;
     double xr;
 
     nw = ip[0];
@@ -497,14 +500,14 @@ void ddst(int n, int isgn, double *a, int *ip, double *w)
 }
 
 
-void dfct(int n, double *a, double *t, int *ip, double *w)
+void dfct(ptrdiff_t n, double *a, double *t, ptrdiff_t *ip, double *w)
 {
-    void makewt(int nw, int *ip, double *w);
-    void makect(int nc, int *ip, double *c);
-    void cftfsub(int n, double *a, int *ip, int nw, double *w);
-    void rftfsub(int n, double *a, int nc, double *c);
-    void dctsub(int n, double *a, int nc, double *c);
-    int j, k, l, m, mh, nw, nc;
+    void makewt(ptrdiff_t nw, ptrdiff_t *ip, double *w);
+    void makect(ptrdiff_t nc, ptrdiff_t *ip, double *c);
+    void cftfsub(ptrdiff_t n, double *a, ptrdiff_t *ip, ptrdiff_t nw, double *w);
+    void rftfsub(ptrdiff_t n, double *a, ptrdiff_t nc, double *c);
+    void dctsub(ptrdiff_t n, double *a, ptrdiff_t nc, double *c);
+    ptrdiff_t j, k, l, m, mh, nw, nc;
     double xr, xi, yr, yi;
 
     nw = ip[0];
@@ -606,14 +609,14 @@ void dfct(int n, double *a, double *t, int *ip, double *w)
 }
 
 
-void dfst(int n, double *a, double *t, int *ip, double *w)
+void dfst(ptrdiff_t n, double *a, double *t, ptrdiff_t *ip, double *w)
 {
-    void makewt(int nw, int *ip, double *w);
-    void makect(int nc, int *ip, double *c);
-    void cftfsub(int n, double *a, int *ip, int nw, double *w);
-    void rftfsub(int n, double *a, int nc, double *c);
-    void dstsub(int n, double *a, int nc, double *c);
-    int j, k, l, m, mh, nw, nc;
+    void makewt(ptrdiff_t nw, ptrdiff_t *ip, double *w);
+    void makect(ptrdiff_t nc, ptrdiff_t *ip, double *c);
+    void cftfsub(ptrdiff_t n, double *a, ptrdiff_t *ip, ptrdiff_t nw, double *w);
+    void rftfsub(ptrdiff_t n, double *a, ptrdiff_t nc, double *c);
+    void dstsub(ptrdiff_t n, double *a, ptrdiff_t nc, double *c);
+    ptrdiff_t j, k, l, m, mh, nw, nc;
     double xr, xi, yr, yi;
 
     nw = ip[0];
@@ -709,10 +712,10 @@ void dfst(int n, double *a, double *t, int *ip, double *w)
 
 #include <math.h>
 
-void makewt(int nw, int *ip, double *w)
+void makewt(ptrdiff_t nw, ptrdiff_t *ip, double *w)
 {
-    void makeipt(int nw, int *ip);
-    int j, nwh, nw0, nw1;
+    void makeipt(ptrdiff_t nw, ptrdiff_t *ip);
+    ptrdiff_t j, nwh, nw0, nw1;
     double delta, wn4r, wk1r, wk1i, wk3r, wk3i;
 
     ip[0] = nw;
@@ -780,9 +783,9 @@ void makewt(int nw, int *ip, double *w)
 }
 
 
-void makeipt(int nw, int *ip)
+void makeipt(ptrdiff_t nw, ptrdiff_t *ip)
 {
-    int j, l, m, m2, p, q;
+    ptrdiff_t j, l, m, m2, p, q;
 
     ip[2] = 0;
     ip[3] = 16;
@@ -802,9 +805,9 @@ void makeipt(int nw, int *ip)
 }
 
 
-void makect(int nc, int *ip, double *c)
+void makect(ptrdiff_t nc, ptrdiff_t *ip, double *c)
 {
-    int j, nch;
+    ptrdiff_t j, nch;
     double delta;
 
     ip[1] = nc;
@@ -880,21 +883,21 @@ void makect(int nc, int *ip, double *c)
 #endif /* USE_CDFT_WINTHREADS */
 
 
-void cftfsub(int n, double *a, int *ip, int nw, double *w)
+void cftfsub(ptrdiff_t n, double *a, ptrdiff_t *ip, ptrdiff_t nw, double *w)
 {
-    void bitrv2(int n, int *ip, double *a);
+    void bitrv2(ptrdiff_t n, ptrdiff_t *ip, double *a);
     void bitrv216(double *a);
     void bitrv208(double *a);
-    void cftf1st(int n, double *a, double *w);
-    void cftrec4(int n, double *a, int nw, double *w);
-    void cftleaf(int n, int isplt, double *a, int nw, double *w);
-    void cftfx41(int n, double *a, int nw, double *w);
+    void cftf1st(ptrdiff_t n, double *a, double *w);
+    void cftrec4(ptrdiff_t n, double *a, ptrdiff_t nw, double *w);
+    void cftleaf(ptrdiff_t n, ptrdiff_t isplt, double *a, ptrdiff_t nw, double *w);
+    void cftfx41(ptrdiff_t n, double *a, ptrdiff_t nw, double *w);
     void cftf161(double *a, double *w);
     void cftf081(double *a, double *w);
     void cftf040(double *a);
     void cftx020(double *a);
 #ifdef USE_CDFT_THREADS
-    void cftrec4_th(int n, double *a, int nw, double *w);
+    void cftrec4_th(ptrdiff_t n, double *a, ptrdiff_t nw, double *w);
 #endif /* USE_CDFT_THREADS */
 
     if (n > 8)
@@ -945,21 +948,21 @@ void cftfsub(int n, double *a, int *ip, int nw, double *w)
 }
 
 
-void cftbsub(int n, double *a, int *ip, int nw, double *w)
+void cftbsub(ptrdiff_t n, double *a, ptrdiff_t *ip, ptrdiff_t nw, double *w)
 {
-    void bitrv2conj(int n, int *ip, double *a);
+    void bitrv2conj(ptrdiff_t n, ptrdiff_t *ip, double *a);
     void bitrv216neg(double *a);
     void bitrv208neg(double *a);
-    void cftb1st(int n, double *a, double *w);
-    void cftrec4(int n, double *a, int nw, double *w);
-    void cftleaf(int n, int isplt, double *a, int nw, double *w);
-    void cftfx41(int n, double *a, int nw, double *w);
+    void cftb1st(ptrdiff_t n, double *a, double *w);
+    void cftrec4(ptrdiff_t n, double *a, ptrdiff_t nw, double *w);
+    void cftleaf(ptrdiff_t n, ptrdiff_t isplt, double *a, ptrdiff_t nw, double *w);
+    void cftfx41(ptrdiff_t n, double *a, ptrdiff_t nw, double *w);
     void cftf161(double *a, double *w);
     void cftf081(double *a, double *w);
     void cftb040(double *a);
     void cftx020(double *a);
 #ifdef USE_CDFT_THREADS
-    void cftrec4_th(int n, double *a, int nw, double *w);
+    void cftrec4_th(ptrdiff_t n, double *a, ptrdiff_t nw, double *w);
 #endif /* USE_CDFT_THREADS */
 
     if (n > 8)
@@ -1010,9 +1013,9 @@ void cftbsub(int n, double *a, int *ip, int nw, double *w)
 }
 
 
-void bitrv2(int n, int *ip, double *a)
+void bitrv2(ptrdiff_t n, ptrdiff_t *ip, double *a)
 {
-    int j, j1, k, k1, l, m, nh, nm;
+    ptrdiff_t j, j1, k, k1, l, m, nh, nm;
     double xr, xi, yr, yi;
 
     m = 1;
@@ -1365,9 +1368,9 @@ void bitrv2(int n, int *ip, double *a)
 }
 
 
-void bitrv2conj(int n, int *ip, double *a)
+void bitrv2conj(ptrdiff_t n, ptrdiff_t *ip, double *a)
 {
-    int j, j1, k, k1, l, m, nh, nm;
+    ptrdiff_t j, j1, k, k1, l, m, nh, nm;
     double xr, xi, yr, yi;
 
     m = 1;
@@ -1914,9 +1917,9 @@ void bitrv208neg(double *a)
 }
 
 
-void cftf1st(int n, double *a, double *w)
+void cftf1st(ptrdiff_t n, double *a, double *w)
 {
-    int j, j0, j1, j2, j3, k, m, mh;
+    ptrdiff_t j, j0, j1, j2, j3, k, m, mh;
     double wn4r, csc1, csc3, wk1r, wk1i, wk3r, wk3i,
            wd1r, wd1i, wd3r, wd3i;
     double x0r, x0i, x1r, x1i, x2r, x2i, x3r, x3i,
@@ -2121,9 +2124,9 @@ void cftf1st(int n, double *a, double *w)
 }
 
 
-void cftb1st(int n, double *a, double *w)
+void cftb1st(ptrdiff_t n, double *a, double *w)
 {
-    int j, j0, j1, j2, j3, k, m, mh;
+    ptrdiff_t j, j0, j1, j2, j3, k, m, mh;
     double wn4r, csc1, csc3, wk1r, wk1i, wk3r, wk3i,
            wd1r, wd1i, wd3r, wd3i;
     double x0r, x0i, x1r, x1i, x2r, x2i, x3r, x3i,
@@ -2331,20 +2334,20 @@ void cftb1st(int n, double *a, double *w)
 #ifdef USE_CDFT_THREADS
 struct cdft_arg_st
 {
-    int n0;
-    int n;
+    ptrdiff_t n0;
+    ptrdiff_t n;
     double *a;
-    int nw;
+    ptrdiff_t nw;
     double *w;
 };
 typedef struct cdft_arg_st cdft_arg_t;
 
 
-void cftrec4_th(int n, double *a, int nw, double *w)
+void cftrec4_th(ptrdiff_t n, double *a, ptrdiff_t nw, double *w)
 {
     void *cftrec1_th(void *p);
     void *cftrec2_th(void *p);
-    int i, idiv4, m, nthread;
+    ptrdiff_t i, idiv4, m, nthread;
     cdft_thread_t th[4];
     cdft_arg_t ag[4];
 
@@ -2382,10 +2385,10 @@ void cftrec4_th(int n, double *a, int nw, double *w)
 
 void *cftrec1_th(void *p)
 {
-    int cfttree(int n, int j, int k, double *a, int nw, double *w);
-    void cftleaf(int n, int isplt, double *a, int nw, double *w);
-    void cftmdl1(int n, double *a, double *w);
-    int isplt, j, k, m, n, n0, nw;
+    ptrdiff_t cfttree(ptrdiff_t n, ptrdiff_t j, ptrdiff_t k, double *a, ptrdiff_t nw, double *w);
+    void cftleaf(ptrdiff_t n, ptrdiff_t isplt, double *a, ptrdiff_t nw, double *w);
+    void cftmdl1(ptrdiff_t n, double *a, double *w);
+    ptrdiff_t isplt, j, k, m, n, n0, nw;
     double *a, *w;
 
     n0 = ((cdft_arg_t *) p)->n0;
@@ -2413,10 +2416,10 @@ void *cftrec1_th(void *p)
 
 void *cftrec2_th(void *p)
 {
-    int cfttree(int n, int j, int k, double *a, int nw, double *w);
-    void cftleaf(int n, int isplt, double *a, int nw, double *w);
-    void cftmdl2(int n, double *a, double *w);
-    int isplt, j, k, m, n, n0, nw;
+    ptrdiff_t cfttree(ptrdiff_t n, ptrdiff_t j, ptrdiff_t k, double *a, ptrdiff_t nw, double *w);
+    void cftleaf(ptrdiff_t n, ptrdiff_t isplt, double *a, ptrdiff_t nw, double *w);
+    void cftmdl2(ptrdiff_t n, double *a, double *w);
+    ptrdiff_t isplt, j, k, m, n, n0, nw;
     double *a, *w;
 
     n0 = ((cdft_arg_t *) p)->n0;
@@ -2445,12 +2448,12 @@ void *cftrec2_th(void *p)
 #endif /* USE_CDFT_THREADS */
 
 
-void cftrec4(int n, double *a, int nw, double *w)
+void cftrec4(ptrdiff_t n, double *a, ptrdiff_t nw, double *w)
 {
-    int cfttree(int n, int j, int k, double *a, int nw, double *w);
-    void cftleaf(int n, int isplt, double *a, int nw, double *w);
-    void cftmdl1(int n, double *a, double *w);
-    int isplt, j, k, m;
+    ptrdiff_t cfttree(ptrdiff_t n, ptrdiff_t j, ptrdiff_t k, double *a, ptrdiff_t nw, double *w);
+    void cftleaf(ptrdiff_t n, ptrdiff_t isplt, double *a, ptrdiff_t nw, double *w);
+    void cftmdl1(ptrdiff_t n, double *a, double *w);
+    ptrdiff_t isplt, j, k, m;
 
     m = n;
     while (m > 512)
@@ -2469,11 +2472,11 @@ void cftrec4(int n, double *a, int nw, double *w)
 }
 
 
-int cfttree(int n, int j, int k, double *a, int nw, double *w)
+ptrdiff_t cfttree(ptrdiff_t n, ptrdiff_t j, ptrdiff_t k, double *a, ptrdiff_t nw, double *w)
 {
-    void cftmdl1(int n, double *a, double *w);
-    void cftmdl2(int n, double *a, double *w);
-    int i, isplt, m;
+    void cftmdl1(ptrdiff_t n, double *a, double *w);
+    void cftmdl2(ptrdiff_t n, double *a, double *w);
+    ptrdiff_t i, isplt, m;
 
     if ((k & 3) != 0)
     {
@@ -2516,10 +2519,10 @@ int cfttree(int n, int j, int k, double *a, int nw, double *w)
 }
 
 
-void cftleaf(int n, int isplt, double *a, int nw, double *w)
+void cftleaf(ptrdiff_t n, ptrdiff_t isplt, double *a, ptrdiff_t nw, double *w)
 {
-    void cftmdl1(int n, double *a, double *w);
-    void cftmdl2(int n, double *a, double *w);
+    void cftmdl1(ptrdiff_t n, double *a, double *w);
+    void cftmdl2(ptrdiff_t n, double *a, double *w);
     void cftf161(double *a, double *w);
     void cftf162(double *a, double *w);
     void cftf081(double *a, double *w);
@@ -2590,9 +2593,9 @@ void cftleaf(int n, int isplt, double *a, int nw, double *w)
 }
 
 
-void cftmdl1(int n, double *a, double *w)
+void cftmdl1(ptrdiff_t n, double *a, double *w)
 {
-    int j, j0, j1, j2, j3, k, m, mh;
+    ptrdiff_t j, j0, j1, j2, j3, k, m, mh;
     double wn4r, wk1r, wk1i, wk3r, wk3i;
     double x0r, x0i, x1r, x1i, x2r, x2i, x3r, x3i;
 
@@ -2701,9 +2704,9 @@ void cftmdl1(int n, double *a, double *w)
 }
 
 
-void cftmdl2(int n, double *a, double *w)
+void cftmdl2(ptrdiff_t n, double *a, double *w)
 {
-    int j, j0, j1, j2, j3, k, kr, m, mh;
+    ptrdiff_t j, j0, j1, j2, j3, k, kr, m, mh;
     double wn4r, wk1r, wk1i, wk3r, wk3i, wd1r, wd1i, wd3r, wd3i;
     double x0r, x0i, x1r, x1i, x2r, x2i, x3r, x3i, y0r, y0i, y2r, y2i;
 
@@ -2836,7 +2839,7 @@ void cftmdl2(int n, double *a, double *w)
 }
 
 
-void cftfx41(int n, double *a, int nw, double *w)
+void cftfx41(ptrdiff_t n, double *a, ptrdiff_t nw, double *w)
 {
     void cftf161(double *a, double *w);
     void cftf162(double *a, double *w);
@@ -3395,9 +3398,9 @@ void cftx020(double *a)
 }
 
 
-void rftfsub(int n, double *a, int nc, double *c)
+void rftfsub(ptrdiff_t n, double *a, ptrdiff_t nc, double *c)
 {
-    int j, k, kk, ks, m;
+    ptrdiff_t j, k, kk, ks, m;
     double wkr, wki, xr, xi, yr, yi;
 
     m = n >> 1;
@@ -3421,9 +3424,9 @@ void rftfsub(int n, double *a, int nc, double *c)
 }
 
 
-void rftbsub(int n, double *a, int nc, double *c)
+void rftbsub(ptrdiff_t n, double *a, ptrdiff_t nc, double *c)
 {
-    int j, k, kk, ks, m;
+    ptrdiff_t j, k, kk, ks, m;
     double wkr, wki, xr, xi, yr, yi;
 
     m = n >> 1;
@@ -3447,9 +3450,9 @@ void rftbsub(int n, double *a, int nc, double *c)
 }
 
 
-void dctsub(int n, double *a, int nc, double *c)
+void dctsub(ptrdiff_t n, double *a, ptrdiff_t nc, double *c)
 {
-    int j, k, kk, ks, m;
+    ptrdiff_t j, k, kk, ks, m;
     double wkr, wki, xr;
 
     m = n >> 1;
@@ -3469,9 +3472,9 @@ void dctsub(int n, double *a, int nc, double *c)
 }
 
 
-void dstsub(int n, double *a, int nc, double *c)
+void dstsub(ptrdiff_t n, double *a, ptrdiff_t nc, double *c)
 {
-    int j, k, kk, ks, m;
+    ptrdiff_t j, k, kk, ks, m;
     double wkr, wki, xr;
 
     m = n >> 1;
