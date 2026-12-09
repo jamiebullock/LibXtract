@@ -11,7 +11,6 @@
 #include <stdio.h>
 #include <math.h>
 #include <limits.h>
-#include <stdint.h>
 
 #ifndef DBL_MAX
 #include <float.h> /* on Linux DBL_MAX is in float.h */
@@ -2091,6 +2090,7 @@ int xtract_peak(xtract_context *ctx, const double *data, const ptrdiff_t N, cons
     double current;
     double average = 0.0;
     double maximum = -DBL_MAX;
+    ptrdiff_t n;
 
     if (N < 1 || argv == NULL)
     {
@@ -2101,7 +2101,7 @@ int xtract_peak(xtract_context *ctx, const double *data, const ptrdiff_t N, cons
     threshold = *(double *)argv;
     current = data[N - 1];
 
-    for (uint32_t n = 0; n < (uint32_t)N; ++n)
+    for (n = 0; n < N; ++n)
     {
         average += data[n];
         if (data[n] > maximum)
