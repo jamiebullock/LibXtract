@@ -38,37 +38,39 @@ int xtract_grid_moments(xtract_context *ctx, const double *data, const int N, co
     const int width = grid_width(N, argv);
     double m00 = 0.0, m10 = 0.0, m01 = 0.0, m20 = 0.0, m11 = 0.0, m02 = 0.0;
     double m30 = 0.0, m21 = 0.0, m12 = 0.0, m03 = 0.0;
-    int height, x, y, n = 0;
+    double sum = 0.0, sum_x = 0.0, sum_xx = 0.0, sum_xxx = 0.0;
+    int x = 0, y = 0, n;
 
     if (width == 0)
         return XTRACT_ARGUMENT_ERROR;
-    height = N / width;
 
-    for (y = 0; y < height; y++)
+    for (n = 0; n < N; n++)
     {
-        const double row = y;
-        double sum = 0.0, sum_x = 0.0, sum_xx = 0.0, sum_xxx = 0.0;
+        const double column = x;
+        const double value = data[n];
 
-        for (x = 0; x < width; x++, n++)
+        sum += value;
+        sum_x += column * value;
+        sum_xx += column * column * value;
+        sum_xxx += column * column * column * value;
+        if (++x == width)
         {
-            const double column = x;
-            const double value = data[n];
+            const double row = y;
 
-            sum += value;
-            sum_x += column * value;
-            sum_xx += column * column * value;
-            sum_xxx += column * column * column * value;
+            m00 += sum;
+            m10 += sum_x;
+            m01 += row * sum;
+            m20 += sum_xx;
+            m11 += row * sum_x;
+            m02 += row * row * sum;
+            m30 += sum_xxx;
+            m21 += row * sum_xx;
+            m12 += row * row * sum_x;
+            m03 += row * row * row * sum;
+            sum = sum_x = sum_xx = sum_xxx = 0.0;
+            x = 0;
+            y++;
         }
-        m00 += sum;
-        m10 += sum_x;
-        m01 += row * sum;
-        m20 += sum_xx;
-        m11 += row * sum_x;
-        m02 += row * row * sum;
-        m30 += sum_xxx;
-        m21 += row * sum_xx;
-        m12 += row * row * sum_x;
-        m03 += row * row * row * sum;
     }
 
     result[0] = m00;
@@ -90,24 +92,25 @@ int xtract_grid_central_moments(xtract_context *ctx, const double *data, const i
     const int width = grid_width(N, argv);
     double total = 0.0, total_x = 0.0, total_y = 0.0, centre_x, centre_y;
     double mu20 = 0.0, mu11 = 0.0, mu02 = 0.0, mu30 = 0.0, mu21 = 0.0, mu12 = 0.0, mu03 = 0.0;
-    int height, x, y, n = 0;
+    double sum = 0.0, sum_x = 0.0, sum_xx = 0.0, sum_xxx = 0.0;
+    int x = 0, y = 0, n;
 
     if (width == 0)
         return XTRACT_ARGUMENT_ERROR;
-    height = N / width;
 
-    for (y = 0; y < height; y++)
+    for (n = 0; n < N; n++)
     {
-        double sum = 0.0, sum_x = 0.0;
-
-        for (x = 0; x < width; x++, n++)
+        sum += data[n];
+        sum_x += x * data[n];
+        if (++x == width)
         {
-            sum += data[n];
-            sum_x += x * data[n];
+            total += sum;
+            total_x += sum_x;
+            total_y += y * sum;
+            sum = sum_x = 0.0;
+            x = 0;
+            y++;
         }
-        total += sum;
-        total_x += sum_x;
-        total_y += y * sum;
     }
     if (total == 0.0)
     {
@@ -117,29 +120,31 @@ int xtract_grid_central_moments(xtract_context *ctx, const double *data, const i
     centre_x = total_x / total;
     centre_y = total_y / total;
 
-    n = 0;
-    for (y = 0; y < height; y++)
+    y = 0;
+    for (n = 0; n < N; n++)
     {
-        const double dy = y - centre_y;
-        double sum = 0.0, sum_x = 0.0, sum_xx = 0.0, sum_xxx = 0.0;
+        const double dx = x - centre_x;
+        const double value = data[n];
 
-        for (x = 0; x < width; x++, n++)
+        sum += value;
+        sum_x += dx * value;
+        sum_xx += dx * dx * value;
+        sum_xxx += dx * dx * dx * value;
+        if (++x == width)
         {
-            const double dx = x - centre_x;
-            const double value = data[n];
+            const double dy = y - centre_y;
 
-            sum += value;
-            sum_x += dx * value;
-            sum_xx += dx * dx * value;
-            sum_xxx += dx * dx * dx * value;
+            mu20 += sum_xx;
+            mu11 += dy * sum_x;
+            mu02 += dy * dy * sum;
+            mu30 += sum_xxx;
+            mu21 += dy * sum_xx;
+            mu12 += dy * dy * sum_x;
+            mu03 += dy * dy * dy * sum;
+            sum = sum_x = sum_xx = sum_xxx = 0.0;
+            x = 0;
+            y++;
         }
-        mu20 += sum_xx;
-        mu11 += dy * sum_x;
-        mu02 += dy * dy * sum;
-        mu30 += sum_xxx;
-        mu21 += dy * sum_xx;
-        mu12 += dy * dy * sum_x;
-        mu03 += dy * dy * dy * sum;
     }
 
     result[0] = total;
