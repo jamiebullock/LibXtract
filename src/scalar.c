@@ -1575,20 +1575,34 @@ static void wavelet_extrema(const double *x, const int width, const double mean,
     }
 }
 
-/* The distances from each extremum to the next WAVELET_F0_SPANS of its kind */
-static int wavelet_distances(const int *maxima, const int n_maxima, const int *minima, const int n_minima, int *distances)
+/* A level's distances run from each extremum to the next WAVELET_F0_SPANS
+ * of its kind: for each span from 1, from each maximum, then from each
+ * minimum. These two give their number and the distance at an index */
+static int wavelet_distance_count(const int n_maxima, const int n_minima)
 {
-    int j, k, count = 0;
+    int span, count = 0;
 
-    for (j = 1; j <= WAVELET_F0_SPANS; j++)
-    {
-        for (k = 0; k + j < n_maxima; k++)
-            distances[count++] = maxima[k + j] - maxima[k];
-        for (k = 0; k + j < n_minima; k++)
-            distances[count++] = minima[k + j] - minima[k];
-    }
+    for (span = 1; span <= WAVELET_F0_SPANS; span++)
+        count += (n_maxima > span ? n_maxima - span : 0) + (n_minima > span ? n_minima - span : 0);
 
     return count;
+}
+
+static int wavelet_distance(const int *maxima, const int n_maxima, const int *minima, const int n_minima, int index)
+{
+    int run;
+
+    for (run = 0;; run++)
+    {
+        const int span = run / 2 + 1;
+        const int *extrema = run % 2 ? minima : maxima;
+        const int pairs = (run % 2 ? n_minima : n_maxima) - span;
+
+        if (index < pairs)
+            return extrema[index + span] - extrema[index];
+        if (pairs > 0)
+            index -= pairs;
+    }
 }
 
 /* The modal distance of a level: the distance with the most others within
@@ -1598,35 +1612,38 @@ static int wavelet_distances(const int *maxima, const int n_maxima, const int *m
  * distance qualifies. Every distance is between 1 and width - 1, and
  * at_most[d] counts the distances of d or less, so the number within
  * spacing of a distance is the difference of two of its elements. */
-static double wavelet_mode(const int *distances, const int count, const int width, const int spacing, int *at_most)
+static double wavelet_mode(const int *maxima, const int n_maxima, const int *minima, const int n_minima, const int width,
+                           const int spacing, int *at_most)
 {
+    const int count = wavelet_distance_count(n_maxima, n_minima);
     int j, k, d, support, best_support = 1;
     double mode = 0.0, sum = 0.0;
     int near = 0;
 
     memset(at_most, 0, (size_t)width * sizeof(int));
     for (k = 0; k < count; k++)
-        at_most[distances[k]]++;
+        at_most[wavelet_distance(maxima, n_maxima, minima, n_minima, k)]++;
     for (d = 1; d < width; d++)
         at_most[d] += at_most[d - 1];
 
     for (j = 0; j < count; j++)
     {
-        const int highest = distances[j] + spacing < width ? distances[j] + spacing : width - 1;
-        const int below = distances[j] - spacing - 1;
+        const int distance = wavelet_distance(maxima, n_maxima, minima, n_minima, j);
+        const int highest = distance + spacing < width ? distance + spacing : width - 1;
+        const int below = distance - spacing - 1;
 
         support = at_most[highest] - (below > 0 ? at_most[below] : 0);
-        if (support >= best_support && support > (width / distances[j]) / 4.0)
+        if (support >= best_support && support > (width / distance) / 4.0)
         {
             if (support == best_support)
             {
-                if (distances[j] > 1.95 * mode && distances[j] < 2.05 * mode)
-                    mode = distances[j];
+                if (distance > 1.95 * mode && distance < 2.05 * mode)
+                    mode = distance;
             }
             else
             {
                 best_support = support;
-                mode = distances[j];
+                mode = distance;
             }
         }
     }
@@ -1635,9 +1652,11 @@ static double wavelet_mode(const int *distances, const int count, const int widt
 
     for (k = 0; k < count; k++)
     {
-        if (fabs(mode - distances[k]) <= spacing)
+        const int distance = wavelet_distance(maxima, n_maxima, minima, n_minima, k);
+
+        if (fabs(mode - distance) <= spacing)
         {
-            sum += distances[k];
+            sum += distance;
             near++;
         }
     }
@@ -1649,8 +1668,8 @@ int xtract_wavelet_f0(xtract_context *ctx, const double *data, const int N, cons
 {
     double sample_rate, mean, highest, lowest, upper, lower, mode, previous_mode = 0.0;
     double *approximation;
-    int *maxima, *minima, *distances, *at_most;
-    int n, level, width, spacing, n_maxima, n_minima, count;
+    int *maxima, *minima, *at_most;
+    int n, level, width, spacing, n_maxima, n_minima;
     int previous_has_extrema = 0, rv = XTRACT_NO_RESULT;
     const int half = N / 2;
 
@@ -1664,15 +1683,14 @@ int xtract_wavelet_f0(xtract_context *ctx, const double *data, const int N, cons
     approximation = xtract_scratch_take(ctx, N, (size_t)half);
     if (approximation == NULL)
         return XTRACT_BAD_STATE;
-    maxima = xtract_scratch_take_ints(ctx, N, 6 * (size_t)half);
+    maxima = xtract_scratch_take_ints(ctx, N, 3 * (size_t)half);
     if (maxima == NULL)
     {
         xtract_scratch_return(ctx, approximation, (size_t)half);
         return XTRACT_BAD_STATE;
     }
     minima = maxima + half;
-    distances = minima + half;
-    at_most = distances + 3 * half;
+    at_most = minima + half;
     *result = 0.0;
 
     mean = 0.0;
@@ -1708,8 +1726,7 @@ int xtract_wavelet_f0(xtract_context *ctx, const double *data, const int N, cons
             continue;
         }
 
-        count = wavelet_distances(maxima, n_maxima, minima, n_minima, distances);
-        mode = wavelet_mode(distances, count, width, spacing, at_most);
+        mode = wavelet_mode(maxima, n_maxima, minima, n_minima, width, spacing, at_most);
         if (previous_has_extrema && previous_mode != 0.0 && fabs(previous_mode - 2.0 * mode) <= spacing)
         {
             *result = sample_rate / previous_mode / (double)(1 << (level - 1));
@@ -1720,7 +1737,7 @@ int xtract_wavelet_f0(xtract_context *ctx, const double *data, const int N, cons
         previous_has_extrema = 1;
     }
 
-    xtract_scratch_return_ints(ctx, maxima, 6 * (size_t)half);
+    xtract_scratch_return_ints(ctx, maxima, 3 * (size_t)half);
     xtract_scratch_return(ctx, approximation, (size_t)half);
 
     return rv;
