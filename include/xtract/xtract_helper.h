@@ -47,7 +47,7 @@ extern "C"
      * It is up to the caller to make and free the window, and to allocate and free memory of size N to hold the data pointed to by *result
      *
      */
-    int xtract_windowed(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_windowed(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Divides the array pointed to by *data into two subframes, and applies a given feature to each subframe, returning them in a single array pointed to by result
      *
@@ -62,13 +62,13 @@ extern "C"
      * An object that the feature takes is built for a subframe of N / 2 elements: if xtract_features_from_subframes() is called with N=64, a window is made for 32 elements, and a filterbank for the transform of 64 points whose spectrum has 32 elements.
      *
      */
-    int xtract_features_from_subframes(xtract_context *ctx, const double *data, const int N, const int feature, const void *argv, double *result);
+    int xtract_features_from_subframes(xtract_context *ctx, const double *data, const ptrdiff_t N, const int feature, const void *argv, double *result);
 
     /** \brief Test whether a number is denormal */
     int xtract_is_denormal(double const d);
 
     /** \brief Test whether a number is a power of two */
-    bool xtract_is_poweroftwo(unsigned int x);
+    bool xtract_is_poweroftwo(const ptrdiff_t x);
 
     /** \brief Smooth a vector with a two-tap filter run backward, then a one-pole filter run forward
      *
@@ -83,7 +83,7 @@ extern "C"
      * \note if passing in a spectrum e.g. *result from xtract_magnitude_spectrum(), then N for xtract_smoothed() should be N / 2 with respect to the N for xtract_magnitude_spectrum() so only amplitude components are smoothed, not frequencies!
      *
      */
-    int xtract_smoothed(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_smoothed(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** @} */
 

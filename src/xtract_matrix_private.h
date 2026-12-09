@@ -7,7 +7,9 @@
 #ifndef XTRACT_MATRIX_PRIVATE_H
 #define XTRACT_MATRIX_PRIVATE_H
 
+#include <stddef.h>
+
 /** \brief The number of rows of a square matrix of N elements, or 0 when N is not a positive perfect square */
-int xtract_matrix_rows(const int N);
+ptrdiff_t xtract_matrix_rows(const ptrdiff_t N);
 
 #endif

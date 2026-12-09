@@ -129,7 +129,8 @@ void xttest_reference_check(const xttest_reference_source *source, int *utest_re
         const void *argv = builder != NULL ? object : record->arguments;
         double largest = 0.0;
         char call[192], element[320];
-        int length, status;
+        ptrdiff_t length;
+        int status;
 
         snprintf(call, sizeof call, "%s, record %d: %s of %s", source->id, r, descriptor->name, record->series != NULL ? record->series->name : "its arguments");
         EXPECT_TRUE_MSG(record->series == NULL || data != NULL, call);

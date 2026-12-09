@@ -31,7 +31,7 @@ A feature at validation level 3 is tested against expected values proved from it
 The feature functions share one signature:
 
 ```c
-int xtract_feature(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+int xtract_feature(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 ```
 
 `ctx` is a context made by `xtract_context_new`, or NULL. `data` points to `N` input values, `argv` points to the arguments the feature needs, and the function writes its output to `result` and returns a status code.

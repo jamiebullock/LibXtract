@@ -15,6 +15,12 @@ extern "C"
 #endif
 
 #include <float.h>
+#include <stddef.h>
+#include <stdint.h>
+
+/** \brief The largest N a feature takes: the number of doubles in an array
+ * of PTRDIFF_MAX bytes, the longest the platform can index */
+#define XTRACT_MAX_LENGTH (PTRDIFF_MAX / (ptrdiff_t)sizeof(double))
 
 #define XTRACT_BARK_BANDS 26
 #define XTRACT_PITCH_CLASSES 12

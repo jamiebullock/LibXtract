@@ -8,7 +8,7 @@
  * libFuzzer harness for the scalar feature functions (xtract_scalar.h).
  *
  * Every scalar feature has the uniform signature
- *     int xtract_f(xtract_context *ctx, const double *data, int N, const void *argv, double *result)
+ *     int xtract_f(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
  * and writes a single scalar to result[0]. This harness drives all of them
  * through the xtract[] dispatch table.
  *
@@ -82,7 +82,7 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
     int feature;
     int n;
     int null_argv;
-    int (*fn)(xtract_context *, const double *, const int, const void *, double *);
+    int (*fn)(xtract_context *, const double *, const ptrdiff_t, const void *, double *);
     double argv[XTRACT_MAXARGS];
     int int_args[XTRACT_MAXARGS];
     int i;

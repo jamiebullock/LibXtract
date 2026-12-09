@@ -22,22 +22,22 @@
 /* rdft leaves DC in fft[0], the Nyquist bin in fft[1] and bin n in the pair
  * from fft[2 * n], with the imaginary part as sum a[j] sin(2 pi j n / N): the
  * conjugate of the transform whose phases xtract_spectrum() gives */
-static void transform_bin(const double *fft, const unsigned int n, double *real, double *imag)
+static void transform_bin(const double *fft, const ptrdiff_t n, double *real, double *imag)
 {
     *real = fft[n * 2];
     *imag = n == 0 ? 0.0 : -fft[n * 2 + 1];
 }
 
-int xtract_spectrum(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     double scale;
     double real = 0.0;
     double imag = 0.0;
-    unsigned int n = 0;
-    unsigned int M = N >> 1;
+    ptrdiff_t n = 0;
+    const ptrdiff_t M = N >> 1;
     double *fft;
 
-    if (argv != NULL || N < 2 || !xtract_is_poweroftwo((unsigned int)N))
+    if (argv != NULL || N < 2 || !xtract_is_poweroftwo(N))
         return XTRACT_ARGUMENT_ERROR;
     scale = 1.0 / (double)N;
 
@@ -63,7 +63,7 @@ int xtract_spectrum(xtract_context *ctx, const double *data, const int N, const 
 /* The checks the four spectra derived from a complex spectrum share: N/2
  * bins of real parts then imaginary parts, and a bin spacing when the
  * spectrum has frequencies in its second half */
-static int complex_spectrum_is_valid(const int N, const void *argv, const int needs_spacing)
+static int complex_spectrum_is_valid(const ptrdiff_t N, const void *argv, const int needs_spacing)
 {
     double q;
 
@@ -78,11 +78,11 @@ static int complex_spectrum_is_valid(const int N, const void *argv, const int ne
     return isfinite(q) && q > 0.0;
 }
 
-int xtract_magnitude_spectrum(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_magnitude_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    const int M = N >> 1;
+    const ptrdiff_t M = N >> 1;
     double q;
-    int n;
+    ptrdiff_t n;
 
     if (!complex_spectrum_is_valid(N, argv, 1))
         return XTRACT_ARGUMENT_ERROR;
@@ -97,11 +97,11 @@ int xtract_magnitude_spectrum(xtract_context *ctx, const double *data, const int
     return XTRACT_SUCCESS;
 }
 
-int xtract_power_spectrum(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_power_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    const int M = N >> 1;
+    const ptrdiff_t M = N >> 1;
     double q;
-    int n;
+    ptrdiff_t n;
 
     if (!complex_spectrum_is_valid(N, argv, 1))
         return XTRACT_ARGUMENT_ERROR;
@@ -116,16 +116,16 @@ int xtract_power_spectrum(xtract_context *ctx, const double *data, const int N, 
     return XTRACT_SUCCESS;
 }
 
-int xtract_log_spectrum(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_log_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     /* DBL_EPSILON is the step from 1 to the next double, so a magnitude
      * below it is lost beside a magnitude of 1. Its square is the power
      * that gives 0, and a power of 1 gives 1. */
     const double lowest = DBL_EPSILON * DBL_EPSILON;
     const double span = -log(lowest);
-    const int M = N >> 1;
+    const ptrdiff_t M = N >> 1;
     double q, power;
-    int n;
+    ptrdiff_t n;
 
     if (!complex_spectrum_is_valid(N, argv, 1))
         return XTRACT_ARGUMENT_ERROR;
@@ -141,11 +141,11 @@ int xtract_log_spectrum(xtract_context *ctx, const double *data, const int N, co
     return XTRACT_SUCCESS;
 }
 
-int xtract_phase_spectrum(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_phase_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    const int M = N >> 1;
+    const ptrdiff_t M = N >> 1;
     double q;
-    int n;
+    ptrdiff_t n;
 
     if (!complex_spectrum_is_valid(N, argv, 1))
         return XTRACT_ARGUMENT_ERROR;
@@ -160,10 +160,10 @@ int xtract_phase_spectrum(xtract_context *ctx, const double *data, const int N, 
     return XTRACT_SUCCESS;
 }
 
-int xtract_log(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_log(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     double lambda;
-    int n;
+    ptrdiff_t n;
 
     if (N < 1 || argv == NULL)
         return XTRACT_ARGUMENT_ERROR;
@@ -188,15 +188,15 @@ int xtract_log(xtract_context *ctx, const double *data, const int N, const void 
     return XTRACT_SUCCESS;
 }
 
-int xtract_autocorrelation_fft(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_autocorrelation_fft(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     double *rfft;
     double nyquist;
     size_t taken;
-    int n = 0;
-    int M;
+    ptrdiff_t n = 0;
+    ptrdiff_t M;
 
-    if (N < 2 || !xtract_is_poweroftwo((unsigned int)N))
+    if (N < 2 || !xtract_is_poweroftwo(N))
         return XTRACT_ARGUMENT_ERROR;
 
     /* The transform has 2N values. The cosine transform that follows it has
@@ -239,9 +239,9 @@ int xtract_autocorrelation_fft(xtract_context *ctx, const double *data, const in
  * each bin the filterbank has a gain for. */
 static int log_filterbank_energies(const double *data, const xtract_filterbank *f, double *result)
 {
-    const int bins = xtract_filterbank_bins(f);
+    const ptrdiff_t bins = xtract_filterbank_bins(f);
     double largest = 0.0, log_lowest;
-    int n, filter;
+    ptrdiff_t n, filter;
 
     for (filter = 0; filter < f->n_filters; filter++)
     {
@@ -277,7 +277,7 @@ static int log_filterbank_energies(const double *data, const xtract_filterbank *
     return XTRACT_SUCCESS;
 }
 
-static int filterbank_spectrogram(const double *data, const int N, const xtract_filterbank *f, double *result)
+static int filterbank_spectrogram(const double *data, const ptrdiff_t N, const xtract_filterbank *f, double *result)
 {
     if (N < 1 || f == NULL)
         return XTRACT_ARGUMENT_ERROR;
@@ -287,7 +287,7 @@ static int filterbank_spectrogram(const double *data, const int N, const xtract_
     return log_filterbank_energies(data, f, result);
 }
 
-static int cepstral_coefficients(xtract_context *ctx, const double *data, const int N, const xtract_filterbank *f, double *result)
+static int cepstral_coefficients(xtract_context *ctx, const double *data, const ptrdiff_t N, const xtract_filterbank *f, double *result)
 {
     double *temp;
     int rv;
@@ -311,22 +311,22 @@ static int cepstral_coefficients(xtract_context *ctx, const double *data, const 
     return rv;
 }
 
-int xtract_mel_spectrogram(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_mel_spectrogram(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     return filterbank_spectrogram(data, N, (const xtract_filterbank *)argv, result);
 }
 
-int xtract_mfcc(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_mfcc(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     return cepstral_coefficients(ctx, data, N, (const xtract_filterbank *)argv, result);
 }
 
-int xtract_gammatone_spectrogram(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_gammatone_spectrogram(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     return filterbank_spectrogram(data, N, (const xtract_filterbank *)argv, result);
 }
 
-int xtract_gfcc(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_gfcc(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     return cepstral_coefficients(ctx, data, N, (const xtract_filterbank *)argv, result);
 }
@@ -336,7 +336,7 @@ int xtract_gfcc(xtract_context *ctx, const double *data, const int N, const void
  * determinant, a fourth power of the coefficients, is never formed.
  * -INFINITY for a covariance of rank below 2, such as that of a single bin or
  * of coefficients on one line through 0 */
-static double log_covariance_determinant(const double sxx, const double syy, const double sxy, const int count)
+static double log_covariance_determinant(const double sxx, const double syy, const double sxy, const ptrdiff_t count)
 {
     double rho, one_minus_rho_squared;
 
@@ -353,10 +353,10 @@ static double log_covariance_determinant(const double sxx, const double syy, con
     return log(sxx) + log(syy) + log(one_minus_rho_squared);
 }
 
-static int filter_passes_a_bin(const xtract_filterbank *f, const int filter, const int M)
+static int filter_passes_a_bin(const xtract_filterbank *f, const ptrdiff_t filter, const ptrdiff_t M)
 {
     const double *gains = xtract_filter_gains(f, filter);
-    int n;
+    ptrdiff_t n;
 
     for (n = 0; n < M; n++)
     {
@@ -367,7 +367,7 @@ static int filter_passes_a_bin(const xtract_filterbank *f, const int filter, con
     return 0;
 }
 
-int xtract_mmbses(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_mmbses(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     /* data is a complex spectrum as xtract_spectrum() gives it: the first
      * M = N/2 elements are the real parts of the bins, the next M their
@@ -381,11 +381,11 @@ int xtract_mmbses(xtract_context *ctx, const double *data, const int N, const vo
      * Automatic Selective Archiving of the Language of Infants", Eq. 5; after
      * Camarena-Ibarrola & Chavez). */
     const xtract_filterbank *f = (const xtract_filterbank *)argv;
-    const int M = N >> 1;
+    const ptrdiff_t M = N >> 1;
     /* ln(2*pi*e) = ln(2*pi) + 1, avoiding the non-portable M_E. */
     const double gaussian_term = log(2.0 * M_PI) + 1.0;
     double largest = -INFINITY, lowest;
-    int n, filter;
+    ptrdiff_t n, filter;
 
     if (N < 2 || (N & 1) || f == NULL)
         return XTRACT_ARGUMENT_ERROR;
@@ -395,7 +395,7 @@ int xtract_mmbses(xtract_context *ctx, const double *data, const int N, const vo
     for (filter = 0; filter < f->n_filters; filter++)
     {
         const double *gains = xtract_filter_gains(f, filter);
-        int count = 0;
+        ptrdiff_t count = 0;
         double sxx = 0.0, syy = 0.0, sxy = 0.0;
 
         /* Accumulate the zero-mean second moments of the filter-weighted
@@ -437,11 +437,11 @@ int xtract_mmbses(xtract_context *ctx, const double *data, const int N, const vo
     return XTRACT_SUCCESS;
 }
 
-int xtract_spectral_subband_centroids(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_spectral_subband_centroids(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     const xtract_filterbank *f = (const xtract_filterbank *)argv;
-    int n, filter;
-    const int M = N >> 1;
+    ptrdiff_t n, filter;
+    const ptrdiff_t M = N >> 1;
     const double *amps = data;
     const double *freqs;
 
@@ -471,10 +471,10 @@ int xtract_spectral_subband_centroids(xtract_context *ctx, const double *data, c
     return XTRACT_SUCCESS;
 }
 
-int xtract_dct(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_dct(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     const xtract_dct_table *table = (const xtract_dct_table *)argv;
-    int n, m;
+    ptrdiff_t n, m;
 
     if (N < 1)
         return XTRACT_ARGUMENT_ERROR;
@@ -503,11 +503,11 @@ int xtract_dct(xtract_context *ctx, const double *data, const int N, const void 
     return XTRACT_SUCCESS;
 }
 
-int xtract_autocorrelation(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_autocorrelation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     /* Naive time domain implementation  */
 
-    int n = N, i;
+    ptrdiff_t n = N, i;
 
     double corr;
 
@@ -527,9 +527,9 @@ int xtract_autocorrelation(xtract_context *ctx, const double *data, const int N,
     return XTRACT_SUCCESS;
 }
 
-int xtract_amdf(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_amdf(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    int n = N, i;
+    ptrdiff_t n = N, i;
 
     double md, temp;
 
@@ -551,9 +551,9 @@ int xtract_amdf(xtract_context *ctx, const double *data, const int N, const void
     return XTRACT_SUCCESS;
 }
 
-int xtract_asdf(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_asdf(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    int n = N, i;
+    ptrdiff_t n = N, i;
 
     double sd;
 
@@ -574,7 +574,7 @@ int xtract_asdf(xtract_context *ctx, const double *data, const int N, const void
     return XTRACT_SUCCESS;
 }
 
-int xtract_bark_coefficients(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_bark_coefficients(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     int *limits, band, n;
 
@@ -616,10 +616,10 @@ static double parabola_offset(const double below, const double middle, const dou
     return .5 * (half_below - half_above) / (half_below - middle + half_above);
 }
 
-int xtract_peak_spectrum(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_peak_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     double threshold, max, y, y2, y3, p, q;
-    int n;
+    ptrdiff_t n;
 
     if (N < 1 || argv == NULL)
         return XTRACT_ARGUMENT_ERROR;
@@ -661,9 +661,9 @@ int xtract_peak_spectrum(xtract_context *ctx, const double *data, const int N, c
     return XTRACT_SUCCESS;
 }
 
-static void write_empty_elements(double *result, const int M)
+static void write_empty_elements(double *result, const ptrdiff_t M)
 {
-    int n;
+    ptrdiff_t n;
 
     for (n = 0; n < M; n++)
     {
@@ -672,14 +672,14 @@ static void write_empty_elements(double *result, const int M)
     }
 }
 
-static int is_local_maximum(const double *amps, const int n, const int M)
+static int is_local_maximum(const double *amps, const ptrdiff_t n, const ptrdiff_t M)
 {
     return n >= 1 && n + 1 < M && amps[n] > amps[n - 1] && amps[n] > amps[n + 1];
 }
 
 /* The spacing of the elements on the side of element n that a frequency
  * of `towards` lies on, or 0 when element n has no neighbour */
-static double spacing_towards(const double *freqs, const int n, const int M, const double towards)
+static double spacing_towards(const double *freqs, const ptrdiff_t n, const ptrdiff_t M, const double towards)
 {
     if (M < 2)
         return 0.0;
@@ -691,7 +691,7 @@ static double spacing_towards(const double *freqs, const int n, const int M, con
 /* The amplitude and frequency element n stands for: those of the parabola
  * through it and its neighbours when it is a local maximum, as
  * xtract_peak_spectrum() gives a peak, and its own otherwise */
-static void measure_element(const double *data, const int M, const int n, double *amplitude, double *frequency)
+static void measure_element(const double *data, const ptrdiff_t M, const ptrdiff_t n, double *amplitude, double *frequency)
 {
     const double *amps = data, *freqs = data + M;
     double below, above, p;
@@ -712,9 +712,9 @@ static void measure_element(const double *data, const int M, const int n, double
 /* Gives a harmonic whose frequency lies among the elements its element:
  * the local maximum found for it, or the element nearest to its frequency.
  * Returns whether one was written. */
-static int write_harmonic(const double *data, const int M, const int peak, const int nearest, const double nearest_distance, const double harmonic_frequency, double *result)
+static int write_harmonic(const double *data, const ptrdiff_t M, const ptrdiff_t peak, const ptrdiff_t nearest, const double nearest_distance, const double harmonic_frequency, double *result)
 {
-    const int chosen = peak >= 0 ? peak : nearest;
+    const ptrdiff_t chosen = peak >= 0 ? peak : nearest;
     double amplitude, frequency;
 
     if (nearest_distance > spacing_towards(data + M, nearest, M, harmonic_frequency) / 2.0)
@@ -727,13 +727,13 @@ static int write_harmonic(const double *data, const int M, const int peak, const
     return 1;
 }
 
-int xtract_harmonic_spectrum(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_harmonic_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    const int M = N >> 1;
+    const ptrdiff_t M = N >> 1;
     const double *freqs, *amps;
     double f0, threshold, ratio, harmonic, current, distance, nearest_distance;
     double amplitude, frequency, peak_amplitude;
-    int n, peak, nearest, written;
+    ptrdiff_t n, peak, nearest, written;
 
     if (N < 2 || (N & 1) || argv == NULL)
         return XTRACT_ARGUMENT_ERROR;
@@ -818,9 +818,9 @@ int xtract_harmonic_spectrum(xtract_context *ctx, const double *data, const int 
     return XTRACT_SUCCESS;
 }
 
-int xtract_lpc(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_lpc(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    int i, j, M, L;
+    ptrdiff_t i, j, M, L;
     double r = 0.0,
            error = 0.0;
 
@@ -872,12 +872,12 @@ int xtract_lpc(xtract_context *ctx, const double *data, const int N, const void 
     return XTRACT_SUCCESS;
 }
 
-int xtract_lpcc(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_lpcc(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    int n, k;
+    ptrdiff_t n, k;
     double sum;
-    int order; /* LPC order p (data[0] is the gain term) */
-    int cep_length;
+    ptrdiff_t order; /* LPC order p (data[0] is the gain term) */
+    ptrdiff_t cep_length;
 
     if (N < 2 || argv == NULL)
         return XTRACT_ARGUMENT_ERROR;
@@ -929,9 +929,12 @@ static int is_subband_feature(const int feature)
     return 0;
 }
 
-int xtract_subbands(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_subbands(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    int n, bw, xtract_func, nbands, scale, start, lower, *argi, rv;
+    ptrdiff_t n, bw, nbands, start, lower;
+    int scale;
+    int xtract_func, rv;
+    int *argi;
 
     if (argv == NULL || N < 1)
         return XTRACT_ARGUMENT_ERROR;
@@ -989,9 +992,9 @@ int xtract_subbands(xtract_context *ctx, const double *data, const int N, const 
     return rv;
 }
 
-static int moving_window(const int N, const void *argv, const int min_window)
+static ptrdiff_t moving_window(const ptrdiff_t N, const void *argv, const int min_window)
 {
-    int window;
+    ptrdiff_t window;
 
     if (argv == NULL)
         return 0;
@@ -1004,10 +1007,10 @@ static int moving_window(const int N, const void *argv, const int min_window)
     return window;
 }
 
-int xtract_moving_sum(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_moving_sum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    const int window = moving_window(N, argv, 1);
-    int n;
+    const ptrdiff_t window = moving_window(N, argv, 1);
+    ptrdiff_t n;
 
     if (window == 0)
         return XTRACT_ARGUMENT_ERROR;
@@ -1018,10 +1021,10 @@ int xtract_moving_sum(xtract_context *ctx, const double *data, const int N, cons
     return XTRACT_SUCCESS;
 }
 
-int xtract_moving_average(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_moving_average(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    const int window = moving_window(N, argv, 1);
-    int n;
+    const ptrdiff_t window = moving_window(N, argv, 1);
+    ptrdiff_t n;
 
     if (window == 0)
         return XTRACT_ARGUMENT_ERROR;
@@ -1032,10 +1035,10 @@ int xtract_moving_average(xtract_context *ctx, const double *data, const int N, 
     return XTRACT_SUCCESS;
 }
 
-int xtract_moving_variance(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_moving_variance(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    const int window = moving_window(N, argv, 2);
-    int n;
+    const ptrdiff_t window = moving_window(N, argv, 2);
+    ptrdiff_t n;
     double mean;
 
     if (window == 0)
@@ -1050,10 +1053,10 @@ int xtract_moving_variance(xtract_context *ctx, const double *data, const int N,
     return XTRACT_SUCCESS;
 }
 
-int xtract_moving_standard_deviation(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_moving_standard_deviation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     const int rv = xtract_moving_variance(ctx, data, N, argv, result);
-    int window, n;
+    ptrdiff_t window, n;
 
     if (rv != XTRACT_SUCCESS)
         return rv;
@@ -1066,18 +1069,18 @@ int xtract_moving_standard_deviation(xtract_context *ctx, const double *data, co
     return XTRACT_SUCCESS;
 }
 
-static int moving_extremum(xtract_context *ctx, const double *data, const int N, const void *argv, double *result, const int largest)
+static int moving_extremum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result, const int largest)
 {
-    const int window = moving_window(N, argv, 1);
-    int *deque;
-    int head = 0;
-    int count = 0;
-    int n, back;
+    const ptrdiff_t window = moving_window(N, argv, 1);
+    ptrdiff_t *deque;
+    ptrdiff_t head = 0;
+    ptrdiff_t count = 0;
+    ptrdiff_t n, back;
 
     if (window == 0)
         return XTRACT_ARGUMENT_ERROR;
 
-    deque = xtract_scratch_take_ints(ctx, N, (size_t)window);
+    deque = xtract_scratch_take_indices(ctx, N, (size_t)window);
     if (deque == NULL)
         return XTRACT_BAD_STATE;
 
@@ -1109,17 +1112,17 @@ static int moving_extremum(xtract_context *ctx, const double *data, const int N,
             result[n - window + 1] = count > 0 ? data[deque[head]] : NAN;
     }
 
-    xtract_scratch_return_ints(ctx, deque, (size_t)window);
+    xtract_scratch_return_indices(ctx, deque, (size_t)window);
 
     return XTRACT_SUCCESS;
 }
 
-int xtract_moving_max(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_moving_max(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     return moving_extremum(ctx, data, N, argv, result, 1);
 }
 
-int xtract_moving_min(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_moving_min(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     return moving_extremum(ctx, data, N, argv, result, 0);
 }
@@ -1132,10 +1135,10 @@ static int ewma_alpha(const void *argv, double *alpha)
     return *alpha >= 0.0 && *alpha <= 1.0;
 }
 
-int xtract_ewma_average(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_ewma_average(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     double alpha;
-    int n;
+    ptrdiff_t n;
 
     if (N < 1 || !ewma_alpha(argv, &alpha))
         return XTRACT_ARGUMENT_ERROR;
@@ -1147,10 +1150,10 @@ int xtract_ewma_average(xtract_context *ctx, const double *data, const int N, co
     return XTRACT_SUCCESS;
 }
 
-int xtract_ewma_variance(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_ewma_variance(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     double alpha, mean, delta;
-    int n;
+    ptrdiff_t n;
 
     if (N < 1 || !ewma_alpha(argv, &alpha))
         return XTRACT_ARGUMENT_ERROR;
@@ -1167,9 +1170,9 @@ int xtract_ewma_variance(xtract_context *ctx, const double *data, const int N, c
     return XTRACT_SUCCESS;
 }
 
-static double mean_of(const double *values, const int count)
+static double mean_of(const double *values, const ptrdiff_t count)
 {
-    int n;
+    ptrdiff_t n;
     double sum = 0.0;
 
     for (n = 0; n < count; n++)
@@ -1178,16 +1181,16 @@ static double mean_of(const double *values, const int count)
     return sum / count;
 }
 
-static int contrast_no_result(xtract_context *ctx, double *sorted, const int M, double *result, const int bands)
+static int contrast_no_result(xtract_context *ctx, double *sorted, const ptrdiff_t M, double *result, const ptrdiff_t bands)
 {
     xtract_scratch_return(ctx, sorted, (size_t)M);
     memset(result, 0, ((size_t)bands + 1) * sizeof(double));
     return XTRACT_NO_RESULT;
 }
 
-int xtract_spectral_contrast(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_spectral_contrast(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    int bands, band, n, M, count, averaged;
+    ptrdiff_t bands, band, n, M, count, averaged;
     double lowest, fraction, low, high, valley, peak, quotient;
     const double *amps = data;
     const double *freqs;
@@ -1224,7 +1227,7 @@ int xtract_spectral_contrast(xtract_context *ctx, const double *data, const int 
             return contrast_no_result(ctx, sorted, M, result, bands);
 
         xtract_sort_ascending(sorted, count);
-        averaged = (int)(fraction * count + 0.5);
+        averaged = (ptrdiff_t)(fraction * count + 0.5);
         if (averaged < 1)
             averaged = 1;
         valley = mean_of(sorted, averaged);
@@ -1243,10 +1246,11 @@ int xtract_spectral_contrast(xtract_context *ctx, const double *data, const int 
     return XTRACT_SUCCESS;
 }
 
-int xtract_chroma(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_chroma(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     const double semitones_per_log_unit = 12.0 / log(2.0);
-    int n, M, pitch_class;
+    ptrdiff_t n, M;
+    int pitch_class;
     double reference, lowest, highest, largest, position, log_reference;
     const double *amps = data;
     const double *freqs;
@@ -1296,12 +1300,12 @@ int xtract_chroma(xtract_context *ctx, const double *data, const int N, const vo
     return XTRACT_SUCCESS;
 }
 
-int xtract_cqt(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_cqt(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     const xtract_cqt_kernel *kernel = (const xtract_cqt_kernel *)argv;
     const double *real = data;
     const double *imag;
-    int band, e;
+    ptrdiff_t band, e;
 
     if (N < 2 || (N & 1) || kernel == NULL)
         return XTRACT_ARGUMENT_ERROR;
@@ -1316,7 +1320,7 @@ int xtract_cqt(xtract_context *ctx, const double *data, const int N, const void 
 
         for (e = kernel->first[band]; e < kernel->first[band + 1]; e++)
         {
-            const int j = kernel->bin[e];
+            const ptrdiff_t j = kernel->bin[e];
 
             sum_real += real[j] * kernel->real[e] + imag[j] * kernel->imag[e];
             sum_imag += imag[j] * kernel->real[e] - real[j] * kernel->imag[e];
@@ -1328,11 +1332,11 @@ int xtract_cqt(xtract_context *ctx, const double *data, const int N, const void 
     return XTRACT_SUCCESS;
 }
 
-int xtract_quantise(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_quantise(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     double lower, upper, levels, top, range;
     double scale = 1.0;
-    int n;
+    ptrdiff_t n;
 
     if (N < 1 || argv == NULL)
         return XTRACT_ARGUMENT_ERROR;
@@ -1375,9 +1379,9 @@ int xtract_quantise(xtract_context *ctx, const double *data, const int N, const 
     return XTRACT_SUCCESS;
 }
 
-int xtract_histogram(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_histogram(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    int levels, n;
+    ptrdiff_t levels, n;
 
     if (N < 1 || argv == NULL)
         return XTRACT_ARGUMENT_ERROR;

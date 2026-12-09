@@ -5,8 +5,8 @@
  */
 
 #include <float.h>
-#include <limits.h>
 #include <math.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -1638,8 +1638,20 @@ UTEST(descriptors, a_length_is_accepted_when_it_meets_the_rule_the_descriptor_st
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_FEATURES, 8, NULL), 0);
 }
 
+UTEST(descriptors, a_length_is_accepted_up_to_the_largest_length)
+{
+    const double sample_rate = 44100.0;
+
+    ASSERT_EQ(xtract_length_is_accepted(XTRACT_MEAN, XTRACT_MAX_LENGTH, NULL), 1);
+    ASSERT_EQ(xtract_length_is_accepted(XTRACT_MEAN, XTRACT_MAX_LENGTH + 1, NULL), 0);
+    ASSERT_EQ(xtract_length_is_accepted(XTRACT_MIDICENT, XTRACT_MAX_LENGTH + 1, NULL), 0);
+    ASSERT_EQ(xtract_length_is_accepted(XTRACT_MEAN, PTRDIFF_MAX, NULL), 0);
+    ASSERT_EQ(xtract_result_length(XTRACT_PEAK_SPECTRUM, XTRACT_MAX_LENGTH, &sample_rate), 2 * XTRACT_MAX_LENGTH);
+    ASSERT_EQ(xtract_result_length(XTRACT_PEAK_SPECTRUM, XTRACT_MAX_LENGTH + 1, &sample_rate), -1);
+}
+
 /* Whether the feature takes data of length N with the arguments */
-static int takes(int feature, int N, const void *argv)
+static int takes(int feature, ptrdiff_t N, const void *argv)
 {
     double data[16] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 1.0, 3.0, 2.0, 4.0, 3.0, 5.0, 4.0, 6.0};
     double result[16];
@@ -1716,10 +1728,6 @@ UTEST(descriptors, a_result_has_the_length_the_descriptor_states)
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_LPCC, 2, NULL), 1);
     ASSERT_EQ(xtract_result_length(XTRACT_LPCC, 2, NULL), -1);
 
-    /* A length that an int cannot hold is not given */
-    ASSERT_EQ(xtract_length_is_accepted(XTRACT_PEAK_SPECTRUM, INT_MAX, NULL), 1);
-    ASSERT_EQ(xtract_result_length(XTRACT_PEAK_SPECTRUM, INT_MAX, NULL), -1);
-
     ASSERT_EQ(xtract_result_length(-1, 8, NULL), -1);
     ASSERT_EQ(xtract_result_length(XTRACT_FEATURES, 8, NULL), -1);
 
@@ -1737,8 +1745,8 @@ static int conf_bounds_checkable(const xtract_function_descriptor_t *d, int i)
     return !(d->id == XTRACT_COOCCURRENCE_MATRIX && i == 1);
 }
 
-static int conf_call(int f, xtract_context *ctx, const double *data, int N, const void *argv, double *result) XTTEST_REALTIME;
-static int conf_call(int f, xtract_context *ctx, const double *data, int N, const void *argv, double *result)
+static int conf_call(int f, xtract_context *ctx, const double *data, ptrdiff_t N, const void *argv, double *result) XTTEST_REALTIME;
+static int conf_call(int f, xtract_context *ctx, const double *data, ptrdiff_t N, const void *argv, double *result)
 {
     return xtract[f](ctx, data, N, argv, result);
 }

@@ -9,6 +9,10 @@
 %include carrays.i
 %include stdint.i
 
+/* SWIG gives ptrdiff_t no Java or JavaScript type of its own. It is at
+ * most 64 bits wide */
+%apply long long { ptrdiff_t };
+
 %{
 #include "xtract/xtract_scalar.h"
 #include "xtract/xtract_vector.h"
@@ -74,20 +78,20 @@
  * each its result type */
 %inline %{
 
-    int xtract_flux(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_lnorm(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_attack_time(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_decay_time(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_kullback_leibler_divergence(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_itakura_saito_divergence(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_modified_kullback_leibler(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_cross_correlation_lag(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_pearson_correlation(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_average_correlation(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_cooccurrence_contrast(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_cooccurrence_correlation(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_angular_second_moment(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_inverse_difference_moment(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_flux(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_lnorm(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_attack_time(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_decay_time(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_kullback_leibler_divergence(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_itakura_saito_divergence(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_modified_kullback_leibler(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_cross_correlation_lag(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_pearson_correlation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_average_correlation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_cooccurrence_contrast(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_cooccurrence_correlation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_angular_second_moment(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_inverse_difference_moment(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
 %}
 
@@ -95,19 +99,19 @@
 
 %inline %{
 
-    int xtract_difference_vector(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_cross_correlation(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_normalised_cross_correlation(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_covariance_matrix(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_correlation_matrix(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_principal_variances(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_coherence(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_grid_moments(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_grid_central_moments(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_normalised_moments(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_hu_moments(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_cooccurrence_matrix(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
-    int xtract_local_binary_patterns(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_difference_vector(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_cross_correlation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_normalised_cross_correlation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_covariance_matrix(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_correlation_matrix(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_principal_variances(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_coherence(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_grid_moments(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_grid_central_moments(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_normalised_moments(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_hu_moments(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_cooccurrence_matrix(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_local_binary_patterns(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
 %}
 

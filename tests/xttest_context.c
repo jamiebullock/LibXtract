@@ -47,7 +47,7 @@ UTEST(context, deleting_no_context_does_nothing)
 UTEST(context, no_context_gives_no_scratch)
 {
     ASSERT_TRUE(xtract_scratch_take(NULL, 1, 1) == NULL);
-    ASSERT_TRUE(xtract_scratch_take_ints(NULL, 1, 1) == NULL);
+    ASSERT_TRUE(xtract_scratch_take_indices(NULL, 1, 1) == NULL);
 }
 
 UTEST(context, gives_no_scratch_to_a_call_longer_than_its_size)
@@ -56,7 +56,7 @@ UTEST(context, gives_no_scratch_to_a_call_longer_than_its_size)
     double *scratch;
 
     ASSERT_TRUE(xtract_scratch_take(ctx, 9, 1) == NULL);
-    ASSERT_TRUE(xtract_scratch_take_ints(ctx, 9, 1) == NULL);
+    ASSERT_TRUE(xtract_scratch_take_indices(ctx, 9, 1) == NULL);
     scratch = xtract_scratch_take(ctx, 8, 1);
     ASSERT_TRUE(scratch != NULL);
     xtract_scratch_return(ctx, scratch, 1);
@@ -123,30 +123,34 @@ UTEST(context, of_size_zero_holds_no_scratch)
     xtract_context_delete(ctx);
 }
 
-UTEST(context, two_ints_take_one_double)
+UTEST(context, indices_take_the_doubles_that_hold_them)
 {
+    /* A context for N holds 3 N doubles */
+    const size_t doubles = 12;
+    const size_t all = doubles * sizeof(double) / sizeof(ptrdiff_t);
+    const size_t holding_3 = (3 * sizeof(ptrdiff_t) + sizeof(double) - 1) / sizeof(double);
     xtract_context *ctx = xtract_context_new(4);
-    int *ints;
+    ptrdiff_t *indices;
     double *rest;
-    int n;
+    size_t n;
 
-    ASSERT_TRUE(xtract_scratch_take_ints(ctx, 4, 25) == NULL);
-    ints = xtract_scratch_take_ints(ctx, 4, 24);
-    ASSERT_TRUE(ints != NULL);
-    for (n = 0; n < 24; n++)
-        ints[n] = n;
+    ASSERT_TRUE(xtract_scratch_take_indices(ctx, 4, all + 1) == NULL);
+    indices = xtract_scratch_take_indices(ctx, 4, all);
+    ASSERT_TRUE(indices != NULL);
+    for (n = 0; n < all; n++)
+        indices[n] = (ptrdiff_t)n;
     ASSERT_TRUE(xtract_scratch_take(ctx, 4, 1) == NULL);
-    for (n = 0; n < 24; n++)
-        ASSERT_EQ(ints[n], n);
-    xtract_scratch_return_ints(ctx, ints, 24);
+    for (n = 0; n < all; n++)
+        ASSERT_EQ(indices[n], (ptrdiff_t)n);
+    xtract_scratch_return_indices(ctx, indices, all);
 
-    ints = xtract_scratch_take_ints(ctx, 4, 3);
-    ASSERT_TRUE(ints != NULL);
-    ASSERT_TRUE(xtract_scratch_take(ctx, 4, 11) == NULL);
-    rest = xtract_scratch_take(ctx, 4, 10);
+    indices = xtract_scratch_take_indices(ctx, 4, 3);
+    ASSERT_TRUE(indices != NULL);
+    ASSERT_TRUE(xtract_scratch_take(ctx, 4, doubles - holding_3 + 1) == NULL);
+    rest = xtract_scratch_take(ctx, 4, doubles - holding_3);
     ASSERT_TRUE(rest != NULL);
-    xtract_scratch_return(ctx, rest, 10);
-    xtract_scratch_return_ints(ctx, ints, 3);
+    xtract_scratch_return(ctx, rest, doubles - holding_3);
+    xtract_scratch_return_indices(ctx, indices, 3);
     xtract_context_delete(ctx);
 }
 
@@ -327,7 +331,7 @@ UTEST(context, the_transform_and_the_sums_over_every_lag_give_one_periodicity_co
 {
     static const int sizes[] = {2, 3, 5, 64, 1000, 1024, 1366, 1367, LAGS_LONGEST};
     static double data[LAGS_LONGEST];
-    int (*const features[3])(xtract_context *, const double *, const int, const void *, double *) = {
+    int (*const features[3])(xtract_context *, const double *, const ptrdiff_t, const void *, double *) = {
         xtract_periodicity, xtract_signal_confidence, xtract_mcleod_f0};
     double sample_rate = 44100.0;
     size_t i;

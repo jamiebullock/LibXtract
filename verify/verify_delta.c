@@ -14,7 +14,7 @@
 #define DELTA_HARNESS(feature, result_length)                             \
     void verify_##feature(void)                                           \
     {                                                                     \
-        const int N = nondet_length();                                    \
+        const ptrdiff_t N = nondet_length();                              \
         double *data = nondet_doubles(N);                                 \
         double *argv = nondet_doubles(XTRACT_MAXARGS);                    \
         double *result = nondet_doubles(result_length);                   \

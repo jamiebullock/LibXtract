@@ -109,16 +109,17 @@ static void free_transform(xtract_context *ctx)
     free(ctx->cosines);
 }
 
-void xtract_transform(xtract_context *ctx, const int n, const int direction, double *values)
+/* n is at most the transform limit, which is an int */
+void xtract_transform(xtract_context *ctx, const ptrdiff_t n, const int direction, double *values)
 {
     assert(n <= ctx->transform_limit);
-    rdft(n, direction, values, ctx->bit_reversal, ctx->cosines);
+    rdft((int)n, direction, values, ctx->bit_reversal, ctx->cosines);
 }
 
-void xtract_cosine_transform(xtract_context *ctx, const int n, double *values, double *work)
+void xtract_cosine_transform(xtract_context *ctx, const ptrdiff_t n, double *values, double *work)
 {
     assert(n <= ctx->transform_limit / 2);
-    dfct(n, values, work, ctx->bit_reversal, ctx->cosines);
+    dfct((int)n, values, work, ctx->bit_reversal, ctx->cosines);
 }
 
 xtract_context *xtract_context_new(int max_N)
@@ -165,7 +166,7 @@ int xtract_transform_limit(const xtract_context *ctx)
 
 /* Scratch is handed out as untyped storage: a call may keep doubles in it and
  * a later call ints */
-static void *take(xtract_context *ctx, const int N, const size_t doubles)
+static void *take(xtract_context *ctx, const ptrdiff_t N, const size_t doubles)
 {
     double *scratch;
 
@@ -186,7 +187,7 @@ static void give_back(xtract_context *ctx, const void *scratch, const size_t dou
     mark_free(ctx->scratch + ctx->held, doubles);
 }
 
-double *xtract_scratch_take(xtract_context *ctx, const int N, const size_t count)
+double *xtract_scratch_take(xtract_context *ctx, const ptrdiff_t N, const size_t count)
 {
     return (double *)take(ctx, N, count);
 }
@@ -196,19 +197,17 @@ void xtract_scratch_return(xtract_context *ctx, double *scratch, const size_t co
     give_back(ctx, scratch, count);
 }
 
-static size_t doubles_holding(const size_t ints)
+static size_t doubles_holding(const size_t indices)
 {
-    const size_t per_double = sizeof(double) / sizeof(int);
-
-    return ints / per_double + (ints % per_double != 0);
+    return (indices * sizeof(ptrdiff_t) + sizeof(double) - 1) / sizeof(double);
 }
 
-int *xtract_scratch_take_ints(xtract_context *ctx, const int N, const size_t count)
+ptrdiff_t *xtract_scratch_take_indices(xtract_context *ctx, const ptrdiff_t N, const size_t count)
 {
-    return (int *)take(ctx, N, doubles_holding(count));
+    return (ptrdiff_t *)take(ctx, N, doubles_holding(count));
 }
 
-void xtract_scratch_return_ints(xtract_context *ctx, int *scratch, const size_t count)
+void xtract_scratch_return_indices(xtract_context *ctx, ptrdiff_t *scratch, const size_t count)
 {
     give_back(ctx, scratch, doubles_holding(count));
 }

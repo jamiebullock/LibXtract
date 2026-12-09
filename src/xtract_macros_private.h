@@ -59,7 +59,7 @@ static inline int xtract_is_empty_frequency(const double frequency)
 
 /* DCT-II basis, used by xtract_init_dct() and xtract_dct() when a precomputed
  * table is not passed as argv. */
-static inline double xtract_dct_cosine(int n, int m, int N)
+static inline double xtract_dct_cosine(const ptrdiff_t n, const ptrdiff_t m, const ptrdiff_t N)
 {
     return cos(M_PI * n * (m + 0.5) / N);
 }
@@ -75,7 +75,7 @@ static inline int xtract_argv_int(double v)
 
 /* Whether count spans of span elements fit in room elements, tested without
  * forming the product, which can overflow */
-static inline int xtract_spans_fit(int room, const int span, size_t count)
+static inline int xtract_spans_fit(ptrdiff_t room, const ptrdiff_t span, size_t count)
 {
     for (; count > 0; count--)
     {

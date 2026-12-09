@@ -34,7 +34,7 @@ extern "C"
      *
      * The magnitude of a bin is that of the transform divided by N, so that for data from -1 to 1 it is from 0 to 1. xtract_magnitude_spectrum(), xtract_power_spectrum(), xtract_log_spectrum() and xtract_phase_spectrum() take this array, and the transform is computed once whichever of them a caller needs.
      */
-    int xtract_spectrum(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the magnitude spectrum from a complex spectrum
      *
@@ -44,7 +44,7 @@ extern "C"
      * \param *argv: a pointer to a double representing the bin spacing in Hz, the sample rate divided by the transform size N, finite and above 0
      * \param *result: a pointer to an array of N doubles: the magnitudes of the N/2 bins, then the frequency of each, bin m at m times the bin spacing
      */
-    int xtract_magnitude_spectrum(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_magnitude_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the power spectrum from a complex spectrum
      *
@@ -54,7 +54,7 @@ extern "C"
      * \param *argv: a pointer to a double representing the bin spacing in Hz, the sample rate divided by the transform size N, finite and above 0
      * \param *result: a pointer to an array of N doubles: the squared magnitudes of the N/2 bins, then the frequency of each, bin m at m times the bin spacing
      */
-    int xtract_power_spectrum(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_power_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the log spectrum from a complex spectrum
      *
@@ -66,7 +66,7 @@ extern "C"
      *
      * A log coefficient is the natural logarithm of the magnitude of the bin on a scale where a magnitude of 1 gives 1 and a magnitude of DBL_EPSILON or less gives 0. It is never below 0, and is above 1 only for a magnitude above 1.
      */
-    int xtract_log_spectrum(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_log_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the phase spectrum from a complex spectrum
      *
@@ -76,7 +76,7 @@ extern "C"
      * \param *argv: a pointer to a double representing the bin spacing in Hz, the sample rate divided by the transform size N, finite and above 0
      * \param *result: a pointer to an array of N doubles: the phases of the N/2 bins in radians, from -pi to pi, then the frequency of each, bin m at m times the bin spacing
      */
-    int xtract_phase_spectrum(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_phase_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the natural logarithm of each element of a vector, compressed by a factor: ln(1 + lambda * x) (Boeck, Krebs and Schedl 2012, equation 1)
      *
@@ -88,7 +88,7 @@ extern "C"
      * \param *argv: a pointer to a double representing the compression factor lambda, finite and above 0
      * \param *result: a pointer to an array of N doubles: ln(1 + lambda * x) of each element x of *data
      */
-    int xtract_log(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_log(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract autocorrelation from time domain signal using FFT based method
      *
@@ -98,7 +98,7 @@ extern "C"
      * \param *argv: a pointer to NULL
      * \param *result: the autocorrelation of N values from the array pointed to by *data, as xtract_autocorrelation() gives it to within rounding
      */
-    int xtract_autocorrelation_fft(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_autocorrelation_fft(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the mel frequency cepstral coefficients of a power spectrum (Davis and Mermelstein 1980): the cosine transform of the natural log of the energy each filter of a mel filterbank passes
      *
@@ -108,7 +108,7 @@ extern "C"
      * \param *argv: a pointer to an xtract_filterbank from xtract_init_mfcc() or xtract_init_filterbank(), built for the size of the transform that produced the spectrum
      * \param *result: a pointer to an array of n_filters doubles containing the coefficients c[0] to c[n_filters - 1]: c[i] is the sum over the filters m from 1 of the log energy of filter m times cos(pi i (m - 1/2) / n_filters), with no scale factor. c[0] is the sum of the log energies; Davis and Mermelstein's coefficients are c[1] onward. An energy below DBL_EPSILON times the largest energy of the filters counts as that. The array is zeroed with no result when no filter has an energy above 0
      */
-    int xtract_mfcc(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_mfcc(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the natural log of the energy each filter of a mel filterbank passes, the step of xtract_mfcc() before the cosine transform
      *
@@ -118,7 +118,7 @@ extern "C"
      * \param *argv: a pointer to an xtract_filterbank from xtract_init_mfcc() or xtract_init_filterbank(), built for the size of the transform that produced the spectrum
      * \param *result: a pointer to an array of n_filters doubles containing the resultant log mel energies (one per filter). An energy below DBL_EPSILON times the largest energy of the filters counts as that. The array is zeroed with no result when no filter has an energy above 0
      */
-    int xtract_mel_spectrogram(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_mel_spectrogram(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract Gammatone Frequency Cepstral Coefficients
      *
@@ -135,7 +135,7 @@ extern "C"
      * \param *argv: a pointer to an xtract_filterbank from xtract_init_gfcc() or xtract_init_filterbank(), built for the size of the transform that produced the spectrum
      * \param *result: a pointer to an array of n_filters doubles containing the resultant GFCC: the DCT of the log of the energy each filter passes. An energy below DBL_EPSILON times the largest energy of the filters counts as that. The array is zeroed with no result when no filter has an energy above 0
      */
-    int xtract_gfcc(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_gfcc(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract a gammatone spectrogram (log-scaled gammatone-filtered energies)
      *
@@ -148,7 +148,7 @@ extern "C"
      * \param *argv: a pointer to an xtract_filterbank from xtract_init_gfcc() or xtract_init_filterbank(), built for the size of the transform that produced the spectrum
      * \param *result: a pointer to an array of n_filters doubles containing the resultant log gammatone energies (one per filter). An energy below DBL_EPSILON times the largest energy of the filters counts as that. The array is zeroed with no result when no filter has an energy above 0
      */
-    int xtract_gammatone_spectrogram(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_gammatone_spectrogram(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract Mel based Multi-Band Spectral Entropy Signature coefficients
      *
@@ -160,7 +160,7 @@ extern "C"
      *
      * Each filter band's complex coefficients are modelled as a zero-mean bivariate (real, imaginary) Gaussian, as Camarena-Ibarrola and Chavez (2006) define the spectral entropy of a band, and the band's value is that distribution's differential entropy, H = ln(2*pi*e) + (1/2)ln(det of the 2x2 covariance). The covariance is taken over the bins the filter passes, each coefficient multiplied by the filter's gain at its bin, and divided by their number. Rincon et al. (2013) apply it to the bands of a mel filterbank
      */
-    int xtract_mmbses(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_mmbses(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract centroids of the spectral mel subbands
      *
@@ -172,7 +172,7 @@ extern "C"
      *
      * Note: the *result of xtract_peak_spectrum() or xtract_harmonic_spectrum() may be passed in for the interpolated peak frequencies.
      */
-    int xtract_spectral_subband_centroids(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_spectral_subband_centroids(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the discrete cosine transform of a time domain signal: the DCT-II, with no scale factor
      * \param *ctx: a pointer to a context, or NULL
@@ -181,7 +181,7 @@ extern "C"
      * \param *argv: a pointer to a cosine table from xtract_init_dct(), made for N, or NULL. Both give the same result but the table avoids the need to recompute the cosines on each call
      * \param *result: a pointer to an array of at least N doubles to receive the DCT coefficients
      */
-    int xtract_dct(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_dct(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract autocorrelation from time domain signal using time-domain autocorrelation technique
      *
@@ -191,7 +191,7 @@ extern "C"
      * \param *argv: a pointer to NULL
      * \param *result: the autocorrelation of N values from the array pointed to by *data: for each lag from 0 to N - 1, the sum of the products of the elements that lag apart, divided by N. The mean is not removed
      */
-    int xtract_autocorrelation(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_autocorrelation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract Average Magnitude Difference Function from time domain signal
      *
@@ -201,7 +201,7 @@ extern "C"
      * \param *argv: a pointer to NULL
      * \param *result: the AMDF of N values from the array pointed to by *data: for each lag from 0 to N - 1, the sum of the magnitudes of the differences between the elements that lag apart, divided by N
      */
-    int xtract_amdf(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_amdf(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract Average Squared Difference Function from time domain signal
      *
@@ -211,7 +211,7 @@ extern "C"
      * \param *argv: a pointer to NULL
      * \param *result: the ASDF of N values from the array pointed to by *data: for each lag from 0 to N - 1, the sum of the squared differences between the elements that lag apart, divided by N
      */
-    int xtract_asdf(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_asdf(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract Bark band coefficients: the sum of the spectral coefficients in each Bark band
      * \param *ctx: a pointer to a context, or NULL
@@ -223,7 +223,7 @@ extern "C"
      * The limits array pointed to by *argv must be obtained by first calling xtract_init_bark
      *
      */
-    int xtract_bark_coefficients(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_bark_coefficients(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the amplitude and frequency of spectral peaks from a magnitude spectrum
      * \param *ctx: a pointer to a context, or NULL
@@ -233,7 +233,7 @@ extern "C"
      * \param *result: a pointer to an array of size N * 2 containing N magnitude, power or log coefficients and N bin frequencies. A peak is an element from bin 1 to N - 2 above both its neighbours and at least the threshold; its amplitude and frequency are those of the vertex of the parabola through it and its neighbours (Smith and Serra 1987). Every other element is empty: its coefficient is 0 and its frequency is XTRACT_EMPTY_FREQUENCY
      *
      */
-    int xtract_peak_spectrum(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_peak_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the harmonic spectrum from a spectrum: one element for each harmonic of a fundamental. The harmonic number of an element is the whole number nearest to its frequency divided by the fundamental. A harmonic takes the largest local maximum among its elements whose quotient is within a threshold of the harmonic number, or the lowest in frequency of those that are equally large, with the amplitude and frequency xtract_peak_spectrum() gives a peak. A harmonic with no such local maximum takes the element nearest in frequency to the harmonic, or the lower of two that are equally near
      * \param *ctx: a pointer to a context, or NULL
@@ -242,7 +242,7 @@ extern "C"
      * \param *argv: a pointer to an array containing the fundamental (f0) of the spectrum, finite and at least 0, and a threshold (t) where 0<=t<=1.0, and t determines the distance from the harmonic number within which a local maximum can be considered harmonic. A fundamental of 0 gives no result, as does one for which a harmonic below the highest has no element nearest to it (e.g. a fundamental lower than the spacing of the bins) or for which no harmonic lies among the elements
      * \param *result: a pointer to an array of size N containing N/2 magnitude coefficients and N/2 frequencies. A harmonic has the element it took in *data, and every other element is empty: its coefficient is 0 and its frequency is XTRACT_EMPTY_FREQUENCY, as every element is when there is no result. Every harmonic from the first to the highest that lies among the elements has one, the highest being the last whose frequency is no more than half the spacing of the elements above the last element
      */
-    int xtract_harmonic_spectrum(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_harmonic_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the linear prediction coefficients of an autocorrelation by the Levinson-Durbin recursion: the coefficients a[1] to a[p] of the inverse filter A(z) = 1 + a[1] z^-1 + ... + a[p] z^-p, so that each value is predicted as minus the sum of a[k] times the value k steps before
      *
@@ -254,7 +254,7 @@ extern "C"
      *
      * An array of size 2 * (N - 1) must be allocated, and *result must point to its first element.
      */
-    int xtract_lpc(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_lpc(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the cepstrum of an all-pole model 1 / A(z) from the coefficients of A(z) = 1 + a[1] z^-1 + ... + a[p] z^-p, as xtract_lpc() gives them
      *
@@ -267,7 +267,7 @@ extern "C"
      * An array of size Q must be allocated, and *result must point to its first element.
      *
      */
-    int xtract_lpcc(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_lpcc(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract subbands from a spectrum
      *
@@ -286,7 +286,7 @@ extern "C"
      * argv[0] must be a feature that reduces a plain vector to one scalar in the unit of the vector with a NULL argv: XTRACT_MEAN, XTRACT_SUM, XTRACT_HIGHEST_VALUE or XTRACT_RMS_AMPLITUDE. Any other feature is an argument error. The feature is called on each band with a NULL argv, and its own argument checks apply to the band
      *
      */
-    int xtract_subbands(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_subbands(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the sum of a series over a sliding window
      *
@@ -296,7 +296,7 @@ extern "C"
      * \param *argv: a pointer to an int holding the window length, at least 1 and at most N
      * \param *result: a pointer to an array of N - window + 1 doubles, one sum per window position, as xtract_sum gives for that window, the first over the first window elements of *data
      */
-    int xtract_moving_sum(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_moving_sum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the mean of a series over a sliding window
      *
@@ -306,7 +306,7 @@ extern "C"
      * \param *argv: a pointer to an int holding the window length, at least 1 and at most N
      * \param *result: a pointer to an array of N - window + 1 doubles, one mean per window position, as xtract_mean gives for that window, the first over the first window elements of *data
      */
-    int xtract_moving_average(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_moving_average(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the variance of a series over a sliding window
      *
@@ -316,7 +316,7 @@ extern "C"
      * \param *argv: a pointer to an int holding the window length, at least 2 and at most N
      * \param *result: a pointer to an array of N - window + 1 doubles, one sample variance (with Bessel's correction) per window position, as xtract_variance gives for that window and its mean from xtract_mean, the first over the first window elements of *data
      */
-    int xtract_moving_variance(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_moving_variance(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the standard deviation of a series over a sliding window
      *
@@ -326,7 +326,7 @@ extern "C"
      * \param *argv: a pointer to an int holding the window length, at least 2 and at most N
      * \param *result: a pointer to an array of N - window + 1 doubles, one sample standard deviation per window position, the square root of what xtract_moving_variance gives
      */
-    int xtract_moving_standard_deviation(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_moving_standard_deviation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the largest value of a series over a sliding window
      *
@@ -336,7 +336,7 @@ extern "C"
      * \param *argv: a pointer to an int holding the window length, at least 1 and at most N
      * \param *result: a pointer to an array of N - window + 1 doubles, one maximum per window position, the first over the first window elements of *data, every NaN left out, and NaN for a window of only NaNs
      */
-    int xtract_moving_max(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_moving_max(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the smallest value of a series over a sliding window
      *
@@ -346,7 +346,7 @@ extern "C"
      * \param *argv: a pointer to an int holding the window length, at least 1 and at most N
      * \param *result: a pointer to an array of N - window + 1 doubles, one minimum per window position, the first over the first window elements of *data, every NaN left out, and NaN for a window of only NaNs
      */
-    int xtract_moving_min(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_moving_min(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the exponentially weighted moving average of a series
      *
@@ -356,7 +356,7 @@ extern "C"
      * \param *argv: a pointer to a double holding the smoothing factor, the weight given to each new element, between 0 and 1 inclusive; 0 keeps every average at the first element when every element differs from it by a finite amount
      * \param *result: a pointer to an array of N doubles, one average per element of *data, the first equal to the first element
      */
-    int xtract_ewma_average(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_ewma_average(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the exponentially weighted moving variance of a series about its exponentially weighted moving average
      *
@@ -366,7 +366,7 @@ extern "C"
      * \param *argv: a pointer to a double holding the smoothing factor, the weight given to each new element, between 0 and 1 inclusive
      * \param *result: a pointer to an array of N doubles, one variance per element of *data, the first being 0: the variance about the average with the exponential weights, which sum to 1, and no correction for bias
      */
-    int xtract_ewma_variance(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_ewma_variance(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the spectral contrast of a spectrum: in each of a set of octave bands, the natural log of the ratio of the mean of the band's largest coefficients to the mean of its smallest
      *
@@ -376,7 +376,7 @@ extern "C"
      * \param *argv: a pointer to an array of three doubles: the number of octave bands, cast to an integer, at least 1; the lower edge of the first octave band in Hz, finite and above 0; and the fraction of a band's bins averaged at each end, from 0 to 1, at least one bin being averaged whatever the fraction. Five octave bands from 200 Hz with a fraction of 0.02, the descriptor's defaults, give the six bands of Jiang et al. (2002) at a sample rate of 16 kHz; their valleys, the logs of the means of the smallest coefficients, are not returned
      * \param *result: a pointer to an array of argv[0] + 1 doubles: the contrast of the bins below the first edge, then of each octave band from that edge, the last band running to the highest bin frequency. A coefficient that is NaN is left out of its band. The array is zeroed with no result when a band contains no bin or the mean of its smallest coefficients is not positive
      */
-    int xtract_spectral_contrast(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_spectral_contrast(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the chroma of a spectrum: the coefficients of the bins nearest each of the twelve pitch classes summed and scaled so that the largest class is 1
      *
@@ -388,7 +388,7 @@ extern "C"
      *
      * \note For pitch classes from constant-Q bands, which resolve the semitones of the low octaves that the bins of xtract_spectrum() merge, pass the *result of xtract_cqt() with N twice its number of bands, its band magnitudes squared and its band frequencies kept
      */
-    int xtract_chroma(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_chroma(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the constant-Q spectrum of a complex spectrum: the magnitude in each band of a kernel from xtract_init_cqt(), followed by the band centre frequencies
      *
@@ -398,7 +398,7 @@ extern "C"
      * \param *argv: a pointer to an xtract_cqt_kernel from xtract_init_cqt()
      * \param *result: a pointer to an array of twice the kernel's n_bins doubles: the n_bins band magnitudes, on the scale of the magnitudes of the bins, followed by the band centre frequencies in Hz. This is the layout of the *result of xtract_magnitude_spectrum(), so it can be passed on to xtract_chroma(), xtract_spectral_contrast() and the other functions that take a spectrum with its frequencies
      */
-    int xtract_cqt(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_cqt(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the level of each element of an input vector on a scale of equal steps between two bounds
      *
@@ -408,7 +408,7 @@ extern "C"
      * \param *argv: a pointer to an array of three doubles: the lower bound and the upper bound, each finite and the upper not below the lower, such as the smallest and largest elements of the vector, which is where the descriptor of this feature takes them from xtract_lowest_value() and xtract_highest_value(); and the number of levels, a whole number from 1 to 2147483647
      * \param *result: a pointer to an array of N doubles: for each element the whole number of its level, from 0 to one less than the number of levels. The range between the bounds is divided into that many steps of equal width, and an element takes the number of the step it falls in, to within rounding at the edge of a step. An element at or below the lower bound is at level 0, and any other element at or above the upper bound is at the highest level, so an element equal to both of two equal bounds is at level 0. An element that is NaN gives NaN
      */
-    int xtract_quantise(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_quantise(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the fraction of the elements of an input vector at each level
      *
@@ -418,7 +418,7 @@ extern "C"
      * \param *argv: a pointer to an int, the number of levels, at least 1
      * \param *result: a pointer to an array of doubles, one per level: the number of elements at that level divided by N, so that the array sums to 1 within rounding. It is not written when an element is not a whole number or is outside the levels, which is an argument error
      */
-    int xtract_histogram(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    int xtract_histogram(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
     /** @} */
 
 #ifdef __cplusplus

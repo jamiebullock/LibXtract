@@ -5,6 +5,7 @@
  */
 
 #include <limits.h>
+#include <stdint.h>
 #include <string.h>
 
 #include "xtract/libxtract.h"
@@ -46,7 +47,7 @@ int xtract_rule_is_power_of_two(const long long n)
 
 long long xtract_rule_root(const long long n)
 {
-    return n >= 1 && n <= INT_MAX ? xtract_matrix_rows((int)n) : 0;
+    return n >= 1 && n <= PTRDIFF_MAX ? xtract_matrix_rows((ptrdiff_t)n) : 0;
 }
 
 int xtract_rule_is_square(const long long n)

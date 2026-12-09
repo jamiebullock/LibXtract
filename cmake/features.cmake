@@ -368,7 +368,8 @@ endfunction()
 # feature, and ${uses_argv_out} to whether it reads an argument. A whole
 # number is a long long and a number with a point a double, so whole numbers
 # are evaluated as long long; the author keeps every intermediate value in
-# range, as a product of two ints is. ${argument_accessors} has, for each
+# range for N up to XTRACT_MAX_LENGTH and int arguments, as a small multiple
+# of N or a product of two arguments is. ${argument_accessors} has, for each
 # argument of the feature in order, the C expression that reads it from argv
 function(c_expression out uses_argv_out where key expression)
     if(NOT expression MATCHES "^[A-Za-z0-9_ ()<>=!&|+*/%.,-]+$")
@@ -1132,11 +1133,12 @@ string(CONCAT source_text
     "/* The dispatch table and the descriptor table, ${notice} */\n\n"
     "#include <limits.h>\n"
     "#include <math.h>\n"
-    "#include <stddef.h>\n\n"
+    "#include <stddef.h>\n"
+    "#include <stdint.h>\n\n"
     "#include \"xtract/libxtract.h\"\n\n"
     "#include \"xtract_descriptors_private.h\"\n"
     "#include \"xtract_macros_private.h\"\n\n"
-    "int (*xtract[])(xtract_context *, const double *, const int, const void *, double *) =\n    {\n"
+    "int (*xtract[])(xtract_context *, const double *, const ptrdiff_t, const void *, double *) =\n    {\n"
     "${dispatch}"
     "};\n\n"
     "${value_arrays}"
@@ -1147,8 +1149,9 @@ string(CONCAT source_text
     "const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {\n"
     "${table}"
     "};\n\n"
-    "int xtract_length_is_accepted(const int feature, const int N, const void *argv)\n{\n"
+    "int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *argv)\n{\n"
     "    const long long n = N;\n\n"
+    "    if (N > XTRACT_MAX_LENGTH)\n        return 0;\n"
     "    switch (feature)\n    {\n"
     "${rule_cases}"
     "    default:\n        return 0;\n    }\n}\n\n"
@@ -1156,14 +1159,14 @@ string(CONCAT source_text
     "    switch (feature)\n    {\n"
     "${relation_cases}"
     "    default:\n        return feature >= 0 && feature < XTRACT_FEATURES;\n    }\n}\n\n"
-    "int xtract_result_length(const int feature, const int N, const void *argv)\n{\n"
+    "ptrdiff_t xtract_result_length(const int feature, const ptrdiff_t N, const void *argv)\n{\n"
     "    const long long n = N;\n"
     "    long long length;\n\n"
     "    if (!xtract_length_is_accepted(feature, N, argv))\n        return -1;\n"
     "    switch (feature)\n    {\n"
     "${length_cases}"
     "    default:\n        length = 1;\n        break;\n    }\n\n"
-    "    return length >= 0 && length <= INT_MAX ? (int)length : -1;\n}\n")
+    "    return length >= 0 && length <= PTRDIFF_MAX ? (ptrdiff_t)length : -1;\n}\n")
 
 string(CONCAT property_text
     "${licence}\n"

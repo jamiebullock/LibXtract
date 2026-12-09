@@ -13,7 +13,7 @@
 
 void verify_grid_moments(void)
 {
-    const int N = nondet_length();
+    const ptrdiff_t N = nondet_length();
     double *data = nondet_doubles(N);
     int *argv = nondet_ints(1);
     double *result = nondet_doubles(10);
@@ -26,7 +26,7 @@ void verify_grid_moments(void)
 
 void verify_grid_central_moments(void)
 {
-    const int N = nondet_length();
+    const ptrdiff_t N = nondet_length();
     double *data = nondet_doubles(N);
     int *argv = nondet_ints(1);
     double *result = nondet_doubles(8);
@@ -39,7 +39,7 @@ void verify_grid_central_moments(void)
 
 void verify_normalised_moments(void)
 {
-    const int N = nondet_length();
+    const ptrdiff_t N = nondet_length();
     double *data = nondet_doubles(N);
     double *result = nondet_doubles(7);
 
@@ -50,7 +50,7 @@ void verify_normalised_moments(void)
 
 void verify_hu_moments(void)
 {
-    const int N = nondet_length();
+    const ptrdiff_t N = nondet_length();
     double *data = nondet_doubles(N);
     double *result = nondet_doubles(7);
 
@@ -61,7 +61,7 @@ void verify_hu_moments(void)
 
 /* Up to two levels give a result of four elements and reach every branch
  * of the test that an element is a level */
-static void cooccurrence_of(const int N, int *argv, const void *argv_or_null)
+static void cooccurrence_of(const ptrdiff_t N, int *argv, const void *argv_or_null)
 {
     const int levels = nondet_between(-1, 2);
     double *data = nondet_doubles(N);
@@ -106,7 +106,7 @@ void verify_cooccurrence_matrix_of_any_width(void)
 #define STATISTIC_HARNESS(feature)                            \
     void verify_##feature(void)                               \
     {                                                         \
-        const int N = nondet_length();                        \
+        const ptrdiff_t N = nondet_length();                  \
         double *data = nondet_doubles(N);                     \
         double result;                                        \
                                                               \
@@ -120,7 +120,7 @@ STATISTIC_HARNESS(inverse_difference_moment)
 
 void verify_cooccurrence_correlation(void)
 {
-    const int N = nondet_length();
+    const ptrdiff_t N = nondet_length();
     double *data = nondet_doubles(N);
     double result;
 
@@ -129,7 +129,7 @@ void verify_cooccurrence_correlation(void)
     free(data);
 }
 
-static void local_binary_patterns_of(const int N, const void *argv)
+static void local_binary_patterns_of(const ptrdiff_t N, const void *argv)
 {
     double *data = nondet_doubles(N);
     double *result = nondet_doubles(10);

@@ -9,13 +9,14 @@
 #include <limits.h>
 #include <math.h>
 #include <stddef.h>
+#include <stdint.h>
 
 #include "xtract/libxtract.h"
 
 #include "xtract_descriptors_private.h"
 #include "xtract_macros_private.h"
 
-int (*xtract[])(xtract_context *, const double *, const int, const void *, double *) =
+int (*xtract[])(xtract_context *, const double *, const ptrdiff_t, const void *, double *) =
     {
         xtract_mean,
         xtract_variance,
@@ -3432,10 +3433,12 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
     },
 };
 
-int xtract_length_is_accepted(const int feature, const int N, const void *argv)
+int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *argv)
 {
     const long long n = N;
 
+    if (N > XTRACT_MAX_LENGTH)
+        return 0;
     switch (feature)
     {
     case XTRACT_MEAN:
@@ -3742,7 +3745,7 @@ int xtract_arguments_are_accepted(const int feature, const void *argv)
     }
 }
 
-int xtract_result_length(const int feature, const int N, const void *argv)
+ptrdiff_t xtract_result_length(const int feature, const ptrdiff_t N, const void *argv)
 {
     const long long n = N;
     long long length;
@@ -3952,5 +3955,5 @@ int xtract_result_length(const int feature, const int N, const void *argv)
         break;
     }
 
-    return length >= 0 && length <= INT_MAX ? (int)length : -1;
+    return length >= 0 && length <= PTRDIFF_MAX ? (ptrdiff_t)length : -1;
 }

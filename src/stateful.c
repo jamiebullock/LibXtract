@@ -48,7 +48,7 @@ void xtract_last_n_state_delete(xtract_last_n_state *last_n_state)
     free(last_n_state);
 }
 
-int xtract_last_n(xtract_context *ctx, const double *data, const int N, const void *argv, double *result)
+int xtract_last_n(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     const xtract_last_n_state *state = (const xtract_last_n_state *)argv;
     size_t N_bytes;

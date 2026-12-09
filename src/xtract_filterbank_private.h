@@ -30,7 +30,7 @@ static inline int xtract_filterbank_bins(const xtract_filterbank *filterbank)
 }
 
 /** \brief The gains of one filter, one for each bin */
-static inline double *xtract_filter_gains(const xtract_filterbank *filterbank, const int filter)
+static inline double *xtract_filter_gains(const xtract_filterbank *filterbank, const ptrdiff_t filter)
 {
     return filterbank->gains + (size_t)filter * (size_t)xtract_filterbank_bins(filterbank);
 }

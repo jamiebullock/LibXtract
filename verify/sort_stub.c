@@ -8,9 +8,9 @@
 
 #include "verify.h"
 
-void xtract_sort_ascending(double *values, const int count)
+void xtract_sort_ascending(double *values, const ptrdiff_t count)
 {
-    int n;
+    ptrdiff_t n;
 
     for (n = 0; n < count; n++)
         values[n] = nondet_double();

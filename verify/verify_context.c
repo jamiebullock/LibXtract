@@ -14,8 +14,8 @@
 #define xtract_context_delete context_delete_as_compiled
 #define xtract_scratch_take scratch_take_as_compiled
 #define xtract_scratch_return scratch_return_as_compiled
-#define xtract_scratch_take_ints scratch_take_ints_as_compiled
-#define xtract_scratch_return_ints scratch_return_ints_as_compiled
+#define xtract_scratch_take_indices scratch_take_indices_as_compiled
+#define xtract_scratch_return_indices scratch_return_indices_as_compiled
 #define xtract_transform_limit transform_limit_as_compiled
 #define xtract_transform transform_as_compiled
 #define xtract_cosine_transform cosine_transform_as_compiled
@@ -27,8 +27,8 @@ void xtract_context_delete(xtract_context *ctx);
 #undef xtract_context_delete
 #undef xtract_scratch_take
 #undef xtract_scratch_return
-#undef xtract_scratch_take_ints
-#undef xtract_scratch_return_ints
+#undef xtract_scratch_take_indices
+#undef xtract_scratch_return_indices
 #undef xtract_transform_limit
 #undef xtract_transform
 #undef xtract_cosine_transform
@@ -87,13 +87,13 @@ void verify_scratch(void)
     context_delete_as_compiled(ctx);
 }
 
-void verify_scratch_of_ints(void)
+void verify_scratch_of_indices(void)
 {
     xtract_context *ctx = nondet_context();
     const size_t a = nondet_count();
     const size_t b = nondet_count();
-    int *first = scratch_take_ints_as_compiled(ctx, nondet_length(), a);
-    int *second = scratch_take_ints_as_compiled(ctx, nondet_length(), b);
+    ptrdiff_t *first = scratch_take_indices_as_compiled(ctx, nondet_length(), a);
+    ptrdiff_t *second = scratch_take_indices_as_compiled(ctx, nondet_length(), b);
 
     if (first != NULL && a > 0)
         first[a - 1] = 1;
@@ -101,9 +101,9 @@ void verify_scratch_of_ints(void)
         second[b - 1] = 2;
     __CPROVER_assert(first == NULL || a == 0 || first[a - 1] == 1, "a later take leaves an earlier one alone");
     if (second != NULL)
-        scratch_return_ints_as_compiled(ctx, second, b);
+        scratch_return_indices_as_compiled(ctx, second, b);
     if (first != NULL)
-        scratch_return_ints_as_compiled(ctx, first, a);
+        scratch_return_indices_as_compiled(ctx, first, a);
     __CPROVER_assert(ctx->held == 0, "all scratch is given back");
     context_delete_as_compiled(ctx);
 }

@@ -14,11 +14,11 @@
  *
  * All feature extraction functions follow the same prototype:
  *
- * **int xtract_function_name(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);**
+ * **int xtract_function_name(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);**
  *
  * \param xtract_context *ctx points to a context, or is NULL
  * \param const double *data points to an array of doubles representing the input data
- * \param const int N represents the number of elements from *data to be considered in the calculation
+ * \param const ptrdiff_t N represents the number of elements from *data to be considered in the calculation, at most XTRACT_MAX_LENGTH
  * \param const void *argv represents an arbitrary list of arguments. Used to pass in values required by the feature calculation
  * \param double *result points to an array of doubles, or a single double representing the result of the calculation
  *
@@ -442,7 +442,7 @@ extern "C"
 
     int main(void) {
     double values[] = {1.0, 2.0, 3.0, 4.0, 5.0};
-    int N = 5;
+    ptrdiff_t N = 5;
     double mean;
 
     xtract[XTRACT_MEAN](NULL, values, N, NULL, &mean);
@@ -453,7 +453,7 @@ extern "C"
      * The calling function may additionally make some tests against the value returned by xtract
      *
      */
-    extern int (*xtract[XTRACT_FEATURES])(xtract_context *ctx, const double *data, const int N, const void *argv, double *result);
+    extern int (*xtract[XTRACT_FEATURES])(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief The filterbank that xtract_mel_spectrogram(), xtract_mfcc() and the other filterbank features apply, built by xtract_init_mfcc(), xtract_init_gfcc() or xtract_init_filterbank() and freed by xtract_free_filterbank() */
     typedef struct xtract_filterbank_ xtract_filterbank;
@@ -601,14 +601,14 @@ extern "C"
 
     /** \brief Report whether a feature accepts a number of elements
      *
-     * The rules that descriptors state are written in a part of C that the Common Expression Language (CEL) and TinyExpr read with the same meaning, so that a caller can evaluate one with either: whole numbers, numbers with a decimal point, N, the names of the arguments and of constants of the library, parentheses, calls with their arguments separated by commas, - and ! before a value, *, /, %, +, -, <, <=, >, >=, ==, !=, && and ||, with the precedence of C, and with a comparison in parentheses where it is a side of another, since CEL gives the six comparisons one precedence. TinyExpr computes in doubles, so it gives the same value where every value on the way is at most 2^53 in magnitude. A value is a whole number, a real number or a truth value. N, a whole number, a constant and an argument whose values are whole numbers are whole; a number with a point and any other argument of type XTRACT_FLOAT are real. The two sides of an operator have one type: arithmetic and the comparisons take two whole or two real numbers, == and != also truth values, and !, && and || truth values. % takes a whole number of at least 0 and one of at least 1, and / the same, which it divides exactly, or two real numbers, except that a division by 0 may stand on the right of a side that decides the result, false before && and true before ||. Apart from such a division, && and || give the same value when their sides are evaluated in either order and in full. The functions are is_power_of_two(n), is_square(n), whether n is at most INT_MAX and the square of a whole number of at least 1, root(n), that number or 0, real(n), the whole number n as a real number, pow(x, y) and floor(x) of real numbers, as in C, and, of an object, filter_count and filterbank_size of a filterbank, band_count and kernel_size of a constant-Q kernel, window_length of a window and capacity of the state of xtract_last_n(): the number of filters, the size of the transform, the number of bands, the size of the transform, the length and the capacity that the object was built with
+     * The rules that descriptors state are written in a part of C that the Common Expression Language (CEL) and TinyExpr read with the same meaning, so that a caller can evaluate one with either: whole numbers, numbers with a decimal point, N, the names of the arguments and of constants of the library, parentheses, calls with their arguments separated by commas, - and ! before a value, *, /, %, +, -, <, <=, >, >=, ==, !=, && and ||, with the precedence of C, and with a comparison in parentheses where it is a side of another, since CEL gives the six comparisons one precedence. TinyExpr computes in doubles, so it gives the same value where every value on the way is at most 2^53 in magnitude. A value is a whole number, a real number or a truth value. N, a whole number, a constant and an argument whose values are whole numbers are whole; a number with a point and any other argument of type XTRACT_FLOAT are real. The two sides of an operator have one type: arithmetic and the comparisons take two whole or two real numbers, == and != also truth values, and !, && and || truth values. % takes a whole number of at least 0 and one of at least 1, and / the same, which it divides exactly, or two real numbers, except that a division by 0 may stand on the right of a side that decides the result, false before && and true before ||. Apart from such a division, && and || give the same value when their sides are evaluated in either order and in full. The functions are is_power_of_two(n), is_square(n), whether n is at most PTRDIFF_MAX and the square of a whole number of at least 1, root(n), that number or 0, real(n), the whole number n as a real number, pow(x, y) and floor(x) of real numbers, as in C, and, of an object, filter_count and filterbank_size of a filterbank, band_count and kernel_size of a constant-Q kernel, window_length of a window and capacity of the state of xtract_last_n(): the number of filters, the size of the transform, the number of bands, the size of the transform, the length and the capacity that the object was built with
      *
      * \param feature: a feature, as given in the enumeration xtract_features_
      * \param N: the number of elements
      * \param *argv: a pointer to the arguments the feature would be called with. NULL is allowed for a feature whose rule for N reads none of them
-     * \return 1 if N meets the rule that the data.lengths member of the feature's descriptor states, and 0 if it does not, if feature is not in the enumeration, or if argv is NULL and the rule reads an argument
+     * \return 1 if N meets the rule that the data.lengths member of the feature's descriptor states, and 0 if it does not, if N is above XTRACT_MAX_LENGTH, if feature is not in the enumeration, or if argv is NULL and the rule reads an argument
      */
-    int xtract_length_is_accepted(const int feature, const int N, const void *argv);
+    int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *argv);
 
     /** \brief Report whether the arguments of a feature meet what they must meet together
      *
@@ -623,9 +623,9 @@ extern "C"
      * \param feature: a feature, as given in the enumeration xtract_features_
      * \param N: the number of elements the feature would be called with
      * \param *argv: a pointer to the arguments the feature would be called with
-     * \return the number of elements a successful call of the feature writes to *result: 1 for a scalar result, and for a vector result the value of the expression its descriptor states. -1 if xtract_length_is_accepted() gives 0 for the same feature, N and argv, if argv is NULL and the expression reads an argument, or if the value is below 0 or above INT_MAX
+     * \return the number of elements a successful call of the feature writes to *result: 1 for a scalar result, and for a vector result the value of the expression its descriptor states. -1 if xtract_length_is_accepted() gives 0 for the same feature, N and argv, if argv is NULL and the expression reads an argument, or if the value is below 0 or above PTRDIFF_MAX
      */
-    int xtract_result_length(const int feature, const int N, const void *argv);
+    ptrdiff_t xtract_result_length(const int feature, const ptrdiff_t N, const void *argv);
     /* Free functions */
 
     /** @} */
