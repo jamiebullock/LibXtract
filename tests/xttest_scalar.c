@@ -11,6 +11,7 @@
 #include "xttest_approx.h"
 
 #include <float.h>
+#include <limits.h>
 #include <math.h>
 #include <string.h>
 
@@ -4460,6 +4461,16 @@ UTEST(scalar, time_reversal_asymmetry_rejects_a_missing_or_unusable_lag_and_sets
     ASSERT_EQ(xtract_time_reversal_asymmetry(NULL, data, 2, &lag, &result), XTRACT_SUCCESS);
 }
 
+UTEST(scalar, time_reversal_asymmetry_rejects_the_most_negative_length)
+{
+    double data[5] = {1.0, 2.0, 3.0, 4.0, 5.0};
+    double result = -1.0;
+    int lag = 1;
+
+    ASSERT_EQ(xtract_time_reversal_asymmetry(NULL, data, INT_MIN, &lag, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+}
+
 UTEST(scalar, spectral_entropy_of_a_flat_spectrum_is_1)
 {
     double data[8] = {0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5};
@@ -5139,6 +5150,25 @@ UTEST(scalar, sample_and_approximate_entropy_reject_a_missing_or_out_of_range_ar
         ASSERT_EQ(functions[f](NULL, data, 3, args, &result), XTRACT_ARGUMENT_ERROR);
         ASSERT_EQ(result, 0.0);
         ASSERT_NE(functions[f](NULL, data, 4, args, &result), XTRACT_ARGUMENT_ERROR);
+    }
+}
+
+UTEST(scalar, sample_and_approximate_entropy_reject_the_most_negative_lengths)
+{
+    double data[6] = {3.0, -1.5, 4.25, 0.0, 2.0, 9.5};
+    double args[2] = {2.0, 1.0};
+    double result;
+    int (*functions[2])(xtract_context *, const double *, const int, const void *, double *) = {xtract_sample_entropy, xtract_approximate_entropy};
+    int f;
+
+    for (f = 0; f < 2; f++)
+    {
+        result = -1.0;
+        ASSERT_EQ(functions[f](NULL, data, INT_MIN, args, &result), XTRACT_ARGUMENT_ERROR);
+        ASSERT_EQ(result, 0.0);
+        result = -1.0;
+        ASSERT_EQ(functions[f](NULL, data, INT_MIN + 1, args, &result), XTRACT_ARGUMENT_ERROR);
+        ASSERT_EQ(result, 0.0);
     }
 }
 
