@@ -1105,6 +1105,34 @@ UTEST(coherence, the_scale_of_a_series_is_that_of_the_largest_element_its_segmen
     xtract_context_delete(ctx);
 }
 
+UTEST(coherence, the_last_elements_its_segments_read_set_the_scale_of_a_series)
+{
+    /* Segments of four elements a hop of two apart read the first six of
+     * the seven elements of each series. The sixth element of the first is
+     * 2^600 times the others, and its square is out of the range of a
+     * double at their scale */
+    double data[14] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 2.0, 1.0, 4.0, 3.0, 6.0, 2.0, 1.0, 3.0};
+    double scaled[14];
+    double expected[2] = {0};
+    double result[2] = {0};
+    int L = 4;
+    xtract_context *ctx = xtract_context_new(14);
+    int n;
+
+    data[5] = ldexp(data[5], 600);
+    for (n = 0; n < 14; n++)
+        scaled[n] = n < 7 ? ldexp(data[n], -600) : data[n];
+    ASSERT_EQ(xtract_coherence(ctx, scaled, 14, &L, expected), XTRACT_SUCCESS);
+    ASSERT_GT(expected[0], 0.0);
+    ASSERT_LE(expected[0], 1.0);
+    ASSERT_GT(expected[1], 0.0);
+    ASSERT_LE(expected[1], 1.0);
+    ASSERT_EQ(xtract_coherence(ctx, data, 14, &L, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], expected[0]);
+    ASSERT_EQ(result[1], expected[1]);
+    xtract_context_delete(ctx);
+}
+
 UTEST(coherence, elements_after_the_last_whole_segment_do_not_set_the_scale)
 {
     const double whole[12] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 2.0, 1.0, 4.0, 3.0, 6.0, 2.0};

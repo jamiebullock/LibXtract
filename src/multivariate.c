@@ -559,7 +559,7 @@ int xtract_coherence(xtract_context *ctx, const double *data, const int N, const
      * taken at the power of two that brings the largest of the elements its
      * segments read into [0.5, 1), which is exact and keeps every square and
      * sum of its transforms in the range of a double */
-    read = (M - L) / hop * hop + L;
+    read = ((M - L) & ~(hop - 1)) + L;
     scale_x = unit_scale(data, read, 0.0);
     scale_y = unit_scale(data + M, read, 0.0);
 
