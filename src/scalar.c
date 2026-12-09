@@ -2428,10 +2428,14 @@ int xtract_higuchi_fractal_dimension(xtract_context *ctx, const double *data, co
         mean_length = 0.0;
         for (m = 0; m < k; m++)
         {
-            segments = (N - m - 1) / k;
             curve_length = 0.0;
-            for (j = 1; j <= segments; j++)
-                curve_length += fabs(data[m + j * k] - data[m + (j - 1) * k]);
+            segments = 0;
+            /* j + k < N, tested without forming j + k, which can overflow */
+            for (j = m; N - j > k; j += k)
+            {
+                curve_length += fabs(data[j + k] - data[j]);
+                segments++;
+            }
             mean_length += curve_length * (N - 1) / ((double)segments * k * k);
         }
         mean_length /= k;
