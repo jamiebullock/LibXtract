@@ -91,8 +91,8 @@ static void mean_scale_and_spread(const double *series, const int M, double *mea
 
 /* The number of rows of a square matrix of N elements, or 0 when N is not a
  * positive perfect square. The root is tested against the range of N before
- * its conversion to int, and the count against N / C before it is squared,
- * which keeps both in range for any value of the root */
+ * its conversion to int, and C rows of C elements against N before C is
+ * squared, which keeps both in range for any value of the root */
 int xtract_matrix_rows(const int N)
 {
     double root;
@@ -105,7 +105,7 @@ int xtract_matrix_rows(const int N)
         return 0;
     C = (int)root;
 
-    return C <= N / C && C * C == N ? C : 0;
+    return xtract_spans_fit(N, C, (size_t)C) && C * C == N ? C : 0;
 }
 
 /* Rounding can take a correlation coefficient just outside [-1, 1]. NaN is
