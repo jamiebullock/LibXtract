@@ -460,6 +460,29 @@ UTEST(wavelet_f0, matches_a_port_of_larson_and_maddoxs_appendix_on_whole_number_
     ASSERT_GT(found, 50);
 }
 
+UTEST(wavelet_f0, finds_the_pitch_of_a_square_wave_with_a_weaker_shorter_one_and_noise)
+{
+    static const wavelet_case cases[] = {
+        {256, 79, 100, 39, 30, 15, 0, 8000.0, 7, 8000.0 / 79.0},
+        {256, 79, 100, 39, 30, 15, 0, 16000.0, 7, 16000.0 / 79.0},
+        {256, 79, 100, 39, 30, 15, 0, 22050.0, 7, 22050.0 / 79.0},
+        {1024, 78, 100, 26, 60, 15, 0, 8000.0, 7, 8000.0 / 78.0},
+        {1024, 78, 100, 26, 60, 15, 0, 16000.0, 7, 16000.0 / 78.0},
+        {1024, 78, 100, 26, 60, 15, 0, 22050.0, 7, 22050.0 / 78.0},
+    };
+    static double x[1024];
+    double result;
+    size_t i;
+
+    for (i = 0; i < sizeof(cases) / sizeof(cases[0]); i++)
+    {
+        wavelet_signal(&cases[i], x);
+        result = -1.0;
+        ASSERT_EQ(xtract_wavelet_f0(xttest_context(), x, cases[i].n, &cases[i].sample_rate, &result), XTRACT_SUCCESS);
+        CHECK_REL(result, cases[i].pitch, 0.01);
+    }
+}
+
 UTEST(wavelet_f0, each_frame_is_analysed_on_its_own)
 {
     double at_440[WAVELET_N];

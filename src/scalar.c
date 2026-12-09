@@ -1577,13 +1577,18 @@ static void wavelet_extrema(const double *x, const int width, const double mean,
 
 /* A level's distances run from each extremum to the next WAVELET_F0_SPANS
  * of its kind: for each span from 1, from each maximum, then from each
- * minimum. These two give their number and the distance at an index */
+ * minimum */
+static int wavelet_pairs(const int n_extrema, const int span)
+{
+    return n_extrema > span ? n_extrema - span : 0;
+}
+
 static int wavelet_distance_count(const int n_maxima, const int n_minima)
 {
     int span, count = 0;
 
     for (span = 1; span <= WAVELET_F0_SPANS; span++)
-        count += (n_maxima > span ? n_maxima - span : 0) + (n_minima > span ? n_minima - span : 0);
+        count += wavelet_pairs(n_maxima, span) + wavelet_pairs(n_minima, span);
 
     return count;
 }
@@ -1596,12 +1601,11 @@ static int wavelet_distance(const int *maxima, const int n_maxima, const int *mi
     {
         const int span = run / 2 + 1;
         const int *extrema = run % 2 ? minima : maxima;
-        const int pairs = (run % 2 ? n_minima : n_maxima) - span;
+        const int pairs = wavelet_pairs(run % 2 ? n_minima : n_maxima, span);
 
         if (index < pairs)
             return extrema[index + span] - extrema[index];
-        if (pairs > 0)
-            index -= pairs;
+        index -= pairs;
     }
 }
 
