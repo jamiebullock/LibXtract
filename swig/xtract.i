@@ -8,12 +8,25 @@
 %include typemaps.i
 %include carrays.i
 %include stdint.i
+%include exception.i
 
-/* SWIG gives ptrdiff_t no Java or JavaScript type of its own. It is at
- * most 64 bits wide */
+#ifdef SWIGJAVA
+/* SWIG gives ptrdiff_t no Java type of its own. A Java long outside the range
+ * of ptrdiff_t raises an exception before its conversion */
 %apply long long { ptrdiff_t };
+%typemap(in) ptrdiff_t {
+%#if PTRDIFF_MAX < LLONG_MAX
+    if ($input < PTRDIFF_MIN || $input > PTRDIFF_MAX)
+        SWIG_exception(SWIG_OverflowError, "the value is outside the range of ptrdiff_t");
+%#endif
+    $1 = ($1_ltype)$input;
+}
+#endif
 
 %{
+#include <limits.h>
+#include <stdint.h>
+
 #include "xtract/xtract_scalar.h"
 #include "xtract/xtract_vector.h"
 #include "xtract/xtract_helper.h"
