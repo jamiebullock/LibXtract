@@ -1125,6 +1125,8 @@ UTEST(coherence, the_last_elements_its_segments_read_set_the_scale_of_a_series)
     ASSERT_EQ(xtract_coherence(ctx, scaled, 14, &L, expected), XTRACT_SUCCESS);
     ASSERT_GT(expected[0], 0.0);
     ASSERT_LE(expected[0], 1.0);
+    ASSERT_GT(expected[1], 0.0);
+    ASSERT_LE(expected[1], 1.0);
     ASSERT_EQ(xtract_coherence(ctx, data, 14, &L, result), XTRACT_SUCCESS);
     ASSERT_EQ(result[0], expected[0]);
     ASSERT_EQ(result[1], expected[1]);
