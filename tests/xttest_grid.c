@@ -547,20 +547,29 @@ UTEST(cooccurrence_matrix, each_element_with_the_one_below_and_to_the_right)
 
 UTEST(cooccurrence_matrix, the_opposite_offset_swaps_rows_and_columns)
 {
-    int forward[] = {3, 3, 1, 0, 0};
-    int backward[] = {3, 3, -1, 0, 0};
-    double a[9] = {0};
-    double b[9] = {0};
-    int i, j;
+    const int offsets[4][2] = {{1, 0}, {0, 1}, {1, 1}, {-1, 1}};
+    const double first_pair[4] = {0.25, 0.0, 0.5, 0.0};
+    int forward[] = {3, 3, 0, 0, 0};
+    int backward[] = {3, 3, 0, 0, 0};
+    double a[9];
+    double b[9];
+    int i, j, k;
 
-    ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, forward, a), XTRACT_SUCCESS);
-    ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, backward, b), XTRACT_SUCCESS);
-    for (i = 0; i < 3; i++)
+    for (k = 0; k < 4; k++)
     {
-        for (j = 0; j < 3; j++)
-            ASSERT_EQ(a[i * 3 + j], b[j * 3 + i]);
+        forward[2] = offsets[k][0];
+        forward[3] = offsets[k][1];
+        backward[2] = -offsets[k][0];
+        backward[3] = -offsets[k][1];
+        ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, forward, a), XTRACT_SUCCESS);
+        ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, backward, b), XTRACT_SUCCESS);
+        for (i = 0; i < 3; i++)
+        {
+            for (j = 0; j < 3; j++)
+                ASSERT_EQ(a[i * 3 + j], b[j * 3 + i]);
+        }
+        CHECK_REL(a[0 * 3 + 1], first_pair[k], EPSILON);
     }
-    CHECK_REL(a[0 * 3 + 1], 0.25, EPSILON);
 }
 
 UTEST(cooccurrence_matrix, no_offset_puts_the_histogram_on_the_diagonal)
@@ -626,6 +635,10 @@ UTEST(cooccurrence_matrix, no_result_when_the_offset_leaves_no_pair)
     }
     argv[2] = 2147483647;
     argv[3] = -2147483647 - 1;
+    ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, argv, result), XTRACT_NO_RESULT);
+    argv[2] = 0;
+    ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, argv, result), XTRACT_NO_RESULT);
+    argv[3] = 2147483647;
     ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, argv, result), XTRACT_NO_RESULT);
     argv[2] = 2;
     argv[3] = -1;
