@@ -917,8 +917,8 @@ int xtract_rms_amplitude(xtract_context *ctx, const double *data, const ptrdiff_
 
 int xtract_spectral_inharmonicity(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    ptrdiff_t n = N >> 1, h = 0;
-    double num = 0.0, den = 0.0, fund;
+    ptrdiff_t n = N >> 1;
+    double num = 0.0, den = 0.0, fund, harmonic;
     const double *freqs, *amps;
 
     if (N < 2 || (N & 1) || argv == NULL)
@@ -948,8 +948,8 @@ int xtract_spectral_inharmonicity(xtract_context *ctx, const double *data, const
          * of its frequency from a harmonic can overflow */
         if (amps[n] == 0.0 || freqs[n] < 0.5 * fund)
             continue;
-        h = xtract_argv_int(floor(freqs[n] / fund + 0.5));
-        num += fabs(freqs[n] - h * fund) * XTRACT_SQ(amps[n]);
+        harmonic = floor(freqs[n] / fund + 0.5);
+        num += fabs(freqs[n] - harmonic * fund) * XTRACT_SQ(amps[n]);
         den += XTRACT_SQ(amps[n]);
     }
 

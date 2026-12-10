@@ -3676,6 +3676,18 @@ UTEST(scalar, spectral_inharmonicity_detuned)
     CHECK_REL(result, 0.05, EPSILON);
 }
 
+UTEST(scalar, spectral_inharmonicity_finds_a_harmonic_number_above_the_largest_int)
+{
+    /* 3000000000.25 Hz is 0.25 Hz above harmonic 3000000000 of 1 Hz, so
+     * result = 2 * 0.25 / 1 */
+    double fund = 1.0;
+    double result = -1.0;
+    double data[] = {1.0, 0.0, 3000000000.25, 0.0};
+
+    ASSERT_EQ(xtract_spectral_inharmonicity(NULL, data, 4, &fund, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.5);
+}
+
 UTEST(scalar, spectral_inharmonicity_leaves_out_a_peak_below_half_the_fundamental)
 {
     double fund = 200.0;
