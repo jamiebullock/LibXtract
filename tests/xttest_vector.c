@@ -2169,11 +2169,14 @@ UTEST(vector, init_bark_rejects_a_sample_rate_that_is_not_finite_and_above_0)
     ptrdiff_t band_limits[XTRACT_BARK_BANDS];
 
     band_limits[0] = -7;
+    band_limits[XTRACT_BARK_BANDS - 1] = -7;
     ASSERT_EQ(xtract_init_bark(1024, 0.0, band_limits), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(xtract_init_bark(1024, -0.0, band_limits), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(xtract_init_bark(1024, -44100.0, band_limits), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(xtract_init_bark(1024, NAN, band_limits), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(xtract_init_bark(1024, INFINITY, band_limits), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(band_limits[0], -7);
+    ASSERT_EQ(band_limits[XTRACT_BARK_BANDS - 1], -7);
 }
 
 UTEST(vector, init_bark_rejects_a_sample_rate_too_low_for_the_highest_limit_to_be_a_length)
@@ -4732,10 +4735,12 @@ UTEST(cqt, init_rejects_out_of_range_arguments)
     ASSERT_TRUE(xtract_init_cqt(1, CQT_SR, CQT_FMIN, 12, CQT_BINS, 0.01) == NULL);
     ASSERT_TRUE(xtract_init_cqt(CQT_N + 1, CQT_SR, CQT_FMIN, 12, CQT_BINS, 0.01) == NULL);
     ASSERT_TRUE(xtract_init_cqt(CQT_N, 0.0, CQT_FMIN, 12, CQT_BINS, 0.01) == NULL);
+    ASSERT_TRUE(xtract_init_cqt(CQT_N, -0.0, CQT_FMIN, 12, CQT_BINS, 0.01) == NULL);
     ASSERT_TRUE(xtract_init_cqt(CQT_N, -1.0, CQT_FMIN, 12, CQT_BINS, 0.01) == NULL);
     ASSERT_TRUE(xtract_init_cqt(CQT_N, NAN, CQT_FMIN, 12, CQT_BINS, 0.01) == NULL);
     ASSERT_TRUE(xtract_init_cqt(CQT_N, INFINITY, CQT_FMIN, 12, CQT_BINS, 0.01) == NULL);
     ASSERT_TRUE(xtract_init_cqt(CQT_N, CQT_SR, 0.0, 12, CQT_BINS, 0.01) == NULL);
+    ASSERT_TRUE(xtract_init_cqt(CQT_N, CQT_SR, -0.0, 12, CQT_BINS, 0.01) == NULL);
     ASSERT_TRUE(xtract_init_cqt(CQT_N, CQT_SR, -200.0, 12, CQT_BINS, 0.01) == NULL);
     ASSERT_TRUE(xtract_init_cqt(CQT_N, CQT_SR, NAN, 12, CQT_BINS, 0.01) == NULL);
     ASSERT_TRUE(xtract_init_cqt(CQT_N, CQT_SR, INFINITY, 12, CQT_BINS, 0.01) == NULL);

@@ -444,7 +444,7 @@ xtract_cqt_kernel *xtract_init_cqt(const ptrdiff_t N, const double sr, const dou
     double quality, highest, longest;
     ptrdiff_t band, j;
 
-    if (!is_a_transform_size(N) || !isfinite(sr) || sr <= 0.0 || !isfinite(fmin) || fmin <= 0.0 ||
+    if (!is_a_transform_size(N) || !isfinite(sr) || !isfinite(fmin) || fmin <= 0.0 ||
         !xtract_is_in_range(bins_per_octave, 1, XTRACT_MAX_LENGTH) || !xtract_is_in_range(n_bins, 1, XTRACT_MAX_LENGTH) || !(threshold >= 0.0 && threshold <= 1.0))
         return NULL;
 
