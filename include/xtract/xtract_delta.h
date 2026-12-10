@@ -24,8 +24,6 @@ extern "C"
      * @{
      */
 
-#include "xtract_types.h"
-
     /** \brief Extract the spectral flux of two successive frames: the L-p norm of their difference. With order 1 and XTRACT_POSITIVE_SLOPE it is the spectral flux of Boeck, Krebs and Schedl (2012, equation 3), and of the results of xtract_log() their logarithmic spectral flux (equation 7)
      *
      * \param *ctx: a pointer to a context created for at least N elements
@@ -46,7 +44,6 @@ extern "C"
      *
      */
     int xtract_lnorm(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
-    /*xtract_frame_tracker *xf */
 
     /** \brief Extract the attack time of an envelope: the time from the first element that reaches the start fraction of the maximum to the first element from there that reaches the stop fraction. It is the interval whose log10 is the log-attack time of Krimphoff, McAdams and Winsberg (1994) and Peeters (2004); the fractions apply to the values passed, an amplitude or an energy envelope
      *
@@ -108,8 +105,6 @@ extern "C"
      * \param *result: the onset function, at least 0 and 0 when the current frame has no positive element; an unchanged positive element adds the logarithm of 2 when the value in argv is 0, and less when it is positive. Elements that are not positive count as 0. The result is 0 with no result when the value in argv is 0 and an element rises from 0
      */
     int xtract_modified_kullback_leibler(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
-    /*xtract_frame_tracker *xf */
-    /*double frames*/
 
     /** @} */
 

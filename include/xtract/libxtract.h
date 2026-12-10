@@ -52,7 +52,6 @@ extern "C"
 #include "xtract_multivariate.h"
 #include "xtract_grid.h"
 #include "xtract_stateful.h"
-#include "xtract_types.h"
 #include "xtract_macros.h"
 #include "xtract_helper.h"
 
