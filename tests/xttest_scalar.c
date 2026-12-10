@@ -3688,6 +3688,17 @@ UTEST(scalar, spectral_inharmonicity_finds_a_harmonic_number_above_the_largest_i
     ASSERT_EQ(result, 0.5);
 }
 
+UTEST(scalar, spectral_inharmonicity_is_zero_for_a_peak_on_a_harmonic_above_two_to_the_52)
+{
+    /* The ratio of the frequency to the fundamental is 2^52 + 1 exactly */
+    double data[2] = {1.0, 1.0 + DBL_EPSILON};
+    double fund = DBL_EPSILON;
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_spectral_inharmonicity(NULL, data, 2, &fund, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
+}
+
 UTEST(scalar, spectral_inharmonicity_leaves_out_a_peak_below_half_the_fundamental)
 {
     double fund = 200.0;

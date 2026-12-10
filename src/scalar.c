@@ -948,7 +948,7 @@ int xtract_spectral_inharmonicity(xtract_context *ctx, const double *data, const
          * of its frequency from a harmonic can overflow */
         if (amps[n] == 0.0 || freqs[n] < 0.5 * fund)
             continue;
-        harmonic = floor(freqs[n] / fund + 0.5);
+        harmonic = round(freqs[n] / fund);
         num += fabs(freqs[n] - harmonic * fund) * XTRACT_SQ(amps[n]);
         den += XTRACT_SQ(amps[n]);
     }
