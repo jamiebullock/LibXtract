@@ -32,7 +32,7 @@ void xtract_scratch_return_indices(xtract_context *ctx, ptrdiff_t *scratch, cons
 
 ptrdiff_t xtract_transform_limit(const xtract_context *ctx)
 {
-    return nondet_int();
+    return nondet_ptrdiff();
 }
 
 void xtract_transform(xtract_context *ctx, const ptrdiff_t n, const int direction, double *values)
