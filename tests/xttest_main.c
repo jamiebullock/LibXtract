@@ -4,6 +4,8 @@
  * SPDX-License-Identifier: Zlib
  */
 
+#include <errno.h>
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -98,14 +100,32 @@ static int run_to_the_first_failure(const unsigned int seconds_per_test)
     return failed;
 }
 
+/* Reads --seconds-per-test=N, N a whole number of decimal digits that an
+ * unsigned int holds, into seconds, and gives whether it could */
+static int read_seconds_per_test(const char *option, unsigned int *seconds)
+{
+    const char *const prefix = "--seconds-per-test=";
+    const size_t prefix_length = strlen(prefix);
+    unsigned long value;
+    char *end;
+
+    if (strncmp(option, prefix, prefix_length) != 0 || option[prefix_length] < '0' || option[prefix_length] > '9')
+        return 0;
+    errno = 0;
+    value = strtoul(option + prefix_length, &end, 10);
+    if (errno != 0 || *end != '\0' || value > UINT_MAX)
+        return 0;
+    *seconds = (unsigned int)value;
+    return 1;
+}
+
 int main(int argc, const char *const argv[])
 {
     if (argc >= 2 && strcmp(argv[1], "--stop-at-first-failure") == 0)
     {
         unsigned int seconds_per_test = 0u;
-        char after;
 
-        if (argc > 3 || (argc == 3 && (sscanf(argv[2], "--seconds-per-test=%u%c", &seconds_per_test, &after) != 1 ||
+        if (argc > 3 || (argc == 3 && (!read_seconds_per_test(argv[2], &seconds_per_test) ||
                                        (seconds_per_test > 0u && !XTTEST_CAN_LIMIT_A_TEST))))
         {
             printf("usage: xttest --stop-at-first-failure [--seconds-per-test=N], N > 0 on POSIX only\n");
