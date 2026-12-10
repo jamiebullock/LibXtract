@@ -3699,6 +3699,19 @@ UTEST(scalar, spectral_inharmonicity_is_zero_for_a_peak_on_a_harmonic_above_two_
     ASSERT_EQ(result, 0.0);
 }
 
+UTEST(scalar, spectral_inharmonicity_is_finite_for_a_fundamental_far_below_a_peak)
+{
+    /* The frequency 2^30 is 2^1030 / 3 times the fundamental 3 * 2^-1000, a
+     * ratio no double holds. 2^1030 is one more than a multiple of 3, so the
+     * peak is 2^-1000 above its harmonic, a third of the fundamental */
+    double data[2] = {1.0, ldexp(1.0, 30)};
+    double fund = ldexp(3.0, -1000);
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_spectral_inharmonicity(NULL, data, 2, &fund, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 2.0 / 3.0, 1e-15);
+}
+
 UTEST(scalar, spectral_inharmonicity_leaves_out_a_peak_below_half_the_fundamental)
 {
     double fund = 200.0;
