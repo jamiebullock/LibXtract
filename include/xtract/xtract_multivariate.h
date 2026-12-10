@@ -71,7 +71,7 @@ extern "C"
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles comprising C series of equal length, one after another: series i in the N/C elements from index i * N/C
      * \param N: the total number of elements in the array pointed to by *data, at least 2 and a multiple of C
-     * \param *argv: a pointer to an int, the number of series C, from 1 to N/2, so that every series has at least two elements
+     * \param *argv: a pointer to a ptrdiff_t, the number of series C, from 1 to N/2, so that every series has at least two elements, and at most XTRACT_MAX_SIDE
      * \param *result: a pointer to an array of C * C doubles: the covariance of series i and series j at index i * C + j, and at index i * C + i the variance of series i as xtract_variance() gives it. Every sum of products is divided by one less than the series length. The values at i * C + j and j * C + i are equal, and a constant series has zeros throughout its row and column
      */
     int xtract_covariance_matrix(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
@@ -113,7 +113,7 @@ extern "C"
      * \param *ctx: a pointer to a context created for at least N elements
      * \param *data: a pointer to the first element in an array of doubles comprising two series of equal length: the first series in the first N/2 elements, the second in the second N/2 elements
      * \param N: the total number of elements in the array pointed to by *data (twice the series length), even and at least 3 * L, so that each series holds two segments
-     * \param *argv: a pointer to an int: the segment length L, a power of two of at least 2
+     * \param *argv: a pointer to a ptrdiff_t: the segment length L, a power of two of at least 2
      * \param *result: a pointer to an array of L/2 doubles: the coherence at the frequencies k * samplerate / L for k from 0 to L/2 - 1, the frequencies of the coefficients xtract_magnitude_spectrum() gives for the spectrum of L elements. Each segment has its mean removed, so the value at k = 0 comes from what the window spreads there from k = 1. A frequency at which either series has no power is 0, and when that is so at every frequency there is no result
      */
     int xtract_coherence(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);

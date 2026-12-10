@@ -45,7 +45,7 @@ static xtract_context *ctx;
  * half its segment length and the others one. */
 static size_t result_length(const int feature, const int n, const double *argv)
 {
-    int count;
+    ptrdiff_t count;
 
     if (feature != XTRACT_COVARIANCE_MATRIX && feature != XTRACT_COHERENCE)
         return (size_t)n;
@@ -70,8 +70,8 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 {
     int feature;
     int null_argv;
-    int small_count;
-    int segment;
+    ptrdiff_t small_count;
+    ptrdiff_t segment;
     int n;
     double argv[XTRACT_MAXARGS];
     double *in;

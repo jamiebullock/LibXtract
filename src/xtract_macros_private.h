@@ -65,15 +65,6 @@ static inline double xtract_dct_cosine(const ptrdiff_t n, const ptrdiff_t m, con
     return cos(M_PI * n * (m + 0.5) / N);
 }
 
-/* Safe double->int conversion: out-of-range and NaN inputs yield 0, where a
- * direct cast is undefined behaviour (the >= / < comparisons are both
- * false for NaN). Used for argv fields and computed harmonic numbers that an
- * adversarial input could push outside int's range. */
-static inline int xtract_argv_int(double v)
-{
-    return (v >= -2147483648.0 && v < 2147483648.0) ? (int)v : 0;
-}
-
 /* Whether value is a whole number that a ptrdiff_t holds, which is then
  * written to *whole. PTRDIFF_MIN is a power of two, so both bounds are exact
  * in double, and NaN fails the first test */

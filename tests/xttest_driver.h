@@ -53,7 +53,7 @@ typedef struct xttest_call_
     int feature;
     xttest_data data;
     double doubles[XTRACT_MAXARGS];
-    int ints[XTRACT_MAXARGS];
+    ptrdiff_t ints[XTRACT_MAXARGS];
     const xtract_builder_descriptor_t *builder;
     double parameters[XTTEST_DRIVER_PARAMETERS];
     void *object;

@@ -163,53 +163,53 @@ static const char *const values_4[] = {"octave", "linear"};
 static const char *const values_5[] = {"off", "on"};
 
 static const xtract_argument_descriptor_t parameters_init_mfcc[] = {
-    {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
+    {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
     {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
     {.name = "style", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .value_count = 2, .values = values_0, .default_value = 0, .is_whole = XTRACT_TRUE},
     {.name = "freq_min", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 20},
     {.name = "freq_max", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 20000},
-    {.name = "n_filters", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .default_value = 13, .is_whole = XTRACT_TRUE},
+    {.name = "n_filters", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .default_value = 13, .is_whole = XTRACT_TRUE},
 };
 static const xtract_builder_descriptor_t builder_init_mfcc = {"init_mfcc", XTRACT_FILTERBANK, XTRACT_FALSE, 6, parameters_init_mfcc, "sample_rate > 0.0 && transform_size % 2 == 0 && freq_max > freq_min", xtract_build_init_mfcc, xtract_release_init_mfcc};
 
 static const xtract_argument_descriptor_t parameters_init_gfcc[] = {
-    {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
+    {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
     {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
     {.name = "freq_min", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 20},
     {.name = "freq_max", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 20000},
-    {.name = "n_filters", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .default_value = 13, .is_whole = XTRACT_TRUE},
+    {.name = "n_filters", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .default_value = 13, .is_whole = XTRACT_TRUE},
 };
 static const xtract_builder_descriptor_t builder_init_gfcc = {"init_gfcc", XTRACT_FILTERBANK, XTRACT_FALSE, 5, parameters_init_gfcc, "sample_rate > 0.0 && transform_size % 2 == 0 && freq_max > freq_min", xtract_build_init_gfcc, xtract_release_init_gfcc};
 
 static const xtract_argument_descriptor_t parameters_init_bark[] = {
-    {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
+    {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
     {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
 };
 static const xtract_builder_descriptor_t builder_init_bark = {"init_bark", XTRACT_INTARRAY, XTRACT_FALSE, 2, parameters_init_bark, "sample_rate > 0.0 && floor(20500.0 / sample_rate * real(transform_size) + 0.5) <= real(XTRACT_MAX_LENGTH)", xtract_build_init_bark, xtract_release_init_bark};
 
 static const xtract_argument_descriptor_t parameters_init_window[] = {
-    {.name = "length", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_LENGTH},
+    {.name = "length", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_LENGTH},
     {.name = "type", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 8, .value_count = 9, .values = values_1, .default_value = 2, .is_whole = XTRACT_TRUE},
 };
 static const xtract_builder_descriptor_t builder_init_window = {"init_window", XTRACT_WINDOW, XTRACT_FALSE, 2, parameters_init_window, NULL, xtract_build_init_window, xtract_release_init_window};
 
 static const xtract_argument_descriptor_t parameters_init_dct[] = {
-    {.name = "length", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_LENGTH},
+    {.name = "length", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_LENGTH},
 };
 static const xtract_builder_descriptor_t builder_init_dct = {"init_dct", XTRACT_DCT_TABLE, XTRACT_FALSE, 1, parameters_init_dct, NULL, xtract_build_init_dct, xtract_release_init_dct};
 
 static const xtract_argument_descriptor_t parameters_init_cqt[] = {
-    {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
+    {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
     {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
     {.name = "fmin", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 32.700000000000003},
-    {.name = "bins_per_octave", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .default_value = 12, .is_whole = XTRACT_TRUE},
-    {.name = "n_bins", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .default_value = 84, .is_whole = XTRACT_TRUE},
+    {.name = "bins_per_octave", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .default_value = 12, .is_whole = XTRACT_TRUE},
+    {.name = "n_bins", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .default_value = 84, .is_whole = XTRACT_TRUE},
     {.name = "threshold", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .default_value = 0.01},
 };
 static const xtract_builder_descriptor_t builder_init_cqt = {"init_cqt", XTRACT_CQT_KERNEL, XTRACT_FALSE, 6, parameters_init_cqt, "sample_rate > 0.0 && fmin > 0.0 && transform_size % 2 == 0 && fmin * pow(2.0, real(n_bins - 1) / real(bins_per_octave)) * (1.0 + 0.5 / (1.0 / (pow(2.0, 1.0 / real(bins_per_octave)) - 1.0))) < 0.5 * sample_rate && floor(1.0 / (pow(2.0, 1.0 / real(bins_per_octave)) - 1.0) * sample_rate / fmin + 0.5) <= real(transform_size)", xtract_build_init_cqt, xtract_release_init_cqt};
 
 static const xtract_argument_descriptor_t parameters_last_n_state_new[] = {
-    {.name = "capacity", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_LENGTH},
+    {.name = "capacity", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_LENGTH},
 };
 static const xtract_builder_descriptor_t builder_last_n_state_new = {"last_n_state_new", XTRACT_LAST_N_STATE, XTRACT_TRUE, 1, parameters_last_n_state_new, NULL, xtract_build_last_n_state_new, xtract_release_last_n_state_new};
 
@@ -814,14 +814,14 @@ static const xtract_source_t sources_lpcc[] = {
     {XTRACT_SOURCE_FORMULATION, 2, authors_lpcc_1, 1993, "Fundamentals of speech recognition", "PTR Prentice Hall", "equation 4.19, p. 163, and equation 3.83c, p. 115", NULL},
 };
 static const xtract_argument_descriptor_t arguments_lpcc[] = {
-    {.name = "order", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .default_value = 12, .is_whole = XTRACT_TRUE},
+    {.name = "order", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .default_value = 12, .is_whole = XTRACT_TRUE},
 };
 
 static const xtract_argument_descriptor_t arguments_subbands[] = {
     {.name = "feature", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = XTRACT_FEATURES - 1, .value_count = XTRACT_FEATURES, .values = values_3, .default_value = 0, .is_whole = XTRACT_TRUE},
-    {.name = "bands", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .default_value = 4, .is_whole = XTRACT_TRUE},
+    {.name = "bands", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .default_value = 4, .is_whole = XTRACT_TRUE},
     {.name = "scale", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .value_count = 2, .values = values_4, .default_value = 1, .is_whole = XTRACT_TRUE},
-    {.name = "start", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_BINS, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 1, .is_whole = XTRACT_TRUE},
+    {.name = "start", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_BINS, .min = 0, .max = (double)XTRACT_MAX_LENGTH, .default_value = 1, .is_whole = XTRACT_TRUE},
 };
 
 static const char *const authors_mel_spectrogram_0[] = {"Davis", "Mermelstein"};
@@ -897,27 +897,27 @@ static const xtract_argument_descriptor_t arguments_spectral_subband_centroids[]
 };
 
 static const xtract_argument_descriptor_t arguments_moving_sum[] = {
-    {.name = "window", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .default_value = 5, .is_whole = XTRACT_TRUE},
+    {.name = "window", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .default_value = 5, .is_whole = XTRACT_TRUE},
 };
 
 static const xtract_argument_descriptor_t arguments_moving_average[] = {
-    {.name = "window", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .default_value = 5, .is_whole = XTRACT_TRUE},
+    {.name = "window", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .default_value = 5, .is_whole = XTRACT_TRUE},
 };
 
 static const xtract_argument_descriptor_t arguments_moving_variance[] = {
-    {.name = "window", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .default_value = 5, .is_whole = XTRACT_TRUE},
+    {.name = "window", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .default_value = 5, .is_whole = XTRACT_TRUE},
 };
 
 static const xtract_argument_descriptor_t arguments_moving_standard_deviation[] = {
-    {.name = "window", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .default_value = 5, .is_whole = XTRACT_TRUE},
+    {.name = "window", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .default_value = 5, .is_whole = XTRACT_TRUE},
 };
 
 static const xtract_argument_descriptor_t arguments_moving_max[] = {
-    {.name = "window", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .default_value = 5, .is_whole = XTRACT_TRUE},
+    {.name = "window", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .default_value = 5, .is_whole = XTRACT_TRUE},
 };
 
 static const xtract_argument_descriptor_t arguments_moving_min[] = {
-    {.name = "window", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .default_value = 5, .is_whole = XTRACT_TRUE},
+    {.name = "window", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .default_value = 5, .is_whole = XTRACT_TRUE},
 };
 
 static const char *const authors_ewma_average_0[] = {"Roberts"};
@@ -959,7 +959,7 @@ static const xtract_source_t sources_time_reversal_asymmetry[] = {
     {XTRACT_SOURCE_ORIGIN, 2, authors_time_reversal_asymmetry_0, 1996, "Time irreversibility and business cycle asymmetry", "Journal of Money, Credit and Banking 28(1)", "equation 5, and equations 8 and 9 for the estimator", "doi:10.2307/2077963"},
 };
 static const xtract_argument_descriptor_t arguments_time_reversal_asymmetry[] = {
-    {.name = "lag", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .default_value = 1, .is_whole = XTRACT_TRUE},
+    {.name = "lag", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .default_value = 1, .is_whole = XTRACT_TRUE},
 };
 
 static const char *const authors_spectral_entropy_0[] = {"Powell", "Percival"};
@@ -981,7 +981,7 @@ static const xtract_source_t sources_higuchi_fractal_dimension[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_higuchi_fractal_dimension_0, 1988, "Approach to an irregular time series on the basis of the fractal theory", "Physica D 31(2)", "section 2", "doi:10.1016/0167-2789(88)90081-4"},
 };
 static const xtract_argument_descriptor_t arguments_higuchi_fractal_dimension[] = {
-    {.name = "k_max", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .default_value = 10, .is_whole = XTRACT_TRUE},
+    {.name = "k_max", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .default_value = 10, .is_whole = XTRACT_TRUE},
 };
 
 static const char *const authors_permutation_entropy_0[] = {"Bandt", "Pompe"};
@@ -992,7 +992,7 @@ static const xtract_source_t sources_permutation_entropy[] = {
 };
 static const xtract_argument_descriptor_t arguments_permutation_entropy[] = {
     {.name = "order", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = 8, .default_value = 3, .is_whole = XTRACT_TRUE},
-    {.name = "delay", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .default_value = 1, .is_whole = XTRACT_TRUE},
+    {.name = "delay", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .default_value = 1, .is_whole = XTRACT_TRUE},
 };
 
 static const char *const authors_lempel_ziv_complexity_0[] = {"Lempel", "Ziv"};
@@ -1010,7 +1010,7 @@ static const xtract_source_t sources_sample_entropy[] = {
     {XTRACT_SOURCE_ORIGIN, 2, authors_sample_entropy_0, 2000, "Physiological time-series analysis using approximate entropy and sample entropy", "American Journal of Physiology - Heart and Circulatory Physiology 278(6)", "p. H2042", "doi:10.1152/ajpheart.2000.278.6.H2039"},
 };
 static const xtract_argument_descriptor_t arguments_sample_entropy[] = {
-    {.name = "template_length", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .default_value = 2, .is_whole = XTRACT_TRUE},
+    {.name = "template_length", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .default_value = 2, .is_whole = XTRACT_TRUE},
     {.name = "tolerance", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 0.20000000000000001},
 };
 
@@ -1021,7 +1021,7 @@ static const xtract_source_t sources_approximate_entropy[] = {
     {XTRACT_SOURCE_FORMULATION, 2, authors_approximate_entropy_1, 2000, "Physiological time-series analysis using approximate entropy and sample entropy", "American Journal of Physiology - Heart and Circulatory Physiology 278(6)", "p. H2040", "doi:10.1152/ajpheart.2000.278.6.H2039"},
 };
 static const xtract_argument_descriptor_t arguments_approximate_entropy[] = {
-    {.name = "template_length", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .default_value = 2, .is_whole = XTRACT_TRUE},
+    {.name = "template_length", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .default_value = 2, .is_whole = XTRACT_TRUE},
     {.name = "tolerance", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 0.20000000000000001},
 };
 
@@ -1075,7 +1075,7 @@ static const xtract_source_t sources_spectral_contrast[] = {
     {XTRACT_SOURCE_ORIGIN, 5, authors_spectral_contrast_0, 2002, "Music type classification by spectral contrast feature", "Proceedings of the IEEE International Conference on Multimedia and Expo 2002", "equations 1 to 3", "doi:10.1109/ICME.2002.1035731"},
 };
 static const xtract_argument_descriptor_t arguments_spectral_contrast[] = {
-    {.name = "bands", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .default_value = 5, .is_whole = XTRACT_TRUE},
+    {.name = "bands", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .default_value = 5, .is_whole = XTRACT_TRUE},
     {.name = "lower_edge", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 200},
     {.name = "fraction", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .default_value = 0.02},
 };
@@ -1105,7 +1105,7 @@ static const xtract_source_t sources_pearson_correlation[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_pearson_correlation_0, 1896, "Mathematical contributions to the theory of evolution. III. Regression, heredity, and panmixia", "Philosophical Transactions of the Royal Society of London, Series A 187", "page 265", "doi:10.1098/rsta.1896.0007"},
 };
 static const xtract_argument_descriptor_t arguments_covariance_matrix[] = {
-    {.name = "series", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SERIES},
+    {.name = "series", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_SERIES},
 };
 
 static const char *const authors_principal_variances_0[] = {"Pearson"};
@@ -1119,7 +1119,7 @@ static const xtract_source_t sources_coherence[] = {
     {XTRACT_SOURCE_FORMULATION, 3, authors_coherence_1, 1973, "Estimation of the magnitude-squared coherence function via overlapped fast Fourier transform processing", "IEEE Transactions on Audio and Electroacoustics 21(4)", "equations 11 and 12", "doi:10.1109/TAU.1973.1162496"},
 };
 static const xtract_argument_descriptor_t arguments_coherence[] = {
-    {.name = "segment_length", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .default_value = 256, .is_whole = XTRACT_TRUE},
+    {.name = "segment_length", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .default_value = 256, .is_whole = XTRACT_TRUE},
 };
 
 static const char *const authors_grid_moments_0[] = {"Hu"};
@@ -1127,7 +1127,7 @@ static const xtract_source_t sources_grid_moments[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_grid_moments_0, 1962, "Visual pattern recognition by moment invariants", "IRE Transactions on Information Theory 8(2)", "equation 1", "doi:10.1109/TIT.1962.1057692"},
 };
 static const xtract_argument_descriptor_t arguments_grid_moments[] = {
-    {.name = "width", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_WIDTH},
+    {.name = "width", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_WIDTH},
 };
 
 static const char *const authors_grid_central_moments_0[] = {"Hu"};
@@ -1135,7 +1135,7 @@ static const xtract_source_t sources_grid_central_moments[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_grid_central_moments_0, 1962, "Visual pattern recognition by moment invariants", "IRE Transactions on Information Theory 8(2)", "equations 8 and 9", "doi:10.1109/TIT.1962.1057692"},
 };
 static const xtract_argument_descriptor_t arguments_grid_central_moments[] = {
-    {.name = "width", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_WIDTH},
+    {.name = "width", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_WIDTH},
 };
 
 static const char *const authors_normalised_moments_0[] = {"Hu"};
@@ -1153,7 +1153,7 @@ static const xtract_argument_descriptor_t arguments_quantise[] = {
 };
 
 static const xtract_argument_descriptor_t arguments_histogram[] = {
-    {.name = "levels", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_LEVELS},
+    {.name = "levels", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_LEVELS},
 };
 
 static const char *const authors_cooccurrence_matrix_0[] = {"Haralick", "Shanmugam", "Dinstein"};
@@ -1161,10 +1161,10 @@ static const xtract_source_t sources_cooccurrence_matrix[] = {
     {XTRACT_SOURCE_ORIGIN, 3, authors_cooccurrence_matrix_0, 1973, "Textural features for image classification", "IEEE Transactions on Systems, Man, and Cybernetics SMC-3(6)", "equation 1 and figure 3", "doi:10.1109/TSMC.1973.4309314"},
 };
 static const xtract_argument_descriptor_t arguments_cooccurrence_matrix[] = {
-    {.name = "width", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_WIDTH},
-    {.name = "levels", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = 46340, .data_property = XTRACT_PROPERTY_LEVELS},
-    {.name = "column_offset", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .default_value = 1, .is_whole = XTRACT_TRUE},
-    {.name = "row_offset", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .default_value = 0, .is_whole = XTRACT_TRUE},
+    {.name = "width", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_WIDTH},
+    {.name = "levels", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_LEVELS},
+    {.name = "column_offset", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = -(double)XTRACT_MAX_LENGTH, .max = (double)XTRACT_MAX_LENGTH, .default_value = 1, .is_whole = XTRACT_TRUE},
+    {.name = "row_offset", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = -(double)XTRACT_MAX_LENGTH, .max = (double)XTRACT_MAX_LENGTH, .default_value = 0, .is_whole = XTRACT_TRUE},
     {.name = "symmetric", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .value_count = 2, .values = values_5, .default_value = 1, .is_whole = XTRACT_TRUE},
 };
 
@@ -1189,7 +1189,7 @@ static const xtract_source_t sources_local_binary_patterns[] = {
     {XTRACT_SOURCE_ORIGIN, 3, authors_local_binary_patterns_0, 2002, "Multiresolution gray-scale and rotation invariant texture classification with local binary patterns", "IEEE Transactions on Pattern Analysis and Machine Intelligence 24(7)", "equations 6, 9 and 10, P = 8, R = 1", "doi:10.1109/TPAMI.2002.1017623"},
 };
 static const xtract_argument_descriptor_t arguments_local_binary_patterns[] = {
-    {.name = "width", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_WIDTH},
+    {.name = "width", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_WIDTH},
 };
 
 static const xtract_argument_descriptor_t arguments_last_n[] = {
@@ -3035,7 +3035,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .data = {XTRACT_CHANNELS, XTRACT_UNIT_ANY, 0, NULL, 1, "series >= 1 && N >= 2 * series && N % series == 0"},
         .argc = 1,
         .argv = arguments_covariance_matrix,
-        .relation = NULL,
+        .relation = "series <= XTRACT_MAX_SIDE",
         .is_scalar = XTRACT_FALSE,
         .is_delta = XTRACT_FALSE,
         .result = {.vector = {XTRACT_SQUARE_MATRIX, XTRACT_UNIT_ANY_SQUARED, "series * series"}},
@@ -3222,7 +3222,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .data = {XTRACT_GRID, XTRACT_UNIT_NONE, 1, accepted_cooccurrence_matrix, 1, "N >= 1 && width >= 1 && N % width == 0"},
         .argc = 5,
         .argv = arguments_cooccurrence_matrix,
-        .relation = NULL,
+        .relation = "levels <= XTRACT_MAX_SIDE",
         .is_scalar = XTRACT_FALSE,
         .is_delta = XTRACT_FALSE,
         .result = {.vector = {XTRACT_SQUARE_MATRIX, XTRACT_UNIT_NONE, "levels * levels"}},
@@ -3560,7 +3560,7 @@ int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *
     case XTRACT_LPCC:
         return (n >= 2LL) != 0;
     case XTRACT_SUBBANDS:
-        return argv != NULL && ((long long)((const int *)argv)[1] >= 1LL && (long long)((const int *)argv)[3] >= 0LL && (long long)((const int *)argv)[3] < n && (((long long)((const int *)argv)[2] == XTRACT_LINEAR_SUBBANDS && n - (long long)((const int *)argv)[3] >= (long long)((const int *)argv)[1]) || ((long long)((const int *)argv)[2] == XTRACT_OCTAVE_SUBBANDS && (long long)((const int *)argv)[3] >= 1LL))) != 0;
+        return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[1], 1, XTRACT_MAX_LENGTH) && xtract_rule_is_in(((const ptrdiff_t *)argv)[3], 0, XTRACT_MAX_LENGTH) && xtract_rule_is_in(((const ptrdiff_t *)argv)[2], 0, 1) && ((long long)((const ptrdiff_t *)argv)[1] >= 1LL && (long long)((const ptrdiff_t *)argv)[3] >= 0LL && (long long)((const ptrdiff_t *)argv)[3] < n && (((long long)((const ptrdiff_t *)argv)[2] == XTRACT_LINEAR_SUBBANDS && n - (long long)((const ptrdiff_t *)argv)[3] >= (long long)((const ptrdiff_t *)argv)[1]) || ((long long)((const ptrdiff_t *)argv)[2] == XTRACT_OCTAVE_SUBBANDS && (long long)((const ptrdiff_t *)argv)[3] >= 1LL))) != 0;
     case XTRACT_MEL_SPECTROGRAM:
         return argv != NULL && (n >= 1LL && 2LL * n == xtract_rule_filterbank_size(argv)) != 0;
     case XTRACT_GFCC:
@@ -3578,17 +3578,17 @@ int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *
     case XTRACT_SPECTRAL_SUBBAND_CENTROIDS:
         return argv != NULL && (n >= 2LL && n % 2LL == 0LL && n == xtract_rule_filterbank_size(argv)) != 0;
     case XTRACT_MOVING_SUM:
-        return argv != NULL && (n >= (long long)((const int *)argv)[0]) != 0;
+        return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 1, XTRACT_MAX_LENGTH) && (n >= (long long)((const ptrdiff_t *)argv)[0]) != 0;
     case XTRACT_MOVING_AVERAGE:
-        return argv != NULL && (n >= (long long)((const int *)argv)[0]) != 0;
+        return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 1, XTRACT_MAX_LENGTH) && (n >= (long long)((const ptrdiff_t *)argv)[0]) != 0;
     case XTRACT_MOVING_VARIANCE:
-        return argv != NULL && (n >= (long long)((const int *)argv)[0]) != 0;
+        return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 2, XTRACT_MAX_LENGTH) && (n >= (long long)((const ptrdiff_t *)argv)[0]) != 0;
     case XTRACT_MOVING_STANDARD_DEVIATION:
-        return argv != NULL && (n >= (long long)((const int *)argv)[0]) != 0;
+        return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 2, XTRACT_MAX_LENGTH) && (n >= (long long)((const ptrdiff_t *)argv)[0]) != 0;
     case XTRACT_MOVING_MAX:
-        return argv != NULL && (n >= (long long)((const int *)argv)[0]) != 0;
+        return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 1, XTRACT_MAX_LENGTH) && (n >= (long long)((const ptrdiff_t *)argv)[0]) != 0;
     case XTRACT_MOVING_MIN:
-        return argv != NULL && (n >= (long long)((const int *)argv)[0]) != 0;
+        return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 1, XTRACT_MAX_LENGTH) && (n >= (long long)((const ptrdiff_t *)argv)[0]) != 0;
     case XTRACT_EWMA_AVERAGE:
         return (n >= 1LL) != 0;
     case XTRACT_EWMA_VARIANCE:
@@ -3604,7 +3604,7 @@ int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *
     case XTRACT_HJORTH_COMPLEXITY:
         return (n >= 3LL) != 0;
     case XTRACT_TIME_REVERSAL_ASYMMETRY:
-        return argv != NULL && (n >= (long long)((const int *)argv)[0] + 1LL) != 0;
+        return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 1, XTRACT_MAX_LENGTH) && (n >= (long long)((const ptrdiff_t *)argv)[0] + 1LL) != 0;
     case XTRACT_SPECTRAL_ENTROPY:
         return (n >= 2LL) != 0;
     case XTRACT_PETROSIAN_FRACTAL_DIMENSION:
@@ -3612,15 +3612,15 @@ int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *
     case XTRACT_KATZ_FRACTAL_DIMENSION:
         return (n >= 2LL) != 0;
     case XTRACT_HIGUCHI_FRACTAL_DIMENSION:
-        return argv != NULL && (n >= 2LL * (long long)((const int *)argv)[0]) != 0;
+        return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 2, XTRACT_MAX_LENGTH) && (n >= 2LL * (long long)((const ptrdiff_t *)argv)[0]) != 0;
     case XTRACT_PERMUTATION_ENTROPY:
-        return argv != NULL && (n >= ((long long)((const int *)argv)[0] - 1LL) * (long long)((const int *)argv)[1] + 1LL) != 0;
+        return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 2, 8) && xtract_rule_is_in(((const ptrdiff_t *)argv)[1], 1, XTRACT_MAX_LENGTH) && (n >= ((long long)((const ptrdiff_t *)argv)[0] - 1LL) * (long long)((const ptrdiff_t *)argv)[1] + 1LL) != 0;
     case XTRACT_LEMPEL_ZIV_COMPLEXITY:
         return (n >= 2LL) != 0;
     case XTRACT_SAMPLE_ENTROPY:
-        return argv != NULL && (n >= (long long)xtract_argv_int(((const double *)argv)[0]) + 2LL) != 0;
+        return argv != NULL && xtract_rule_is_whole_in(((const double *)argv)[0], 1, XTRACT_MAX_LENGTH) && (n >= (long long)((const double *)argv)[0] + 2LL) != 0;
     case XTRACT_APPROXIMATE_ENTROPY:
-        return argv != NULL && (n >= (long long)xtract_argv_int(((const double *)argv)[0]) + 2LL) != 0;
+        return argv != NULL && xtract_rule_is_whole_in(((const double *)argv)[0], 1, XTRACT_MAX_LENGTH) && (n >= (long long)((const double *)argv)[0] + 2LL) != 0;
     case XTRACT_PERIODICITY:
         return (n >= 1LL) != 0;
     case XTRACT_SIGNAL_CONFIDENCE:
@@ -3654,7 +3654,7 @@ int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *
     case XTRACT_PEARSON_CORRELATION:
         return (n >= 4LL && n % 2LL == 0LL) != 0;
     case XTRACT_COVARIANCE_MATRIX:
-        return argv != NULL && ((long long)((const int *)argv)[0] >= 1LL && n >= 2LL * (long long)((const int *)argv)[0] && n % (long long)((const int *)argv)[0] == 0LL) != 0;
+        return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 1, XTRACT_MAX_LENGTH) && ((long long)((const ptrdiff_t *)argv)[0] >= 1LL && n >= 2LL * (long long)((const ptrdiff_t *)argv)[0] && n % (long long)((const ptrdiff_t *)argv)[0] == 0LL) != 0;
     case XTRACT_CORRELATION_MATRIX:
         return (n >= 1LL && xtract_rule_is_square(n)) != 0;
     case XTRACT_AVERAGE_CORRELATION:
@@ -3662,11 +3662,11 @@ int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *
     case XTRACT_PRINCIPAL_VARIANCES:
         return (n >= 1LL && xtract_rule_is_square(n)) != 0;
     case XTRACT_COHERENCE:
-        return argv != NULL && ((long long)((const int *)argv)[0] >= 2LL && n >= 3LL * (long long)((const int *)argv)[0] && n % 2LL == 0LL && xtract_rule_is_power_of_two((long long)((const int *)argv)[0])) != 0;
+        return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 2, XTRACT_MAX_LENGTH) && ((long long)((const ptrdiff_t *)argv)[0] >= 2LL && n >= 3LL * (long long)((const ptrdiff_t *)argv)[0] && n % 2LL == 0LL && xtract_rule_is_power_of_two((long long)((const ptrdiff_t *)argv)[0])) != 0;
     case XTRACT_GRID_MOMENTS:
-        return argv != NULL && (n >= 1LL && (long long)((const int *)argv)[0] >= 1LL && n % (long long)((const int *)argv)[0] == 0LL) != 0;
+        return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 1, XTRACT_MAX_LENGTH) && (n >= 1LL && (long long)((const ptrdiff_t *)argv)[0] >= 1LL && n % (long long)((const ptrdiff_t *)argv)[0] == 0LL) != 0;
     case XTRACT_GRID_CENTRAL_MOMENTS:
-        return argv != NULL && (n >= 1LL && (long long)((const int *)argv)[0] >= 1LL && n % (long long)((const int *)argv)[0] == 0LL) != 0;
+        return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 1, XTRACT_MAX_LENGTH) && (n >= 1LL && (long long)((const ptrdiff_t *)argv)[0] >= 1LL && n % (long long)((const ptrdiff_t *)argv)[0] == 0LL) != 0;
     case XTRACT_NORMALISED_MOMENTS:
         return (n == 8LL) != 0;
     case XTRACT_HU_MOMENTS:
@@ -3676,7 +3676,7 @@ int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *
     case XTRACT_HISTOGRAM:
         return (n >= 1LL) != 0;
     case XTRACT_COOCCURRENCE_MATRIX:
-        return argv != NULL && (n >= 1LL && (long long)((const int *)argv)[0] >= 1LL && n % (long long)((const int *)argv)[0] == 0LL) != 0;
+        return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 1, XTRACT_MAX_LENGTH) && (n >= 1LL && (long long)((const ptrdiff_t *)argv)[0] >= 1LL && n % (long long)((const ptrdiff_t *)argv)[0] == 0LL) != 0;
     case XTRACT_COOCCURRENCE_CONTRAST:
         return (n >= 1LL && xtract_rule_is_square(n)) != 0;
     case XTRACT_COOCCURRENCE_CORRELATION:
@@ -3686,7 +3686,7 @@ int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *
     case XTRACT_INVERSE_DIFFERENCE_MOMENT:
         return (n >= 1LL && xtract_rule_is_square(n)) != 0;
     case XTRACT_LOCAL_BINARY_PATTERNS:
-        return argv != NULL && (n >= 1LL && (long long)((const int *)argv)[0] >= 1LL && n % (long long)((const int *)argv)[0] == 0LL) != 0;
+        return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 1, XTRACT_MAX_LENGTH) && (n >= 1LL && (long long)((const ptrdiff_t *)argv)[0] >= 1LL && n % (long long)((const ptrdiff_t *)argv)[0] == 0LL) != 0;
     case XTRACT_LAST_N:
         return argv != NULL && (n >= 1LL && n == xtract_rule_capacity(argv)) != 0;
     case XTRACT_MAGNITUDE_SPECTRUM:
@@ -3730,6 +3730,10 @@ int xtract_arguments_are_accepted(const int feature, const void *argv)
         return argv != NULL && (((const double *)argv)[1] > 0.0) != 0;
     case XTRACT_CHROMA:
         return argv != NULL && (((const double *)argv)[0] > 0.0 && (((const double *)argv)[2] == 0.0 || ((const double *)argv)[2] > ((const double *)argv)[1])) != 0;
+    case XTRACT_COVARIANCE_MATRIX:
+        return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 1, XTRACT_MAX_LENGTH) && ((long long)((const ptrdiff_t *)argv)[0] <= XTRACT_MAX_SIDE) != 0;
+    case XTRACT_COOCCURRENCE_MATRIX:
+        return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[1], 1, XTRACT_MAX_LENGTH) && ((long long)((const ptrdiff_t *)argv)[1] <= XTRACT_MAX_SIDE) != 0;
     case XTRACT_MAGNITUDE_SPECTRUM:
         return argv != NULL && (((const double *)argv)[0] > 0.0) != 0;
     case XTRACT_POWER_SPECTRUM:
@@ -3779,7 +3783,7 @@ ptrdiff_t xtract_result_length(const int feature, const ptrdiff_t N, const void 
         length = n;
         break;
     case XTRACT_MFCC:
-        if (argv == NULL)
+        if (argv == NULL || !(xtract_arguments_are_accepted(feature, argv)))
             return -1;
         length = xtract_rule_filter_count(argv);
         break;
@@ -3793,27 +3797,27 @@ ptrdiff_t xtract_result_length(const int feature, const ptrdiff_t N, const void 
         length = 2LL * (n - 1LL);
         break;
     case XTRACT_LPCC:
-        if (argv == NULL)
+        if (argv == NULL || !(xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 1, XTRACT_MAX_LENGTH) && xtract_arguments_are_accepted(feature, argv)))
             return -1;
-        length = (long long)((const int *)argv)[0];
+        length = (long long)((const ptrdiff_t *)argv)[0];
         break;
     case XTRACT_SUBBANDS:
-        if (argv == NULL)
+        if (argv == NULL || !(xtract_rule_is_in(((const ptrdiff_t *)argv)[1], 1, XTRACT_MAX_LENGTH) && xtract_arguments_are_accepted(feature, argv)))
             return -1;
-        length = (long long)((const int *)argv)[1];
+        length = (long long)((const ptrdiff_t *)argv)[1];
         break;
     case XTRACT_MEL_SPECTROGRAM:
-        if (argv == NULL)
+        if (argv == NULL || !(xtract_arguments_are_accepted(feature, argv)))
             return -1;
         length = xtract_rule_filter_count(argv);
         break;
     case XTRACT_GFCC:
-        if (argv == NULL)
+        if (argv == NULL || !(xtract_arguments_are_accepted(feature, argv)))
             return -1;
         length = xtract_rule_filter_count(argv);
         break;
     case XTRACT_GAMMATONE_SPECTROGRAM:
-        if (argv == NULL)
+        if (argv == NULL || !(xtract_arguments_are_accepted(feature, argv)))
             return -1;
         length = xtract_rule_filter_count(argv);
         break;
@@ -3824,44 +3828,44 @@ ptrdiff_t xtract_result_length(const int feature, const ptrdiff_t N, const void 
         length = n;
         break;
     case XTRACT_MMBSES:
-        if (argv == NULL)
+        if (argv == NULL || !(xtract_arguments_are_accepted(feature, argv)))
             return -1;
         length = xtract_rule_filter_count(argv);
         break;
     case XTRACT_SPECTRAL_SUBBAND_CENTROIDS:
-        if (argv == NULL)
+        if (argv == NULL || !(xtract_arguments_are_accepted(feature, argv)))
             return -1;
         length = xtract_rule_filter_count(argv);
         break;
     case XTRACT_MOVING_SUM:
-        if (argv == NULL)
+        if (argv == NULL || !(xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 1, XTRACT_MAX_LENGTH) && xtract_arguments_are_accepted(feature, argv)))
             return -1;
-        length = n - (long long)((const int *)argv)[0] + 1LL;
+        length = n - (long long)((const ptrdiff_t *)argv)[0] + 1LL;
         break;
     case XTRACT_MOVING_AVERAGE:
-        if (argv == NULL)
+        if (argv == NULL || !(xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 1, XTRACT_MAX_LENGTH) && xtract_arguments_are_accepted(feature, argv)))
             return -1;
-        length = n - (long long)((const int *)argv)[0] + 1LL;
+        length = n - (long long)((const ptrdiff_t *)argv)[0] + 1LL;
         break;
     case XTRACT_MOVING_VARIANCE:
-        if (argv == NULL)
+        if (argv == NULL || !(xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 2, XTRACT_MAX_LENGTH) && xtract_arguments_are_accepted(feature, argv)))
             return -1;
-        length = n - (long long)((const int *)argv)[0] + 1LL;
+        length = n - (long long)((const ptrdiff_t *)argv)[0] + 1LL;
         break;
     case XTRACT_MOVING_STANDARD_DEVIATION:
-        if (argv == NULL)
+        if (argv == NULL || !(xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 2, XTRACT_MAX_LENGTH) && xtract_arguments_are_accepted(feature, argv)))
             return -1;
-        length = n - (long long)((const int *)argv)[0] + 1LL;
+        length = n - (long long)((const ptrdiff_t *)argv)[0] + 1LL;
         break;
     case XTRACT_MOVING_MAX:
-        if (argv == NULL)
+        if (argv == NULL || !(xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 1, XTRACT_MAX_LENGTH) && xtract_arguments_are_accepted(feature, argv)))
             return -1;
-        length = n - (long long)((const int *)argv)[0] + 1LL;
+        length = n - (long long)((const ptrdiff_t *)argv)[0] + 1LL;
         break;
     case XTRACT_MOVING_MIN:
-        if (argv == NULL)
+        if (argv == NULL || !(xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 1, XTRACT_MAX_LENGTH) && xtract_arguments_are_accepted(feature, argv)))
             return -1;
-        length = n - (long long)((const int *)argv)[0] + 1LL;
+        length = n - (long long)((const ptrdiff_t *)argv)[0] + 1LL;
         break;
     case XTRACT_EWMA_AVERAGE:
         length = n;
@@ -3873,22 +3877,22 @@ ptrdiff_t xtract_result_length(const int feature, const ptrdiff_t N, const void 
         length = n - 1LL;
         break;
     case XTRACT_SPECTRAL_CONTRAST:
-        if (argv == NULL)
+        if (argv == NULL || !(xtract_rule_is_whole_in(((const double *)argv)[0], 1, XTRACT_MAX_LENGTH) && xtract_arguments_are_accepted(feature, argv)))
             return -1;
-        length = (long long)xtract_argv_int(((const double *)argv)[0]) + 1LL;
+        length = (long long)((const double *)argv)[0] + 1LL;
         break;
     case XTRACT_CHROMA:
         length = XTRACT_PITCH_CLASSES;
         break;
     case XTRACT_CQT:
-        if (argv == NULL)
+        if (argv == NULL || !(xtract_arguments_are_accepted(feature, argv)))
             return -1;
         length = 2LL * xtract_rule_band_count(argv);
         break;
     case XTRACT_COVARIANCE_MATRIX:
-        if (argv == NULL)
+        if (argv == NULL || !(xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 1, XTRACT_MAX_LENGTH) && xtract_arguments_are_accepted(feature, argv)))
             return -1;
-        length = (long long)((const int *)argv)[0] * (long long)((const int *)argv)[0];
+        length = (long long)((const ptrdiff_t *)argv)[0] * (long long)((const ptrdiff_t *)argv)[0];
         break;
     case XTRACT_CORRELATION_MATRIX:
         length = n;
@@ -3897,9 +3901,9 @@ ptrdiff_t xtract_result_length(const int feature, const ptrdiff_t N, const void 
         length = xtract_rule_root(n);
         break;
     case XTRACT_COHERENCE:
-        if (argv == NULL)
+        if (argv == NULL || !(xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 2, XTRACT_MAX_LENGTH) && xtract_arguments_are_accepted(feature, argv)))
             return -1;
-        length = (long long)((const int *)argv)[0] / 2LL;
+        length = (long long)((const ptrdiff_t *)argv)[0] / 2LL;
         break;
     case XTRACT_GRID_MOMENTS:
         length = 10LL;
@@ -3917,14 +3921,14 @@ ptrdiff_t xtract_result_length(const int feature, const ptrdiff_t N, const void 
         length = n;
         break;
     case XTRACT_HISTOGRAM:
-        if (argv == NULL)
+        if (argv == NULL || !(xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 1, XTRACT_MAX_LENGTH) && xtract_arguments_are_accepted(feature, argv)))
             return -1;
-        length = (long long)((const int *)argv)[0];
+        length = (long long)((const ptrdiff_t *)argv)[0];
         break;
     case XTRACT_COOCCURRENCE_MATRIX:
-        if (argv == NULL)
+        if (argv == NULL || !(xtract_rule_is_in(((const ptrdiff_t *)argv)[1], 1, XTRACT_MAX_LENGTH) && xtract_arguments_are_accepted(feature, argv)))
             return -1;
-        length = (long long)((const int *)argv)[1] * (long long)((const int *)argv)[1];
+        length = (long long)((const ptrdiff_t *)argv)[1] * (long long)((const ptrdiff_t *)argv)[1];
         break;
     case XTRACT_LOCAL_BINARY_PATTERNS:
         length = 10LL;
@@ -3955,5 +3959,5 @@ ptrdiff_t xtract_result_length(const int feature, const ptrdiff_t N, const void 
         break;
     }
 
-    return length >= 0 && length <= PTRDIFF_MAX ? (ptrdiff_t)length : -1;
+    return length >= 0 && length <= XTRACT_MAX_LENGTH ? (ptrdiff_t)length : -1;
 }

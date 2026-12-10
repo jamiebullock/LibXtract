@@ -214,7 +214,7 @@ UTEST(vector, subbands_rejects_invalid_arguments)
 {
     double data[8] = {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
     double result[8] = {-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0};
-    int argv[4];
+    ptrdiff_t argv[4];
 
     argv[0] = XTRACT_MEAN;
     argv[1] = 2;
@@ -260,7 +260,7 @@ UTEST(vector, subbands_gives_the_highest_value_of_each_band)
 {
     double data[8] = {1.0, 100.0, 1.0, 40.0, 1.0, 10.0, 100.0, 1000.0};
     double result[2] = {-1.0, -1.0};
-    int argv[4] = {XTRACT_HIGHEST_VALUE, 2, XTRACT_LINEAR_SUBBANDS, 0};
+    ptrdiff_t argv[4] = {XTRACT_HIGHEST_VALUE, 2, XTRACT_LINEAR_SUBBANDS, 0};
 
     ASSERT_EQ(xtract_subbands(NULL, data, 8, argv, result), XTRACT_SUCCESS);
     ASSERT_EQ(result[0], 100.0);
@@ -272,7 +272,7 @@ UTEST(vector, subbands_last_band_computed_when_linear_bands_tile_exactly)
     const int N = 16;
     double data[16];
     double result[4] = {0};
-    int argv[4];
+    ptrdiff_t argv[4];
     int n;
     int i;
 
@@ -295,7 +295,7 @@ UTEST(vector, subbands_final_octave_band_computed_when_it_ends_at_n)
     const int N = 16;
     double data[16];
     double result[3] = {0};
-    int argv[4];
+    ptrdiff_t argv[4];
     int n;
     int i;
 
@@ -311,6 +311,22 @@ UTEST(vector, subbands_final_octave_band_computed_when_it_ends_at_n)
 
     for (i = 0; i < 3; i++)
         CHECK_REL(result[i], 1.0, EPSILON);
+}
+
+UTEST(vector, subbands_refuses_a_feature_or_a_band_count_beyond_its_range)
+{
+    const double data[4] = {1.0, 2.0, 3.0, 4.0};
+    double result[2] = {0};
+    ptrdiff_t argv[4] = {XTRACT_MEAN, 2, XTRACT_LINEAR_SUBBANDS, 0};
+
+    ASSERT_EQ(xtract_subbands(NULL, data, 4, argv, result), XTRACT_SUCCESS);
+#if PTRDIFF_MAX > INT_MAX
+    argv[0] = (ptrdiff_t)UINT_MAX + 1 + XTRACT_MEAN;
+    ASSERT_EQ(xtract_subbands(NULL, data, 4, argv, result), XTRACT_ARGUMENT_ERROR);
+    argv[0] = XTRACT_MEAN;
+#endif
+    argv[1] = XTRACT_MAX_LENGTH + 1;
+    ASSERT_EQ(xtract_subbands(NULL, data, 4, argv, result), XTRACT_ARGUMENT_ERROR);
 }
 
 /* ===== xtract_spectral_subband_centroids ===== */
@@ -354,7 +370,7 @@ UTEST(vector, lpcc_rejects_fewer_than_two_coefficients)
 {
     double lpc[2] = {1.0, 0.5};
     double result[4] = {-1.0, -1.0, -1.0, -1.0};
-    int cep_length = 3;
+    ptrdiff_t cep_length = 3;
 
     ASSERT_EQ(xtract_lpcc(NULL, lpc, 1, &cep_length, result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(xtract_lpcc(NULL, lpc, 0, &cep_length, result), XTRACT_ARGUMENT_ERROR);
@@ -362,12 +378,14 @@ UTEST(vector, lpcc_rejects_fewer_than_two_coefficients)
     ASSERT_EQ(xtract_lpcc(NULL, lpc, 2, &cep_length, result), XTRACT_SUCCESS);
 }
 
-UTEST(vector, lpcc_rejects_non_positive_cepstrum_length)
+UTEST(vector, lpcc_rejects_a_cepstrum_length_out_of_range)
 {
     double lpc[3] = {0.0, 0.5, 0.25};
     double result[4] = {0};
-    int cep_length = 0;
+    ptrdiff_t cep_length = 0;
 
+    ASSERT_EQ(xtract_lpcc(NULL, lpc, 3, &cep_length, result), XTRACT_ARGUMENT_ERROR);
+    cep_length = XTRACT_MAX_LENGTH + 1;
     ASSERT_EQ(xtract_lpcc(NULL, lpc, 3, &cep_length, result), XTRACT_ARGUMENT_ERROR);
 }
 
@@ -378,7 +396,7 @@ UTEST(vector, lpcc_computes_cepstral_recursion_for_int_argv)
      * c[2] = -a[2] - (1 * c[1] * a[1]) / 2 = -0.25 + 0.125 = -0.125 */
     double lpc[3] = {0.0, 0.5, 0.25};
     double result[2] = {0};
-    int cep_length = 2;
+    ptrdiff_t cep_length = 2;
 
     ASSERT_EQ(xtract_lpcc(NULL, lpc, 3, &cep_length, result), XTRACT_SUCCESS);
     CHECK_REL(result[0], -0.5, EPSILON);
@@ -394,7 +412,7 @@ UTEST(vector, lpcc_of_lpc_is_the_cepstrum_of_the_all_pole_model)
     double lpc_result[4];
     double lpc[3];
     double result[3];
-    int cep_length = 3;
+    ptrdiff_t cep_length = 3;
 
     ASSERT_EQ(xtract_lpc(NULL, autocorr, 3, NULL, lpc_result), XTRACT_SUCCESS);
     lpc[0] = 1.0;
@@ -435,7 +453,7 @@ UTEST(vector, lpcc_extrapolates_past_the_lpc_order_by_the_rabiner_juang_recursio
     double lpc[4] = {1.0, 0.5, -0.25, 0.125};
     double expected[6];
     double result[6];
-    int cep_length = q;
+    ptrdiff_t cep_length = q;
     int n, k;
 
     for (n = 1; n <= q; n++)
@@ -456,7 +474,7 @@ UTEST(vector, lpcc_shorter_than_the_order_stops_at_the_requested_length)
 {
     double lpc[4] = {1.0, 0.5, -0.25, 0.125};
     double result[3] = {-1.0, -1.0, -1.0};
-    int cep_length = 2;
+    ptrdiff_t cep_length = 2;
 
     ASSERT_EQ(xtract_lpcc(NULL, lpc, 4, &cep_length, result), XTRACT_SUCCESS);
     CHECK_REL(result[0], -0.5, 1e-12);
@@ -1137,6 +1155,11 @@ UTEST(vector, init_dct_rejects_non_positive_size)
     ASSERT_TRUE(xtract_init_dct(0) == NULL);
     ASSERT_TRUE(xtract_init_dct(-4) == NULL);
     xtract_free_dct(NULL);
+}
+
+UTEST(vector, init_dct_rejects_a_size_whose_table_cannot_be_addressed)
+{
+    ASSERT_TRUE(xtract_init_dct(XTRACT_MAX_LENGTH) == NULL);
 }
 
 UTEST(vector, dct_with_table_matches_dct_without_table)
@@ -2169,6 +2192,14 @@ UTEST(vector, init_bark_rejects_a_sample_rate_too_low_for_the_highest_limit_to_b
     ASSERT_EQ(xtract_init_bark(2, rate_for_the_largest_bin, band_limits), XTRACT_SUCCESS);
     ASSERT_EQ(band_limits[0], 0);
     ASSERT_EQ(band_limits[XTRACT_BARK_BANDS - 1], XTRACT_MAX_LENGTH);
+}
+
+UTEST(vector, init_bark_accepts_the_largest_length)
+{
+    ptrdiff_t band_limits[XTRACT_BARK_BANDS];
+
+    ASSERT_EQ(xtract_init_bark(XTRACT_MAX_LENGTH, 41000.0, band_limits), XTRACT_SUCCESS);
+    ASSERT_EQ(band_limits[XTRACT_BARK_BANDS - 1], XTRACT_MAX_LENGTH / 2);
 }
 
 /* ===== xtract_bark_coefficients ===== */
@@ -3657,7 +3688,7 @@ UTEST(vector, subbands_accepts_only_features_that_reduce_a_plain_vector_to_one_s
         XTRACT_ZCR, XTRACT_LOUDNESS, XTRACT_FLATNESS, XTRACT_SHARPNESS, XTRACT_NONZERO_COUNT};
     double data[8] = {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
     double result[2] = {-1.0, -1.0};
-    int argv[4] = {XTRACT_MEAN, 2, XTRACT_LINEAR_SUBBANDS, 0};
+    ptrdiff_t argv[4] = {XTRACT_MEAN, 2, XTRACT_LINEAR_SUBBANDS, 0};
     size_t i;
 
     for (i = 0; i < sizeof(allowed) / sizeof(allowed[0]); i++)
@@ -3715,7 +3746,7 @@ UTEST(vector, moving_sum_of_1_to_5_over_a_window_of_2)
 {
     double data[5] = {1.0, 2.0, 3.0, 4.0, 5.0};
     double result[4];
-    int window = 2;
+    ptrdiff_t window = 2;
 
     ASSERT_EQ(xtract_moving_sum(NULL, data, 5, &window, result), XTRACT_SUCCESS);
     CHECK_REL(result[0], 3.0, EPSILON);
@@ -3728,7 +3759,7 @@ UTEST(vector, moving_sum_over_a_window_of_n_is_the_total)
 {
     double data[5] = {1.0, 2.0, 3.0, 4.0, 5.0};
     double result[2] = {-1.0, -1.0};
-    int window = 5;
+    ptrdiff_t window = 5;
 
     ASSERT_EQ(xtract_moving_sum(NULL, data, 5, &window, result), XTRACT_SUCCESS);
     CHECK_REL(result[0], 15.0, EPSILON);
@@ -3739,7 +3770,7 @@ UTEST(vector, moving_sum_over_a_window_of_1_copies_the_series)
 {
     double data[4] = {0.5, -2.0, 3.25, 7.0};
     double result[4];
-    int window = 1;
+    ptrdiff_t window = 1;
     int i;
 
     ASSERT_EQ(xtract_moving_sum(NULL, data, 4, &window, result), XTRACT_SUCCESS);
@@ -3751,7 +3782,7 @@ UTEST(vector, moving_sum_rejects_a_missing_or_out_of_range_window_and_leaves_res
 {
     double data[4] = {1.0, 2.0, 3.0, 4.0};
     double result[4];
-    int window;
+    ptrdiff_t window;
 
     fill_sentinel(result, 4);
     ASSERT_EQ(xtract_moving_sum(NULL, data, 4, NULL, result), XTRACT_ARGUMENT_ERROR);
@@ -3770,7 +3801,7 @@ UTEST(vector, moving_sum_matches_xtract_sum_on_every_window)
     double data[8] = {3.0, -1.5, 4.25, 0.0, 2.0, 9.5, -6.0, 1.0};
     double result[8];
     double sum;
-    int window;
+    ptrdiff_t window;
     int i;
 
     for (window = 1; window <= 8; window++)
@@ -3788,7 +3819,7 @@ UTEST(vector, moving_sum_after_a_large_value_leaves_the_window_is_that_of_the_wi
 {
     double data[4] = {1.0e20, 1.0, 1.0, 1.0};
     double result[3];
-    int window = 2;
+    ptrdiff_t window = 2;
 
     ASSERT_EQ(xtract_moving_sum(NULL, data, 4, &window, result), XTRACT_SUCCESS);
     ASSERT_EQ(result[1], 2.0);
@@ -3802,7 +3833,7 @@ UTEST(vector, moving_sum_of_a_window_of_1_holds_opposite_extremes)
 {
     double data[3] = {-1.0e308, 1.0e308, 0.0};
     double result[3];
-    int window = 1;
+    ptrdiff_t window = 1;
 
     ASSERT_EQ(xtract_moving_sum(NULL, data, 3, &window, result), XTRACT_SUCCESS);
     ASSERT_EQ(result[0], -1.0e308);
@@ -3814,7 +3845,7 @@ UTEST(vector, moving_average_of_1_to_5_over_a_window_of_2)
 {
     double data[5] = {1.0, 2.0, 3.0, 4.0, 5.0};
     double result[4];
-    int window = 2;
+    ptrdiff_t window = 2;
 
     ASSERT_EQ(xtract_moving_average(NULL, data, 5, &window, result), XTRACT_SUCCESS);
     CHECK_REL(result[0], 1.5, EPSILON);
@@ -3828,7 +3859,7 @@ UTEST(vector, moving_average_matches_xtract_mean_on_every_window)
     double data[8] = {3.0, -1.5, 4.25, 0.0, 2.0, 9.5, -6.0, 1.0};
     double result[8];
     double mean;
-    int window = 3;
+    ptrdiff_t window = 3;
     int i;
 
     ASSERT_EQ(xtract_moving_average(NULL, data, 8, &window, result), XTRACT_SUCCESS);
@@ -3843,7 +3874,7 @@ UTEST(vector, moving_average_rejects_a_missing_or_out_of_range_window_and_leaves
 {
     double data[4] = {1.0, 2.0, 3.0, 4.0};
     double result[4];
-    int window;
+    ptrdiff_t window;
 
     fill_sentinel(result, 4);
     ASSERT_EQ(xtract_moving_average(NULL, data, 4, NULL, result), XTRACT_ARGUMENT_ERROR);
@@ -3859,7 +3890,7 @@ UTEST(vector, moving_variance_matches_xtract_variance_on_every_window)
     double data[8] = {3.0, -1.5, 4.25, 0.0, 2.0, 9.5, -6.0, 1.0};
     double result[8];
     double mean, variance;
-    int window;
+    ptrdiff_t window;
     int i;
 
     for (window = 2; window <= 8; window++)
@@ -3878,7 +3909,7 @@ UTEST(vector, moving_variance_of_1_to_5_over_a_window_of_3_is_1)
 {
     double data[5] = {1.0, 2.0, 3.0, 4.0, 5.0};
     double result[3];
-    int window = 3;
+    ptrdiff_t window = 3;
     int i;
 
     ASSERT_EQ(xtract_moving_variance(NULL, data, 5, &window, result), XTRACT_SUCCESS);
@@ -3890,7 +3921,7 @@ UTEST(vector, moving_variance_of_a_constant_tail_after_a_large_spike_is_exactly_
 {
     double data[8] = {1000000.3, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1};
     double result[7];
-    int window = 2;
+    ptrdiff_t window = 2;
     int i;
 
     ASSERT_EQ(xtract_moving_variance(NULL, data, 8, &window, result), XTRACT_SUCCESS);
@@ -3904,7 +3935,7 @@ UTEST(vector, moving_variance_after_a_large_value_leaves_the_window_is_that_of_t
     double spike[6] = {1.0e8, 1.0, 2.0, 3.0, 4.0, 5.0};
     double larger[6] = {1.0e9, 1.1, 2.2, 3.3, 4.4, 5.5};
     double result[4];
-    int window = 3;
+    ptrdiff_t window = 3;
     int i;
 
     ASSERT_EQ(xtract_moving_variance(NULL, spike, 6, &window, result), XTRACT_SUCCESS);
@@ -3919,7 +3950,7 @@ UTEST(vector, moving_variance_rejects_a_window_below_2_and_leaves_result_untouch
 {
     double data[4] = {1.0, 2.0, 3.0, 4.0};
     double result[4];
-    int window;
+    ptrdiff_t window;
 
     fill_sentinel(result, 4);
     ASSERT_EQ(xtract_moving_variance(NULL, data, 4, NULL, result), XTRACT_ARGUMENT_ERROR);
@@ -3940,7 +3971,7 @@ UTEST(vector, moving_standard_deviation_is_the_square_root_of_the_moving_varianc
     double data[8] = {3.0, -1.5, 4.25, 0.0, 2.0, 9.5, -6.0, 1.0};
     double variance[6];
     double deviation[6];
-    int window = 3;
+    ptrdiff_t window = 3;
     int i;
 
     ASSERT_EQ(xtract_moving_variance(NULL, data, 8, &window, variance), XTRACT_SUCCESS);
@@ -3954,7 +3985,7 @@ UTEST(vector, moving_standard_deviation_rejects_a_window_below_2_and_leaves_resu
 {
     double data[4] = {1.0, 2.0, 3.0, 4.0};
     double result[4];
-    int window = 1;
+    ptrdiff_t window = 1;
 
     fill_sentinel(result, 4);
     ASSERT_EQ(xtract_moving_standard_deviation(NULL, data, 4, NULL, result), XTRACT_ARGUMENT_ERROR);
@@ -3970,7 +4001,7 @@ UTEST(vector, moving_max_and_min_of_a_mixed_series_over_a_window_of_3)
     double expected_max[5] = {3.0, 5.0, 5.0, 5.0, 6.0};
     double expected_min[5] = {1.0, 2.0, 2.0, 0.0, 0.0};
     double result[5];
-    int window = 3;
+    ptrdiff_t window = 3;
     int i;
 
     ASSERT_EQ(xtract_moving_max(xttest_context(), data, 7, &window, result), XTRACT_SUCCESS);
@@ -3986,7 +4017,7 @@ UTEST(vector, moving_max_and_min_leave_out_a_nan_wherever_it_stands)
     double after[3] = {1.0, NAN, 2.0};
     double before[3] = {NAN, 1.0, 2.0};
     double result[2];
-    int window = 2;
+    ptrdiff_t window = 2;
 
     ASSERT_EQ(xtract_moving_max(xttest_context(), after, 3, &window, result), XTRACT_SUCCESS);
     ASSERT_EQ(result[0], 1.0);
@@ -4006,7 +4037,7 @@ UTEST(vector, moving_max_and_min_of_a_window_of_only_nans_are_nan)
 {
     double data[4] = {3.0, NAN, NAN, 1.0};
     double result[3];
-    int window = 2;
+    ptrdiff_t window = 2;
 
     ASSERT_EQ(xtract_moving_max(xttest_context(), data, 4, &window, result), XTRACT_SUCCESS);
     ASSERT_EQ(result[0], 3.0);
@@ -4022,7 +4053,7 @@ UTEST(vector, moving_max_of_a_falling_series_drops_each_value_as_it_leaves_the_w
 {
     double data[5] = {5.0, 4.0, 3.0, 2.0, 1.0};
     double result[4];
-    int window = 2;
+    ptrdiff_t window = 2;
     int i;
 
     ASSERT_EQ(xtract_moving_max(xttest_context(), data, 5, &window, result), XTRACT_SUCCESS);
@@ -4037,7 +4068,7 @@ UTEST(vector, moving_max_of_a_rising_series_follows_the_newest_value)
 {
     double data[5] = {1.0, 2.0, 3.0, 4.0, 5.0};
     double result[3];
-    int window = 3;
+    ptrdiff_t window = 3;
     int i;
 
     ASSERT_EQ(xtract_moving_max(xttest_context(), data, 5, &window, result), XTRACT_SUCCESS);
@@ -4054,7 +4085,7 @@ UTEST(vector, moving_max_and_min_match_the_block_features_on_every_window)
     double result[12];
     double block;
     double below_all = -100.0;
-    int window;
+    ptrdiff_t window;
     int i;
 
     for (window = 1; window <= 12; window++)
@@ -4078,7 +4109,7 @@ UTEST(vector, moving_max_over_a_window_of_n_is_the_overall_maximum)
 {
     double data[5] = {1.0, 7.0, 3.0, 4.0, 5.0};
     double result[2] = {-1.0, -1.0};
-    int window = 5;
+    ptrdiff_t window = 5;
 
     ASSERT_EQ(xtract_moving_max(xttest_context(), data, 5, &window, result), XTRACT_SUCCESS);
     ASSERT_EQ(result[0], 7.0);
@@ -4092,7 +4123,7 @@ UTEST(vector, moving_max_and_min_reject_a_missing_or_out_of_range_window_and_lea
 {
     double data[4] = {1.0, 2.0, 3.0, 4.0};
     double result[4];
-    int window;
+    ptrdiff_t window;
 
     fill_sentinel(result, 4);
     ASSERT_EQ(xtract_moving_max(xttest_context(), data, 4, NULL, result), XTRACT_ARGUMENT_ERROR);
@@ -5063,7 +5094,7 @@ UTEST(quantise, rejects_bad_arguments)
 UTEST(histogram, fraction_of_the_elements_at_each_level)
 {
     double data[] = {0.0, 2.0, 2.0, 3.0, 2.0, 0.0, 3.0, 2.0};
-    int levels = 5;
+    ptrdiff_t levels = 5;
     double result[5];
     int i;
 
@@ -5081,7 +5112,7 @@ UTEST(histogram, of_a_quantised_vector_sums_to_one)
 {
     double data[] = {0.3, 7.1, 2.2, 9.9, 4.4, 4.5, 0.0, 10.0, 6.6, 1.0};
     double bounds[] = {0.0, 10.0, 4.0};
-    int levels = 4;
+    ptrdiff_t levels = 4;
     double quantised[10];
     double result[4] = {0};
 
@@ -5102,7 +5133,7 @@ UTEST(histogram, with_spectral_entropy_gives_the_entropy_of_the_distribution)
      * alone the lowest, 0 */
     double even[] = {0.0, 1.0, 2.0, 3.0, 3.0, 2.0, 1.0, 0.0};
     double single[] = {2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0};
-    int levels = 4;
+    ptrdiff_t levels = 4;
     double histogram[4] = {0};
     double entropy = -1.0;
 
@@ -5117,7 +5148,7 @@ UTEST(histogram, with_spectral_entropy_gives_the_entropy_of_the_distribution)
 UTEST(histogram, rejects_an_element_that_is_not_a_level_and_leaves_the_result)
 {
     double data[] = {0.0, 1.0, 2.0, 1.0};
-    int levels = 3;
+    ptrdiff_t levels = 3;
     double result[3] = {-1.0, -1.0, -1.0};
     double bad[] = {0.37, 3.0, -1.0, NAN, INFINITY, 1.5};
     int i;
@@ -5138,7 +5169,7 @@ UTEST(histogram, rejects_bad_arguments)
 {
     double data[] = {0.0, 0.0};
     double result[2] = {0};
-    int levels = 1;
+    ptrdiff_t levels = 1;
 
     ASSERT_EQ(xtract_histogram(NULL, data, 2, NULL, result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(xtract_histogram(NULL, data, 0, &levels, result), XTRACT_ARGUMENT_ERROR);
@@ -5147,6 +5178,8 @@ UTEST(histogram, rejects_bad_arguments)
     levels = 0;
     ASSERT_EQ(xtract_histogram(NULL, data, 2, &levels, result), XTRACT_ARGUMENT_ERROR);
     levels = -3;
+    ASSERT_EQ(xtract_histogram(NULL, data, 2, &levels, result), XTRACT_ARGUMENT_ERROR);
+    levels = XTRACT_MAX_LENGTH + 1;
     ASSERT_EQ(xtract_histogram(NULL, data, 2, &levels, result), XTRACT_ARGUMENT_ERROR);
 }
 
@@ -5181,7 +5214,7 @@ static void fill_spectrum(double *data, const int N)
 static int call_moving_max(xtract_context *ctx, double *result)
 {
     double data[SCRATCH_N];
-    const int window = 5;
+    const ptrdiff_t window = 5;
 
     fill_spectrum(data, SCRATCH_N);
 
@@ -5191,7 +5224,7 @@ static int call_moving_max(xtract_context *ctx, double *result)
 static int call_moving_min(xtract_context *ctx, double *result)
 {
     double data[SCRATCH_N];
-    const int window = 5;
+    const ptrdiff_t window = 5;
 
     fill_spectrum(data, SCRATCH_N);
 
@@ -5287,7 +5320,8 @@ UTEST(vector, a_moving_extremum_over_the_whole_series_fits_a_context_of_its_leng
     double data[SCRATCH_N];
     double largest, smallest, expected_largest, expected_smallest;
     xtract_context *exact;
-    int N, n;
+    ptrdiff_t N;
+    int n;
 
     for (n = 0; n < SCRATCH_N; n++)
         data[n] = sin(0.9 * n);

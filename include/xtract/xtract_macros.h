@@ -23,6 +23,10 @@ extern "C"
  * can index. As a power of two it is exact as a double */
 #define XTRACT_MAX_LENGTH (PTRDIFF_MAX / (ptrdiff_t)sizeof(double) / 2 + 1)
 
+/** \brief The largest whole number whose square is at most XTRACT_MAX_LENGTH:
+ * the most rows of a square result */
+#define XTRACT_MAX_SIDE (PTRDIFF_MAX > 2147483647 ? (ptrdiff_t)759250124 : (ptrdiff_t)11585)
+
 #define XTRACT_BARK_BANDS 26
 #define XTRACT_PITCH_CLASSES 12
 #define XTRACT_UNBOUNDED_MIN (-DBL_MAX) /* result/argv has no lower bound */

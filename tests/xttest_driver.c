@@ -104,11 +104,11 @@ static int is_usable(int rv)
 static int prepare(xttest_call *call, int feature, const xttest_source *source, const xttest_data *given_data,
                    const xtract_provider_t *as);
 
-/* argv is an array of doubles or an array of ints */
-static void set_value(const xtract_argument_descriptor_t *argument, double *doubles, int *ints, int i, double value)
+/* argv is an array of doubles or an array of ptrdiff_t */
+static void set_value(const xtract_argument_descriptor_t *argument, double *doubles, ptrdiff_t *ints, int i, double value)
 {
     if (argument->type == XTRACT_INT)
-        ints[i] = (int)value;
+        ints[i] = (ptrdiff_t)value;
     else
         doubles[i] = value;
 }
@@ -214,7 +214,7 @@ static int provide(const xtract_provider_t *provider, const xttest_source *sourc
     for (i = 0; i < d->argc; i++)
     {
         if (d->argv[i].result_property == XTRACT_PROPERTY_LEVELS)
-            out->levels = d->argv[i].type == XTRACT_INT ? call.ints[i] : (int)call.doubles[i];
+            out->levels = d->argv[i].type == XTRACT_INT ? (int)call.ints[i] : (int)call.doubles[i];
     }
     xttest_call_free(&call);
 
@@ -279,7 +279,7 @@ static int value_of(const xtract_argument_descriptor_t *argument, const xttest_d
 static int data_from_the_caller(const xtract_function_descriptor_t *d, const xttest_source *source, xttest_data *data)
 {
     double doubles[XTRACT_MAXARGS];
-    int ints[XTRACT_MAXARGS];
+    ptrdiff_t ints[XTRACT_MAXARGS];
     const void *argv = NULL;
     int n, i;
 

@@ -29,7 +29,7 @@ extern "C"
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles comprising the rows of a grid, one after another: the element in column x of row y at index y * width + x
      * \param N: the number of elements in the grid, at least 1 and a multiple of the width
-     * \param *argv: a pointer to an int, the width of the grid: the number of elements in each row, from 1 to N
+     * \param *argv: a pointer to a ptrdiff_t, the width of the grid: the number of elements in each row, from 1 to N
      * \param *result: a pointer to an array of 10 doubles: the moments m00, m10, m01, m20, m11, m02, m30, m21, m12 and m03 in that order. Each is the sum over the grid of every element multiplied by its column number to the power of the first digit and its row number to the power of the second, with columns and rows numbered from 0. m00 is the sum of the elements, and m10 / m00 and m01 / m00 are the column and the row of their centroid
      */
     int xtract_grid_moments(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
@@ -39,7 +39,7 @@ extern "C"
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles comprising the rows of a grid, one after another: the element in column x of row y at index y * width + x
      * \param N: the number of elements in the grid, at least 1 and a multiple of the width
-     * \param *argv: a pointer to an int, the width of the grid: the number of elements in each row, from 1 to N
+     * \param *argv: a pointer to a ptrdiff_t, the width of the grid: the number of elements in each row, from 1 to N
      * \param *result: a pointer to an array of 8 doubles: the central moments mu00, mu20, mu11, mu02, mu30, mu21, mu12 and mu03 in that order. Each is the sum over the grid of every element multiplied by its column distance from the centroid to the power of the first digit and its row distance to the power of the second, which makes mu00 the sum of the elements. They do not change when the values move to another place in the grid. The array is zeroed with no result when the elements sum to zero, which leaves the centroid undefined
      */
     int xtract_grid_central_moments(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
@@ -69,7 +69,7 @@ extern "C"
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles comprising the rows of a grid, one after another, each element a whole number from 0 to one less than the number of levels, as xtract_quantise() gives them
      * \param N: the number of elements in the grid, at least 1 and a multiple of the width
-     * \param *argv: a pointer to an array of five ints: the width of the grid, from 1 to N; the number of levels, from 1 to 46340; the column offset and the row offset of the second element of a pair from the first, each positive, negative or zero; and 1 to count every pair in both orders, which makes the matrix symmetric as Haralick et al. (1973) define it, or 0 to count it once
+     * \param *argv: a pointer to an array of five ptrdiff_t: the width of the grid, from 1 to N; the number of levels, from 1 to XTRACT_MAX_SIDE; the column offset and the row offset of the second element of a pair from the first, each from -XTRACT_MAX_LENGTH to XTRACT_MAX_LENGTH; and 1 to count every pair in both orders, which makes the matrix symmetric as Haralick et al. (1973) define it, or 0 to count it once
      * \param *result: a pointer to an array of doubles holding a square matrix with one row and one column per level: at index i * levels + j the fraction of the pairs in which the first element is at level i and the second, at the offset from it, is at level j. When every pair is counted in both orders, each pair also counts with its two levels swapped, at index j * levels + i. The matrix sums to 1. It is zeroed with no result when the offset is too large for the grid to hold a pair, and not written when an element is not a whole number or is outside the levels, which is an argument error
      *
      * \note xtract_spectral_entropy() with this matrix as its *data gives the entropy of the pairs, from 0 for pairs all at one pair of levels to 1 for pairs spread evenly over every pair
@@ -125,7 +125,7 @@ extern "C"
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles comprising the rows of a grid, one after another: the element in column x of row y at index y * width + x
      * \param N: the number of elements in the grid, at least 1 and a multiple of the width
-     * \param *argv: a pointer to an int, the width of the grid: the number of elements in each row, from 1 to N
+     * \param *argv: a pointer to a ptrdiff_t, the width of the grid: the number of elements in each row, from 1 to N
      * \param *result: a pointer to an array of 10 doubles that sum to 1: the fraction of the elements with a neighbour on every side that fall in each class. An element is compared with eight values in the order they lie around it on a circle of radius 1: the four elements beside it, above and below it, and on each diagonal the value at distance 1, interpolated linearly in both directions from the element, the corner and the two elements next to both. A value equal to the element counts as at or above it. When the neighbours at or above the element form one unbroken run, or are none or all of the eight, its class is their number, from 0 to 8. Every other element is in class 9. The classes do not change when the grid is turned a quarter or mirrored. The array is zeroed with no result when the grid has fewer than three columns or three rows, which leaves no element with a neighbour on every side
      */
     int xtract_local_binary_patterns(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);

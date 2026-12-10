@@ -35,7 +35,7 @@ UTEST(grid_moments, two_rows_of_three)
      * power, so m10 = 7 + 2 * 9, m20 = 7 + 4 * 9, m30 = 7 + 8 * 9, and the
      * rest come from row 1: m01 = 15, m11 = 5 + 2 * 6, m21 = 5 + 4 * 6 */
     double data[] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
-    int width = 3;
+    ptrdiff_t width = 3;
     double result[MOMENTS] = {0};
 
     ASSERT_EQ(xtract_grid_moments(NULL, data, 6, &width, result), XTRACT_SUCCESS);
@@ -54,7 +54,7 @@ UTEST(grid_moments, two_rows_of_three)
 UTEST(grid_moments, one_element_has_only_a_sum)
 {
     double data = 5.0;
-    int width = 1;
+    ptrdiff_t width = 1;
     double result[MOMENTS];
     int i;
 
@@ -69,7 +69,7 @@ UTEST(grid_moments, one_element_has_only_a_sum)
 UTEST(grid_moments, one_row_has_no_row_moments)
 {
     double data[] = {2.0, 0.0, 1.0, 3.0};
-    int width = 4;
+    ptrdiff_t width = 4;
     double result[MOMENTS] = {0};
 
     ASSERT_EQ(xtract_grid_moments(NULL, data, 4, &width, result), XTRACT_SUCCESS);
@@ -90,8 +90,8 @@ UTEST(grid_moments, turning_rows_into_columns_swaps_the_two_powers)
     /* The second grid has the rows of the first as its columns */
     double rows[] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0};
     double columns[] = {1.0, 5.0, 2.0, 6.0, 3.0, 7.0, 4.0, 8.0};
-    int width_of_rows = 4;
-    int width_of_columns = 2;
+    ptrdiff_t width_of_rows = 4;
+    ptrdiff_t width_of_columns = 2;
     double a[MOMENTS] = {0};
     double b[MOMENTS] = {0};
 
@@ -113,7 +113,7 @@ UTEST(grid_moments, first_moments_over_the_sum_locate_a_single_value)
 {
     /* The only value that is not zero is in column 2 of row 1 */
     double data[12] = {0};
-    int width = 4;
+    ptrdiff_t width = 4;
     double result[MOMENTS] = {0};
 
     data[1 * 4 + 2] = 7.0;
@@ -126,7 +126,7 @@ UTEST(grid_moments, rejects_a_width_that_does_not_divide_the_grid_into_rows)
 {
     double data[6] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
     double result[MOMENTS] = {0};
-    int width;
+    ptrdiff_t width;
 
     ASSERT_EQ(xtract_grid_moments(NULL, data, 6, NULL, result), XTRACT_ARGUMENT_ERROR);
     width = 0;
@@ -163,7 +163,7 @@ UTEST(grid_central_moments, two_rows_of_three)
      * 43 - 625/21, mu11 = m11 - 25/21 m01 = 17 - 375/21, mu02 =
      * m02 - 5/7 m01 = 15 - 75/7, and the third order in the same way */
     double data[] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
-    int width = 3;
+    ptrdiff_t width = 3;
     double result[CENTRAL_MOMENTS] = {0};
 
     ASSERT_EQ(xtract_grid_central_moments(NULL, data, 6, &width, result), XTRACT_SUCCESS);
@@ -180,7 +180,7 @@ UTEST(grid_central_moments, two_rows_of_three)
 UTEST(grid_central_moments, sum_and_second_order_follow_from_the_moments)
 {
     double data[] = {0.5, 3.0, 1.0, 0.0, 2.0, 2.0, 4.0, 1.0, 0.0, 6.0, 1.5, 2.5};
-    int width = 4;
+    ptrdiff_t width = 4;
     double m[MOMENTS] = {0};
     double mu[CENTRAL_MOMENTS] = {0};
 
@@ -198,7 +198,7 @@ UTEST(grid_central_moments, do_not_change_when_the_values_move)
      * one column and two rows further in on another */
     double near[20] = {0};
     double far[20] = {0};
-    int width = 5;
+    ptrdiff_t width = 5;
     double a[CENTRAL_MOMENTS] = {0};
     double b[CENTRAL_MOMENTS] = {0};
     int x, y, i;
@@ -224,7 +224,7 @@ UTEST(grid_central_moments, a_grid_that_mirrors_itself_has_no_odd_moments)
      * centroid is the middle element: columns 0 and 2 each sum to 5, and
      * rows 0 and 2 each sum to 4 */
     double data[] = {1.0, 2.0, 1.0, 3.0, 5.0, 3.0, 1.0, 2.0, 1.0};
-    int width = 3;
+    ptrdiff_t width = 3;
     double result[CENTRAL_MOMENTS] = {0};
 
     ASSERT_EQ(xtract_grid_central_moments(NULL, data, 9, &width, result), XTRACT_SUCCESS);
@@ -240,7 +240,7 @@ UTEST(grid_central_moments, a_grid_that_mirrors_itself_has_no_odd_moments)
 UTEST(grid_central_moments, no_result_when_the_elements_sum_to_zero)
 {
     double data[] = {1.0, -1.0, 2.0, -2.0};
-    int width = 2;
+    ptrdiff_t width = 2;
     double result[CENTRAL_MOMENTS];
     int i;
 
@@ -255,7 +255,7 @@ UTEST(grid_central_moments, rejects_a_width_that_does_not_divide_the_grid_into_r
 {
     double data[6] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
     double result[CENTRAL_MOMENTS] = {0};
-    int width;
+    ptrdiff_t width;
 
     ASSERT_EQ(xtract_grid_central_moments(NULL, data, 6, NULL, result), XTRACT_ARGUMENT_ERROR);
     width = 0;
@@ -370,7 +370,7 @@ UTEST(hu_moments, one_third_order_moment)
     ASSERT_EQ(result[6], 0.0);
 }
 
-static void hu_of_grid(const double *grid, const int N, int width, double *hu)
+static void hu_of_grid(const double *grid, const int N, ptrdiff_t width, double *hu)
 {
     double central[CENTRAL_MOMENTS];
     double normalised[NORMALISED_MOMENTS];
@@ -465,7 +465,7 @@ static const double LEVELS_GRID[] = {0.0, 1.0, 1.0, 2.0, 1.0, 0.0};
 UTEST(cooccurrence_matrix, each_element_with_its_right_hand_neighbour)
 {
     /* The pairs are (0, 1) and (1, 1) in row 0 and (2, 1) and (1, 0) in row 1 */
-    int argv[] = {3, 3, 1, 0, 0};
+    ptrdiff_t argv[] = {3, 3, 1, 0, 0};
     double result[9];
     int i;
 
@@ -487,7 +487,7 @@ UTEST(cooccurrence_matrix, symmetric_counts_every_pair_in_both_orders)
 {
     /* The four pairs and their reverses: (0, 1) and (1, 0) twice each,
      * (1, 1) twice, (2, 1) and (1, 2) once each */
-    int argv[] = {3, 3, 1, 0, 1};
+    ptrdiff_t argv[] = {3, 3, 1, 0, 1};
     double result[9] = {0};
     int i, j;
 
@@ -511,7 +511,7 @@ UTEST(cooccurrence_matrix, symmetric_reproduces_haralicks_horizontal_example)
      * counts sum to 24 */
     const double image[16] = {0, 0, 1, 1, 0, 0, 1, 1, 0, 2, 2, 2, 2, 2, 3, 3};
     const double counts[16] = {4, 2, 1, 0, 2, 4, 0, 0, 1, 0, 6, 1, 0, 0, 1, 2};
-    int argv[] = {4, 4, 1, 0, 1};
+    ptrdiff_t argv[] = {4, 4, 1, 0, 1};
     double result[16];
     int n;
 
@@ -523,7 +523,7 @@ UTEST(cooccurrence_matrix, symmetric_reproduces_haralicks_horizontal_example)
 UTEST(cooccurrence_matrix, each_element_with_the_one_below)
 {
     /* The pairs are (0, 2), (1, 1) and (1, 0) */
-    int argv[] = {3, 3, 0, 1, 0};
+    ptrdiff_t argv[] = {3, 3, 0, 1, 0};
     double result[9] = {0};
 
     ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, argv, result), XTRACT_SUCCESS);
@@ -536,7 +536,7 @@ UTEST(cooccurrence_matrix, each_element_with_the_one_below)
 UTEST(cooccurrence_matrix, each_element_with_the_one_below_and_to_the_right)
 {
     /* The pairs are (0, 1) and (1, 0) */
-    int argv[] = {3, 3, 1, 1, 0};
+    ptrdiff_t argv[] = {3, 3, 1, 1, 0};
     double result[9] = {0};
 
     ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, argv, result), XTRACT_SUCCESS);
@@ -549,8 +549,8 @@ UTEST(cooccurrence_matrix, the_opposite_offset_swaps_rows_and_columns)
 {
     const int offsets[4][2] = {{1, 0}, {0, 1}, {1, 1}, {-1, 1}};
     const double first_pair[4] = {0.25, 0.0, 0.5, 0.0};
-    int forward[] = {3, 3, 0, 0, 0};
-    int backward[] = {3, 3, 0, 0, 0};
+    ptrdiff_t forward[] = {3, 3, 0, 0, 0};
+    ptrdiff_t backward[] = {3, 3, 0, 0, 0};
     double a[9];
     double b[9];
     int i, j, k;
@@ -574,8 +574,8 @@ UTEST(cooccurrence_matrix, the_opposite_offset_swaps_rows_and_columns)
 
 UTEST(cooccurrence_matrix, no_offset_puts_the_histogram_on_the_diagonal)
 {
-    int argv[] = {3, 3, 0, 0, 0};
-    int levels = 3;
+    ptrdiff_t argv[] = {3, 3, 0, 0, 0};
+    ptrdiff_t levels = 3;
     double matrix[9] = {0};
     double histogram[3] = {0};
     int i, j;
@@ -600,7 +600,7 @@ UTEST(cooccurrence_matrix, of_a_quantised_grid_sums_to_one)
                      5.5, 5.4, 0.0, 10.0,
                      2.2, 8.8, 4.4, 6.6};
     double bounds[] = {0.0, 10.0, 4.0};
-    int argv[] = {4, 4, 1, 0, 1};
+    ptrdiff_t argv[] = {4, 4, 1, 0, 1};
     double levels[12];
     double result[16] = {0};
     double sum = 0.0;
@@ -618,7 +618,7 @@ UTEST(cooccurrence_matrix, of_a_quantised_grid_sums_to_one)
 
 UTEST(cooccurrence_matrix, no_result_when_the_offset_leaves_no_pair)
 {
-    int argv[] = {3, 3, 3, 0, 0};
+    ptrdiff_t argv[] = {3, 3, 3, 0, 0};
     double result[9];
     int i, k;
     const int offsets[4][2] = {{3, 0}, {-3, 0}, {0, 2}, {0, -2}};
@@ -633,12 +633,11 @@ UTEST(cooccurrence_matrix, no_result_when_the_offset_leaves_no_pair)
         for (i = 0; i < 9; i++)
             ASSERT_EQ(result[i], 0.0);
     }
-    argv[2] = 2147483647;
-    argv[3] = -2147483647 - 1;
+    argv[2] = XTRACT_MAX_LENGTH;
+    argv[3] = -XTRACT_MAX_LENGTH;
     ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, argv, result), XTRACT_NO_RESULT);
-    argv[2] = 0;
-    ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, argv, result), XTRACT_NO_RESULT);
-    argv[3] = 2147483647;
+    argv[2] = -XTRACT_MAX_LENGTH;
+    argv[3] = XTRACT_MAX_LENGTH;
     ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, argv, result), XTRACT_NO_RESULT);
     argv[2] = 2;
     argv[3] = -1;
@@ -648,7 +647,7 @@ UTEST(cooccurrence_matrix, no_result_when_the_offset_leaves_no_pair)
 UTEST(cooccurrence_matrix, rejects_an_element_that_is_not_a_level_and_leaves_the_result)
 {
     double grid[] = {0.0, 1.0, 1.0, 2.0, 1.0, 0.0};
-    int argv[] = {3, 3, 1, 0, 0};
+    ptrdiff_t argv[] = {3, 3, 1, 0, 0};
     double result[9];
     double bad[] = {0.37, 3.0, -1.0, NAN, INFINITY};
     int i, k;
@@ -667,7 +666,7 @@ UTEST(cooccurrence_matrix, rejects_an_element_that_is_not_a_level_and_leaves_the
 
 UTEST(cooccurrence_matrix, rejects_bad_arguments)
 {
-    int argv[] = {3, 3, 1, 0, 0};
+    ptrdiff_t argv[] = {3, 3, 1, 0, 0};
     double result[9] = {0};
 
     ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, NULL, result), XTRACT_ARGUMENT_ERROR);
@@ -677,8 +676,15 @@ UTEST(cooccurrence_matrix, rejects_bad_arguments)
     argv[0] = 3;
     argv[1] = 0;
     ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, argv, result), XTRACT_ARGUMENT_ERROR);
-    argv[1] = 46341;
+    argv[1] = XTRACT_MAX_SIDE + 1;
     ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, argv, result), XTRACT_ARGUMENT_ERROR);
+    argv[1] = 3;
+    argv[2] = XTRACT_MAX_LENGTH + 1;
+    ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, argv, result), XTRACT_ARGUMENT_ERROR);
+    argv[2] = 1;
+    argv[3] = -XTRACT_MAX_LENGTH - 1;
+    ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, argv, result), XTRACT_ARGUMENT_ERROR);
+    argv[3] = 0;
     argv[1] = 2;
     ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, argv, result), XTRACT_ARGUMENT_ERROR);
     argv[1] = 3;
@@ -834,7 +840,7 @@ UTEST(cooccurrence_statistics, of_a_grid_through_the_matrix)
     /* The symmetric matrix of LEVELS_GRID at one column to the right holds
      * 2/8 at (0, 1), (1, 0) and (1, 1) and 1/8 at (1, 2) and (2, 1): every
      * value but the 2/8 on the diagonal is one level off it */
-    int argv[] = {3, 3, 1, 0, 1};
+    ptrdiff_t argv[] = {3, 3, 1, 0, 1};
     double matrix[9] = {0};
     double result = -1.0;
 
@@ -925,7 +931,7 @@ enum
 
 static void expect_one_class(const double *grid, const int expected, int *utest_result)
 {
-    int width = 3;
+    ptrdiff_t width = 3;
     double result[PATTERN_CLASSES];
     int k;
 
@@ -1038,7 +1044,7 @@ UTEST(local_binary_patterns, fraction_of_the_elements_with_a_neighbour_on_every_
     double grid[] = {1.0, 1.0, 1.0, 1.0,
                      1.0, 5.0, 7.0, 1.0,
                      1.0, 1.0, 1.0, 1.0};
-    int width = 4;
+    ptrdiff_t width = 4;
     double result[PATTERN_CLASSES] = {0};
     double sum = 0.0;
     int k;
@@ -1059,8 +1065,8 @@ UTEST(local_binary_patterns, do_not_change_when_the_grid_is_turned_or_mirrored)
                         3.0, 2.0, 3.0, 8.0, 4.0};
     double turned[20];
     double mirrored[20];
-    int width = 5;
-    int turned_width = 4;
+    ptrdiff_t width = 5;
+    ptrdiff_t turned_width = 4;
     double a[PATTERN_CLASSES] = {0};
     double b[PATTERN_CLASSES] = {0};
     double c[PATTERN_CLASSES] = {0};
@@ -1092,7 +1098,7 @@ UTEST(local_binary_patterns, no_result_when_no_element_has_a_neighbour_on_every_
 {
     double grid[12] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 1.0, 2.0, 3.0};
     double result[PATTERN_CLASSES];
-    int widths[] = {12, 6, 2, 1};
+    ptrdiff_t widths[] = {12, 6, 2, 1};
     int i, k;
 
     for (i = 0; i < 4; i++)
@@ -1109,7 +1115,7 @@ UTEST(local_binary_patterns, rejects_a_width_that_does_not_divide_the_grid_into_
 {
     double grid[9] = {1.0, 1.0, 1.0, 1.0, 5.0, 1.0, 1.0, 1.0, 1.0};
     double result[PATTERN_CLASSES] = {0};
-    int width = 3;
+    ptrdiff_t width = 3;
 
     ASSERT_EQ(xtract_local_binary_patterns(NULL, grid, 9, NULL, result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(xtract_local_binary_patterns(NULL, grid, 0, &width, result), XTRACT_ARGUMENT_ERROR);

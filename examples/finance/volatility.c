@@ -125,7 +125,7 @@ static int check(int status, const char *function)
     return status;
 }
 
-static int rolling_volatility(const double *returns, int N, int window, double *volatility)
+static int rolling_volatility(const double *returns, int N, ptrdiff_t window, double *volatility)
 {
     int status = xtract_moving_standard_deviation(NULL, returns, N, &window, volatility);
     int n;

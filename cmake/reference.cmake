@@ -32,6 +32,8 @@ set(VALUES_PER_LINE 8)
 # varies nothing
 set(VARIATIONS nothing count_least count_small count_large sign constant level_up level_down threshold setting)
 set(INT_MAX 2147483647)
+# A whole argument is a ptrdiff_t, which holds this on every host
+set(PTRDIFF_MAX_32 2147483647)
 
 function(fail where message)
     message(FATAL_ERROR "${data_file}: ${where}: ${message}")
@@ -177,8 +179,8 @@ function(c_parameters out where given built_by c_name)
         # The values are written as doubles, so a whole number may have a
         # fraction of zeros
         if(type STREQUAL "int" AND
-           (NOT value MATCHES "^-?[0-9]+(\\.0+)?$" OR value LESS -2147483648 OR value GREATER ${INT_MAX}))
-            fail("${where}" "'${name}' is ${value}, which an int cannot be")
+           (NOT value MATCHES "^-?[0-9]+(\\.0+)?$" OR value LESS -${PTRDIFF_MAX_32} OR value GREATER ${PTRDIFF_MAX_32}))
+            fail("${where}" "'${name}' is ${value}, which a ptrdiff_t of 32 bits cannot be")
         endif()
         list(APPEND names "${name}")
         list(APPEND values "${value}")
@@ -266,7 +268,7 @@ foreach(data_file ${value_files})
         endif()
 
         # argv points to the values of the arguments in the order of the
-        # feature's record, as doubles or as ints, or to the object that the
+        # feature's record, as doubles or as ptrdiff_t, or to the object that the
         # test builds from the parameters the record gives for its builder
         optional(given "${where}" "${record}" OBJECT arguments "{}")
         optional(argument_type "${where}" "${feature}" STRING argument_type "")
@@ -303,8 +305,8 @@ foreach(data_file ${value_files})
                 endif()
                 required(value "${where}, 'arguments'" "${given}" NUMBER "${argument_name}")
                 if(argument_type STREQUAL "int" AND
-                   (NOT value MATCHES "^-?[0-9]+$" OR value LESS -2147483648 OR value GREATER 2147483647))
-                    fail("${where}, 'arguments'" "'${argument_name}' is ${value}, which an int cannot be")
+                   (NOT value MATCHES "^-?[0-9]+$" OR value LESS -${PTRDIFF_MAX_32} OR value GREATER ${PTRDIFF_MAX_32}))
+                    fail("${where}, 'arguments'" "'${argument_name}' is ${value}, which a ptrdiff_t of 32 bits cannot be")
                 endif()
                 list(APPEND argument_values "${value}")
             endforeach()
@@ -314,7 +316,7 @@ foreach(data_file ${value_files})
         if(value_count GREATER 0)
             list(JOIN argument_values ", " argument_values)
             if(argument_type STREQUAL "int")
-                set(c_type int)
+                set(c_type ptrdiff_t)
             else()
                 set(c_type double)
             endif()

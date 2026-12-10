@@ -15,7 +15,7 @@ void verify_grid_moments(void)
 {
     const ptrdiff_t N = nondet_length();
     double *data = nondet_doubles(N);
-    int *argv = nondet_ints(1);
+    ptrdiff_t *argv = nondet_indices(1);
     double *result = nondet_doubles(10);
 
     (void)xtract_grid_moments(NULL, data, N, nondet_argv(argv), result);
@@ -28,7 +28,7 @@ void verify_grid_central_moments(void)
 {
     const ptrdiff_t N = nondet_length();
     double *data = nondet_doubles(N);
-    int *argv = nondet_ints(1);
+    ptrdiff_t *argv = nondet_indices(1);
     double *result = nondet_doubles(8);
 
     (void)xtract_grid_central_moments(NULL, data, N, nondet_argv(argv), result);
@@ -61,9 +61,9 @@ void verify_hu_moments(void)
 
 /* Up to two levels give a result of four elements and reach every branch
  * of the test that an element is a level */
-static void cooccurrence_of(const ptrdiff_t N, int *argv, const void *argv_or_null)
+static void cooccurrence_of(const ptrdiff_t N, ptrdiff_t *argv, const void *argv_or_null)
 {
-    const int levels = nondet_between(-1, 2);
+    const ptrdiff_t levels = nondet_between(-1, 2);
     double *data = nondet_doubles(N);
     double *result = nondet_doubles(levels > 0 ? levels * levels : 0);
 
@@ -78,7 +78,7 @@ static void cooccurrence_of(const ptrdiff_t N, int *argv, const void *argv_or_nu
  * which its width is a constant: two rows of three and three rows of two */
 void verify_cooccurrence_matrix(void)
 {
-    int *argv = nondet_ints(XTRACT_MAXARGS);
+    ptrdiff_t *argv = nondet_indices(XTRACT_MAXARGS);
 
     if (nondet_bool())
     {
@@ -97,7 +97,7 @@ void verify_cooccurrence_matrix(void)
  * elements */
 void verify_cooccurrence_matrix_of_any_width(void)
 {
-    int *argv = nondet_ints(XTRACT_MAXARGS);
+    ptrdiff_t *argv = nondet_indices(XTRACT_MAXARGS);
 
     cooccurrence_of(nondet_between(0, 4), argv, nondet_argv(argv));
     free(argv);
@@ -145,7 +145,7 @@ static void local_binary_patterns_of(const ptrdiff_t N, const void *argv)
  * with two */
 void verify_local_binary_patterns(void)
 {
-    int width;
+    ptrdiff_t width;
 
     if (nondet_bool())
     {
@@ -169,7 +169,7 @@ void verify_local_binary_patterns(void)
  * the shapes of the other proof have */
 void verify_local_binary_patterns_of_any_width(void)
 {
-    int *argv = nondet_ints(1);
+    ptrdiff_t *argv = nondet_indices(1);
 
     local_binary_patterns_of(nondet_between(0, 8), nondet_argv(argv));
     free(argv);

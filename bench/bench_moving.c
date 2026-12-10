@@ -71,7 +71,7 @@ static void caller_moving_variance(const double *data, int N, int window, double
 #define MOVING_BENCH(feature, n, w)                                \
     UBENCH(feature##_library, N##n##_W##w)                         \
     {                                                              \
-        int window = w;                                            \
+        ptrdiff_t window = w;                                      \
         xtract_##feature(NULL, input_##n, n, &window, result_##n); \
         UBENCH_DO_NOTHING(result_##n);                             \
     }                                                              \

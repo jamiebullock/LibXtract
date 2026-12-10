@@ -145,7 +145,7 @@ print('The Pearson correlation is %.2f' % correlation)
 if abs(correlation - 1.0) > 1e-12:
     sys.exit(1)
 
-channels = xtract.intArray(1)
+channels = xtract.ptrdiffArray(1)
 channels[0] = 2
 covariance = xtract.doubleArray(4)
 xtract.xtract_covariance_matrix(None, pair, 8, channels, covariance)

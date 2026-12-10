@@ -302,7 +302,7 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
         /* argv = {scalar function, band count, frequency scale, start bin}.
          * Constrain to a valid dispatch target and a band count the result
          * buffer can hold; only the start bin is freely fuzzed. */
-        int a[4];
+        ptrdiff_t a[4];
         a[0] = (fz[0] < 0.0) ? XTRACT_SUM : XTRACT_MEAN;
         a[1] = clamp_int(fz[1], 1, VEC_N);
         a[2] = (fz[2] < 0.0) ? XTRACT_OCTAVE_SUBBANDS : XTRACT_LINEAR_SUBBANDS;
@@ -313,7 +313,7 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
     case FZ_LPCC:
     {
         /* argv = order Q, which is also the result length. */
-        int order = clamp_int(fz[0], 1, VEC_N);
+        ptrdiff_t order = clamp_int(fz[0], 1, VEC_N);
         xtract_lpcc(ctx, input, n, maybe_null(null_argv, &order), result);
         break;
     }
@@ -337,37 +337,37 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
         break;
     case FZ_MOVING_SUM:
     {
-        int window = clamp_int(fz[0], -1, VEC_N + 1);
+        ptrdiff_t window = clamp_int(fz[0], -1, VEC_N + 1);
         xtract_moving_sum(ctx, input, n, maybe_null(null_argv, &window), result);
         break;
     }
     case FZ_MOVING_AVERAGE:
     {
-        int window = clamp_int(fz[0], -1, VEC_N + 1);
+        ptrdiff_t window = clamp_int(fz[0], -1, VEC_N + 1);
         xtract_moving_average(ctx, input, n, maybe_null(null_argv, &window), result);
         break;
     }
     case FZ_MOVING_VARIANCE:
     {
-        int window = clamp_int(fz[0], -1, VEC_N + 1);
+        ptrdiff_t window = clamp_int(fz[0], -1, VEC_N + 1);
         xtract_moving_variance(ctx, input, n, maybe_null(null_argv, &window), result);
         break;
     }
     case FZ_MOVING_STANDARD_DEVIATION:
     {
-        int window = clamp_int(fz[0], -1, VEC_N + 1);
+        ptrdiff_t window = clamp_int(fz[0], -1, VEC_N + 1);
         xtract_moving_standard_deviation(ctx, input, n, maybe_null(null_argv, &window), result);
         break;
     }
     case FZ_MOVING_MAX:
     {
-        int window = clamp_int(fz[0], -1, VEC_N + 1);
+        ptrdiff_t window = clamp_int(fz[0], -1, VEC_N + 1);
         xtract_moving_max(ctx, input, n, maybe_null(null_argv, &window), result);
         break;
     }
     case FZ_MOVING_MIN:
     {
-        int window = clamp_int(fz[0], -1, VEC_N + 1);
+        ptrdiff_t window = clamp_int(fz[0], -1, VEC_N + 1);
         xtract_moving_min(ctx, input, n, maybe_null(null_argv, &window), result);
         break;
     }
@@ -399,7 +399,7 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
         /* argv = the level count, which is also the result length. The
          * input is folded onto whole numbers around the levels, since raw
          * doubles are almost never whole and would stop at the first check */
-        int levels = clamp_int(fz[0], -1, VEC_N);
+        ptrdiff_t levels = clamp_int(fz[0], -1, VEC_N);
         int i;
         for (i = 0; i < in_len; i++)
             in[i] = isfinite(in[i]) ? floor(fold(in[i], (double)VEC_N + 2.0)) - 1.0 : in[i];

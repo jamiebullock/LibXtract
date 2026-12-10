@@ -115,7 +115,7 @@ extern "C"
     typedef enum type_
     {
         XTRACT_FLOAT, /* a double */
-        XTRACT_INT,
+        XTRACT_INT,   /* a ptrdiff_t */
         XTRACT_FILTERBANK,
         XTRACT_CQT_KERNEL,
         XTRACT_LAST_N_STATE,
@@ -336,7 +336,7 @@ extern "C"
         xtract_argument_kind_t kind; /**< where its value comes from */
         xtract_type_t type;          /**< the type of the element of argv that holds it, or of the object argv points to */
         xtract_unit_t unit;          /**< the unit of its value */
-        double min;                  /**< the least value of its range, or XTRACT_UNBOUNDED_MIN when it has no lower bound. The range includes both its ends, and a relation can refuse values in it */
+        double min;                  /**< the least value of its range, or XTRACT_UNBOUNDED_MIN when it has no lower bound. The range includes both its ends, and a relation can refuse values in it. An argument whose values are whole numbers has both ends, neither further from 0 than XTRACT_MAX_LENGTH */
         double max;                  /**< the greatest value of its range, or XTRACT_UNBOUNDED_MAX when it has no upper bound */
 
         const xtract_quantity_t *accepts; /**< what the argument accepts. Its providers are where the value usually comes from: the function takes any value in the range */
@@ -461,12 +461,12 @@ extern "C"
      *
      * The filterbank has n_filters triangular filters on n_filters + 2 points equally spaced on the mel scale 1127 ln(1 + f / 700) from freq_min to freq_max: filter n rises from point n to its peak at point n + 1 and falls to point n + 2 (Rabiner and Juang 1993, section 4.5.6; the HTK Book, section 5.4). Each filter has a gain for each of the N / 2 bins of an N-point transform from DC upward, bin k being at frequency k * sr / N.
      *
-     * \param N: the size of the transform the filters will be applied to, at least 2 and even
+     * \param N: the size of the transform the filters will be applied to, from 2 to XTRACT_MAX_LENGTH and even
      * \param sr: the sample rate in Hz, finite and above 0
      * \param style: XTRACT_EQUAL_GAIN or XTRACT_EQUAL_AREA, as given in the enumeration xtract_mfcc_types_
      * \param freq_min: the frequency in Hz at which the first filter starts to rise, finite and at least 0
      * \param freq_max: the frequency in Hz at which the last filter falls to 0, finite and above freq_min
-     * \param n_filters: the number of filters, at least 2
+     * \param n_filters: the number of filters, from 2 to XTRACT_MAX_LENGTH
      * \return a pointer to the filterbank, or NULL if an argument is out of range or allocation fails
      */
     xtract_filterbank *xtract_init_mfcc(const ptrdiff_t N, const double sr, const int style, const double freq_min, const double freq_max, const ptrdiff_t n_filters);
@@ -475,19 +475,19 @@ extern "C"
      *
      * The filterbank has n_filters gammatone filters whose centre frequencies are equally spaced on the ERB-rate scale of Glasberg and Moore (1990) from freq_min to freq_max. Each filter has a gain for each of the N / 2 bins of an N-point transform from DC upward, bin k being at frequency k * sr / N: the power response of a fourth-order gammatone filter whose bandwidth parameter is 1.019 times the equivalent rectangular bandwidth (ERB) at its centre frequency (Patterson et al. 1992), so that the continuous response has an equivalent rectangular bandwidth of one ERB. The gains sampled at the bins need not add up to that bandwidth: a filter centred near 0 Hz has half its response at negative frequencies, and bins wide beside the ERB sample the response coarsely.
      *
-     * \param N: the size of the transform the filters will be applied to, at least 2 and even
+     * \param N: the size of the transform the filters will be applied to, from 2 to XTRACT_MAX_LENGTH and even
      * \param sr: the sample rate in Hz, finite and above 0
      * \param freq_min: the centre frequency of the first filter in Hz, finite and at least 0
      * \param freq_max: the centre frequency of the last filter in Hz, finite and above freq_min
-     * \param n_filters: the number of filters, at least 2
+     * \param n_filters: the number of filters, from 2 to XTRACT_MAX_LENGTH
      * \return a pointer to the filterbank, or NULL if an argument is out of range or allocation fails
      */
     xtract_filterbank *xtract_init_gfcc(const ptrdiff_t N, const double sr, const double freq_min, const double freq_max, const ptrdiff_t n_filters);
 
     /** \brief Build a filterbank from the gains of the caller's own filters
      *
-     * \param N: the size of the transform the filters will be applied to, at least 2 and even
-     * \param n_filters: the number of filters, at least 1
+     * \param N: the size of the transform the filters will be applied to, from 2 to XTRACT_MAX_LENGTH and even
+     * \param n_filters: the number of filters, from 1 to XTRACT_MAX_LENGTH
      * \param *gains: a pointer to an array of n_filters * (N / 2) doubles, which is copied: the gain of the first filter at each of the N / 2 bins of the transform from DC upward, then the gains of the second filter, and so on
      * \return a pointer to the filterbank, or NULL if an argument is out of range or allocation fails
      */
@@ -505,7 +505,7 @@ extern "C"
      *
      * A pointer to an array of XTRACT_BARK_BANDS ptrdiff_t must be passed in, and is populated with the bin number at which each band starts, on the bin grid of an N-point transform with DC at bin 0. The spectrum these limits are applied to by xtract_bark_coefficients() therefore has N / 2 elements, element k being bin k
      *
-     * \param N: the size of the transform the band limits will be applied to, at least 2
+     * \param N: the size of the transform the band limits will be applied to, from 2 to XTRACT_MAX_LENGTH
      * \param sr: the sample rate in Hz, finite and above 0
      * \param *band_limits: a pointer to an array of XTRACT_BARK_BANDS ptrdiff_t
      * \return XTRACT_SUCCESS, or XTRACT_ARGUMENT_ERROR, with the array left untouched, if an argument is out of range or the highest band would start above bin XTRACT_MAX_LENGTH
@@ -519,7 +519,7 @@ extern "C"
      *
      * Every window is symmetric: element n of N is the window's value at n / (N - 1) of its length. The windows follow Harris (1978), and the Bartlett-Hann window Ha and Pearce (1989). The Gauss window has a standard deviation of 0.4 of half its length, and the Kaiser window an alpha of 3 pi
      *
-     * \param N: the size of the window, at least 2
+     * \param N: the size of the window, from 2 to XTRACT_MAX_LENGTH
      * \param type: the type of the window as given in the enumeration xtract_window_types_
      * \return a pointer to the window, or NULL if an argument is out of range or allocation fails
      */
@@ -550,8 +550,8 @@ extern "C"
 
     /** \brief A function to initialise a cosine table for xtract_dct()
      *
-     * \param N: the transform size
-     * \return a pointer to the table, or NULL if N <= 0 or allocation fails
+     * \param N: the transform size, from 1 to XTRACT_MAX_LENGTH
+     * \return a pointer to the table, or NULL if N is out of range or allocation fails
      */
     xtract_dct_table *xtract_init_dct(const ptrdiff_t N);
 
@@ -568,11 +568,11 @@ extern "C"
      *
      * The kernel has n_bins bands, bins_per_octave to the octave from fmin upward, each analysing Q cycles of its centre frequency through a Hann window, where Q = 1 / (2^(1 / bins_per_octave) - 1). A tone at a band's centre frequency reads half its amplitude, as a tone centred on a bin of xtract_spectrum() does. Building the kernel evaluates every band at every bin of the transform, so it is done once and kept for every frame of the same size.
      *
-     * \param N: the size of the transform whose spectrum xtract_cqt() will be given, at least 2 and even. The lowest band's window must fit in N samples: Q times the sample rate divided by fmin, which for 12 bands to the octave from 32.7 Hz at 44100 Hz is about 22680, so N must then be at least 22680, and 32768 when the spectrum comes from xtract_spectrum(), whose N is a power of two
+     * \param N: the size of the transform whose spectrum xtract_cqt() will be given, from 2 to XTRACT_MAX_LENGTH and even. The lowest band's window must fit in N samples: Q times the sample rate divided by fmin, which for 12 bands to the octave from 32.7 Hz at 44100 Hz is about 22680, so N must then be at least 22680, and 32768 when the spectrum comes from xtract_spectrum(), whose N is a power of two
      * \param sr: the sample rate in Hz, finite and above 0
      * \param fmin: the centre frequency of the lowest band in Hz, finite and above 0; 32.7, the C two octaves below middle C, is usual
-     * \param bins_per_octave: the number of bands to the octave, at least 1; 12 is usual
-     * \param n_bins: the number of bands, at least 1. The highest band's passband must stay below half the sample rate: its centre frequency times 1 + 1 / (2 Q); 84 bands at 12 to the octave is usual
+     * \param bins_per_octave: the number of bands to the octave, from 1 to XTRACT_MAX_LENGTH; 12 is usual
+     * \param n_bins: the number of bands, from 1 to XTRACT_MAX_LENGTH. The highest band's passband must stay below half the sample rate: its centre frequency times 1 + 1 / (2 Q); 84 bands at 12 to the octave is usual
      * \param threshold: the fraction of a band's largest kernel coefficient below which its coefficients are left out, from 0 to 1; 0.01 is usual and 0 keeps every coefficient
      * \return a pointer to the kernel, or NULL if an argument is out of range or allocation fails
      */
@@ -605,7 +605,7 @@ extern "C"
      * \param feature: a feature, as given in the enumeration xtract_features_
      * \param N: the number of elements
      * \param *argv: a pointer to the arguments the feature would be called with. NULL is allowed for a feature whose rule for N reads none of them
-     * \return 1 if N meets the rule that the data.lengths member of the feature's descriptor states, and 0 if it does not, if N is above XTRACT_MAX_LENGTH, if feature is not in the enumeration, or if argv is NULL and the rule reads an argument
+     * \return 1 if N meets the rule that the data.lengths member of the feature's descriptor states, and 0 if it does not, if N is above XTRACT_MAX_LENGTH, if feature is not in the enumeration, if argv is NULL and the rule reads an argument, or if an argument whose values are whole numbers that the rule reads is outside its range
      */
     int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *argv);
 
@@ -613,7 +613,7 @@ extern "C"
      *
      * \param feature: a feature, as given in the enumeration xtract_features_
      * \param *argv: a pointer to the arguments the feature would be called with
-     * \return 1 if the arguments meet the rule that the relation member of the feature's descriptor states, or the descriptor states none, and 0 if they do not, if feature is not in the enumeration, or if argv is NULL and the descriptor states a rule. The range of each argument is not checked
+     * \return 1 if the arguments meet the rule that the relation member of the feature's descriptor states, or the descriptor states none, and 0 if they do not, if feature is not in the enumeration, if argv is NULL and the descriptor states a rule, or if an argument whose values are whole numbers that the rule reads is outside its range. The range of any other argument is not checked
      */
     int xtract_arguments_are_accepted(const int feature, const void *argv);
 
@@ -622,7 +622,7 @@ extern "C"
      * \param feature: a feature, as given in the enumeration xtract_features_
      * \param N: the number of elements the feature would be called with
      * \param *argv: a pointer to the arguments the feature would be called with
-     * \return the number of elements a successful call of the feature writes to *result: 1 for a scalar result, and for a vector result the value of the expression its descriptor states. -1 if xtract_length_is_accepted() gives 0 for the same feature, N and argv, if argv is NULL and the expression reads an argument, or if the value is below 0 or above PTRDIFF_MAX
+     * \return the number of elements a successful call of the feature writes to *result: 1 for a scalar result, and for a vector result the value of the expression its descriptor states. -1 if xtract_length_is_accepted() gives 0 for the same feature, N and argv, if the expression reads an argument and argv is NULL, an argument whose values are whole numbers that it reads is outside its range, or xtract_arguments_are_accepted() gives 0, or if the value is below 0 or above XTRACT_MAX_LENGTH
      */
     ptrdiff_t xtract_result_length(const int feature, const ptrdiff_t N, const void *argv);
     /* Free functions */

@@ -402,7 +402,7 @@ UTEST(covariance_matrix, three_series_of_four_elements)
      * {-3, -1, 1, 3} and {0, -1, -1, 2}. Their sums of squares are 5, 20 and
      * 6 and their sums of products 10, 3 and 6, each divided by 3 */
     double data[] = {1.0, 2.0, 3.0, 4.0, 2.0, 4.0, 6.0, 8.0, 1.0, 0.0, 0.0, 3.0};
-    int channels = 3;
+    ptrdiff_t channels = 3;
     double result[9] = {0};
 
     ASSERT_EQ(xtract_covariance_matrix(NULL, data, 12, &channels, result), XTRACT_SUCCESS);
@@ -420,7 +420,7 @@ UTEST(covariance_matrix, three_series_of_four_elements)
 UTEST(covariance_matrix, diagonal_matches_variance)
 {
     double data[] = {1.0, 5.0, 2.0, 8.0, 3.0, 7.0, 0.5, 0.25, 4.0, 1.0};
-    int channels = 2;
+    ptrdiff_t channels = 2;
     double result[4] = {0};
     double mean = 0.0, variance = 0.0;
     int i;
@@ -437,7 +437,7 @@ UTEST(covariance_matrix, diagonal_matches_variance)
 UTEST(covariance_matrix, off_diagonal_over_the_two_deviations_is_the_pearson_correlation)
 {
     double data[] = {1.0, 2.0, 4.0, 3.0, 0.0, 5.0, 1.0, 2.0};
-    int channels = 2;
+    ptrdiff_t channels = 2;
     double result[4] = {0};
     double correlation = 0.0;
 
@@ -449,7 +449,7 @@ UTEST(covariance_matrix, off_diagonal_over_the_two_deviations_is_the_pearson_cor
 UTEST(covariance_matrix, one_series_gives_its_variance)
 {
     double data[] = {1.0, 2.0, 3.0, 4.0};
-    int channels = 1;
+    ptrdiff_t channels = 1;
     double result = 0.0;
 
     ASSERT_EQ(xtract_covariance_matrix(NULL, data, 4, &channels, &result), XTRACT_SUCCESS);
@@ -459,7 +459,7 @@ UTEST(covariance_matrix, one_series_gives_its_variance)
 UTEST(covariance_matrix, shortest_series_has_two_elements)
 {
     double data[] = {1.0, 2.0, 3.0, 5.0, 4.0, 1.0};
-    int channels = 3;
+    ptrdiff_t channels = 3;
     double result[9] = {0};
 
     ASSERT_EQ(xtract_covariance_matrix(NULL, data, 6, &channels, result), XTRACT_SUCCESS);
@@ -474,7 +474,7 @@ UTEST(covariance_matrix, shortest_series_has_two_elements)
 UTEST(covariance_matrix, constant_series_has_a_zero_row_and_column)
 {
     double data[] = {1.0, 2.0, 4.0, 0.1, 0.1, 0.1, 3.0, 1.0, 2.0};
-    int channels = 3;
+    ptrdiff_t channels = 3;
     double result[9] = {-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0};
     int k;
 
@@ -492,7 +492,7 @@ UTEST(covariance_matrix, constant_series_has_a_zero_row_and_column)
 UTEST(covariance_matrix, rejects_bad_arguments_and_leaves_the_result)
 {
     double data[] = {1.0, 2.0, 3.0, 5.0, 4.0, 1.0, 7.0, 2.0};
-    int channels = 2;
+    ptrdiff_t channels = 2;
     double result[4] = {-1.0, -1.0, -1.0, -1.0};
     int k;
 
@@ -508,6 +508,10 @@ UTEST(covariance_matrix, rejects_bad_arguments_and_leaves_the_result)
     ASSERT_EQ(xtract_covariance_matrix(NULL, data, 8, &channels, result), XTRACT_ARGUMENT_ERROR);
     channels = 3;
     ASSERT_EQ(xtract_covariance_matrix(NULL, data, 8, &channels, result), XTRACT_ARGUMENT_ERROR);
+    channels = PTRDIFF_MIN;
+    ASSERT_EQ(xtract_covariance_matrix(NULL, data, 8, &channels, result), XTRACT_ARGUMENT_ERROR);
+    channels = XTRACT_MAX_SIDE + 1;
+    ASSERT_EQ(xtract_covariance_matrix(NULL, data, 2 * channels, &channels, result), XTRACT_ARGUMENT_ERROR);
     for (k = 0; k < 4; k++)
         ASSERT_EQ(result[k], -1.0);
 }
@@ -545,7 +549,7 @@ UTEST(correlation_matrix, reads_the_values_above_the_diagonal)
 UTEST(correlation_matrix, matches_the_pearson_correlation_of_the_two_series)
 {
     double data[] = {1.0, 2.0, 4.0, 3.0, 0.0, 5.0, 1.0, 2.0};
-    int channels = 2;
+    ptrdiff_t channels = 2;
     double covariance[4] = {0};
     double result[4] = {0};
     double correlation = 0.0;
@@ -638,7 +642,7 @@ UTEST(average_correlation, counts_every_value_off_the_diagonal_once)
 UTEST(average_correlation, two_series_give_their_coefficient)
 {
     double data[] = {1.0, 2.0, 4.0, 3.0, 0.0, 5.0, 1.0, 2.0};
-    int channels = 2;
+    ptrdiff_t channels = 2;
     double covariance[4] = {0};
     double correlation[4] = {0};
     double pearson = 0.0;
@@ -878,7 +882,7 @@ UTEST(principal_variances, identical_series_leave_one_component)
 UTEST(principal_variances, sum_to_the_total_variance_of_the_series)
 {
     double data[] = {1.0, 5.0, 2.0, 8.0, 3.0, 7.0, 0.5, 0.25, 4.0, 1.0, 2.0, 2.5, 9.0, 1.0, 6.0};
-    int channels = 3;
+    ptrdiff_t channels = 3;
     double covariance[9] = {0};
     double result[3] = {0};
 
@@ -966,7 +970,7 @@ UTEST(coherence, four_half_overlapping_segments_of_four_elements)
      * 54596/94997 at bin 1 */
     double data[] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 0.0, 2.0, 6.0, 3.0, 2.0, 1.0, 4.0, 3.0, 6.0, 2.0, 1.0, 0.0, 3.0, 5.0};
     double result[2] = {-1.0, -1.0};
-    int L = 4;
+    ptrdiff_t L = 4;
     xtract_context *ctx = xtract_context_new(20);
 
     ASSERT_EQ(xtract_coherence(ctx, data, 20, &L, result), XTRACT_SUCCESS);
@@ -980,13 +984,13 @@ UTEST(coherence, four_half_overlapping_segments_of_eight_elements)
     double data[] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 0.0, 2.0, 6.0, 3.0, 7.0, 1.0, 2.0, 8.0, 5.0, 4.0, 3.0, 6.0, 1.0, 2.0,
                      2.0, 1.0, 4.0, 3.0, 6.0, 2.0, 1.0, 0.0, 3.0, 5.0, 1.0, 7.0, 6.0, 2.0, 4.0, 8.0, 0.0, 3.0, 5.0, 1.0};
     double result[4] = {-1.0, -1.0, -1.0, -1.0};
-    int L = 8;
+    ptrdiff_t L = 8;
     xtract_context *ctx = xtract_context_new(40);
     int k;
 
     ASSERT_EQ(xtract_coherence(ctx, data, 40, &L, result), XTRACT_SUCCESS);
     for (k = 0; k < 4; k++)
-        CHECK_REL(result[k], coherence_from_definition(data, data + 20, 20, L, k), EPSILON);
+        CHECK_REL(result[k], coherence_from_definition(data, data + 20, 20, (int)L, k), EPSILON);
     xtract_context_delete(ctx);
 }
 
@@ -998,7 +1002,7 @@ UTEST(coherence, a_small_coherence_between_series_of_distant_scales_is_not_zero)
      * 1e-100 / 4 and the cross spectrum is 1e-40 / 4 */
     double data[] = {0.0, 1e150, 1e150, 0.0, 0.0, 1e10, 0.0, 0.0, 0.0, 0.0, 0.0, 1e-50};
     double result = -1.0;
-    int L = 2;
+    ptrdiff_t L = 2;
     xtract_context *ctx = xtract_context_new(12);
 
     ASSERT_EQ(xtract_coherence(ctx, data, 12, &L, &result), XTRACT_SUCCESS);
@@ -1010,7 +1014,7 @@ UTEST(coherence, one_at_every_frequency_for_a_scaled_and_offset_copy)
 {
     double data[] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 0.0, 2.0, 6.0, 3.0, 8.0, 14.0, 11.0, 20.0, 17.0, 8.0, 5.0, 11.0, 23.0, 14.0};
     double result[2] = {0};
-    int L = 4;
+    ptrdiff_t L = 4;
     xtract_context *ctx = xtract_context_new(20);
 
     ASSERT_EQ(xtract_coherence(ctx, data, 20, &L, result), XTRACT_SUCCESS);
@@ -1027,7 +1031,7 @@ UTEST(coherence, elements_after_the_last_whole_segment_are_not_used)
     double longer[] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 99.0, 2.0, 1.0, 4.0, 3.0, 6.0, 2.0, -99.0};
     double expected[2] = {0};
     double result[2] = {0};
-    int L = 4;
+    ptrdiff_t L = 4;
     xtract_context *ctx = xtract_context_new(14);
 
     ASSERT_EQ(xtract_coherence(ctx, whole, 12, &L, expected), XTRACT_SUCCESS);
@@ -1044,7 +1048,7 @@ UTEST(coherence, the_same_at_every_power_of_two_a_double_allows)
     double scaled[20];
     double expected[2] = {0};
     double result[2] = {0};
-    int L = 4;
+    ptrdiff_t L = 4;
     xtract_context *ctx = xtract_context_new(20);
     int k, n;
 
@@ -1066,7 +1070,7 @@ UTEST(coherence, the_same_with_each_series_at_a_power_of_two_of_its_own)
     double scaled[20];
     double expected[2] = {0};
     double result[2] = {0};
-    int L = 4;
+    ptrdiff_t L = 4;
     xtract_context *ctx = xtract_context_new(20);
     int n;
 
@@ -1088,7 +1092,7 @@ UTEST(coherence, the_scale_of_a_series_is_that_of_the_largest_element_its_segmen
     double scaled[20];
     double expected[2] = {0};
     double result[2] = {0};
-    int L = 4;
+    ptrdiff_t L = 4;
     xtract_context *ctx = xtract_context_new(20);
     int n;
 
@@ -1115,7 +1119,7 @@ UTEST(coherence, the_last_elements_its_segments_read_set_the_scale_of_a_series)
     double scaled[14];
     double expected[2] = {0};
     double result[2] = {0};
-    int L = 4;
+    ptrdiff_t L = 4;
     xtract_context *ctx = xtract_context_new(14);
     int n;
 
@@ -1139,7 +1143,7 @@ UTEST(coherence, elements_after_the_last_whole_segment_do_not_set_the_scale)
     double longer[14];
     double expected[2] = {0};
     double result[2] = {0};
-    int L = 4;
+    ptrdiff_t L = 4;
     xtract_context *ctx = xtract_context_new(14);
     int n;
 
@@ -1161,7 +1165,7 @@ UTEST(coherence, segment_length_is_given_in_argv)
 {
     double data[] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 2.0, 1.0, 4.0, 3.0, 6.0, 2.0};
     double result[2] = {-1.0, -1.0};
-    int L = 2;
+    ptrdiff_t L = 2;
     xtract_context *ctx = xtract_context_new(12);
 
     ASSERT_EQ(xtract_coherence(ctx, data, 12, &L, result), XTRACT_SUCCESS);
@@ -1178,7 +1182,7 @@ UTEST(coherence, no_result_for_a_constant_series)
 {
     double data[] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1};
     double result[2] = {-1.0, -1.0};
-    int L = 4;
+    ptrdiff_t L = 4;
     xtract_context *ctx = xtract_context_new(12);
 
     ASSERT_EQ(xtract_coherence(ctx, data, 12, &L, result), XTRACT_NO_RESULT);
@@ -1191,7 +1195,7 @@ UTEST(coherence, needs_a_segment_length_that_is_a_power_of_two_and_two_segments)
 {
     double data[] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 2.0, 1.0, 4.0, 3.0, 6.0, 2.0};
     double result[2] = {-1.0, -1.0};
-    int L = 4;
+    ptrdiff_t L = 4;
     xtract_context *ctx = xtract_context_new(12);
 
     ASSERT_EQ(xtract_coherence(ctx, data, 12, NULL, result), XTRACT_ARGUMENT_ERROR);
@@ -1216,7 +1220,7 @@ UTEST(coherence, no_context_is_a_bad_state)
 {
     double data[] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 2.0, 1.0, 4.0, 3.0, 6.0, 2.0};
     double result[2] = {-1.0, -1.0};
-    int L = 4;
+    ptrdiff_t L = 4;
 
     ASSERT_EQ(xtract_coherence(NULL, data, 12, &L, result), XTRACT_BAD_STATE);
     ASSERT_EQ(result[0], -1.0);
@@ -1227,7 +1231,7 @@ UTEST(coherence, a_context_created_for_fewer_elements_is_a_bad_state)
 {
     double data[] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 2.0, 1.0, 4.0, 3.0, 6.0, 2.0};
     double result[2] = {-1.0, -1.0};
-    int L = 2;
+    ptrdiff_t L = 2;
     xtract_context *ctx = xtract_context_new(11);
 
     ASSERT_EQ(xtract_coherence(ctx, data, 12, &L, result), XTRACT_BAD_STATE);

@@ -65,15 +65,6 @@ extern "C"
     }
 
     /** \brief A non-NULL buffer of n ints, each of any value */
-    static inline int *nondet_ints(const int n)
-    {
-        int *buffer = (int *)malloc((size_t)n * sizeof(int));
-
-        __CPROVER_assume(buffer != NULL);
-
-        return buffer;
-    }
-
     /** \brief A non-NULL buffer of n ptrdiff_t, each of any value */
     static inline ptrdiff_t *nondet_indices(const int n)
     {

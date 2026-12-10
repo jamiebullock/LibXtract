@@ -405,7 +405,7 @@ static int is_empty_element(const xttest_reference_record *record, const double 
 static double argument_value(const xttest_reference_record *record, const int i)
 {
     if (xtract_descriptor(record->feature)->argv[i].type == XTRACT_INT)
-        return (double)((const int *)record->arguments)[i];
+        return (double)((const ptrdiff_t *)record->arguments)[i];
     return ((const double *)record->arguments)[i];
 }
 
@@ -416,13 +416,13 @@ static int refuses_the_least(const xttest_reference_record *record, const int i)
 {
     const xtract_function_descriptor_t *descriptor = xtract_descriptor(record->feature);
     double doubles[XTTEST_DRIVER_PARAMETERS];
-    int ints[XTTEST_DRIVER_PARAMETERS];
+    ptrdiff_t ints[XTTEST_DRIVER_PARAMETERS];
     int k;
 
     for (k = 0; k < descriptor->argc; k++)
     {
         if (descriptor->argv[k].type == XTRACT_INT)
-            ints[k] = k == i ? (int)descriptor->argv[i].min : ((const int *)record->arguments)[k];
+            ints[k] = k == i ? (ptrdiff_t)descriptor->argv[i].min : ((const ptrdiff_t *)record->arguments)[k];
         else
             doubles[k] = k == i ? descriptor->argv[i].min : ((const double *)record->arguments)[k];
     }
@@ -895,6 +895,13 @@ static int has_record_at(const int feature, const int argument, const double val
     return 0;
 }
 
+/* Whether an end of a range is one that no record can reach: no end at all,
+ * or the length limit, which bounds a setting that counts elements */
+static int is_beyond_any_record(const double end)
+{
+    return end == XTRACT_UNBOUNDED_MIN || end == XTRACT_UNBOUNDED_MAX || fabs(end) == (double)XTRACT_MAX_LENGTH;
+}
+
 UTEST(reference, the_records_of_a_certified_feature_vary_every_setting)
 {
     char where[160];
@@ -908,7 +915,7 @@ UTEST(reference, the_records_of_a_certified_feature_vary_every_setting)
         {
             const xtract_argument_descriptor_t *argument = &descriptor->argv[i];
             const int named = argument->value_count;
-            int at_least = argument->min == XTRACT_UNBOUNDED_MIN, at_greatest = argument->max == XTRACT_UNBOUNDED_MAX, between = 0;
+            int at_least = is_beyond_any_record(argument->min), at_greatest = is_beyond_any_record(argument->max), between = 0;
             int records = 0, refused = argument->min != XTRACT_UNBOUNDED_MIN;
 
             if (argument->kind != XTRACT_ARGUMENT_SETTING)
@@ -1080,9 +1087,9 @@ UTEST(reference, the_records_of_a_certified_feature_vary_every_setting_of_its_ob
                 if (named > 0)
                     continue;
                 snprintf(where, sizeof where, "%s has no record whose %s has %s at its least", descriptor->name, builder->name, parameter->name);
-                EXPECT_TRUE_MSG(parameter->min == XTRACT_UNBOUNDED_MIN || has_record_built_at(f, p, parameter->min) || !builds_at(f, builder, p, parameter->min), where);
+                EXPECT_TRUE_MSG(is_beyond_any_record(parameter->min) || has_record_built_at(f, p, parameter->min) || !builds_at(f, builder, p, parameter->min), where);
                 snprintf(where, sizeof where, "%s has no record whose %s has %s at its greatest", descriptor->name, builder->name, parameter->name);
-                EXPECT_TRUE_MSG(parameter->max == XTRACT_UNBOUNDED_MAX || has_record_built_at(f, p, parameter->max) || !builds_at(f, builder, p, parameter->max), where);
+                EXPECT_TRUE_MSG(is_beyond_any_record(parameter->max) || has_record_built_at(f, p, parameter->max) || !builds_at(f, builder, p, parameter->max), where);
                 snprintf(where, sizeof where, "%s has no record whose %s has %s at another value off its default", descriptor->name, builder->name, parameter->name);
                 EXPECT_TRUE_MSG(has_record_built_off_its_ends(f, p, parameter), where);
             }

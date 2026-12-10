@@ -885,8 +885,8 @@ int xtract_lpcc(xtract_context *ctx, const double *data, const ptrdiff_t N, cons
         return XTRACT_ARGUMENT_ERROR;
 
     order = N - 1;
-    cep_length = *(const int *)argv;
-    if (cep_length <= 0)
+    cep_length = *(const ptrdiff_t *)argv;
+    if (!xtract_is_in_range(cep_length, 1, XTRACT_MAX_LENGTH))
         return XTRACT_ARGUMENT_ERROR;
 
     memset(result, 0, cep_length * sizeof(double));
@@ -918,7 +918,7 @@ int xtract_lpcc(xtract_context *ctx, const double *data, const ptrdiff_t N, cons
 static const int subband_features[] = {
     XTRACT_MEAN, XTRACT_RMS_AMPLITUDE, XTRACT_HIGHEST_VALUE, XTRACT_SUM};
 
-static int is_subband_feature(const int feature)
+static int is_subband_feature(const ptrdiff_t feature)
 {
     size_t i;
 
@@ -933,23 +933,21 @@ static int is_subband_feature(const int feature)
 
 int xtract_subbands(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    ptrdiff_t n, bw, nbands, start, lower;
-    int scale;
+    ptrdiff_t n, bw, nbands, scale, start, lower;
     int xtract_func, rv;
-    int *argi;
+    const ptrdiff_t *args;
 
     if (argv == NULL || N < 1)
         return XTRACT_ARGUMENT_ERROR;
 
-    argi = (int *)argv;
+    args = (const ptrdiff_t *)argv;
+    nbands = args[1];
+    scale = args[2];
+    start = args[3];
 
-    xtract_func = argi[0];
-    nbands = argi[1];
-    scale = argi[2];
-    start = argi[3];
-
-    if (!is_subband_feature(xtract_func) || nbands < 1 || !xtract_is_in_range(start, 0, N - 1))
+    if (!is_subband_feature(args[0]) || !xtract_is_in_range(nbands, 1, XTRACT_MAX_LENGTH) || !xtract_is_in_range(start, 0, N - 1))
         return XTRACT_ARGUMENT_ERROR;
+    xtract_func = (int)args[0];
 
     if (scale == XTRACT_LINEAR_SUBBANDS)
         bw = (N - start) / nbands;
@@ -1001,7 +999,7 @@ static ptrdiff_t moving_window(const ptrdiff_t N, const void *argv, const int mi
     if (argv == NULL)
         return 0;
 
-    window = *(const int *)argv;
+    window = *(const ptrdiff_t *)argv;
 
     if (!xtract_is_in_range(window, min_window, N))
         return 0;
@@ -1063,7 +1061,7 @@ int xtract_moving_standard_deviation(xtract_context *ctx, const double *data, co
     if (rv != XTRACT_SUCCESS)
         return rv;
 
-    window = *(const int *)argv;
+    window = *(const ptrdiff_t *)argv;
 
     for (n = 0; n <= N - window; n++)
         result[n] = sqrt(result[n]);
@@ -1388,8 +1386,8 @@ int xtract_histogram(xtract_context *ctx, const double *data, const ptrdiff_t N,
     if (N < 1 || argv == NULL)
         return XTRACT_ARGUMENT_ERROR;
 
-    levels = *(const int *)argv;
-    if (levels < 1)
+    levels = *(const ptrdiff_t *)argv;
+    if (!xtract_is_in_range(levels, 1, XTRACT_MAX_LENGTH))
         return XTRACT_ARGUMENT_ERROR;
 
     for (n = 0; n < N; n++)
@@ -1400,7 +1398,7 @@ int xtract_histogram(xtract_context *ctx, const double *data, const ptrdiff_t N,
 
     memset(result, 0, (size_t)levels * sizeof(double));
     for (n = 0; n < N; n++)
-        result[(int)data[n]] += 1.0;
+        result[(ptrdiff_t)data[n]] += 1.0;
     for (n = 0; n < levels; n++)
         result[n] /= N;
 

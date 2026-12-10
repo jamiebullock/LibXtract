@@ -39,4 +39,10 @@ long long xtract_rule_kernel_size(const void *kernel);
 long long xtract_rule_window_length(const void *window);
 long long xtract_rule_capacity(const void *state);
 
+/* Whether an argument that a rule reads lies in its range, which for an
+ * argument of type XTRACT_FLOAT also needs it to be a whole number. A rule
+ * tests each whole argument it reads this way before its arithmetic */
+int xtract_rule_is_in(const long long value, const long long min, const long long max);
+int xtract_rule_is_whole_in(const double value, const long long min, const long long max);
+
 #endif
