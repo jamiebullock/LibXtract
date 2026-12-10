@@ -15,8 +15,10 @@ and keep their upstream licence and style. None of them is covered by
 - Version: the package dated 2006-12-28. It has no version number
 - Revision: `fft.tgz` with SHA-256
   `52bb637c70b971958ec79c9c8752b1df5ff0218a4db4510e60826e0cb79b5296`.
-  `fftsg.c` differs from the file in that archive in white space only.
-  `fftsg.h` is this project's declaration of its functions
+  `fftsg.c` differs from the file in that archive in white space, in its
+  lengths, indices and bit-reversal work area, which are `ptrdiff_t` in place
+  of `int`, and in including `fftsg.h`. `fftsg.h` is this project's
+  declaration of its functions
 - Licence: Ooura's terms, quoted under Obligations. No SPDX identifier
 - Copyright: Copyright(C) 1996-2001 Takuya OOURA
 - Used for: the FFT

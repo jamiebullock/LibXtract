@@ -6,23 +6,23 @@
 
 #include "ooura/fftsg.h"
 
-void rdft(int n, int isgn, double *a, int *ip, double *w)
+void rdft(ptrdiff_t n, int isgn, double *a, ptrdiff_t *ip, double *w)
 {
     __CPROVER_havoc_object(a);
 }
 
-void dfct(int n, double *a, double *t, int *ip, double *w)
+void dfct(ptrdiff_t n, double *a, double *t, ptrdiff_t *ip, double *w)
 {
     __CPROVER_havoc_object(a);
 }
 
-void makewt(int nw, int *ip, double *w)
+void makewt(ptrdiff_t nw, ptrdiff_t *ip, double *w)
 {
     __CPROVER_havoc_object(ip);
     __CPROVER_havoc_object(w);
 }
 
-void makect(int nc, int *ip, double *c)
+void makect(ptrdiff_t nc, ptrdiff_t *ip, double *c)
 {
     __CPROVER_havoc_object(ip);
     __CPROVER_havoc_object(c);

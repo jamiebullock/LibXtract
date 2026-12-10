@@ -29,6 +29,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <type_traits>
 #include <vector>
 
 /* The most a correctly rounded result differs from the exact one, relatively */
@@ -62,8 +63,12 @@ struct carried
     carried(double v) : value(v), bound(0)
     {
     }
-    carried(int v) : value(v), bound(0)
+    /* A whole number, which the bound of 0 takes to be exact as a double */
+    template <typename T, typename std::enable_if<std::is_integral<T>::value, int>::type = 0>
+    carried(T v) : value((double)v), bound(0)
     {
+        if (!(std::fabs(value) <= 9007199254740992.0))
+            fail("a whole number is not exact as a double");
     }
     carried(double v, double b) : value(v), bound(b)
     {
@@ -202,7 +207,7 @@ static bool is_zero(const carried &x)
 struct tables
 {
     int limit;
-    std::vector<int> bit_reversal;
+    std::vector<ptrdiff_t> bit_reversal;
     std::vector<carried> cosines;
 };
 
