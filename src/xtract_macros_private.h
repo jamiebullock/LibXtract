@@ -11,6 +11,7 @@
 
 #include <math.h>
 #include <stddef.h>
+#include <stdint.h>
 #include <stdio.h>
 
 #define XTRACT_SQ(a) ((a) * (a))
@@ -71,6 +72,18 @@ static inline double xtract_dct_cosine(const ptrdiff_t n, const ptrdiff_t m, con
 static inline int xtract_argv_int(double v)
 {
     return (v >= -2147483648.0 && v < 2147483648.0) ? (int)v : 0;
+}
+
+/* Whether value is a whole number that a ptrdiff_t holds, which is then
+ * written to *whole. PTRDIFF_MIN is a power of two, so both bounds are exact
+ * in double, and NaN fails the first test */
+static inline int xtract_whole_length(const double value, ptrdiff_t *whole)
+{
+    if (!(value >= (double)PTRDIFF_MIN && value < -(double)PTRDIFF_MIN) || value != (double)(ptrdiff_t)value)
+        return 0;
+    *whole = (ptrdiff_t)value;
+
+    return 1;
 }
 
 /* Whether count spans of span elements fit in room elements, tested without

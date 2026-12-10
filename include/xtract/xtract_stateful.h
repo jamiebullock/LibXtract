@@ -31,10 +31,10 @@ extern "C"
 
     /** \brief Allocate the state of one stream of values for xtract_last_n()
      *
-     * \param capacity: the N that xtract_last_n() will be called with
-     * \return a pointer to the new state, or NULL if memory cannot be allocated
+     * \param capacity: the N that xtract_last_n() will be called with, from 1 to XTRACT_MAX_LENGTH
+     * \return a pointer to the new state, or NULL if capacity is out of range or memory cannot be allocated
      */
-    xtract_last_n_state *xtract_last_n_state_new(size_t capacity);
+    xtract_last_n_state *xtract_last_n_state_new(const ptrdiff_t capacity);
 
     /** \brief Free a state allocated by xtract_last_n_state_new()
      *

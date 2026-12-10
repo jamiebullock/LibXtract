@@ -104,7 +104,7 @@ static const double SR = 44100.0;
 static xtract_filterbank *mel;
 static xtract_filterbank *gammatone;
 static xtract_cqt_kernel *cqt;
-static int bark_limits[XTRACT_BARK_BANDS];
+static ptrdiff_t bark_limits[XTRACT_BARK_BANDS];
 static xtract_window *window;
 static xtract_last_n_state *last_n;
 static xtract_context *ctx;

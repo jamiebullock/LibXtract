@@ -185,7 +185,7 @@ static const xtract_argument_descriptor_t parameters_init_bark[] = {
     {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
     {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
 };
-static const xtract_builder_descriptor_t builder_init_bark = {"init_bark", XTRACT_INTARRAY, XTRACT_FALSE, 2, parameters_init_bark, "sample_rate > 0.0 && floor(20500.0 / sample_rate * real(transform_size) + 0.5) <= 2147483647.0", xtract_build_init_bark, xtract_release_init_bark};
+static const xtract_builder_descriptor_t builder_init_bark = {"init_bark", XTRACT_INTARRAY, XTRACT_FALSE, 2, parameters_init_bark, "sample_rate > 0.0 && floor(20500.0 / sample_rate * real(transform_size) + 0.5) <= real(XTRACT_MAX_LENGTH)", xtract_build_init_bark, xtract_release_init_bark};
 
 static const xtract_argument_descriptor_t parameters_init_window[] = {
     {.name = "length", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_LENGTH},

@@ -35,8 +35,9 @@ UTEST(context, is_created_and_freed_at_any_size_from_zero)
 UTEST(context, is_not_created_for_a_size_out_of_range)
 {
     ASSERT_TRUE(xtract_context_new(-1) == NULL);
-    ASSERT_TRUE(xtract_context_new(INT_MAX / 2 + 1) == NULL);
-    ASSERT_TRUE(xtract_context_new(INT_MAX) == NULL);
+    ASSERT_TRUE(xtract_context_new(PTRDIFF_MIN) == NULL);
+    ASSERT_TRUE(xtract_context_new(XTRACT_MAX_LENGTH + 1) == NULL);
+    ASSERT_TRUE(xtract_context_new(PTRDIFF_MAX) == NULL);
 }
 
 UTEST(context, deleting_no_context_does_nothing)
@@ -180,8 +181,8 @@ UTEST(context, wavelet_f0_holds_no_scratch_after_a_caller_left_room_for_only_par
 
 UTEST(context, serves_transforms_up_to_the_power_of_two_at_or_above_twice_its_size)
 {
-    static const int sizes[] = {0, 1, 2, 3, 4, 5, 7, 8, 9, 1000, 1024, 1025};
-    static const int limits[] = {0, 0, 4, 8, 8, 16, 16, 16, 32, 2048, 2048, 4096};
+    static const ptrdiff_t sizes[] = {0, 1, 2, 3, 4, 5, 7, 8, 9, 1000, 1024, 1025};
+    static const ptrdiff_t limits[] = {0, 0, 4, 8, 8, 16, 16, 16, 32, 2048, 2048, 4096};
     xtract_context *ctx;
     size_t i;
 

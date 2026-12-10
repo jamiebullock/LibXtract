@@ -15,9 +15,9 @@
 
 #include "xtract_window_private.h"
 
-void gauss(double *window, const int N, const double sd)
+void gauss(double *window, const ptrdiff_t N, const double sd)
 {
-    int n;
+    ptrdiff_t n;
     const double M = N - 1;
     double num,
         den,
@@ -34,54 +34,54 @@ void gauss(double *window, const int N, const double sd)
     }
 }
 
-void hamming(double *window, const int N)
+void hamming(double *window, const ptrdiff_t N)
 {
-    int n;
+    ptrdiff_t n;
     const double M = N - 1;
 
     for (n = 0; n < N; n++)
         window[n] = 0.54 - 0.46 * cos(2.0 * M_PI * (double)n / M);
 }
 
-void hann(double *window, const int N)
+void hann(double *window, const ptrdiff_t N)
 {
-    int n;
+    ptrdiff_t n;
     const double M = N - 1;
 
     for (n = 0; n < N; n++)
         window[n] = 0.5 * (1.0 - cos(2.0 * M_PI * (double)n / M));
 }
 
-void bartlett(double *window, const int N)
+void bartlett(double *window, const ptrdiff_t N)
 {
-    int n;
+    ptrdiff_t n;
     const double M = N - 1;
 
     for (n = 0; n < N; n++)
         window[n] = 2.0 / M * (M / 2.0 - fabs(n - M / 2.0));
 }
 
-void triangular(double *window, const int N)
+void triangular(double *window, const ptrdiff_t N)
 {
-    int n;
+    ptrdiff_t n;
     const double M = N - 1;
 
     for (n = 0; n < N; n++)
         window[n] = 2.0 / N * (N / 2.0 - fabs(n - M / 2.0));
 }
 
-void bartlett_hann(double *window, const int N)
+void bartlett_hann(double *window, const ptrdiff_t N)
 {
-    int n;
+    ptrdiff_t n;
     const double M = N - 1;
 
     for (n = 0; n < N; n++)
         window[n] = 0.62 - 0.48 * fabs(n / M - 0.5) - 0.38 * cos(2.0 * M_PI * (double)n / M);
 }
 
-void blackman(double *window, const int N)
+void blackman(double *window, const ptrdiff_t N)
 {
-    int n;
+    ptrdiff_t n;
     const double M = N - 1,
                  a0 = 0.42,
                  a1 = 0.5,
@@ -116,9 +116,9 @@ static double bessel_i0(const double x)
     return sum;
 }
 
-void kaiser(double *window, const int N, const double alpha)
+void kaiser(double *window, const ptrdiff_t N, const double alpha)
 {
-    int n;
+    ptrdiff_t n;
     const double M = N - 1;
     double num;
 
@@ -129,9 +129,9 @@ void kaiser(double *window, const int N, const double alpha)
     }
 }
 
-void blackman_harris(double *window, const int N)
+void blackman_harris(double *window, const ptrdiff_t N)
 {
-    int n;
+    ptrdiff_t n;
     const double M = N - 1,
                  a0 = 0.35875,
                  a1 = 0.48829,

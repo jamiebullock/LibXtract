@@ -119,7 +119,7 @@ extern "C"
         XTRACT_FILTERBANK,
         XTRACT_CQT_KERNEL,
         XTRACT_LAST_N_STATE,
-        XTRACT_INTARRAY, /* an array of ints that a function of the library fills */
+        XTRACT_INTARRAY, /* an array of ptrdiff_t that a function of the library fills */
         XTRACT_WINDOW,
         XTRACT_DCT_TABLE
     } xtract_type_t;
@@ -469,7 +469,7 @@ extern "C"
      * \param n_filters: the number of filters, at least 2
      * \return a pointer to the filterbank, or NULL if an argument is out of range or allocation fails
      */
-    xtract_filterbank *xtract_init_mfcc(const int N, const double sr, const int style, const double freq_min, const double freq_max, const int n_filters);
+    xtract_filterbank *xtract_init_mfcc(const ptrdiff_t N, const double sr, const int style, const double freq_min, const double freq_max, const ptrdiff_t n_filters);
 
     /** \brief Build a gammatone filterbank
      *
@@ -482,7 +482,7 @@ extern "C"
      * \param n_filters: the number of filters, at least 2
      * \return a pointer to the filterbank, or NULL if an argument is out of range or allocation fails
      */
-    xtract_filterbank *xtract_init_gfcc(const int N, const double sr, const double freq_min, const double freq_max, const int n_filters);
+    xtract_filterbank *xtract_init_gfcc(const ptrdiff_t N, const double sr, const double freq_min, const double freq_max, const ptrdiff_t n_filters);
 
     /** \brief Build a filterbank from the gains of the caller's own filters
      *
@@ -491,7 +491,7 @@ extern "C"
      * \param *gains: a pointer to an array of n_filters * (N / 2) doubles, which is copied: the gain of the first filter at each of the N / 2 bins of the transform from DC upward, then the gains of the second filter, and so on
      * \return a pointer to the filterbank, or NULL if an argument is out of range or allocation fails
      */
-    xtract_filterbank *xtract_init_filterbank(const int N, const int n_filters, const double *gains);
+    xtract_filterbank *xtract_init_filterbank(const ptrdiff_t N, const ptrdiff_t n_filters, const double *gains);
 
     /** \brief Free a filterbank as allocated by xtract_init_mfcc(), xtract_init_gfcc() or xtract_init_filterbank()
      *
@@ -503,14 +503,14 @@ extern "C"
      *
      * There are XTRACT_BARK_BANDS bands. Their edges are the Bark band edges from 0 Hz to 15500 Hz as Smith and Abel (1999) give them, with the edge at 20500 Hz that they add above the 24 critical bands of Zwicker (1961), whose first band starts at 20 Hz. The last two bands run from 15500 Hz to 20500 Hz and from 20500 Hz to the Nyquist frequency
      *
-     * A pointer to an array of XTRACT_BARK_BANDS ints must be passed in, and is populated with the bin number at which each band starts, on the bin grid of an N-point transform with DC at bin 0. The spectrum these limits are applied to by xtract_bark_coefficients() therefore has N / 2 elements, element k being bin k
+     * A pointer to an array of XTRACT_BARK_BANDS ptrdiff_t must be passed in, and is populated with the bin number at which each band starts, on the bin grid of an N-point transform with DC at bin 0. The spectrum these limits are applied to by xtract_bark_coefficients() therefore has N / 2 elements, element k being bin k
      *
      * \param N: the size of the transform the band limits will be applied to, at least 2
      * \param sr: the sample rate in Hz, finite and above 0
-     * \param *band_limits: a pointer to an array of XTRACT_BARK_BANDS ints
-     * \return XTRACT_SUCCESS, or XTRACT_ARGUMENT_ERROR, with the array left untouched, if an argument is out of range or the highest band would start above bin INT_MAX
+     * \param *band_limits: a pointer to an array of XTRACT_BARK_BANDS ptrdiff_t
+     * \return XTRACT_SUCCESS, or XTRACT_ARGUMENT_ERROR, with the array left untouched, if an argument is out of range or the highest band would start above bin XTRACT_MAX_LENGTH
      */
-    int xtract_init_bark(int N, double sr, int *band_limits);
+    int xtract_init_bark(const ptrdiff_t N, const double sr, ptrdiff_t *band_limits);
 
     /** \brief The window that xtract_windowed() applies, built by xtract_init_window() and freed by xtract_free_window() */
     typedef struct xtract_window_ xtract_window;
@@ -523,14 +523,14 @@ extern "C"
      * \param type: the type of the window as given in the enumeration xtract_window_types_
      * \return a pointer to the window, or NULL if an argument is out of range or allocation fails
      */
-    xtract_window *xtract_init_window(const int N, const int type);
+    xtract_window *xtract_init_window(const ptrdiff_t N, const int type);
 
     /** \brief Get the number of values of a window
      *
      * \param *window: a pointer to a window as allocated by xtract_init_window()
      * \return N, the size the window was made for
      */
-    int xtract_window_length(const xtract_window *window);
+    ptrdiff_t xtract_window_length(const xtract_window *window);
 
     /** \brief Get the values of a window
      *
@@ -553,7 +553,7 @@ extern "C"
      * \param N: the transform size
      * \return a pointer to the table, or NULL if N <= 0 or allocation fails
      */
-    xtract_dct_table *xtract_init_dct(const int N);
+    xtract_dct_table *xtract_init_dct(const ptrdiff_t N);
 
     /** \brief Free a table as allocated by xtract_init_dct()
      *
@@ -576,7 +576,7 @@ extern "C"
      * \param threshold: the fraction of a band's largest kernel coefficient below which its coefficients are left out, from 0 to 1; 0.01 is usual and 0 keeps every coefficient
      * \return a pointer to the kernel, or NULL if an argument is out of range or allocation fails
      */
-    xtract_cqt_kernel *xtract_init_cqt(const int N, const double sr, const double fmin, const int bins_per_octave, const int n_bins, const double threshold);
+    xtract_cqt_kernel *xtract_init_cqt(const ptrdiff_t N, const double sr, const double fmin, const ptrdiff_t bins_per_octave, const ptrdiff_t n_bins, const double threshold);
 
     /** \brief Free a kernel as allocated by xtract_init_cqt()
      *

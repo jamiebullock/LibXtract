@@ -15,10 +15,10 @@
  */
 struct xtract_cqt_kernel_
 {
-    int N;
-    int n_bins;
-    int *first;
-    int *bin;
+    ptrdiff_t N;
+    ptrdiff_t n_bins;
+    ptrdiff_t *first;
+    ptrdiff_t *bin;
     double *real;
     double *imag;
     double *frequencies;

@@ -2110,13 +2110,13 @@ UTEST(vector, init_bark_band_limits_are_rounded)
      * nearest bin (round-half-up), not truncation. These expected limits are
      * pinned for two representative sr/N pairs so the conversion can't silently
      * regress to truncation, which would shift energy between adjacent bands. */
-    static const int expected_1024_44100[XTRACT_BARK_BANDS] = {
+    static const ptrdiff_t expected_1024_44100[XTRACT_BARK_BANDS] = {
         0, 2, 5, 7, 9, 12, 15, 18, 21, 25, 29, 34, 40, 46, 54,
         63, 73, 86, 102, 123, 149, 179, 221, 279, 360, 476};
-    static const int expected_2048_48000[XTRACT_BARK_BANDS] = {
+    static const ptrdiff_t expected_2048_48000[XTRACT_BARK_BANDS] = {
         0, 4, 9, 13, 17, 22, 27, 33, 39, 46, 54, 63, 73, 85, 99,
         115, 134, 158, 188, 226, 273, 329, 405, 512, 661, 875};
-    int band_limits[XTRACT_BARK_BANDS];
+    ptrdiff_t band_limits[XTRACT_BARK_BANDS];
     int i;
 
     xtract_init_bark(1024, 44100.0, band_limits);
@@ -2130,7 +2130,7 @@ UTEST(vector, init_bark_band_limits_are_rounded)
 
 UTEST(vector, init_bark_rejects_a_transform_size_below_2)
 {
-    int band_limits[XTRACT_BARK_BANDS];
+    ptrdiff_t band_limits[XTRACT_BARK_BANDS];
 
     band_limits[XTRACT_BARK_BANDS - 1] = -7;
     ASSERT_EQ(xtract_init_bark(1, 44100.0, band_limits), XTRACT_ARGUMENT_ERROR);
@@ -2143,7 +2143,7 @@ UTEST(vector, init_bark_rejects_a_transform_size_below_2)
 
 UTEST(vector, init_bark_rejects_a_sample_rate_that_is_not_finite_and_above_0)
 {
-    int band_limits[XTRACT_BARK_BANDS];
+    ptrdiff_t band_limits[XTRACT_BARK_BANDS];
 
     band_limits[0] = -7;
     ASSERT_EQ(xtract_init_bark(1024, 0.0, band_limits), XTRACT_ARGUMENT_ERROR);
@@ -2153,20 +2153,22 @@ UTEST(vector, init_bark_rejects_a_sample_rate_that_is_not_finite_and_above_0)
     ASSERT_EQ(band_limits[0], -7);
 }
 
-UTEST(vector, init_bark_rejects_a_sample_rate_too_low_for_the_highest_limit_to_be_an_int)
+UTEST(vector, init_bark_rejects_a_sample_rate_too_low_for_the_highest_limit_to_be_a_length)
 {
-    /* The highest band starts at 20500 Hz, which is bin 20500 / sr * N. */
-    const double rate_for_bin_int_max = 2.0 * 20500.0 / INT_MAX;
-    const double rate_for_the_bin_above = 2.0 * 20500.0 / 2147483648.0;
-    int band_limits[XTRACT_BARK_BANDS];
+    /* The highest band starts at 20500 Hz, which is bin 20500 / sr * N. The
+     * limit is compared with XTRACT_MAX_LENGTH as a double */
+    const double largest = (double)XTRACT_MAX_LENGTH;
+    const double rate_for_the_largest_bin = 2.0 * 20500.0 / largest;
+    const double rate_for_twice_that_bin = 2.0 * 20500.0 / (2.0 * largest);
+    ptrdiff_t band_limits[XTRACT_BARK_BANDS];
 
     band_limits[0] = -7;
-    ASSERT_EQ(xtract_init_bark(2, rate_for_the_bin_above, band_limits), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(xtract_init_bark(2, rate_for_twice_that_bin, band_limits), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(xtract_init_bark(1024, DBL_MIN, band_limits), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(band_limits[0], -7);
-    ASSERT_EQ(xtract_init_bark(2, rate_for_bin_int_max, band_limits), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_init_bark(2, rate_for_the_largest_bin, band_limits), XTRACT_SUCCESS);
     ASSERT_EQ(band_limits[0], 0);
-    ASSERT_EQ(band_limits[XTRACT_BARK_BANDS - 1], INT_MAX);
+    ASSERT_EQ((double)band_limits[XTRACT_BARK_BANDS - 1], largest);
 }
 
 /* ===== xtract_bark_coefficients ===== */
@@ -2190,7 +2192,7 @@ UTEST(vector, bark_coefficients_sum_the_bins_of_a_spectrum)
     double signal[BARK_N];
     double spectrum[BARK_N];
     double argv[3];
-    int band_limits[XTRACT_BARK_BANDS];
+    ptrdiff_t band_limits[XTRACT_BARK_BANDS];
     double result[XTRACT_BARK_BANDS];
     double expected[XTRACT_BARK_BANDS] = {0.0};
     xtract_context *ctx = xtract_context_new(BARK_N);
@@ -3599,7 +3601,7 @@ UTEST(vector, bark_coefficients_reject_an_empty_input_and_negative_or_unordered_
 {
     double data[8] = {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
     double result[XTRACT_BARK_BANDS];
-    int limits[XTRACT_BARK_BANDS];
+    ptrdiff_t limits[XTRACT_BARK_BANDS];
     int i;
 
     for (i = 0; i < XTRACT_BARK_BANDS; i++)

@@ -35,7 +35,7 @@ void xtract_context_delete(xtract_context *ctx);
 
 void verify_context_of_any_size(void)
 {
-    context_delete_as_compiled(context_new_as_compiled(nondet_int()));
+    context_delete_as_compiled(context_new_as_compiled(nondet_ptrdiff()));
 }
 
 static xtract_context *nondet_context(void)

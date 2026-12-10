@@ -693,6 +693,18 @@ UTEST(stateful, last_n_rejects_a_null_state_or_an_empty_input_and_reports_a_size
     xtract_last_n_state_delete(state);
 }
 
+UTEST(stateful, last_n_state_is_not_made_for_a_capacity_out_of_range)
+{
+    xtract_last_n_state *one = xtract_last_n_state_new(1);
+
+    ASSERT_TRUE(one != NULL);
+    xtract_last_n_state_delete(one);
+    ASSERT_TRUE(xtract_last_n_state_new(0) == NULL);
+    ASSERT_TRUE(xtract_last_n_state_new(-1) == NULL);
+    ASSERT_TRUE(xtract_last_n_state_new(PTRDIFF_MIN) == NULL);
+    ASSERT_TRUE(xtract_last_n_state_new(XTRACT_MAX_LENGTH + 1) == NULL);
+}
+
 UTEST(stateful, last_n_keeps_the_values_of_each_stream_in_its_own_state)
 {
     xtract_last_n_state *first = xtract_last_n_state_new(3);

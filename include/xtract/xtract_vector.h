@@ -217,7 +217,7 @@ extern "C"
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of spectral coefficients, the first half of the array pointed to by *result from xtract_magnitude_spectrum(), so that element k is bin k as the band limits expect
      * \param N: the number of coefficients, half the transform size the band limits were initialised with, at least 1
-     * \param *argv: a pointer to an array of XTRACT_BARK_BANDS ints representing the limits of each bark band, obtained by calling xtract_init_bark() with the transform size; each limit must be at least 0 and no lower than the one before it
+     * \param *argv: a pointer to an array of XTRACT_BARK_BANDS ptrdiff_t representing the limits of each bark band, obtained by calling xtract_init_bark() with the transform size; each limit must be at least 0 and no lower than the one before it
      * \param *result: a pointer to an array of XTRACT_BARK_BANDS doubles containing the resultant bark coefficients, the sum of the coefficients in each band
      *
      * The limits array pointed to by *argv must be obtained by first calling xtract_init_bark

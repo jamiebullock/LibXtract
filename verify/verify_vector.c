@@ -174,20 +174,20 @@ void verify_windowed(void)
     free(result);
 }
 
-static xtract_cqt_kernel *nondet_cqt_kernel(const int N)
+static xtract_cqt_kernel *nondet_cqt_kernel(const ptrdiff_t N)
 {
     xtract_cqt_kernel *kernel = (xtract_cqt_kernel *)malloc(sizeof(xtract_cqt_kernel));
-    int band, e, total;
+    ptrdiff_t band, e, total;
 
     __CPROVER_assume(kernel != NULL);
     kernel->N = nondet_bool() ? N : nondet_length();
     kernel->n_bins = VERIFY_MAX_BANDS;
-    kernel->first = nondet_ints(kernel->n_bins + 1);
+    kernel->first = nondet_indices(kernel->n_bins + 1);
     kernel->first[0] = 0;
     for (band = 0; band < kernel->n_bins; band++)
         kernel->first[band + 1] = kernel->first[band] + nondet_between(0, VERIFY_MAX_BAND_ENTRIES);
     total = kernel->first[kernel->n_bins];
-    kernel->bin = nondet_ints(total);
+    kernel->bin = nondet_indices(total);
     for (e = 0; e < total; e++)
         kernel->bin[e] = kernel->N >= 2 ? nondet_between(0, kernel->N / 2 - 1) : 0;
     kernel->real = nondet_doubles(total);
@@ -229,7 +229,7 @@ void verify_bark_coefficients(void)
 {
     const ptrdiff_t N = nondet_length();
     double *data = nondet_doubles(N);
-    int *limits = nondet_ints(XTRACT_BARK_BANDS);
+    ptrdiff_t *limits = nondet_indices(XTRACT_BARK_BANDS);
     double *result = nondet_doubles(XTRACT_BARK_BANDS);
 
     (void)xtract_bark_coefficients(NULL, data, N, nondet_argv(limits), result);

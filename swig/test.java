@@ -89,6 +89,37 @@ public class test {
         coefficients.delete();
         energy.delete();
 
+        System.out.println("Computing bark coefficients...");
+
+        /* At 8000 Hz an 8-point transform puts the highest band at bin 21,
+         * and the bands share out the 4 bins of the spectrum */
+        int bands = xtract.XTRACT_BARK_BANDS;
+        ptrdiffArray limits = new ptrdiffArray(bands);
+        doubleArray barkSpectrum = new doubleArray(4);
+        doubleArray bark = new doubleArray(bands);
+        for (int i = 0; i < 4; i++) {
+            barkSpectrum.setitem(i, 1.0);
+        }
+        int built = xtract.xtract_init_bark(8, 8000.0, limits.cast());
+        int summed = xtract.xtract_bark_coefficients(null, barkSpectrum.cast(), 4,
+                xtract.ptrdiffa_to_voidp(limits.cast()), bark.cast());
+        double total = 0.0;
+        for (int i = 0; i < bands; i++) {
+            total += bark.getitem(i);
+        }
+
+        System.out.printf("The highest band starts at bin %d and the bands hold %.1f%n", limits.getitem(bands - 1), total);
+
+        if (built != xtract_return_codes_.XTRACT_SUCCESS.swigValue()
+                || summed != xtract_return_codes_.XTRACT_SUCCESS.swigValue()
+                || limits.getitem(bands - 1) != 21 || total != 4.0) {
+            System.exit(1);
+        }
+
+        limits.delete();
+        barkSpectrum.delete();
+        bark.delete();
+
         System.out.println("Applying a window...");
 
         SWIGTYPE_p_xtract_window_ window = xtract.xtract_init_window(4, xtract_window_types_.XTRACT_HANN.swigValue());

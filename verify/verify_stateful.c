@@ -14,13 +14,13 @@
 void verify_last_n(void)
 {
     const ptrdiff_t N = nondet_length();
-    const int capacity = nondet_length();
+    const ptrdiff_t capacity = nondet_length();
     double *data = nondet_doubles(N);
     double *result = nondet_doubles(N);
     xtract_last_n_state *state = NULL;
 
     if (nondet_bool())
-        state = xtract_last_n_state_new((size_t)capacity);
+        state = xtract_last_n_state_new(capacity);
 
     (void)xtract_last_n(NULL, data, N, state, result);
     (void)xtract_last_n(NULL, data, N, state, result);

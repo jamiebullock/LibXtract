@@ -576,12 +576,14 @@ int xtract_asdf(xtract_context *ctx, const double *data, const ptrdiff_t N, cons
 
 int xtract_bark_coefficients(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    int *limits, band, n;
+    const ptrdiff_t *limits;
+    ptrdiff_t n;
+    int band;
 
     if (N < 1 || argv == NULL)
         return XTRACT_ARGUMENT_ERROR;
 
-    limits = (int *)argv;
+    limits = (const ptrdiff_t *)argv;
 
     if (limits[0] < 0)
         return XTRACT_ARGUMENT_ERROR;

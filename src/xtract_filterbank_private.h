@@ -17,14 +17,14 @@
  */
 struct xtract_filterbank_
 {
-    int N;
-    int n_filters;
+    ptrdiff_t N;
+    ptrdiff_t n_filters;
     double *gains;
     xtract_dct_table *dct_table;
 };
 
 /** \brief The number of bins each filter has a gain for */
-static inline int xtract_filterbank_bins(const xtract_filterbank *filterbank)
+static inline ptrdiff_t xtract_filterbank_bins(const xtract_filterbank *filterbank)
 {
     return filterbank->N >> 1;
 }
