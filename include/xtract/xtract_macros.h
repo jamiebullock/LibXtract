@@ -18,9 +18,10 @@ extern "C"
 #include <stddef.h>
 #include <stdint.h>
 
-/** \brief The largest N a feature takes: the number of doubles in an array
- * of PTRDIFF_MAX bytes, the longest the platform can index */
-#define XTRACT_MAX_LENGTH (PTRDIFF_MAX / (ptrdiff_t)sizeof(double))
+/** \brief The largest N a feature takes: the largest power of two below the
+ * number of doubles in an array of PTRDIFF_MAX bytes, the longest the platform
+ * can index. As a power of two it is exact as a double */
+#define XTRACT_MAX_LENGTH (PTRDIFF_MAX / (ptrdiff_t)sizeof(double) / 2 + 1)
 
 #define XTRACT_BARK_BANDS 26
 #define XTRACT_PITCH_CLASSES 12

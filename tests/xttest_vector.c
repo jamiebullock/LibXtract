@@ -2168,7 +2168,7 @@ UTEST(vector, init_bark_rejects_a_sample_rate_too_low_for_the_highest_limit_to_b
     ASSERT_EQ(band_limits[0], -7);
     ASSERT_EQ(xtract_init_bark(2, rate_for_the_largest_bin, band_limits), XTRACT_SUCCESS);
     ASSERT_EQ(band_limits[0], 0);
-    ASSERT_EQ((double)band_limits[XTRACT_BARK_BANDS - 1], largest);
+    ASSERT_EQ(band_limits[XTRACT_BARK_BANDS - 1], XTRACT_MAX_LENGTH);
 }
 
 /* ===== xtract_bark_coefficients ===== */
