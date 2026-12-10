@@ -20,8 +20,14 @@
  * use it when the expected value is zero (where a relative tolerance collapses).
  */
 
-#define CHECK_REL(a, b, eps) \
-    ASSERT_NEAR((double)(a), (double)(b), (eps) * fmax(fabs((double)(a)), fabs((double)(b))))
+/* An infinite value and a finite one make the tolerance of CHECK_REL
+ * infinite, so it fails when exactly one of the two is infinite */
+#define CHECK_REL(a, b, eps)                                                                       \
+    do                                                                                             \
+    {                                                                                              \
+        ASSERT_EQ(isinf((double)(a)) != 0, isinf((double)(b)) != 0);                               \
+        ASSERT_NEAR((double)(a), (double)(b), (eps) * fmax(fabs((double)(a)), fabs((double)(b)))); \
+    } while (0)
 
 #define CHECK_NEAR(a, b, eps) \
     ASSERT_NEAR((double)(a), (double)(b), (double)(eps))
