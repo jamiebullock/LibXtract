@@ -86,6 +86,14 @@ static inline int xtract_whole_length(const double value, ptrdiff_t *whole)
     return 1;
 }
 
+/* Whether value is from least to most. Every range of a whole-number argument
+ * or size is tested with it, so that a test at either end of any range
+ * reaches the one comparison */
+static inline int xtract_is_in_range(const ptrdiff_t value, const ptrdiff_t least, const ptrdiff_t most)
+{
+    return value >= least && value <= most;
+}
+
 /* Whether count spans of span elements fit in room elements, tested without
  * forming the product, which can overflow */
 static inline int xtract_spans_fit(ptrdiff_t room, const ptrdiff_t span, size_t count)

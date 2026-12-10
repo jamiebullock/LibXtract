@@ -948,7 +948,7 @@ int xtract_subbands(xtract_context *ctx, const double *data, const ptrdiff_t N, 
     scale = argi[2];
     start = argi[3];
 
-    if (!is_subband_feature(xtract_func) || nbands < 1 || start < 0 || start >= N)
+    if (!is_subband_feature(xtract_func) || nbands < 1 || !xtract_is_in_range(start, 0, N - 1))
         return XTRACT_ARGUMENT_ERROR;
 
     if (scale == XTRACT_LINEAR_SUBBANDS)
@@ -1003,7 +1003,7 @@ static ptrdiff_t moving_window(const ptrdiff_t N, const void *argv, const int mi
 
     window = *(const int *)argv;
 
-    if (window < min_window || window > N)
+    if (!xtract_is_in_range(window, min_window, N))
         return 0;
 
     return window;
@@ -1203,7 +1203,7 @@ int xtract_spectral_contrast(xtract_context *ctx, const double *data, const ptrd
 
     lowest = ((const double *)argv)[1];
     fraction = ((const double *)argv)[2];
-    if (!xtract_whole_length(((const double *)argv)[0], &bands) || bands < 1 || bands > XTRACT_MAX_LENGTH ||
+    if (!xtract_whole_length(((const double *)argv)[0], &bands) || !xtract_is_in_range(bands, 1, XTRACT_MAX_LENGTH) ||
         !isfinite(lowest) || lowest <= 0.0 || !(fraction >= 0.0 && fraction <= 1.0))
         return XTRACT_ARGUMENT_ERROR;
 

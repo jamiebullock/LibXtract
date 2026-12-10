@@ -682,7 +682,7 @@ int xtract_loudness(xtract_context *ctx, const double *data, const ptrdiff_t N, 
 
     *result = 0.0;
 
-    if (N < 1 || N > XTRACT_BARK_BANDS)
+    if (!xtract_is_in_range(N, 1, XTRACT_BARK_BANDS))
         return XTRACT_ARGUMENT_ERROR;
 
     while (n--)
@@ -1002,7 +1002,7 @@ int xtract_sharpness(xtract_context *ctx, const double *data, const ptrdiff_t N,
     temp = 0.0;
     total_loudness = 0.0;
 
-    if (N < 1 || N > XTRACT_BARK_BANDS)
+    if (!xtract_is_in_range(N, 1, XTRACT_BARK_BANDS))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
@@ -2301,7 +2301,7 @@ int xtract_time_reversal_asymmetry(xtract_context *ctx, const double *data, cons
     }
 
     lag = *(const int *)argv;
-    if (lag < 1 || lag >= N)
+    if (N < 2 || !xtract_is_in_range(lag, 1, N - 1))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
@@ -2436,7 +2436,7 @@ int xtract_higuchi_fractal_dimension(xtract_context *ctx, const double *data, co
     }
 
     k_max = *(const int *)argv;
-    if (k_max < 2 || k_max > N / 2)
+    if (!xtract_is_in_range(k_max, 2, N / 2))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
@@ -2555,7 +2555,7 @@ int xtract_permutation_entropy(xtract_context *ctx, const double *data, const pt
     args = (const int *)argv;
     order = args[0];
     delay = args[1];
-    if (order < 2 || order > 8 || delay < 1 || N < 1 || !xtract_spans_fit(N - 1, delay, (size_t)(order - 1)))
+    if (!xtract_is_in_range(order, 2, 8) || delay < 1 || N < 1 || !xtract_spans_fit(N - 1, delay, (size_t)(order - 1)))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
