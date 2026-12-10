@@ -3709,6 +3709,7 @@ UTEST(scalar, spectral_inharmonicity_is_finite_for_a_fundamental_far_below_a_pea
     double result = -1.0;
 
     ASSERT_EQ(xtract_spectral_inharmonicity(NULL, data, 2, &fund, &result), XTRACT_SUCCESS);
+    ASSERT_TRUE(isfinite(result));
     CHECK_REL(result, 2.0 / 3.0, 1e-15);
 }
 
