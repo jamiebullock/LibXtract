@@ -12,7 +12,7 @@
 /** \brief The table xtract_init_dct() builds and xtract_dct() applies: N rows of N cosines, row n holding the DCT-II basis function of index n */
 struct xtract_dct_table_
 {
-    int N;
+    ptrdiff_t N;
     double *cosines;
 };
 

@@ -17,17 +17,21 @@
 #include <float.h>
 #include <math.h>
 
-xtract_last_n_state *xtract_last_n_state_new(size_t N)
+xtract_last_n_state *xtract_last_n_state_new(const ptrdiff_t capacity)
 {
-    xtract_last_n_state *last_n_state = malloc(sizeof(xtract_last_n_state));
+    xtract_last_n_state *last_n_state;
 
+    if (capacity < 1 || capacity > XTRACT_MAX_LENGTH)
+        return NULL;
+
+    last_n_state = malloc(sizeof(xtract_last_n_state));
     if (last_n_state == NULL)
     {
         perror("could not allocate memory for xtract_last_n_state");
         return NULL;
     }
 
-    last_n_state->ringbuf = ringbuf_new(N * sizeof(double));
+    last_n_state->ringbuf = ringbuf_new((size_t)capacity * sizeof(double));
 
     if (last_n_state->ringbuf == NULL)
     {

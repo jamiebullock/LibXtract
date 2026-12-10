@@ -24,7 +24,6 @@
  * stops with an error. */
 
 #include <cfloat>
-#include <climits>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -206,26 +205,26 @@ static bool is_zero(const carried &x)
  * src/context.c builds them */
 struct tables
 {
-    int limit;
+    ptrdiff_t limit;
     std::vector<ptrdiff_t> bit_reversal;
     std::vector<carried> cosines;
 };
 
-static int transform_limit_for(int length)
+static ptrdiff_t transform_limit_for(ptrdiff_t length)
 {
-    int power = 2;
+    ptrdiff_t power = 2;
 
     if (length < 2)
         return 0;
     while (power < length)
         power *= 2;
-    return power > INT_MAX / 2 ? power : 2 * power;
+    return 2 * power;
 }
 
-static tables build_tables(int length)
+static tables build_tables(ptrdiff_t length)
 {
     tables t;
-    int root = 1;
+    ptrdiff_t root = 1;
 
     t.limit = transform_limit_for(length);
     if (t.limit == 0)
@@ -239,14 +238,14 @@ static tables build_tables(int length)
     return t;
 }
 
-static void transform(tables &t, int n, int direction, carried *values)
+static void transform(tables &t, ptrdiff_t n, int direction, carried *values)
 {
     if (n > t.limit)
         fail("a transform is longer than the context allows");
     rdft(n, direction, values, t.bit_reversal.data(), t.cosines.data());
 }
 
-static void cosine_transform(tables &t, int n, carried *values, carried *work)
+static void cosine_transform(tables &t, ptrdiff_t n, carried *values, carried *work)
 {
     if (n > t.limit / 2)
         fail("a cosine transform is longer than the context allows");

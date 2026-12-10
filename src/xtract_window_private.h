@@ -13,7 +13,7 @@
 /** \brief The window xtract_init_window() builds and xtract_windowed() applies: its N values */
 struct xtract_window_
 {
-    int N;
+    ptrdiff_t N;
     double *values;
 };
 
@@ -24,7 +24,7 @@ struct xtract_window_
  * \param sd the standard deviation of the "distribution" represented by the Gaussian curve. The higher the value of sd, the wider the curve. Generally sd <= 0.5
  *
  */
-void gauss(double *window, const int N, const double sd);
+void gauss(double *window, const ptrdiff_t N, const double sd);
 
 /** \brief generate a Hamming window
  *
@@ -32,7 +32,7 @@ void gauss(double *window, const int N, const double sd);
  * \param N the number of elements in the array pointed to by *window
  *
  */
-void hamming(double *window, const int N);
+void hamming(double *window, const ptrdiff_t N);
 
 /** \brief generate a Hann window
  *
@@ -40,7 +40,7 @@ void hamming(double *window, const int N);
  * \param N the number of elements in the array pointed to by *window
  *
  */
-void hann(double *window, const int N);
+void hann(double *window, const ptrdiff_t N);
 
 /** \brief generate a Bartlett window
  *
@@ -48,7 +48,7 @@ void hann(double *window, const int N);
  * \param N the number of elements in the array pointed to by *window
  *
  */
-void bartlett(double *window, const int N);
+void bartlett(double *window, const ptrdiff_t N);
 
 /** \brief generate a Triangular window
  *
@@ -56,7 +56,7 @@ void bartlett(double *window, const int N);
  * \param N the number of elements in the array pointed to by *window
  *
  */
-void triangular(double *window, const int N);
+void triangular(double *window, const ptrdiff_t N);
 
 /** \brief generate a Bartlett-Hann  window
  *
@@ -64,7 +64,7 @@ void triangular(double *window, const int N);
  * \param N the number of elements in the array pointed to by *window
  *
  */
-void bartlett_hann(double *window, const int N);
+void bartlett_hann(double *window, const ptrdiff_t N);
 
 /** \brief generate a Blackman window
  *
@@ -72,7 +72,7 @@ void bartlett_hann(double *window, const int N);
  * \param N the number of elements in the array pointed to by *window
  *
  */
-void blackman(double *window, const int N);
+void blackman(double *window, const ptrdiff_t N);
 
 /** \brief generate a Kaiser window
  *
@@ -81,7 +81,7 @@ void blackman(double *window, const int N);
  * \param alpha The larger the value of |alpha|, the narrower the window becomes
  *
  */
-void kaiser(double *window, const int N, const double alpha);
+void kaiser(double *window, const ptrdiff_t N, const double alpha);
 
 /** \brief generate a Blackman-Harris window
  *
@@ -89,4 +89,4 @@ void kaiser(double *window, const int N, const double alpha);
  * \param N the number of elements in the array pointed to by *window
  *
  */
-void blackman_harris(double *window, const int N);
+void blackman_harris(double *window, const ptrdiff_t N);

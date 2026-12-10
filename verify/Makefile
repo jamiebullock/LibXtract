@@ -103,6 +103,9 @@ $(PROOF_DIR)/verify_chroma.proved: UNWIND = $(shell expr $(VERIFY_SMALL_N) + 1 +
 # principal_variances takes a matrix of up to three rows, and its sweep loop
 # runs VERIFY_MAX_SWEEPS times.
 $(PROOF_DIR)/verify_principal_variances.proved: UNWIND = $(shell expr $(VERIFY_MAX_SWEEPS) + 2)
+# A context of any size doubles its transform length from 2 to the power of two
+# at or above XTRACT_MAX_LENGTH, which is 2^60 - 1 on a 64-bit host: 59 times.
+$(PROOF_DIR)/verify_context_of_any_size.proved: UNWIND = 60
 # coherence takes up to twelve elements, the bound its harness sets.
 $(PROOF_DIR)/verify_coherence.proved: UNWIND = 13
 # cooccurrence_matrix takes six elements in one proof and up to four in the

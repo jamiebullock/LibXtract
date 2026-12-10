@@ -102,6 +102,25 @@ print('The log energy is %.4f' % energy[0])
 if not abs(energy[0] - math.log(11.0)) <= 1e-12:
     sys.exit(1)
 
+print('Computing bark coefficients...')
+
+# At 8000 Hz an 8-point transform puts the highest band at bin 21, and the
+# bands share out the 4 bins of the spectrum
+limits = xtract.ptrdiffArray(xtract.XTRACT_BARK_BANDS)
+spectrum = xtract.doubleArray(4)
+bark = xtract.doubleArray(xtract.XTRACT_BARK_BANDS)
+for i in range(4):
+    spectrum[i] = 1.0
+
+built = xtract.xtract_init_bark(8, 8000.0, limits)
+summed = xtract.xtract_bark_coefficients(None, spectrum, 4, limits, bark)
+total = sum(bark[i] for i in range(xtract.XTRACT_BARK_BANDS))
+
+print('The highest band starts at bin %d and the bands hold %.1f' % (limits[xtract.XTRACT_BARK_BANDS - 1], total))
+
+if built != xtract.XTRACT_SUCCESS or summed != xtract.XTRACT_SUCCESS or limits[xtract.XTRACT_BARK_BANDS - 1] != 21 or total != 4.0:
+    sys.exit(1)
+
 print('Computing windowed subframes...')
 
 for i in range(0, len):

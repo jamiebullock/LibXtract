@@ -28,6 +28,7 @@ extern "C"
     extern _Bool stub_any_sqrt;
 
     int nondet_int(void);
+    ptrdiff_t nondet_ptrdiff(void);
     double nondet_double(void);
     _Bool nondet_bool(void);
 
@@ -67,6 +68,16 @@ extern "C"
     static inline int *nondet_ints(const int n)
     {
         int *buffer = (int *)malloc((size_t)n * sizeof(int));
+
+        __CPROVER_assume(buffer != NULL);
+
+        return buffer;
+    }
+
+    /** \brief A non-NULL buffer of n ptrdiff_t, each of any value */
+    static inline ptrdiff_t *nondet_indices(const int n)
+    {
+        ptrdiff_t *buffer = (ptrdiff_t *)malloc((size_t)n * sizeof(ptrdiff_t));
 
         __CPROVER_assume(buffer != NULL);
 

@@ -5,12 +5,12 @@
  */
 
 #include <assert.h>
-#include <limits.h>
 #include <stdlib.h>
 
 #include "ooura/fftsg.h"
 
 #include "xtract/xtract_context.h"
+#include "xtract/xtract_macros.h"
 
 #include "xtract_context_private.h"
 
@@ -33,8 +33,8 @@ struct xtract_context_
     double *scratch;
     size_t capacity;
     size_t held;
-    int max_N;
-    int transform_limit;
+    ptrdiff_t max_N;
+    ptrdiff_t transform_limit;
     ptrdiff_t *bit_reversal;
     double *cosines;
 };
@@ -62,15 +62,14 @@ static void mark_taken(const double *scratch, const size_t count)
 #endif
 }
 
-/* The smallest power of two at or above twice the length, or the largest
- * power of two an int holds when that is lower. xtract_autocorrelation_fft()
- * transforms twice the length of its input, and the lags that
- * xtract_mcleod_f0() scans need a power of two of at least one and a half
- * times its input, which for a length that is no power of two can be all of
- * this. */
-static int transform_limit_for(const int max_N)
+/* The smallest power of two at or above twice the length.
+ * xtract_autocorrelation_fft() transforms twice the length of its input, and
+ * the lags that xtract_mcleod_f0() scans need a power of two of at least one
+ * and a half times its input, which for a length that is no power of two can
+ * be all of this. A length of at most XTRACT_MAX_LENGTH keeps it in range. */
+static ptrdiff_t transform_limit_for(const ptrdiff_t max_N)
 {
-    int power = 2;
+    ptrdiff_t power = 2;
 
     if (max_N < 2)
         return 0;
@@ -78,13 +77,13 @@ static int transform_limit_for(const int max_N)
     while (power < max_N)
         power *= 2;
 
-    return power > INT_MAX / 2 ? power : 2 * power;
+    return 2 * power;
 }
 
 static int build_transform(xtract_context *ctx)
 {
-    const int quarter = ctx->transform_limit / 4;
-    int root = 1;
+    const ptrdiff_t quarter = ctx->transform_limit / 4;
+    ptrdiff_t root = 1;
 
     if (ctx->transform_limit == 0)
         return 1;
@@ -121,11 +120,11 @@ void xtract_cosine_transform(xtract_context *ctx, const ptrdiff_t n, double *val
     dfct(n, values, work, ctx->bit_reversal, ctx->cosines);
 }
 
-xtract_context *xtract_context_new(int max_N)
+xtract_context *xtract_context_new(const ptrdiff_t max_N)
 {
     xtract_context *ctx;
 
-    if (max_N < 0 || max_N > INT_MAX / 2)
+    if (max_N < 0 || max_N > XTRACT_MAX_LENGTH)
         return NULL;
 
     ctx = (xtract_context *)calloc(1, sizeof(xtract_context));
@@ -158,7 +157,7 @@ void xtract_context_delete(xtract_context *ctx)
     free(ctx);
 }
 
-int xtract_transform_limit(const xtract_context *ctx)
+ptrdiff_t xtract_transform_limit(const xtract_context *ctx)
 {
     return ctx == NULL ? 0 : ctx->transform_limit;
 }

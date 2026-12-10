@@ -4,7 +4,6 @@
  * SPDX-License-Identifier: Zlib
  */
 
-#include <limits.h>
 #include <math.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -17,7 +16,7 @@
 #include "xtract_window_private.h"
 #include "xtract_macros_private.h"
 
-int xtract_init_bark(int N, double sr, int *band_limits)
+int xtract_init_bark(const ptrdiff_t N, const double sr, ptrdiff_t *band_limits)
 {
     double edges[] = {0, 100, 200, 300, 400, 510, 630, 770, 920, 1080, 1270, 1480, 1720, 2000, 2320, 2700, 3150, 3700, 4400, 5300, 6400, 7700, 9500, 12000, 15500, 20500};
 
@@ -26,15 +25,16 @@ int xtract_init_bark(int N, double sr, int *band_limits)
     if (N < 2 || !isfinite(sr) || sr <= 0.0)
         return XTRACT_ARGUMENT_ERROR;
 
-    /* The highest band comes first, so a limit too large for an int is found
-     * before anything is written. */
+    /* The highest band comes first, so a limit above XTRACT_MAX_LENGTH is
+     * found before anything is written. The comparison is made in doubles, as
+     * the relation of the descriptor of xtract_init_bark() states it */
     while (bands--)
     {
-        const double limit = floor(edges[bands] / sr * N + 0.5);
+        const double limit = floor(edges[bands] / sr * (double)N + 0.5);
 
-        if (limit > INT_MAX)
+        if (!(limit <= (double)XTRACT_MAX_LENGTH))
             return XTRACT_ARGUMENT_ERROR;
-        band_limits[bands] = (int)limit;
+        band_limits[bands] = (ptrdiff_t)limit;
     }
 
     return XTRACT_SUCCESS;
@@ -43,14 +43,14 @@ int xtract_init_bark(int N, double sr, int *band_limits)
 /* Fill one filter's gains by sampling its frequency response at every bin of
  * an N-point transform, bin k at k * sr / N. shape is passed through to
  * response. */
-static void sample_filter(double *gains, const int N, const double sr,
+static void sample_filter(double *gains, const ptrdiff_t N, const double sr,
                           double (*response)(double hz, const double *shape), const double *shape)
 {
-    const int M = N >> 1;
-    int k;
+    const ptrdiff_t M = N >> 1;
+    ptrdiff_t k;
 
     for (k = 0; k < M; k++)
-        gains[k] = response((double)k / N * sr, shape);
+        gains[k] = response((double)k / (double)N * sr, shape);
 }
 
 /* shape: lower edge, peak and upper edge in Hz, then the peak height. */
@@ -79,7 +79,7 @@ static double gammatone_response(const double hz, const double *shape)
     return XTRACT_SQ(gain * gain);
 }
 
-static int is_a_transform_size(const int N)
+static int is_a_transform_size(const ptrdiff_t N)
 {
     return N >= 2 && !(N & 1);
 }
@@ -89,7 +89,7 @@ static int is_a_frequency_range(const double sr, const double freq_min, const do
     return isfinite(sr) && sr > 0.0 && isfinite(freq_min) && freq_min >= 0.0 && isfinite(freq_max) && freq_max > freq_min;
 }
 
-static xtract_filterbank *filterbank_alloc(const int N, const int n_filters)
+static xtract_filterbank *filterbank_alloc(const ptrdiff_t N, const ptrdiff_t n_filters)
 {
     const size_t bins = (size_t)(N >> 1);
     xtract_filterbank *filterbank;
@@ -116,7 +116,7 @@ static xtract_filterbank *filterbank_alloc(const int N, const int n_filters)
  * to xtract_dct(). The table has n_filters * n_filters elements, so a
  * filterbank built from a caller's gains, which may have any number of
  * filters, has none. */
-static xtract_filterbank *cepstral_filterbank_alloc(const int N, const int n_filters)
+static xtract_filterbank *cepstral_filterbank_alloc(const ptrdiff_t N, const ptrdiff_t n_filters)
 {
     xtract_filterbank *filterbank = filterbank_alloc(N, n_filters);
 
@@ -142,12 +142,12 @@ static double hertz_of_mel(const double mel)
     return 700 * (exp(mel / 1127) - 1);
 }
 
-xtract_filterbank *xtract_init_mfcc(const int N, const double sr, const int style, const double freq_min, const double freq_max, const int n_filters)
+xtract_filterbank *xtract_init_mfcc(const ptrdiff_t N, const double sr, const int style, const double freq_min, const double freq_max, const ptrdiff_t n_filters)
 {
     xtract_filterbank *filterbank;
     double mel_min, mel_step, first_base, lower, peak, upper;
     double shape[4];
-    int n;
+    ptrdiff_t n;
 
     if (!is_a_transform_size(N) || !is_a_frequency_range(sr, freq_min, freq_max) || n_filters < 2 ||
         (style != XTRACT_EQUAL_GAIN && style != XTRACT_EQUAL_AREA))
@@ -158,13 +158,13 @@ xtract_filterbank *xtract_init_mfcc(const int N, const double sr, const int styl
         return NULL;
 
     mel_min = mel_of_hertz(freq_min);
-    mel_step = (mel_of_hertz(freq_max) - mel_min) / (n_filters + 1);
+    mel_step = (mel_of_hertz(freq_max) - mel_min) / ((double)n_filters + 1.0);
     first_base = hertz_of_mel(mel_min + 2 * mel_step) - freq_min;
     lower = freq_min;
     peak = hertz_of_mel(mel_min + mel_step);
     for (n = 0; n < n_filters; n++)
     {
-        upper = n == n_filters - 1 ? freq_max : hertz_of_mel(mel_min + (n + 2) * mel_step);
+        upper = n == n_filters - 1 ? freq_max : hertz_of_mel(mel_min + ((double)n + 2.0) * mel_step);
         shape[0] = lower;
         shape[1] = peak;
         shape[2] = upper;
@@ -189,12 +189,12 @@ static double hertz_of_erb_rate(const double rate)
     return (exp(rate) - 1.0) / 4.37 * 1000.0;
 }
 
-xtract_filterbank *xtract_init_gfcc(const int N, const double sr, const double freq_min, const double freq_max, const int n_filters)
+xtract_filterbank *xtract_init_gfcc(const ptrdiff_t N, const double sr, const double freq_min, const double freq_max, const ptrdiff_t n_filters)
 {
     xtract_filterbank *filterbank;
     double erb_min, erb_step;
     double shape[2];
-    int n;
+    ptrdiff_t n;
 
     if (!is_a_transform_size(N) || !is_a_frequency_range(sr, freq_min, freq_max) || n_filters < 2)
         return NULL;
@@ -204,13 +204,13 @@ xtract_filterbank *xtract_init_gfcc(const int N, const double sr, const double f
         return NULL;
 
     erb_min = erb_rate_of_hertz(freq_min);
-    erb_step = (erb_rate_of_hertz(freq_max) - erb_min) / (n_filters - 1);
+    erb_step = (erb_rate_of_hertz(freq_max) - erb_min) / (double)(n_filters - 1);
 
     for (n = 0; n < n_filters; n++)
     {
         /* Rounding can carry the last centre past freq_max, and so past DBL_MAX
          * when freq_max is near it */
-        shape[0] = fmin(hertz_of_erb_rate(erb_min + n * erb_step), freq_max);
+        shape[0] = fmin(hertz_of_erb_rate(erb_min + (double)n * erb_step), freq_max);
         /* ERB bandwidth: B = 24.7 * (4.37 * f / 1000 + 1) */
         shape[1] = 24.7 * (4.37 * (shape[0] / 1000.0) + 1.0);
         sample_filter(xtract_filter_gains(filterbank, n), N, sr, gammatone_response, shape);
@@ -219,7 +219,7 @@ xtract_filterbank *xtract_init_gfcc(const int N, const double sr, const double f
     return filterbank;
 }
 
-xtract_filterbank *xtract_init_filterbank(const int N, const int n_filters, const double *gains)
+xtract_filterbank *xtract_init_filterbank(const ptrdiff_t N, const ptrdiff_t n_filters, const double *gains)
 {
     xtract_filterbank *filterbank;
 
@@ -243,7 +243,7 @@ void xtract_free_filterbank(xtract_filterbank *filterbank)
     free(filterbank);
 }
 
-xtract_window *xtract_init_window(const int N, const int type)
+xtract_window *xtract_init_window(const ptrdiff_t N, const int type)
 {
     xtract_window *made;
     double *window;
@@ -300,7 +300,7 @@ xtract_window *xtract_init_window(const int N, const int type)
     return made;
 }
 
-int xtract_window_length(const xtract_window *window)
+ptrdiff_t xtract_window_length(const xtract_window *window)
 {
     return window->N;
 }
@@ -318,11 +318,11 @@ void xtract_free_window(xtract_window *window)
     free(window);
 }
 
-xtract_dct_table *xtract_init_dct(const int N)
+xtract_dct_table *xtract_init_dct(const ptrdiff_t N)
 {
     xtract_dct_table *table;
     double *cosines;
-    int n, m;
+    ptrdiff_t n, m;
 
     if (N <= 0 || (size_t)N > SIZE_MAX / sizeof(double) / (size_t)N)
         return NULL;
@@ -356,26 +356,26 @@ void xtract_free_dct(xtract_dct_table *table)
     free(table);
 }
 
-static void exponential_sum(const double alpha, const int length, double *real, double *imag)
+static void exponential_sum(const double alpha, const ptrdiff_t length, double *real, double *imag)
 {
     const double half_sine = sin(0.5 * alpha);
     double ratio, phase;
 
     if (half_sine == 0.0)
     {
-        *real = length;
+        *real = (double)length;
         *imag = 0.0;
         return;
     }
-    ratio = sin(0.5 * alpha * length) / half_sine;
-    phase = 0.5 * alpha * (length - 1);
+    ratio = sin(0.5 * alpha * (double)length) / half_sine;
+    phase = 0.5 * alpha * (double)(length - 1);
     *real = ratio * cos(phase);
     *imag = ratio * sin(phase);
 }
 
-static void hann_exponential_sum(const double alpha, const int length, double *real, double *imag)
+static void hann_exponential_sum(const double alpha, const ptrdiff_t length, double *real, double *imag)
 {
-    const double beta = 2.0 * M_PI / (length - 1);
+    const double beta = 2.0 * M_PI / (double)(length - 1);
     double centre_real, centre_imag, upper_real, upper_imag, lower_real, lower_imag;
 
     exponential_sum(alpha, length, &centre_real, &centre_imag);
@@ -385,14 +385,14 @@ static void hann_exponential_sum(const double alpha, const int length, double *r
     *imag = 0.5 * centre_imag - 0.25 * (upper_imag + lower_imag);
 }
 
-static int cqt_append_band(xtract_cqt_kernel *kernel, const int band, const double *real, const double *imag, const int M, const double threshold)
+static int cqt_append_band(xtract_cqt_kernel *kernel, const ptrdiff_t band, const double *real, const double *imag, const ptrdiff_t M, const double threshold)
 {
-    const int total = kernel->first[band];
+    const ptrdiff_t total = kernel->first[band];
     double largest = 0.0;
     double cutoff;
-    int count = 0;
-    int j, e;
-    int *bins;
+    ptrdiff_t count = 0;
+    ptrdiff_t j, e;
+    ptrdiff_t *bins;
     double *reals, *imags;
 
     for (j = 0; j < M; j++)
@@ -408,7 +408,7 @@ static int cqt_append_band(xtract_cqt_kernel *kernel, const int band, const doub
             count++;
     }
 
-    bins = (int *)realloc(kernel->bin, (size_t)(total + count) * sizeof(int));
+    bins = (ptrdiff_t *)realloc(kernel->bin, (size_t)(total + count) * sizeof(ptrdiff_t));
     if (bins == NULL)
         return 0;
     kernel->bin = bins;
@@ -436,20 +436,20 @@ static int cqt_append_band(xtract_cqt_kernel *kernel, const int band, const doub
     return 1;
 }
 
-xtract_cqt_kernel *xtract_init_cqt(const int N, const double sr, const double fmin, const int bins_per_octave, const int n_bins, const double threshold)
+xtract_cqt_kernel *xtract_init_cqt(const ptrdiff_t N, const double sr, const double fmin, const ptrdiff_t bins_per_octave, const ptrdiff_t n_bins, const double threshold)
 {
-    const int M = N >> 1;
+    const ptrdiff_t M = N >> 1;
     xtract_cqt_kernel *kernel;
     double *real, *imag;
     double quality, highest, longest;
-    int band, j;
+    ptrdiff_t band, j;
 
     if (N < 2 || (N & 1) || !isfinite(sr) || sr <= 0.0 || !isfinite(fmin) || fmin <= 0.0 ||
         bins_per_octave < 1 || n_bins < 1 || !(threshold >= 0.0 && threshold <= 1.0))
         return NULL;
 
-    quality = 1.0 / (pow(2.0, 1.0 / bins_per_octave) - 1.0);
-    highest = fmin * pow(2.0, (double)(n_bins - 1) / bins_per_octave);
+    quality = 1.0 / (pow(2.0, 1.0 / (double)bins_per_octave) - 1.0);
+    highest = fmin * pow(2.0, (double)(n_bins - 1) / (double)bins_per_octave);
     longest = floor(quality * sr / fmin + 0.5);
     if (!(highest * (1.0 + 0.5 / quality) < 0.5 * sr) || !(longest <= (double)N))
         return NULL;
@@ -459,7 +459,7 @@ xtract_cqt_kernel *xtract_init_cqt(const int N, const double sr, const double fm
         return NULL;
     kernel->N = N;
     kernel->n_bins = n_bins;
-    kernel->first = (int *)malloc((size_t)(n_bins + 1) * sizeof(int));
+    kernel->first = (ptrdiff_t *)malloc(((size_t)n_bins + 1) * sizeof(ptrdiff_t));
     kernel->frequencies = (double *)malloc((size_t)n_bins * sizeof(double));
     real = (double *)malloc((size_t)N * sizeof(double));
     if (kernel->first == NULL || kernel->frequencies == NULL || real == NULL)
@@ -473,21 +473,21 @@ xtract_cqt_kernel *xtract_init_cqt(const int N, const double sr, const double fm
 
     for (band = 0; band < n_bins; band++)
     {
-        const double frequency = fmin * pow(2.0, (double)band / bins_per_octave);
-        const int length = (int)floor(quality * sr / frequency + 0.5);
-        const int start = (N - length) / 2;
+        const double frequency = fmin * pow(2.0, (double)band / (double)bins_per_octave);
+        const ptrdiff_t length = (ptrdiff_t)floor(quality * sr / frequency + 0.5);
+        const ptrdiff_t start = (N - length) / 2;
         const double omega = 2.0 * M_PI * frequency / sr;
         double window_sum, unused;
 
         hann_exponential_sum(0.0, length, &window_sum, &unused);
         for (j = 0; j < M; j++)
         {
-            const double shift = -2.0 * M_PI * (double)j * start / N;
+            const double shift = -2.0 * M_PI * (double)j * (double)start / (double)N;
             const double shift_real = cos(shift);
             const double shift_imag = sin(shift);
             double sum_real, sum_imag;
 
-            hann_exponential_sum(omega - 2.0 * M_PI * j / N, length, &sum_real, &sum_imag);
+            hann_exponential_sum(omega - 2.0 * M_PI * (double)j / (double)N, length, &sum_real, &sum_imag);
             real[j] = (sum_real * shift_real - sum_imag * shift_imag) / window_sum;
             imag[j] = (sum_real * shift_imag + sum_imag * shift_real) / window_sum;
         }
