@@ -4415,6 +4415,12 @@ UTEST(spectral_contrast, rejects_bad_arguments)
     ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 8, NULL, result), XTRACT_ARGUMENT_ERROR);
     argv[0] = 0.0;
     ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 8, argv, result), XTRACT_ARGUMENT_ERROR);
+    argv[0] = 1.5;
+    ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 8, argv, result), XTRACT_ARGUMENT_ERROR);
+    argv[0] = NAN;
+    ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 8, argv, result), XTRACT_ARGUMENT_ERROR);
+    argv[0] = 2.0 * (double)XTRACT_MAX_LENGTH;
+    ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 8, argv, result), XTRACT_ARGUMENT_ERROR);
     argv[0] = 1.0;
     argv[1] = -1.0;
     ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 8, argv, result), XTRACT_ARGUMENT_ERROR);
