@@ -1638,6 +1638,14 @@ UTEST(descriptors, a_length_is_accepted_when_it_meets_the_rule_the_descriptor_st
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_FEATURES, 8, NULL), 0);
 }
 
+UTEST(descriptors, the_largest_length_is_a_power_of_two_exact_as_a_double)
+{
+    ASSERT_EQ(XTRACT_MAX_LENGTH & (XTRACT_MAX_LENGTH - 1), 0);
+    ASSERT_EQ((ptrdiff_t)(double)XTRACT_MAX_LENGTH, XTRACT_MAX_LENGTH);
+    ASSERT_LE(XTRACT_MAX_LENGTH, PTRDIFF_MAX / (ptrdiff_t)sizeof(double));
+    ASSERT_GT(2 * XTRACT_MAX_LENGTH, PTRDIFF_MAX / (ptrdiff_t)sizeof(double));
+}
+
 UTEST(descriptors, a_length_is_accepted_up_to_the_largest_length)
 {
     const double sample_rate = 44100.0;
