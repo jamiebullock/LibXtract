@@ -8,6 +8,13 @@
 #include <stdlib.h>
 #include <string.h>
 
+#if defined(__unix__) || defined(__APPLE__)
+#include <unistd.h>
+#define XTTEST_CAN_LIMIT_A_TEST 1
+#else
+#define XTTEST_CAN_LIMIT_A_TEST 0
+#endif
+
 #include "utest.h"
 
 UTEST_STATE();
@@ -50,10 +57,21 @@ static int names_every_slowest_test(void)
     return named;
 }
 
+/* Ends the process with SIGALRM once a test has run for seconds, or never
+ * when seconds is 0 */
+static void limit_the_test(const unsigned int seconds)
+{
+#if XTTEST_CAN_LIMIT_A_TEST
+    alarm(seconds);
+#else
+    (void)seconds;
+#endif
+}
+
 /* Runs the tests until one fails, the slowest last, and returns 1 at that one
  * or 0 when every test passes. A mutation test needs only whether some test
  * fails, and a test after the first failure cannot change that */
-static int run_to_the_first_failure(void)
+static int run_to_the_first_failure(const unsigned int seconds_per_test)
 {
     size_t index;
     int failed = !names_every_slowest_test(), last;
@@ -66,7 +84,9 @@ static int run_to_the_first_failure(void)
 
             if (is_slowest(utest_state.tests[index].name) != last)
                 continue;
+            limit_the_test(seconds_per_test);
             utest_state.tests[index].func(&result, utest_state.tests[index].index);
+            limit_the_test(0u);
             failed = result == UTEST_TEST_FAILURE;
             if (failed)
                 printf("[  FAILED  ] %s\n", utest_state.tests[index].name);
@@ -80,7 +100,18 @@ static int run_to_the_first_failure(void)
 
 int main(int argc, const char *const argv[])
 {
-    if (argc == 2 && strcmp(argv[1], "--stop-at-first-failure") == 0)
-        return run_to_the_first_failure();
+    if (argc >= 2 && strcmp(argv[1], "--stop-at-first-failure") == 0)
+    {
+        unsigned int seconds_per_test = 0u;
+        char after;
+
+        if (argc > 3 || (argc == 3 && (sscanf(argv[2], "--seconds-per-test=%u%c", &seconds_per_test, &after) != 1 ||
+                                       (seconds_per_test > 0u && !XTTEST_CAN_LIMIT_A_TEST))))
+        {
+            printf("usage: xttest --stop-at-first-failure [--seconds-per-test=N], N > 0 on POSIX only\n");
+            return 2;
+        }
+        return run_to_the_first_failure(seconds_per_test);
+    }
     return utest_main(argc, argv);
 }

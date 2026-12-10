@@ -148,14 +148,16 @@ if(XTRACT_MUTATION_PLUGIN)
     # the tests slow down with the number of variables in it. A mutant is
     # tested only to the first test that fails, since no later test can change
     # whether it is killed; the run without a mutant takes every test, and the
-    # timeout is for that run
+    # timeout is for that run. The runner stops a mutant at ten times that run,
+    # so each test is ended at 30 seconds, about three times the slowest test
+    # under this build, to kill a mutant that keeps a loop running sooner
     add_custom_target(mutation
         COMMAND env -i PATH=$ENV{PATH} MULL_CONFIG=${XTRACT_MULL_CONFIG} ${XTRACT_MULL_RUNNER}
             --reporters IDE --reporters Elements
             --report-dir ${PROJECT_BINARY_DIR}/reports --report-name mutation
             --workers ${XTRACT_MUTATION_WORKERS} --timeout 30000
             --mutation-score-threshold ${XTRACT_MUTATION_THRESHOLD}
-            $<TARGET_FILE:xttest> --stop-at-first-failure
+            $<TARGET_FILE:xttest> --stop-at-first-failure --seconds-per-test=30
         WORKING_DIRECTORY ${PROJECT_SOURCE_DIR}
         DEPENDS xttest
         USES_TERMINAL
