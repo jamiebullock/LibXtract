@@ -1260,8 +1260,6 @@ UTEST(descriptors, a_builder_refuses_values_its_function_cannot_take)
             parameters[i] = builder->argv[i].type == XTRACT_INT ? 8.5 : 44100.0;
         if (builder->argv[0].type == XTRACT_INT)
             ASSERT_TRUE_MSG(builder->build(parameters) == NULL, builder->name);
-        parameters[0] = 0x1p63;
-        ASSERT_TRUE_MSG(builder->build(parameters) == NULL, builder->name);
         builder->release(NULL);
     }
 }
@@ -2001,7 +1999,7 @@ UTEST(descriptors, every_builder_refuses_a_parameter_its_descriptor_rules_out)
         {
             const xtract_argument_descriptor_t *parameter = &builder->argv[i];
             const double value = call.parameters[i];
-            double refused[6];
+            double refused[7];
             int n = 0, r;
 
             refused[n++] = NAN;
@@ -2013,6 +2011,10 @@ UTEST(descriptors, every_builder_refuses_a_parameter_its_descriptor_rules_out)
                 refused[n++] = 0.0;
             if (parameter->max != XTRACT_UNBOUNDED_MAX)
                 refused[n++] = conf_beyond(parameter->max, 1.0);
+            /* 2^63, the first double past the largest ptrdiff_t, whose
+             * conversion to one is undefined */
+            if (parameter->type == XTRACT_INT)
+                refused[n++] = 0x1p63;
             for (r = 0; r < n; r++)
             {
                 call.parameters[i] = refused[r];
