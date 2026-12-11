@@ -778,6 +778,21 @@ UTEST(vector, harmonic_spectrum_takes_the_nearest_element_when_the_threshold_is_
     ASSERT_EQ(result[HS_M + 13], 130.0);
 }
 
+UTEST(vector, harmonic_spectrum_of_two_elements_gives_each_the_harmonic_within_half_their_spacing)
+{
+    /* f0 = 98 Hz: harmonics 1 and 2 are 2 and 4 Hz from the elements at 100
+     * and 200 Hz, within half the 100 Hz between them */
+    const double data[4] = {1.0, 0.5, 100.0, 200.0};
+    const double argv[2] = {98.0, 0.01};
+    double result[4] = {-1.0, -1.0, -1.0, -1.0};
+
+    ASSERT_EQ(xtract_harmonic_spectrum(NULL, data, 4, argv, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 1.0);
+    ASSERT_EQ(result[1], 0.5);
+    ASSERT_EQ(result[2], 100.0);
+    ASSERT_EQ(result[3], 200.0);
+}
+
 UTEST(vector, harmonic_spectrum_takes_the_lower_of_two_elements_equally_near_a_harmonic)
 {
     /* f0 = 45 Hz: 40 and 50 Hz are both 5 Hz from harmonic 1. */
@@ -1710,15 +1725,20 @@ UTEST(scalar, hps_does_not_consider_a_fundamental_whose_last_harmonic_is_past_th
 
 UTEST(scalar, hps_has_no_result_unless_two_fundamentals_have_their_harmonics_in_the_spectrum)
 {
-    /* With three harmonics, 4 coefficients fit bin 1 alone, with its
+    /* With three harmonics, 2 coefficients fit no bin with its harmonics.
+     * 4 coefficients fit bin 1 alone, with its
      * harmonics at bins 2 and 3, which leaves nothing to choose between.
      * 6 coefficients still fit bin 1 alone: the third harmonic of bin 2 would
      * be bin 6. 7 coefficients fit bins 1 and 2. */
+    double two[4] = {0.0, 1.0, 0.0, 100.0};
     double four[8] = {0.0, 1.0, 0.8, 0.5, 0.0, 100.0, 200.0, 300.0};
     double six[12] = {0.0, 1.0, 0.8, 0.5, 0.1, 0.1, 0.0, 100.0, 200.0, 300.0, 400.0, 500.0};
     double seven[14] = {0.0, 0.1, 1.0, 0.1, 0.8, 0.0, 0.5, 0.0, 100.0, 200.0, 300.0, 400.0, 500.0, 600.0};
     double result = 999.0;
 
+    ASSERT_EQ(xtract_hps(NULL, two, 4, &HPS_HARMONICS, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+    result = 999.0;
     ASSERT_EQ(xtract_hps(NULL, four, 8, &HPS_HARMONICS, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
     result = 999.0;
@@ -4408,6 +4428,13 @@ UTEST(spectral_contrast, a_band_with_no_bin_has_no_result_and_zeroes_the_output)
     double result[4] = {-1.0, -1.0, -1.0, -1.0};
     int n;
     ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 8, argv, result), XTRACT_NO_RESULT);
+    for (n = 0; n < 4; n++)
+        ASSERT_EQ(result[n], 0.0);
+
+    /* One bin, at 2 Hz, leaves every band above the first empty */
+    for (n = 0; n < 4; n++)
+        result[n] = -1.0;
+    ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 2, argv, result), XTRACT_NO_RESULT);
     for (n = 0; n < 4; n++)
         ASSERT_EQ(result[n], 0.0);
 }

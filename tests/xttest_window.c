@@ -269,6 +269,7 @@ UTEST(window, windowed_refuses_a_frame_of_another_length_than_its_window)
     double result[5] = {0};
 
     ASSERT_TRUE(window != NULL);
+    ASSERT_EQ(xtract_windowed(NULL, data, 1, window, result), XTRACT_BAD_STATE);
     ASSERT_EQ(xtract_windowed(NULL, data, 3, window, result), XTRACT_BAD_STATE);
     ASSERT_EQ(xtract_windowed(NULL, data, 5, window, result), XTRACT_BAD_STATE);
     ASSERT_EQ(result[0], 0.0);
