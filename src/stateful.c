@@ -14,7 +14,6 @@
 #include "xtract_stateful_private.h"
 
 #include <stdlib.h>
-#include <stdio.h>
 #include <float.h>
 #include <math.h>
 
@@ -27,16 +26,12 @@ xtract_last_n_state *xtract_last_n_state_new(const ptrdiff_t capacity)
 
     last_n_state = malloc(sizeof(xtract_last_n_state));
     if (last_n_state == NULL)
-    {
-        perror("could not allocate memory for xtract_last_n_state");
         return NULL;
-    }
 
     last_n_state->ringbuf = ringbuf_new((size_t)capacity * sizeof(double));
 
     if (last_n_state->ringbuf == NULL)
     {
-        perror("could not allocate memory for xtract_last_n_state->ringbuf");
         free(last_n_state);
         return NULL;
     }
