@@ -5,6 +5,7 @@
  */
 
 #include <float.h>
+#include <limits.h>
 #include <math.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -12,6 +13,8 @@
 
 #include "xtract/libxtract.h"
 #include "xtract/xtract_stateful.h"
+
+#include "xtract_descriptors_private.h"
 
 #include "xttest_approx.h"
 #include "xttest_driver.h"
@@ -1996,7 +1999,7 @@ UTEST(descriptors, every_builder_refuses_a_parameter_its_descriptor_rules_out)
         {
             const xtract_argument_descriptor_t *parameter = &builder->argv[i];
             const double value = call.parameters[i];
-            double refused[6];
+            double refused[7];
             int n = 0, r;
 
             refused[n++] = NAN;
@@ -2008,6 +2011,10 @@ UTEST(descriptors, every_builder_refuses_a_parameter_its_descriptor_rules_out)
                 refused[n++] = 0.0;
             if (parameter->max != XTRACT_UNBOUNDED_MAX)
                 refused[n++] = conf_beyond(parameter->max, 1.0);
+            /* 2^63, the first double past the largest ptrdiff_t, whose
+             * conversion to one is undefined */
+            if (parameter->type == XTRACT_INT)
+                refused[n++] = 0x1p63;
             for (r = 0; r < n; r++)
             {
                 call.parameters[i] = refused[r];
@@ -2276,4 +2283,13 @@ UTEST(descriptors, a_result_follows_the_level_of_its_input_by_the_law_its_featur
     ASSERT_GT(followed, 100);
 
     xtract_context_delete(ctx);
+}
+
+UTEST(descriptors, the_rules_take_no_whole_number_below_1_as_a_power_of_two)
+{
+    ASSERT_EQ(xtract_rule_is_power_of_two(1), 1);
+    ASSERT_EQ(xtract_rule_is_power_of_two(64), 1);
+    ASSERT_EQ(xtract_rule_is_power_of_two(0), 0);
+    ASSERT_EQ(xtract_rule_is_power_of_two(-64), 0);
+    ASSERT_EQ(xtract_rule_is_power_of_two(LLONG_MIN), 0);
 }
