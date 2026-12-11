@@ -5,6 +5,7 @@
  */
 
 #include <float.h>
+#include <limits.h>
 #include <math.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -12,6 +13,8 @@
 
 #include "xtract/libxtract.h"
 #include "xtract/xtract_stateful.h"
+
+#include "xtract_descriptors_private.h"
 
 #include "xttest_approx.h"
 #include "xttest_driver.h"
@@ -1257,6 +1260,8 @@ UTEST(descriptors, a_builder_refuses_values_its_function_cannot_take)
             parameters[i] = builder->argv[i].type == XTRACT_INT ? 8.5 : 44100.0;
         if (builder->argv[0].type == XTRACT_INT)
             ASSERT_TRUE_MSG(builder->build(parameters) == NULL, builder->name);
+        parameters[0] = 0x1p63;
+        ASSERT_TRUE_MSG(builder->build(parameters) == NULL, builder->name);
         builder->release(NULL);
     }
 }
@@ -2276,4 +2281,13 @@ UTEST(descriptors, a_result_follows_the_level_of_its_input_by_the_law_its_featur
     ASSERT_GT(followed, 100);
 
     xtract_context_delete(ctx);
+}
+
+UTEST(descriptors, the_rules_take_no_whole_number_below_1_as_a_power_of_two)
+{
+    ASSERT_EQ(xtract_rule_is_power_of_two(1), 1);
+    ASSERT_EQ(xtract_rule_is_power_of_two(64), 1);
+    ASSERT_EQ(xtract_rule_is_power_of_two(0), 0);
+    ASSERT_EQ(xtract_rule_is_power_of_two(-64), 0);
+    ASSERT_EQ(xtract_rule_is_power_of_two(LLONG_MIN), 0);
 }
