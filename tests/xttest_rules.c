@@ -873,6 +873,75 @@ UTEST(rules, a_feature_refuses_exactly_the_arguments_its_relation_refuses)
     xtract_context_delete(ctx);
 }
 
+/* Values of an argument outside its range: the next whole number a double
+ * holds, or the next double, below its least and above its greatest, and a
+ * fraction above its least when it is whole and held in a double. Near
+ * XTRACT_MAX_LENGTH the next whole number a double holds is more than 1
+ * away */
+static int rule_outside_values(const xtract_argument_descriptor_t *argument, double *values)
+{
+    const int is_whole = argument->type == XTRACT_INT || argument->is_whole;
+    int count = 0;
+
+    if (argument->min != XTRACT_UNBOUNDED_MIN)
+    {
+        values[count] = nextafter(argument->min, -INFINITY);
+        values[count] = is_whole ? floor(values[count]) : values[count];
+        count++;
+    }
+    if (argument->max != XTRACT_UNBOUNDED_MAX)
+    {
+        values[count] = nextafter(argument->max, INFINITY);
+        values[count] = is_whole ? ceil(values[count]) : values[count];
+        count++;
+    }
+    if (argument->type == XTRACT_FLOAT && is_whole)
+        values[count++] = argument->min + 0.5;
+    return count;
+}
+
+UTEST(rules, an_argument_outside_its_range_is_refused_with_the_result_the_return_code_states)
+{
+    const double untouched = -12345.5;
+    xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
+    xttest_call call;
+    int f, refused = 0;
+
+    ASSERT_TRUE(ctx != NULL);
+    for (f = 0; f < XTRACT_FEATURES; f++)
+    {
+        const xtract_function_descriptor_t *d = xtract_descriptor(f);
+        int i;
+
+        if (d->argc == 0 || d->argv[0].kind == XTRACT_ARGUMENT_OBJECT)
+            continue;
+        ASSERT_TRUE_MSG(xttest_call_reach(&call, f, ctx, 1.0), d->name);
+        for (i = 0; i < d->argc; i++)
+        {
+            const double value = d->argv[i].type == XTRACT_INT ? (double)call.ints[i] : call.doubles[i];
+            double values[4];
+            int k, n, count = rule_outside_values(&d->argv[i], values);
+
+            for (k = 0; k < count; k++)
+            {
+                rule_set(d, &call, i, values[k]);
+                for (n = 0; n < call.result_length + XTTEST_DRIVER_SLACK; n++)
+                    call.result[n] = untouched;
+                ASSERT_EQ_MSG(xtract[f](ctx, call.data.values, call.data.n, call.argv, call.result), XTRACT_ARGUMENT_ERROR, d->argv[i].name);
+                if (d->is_scalar)
+                    ASSERT_EQ_MSG(call.result[0], 0.0, d->name);
+                for (n = d->is_scalar ? 1 : 0; n < call.result_length + XTTEST_DRIVER_SLACK; n++)
+                    ASSERT_EQ_MSG(call.result[n], untouched, d->name);
+                refused++;
+            }
+            rule_set(d, &call, i, value);
+        }
+        xttest_call_free(&call);
+    }
+    ASSERT_GE(refused, 1);
+    xtract_context_delete(ctx);
+}
+
 /* Up to three values of a parameter: its least, the value of the call, and
  * one above that for a whole number or 1000 times it for a real, where that
  * is in range */

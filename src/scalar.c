@@ -1475,12 +1475,9 @@ int xtract_failsafe_f0(xtract_context *ctx, const double *data, const ptrdiff_t 
     if (rv != XTRACT_NO_RESULT)
         return rv;
 
+    /* xtract_f0() has refused an argv whose sample rate is not finite and
+     * above 0 */
     sr = *(double *)argv;
-    if (!is_sample_rate(sr))
-    {
-        *result = 0.0;
-        return XTRACT_ARGUMENT_ERROR;
-    }
     if (N < 2 || !xtract_is_poweroftwo(N))
     {
         *result = 0.0;
