@@ -1691,6 +1691,7 @@ UTEST(descriptors, a_setting_outside_its_range_is_refused_by_every_rule_that_rea
     ptrdiff_t series = PTRDIFF_MAX, grid[5] = {1, PTRDIFF_MAX, 1, 0, 0};
     const ptrdiff_t window = XTRACT_MAX_LENGTH + 1;
     const double bands[3] = {2.5, 200.0, 0.02};
+    const double templates[2] = {0x1p63, 0.2};
 
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_COVARIANCE_MATRIX, 8, &series), 0);
     ASSERT_EQ(xtract_arguments_are_accepted(XTRACT_COVARIANCE_MATRIX, &series), 0);
@@ -1702,6 +1703,15 @@ UTEST(descriptors, a_setting_outside_its_range_is_refused_by_every_rule_that_rea
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_MOVING_SUM, XTRACT_MAX_LENGTH, &window), 0);
     ASSERT_EQ(xtract_result_length(XTRACT_MOVING_SUM, XTRACT_MAX_LENGTH, &window), -1);
     ASSERT_EQ(xtract_result_length(XTRACT_SPECTRAL_CONTRAST, 64, bands), -1);
+    ASSERT_EQ(xtract_length_is_accepted(XTRACT_SAMPLE_ENTROPY, 64, templates), 0);
+    ASSERT_EQ(xtract_length_is_accepted(XTRACT_APPROXIMATE_ENTROPY, 64, templates), 0);
+}
+
+UTEST(descriptors, a_feature_outside_the_table_accepts_no_arguments)
+{
+    ASSERT_EQ(xtract_arguments_are_accepted(XTRACT_MEAN, NULL), 1);
+    ASSERT_EQ(xtract_arguments_are_accepted(-1, NULL), 0);
+    ASSERT_EQ(xtract_arguments_are_accepted(XTRACT_FEATURES, NULL), 0);
 }
 
 /* Whether the feature takes data of length N with the arguments */
@@ -1727,9 +1737,20 @@ UTEST(descriptors, the_rule_for_n_accepts_what_the_feature_takes_where_its_argum
     const ptrdiff_t segment_3 = 3;
     const ptrdiff_t segment_4 = 4;
     xtract_last_n_state *four = xtract_last_n_state_new(4);
-    int N;
+    xtract_filterbank *smallest = xtract_init_filterbank(2, 1, (const double[]){1.0});
+    const int filtered[6] = {XTRACT_MFCC, XTRACT_MEL_SPECTROGRAM, XTRACT_GFCC, XTRACT_GAMMATONE_SPECTROGRAM, XTRACT_MMBSES, XTRACT_SPECTRAL_SUBBAND_CENTROIDS};
+    int N, f;
 
     ASSERT_TRUE(four != NULL);
+    ASSERT_TRUE(smallest != NULL);
+    for (N = 1; N <= 4; N++)
+    {
+        for (f = 0; f < 6; f++)
+            ASSERT_EQ(xtract_length_is_accepted(filtered[f], N, smallest), takes(filtered[f], N, smallest));
+    }
+    ASSERT_EQ(xtract_length_is_accepted(XTRACT_MFCC, 1, smallest), 1);
+    ASSERT_EQ(xtract_length_is_accepted(XTRACT_MMBSES, 2, smallest), 1);
+    xtract_free_filterbank(smallest);
     for (N = 1; N <= 16; N++)
     {
         ASSERT_EQ(xtract_length_is_accepted(XTRACT_SUBBANDS, N, four_linear_from_1), takes(XTRACT_SUBBANDS, N, four_linear_from_1));
