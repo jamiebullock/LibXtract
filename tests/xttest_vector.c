@@ -1710,6 +1710,25 @@ UTEST(scalar, hps_considers_the_highest_fundamental_whose_harmonics_fit)
     CHECK_REL(result, 4200.0, 1e-3);
 }
 
+UTEST(scalar, hps_chooses_the_larger_of_two_products_that_differ_in_their_last_digits)
+{
+    /* With two harmonics the products of bins 1 and 2 share bin 2, and bin 4
+     * is a few steps of a double above bin 1, so the product of bin 2 is the
+     * larger by less than a part in 10^14. Bin 1 is below bin 2, so it is no
+     * peak below the chosen bin */
+    double data[12] = {0.0, 3.0, 4.0, 0.5, 3.0, 0.5, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0};
+    const double harmonics = 2.0;
+    double result = 0.0;
+    int step;
+
+    for (step = 0; step < 6; step++)
+        data[4] = nextafter(data[4], INFINITY);
+
+    ASSERT_EQ(xtract_hps(NULL, data, 12, &harmonics, &result), XTRACT_SUCCESS);
+    ASSERT_GT(result, 1.5);
+    ASSERT_LT(result, 2.5);
+}
+
 UTEST(scalar, hps_does_not_consider_a_fundamental_whose_last_harmonic_is_past_the_spectrum)
 {
     /* With 9 coefficients and three harmonics, bin 3 is not a candidate:
