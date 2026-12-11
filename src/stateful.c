@@ -22,7 +22,7 @@ xtract_last_n_state *xtract_last_n_state_new(const ptrdiff_t capacity)
 {
     xtract_last_n_state *last_n_state;
 
-    if (!xtract_is_in_range(capacity, 1, XTRACT_MAX_LENGTH))
+    if (capacity < 1 || capacity > XTRACT_MAX_LENGTH)
         return NULL;
 
     last_n_state = malloc(sizeof(xtract_last_n_state));

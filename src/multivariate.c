@@ -260,7 +260,7 @@ int xtract_covariance_matrix(xtract_context *ctx, const double *data, const ptrd
         return XTRACT_ARGUMENT_ERROR;
 
     C = *(const ptrdiff_t *)argv;
-    if (!xtract_is_in_range(C, 1, N / 2) || !xtract_is_in_range(C, 1, XTRACT_MAX_SIDE) || N % C != 0)
+    if (C < 1 || C > N / 2 || C > XTRACT_MAX_SIDE || N % C != 0)
         return XTRACT_ARGUMENT_ERROR;
 
     M = N / C;

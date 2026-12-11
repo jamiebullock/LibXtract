@@ -31,7 +31,7 @@ static ptrdiff_t grid_width(const ptrdiff_t N, const void *argv)
         return 0;
     width = *(const ptrdiff_t *)argv;
 
-    return xtract_is_in_range(width, 1, N) && N % width == 0 ? width : 0;
+    return width >= 1 && width <= N && N % width == 0 ? width : 0;
 }
 
 int xtract_grid_moments(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
@@ -246,8 +246,8 @@ int xtract_cooccurrence_matrix(xtract_context *ctx, const double *data, const pt
     column_offset = args[2];
     row_offset = args[3];
     symmetric = args[4];
-    if (!xtract_is_in_range(levels, 1, XTRACT_MAX_SIDE) || !xtract_is_in_range(column_offset, -XTRACT_MAX_LENGTH, XTRACT_MAX_LENGTH) ||
-        !xtract_is_in_range(row_offset, -XTRACT_MAX_LENGTH, XTRACT_MAX_LENGTH) || !xtract_is_in_range(symmetric, 0, 1))
+    if (levels < 1 || levels > XTRACT_MAX_SIDE || column_offset < -XTRACT_MAX_LENGTH || column_offset > XTRACT_MAX_LENGTH ||
+        row_offset < -XTRACT_MAX_LENGTH || row_offset > XTRACT_MAX_LENGTH || symmetric < 0 || symmetric > 1)
         return XTRACT_ARGUMENT_ERROR;
 
     for (n = 0; n < N; n++)
