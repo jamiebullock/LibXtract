@@ -503,8 +503,6 @@ UTEST(wavelet_f0, finds_the_pitch_of_a_square_wave_with_a_weaker_shorter_one_and
     }
 }
 
-/* Runs of run elements, taking the values in turn and starting again
- * after the last */
 static void wavelet_runs(double *x, const int n, const double *values, const int count, const int run)
 {
     int i;
