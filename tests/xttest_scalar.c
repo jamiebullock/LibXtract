@@ -1706,6 +1706,24 @@ UTEST(scalar, flatness_of_a_flat_spectrum_never_exceeds_one)
     ASSERT_EQ(xtract_flatness_db(NULL, NULL, 0, &result, &result), XTRACT_SUCCESS);
 }
 
+UTEST(scalar, flatness_of_a_constant_spectrum_at_any_level_is_at_most_1)
+{
+    /* The geometric mean of a constant spectrum rounds above the arithmetic
+     * mean at some levels and below it at others */
+    double data[64];
+    double result;
+    int level, n;
+
+    for (level = 1; level <= 1000; level++)
+    {
+        for (n = 0; n < 64; n++)
+            data[n] = 0.001 * level;
+        ASSERT_EQ(xtract_flatness(NULL, data, 64, NULL, &result), XTRACT_SUCCESS);
+        ASSERT_LE(result, 1.0);
+        ASSERT_GT(result, 1.0 - 1e-12);
+    }
+}
+
 UTEST(scalar, flatness_of_constant_spectrum)
 {
     /* geometric mean = arithmetic mean for constant data => flatness = 1.0 */
@@ -4645,6 +4663,22 @@ UTEST(scalar, spectral_entropy_of_a_single_bin_is_0)
     ASSERT_EQ(result, 0.0);
 }
 
+UTEST(scalar, spectral_entropy_of_a_single_bin_at_any_level_is_at_least_0)
+{
+    /* log(t) - t log(t) / t rounds below 0 at some levels */
+    double data[8] = {0.0};
+    double result;
+    int level;
+
+    for (level = 1; level <= 1000; level++)
+    {
+        data[3] = 0.001 * level;
+        ASSERT_EQ(xtract_spectral_entropy(NULL, data, 8, NULL, &result), XTRACT_SUCCESS);
+        ASSERT_GE(result, 0.0);
+        ASSERT_LT(result, 1e-12);
+    }
+}
+
 UTEST(scalar, spectral_entropy_of_two_equal_bins_among_four_is_a_half)
 {
     double data[4] = {3.0, 0.0, 3.0, 0.0};
@@ -4968,6 +5002,63 @@ UTEST(scalar, permutation_entropy_of_equally_frequent_patterns_is_1)
     ASSERT_EQ(xtract_permutation_entropy(xttest_context(), data, 5, args, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 1.0, EPSILON);
     ASSERT_LE(result, 1.0);
+}
+
+/* The next permutation of values in lexicographic order, or 0 after the
+ * last */
+static int next_permutation(double *values, const int count)
+{
+    int i = count - 2, j = count - 1;
+    double swap;
+
+    while (i >= 0 && values[i] >= values[i + 1])
+        i--;
+    if (i < 0)
+        return 0;
+    while (values[j] <= values[i])
+        j--;
+    swap = values[i];
+    values[i] = values[j];
+    values[j] = swap;
+    for (i++, j = count - 1; i < j; i++, j--)
+    {
+        swap = values[i];
+        values[i] = values[j];
+        values[j] = swap;
+    }
+    return 1;
+}
+
+UTEST(scalar, permutation_entropy_of_every_pattern_once_is_at_most_1_at_orders_4_to_7)
+{
+    /* With a delay of order! the windows share no element, so window n can
+     * hold permutation n of the order and every pattern occurs once. The
+     * entropy of that spread rounds above log(order!) at some orders */
+    static double data[7 * 5040];
+    double permutation[7];
+    double result;
+    ptrdiff_t args[2];
+    ptrdiff_t patterns, n;
+    int order, j;
+
+    for (order = 4; order <= 7; order++)
+    {
+        for (patterns = 1, j = 2; j <= order; j++)
+            patterns *= j;
+        for (j = 0; j < order; j++)
+            permutation[j] = j;
+        for (n = 0; n < patterns; n++)
+        {
+            for (j = 0; j < order; j++)
+                data[n + j * patterns] = permutation[j];
+            next_permutation(permutation, order);
+        }
+        args[0] = order;
+        args[1] = patterns;
+        ASSERT_EQ(xtract_permutation_entropy(xttest_context(), data, order * patterns, args, &result), XTRACT_SUCCESS);
+        ASSERT_LE(result, 1.0);
+        ASSERT_GT(result, 1.0 - 1e-12);
+    }
 }
 
 UTEST(scalar, permutation_entropy_at_order_8_of_fewer_windows_than_patterns)

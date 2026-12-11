@@ -2574,8 +2574,6 @@ int xtract_permutation_entropy(xtract_context *ctx, const double *data, const pt
     *result = entropy_of_sorted_codes(codes, windows) / log((double)patterns);
     xtract_scratch_return(ctx, codes, (size_t)windows);
 
-    if (*result < 0.0)
-        *result = 0.0;
     if (*result > 1.0)
         *result = 1.0;
 
