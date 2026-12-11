@@ -256,6 +256,16 @@ UTEST(vector, subbands_rejects_invalid_arguments)
     CHECK_REL(result[1], 1.0, EPSILON);
 }
 
+UTEST(vector, subbands_of_a_single_element_is_its_feature)
+{
+    const double data[1] = {3.5};
+    double result[1] = {-1.0};
+    const ptrdiff_t argv[4] = {XTRACT_MEAN, 1, XTRACT_LINEAR_SUBBANDS, 0};
+
+    ASSERT_EQ(xtract_subbands(NULL, data, 1, argv, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 3.5);
+}
+
 UTEST(vector, subbands_gives_the_highest_value_of_each_band)
 {
     double data[8] = {1.0, 100.0, 1.0, 40.0, 1.0, 10.0, 100.0, 1000.0};
@@ -1077,6 +1087,59 @@ UTEST(vector, harmonic_spectrum_of_a_windowed_square_wave_has_an_element_for_eve
 
     xtract_free_window(window);
     xtract_context_delete(ctx);
+}
+
+UTEST(vector, harmonic_spectrum_takes_an_element_level_with_a_neighbour_as_it_is)
+{
+    /* Elements 1 and 2 are level, so neither is a local maximum: the
+     * harmonic at each takes the element's own amplitude and frequency */
+    const double data[8] = {0.0, 1.0, 1.0, 0.0, 50.0, 100.0, 150.0, 200.0};
+    double result[8];
+    double argv[2] = {100.0, 0.1};
+
+    ASSERT_EQ(xtract_harmonic_spectrum(NULL, data, 8, argv, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[1], 1.0);
+    ASSERT_EQ(result[5], 100.0);
+    argv[0] = 150.0;
+    ASSERT_EQ(xtract_harmonic_spectrum(NULL, data, 8, argv, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[2], 1.0);
+    ASSERT_EQ(result[6], 150.0);
+}
+
+UTEST(vector, harmonic_spectrum_measures_the_spacing_on_the_side_of_the_harmonic)
+{
+    /* The element at 95 is nearest to the first harmonic, 100. Its spacing
+     * below is 5 and above is 105 or 45, and 100 lies above it, so the
+     * distance of 5 is within half the spacing */
+    const double three_harmonics[6] = {1.0, 2.0, 3.0, 90.0, 95.0, 200.0};
+    const double one_harmonic[6] = {1.0, 2.0, 3.0, 90.0, 95.0, 140.0};
+    const double argv[2] = {100.0, 0.1};
+    double result[6];
+
+    ASSERT_EQ(xtract_harmonic_spectrum(NULL, three_harmonics, 6, argv, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[1], 2.0);
+    ASSERT_EQ(result[4], 95.0);
+    ASSERT_EQ(result[2], 3.0);
+    ASSERT_EQ(result[5], 200.0);
+    ASSERT_EQ(xtract_harmonic_spectrum(NULL, one_harmonic, 6, argv, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[1], 2.0);
+    ASSERT_EQ(result[4], 95.0);
+    ASSERT_EQ(result[2], 0.0);
+}
+
+UTEST(vector, harmonic_spectrum_keeps_the_first_harmonic_when_the_second_lies_past_the_elements)
+{
+    /* The second harmonic, 200, is 40 above the last element and half the
+     * spacing is 30, so the first harmonic is the highest */
+    const double data[4] = {1.0, 2.0, 100.0, 160.0};
+    const double argv[2] = {100.0, 0.1};
+    double result[4];
+
+    ASSERT_EQ(xtract_harmonic_spectrum(NULL, data, 4, argv, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 1.0);
+    ASSERT_EQ(result[2], 100.0);
+    ASSERT_EQ(result[1], 0.0);
+    ASSERT_EQ(result[3], XTRACT_EMPTY_FREQUENCY);
 }
 
 /* ===== xtract_amdf ===== */
@@ -3101,15 +3164,23 @@ UTEST(vector, mmbses_floors_a_rank_deficient_band_at_epsilon_of_the_largest_dete
 
 UTEST(vector, mmbses_counts_coefficients_on_one_line_as_rank_deficient_whatever_the_rounding)
 {
-    /* The coefficients 1 + 1i and 2 + 2i give rho a step below 1 */
+    /* The coefficients 1 + 1i and b + bi give rho a step or two below 1,
+     * which leaves 1 - rho^2 a few DBL_EPSILON above 0 for some b */
     double data[4] = {1.0, 2.0, 1.0, 2.0};
     const double gains[2] = {1.0, 1.0};
-    double result[1] = {-1.0};
+    double result[1];
     xtract_filterbank *mf = xtract_init_filterbank(4, 1, gains);
+    int b;
 
     ASSERT_TRUE(mf != NULL);
-    ASSERT_EQ(xtract_mmbses(NULL, data, 4, mf, result), XTRACT_NO_RESULT);
-    ASSERT_EQ(result[0], 0.0);
+    for (b = 2; b <= 64; b++)
+    {
+        data[1] = b;
+        data[3] = b;
+        result[0] = -1.0;
+        ASSERT_EQ(xtract_mmbses(NULL, data, 4, mf, result), XTRACT_NO_RESULT);
+        ASSERT_EQ(result[0], 0.0);
+    }
     xtract_free_filterbank(mf);
 }
 
@@ -3126,6 +3197,36 @@ UTEST(vector, mel_spectrogram_floors_an_empty_filter_beside_a_subnormal_energy)
     CHECK_REL(result[0], -1023.0 * log(2.0), EPSILON);
     CHECK_REL(result[1], -1023.0 * log(2.0) + log(DBL_EPSILON), EPSILON);
     xtract_free_filterbank(f);
+}
+
+UTEST(vector, mel_spectrogram_with_no_energy_above_0_is_zeroed_with_no_result)
+{
+    /* Negative gains give every filter an energy below 0 */
+    const double gains[4] = {-1.0, -1.0, -2.0, 0.0};
+    const double data[2] = {1.0, 3.0};
+    double result[2] = {-1.0, -1.0};
+    xtract_filterbank *f = xtract_init_filterbank(4, 2, gains);
+
+    ASSERT_TRUE(f != NULL);
+    ASSERT_EQ(xtract_mel_spectrogram(NULL, data, 2, f, result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result[0], 0.0);
+    ASSERT_EQ(result[1], 0.0);
+    xtract_free_filterbank(f);
+}
+
+UTEST(vector, mmbses_of_a_filter_that_passes_no_bin_is_0_beside_one_that_passes_bin_0)
+{
+    const double gaussian_term = log(2.0 * M_PI) + 1.0;
+    const double gains[6] = {0.0, 0.0, 0.0, 1.0, 1.0, 0.0};
+    const double data[6] = {1.0, 0.0, 0.0, 0.0, 1.0, 0.0};
+    double result[2] = {-1.0, -1.0};
+    xtract_filterbank *mf = xtract_init_filterbank(6, 2, gains);
+
+    ASSERT_TRUE(mf != NULL);
+    ASSERT_EQ(xtract_mmbses(NULL, data, 6, mf, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 0.0);
+    CHECK_REL(result[1], gaussian_term + 0.5 * log(0.25), EPSILON);
+    xtract_free_filterbank(mf);
 }
 
 UTEST(vector, mmbses_floors_collinear_bins_and_gives_no_result_when_every_band_is_rank_deficient)
@@ -4142,6 +4243,22 @@ UTEST(vector, moving_max_over_a_window_of_n_is_the_overall_maximum)
     ASSERT_EQ(result[1], -1.0);
 }
 
+UTEST(vector, moving_max_of_one_element_leaves_out_each_nan)
+{
+    const double data[4] = {NAN, 2.0, NAN, 3.0};
+    double result[4];
+    const ptrdiff_t window = 1;
+    xtract_context *ctx = xtract_context_new(4);
+
+    ASSERT_TRUE(ctx != NULL);
+    ASSERT_EQ(xtract_moving_max(ctx, data, 4, &window, result), XTRACT_SUCCESS);
+    ASSERT_TRUE(isnan(result[0]));
+    ASSERT_EQ(result[1], 2.0);
+    ASSERT_TRUE(isnan(result[2]));
+    ASSERT_EQ(result[3], 3.0);
+    xtract_context_delete(ctx);
+}
+
 UTEST(vector, moving_max_and_min_reject_a_missing_or_out_of_range_window_and_leave_result_untouched)
 {
     double data[4] = {1.0, 2.0, 3.0, 4.0};
@@ -4330,6 +4447,31 @@ UTEST(spectral_contrast, a_quotient_above_the_largest_double_gives_the_logarithm
     CHECK_REL(result[0], 310.0 * log(10.0), 1e-12);
     ASSERT_TRUE(isfinite(result[1]));
     CHECK_REL(result[1], log(3.0), EPSILON);
+}
+
+UTEST(spectral_contrast, a_mean_of_several_coefficients_near_the_largest_double_stays_finite)
+{
+    /* Half of the upper band is two bins, so its peak is the mean of two
+     * coefficients of 0.3 DBL_MAX */
+    double data[12] = {2.0, 6.0, 1.0, 1.0, 0.3 * DBL_MAX, 0.3 * DBL_MAX, 100.0, 150.0, 300.0, 400.0, 500.0, 600.0};
+    double argv[] = {1.0, 200.0, 0.5};
+    double result[2] = {-1.0, -1.0};
+
+    ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 12, argv, result), XTRACT_SUCCESS);
+    CHECK_REL(result[0], log(3.0), EPSILON);
+    CHECK_REL(result[1], log(0.3 * DBL_MAX), EPSILON);
+}
+
+UTEST(spectral_contrast, a_spectrum_of_one_element_has_no_result)
+{
+    /* One element lies in only one of the two bands */
+    const double data[2] = {1.0, 100.0};
+    const double argv[] = {1.0, 200.0, 0.5};
+    double result[2] = {-1.0, -1.0};
+
+    ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 2, argv, result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result[0], 0.0);
+    ASSERT_EQ(result[1], 0.0);
 }
 
 UTEST(spectral_contrast, a_contrast_near_zero_between_large_coefficients_keeps_its_relative_accuracy)
