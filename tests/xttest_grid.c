@@ -616,6 +616,16 @@ UTEST(cooccurrence_matrix, of_a_quantised_grid_sums_to_one)
     CHECK_REL(sum, 1.0, EPSILON);
 }
 
+UTEST(cooccurrence_matrix, of_one_level_has_every_pair_in_its_one_cell)
+{
+    const double grid[6] = {0.0};
+    ptrdiff_t argv[] = {3, 1, 1, 0, 0};
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_cooccurrence_matrix(NULL, grid, 6, argv, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 1.0);
+}
+
 UTEST(cooccurrence_matrix, no_result_when_the_offset_leaves_no_pair)
 {
     ptrdiff_t argv[] = {3, 3, 3, 0, 0};

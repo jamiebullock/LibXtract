@@ -22,7 +22,7 @@ int xtract_init_bark(const ptrdiff_t N, const double sr, ptrdiff_t *band_limits)
 
     int bands = XTRACT_BARK_BANDS;
 
-    if (!xtract_is_in_range(N, 2, XTRACT_MAX_LENGTH) || !isfinite(sr) || sr <= 0.0)
+    if (N < 2 || N > XTRACT_MAX_LENGTH || !isfinite(sr) || sr <= 0.0)
         return XTRACT_ARGUMENT_ERROR;
 
     /* The highest band comes first, so a limit above XTRACT_MAX_LENGTH is
@@ -81,7 +81,7 @@ static double gammatone_response(const double hz, const double *shape)
 
 static int is_a_transform_size(const ptrdiff_t N)
 {
-    return xtract_is_in_range(N, 2, XTRACT_MAX_LENGTH) && !(N & 1);
+    return N >= 2 && N <= XTRACT_MAX_LENGTH && !(N & 1);
 }
 
 static int is_a_frequency_range(const double sr, const double freq_min, const double freq_max)
@@ -149,7 +149,7 @@ xtract_filterbank *xtract_init_mfcc(const ptrdiff_t N, const double sr, const in
     double shape[4];
     ptrdiff_t n;
 
-    if (!is_a_transform_size(N) || !is_a_frequency_range(sr, freq_min, freq_max) || !xtract_is_in_range(n_filters, 2, XTRACT_MAX_LENGTH) ||
+    if (!is_a_transform_size(N) || !is_a_frequency_range(sr, freq_min, freq_max) || n_filters < 2 || n_filters > XTRACT_MAX_LENGTH ||
         (style != XTRACT_EQUAL_GAIN && style != XTRACT_EQUAL_AREA))
         return NULL;
 
@@ -196,7 +196,7 @@ xtract_filterbank *xtract_init_gfcc(const ptrdiff_t N, const double sr, const do
     double shape[2];
     ptrdiff_t n;
 
-    if (!is_a_transform_size(N) || !is_a_frequency_range(sr, freq_min, freq_max) || !xtract_is_in_range(n_filters, 2, XTRACT_MAX_LENGTH))
+    if (!is_a_transform_size(N) || !is_a_frequency_range(sr, freq_min, freq_max) || n_filters < 2 || n_filters > XTRACT_MAX_LENGTH)
         return NULL;
 
     filterbank = cepstral_filterbank_alloc(N, n_filters);
@@ -223,7 +223,7 @@ xtract_filterbank *xtract_init_filterbank(const ptrdiff_t N, const ptrdiff_t n_f
 {
     xtract_filterbank *filterbank;
 
-    if (!is_a_transform_size(N) || !xtract_is_in_range(n_filters, 1, XTRACT_MAX_LENGTH) || gains == NULL)
+    if (!is_a_transform_size(N) || n_filters < 1 || n_filters > XTRACT_MAX_LENGTH || gains == NULL)
         return NULL;
 
     filterbank = filterbank_alloc(N, n_filters);
@@ -248,7 +248,7 @@ xtract_window *xtract_init_window(const ptrdiff_t N, const int type)
     xtract_window *made;
     double *window;
 
-    if (!xtract_is_in_range(N, 2, XTRACT_MAX_LENGTH))
+    if (N < 2 || N > XTRACT_MAX_LENGTH)
         return NULL;
 
     made = (xtract_window *)malloc(sizeof(xtract_window));
@@ -324,7 +324,7 @@ xtract_dct_table *xtract_init_dct(const ptrdiff_t N)
     double *cosines;
     ptrdiff_t n, m;
 
-    if (!xtract_is_in_range(N, 1, XTRACT_MAX_LENGTH) || (size_t)N > SIZE_MAX / sizeof(double) / (size_t)N)
+    if (N < 1 || N > XTRACT_MAX_LENGTH || (size_t)N > SIZE_MAX / sizeof(double) / (size_t)N)
         return NULL;
 
     table = (xtract_dct_table *)malloc(sizeof(xtract_dct_table));
@@ -445,7 +445,7 @@ xtract_cqt_kernel *xtract_init_cqt(const ptrdiff_t N, const double sr, const dou
     ptrdiff_t band, j;
 
     if (!is_a_transform_size(N) || !isfinite(sr) || !isfinite(fmin) || fmin <= 0.0 ||
-        !xtract_is_in_range(bins_per_octave, 1, XTRACT_MAX_LENGTH) || !xtract_is_in_range(n_bins, 1, XTRACT_MAX_LENGTH) || !(threshold >= 0.0 && threshold <= 1.0))
+        bins_per_octave < 1 || bins_per_octave > XTRACT_MAX_LENGTH || n_bins < 1 || n_bins > XTRACT_MAX_LENGTH || !(threshold >= 0.0 && threshold <= 1.0))
         return NULL;
 
     quality = 1.0 / (pow(2.0, 1.0 / (double)bins_per_octave) - 1.0);

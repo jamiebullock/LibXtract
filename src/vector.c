@@ -886,7 +886,7 @@ int xtract_lpcc(xtract_context *ctx, const double *data, const ptrdiff_t N, cons
 
     order = N - 1;
     cep_length = *(const ptrdiff_t *)argv;
-    if (!xtract_is_in_range(cep_length, 1, XTRACT_MAX_LENGTH))
+    if (cep_length < 1 || cep_length > XTRACT_MAX_LENGTH)
         return XTRACT_ARGUMENT_ERROR;
 
     memset(result, 0, cep_length * sizeof(double));
@@ -945,7 +945,7 @@ int xtract_subbands(xtract_context *ctx, const double *data, const ptrdiff_t N, 
     scale = args[2];
     start = args[3];
 
-    if (!is_subband_feature(args[0]) || !xtract_is_in_range(nbands, 1, XTRACT_MAX_LENGTH) || !xtract_is_in_range(start, 0, N - 1))
+    if (!is_subband_feature(args[0]) || nbands < 1 || nbands > XTRACT_MAX_LENGTH || start < 0 || start >= N)
         return XTRACT_ARGUMENT_ERROR;
     xtract_func = (int)args[0];
 
@@ -1001,7 +1001,7 @@ static ptrdiff_t moving_window(const ptrdiff_t N, const void *argv, const int mi
 
     window = *(const ptrdiff_t *)argv;
 
-    if (!xtract_is_in_range(window, min_window, N))
+    if (window < min_window || window > N)
         return 0;
 
     return window;
@@ -1201,7 +1201,7 @@ int xtract_spectral_contrast(xtract_context *ctx, const double *data, const ptrd
 
     lowest = ((const double *)argv)[1];
     fraction = ((const double *)argv)[2];
-    if (!xtract_whole_length(((const double *)argv)[0], &bands) || !xtract_is_in_range(bands, 1, XTRACT_MAX_LENGTH) ||
+    if (!xtract_whole_length(((const double *)argv)[0], &bands) || bands < 1 || bands > XTRACT_MAX_LENGTH ||
         !isfinite(lowest) || lowest <= 0.0 || !(fraction >= 0.0 && fraction <= 1.0))
         return XTRACT_ARGUMENT_ERROR;
 
@@ -1387,12 +1387,12 @@ int xtract_histogram(xtract_context *ctx, const double *data, const ptrdiff_t N,
         return XTRACT_ARGUMENT_ERROR;
 
     levels = *(const ptrdiff_t *)argv;
-    if (!xtract_is_in_range(levels, 1, XTRACT_MAX_LENGTH))
+    if (levels < 1 || levels > XTRACT_MAX_LENGTH)
         return XTRACT_ARGUMENT_ERROR;
 
     for (n = 0; n < N; n++)
     {
-        if (!(fabs(data[n]) < (double)PTRDIFF_MAX) || data[n] != floor(data[n]) || !xtract_is_in_range((ptrdiff_t)data[n], 0, levels - 1))
+        if (!(fabs(data[n]) < (double)PTRDIFF_MAX) || data[n] != floor(data[n]) || (ptrdiff_t)data[n] < 0 || (ptrdiff_t)data[n] >= levels)
             return XTRACT_ARGUMENT_ERROR;
     }
 

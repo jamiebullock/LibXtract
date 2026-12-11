@@ -125,7 +125,7 @@ xtract_context *xtract_context_new(const ptrdiff_t max_N)
 {
     xtract_context *ctx;
 
-    if (!xtract_is_in_range(max_N, 0, XTRACT_MAX_LENGTH))
+    if (max_N < 0 || max_N > XTRACT_MAX_LENGTH)
         return NULL;
 
     ctx = (xtract_context *)calloc(1, sizeof(xtract_context));

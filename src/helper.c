@@ -49,7 +49,7 @@ int xtract_features_from_subframes(xtract_context *ctx, const double *data, cons
 
     n = N >> 1;
     length = xtract_result_length(feature, n, argv);
-    if (!xtract_is_in_range(length, 1, n))
+    if (length < 1 || length > n)
         return XTRACT_ARGUMENT_ERROR;
 
     frame1 = data;
