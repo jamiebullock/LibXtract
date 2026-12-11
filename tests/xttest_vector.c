@@ -482,6 +482,35 @@ UTEST(vector, lpcc_shorter_than_the_order_stops_at_the_requested_length)
     ASSERT_EQ(result[2], -1.0);
 }
 
+UTEST(vector, lpc_and_lpcc_give_the_same_result_whatever_the_result_array_held)
+{
+    const double autocorrelation[4] = {1.0, 0.5, 0.2, 0.1};
+    const double coefficients[4] = {1.0, 0.5, -0.25, 0.125};
+    const ptrdiff_t cep_length = 8;
+    double zeroed[8], filled[8];
+    int n;
+
+    for (n = 0; n < 8; n++)
+    {
+        zeroed[n] = 0.0;
+        filled[n] = NAN;
+    }
+    ASSERT_EQ(xtract_lpc(NULL, autocorrelation, 4, NULL, zeroed), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_lpc(NULL, autocorrelation, 4, NULL, filled), XTRACT_SUCCESS);
+    for (n = 0; n < 6; n++)
+        ASSERT_EQ(filled[n], zeroed[n]);
+
+    for (n = 0; n < 8; n++)
+    {
+        zeroed[n] = 0.0;
+        filled[n] = NAN;
+    }
+    ASSERT_EQ(xtract_lpcc(NULL, coefficients, 4, &cep_length, zeroed), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_lpcc(NULL, coefficients, 4, &cep_length, filled), XTRACT_SUCCESS);
+    for (n = 0; n < 8; n++)
+        ASSERT_EQ(filled[n], zeroed[n]);
+}
+
 /* ===== xtract_harmonic_spectrum ===== */
 
 #define HS_M 16
