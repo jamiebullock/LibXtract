@@ -9,6 +9,7 @@
 #include "xtract_context_private.h"
 
 #include "xttest_approx.h"
+#include "xttest_driver.h"
 
 #include <limits.h>
 #include <math.h>
@@ -176,6 +177,50 @@ UTEST(context, wavelet_f0_holds_no_scratch_after_a_caller_left_room_for_only_par
 
     xtract_scratch_return(ctx, rest, 8);
     xtract_scratch_return(ctx, held, 16);
+    xtract_context_delete(ctx);
+}
+
+UTEST(context, every_feature_gives_back_all_the_scratch_it_takes)
+{
+    const size_t capacity = 3 * (size_t)XTTEST_DRIVER_LIMIT;
+    xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
+    xttest_call call;
+    double *all;
+    int f;
+
+    ASSERT_TRUE(ctx != NULL);
+    for (f = 0; f < XTRACT_FEATURES; f++)
+    {
+        ASSERT_TRUE_MSG(xttest_call_reach(&call, f, ctx, 1.0), xtract_descriptor(f)->name);
+        xttest_call_run(&call, ctx);
+        all = xtract_scratch_take(ctx, 1, capacity);
+        ASSERT_TRUE_MSG(all != NULL, xtract_descriptor(f)->name);
+        xtract_scratch_return(ctx, all, capacity);
+        xttest_call_free(&call);
+    }
+    xtract_context_delete(ctx);
+}
+
+UTEST(context, a_feature_with_no_result_gives_back_its_scratch)
+{
+    /* The second series of the lag is constant, and the contrast's bands
+     * above the first edge have no bin */
+    const double series[6] = {1.0, 2.0, 3.0, 4.0, 4.0, 4.0};
+    const double spectrum[8] = {1.0, 2.0, 3.0, 4.0, 100.0, 200.0, 300.0, 400.0};
+    const double contrast[3] = {3.0, 1000.0, 0.0};
+    double result[4];
+    xtract_context *ctx = xtract_context_new(8);
+    double *all;
+
+    ASSERT_TRUE(ctx != NULL);
+    ASSERT_EQ(xtract_cross_correlation_lag(ctx, series, 6, NULL, result), XTRACT_NO_RESULT);
+    all = xtract_scratch_take(ctx, 8, 24);
+    ASSERT_TRUE(all != NULL);
+    xtract_scratch_return(ctx, all, 24);
+    ASSERT_EQ(xtract_spectral_contrast(ctx, spectrum, 8, contrast, result), XTRACT_NO_RESULT);
+    all = xtract_scratch_take(ctx, 8, 24);
+    ASSERT_TRUE(all != NULL);
+    xtract_scratch_return(ctx, all, 24);
     xtract_context_delete(ctx);
 }
 

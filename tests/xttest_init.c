@@ -460,3 +460,16 @@ UTEST(init, free_filterbank_accepts_null)
 {
     xtract_free_filterbank(NULL);
 }
+
+UTEST(init, an_object_too_large_to_allocate_is_not_built)
+{
+    const double gains[4] = {1.0, 1.0, 1.0, 1.0};
+    const ptrdiff_t square_too_large = (ptrdiff_t)1 << 30;
+
+    ASSERT_TRUE(xtract_context_new(XTRACT_MAX_LENGTH) == NULL);
+    ASSERT_TRUE(xtract_init_filterbank(4, XTRACT_MAX_LENGTH, gains) == NULL);
+    ASSERT_TRUE(xtract_init_window(XTRACT_MAX_LENGTH, XTRACT_HANN) == NULL);
+    ASSERT_TRUE(xtract_init_dct(square_too_large) == NULL);
+    ASSERT_TRUE(xtract_init_cqt(XTRACT_MAX_LENGTH, 44100.0, 100.0, 12, 12, 0.0) == NULL);
+    ASSERT_TRUE(xtract_last_n_state_new(XTRACT_MAX_LENGTH) == NULL);
+}
