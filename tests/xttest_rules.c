@@ -1054,3 +1054,39 @@ UTEST(rules, a_filterbank_needs_its_highest_frequency_above_its_lowest)
     ASSERT_TRUE(object != NULL);
     gammatone->release(object);
 }
+
+UTEST(rules, a_feature_with_no_result_for_a_series_of_zeros_sets_the_result_the_return_code_states)
+{
+    const double untouched = -12345.5;
+    xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
+    xttest_call call;
+    int f, n, no_result = 0;
+
+    ASSERT_TRUE(ctx != NULL);
+    for (f = 0; f < XTRACT_FEATURES; f++)
+    {
+        const xtract_function_descriptor_t *d = xtract_descriptor(f);
+        const int is_spectral = !d->is_scalar && d->result.vector.format == XTRACT_SPECTRAL;
+        int written;
+
+        if (!xttest_call_reach(&call, f, ctx, 0.0))
+            continue;
+        written = d->is_scalar ? 1 : call.result_length;
+        for (n = 0; n < call.result_length + XTTEST_DRIVER_SLACK; n++)
+            call.result[n] = untouched;
+        if (xtract[f](ctx, call.data.values, call.data.n, call.argv, call.result) == XTRACT_NO_RESULT)
+        {
+            for (n = 0; n < written; n++)
+            {
+                const double expected = is_spectral && n >= written / 2 ? XTRACT_EMPTY_FREQUENCY : 0.0;
+                ASSERT_EQ_MSG(call.result[n], expected, d->name);
+            }
+            for (; n < call.result_length + XTTEST_DRIVER_SLACK; n++)
+                ASSERT_EQ_MSG(call.result[n], untouched, d->name);
+            no_result++;
+        }
+        xttest_call_free(&call);
+    }
+    ASSERT_GE(no_result, 1);
+    xtract_context_delete(ctx);
+}
