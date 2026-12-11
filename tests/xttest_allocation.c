@@ -81,11 +81,13 @@ static void arm(const long allocation)
     armed = 1;
 }
 
-/* Each setting of the builder at its least value, where the builder still
- * builds from it. An object of any size passes every place where its
- * builder allocates, and the constant-Q kernel at the settings of the driver
- * takes seconds to build once for each of its allocations */
-static void take_least_settings(const xtract_builder_descriptor_t *builder, double *parameters)
+/* Each setting of the builder at its least value, or at 2 for a whole number
+ * whose least value is 1, where the builder still builds from it. A builder
+ * that grows its storage once for each item of a count grows it from nothing
+ * at the first item and from a block it owns at the second, and the
+ * constant-Q kernel at the settings of the driver takes seconds to build once
+ * for each of its allocations */
+static void take_small_settings(const xtract_builder_descriptor_t *builder, double *parameters)
 {
     void *object;
     double kept;
@@ -96,7 +98,7 @@ static void take_least_settings(const xtract_builder_descriptor_t *builder, doub
         if (builder->argv[i].kind != XTRACT_ARGUMENT_SETTING || builder->argv[i].min == XTRACT_UNBOUNDED_MIN)
             continue;
         kept = parameters[i];
-        parameters[i] = builder->argv[i].min;
+        parameters[i] = builder->argv[i].is_whole && builder->argv[i].min == 1.0 ? 2.0 : builder->argv[i].min;
         object = builder->build(parameters);
         if (object == NULL)
             parameters[i] = kept;
@@ -120,7 +122,7 @@ UTEST(allocation, a_builder_that_cannot_make_any_one_of_its_allocations_builds_n
         if (d->argc == 0 || d->argv[0].kind != XTRACT_ARGUMENT_OBJECT)
             continue;
         ASSERT_TRUE_MSG(xttest_call_reach(&call, f, ctx, 1.0), d->name);
-        take_least_settings(call.builder, call.parameters);
+        take_small_settings(call.builder, call.parameters);
         for (k = 1;; k++)
         {
             arm(k);
