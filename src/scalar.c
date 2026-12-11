@@ -115,7 +115,7 @@ int xtract_average_deviation(xtract_context *ctx, const double *data, const ptrd
 int xtract_skewness(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     ptrdiff_t n = N;
-    double temp = 0.0;
+    double temp;
     double arg0, arg1;
 
     if (N < 1 || argv == NULL)
@@ -151,7 +151,7 @@ int xtract_skewness(xtract_context *ctx, const double *data, const ptrdiff_t N, 
 int xtract_kurtosis(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     ptrdiff_t n = N;
-    double temp = 0.0;
+    double temp;
     double arg0, arg1;
 
     if (N < 1 || argv == NULL)
@@ -388,8 +388,6 @@ int xtract_spectral_kurtosis(xtract_context *ctx, const double *data, const ptrd
         *result = 0.0;
         return XTRACT_NO_RESULT;
     }
-
-    *result = 0.0;
 
 #pragma omp simd reduction(+ : sum, sum_amps)
     for (mm = 0; mm < m; mm++)
