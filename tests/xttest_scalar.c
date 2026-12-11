@@ -3300,6 +3300,35 @@ UTEST(mcleod_f0, zero_crossings_that_land_exactly_on_zero_bound_the_regions)
     CHECK_REL(result, sr / 4.0, 1e-9);
 }
 
+UTEST(mcleod_f0, a_lag_at_which_the_nsdf_is_0_ends_a_positive_region)
+{
+    /* Impulses of 1, 2, 1 and 2 every 8 elements. The NSDF is 12/19 at lag
+     * 8, 2/3 at lag 16, 2/7 at lag 24 and 0 at every other lag, so each
+     * multiple of 8 is a region of its own. The first key maximum is above
+     * 0.8 of the highest */
+    double data[64] = {0};
+    const double sr = 44100.0;
+    double result = 0.0;
+
+    data[0] = data[16] = 1.0;
+    data[8] = data[24] = 2.0;
+    ASSERT_EQ(xtract_mcleod_f0(xttest_context(), data, 64, &sr, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, sr / 8.0);
+}
+
+UTEST(mcleod_f0, of_a_single_element_has_no_result_and_nor_has_its_confidence)
+{
+    const double data[1] = {0.5};
+    const double sr = 44100.0;
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_mcleod_f0(xttest_context(), data, 1, &sr, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+    result = -1.0;
+    ASSERT_EQ(xtract_signal_confidence(xttest_context(), data, 1, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+}
+
 UTEST(mcleod_f0, key_maximum_height_is_the_interpolated_peak_not_the_sample)
 {
     /* A period of 4.5 samples puts the first NSDF peak between lags 4 and 5,
