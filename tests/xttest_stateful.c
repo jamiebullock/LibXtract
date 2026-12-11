@@ -95,6 +95,11 @@ UTEST(helper, features_from_subframes_rejects_an_odd_or_short_input)
     ASSERT_EQ(xtract_features_from_subframes(NULL, data, 0, XTRACT_MEAN, NULL, result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result[0], -1.0);
 
+    /* Two elements are two subframes of one */
+    ASSERT_EQ(xtract_features_from_subframes(NULL, data, 2, XTRACT_MEAN, NULL, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 1.0);
+    ASSERT_EQ(result[1], 2.0);
+
     ASSERT_EQ(xtract_features_from_subframes(NULL, data, 4, XTRACT_DCT, NULL, result), XTRACT_SUCCESS);
     ASSERT_EQ(xtract_features_from_subframes(NULL, data, 4, XTRACT_DIFFERENCE_VECTOR, NULL, result), XTRACT_SUCCESS);
     CHECK_REL(result[0], -1.0, EPSILON);

@@ -529,7 +529,7 @@ int xtract_coherence(xtract_context *ctx, const double *data, const ptrdiff_t N,
     ptrdiff_t L, bins, hop, read, start, n, k;
     int any_power = 0;
 
-    if (N < 2 || (N & 1) || argv == NULL)
+    if ((N & 1) || argv == NULL)
         return XTRACT_ARGUMENT_ERROR;
 
     L = *(const ptrdiff_t *)argv;

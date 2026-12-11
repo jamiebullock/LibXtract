@@ -2630,6 +2630,9 @@ UTEST(scalar, spectral_slope_of_one_point_or_none_among_the_empty_elements_gives
     result = 99.0;
     ASSERT_EQ(xtract_spectral_slope(NULL, none, 6, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
+    result = 99.0;
+    ASSERT_EQ(xtract_spectral_slope(NULL, first, 2, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
 }
 
 /* ===== McLeod F0: sine wave ===== */
@@ -2978,6 +2981,36 @@ UTEST(signal_confidence, n_zero_argument_error)
     double result = -1.0;
 
     ASSERT_EQ(xtract_signal_confidence(xttest_context(), data, 0, NULL, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+}
+
+UTEST(scalar, a_series_too_short_to_hold_a_period_gives_no_pitch)
+{
+    const double one[] = {0.5};
+    const double two[] = {1.0, 3.0};
+    const double sr = 44100.0;
+    double result;
+
+    result = -1.0;
+    ASSERT_EQ(xtract_f0(xttest_context(), one, 1, &sr, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+    result = -1.0;
+    ASSERT_EQ(xtract_mcleod_f0(xttest_context(), one, 1, &sr, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+    result = -1.0;
+    ASSERT_EQ(xtract_signal_confidence(xttest_context(), one, 1, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+    result = -1.0;
+    ASSERT_EQ(xtract_failsafe_f0(xttest_context(), two, 2, &sr, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+}
+
+UTEST(scalar, katz_fractal_dimension_of_two_elements_gives_no_result)
+{
+    const double two[] = {1.0, 3.0};
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_katz_fractal_dimension(NULL, two, 2, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
 }
 
