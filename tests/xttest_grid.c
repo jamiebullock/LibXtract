@@ -731,6 +731,64 @@ UTEST(cooccurrence_correlation, covariance_of_the_two_levels_over_their_variance
     CHECK_REL(result, 0.29 / 0.49, EPSILON);
 }
 
+UTEST(cooccurrence_correlation, does_not_change_when_the_values_are_scaled_by_1e300_or_1e_minus_300)
+{
+    double scaled[9], result = -2.0;
+    const double scales[2] = {1e300, 1e-300};
+    int k, n;
+
+    for (k = 0; k < 2; k++)
+    {
+        for (n = 0; n < 9; n++)
+            scaled[n] = PAIRS[n] * scales[k];
+        ASSERT_EQ(xtract_cooccurrence_correlation(NULL, scaled, 9, NULL, &result), XTRACT_SUCCESS);
+        CHECK_REL(result, 0.29 / 0.49, EPSILON);
+    }
+}
+
+UTEST(cooccurrence_correlation, is_accurate_for_pairs_at_two_high_levels_with_a_small_share_at_the_lower)
+{
+    /* Each side is at level 63 with a share near 1 and at level 62 with a
+     * share q = p / (1 + 3p) twice, so each spread is 2q(1 - 2q), about
+     * 2e-12, beside a mean near 63, and the correlation is
+     * (1 - 4q) / (2(1 - 2q)) */
+    static double matrix[64 * 64];
+    const double p = 1e-12, q = p / (1.0 + 3.0 * p);
+    double result = -2.0;
+
+    matrix[62 * 64 + 62] = p;
+    matrix[62 * 64 + 63] = p;
+    matrix[63 * 64 + 62] = p;
+    matrix[63 * 64 + 63] = 1.0;
+    ASSERT_EQ(xtract_cooccurrence_correlation(NULL, matrix, 64 * 64, NULL, &result), XTRACT_SUCCESS);
+    CHECK_NEAR(result, (1.0 - 4.0 * q) / (2.0 * (1.0 - 2.0 * q)), 1e-9);
+}
+
+UTEST(cooccurrence_correlation, of_pairs_on_a_line_is_from_minus_1_to_1_at_any_share)
+{
+    /* Pairs at three points on a rising or a falling line correlate
+     * perfectly, and for some shares of the middle point the quotient of
+     * the products by the spreads rounds past 1 */
+    double rising[64] = {0.0}, falling[64] = {0.0}, result;
+    int k;
+
+    rising[0 * 8 + 0] = 1.0;
+    rising[7 * 8 + 7] = 0.5;
+    falling[0 * 8 + 7] = 1.0;
+    falling[7 * 8 + 0] = 0.5;
+    for (k = 1; k <= 1000; k++)
+    {
+        rising[3 * 8 + 3] = 0.001 * k;
+        falling[3 * 8 + 4] = 0.001 * k;
+        ASSERT_EQ(xtract_cooccurrence_correlation(NULL, rising, 64, NULL, &result), XTRACT_SUCCESS);
+        ASSERT_LE(result, 1.0);
+        ASSERT_GT(result, 1.0 - EPSILON);
+        ASSERT_EQ(xtract_cooccurrence_correlation(NULL, falling, 64, NULL, &result), XTRACT_SUCCESS);
+        ASSERT_GE(result, -1.0);
+        ASSERT_LT(result, -1.0 + EPSILON);
+    }
+}
+
 UTEST(angular_second_moment, sum_of_the_squares)
 {
     /* 0.04 + 0.09 + 0.01 on the diagonal and four of 0.01 off it */
@@ -889,6 +947,21 @@ UTEST(cooccurrence_correlation, no_result_when_one_side_of_the_pairs_is_at_one_l
     ASSERT_EQ(result, 0.0);
 }
 
+UTEST(cooccurrence_correlation, a_second_level_whose_share_rounds_to_0_gives_no_result_or_one_from_minus_1_to_1)
+{
+    /* Level 0 of one side has the smallest double, a quarter of which, its
+     * share, rounds to 0, which leaves that side with no spread */
+    const double first[] = {0x1p-1074, 0.0, 2.0, 2.0};
+    const double second[] = {0x1p-1074, 2.0, 0.0, 2.0};
+    double result;
+    int rv;
+
+    rv = xtract_cooccurrence_correlation(NULL, first, 4, NULL, &result);
+    ASSERT_TRUE(rv == XTRACT_NO_RESULT || (rv == XTRACT_SUCCESS && result >= -1.0 && result <= 1.0));
+    rv = xtract_cooccurrence_correlation(NULL, second, 4, NULL, &result);
+    ASSERT_TRUE(rv == XTRACT_NO_RESULT || (rv == XTRACT_SUCCESS && result >= -1.0 && result <= 1.0));
+}
+
 UTEST(cooccurrence_correlation, no_result_when_rounding_moves_the_mean_off_the_only_level)
 {
     /* Every first element is at level 1. The fractions 1/6, 4/6 and 1/6 sum
@@ -1037,6 +1110,20 @@ UTEST(local_binary_patterns, a_diagonal_keeps_its_sign_when_both_sides_overflow)
     const double grid[] = {-DBL_MAX, DBL_MAX, -DBL_MAX, DBL_MAX, c, DBL_MAX, -DBL_MAX, DBL_MAX, -DBL_MAX};
 
     expect_one_class(grid, 9, utest_result);
+}
+
+UTEST(local_binary_patterns, a_diagonal_is_at_or_above_by_its_sides_and_corner_when_a_difference_overflows)
+{
+    /* Towards the upper left corner the left side is the largest double M
+     * and the centre -M/2, whose difference overflows; with the upper side
+     * -M and the corner -0.7 M the interpolated value is above the centre
+     * by 0.207 M/4 - 0.025 M. Towards the lower left corner the left side
+     * overflows too, and the interpolated value is above the centre. The
+     * upper side and the diagonal towards the upper right are below it */
+    const double c = -0.5 * DBL_MAX;
+    const double grid[] = {-0.7 * DBL_MAX, -DBL_MAX, c, DBL_MAX, c, c, c, c, c};
+
+    expect_one_class(grid, 6, utest_result);
 }
 
 UTEST(local_binary_patterns, neighbours_in_more_than_one_run_are_class_9)
