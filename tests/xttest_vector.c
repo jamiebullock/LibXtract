@@ -4811,19 +4811,43 @@ UTEST(cqt, init_rejects_a_highest_band_whose_passband_ends_at_nyquist)
     ASSERT_TRUE(xtract_init_cqt(4, 3.0, 1.0, 1, 1, 0.0) == NULL);
 }
 
-UTEST(cqt, kernel_with_a_threshold_of_1_keeps_the_largest_coefficient_of_each_band)
+UTEST(cqt, kernel_with_a_threshold_of_1_keeps_only_the_largest_coefficient_of_each_band)
 {
+    /* A tone at a bin frequency has a spectrum of that bin alone, so a band
+     * reads it through the one kernel coefficient at that bin, whose size
+     * follows the windowed correlation of the tone with the band. The kept
+     * coefficient is at the bin whose tone correlates most, and a tone at
+     * any other bin is not read */
     xtract_cqt_kernel *kernel = xtract_init_cqt(CQT_N, CQT_SR, CQT_FMIN, 12, CQT_BINS, 1.0);
     static double signal[CQT_N], spectrum[CQT_N];
-    double result[2 * CQT_BINS];
+    double result[2 * CQT_BINS], correlation[5];
     const int band = 17;
+    const int centre = (int)floor(cqt_band_frequency(CQT_FMIN, 12, band) * CQT_N / CQT_SR + 0.5);
+    int k, kept = 0;
 
     ASSERT_TRUE(kernel != NULL);
-    memset(signal, 0, sizeof(signal));
-    cqt_tone(signal, CQT_N, 0.8, cqt_band_frequency(CQT_FMIN, 12, band), 0.3);
-    ASSERT_EQ(cqt_spectrum(signal, CQT_N, spectrum), XTRACT_SUCCESS);
-    ASSERT_EQ(xtract_cqt(xttest_context(), spectrum, CQT_N, kernel, result), XTRACT_SUCCESS);
-    ASSERT_GT(result[band], 0.1);
+    for (k = 0; k < 5; k++)
+    {
+        memset(signal, 0, sizeof(signal));
+        cqt_tone(signal, CQT_N, 1.0, (centre - 2 + k) * CQT_SR / CQT_N, 0.0);
+        correlation[k] = cqt_windowed_correlation(signal, CQT_N, cqt_band_frequency(CQT_FMIN, 12, band), cqt_quality(12));
+        if (correlation[k] > correlation[kept])
+            kept = k;
+    }
+    for (k = 0; k < 5; k++)
+    {
+        memset(signal, 0, sizeof(signal));
+        cqt_tone(signal, CQT_N, 1.0, (centre - 2 + k) * CQT_SR / CQT_N, 0.0);
+        ASSERT_EQ(cqt_spectrum(signal, CQT_N, spectrum), XTRACT_SUCCESS);
+        ASSERT_EQ(xtract_cqt(xttest_context(), spectrum, CQT_N, kernel, result), XTRACT_SUCCESS);
+        if (k == kept)
+            CHECK_NEAR(result[band], correlation[k], 1e-4);
+        else
+        {
+            ASSERT_GT(correlation[k], 0.01);
+            ASSERT_LT(result[band], 1e-9);
+        }
+    }
     xtract_free_cqt(kernel);
 }
 
