@@ -77,6 +77,15 @@ set_target_properties(xttest PROPERTIES
 # the functions the rules call, through the library's private headers
 set_source_files_properties(xttest_context.c xttest_descriptors.c PROPERTIES INCLUDE_DIRECTORIES ${PROJECT_SOURCE_DIR}/src)
 
+# With the library linked into the test binary, GNU ld and lld can pass
+# every allocation the library makes through the wrappers in
+# xttest_allocation.c, which make any one of them fail
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT BUILD_SHARED_LIBS)
+    target_sources(xttest PRIVATE xttest_allocation.c)
+    target_link_options(xttest PRIVATE
+        -Wl,--wrap=malloc -Wl,--wrap=calloc -Wl,--wrap=realloc -Wl,--wrap=free)
+endif()
+
 add_test(NAME xttest COMMAND xttest)
 add_test(NAME xttest_to_the_first_failure COMMAND xttest --stop-at-first-failure)
 if(XTRACT_REALTIME_SANITIZER)
