@@ -4807,6 +4807,13 @@ UTEST(cqt, init_rejects_a_lowest_band_whose_window_is_longer_than_the_transform)
     ASSERT_TRUE(xtract_init_cqt(CQT_N, CQT_SR, 180.0, 12, 1, 0.01) == NULL);
 }
 
+UTEST(cqt, init_rejects_a_window_that_rounds_to_one_more_than_the_transform)
+{
+    /* With one band per octave the quality is 1, and the window of the
+     * lowest band is sr / fmin = N + 0.75 samples, which rounds to N + 1 */
+    ASSERT_TRUE(xtract_init_cqt(CQT_N, CQT_SR, CQT_SR / (CQT_N + 0.75), 1, 1, 0.01) == NULL);
+}
+
 UTEST(cqt, init_rejects_a_highest_band_whose_passband_crosses_nyquist)
 {
     xtract_cqt_kernel *kernel = xtract_init_cqt(CQT_N, CQT_SR, CQT_FMIN, 12, 81, 0.01);
@@ -4814,6 +4821,53 @@ UTEST(cqt, init_rejects_a_highest_band_whose_passband_crosses_nyquist)
     ASSERT_TRUE(kernel != NULL);
     xtract_free_cqt(kernel);
     ASSERT_TRUE(xtract_init_cqt(CQT_N, CQT_SR, CQT_FMIN, 12, 82, 0.01) == NULL);
+}
+
+UTEST(cqt, init_rejects_a_highest_band_whose_passband_ends_at_nyquist)
+{
+    /* One band per octave has quality 1, so the passband of the band at 1 Hz
+     * ends at 1.5 Hz, the Nyquist frequency of a sample rate of 3 Hz */
+    ASSERT_TRUE(xtract_init_cqt(4, 3.0, 1.0, 1, 1, 0.0) == NULL);
+}
+
+UTEST(cqt, kernel_with_a_threshold_of_1_keeps_only_the_largest_coefficient_of_each_band)
+{
+    /* A tone at a bin frequency has a spectrum of that bin alone, so a band
+     * reads it through the one kernel coefficient at that bin, whose size
+     * follows the windowed correlation of the tone with the band. The kept
+     * coefficient is at the bin whose tone correlates most, and a tone at
+     * any other bin is not read */
+    xtract_cqt_kernel *kernel = xtract_init_cqt(CQT_N, CQT_SR, CQT_FMIN, 12, CQT_BINS, 1.0);
+    static double signal[CQT_N], spectrum[CQT_N];
+    double result[2 * CQT_BINS], correlation[5];
+    const int band = 17;
+    const int centre = (int)floor(cqt_band_frequency(CQT_FMIN, 12, band) * CQT_N / CQT_SR + 0.5);
+    int k, kept = 0;
+
+    ASSERT_TRUE(kernel != NULL);
+    for (k = 0; k < 5; k++)
+    {
+        memset(signal, 0, sizeof(signal));
+        cqt_tone(signal, CQT_N, 1.0, (centre - 2 + k) * CQT_SR / CQT_N, 0.0);
+        correlation[k] = cqt_windowed_correlation(signal, CQT_N, cqt_band_frequency(CQT_FMIN, 12, band), cqt_quality(12));
+        if (correlation[k] > correlation[kept])
+            kept = k;
+    }
+    for (k = 0; k < 5; k++)
+    {
+        memset(signal, 0, sizeof(signal));
+        cqt_tone(signal, CQT_N, 1.0, (centre - 2 + k) * CQT_SR / CQT_N, 0.0);
+        ASSERT_EQ(cqt_spectrum(signal, CQT_N, spectrum), XTRACT_SUCCESS);
+        ASSERT_EQ(xtract_cqt(xttest_context(), spectrum, CQT_N, kernel, result), XTRACT_SUCCESS);
+        if (k == kept)
+            CHECK_NEAR(result[band], correlation[k], 1e-4);
+        else
+        {
+            ASSERT_GT(correlation[k], 0.01);
+            ASSERT_LT(result[band], 1e-9);
+        }
+    }
+    xtract_free_cqt(kernel);
 }
 
 UTEST(cqt, band_frequencies_step_by_the_bins_per_octave_from_the_lowest)
