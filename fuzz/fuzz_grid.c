@@ -11,13 +11,13 @@
  * angular_second_moment, inverse_difference_moment, local_binary_patterns.
  *
  * All share the uniform signature, and those that take a grid take an argv
- * of ints that starts with its width, so one harness drives them via the
+ * of ptrdiff_t that starts with its width, so one harness drives them via the
  * xtract[] dispatch table. The fuzzer's bytes become a feature selector, a
  * flag that passes a NULL argv, a small width that replaces the start of argv
  * when it is not zero, a level count, an argv buffer, and the input vector.
  * A width taken from the argv bytes alone would almost never divide N, and
  * the calls would stop at the argument check. For cooccurrence_matrix the
- * level count replaces the second int of argv, since it sets the length of
+ * level count replaces the second element of argv, since it sets the length of
  * the result, and the input is folded onto whole numbers around the levels,
  * since raw doubles are almost never whole. Run under AddressSanitizer +
  * UBSan.
@@ -52,7 +52,7 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
     int levels;
     int n;
     int i;
-    int argv[XTRACT_MAXARGS];
+    ptrdiff_t argv[XTRACT_MAXARGS];
     double *in;
     const double *input;
     double *result;

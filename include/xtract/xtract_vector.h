@@ -261,7 +261,7 @@ extern "C"
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to an array of N doubles: a gain term followed by the p LPC coefficients a[1] to a[p], e.g. one element followed by the second half of the array pointed to by *result from xtract_lpc(). The gain term is not read
      * \param N: the size of the array pointed to by *data, one more than the number of LPC coefficients p, at least 2
-     * \param *argv: a pointer to an int representing the order (Q) of the result vector. Must be greater than 0. According to Rabiner and Juang the recommended ratio is Q ~ (3/2)p where p is the number of LPC coefficients and Q > p; XTRACT_LPCC_CEPSTRUM_ORDER(p) computes this value.
+     * \param *argv: a pointer to a ptrdiff_t representing the order (Q) of the result vector, from 1 to XTRACT_MAX_LENGTH. According to Rabiner and Juang the recommended ratio is Q ~ (3/2)p where p is the number of LPC coefficients and Q > p; XTRACT_LPCC_CEPSTRUM_ORDER(p) computes this value.
      * \param *result: a pointer to an array containing the cepstral coefficients c[1] to c[Q]; c[0], the log of the gain, is not computed.
      *
      * An array of size Q must be allocated, and *result must point to its first element.
@@ -274,7 +274,7 @@ extern "C"
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to an array of size N containing N magnitude, power or log coefficients. (e.g. the first half of the array pointed to by *result from xtract_magnitude_spectrum().
      * \param N: the number of elements from the array pointed to by *data to be considered, at least 1
-     * \param *argv: A pointer to an array containing four integers. The first represents the \a scalar extraction function to applied to each subband e.g. XTRACT_SUM or XTRACT_MEAN, one of the features listed below; the second represents the number of subbands required, at least 1; the third represents the frequency scale to be used for the subband bounds as defined in the enumeration xtract_subband_scales_ (libxtract.h). The fourth integer represent the start point of the subbands as a location in the input array as pointed to by *data (e.g. a value of 5 would start the subband extraction at bin 5), from 0 to N - 1. More linear bands than there are bins after the start, or an octave start of 0, gives a band of no bins and is an argument error
+     * \param *argv: A pointer to an array of four ptrdiff_t. The first represents the \a scalar extraction function to applied to each subband e.g. XTRACT_SUM or XTRACT_MEAN, one of the features listed below; the second represents the number of subbands required, from 1 to XTRACT_MAX_LENGTH; the third represents the frequency scale to be used for the subband bounds as defined in the enumeration xtract_subband_scales_ (libxtract.h). The fourth represents the start point of the subbands as a location in the input array as pointed to by *data (e.g. a value of 5 would start the subband extraction at bin 5), from 0 to N - 1. More linear bands than there are bins after the start, or an octave start of 0, gives a band of no bins and is an argument error
      * \param *result: A pointer to an array containing the resultant subband values. The calling function is responsible for allocating and freeing memory for *result. xtract_subbands() assumes that at least argv[1] * sizeof(double) bytes have been allocated. If the requested number of bands extends the subband range beyond N, then the remaining bands will be set to 0. If the array pointed to by *result has more than argv[1] elements, the superfluous elements will be unchanged.
      *
      * xtract_subbands() divides a spectrum into subbands and applies the function given by argv[0] to the values in each subband to give a 'reduced' representation of the spectrum as *result
@@ -293,7 +293,7 @@ extern "C"
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles
      * \param N: the number of elements in the array pointed to by *data, at least the window length
-     * \param *argv: a pointer to an int holding the window length, at least 1 and at most N
+     * \param *argv: a pointer to a ptrdiff_t holding the window length, at least 1 and at most N
      * \param *result: a pointer to an array of N - window + 1 doubles, one sum per window position, as xtract_sum gives for that window, the first over the first window elements of *data
      */
     int xtract_moving_sum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
@@ -303,7 +303,7 @@ extern "C"
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles
      * \param N: the number of elements in the array pointed to by *data, at least the window length
-     * \param *argv: a pointer to an int holding the window length, at least 1 and at most N
+     * \param *argv: a pointer to a ptrdiff_t holding the window length, at least 1 and at most N
      * \param *result: a pointer to an array of N - window + 1 doubles, one mean per window position, as xtract_mean gives for that window, the first over the first window elements of *data
      */
     int xtract_moving_average(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
@@ -313,7 +313,7 @@ extern "C"
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles
      * \param N: the number of elements in the array pointed to by *data, at least the window length
-     * \param *argv: a pointer to an int holding the window length, at least 2 and at most N
+     * \param *argv: a pointer to a ptrdiff_t holding the window length, at least 2 and at most N
      * \param *result: a pointer to an array of N - window + 1 doubles, one sample variance (with Bessel's correction) per window position, as xtract_variance gives for that window and its mean from xtract_mean, the first over the first window elements of *data
      */
     int xtract_moving_variance(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
@@ -323,7 +323,7 @@ extern "C"
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles
      * \param N: the number of elements in the array pointed to by *data, at least the window length
-     * \param *argv: a pointer to an int holding the window length, at least 2 and at most N
+     * \param *argv: a pointer to a ptrdiff_t holding the window length, at least 2 and at most N
      * \param *result: a pointer to an array of N - window + 1 doubles, one sample standard deviation per window position, the square root of what xtract_moving_variance gives
      */
     int xtract_moving_standard_deviation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
@@ -333,7 +333,7 @@ extern "C"
      * \param *ctx: a pointer to a context created for at least N elements
      * \param *data: a pointer to the first element in an array of doubles
      * \param N: the number of elements in the array pointed to by *data, at least the window length
-     * \param *argv: a pointer to an int holding the window length, at least 1 and at most N
+     * \param *argv: a pointer to a ptrdiff_t holding the window length, at least 1 and at most N
      * \param *result: a pointer to an array of N - window + 1 doubles, one maximum per window position, the first over the first window elements of *data, every NaN left out, and NaN for a window of only NaNs
      */
     int xtract_moving_max(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
@@ -343,7 +343,7 @@ extern "C"
      * \param *ctx: a pointer to a context created for at least N elements
      * \param *data: a pointer to the first element in an array of doubles
      * \param N: the number of elements in the array pointed to by *data, at least the window length
-     * \param *argv: a pointer to an int holding the window length, at least 1 and at most N
+     * \param *argv: a pointer to a ptrdiff_t holding the window length, at least 1 and at most N
      * \param *result: a pointer to an array of N - window + 1 doubles, one minimum per window position, the first over the first window elements of *data, every NaN left out, and NaN for a window of only NaNs
      */
     int xtract_moving_min(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
@@ -415,7 +415,7 @@ extern "C"
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles, each a whole number from 0 to one less than the number of levels, as xtract_quantise() gives them
      * \param N: the number of elements to be considered, at least 1
-     * \param *argv: a pointer to an int, the number of levels, at least 1
+     * \param *argv: a pointer to a ptrdiff_t, the number of levels, from 1 to XTRACT_MAX_LENGTH
      * \param *result: a pointer to an array of doubles, one per level: the number of elements at that level divided by N, so that the array sums to 1 within rounding. It is not written when an element is not a whole number or is outside the levels, which is an argument error
      */
     int xtract_histogram(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);

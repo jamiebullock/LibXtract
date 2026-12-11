@@ -81,7 +81,6 @@
 %}
 
 %array_class(double, doubleArray);
-%array_class(int, intArray);
 %array_class(ptrdiff_t, ptrdiffArray);
 %apply double *OUTPUT { double *result };
 

@@ -84,7 +84,7 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
     int null_argv;
     int (*fn)(xtract_context *, const double *, const ptrdiff_t, const void *, double *);
     double argv[XTRACT_MAXARGS];
-    int int_args[XTRACT_MAXARGS];
+    ptrdiff_t int_args[XTRACT_MAXARGS];
     int i;
     double *in;
     const double *input;
@@ -140,7 +140,7 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
         feature == XTRACT_PERMUTATION_ENTROPY)
     {
         for (i = 0; i < XTRACT_MAXARGS; i++)
-            int_args[i] = argv[i] >= -1.0 && argv[i] <= (double)MAX_N ? (int)argv[i] : -1;
+            int_args[i] = argv[i] >= -1.0 && argv[i] <= (double)MAX_N ? (ptrdiff_t)argv[i] : -1;
         (void)fn(ctx, input, n, null_argv ? NULL : int_args, result);
     }
     else

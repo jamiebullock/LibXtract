@@ -2300,7 +2300,7 @@ int xtract_time_reversal_asymmetry(xtract_context *ctx, const double *data, cons
         return XTRACT_ARGUMENT_ERROR;
     }
 
-    lag = *(const int *)argv;
+    lag = *(const ptrdiff_t *)argv;
     if (N < 2 || !xtract_is_in_range(lag, 1, N - 1))
     {
         *result = 0.0;
@@ -2435,7 +2435,7 @@ int xtract_higuchi_fractal_dimension(xtract_context *ctx, const double *data, co
         return XTRACT_ARGUMENT_ERROR;
     }
 
-    k_max = *(const int *)argv;
+    k_max = *(const ptrdiff_t *)argv;
     if (!xtract_is_in_range(k_max, 2, N / 2))
     {
         *result = 0.0;
@@ -2542,7 +2542,7 @@ static double entropy_of_sorted_codes(const double *codes, const ptrdiff_t windo
 
 int xtract_permutation_entropy(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    const int *args;
+    const ptrdiff_t *args;
     ptrdiff_t order, delay, windows, patterns, n, i;
     double *codes;
 
@@ -2552,7 +2552,7 @@ int xtract_permutation_entropy(xtract_context *ctx, const double *data, const pt
         return XTRACT_ARGUMENT_ERROR;
     }
 
-    args = (const int *)argv;
+    args = (const ptrdiff_t *)argv;
     order = args[0];
     delay = args[1];
     if (!xtract_is_in_range(order, 2, 8) || delay < 1 || N < 1 || !xtract_spans_fit(N - 1, delay, (size_t)(order - 1)))

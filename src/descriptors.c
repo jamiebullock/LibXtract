@@ -5,6 +5,7 @@
  */
 
 #include <limits.h>
+#include <math.h>
 #include <stdint.h>
 #include <string.h>
 
@@ -53,6 +54,17 @@ long long xtract_rule_root(const long long n)
 int xtract_rule_is_square(const long long n)
 {
     return xtract_rule_root(n) != 0;
+}
+
+int xtract_rule_is_in(const long long value, const long long min, const long long max)
+{
+    return value >= min && value <= max;
+}
+
+int xtract_rule_is_whole_in(const double value, const long long min, const long long max)
+{
+    return value >= (double)LLONG_MIN && value < -(double)LLONG_MIN && value == floor(value) && (long long)value >= min &&
+           (long long)value <= max;
 }
 
 long long xtract_rule_filter_count(const void *filterbank)

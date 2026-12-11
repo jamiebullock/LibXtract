@@ -29,7 +29,7 @@ static ptrdiff_t grid_width(const ptrdiff_t N, const void *argv)
 
     if (N < 1 || argv == NULL)
         return 0;
-    width = *(const int *)argv;
+    width = *(const ptrdiff_t *)argv;
 
     return xtract_is_in_range(width, 1, N) && N % width == 0 ? width : 0;
 }
@@ -234,9 +234,8 @@ static void paired_span(const ptrdiff_t length, const ptrdiff_t offset, ptrdiff_
 int xtract_cooccurrence_matrix(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     const ptrdiff_t width = grid_width(N, argv);
-    const int *args = (const int *)argv;
-    ptrdiff_t levels, column_offset, row_offset, shift;
-    int symmetric;
+    const ptrdiff_t *args = (const ptrdiff_t *)argv;
+    ptrdiff_t levels, column_offset, row_offset, shift, symmetric;
     ptrdiff_t first_x, end_x, first_start, end_start, paired_rows = 0, x, start, n;
     size_t rows_apart, cells, cell;
     double pairs;
@@ -247,7 +246,8 @@ int xtract_cooccurrence_matrix(xtract_context *ctx, const double *data, const pt
     column_offset = args[2];
     row_offset = args[3];
     symmetric = args[4];
-    if (!xtract_is_in_range(levels, 1, 46340) || !xtract_is_in_range(symmetric, 0, 1))
+    if (!xtract_is_in_range(levels, 1, XTRACT_MAX_SIDE) || !xtract_is_in_range(column_offset, -XTRACT_MAX_LENGTH, XTRACT_MAX_LENGTH) ||
+        !xtract_is_in_range(row_offset, -XTRACT_MAX_LENGTH, XTRACT_MAX_LENGTH) || !xtract_is_in_range(symmetric, 0, 1))
         return XTRACT_ARGUMENT_ERROR;
 
     for (n = 0; n < N; n++)

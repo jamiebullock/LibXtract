@@ -4402,7 +4402,7 @@ UTEST(scalar, time_reversal_asymmetry_of_1_to_5_at_lag_1)
 {
     double data[5] = {1.0, 2.0, 3.0, 4.0, 5.0};
     double result = -1.0;
-    int lag = 1;
+    ptrdiff_t lag = 1;
 
     ASSERT_EQ(xtract_time_reversal_asymmetry(NULL, data, 5, &lag, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 10.0, EPSILON); /* (2 + 6 + 12 + 20) / 4 */
@@ -4413,7 +4413,7 @@ UTEST(scalar, time_reversal_asymmetry_at_lag_2_uses_every_pair_that_fits)
     double data[6] = {1.0, -2.0, 0.5, 3.0, -1.0, 2.0};
     double result = -1.0;
     double expected = 0.0;
-    int lag = 2;
+    ptrdiff_t lag = 2;
     int t;
 
     for (t = 2; t < 6; t++)
@@ -4428,7 +4428,7 @@ UTEST(scalar, time_reversal_asymmetry_changes_sign_when_the_series_is_reversed)
     double data[8] = {3.0, -1.5, 4.25, 0.0, 2.0, 9.5, -6.0, 1.0};
     double reversed[8];
     double forward, backward;
-    int lag;
+    ptrdiff_t lag;
     int i;
 
     for (i = 0; i < 8; i++)
@@ -4445,7 +4445,7 @@ UTEST(scalar, time_reversal_asymmetry_of_a_palindromic_series_is_zero)
 {
     double data[7] = {1.0, 4.0, 2.0, 7.0, 2.0, 4.0, 1.0};
     double result = -1.0;
-    int lag = 1;
+    ptrdiff_t lag = 1;
 
     ASSERT_EQ(xtract_time_reversal_asymmetry(NULL, data, 7, &lag, &result), XTRACT_SUCCESS);
     CHECK_NEAR(result, 0.0, EPSILON);
@@ -4455,7 +4455,7 @@ UTEST(scalar, time_reversal_asymmetry_of_equal_large_values_is_zero)
 {
     double data[3] = {1e200, 1e200, 1e200};
     double result = -1.0;
-    int lag = 1;
+    ptrdiff_t lag = 1;
 
     ASSERT_EQ(xtract_time_reversal_asymmetry(NULL, data, 3, &lag, &result), XTRACT_SUCCESS);
     ASSERT_EQ(result, 0.0);
@@ -4466,7 +4466,7 @@ UTEST(scalar, time_reversal_asymmetry_of_a_large_and_a_small_value)
     /* 1e200^2 * 1e-200 - 1e200 * 1e-200^2 */
     double data[2] = {1e-200, 1e200};
     double result = -1.0;
-    int lag = 1;
+    ptrdiff_t lag = 1;
 
     ASSERT_EQ(xtract_time_reversal_asymmetry(NULL, data, 2, &lag, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 1e200, 1e-14);
@@ -4476,7 +4476,7 @@ UTEST(scalar, time_reversal_asymmetry_rejects_a_missing_or_unusable_lag_and_sets
 {
     double data[5] = {1.0, 2.0, 3.0, 4.0, 5.0};
     double result = -1.0;
-    int lag;
+    ptrdiff_t lag;
 
     ASSERT_EQ(xtract_time_reversal_asymmetry(NULL, data, 5, NULL, &result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result, 0.0);
@@ -4502,7 +4502,7 @@ UTEST(scalar, time_reversal_asymmetry_rejects_the_most_negative_length)
 {
     double data[5] = {1.0, 2.0, 3.0, 4.0, 5.0};
     double result = -1.0;
-    int lag = 1;
+    ptrdiff_t lag = 1;
 
     ASSERT_EQ(xtract_time_reversal_asymmetry(NULL, data, PTRDIFF_MIN, &lag, &result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result, 0.0);
@@ -4699,7 +4699,7 @@ UTEST(scalar, higuchi_fractal_dimension_of_a_line_is_1)
 {
     double data[64];
     double result = -1.0;
-    int k_max = 8;
+    ptrdiff_t k_max = 8;
     int i;
 
     for (i = 0; i < 64; i++)
@@ -4712,7 +4712,7 @@ UTEST(scalar, higuchi_fractal_dimension_of_a_noise_series_is_close_to_2)
 {
     double data[4096];
     double result = -1.0;
-    int k_max = 10;
+    ptrdiff_t k_max = 10;
     unsigned int state = 12345u;
     int i;
 
@@ -4729,7 +4729,7 @@ UTEST(scalar, higuchi_fractal_dimension_of_a_constant_series_has_no_result)
 {
     double data[20] = {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
     double result = -1.0;
-    int k_max = 4;
+    ptrdiff_t k_max = 4;
 
     ASSERT_EQ(xtract_higuchi_fractal_dimension(NULL, data, 20, &k_max, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
@@ -4739,7 +4739,7 @@ UTEST(scalar, higuchi_fractal_dimension_rejects_a_missing_or_unusable_k_max_and_
 {
     double data[10] = {1.0, 3.0, 2.0, 5.0, 4.0, 6.0, 2.0, 7.0, 1.0, 3.0};
     double result = -1.0;
-    int k_max;
+    ptrdiff_t k_max;
 
     ASSERT_EQ(xtract_higuchi_fractal_dimension(NULL, data, 10, NULL, &result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result, 0.0);
@@ -4764,7 +4764,7 @@ UTEST(scalar, permutation_entropy_of_the_bandt_pompe_example_is_their_published_
 {
     double data[7] = {4.0, 7.0, 9.0, 10.0, 6.0, 11.0, 3.0};
     double result = -1.0;
-    int args[2] = {3, 1};
+    ptrdiff_t args[2] = {3, 1};
     double expected = -(2.0 * 0.4 * log(0.4) + 0.2 * log(0.2)) / log(6.0);
 
     ASSERT_EQ(xtract_permutation_entropy(xttest_context(), data, 7, args, &result), XTRACT_SUCCESS);
@@ -4776,7 +4776,7 @@ UTEST(scalar, permutation_entropy_of_a_monotonic_series_is_0)
 {
     double data[6] = {1.0, 2.0, 3.0, 5.0, 8.0, 13.0};
     double result = -1.0;
-    int args[2] = {3, 1};
+    ptrdiff_t args[2] = {3, 1};
 
     ASSERT_EQ(xtract_permutation_entropy(xttest_context(), data, 6, args, &result), XTRACT_SUCCESS);
     ASSERT_EQ(result, 0.0);
@@ -4789,7 +4789,7 @@ UTEST(scalar, permutation_entropy_of_an_alternating_series_at_order_2)
 {
     double data[6] = {1.0, 3.0, 2.0, 4.0, 3.0, 5.0};
     double result = -1.0;
-    int args[2] = {2, 1};
+    ptrdiff_t args[2] = {2, 1};
     double expected = -(0.6 * log(0.6) + 0.4 * log(0.4)) / log(2.0);
 
     ASSERT_EQ(xtract_permutation_entropy(xttest_context(), data, 6, args, &result), XTRACT_SUCCESS);
@@ -4800,7 +4800,7 @@ UTEST(scalar, permutation_entropy_with_a_delay_skips_elements_between_pattern_po
 {
     double data[6] = {1.0, 5.0, 2.0, 6.0, 3.0, 7.0};
     double result = -1.0;
-    int args[2] = {2, 2};
+    ptrdiff_t args[2] = {2, 2};
 
     ASSERT_EQ(xtract_permutation_entropy(xttest_context(), data, 6, args, &result), XTRACT_SUCCESS);
     ASSERT_EQ(result, 0.0);
@@ -4813,7 +4813,7 @@ UTEST(scalar, permutation_entropy_orders_equal_values_by_position)
 {
     double data[4] = {1.0, 1.0, 2.0, 1.0};
     double result = -1.0;
-    int args[2] = {2, 1};
+    ptrdiff_t args[2] = {2, 1};
     double expected = -(2.0 / 3.0 * log(2.0 / 3.0) + 1.0 / 3.0 * log(1.0 / 3.0)) / log(2.0);
 
     ASSERT_EQ(xtract_permutation_entropy(xttest_context(), data, 4, args, &result), XTRACT_SUCCESS);
@@ -4824,7 +4824,7 @@ UTEST(scalar, permutation_entropy_of_a_noise_series_is_close_to_1_at_every_order
 {
     double data[4096];
     double result = -1.0;
-    int args[2] = {3, 1};
+    ptrdiff_t args[2] = {3, 1};
     unsigned int state = 54321u;
     int i;
 
@@ -4844,7 +4844,7 @@ UTEST(scalar, permutation_entropy_of_equally_frequent_patterns_is_1)
 {
     double data[5] = {1.0, 2.0, 1.0, 2.0, 1.0};
     double result = -1.0;
-    int args[2] = {2, 1};
+    ptrdiff_t args[2] = {2, 1};
 
     ASSERT_EQ(xtract_permutation_entropy(xttest_context(), data, 5, args, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 1.0, EPSILON);
@@ -4856,7 +4856,7 @@ UTEST(scalar, permutation_entropy_at_order_8_of_fewer_windows_than_patterns)
     /* Five windows: the first two rise throughout, and the drops at 0.0 and -1.0 give each of the other three a pattern of its own */
     double data[12] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 0.0, 10.0, -1.0};
     double result = -1.0;
-    int args[2] = {8, 1};
+    ptrdiff_t args[2] = {8, 1};
     double expected = -(0.4 * log(0.4) + 3.0 * 0.2 * log(0.2)) / log(40320.0);
 
     ASSERT_EQ(xtract_permutation_entropy(xttest_context(), data, 12, args, &result), XTRACT_SUCCESS);
@@ -4914,7 +4914,7 @@ UTEST(scalar, permutation_entropy_matches_a_count_of_alike_windows_at_every_orde
 {
     double data[97];
     double result;
-    int args[2];
+    ptrdiff_t args[2];
     unsigned int state = 97u;
     int i, N;
 
@@ -4928,7 +4928,7 @@ UTEST(scalar, permutation_entropy_matches_a_count_of_alike_windows_at_every_orde
             for (args[1] = 1; args[1] <= 3; args[1]++)
             {
                 ASSERT_EQ(xtract_permutation_entropy(xttest_context(), data, N, args, &result), XTRACT_SUCCESS);
-                CHECK_NEAR(result, permutation_entropy_by_comparing_every_pair_of_windows(data, N, args[0], args[1]), 1e-12);
+                CHECK_NEAR(result, permutation_entropy_by_comparing_every_pair_of_windows(data, N, (int)args[0], (int)args[1]), 1e-12);
             }
         }
     }
@@ -4938,7 +4938,7 @@ UTEST(scalar, permutation_entropy_rejects_a_missing_or_out_of_range_argument_and
 {
     double data[8] = {3.0, -1.5, 4.25, 0.0, 2.0, 9.5, -6.0, 1.0};
     double result = -1.0;
-    int args[2] = {3, 1};
+    ptrdiff_t args[2] = {3, 1};
 
     ASSERT_EQ(xtract_permutation_entropy(xttest_context(), data, 8, NULL, &result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result, 0.0);
@@ -5447,7 +5447,7 @@ static const void *needy_argv(const int feature)
 {
     static const double centre = 0.25;
     static const double samplerate = 8000.0;
-    static const int order_and_delay[2] = {3, 1};
+    static const ptrdiff_t order_and_delay[2] = {3, 1};
 
     if (feature == 1)
         return &centre;

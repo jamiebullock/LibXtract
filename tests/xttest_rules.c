@@ -39,6 +39,9 @@ typedef struct rule_reader_
 {
     const char *at;
     int refused;
+    int reads_argument;
+    int outside;
+    int overflows;
     long long n;
     const xtract_function_descriptor_t *descriptor;
     const xttest_call *call;
@@ -54,6 +57,7 @@ static const struct
     {"XTRACT_BARK_BANDS", XTRACT_BARK_BANDS},
     {"XTRACT_LINEAR_SUBBANDS", XTRACT_LINEAR_SUBBANDS},
     {"XTRACT_MAX_LENGTH", XTRACT_MAX_LENGTH},
+    {"XTRACT_MAX_SIDE", XTRACT_MAX_SIDE},
     {"XTRACT_OCTAVE_SUBBANDS", XTRACT_OCTAVE_SUBBANDS},
     {"XTRACT_PITCH_CLASSES", XTRACT_PITCH_CLASSES},
 };
@@ -143,7 +147,7 @@ static rule_value rule_number(rule_reader *reader, const xtract_argument_descrip
 
     if (argument->type == XTRACT_INT || argument->is_whole)
     {
-        if (v != floor(v) || fabs(v) > 9007199254740992.0)
+        if (v != floor(v) || fabs(v) > (double)XTRACT_MAX_LENGTH)
             return rule_refuse(reader);
         return rule_whole((long long)v);
     }
@@ -152,9 +156,17 @@ static rule_value rule_number(rule_reader *reader, const xtract_argument_descrip
     return value;
 }
 
+/* Whether a whole argument is a whole number in its range, which a rule
+ * needs before it reads the argument */
+static int rule_is_in_range(const xtract_argument_descriptor_t *argument, double v)
+{
+    return v == floor(v) && v >= argument->min && v <= argument->max;
+}
+
 static rule_value rule_argument(rule_reader *reader, int i)
 {
     const xtract_argument_descriptor_t *argument = &reader->descriptor->argv[i];
+    const double v = argument->type == XTRACT_INT ? (double)reader->call->ints[i] : reader->call->doubles[i];
     rule_value value = rule_whole(i);
 
     if (argument->kind == XTRACT_ARGUMENT_OBJECT)
@@ -162,7 +174,13 @@ static rule_value rule_argument(rule_reader *reader, int i)
         value.type = RULE_OBJECT;
         return value;
     }
-    return rule_number(reader, argument, argument->type == XTRACT_INT ? reader->call->ints[i] : reader->call->doubles[i]);
+    reader->reads_argument = 1;
+    if ((argument->type == XTRACT_INT || argument->is_whole) && !rule_is_in_range(argument, v))
+    {
+        reader->outside = 1;
+        return rule_whole(1);
+    }
+    return rule_number(reader, argument, v);
 }
 
 static rule_value rule_object_function(rule_reader *reader, const char *function, const rule_value *object)
@@ -343,6 +361,14 @@ static rule_value rule_unary(rule_reader *reader)
 /* Applies an arithmetic operator to two numbers of one type. % takes whole
  * numbers of at least 0, and / two of them that it divides exactly or two
  * real numbers */
+/* Whether the product of two whole numbers is at most LLONG_MAX in magnitude */
+static int rule_product_fits(const long long a, const long long b)
+{
+    const long long magnitude = a < 0 ? -a : a;
+
+    return magnitude == 0 || (b <= LLONG_MAX / magnitude && b >= -(LLONG_MAX / magnitude));
+}
+
 static rule_value rule_arithmetic(rule_reader *reader, char op, rule_value left, const rule_value *right)
 {
     if (!rule_is_number(&left) || left.type != right->type)
@@ -385,7 +411,12 @@ static rule_value rule_arithmetic(rule_reader *reader, char op, rule_value left,
         left.whole = op == '/' ? left.whole / right->whole : left.whole % right->whole;
         return left;
     }
-    if (op == '*')
+    if (op == '*' && !rule_product_fits(left.whole, right->whole))
+    {
+        reader->overflows = 1;
+        left.whole = 0;
+    }
+    else if (op == '*')
         left.whole *= right->whole;
     else if (op == '+')
         left.whole += right->whole;
@@ -549,33 +580,57 @@ static rule_value rule_or(rule_reader *reader)
 }
 
 /* Reads the rule for a feature, with N, or none where n is below 0, and the
- * arguments of the call, and gives its value. Returns 0 when the rule is
- * outside the notation, is not of the type, or gives an error */
+ * arguments of the call, and gives its value, which is false for a truth and
+ * -1 for a whole number when a whole argument it reads is outside its range.
+ * Returns 0 when the rule is outside the notation, is not of the type, or
+ * gives an error */
 static int rule_read(rule_reader *reader, const char *rule, rule_type type, long long *value)
 {
     rule_value result;
 
     reader->at = rule;
     reader->refused = 0;
+    reader->reads_argument = 0;
+    reader->outside = 0;
+    reader->overflows = 0;
     result = rule_or(reader);
     rule_skip_spaces(reader);
-    if (reader->refused || *reader->at != '\0' || result.type != type || result.is_error)
+    if (reader->refused || *reader->at != '\0' || result.type != type || (reader->overflows && type == RULE_TRUTH))
+        return 0;
+    if (reader->outside)
+    {
+        *value = type == RULE_TRUTH ? 0 : -1;
+        return 1;
+    }
+    if (result.is_error)
         return 0;
     *value = result.whole;
     return 1;
 }
 
-static int rule_evaluate(const char *rule, rule_type type, const xtract_function_descriptor_t *descriptor, const xttest_call *call,
-                         long long n, long long *value)
+static int rule_evaluate_reading(const char *rule, rule_type type, const xtract_function_descriptor_t *descriptor,
+                                 const xttest_call *call, long long n, long long *value, int *reads_argument, int *overflows)
 {
     rule_reader reader;
+    int read;
 
     reader.n = n;
     reader.descriptor = descriptor;
     reader.call = call;
     reader.builder = NULL;
     reader.parameters = NULL;
-    return rule_read(&reader, rule, type, value);
+    read = rule_read(&reader, rule, type, value);
+    *reads_argument = reader.reads_argument;
+    *overflows = reader.overflows;
+    return read;
+}
+
+static int rule_evaluate(const char *rule, rule_type type, const xtract_function_descriptor_t *descriptor, const xttest_call *call,
+                         long long n, long long *value)
+{
+    int reads_argument, overflows;
+
+    return rule_evaluate_reading(rule, type, descriptor, call, n, value, &reads_argument, &overflows);
 }
 
 /* Reads the relation of a builder with the parameters, and gives whether it
@@ -595,7 +650,7 @@ static int rule_evaluate_builder(const xtract_builder_descriptor_t *builder, con
 static void rule_set(const xtract_function_descriptor_t *descriptor, xttest_call *call, int i, double v)
 {
     if (descriptor->argv[i].type == XTRACT_INT)
-        call->ints[i] = (int)v;
+        call->ints[i] = (ptrdiff_t)v;
     else
         call->doubles[i] = v;
 }
@@ -605,16 +660,20 @@ static void rule_set(const xtract_function_descriptor_t *descriptor, xttest_call
  * every length from 0 to 40 and either side of the call's, the rule for N
  * reads in it, is true exactly where xtract_length_is_accepted() gives 1, and
  * the length of a vector result reads in it and has the value
- * xtract_result_length() gives */
+ * xtract_result_length() gives: -1 where it is outside 0 to
+ * XTRACT_MAX_LENGTH, or reads an argument and the relation is false. A
+ * product on the way above LLONG_MAX in magnitude is allowed only where the
+ * relation is false */
 static int rule_agrees(const xtract_function_descriptor_t *descriptor, const xttest_call *call)
 {
-    long long n, accepted, length;
+    long long n, accepted, related, length;
+    int reads_argument, overflows;
 
     if (descriptor->relation == NULL)
-        accepted = 1;
-    else if (!rule_evaluate(descriptor->relation, RULE_TRUTH, descriptor, call, -1, &accepted))
+        related = 1;
+    else if (!rule_evaluate(descriptor->relation, RULE_TRUTH, descriptor, call, -1, &related))
         return 0;
-    if (accepted != xtract_arguments_are_accepted(descriptor->id, call->argv))
+    if (related != xtract_arguments_are_accepted(descriptor->id, call->argv))
         return 0;
     for (n = 0; n <= call->data.n + 1; n++)
     {
@@ -622,13 +681,17 @@ static int rule_agrees(const xtract_function_descriptor_t *descriptor, const xtt
             n = call->data.n - 1;
         if (!rule_evaluate(descriptor->data.lengths, RULE_TRUTH, descriptor, call, n, &accepted))
             return 0;
-        if (accepted != xtract_length_is_accepted(descriptor->id, (int)n, call->argv))
+        if (accepted != xtract_length_is_accepted(descriptor->id, (ptrdiff_t)n, call->argv))
             return 0;
         if (!accepted || descriptor->is_scalar)
             continue;
-        if (!rule_evaluate(descriptor->result.vector.length, RULE_WHOLE, descriptor, call, n, &length))
+        if (!rule_evaluate_reading(descriptor->result.vector.length, RULE_WHOLE, descriptor, call, n, &length, &reads_argument, &overflows))
             return 0;
-        if (length >= 0 && length <= INT_MAX && length != xtract_result_length(descriptor->id, (int)n, call->argv))
+        if (overflows && !(reads_argument && !related))
+            return 0;
+        if (overflows || length < 0 || length > XTRACT_MAX_LENGTH || (reads_argument && !related))
+            length = -1;
+        if (length != xtract_result_length(descriptor->id, (ptrdiff_t)n, call->argv))
             return 0;
     }
     return 1;
@@ -648,22 +711,33 @@ UTEST(rules, every_rule_a_descriptor_states_reads_in_the_notation_with_the_value
         ASSERT_TRUE_MSG(xttest_call_reach(&call, f, ctx, 1.0), d->name);
         ASSERT_TRUE_MSG(rule_agrees(d, &call), d->name);
 
-        /* Each argument at its least, one above, its greatest, and for a
-         * setting one above twice its default */
+        /* Each argument at its least, one and two above, its greatest, and for a
+         * setting one above twice its default; and a whole argument one
+         * below its least, at twice its greatest and, when its type is
+         * XTRACT_FLOAT, half above its least */
         for (i = 0; d->argc > 0 && d->argv[0].kind != XTRACT_ARGUMENT_OBJECT && i < d->argc; i++)
         {
             const xtract_argument_descriptor_t *argument = &d->argv[i];
-            const double value = argument->type == XTRACT_INT ? call.ints[i] : call.doubles[i];
-            double values[4];
+            const int is_whole = argument->type == XTRACT_INT || argument->is_whole;
+            const double value = argument->type == XTRACT_INT ? (double)call.ints[i] : call.doubles[i];
+            double values[8];
             int k, count = 0;
 
             if (argument->min != XTRACT_UNBOUNDED_MIN)
             {
                 values[count++] = argument->min;
                 values[count++] = argument->min + 1.0;
+                values[count++] = argument->min + 2.0;
             }
-            if (argument->max != XTRACT_UNBOUNDED_MAX && argument->max <= INT_MAX)
+            if (argument->max != XTRACT_UNBOUNDED_MAX && (is_whole || argument->max <= INT_MAX))
                 values[count++] = argument->max;
+            if (is_whole)
+            {
+                values[count++] = argument->min - 1.0;
+                values[count++] = 2.0 * argument->max;
+                if (argument->type == XTRACT_FLOAT)
+                    values[count++] = argument->min + 0.5;
+            }
             if (argument->kind == XTRACT_ARGUMENT_SETTING && 2.0 * argument->default_value + 1.0 <= argument->max &&
                 2.0 * argument->default_value + 1.0 <= INT_MAX)
                 values[count++] = 2.0 * argument->default_value + 1.0;

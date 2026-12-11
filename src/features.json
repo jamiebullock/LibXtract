@@ -1536,6 +1536,7 @@
       "arguments": [
         {"name": "series", "kind": "property", "property": "series", "unit": "none", "min": 1}
       ],
+      "relation": "series <= XTRACT_MAX_SIDE",
       "result": {"kind": "vector", "format": "square_matrix", "unit": "any_squared", "length": "series * series"}
     },
     {
@@ -1677,11 +1678,12 @@
       "argument_type": "int",
       "arguments": [
         {"name": "width", "kind": "property", "property": "width", "unit": "none", "min": 1},
-        {"name": "levels", "kind": "property", "property": "levels", "unit": "none", "min": 1, "max": 46340},
+        {"name": "levels", "kind": "property", "property": "levels", "unit": "none", "min": 1},
         {"name": "column_offset", "kind": "setting", "unit": "none", "default": 1},
         {"name": "row_offset", "kind": "setting", "unit": "none", "default": 0},
         {"name": "symmetric", "kind": "setting", "unit": "none", "default": 1, "values": ["off", "on"]}
       ],
+      "relation": "levels <= XTRACT_MAX_SIDE",
       "result": {"kind": "vector", "format": "square_matrix", "unit": "none", "length": "levels * levels"}
     },
     {

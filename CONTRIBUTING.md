@@ -192,8 +192,10 @@ documentation of `xtract_length_is_accepted()` states, a part of C that the
 Common Expression Language and TinyExpr read with the same meaning, such as
 `N >= 2 * lag + 1`. Whole numbers are evaluated as `long long`, and every
 value a rule computes on the way must be in range for any N up to
-`XTRACT_MAX_LENGTH` and any arguments, as a small multiple of N or a product
-of two arguments is. An argument that a rule divides by
+`XTRACT_MAX_LENGTH` and any whole arguments in their ranges, as a small
+multiple of one of them is. A result length that multiplies two arguments is
+evaluated only where the relation is true, and the relation bounds them:
+`levels <= XTRACT_MAX_SIDE` bounds `levels * levels`. An argument that a rule divides by
 is tested before it in the same `&&`, as is the number it divides:
 `N >= 0 && width >= 1 && N % width == 0`. The generator
 checks the characters, the operators and the names of a rule, and the test
@@ -263,7 +265,9 @@ record at each of its named values. That holds for every setting of the
 function that builds an object the feature takes as well, with the
 builder's relation and the parameters of the records, and at the greatest
 value on the same terms as at the least: `xtract_init_mfcc` doesn't need a
-record with a highest frequency of 0 Hz. The table gives the typical and the
+record with a highest frequency of 0 Hz. An end at `XTRACT_MAX_LENGTH` or
+`-XTRACT_MAX_LENGTH` doesn't need a record, since a record there needs an
+input or a result of that many elements. The table gives the typical and the
 large count of each feature, and the reason for each feature that is exempt.
 The tests fail when a record is missing.
 

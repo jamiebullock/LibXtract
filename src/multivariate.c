@@ -259,8 +259,8 @@ int xtract_covariance_matrix(xtract_context *ctx, const double *data, const ptrd
     if (N < 2 || argv == NULL)
         return XTRACT_ARGUMENT_ERROR;
 
-    C = *(const int *)argv;
-    if (!xtract_is_in_range(C, 1, N / 2) || N % C != 0)
+    C = *(const ptrdiff_t *)argv;
+    if (!xtract_is_in_range(C, 1, N / 2) || !xtract_is_in_range(C, 1, XTRACT_MAX_SIDE) || N % C != 0)
         return XTRACT_ARGUMENT_ERROR;
 
     M = N / C;
@@ -532,7 +532,7 @@ int xtract_coherence(xtract_context *ctx, const double *data, const ptrdiff_t N,
     if (N < 2 || (N & 1) || argv == NULL)
         return XTRACT_ARGUMENT_ERROR;
 
-    L = *(const int *)argv;
+    L = *(const ptrdiff_t *)argv;
     if (L < 2 || !xtract_is_poweroftwo(L) || N / 3 < L)
         return XTRACT_ARGUMENT_ERROR;
 

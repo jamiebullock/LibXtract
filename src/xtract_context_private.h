@@ -28,7 +28,7 @@ ptrdiff_t *xtract_scratch_take_indices(xtract_context *ctx, const ptrdiff_t N, c
 /** \brief Give back the count indices at scratch, on the terms of xtract_scratch_return() */
 void xtract_scratch_return_indices(xtract_context *ctx, ptrdiff_t *scratch, const size_t count);
 
-/** \brief The longest transform the context serves: the smallest power of two at or above twice the length it was created for (the largest power of two an int holds, when that is lower), or 0 when that length is below 2 or there is no context */
+/** \brief The longest transform the context serves: the smallest power of two at or above twice the length it was created for, or 0 when that length is below 2 or there is no context */
 ptrdiff_t xtract_transform_limit(const xtract_context *ctx);
 
 /** \brief Transform n values in place, as rdft() does. n is a power of two from 2 to xtract_transform_limit() */

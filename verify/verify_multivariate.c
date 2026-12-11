@@ -52,7 +52,7 @@ void verify_principal_variances(void)
  * segments have a bin below the highest. Each segment length has a call of
  * its own, so that the length is a constant in the loops it bounds. The
  * lengths below 2 and the one that is not a power of two are refused */
-static void coherence_with_segment(const int L)
+static void coherence_with_segment(const ptrdiff_t L)
 {
     const ptrdiff_t N = nondet_between(0, 12);
     double *data = nondet_doubles(N);
@@ -82,9 +82,9 @@ void verify_coherence(void)
 void verify_covariance_matrix(void)
 {
     const ptrdiff_t N = nondet_small_length();
-    const int channels = nondet_between(-1, VERIFY_SMALL_N);
+    const ptrdiff_t channels = nondet_between(-1, VERIFY_SMALL_N);
     double *data = nondet_doubles(N);
-    int *argv = nondet_ints(1);
+    ptrdiff_t *argv = nondet_indices(1);
     double *result = nondet_doubles(channels > 0 && channels <= N / 2 ? channels * channels : 0);
 
     argv[0] = channels;

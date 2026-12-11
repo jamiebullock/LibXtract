@@ -535,7 +535,7 @@ extern "C"
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles
      * \param N: the number of elements to be considered, at least the lag plus 1
-     * \param *argv: a pointer to an int holding the lag, at least 1
+     * \param *argv: a pointer to a ptrdiff_t holding the lag, at least 1
      * \param *result: the statistic of N values from the array pointed to by *data; 0 for a series that reads the same in both directions, and the negative of the statistic of the series reversed
      */
     int xtract_time_reversal_asymmetry(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
@@ -575,7 +575,7 @@ extern "C"
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles
      * \param N: the number of elements to be considered, at least twice k_max
-     * \param *argv: a pointer to an int holding k_max, the largest scale, at least 2
+     * \param *argv: a pointer to a ptrdiff_t holding k_max, the largest scale, at least 2
      * \param *result: the Higuchi fractal dimension of N values from the array pointed to by *data, or 0 with no result if the curve length at some scale is 0
      */
     int xtract_higuchi_fractal_dimension(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
@@ -585,7 +585,7 @@ extern "C"
      * \param *ctx: a pointer to a context created for at least N elements
      * \param *data: a pointer to the first element in an array of doubles
      * \param N: the number of elements to be considered, at least (order - 1) * delay + 1
-     * \param *argv: a pointer to an array of two ints: the order, the number of elements in a pattern, from 2 to 8; and the delay, the distance between consecutive elements of a pattern, at least 1
+     * \param *argv: a pointer to an array of two ptrdiff_t: the order, the number of elements in a pattern, from 2 to 8; and the delay, the distance between consecutive elements of a pattern, at least 1
      * \param *result: the permutation entropy of N values from the array pointed to by *data, between 0 when every window has the same pattern and 1 when all order-factorial patterns are equally frequent; equal values within a window take the order of their positions
      */
     int xtract_permutation_entropy(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);

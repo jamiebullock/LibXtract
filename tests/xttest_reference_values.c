@@ -11005,41 +11005,41 @@ static const double series_ten_values_of_both_signs_prefix[10] = {
 
 static const xttest_reference_series series_ten_values_of_both_signs = {.name = "ten_values_of_both_signs", .values = {.prefix = series_ten_values_of_both_signs_prefix, .prefix_count = 10}};
 
-static const int arguments_lean_bands_0[] = {0, 4, 1, 1};
+static const ptrdiff_t arguments_lean_bands_0[] = {0, 4, 1, 1};
 static const double expected_lean_bands_0[4] = {4.9513725490196077, 5.1288235294117648, 5.1695294117647057, 5.0222352941176469};
-static const int arguments_lean_bands_1[] = {0, 4, 1, 1};
+static const ptrdiff_t arguments_lean_bands_1[] = {0, 4, 1, 1};
 static const double expected_lean_bands_1[4] = {5.0883577712609966, 4.977302052785924, 5.1029227761485823, 4.9523069403714564};
-static const int arguments_lean_bands_2[] = {0, 4, 1, 1};
+static const ptrdiff_t arguments_lean_bands_2[] = {0, 4, 1, 1};
 static const double expected_lean_bands_2[4] = {2.75, 2.75, 2.75, 2.75};
-static const int arguments_lean_bands_3[] = {0, 4, 1, 1};
+static const ptrdiff_t arguments_lean_bands_3[] = {0, 4, 1, 1};
 static const double expected_lean_bands_3[4] = {324493.15137254901, 336122.57882352942, 338790.27952941175, 329137.21223529411};
-static const int arguments_lean_bands_4[] = {0, 4, 1, 1};
+static const ptrdiff_t arguments_lean_bands_4[] = {0, 4, 1, 1};
 static const double expected_lean_bands_4[4] = {7.5551949295343134e-05, 7.8259636374080884e-05, 7.888075884650735e-05, 7.6633228975183821e-05};
-static const int arguments_lean_bands_5[] = {0, 4, 1, 1};
+static const ptrdiff_t arguments_lean_bands_5[] = {0, 4, 1, 1};
 static const double expected_lean_bands_5[4] = {1.25, 3.25, 5.25, 0.5};
-static const int arguments_lean_bands_6[] = {0, 4, 1, 1};
+static const ptrdiff_t arguments_lean_bands_6[] = {0, 4, 1, 1};
 static const double expected_lean_bands_6[4] = {3.25, 1.9166666666666667, 2.1666666666666665, 2.25};
-static const int arguments_lean_bands_7[] = {0, 4, 0, 1};
+static const ptrdiff_t arguments_lean_bands_7[] = {0, 4, 0, 1};
 static const double expected_lean_bands_7[4] = {1.25, 4.25, 1.6875, 2.8125};
-static const int arguments_lean_bands_8[] = {33, 4, 1, 1};
+static const ptrdiff_t arguments_lean_bands_8[] = {33, 4, 1, 1};
 static const double expected_lean_bands_8[4] = {5.25, 4.5, 3.0, 4.25};
-static const int arguments_lean_bands_9[] = {34, 4, 1, 1};
+static const ptrdiff_t arguments_lean_bands_9[] = {34, 4, 1, 1};
 static const double expected_lean_bands_9[4] = {9.75, 5.75, 6.5, 6.75};
-static const int arguments_lean_bands_10[] = {27, 4, 1, 1};
+static const ptrdiff_t arguments_lean_bands_10[] = {27, 4, 1, 1};
 static const double expected_lean_bands_10[4] = {0.49445722950244031, 0.49757443793380357, 0.49430491540909277, 0.49494431961390595};
-static const int arguments_lean_bands_11[] = {0, 1, 1, 1};
+static const ptrdiff_t arguments_lean_bands_11[] = {0, 1, 1, 1};
 static const double expected_lean_bands_11[1] = {2.6000000000000001};
-static const int arguments_lean_bands_12[] = {0, 5, 1, 1};
+static const ptrdiff_t arguments_lean_bands_12[] = {0, 5, 1, 1};
 static const double expected_lean_bands_12[5] = {2.0, 2.125, 2.625, 1.125, 3.25};
-static const int arguments_lean_bands_13[] = {0, 4, 0, 1};
+static const ptrdiff_t arguments_lean_bands_13[] = {0, 4, 0, 1};
 static const double expected_lean_bands_13[4] = {0.75, 1.75, 2.125, 0.0};
-static const int arguments_lean_bands_14[] = {0, 4, 1, 0};
+static const ptrdiff_t arguments_lean_bands_14[] = {0, 4, 1, 0};
 static const double expected_lean_bands_14[4] = {3.125, 1.6875, 2.0, 3.625};
-static const int arguments_lean_bands_15[] = {0, 4, 1, 2};
+static const ptrdiff_t arguments_lean_bands_15[] = {0, 4, 1, 2};
 static const double expected_lean_bands_15[4] = {3.0, 2.0833333333333335, 1.9166666666666667, 3.3333333333333335};
-static const int arguments_lean_bands_16[] = {33, 4, 0, 1};
+static const ptrdiff_t arguments_lean_bands_16[] = {33, 4, 0, 1};
 static const double expected_lean_bands_16[4] = {0.75, 2.5, 4.5, 0.0};
-static const int arguments_lean_bands_17[] = {34, 9, 0, 3};
+static const ptrdiff_t arguments_lean_bands_17[] = {34, 9, 0, 3};
 static const double expected_lean_bands_17[9] = {
     1.6000000000000001, 2.3500000000000001, 5.2000000000000002, 10.35, 20.699999999999999, 41.399999999999999, 82.799999999999997, 165.59999999999999,
     0.0};
@@ -11227,7 +11227,7 @@ static const xttest_reference_record records_lean_chroma[13] = {
 
 static const xttest_reference_source source_lean_chroma = {.id = "lean_chroma", .name = "Theorems about the definitions of the chroma of a spectrum, checked by Lean", .level = 3, .record_count = 13, .records = records_lean_chroma};
 
-static const int arguments_lean_coherence_0[] = {256};
+static const ptrdiff_t arguments_lean_coherence_0[] = {256};
 static const double expected_lean_coherence_0[128] = {
     0.53543413869302481, 0.092016053064856773, 0.37367936371468796, 0.30125812566210519, 0.1683361415826827, 0.48428052981297431, 0.42716887548691185, 0.091816702429955446,
     0.52164933772139754, 0.21108601811618727, 0.14527656712618997, 0.15205213958256614, 0.60243727538190761, 0.06679920298439232, 0.31633083489103314, 0.55833097687261624,
@@ -11246,7 +11246,7 @@ static const double expected_lean_coherence_0[128] = {
     0.51893464601589534, 0.16119095668218597, 0.11809189560448227, 0.10678645022448539, 0.18924629950415264, 0.23652315025820808, 0.053125626074984632, 0.39719619778180948,
     0.022290421115643531, 0.26528167323297713, 0.07079756546542447, 0.12647172970866288, 0.3447652261980842, 0.35113157536898587, 0.15894928294645555, 0.12416715535677662};
 
-static const int arguments_lean_coherence_1[] = {256};
+static const ptrdiff_t arguments_lean_coherence_1[] = {256};
 static const double expected_lean_coherence_1[128] = {
     0.90027641100381117, 0.85066145644319036, 0.090408679712505075, 0.0077864784157665916, 0.31540014148611623, 0.79544676740534359, 0.61582331740249385, 0.4675256070409019,
     0.56424769957841858, 0.24867173939384218, 0.10876745610896753, 0.16750025168353372, 0.51002761530777208, 0.24666799830041025, 0.088748119915850007, 0.75865115398843119,
@@ -11265,7 +11265,7 @@ static const double expected_lean_coherence_1[128] = {
     0.45189474841996746, 0.48033315120316949, 0.52305938095596516, 0.39231103215620455, 0.030835770096155887, 0.32927151915795516, 0.15978282937973656, 0.12059535386265512,
     0.31568828616060635, 0.30712578307498939, 0.0019384817415860685, 0.24086707059282414, 0.6234460392715756, 0.05292144178471396, 0.68602976034009655, 0.059189395647896145};
 
-static const int arguments_lean_coherence_2[] = {256};
+static const ptrdiff_t arguments_lean_coherence_2[] = {256};
 static const double expected_lean_coherence_2[128] = {
     0.009961605435262564, 0.41132162332369127, 0.44003801778916052, 0.063751475040570146, 0.50846864950946546, 0.70415417839253469, 0.33734991419703725, 0.23706562817898305,
     0.67090805157573985, 0.033870992134142366, 0.67896090425497935, 0.36443806415104046, 0.053054070919902774, 0.64741890332498686, 0.36380223745281376, 0.44250319933340548,
@@ -11284,7 +11284,7 @@ static const double expected_lean_coherence_2[128] = {
     0.58555929509893856, 0.61685315454484202, 0.0089101836492438205, 0.059647651824091125, 0.23719846395048802, 0.99350564932486363, 0.70925691300889482, 0.94165357399439853,
     0.28840349337747723, 0.9127797503442977, 0.28175143394533958, 0.89591591479659782, 0.061454835739824763, 0.59900975637715237, 0.050982280695403004, 0.64165782585553266};
 
-static const int arguments_lean_coherence_3[] = {256};
+static const ptrdiff_t arguments_lean_coherence_3[] = {256};
 static const double expected_lean_coherence_3[128] = {
     0.53670798946643106, 0.6638221240197677, 0.44209926400705396, 0.30305253257646064, 0.85383510957223963, 0.30404147748681154, 0.39117458152006968, 0.55078427896947468,
     0.054465574664304767, 0.81445573976878871, 0.96546140543654579, 0.89530720660427776, 0.89456103382270558, 0.9998139133418823, 0.56094114829195529, 0.3496197412038885,
@@ -11303,14 +11303,14 @@ static const double expected_lean_coherence_3[128] = {
     0.63340920456840355, 0.53457531664023039, 0.038911115697009585, 0.56936794068147678, 0.029794349259254817, 0.12012914120150617, 0.37725646343122454, 0.63725793875975489,
     0.15100472260808911, 0.076344438193680225, 0.0006553376580171723, 0.42752567644041423, 0.75227373623277671, 0.40039613664838392, 0.43944039861604067, 0.44747343878295548};
 
-static const int arguments_lean_coherence_4[] = {256};
-static const int arguments_lean_coherence_5[] = {256};
-static const int arguments_lean_coherence_6[] = {256};
-static const int arguments_lean_coherence_7[] = {2};
+static const ptrdiff_t arguments_lean_coherence_4[] = {256};
+static const ptrdiff_t arguments_lean_coherence_5[] = {256};
+static const ptrdiff_t arguments_lean_coherence_6[] = {256};
+static const ptrdiff_t arguments_lean_coherence_7[] = {2};
 static const double expected_lean_coherence_7[1] = {0.79213876133146166};
-static const int arguments_lean_coherence_8[] = {4};
+static const ptrdiff_t arguments_lean_coherence_8[] = {4};
 static const double expected_lean_coherence_8[2] = {0.011410197270235813, 0.05984624291557792};
-static const int arguments_lean_coherence_9[] = {8};
+static const ptrdiff_t arguments_lean_coherence_9[] = {8};
 static const double expected_lean_coherence_9[4] = {0.0058130315276948659, 0.55992489884204855, 0.70237183770604894, 0.24105257493798343};
 
 static const xttest_reference_record records_lean_coherence[10] = {
@@ -11328,7 +11328,7 @@ static const xttest_reference_record records_lean_coherence[10] = {
 
 static const xttest_reference_source source_lean_coherence = {.id = "lean_coherence", .name = "Theorems about the definitions of the coherence of two series, checked by Lean", .level = 3, .record_count = 10, .records = records_lean_coherence};
 
-static const int arguments_lean_coherence_large_0[] = {256};
+static const ptrdiff_t arguments_lean_coherence_large_0[] = {256};
 static const double expected_lean_coherence_large_0[128] = {
     0.005553892515058576, 0.024993542038822245, 0.1938233019456537, 0.39054293651175015, 0.35446846012781053, 0.25714456671823582, 0.18084711951825808, 0.53673139812975879,
     0.12264299948214792, 0.12924822242439191, 0.24301754634046993, 0.10264671834671148, 0.011507774341859716, 0.17310636415431768, 0.22769137763933112, 0.040871281343793683,
@@ -11436,7 +11436,7 @@ static const double expected_lean_cooccurrence_19[1] = {688.69634222999946};
 static const double expected_lean_cooccurrence_20[1] = {0.00032414530951816801};
 static const double expected_lean_cooccurrence_21[1] = {0.0458571166196695};
 static const double expected_lean_cooccurrence_22[1] = {-0.0039221491753972078};
-static const int arguments_lean_cooccurrence_23[] = {32, 8, 1, 0, 1};
+static const ptrdiff_t arguments_lean_cooccurrence_23[] = {32, 8, 1, 0, 1};
 static const double expected_lean_cooccurrence_23[64] = {
     0.011088709677419355, 0.014616935483870967, 0.016633064516129031, 0.014616935483870967, 0.012600806451612902, 0.019153225806451613, 0.014112903225806451, 0.017137096774193547,
     0.014616935483870967, 0.014112903225806451, 0.013608870967741936, 0.012600806451612902, 0.018145161290322582, 0.014616935483870967, 0.013608870967741936, 0.018145161290322582,
@@ -11447,7 +11447,7 @@ static const double expected_lean_cooccurrence_23[64] = {
     0.014112903225806451, 0.013608870967741936, 0.014616935483870967, 0.016129032258064516, 0.011088709677419355, 0.014112903225806451, 0.012096774193548387, 0.017641129032258066,
     0.017137096774193547, 0.018145161290322582, 0.020161290322580645, 0.016129032258064516, 0.014616935483870967, 0.019657258064516129, 0.017641129032258066, 0.014112903225806451};
 
-static const int arguments_lean_cooccurrence_24[] = {32, 8, 1, 0, 1};
+static const ptrdiff_t arguments_lean_cooccurrence_24[] = {32, 8, 1, 0, 1};
 static const double expected_lean_cooccurrence_24[64] = {
     0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
     0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
@@ -11458,19 +11458,19 @@ static const double expected_lean_cooccurrence_24[64] = {
     0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
     0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
 
-static const int arguments_lean_cooccurrence_25[] = {2, 2, 1, 0, 1};
+static const ptrdiff_t arguments_lean_cooccurrence_25[] = {2, 2, 1, 0, 1};
 static const double expected_lean_cooccurrence_25[4] = {0.0, 0.5, 0.5, 0.0};
-static const int arguments_lean_cooccurrence_26[] = {5, 3, 1, 0, 1};
+static const ptrdiff_t arguments_lean_cooccurrence_26[] = {5, 3, 1, 0, 1};
 static const double expected_lean_cooccurrence_26[9] = {
     0.10000000000000001, 0.10000000000000001, 0.125, 0.10000000000000001, 0.14999999999999999, 0.125, 0.125, 0.125,
     0.050000000000000003};
 
-static const int arguments_lean_cooccurrence_27[] = {32, 4, 1, 0, 1};
+static const ptrdiff_t arguments_lean_cooccurrence_27[] = {32, 4, 1, 0, 1};
 static const double expected_lean_cooccurrence_27[16] = {
     0.0, 0.16666666666666666, 0.0, 0.0, 0.16666666666666666, 0.17204301075268819, 0.080645161290322578, 0.080645161290322578,
     0.0, 0.080645161290322578, 0.0, 0.086021505376344093, 0.0, 0.080645161290322578, 0.086021505376344093, 0.0};
 
-static const int arguments_lean_cooccurrence_28[] = {64, 8, 1, 0, 1};
+static const ptrdiff_t arguments_lean_cooccurrence_28[] = {64, 8, 1, 0, 1};
 static const double expected_lean_cooccurrence_28[64] = {
     0.019345238095238096, 0.016493055555555556, 0.01488095238095238, 0.014260912698412698, 0.016617063492063492, 0.01847718253968254, 0.016741071428571428, 0.015128968253968254,
     0.016493055555555556, 0.016617063492063492, 0.015004960317460318, 0.015625, 0.017609126984126984, 0.014260912698412698, 0.015376984126984126, 0.015004960317460318,
@@ -11481,7 +11481,7 @@ static const double expected_lean_cooccurrence_28[64] = {
     0.016741071428571428, 0.015376984126984126, 0.015004960317460318, 0.016741071428571428, 0.015873015873015872, 0.015376984126984126, 0.01488095238095238, 0.014508928571428572,
     0.015128968253968254, 0.015004960317460318, 0.015997023809523808, 0.014136904761904762, 0.01636904761904762, 0.014260912698412698, 0.014508928571428572, 0.01636904761904762};
 
-static const int arguments_lean_cooccurrence_29[] = {32, 8, 2, 0, 1};
+static const ptrdiff_t arguments_lean_cooccurrence_29[] = {32, 8, 2, 0, 1};
 static const double expected_lean_cooccurrence_29[64] = {
     0.012500000000000001, 0.014583333333333334, 0.015625, 0.011979166666666667, 0.016666666666666666, 0.019270833333333334, 0.010937499999999999, 0.018229166666666668,
     0.014583333333333334, 0.010416666666666666, 0.015625, 0.017187500000000001, 0.011458333333333333, 0.013541666666666667, 0.012500000000000001, 0.022916666666666665,
@@ -11492,7 +11492,7 @@ static const double expected_lean_cooccurrence_29[64] = {
     0.010937499999999999, 0.012500000000000001, 0.018229166666666668, 0.019270833333333334, 0.014583333333333334, 0.014583333333333334, 0.0062500000000000003, 0.015104166666666667,
     0.018229166666666668, 0.022916666666666665, 0.012500000000000001, 0.015104166666666667, 0.017187500000000001, 0.017708333333333333, 0.015104166666666667, 0.019791666666666666};
 
-static const int arguments_lean_cooccurrence_30[] = {32, 8, -1, 0, 1};
+static const ptrdiff_t arguments_lean_cooccurrence_30[] = {32, 8, -1, 0, 1};
 static const double expected_lean_cooccurrence_30[64] = {
     0.011088709677419355, 0.014616935483870967, 0.016633064516129031, 0.014616935483870967, 0.012600806451612902, 0.019153225806451613, 0.014112903225806451, 0.017137096774193547,
     0.014616935483870967, 0.014112903225806451, 0.013608870967741936, 0.012600806451612902, 0.018145161290322582, 0.014616935483870967, 0.013608870967741936, 0.018145161290322582,
@@ -11503,12 +11503,12 @@ static const double expected_lean_cooccurrence_30[64] = {
     0.014112903225806451, 0.013608870967741936, 0.014616935483870967, 0.016129032258064516, 0.011088709677419355, 0.014112903225806451, 0.012096774193548387, 0.017641129032258066,
     0.017137096774193547, 0.018145161290322582, 0.020161290322580645, 0.016129032258064516, 0.014616935483870967, 0.019657258064516129, 0.017641129032258066, 0.014112903225806451};
 
-static const int arguments_lean_cooccurrence_31[] = {5, 3, 4, 0, 1};
+static const ptrdiff_t arguments_lean_cooccurrence_31[] = {5, 3, 4, 0, 1};
 static const double expected_lean_cooccurrence_31[9] = {
     0.20000000000000001, 0.0, 0.10000000000000001, 0.0, 0.20000000000000001, 0.10000000000000001, 0.10000000000000001, 0.10000000000000001,
     0.20000000000000001};
 
-static const int arguments_lean_cooccurrence_32[] = {32, 8, 1, 1, 1};
+static const ptrdiff_t arguments_lean_cooccurrence_32[] = {32, 8, 1, 1, 1};
 static const double expected_lean_cooccurrence_32[64] = {
     0.0083246618106139446, 0.015608740894901144, 0.019250780437044746, 0.017689906347554629, 0.015088449531737774, 0.019250780437044746, 0.0098855359001040581, 0.015608740894901144,
     0.015608740894901144, 0.012486992715920915, 0.017689906347554629, 0.012486992715920915, 0.016129032258064516, 0.012486992715920915, 0.014568158168574402, 0.019250780437044746,
@@ -11519,7 +11519,7 @@ static const double expected_lean_cooccurrence_32[64] = {
     0.0098855359001040581, 0.014568158168574402, 0.010926118626430802, 0.016649323621227889, 0.016129032258064516, 0.016129032258064516, 0.012486992715920915, 0.015608740894901144,
     0.015608740894901144, 0.019250780437044746, 0.012486992715920915, 0.019771071800208116, 0.016649323621227889, 0.02081165452653486, 0.015608740894901144, 0.018730489073881373};
 
-static const int arguments_lean_cooccurrence_33[] = {32, 8, 1, -1, 1};
+static const ptrdiff_t arguments_lean_cooccurrence_33[] = {32, 8, 1, -1, 1};
 static const double expected_lean_cooccurrence_33[64] = {
     0.011446409989594173, 0.014568158168574402, 0.02081165452653486, 0.017169614984391259, 0.011446409989594173, 0.01404786680541103, 0.017689906347554629, 0.01404786680541103,
     0.014568158168574402, 0.014568158168574402, 0.012486992715920915, 0.017169614984391259, 0.016649323621227889, 0.016129032258064516, 0.011446409989594173, 0.017689906347554629,
@@ -11530,12 +11530,12 @@ static const double expected_lean_cooccurrence_33[64] = {
     0.017689906347554629, 0.011446409989594173, 0.010926118626430802, 0.016129032258064516, 0.013527575442247659, 0.013007284079084287, 0.011446409989594173, 0.018730489073881373,
     0.01404786680541103, 0.017689906347554629, 0.018210197710718003, 0.022372528616024973, 0.016129032258064516, 0.018730489073881373, 0.018730489073881373, 0.012486992715920915};
 
-static const int arguments_lean_cooccurrence_34[] = {5, 3, 1, 4, 1};
+static const ptrdiff_t arguments_lean_cooccurrence_34[] = {5, 3, 1, 4, 1};
 static const double expected_lean_cooccurrence_34[9] = {
     0.0, 0.25, 0.0, 0.25, 0.25, 0.0, 0.0, 0.0,
     0.25};
 
-static const int arguments_lean_cooccurrence_35[] = {32, 8, 1, 0, 0};
+static const ptrdiff_t arguments_lean_cooccurrence_35[] = {32, 8, 1, 0, 0};
 static const double expected_lean_cooccurrence_35[64] = {
     0.011088709677419355, 0.014112903225806451, 0.012096774193548387, 0.015120967741935484, 0.015120967741935484, 0.025201612903225805, 0.01310483870967742, 0.01310483870967742,
     0.015120967741935484, 0.014112903225806451, 0.014112903225806451, 0.010080645161290322, 0.016129032258064516, 0.014112903225806451, 0.015120967741935484, 0.021169354838709676,
@@ -12713,35 +12713,35 @@ static const xttest_reference_source source_lean_fourier = {.id = "lean_fourier"
 
 static const double expected_lean_fractal_0[1] = {1.0359902934185325};
 static const double expected_lean_fractal_1[1] = {13.689179901950402};
-static const int arguments_lean_fractal_2[] = {10};
+static const ptrdiff_t arguments_lean_fractal_2[] = {10};
 static const double expected_lean_fractal_2[1] = {2.008155906203938};
 static const double expected_lean_fractal_3[1] = {1.0347507526835062};
 static const double expected_lean_fractal_4[1] = {7.8819862502461326};
-static const int arguments_lean_fractal_5[] = {10};
+static const ptrdiff_t arguments_lean_fractal_5[] = {10};
 static const double expected_lean_fractal_5[1] = {1.9994355352997046};
 static const double expected_lean_fractal_6[1] = {1.0};
 static const double expected_lean_fractal_7[1] = {1.0359902934185325};
 static const double expected_lean_fractal_8[1] = {13.689179901950402};
-static const int arguments_lean_fractal_9[] = {10};
+static const ptrdiff_t arguments_lean_fractal_9[] = {10};
 static const double expected_lean_fractal_9[1] = {2.008155906203938};
 static const double expected_lean_fractal_10[1] = {1.0359902934185325};
 static const double expected_lean_fractal_11[1] = {13.689179901950402};
-static const int arguments_lean_fractal_12[] = {10};
+static const ptrdiff_t arguments_lean_fractal_12[] = {10};
 static const double expected_lean_fractal_12[1] = {2.008155906203938};
 static const double expected_lean_fractal_13[1] = {1.0};
 static const double expected_lean_fractal_14[1] = {1.0875263190042239};
 static const double expected_lean_fractal_15[1] = {2.133045059294751};
-static const int arguments_lean_fractal_16[] = {3};
+static const ptrdiff_t arguments_lean_fractal_16[] = {3};
 static const double expected_lean_fractal_16[1] = {1.6402172266128812};
-static const int arguments_lean_fractal_17[] = {2};
+static const ptrdiff_t arguments_lean_fractal_17[] = {2};
 static const double expected_lean_fractal_17[1] = {1.7278249403097372};
 static const double expected_lean_fractal_18[1] = {1.0};
 static const double expected_lean_fractal_19[1] = {1.0};
 static const double expected_lean_fractal_20[1] = {1.0383345112830644};
 static const double expected_lean_fractal_21[1] = {4.7800035549070783};
-static const int arguments_lean_fractal_22[] = {10};
+static const ptrdiff_t arguments_lean_fractal_22[] = {10};
 static const double expected_lean_fractal_22[1] = {2.0216470548611531};
-static const int arguments_lean_fractal_23[] = {10};
+static const ptrdiff_t arguments_lean_fractal_23[] = {10};
 static const double expected_lean_fractal_23[1] = {2.1194289915022613};
 
 static const xttest_reference_record records_lean_fractal[24] = {
@@ -12775,7 +12775,7 @@ static const xttest_reference_source source_lean_fractal = {.id = "lean_fractal"
 
 static const double expected_lean_fractal_large_0[1] = {1.0290873189112768};
 static const double expected_lean_fractal_large_1[1] = {8.5279223664920494};
-static const int arguments_lean_fractal_large_2[] = {10};
+static const ptrdiff_t arguments_lean_fractal_large_2[] = {10};
 static const double expected_lean_fractal_large_2[1] = {1.9999008579968234};
 
 static const xttest_reference_record records_lean_fractal_large[3] = {
@@ -12863,58 +12863,58 @@ static const xttest_reference_record records_lean_gammatone_spectrogram[12] = {
 
 static const xttest_reference_source source_lean_gammatone_spectrogram = {.id = "lean_gammatone_spectrogram", .name = "Theorems about the definitions of the log energies and the cepstral coefficients of the gammatone filterbank at each count of bins and at each level, checked by Lean", .level = 3, .record_count = 12, .records = records_lean_gammatone_spectrogram};
 
-static const int arguments_lean_grid_0[] = {32};
+static const ptrdiff_t arguments_lean_grid_0[] = {32};
 static const double expected_lean_grid_0[10] = {
     5183.4099999999999, 79445.440000000002, 80682.279999999999, 1651792.5800000001, 1222528.72, 1692221.0, 38726942.859999999, 25189845.600000001,
     25505097.0, 39851020.060000002};
 
-static const int arguments_lean_grid_1[] = {32};
+static const ptrdiff_t arguments_lean_grid_1[] = {32};
 static const double expected_lean_grid_1[8] = {5183.4099999999999, 434142.82109734713, -14077.922114592517, 436362.34594824642, 102037.01680502827, -89562.744723518699, 6908.7003083860091, -73598.385846762481};
-static const int arguments_lean_grid_2[] = {32};
-static const int arguments_lean_grid_3[] = {32};
-static const int arguments_lean_grid_4[] = {32};
-static const int arguments_lean_grid_5[] = {32};
-static const int arguments_lean_grid_6[] = {32};
+static const ptrdiff_t arguments_lean_grid_2[] = {32};
+static const ptrdiff_t arguments_lean_grid_3[] = {32};
+static const ptrdiff_t arguments_lean_grid_4[] = {32};
+static const ptrdiff_t arguments_lean_grid_5[] = {32};
+static const ptrdiff_t arguments_lean_grid_6[] = {32};
 static const double expected_lean_grid_6[10] = {
     179.76000000000002, -46.910000000000181, 2236.9700000000003, -26615.690000000006, 13851.589999999997, 28280.470000000001, -1156414.0100000002, 102134.48999999989,
     69683.369999999937, 440600.21000000008};
 
-static const int arguments_lean_grid_7[] = {32};
+static const ptrdiff_t arguments_lean_grid_7[] = {32};
 static const double expected_lean_grid_7[8] = {179.76000000000002, -26627.931589341351, 14435.347580663105, 443.16035992434496, -1177257.2151602807, 440879.61889028602, -282209.38760643022, 77642.734273587455};
-static const int arguments_lean_grid_8[] = {32};
+static const ptrdiff_t arguments_lean_grid_8[] = {32};
 static const double expected_lean_grid_8[10] = {
     2816.0, 43648.0, 43648.0, 916608.0, 676544.0, 916608.0, 21649408.0, 14207424.0,
     14207424.0, 21649408.0};
 
-static const int arguments_lean_grid_9[] = {32};
+static const ptrdiff_t arguments_lean_grid_9[] = {32};
 static const double expected_lean_grid_9[8] = {2816.0, 240064.0, 0.0, 240064.0, 0.0, 0.0, 0.0, 0.0};
-static const int arguments_lean_grid_10[] = {4};
+static const ptrdiff_t arguments_lean_grid_10[] = {4};
 static const double expected_lean_grid_10[10] = {
     16.0, 20.75, 17.5, 44.25, 21.0, 28.5, 107.75, 40.0,
     34.5, 50.5};
 
-static const int arguments_lean_grid_11[] = {4};
+static const ptrdiff_t arguments_lean_grid_11[] = {4};
 static const double expected_lean_grid_11[8] = {16.0, 17.33984375, -1.6953125, 9.359375, 5.3880615234375, -4.001220703125, 1.24755859375, -1.1455078125};
-static const int arguments_lean_grid_12[] = {32};
+static const ptrdiff_t arguments_lean_grid_12[] = {32};
 static const double expected_lean_grid_12[10] = {
     440.0, 6688.0, 6386.5, 139128.0, 97088.5, 125661.0, 3253888.0, 2020998.5,
     1910477.0, 2780818.0};
 
-static const int arguments_lean_grid_13[] = {32};
+static const ptrdiff_t arguments_lean_grid_13[] = {32};
 static const double expected_lean_grid_13[8] = {440.0, 37470.400000000001, 13.700000000000005, 32962.403977272726, 42.240000000000002, 1170.72, 32.095227272727271, -6.4602311466942153};
-static const int arguments_lean_grid_14[] = {1};
+static const ptrdiff_t arguments_lean_grid_14[] = {1};
 static const double expected_lean_grid_14[10] = {
     1.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
     0.0, 0.0};
 
-static const int arguments_lean_grid_15[] = {1};
+static const ptrdiff_t arguments_lean_grid_15[] = {1};
 static const double expected_lean_grid_15[8] = {1.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
-static const int arguments_lean_grid_16[] = {64};
+static const ptrdiff_t arguments_lean_grid_16[] = {64};
 static const double expected_lean_grid_16[10] = {
     20601.349999999999, 639182.03000000003, 647091.71999999997, 26953142.170000002, 20049102.120000001, 27333136.460000001, 1282626844.8499999, 845498804.51999998,
     845172830.82000005, 1299354639.24};
 
-static const int arguments_lean_grid_17[] = {64};
+static const ptrdiff_t arguments_lean_grid_17[] = {64};
 static const double expected_lean_grid_17[8] = {20601.349999999999, 7121739.4961499413, -27708.340760658884, 7007881.3630010942, 4451388.2095468817, 615640.10605756356, -1130444.1113754711, 579059.27185439214};
 static const double expected_lean_grid_18[7] = {0.19370092975206613, 0.0041955061983471077, 0.17019679752066114, 0.00029567928823260459, 0.00015767099584038035, 7.6557727013547161e-05, 2.3541070127034768e-05};
 static const double expected_lean_grid_19[7] = {0.068359375, -0.0068359375, 0.0361328125, 0.00537109375, 0.0, 0.001220703125, -0.0009765625};
@@ -16410,7 +16410,7 @@ static const double arguments_lean_levels_9[] = {0.0, 4.0, 1.0};
 static const double expected_lean_levels_9[8] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
 static const double arguments_lean_levels_10[] = {0.0, 4.0, 2147483647.0};
 static const double expected_lean_levels_10[8] = {0.0, 536870911.0, 1342177279.0, 2147483646.0, 1610612735.0, 268435455.0, 1073741823.0, 536870911.0};
-static const int arguments_lean_levels_11[] = {256};
+static const ptrdiff_t arguments_lean_levels_11[] = {256};
 static const double expected_lean_levels_11[256] = {
     0.109375, 0.0029296875, 0.001953125, 0.0009765625, 0.0029296875, 0.0009765625, 0.0029296875, 0.0,
     0.0048828125, 0.0029296875, 0.0009765625, 0.0009765625, 0.001953125, 0.0029296875, 0.0029296875, 0.0009765625,
@@ -16445,7 +16445,7 @@ static const double expected_lean_levels_11[256] = {
     0.00390625, 0.0068359375, 0.00390625, 0.0029296875, 0.005859375, 0.0048828125, 0.0048828125, 0.0029296875,
     0.0029296875, 0.0, 0.0048828125, 0.0029296875, 0.001953125, 0.001953125, 0.0029296875, 0.109375};
 
-static const int arguments_lean_levels_12[] = {256};
+static const ptrdiff_t arguments_lean_levels_12[] = {256};
 static const double expected_lean_levels_12[256] = {
     0.10400390625, 0.0029296875, 0.00244140625, 0.002197265625, 0.002685546875, 0.004150390625, 0.002685546875, 0.00390625,
     0.002685546875, 0.004150390625, 0.00439453125, 0.00341796875, 0.001708984375, 0.002685546875, 0.004150390625, 0.001953125,
@@ -16480,7 +16480,7 @@ static const double expected_lean_levels_12[256] = {
     0.004150390625, 0.00341796875, 0.003662109375, 0.003173828125, 0.004638671875, 0.00341796875, 0.003173828125, 0.002685546875,
     0.00390625, 0.003662109375, 0.004638671875, 0.003662109375, 0.003173828125, 0.0009765625, 0.002197265625, 0.100830078125};
 
-static const int arguments_lean_levels_13[] = {256};
+static const ptrdiff_t arguments_lean_levels_13[] = {256};
 static const double expected_lean_levels_13[256] = {
     0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
     0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
@@ -16515,7 +16515,7 @@ static const double expected_lean_levels_13[256] = {
     0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
     0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
 
-static const int arguments_lean_levels_14[] = {256};
+static const ptrdiff_t arguments_lean_levels_14[] = {256};
 static const double expected_lean_levels_14[256] = {
     0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
     1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
@@ -16550,9 +16550,9 @@ static const double expected_lean_levels_14[256] = {
     0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
     0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
 
-static const int arguments_lean_levels_15[] = {5};
+static const ptrdiff_t arguments_lean_levels_15[] = {5};
 static const double expected_lean_levels_15[5] = {0.25, 0.125, 0.25, 0.375, 0.0};
-static const int arguments_lean_levels_16[] = {8};
+static const ptrdiff_t arguments_lean_levels_16[] = {8};
 static const double expected_lean_levels_16[8] = {0.24975024975024976, 0.12487512487512488, 0.000999000999000999, 0.37462537462537465, 0.0, 0.12487512487512488, 0.0, 0.12487512487512488};
 
 static const xttest_reference_record records_lean_levels[17] = {
@@ -17076,7 +17076,7 @@ static const xttest_reference_record records_lean_mmbses[5] = {
 
 static const xttest_reference_source source_lean_mmbses = {.id = "lean_mmbses", .name = "Theorems about the definitions of the band entropies of the mel filterbank at each count of bins and at each level, checked by Lean", .level = 3, .record_count = 5, .records = records_lean_mmbses};
 
-static const int arguments_lean_moving_0[] = {5};
+static const ptrdiff_t arguments_lean_moving_0[] = {5};
 static const double expected_lean_moving_0[1020] = {
     7.9500000000000002, 7.9500000000000002, 7.9500000000000002, 7.9500000000000002, 8.3900000000000006, 8.3900000000000006, 8.3900000000000006, 8.3900000000000006,
     8.3900000000000006, 7.8300000000000001, 7.8300000000000001, 7.8300000000000001, 7.8300000000000001, 7.5, 7.5, 7.5,
@@ -17207,7 +17207,7 @@ static const double expected_lean_moving_0[1020] = {
     6.8399999999999999, 6.8399999999999999, 8.3499999999999996, 8.3499999999999996, 8.3499999999999996, 9.2699999999999996, 9.2699999999999996, 9.2699999999999996,
     9.2699999999999996, 9.2699999999999996, 7.4199999999999999, 6.2000000000000002};
 
-static const int arguments_lean_moving_1[] = {5};
+static const ptrdiff_t arguments_lean_moving_1[] = {5};
 static const double expected_lean_moving_1[1020] = {
     8.3399999999999999, 8.3399999999999999, 3.8300000000000001, 5.4900000000000002, 5.4900000000000002, 9.0, 9.0, 9.0,
     9.0, 9.0, 7.1600000000000001, 4.1200000000000001, 1.48, 1.48, 1.48, 9.9199999999999999,
@@ -17338,24 +17338,24 @@ static const double expected_lean_moving_1[1020] = {
     8.0399999999999991, 8.0399999999999991, 8.0399999999999991, 8.0399999999999991, 8.0399999999999991, 7.7199999999999998, 7.7199999999999998, 1.8200000000000001,
     9.8100000000000005, 9.8100000000000005, 9.8100000000000005, 9.8100000000000005};
 
-static const int arguments_lean_moving_2[] = {5};
+static const ptrdiff_t arguments_lean_moving_2[] = {5};
 static const double expected_lean_moving_2_cycle[1] = {2.75};
-static const int arguments_lean_moving_3[] = {5};
-static const int arguments_lean_moving_4[] = {5};
-static const int arguments_lean_moving_5[] = {5};
+static const ptrdiff_t arguments_lean_moving_3[] = {5};
+static const ptrdiff_t arguments_lean_moving_4[] = {5};
+static const ptrdiff_t arguments_lean_moving_5[] = {5};
 static const double expected_lean_moving_5[1] = {4.5};
-static const int arguments_lean_moving_6[] = {5};
+static const ptrdiff_t arguments_lean_moving_6[] = {5};
 static const double expected_lean_moving_6[5] = {4.5, 4.5, 4.5, 4.5, 6.0};
-static const int arguments_lean_moving_7[] = {4};
+static const ptrdiff_t arguments_lean_moving_7[] = {4};
 static const double expected_lean_moving_7[6] = {3.0, 4.5, 4.5, 4.5, 4.5, 6.0};
-static const int arguments_lean_moving_8[] = {9};
+static const ptrdiff_t arguments_lean_moving_8[] = {9};
 static const double expected_lean_moving_8[1] = {6.0};
-static const int arguments_lean_moving_9[] = {1};
+static const ptrdiff_t arguments_lean_moving_9[] = {1};
 static const double expected_lean_moving_9[9] = {
     1.0, 3.0, -2.0, 0.0, 4.5, 2.0, -1.0, 0.5,
     6.0};
 
-static const int arguments_lean_moving_10[] = {3};
+static const ptrdiff_t arguments_lean_moving_10[] = {3};
 static const double expected_lean_moving_10[38] = {
     0.80000000000000004, 0.80000000000000004, 0.94999999999999996, 0.94999999999999996, 0.94999999999999996, 0.59999999999999998, 0.59999999999999998, 0.80000000000000004,
     0.80000000000000004, 0.80000000000000004, 0.94999999999999996, 0.94999999999999996, 0.94999999999999996, 0.59999999999999998, 0.59999999999999998, 0.80000000000000004,
@@ -17363,7 +17363,7 @@ static const double expected_lean_moving_10[38] = {
     0.80000000000000004, 0.80000000000000004, 0.94999999999999996, 0.94999999999999996, 0.94999999999999996, 0.59999999999999998, 0.59999999999999998, 0.80000000000000004,
     0.80000000000000004, 0.80000000000000004, 0.94999999999999996, 0.94999999999999996, 0.94999999999999996, 0.59999999999999998};
 
-static const int arguments_lean_moving_11[] = {5};
+static const ptrdiff_t arguments_lean_moving_11[] = {5};
 static const double expected_lean_moving_11[1020] = {
     3.8300000000000001, 3.8300000000000001, 3.8300000000000001, 0.66000000000000003, 0.66000000000000003, 0.66000000000000003, 0.66000000000000003, 0.66000000000000003,
     1.99, 1.99, 2.4399999999999999, 2.4399999999999999, 2.4399999999999999, 2.4399999999999999, 2.4399999999999999, 2.04,
@@ -17494,7 +17494,7 @@ static const double expected_lean_moving_11[1020] = {
     0.40999999999999998, 0.40999999999999998, 0.40999999999999998, 0.94999999999999996, 0.94999999999999996, 0.94999999999999996, 0.94999999999999996, 0.94999999999999996,
     2.4399999999999999, 2.4399999999999999, 2.4399999999999999, 0.82999999999999996};
 
-static const int arguments_lean_moving_12[] = {5};
+static const ptrdiff_t arguments_lean_moving_12[] = {5};
 static const double expected_lean_moving_12[1020] = {
     -5.8499999999999996, -5.8499999999999996, -9.4199999999999999, -9.4199999999999999, -9.4199999999999999, -9.4199999999999999, -9.4199999999999999, -6.0599999999999996,
     -6.0599999999999996, 0.37, 0.37, -3.96, -3.96, -6.6100000000000003, -9.3499999999999996, -9.3499999999999996,
@@ -17625,24 +17625,24 @@ static const double expected_lean_moving_12[1020] = {
     -9.9100000000000001, -9.9100000000000001, -9.9100000000000001, -9.9100000000000001, -9.4000000000000004, -9.4000000000000004, -9.4000000000000004, -9.4000000000000004,
     -9.4000000000000004, -2.5299999999999998, -2.5299999999999998, -2.5299999999999998};
 
-static const int arguments_lean_moving_13[] = {5};
+static const ptrdiff_t arguments_lean_moving_13[] = {5};
 static const double expected_lean_moving_13_cycle[1] = {2.75};
-static const int arguments_lean_moving_14[] = {5};
-static const int arguments_lean_moving_15[] = {5};
-static const int arguments_lean_moving_16[] = {5};
+static const ptrdiff_t arguments_lean_moving_14[] = {5};
+static const ptrdiff_t arguments_lean_moving_15[] = {5};
+static const ptrdiff_t arguments_lean_moving_16[] = {5};
 static const double expected_lean_moving_16[1] = {-2.0};
-static const int arguments_lean_moving_17[] = {5};
+static const ptrdiff_t arguments_lean_moving_17[] = {5};
 static const double expected_lean_moving_17[5] = {-2.0, -2.0, -2.0, -1.0, -1.0};
-static const int arguments_lean_moving_18[] = {4};
+static const ptrdiff_t arguments_lean_moving_18[] = {4};
 static const double expected_lean_moving_18[6] = {-2.0, -2.0, -2.0, -1.0, -1.0, -1.0};
-static const int arguments_lean_moving_19[] = {9};
+static const ptrdiff_t arguments_lean_moving_19[] = {9};
 static const double expected_lean_moving_19[1] = {-2.0};
-static const int arguments_lean_moving_20[] = {1};
+static const ptrdiff_t arguments_lean_moving_20[] = {1};
 static const double expected_lean_moving_20[9] = {
     1.0, 3.0, -2.0, 0.0, 4.5, 2.0, -1.0, 0.5,
     6.0};
 
-static const int arguments_lean_moving_21[] = {3};
+static const ptrdiff_t arguments_lean_moving_21[] = {3};
 static const double expected_lean_moving_21[38] = {
     0.10000000000000001, 0.10000000000000001, 0.10000000000000001, 0.20000000000000001, 0.20000000000000001, 0.050000000000000003, 0.050000000000000003, 0.050000000000000003,
     0.10000000000000001, 0.10000000000000001, 0.10000000000000001, 0.20000000000000001, 0.20000000000000001, 0.050000000000000003, 0.050000000000000003, 0.050000000000000003,
@@ -17650,7 +17650,7 @@ static const double expected_lean_moving_21[38] = {
     0.10000000000000001, 0.10000000000000001, 0.10000000000000001, 0.20000000000000001, 0.20000000000000001, 0.050000000000000003, 0.050000000000000003, 0.050000000000000003,
     0.10000000000000001, 0.10000000000000001, 0.10000000000000001, 0.20000000000000001, 0.20000000000000001, 0.050000000000000003};
 
-static const int arguments_lean_moving_22[] = {5};
+static const ptrdiff_t arguments_lean_moving_22[] = {5};
 static const double expected_lean_moving_22[1020] = {
     27.580000000000002, 28.359999999999999, 28.810000000000002, 22.989999999999998, 27.550000000000001, 21.59, 24.039999999999999, 23.859999999999999,
     31.030000000000001, 25.809999999999999, 26.260000000000002, 26.300000000000001, 25.190000000000001, 23.079999999999998, 26.140000000000001, 25.740000000000002,
@@ -17781,7 +17781,7 @@ static const double expected_lean_moving_22[1020] = {
     17.43, 18.300000000000001, 19.809999999999999, 20.349999999999998, 19.5, 26.699999999999999, 30.189999999999998, 24.280000000000001,
     29.530000000000001, 29.030000000000001, 25.059999999999999, 18.469999999999999};
 
-static const int arguments_lean_moving_23[] = {5};
+static const ptrdiff_t arguments_lean_moving_23[] = {5};
 static const double expected_lean_moving_23[1020] = {
     8.9700000000000006, 2.4100000000000001, -15.35, -13.69, -17.039999999999999, -2.1899999999999995, 6.1700000000000008, 19.710000000000001,
     14.59, 21.390000000000001, 13.870000000000001, 2.75, -4.6499999999999995, -11.630000000000001, -21.719999999999999, -13.279999999999999,
@@ -17912,26 +17912,26 @@ static const double expected_lean_moving_23[1020] = {
     -6.9900000000000011, 1.919999999999999, 4.2199999999999989, 3.2199999999999984, 3.7299999999999982, -2.4900000000000007, -3.1000000000000005, -13.35,
     -0.56999999999999962, 12.640000000000001, 15.960000000000001, 21.16};
 
-static const int arguments_lean_moving_24[] = {5};
+static const ptrdiff_t arguments_lean_moving_24[] = {5};
 static const double expected_lean_moving_24_cycle[1] = {13.75};
-static const int arguments_lean_moving_25[] = {5};
-static const int arguments_lean_moving_26[] = {5};
-static const int arguments_lean_moving_27[] = {5};
+static const ptrdiff_t arguments_lean_moving_25[] = {5};
+static const ptrdiff_t arguments_lean_moving_26[] = {5};
+static const ptrdiff_t arguments_lean_moving_27[] = {5};
 static const double expected_lean_moving_27[1] = {6.5};
-static const int arguments_lean_moving_28[] = {5};
+static const ptrdiff_t arguments_lean_moving_28[] = {5};
 static const double expected_lean_moving_28[5] = {6.5, 7.5, 3.5, 6.0, 12.0};
-static const int arguments_lean_moving_29[] = {4};
+static const ptrdiff_t arguments_lean_moving_29[] = {4};
 static const double expected_lean_moving_29[6] = {2.0, 5.5, 4.5, 5.5, 6.0, 7.5};
-static const int arguments_lean_moving_30[] = {9};
+static const ptrdiff_t arguments_lean_moving_30[] = {9};
 static const double expected_lean_moving_30[1] = {14.0};
-static const int arguments_lean_moving_31[] = {1};
+static const ptrdiff_t arguments_lean_moving_31[] = {1};
 static const double expected_lean_moving_31[9] = {
     1.0, 3.0, -2.0, 0.0, 4.5, 2.0, -1.0, 0.5,
     6.0};
 
-static const int arguments_lean_moving_32[] = {993};
+static const ptrdiff_t arguments_lean_moving_32[] = {993};
 static const double expected_lean_moving_32[8] = {403.39999999999998, 403.89999999999998, 403.05000000000001, 403.30000000000001, 403.69999999999999, 403.19999999999999, 403.60000000000002, 403.10000000000002};
-static const int arguments_lean_moving_33[] = {5};
+static const ptrdiff_t arguments_lean_moving_33[] = {5};
 static const double expected_lean_moving_33[1020] = {
     5.516, 5.6719999999999997, 5.7620000000000005, 4.5979999999999999, 5.5099999999999998, 4.3180000000000005, 4.8079999999999998, 4.7720000000000002,
     6.2060000000000004, 5.1619999999999999, 5.2519999999999998, 5.2599999999999998, 5.0380000000000003, 4.6159999999999997, 5.2279999999999998, 5.1479999999999997,
@@ -18062,7 +18062,7 @@ static const double expected_lean_moving_33[1020] = {
     3.4859999999999998, 3.6600000000000001, 3.9619999999999997, 4.0700000000000003, 3.8999999999999999, 5.3399999999999999, 6.0380000000000003, 4.8559999999999999,
     5.9059999999999997, 5.806, 5.0120000000000005, 3.694};
 
-static const int arguments_lean_moving_34[] = {5};
+static const ptrdiff_t arguments_lean_moving_34[] = {5};
 static const double expected_lean_moving_34[1020] = {
     1.794, 0.4820000000000001, -3.0699999999999998, -2.738, -3.4079999999999999, -0.43799999999999983, 1.2340000000000002, 3.9420000000000002,
     2.9180000000000001, 4.2780000000000005, 2.774, 0.55000000000000004, -0.92999999999999994, -2.3260000000000001, -4.3440000000000003, -2.6560000000000001,
@@ -18193,26 +18193,26 @@ static const double expected_lean_moving_34[1020] = {
     -1.3980000000000004, 0.38399999999999979, 0.84399999999999975, 0.64399999999999968, 0.74599999999999966, -0.49800000000000016, -0.62000000000000011, -2.6699999999999999,
     -0.11399999999999992, 2.528, 3.1920000000000002, 4.2320000000000002};
 
-static const int arguments_lean_moving_35[] = {5};
+static const ptrdiff_t arguments_lean_moving_35[] = {5};
 static const double expected_lean_moving_35_cycle[1] = {2.75};
-static const int arguments_lean_moving_36[] = {5};
-static const int arguments_lean_moving_37[] = {5};
-static const int arguments_lean_moving_38[] = {5};
+static const ptrdiff_t arguments_lean_moving_36[] = {5};
+static const ptrdiff_t arguments_lean_moving_37[] = {5};
+static const ptrdiff_t arguments_lean_moving_38[] = {5};
 static const double expected_lean_moving_38[1] = {1.3};
-static const int arguments_lean_moving_39[] = {5};
+static const ptrdiff_t arguments_lean_moving_39[] = {5};
 static const double expected_lean_moving_39[5] = {1.3, 1.5, 0.69999999999999996, 1.2, 2.3999999999999999};
-static const int arguments_lean_moving_40[] = {4};
+static const ptrdiff_t arguments_lean_moving_40[] = {4};
 static const double expected_lean_moving_40[6] = {0.5, 1.375, 1.125, 1.375, 1.5, 1.875};
-static const int arguments_lean_moving_41[] = {9};
+static const ptrdiff_t arguments_lean_moving_41[] = {9};
 static const double expected_lean_moving_41[1] = {1.5555555555555556};
-static const int arguments_lean_moving_42[] = {1};
+static const ptrdiff_t arguments_lean_moving_42[] = {1};
 static const double expected_lean_moving_42[9] = {
     1.0, 3.0, -2.0, 0.0, 4.5, 2.0, -1.0, 0.5,
     6.0};
 
-static const int arguments_lean_moving_43[] = {993};
+static const ptrdiff_t arguments_lean_moving_43[] = {993};
 static const double expected_lean_moving_43[8] = {0.40624370594159115, 0.40674723061430013, 0.40589123867069488, 0.40614300100704936, 0.4065458207452165, 0.40604229607250752, 0.40644511581067472, 0.40594159113796574};
-static const int arguments_lean_moving_44[] = {5};
+static const ptrdiff_t arguments_lean_moving_44[] = {5};
 static const double expected_lean_moving_44[1020] = {
     2.8828800000000001, 2.5030200000000002, 2.4125700000000005, 7.0976699999999999, 9.5053500000000017, 9.3384700000000009, 11.386670000000001, 11.32727,
     6.8675300000000004, 6.6169700000000002, 5.9437699999999998, 5.9882499999999999, 6.1791700000000001, 4.1240300000000003, 3.78437, 4.3739699999999999,
@@ -18343,7 +18343,7 @@ static const double expected_lean_moving_44[1020] = {
     6.3359299999999994, 6.3019999999999996, 9.1589200000000002, 8.2581999999999987, 7.9861999999999993, 11.766199999999998, 11.741769999999999, 11.895429999999999,
     7.154679999999999, 7.6311799999999987, 3.9073199999999999, 4.6585800000000006};
 
-static const int arguments_lean_moving_45[] = {5};
+static const ptrdiff_t arguments_lean_moving_45[] = {5};
 static const double expected_lean_moving_45[1020] = {
     34.607129999999998, 31.51737, 24.821850000000001, 31.099969999999999, 33.29757, 59.270220000000002, 70.062979999999996, 34.60172,
     35.881720000000001, 14.604520000000001, 8.1598800000000011, 8.5045999999999999, 6.2475999999999994, 11.45468, 16.348330000000001, 55.172330000000002,
@@ -18474,23 +18474,23 @@ static const double expected_lean_moving_45[1020] = {
     64.944969999999998, 48.87133, 55.720729999999996, 57.327729999999995, 54.688479999999998, 39.741820000000004, 39.560650000000003, 17.830650000000002,
     48.579330000000006, 22.14612, 23.175319999999999, 19.58212};
 
-static const int arguments_lean_moving_46[] = {5};
+static const ptrdiff_t arguments_lean_moving_46[] = {5};
 static const double expected_lean_moving_46_cycle[1] = {0.0};
-static const int arguments_lean_moving_47[] = {5};
-static const int arguments_lean_moving_48[] = {5};
-static const int arguments_lean_moving_49[] = {5};
+static const ptrdiff_t arguments_lean_moving_47[] = {5};
+static const ptrdiff_t arguments_lean_moving_48[] = {5};
+static const ptrdiff_t arguments_lean_moving_49[] = {5};
 static const double expected_lean_moving_49[1] = {6.4500000000000002};
-static const int arguments_lean_moving_50[] = {5};
+static const ptrdiff_t arguments_lean_moving_50[] = {5};
 static const double expected_lean_moving_50[5] = {6.4500000000000002, 6.5, 6.7000000000000002, 4.5750000000000002, 8.1750000000000007};
-static const int arguments_lean_moving_51[] = {4};
+static const ptrdiff_t arguments_lean_moving_51[] = {4};
 static const double expected_lean_moving_51[6] = {4.333333333333333, 8.5625, 7.729166666666667, 5.895833333333333, 5.5, 9.0625};
-static const int arguments_lean_moving_52[] = {9};
+static const ptrdiff_t arguments_lean_moving_52[] = {9};
 static const double expected_lean_moving_52[1] = {6.7152777777777777};
-static const int arguments_lean_moving_53[] = {2};
+static const ptrdiff_t arguments_lean_moving_53[] = {2};
 static const double expected_lean_moving_53[8] = {2.0, 12.5, 2.0, 10.125, 3.125, 4.5, 1.125, 15.125};
-static const int arguments_lean_moving_54[] = {993};
+static const ptrdiff_t arguments_lean_moving_54[] = {993};
 static const double expected_lean_moving_54[8] = {0.080273476837865052, 0.080518945115810675, 0.080401246223564954, 0.080284806143001, 0.080360334843907352, 0.080316276435045311, 0.080311241188318228, 0.080367887713997985};
-static const int arguments_lean_moving_55[] = {5};
+static const ptrdiff_t arguments_lean_moving_55[] = {5};
 static const double expected_lean_moving_55[1020] = {
     1.6979045909591033, 1.5820935496992585, 1.5532449903347509, 2.6641452663096281, 3.083074763932915, 3.0558910320886774, 3.3744140232046216, 3.3656009864510086,
     2.6205972601679948, 2.5723471771905131, 2.4379848235786867, 2.4470901086801033, 2.4857936358434904, 2.0307707896264415, 1.9453457276278683, 2.0914038347483253,
@@ -18621,7 +18621,7 @@ static const double expected_lean_moving_55[1020] = {
     2.5171273309071989, 2.5103784575238848, 3.0263707638027433, 2.8737084055276032, 2.8259865534004227, 3.4301894991384949, 3.4266266210370802, 3.4489752101167674,
     2.6748233586538008, 2.7624590494702357, 1.9766942100385685, 2.1583743882839235};
 
-static const int arguments_lean_moving_56[] = {5};
+static const ptrdiff_t arguments_lean_moving_56[] = {5};
 static const double expected_lean_moving_56[1020] = {
     5.8827825049036102, 5.6140333094843671, 4.9821531489909061, 5.5767347076940998, 5.7704046651859695, 7.6987154772728159, 8.3703631940316665, 5.8823226705103488,
     5.9901352238492915, 3.8215860581700891, 2.8565503671386576, 2.9162647342105279, 2.4995199539111503, 3.3844763258146746, 4.0433068149721212, 7.427807886584036,
@@ -18752,21 +18752,21 @@ static const double expected_lean_moving_56[1020] = {
     8.0588442099348221, 6.9908032442631365, 7.464631940022227, 7.5715077758660456, 7.3951659886712484, 6.3041113568844898, 6.2897257491881158, 4.2226354329967917,
     6.9698873735520293, 4.7059664257195886, 4.8140751967537856, 4.4251689233293678};
 
-static const int arguments_lean_moving_57[] = {5};
+static const ptrdiff_t arguments_lean_moving_57[] = {5};
 static const double expected_lean_moving_57_cycle[1] = {0.0};
-static const int arguments_lean_moving_58[] = {5};
-static const int arguments_lean_moving_59[] = {5};
-static const int arguments_lean_moving_60[] = {5};
+static const ptrdiff_t arguments_lean_moving_58[] = {5};
+static const ptrdiff_t arguments_lean_moving_59[] = {5};
+static const ptrdiff_t arguments_lean_moving_60[] = {5};
 static const double expected_lean_moving_60[1] = {2.5396850198400589};
-static const int arguments_lean_moving_61[] = {5};
+static const ptrdiff_t arguments_lean_moving_61[] = {5};
 static const double expected_lean_moving_61[5] = {2.5396850198400589, 2.5495097567963922, 2.5884358211089569, 2.1389249636207439, 2.8591956910991594};
-static const int arguments_lean_moving_62[] = {4};
+static const ptrdiff_t arguments_lean_moving_62[] = {4};
 static const double expected_lean_moving_62[6] = {2.0816659994661326, 2.9261749776799064, 2.7801378862687129, 2.4281337140555777, 2.3452078799117149, 3.0103986446980739};
-static const int arguments_lean_moving_63[] = {9};
+static const ptrdiff_t arguments_lean_moving_63[] = {9};
 static const double expected_lean_moving_63[1] = {2.5913853009110355};
-static const int arguments_lean_moving_64[] = {2};
+static const ptrdiff_t arguments_lean_moving_64[] = {2};
 static const double expected_lean_moving_64[8] = {1.4142135623730951, 3.5355339059327378, 1.4142135623730951, 3.1819805153394638, 1.7677669529663689, 2.1213203435596424, 1.0606601717798212, 3.8890872965260113};
-static const int arguments_lean_moving_65[] = {993};
+static const ptrdiff_t arguments_lean_moving_65[] = {993};
 static const double expected_lean_moving_65[8] = {0.28332574333770849, 0.2837586035978657, 0.28355113511246072, 0.28334573605932561, 0.28347898483645545, 0.28340126399690829, 0.2833923802580412, 0.28349230626949645};
 
 static const xttest_reference_record records_lean_moving[66] = {
@@ -18840,7 +18840,7 @@ static const xttest_reference_record records_lean_moving[66] = {
 
 static const xttest_reference_source source_lean_moving = {.id = "lean_moving", .name = "Theorems about the definitions of the statistics of a moving window, checked by Lean", .level = 3, .record_count = 66, .records = records_lean_moving};
 
-static const int arguments_lean_moving_large_0[] = {5};
+static const ptrdiff_t arguments_lean_moving_large_0[] = {5};
 static const double expected_lean_moving_large_0[4092] = {
     7.3399999999999999, 7.3399999999999999, 7.3399999999999999, 6.1900000000000004, 6.1900000000000004, 7.0199999999999996, 9.6999999999999993, 9.6999999999999993,
     9.6999999999999993, 9.6999999999999993, 9.6999999999999993, 9.0399999999999991, 9.0399999999999991, 9.0399999999999991, 9.0399999999999991, 8.5399999999999991,
@@ -19355,7 +19355,7 @@ static const double expected_lean_moving_large_0[4092] = {
     6.96, 6.96, 6.96, 6.3099999999999996, 6.3099999999999996, 7.3099999999999996, 7.3099999999999996, 8.5399999999999991,
     8.5399999999999991, 8.5399999999999991, 8.5399999999999991, 9.3499999999999996};
 
-static const int arguments_lean_moving_large_1[] = {5};
+static const ptrdiff_t arguments_lean_moving_large_1[] = {5};
 static const double expected_lean_moving_large_1[4092] = {
     1.1399999999999999, 3.25, 3.46, 3.46, 3.7999999999999998, 3.7999999999999998, 4.8399999999999999, 4.8399999999999999,
     2.54, 2.54, 2.54, 2.54, 2.4700000000000002, 2.4700000000000002, 2.4700000000000002, 2.4700000000000002,
@@ -19870,7 +19870,7 @@ static const double expected_lean_moving_large_1[4092] = {
     0.75, 0.75, 2.6899999999999999, 2.6899999999999999, 2.6899999999999999, 2.6899999999999999, 2.6899999999999999, 3.5899999999999999,
     3.5899999999999999, 3.5899999999999999, 2.6800000000000002, 2.6800000000000002};
 
-static const int arguments_lean_moving_large_2[] = {5};
+static const ptrdiff_t arguments_lean_moving_large_2[] = {5};
 static const double expected_lean_moving_large_2[4092] = {
     21.379999999999999, 24.039999999999999, 25.829999999999998, 23.329999999999998, 25.41, 26.239999999999998, 32.140000000000001, 35.869999999999997,
     33.57, 35.589999999999996, 37.609999999999999, 36.449999999999996, 30.149999999999999, 35.280000000000001, 32.140000000000001, 30.989999999999998,
@@ -20385,7 +20385,7 @@ static const double expected_lean_moving_large_2[4092] = {
     14.82, 19.82, 21.759999999999998, 20.079999999999998, 23.289999999999999, 27.559999999999999, 24.84, 30.689999999999998,
     30.349999999999998, 28.890000000000001, 24.259999999999998, 30.02};
 
-static const int arguments_lean_moving_large_3[] = {5};
+static const ptrdiff_t arguments_lean_moving_large_3[] = {5};
 static const double expected_lean_moving_large_3[4092] = {
     4.2759999999999998, 4.8079999999999998, 5.1660000000000004, 4.6660000000000004, 5.0819999999999999, 5.2480000000000002, 6.4279999999999999, 7.1739999999999995,
     6.7139999999999995, 7.1179999999999994, 7.5219999999999994, 7.2899999999999991, 6.0299999999999994, 7.0559999999999992, 6.4279999999999999, 6.1979999999999995,
@@ -20900,7 +20900,7 @@ static const double expected_lean_moving_large_3[4092] = {
     2.964, 3.964, 4.3520000000000003, 4.016, 4.6579999999999995, 5.5119999999999996, 4.968, 6.1379999999999999,
     6.0699999999999994, 5.7779999999999996, 4.8520000000000003, 6.0039999999999996};
 
-static const int arguments_lean_moving_large_4[] = {5};
+static const ptrdiff_t arguments_lean_moving_large_4[] = {5};
 static const double expected_lean_moving_large_4[4092] = {
     6.1511300000000002, 3.3953700000000002, 2.6417800000000002, 1.1742800000000004, 0.78532000000000035, 1.3829199999999997, 4.0733199999999989, 4.2672799999999986,
     8.0093799999999984, 7.6397199999999987, 8.356819999999999, 7.3626999999999985, 10.638699999999996, 6.9502299999999977, 8.130869999999998, 6.893469999999998,
@@ -21415,7 +21415,7 @@ static const double expected_lean_moving_large_4[4092] = {
     5.9132299999999995, 6.7782299999999998, 4.4133699999999996, 2.7871299999999999, 2.8320699999999994, 3.0242199999999997, 3.4186199999999998, 3.599969999999999,
     3.7689499999999985, 4.2682699999999985, 5.0090699999999986, 8.0100299999999987};
 
-static const int arguments_lean_moving_large_5[] = {5};
+static const ptrdiff_t arguments_lean_moving_large_5[] = {5};
 static const double expected_lean_moving_large_5[4092] = {
     2.4801471730524383, 1.8426529787238835, 1.6253553457628889, 1.0836420073068413, 0.88618282538085802, 1.1759761902351593, 2.0182467639017778, 2.0657395770038387,
     2.8300848043830769, 2.7640043415305988, 2.8908164936571117, 2.7134295642231065, 3.2617020096875797, 2.6363288869183217, 2.8514680429561188, 2.625541848838064,
@@ -21941,30 +21941,30 @@ static const xttest_reference_record records_lean_moving_large[6] = {
 
 static const xttest_reference_source source_lean_moving_large = {.id = "lean_moving_large", .name = "Theorems about the definitions of the statistics of a moving window at a large count of values, checked by Lean", .level = 3, .record_count = 6, .records = records_lean_moving_large};
 
-static const int arguments_lean_multivariate_0[] = {4};
+static const ptrdiff_t arguments_lean_multivariate_0[] = {4};
 static const double expected_lean_multivariate_0[16] = {
     7.9412390793504901, -0.033923393075980364, -0.61045971047794123, -0.78547853553921565, -0.033923393075980364, 7.908959863664216, -0.17228617187499998, 0.29328049632352948,
     -0.61045971047794123, -0.17228617187499998, 8.9802318857230397, 0.76272091299019606, -0.78547853553921565, 0.29328049632352948, 0.76272091299019606, 8.6195072303921574};
 
-static const int arguments_lean_multivariate_1[] = {4};
+static const ptrdiff_t arguments_lean_multivariate_1[] = {4};
 static const double expected_lean_multivariate_1[16] = {
     33.592344650735292, 1.8425241268382353, -0.12763631433823522, -0.70852121323529382, 1.8425241268382353, 31.055533625919118, 2.1389060523897059, 3.206751182598039,
     -0.12763631433823522, 2.1389060523897059, 30.685243576899509, -0.28548675857843142, -0.70852121323529382, 3.206751182598039, -0.28548675857843142, 30.562474485294118};
 
-static const int arguments_lean_multivariate_2[] = {4};
+static const ptrdiff_t arguments_lean_multivariate_2[] = {4};
 static const double expected_lean_multivariate_2_cycle[1] = {0.0};
-static const int arguments_lean_multivariate_3[] = {4};
+static const ptrdiff_t arguments_lean_multivariate_3[] = {4};
 static const double expected_lean_multivariate_3[16] = {
     8.3253985786863094, 0.25358696074276027, 0.19175960754215549, -0.15156734835120353, 0.25358696074276027, 8.0340341832195445, 0.039016538749388999, -0.67443667340618896,
     0.19175960754215549, 0.039016538749388999, 8.1279677770650043, -0.026793546477883741, -0.15156734835120353, -0.67443667340618896, -0.026793546477883741, 8.688185503631324};
 
-static const int arguments_lean_multivariate_4[] = {4};
-static const int arguments_lean_multivariate_5[] = {4};
-static const int arguments_lean_multivariate_6[] = {1};
+static const ptrdiff_t arguments_lean_multivariate_4[] = {4};
+static const ptrdiff_t arguments_lean_multivariate_5[] = {4};
+static const ptrdiff_t arguments_lean_multivariate_6[] = {1};
 static const double expected_lean_multivariate_6[1] = {1.53125};
-static const int arguments_lean_multivariate_7[] = {2};
+static const ptrdiff_t arguments_lean_multivariate_7[] = {2};
 static const double expected_lean_multivariate_7[4] = {2.8333333333333335, -2.375, -2.375, 2.4583333333333335};
-static const int arguments_lean_multivariate_8[] = {3};
+static const ptrdiff_t arguments_lean_multivariate_8[] = {3};
 static const double expected_lean_multivariate_8[9] = {
     0.081367663817663818, 0.032474881291547956, -0.015329772079772081, 0.032474881291547956, 0.080811823361823368, 0.032174620132953469, -0.015329772079772081, 0.032174620132953469,
     0.080594729344729346};
@@ -22863,39 +22863,39 @@ static const xttest_reference_record records_lean_norms[22] = {
 
 static const xttest_reference_source source_lean_norms = {.id = "lean_norms", .name = "Theorems about the definitions of the norm of a series and the flux of two frames, checked by Lean", .level = 3, .record_count = 22, .records = records_lean_norms};
 
-static const int arguments_lean_patterns_0[] = {32};
+static const ptrdiff_t arguments_lean_patterns_0[] = {32};
 static const double expected_lean_patterns_0[10] = {
     0.18222222222222223, 0.1111111111111111, 0.037777777777777778, 0.021111111111111112, 0.02, 0.015555555555555555, 0.045555555555555557, 0.12,
     0.17888888888888888, 0.26777777777777778};
 
-static const int arguments_lean_patterns_1[] = {32};
-static const int arguments_lean_patterns_2[] = {32};
-static const int arguments_lean_patterns_3[] = {32};
+static const ptrdiff_t arguments_lean_patterns_1[] = {32};
+static const ptrdiff_t arguments_lean_patterns_2[] = {32};
+static const ptrdiff_t arguments_lean_patterns_3[] = {32};
 static const double expected_lean_patterns_3[10] = {
     0.17333333333333334, 0.11222222222222222, 0.03888888888888889, 0.036666666666666667, 0.028888888888888888, 0.033333333333333333, 0.057777777777777775, 0.12555555555555556,
     0.15777777777777777, 0.23555555555555555};
 
-static const int arguments_lean_patterns_4[] = {32};
+static const ptrdiff_t arguments_lean_patterns_4[] = {32};
 static const double expected_lean_patterns_4[10] = {
     0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
     1.0, 0.0};
 
-static const int arguments_lean_patterns_5[] = {3};
+static const ptrdiff_t arguments_lean_patterns_5[] = {3};
 static const double expected_lean_patterns_5[10] = {
     0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
     0.0, 1.0};
 
-static const int arguments_lean_patterns_6[] = {6};
+static const ptrdiff_t arguments_lean_patterns_6[] = {6};
 static const double expected_lean_patterns_6[10] = {
     0.125, 0.125, 0.0, 0.125, 0.125, 0.0, 0.0, 0.125,
     0.25, 0.125};
 
-static const int arguments_lean_patterns_7[] = {32};
+static const ptrdiff_t arguments_lean_patterns_7[] = {32};
 static const double expected_lean_patterns_7[10] = {
     0.36547619047619045, 0.090476190476190474, 0.0, 0.0, 0.0, 0.089285714285714288, 0.0, 0.09166666666666666,
     0.3619047619047619, 0.0011904761904761906};
 
-static const int arguments_lean_patterns_8[] = {64};
+static const ptrdiff_t arguments_lean_patterns_8[] = {64};
 static const double expected_lean_patterns_8[10] = {
     0.18210197710718001, 0.11264308012486993, 0.040582726326742979, 0.030957336108220605, 0.023673257023933404, 0.027315296566077004, 0.045525494276795003, 0.11472424557752341,
     0.17898022892819979, 0.24349635796045785};
@@ -25299,35 +25299,35 @@ static const xttest_reference_record records_lean_peaks[12] = {
 
 static const xttest_reference_source source_lean_peaks = {.id = "lean_peaks", .name = "Theorems about the definitions of the peaks of a spectrum, checked by Lean", .level = 3, .record_count = 12, .records = records_lean_peaks};
 
-static const int arguments_lean_permutation_entropy_0[] = {3, 1};
+static const ptrdiff_t arguments_lean_permutation_entropy_0[] = {3, 1};
 static const double expected_lean_permutation_entropy_0[1] = {0.9996257171139431};
-static const int arguments_lean_permutation_entropy_1[] = {3, 1};
+static const ptrdiff_t arguments_lean_permutation_entropy_1[] = {3, 1};
 static const double expected_lean_permutation_entropy_1[1] = {0.99906769652081118};
-static const int arguments_lean_permutation_entropy_2[] = {3, 1};
+static const ptrdiff_t arguments_lean_permutation_entropy_2[] = {3, 1};
 static const double expected_lean_permutation_entropy_2[1] = {0.0};
-static const int arguments_lean_permutation_entropy_3[] = {3, 1};
+static const ptrdiff_t arguments_lean_permutation_entropy_3[] = {3, 1};
 static const double expected_lean_permutation_entropy_3[1] = {0.97347645255279613};
-static const int arguments_lean_permutation_entropy_4[] = {3, 1};
+static const ptrdiff_t arguments_lean_permutation_entropy_4[] = {3, 1};
 static const double expected_lean_permutation_entropy_4[1] = {0.0};
-static const int arguments_lean_permutation_entropy_5[] = {3, 1};
+static const ptrdiff_t arguments_lean_permutation_entropy_5[] = {3, 1};
 static const double expected_lean_permutation_entropy_5[1] = {0.91720889327919375};
-static const int arguments_lean_permutation_entropy_6[] = {3, 1};
+static const ptrdiff_t arguments_lean_permutation_entropy_6[] = {3, 1};
 static const double expected_lean_permutation_entropy_6[1] = {0.0};
-static const int arguments_lean_permutation_entropy_7[] = {3, 1};
+static const ptrdiff_t arguments_lean_permutation_entropy_7[] = {3, 1};
 static const double expected_lean_permutation_entropy_7[1] = {0.99976041910073921};
-static const int arguments_lean_permutation_entropy_8[] = {2, 1};
+static const ptrdiff_t arguments_lean_permutation_entropy_8[] = {2, 1};
 static const double expected_lean_permutation_entropy_8[1] = {0.99996622520318856};
-static const int arguments_lean_permutation_entropy_9[] = {4, 1};
+static const ptrdiff_t arguments_lean_permutation_entropy_9[] = {4, 1};
 static const double expected_lean_permutation_entropy_9[1] = {0.99829921838490832};
-static const int arguments_lean_permutation_entropy_10[] = {8, 1};
+static const ptrdiff_t arguments_lean_permutation_entropy_10[] = {8, 1};
 static const double expected_lean_permutation_entropy_10[1] = {0.3812543765111574};
-static const int arguments_lean_permutation_entropy_11[] = {3, 2};
+static const ptrdiff_t arguments_lean_permutation_entropy_11[] = {3, 2};
 static const double expected_lean_permutation_entropy_11[1] = {0.99950039510303867};
-static const int arguments_lean_permutation_entropy_12[] = {3, 3};
+static const ptrdiff_t arguments_lean_permutation_entropy_12[] = {3, 3};
 static const double expected_lean_permutation_entropy_12[1] = {0.74209812851030565};
-static const int arguments_lean_permutation_entropy_13[] = {3, 1};
+static const ptrdiff_t arguments_lean_permutation_entropy_13[] = {3, 1};
 static const double expected_lean_permutation_entropy_13[1] = {0.9996257171139431};
-static const int arguments_lean_permutation_entropy_14[] = {3, 1};
+static const ptrdiff_t arguments_lean_permutation_entropy_14[] = {3, 1};
 static const double expected_lean_permutation_entropy_14[1] = {0.9996257171139431};
 
 static const xttest_reference_record records_lean_permutation_entropy[15] = {
@@ -25599,14 +25599,14 @@ static const double expected_lean_prediction_7[14] = {
 
 static const double expected_lean_prediction_8[2] = {-0.5, -0.5};
 static const double expected_lean_prediction_9[2] = {-1.0, -1.0};
-static const int arguments_lean_prediction_10[] = {12};
+static const ptrdiff_t arguments_lean_prediction_10[] = {12};
 static const double expected_lean_prediction_10[12] = {
     0.021732000000000001, 0.015156139911999999, 0.013701662635045056, 0.0068050491450321188, 0.017891846006798027, 0.013111181919011962, 0.022810336970466777, 0.025933624773384071,
     0.01930843700220192, 0.0045873345519928952, 0.017121337814726145, 0.024242137800710786};
 
-static const int arguments_lean_prediction_11[] = {1};
+static const ptrdiff_t arguments_lean_prediction_11[] = {1};
 static const double expected_lean_prediction_11[1] = {0.021732000000000001};
-static const int arguments_lean_prediction_12[] = {40};
+static const ptrdiff_t arguments_lean_prediction_12[] = {40};
 static const double expected_lean_prediction_12[40] = {
     0.021732000000000001, 0.015156139911999999, 0.013701662635045056, 0.0068050491450321188, 0.017891846006798027, 0.013111181919011962, 0.022810336970466777, 0.025933624773384071,
     0.01930843700220192, 0.0045873345519928952, 0.017121337814726145, 0.024242137800710786, 0.012783928209550922, 0.0055934660396385234, 0.019287925491474577, 0.015214274561670042,
@@ -25614,29 +25614,29 @@ static const double expected_lean_prediction_12[40] = {
     0.0269610339466437, 0.015676032461561209, 0.0098518520051234446, 0.021501384862633206, 0.009647328708349074, 0.015951551668624813, 0.017142277084720488, 0.0040091422902934111,
     0.0041831891076803632, 0.0040832848483298061, 0.0038734398189475628, 0.0039661090501179556, 0.0040279896396950505, 0.0037912385960580893, 0.0036015577057502877, 0.0036592021035182468};
 
-static const int arguments_lean_prediction_13[] = {12};
+static const ptrdiff_t arguments_lean_prediction_13[] = {12};
 static const double expected_lean_prediction_13[12] = {
     0.0029979999999999998, -0.0008005059980000001, -0.043818404407988003, 0.027241956429352836, -0.0023110557632474347, -0.014326937308056483, -0.0015095892827053747, -0.015364326587596407,
     -0.016445411852886067, -0.035018914547863475, -0.011996573491555092, -0.039397184532240156};
 
-static const int arguments_lean_prediction_14[] = {12};
+static const ptrdiff_t arguments_lean_prediction_14[] = {12};
 static const double expected_lean_prediction_14[12] = {
     0.0043189999999999999, -0.012440673119499999, -0.0097397446948020803, 0.019829435263666248, -0.00075143124127261798, -0.010822892416983178, 0.0058690919358643226, -0.02353613916414906,
     -0.033098858517352558, -0.0062490536712814281, -0.027957652602218504, 0.0086690776233672388};
 
-static const int arguments_lean_prediction_15[] = {12};
+static const ptrdiff_t arguments_lean_prediction_15[] = {12};
 static const double expected_lean_prediction_15[12] = {
     -0.5, -0.375, -0.29166666666666669, -0.234375, -0.19375000000000001, -0.1640625, -0.14174107142857142, -0.12451171875,
     -0.11089409722222222, -0.099902343749999997, -0.090864701704545456, -0.08331298828125};
 
-static const int arguments_lean_prediction_16[] = {12};
+static const ptrdiff_t arguments_lean_prediction_16[] = {12};
 static const double expected_lean_prediction_16[12] = {
     -0.5, 0.125, -0.041666666666666664, 0.015625, -0.0062500000000000003, 0.0026041666666666665, -0.0011160714285714285, 0.00048828125,
     -0.00021701388888888888, 9.7656250000000005e-05, -4.4389204545454547e-05, 2.0345052083333332e-05};
 
-static const int arguments_lean_prediction_17[] = {4};
+static const ptrdiff_t arguments_lean_prediction_17[] = {4};
 static const double expected_lean_prediction_17[4] = {1.5, 0.625, 0.125, -0.109375};
-static const int arguments_lean_prediction_18[] = {12};
+static const ptrdiff_t arguments_lean_prediction_18[] = {12};
 static const double expected_lean_prediction_18[12] = {
     0.90000000000000002, -0.23499999999999999, -0.02300000000000001, -0.090575000000000003, -0.0051220000000000076, 0.016472166666666659, -0.033313271428571434, -0.025517478749999999,
     -0.0032039956666666666, 0.0027085867300000008, 0.0046579860281818191, 0.0026948436080833338};
@@ -31980,23 +31980,23 @@ static const double expected_lean_temporal_34[1] = {3.5743934182333401};
 static const double expected_lean_temporal_35[1] = {2.7252323588682974};
 static const double expected_lean_temporal_36[1] = {2.7252323588682974};
 static const double expected_lean_temporal_37[1] = {1.0};
-static const int arguments_lean_temporal_38[] = {1};
+static const ptrdiff_t arguments_lean_temporal_38[] = {1};
 static const double expected_lean_temporal_38[1] = {-0.9210690166177905};
-static const int arguments_lean_temporal_39[] = {1};
+static const ptrdiff_t arguments_lean_temporal_39[] = {1};
 static const double expected_lean_temporal_39[1] = {-9.970953765395894};
-static const int arguments_lean_temporal_40[] = {1};
+static const ptrdiff_t arguments_lean_temporal_40[] = {1};
 static const double expected_lean_temporal_40[1] = {0.0};
-static const int arguments_lean_temporal_41[] = {1};
+static const ptrdiff_t arguments_lean_temporal_41[] = {1};
 static const double expected_lean_temporal_41[1] = {-0.05859375};
-static const int arguments_lean_temporal_42[] = {1};
+static const ptrdiff_t arguments_lean_temporal_42[] = {1};
 static const double expected_lean_temporal_42[1] = {1.09375};
-static const int arguments_lean_temporal_43[] = {1};
+static const ptrdiff_t arguments_lean_temporal_43[] = {1};
 static const double expected_lean_temporal_43[1] = {0.44769693186813181};
-static const int arguments_lean_temporal_44[] = {1};
+static const ptrdiff_t arguments_lean_temporal_44[] = {1};
 static const double expected_lean_temporal_44[1] = {-259257880001399.41};
-static const int arguments_lean_temporal_45[] = {1};
+static const ptrdiff_t arguments_lean_temporal_45[] = {1};
 static const double expected_lean_temporal_45[1] = {-3.2722944944573502e-15};
-static const int arguments_lean_temporal_46[] = {3};
+static const ptrdiff_t arguments_lean_temporal_46[] = {3};
 static const double expected_lean_temporal_46[1] = {-0.0028064192577733228};
 static const double arguments_lean_temporal_47[] = {44100.0, 0.20000000000000001, 0.90000000000000002};
 static const double expected_lean_temporal_47[1] = {0.00047619047619047619};

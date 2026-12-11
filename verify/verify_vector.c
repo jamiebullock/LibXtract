@@ -243,7 +243,7 @@ void verify_bark_coefficients(void)
     {                                                                   \
         const ptrdiff_t N = length;                                     \
         double *data = nondet_doubles(N);                               \
-        const int window = nondet_between(-1, max_window + 1);          \
+        const ptrdiff_t window = nondet_between(-1, max_window + 1);    \
         const void *argv = nondet_argv(&window);                        \
         double *result = nondet_doubles(at_least_zero(N - window + 1)); \
                                                                         \
@@ -293,7 +293,7 @@ void verify_histogram(void)
 {
     const ptrdiff_t N = nondet_length();
     double *data = nondet_doubles(N);
-    const int levels = nondet_between(-1, VERIFY_MAX_N);
+    const ptrdiff_t levels = nondet_between(-1, VERIFY_MAX_N);
     const void *argv = nondet_argv(&levels);
     double *result = nondet_doubles(at_least_zero(levels));
 
@@ -306,7 +306,7 @@ void verify_lpcc(void)
 {
     const ptrdiff_t N = nondet_length();
     double *data = nondet_doubles(N);
-    const int order = nondet_between(-1, VERIFY_MAX_N);
+    const ptrdiff_t order = nondet_between(-1, VERIFY_MAX_N);
     const void *argv = nondet_argv(&order);
     double *result = nondet_doubles(at_least_zero(order));
 

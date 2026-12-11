@@ -53,7 +53,7 @@ typedef struct xttest_reference_record_
     /* The data, or NULL for a feature that takes none */
     const xttest_reference_series *series;
     /* What the feature is given as argv: the value of each argument in the
-     * order of the feature's descriptor, as doubles or as ints, or NULL for
+     * order of the feature's descriptor, as doubles or as ptrdiff_t, or NULL for
      * a feature that has none */
     const void *arguments;
     xttest_varies varies;

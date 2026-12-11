@@ -474,7 +474,7 @@ UTEST(descriptors, appended_features_are_fully_described)
     {
         ASSERT_EQ_MSG(xtract_descriptor(f)->argc, 1, xtract_descriptor(f)->name);
         ASSERT_EQ_MSG(xtract_descriptor(f)->argv[0].type, XTRACT_INT, xtract_descriptor(f)->name);
-        ASSERT_EQ_MSG(xtract_descriptor(f)->argv[0].max, XTRACT_UNBOUNDED_MAX, xtract_descriptor(f)->name);
+        ASSERT_EQ_MSG(xtract_descriptor(f)->argv[0].max, (double)XTRACT_MAX_LENGTH, xtract_descriptor(f)->name);
         ASSERT_EQ_MSG(xtract_descriptor(f)->data.format, XTRACT_ARBITRARY_SERIES, xtract_descriptor(f)->name);
         ASSERT_EQ_MSG(xtract_descriptor(f)->data.unit, XTRACT_UNIT_ANY, xtract_descriptor(f)->name);
         ASSERT_EQ_MSG(xtract_descriptor(f)->result.vector.format, XTRACT_ARBITRARY_SERIES, xtract_descriptor(f)->name);
@@ -534,7 +534,7 @@ UTEST(descriptors, appended_features_are_fully_described)
     ASSERT_EQ(xtract_descriptor(XTRACT_TIME_REVERSAL_ASYMMETRY)->argc, 1);
     ASSERT_EQ(xtract_descriptor(XTRACT_TIME_REVERSAL_ASYMMETRY)->argv[0].type, XTRACT_INT);
     CHECK_REL(xtract_descriptor(XTRACT_TIME_REVERSAL_ASYMMETRY)->argv[0].min, 1.0, EPSILON);
-    ASSERT_EQ(xtract_descriptor(XTRACT_TIME_REVERSAL_ASYMMETRY)->argv[0].max, XTRACT_UNBOUNDED_MAX);
+    ASSERT_EQ(xtract_descriptor(XTRACT_TIME_REVERSAL_ASYMMETRY)->argv[0].max, (double)XTRACT_MAX_LENGTH);
     ASSERT_EQ(xtract_descriptor(XTRACT_TIME_REVERSAL_ASYMMETRY)->data.format, XTRACT_ARBITRARY_SERIES);
     ASSERT_EQ(xtract_descriptor(XTRACT_TIME_REVERSAL_ASYMMETRY)->data.unit, XTRACT_UNIT_ANY);
     ASSERT_EQ(xtract_descriptor(XTRACT_TIME_REVERSAL_ASYMMETRY)->result.scalar.unit, XTRACT_UNIT_ANY_CUBED);
@@ -569,7 +569,7 @@ UTEST(descriptors, appended_features_are_fully_described)
     CHECK_REL(xtract_descriptor(XTRACT_PERMUTATION_ENTROPY)->argv[0].max, 8.0, EPSILON);
     CHECK_REL(xtract_descriptor(XTRACT_PERMUTATION_ENTROPY)->argv[0].default_value, 3.0, EPSILON);
     CHECK_REL(xtract_descriptor(XTRACT_PERMUTATION_ENTROPY)->argv[1].min, 1.0, EPSILON);
-    ASSERT_EQ(xtract_descriptor(XTRACT_PERMUTATION_ENTROPY)->argv[1].max, XTRACT_UNBOUNDED_MAX);
+    ASSERT_EQ(xtract_descriptor(XTRACT_PERMUTATION_ENTROPY)->argv[1].max, (double)XTRACT_MAX_LENGTH);
     CHECK_REL(xtract_descriptor(XTRACT_PERMUTATION_ENTROPY)->argv[1].default_value, 1.0, EPSILON);
     ASSERT_EQ(xtract_descriptor(XTRACT_PERMUTATION_ENTROPY)->data.format, XTRACT_ARBITRARY_SERIES);
     ASSERT_EQ(xtract_descriptor(XTRACT_PERMUTATION_ENTROPY)->data.unit, XTRACT_UNIT_ANY);
@@ -692,7 +692,7 @@ UTEST(descriptors, appended_features_are_fully_described)
     ASSERT_EQ(xtract_descriptor(XTRACT_COVARIANCE_MATRIX)->argc, 1);
     ASSERT_EQ(xtract_descriptor(XTRACT_COVARIANCE_MATRIX)->argv[0].type, XTRACT_INT);
     CHECK_REL(xtract_descriptor(XTRACT_COVARIANCE_MATRIX)->argv[0].min, 1.0, EPSILON);
-    ASSERT_EQ(xtract_descriptor(XTRACT_COVARIANCE_MATRIX)->argv[0].max, XTRACT_UNBOUNDED_MAX);
+    ASSERT_EQ(xtract_descriptor(XTRACT_COVARIANCE_MATRIX)->argv[0].max, (double)XTRACT_MAX_LENGTH);
     ASSERT_EQ(xtract_descriptor(XTRACT_COVARIANCE_MATRIX)->data.format, XTRACT_CHANNELS);
     ASSERT_EQ(xtract_descriptor(XTRACT_COVARIANCE_MATRIX)->data.unit, XTRACT_UNIT_ANY);
     ASSERT_EQ(xtract_descriptor(XTRACT_COVARIANCE_MATRIX)->is_scalar, XTRACT_FALSE);
@@ -732,7 +732,7 @@ UTEST(descriptors, appended_features_are_fully_described)
     ASSERT_EQ(xtract_descriptor(XTRACT_COHERENCE)->argc, 1);
     ASSERT_EQ(xtract_descriptor(XTRACT_COHERENCE)->argv[0].type, XTRACT_INT);
     CHECK_REL(xtract_descriptor(XTRACT_COHERENCE)->argv[0].min, 2.0, EPSILON);
-    ASSERT_EQ(xtract_descriptor(XTRACT_COHERENCE)->argv[0].max, XTRACT_UNBOUNDED_MAX);
+    ASSERT_EQ(xtract_descriptor(XTRACT_COHERENCE)->argv[0].max, (double)XTRACT_MAX_LENGTH);
     CHECK_REL(xtract_descriptor(XTRACT_COHERENCE)->argv[0].default_value, 256.0, EPSILON);
     ASSERT_EQ(xtract_descriptor(XTRACT_COHERENCE)->data.format, XTRACT_SUBFRAMES);
     ASSERT_EQ(xtract_descriptor(XTRACT_COHERENCE)->data.unit, XTRACT_UNIT_ANY);
@@ -745,7 +745,7 @@ UTEST(descriptors, appended_features_are_fully_described)
     ASSERT_EQ(xtract_descriptor(XTRACT_GRID_MOMENTS)->argc, 1);
     ASSERT_EQ(xtract_descriptor(XTRACT_GRID_MOMENTS)->argv[0].type, XTRACT_INT);
     CHECK_REL(xtract_descriptor(XTRACT_GRID_MOMENTS)->argv[0].min, 1.0, EPSILON);
-    ASSERT_EQ(xtract_descriptor(XTRACT_GRID_MOMENTS)->argv[0].max, XTRACT_UNBOUNDED_MAX);
+    ASSERT_EQ(xtract_descriptor(XTRACT_GRID_MOMENTS)->argv[0].max, (double)XTRACT_MAX_LENGTH);
     ASSERT_EQ(xtract_descriptor(XTRACT_GRID_MOMENTS)->data.format, XTRACT_GRID);
     ASSERT_EQ(xtract_descriptor(XTRACT_GRID_MOMENTS)->data.unit, XTRACT_UNIT_ANY);
     ASSERT_EQ(xtract_descriptor(XTRACT_GRID_MOMENTS)->is_scalar, XTRACT_FALSE);
@@ -757,7 +757,7 @@ UTEST(descriptors, appended_features_are_fully_described)
     ASSERT_EQ(xtract_descriptor(XTRACT_GRID_CENTRAL_MOMENTS)->argc, 1);
     ASSERT_EQ(xtract_descriptor(XTRACT_GRID_CENTRAL_MOMENTS)->argv[0].type, XTRACT_INT);
     CHECK_REL(xtract_descriptor(XTRACT_GRID_CENTRAL_MOMENTS)->argv[0].min, 1.0, EPSILON);
-    ASSERT_EQ(xtract_descriptor(XTRACT_GRID_CENTRAL_MOMENTS)->argv[0].max, XTRACT_UNBOUNDED_MAX);
+    ASSERT_EQ(xtract_descriptor(XTRACT_GRID_CENTRAL_MOMENTS)->argv[0].max, (double)XTRACT_MAX_LENGTH);
     ASSERT_EQ(xtract_descriptor(XTRACT_GRID_CENTRAL_MOMENTS)->data.format, XTRACT_GRID);
     ASSERT_EQ(xtract_descriptor(XTRACT_GRID_CENTRAL_MOMENTS)->data.unit, XTRACT_UNIT_ANY);
     ASSERT_EQ(xtract_descriptor(XTRACT_GRID_CENTRAL_MOMENTS)->is_scalar, XTRACT_FALSE);
@@ -803,7 +803,7 @@ UTEST(descriptors, appended_features_are_fully_described)
     ASSERT_EQ(xtract_descriptor(XTRACT_HISTOGRAM)->argc, 1);
     ASSERT_EQ(xtract_descriptor(XTRACT_HISTOGRAM)->argv[0].type, XTRACT_INT);
     CHECK_REL(xtract_descriptor(XTRACT_HISTOGRAM)->argv[0].min, 1.0, EPSILON);
-    ASSERT_EQ(xtract_descriptor(XTRACT_HISTOGRAM)->argv[0].max, XTRACT_UNBOUNDED_MAX);
+    ASSERT_EQ(xtract_descriptor(XTRACT_HISTOGRAM)->argv[0].max, (double)XTRACT_MAX_LENGTH);
     ASSERT_EQ(xtract_descriptor(XTRACT_HISTOGRAM)->data.format, XTRACT_ARBITRARY_SERIES);
     ASSERT_EQ(xtract_descriptor(XTRACT_HISTOGRAM)->data.unit, XTRACT_UNIT_NONE);
     ASSERT_EQ(xtract_descriptor(XTRACT_HISTOGRAM)->is_scalar, XTRACT_FALSE);
@@ -816,9 +816,10 @@ UTEST(descriptors, appended_features_are_fully_described)
     ASSERT_EQ(xtract_descriptor(XTRACT_COOCCURRENCE_MATRIX)->argv[0].type, XTRACT_INT);
     CHECK_REL(xtract_descriptor(XTRACT_COOCCURRENCE_MATRIX)->argv[0].min, 1.0, EPSILON);
     CHECK_REL(xtract_descriptor(XTRACT_COOCCURRENCE_MATRIX)->argv[1].min, 1.0, EPSILON);
-    CHECK_REL(xtract_descriptor(XTRACT_COOCCURRENCE_MATRIX)->argv[1].max, 46340.0, EPSILON);
-    ASSERT_EQ(xtract_descriptor(XTRACT_COOCCURRENCE_MATRIX)->argv[2].min, XTRACT_UNBOUNDED_MIN);
-    ASSERT_EQ(xtract_descriptor(XTRACT_COOCCURRENCE_MATRIX)->argv[3].max, XTRACT_UNBOUNDED_MAX);
+    ASSERT_EQ(xtract_descriptor(XTRACT_COOCCURRENCE_MATRIX)->argv[1].max, (double)XTRACT_MAX_LENGTH);
+    ASSERT_STREQ(xtract_descriptor(XTRACT_COOCCURRENCE_MATRIX)->relation, "levels <= XTRACT_MAX_SIDE");
+    ASSERT_EQ(xtract_descriptor(XTRACT_COOCCURRENCE_MATRIX)->argv[2].min, -(double)XTRACT_MAX_LENGTH);
+    ASSERT_EQ(xtract_descriptor(XTRACT_COOCCURRENCE_MATRIX)->argv[3].max, (double)XTRACT_MAX_LENGTH);
     ASSERT_EQ(xtract_descriptor(XTRACT_COOCCURRENCE_MATRIX)->argv[4].min, 0.0);
     CHECK_REL(xtract_descriptor(XTRACT_COOCCURRENCE_MATRIX)->argv[4].max, 1.0, EPSILON);
     CHECK_REL(xtract_descriptor(XTRACT_COOCCURRENCE_MATRIX)->argv[4].default_value, 1.0, EPSILON);
@@ -1151,7 +1152,7 @@ UTEST(descriptors, subbands_takes_the_features_its_descriptor_names_and_no_other
     const xtract_argument_descriptor_t *feature = &xtract_descriptor(XTRACT_SUBBANDS)->argv[0];
     const double data[8] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0};
     double result[2];
-    int argv[4] = {0, 2, XTRACT_LINEAR_SUBBANDS, 0};
+    ptrdiff_t argv[4] = {0, 2, XTRACT_LINEAR_SUBBANDS, 0};
     int f, named = 0;
 
     for (f = 0; f < XTRACT_FEATURES; f++)
@@ -1602,9 +1603,9 @@ UTEST(descriptors, a_result_in_hertz_has_no_upper_bound)
 
 UTEST(descriptors, a_length_is_accepted_when_it_meets_the_rule_the_descriptor_states)
 {
-    const int window = 5;
-    const int no_series = 0;
-    const int grid[5] = {0, 8, 1, 0, 0};
+    const ptrdiff_t window = 5;
+    const ptrdiff_t no_series = 0;
+    const ptrdiff_t grid[5] = {0, 8, 1, 0, 0};
 
     ASSERT_STREQ(xtract_descriptor(XTRACT_MEAN)->data.lengths, "N >= 1");
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_MEAN, 1, NULL), 1);
@@ -1646,6 +1647,12 @@ UTEST(descriptors, the_largest_length_is_a_power_of_two_exact_as_a_double)
     ASSERT_GT(2 * XTRACT_MAX_LENGTH, PTRDIFF_MAX / (ptrdiff_t)sizeof(double));
 }
 
+UTEST(descriptors, the_largest_side_is_the_whole_square_root_of_the_largest_length)
+{
+    ASSERT_LE(XTRACT_MAX_SIDE * XTRACT_MAX_SIDE, XTRACT_MAX_LENGTH);
+    ASSERT_GT((XTRACT_MAX_SIDE + 1) * (XTRACT_MAX_SIDE + 1), XTRACT_MAX_LENGTH);
+}
+
 UTEST(descriptors, a_length_is_accepted_up_to_the_largest_length)
 {
     const double sample_rate = 44100.0;
@@ -1654,8 +1661,47 @@ UTEST(descriptors, a_length_is_accepted_up_to_the_largest_length)
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_MEAN, XTRACT_MAX_LENGTH + 1, NULL), 0);
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_MIDICENT, XTRACT_MAX_LENGTH + 1, NULL), 0);
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_MEAN, PTRDIFF_MAX, NULL), 0);
-    ASSERT_EQ(xtract_result_length(XTRACT_PEAK_SPECTRUM, XTRACT_MAX_LENGTH, &sample_rate), 2 * XTRACT_MAX_LENGTH);
-    ASSERT_EQ(xtract_result_length(XTRACT_PEAK_SPECTRUM, XTRACT_MAX_LENGTH + 1, &sample_rate), -1);
+    ASSERT_EQ(xtract_result_length(XTRACT_PEAK_SPECTRUM, XTRACT_MAX_LENGTH / 2, &sample_rate), 2 * (XTRACT_MAX_LENGTH / 2));
+    ASSERT_EQ(xtract_result_length(XTRACT_PEAK_SPECTRUM, XTRACT_MAX_LENGTH / 2 + 1, &sample_rate), -1);
+    ASSERT_EQ(xtract_result_length(XTRACT_PEAK_SPECTRUM, XTRACT_MAX_LENGTH, &sample_rate), -1);
+}
+
+UTEST(descriptors, a_setting_whose_square_is_the_result_length_is_accepted_while_the_square_is_a_length)
+{
+    const ptrdiff_t largest = XTRACT_MAX_SIDE;
+    ptrdiff_t series, grid[5] = {1, 0, 1, 0, 0};
+
+    series = largest;
+    ASSERT_EQ(xtract_arguments_are_accepted(XTRACT_COVARIANCE_MATRIX, &series), 1);
+    ASSERT_EQ(xtract_result_length(XTRACT_COVARIANCE_MATRIX, 2 * largest, &series), largest * largest);
+    series = largest + 1;
+    ASSERT_EQ(xtract_arguments_are_accepted(XTRACT_COVARIANCE_MATRIX, &series), 0);
+    ASSERT_EQ(xtract_result_length(XTRACT_COVARIANCE_MATRIX, 2 * series, &series), -1);
+
+    grid[1] = largest;
+    ASSERT_EQ(xtract_arguments_are_accepted(XTRACT_COOCCURRENCE_MATRIX, grid), 1);
+    ASSERT_EQ(xtract_result_length(XTRACT_COOCCURRENCE_MATRIX, 8, grid), largest * largest);
+    grid[1] = largest + 1;
+    ASSERT_EQ(xtract_arguments_are_accepted(XTRACT_COOCCURRENCE_MATRIX, grid), 0);
+    ASSERT_EQ(xtract_result_length(XTRACT_COOCCURRENCE_MATRIX, 8, grid), -1);
+}
+
+UTEST(descriptors, a_setting_outside_its_range_is_refused_by_every_rule_that_reads_it)
+{
+    ptrdiff_t series = PTRDIFF_MAX, grid[5] = {1, PTRDIFF_MAX, 1, 0, 0};
+    const ptrdiff_t window = XTRACT_MAX_LENGTH + 1;
+    const double bands[3] = {2.5, 200.0, 0.02};
+
+    ASSERT_EQ(xtract_length_is_accepted(XTRACT_COVARIANCE_MATRIX, 8, &series), 0);
+    ASSERT_EQ(xtract_arguments_are_accepted(XTRACT_COVARIANCE_MATRIX, &series), 0);
+    ASSERT_EQ(xtract_result_length(XTRACT_COVARIANCE_MATRIX, 8, &series), -1);
+    series = PTRDIFF_MIN;
+    ASSERT_EQ(xtract_length_is_accepted(XTRACT_COVARIANCE_MATRIX, 8, &series), 0);
+    ASSERT_EQ(xtract_arguments_are_accepted(XTRACT_COOCCURRENCE_MATRIX, grid), 0);
+    ASSERT_EQ(xtract_result_length(XTRACT_COOCCURRENCE_MATRIX, 8, grid), -1);
+    ASSERT_EQ(xtract_length_is_accepted(XTRACT_MOVING_SUM, XTRACT_MAX_LENGTH, &window), 0);
+    ASSERT_EQ(xtract_result_length(XTRACT_MOVING_SUM, XTRACT_MAX_LENGTH, &window), -1);
+    ASSERT_EQ(xtract_result_length(XTRACT_SPECTRAL_CONTRAST, 64, bands), -1);
 }
 
 /* Whether the feature takes data of length N with the arguments */
@@ -1674,12 +1720,12 @@ UTEST(descriptors, the_rule_for_n_accepts_what_the_feature_takes_where_its_argum
 {
     /* Linear bands need a bin each after the start, octave bands a start of
      * at least 1 */
-    const int four_linear_from_1[4] = {XTRACT_MEAN, 4, XTRACT_LINEAR_SUBBANDS, 1};
-    const int octave_from_0[4] = {XTRACT_MEAN, 2, XTRACT_OCTAVE_SUBBANDS, 0};
-    const int octave_from_8[4] = {XTRACT_MEAN, 2, XTRACT_OCTAVE_SUBBANDS, 8};
-    const int segment_1 = 1;
-    const int segment_3 = 3;
-    const int segment_4 = 4;
+    const ptrdiff_t four_linear_from_1[4] = {XTRACT_MEAN, 4, XTRACT_LINEAR_SUBBANDS, 1};
+    const ptrdiff_t octave_from_0[4] = {XTRACT_MEAN, 2, XTRACT_OCTAVE_SUBBANDS, 0};
+    const ptrdiff_t octave_from_8[4] = {XTRACT_MEAN, 2, XTRACT_OCTAVE_SUBBANDS, 8};
+    const ptrdiff_t segment_1 = 1;
+    const ptrdiff_t segment_3 = 3;
+    const ptrdiff_t segment_4 = 4;
     xtract_last_n_state *four = xtract_last_n_state_new(4);
     int N;
 
@@ -1705,7 +1751,7 @@ UTEST(descriptors, the_rule_for_n_accepts_what_the_feature_takes_where_its_argum
 
 UTEST(descriptors, a_result_has_the_length_the_descriptor_states)
 {
-    const int window = 5;
+    const ptrdiff_t window = 5;
     const double contrast[3] = {6.0, 200.0, 0.02};
     xtract_filterbank *filterbank = xtract_init_mfcc(64, 44100.0, XTRACT_EQUAL_GAIN, 20.0, 20000.0, 13);
 
@@ -1778,15 +1824,31 @@ static int conf_takes_values(const xtract_function_descriptor_t *d)
 
 static double conf_get(const xtract_function_descriptor_t *d, const xttest_call *call, int i)
 {
-    return d->argv[i].type == XTRACT_INT ? call->ints[i] : call->doubles[i];
+    return d->argv[i].type == XTRACT_INT ? (double)call->ints[i] : call->doubles[i];
 }
 
 static void conf_set(const xtract_function_descriptor_t *d, xttest_call *call, int i, double v)
 {
     if (d->argv[i].type == XTRACT_INT)
-        call->ints[i] = (int)v;
+        call->ints[i] = (ptrdiff_t)v;
     else
         call->doubles[i] = v;
+}
+
+/* The value one whole number beyond an end of a range, or the next double
+ * beyond it where the doubles there are further apart than 1 */
+static double conf_beyond(const double end, const double direction)
+{
+    return end + direction != end ? end + direction : nextafter(end, direction * INFINITY);
+}
+
+/* Whether the result of a call with its arguments as they stand fits the
+ * array the call was given */
+static int conf_result_fits(const int f, const xttest_call *call)
+{
+    const ptrdiff_t length = xtract_result_length(f, call->data.n, call->argv);
+
+    return length >= 0 && length <= call->result_length;
 }
 
 UTEST(descriptors, every_feature_conforms_to_its_descriptor)
@@ -1845,20 +1907,20 @@ UTEST(descriptors, every_feature_conforms_to_its_descriptor)
              * of the data given */
             if (argument->min != XTRACT_UNBOUNDED_MIN)
             {
-                conf_set(d, &call, i, argument->min - 1.0);
+                conf_set(d, &call, i, conf_beyond(argument->min, -1.0));
                 ASSERT_EQ_MSG(conf_call(f, ctx, call.data.values, N, call.argv, call.result), XTRACT_ARGUMENT_ERROR, d->name);
                 conf_set(d, &call, i, argument->min);
                 if (argument->kind == XTRACT_ARGUMENT_SETTING && conf_is_taken(argument, argument->min) &&
-                    xtract_arguments_are_accepted(f, call.argv))
+                    xtract_arguments_are_accepted(f, call.argv) && conf_result_fits(f, &call))
                     ASSERT_NE_MSG(conf_call(f, ctx, call.data.values, N, call.argv, call.result), XTRACT_ARGUMENT_ERROR, d->name);
             }
             if (argument->max != XTRACT_UNBOUNDED_MAX)
             {
-                conf_set(d, &call, i, argument->max + 1.0);
+                conf_set(d, &call, i, conf_beyond(argument->max, 1.0));
                 ASSERT_EQ_MSG(conf_call(f, ctx, call.data.values, N, call.argv, call.result), XTRACT_ARGUMENT_ERROR, d->name);
                 conf_set(d, &call, i, argument->max);
                 if (argument->kind == XTRACT_ARGUMENT_SETTING && conf_is_taken(argument, argument->max) &&
-                    xtract_arguments_are_accepted(f, call.argv))
+                    xtract_arguments_are_accepted(f, call.argv) && conf_result_fits(f, &call))
                     ASSERT_NE_MSG(conf_call(f, ctx, call.data.values, N, call.argv, call.result), XTRACT_ARGUMENT_ERROR, d->name);
             }
             conf_set(d, &call, i, value);
@@ -1920,11 +1982,11 @@ UTEST(descriptors, every_builder_refuses_a_parameter_its_descriptor_rules_out)
             refused[n++] = INFINITY;
             refused[n++] = -INFINITY;
             if (parameter->min != XTRACT_UNBOUNDED_MIN)
-                refused[n++] = parameter->min - 1.0;
+                refused[n++] = conf_beyond(parameter->min, -1.0);
             if (parameter->min > 0.0)
                 refused[n++] = 0.0;
             if (parameter->max != XTRACT_UNBOUNDED_MAX)
-                refused[n++] = parameter->max + 1.0;
+                refused[n++] = conf_beyond(parameter->max, 1.0);
             for (r = 0; r < n; r++)
             {
                 call.parameters[i] = refused[r];
