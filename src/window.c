@@ -86,8 +86,7 @@ void blackman(double *window, const ptrdiff_t N)
                  a0 = 0.42,
                  a1 = 0.5,
                  a2 = 0.08;
-    double term1 = 0.0,
-           term2 = 0.0;
+    double term1, term2;
 
     for (n = 0; n < N; n++)
     {
@@ -137,9 +136,7 @@ void blackman_harris(double *window, const ptrdiff_t N)
                  a1 = 0.48829,
                  a2 = 0.14128,
                  a3 = 0.01168;
-    double term1 = 0.0,
-           term2 = 0.0,
-           term3 = 0.0;
+    double term1, term2, term3;
 
     for (n = 0; n < N; n++)
     {

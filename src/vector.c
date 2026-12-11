@@ -31,9 +31,8 @@ static void transform_bin(const double *fft, const ptrdiff_t n, double *real, do
 int xtract_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     double scale;
-    double real = 0.0;
-    double imag = 0.0;
-    ptrdiff_t n = 0;
+    double real, imag;
+    ptrdiff_t n;
     const ptrdiff_t M = N >> 1;
     double *fft;
 
@@ -193,7 +192,7 @@ int xtract_autocorrelation_fft(xtract_context *ctx, const double *data, const pt
     double *rfft;
     double nyquist;
     size_t taken;
-    ptrdiff_t n = 0;
+    ptrdiff_t n;
     ptrdiff_t M;
 
     if (N < 2 || !xtract_is_poweroftwo(N))
@@ -823,8 +822,7 @@ int xtract_harmonic_spectrum(xtract_context *ctx, const double *data, const ptrd
 int xtract_lpc(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     ptrdiff_t i, j, M, L;
-    double r = 0.0,
-           error = 0.0;
+    double r, error;
 
     double *ref = NULL,
            *lpc = NULL;
@@ -838,8 +836,6 @@ int xtract_lpc(xtract_context *ctx, const double *data, const ptrdiff_t N, const
     M = L * 2; /* The length of *result */
     ref = result;
     lpc = result + L;
-
-    memset(result, 0, M * sizeof(double));
 
     for (i = 0; i < L; i++)
     {
@@ -888,8 +884,6 @@ int xtract_lpcc(xtract_context *ctx, const double *data, const ptrdiff_t N, cons
     cep_length = *(const ptrdiff_t *)argv;
     if (cep_length < 1 || cep_length > XTRACT_MAX_LENGTH)
         return XTRACT_ARGUMENT_ERROR;
-
-    memset(result, 0, cep_length * sizeof(double));
 
     for (n = 1; n <= order && n <= cep_length; n++)
     {
