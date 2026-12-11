@@ -15,6 +15,7 @@
 
 #include <float.h>
 #include <math.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -41,6 +42,15 @@ UTEST(helper, is_denormal)
     ASSERT_EQ(xtract_is_denormal(DBL_MIN), 0);       /* smallest *normal* */
     ASSERT_NE(xtract_is_denormal(0x1p-1074), 0);     /* smallest subnormal */
     ASSERT_NE(xtract_is_denormal(DBL_MIN / 2.0), 0); /* a subnormal */
+}
+
+UTEST(helper, is_poweroftwo_takes_no_length_below_1)
+{
+    ASSERT_TRUE(xtract_is_poweroftwo(1));
+    ASSERT_TRUE(xtract_is_poweroftwo(1024));
+    ASSERT_FALSE(xtract_is_poweroftwo(0));
+    ASSERT_FALSE(xtract_is_poweroftwo(-1024));
+    ASSERT_FALSE(xtract_is_poweroftwo(PTRDIFF_MIN));
 }
 
 UTEST(helper, features_from_subframes_computes_each_half)

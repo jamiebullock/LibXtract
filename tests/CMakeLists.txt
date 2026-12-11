@@ -73,9 +73,9 @@ set_target_properties(xttest PROPERTIES
     C_STANDARD_REQUIRED ON
     C_EXTENSIONS OFF)
 
-# xttest_context.c tests the scratch and the transform through the library's
-# private header
-set_source_files_properties(xttest_context.c PROPERTIES INCLUDE_DIRECTORIES ${PROJECT_SOURCE_DIR}/src)
+# xttest_context.c tests the scratch and the transform, and xttest_descriptors.c
+# the functions the rules call, through the library's private headers
+set_source_files_properties(xttest_context.c xttest_descriptors.c PROPERTIES INCLUDE_DIRECTORIES ${PROJECT_SOURCE_DIR}/src)
 
 add_test(NAME xttest COMMAND xttest)
 add_test(NAME xttest_to_the_first_failure COMMAND xttest --stop-at-first-failure)
