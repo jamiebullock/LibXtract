@@ -837,8 +837,6 @@ int xtract_lpc(xtract_context *ctx, const double *data, const ptrdiff_t N, const
     ref = result;
     lpc = result + L;
 
-    memset(result, 0, M * sizeof(double));
-
     for (i = 0; i < L; i++)
     {
         /* A prediction error of 0 means the autocorrelation is singular: the
@@ -886,8 +884,6 @@ int xtract_lpcc(xtract_context *ctx, const double *data, const ptrdiff_t N, cons
     cep_length = *(const ptrdiff_t *)argv;
     if (cep_length < 1 || cep_length > XTRACT_MAX_LENGTH)
         return XTRACT_ARGUMENT_ERROR;
-
-    memset(result, 0, cep_length * sizeof(double));
 
     for (n = 1; n <= order && n <= cep_length; n++)
     {

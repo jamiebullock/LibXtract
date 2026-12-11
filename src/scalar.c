@@ -1487,7 +1487,6 @@ int xtract_failsafe_f0(xtract_context *ctx, const double *data, const ptrdiff_t 
     spectrum = xtract_scratch_take(ctx, N, 2 * (size_t)N);
     if (spectrum == NULL)
         return XTRACT_BAD_STATE;
-    memset(spectrum, 0, 2 * (size_t)N * sizeof(double));
     magnitudes = spectrum + N;
 
     argf[0] = sr / N;
