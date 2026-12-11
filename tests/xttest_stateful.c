@@ -455,6 +455,11 @@ UTEST(wavelet_f0, matches_a_port_of_larson_and_maddoxs_appendix_on_whole_number_
         {1385, 1, 0, 0, 0, 100, 0, 8000.0, 1009, 0.0},
         {1482, 1, 0, 0, 0, 100, 0, 44100.0, 1010, 0.0},
         {1579, 1, 0, 0, 0, 100, 0, 96000.0, 1011, 0.0},
+        {512, 82, 71, 0, 0, 9, 0, 22050.0, 623, 271.9170403587444},
+        {256, 163, 10, 29, 66, 0, 0, 96000.0, 632, 600.0},
+        {512, 229, 52, 118, 93, 62, 0, 192000.0, 496, 774.1935483870968},
+        {1024, 182, 9, 0, 0, 15, -224, 192000.0, 923, 1052.054794520548},
+        {512, 282, 14, 116, 57, 0, -425, 96000.0, 200, 387.0967741935484},
     };
     static double x[2048 + 12 * 97];
     double result;
@@ -496,6 +501,86 @@ UTEST(wavelet_f0, finds_the_pitch_of_a_square_wave_with_a_weaker_shorter_one_and
         ASSERT_EQ(xtract_wavelet_f0(xttest_context(), x, cases[i].n, &cases[i].sample_rate, &result), XTRACT_SUCCESS);
         CHECK_REL(result, cases[i].pitch, 0.01);
     }
+}
+
+static void wavelet_runs(double *x, const int n, const double *values, const int count, const int run)
+{
+    int i;
+
+    for (i = 0; i < n; i++)
+        x[i] = values[(i / run) % count];
+}
+
+UTEST(wavelet_f0, takes_an_extremum_three_quarters_of_the_way_to_the_highest_value)
+{
+    /* The mean is 0 and the extremes are 4 and -4, so the thresholds are 3
+     * and -3; every run at 3 or -3 is an extremum. One run at each of 4 and
+     * -4 is a single extremum of each kind, too few for a distance */
+    static const double values[] = {4, -4, 3, -3, 3, -3, 3, -3, 3, -3, 3, -3, 3, -3, 3, -3};
+    double x[256];
+    const double sample_rate = 8000.0;
+    double result = -1.0;
+
+    wavelet_runs(x, 256, values, 16, 16);
+    ASSERT_EQ(xtract_wavelet_f0(xttest_context(), x, 256, &sample_rate, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, sample_rate / 32.0, 1e-15);
+}
+
+UTEST(wavelet_f0, counts_a_fall_to_the_mean_as_a_crossing)
+{
+    /* Each fall from 3 to -3 and each rise from -3 to 3 passes through a run
+     * at the mean, 0. Without the crossing on the way down no minimum would
+     * follow a maximum */
+    static const double values[] = {3, 0, -3, 0};
+    double x[256];
+    const double sample_rate = 8000.0;
+    double result = -1.0;
+
+    wavelet_runs(x, 256, values, 4, 16);
+    ASSERT_EQ(xtract_wavelet_f0(xttest_context(), x, 256, &sample_rate, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, sample_rate / 64.0, 1e-15);
+}
+
+UTEST(wavelet_f0, takes_no_maximum_at_a_run_from_the_first_element)
+{
+    /* A square wave of period 64 for 2.25 periods. Larson and Maddox (2005,
+     * appendix A) take the signal to be falling when its first two elements
+     * are equal, so the run of 32 from the first element is not a maximum:
+     * each level has two minima and one maximum, and no result. The same
+     * signal rising into its first run has a second maximum */
+    static const double values[] = {1, -1};
+    double x[144];
+    const double sample_rate = 8000.0;
+    double result = -1.0;
+
+    wavelet_runs(x, 144, values, 2, 32);
+    ASSERT_EQ(xtract_wavelet_f0(xttest_context(), x, 144, &sample_rate, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+    x[0] = -1;
+    x[1] = 0;
+    ASSERT_EQ(xtract_wavelet_f0(xttest_context(), x, 144, &sample_rate, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, sample_rate / 64.0, 1e-15);
+}
+
+UTEST(wavelet_f0, compares_five_levels_at_most)
+{
+    /* A square wave of period 512. The extrema must be at least the sample
+     * rate over 3000 Hz apart at the signal's rate, halving at each level:
+     * 256 + 8 elements finds only one kind of extremum at the first three
+     * levels, where that distance is above the half period, and agrees at
+     * the fourth and fifth; 256 + 20 finds both kinds only from the fifth,
+     * which has no level after it to agree with */
+    static const double values[] = {1, -1};
+    static double x[2560];
+    const double first_from_four = 3000.0 * (256 + 8);
+    const double first_from_five = 3000.0 * (256 + 20);
+    double result = -1.0;
+
+    wavelet_runs(x, 2560, values, 2, 256);
+    ASSERT_EQ(xtract_wavelet_f0(xttest_context(), x, 2560, &first_from_four, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, first_from_four / 512.0, 1e-15);
+    ASSERT_EQ(xtract_wavelet_f0(xttest_context(), x, 2560, &first_from_five, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
 }
 
 UTEST(wavelet_f0, each_frame_is_analysed_on_its_own)
