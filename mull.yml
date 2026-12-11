@@ -3,7 +3,5 @@ mutators:
 excludePaths:
   - .*/src/ooura/.*
   - .*/src/c-ringbuf/.*
-  - .*/src/descriptors\.c
-  - .*/src/features\.c
   - .*/tests/.*
   - /usr/.*
