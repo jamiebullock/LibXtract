@@ -177,6 +177,27 @@ UTEST(init, mfcc_equal_area_gives_every_filter_the_same_area)
     }
 }
 
+UTEST(init, mfcc_last_filter_passes_nothing_at_the_highest_frequency)
+{
+    /* The highest frequency is a bin frequency each time. The last filter
+     * ends there, and the mel scale and its inverse give that frequency
+     * back only to within rounding, above it for about half the bins */
+    double spectrum[FB_M] = {0};
+    double log_gains[FB_BANDS];
+    xtract_filterbank *filterbank;
+    int k;
+
+    for (k = 32; k < FB_M; k++)
+    {
+        filterbank = xtract_init_mfcc(FB_N, FB_SR, XTRACT_EQUAL_GAIN, FB_MIN, k * FB_SR / FB_N, FB_BANDS);
+        ASSERT_TRUE(filterbank != NULL);
+        spectrum[k] = 1.0;
+        ASSERT_EQ(xtract_mel_spectrogram(NULL, spectrum, FB_M, filterbank, log_gains), XTRACT_NO_RESULT);
+        spectrum[k] = 0.0;
+        xtract_free_filterbank(filterbank);
+    }
+}
+
 UTEST(init, mfcc_needs_at_least_two_filters)
 {
     ASSERT_FALSE(builds(xtract_init_mfcc(FB_N, FB_SR, XTRACT_EQUAL_GAIN, FB_MIN, FB_MAX, 1)));
@@ -454,6 +475,13 @@ UTEST(init, filterbank_needs_an_even_transform_size_of_at_least_2_a_filter_and_i
     ASSERT_FALSE(builds(xtract_init_filterbank(4, 1, NULL)));
     ASSERT_TRUE(builds(xtract_init_filterbank(2, 1, gains)));
     ASSERT_TRUE(builds(xtract_init_filterbank(4, 2, gains)));
+}
+
+UTEST(init, filterbank_whose_gains_would_need_more_than_size_max_bytes_is_not_built)
+{
+    const double gains[4] = {1.0, 1.0, 1.0, 1.0};
+
+    ASSERT_TRUE(xtract_init_filterbank(XTRACT_MAX_LENGTH, XTRACT_MAX_LENGTH, gains) == NULL);
 }
 
 UTEST(init, free_filterbank_accepts_null)
