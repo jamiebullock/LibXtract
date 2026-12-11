@@ -1847,6 +1847,22 @@ UTEST(scalar, hps_interpolates_a_fundamental_between_bins)
     xtract_free_window(window);
 }
 
+UTEST(scalar, hps_interpolates_half_a_bin_towards_a_neighbour_level_with_the_fundamental)
+{
+    /* Bins 3, 6 and 9 hold 1 and so does bin 4, whose own harmonics are
+     * empty. The parabola through the log magnitudes at bins 2 to 4 has its
+     * vertex half way between bins 3 and 4 */
+    double data[64] = {0};
+    double result = 0.0;
+    int i;
+
+    for (i = 0; i < 32; i++)
+        data[32 + i] = i;
+    data[3] = data[4] = data[6] = data[9] = 1.0;
+    ASSERT_EQ(xtract_hps(NULL, data, 64, &HPS_HARMONICS, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 3.5);
+}
+
 UTEST(scalar, hps_harmonic_count_recovers_a_tone_with_a_missing_second_harmonic)
 {
     /* q = 100 Hz. A weak fundamental at 1000 Hz (coefficient 10) whose
@@ -1898,6 +1914,23 @@ UTEST(scalar, hps_rejects_a_non_uniform_frequency_grid)
     data[32] = 100.0;
     data[33] = 100.0;
 
+    ASSERT_EQ(xtract_hps(NULL, data, 64, &HPS_HARMONICS, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+}
+
+UTEST(scalar, hps_rejects_a_grid_of_zeros_and_one_off_its_steps_by_a_ten_thousandth)
+{
+    double data[64] = {0};
+    double result = 999.0;
+    int i;
+
+    data[5] = 1.0;
+    ASSERT_EQ(xtract_hps(NULL, data, 64, &HPS_HARMONICS, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+    for (i = 0; i < 32; i++)
+        data[32 + i] = 0.001 * i;
+    data[42] += 1e-7;
+    result = 999.0;
     ASSERT_EQ(xtract_hps(NULL, data, 64, &HPS_HARMONICS, &result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result, 0.0);
 }

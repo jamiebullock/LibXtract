@@ -45,6 +45,28 @@ UTEST(f0, of_a_short_series_follows_the_definition)
     CHECK_REL(result, 325.0, 1e-12);
 }
 
+UTEST(f0, of_a_single_element_has_no_result)
+{
+    const double data[1] = {0.5};
+    const double sr = 44100.0;
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_f0(xttest_context(), data, 1, &sr, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+}
+
+UTEST(f0, failsafe_of_two_elements_has_no_result)
+{
+    /* xtract_f0() has none, and the spectrum of two values has no bin above
+     * bin 0 for a peak */
+    const double data[2] = {0.5, -0.5};
+    const double sr = 44100.0;
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_failsafe_f0(xttest_context(), data, 2, &sr, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+}
+
 UTEST(f0, finds_the_pitch_of_a_series_below_zero)
 {
     double table[512];
@@ -1772,6 +1794,16 @@ UTEST(scalar, rolloff_of_the_whole_sum_is_the_last_bin_that_adds_to_it)
     CHECK_REL(result, 200.0, EPSILON);
 }
 
+UTEST(scalar, rolloff_with_a_bin_spacing_of_0_is_0_hz)
+{
+    const double data[3] = {1.0, 2.0, 3.0};
+    const double argv[2] = {0.0, 50.0};
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_rolloff(NULL, data, 3, argv, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
+}
+
 UTEST(scalar, mean_return_value)
 {
     double result = 0.0;
@@ -1972,7 +2004,7 @@ UTEST(scalar, flatness_db_0db)
     /* 10 * log10(1.0) = 0 */
     double result = 0.0;
     double flatness = 1.0;
-    xtract_flatness_db(NULL, NULL, 0, &flatness, &result);
+    ASSERT_EQ(xtract_flatness_db(NULL, NULL, 0, &flatness, &result), XTRACT_SUCCESS);
     CHECK_NEAR(result, 0.0, EPSILON);
 }
 
@@ -2510,6 +2542,31 @@ UTEST(scalar, spectral_slope_of_peaks_among_empty_elements_is_that_of_the_peaks_
 
     ASSERT_LT(alone, 0.0);
     CHECK_REL(among, alone, 1e-12);
+}
+
+UTEST(scalar, spectral_slope_of_one_element_has_no_result)
+{
+    const double data[2] = {1.0, 100.0};
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_spectral_slope(NULL, data, 2, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+}
+
+UTEST(scalar, spectral_slope_does_not_change_when_1e16_is_added_to_the_frequencies_after_an_empty_element)
+{
+    /* The frequencies are 2 apart, the spacing of doubles near 1e16, so
+     * their offsets from the first present frequency are exact */
+    const double empty = XTRACT_EMPTY_FREQUENCY;
+    double data[10] = {0.0, 1.0, 2.0, 4.0, 3.0, empty, 0.0, 2.0, 4.0, 6.0};
+    double near_0 = 0.0, near_1e16 = 0.0;
+    int n;
+
+    ASSERT_EQ(xtract_spectral_slope(NULL, data, 10, NULL, &near_0), XTRACT_SUCCESS);
+    for (n = 6; n < 10; n++)
+        data[n] += 1e16;
+    ASSERT_EQ(xtract_spectral_slope(NULL, data, 10, NULL, &near_1e16), XTRACT_SUCCESS);
+    CHECK_REL(near_1e16, near_0, EPSILON);
 }
 
 UTEST(scalar, spectral_slope_takes_any_frequency_below_0_as_an_empty_element)
