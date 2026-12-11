@@ -417,6 +417,23 @@ UTEST(covariance_matrix, three_series_of_four_elements)
     ASSERT_EQ(result[7], result[5]);
 }
 
+UTEST(covariance_matrix, does_not_change_when_1e12_is_added_to_a_series)
+{
+    /* The elements of the first series and their mean, 1e12 + 2.5, are
+     * exact, so each deviation is the same as without the 1e12 */
+    double data[] = {1.0, 2.0, 3.0, 4.0, 0.1, 0.2, 0.4, 0.8};
+    ptrdiff_t channels = 2;
+    double result[4] = {0}, shifted[4] = {0};
+    int n;
+
+    ASSERT_EQ(xtract_covariance_matrix(NULL, data, 8, &channels, result), XTRACT_SUCCESS);
+    for (n = 0; n < 4; n++)
+        data[n] += 1e12;
+    ASSERT_EQ(xtract_covariance_matrix(NULL, data, 8, &channels, shifted), XTRACT_SUCCESS);
+    for (n = 0; n < 4; n++)
+        CHECK_REL(shifted[n], result[n], EPSILON);
+}
+
 UTEST(covariance_matrix, diagonal_matches_variance)
 {
     double data[] = {1.0, 5.0, 2.0, 8.0, 3.0, 7.0, 0.5, 0.25, 4.0, 1.0};
@@ -752,6 +769,19 @@ UTEST(principal_variances, eigenvalues_of_a_tridiagonal_matrix)
     CHECK_REL(result[2], 2.0 - sqrt(2.0), EPSILON);
 }
 
+UTEST(principal_variances, eigenvalues_of_a_matrix_whose_first_row_is_already_diagonal)
+{
+    /* The first row and column are 5 and zeros; the other two rows are
+     * {2, 1} and {1, 2}, whose eigenvalues are 3 and 1 */
+    double matrix[] = {5.0, 0.0, 0.0, 0.0, 2.0, 1.0, 0.0, 1.0, 2.0};
+    double result[3] = {0};
+
+    ASSERT_EQ(xtract_principal_variances(xttest_context(), matrix, 9, NULL, result), XTRACT_SUCCESS);
+    CHECK_REL(result[0], 5.0, EPSILON);
+    CHECK_REL(result[1], 3.0, EPSILON);
+    CHECK_REL(result[2], 1.0, EPSILON);
+}
+
 UTEST(principal_variances, eigenvalues_of_a_dense_matrix_of_four_rows)
 {
     /* Three times the identity plus a matrix of ones, whose eigenvalues are 4
@@ -909,6 +939,16 @@ UTEST(principal_variances, a_matrix_holding_nan_returns)
     double result[2] = {0};
 
     ASSERT_EQ(xtract_principal_variances(xttest_context(), matrix, 4, NULL, result), XTRACT_SUCCESS);
+}
+
+UTEST(principal_variances, a_matrix_of_three_rows_holding_nan_returns)
+{
+    /* Each rotation spreads the NaN to the other values above the diagonal,
+     * so they never all reach 0 */
+    double matrix[] = {1.0, NAN, 0.5, NAN, 1.0, 0.5, 0.5, 0.5, 1.0};
+    double result[3] = {0};
+
+    ASSERT_EQ(xtract_principal_variances(xttest_context(), matrix, 9, NULL, result), XTRACT_SUCCESS);
 }
 
 UTEST(principal_variances, rejects_a_length_that_is_not_a_square_and_leaves_the_result)
