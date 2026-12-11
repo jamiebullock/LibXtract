@@ -1346,9 +1346,11 @@ int xtract_hps(xtract_context *ctx, const double *data, const ptrdiff_t N, const
     /* Parabolic interpolation over the log magnitude of the chosen
      * coefficient and its neighbours. The interpolation is over the peak of
      * the fundamental. The terms of the score sit at different fractional
-     * offsets and do not share one vertex. */
+     * offsets and do not share one vertex. The chosen coefficient is a
+     * candidate or a peak below one, and every candidate is below M / R, at
+     * most half the bins, so the coefficient above it is a bin. */
     *result = freqs[peak_index];
-    if (peak_index > first && peak_index + 1 < M)
+    if (peak_index > first)
     {
         below = data[peak_index - 1];
         above = data[peak_index + 1];
