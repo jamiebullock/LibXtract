@@ -484,8 +484,12 @@ UTEST(vector, lpcc_shorter_than_the_order_stops_at_the_requested_length)
 
 UTEST(vector, lpc_and_lpcc_give_the_same_result_whatever_the_result_array_held)
 {
+    /* The Levinson-Durbin recursion and the cepstral recursion of Rabiner
+     * and Juang, worked in exact fractions */
     const double autocorrelation[4] = {1.0, 0.5, 0.2, 0.1};
+    const double lpc[6] = {-1.0 / 2, 1.0 / 15, -1.0 / 28, -15.0 / 28, 3.0 / 35, -1.0 / 28};
     const double coefficients[4] = {1.0, 0.5, -0.25, 0.125};
+    const double lpcc[8] = {-1.0 / 2, 3.0 / 8, -7.0 / 24, 11.0 / 64, -21.0 / 160, 13.0 / 128, -71.0 / 896, 131.0 / 2048};
     const ptrdiff_t cep_length = 8;
     double zeroed[8], filled[8];
     int n;
@@ -498,7 +502,10 @@ UTEST(vector, lpc_and_lpcc_give_the_same_result_whatever_the_result_array_held)
     ASSERT_EQ(xtract_lpc(NULL, autocorrelation, 4, NULL, zeroed), XTRACT_SUCCESS);
     ASSERT_EQ(xtract_lpc(NULL, autocorrelation, 4, NULL, filled), XTRACT_SUCCESS);
     for (n = 0; n < 6; n++)
+    {
         ASSERT_EQ(filled[n], zeroed[n]);
+        CHECK_REL(zeroed[n], lpc[n], 1e-14);
+    }
 
     for (n = 0; n < 8; n++)
     {
@@ -508,7 +515,10 @@ UTEST(vector, lpc_and_lpcc_give_the_same_result_whatever_the_result_array_held)
     ASSERT_EQ(xtract_lpcc(NULL, coefficients, 4, &cep_length, zeroed), XTRACT_SUCCESS);
     ASSERT_EQ(xtract_lpcc(NULL, coefficients, 4, &cep_length, filled), XTRACT_SUCCESS);
     for (n = 0; n < 8; n++)
+    {
         ASSERT_EQ(filled[n], zeroed[n]);
+        CHECK_REL(zeroed[n], lpcc[n], 1e-14);
+    }
 }
 
 /* ===== xtract_harmonic_spectrum ===== */
