@@ -896,7 +896,8 @@ static int has_record_at(const int feature, const int argument, const double val
 }
 
 /* Whether an end of a range is one that no record can reach: no end at all,
- * or the length limit, which bounds a setting that counts elements */
+ * or the length limit, where a record needs an input or a result of that many
+ * elements */
 static int is_beyond_any_record(const double end)
 {
     return end == XTRACT_UNBOUNDED_MIN || end == XTRACT_UNBOUNDED_MAX || fabs(end) == (double)XTRACT_MAX_LENGTH;

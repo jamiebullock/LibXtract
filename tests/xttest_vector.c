@@ -5155,10 +5155,10 @@ UTEST(histogram, rejects_an_element_that_is_not_a_level_and_leaves_the_result)
     double data[] = {0.0, 1.0, 2.0, 1.0};
     ptrdiff_t levels = 3;
     double result[3] = {-1.0, -1.0, -1.0};
-    double bad[] = {0.37, 3.0, -1.0, NAN, INFINITY, 1.5};
+    double bad[] = {0.37, 3.0, -1.0, NAN, INFINITY, 1.5, 0x1p63, -0x1p63};
     int i;
 
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < (int)(sizeof bad / sizeof bad[0]); i++)
     {
         data[3] = bad[i];
         ASSERT_EQ(xtract_histogram(NULL, data, 4, &levels, result), XTRACT_ARGUMENT_ERROR);

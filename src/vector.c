@@ -1392,7 +1392,7 @@ int xtract_histogram(xtract_context *ctx, const double *data, const ptrdiff_t N,
 
     for (n = 0; n < N; n++)
     {
-        if (!(data[n] >= 0.0 && data[n] < levels) || data[n] != floor(data[n]))
+        if (!(fabs(data[n]) < (double)PTRDIFF_MAX) || data[n] != floor(data[n]) || !xtract_is_in_range((ptrdiff_t)data[n], 0, levels - 1))
             return XTRACT_ARGUMENT_ERROR;
     }
 

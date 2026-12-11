@@ -265,7 +265,9 @@ record at each of its named values. That holds for every setting of the
 function that builds an object the feature takes as well, with the
 builder's relation and the parameters of the records, and at the greatest
 value on the same terms as at the least: `xtract_init_mfcc` doesn't need a
-record with a highest frequency of 0 Hz. The table gives the typical and the
+record with a highest frequency of 0 Hz. An end at `XTRACT_MAX_LENGTH` or
+`-XTRACT_MAX_LENGTH` doesn't need a record, since a record there needs an
+input or a result of that many elements. The table gives the typical and the
 large count of each feature, and the reason for each feature that is exempt.
 The tests fail when a record is missing.
 
