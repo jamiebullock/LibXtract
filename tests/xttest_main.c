@@ -10,7 +10,27 @@
 
 #include "utest.h"
 
+#if defined(__SANITIZE_ADDRESS__)
+#define XTTEST_ADDRESS_SANITIZER
+#elif defined(__has_feature)
+#if __has_feature(address_sanitizer)
+#define XTTEST_ADDRESS_SANITIZER
+#endif
+#endif
+
 UTEST_STATE();
+
+#ifdef XTTEST_ADDRESS_SANITIZER
+const char *__asan_default_options(void);
+
+/* An allocation larger than the sanitizer allows gives NULL, as it does
+ * without the sanitizer, so that the tests of a builder that cannot allocate
+ * what it needs run under it */
+const char *__asan_default_options(void)
+{
+    return "allocator_may_return_null=1";
+}
+#endif
 
 /* The tests that take longest under the mutation run. They run after every
  * other test, so that a mutant an earlier test kills never reaches them */
