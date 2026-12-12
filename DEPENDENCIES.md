@@ -17,8 +17,9 @@ and keep their upstream licence and style. None of them is covered by
   `52bb637c70b971958ec79c9c8752b1df5ff0218a4db4510e60826e0cb79b5296`.
   `fftsg.c` differs from the file in that archive in white space, in its
   lengths, indices and bit-reversal work area, which are `ptrdiff_t` in place
-  of `int`, and in including `fftsg.h`. `fftsg.h` is this project's
-  declaration of its functions
+  of `int`, in including `fftsg.h`, and in `rdft` and `dfct`, which use the
+  tables that `makewt` and `makect` made before the call and make none
+  themselves. `fftsg.h` is this project's declaration of its functions
 - Licence: Ooura's terms, quoted under Obligations. No SPDX identifier
 - Copyright: Copyright(C) 1996-2001 Takuya OOURA
 - Used for: the FFT

@@ -83,10 +83,12 @@ macro definitions
                    sum_j=1^n/2-1 I[j]*sin(2*pi*j*k/n), 0<=k<n
     [usage]
         <case1>
-            ip[0] = 0; // first time only
+            makewt(nw, ip, w); // first time only
+            makect(nc, ip, w + nw); // first time only
             rdft(n, 1, a, ip, w);
         <case2>
-            ip[0] = 0; // first time only
+            makewt(nw, ip, w); // first time only
+            makect(nc, ip, w + nw); // first time only
             rdft(n, -1, a, ip, w);
     [parameters]
         n              :data length (ptrdiff_t)
@@ -109,7 +111,8 @@ macro definitions
                             2+(1<<(int)(log(n/2+0.5)/log(2))/2).
                         ip[0],ip[1] are pointers of the cos/sin table.
         w[0...n/2-1]   :cos/sin table (double *)
-                        w[],ip[] are initialized if ip[0] == 0.
+                        w[],ip[] are made by makewt and makect with
+                        nw >= n/4 and nc >= n/4 before the first call.
     [remark]
         Inverse of
             rdft(n, 1, a, ip, w);
@@ -211,7 +214,8 @@ macro definitions
     [definition]
         C[k] = sum_j=0^n a[j]*cos(pi*j*k/n), 0<=k<=n
     [usage]
-        ip[0] = 0; // first time only
+        makewt(nw, ip, w); // first time only
+        makect(nc, ip, w + nw); // first time only
         dfct(n, a, t, ip, w);
     [parameters]
         n              :data length - 1 (ptrdiff_t)
@@ -227,7 +231,8 @@ macro definitions
                             2+(1<<(int)(log(n/4+0.5)/log(2))/2).
                         ip[0],ip[1] are pointers of the cos/sin table.
         w[0...n*5/8-1] :cos/sin table (double *)
-                        w[],ip[] are initialized if ip[0] == 0.
+                        w[],ip[] are made by makewt and makect with
+                        nw >= n/8 and nc >= n/2 before the first call.
     [remark]
         Inverse of
             a[0] *= 0.5;
@@ -311,8 +316,6 @@ void cdft(ptrdiff_t n, int isgn, double *a, ptrdiff_t *ip, double *w)
 
 void rdft(ptrdiff_t n, int isgn, double *a, ptrdiff_t *ip, double *w)
 {
-    void makewt(ptrdiff_t nw, ptrdiff_t *ip, double *w);
-    void makect(ptrdiff_t nc, ptrdiff_t *ip, double *c);
     void cftfsub(ptrdiff_t n, double *a, ptrdiff_t *ip, ptrdiff_t nw, double *w);
     void cftbsub(ptrdiff_t n, double *a, ptrdiff_t *ip, ptrdiff_t nw, double *w);
     void rftfsub(ptrdiff_t n, double *a, ptrdiff_t nc, double *c);
@@ -321,17 +324,7 @@ void rdft(ptrdiff_t n, int isgn, double *a, ptrdiff_t *ip, double *w)
     double xi;
 
     nw = ip[0];
-    if (n > (nw << 2))
-    {
-        nw = n >> 2;
-        makewt(nw, ip, w);
-    }
     nc = ip[1];
-    if (n > (nc << 2))
-    {
-        nc = n >> 2;
-        makect(nc, ip, w + nw);
-    }
     if (isgn >= 0)
     {
         if (n > 4)
@@ -502,8 +495,6 @@ void ddst(ptrdiff_t n, int isgn, double *a, ptrdiff_t *ip, double *w)
 
 void dfct(ptrdiff_t n, double *a, double *t, ptrdiff_t *ip, double *w)
 {
-    void makewt(ptrdiff_t nw, ptrdiff_t *ip, double *w);
-    void makect(ptrdiff_t nc, ptrdiff_t *ip, double *c);
     void cftfsub(ptrdiff_t n, double *a, ptrdiff_t *ip, ptrdiff_t nw, double *w);
     void rftfsub(ptrdiff_t n, double *a, ptrdiff_t nc, double *c);
     void dctsub(ptrdiff_t n, double *a, ptrdiff_t nc, double *c);
@@ -511,17 +502,7 @@ void dfct(ptrdiff_t n, double *a, double *t, ptrdiff_t *ip, double *w)
     double xr, xi, yr, yi;
 
     nw = ip[0];
-    if (n > (nw << 3))
-    {
-        nw = n >> 3;
-        makewt(nw, ip, w);
-    }
     nc = ip[1];
-    if (n > (nc << 1))
-    {
-        nc = n >> 1;
-        makect(nc, ip, w + nw);
-    }
     m = n >> 1;
     yi = a[m];
     xi = a[0] + a[n];
