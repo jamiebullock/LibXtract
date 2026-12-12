@@ -1126,6 +1126,24 @@ UTEST(local_binary_patterns, a_diagonal_is_at_or_above_by_its_sides_and_corner_w
     expect_one_class(grid, 6, utest_result);
 }
 
+UTEST(local_binary_patterns, a_diagonal_counts_the_centre_and_both_sides_when_a_difference_overflows)
+{
+    /* The centre is 1e308 and the left side -1e308, whose difference
+     * overflows. Towards the upper left corner, with the upper side and the
+     * corner the largest double M, the interpolated value is above the
+     * centre by 0.207 (M - 3e308) + 0.5 (M - 1e308), about 1.5e307; with
+     * the upper side 1e308 and the corner 1.6e308 it is below it by
+     * 0.207 x 2e308 - 0.5 x 6e307, about 1.1e307. The upper side,
+     * the upper right corner and the right side are at or above the
+     * centre, and the rest below it */
+    const double c = 1e308;
+    const double above[] = {DBL_MAX, DBL_MAX, c, -c, c, c, -c, -c, -c};
+    const double below[] = {1.6e308, c, c, -c, c, c, -c, -c, -c};
+
+    expect_one_class(above, 4, utest_result);
+    expect_one_class(below, 3, utest_result);
+}
+
 UTEST(local_binary_patterns, neighbours_in_more_than_one_run_are_class_9)
 {
     /* The four corners are higher than the centre and the four sides lower */
