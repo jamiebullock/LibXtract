@@ -5460,6 +5460,18 @@ UTEST(quantise, bounds_one_step_either_side_of_zero)
     ASSERT_EQ(result[2], 1.0);
 }
 
+UTEST(quantise, a_value_below_the_upper_bound_whose_ratio_rounds_to_1_takes_the_top_level)
+{
+    /* 1 - 2^-53 less -1 rounds to 2, the whole range: the value is below
+     * the upper bound and its ratio to the range is 1 */
+    double data[] = {0x1.fffffffffffffp-1};
+    double argv[] = {-1.0, 1.0, 4.0};
+    double result[1] = {-1.0};
+
+    ASSERT_EQ(xtract_quantise(NULL, data, 1, argv, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 3.0);
+}
+
 UTEST(quantise, rejects_bad_arguments)
 {
     double data[] = {1.0, 2.0};
