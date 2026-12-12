@@ -736,6 +736,25 @@ UTEST(principal_variances, eigenvalues_of_a_matrix_whose_rotations_would_pass_th
     CHECK_REL(result[3], -1.6753302084075194e308, EPSILON);
 }
 
+UTEST(principal_variances, eigenvalues_of_a_matrix_of_subnormal_elements_are_those_of_the_matrix_scaled_into_the_normal_range)
+{
+    double unit[] = {3.0, 1.0, 1.0, 5.0};
+    double subnormal[4];
+    double expected[2] = {0}, result[2] = {0};
+    int n;
+
+    for (n = 0; n < 4; n++)
+        subnormal[n] = ldexp(unit[n], -1072);
+
+    ASSERT_EQ(xtract_principal_variances(xttest_context(), unit, 4, NULL, expected), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_principal_variances(xttest_context(), subnormal, 4, NULL, result), XTRACT_SUCCESS);
+    for (n = 0; n < 2; n++)
+    {
+        ASSERT_GT(result[n], 0.0);
+        ASSERT_EQ(result[n], ldexp(expected[n], -1072));
+    }
+}
+
 UTEST(principal_variances, eigenvalues_near_the_largest_double_stay_finite)
 {
     /* The eigenvalues of {0, 1, 1, 1} are (1 - sqrt(5)) / 2 and (1 + sqrt(5)) / 2 */
