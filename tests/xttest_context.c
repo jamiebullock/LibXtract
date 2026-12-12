@@ -240,6 +240,22 @@ UTEST(context, serves_transforms_up_to_the_power_of_two_at_or_above_twice_its_si
     }
 }
 
+UTEST(context, gives_the_shortest_transform_from_a_least_length_that_holds_n_values_up_to_its_limit)
+{
+    static const ptrdiff_t n[] = {1, 8, 9, 3, 16, 17, 1};
+    static const ptrdiff_t least[] = {8, 8, 8, 2, 2, 2, 32};
+    static const ptrdiff_t lengths[] = {8, 8, 16, 4, 16, 0, 0};
+    xtract_context *ctx = xtract_context_new(8);
+    size_t i;
+
+    ASSERT_TRUE(ctx != NULL);
+    ASSERT_EQ(xtract_transform_limit(ctx), 16);
+    for (i = 0; i < sizeof(n) / sizeof(n[0]); i++)
+        ASSERT_EQ(xtract_transform_length(ctx, n[i], least[i]), lengths[i]);
+    ASSERT_EQ(xtract_transform_length(NULL, 1, 2), 0);
+    xtract_context_delete(ctx);
+}
+
 enum
 {
     LONGEST = 2048
