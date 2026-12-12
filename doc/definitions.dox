@@ -457,7 +457,7 @@ xtract_wavelet_f0()
 \f[ f_0 = \frac{f_s}{2^{l-1} \bar{d}_{l-1}}, \quad l = \text{the first level from 2 at which } |\bar{d}_{l-1} - 2 \bar{d}_l| \le \delta_l, \quad a_l(n) = \frac{a_{l-1}(2n) + a_{l-1}(2n+1)}{2}, \; a_0 = x, \quad \delta_l = \max\left(\left\lfloor \frac{f_s}{3000 \cdot 2^l} \right\rfloor, 1\right), \quad \bar{d}_l = \text{the mean of the distances between extrema of } a_l \text{ within } \delta_l \text{ of their mode}, \; l = 1, \dots, 5; \text{ no result when there is no such level} \f]
 
 Sources:
-- Origin: Larson and Maddox (2005). "Real-time time-domain pitch tracking using wavelets". Report, NSF Research Experiences for Undergraduates, Department of Physics, University of Illinois at Urbana-Champaign, section II, equations 2 and 3, table I and appendix A
+- Origin: Larson and Maddox (2005). "Real-time time-domain pitch tracking using wavelets". Report, NSF Research Experiences for Undergraduates, Department of Physics, University of Illinois at Urbana-Champaign, section II, equations 2 and 3, table I and appendix A. <a href="https://courses.physics.illinois.edu/phys406/sp2017/NSF_REU_Reports/2005_reu/Real-Time_Time-Domain_Pitch_Tracking_Using_Wavelets.pdf">https://courses.physics.illinois.edu/phys406/sp2017/NSF\_REU\_Reports/2005\_reu/Real-Time\_Time-Domain\_Pitch\_Tracking\_Using\_Wavelets.pdf</a>
 
 Validation level 0, not checked.
 
