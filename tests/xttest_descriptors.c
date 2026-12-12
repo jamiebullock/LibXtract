@@ -1695,6 +1695,11 @@ UTEST(descriptors, a_setting_outside_its_range_is_refused_by_every_rule_that_rea
     const ptrdiff_t window = XTRACT_MAX_LENGTH + 1;
     const double bands[3] = {2.5, 200.0, 0.02};
     const double templates[2] = {0x1p63, 0.2};
+    const ptrdiff_t octaves[4] = {XTRACT_SUM, XTRACT_MAX_LENGTH + 1, XTRACT_OCTAVE_SUBBANDS, 1};
+    /* With a ptrdiff_t of 64 bits, three times the segment and the square of
+     * the number of series are above LLONG_MAX */
+    const ptrdiff_t segment = PTRDIFF_MAX / 2 + 1;
+    const ptrdiff_t wide = (ptrdiff_t)1 << (4 * sizeof(ptrdiff_t));
 
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_COVARIANCE_MATRIX, 8, &series), 0);
     ASSERT_EQ(xtract_arguments_are_accepted(XTRACT_COVARIANCE_MATRIX, &series), 0);
@@ -1708,6 +1713,11 @@ UTEST(descriptors, a_setting_outside_its_range_is_refused_by_every_rule_that_rea
     ASSERT_EQ(xtract_result_length(XTRACT_SPECTRAL_CONTRAST, 64, bands), -1);
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_SAMPLE_ENTROPY, 64, templates), 0);
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_APPROXIMATE_ENTROPY, 64, templates), 0);
+    ASSERT_EQ(xtract_length_is_accepted(XTRACT_SUBBANDS, 8, octaves), 0);
+    ASSERT_EQ(xtract_length_is_accepted(XTRACT_COHERENCE, 8, &segment), 0);
+    ASSERT_EQ(xtract_length_is_accepted(XTRACT_COVARIANCE_MATRIX, 2 * wide, &wide), 1);
+    ASSERT_EQ(xtract_arguments_are_accepted(XTRACT_COVARIANCE_MATRIX, &wide), 0);
+    ASSERT_EQ(xtract_result_length(XTRACT_COVARIANCE_MATRIX, 2 * wide, &wide), -1);
 }
 
 UTEST(descriptors, a_feature_outside_the_table_accepts_no_arguments)
