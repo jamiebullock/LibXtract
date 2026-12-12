@@ -1,5 +1,5 @@
 mutators:
-  - cxx_default
+  - cxx_all
 excludePaths:
   - .*/src/ooura/.*
   - .*/src/c-ringbuf/.*
