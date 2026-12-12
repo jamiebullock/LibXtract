@@ -1819,6 +1819,20 @@ UTEST(scalar, hps_floors_an_empty_bin_beside_a_subnormal_peak)
     ASSERT_EQ(result, 2.0);
 }
 
+UTEST(scalar, hps_moves_half_a_bin_towards_an_equal_neighbour_when_the_logs_cross_a_power_of_two)
+{
+    /* Bin 3 is chosen and its upper neighbour equals it, so the vertex is
+     * exactly half a bin above it. The log magnitudes of the two are just
+     * above 512 and that of the lower neighbour just below it */
+    const double peak = 0x1.9476504ba852fp+738;
+    double data[16] = {0.0, 0.0, 0x1.9476504ba7e12p+738, peak, peak, 0.0, peak, 0.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0};
+    const double harmonics = 2.0;
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_hps(NULL, data, 16, &harmonics, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 3.5);
+}
+
 UTEST(scalar, hps_considers_the_highest_fundamental_whose_harmonics_fit)
 {
     /* With 128 coefficients and three harmonics, bin 42 is the highest

@@ -1354,17 +1354,18 @@ int xtract_hps(xtract_context *ctx, const double *data, const ptrdiff_t N, const
         above = data[peak_index + 1];
         if (data[peak_index] >= below && data[peak_index] >= above)
         {
-            below = log_no_lower_than(log_lowest, below);
-            above = log_no_lower_than(log_lowest, above);
+            /* The log of each neighbour is at most that of the chosen
+             * coefficient, unless both are raised to the floor above it, so
+             * the two differences share a sign. Their difference is then no
+             * larger than their sum after rounding as well, and the offset
+             * is within half a bin */
             score = log(data[peak_index]);
-            denominator = below - 2.0 * score + above;
+            below = log_no_lower_than(log_lowest, below) - score;
+            above = log_no_lower_than(log_lowest, above) - score;
+            denominator = below + above;
             if (denominator != 0.0)
             {
                 delta = 0.5 * (below - above) / denominator;
-                if (delta < -0.5)
-                    delta = -0.5;
-                if (delta > 0.5)
-                    delta = 0.5;
                 *result += delta * q;
             }
         }
