@@ -23,22 +23,24 @@ void *__wrap_realloc(void *pointer, size_t size);
 void __wrap_free(void *pointer);
 
 /* While armed, the allocation numbered failing, counted from 1, fails, and
- * live counts the blocks allocated and not yet freed */
+ * live counts the blocks allocated and not yet freed. While empty_fails is
+ * set, an allocation of 0 bytes fails, as a C library may make it */
 static int armed;
 static long allocations;
 static long failing;
 static long live;
+static int empty_fails;
 
-static int fails_now(void)
+static int fails_now(const int empty)
 {
-    return armed && ++allocations == failing;
+    return (empty_fails && empty) || (armed && ++allocations == failing);
 }
 
 void *__wrap_malloc(size_t size)
 {
     void *block;
 
-    if (fails_now())
+    if (fails_now(size == 0))
         return NULL;
     block = __real_malloc(size);
     live += armed && block != NULL;
@@ -49,7 +51,7 @@ void *__wrap_calloc(size_t count, size_t size)
 {
     void *block;
 
-    if (fails_now())
+    if (fails_now(count == 0 || size == 0))
         return NULL;
     block = __real_calloc(count, size);
     live += armed && block != NULL;
@@ -60,7 +62,7 @@ void *__wrap_realloc(void *pointer, size_t size)
 {
     void *block;
 
-    if (fails_now())
+    if (fails_now(size == 0))
         return NULL;
     block = __real_realloc(pointer, size);
     live += armed && block != NULL && pointer == NULL;
@@ -178,4 +180,15 @@ UTEST(allocation, a_context_or_filterbank_that_cannot_make_any_one_of_its_alloca
         ASSERT_FALSE(made);
     }
     ASSERT_TRUE(made);
+}
+
+UTEST(allocation, a_context_of_size_0_is_made_where_an_allocation_of_0_bytes_fails)
+{
+    xtract_context *ctx;
+
+    empty_fails = 1;
+    ctx = xtract_context_new(0);
+    empty_fails = 0;
+    ASSERT_TRUE(ctx != NULL);
+    xtract_context_delete(ctx);
 }
