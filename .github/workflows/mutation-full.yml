@@ -1,0 +1,64 @@
+name: Mutation
+
+# Every mutant of the library, on develop each night. Pull requests run the
+# mutants of the lines they change in the CI workflow.
+
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mutation-full
+  cancel-in-progress: false
+
+jobs:
+  mutation-full:
+    runs-on: [self-hosted, linux, x64, mutation]
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Mutation tests (Mull, ASan + UBSan)
+        run: |
+          cmake --preset mutation -DXTRACT_MUTATION_WORKERS=14
+          cmake --build --preset mutation -j 20
+          cmake --build --preset mutation --target mutation
+
+      - name: Upload mutation report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mutation-report
+          path: build/mutation/reports/mutation.json
+          if-no-files-found: error
+          retention-days: 7
+
+  # The runner has no GitHub CLI, so the report runs on a hosted runner
+  report-failure:
+    needs: mutation-full
+    if: failure() || cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Mutation tests failed on $GITHUB_REF_NAME"
+          body="The mutation-full job failed on $GITHUB_REF_NAME at $GITHUB_SHA: $RUN_URL"
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number,title --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi

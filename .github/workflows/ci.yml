@@ -227,30 +227,6 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-  mutation-full:
-    if: github.event_name != 'pull_request'
-    runs-on: [self-hosted, linux, x64, mutation]
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-        with:
-          persist-credentials: false
-
-      - name: Mutation tests (Mull, ASan + UBSan)
-        run: |
-          cmake --preset mutation -DXTRACT_MUTATION_WORKERS=14
-          cmake --build --preset mutation -j 20
-          cmake --build --preset mutation --target mutation
-
-      - name: Upload mutation report
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: mutation-report
-          path: build/mutation/reports/mutation.json
-          if-no-files-found: error
-          retention-days: 7
-
   # The binary that the proofs run on is built on every pull request, which
   # fails when a harness does not compile or calls a function that the
   # library does not have.
