@@ -2037,6 +2037,56 @@ UTEST(scalar, hps_rejects_a_grid_of_zeros_and_one_off_its_steps_by_a_ten_thousan
     ASSERT_EQ(result, 0.0);
 }
 
+UTEST(scalar, hps_takes_a_frequency_a_billionth_of_a_step_from_its_place_and_rejects_one_further)
+{
+    /* A billionth of this step, 1e9 / 2^20 Hz, rounds to exactly 2^-20 */
+    const double step = 1e9 / 1048576.0;
+    double data[64] = {0};
+    double result;
+    int i;
+
+    data[5] = 1.0;
+    data[10] = 0.8;
+    data[15] = 0.5;
+    for (i = 0; i < 32; i++)
+        data[32 + i] = i * step;
+    data[34] += ldexp(1.0, -20);
+    ASSERT_EQ(xtract_hps(NULL, data, 64, &HPS_HARMONICS, &result), XTRACT_SUCCESS);
+    data[34] += ldexp(1.0, -20);
+    ASSERT_EQ(xtract_hps(NULL, data, 64, &HPS_HARMONICS, &result), XTRACT_ARGUMENT_ERROR);
+}
+
+UTEST(scalar, hps_rejects_the_grid_of_a_silent_spectrum)
+{
+    double data[64] = {0};
+    double result = 999.0;
+    int i;
+
+    for (i = 0; i < 32; i++)
+        data[32 + i] = (i + 1) * 100.0;
+    ASSERT_EQ(xtract_hps(NULL, data, 64, &HPS_HARMONICS, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+}
+
+UTEST(scalar, hps_rejects_a_grid_whose_step_is_infinite)
+{
+    double pair[4] = {1.0, 0.0, 0.0, INFINITY};
+    double data[64] = {0};
+    double result = 999.0;
+    int i;
+
+    ASSERT_EQ(xtract_hps(NULL, pair, 4, &HPS_HARMONICS, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+
+    data[5] = 1.0;
+    for (i = 2; i < 32; i++)
+        data[32 + i] = i * 100.0;
+    data[33] = INFINITY;
+    result = 999.0;
+    ASSERT_EQ(xtract_hps(NULL, data, 64, &HPS_HARMONICS, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+}
+
 UTEST(scalar, hps_rejects_a_grid_that_does_not_start_at_zero)
 {
     static const int starts[] = {1, 2, -1};
@@ -2729,8 +2779,10 @@ UTEST(scalar, hps_all_zero_spectrum_yields_no_result_rather_than_nan)
     const int N = 256;
     double data[256] = {0};
     double result = 999.0;
-    int rv;
+    int rv, i;
 
+    for (i = 0; i < N / 2; i++)
+        data[N / 2 + i] = i * 100.0;
     rv = xtract_hps(NULL, data, N, &HPS_HARMONICS, &result);
 
     ASSERT_EQ(rv, XTRACT_NO_RESULT);

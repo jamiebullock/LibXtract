@@ -1259,7 +1259,24 @@ int xtract_hps(xtract_context *ctx, const double *data, const ptrdiff_t N, const
     }
     R = (ptrdiff_t)harmonics;
 
-    /* Silence has no product peak, whatever its frequency grid says */
+    /* Harmonic indexing and interpolation both assume coefficient i is at
+     * i * q. The comparisons are false for NaN, so a grid holding one is
+     * rejected with the rest. */
+    q = freqs[1];
+    if (!(freqs[0] == 0.0 && q > 0.0 && isfinite(q)))
+    {
+        *result = 0;
+        return XTRACT_ARGUMENT_ERROR;
+    }
+    for (i = 2; i < M; ++i)
+    {
+        if (!(fabs(freqs[i] - i * q) <= 1e-9 * q))
+        {
+            *result = 0;
+            return XTRACT_ARGUMENT_ERROR;
+        }
+    }
+
     largest = 0.0;
     for (i = 0; i < M; ++i)
     {
@@ -1274,25 +1291,6 @@ int xtract_hps(xtract_context *ctx, const double *data, const ptrdiff_t N, const
     /* A magnitude below DBL_EPSILON of the largest is lost beside it */
     /* cppcheck-suppress invalidFunctionArg */
     log_lowest = log(largest) + log(DBL_EPSILON);
-
-    q = freqs[1] - freqs[0];
-    if (!(q > 0.0))
-    {
-        *result = 0;
-        return XTRACT_ARGUMENT_ERROR;
-    }
-
-    /* Harmonic indexing and interpolation both assume coefficient i is at
-     * i * q. The comparison is false for NaN, so a grid holding one is
-     * rejected with the rest. */
-    for (i = 0; i < M; ++i)
-    {
-        if (!(fabs(freqs[i] - i * q) <= 1e-9 * q))
-        {
-            *result = 0;
-            return XTRACT_ARGUMENT_ERROR;
-        }
-    }
 
     /* Candidates are the coefficients whose harmonic R, coefficient R * i,
      * is still in range. One candidate leaves nothing to choose between: the
