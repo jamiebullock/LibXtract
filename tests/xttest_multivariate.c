@@ -708,6 +708,34 @@ UTEST(principal_variances, eigenvalues_of_a_two_by_two_matrix)
     CHECK_REL(result[1], 1.0, EPSILON);
 }
 
+UTEST(principal_variances, eigenvalues_of_a_matrix_with_a_zero_diagonal_and_one_pair_off_it)
+{
+    /* The eigenvalues are 1, 0 and -1, and the pair is in the first row
+     * between two columns whose diagonal elements are 0 */
+    double matrix[] = {0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0};
+    double result[3] = {0};
+
+    ASSERT_EQ(xtract_principal_variances(xttest_context(), matrix, 9, NULL, result), XTRACT_SUCCESS);
+    CHECK_REL(result[0], 1.0, EPSILON);
+    CHECK_NEAR(result[1], 0.0, EPSILON);
+    CHECK_REL(result[2], -1.0, EPSILON);
+}
+
+UTEST(principal_variances, eigenvalues_of_a_matrix_whose_rotations_would_pass_the_largest_double)
+{
+    /* The first row is 0, and the rest is 1e306 times {0, 7, 70; 7, 0, 155;
+     * 70, 155, 0}, whose eigenvalues are the roots of x^3 - 28974 x - 151900.
+     * Only the diagonal and the elements above it are given */
+    double matrix[] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 7e306, 7e307, 0.0, 0.0, 0.0, 1.55e308, 0.0, 0.0, 0.0, 0.0};
+    double result[4] = {0};
+
+    ASSERT_EQ(xtract_principal_variances(xttest_context(), matrix, 16, NULL, result), XTRACT_SUCCESS);
+    CHECK_REL(result[0], 1.7278063961332562e308, EPSILON);
+    ASSERT_EQ(result[1], 0.0);
+    CHECK_REL(result[2], -5.2476187725736876e306, EPSILON);
+    CHECK_REL(result[3], -1.6753302084075194e308, EPSILON);
+}
+
 UTEST(principal_variances, eigenvalues_near_the_largest_double_stay_finite)
 {
     /* The eigenvalues of {0, 1, 1, 1} are (1 - sqrt(5)) / 2 and (1 + sqrt(5)) / 2 */

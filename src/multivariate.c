@@ -41,6 +41,17 @@ static double series_mean(const double *series, const ptrdiff_t M)
     return series[0] + offset / M;
 }
 
+/* A power of two that brings a finite magnitude above 0 into [0.5, 1), or as
+ * near to it as a double allows, and 1 for a magnitude of 0 */
+static double scale_to_unit(const double magnitude)
+{
+    int exponent;
+
+    (void)frexp(magnitude, &exponent);
+
+    return ldexp(1.0, exponent < DBL_MIN_EXP ? -DBL_MIN_EXP : -exponent);
+}
+
 /* A power of two that brings the largest difference of an element from the
  * centre into [0.5, 1), or as near to it as a double allows: 0 when every
  * element is the centre, and 1 when a difference is not finite. A correlation is a ratio of a sum of products of the
@@ -52,7 +63,6 @@ static double unit_scale(const double *series, const ptrdiff_t M, const double c
 {
     double largest = 0.0;
     ptrdiff_t n;
-    int exponent;
 
     for (n = 0; n < M; n++)
     {
@@ -66,9 +76,7 @@ static double unit_scale(const double *series, const ptrdiff_t M, const double c
     if (largest == 0.0)
         return 0.0;
 
-    (void)frexp(largest, &exponent);
-
-    return ldexp(1.0, exponent < DBL_MIN_EXP ? -DBL_MIN_EXP : -exponent);
+    return scale_to_unit(largest);
 }
 
 static double scaled_difference(const double value, const double mean, const double scale)
@@ -389,6 +397,22 @@ static double *upper_element(double *matrix, const size_t rows, const size_t i, 
     return i < j ? &matrix[i * rows + j] : &matrix[j * rows + i];
 }
 
+/* A power of two that brings the largest element on or above the diagonal
+ * into [0.5, 1), or 1 when every such element is 0 or one is infinite */
+static double upper_scale(const double *matrix, const size_t rows)
+{
+    double largest = 0.0;
+    size_t i, j;
+
+    for (i = 0; i < rows; i++)
+    {
+        for (j = i; j < rows; j++)
+            largest = fmax(largest, fabs(matrix[i * rows + j]));
+    }
+
+    return isfinite(largest) ? scale_to_unit(largest) : 1.0;
+}
+
 static double upper_magnitude(const double *matrix, const size_t rows)
 {
     double sum = 0.0;
@@ -458,6 +482,7 @@ int xtract_principal_variances(xtract_context *ctx, const double *data, const pt
     const ptrdiff_t C = xtract_matrix_rows(N);
     const size_t rows = (size_t)C;
     double *matrix;
+    double scale;
     size_t p, q;
     int sweep;
 
@@ -469,6 +494,16 @@ int xtract_principal_variances(xtract_context *ctx, const double *data, const pt
         return XTRACT_BAD_STATE;
     memcpy(matrix, data, (size_t)N * sizeof(double));
 
+    /* Multiplying the matrix by a power of two multiplies its eigenvalues by
+     * the same power, and with every element below 1 no rotation leaves the
+     * range of a double */
+    scale = upper_scale(matrix, rows);
+    for (p = 0; p < rows; p++)
+    {
+        for (q = p; q < rows; q++)
+            matrix[p * rows + q] *= scale;
+    }
+
     for (sweep = 0; sweep < XTRACT_JACOBI_MAX_SWEEPS && upper_magnitude(matrix, rows) != 0.0; sweep++)
     {
         for (p = 0; p < rows; p++)
@@ -479,7 +514,7 @@ int xtract_principal_variances(xtract_context *ctx, const double *data, const pt
     }
 
     for (p = 0; p < rows; p++)
-        result[p] = matrix[p * rows + p];
+        result[p] = matrix[p * rows + p] / scale;
     xtract_scratch_return(ctx, matrix, (size_t)N);
     xtract_sort_ascending(result, C);
     reverse(result, C);
