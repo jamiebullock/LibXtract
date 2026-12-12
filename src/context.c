@@ -151,8 +151,6 @@ void xtract_context_delete(xtract_context *ctx)
     if (ctx == NULL)
         return;
 
-    if (ctx->scratch != NULL)
-        mark_taken(ctx->scratch, ctx->capacity);
     free(ctx->scratch);
     free_transform(ctx);
     free(ctx);
