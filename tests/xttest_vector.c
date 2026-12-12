@@ -277,6 +277,17 @@ UTEST(vector, subbands_gives_the_highest_value_of_each_band)
     ASSERT_EQ(result[1], 1000.0);
 }
 
+UTEST(vector, subbands_whose_first_octave_band_passes_the_last_element_are_all_0)
+{
+    const double data[8] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0};
+    double result[2] = {-1.0, -1.0};
+    const ptrdiff_t argv[4] = {XTRACT_SUM, 2, XTRACT_OCTAVE_SUBBANDS, 5};
+
+    ASSERT_EQ(xtract_subbands(NULL, data, 8, argv, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 0.0);
+    ASSERT_EQ(result[1], 0.0);
+}
+
 UTEST(vector, subbands_last_band_computed_when_linear_bands_tile_exactly)
 {
     const int N = 16;
@@ -1009,6 +1020,23 @@ UTEST(vector, harmonic_spectrum_gives_no_result_when_a_harmonic_below_the_highes
     double data[6] = {0.3, 0.2, 0.1, 100.0, 110.0, 120.0};
     double result[6] = {9.0, 9.0, 9.0, 9.0, 9.0, 9.0};
     double argv[2] = {70.0, 0.0};
+    int n;
+
+    ASSERT_EQ(xtract_harmonic_spectrum(NULL, data, 6, argv, result), XTRACT_NO_RESULT);
+    for (n = 0; n < 3; n++)
+    {
+        ASSERT_EQ(result[n], 0.0);
+        ASSERT_EQ(result[3 + n], XTRACT_EMPTY_FREQUENCY);
+    }
+}
+
+UTEST(vector, harmonic_spectrum_gives_no_result_and_empties_the_harmonics_it_wrote_before_a_gap)
+{
+    /* Harmonics 1 and 2 each have an element, and the next element is at
+     * harmonic 4 */
+    double data[6] = {0.3, 0.2, 0.1, 100.0, 200.0, 400.0};
+    double result[6] = {9.0, 9.0, 9.0, 9.0, 9.0, 9.0};
+    double argv[2] = {100.0, 0.2};
     int n;
 
     ASSERT_EQ(xtract_harmonic_spectrum(NULL, data, 6, argv, result), XTRACT_NO_RESULT);
