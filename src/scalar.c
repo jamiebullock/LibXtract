@@ -1263,7 +1263,7 @@ int xtract_hps(xtract_context *ctx, const double *data, const ptrdiff_t N, const
      * i * q. The comparisons are false for NaN, so a grid holding one is
      * rejected with the rest. */
     q = freqs[1];
-    if (!(freqs[0] == 0.0 && q > 0.0))
+    if (!(freqs[0] == 0.0 && q > 0.0 && isfinite(q)))
     {
         *result = 0;
         return XTRACT_ARGUMENT_ERROR;

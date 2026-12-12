@@ -2068,6 +2068,25 @@ UTEST(scalar, hps_rejects_the_grid_of_a_silent_spectrum)
     ASSERT_EQ(result, 0.0);
 }
 
+UTEST(scalar, hps_rejects_a_grid_whose_step_is_infinite)
+{
+    double pair[4] = {1.0, 0.0, 0.0, INFINITY};
+    double data[64] = {0};
+    double result = 999.0;
+    int i;
+
+    ASSERT_EQ(xtract_hps(NULL, pair, 4, &HPS_HARMONICS, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+
+    data[5] = 1.0;
+    for (i = 2; i < 32; i++)
+        data[32 + i] = i * 100.0;
+    data[33] = INFINITY;
+    result = 999.0;
+    ASSERT_EQ(xtract_hps(NULL, data, 64, &HPS_HARMONICS, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+}
+
 UTEST(scalar, hps_rejects_a_grid_that_does_not_start_at_zero)
 {
     static const int starts[] = {1, 2, -1};
