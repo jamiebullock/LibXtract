@@ -1812,6 +1812,17 @@ UTEST(scalar, rolloff_of_the_whole_sum_is_the_last_bin_that_adds_to_it)
     CHECK_REL(result, 200.0, EPSILON);
 }
 
+UTEST(scalar, rolloff_is_the_last_bin_when_no_running_sum_reaches_the_percentile)
+{
+    /* The running sums -3, -2 and -1 all stay below half of the total of -1 */
+    const double data[3] = {-3.0, 1.0, 1.0};
+    const double argv[2] = {100.0, 50.0};
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_rolloff(NULL, data, 3, argv, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 200.0);
+}
+
 UTEST(scalar, rolloff_with_a_bin_spacing_of_0_is_0_hz)
 {
     const double data[3] = {1.0, 2.0, 3.0};
