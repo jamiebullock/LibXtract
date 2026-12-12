@@ -245,7 +245,7 @@ Validation level 3, certified.
 
 xtract_rolloff()
 
-\f[ f_r = \Delta f \, k^*, \quad k^* = \min\left\{k : \sum_{j=0}^{k} P_j \ge \frac{p}{100} \sum_{j=0}^{N-1} P_j\right\} \f]
+\f[ f_r = \Delta f \, k^*, \quad k^* = \min\left(\left\{k \in \{0, \dots, N - 1\} : \sum_{j=0}^{k} P_j \ge \frac{p}{100} \sum_{j=0}^{N-1} P_j\right\} \cup \{N - 1\}\right) \f]
 
 Sources:
 - Origin: Scheirer and Slaney (1997). "Construction and evaluation of a robust multifeature speech/music discriminator". Proceedings of ICASSP 1997, volume 2, section 2. <a href="https://doi.org/10.1109/ICASSP.1997.596192">doi:10.1109/ICASSP.1997.596192</a>

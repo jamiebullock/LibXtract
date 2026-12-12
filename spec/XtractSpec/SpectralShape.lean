@@ -38,8 +38,6 @@ do, and the library gives no result in either case. `irregularityJ` of
 amplitudes that are all zero, or of no amplitudes, is zero here, where the
 library gives no result. `bins` of a list of odd length leaves the last value
 out, and the library refuses such a list.
-When no running sum reaches the share, which takes a coefficient below zero,
-`rolloff` counts every bin here and the library stops at the last.
 `spectralSlope` is zero here when the coefficients sum to zero, or when every
 point has one frequency, where the library gives no result.
 -/
@@ -156,9 +154,10 @@ def reachIndex (target : α) : α → List α → ℕ
   | sum, x :: rest => if target ≤ sum + x then 0 else reachIndex target (sum + x) rest + 1
 
 /-- The bin spacing given, `spacing`, times the number of the first bin at which the running sum
-of the coefficients reaches the percentage given, `percent`, of their sum. -/
+of the coefficients reaches the percentage given, `percent`, of their sum, or of the last bin when
+no running sum reaches it. -/
 def rolloff (xs : List α) (spacing percent : α) : α :=
-  spacing * (reachIndex (percent / 100 * xs.sum) 0 xs : α)
+  spacing * (min (reachIndex (percent / 100 * xs.sum) 0 xs) (xs.length - 1) : α)
 
 end Ordered
 
@@ -233,7 +232,7 @@ theorem rolloff_cast (xs : List ℚ) (spacing percent : ℚ) :
       ((rolloff xs spacing percent : ℚ) : ℝ) := by
   have index := reachIndex_cast (percent / 100 * xs.sum) xs 0
   push_cast at index
-  simp only [rolloff]
+  simp only [rolloff, List.length_map]
   rw [index]
   push_cast
   rfl
@@ -362,7 +361,7 @@ theorem rolloff_level (xs : List ℝ) (spacing percent : ℝ) {level : ℝ} (h :
   have index := reachIndex_scale (percent / 100 * xs.sum) xs h 0
   rw [mul_zero] at index
   unfold rolloff
-  rw [List.sum_map_mul_left, List.map_id', mul_left_comm, index]
+  rw [List.sum_map_mul_left, List.map_id', mul_left_comm, index, List.length_map]
 
 theorem slopeOf_scale (points : List (ℝ × ℝ)) {level : ℝ} (h : 0 < level) :
     slopeOf (points.map (Prod.map (level * ·) id)) = slopeOf points := by
