@@ -1941,10 +1941,7 @@ static int mcleod_next_key_maximum(const double *nsdf, const ptrdiff_t lags, ptr
         tau++;
 
     if (tau >= lags)
-    {
-        *scan = lags;
         return 0;
-    }
 
     *peak = tau;
     while (++tau < lags && nsdf[tau] > 0.0)
