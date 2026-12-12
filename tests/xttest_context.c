@@ -10,10 +10,15 @@
 
 #include "xttest_approx.h"
 #include "xttest_driver.h"
+#include "xttest_sanitizer.h"
 
 #include <limits.h>
 #include <math.h>
 #include <string.h>
+
+#ifdef XTTEST_ADDRESS_SANITIZER
+#include <sanitizer/asan_interface.h>
+#endif
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
@@ -114,6 +119,28 @@ UTEST(context, a_later_take_leaves_an_earlier_one_alone)
     xtract_scratch_return(ctx, outer, 32);
     xtract_context_delete(ctx);
 }
+
+#ifdef XTTEST_ADDRESS_SANITIZER
+UTEST(context, scratch_that_no_call_holds_is_poisoned_for_the_address_sanitizer)
+{
+    xtract_context *ctx = xtract_context_new(4);
+    double *taken;
+    int n;
+
+    ASSERT_TRUE(ctx != NULL);
+    taken = xtract_scratch_take(ctx, 4, 4);
+    ASSERT_TRUE(taken != NULL);
+    for (n = 0; n < 4; n++)
+        ASSERT_FALSE(__asan_address_is_poisoned(taken + n));
+    for (n = 4; n < 12; n++)
+        ASSERT_TRUE(__asan_address_is_poisoned(taken + n));
+
+    xtract_scratch_return(ctx, taken, 4);
+    for (n = 0; n < 12; n++)
+        ASSERT_TRUE(__asan_address_is_poisoned(taken + n));
+    xtract_context_delete(ctx);
+}
+#endif
 
 UTEST(context, of_size_zero_holds_no_scratch)
 {

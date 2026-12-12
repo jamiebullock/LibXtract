@@ -10,13 +10,7 @@
 
 #include "utest.h"
 
-#if defined(__SANITIZE_ADDRESS__)
-#define XTTEST_ADDRESS_SANITIZER
-#elif defined(__has_feature)
-#if __has_feature(address_sanitizer)
-#define XTTEST_ADDRESS_SANITIZER
-#endif
-#endif
+#include "xttest_sanitizer.h"
 
 UTEST_STATE();
 
