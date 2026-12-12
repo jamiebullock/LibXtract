@@ -4,9 +4,11 @@
 # SPDX-License-Identifier: Zlib
 
 # Fails when a Mull run leaves a mutant alive that the list of equivalent
-# mutants does not hold. A mutant is named by its file, its mutator, the
-# text of its line and its column in that text, so an entry outlives a
-# change to the lines above it. With COMPLETE set, also fails on an entry
+# mutants does not hold. A mutant is named by its file, its mutator, its
+# column in the text of its line, the function the line is in, the line's
+# ordinal among the identical lines of that function, and the text. An
+# entry outlives a change to the lines outside its function, and two
+# identical lines never share one. With COMPLETE set, also fails on an entry
 # that no surviving mutant matches, which a run over every line would have,
 # unless the run made no mutant with that entry's mutator: one list serves
 # runs with different sets of mutators.
@@ -14,8 +16,8 @@
 #   cmake -DREPORT=<mutation.json> -DLIST=<tsv> -DSOURCE_DIR=<dir>
 #         [-DCOMPLETE=ON] -P mutation_survivors.cmake
 #
-# Each line of the list is: path, mutator, column, line text, reason,
-# separated by tabs. Lines that begin with # are comments.
+# Each line of the list is: path, mutator, column, function, ordinal, line
+# text, reason, separated by tabs. Lines that begin with # are comments.
 
 cmake_minimum_required(VERSION 3.21)
 
@@ -43,6 +45,53 @@ function(decode out text)
     set(${out} "${text}" PARENT_SCOPE)
 endfunction()
 
+# Sets function_of_<n> and ordinal_of_<n> for line n, counted from 0, by the
+# layout format-check enforces: a definition starts in column 0 with its name
+# before the first parenthesis, its body opens with a { alone on a line, and
+# it closes with a } in column 0. Lines outside a function are in "-"
+macro(name_lines lines)
+    set(function "-")
+    set(candidate "-")
+    set(counted "")
+    set(n 0)
+    foreach(text IN LISTS ${lines})
+        set(boundary OFF)
+        if(text STREQUAL "{")
+            set(function "${candidate}")
+            set(boundary ON)
+        elseif(text MATCHES "^}")
+            set(function "-")
+            set(boundary ON)
+        elseif(text MATCHES "^[^ \t#/*]")
+            if(text MATCHES "([A-Za-z_][A-Za-z0-9_]*)[ \t]*\\(")
+                set(candidate "${CMAKE_MATCH_1}")
+            else()
+                set(candidate "-")
+            endif()
+        endif()
+        if(boundary)
+            foreach(hash IN LISTS counted)
+                unset(count_${hash})
+            endforeach()
+            set(counted "")
+        endif()
+        string(STRIP "${text}" stripped)
+        string(MD5 hash "${stripped}")
+        if(DEFINED count_${hash})
+            math(EXPR count_${hash} "${count_${hash}} + 1")
+        else()
+            set(count_${hash} 1)
+            list(APPEND counted ${hash})
+        endif()
+        set(function_of_${n} "${function}")
+        set(ordinal_of_${n} "${count_${hash}}")
+        math(EXPR n "${n} + 1")
+    endforeach()
+    foreach(hash IN LISTS counted)
+        unset(count_${hash})
+    endforeach()
+endmacro()
+
 file(READ "${LIST}" list_text)
 encode(list_text "${list_text}")
 string(REPLACE "\n" ";" list_lines "${list_text}")
@@ -55,14 +104,14 @@ foreach(line IN LISTS list_lines)
     endif()
     string(REPLACE "\t" ";" fields "${line}")
     list(LENGTH fields count)
-    if(NOT count EQUAL 5)
-        message(FATAL_ERROR "${LIST}:${number}: expected 5 fields separated by tabs, found ${count}")
+    if(NOT count EQUAL 7)
+        message(FATAL_ERROR "${LIST}:${number}: expected 7 fields separated by tabs, found ${count}")
     endif()
-    list(GET fields 4 reason)
+    list(GET fields 6 reason)
     if(reason STREQUAL "")
         message(FATAL_ERROR "${LIST}:${number}: the entry gives no reason")
     endif()
-    list(SUBLIST fields 0 4 key)
+    list(SUBLIST fields 0 6 key)
     string(JOIN "\t" key ${key})
     list(APPEND expected "${key}")
 endforeach()
@@ -102,6 +151,7 @@ if(file_count GREATER 0)
                 string(JSON source GET "${report}" files "${path}" source)
                 encode(source "${source}")
                 string(REPLACE "\n" ";" source_lines "${source}")
+                name_lines(source_lines)
                 set(lines_read ON)
             endif()
             string(JSON line_number GET "${mutants}" ${m} location start line)
@@ -112,10 +162,12 @@ if(file_count GREATER 0)
             string(LENGTH "${indent}" indent_length)
             math(EXPR column "${column} - ${indent_length}")
             string(STRIP "${text}" text)
-            set(key "${relative}\t${mutator}\t${column}\t${text}")
+            set(function "${function_of_${index}}")
+            set(ordinal "${ordinal_of_${index}}")
+            set(key "${relative}\t${mutator}\t${column}\t${function}\t${ordinal}\t${text}")
             list(FIND expected "${key}" at)
             if(at EQUAL -1)
-                list(APPEND unlisted "${relative}:${line_number}: ${mutator} at column ${column} of: ${text}")
+                list(APPEND unlisted "${relative}:${line_number}: ${mutator} at column ${column} of occurrence ${ordinal} in ${function} of: ${text}")
             else()
                 list(REMOVE_AT expected ${at})
             endif()
