@@ -163,6 +163,16 @@ ptrdiff_t xtract_transform_limit(const xtract_context *ctx)
     return ctx == NULL ? 0 : ctx->transform_limit;
 }
 
+ptrdiff_t xtract_transform_length(const xtract_context *ctx, const ptrdiff_t n, const ptrdiff_t least)
+{
+    ptrdiff_t length = least;
+
+    while (length < n)
+        length *= 2;
+
+    return length <= xtract_transform_limit(ctx) ? length : 0;
+}
+
 /* Scratch is handed out as untyped storage: a call may keep doubles in it and
  * a later call ints */
 static void *take(xtract_context *ctx, const ptrdiff_t N, const size_t doubles)

@@ -1903,17 +1903,13 @@ static void mcleod_nsdf_by_transform(xtract_context *ctx, const double *data, co
  * the cosine transform. */
 static double *mcleod_nsdf_take(xtract_context *ctx, const double *data, const ptrdiff_t N, const ptrdiff_t lags, size_t *taken)
 {
-    const ptrdiff_t limit = xtract_transform_limit(ctx);
+    const ptrdiff_t length = xtract_transform_length(ctx, N + lags, 8);
     /* The NSDF is a ratio of sums of products of two elements, so it is the
      * same for the elements times any factor */
     const double unit = ldexp(1.0, unit_exponent(data, N));
     double *nsdf;
-    ptrdiff_t length = 8;
 
-    while (length < N + lags && length < limit)
-        length *= 2;
-
-    if (length >= N + lags && length <= limit)
+    if (length > 0)
     {
         *taken = (size_t)length;
         nsdf = xtract_scratch_take(ctx, N, *taken);

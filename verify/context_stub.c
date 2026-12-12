@@ -35,6 +35,17 @@ ptrdiff_t xtract_transform_limit(const xtract_context *ctx)
     return nondet_ptrdiff();
 }
 
+/* Any context may serve the transform or not */
+ptrdiff_t xtract_transform_length(const xtract_context *ctx, const ptrdiff_t n, const ptrdiff_t least)
+{
+    ptrdiff_t length = least;
+
+    while (length < n)
+        length *= 2;
+
+    return nondet_bool() ? length : 0;
+}
+
 void xtract_transform(xtract_context *ctx, const ptrdiff_t n, const int direction, double *values)
 {
     __CPROVER_havoc_object(values);

@@ -17,6 +17,7 @@
 #define xtract_scratch_take_indices scratch_take_indices_as_compiled
 #define xtract_scratch_return_indices scratch_return_indices_as_compiled
 #define xtract_transform_limit transform_limit_as_compiled
+#define xtract_transform_length transform_length_as_compiled
 #define xtract_transform transform_as_compiled
 #define xtract_cosine_transform cosine_transform_as_compiled
 /* context.c calls this function above its definition, and
@@ -30,6 +31,7 @@ void xtract_context_delete(xtract_context *ctx);
 #undef xtract_scratch_take_indices
 #undef xtract_scratch_return_indices
 #undef xtract_transform_limit
+#undef xtract_transform_length
 #undef xtract_transform
 #undef xtract_cosine_transform
 
