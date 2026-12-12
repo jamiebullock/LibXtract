@@ -702,7 +702,7 @@ static const xtract_argument_descriptor_t arguments_failsafe_f0[] = {
 
 static const char *const authors_wavelet_f0_0[] = {"Larson", "Maddox"};
 static const xtract_source_t sources_wavelet_f0[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_wavelet_f0_0, 2005, "Real-time time-domain pitch tracking using wavelets", "Report, NSF Research Experiences for Undergraduates, Department of Physics, University of Illinois at Urbana-Champaign", "section II, equations 2 and 3, table I and appendix A", NULL},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_wavelet_f0_0, 2005, "Real-time time-domain pitch tracking using wavelets", "Report, NSF Research Experiences for Undergraduates, Department of Physics, University of Illinois at Urbana-Champaign", "section II, equations 2 and 3, table I and appendix A", "https://courses.physics.illinois.edu/phys406/sp2017/NSF_REU_Reports/2005_reu/Real-Time_Time-Domain_Pitch_Tracking_Using_Wavelets.pdf"},
 };
 static const xtract_argument_descriptor_t arguments_wavelet_f0[] = {
     {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
