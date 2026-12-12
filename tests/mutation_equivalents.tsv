@@ -1,0 +1,167 @@
+# Mutants that survive a full run but do not change any result the library
+# promises. The mutation target fails on a survivor not listed here and, in a
+# run over every line, on an entry no survivor matches. Fields are separated
+# by tabs: path, mutator, column in the line without its indent, the function
+# the line is in, the ordinal of the line among the identical lines of that
+# function, the line without its indent, and why the mutant is equivalent.
+src/builders.c	cxx_ge_to_gt	13	as_int	1	if (!(value >= INT_MIN && value <= INT_MAX) || value != (double)(int)value)	used only for the MFCC style and the window type, whose builders refuse INT_MIN either way
+src/builders.c	cxx_le_to_lt	33	as_int	1	if (!(value >= INT_MIN && value <= INT_MAX) || value != (double)(int)value)	used only for the MFCC style and the window type, whose builders refuse INT_MAX either way
+src/context.c	cxx_gt_to_ge	24	xtract_context_new	1	if (max_N < 0 || max_N > XTRACT_MAX_LENGTH)	at XTRACT_MAX_LENGTH the original goes on to allocate that many doubles, which fails, so both return NULL
+src/context.c	cxx_lt_to_le	20	build_transform	1	while (root * root < ctx->transform_limit / 2)	only enlarges the bit-reversal table, which the transform reads no further than it needs
+src/context.c	cxx_div_to_mul	43	build_transform	1	while (root * root < ctx->transform_limit / 2)	only enlarges the bit-reversal table, which the transform reads no further than it needs
+src/context.c	cxx_div_to_mul	62	build_transform	1	ctx->cosines = (double *)calloc((size_t)ctx->transform_limit / 2, sizeof(double));	only enlarges the cosine table, which the transform reads no further than it needs
+src/delta.c	cxx_lt_to_le	13	xtract_kullback_leibler_divergence	1	if (*result < 0.0)	at a result of 0 the clamp writes +0.0 over a zero
+src/delta.c	cxx_gt_to_ge	25	xtract_modified_kullback_leibler	1	previous = (data[M + n] > 0.0 ? data[M + n] : 0.0) + epsilon;	at an element of 0 both forms give 0 before epsilon is added
+src/delta.c	cxx_gt_to_ge	19	xtract_modified_kullback_leibler	1	current = data[n] > 0.0 ? data[n] : 0.0;	at an element of 0 both forms give 0, which is skipped
+src/delta.c	cxx_pre_inc_to_pre_dec	1	xtract_lnorm	1	++k;	k is compared only with 0, and counting down from 0 makes it non-zero exactly when counting up does
+src/delta.c	cxx_lt_to_le	15	xtract_itakura_saito_divergence	1	*result = sum < 0.0 ? 0.0 : sum;	at a sum of 0 both forms give 0
+src/delta.c	cxx_pre_inc_to_pre_dec	1	xtract_lnorm	2	++k;	k is compared only with 0, and counting down from 0 makes it non-zero exactly when counting up does
+src/delta.c	cxx_gt_to_ge	17	xtract_kullback_leibler_divergence	1	if (previous[n] > 0.0)	at a previous element of 0 the total gains 0 either way
+src/delta.c	cxx_pre_inc_to_pre_dec	1	xtract_lnorm	3	++k;	k is compared only with 0, and counting down from 0 makes it non-zero exactly when counting up does
+src/descriptors.c	cxx_le_to_lt	20	xtract_rule_root	1	return n >= 1 && n <= PTRDIFF_MAX ? xtract_matrix_rows((ptrdiff_t)n) : 0;	PTRDIFF_MAX is not a square, so its matrix row count is 0 and both forms return 0
+src/descriptors.c	cxx_le_to_lt	18	xtract_rule_is_whole_in	1	(long long)value <= max;	both callers pass XTRACT_MAX_LENGTH as max and need a length above value, which is refused first, so value == max is refused either way
+src/descriptors.c	cxx_ge_to_gt	14	xtract_rule_is_whole_in	1	return value >= (double)LLONG_MIN && value < -(double)LLONG_MIN && value == floor(value) && (long long)value >= min &&	LLONG_MIN converts exactly, and both callers pass a min of 1, which refuses it either way
+src/features.c	cxx_ge_to_gt	27	xtract_length_is_accepted	1	return argv != NULL && (n >= 2LL && n % 2LL == 0LL && n == xtract_rule_kernel_size(argv)) != 0;	no constant-Q kernel of length 2 exists: a kernel no longer than 2 and below the Nyquist frequency needs a quality below 0.75, and the quality is at least 1
+src/features.c	cxx_ge_to_gt	15	xtract_result_length	1	return length >= 0 && length <= XTRACT_MAX_LENGTH ? (ptrdiff_t)length : -1;	no accepted call gives a result length of 0: every length is at least 1
+src/grid.c	cxx_gt_to_ge	17	xtract_cooccurrence_correlation	1	if (correlation > 1.0)	at equality the clamp assigns the value already there
+src/grid.c	cxx_lt_to_le	25	xtract_cooccurrence_matrix	1	rows_apart = row_offset < 0 ? 0 - (size_t)row_offset : (size_t)row_offset;	the extra case is an offset of 0, whose distance is 0 either way
+src/grid.c	cxx_post_inc_to_post_dec	65	xtract_local_binary_patterns	1	counts[pattern_class(row - width + x, row + x, row + width + x)]++;	every count and the total are negated, which leaves every share the same
+src/grid.c	cxx_lt_to_le	17	paired_span	1	*first = offset < 0 ? -offset : 0;	the extra case is an offset of 0, which gives a first index of 0 either way
+src/grid.c	cxx_lt_to_le	15	xtract_normalised_moments	1	for (n = 0; n < 3; n++)	the element written past the three is overwritten by the next loop before it is read
+src/grid.c	cxx_gt_to_ge	26	xtract_cooccurrence_matrix	1	if (levels < 1 || levels > XTRACT_MAX_SIDE || column_offset < -XTRACT_MAX_LENGTH || column_offset > XTRACT_MAX_LENGTH ||	a side of XTRACT_MAX_SIDE needs a result of its square of doubles, the boundary value needs an allocation of that many doubles, which fails, so the call fails either way
+src/grid.c	cxx_gt_to_ge	15	paired_span	1	*end = offset > 0 ? length - offset : length;	the extra case is an offset of 0, which gives an end of length either way
+src/grid.c	cxx_lt_to_le	17	xtract_cooccurrence_correlation	1	if (correlation < -1.0)	at equality the clamp assigns the value already there
+src/grid.c	cxx_gt_to_ge	13	xtract_cooccurrence_correlation	1	if (!(total > 0.0))	a total of 0 means every cell is 0, which gives no result either way
+src/init.c	cxx_gt_to_ge	16	xtract_init_window	1	if (N < 2 || N > XTRACT_MAX_LENGTH)	the boundary value needs an allocation of that many doubles, which fails, so the call fails either way
+src/init.c	cxx_gt_to_ge	23	filterbank_alloc	1	if ((size_t)n_filters > SIZE_MAX / sizeof(double) / bins)	at equality the table of n_filters times bins doubles cannot be allocated, so the call fails either way
+src/init.c	cxx_gt_to_ge	84	xtract_init_cqt	1	bins_per_octave < 1 || bins_per_octave > XTRACT_MAX_LENGTH || n_bins < 1 || n_bins > XTRACT_MAX_LENGTH || !(threshold >= 0.0 && threshold <= 1.0))	the Nyquist test refuses a count of XTRACT_MAX_LENGTH either way
+src/init.c	cxx_le_to_lt	20	is_a_transform_size	1	return N >= 2 && N <= XTRACT_MAX_LENGTH && !(N & 1);	a transform of XTRACT_MAX_LENGTH points needs that many doubles, the boundary value needs an allocation of that many doubles, which fails, so the call fails either way
+src/init.c	cxx_gt_to_ge	15	cqt_append_band	1	if (magnitude > largest)	an equal magnitude leaves the largest unchanged
+src/init.c	cxx_le_to_lt	8	triangle_response	1	if (hz <= lower || hz >= upper)	at the lower edge the rising side gives the height times 0, which is 0
+src/init.c	cxx_gt_to_ge	108	xtract_init_gfcc	1	if (!is_a_transform_size(N) || !is_a_frequency_range(sr, freq_min, freq_max) || n_filters < 2 || n_filters > XTRACT_MAX_LENGTH)	a filter count of XTRACT_MAX_LENGTH needs that many gains, the boundary value needs an allocation of that many doubles, which fails, so the call fails either way
+src/init.c	cxx_gt_to_ge	59	xtract_init_filterbank	1	if (!is_a_transform_size(N) || n_filters < 1 || n_filters > XTRACT_MAX_LENGTH || gains == NULL)	a filter count of XTRACT_MAX_LENGTH needs that many filters, the boundary value needs an allocation of that many doubles, which fails, so the call fails either way
+src/init.c	cxx_le_to_lt	8	triangle_response	1	if (hz <= centre)	at the centre both sides give the height times 1
+src/init.c	cxx_gt_to_ge	16	xtract_init_dct	1	if (N < 1 || N > XTRACT_MAX_LENGTH || (size_t)N > SIZE_MAX / sizeof(double) / (size_t)N)	the boundary value needs an allocation of that many doubles, which fails, so the call fails either way
+src/init.c	cxx_ge_to_gt	23	triangle_response	1	if (hz <= lower || hz >= upper)	at the upper edge the falling side gives the height times 0, which is 0
+src/init.c	cxx_gt_to_ge	40	xtract_init_cqt	1	bins_per_octave < 1 || bins_per_octave > XTRACT_MAX_LENGTH || n_bins < 1 || n_bins > XTRACT_MAX_LENGTH || !(threshold >= 0.0 && threshold <= 1.0))	the Nyquist test refuses a count of XTRACT_MAX_LENGTH either way
+src/init.c	cxx_gt_to_ge	108	xtract_init_mfcc	1	if (!is_a_transform_size(N) || !is_a_frequency_range(sr, freq_min, freq_max) || n_filters < 2 || n_filters > XTRACT_MAX_LENGTH ||	a filter count of XTRACT_MAX_LENGTH needs that many filters, the boundary value needs an allocation of that many doubles, which fails, so the call fails either way
+src/init.c	cxx_gt_to_ge	49	xtract_init_dct	1	if (N < 1 || N > XTRACT_MAX_LENGTH || (size_t)N > SIZE_MAX / sizeof(double) / (size_t)N)	at equality the table of N squared doubles cannot be allocated, so the call fails either way
+src/multivariate.c	cxx_gt_to_ge	23	xtract_coherence	1	result[k] = coherence > 1.0 ? 1.0 : coherence;	at equality the clamp assigns the value already there
+src/multivariate.c	cxx_gt_to_ge	15	jacobi_rotate	1	if (magnitude > 1.0)	at a magnitude of 1 both branches give 1 / (1 + sqrt(2))
+src/multivariate.c	cxx_lt_to_le	11	jacobi_rotate	1	if (theta < 0.0)	at theta 0 the rotation by -45 degrees swaps the two new diagonal values, and the result is sorted
+src/multivariate.c	cxx_gt_to_ge	17	xtract_pearson_correlation	1	if (coefficient > 1.0)	at equality the clamp assigns the value already there
+src/multivariate.c	cxx_lt_to_le	28	scale_to_unit	1	return ldexp(1.0, exponent < DBL_MIN_EXP ? -DBL_MIN_EXP : -exponent);	at exponent == DBL_MIN_EXP both arms give ldexp(1.0, 1021)
+src/multivariate.c	cxx_lt_to_le	37	reverse	1	for (low = 0, high = count - 1; low < high; low++, high--)	the extra step swaps the middle element with itself
+src/multivariate.c	cxx_lt_to_le	10	upper_element	1	return i < j ? &matrix[i * rows + j] : &matrix[j * rows + i];	i == j names the diagonal element either way
+src/multivariate.c	cxx_lt_to_le	29	lagged_products	1	const ptrdiff_t first = lag < 0 ? -lag : 0;	a lag of 0 gives a first index of 0 either way
+src/multivariate.c	cxx_lt_to_le	22	xtract_pearson_correlation	1	else if (coefficient < -1.0)	at equality the clamp assigns the value already there
+src/multivariate.c	cxx_gt_to_ge	29	xtract_covariance_matrix	1	if (C < 1 || C > N / 2 || C > XTRACT_MAX_SIDE || N % C != 0)	a side of XTRACT_MAX_SIDE needs a result of its square of doubles, the boundary value needs an allocation of that many doubles, which fails, so the call fails either way
+src/multivariate.c	cxx_ge_to_gt	12	xtract_matrix_rows	1	if (!(root >= 1.0 && root < (double)N + 1.0))	the root is sqrt(N) + 0.5, at least 1.5 for every N of at least 1
+src/multivariate.c	cxx_lt_to_le	15	upper_scale	1	for (i = 0; i < rows; i++)	the extra pass has the index at its end, where the inner loop makes no iteration
+src/multivariate.c	cxx_add_to_sub	28	jacobi_rotate	1	tangent = 1.0 / (magnitude + sqrt(magnitude * magnitude + 1.0));	takes the other root of the rotation equation, which also zeroes the pivot; the sweeps converge to the same eigenvalues, which differ only by rounding
+src/multivariate.c	cxx_lt_to_le	15	xtract_principal_variances	1	for (p = 0; p < rows; p++)	the extra pass has the index at its end, where the inner loop makes no iteration
+src/multivariate.c	cxx_lt_to_le	15	xtract_coherence	1	for (n = 0; n < L; n++)	the extra element of the window is written before it is read
+src/multivariate.c	cxx_lt_to_le	22	xtract_correlation_matrix	1	else if (coefficient < -1.0)	at equality the clamp assigns the value already there
+src/multivariate.c	cxx_gt_to_ge	17	xtract_correlation_matrix	1	if (coefficient > 1.0)	at equality the clamp assigns the value already there
+src/multivariate.c	cxx_lt_to_le	15	xtract_principal_variances	2	for (p = 0; p < rows; p++)	the extra pass has the index at its end, where the inner loop makes no iteration
+src/multivariate.c	cxx_lt_to_le	27	xtract_matrix_rows	1	if (!(root >= 1.0 && root < (double)N + 1.0))	the root is sqrt(N) + 0.5, below N + 1 for every N of at least 1
+src/multivariate.c	cxx_lt_to_le	15	xtract_correlation_matrix	2	for (i = 0; i < rows; i++)	the extra pass has the index at its end, where the inner loop makes no iteration
+src/multivariate.c	cxx_lt_to_le	28	lagged_products	1	const ptrdiff_t last = lag < 0 ? M - 1 : M - 1 - lag;	a lag of 0 gives a last index of M - 1 either way
+src/multivariate.c	cxx_lt_to_le	23	xtract_principal_variances	1	for (sweep = 0; sweep < XTRACT_JACOBI_MAX_SWEEPS && upper_magnitude(matrix, rows) != 0.0; sweep++)	one more sweep after the limit, reached only by a matrix that does not converge
+src/multivariate.c	cxx_lt_to_le	15	upper_magnitude	1	for (i = 0; i < rows; i++)	the extra pass has the index at its end, where the inner loop makes no iteration
+src/scalar.c	cxx_lt_to_le	23	xtract_attack_time	1	for (start = 0; start < N - 1 && data[start] < args[1] * peak; start++)	bounds the scan for the model checker: a fraction of a positive maximum is at most the maximum, so the scan stops by the maximum
+src/scalar.c	cxx_gt_to_ge	13	xtract_loudness	1	if (data[n] > 0.0)	the extra case is an input of 0, for which both forms give the same value
+src/scalar.c	cxx_lt_to_le	66	mcleod_pitch_peak	1	if (!mcleod_highest_key_maximum(nsdf, lags, &highest) || highest < 0.01)	differs only for a highest key maximum of exactly 0.01, which the transform's rounding does not let a test set up
+src/scalar.c	cxx_lt_to_ge	14	ordinal_pattern	1	if (ranks[j] < ranks[i])	complements the Lehmer digits, which still gives each ordinal pattern a code of its own; the entropy depends only on how the windows split into patterns
+src/scalar.c	cxx_sub_to_add	17	ordinal_pattern	1	weight *= order - i;	larger weights still give each ordinal pattern a code of its own; the entropy depends only on how the windows split into patterns
+src/scalar.c	cxx_sub_to_add	27	wavelet_extrema	1	minima[(*n_minima)++] = j - 1;	moves every minimum of a level by 2, and minima are read only as differences between minima
+src/scalar.c	cxx_lt_to_le	11	xtract_wavelet_f0	1	if (width < 3)	a level of width 3 has one step and no extremum, and the next level, of width 1, ends the search
+src/scalar.c	cxx_lt_to_le	68	wavelet_extrema	1	if ((x[j] <= mean && x[j - 1] > mean) || (x[j] >= mean && x[j - 1] < mean))	differs only when the previous value is the mean, and recording is already enabled then
+src/scalar.c	cxx_sub_to_add	34	xtract_higuchi_fractal_dimension	1	mean_length += curve_length * (N - 1) / ((double)segments * k * k);	the factor is the same at every scale, so it moves the intercept of the regression and leaves the slope, the dimension, the same up to rounding
+src/scalar.c	cxx_sub_to_add	27	wavelet_extrema	1	maxima[(*n_maxima)++] = j - 1;	moves every maximum of a level by 2, and maxima are read only as differences between maxima
+src/scalar.c	cxx_gt_to_ge	20	xtract_f0	1	if (fabs(input[n]) > array_max)	at equality both forms assign or keep the same value
+src/scalar.c	cxx_gt_to_ge	13	xtract_hps	1	if (data[i] > largest)	at equality both forms assign or keep the same value
+src/scalar.c	cxx_gt_to_ge	14	xtract_sharpness	1	sl = data[n] > 0.0 ? pow(data[n], 0.23) : 0.0;	pow(0, 0.23) is 0, as the other arm gives
+src/scalar.c	cxx_lt_to_le	14	level_no_lower_than	1	return level < lowest ? lowest : level;	at equality both forms assign or keep the same value
+src/scalar.c	cxx_lt_to_le	25	xtract_attack_time	1	for (stop = start; stop < N - 1 && data[stop] < args[2] * peak; stop++)	bounds the scan for the model checker: a fraction of a positive maximum is at most the maximum, so the scan stops by the maximum
+src/scalar.c	cxx_lt_to_le	17	unit_exponent	1	return exponent < DBL_MIN_EXP ? -DBL_MIN_EXP : -exponent;	at exponent == DBL_MIN_EXP both arms give 1021
+src/scalar.c	cxx_lt_to_le	15	xtract_hps	1	for (i = 0; i < M; ++i)	reads the first bin frequency, exactly 0 on an accepted grid, into the largest level, which it cannot raise
+src/scalar.c	cxx_gt_to_ge	11	mcleod_nsdf_of	1	return (m > 0.0 && !(fabs(r) <= rounding)) ? 2.0 * r / m : 0.0;	a window energy of 0 means both windows of the lag are 0, so the cross term is within the rounding allowance and the value is 0 either way
+src/scalar.c	cxx_lt_to_le	14	ordinal_pattern	1	if (ranks[j] < ranks[i])	the ranks are a permutation and j is never i, so no two compared ranks are equal
+src/scalar.c	cxx_ge_to_gt	22	mcleod_nsdf_by_transform	1	for (tau = lags; tau >= 0; tau--)	lag 0 is read only by a test of being at most 0, which its raw sum of squares meets exactly when its normalised value does
+src/scalar.c	cxx_gt_to_ge	42	mcleod_next_key_maximum	1	return !(*peak == lags - 1 && nsdf[lags] > nsdf[*peak]);	differs only for two exactly equal normalised values from the transform, which its rounding does not let a test set up
+src/scalar.c	cxx_lt_to_le	46	xtract_permutation_entropy	1	if (order < 2 || order > 8 || delay < 1 || N < 1 || !xtract_spans_fit(N - 1, delay, (size_t)(order - 1)))	a length of 1 fails the span check either way
+src/scalar.c	cxx_gt_to_ge	13	xtract_smoothness	1	if (amps[n] > largest)	at equality both forms assign or keep the same value
+src/scalar.c	cxx_gt_to_ge	14	xtract_f0	1	if (input[n] > threshold_centre)	a value at the clipping level gives +0 either way
+src/scalar.c	cxx_gt_to_ge	18	wavelet_pairs	1	return n_extrema > span ? n_extrema - span : 0;	as many extrema as the span give 0 pairs either way
+src/scalar.c	cxx_gt_to_ge	13	xtract_permutation_entropy	1	if (*result > 1.0)	at equality the clamp assigns the value already there
+src/scalar.c	cxx_add_to_sub	11	xtract_lempel_ziv_complexity	1	if (start + longest == N)	an early exit: once the longest match reaches the end no later candidate is longer
+src/scalar.c	cxx_gt_to_ge	14	xtract_f0	1	if (input[n] > threshold_peak)	a value at the clipping level gives +0 either way
+src/scalar.c	cxx_le_to_lt	10	xtract_decay_rate	1	if (peak <= 0.0)	with a maximum of 0 no element exceeds 0, so the count check gives the same no result
+src/scalar.c	cxx_post_inc_to_post_dec	9	xtract_odd_even_ratio	1	harmonic++;	the harmonic is read only for its parity, which counting down keeps
+src/scalar.c	cxx_gt_to_ge	18	log_no_lower_than	1	return logarithm > log_lowest ? logarithm : log_lowest;	at equality both forms assign or keep the same value
+src/scalar.c	cxx_ge_to_gt	13	wavelet_extrema	1	if (climber >= 0 && rise < 0.0)	the climber is only ever 1 or -1, so at least 0 and above 0 agree
+src/scalar.c	cxx_gt_to_le	16	above_threshold	1	return data[n] > threshold;	the complement of the binary sequence has the same Lempel-Ziv phrase count
+src/scalar.c	cxx_ge_to_gt	37	mcleod_pitch_peak	1	if (mcleod_peak_height(nsdf, *peak) >= cutoff)	differs only for a key maximum of exactly the cutoff, which the transform's rounding does not let a test set up
+src/scalar.c	cxx_le_to_lt	30	mcleod_nsdf_of	1	return (m > 0.0 && !(fabs(r) <= rounding)) ? 2.0 * r / m : 0.0;	differs only when the cross term equals the rounding allowance exactly, which the transform's rounding does not let a test set up
+src/scalar.c	cxx_lt_to_le	12	mcleod_next_key_maximum	1	while (tau < lags && !(nsdf[tau] > 0.0 && nsdf[tau - 1] <= 0.0))	the extra lag read exists and returns 0 either way
+src/scalar.c	cxx_lt_to_le	19	xtract_f0	1	else if (input[n] < -threshold_peak)	a value at the clipping level gives +0 either way
+src/scalar.c	cxx_lt_to_ge	39	ordinal_pattern	1	for (j = i; j > 0 && values[ranks[j]] < values[ranks[j - 1]]; j--)	sorts the ranks in reverse, which still gives each ordinal pattern a code of its own; the entropy depends only on how the windows split into patterns
+src/scalar.c	cxx_lt_to_le	11	xtract_hps	1	if (delta < -0.5)	at equality the clamp assigns the value already there
+src/scalar.c	cxx_mul_to_div	29	xtract_higuchi_fractal_dimension	1	mean_length += curve_length * (N - 1) / ((double)segments * k * k);	the factor is the same at every scale, so it moves the intercept of the regression and leaves the slope, the dimension, the same up to rounding
+src/scalar.c	cxx_gt_to_ge	18	xtract_noisiness	1	else if (amps[n] > kept)	an equal amplitude adds the same value to the others
+src/scalar.c	cxx_le_to_lt	15	level_no_lower_than	1	if (amplitude <= 0.0)	an amplitude of 0 gives log10(0), minus infinity, which is then floored to the lowest level
+src/scalar.c	cxx_sub_to_add	27	xtract_attack_time	1	for (start = 0; start < N - 1 && data[start] < args[1] * peak; start++)	bounds the scan for the model checker: a fraction of a positive maximum is at most the maximum, so the scan stops by the maximum
+src/scalar.c	cxx_gt_to_ge	10	xtract_katz_fractal_dimension	1	if (step > diameter)	at equality both forms assign or keep the same value
+src/scalar.c	cxx_gt_to_ge	12	xtract_lempel_ziv_complexity	1	if (length > longest)	at equality both forms assign or keep the same value
+src/scalar.c	cxx_gt_to_ge	11	xtract_hps	1	if (delta > 0.5)	at equality the clamp assigns the value already there
+src/scalar.c	cxx_gt_to_ge	13	xtract_highest_value	1	if (data[n] > highest)	at equality both forms assign or keep the same value
+src/scalar.c	cxx_gt_to_ge	15	mcleod_next_key_maximum	1	if (nsdf[tau] > nsdf[*peak])	differs only for two exactly equal normalised values from the transform, which its rounding does not let a test set up
+src/scalar.c	cxx_gt_to_ge	37	wavelet_mode	1	support = at_most[highest] - (below > 0 ? at_most[below] : 0);	the count of distances at most 0 is 0, since every distance is at least 1
+src/scalar.c	cxx_lt_to_le	7	xtract_zcr	1	if (n < N)	the extra read is of an element that is never used after it, and the loop that follows is empty
+src/scalar.c	cxx_gt_to_ge	13	xtract_peak	1	if (data[n] > maximum)	at equality both forms assign or keep the same value
+src/scalar.c	cxx_gt_to_ge	36	log_no_lower_than	1	const double logarithm = magnitude > 0.0 ? log(magnitude) : log_lowest;	a magnitude of 0 gives log(0), minus infinity, which is then floored to the lowest level
+src/scalar.c	cxx_lt_to_le	15	xtract_sample_entropy	1	for (i = 0; i < templates; i++)	the extra pass has the index at its end, where the inner loop makes no iteration
+src/scalar.c	cxx_post_inc_to_post_dec	8	ordinal_pattern	1	smaller++;	negates the Lehmer digits, which still gives each ordinal pattern a code of its own; the entropy depends only on how the windows split into patterns
+src/scalar.c	cxx_le_to_lt	18	wavelet_extrema	1	else if (climber <= 0 && rise > 0.0)	the climber is only ever 1 or -1, so at most 0 and below 0 agree
+src/scalar.c	cxx_gt_to_ge	19	unit_exponent	1	if (fabs(data[n]) > largest)	at equality both forms assign or keep the same value
+src/scalar.c	cxx_lt_to_le	19	xtract_f0	1	else if (input[n] < -threshold_centre)	a value at the clipping level gives +0 either way
+src/scalar.c	cxx_gt_to_ge	13	xtract_flatness	1	if (*result > 1.0)	at equality the clamp assigns the value already there
+src/scalar.c	cxx_gt_to_ge	13	xtract_spectral_entropy	1	if (*result > 1.0)	at equality the clamp assigns the value already there
+src/scalar.c	cxx_sub_to_add	29	xtract_attack_time	1	for (stop = start; stop < N - 1 && data[stop] < args[2] * peak; stop++)	bounds the scan for the model checker: a fraction of a positive maximum is at most the maximum, so the scan stops by the maximum
+src/scalar.c	cxx_gt_to_ge	31	wavelet_extrema	1	if ((x[j] <= mean && x[j - 1] > mean) || (x[j] >= mean && x[j - 1] < mean))	differs only when the previous value is the mean, and recording is already enabled then
+src/scalar.c	cxx_lt_to_le	13	xtract_spectral_entropy	1	if (*result < 0.0)	at equality the clamp assigns the value already there
+src/sort.c	cxx_gt_to_ge	23	xtract_sort_ascending	1	for (n = count - 1; n > 0; n--)	the extra pass at n = 0 swaps element 0 with itself
+src/sort.c	cxx_le_to_lt	19	sift_down	1	if (values[child] <= moved)	differs only for equal values, whose order cannot change the sorted array
+src/sort.c	cxx_lt_to_le	36	larger_child	1	return right < end && values[left] < values[right] ? right : left;	differs only for equal values, whose order cannot change the sorted array
+src/stateful.c	cxx_gt_to_ge	30	xtract_last_n_state_new	1	if (capacity < 1 || capacity > XTRACT_MAX_LENGTH)	at XTRACT_MAX_LENGTH the ring buffer of that many doubles cannot be allocated, so the call fails either way
+src/vector.c	cxx_gt_to_ge	11	log_covariance_determinant	1	if (!(sxx > 0.0 && syy > 0.0))	a variance of 0 gives a correlation of NaN and a result of minus infinity either way
+src/vector.c	cxx_gt_to_ge	35	cepstral_coefficients	1	temp = xtract_scratch_take(ctx, N > f->n_filters ? N : f->n_filters, (size_t)f->n_filters);	at equality both forms assign or keep the same value
+src/vector.c	cxx_gt_to_ge	29	log_covariance_determinant	1	if (!(one_minus_rho_squared > 4.0 * (count + 2) * DBL_EPSILON))	differs only for a value exactly at the rounding threshold, which has no meaning of its own
+src/vector.c	cxx_gt_to_ge	34	xtract_lpcc	1	if (cep_length < 1 || cep_length > XTRACT_MAX_LENGTH)	a length of XTRACT_MAX_LENGTH needs a result of that many doubles, the boundary value needs an allocation of that many doubles, which fails, so the call fails either way
+src/vector.c	cxx_lt_to_le	14	spacing_towards	1	if ((towards < freqs[n] && n > 0) || n + 1 == M)	a frequency equal to the element's is at distance 0 and accepted on either side
+src/vector.c	cxx_gt_to_ge	33	xtract_mmbses	1	if (count > 0 && result[filter] > largest)	at equality both forms assign or keep the same value
+src/vector.c	cxx_lt_to_le	49	moving_extremum	1	if (largest ? data[back] > data[n] : data[back] < data[n])	a tie keeps another index of the same value
+src/vector.c	cxx_gt_to_ge	26	moving_extremum	1	if (largest ? data[back] > data[n] : data[back] < data[n])	a tie keeps another index of the same value
+src/vector.c	cxx_gt_to_ge	83	xtract_spectral_contrast	1	if (!xtract_whole_length(((const double *)argv)[0], &bands) || bands < 1 || bands > XTRACT_MAX_LENGTH ||	a band count of XTRACT_MAX_LENGTH needs a result of more doubles than that, the boundary value needs an allocation of that many doubles, which fails, so the call fails either way
+src/vector.c	cxx_ge_to_gt	16	xtract_quantise	1	else if (value >= upper)	a value at the upper edge goes to the top level either way
+src/vector.c	cxx_gt_to_ge	19	xtract_log_spectrum	1	result[n] = power > lowest ? 1.0 + log(power) / span : 0.0;	a power at the lowest level gives 1 + log(lowest) / -log(lowest), which is 0
+src/vector.c	cxx_gt_to_ge	15	xtract_chroma	1	if (result[n] > largest)	at equality both forms assign or keep the same value
+src/vector.c	cxx_gt_to_ge	13	xtract_peak_spectrum	1	if (data[n] > max)	at equality both forms assign or keep the same value
+src/vector.c	cxx_gt_to_ge	41	log_filterbank_energies	1	const double logarithm = result[filter] > 0.0 ? log(result[filter]) : log_lowest;	a value of 0 gives log(0), minus infinity, which is then floored to the lowest level
+src/vector.c	cxx_gt_to_ge	20	log_filterbank_energies	1	if (result[filter] > largest)	at equality both forms assign or keep the same value
+src/vector.c	cxx_lt_to_le	10	xtract_harmonic_spectrum	1	if (peak < 0 || amplitude > peak_amplitude)	a peak is never element 0, so the extra case does not arise
+src/vector.c	cxx_gt_to_ge	26	xtract_histogram	1	if (levels < 1 || levels > XTRACT_MAX_LENGTH)	a level count of XTRACT_MAX_LENGTH needs a result of that many doubles, the boundary value needs an allocation of that many doubles, which fails, so the call fails either way
+src/vector.c	cxx_ge_to_gt	31	write_harmonic	1	const ptrdiff_t chosen = peak >= 0 ? peak : nearest;	a peak is never element 0, so the extra case does not arise
+src/vector.c	cxx_gt_to_ge	28	log_filterbank_energies	1	result[filter] = logarithm > log_lowest ? logarithm : log_lowest;	at equality both forms assign or keep the same value
+src/vector.c	cxx_lt_to_le	14	xtract_amdf	1	temp = (temp < 0 ? -temp : temp);	the extra case negates a 0, and adding -0 gives the same sum
+src/vector.c	cxx_gt_to_ge	24	log_covariance_determinant	1	if (!(sxx > 0.0 && syy > 0.0))	a variance of 0 gives a correlation of NaN and a result of minus infinity either way
+src/vector.c	cxx_ge_to_gt	11	xtract_subbands	1	if (lower >= N || bw > N - lower)	a lower edge of N leaves no room for a band of width above 0, which is refused either way
+src/vector.c	cxx_lt_to_le	14	xtract_spectral_contrast	1	if (averaged < 1)	an average count of 1 is set to 1
+src/vector.c	cxx_lt_to_le	50	measure_element	1	*frequency += p * spacing_towards(freqs, n, M, p < 0.0 ? freqs[n - 1] : freqs[n + 1]);	an offset of 0 moves the frequency by 0 either way
+src/vector.c	cxx_gt_to_ge	11	xtract_quantise	1	if (level > top)	at equality the clamp assigns the value already there
+src/vector.c	cxx_gt_to_ge	58	xtract_subbands	1	if (!is_subband_feature(args[0]) || nbands < 1 || nbands > XTRACT_MAX_LENGTH || start < 0 || start >= N)	a band count of XTRACT_MAX_LENGTH needs a result of that many doubles, the boundary value needs an allocation of that many doubles, which fails, so the call fails either way
+src/vector.c	cxx_lt_to_le	56	xtract_mmbses	1	result[filter] = gaussian_term + 0.5 * (result[filter] < lowest ? lowest : result[filter]);	at equality both forms assign or keep the same value
+src/window.c	cxx_mul_to_div	32	bessel_i0	1	for (k = 1; term > DBL_EPSILON * sum; k++)	changes only how many converged terms of the series are added, which moves the window by rounding
+src/window.c	cxx_gt_to_ge	18	bessel_i0	1	for (k = 1; term > DBL_EPSILON * sum; k++)	changes only how many converged terms of the series are added, which moves the window by rounding
+src/xtract_macros_private.h	cxx_ge_to_gt	13	xtract_whole_length	1	if (!(value >= (double)PTRDIFF_MIN && value < -(double)PTRDIFF_MIN) || value != (double)(ptrdiff_t)value)	PTRDIFF_MIN is refused as a length by every builder either way

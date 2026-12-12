@@ -150,21 +150,35 @@ endif()
 # mutant that reads past an array fails the tests.
 if(XTRACT_MUTATION_PLUGIN)
     set(XTRACT_MULL_RUNNER mull-runner-18 CACHE STRING "Mull runner executable")
-    set(XTRACT_MUTATION_THRESHOLD 84 CACHE STRING "Minimum mutation score out of 100")
     set(XTRACT_MUTATION_WORKERS 4 CACHE STRING "Mutants the runner tests in parallel")
     # The runner starts with PATH as its whole environment: the instrumented
     # library reads the environment on every call of a mutated function, so
     # the tests slow down with the number of variables in it. A mutant is
     # tested only to the first test that fails, since no later test can change
     # whether it is killed; the run without a mutant takes every test, and the
-    # timeout is for that run
+    # timeout is for that run. Every mutant that survives must be in the list
+    # of equivalent mutants, and a run over every line must find every entry.
+    # The runner's own score threshold is 100 unless it is given one, which
+    # would fail every run with an equivalent mutant
+    if(XTRACT_MUTATION_DIFF_REF)
+        set(XTRACT_MUTATION_COMPLETE OFF)
+    else()
+        set(XTRACT_MUTATION_COMPLETE ON)
+    endif()
     add_custom_target(mutation
+        COMMAND ${CMAKE_COMMAND} -E rm -f ${PROJECT_BINARY_DIR}/reports/mutation.json
         COMMAND env -i PATH=$ENV{PATH} MULL_CONFIG=${XTRACT_MULL_CONFIG} ${XTRACT_MULL_RUNNER}
             --reporters IDE --reporters Elements
             --report-dir ${PROJECT_BINARY_DIR}/reports --report-name mutation
             --workers ${XTRACT_MUTATION_WORKERS} --timeout 30000
-            --mutation-score-threshold ${XTRACT_MUTATION_THRESHOLD}
+            --mutation-score-threshold 0
             $<TARGET_FILE:xttest> --stop-at-first-failure
+        COMMAND ${CMAKE_COMMAND}
+            -DREPORT=${PROJECT_BINARY_DIR}/reports/mutation.json
+            -DLIST=${PROJECT_SOURCE_DIR}/tests/mutation_equivalents.tsv
+            -DSOURCE_DIR=${PROJECT_SOURCE_DIR}
+            -DCOMPLETE=${XTRACT_MUTATION_COMPLETE}
+            -P ${PROJECT_SOURCE_DIR}/cmake/mutation_survivors.cmake
         WORKING_DIRECTORY ${PROJECT_SOURCE_DIR}
         DEPENDS xttest
         USES_TERMINAL
