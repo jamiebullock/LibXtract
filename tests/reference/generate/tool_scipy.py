@@ -9,8 +9,7 @@ series.py writes, to tests/reference/values/tool_scipy.json.
 usage: tool_scipy.py
 """
 
-from decimal import Decimal, localcontext
-from fractions import Fraction
+from decimal import Decimal
 
 import numpy as np
 import scipy
@@ -39,27 +38,12 @@ COHERENCE_REASON = ("measured at most 5.8e-11 on macOS and on Linux: in the bins
 WEIGHTS = [0.1, 0.5]
 
 
-def exact_entropy(values):
-    """The spectral entropy of the doubles, in rational arithmetic with
-    logarithms to 60 digits."""
-    positive = [Fraction(float(value)) for value in values if value > 0]
-    total = sum(positive, Fraction(0))
-    with localcontext() as context:
-        context.prec = 60
-        entropy = Decimal(0)
-        for value in positive:
-            share = Decimal((value / total).numerator) / Decimal((value / total).denominator)
-            entropy -= share * share.ln()
-        return entropy / Decimal(len(values)).ln()
-
-
 def entropy_tolerance(values, result):
     """The distance of SciPy's value from the exact entropy, relatively,
     rounded up to a power of ten and at least 1e-12, and the reason."""
-    exact = exact_entropy(values)
+    exact = tools.exact_entropy(values)
     return tools.exact_tolerance(
-        "SciPy", float(abs(Decimal(result) - exact) / exact),
-        "the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits",
+        "SciPy", float(abs(Decimal(result) - exact) / exact), tools.EXACT_ENTROPY,
         "one bin holds nearly all the power, and SciPy rounds its share to a double before taking its logarithm")
 
 

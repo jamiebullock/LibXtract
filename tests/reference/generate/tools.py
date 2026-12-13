@@ -16,6 +16,8 @@ it has no record.
 
 import json
 import math
+from decimal import Decimal, localcontext
+from fractions import Fraction
 import pathlib
 import platform
 
@@ -42,6 +44,23 @@ def exact_tolerance(tool, distance, exact, cause):
     if distance <= SAME_FORM:
         return SAME_FORM, reason
     return 10.0 ** math.ceil(math.log10(distance)), f"{reason}: {cause}"
+
+
+EXACT_ENTROPY = "the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits"
+
+
+def exact_entropy(values):
+    """The spectral entropy of the doubles, in rational arithmetic with
+    logarithms to 60 digits."""
+    positive = [Fraction(float(value)) for value in values if value > 0]
+    total = sum(positive, Fraction(0))
+    with localcontext() as context:
+        context.prec = 60
+        entropy = Decimal(0)
+        for value in positive:
+            share = Decimal((value / total).numerator) / Decimal((value / total).denominator)
+            entropy -= share * share.ln()
+        return entropy / Decimal(len(values)).ln()
 
 
 def series(name):

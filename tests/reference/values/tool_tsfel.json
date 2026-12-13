@@ -1,0 +1,1317 @@
+{
+  "source": {
+    "name": "tsfel",
+    "version": "tsfel 0.3.0, numpy 2.5.5, under Python 3.12.16",
+    "url": "https://github.com/fraunhoferportugal/tsfel",
+    "licence": "BSD-3-Clause",
+    "how": "each expected value is the result of the call its record gives, on the stored series and arguments of the record; written by tests/reference/generate/tool_tsfel.py",
+    "level": 1
+  },
+  "records": [
+    {
+      "feature": "average_deviation",
+      "data": "white_noise_1024",
+      "arguments": {
+        "mean": -0.00027122663068754283
+      },
+      "expected": [
+        0.8257012916506437
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.mean_abs_deviation(x)"
+    },
+    {
+      "feature": "median_absolute_deviation",
+      "data": "white_noise_1024",
+      "arguments": {
+        "median": 0.0023884358599889615
+      },
+      "expected": [
+        0.7014595890993686
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.median_abs_deviation(x)"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "white_noise_1024",
+      "expected": [
+        1.0220093070957252
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.rms(x)"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "white_noise_1024",
+      "arguments": {
+        "k_max": 101
+      },
+      "expected": [
+        1.9938479257762265
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.higuchi_fractal_dimension(x)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.20440185422117865
+      },
+      "expected": [
+        2.2660806873349926
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.sample_entropy(x, 2, 0.2 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.15330139066588397
+      },
+      "expected": [
+        2.0493891966134337
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.sample_entropy(x, 3, 0.15 * np.std(x))"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "tsfel_magnitudes_and_frequencies_of_white_noise_1024",
+      "expected": [
+        11014.412144992835
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_centroid(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "tsfel_magnitudes_and_frequencies_of_white_noise_1024",
+      "arguments": {
+        "mean": 11014.412144992835,
+        "standard_deviation": 6388.848275209338
+      },
+      "expected": [
+        -0.02399231483427359
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_skewness(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "spectral_slope",
+      "data": "tsfel_magnitudes_and_frequencies_of_white_noise_1024",
+      "expected": [
+        -5.074129192859486e-10
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_slope(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "rolloff",
+      "data": "tsfel_magnitudes_of_white_noise_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        20930.2734375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of tsfel's bins, chosen by a running sum of the magnitudes that reaches the same bin"
+      },
+      "call": "tsfel.spectral_roll_off(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "average_deviation",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "mean": -0.45057602744988473
+      },
+      "expected": [
+        1.8928124249439853
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.mean_abs_deviation(x)"
+    },
+    {
+      "feature": "median_absolute_deviation",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "median": -0.5164874132108619
+      },
+      "expected": [
+        1.5352287366358224
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.median_abs_deviation(x)"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "autoregressive_1024",
+      "expected": [
+        2.454077623804913
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.rms(x)"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "k_max": 101
+      },
+      "expected": [
+        1.8159116579066883
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.higuchi_fractal_dimension(x)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.4824718946072382
+      },
+      "expected": [
+        1.344834721715489
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.sample_entropy(x, 2, 0.2 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.3618539209554286
+      },
+      "expected": [
+        1.5958630433430316
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.sample_entropy(x, 3, 0.15 * np.std(x))"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "tsfel_magnitudes_and_frequencies_of_autoregressive_1024",
+      "expected": [
+        5607.7851251356415
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_centroid(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "tsfel_magnitudes_and_frequencies_of_autoregressive_1024",
+      "arguments": {
+        "mean": 5607.7851251356415,
+        "standard_deviation": 6048.181451878426
+      },
+      "expected": [
+        1.121778375042297
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_skewness(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "spectral_slope",
+      "data": "tsfel_magnitudes_and_frequencies_of_autoregressive_1024",
+      "expected": [
+        -2.5961489009756224e-07
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_slope(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "rolloff",
+      "data": "tsfel_magnitudes_of_autoregressive_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        18820.01953125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of tsfel's bins, chosen by a running sum of the magnitudes that reaches the same bin"
+      },
+      "call": "tsfel.spectral_roll_off(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "average_deviation",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "mean": 8.091535037942077e-05
+      },
+      "expected": [
+        0.6900090207408863
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.mean_abs_deviation(x)"
+    },
+    {
+      "feature": "median_absolute_deviation",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "median": -0.005128799193011643
+      },
+      "expected": [
+        0.6368969683734205
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.median_abs_deviation(x)"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "sines_on_and_between_bins_1024",
+      "expected": [
+        0.813295722781129
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.rms(x)"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "k_max": 101
+      },
+      "expected": [
+        1.8545628573016535
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.higuchi_fractal_dimension(x)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.16265914375119342
+      },
+      "expected": [
+        0.7010270325636131
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.sample_entropy(x, 2, 0.2 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.12199435781339506
+      },
+      "expected": [
+        0.8437073936969153
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.sample_entropy(x, 3, 0.15 * np.std(x))"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "tsfel_magnitudes_and_frequencies_of_sines_on_and_between_bins_1024",
+      "expected": [
+        3335.5457659475633
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_centroid(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "tsfel_magnitudes_and_frequencies_of_sines_on_and_between_bins_1024",
+      "arguments": {
+        "mean": 3335.5457659475633,
+        "standard_deviation": 3611.219277894346
+      },
+      "expected": [
+        1.8487956266896481
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_skewness(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "spectral_slope",
+      "data": "tsfel_magnitudes_and_frequencies_of_sines_on_and_between_bins_1024",
+      "expected": [
+        -3.685098084527695e-07
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_slope(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "rolloff",
+      "data": "tsfel_magnitudes_of_sines_on_and_between_bins_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        9216.2109375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of tsfel's bins, chosen by a running sum of the magnitudes that reaches the same bin"
+      },
+      "call": "tsfel.spectral_roll_off(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "average_deviation",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "mean": 0.022698034250896587
+      },
+      "expected": [
+        0.7600222982706608
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.mean_abs_deviation(x)"
+    },
+    {
+      "feature": "median_absolute_deviation",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "median": 0.003731684560595071
+      },
+      "expected": [
+        0.7827963935835944
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.median_abs_deviation(x)"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "harmonic_tone_1024",
+      "expected": [
+        0.8841540855305636
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.rms(x)"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "k_max": 101
+      },
+      "expected": [
+        1.2433799168339343
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.higuchi_fractal_dimension(x)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.1767725370301091
+      },
+      "expected": [
+        0.09436430858860034
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.sample_entropy(x, 2, 0.2 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.13257940277258182
+      },
+      "expected": [
+        0.0848564273556865
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.sample_entropy(x, 3, 0.15 * np.std(x))"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "tsfel_magnitudes_and_frequencies_of_harmonic_tone_1024",
+      "expected": [
+        1389.62516094252
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_centroid(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "tsfel_magnitudes_and_frequencies_of_harmonic_tone_1024",
+      "arguments": {
+        "mean": 1389.62516094252,
+        "standard_deviation": 2977.080776286338
+      },
+      "expected": [
+        4.706462619863601
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_skewness(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "spectral_slope",
+      "data": "tsfel_magnitudes_and_frequencies_of_harmonic_tone_1024",
+      "expected": [
+        -4.617662096989201e-07
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_slope(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "rolloff",
+      "data": "tsfel_magnitudes_of_harmonic_tone_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        4866.50390625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of tsfel's bins, chosen by a running sum of the magnitudes that reaches the same bin"
+      },
+      "call": "tsfel.spectral_roll_off(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "average_deviation",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "mean": 0.6074710807317922
+      },
+      "expected": [
+        0.4767914442112176
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.mean_abs_deviation(x)"
+    },
+    {
+      "feature": "median_absolute_deviation",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "median": 0.9529233610363901
+      },
+      "expected": [
+        0.09523521254279488
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.median_abs_deviation(x)"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "noisy_step_1024",
+      "expected": [
+        0.7811905529713284
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.rms(x)"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "k_max": 101
+      },
+      "expected": [
+        1.7055532271011464
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.higuchi_fractal_dimension(x)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.09823188201927077
+      },
+      "expected": [
+        0.184925726311297
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.sample_entropy(x, 2, 0.2 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.07367391151445307
+      },
+      "expected": [
+        0.3656331126062028
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.sample_entropy(x, 3, 0.15 * np.std(x))"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "tsfel_magnitudes_and_frequencies_of_noisy_step_1024",
+      "expected": [
+        3981.9477448329453
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_centroid(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "tsfel_magnitudes_and_frequencies_of_noisy_step_1024",
+      "arguments": {
+        "mean": 3981.9477448329453,
+        "standard_deviation": 6265.052886726557
+      },
+      "expected": [
+        1.5273722315872873
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_skewness(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "spectral_slope",
+      "data": "tsfel_magnitudes_and_frequencies_of_noisy_step_1024",
+      "expected": [
+        -3.3753160607688966e-07
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_slope(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "rolloff",
+      "data": "tsfel_magnitudes_of_noisy_step_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        18820.01953125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of tsfel's bins, chosen by a running sum of the magnitudes that reaches the same bin"
+      },
+      "call": "tsfel.spectral_roll_off(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "average_deviation",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "mean": 0.000962418595915771
+      },
+      "expected": [
+        0.008810037476180973
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.mean_abs_deviation(x)"
+    },
+    {
+      "feature": "median_absolute_deviation",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "median": -0.0003068661329013766
+      },
+      "expected": [
+        0.006640753355560209
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.median_abs_deviation(x)"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "noisy_spike_1024",
+      "expected": [
+        0.03248922021208816
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.rms(x)"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "k_max": 101
+      },
+      "expected": [
+        1.9962650889880307
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.higuchi_fractal_dimension(x)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.006494992472469212
+      },
+      "expected": [
+        1.0070822299518107
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.sample_entropy(x, 2, 0.2 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.004871244354351908
+      },
+      "expected": [
+        1.3024923931449246
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.sample_entropy(x, 3, 0.15 * np.std(x))"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "tsfel_magnitudes_and_frequencies_of_noisy_spike_1024",
+      "expected": [
+        11034.058379450726
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_centroid(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "tsfel_magnitudes_and_frequencies_of_noisy_spike_1024",
+      "arguments": {
+        "mean": 11034.058379450726,
+        "standard_deviation": 6316.775608236973
+      },
+      "expected": [
+        -0.011785422157712862
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_skewness(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "spectral_slope",
+      "data": "tsfel_magnitudes_and_frequencies_of_noisy_spike_1024",
+      "expected": [
+        4.341142524130917e-10
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_slope(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "rolloff",
+      "data": "tsfel_magnitudes_of_noisy_spike_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        20844.140625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of tsfel's bins, chosen by a running sum of the magnitudes that reaches the same bin"
+      },
+      "call": "tsfel.spectral_roll_off(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "average_deviation",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "mean": 10000000.032000344
+      },
+      "expected": [
+        0.8189070328935486
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.mean_abs_deviation(x)"
+    },
+    {
+      "feature": "median_absolute_deviation",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "median": 10000000.0302603
+      },
+      "expected": [
+        0.6870075641199946
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.median_abs_deviation(x)"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "expected": [
+        10000000.032000398
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.rms(x)"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "k_max": 101
+      },
+      "expected": [
+        1.9958953993397264
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.higuchi_fractal_dimension(x)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.20634767879661584
+      },
+      "expected": [
+        2.113566548721238
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.sample_entropy(x, 2, 0.2 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.15476075909746187
+      },
+      "expected": [
+        2.316769727986002
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.sample_entropy(x, 3, 0.15 * np.std(x))"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "tsfel_magnitudes_and_frequencies_of_noise_on_an_offset_of_1e7_1024",
+      "expected": [
+        0.016002311033578853
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_centroid(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "tsfel_magnitudes_and_frequencies_of_noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "mean": 0.016002311033578853,
+        "standard_deviation": 15.307042488714252
+      },
+      "expected": [
+        1077.5433168450074
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_skewness(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "spectral_slope",
+      "data": "tsfel_magnitudes_and_frequencies_of_noise_on_an_offset_of_1e7_1024",
+      "expected": [
+        -5.283619119795524e-07
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_slope(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "rolloff",
+      "data": "tsfel_magnitudes_of_noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of tsfel's bins, chosen by a running sum of the magnitudes that reaches the same bin"
+      },
+      "call": "tsfel.spectral_roll_off(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "average_deviation",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "mean": 0.9948243483750289
+      },
+      "expected": [
+        1.0032969096989737
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.mean_abs_deviation(x)"
+    },
+    {
+      "feature": "median_absolute_deviation",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "median": 1.0145903687050264
+      },
+      "expected": [
+        0.9972722714279201
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.median_abs_deviation(x)"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "noisy_ramp_1024",
+      "expected": [
+        1.528606856587407
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.rms(x)"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "k_max": 101
+      },
+      "expected": [
+        1.6085666729002595
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.higuchi_fractal_dimension(x)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.2321175079899173
+      },
+      "expected": [
+        0.28919016456558
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.sample_entropy(x, 2, 0.2 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.17408813099243794
+      },
+      "expected": [
+        0.36707389678516295
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.sample_entropy(x, 3, 0.15 * np.std(x))"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "tsfel_magnitudes_and_frequencies_of_noisy_ramp_1024",
+      "expected": [
+        3828.4612730678336
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_centroid(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "tsfel_magnitudes_and_frequencies_of_noisy_ramp_1024",
+      "arguments": {
+        "mean": 3828.4612730678336,
+        "standard_deviation": 5938.013812360386
+      },
+      "expected": [
+        1.6009467452800368
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_skewness(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "spectral_slope",
+      "data": "tsfel_magnitudes_and_frequencies_of_noisy_ramp_1024",
+      "expected": [
+        -3.4488729980867263e-07
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_slope(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "rolloff",
+      "data": "tsfel_magnitudes_of_noisy_ramp_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        18389.35546875
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of tsfel's bins, chosen by a running sum of the magnitudes that reaches the same bin"
+      },
+      "call": "tsfel.spectral_roll_off(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "average_deviation",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "mean": 0.2429422538456898
+      },
+      "expected": [
+        0.21874901079412323
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.mean_abs_deviation(x)"
+    },
+    {
+      "feature": "median_absolute_deviation",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "median": 0.12016756387105307
+      },
+      "expected": [
+        0.10111227450171995
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.median_abs_deviation(x)"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "noisy_envelope_1024",
+      "expected": [
+        0.36224793835402386
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.rms(x)"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "k_max": 101
+      },
+      "expected": [
+        1.2038578429505353
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.higuchi_fractal_dimension(x)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.05374109419731499
+      },
+      "expected": [
+        0.017717467024794965
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.sample_entropy(x, 2, 0.2 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.04030582064798624
+      },
+      "expected": [
+        0.017936457310752503
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.sample_entropy(x, 3, 0.15 * np.std(x))"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "tsfel_magnitudes_and_frequencies_of_noisy_envelope_1024",
+      "expected": [
+        1522.8528977107308
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_centroid(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "tsfel_magnitudes_and_frequencies_of_noisy_envelope_1024",
+      "arguments": {
+        "mean": 1522.8528977107308,
+        "standard_deviation": 4266.995260840993
+      },
+      "expected": [
+        3.1641632409611216
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_skewness(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "spectral_slope",
+      "data": "tsfel_magnitudes_and_frequencies_of_noisy_envelope_1024",
+      "expected": [
+        -4.553813966468272e-07
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "tsfel.spectral_slope(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    },
+    {
+      "feature": "rolloff",
+      "data": "tsfel_magnitudes_of_noisy_envelope_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        13565.91796875
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of tsfel's bins, chosen by a running sum of the magnitudes that reaches the same bin"
+      },
+      "call": "tsfel.spectral_roll_off(x, 44100) on x, the signal whose calc_fft(x, 44100) the data is"
+    }
+  ]
+}

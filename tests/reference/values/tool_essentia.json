@@ -1,0 +1,4583 @@
+{
+  "source": {
+    "name": "Essentia",
+    "version": "essentia 2.1b6.dev1389, numpy 2.5.5, under Python 3.12.16",
+    "url": "https://essentia.upf.edu",
+    "licence": "AGPL-3.0-only",
+    "how": "each expected value is the result of the call its record gives, on the stored series and arguments of the record; written by tests/reference/generate/tool_essentia.py",
+    "level": 1
+  },
+  "records": [
+    {
+      "feature": "mean",
+      "data": "white_noise_1024",
+      "expected": [
+        -0.00027120509184896946
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 8.7e-05: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Mean()(x) on x in single precision"
+    },
+    {
+      "feature": "median",
+      "data": "white_noise_1024",
+      "expected": [
+        0.0023884358815848827
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 1.1e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Median()(x) on x in single precision"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "white_noise_1024",
+      "expected": [
+        1.0220093727111816
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 4.3e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.RMS()(x) on x in single precision"
+    },
+    {
+      "feature": "skewness",
+      "data": "white_noise_1024",
+      "arguments": {
+        "mean": -0.00027122663068754283,
+        "standard_deviation": 1.0220092711058932
+      },
+      "expected": [
+        0.07336722314357758
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 1.2e-05: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(mode='sample')(x))[1] on x in single precision"
+    },
+    {
+      "feature": "kurtosis",
+      "data": "white_noise_1024",
+      "arguments": {
+        "mean": -0.00027122663068754283,
+        "standard_deviation": 1.0220092711058932
+      },
+      "expected": [
+        -0.23850703239440918
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.6e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(mode='sample')(x))[2] on x in single precision"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_white_noise_1024",
+      "expected": [
+        10996.73046875
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_mean",
+      "data": "magnitudes_of_white_noise_1024",
+      "expected": [
+        10996.73046875
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_variance",
+      "data": "magnitudes_of_white_noise_1024",
+      "arguments": {
+        "mean": 10996.728012926627
+      },
+      "expected": [
+        40687324.0
+      ],
+      "tolerance": {
+        "relative": 1e-07,
+        "reason": "measured at most 5.3e-08: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[0] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "magnitudes_of_white_noise_1024",
+      "arguments": {
+        "mean": 10996.728012926627,
+        "standard_deviation": 6378.661548243659
+      },
+      "expected": [
+        -0.02412712574005127
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 1.4e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[1] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_kurtosis",
+      "data": "magnitudes_of_white_noise_1024",
+      "arguments": {
+        "mean": 10996.728012926627,
+        "standard_deviation": 6378.661548243659
+      },
+      "expected": [
+        -1.1959019899368286
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[2] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "tristimulus_1",
+      "data": "magnitudes_of_white_noise_1024",
+      "expected": [
+        1.8595983419800177e-05
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.5e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[0] in single precision"
+    },
+    {
+      "feature": "tristimulus_2",
+      "data": "magnitudes_of_white_noise_1024",
+      "expected": [
+        0.006621964275836945
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.5e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[1] in single precision"
+    },
+    {
+      "feature": "tristimulus_3",
+      "data": "magnitudes_of_white_noise_1024",
+      "expected": [
+        0.9933595061302185
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[2] in single precision"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_white_noise_1024",
+      "expected": [
+        0.5813722014427185
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 8.7e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Flatness()(x) in single precision"
+    },
+    {
+      "feature": "histogram",
+      "data": "white_noise_1024_quantised_to_8_levels",
+      "arguments": {
+        "levels": 8
+      },
+      "expected": [
+        0.00390625,
+        0.03515625,
+        0.123046875,
+        0.267578125,
+        0.283203125,
+        0.181640625,
+        0.08984375,
+        0.015625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a count divided by the length of the data, a power of two, exact in single precision"
+      },
+      "call": "essentia.standard.Histogram(normalize='unit_sum', minValue=0, maxValue=8, numberBins=8)(x)[0] in single precision"
+    },
+    {
+      "feature": "histogram",
+      "data": "white_noise_1024_quantised_to_256_levels",
+      "arguments": {
+        "levels": 256
+      },
+      "expected": [
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0029296875,
+        0.0,
+        0.001953125,
+        0.001953125,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.001953125,
+        0.0009765625,
+        0.0,
+        0.0009765625,
+        0.0048828125,
+        0.00390625,
+        0.001953125,
+        0.0009765625,
+        0.0029296875,
+        0.0029296875,
+        0.001953125,
+        0.0,
+        0.0009765625,
+        0.005859375,
+        0.0009765625,
+        0.0029296875,
+        0.0009765625,
+        0.001953125,
+        0.0009765625,
+        0.001953125,
+        0.0048828125,
+        0.001953125,
+        0.00390625,
+        0.005859375,
+        0.0048828125,
+        0.00390625,
+        0.00390625,
+        0.0029296875,
+        0.00390625,
+        0.0009765625,
+        0.005859375,
+        0.0009765625,
+        0.001953125,
+        0.0029296875,
+        0.0087890625,
+        0.001953125,
+        0.0107421875,
+        0.005859375,
+        0.0048828125,
+        0.005859375,
+        0.0048828125,
+        0.0068359375,
+        0.001953125,
+        0.005859375,
+        0.0048828125,
+        0.0087890625,
+        0.0078125,
+        0.0078125,
+        0.0078125,
+        0.0078125,
+        0.0078125,
+        0.0068359375,
+        0.0068359375,
+        0.0126953125,
+        0.009765625,
+        0.0087890625,
+        0.0078125,
+        0.0107421875,
+        0.01171875,
+        0.0087890625,
+        0.0087890625,
+        0.00390625,
+        0.005859375,
+        0.0078125,
+        0.01171875,
+        0.009765625,
+        0.015625,
+        0.0048828125,
+        0.01171875,
+        0.0078125,
+        0.0048828125,
+        0.0048828125,
+        0.009765625,
+        0.0107421875,
+        0.005859375,
+        0.0068359375,
+        0.005859375,
+        0.0078125,
+        0.0126953125,
+        0.0107421875,
+        0.009765625,
+        0.0087890625,
+        0.0087890625,
+        0.00390625,
+        0.005859375,
+        0.0078125,
+        0.0107421875,
+        0.01171875,
+        0.0166015625,
+        0.0087890625,
+        0.005859375,
+        0.0078125,
+        0.0107421875,
+        0.0126953125,
+        0.00390625,
+        0.009765625,
+        0.0087890625,
+        0.0048828125,
+        0.0107421875,
+        0.0078125,
+        0.0126953125,
+        0.009765625,
+        0.0107421875,
+        0.0078125,
+        0.005859375,
+        0.0078125,
+        0.0087890625,
+        0.0068359375,
+        0.0068359375,
+        0.013671875,
+        0.0087890625,
+        0.0107421875,
+        0.0048828125,
+        0.005859375,
+        0.0048828125,
+        0.0107421875,
+        0.0068359375,
+        0.00390625,
+        0.005859375,
+        0.0078125,
+        0.0068359375,
+        0.0068359375,
+        0.00390625,
+        0.0048828125,
+        0.0068359375,
+        0.0087890625,
+        0.00390625,
+        0.0009765625,
+        0.005859375,
+        0.0048828125,
+        0.0029296875,
+        0.0068359375,
+        0.005859375,
+        0.0029296875,
+        0.0029296875,
+        0.0029296875,
+        0.005859375,
+        0.001953125,
+        0.001953125,
+        0.0029296875,
+        0.005859375,
+        0.0009765625,
+        0.0029296875,
+        0.001953125,
+        0.00390625,
+        0.005859375,
+        0.005859375,
+        0.001953125,
+        0.0029296875,
+        0.001953125,
+        0.0029296875,
+        0.0029296875,
+        0.0029296875,
+        0.00390625,
+        0.0048828125,
+        0.00390625,
+        0.0009765625,
+        0.001953125,
+        0.0009765625,
+        0.00390625,
+        0.005859375,
+        0.001953125,
+        0.0048828125,
+        0.001953125,
+        0.0029296875,
+        0.0009765625,
+        0.0029296875,
+        0.001953125,
+        0.0009765625,
+        0.0,
+        0.001953125,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001953125,
+        0.0009765625,
+        0.0,
+        0.001953125,
+        0.0009765625,
+        0.0009765625,
+        0.001953125,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001953125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a count divided by the length of the data, a power of two, exact in single precision"
+      },
+      "call": "essentia.standard.Histogram(normalize='unit_sum', minValue=0, maxValue=256, numberBins=256)(x)[0] in single precision"
+    },
+    {
+      "feature": "mean",
+      "data": "autoregressive_1024",
+      "expected": [
+        -0.4505757689476013
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 8.7e-05: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Mean()(x) on x in single precision"
+    },
+    {
+      "feature": "median",
+      "data": "autoregressive_1024",
+      "expected": [
+        -0.5164874196052551
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 1.1e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Median()(x) on x in single precision"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "autoregressive_1024",
+      "expected": [
+        2.45407772064209
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 4.3e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.RMS()(x) on x in single precision"
+    },
+    {
+      "feature": "skewness",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "mean": -0.45057602744988473,
+        "standard_deviation": 2.412359473036191
+      },
+      "expected": [
+        0.13380277156829834
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 1.2e-05: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(mode='sample')(x))[1] on x in single precision"
+    },
+    {
+      "feature": "kurtosis",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "mean": -0.45057602744988473,
+        "standard_deviation": 2.412359473036191
+      },
+      "expected": [
+        0.2239682674407959
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.6e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(mode='sample')(x))[2] on x in single precision"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_autoregressive_1024",
+      "expected": [
+        5594.009765625
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_mean",
+      "data": "magnitudes_of_autoregressive_1024",
+      "expected": [
+        5594.009765625
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_variance",
+      "data": "magnitudes_of_autoregressive_1024",
+      "arguments": {
+        "mean": 5594.007972650592
+      },
+      "expected": [
+        36384432.0
+      ],
+      "tolerance": {
+        "relative": 1e-07,
+        "reason": "measured at most 5.3e-08: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[0] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "magnitudes_of_autoregressive_1024",
+      "arguments": {
+        "mean": 5594.007972650592,
+        "standard_deviation": 6031.951048730501
+      },
+      "expected": [
+        1.1216868162155151
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 1.4e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[1] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_kurtosis",
+      "data": "magnitudes_of_autoregressive_1024",
+      "arguments": {
+        "mean": 5594.007972650592,
+        "standard_deviation": 6031.951048730501
+      },
+      "expected": [
+        0.09843158721923828
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[2] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "tristimulus_1",
+      "data": "magnitudes_of_autoregressive_1024",
+      "expected": [
+        0.020824668928980827
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.5e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[0] in single precision"
+    },
+    {
+      "feature": "tristimulus_2",
+      "data": "magnitudes_of_autoregressive_1024",
+      "expected": [
+        0.048542022705078125
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.5e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[1] in single precision"
+    },
+    {
+      "feature": "tristimulus_3",
+      "data": "magnitudes_of_autoregressive_1024",
+      "expected": [
+        0.9306331872940063
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[2] in single precision"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_autoregressive_1024",
+      "expected": [
+        0.09921368956565857
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 8.7e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Flatness()(x) in single precision"
+    },
+    {
+      "feature": "histogram",
+      "data": "autoregressive_1024_quantised_to_8_levels",
+      "arguments": {
+        "levels": 8
+      },
+      "expected": [
+        0.0185546875,
+        0.0693359375,
+        0.1865234375,
+        0.3115234375,
+        0.25390625,
+        0.1162109375,
+        0.0322265625,
+        0.01171875
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a count divided by the length of the data, a power of two, exact in single precision"
+      },
+      "call": "essentia.standard.Histogram(normalize='unit_sum', minValue=0, maxValue=8, numberBins=8)(x)[0] in single precision"
+    },
+    {
+      "feature": "histogram",
+      "data": "autoregressive_1024_quantised_to_256_levels",
+      "arguments": {
+        "levels": 256
+      },
+      "expected": [
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0009765625,
+        0.0,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.001953125,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.001953125,
+        0.001953125,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0029296875,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.001953125,
+        0.0,
+        0.0009765625,
+        0.0029296875,
+        0.0009765625,
+        0.0029296875,
+        0.001953125,
+        0.0048828125,
+        0.001953125,
+        0.0048828125,
+        0.001953125,
+        0.00390625,
+        0.0009765625,
+        0.001953125,
+        0.0,
+        0.001953125,
+        0.0048828125,
+        0.0048828125,
+        0.0029296875,
+        0.0048828125,
+        0.001953125,
+        0.00390625,
+        0.001953125,
+        0.0048828125,
+        0.00390625,
+        0.0029296875,
+        0.0009765625,
+        0.0009765625,
+        0.001953125,
+        0.00390625,
+        0.0107421875,
+        0.0048828125,
+        0.005859375,
+        0.00390625,
+        0.005859375,
+        0.00390625,
+        0.00390625,
+        0.0068359375,
+        0.0048828125,
+        0.0029296875,
+        0.0048828125,
+        0.005859375,
+        0.0048828125,
+        0.009765625,
+        0.0078125,
+        0.0068359375,
+        0.0068359375,
+        0.009765625,
+        0.0068359375,
+        0.0087890625,
+        0.0087890625,
+        0.0029296875,
+        0.00390625,
+        0.0078125,
+        0.01171875,
+        0.0107421875,
+        0.009765625,
+        0.0048828125,
+        0.0087890625,
+        0.00390625,
+        0.0087890625,
+        0.0078125,
+        0.0107421875,
+        0.0087890625,
+        0.0087890625,
+        0.0087890625,
+        0.013671875,
+        0.0048828125,
+        0.0146484375,
+        0.0068359375,
+        0.0126953125,
+        0.005859375,
+        0.0146484375,
+        0.0107421875,
+        0.0126953125,
+        0.009765625,
+        0.0087890625,
+        0.013671875,
+        0.0107421875,
+        0.0107421875,
+        0.0078125,
+        0.015625,
+        0.0068359375,
+        0.0087890625,
+        0.0146484375,
+        0.0048828125,
+        0.0087890625,
+        0.0126953125,
+        0.01171875,
+        0.0107421875,
+        0.01171875,
+        0.0078125,
+        0.0068359375,
+        0.0048828125,
+        0.0087890625,
+        0.005859375,
+        0.0029296875,
+        0.0078125,
+        0.0087890625,
+        0.0126953125,
+        0.01171875,
+        0.0087890625,
+        0.0126953125,
+        0.0146484375,
+        0.0048828125,
+        0.005859375,
+        0.00390625,
+        0.009765625,
+        0.0078125,
+        0.0068359375,
+        0.0087890625,
+        0.005859375,
+        0.0087890625,
+        0.0048828125,
+        0.005859375,
+        0.0078125,
+        0.0107421875,
+        0.00390625,
+        0.0048828125,
+        0.0048828125,
+        0.0029296875,
+        0.0078125,
+        0.005859375,
+        0.005859375,
+        0.0029296875,
+        0.00390625,
+        0.0048828125,
+        0.0048828125,
+        0.005859375,
+        0.0048828125,
+        0.0048828125,
+        0.0078125,
+        0.001953125,
+        0.001953125,
+        0.0048828125,
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.0029296875,
+        0.001953125,
+        0.001953125,
+        0.0029296875,
+        0.001953125,
+        0.00390625,
+        0.0009765625,
+        0.0029296875,
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.0029296875,
+        0.0029296875,
+        0.001953125,
+        0.001953125,
+        0.0029296875,
+        0.0,
+        0.0029296875,
+        0.0,
+        0.001953125,
+        0.0,
+        0.0009765625,
+        0.0029296875,
+        0.00390625,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.0,
+        0.001953125,
+        0.0009765625,
+        0.0009765625,
+        0.0,
+        0.0009765625,
+        0.001953125,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.001953125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.00390625,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0009765625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a count divided by the length of the data, a power of two, exact in single precision"
+      },
+      "call": "essentia.standard.Histogram(normalize='unit_sum', minValue=0, maxValue=256, numberBins=256)(x)[0] in single precision"
+    },
+    {
+      "feature": "mean",
+      "data": "sines_on_and_between_bins_1024",
+      "expected": [
+        8.092232747003436e-05
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 8.7e-05: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Mean()(x) on x in single precision"
+    },
+    {
+      "feature": "median",
+      "data": "sines_on_and_between_bins_1024",
+      "expected": [
+        -0.005128799006342888
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 1.1e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Median()(x) on x in single precision"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "sines_on_and_between_bins_1024",
+      "expected": [
+        0.8132957220077515
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 4.3e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.RMS()(x) on x in single precision"
+    },
+    {
+      "feature": "skewness",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "mean": 8.091535037942077e-05,
+        "standard_deviation": 0.8132957187559671
+      },
+      "expected": [
+        0.0004449342959560454
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 1.2e-05: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(mode='sample')(x))[1] on x in single precision"
+    },
+    {
+      "feature": "kurtosis",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "mean": 8.091535037942077e-05,
+        "standard_deviation": 0.8132957187559671
+      },
+      "expected": [
+        -0.914680004119873
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.6e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(mode='sample')(x))[2] on x in single precision"
+    },
+    {
+      "feature": "temporal_centroid",
+      "data": "sines_on_and_between_bins_1024",
+      "expected": [
+        -107.3261947631836
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 6.5e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.TCToTotal()(x) on x in single precision"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_sines_on_and_between_bins_1024",
+      "expected": [
+        3333.957275390625
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_mean",
+      "data": "magnitudes_of_sines_on_and_between_bins_1024",
+      "expected": [
+        3333.957275390625
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_variance",
+      "data": "magnitudes_of_sines_on_and_between_bins_1024",
+      "arguments": {
+        "mean": 3333.960437221258
+      },
+      "expected": [
+        13012339.0
+      ],
+      "tolerance": {
+        "relative": 1e-07,
+        "reason": "measured at most 5.3e-08: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[0] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "magnitudes_of_sines_on_and_between_bins_1024",
+      "arguments": {
+        "mean": 3333.960437221258,
+        "standard_deviation": 3607.2618856881404
+      },
+      "expected": [
+        1.8445338010787964
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 1.4e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[1] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_kurtosis",
+      "data": "magnitudes_of_sines_on_and_between_bins_1024",
+      "arguments": {
+        "mean": 3333.960437221258,
+        "standard_deviation": 3607.2618856881404
+      },
+      "expected": [
+        3.8278861045837402
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[2] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "tristimulus_1",
+      "data": "magnitudes_of_sines_on_and_between_bins_1024",
+      "expected": [
+        7.318182179005817e-05
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.5e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[0] in single precision"
+    },
+    {
+      "feature": "tristimulus_2",
+      "data": "magnitudes_of_sines_on_and_between_bins_1024",
+      "expected": [
+        0.00021959564764983952
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.5e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[1] in single precision"
+    },
+    {
+      "feature": "tristimulus_3",
+      "data": "magnitudes_of_sines_on_and_between_bins_1024",
+      "expected": [
+        0.9997071623802185
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[2] in single precision"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_sines_on_and_between_bins_1024",
+      "expected": [
+        5.410298763308674e-05
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 8.7e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Flatness()(x) in single precision"
+    },
+    {
+      "feature": "histogram",
+      "data": "sines_on_and_between_bins_1024_quantised_to_8_levels",
+      "arguments": {
+        "levels": 8
+      },
+      "expected": [
+        0.041015625,
+        0.115234375,
+        0.1484375,
+        0.1826171875,
+        0.1640625,
+        0.1591796875,
+        0.1337890625,
+        0.0556640625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a count divided by the length of the data, a power of two, exact in single precision"
+      },
+      "call": "essentia.standard.Histogram(normalize='unit_sum', minValue=0, maxValue=8, numberBins=8)(x)[0] in single precision"
+    },
+    {
+      "feature": "histogram",
+      "data": "sines_on_and_between_bins_1024_quantised_to_256_levels",
+      "arguments": {
+        "levels": 256
+      },
+      "expected": [
+        0.0009765625,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.001953125,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.001953125,
+        0.0029296875,
+        0.0009765625,
+        0.0,
+        0.0029296875,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.001953125,
+        0.0009765625,
+        0.0068359375,
+        0.0009765625,
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.0,
+        0.0009765625,
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.0009765625,
+        0.0048828125,
+        0.00390625,
+        0.0029296875,
+        0.0029296875,
+        0.001953125,
+        0.0009765625,
+        0.0048828125,
+        0.00390625,
+        0.00390625,
+        0.0048828125,
+        0.0029296875,
+        0.001953125,
+        0.00390625,
+        0.0,
+        0.001953125,
+        0.0029296875,
+        0.00390625,
+        0.0029296875,
+        0.005859375,
+        0.0029296875,
+        0.0029296875,
+        0.00390625,
+        0.005859375,
+        0.0068359375,
+        0.0068359375,
+        0.00390625,
+        0.005859375,
+        0.0078125,
+        0.0029296875,
+        0.0009765625,
+        0.0048828125,
+        0.0068359375,
+        0.00390625,
+        0.0048828125,
+        0.005859375,
+        0.0048828125,
+        0.0048828125,
+        0.0087890625,
+        0.0029296875,
+        0.00390625,
+        0.0029296875,
+        0.0048828125,
+        0.0048828125,
+        0.00390625,
+        0.0048828125,
+        0.00390625,
+        0.0048828125,
+        0.00390625,
+        0.0068359375,
+        0.0029296875,
+        0.0068359375,
+        0.00390625,
+        0.0009765625,
+        0.0048828125,
+        0.01171875,
+        0.005859375,
+        0.00390625,
+        0.0048828125,
+        0.0029296875,
+        0.0029296875,
+        0.0078125,
+        0.0048828125,
+        0.0068359375,
+        0.005859375,
+        0.00390625,
+        0.0078125,
+        0.0078125,
+        0.0107421875,
+        0.005859375,
+        0.0048828125,
+        0.00390625,
+        0.00390625,
+        0.0068359375,
+        0.0048828125,
+        0.0087890625,
+        0.0068359375,
+        0.009765625,
+        0.00390625,
+        0.0029296875,
+        0.00390625,
+        0.00390625,
+        0.0068359375,
+        0.0048828125,
+        0.00390625,
+        0.0068359375,
+        0.0029296875,
+        0.005859375,
+        0.00390625,
+        0.0048828125,
+        0.0029296875,
+        0.005859375,
+        0.0078125,
+        0.00390625,
+        0.0048828125,
+        0.001953125,
+        0.005859375,
+        0.0029296875,
+        0.0029296875,
+        0.0068359375,
+        0.001953125,
+        0.0029296875,
+        0.0048828125,
+        0.009765625,
+        0.001953125,
+        0.0029296875,
+        0.0078125,
+        0.0029296875,
+        0.005859375,
+        0.0068359375,
+        0.0048828125,
+        0.0078125,
+        0.005859375,
+        0.0078125,
+        0.0029296875,
+        0.0078125,
+        0.00390625,
+        0.0078125,
+        0.0048828125,
+        0.005859375,
+        0.0087890625,
+        0.0029296875,
+        0.00390625,
+        0.0048828125,
+        0.0068359375,
+        0.0048828125,
+        0.0048828125,
+        0.005859375,
+        0.00390625,
+        0.0048828125,
+        0.005859375,
+        0.0009765625,
+        0.0048828125,
+        0.009765625,
+        0.0029296875,
+        0.005859375,
+        0.0029296875,
+        0.0107421875,
+        0.005859375,
+        0.0107421875,
+        0.0078125,
+        0.0009765625,
+        0.005859375,
+        0.0029296875,
+        0.001953125,
+        0.00390625,
+        0.0029296875,
+        0.0029296875,
+        0.0048828125,
+        0.00390625,
+        0.00390625,
+        0.0029296875,
+        0.0078125,
+        0.001953125,
+        0.005859375,
+        0.0029296875,
+        0.0107421875,
+        0.0048828125,
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.0048828125,
+        0.0029296875,
+        0.0009765625,
+        0.0078125,
+        0.001953125,
+        0.0009765625,
+        0.0048828125,
+        0.0048828125,
+        0.0068359375,
+        0.0029296875,
+        0.005859375,
+        0.00390625,
+        0.0029296875,
+        0.0048828125,
+        0.0068359375,
+        0.0029296875,
+        0.0029296875,
+        0.0068359375,
+        0.001953125,
+        0.0068359375,
+        0.00390625,
+        0.0029296875,
+        0.0078125,
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.001953125,
+        0.00390625,
+        0.0009765625,
+        0.0009765625,
+        0.0029296875,
+        0.001953125,
+        0.0,
+        0.0048828125,
+        0.001953125,
+        0.0048828125,
+        0.001953125,
+        0.0,
+        0.0,
+        0.0029296875,
+        0.0029296875,
+        0.00390625,
+        0.0009765625,
+        0.0,
+        0.0009765625,
+        0.001953125,
+        0.001953125,
+        0.0,
+        0.0029296875,
+        0.0,
+        0.00390625,
+        0.0029296875,
+        0.0009765625,
+        0.0009765625,
+        0.0,
+        0.0009765625,
+        0.001953125,
+        0.001953125,
+        0.0009765625,
+        0.001953125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a count divided by the length of the data, a power of two, exact in single precision"
+      },
+      "call": "essentia.standard.Histogram(normalize='unit_sum', minValue=0, maxValue=256, numberBins=256)(x)[0] in single precision"
+    },
+    {
+      "feature": "mean",
+      "data": "harmonic_tone_1024",
+      "expected": [
+        0.02269807457923889
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 8.7e-05: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Mean()(x) on x in single precision"
+    },
+    {
+      "feature": "median",
+      "data": "harmonic_tone_1024",
+      "expected": [
+        0.003731684759259224
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 1.1e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Median()(x) on x in single precision"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "harmonic_tone_1024",
+      "expected": [
+        0.8841543197631836
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 4.3e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.RMS()(x) on x in single precision"
+    },
+    {
+      "feature": "skewness",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "mean": 0.022698034250896587,
+        "standard_deviation": 0.8838626851505454
+      },
+      "expected": [
+        -0.03812257573008537
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 1.2e-05: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(mode='sample')(x))[1] on x in single precision"
+    },
+    {
+      "feature": "kurtosis",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "mean": 0.022698034250896587,
+        "standard_deviation": 0.8838626851505454
+      },
+      "expected": [
+        -1.0774450302124023
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.6e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(mode='sample')(x))[2] on x in single precision"
+    },
+    {
+      "feature": "temporal_centroid",
+      "data": "harmonic_tone_1024",
+      "expected": [
+        0.04765191301703453
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 6.5e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.TCToTotal()(x) on x in single precision"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_harmonic_tone_1024",
+      "expected": [
+        1388.7320556640625
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_mean",
+      "data": "magnitudes_of_harmonic_tone_1024",
+      "expected": [
+        1388.7320556640625
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_variance",
+      "data": "magnitudes_of_harmonic_tone_1024",
+      "arguments": {
+        "mean": 1388.7323817004055
+      },
+      "expected": [
+        8844947.0
+      ],
+      "tolerance": {
+        "relative": 1e-07,
+        "reason": "measured at most 5.3e-08: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[0] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "magnitudes_of_harmonic_tone_1024",
+      "arguments": {
+        "mean": 1388.7323817004055,
+        "standard_deviation": 2974.045559068415
+      },
+      "expected": [
+        4.707504749298096
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 1.4e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[1] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_kurtosis",
+      "data": "magnitudes_of_harmonic_tone_1024",
+      "arguments": {
+        "mean": 1388.7323817004055,
+        "standard_deviation": 2974.045559068415
+      },
+      "expected": [
+        23.027978897094727
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[2] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "tristimulus_1",
+      "data": "magnitudes_of_harmonic_tone_1024",
+      "expected": [
+        0.008902392350137234
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.5e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[0] in single precision"
+    },
+    {
+      "feature": "tristimulus_2",
+      "data": "magnitudes_of_harmonic_tone_1024",
+      "expected": [
+        0.032530903816223145
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.5e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[1] in single precision"
+    },
+    {
+      "feature": "tristimulus_3",
+      "data": "magnitudes_of_harmonic_tone_1024",
+      "expected": [
+        0.9585666060447693
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[2] in single precision"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_harmonic_tone_1024",
+      "expected": [
+        0.0002752114669419825
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 8.7e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Flatness()(x) in single precision"
+    },
+    {
+      "feature": "histogram",
+      "data": "harmonic_tone_1024_quantised_to_8_levels",
+      "arguments": {
+        "levels": 8
+      },
+      "expected": [
+        0.0517578125,
+        0.173828125,
+        0.12109375,
+        0.142578125,
+        0.1435546875,
+        0.1181640625,
+        0.1962890625,
+        0.052734375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a count divided by the length of the data, a power of two, exact in single precision"
+      },
+      "call": "essentia.standard.Histogram(normalize='unit_sum', minValue=0, maxValue=8, numberBins=8)(x)[0] in single precision"
+    },
+    {
+      "feature": "histogram",
+      "data": "harmonic_tone_1024_quantised_to_256_levels",
+      "arguments": {
+        "levels": 256
+      },
+      "expected": [
+        0.0048828125,
+        0.0029296875,
+        0.0029296875,
+        0.0029296875,
+        0.0029296875,
+        0.0009765625,
+        0.0,
+        0.00390625,
+        0.001953125,
+        0.001953125,
+        0.0009765625,
+        0.0009765625,
+        0.001953125,
+        0.001953125,
+        0.0,
+        0.0009765625,
+        0.0009765625,
+        0.0029296875,
+        0.0009765625,
+        0.0,
+        0.001953125,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.001953125,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.001953125,
+        0.0009765625,
+        0.001953125,
+        0.0,
+        0.001953125,
+        0.0,
+        0.001953125,
+        0.0048828125,
+        0.0107421875,
+        0.009765625,
+        0.0048828125,
+        0.0087890625,
+        0.005859375,
+        0.005859375,
+        0.00390625,
+        0.009765625,
+        0.005859375,
+        0.0107421875,
+        0.00390625,
+        0.001953125,
+        0.0009765625,
+        0.0029296875,
+        0.0009765625,
+        0.0009765625,
+        0.0029296875,
+        0.0009765625,
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.0009765625,
+        0.0029296875,
+        0.00390625,
+        0.0107421875,
+        0.0205078125,
+        0.017578125,
+        0.0107421875,
+        0.001953125,
+        0.001953125,
+        0.0029296875,
+        0.001953125,
+        0.0029296875,
+        0.001953125,
+        0.0029296875,
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.0029296875,
+        0.0,
+        0.00390625,
+        0.0009765625,
+        0.0009765625,
+        0.001953125,
+        0.00390625,
+        0.0048828125,
+        0.0107421875,
+        0.021484375,
+        0.0166015625,
+        0.005859375,
+        0.0029296875,
+        0.0009765625,
+        0.00390625,
+        0.001953125,
+        0.0009765625,
+        0.001953125,
+        0.001953125,
+        0.00390625,
+        0.0029296875,
+        0.0029296875,
+        0.0009765625,
+        0.0009765625,
+        0.0029296875,
+        0.001953125,
+        0.00390625,
+        0.001953125,
+        0.00390625,
+        0.00390625,
+        0.009765625,
+        0.0205078125,
+        0.0107421875,
+        0.0078125,
+        0.00390625,
+        0.0029296875,
+        0.001953125,
+        0.00390625,
+        0.001953125,
+        0.001953125,
+        0.00390625,
+        0.0009765625,
+        0.0029296875,
+        0.0009765625,
+        0.0048828125,
+        0.0009765625,
+        0.0009765625,
+        0.00390625,
+        0.001953125,
+        0.0048828125,
+        0.00390625,
+        0.001953125,
+        0.0087890625,
+        0.015625,
+        0.021484375,
+        0.0029296875,
+        0.0029296875,
+        0.0029296875,
+        0.001953125,
+        0.00390625,
+        0.00390625,
+        0.001953125,
+        0.0029296875,
+        0.001953125,
+        0.001953125,
+        0.00390625,
+        0.0009765625,
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.00390625,
+        0.0009765625,
+        0.0029296875,
+        0.0048828125,
+        0.0078125,
+        0.0146484375,
+        0.01171875,
+        0.0126953125,
+        0.0087890625,
+        0.0009765625,
+        0.0029296875,
+        0.00390625,
+        0.0009765625,
+        0.001953125,
+        0.0009765625,
+        0.00390625,
+        0.0029296875,
+        0.0009765625,
+        0.0029296875,
+        0.001953125,
+        0.0029296875,
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.0068359375,
+        0.0048828125,
+        0.015625,
+        0.021484375,
+        0.009765625,
+        0.001953125,
+        0.0029296875,
+        0.00390625,
+        0.001953125,
+        0.001953125,
+        0.0029296875,
+        0.0029296875,
+        0.0009765625,
+        0.0,
+        0.0048828125,
+        0.0029296875,
+        0.0009765625,
+        0.0029296875,
+        0.001953125,
+        0.0,
+        0.00390625,
+        0.001953125,
+        0.0009765625,
+        0.0087890625,
+        0.025390625,
+        0.0205078125,
+        0.01171875,
+        0.0048828125,
+        0.0029296875,
+        0.0029296875,
+        0.001953125,
+        0.001953125,
+        0.0009765625,
+        0.0029296875,
+        0.00390625,
+        0.0009765625,
+        0.0009765625,
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.0029296875,
+        0.009765625,
+        0.005859375,
+        0.0107421875,
+        0.009765625,
+        0.005859375,
+        0.005859375,
+        0.0087890625,
+        0.009765625,
+        0.0087890625,
+        0.01171875,
+        0.0078125,
+        0.0009765625,
+        0.0009765625,
+        0.0,
+        0.001953125,
+        0.0,
+        0.0009765625,
+        0.0029296875,
+        0.001953125,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.001953125,
+        0.001953125,
+        0.0009765625,
+        0.0009765625,
+        0.0,
+        0.001953125,
+        0.0009765625,
+        0.0029296875,
+        0.0009765625,
+        0.0009765625,
+        0.0,
+        0.001953125,
+        0.0,
+        0.00390625,
+        0.0009765625,
+        0.001953125,
+        0.0009765625,
+        0.0009765625,
+        0.00390625,
+        0.0029296875,
+        0.0029296875,
+        0.00390625,
+        0.00390625,
+        0.001953125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a count divided by the length of the data, a power of two, exact in single precision"
+      },
+      "call": "essentia.standard.Histogram(normalize='unit_sum', minValue=0, maxValue=256, numberBins=256)(x)[0] in single precision"
+    },
+    {
+      "feature": "mean",
+      "data": "noisy_step_1024",
+      "expected": [
+        0.6074708700180054
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 8.7e-05: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Mean()(x) on x in single precision"
+    },
+    {
+      "feature": "median",
+      "data": "noisy_step_1024",
+      "expected": [
+        0.9529233574867249
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 1.1e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Median()(x) on x in single precision"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "noisy_step_1024",
+      "expected": [
+        0.7811905145645142
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 4.3e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.RMS()(x) on x in single precision"
+    },
+    {
+      "feature": "skewness",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "mean": 0.6074710807317922,
+        "standard_deviation": 0.49115941009635383
+      },
+      "expected": [
+        -0.4404474198818207
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 1.2e-05: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(mode='sample')(x))[1] on x in single precision"
+    },
+    {
+      "feature": "kurtosis",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "mean": 0.6074710807317922,
+        "standard_deviation": 0.49115941009635383
+      },
+      "expected": [
+        -1.7630155086517334
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.6e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(mode='sample')(x))[2] on x in single precision"
+    },
+    {
+      "feature": "temporal_centroid",
+      "data": "noisy_step_1024",
+      "expected": [
+        0.6963316798210144
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 6.5e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.TCToTotal()(x) on x in single precision"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_noisy_step_1024",
+      "expected": [
+        3974.2412109375
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_mean",
+      "data": "magnitudes_of_noisy_step_1024",
+      "expected": [
+        3974.2412109375
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_variance",
+      "data": "magnitudes_of_noisy_step_1024",
+      "arguments": {
+        "mean": 3974.242297689433
+      },
+      "expected": [
+        39128344.0
+      ],
+      "tolerance": {
+        "relative": 1e-07,
+        "reason": "measured at most 5.3e-08: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[0] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "magnitudes_of_noisy_step_1024",
+      "arguments": {
+        "mean": 3974.242297689433,
+        "standard_deviation": 6255.265392270582
+      },
+      "expected": [
+        1.5286256074905396
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 1.4e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[1] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_kurtosis",
+      "data": "magnitudes_of_noisy_step_1024",
+      "arguments": {
+        "mean": 3974.242297689433,
+        "standard_deviation": 6255.265392270582
+      },
+      "expected": [
+        0.9747354984283447
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[2] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "tristimulus_1",
+      "data": "magnitudes_of_noisy_step_1024",
+      "expected": [
+        0.24576757848262787
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.5e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[0] in single precision"
+    },
+    {
+      "feature": "tristimulus_2",
+      "data": "magnitudes_of_noisy_step_1024",
+      "expected": [
+        0.1844196319580078
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.5e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[1] in single precision"
+    },
+    {
+      "feature": "tristimulus_3",
+      "data": "magnitudes_of_noisy_step_1024",
+      "expected": [
+        0.5698128938674927
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[2] in single precision"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_noisy_step_1024",
+      "expected": [
+        0.003430474316701293
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 8.7e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Flatness()(x) in single precision"
+    },
+    {
+      "feature": "histogram",
+      "data": "noisy_step_1024_quantised_to_8_levels",
+      "arguments": {
+        "levels": 8
+      },
+      "expected": [
+        0.27734375,
+        0.11328125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.3095703125,
+        0.2998046875
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a count divided by the length of the data, a power of two, exact in single precision"
+      },
+      "call": "essentia.standard.Histogram(normalize='unit_sum', minValue=0, maxValue=8, numberBins=8)(x)[0] in single precision"
+    },
+    {
+      "feature": "histogram",
+      "data": "noisy_step_1024_quantised_to_256_levels",
+      "arguments": {
+        "levels": 256
+      },
+      "expected": [
+        0.0009765625,
+        0.0,
+        0.0009765625,
+        0.0009765625,
+        0.001953125,
+        0.001953125,
+        0.0029296875,
+        0.0,
+        0.001953125,
+        0.00390625,
+        0.00390625,
+        0.0048828125,
+        0.0068359375,
+        0.0048828125,
+        0.0068359375,
+        0.00390625,
+        0.0068359375,
+        0.0107421875,
+        0.009765625,
+        0.0234375,
+        0.009765625,
+        0.0126953125,
+        0.013671875,
+        0.0087890625,
+        0.0146484375,
+        0.0185546875,
+        0.0185546875,
+        0.0126953125,
+        0.0166015625,
+        0.0146484375,
+        0.0205078125,
+        0.0185546875,
+        0.0146484375,
+        0.01171875,
+        0.0087890625,
+        0.0068359375,
+        0.0107421875,
+        0.0087890625,
+        0.0068359375,
+        0.0078125,
+        0.0068359375,
+        0.0048828125,
+        0.0068359375,
+        0.001953125,
+        0.0009765625,
+        0.005859375,
+        0.00390625,
+        0.001953125,
+        0.0009765625,
+        0.0009765625,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001953125,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.0,
+        0.0029296875,
+        0.0,
+        0.0029296875,
+        0.005859375,
+        0.0029296875,
+        0.0029296875,
+        0.0029296875,
+        0.0068359375,
+        0.0068359375,
+        0.0087890625,
+        0.01171875,
+        0.015625,
+        0.009765625,
+        0.0126953125,
+        0.01953125,
+        0.021484375,
+        0.017578125,
+        0.0126953125,
+        0.0244140625,
+        0.025390625,
+        0.021484375,
+        0.021484375,
+        0.017578125,
+        0.0302734375,
+        0.0234375,
+        0.0224609375,
+        0.0263671875,
+        0.0205078125,
+        0.0224609375,
+        0.017578125,
+        0.021484375,
+        0.015625,
+        0.015625,
+        0.0185546875,
+        0.0166015625,
+        0.015625,
+        0.0126953125,
+        0.009765625,
+        0.0087890625,
+        0.00390625,
+        0.0029296875,
+        0.0068359375,
+        0.0029296875,
+        0.001953125,
+        0.0048828125,
+        0.0029296875,
+        0.0,
+        0.0,
+        0.0029296875,
+        0.0,
+        0.0,
+        0.0,
+        0.001953125,
+        0.0,
+        0.0,
+        0.0009765625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a count divided by the length of the data, a power of two, exact in single precision"
+      },
+      "call": "essentia.standard.Histogram(normalize='unit_sum', minValue=0, maxValue=256, numberBins=256)(x)[0] in single precision"
+    },
+    {
+      "feature": "mean",
+      "data": "noisy_spike_1024",
+      "expected": [
+        0.0009624185622669756
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 8.7e-05: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Mean()(x) on x in single precision"
+    },
+    {
+      "feature": "median",
+      "data": "noisy_spike_1024",
+      "expected": [
+        -0.0003068661317229271
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 1.1e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Median()(x) on x in single precision"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "noisy_spike_1024",
+      "expected": [
+        0.032489221543073654
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 4.3e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.RMS()(x) on x in single precision"
+    },
+    {
+      "feature": "skewness",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "mean": 0.000962418595915771,
+        "standard_deviation": 0.03247496236234606
+      },
+      "expected": [
+        27.788564682006836
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 1.2e-05: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(mode='sample')(x))[1] on x in single precision"
+    },
+    {
+      "feature": "kurtosis",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "mean": 0.000962418595915771,
+        "standard_deviation": 0.03247496236234606
+      },
+      "expected": [
+        845.71875
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.6e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(mode='sample')(x))[2] on x in single precision"
+    },
+    {
+      "feature": "temporal_centroid",
+      "data": "noisy_spike_1024",
+      "expected": [
+        0.3030613958835602
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 6.5e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.TCToTotal()(x) on x in single precision"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_noisy_spike_1024",
+      "expected": [
+        11012.9814453125
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_mean",
+      "data": "magnitudes_of_noisy_spike_1024",
+      "expected": [
+        11012.9814453125
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_variance",
+      "data": "magnitudes_of_noisy_spike_1024",
+      "arguments": {
+        "mean": 11012.980985614944
+      },
+      "expected": [
+        39745368.0
+      ],
+      "tolerance": {
+        "relative": 1e-07,
+        "reason": "measured at most 5.3e-08: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[0] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "magnitudes_of_noisy_spike_1024",
+      "arguments": {
+        "mean": 11012.980985614944,
+        "standard_deviation": 6304.39279153999
+      },
+      "expected": [
+        -0.012055547907948494
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 1.4e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[1] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_kurtosis",
+      "data": "magnitudes_of_noisy_spike_1024",
+      "arguments": {
+        "mean": 11012.980985614944,
+        "standard_deviation": 6304.39279153999
+      },
+      "expected": [
+        -1.1937510967254639
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[2] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "tristimulus_1",
+      "data": "magnitudes_of_noisy_spike_1024",
+      "expected": [
+        0.0018926445627585053
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.5e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[0] in single precision"
+    },
+    {
+      "feature": "tristimulus_2",
+      "data": "magnitudes_of_noisy_spike_1024",
+      "expected": [
+        0.004880279768258333
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.5e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[1] in single precision"
+    },
+    {
+      "feature": "tristimulus_3",
+      "data": "magnitudes_of_noisy_spike_1024",
+      "expected": [
+        0.9932271838188171
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[2] in single precision"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_noisy_spike_1024",
+      "expected": [
+        0.9122283458709717
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 8.7e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Flatness()(x) in single precision"
+    },
+    {
+      "feature": "histogram",
+      "data": "noisy_spike_1024_quantised_to_8_levels",
+      "arguments": {
+        "levels": 8
+      },
+      "expected": [
+        0.9990234375,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0009765625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a count divided by the length of the data, a power of two, exact in single precision"
+      },
+      "call": "essentia.standard.Histogram(normalize='unit_sum', minValue=0, maxValue=8, numberBins=8)(x)[0] in single precision"
+    },
+    {
+      "feature": "histogram",
+      "data": "noisy_spike_1024_quantised_to_256_levels",
+      "arguments": {
+        "levels": 256
+      },
+      "expected": [
+        0.0009765625,
+        0.001953125,
+        0.0068359375,
+        0.021484375,
+        0.033203125,
+        0.0693359375,
+        0.1181640625,
+        0.15234375,
+        0.1728515625,
+        0.1318359375,
+        0.123046875,
+        0.0888671875,
+        0.04296875,
+        0.0263671875,
+        0.0048828125,
+        0.00390625,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0009765625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a count divided by the length of the data, a power of two, exact in single precision"
+      },
+      "call": "essentia.standard.Histogram(normalize='unit_sum', minValue=0, maxValue=256, numberBins=256)(x)[0] in single precision"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_noise_on_an_offset_of_1e7_1024",
+      "expected": [
+        0.01594390906393528
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_mean",
+      "data": "magnitudes_of_noise_on_an_offset_of_1e7_1024",
+      "expected": [
+        0.01594390906393528
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_variance",
+      "data": "magnitudes_of_noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "mean": 0.015943887016264157
+      },
+      "expected": [
+        233.01730346679688
+      ],
+      "tolerance": {
+        "relative": 1e-07,
+        "reason": "measured at most 5.3e-08: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[0] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "magnitudes_of_noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "mean": 0.015943887016264157,
+        "standard_deviation": 15.264904248695442
+      },
+      "expected": [
+        1078.505615234375
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 1.4e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[1] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_kurtosis",
+      "data": "magnitudes_of_noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "mean": 0.015943887016264157,
+        "standard_deviation": 15.264904248695442
+      },
+      "expected": [
+        1242265.625
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[2] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "tristimulus_1",
+      "data": "magnitudes_of_noise_on_an_offset_of_1e7_1024",
+      "expected": [
+        1.0
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.5e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[0] in single precision"
+    },
+    {
+      "feature": "tristimulus_2",
+      "data": "magnitudes_of_noise_on_an_offset_of_1e7_1024",
+      "expected": [
+        1.074513633625429e-08
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.5e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[1] in single precision"
+    },
+    {
+      "feature": "tristimulus_3",
+      "data": "magnitudes_of_noise_on_an_offset_of_1e7_1024",
+      "expected": [
+        1.4527051916957134e-06
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[2] in single precision"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_noise_on_an_offset_of_1e7_1024",
+      "expected": [
+        3.285214956585199e-15
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 8.7e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Flatness()(x) in single precision"
+    },
+    {
+      "feature": "histogram",
+      "data": "noise_on_an_offset_of_1e7_1024_quantised_to_8_levels",
+      "arguments": {
+        "levels": 8
+      },
+      "expected": [
+        0.015625,
+        0.0654296875,
+        0.18359375,
+        0.3056640625,
+        0.265625,
+        0.1298828125,
+        0.02734375,
+        0.0068359375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a count divided by the length of the data, a power of two, exact in single precision"
+      },
+      "call": "essentia.standard.Histogram(normalize='unit_sum', minValue=0, maxValue=8, numberBins=8)(x)[0] in single precision"
+    },
+    {
+      "feature": "histogram",
+      "data": "noise_on_an_offset_of_1e7_1024_quantised_to_256_levels",
+      "arguments": {
+        "levels": 256
+      },
+      "expected": [
+        0.0029296875,
+        0.0009765625,
+        0.0,
+        0.0009765625,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001953125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.001953125,
+        0.0009765625,
+        0.0,
+        0.0029296875,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0009765625,
+        0.0048828125,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.001953125,
+        0.0,
+        0.0009765625,
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.00390625,
+        0.009765625,
+        0.0009765625,
+        0.005859375,
+        0.0009765625,
+        0.001953125,
+        0.0048828125,
+        0.001953125,
+        0.0029296875,
+        0.0029296875,
+        0.00390625,
+        0.00390625,
+        0.0029296875,
+        0.005859375,
+        0.0029296875,
+        0.001953125,
+        0.001953125,
+        0.0048828125,
+        0.0009765625,
+        0.0029296875,
+        0.0068359375,
+        0.0048828125,
+        0.0048828125,
+        0.0087890625,
+        0.0068359375,
+        0.0029296875,
+        0.0048828125,
+        0.013671875,
+        0.005859375,
+        0.0048828125,
+        0.00390625,
+        0.0048828125,
+        0.0048828125,
+        0.0078125,
+        0.0048828125,
+        0.0087890625,
+        0.009765625,
+        0.0078125,
+        0.005859375,
+        0.0048828125,
+        0.0078125,
+        0.0068359375,
+        0.009765625,
+        0.0068359375,
+        0.0107421875,
+        0.0068359375,
+        0.0126953125,
+        0.0078125,
+        0.005859375,
+        0.0087890625,
+        0.00390625,
+        0.0048828125,
+        0.0078125,
+        0.017578125,
+        0.01171875,
+        0.01171875,
+        0.0087890625,
+        0.01171875,
+        0.009765625,
+        0.009765625,
+        0.0126953125,
+        0.009765625,
+        0.0048828125,
+        0.0107421875,
+        0.0107421875,
+        0.009765625,
+        0.0087890625,
+        0.0107421875,
+        0.0126953125,
+        0.0048828125,
+        0.01171875,
+        0.013671875,
+        0.0087890625,
+        0.005859375,
+        0.009765625,
+        0.009765625,
+        0.013671875,
+        0.0068359375,
+        0.0166015625,
+        0.0078125,
+        0.013671875,
+        0.0107421875,
+        0.0068359375,
+        0.0107421875,
+        0.009765625,
+        0.00390625,
+        0.0087890625,
+        0.0078125,
+        0.0087890625,
+        0.0078125,
+        0.0068359375,
+        0.0068359375,
+        0.0087890625,
+        0.005859375,
+        0.009765625,
+        0.013671875,
+        0.0048828125,
+        0.0048828125,
+        0.0068359375,
+        0.009765625,
+        0.0107421875,
+        0.0068359375,
+        0.0068359375,
+        0.0048828125,
+        0.0087890625,
+        0.0068359375,
+        0.00390625,
+        0.0048828125,
+        0.0068359375,
+        0.0048828125,
+        0.005859375,
+        0.0068359375,
+        0.0029296875,
+        0.0068359375,
+        0.0078125,
+        0.0068359375,
+        0.00390625,
+        0.0029296875,
+        0.0029296875,
+        0.0029296875,
+        0.0048828125,
+        0.009765625,
+        0.005859375,
+        0.0009765625,
+        0.0029296875,
+        0.0029296875,
+        0.0048828125,
+        0.0048828125,
+        0.00390625,
+        0.001953125,
+        0.00390625,
+        0.001953125,
+        0.001953125,
+        0.001953125,
+        0.0048828125,
+        0.00390625,
+        0.001953125,
+        0.0,
+        0.001953125,
+        0.0029296875,
+        0.0029296875,
+        0.0029296875,
+        0.00390625,
+        0.001953125,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.001953125,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.001953125,
+        0.001953125,
+        0.0,
+        0.0009765625,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.001953125,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.001953125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0009765625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a count divided by the length of the data, a power of two, exact in single precision"
+      },
+      "call": "essentia.standard.Histogram(normalize='unit_sum', minValue=0, maxValue=256, numberBins=256)(x)[0] in single precision"
+    },
+    {
+      "feature": "mean",
+      "data": "noisy_ramp_1024",
+      "expected": [
+        0.994824230670929
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 8.7e-05: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Mean()(x) on x in single precision"
+    },
+    {
+      "feature": "median",
+      "data": "noisy_ramp_1024",
+      "expected": [
+        1.0145902633666992
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 1.1e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Median()(x) on x in single precision"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "noisy_ramp_1024",
+      "expected": [
+        1.52860689163208
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 4.3e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.RMS()(x) on x in single precision"
+    },
+    {
+      "feature": "skewness",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "mean": 0.9948243483750289,
+        "standard_deviation": 1.1605875399495864
+      },
+      "expected": [
+        -0.008057525381445885
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 1.2e-05: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(mode='sample')(x))[1] on x in single precision"
+    },
+    {
+      "feature": "kurtosis",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "mean": 0.9948243483750289,
+        "standard_deviation": 1.1605875399495864
+      },
+      "expected": [
+        -1.1804580688476562
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.6e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(mode='sample')(x))[2] on x in single precision"
+    },
+    {
+      "feature": "temporal_centroid",
+      "data": "noisy_ramp_1024",
+      "expected": [
+        0.8358739018440247
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 6.5e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.TCToTotal()(x) on x in single precision"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_noisy_ramp_1024",
+      "expected": [
+        3822.59228515625
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_mean",
+      "data": "magnitudes_of_noisy_ramp_1024",
+      "expected": [
+        3822.59228515625
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_variance",
+      "data": "magnitudes_of_noisy_ramp_1024",
+      "arguments": {
+        "mean": 3822.5907255566676
+      },
+      "expected": [
+        35164364.0
+      ],
+      "tolerance": {
+        "relative": 1e-07,
+        "reason": "measured at most 5.3e-08: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[0] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "magnitudes_of_noisy_ramp_1024",
+      "arguments": {
+        "mean": 3822.5907255566676,
+        "standard_deviation": 5929.95473016053
+      },
+      "expected": [
+        1.601623296737671
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 1.4e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[1] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_kurtosis",
+      "data": "magnitudes_of_noisy_ramp_1024",
+      "arguments": {
+        "mean": 3822.5907255566676,
+        "standard_deviation": 5929.95473016053
+      },
+      "expected": [
+        1.311314582824707
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[2] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "tristimulus_1",
+      "data": "magnitudes_of_noisy_ramp_1024",
+      "expected": [
+        0.1680944561958313
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.5e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[0] in single precision"
+    },
+    {
+      "feature": "tristimulus_2",
+      "data": "magnitudes_of_noisy_ramp_1024",
+      "expected": [
+        0.19799655675888062
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.5e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[1] in single precision"
+    },
+    {
+      "feature": "tristimulus_3",
+      "data": "magnitudes_of_noisy_ramp_1024",
+      "expected": [
+        0.6339094638824463
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[2] in single precision"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_noisy_ramp_1024",
+      "expected": [
+        0.006552393082529306
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 8.7e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Flatness()(x) in single precision"
+    },
+    {
+      "feature": "histogram",
+      "data": "noisy_ramp_1024_quantised_to_8_levels",
+      "arguments": {
+        "levels": 8
+      },
+      "expected": [
+        0.099609375,
+        0.1240234375,
+        0.1474609375,
+        0.1259765625,
+        0.138671875,
+        0.134765625,
+        0.12890625,
+        0.1005859375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a count divided by the length of the data, a power of two, exact in single precision"
+      },
+      "call": "essentia.standard.Histogram(normalize='unit_sum', minValue=0, maxValue=8, numberBins=8)(x)[0] in single precision"
+    },
+    {
+      "feature": "histogram",
+      "data": "noisy_ramp_1024_quantised_to_256_levels",
+      "arguments": {
+        "levels": 256
+      },
+      "expected": [
+        0.001953125,
+        0.0029296875,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.00390625,
+        0.001953125,
+        0.0009765625,
+        0.0029296875,
+        0.0029296875,
+        0.00390625,
+        0.00390625,
+        0.0009765625,
+        0.0048828125,
+        0.0029296875,
+        0.00390625,
+        0.001953125,
+        0.0048828125,
+        0.0068359375,
+        0.00390625,
+        0.001953125,
+        0.0048828125,
+        0.0,
+        0.0078125,
+        0.005859375,
+        0.00390625,
+        0.005859375,
+        0.00390625,
+        0.00390625,
+        0.0029296875,
+        0.0009765625,
+        0.00390625,
+        0.00390625,
+        0.00390625,
+        0.0048828125,
+        0.0029296875,
+        0.0048828125,
+        0.0078125,
+        0.0068359375,
+        0.0029296875,
+        0.0029296875,
+        0.00390625,
+        0.005859375,
+        0.0068359375,
+        0.001953125,
+        0.0048828125,
+        0.00390625,
+        0.001953125,
+        0.0029296875,
+        0.00390625,
+        0.00390625,
+        0.0,
+        0.00390625,
+        0.001953125,
+        0.005859375,
+        0.0009765625,
+        0.001953125,
+        0.00390625,
+        0.005859375,
+        0.005859375,
+        0.00390625,
+        0.0009765625,
+        0.00390625,
+        0.00390625,
+        0.009765625,
+        0.0048828125,
+        0.005859375,
+        0.0068359375,
+        0.0068359375,
+        0.0068359375,
+        0.0029296875,
+        0.001953125,
+        0.0048828125,
+        0.001953125,
+        0.001953125,
+        0.0068359375,
+        0.0048828125,
+        0.0009765625,
+        0.0029296875,
+        0.00390625,
+        0.0029296875,
+        0.001953125,
+        0.0048828125,
+        0.0048828125,
+        0.0068359375,
+        0.0078125,
+        0.005859375,
+        0.00390625,
+        0.005859375,
+        0.005859375,
+        0.0029296875,
+        0.001953125,
+        0.001953125,
+        0.005859375,
+        0.005859375,
+        0.0068359375,
+        0.001953125,
+        0.0048828125,
+        0.0029296875,
+        0.00390625,
+        0.0029296875,
+        0.0048828125,
+        0.0029296875,
+        0.00390625,
+        0.0048828125,
+        0.0078125,
+        0.0029296875,
+        0.005859375,
+        0.00390625,
+        0.0048828125,
+        0.00390625,
+        0.001953125,
+        0.00390625,
+        0.001953125,
+        0.0029296875,
+        0.0009765625,
+        0.00390625,
+        0.00390625,
+        0.0029296875,
+        0.001953125,
+        0.00390625,
+        0.0048828125,
+        0.0029296875,
+        0.0048828125,
+        0.00390625,
+        0.0068359375,
+        0.0048828125,
+        0.0048828125,
+        0.005859375,
+        0.00390625,
+        0.0087890625,
+        0.0048828125,
+        0.001953125,
+        0.00390625,
+        0.00390625,
+        0.005859375,
+        0.001953125,
+        0.0078125,
+        0.0029296875,
+        0.0009765625,
+        0.00390625,
+        0.0048828125,
+        0.0029296875,
+        0.0048828125,
+        0.00390625,
+        0.005859375,
+        0.0029296875,
+        0.00390625,
+        0.005859375,
+        0.0009765625,
+        0.0087890625,
+        0.00390625,
+        0.00390625,
+        0.005859375,
+        0.0078125,
+        0.0009765625,
+        0.001953125,
+        0.005859375,
+        0.001953125,
+        0.001953125,
+        0.00390625,
+        0.00390625,
+        0.0029296875,
+        0.001953125,
+        0.0068359375,
+        0.0078125,
+        0.005859375,
+        0.0029296875,
+        0.00390625,
+        0.009765625,
+        0.0029296875,
+        0.00390625,
+        0.005859375,
+        0.0029296875,
+        0.005859375,
+        0.005859375,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.001953125,
+        0.0068359375,
+        0.00390625,
+        0.0029296875,
+        0.0029296875,
+        0.00390625,
+        0.0107421875,
+        0.0048828125,
+        0.00390625,
+        0.0,
+        0.005859375,
+        0.0048828125,
+        0.0087890625,
+        0.00390625,
+        0.0009765625,
+        0.0029296875,
+        0.005859375,
+        0.0,
+        0.001953125,
+        0.001953125,
+        0.0029296875,
+        0.0029296875,
+        0.0068359375,
+        0.00390625,
+        0.0048828125,
+        0.005859375,
+        0.00390625,
+        0.005859375,
+        0.001953125,
+        0.0048828125,
+        0.00390625,
+        0.0078125,
+        0.0068359375,
+        0.0029296875,
+        0.00390625,
+        0.0048828125,
+        0.0087890625,
+        0.0029296875,
+        0.00390625,
+        0.00390625,
+        0.001953125,
+        0.0048828125,
+        0.0,
+        0.001953125,
+        0.00390625,
+        0.0048828125,
+        0.0029296875,
+        0.0048828125,
+        0.0029296875,
+        0.0078125,
+        0.0029296875,
+        0.0068359375,
+        0.001953125,
+        0.005859375,
+        0.0087890625,
+        0.0009765625,
+        0.0048828125,
+        0.00390625,
+        0.00390625,
+        0.0068359375,
+        0.005859375,
+        0.0009765625,
+        0.0029296875,
+        0.0029296875,
+        0.0029296875,
+        0.001953125,
+        0.001953125,
+        0.0009765625,
+        0.0009765625,
+        0.001953125,
+        0.0009765625,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0009765625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a count divided by the length of the data, a power of two, exact in single precision"
+      },
+      "call": "essentia.standard.Histogram(normalize='unit_sum', minValue=0, maxValue=256, numberBins=256)(x)[0] in single precision"
+    },
+    {
+      "feature": "mean",
+      "data": "noisy_envelope_1024",
+      "expected": [
+        0.24294205009937286
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 8.7e-05: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Mean()(x) on x in single precision"
+    },
+    {
+      "feature": "median",
+      "data": "noisy_envelope_1024",
+      "expected": [
+        0.1201675683259964
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 1.1e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Median()(x) on x in single precision"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "noisy_envelope_1024",
+      "expected": [
+        0.36224809288978577
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 4.3e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.RMS()(x) on x in single precision"
+    },
+    {
+      "feature": "skewness",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "mean": 0.2429422538456898,
+        "standard_deviation": 0.26870547098657493
+      },
+      "expected": [
+        1.2248097658157349
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 1.2e-05: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(mode='sample')(x))[1] on x in single precision"
+    },
+    {
+      "feature": "kurtosis",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "mean": 0.2429422538456898,
+        "standard_deviation": 0.26870547098657493
+      },
+      "expected": [
+        0.369476318359375
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.6e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(mode='sample')(x))[2] on x in single precision"
+    },
+    {
+      "feature": "temporal_centroid",
+      "data": "noisy_envelope_1024",
+      "expected": [
+        0.23960311710834503
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 6.5e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.TCToTotal()(x) on x in single precision"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_noisy_envelope_1024",
+      "expected": [
+        1520.25244140625
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_mean",
+      "data": "magnitudes_of_noisy_envelope_1024",
+      "expected": [
+        1520.25244140625
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_variance",
+      "data": "magnitudes_of_noisy_envelope_1024",
+      "arguments": {
+        "mean": 1520.250630462691
+      },
+      "expected": [
+        18156132.0
+      ],
+      "tolerance": {
+        "relative": 1e-07,
+        "reason": "measured at most 5.3e-08: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[0] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "magnitudes_of_noisy_envelope_1024",
+      "arguments": {
+        "mean": 1520.250630462691,
+        "standard_deviation": 4261.001388258615
+      },
+      "expected": [
+        3.1655969619750977
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 1.4e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[1] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "spectral_kurtosis",
+      "data": "magnitudes_of_noisy_envelope_1024",
+      "arguments": {
+        "mean": 1520.250630462691,
+        "standard_deviation": 4261.001388258615
+      },
+      "expected": [
+        9.132369995117188
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))[2] on x[:len(x) // 2] in single precision"
+    },
+    {
+      "feature": "tristimulus_1",
+      "data": "magnitudes_of_noisy_envelope_1024",
+      "expected": [
+        0.314036101102829
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.5e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[0] in single precision"
+    },
+    {
+      "feature": "tristimulus_2",
+      "data": "magnitudes_of_noisy_envelope_1024",
+      "expected": [
+        0.37885424494743347
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.5e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[1] in single precision"
+    },
+    {
+      "feature": "tristimulus_3",
+      "data": "magnitudes_of_noisy_envelope_1024",
+      "expected": [
+        0.307110458612442
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[2] in single precision"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_noisy_envelope_1024",
+      "expected": [
+        0.0002510634658392519
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 8.7e-06: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.Flatness()(x) in single precision"
+    },
+    {
+      "feature": "histogram",
+      "data": "noisy_envelope_1024_quantised_to_8_levels",
+      "arguments": {
+        "levels": 8
+      },
+      "expected": [
+        0.515625,
+        0.1513671875,
+        0.0849609375,
+        0.0751953125,
+        0.0498046875,
+        0.05078125,
+        0.041015625,
+        0.03125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a count divided by the length of the data, a power of two, exact in single precision"
+      },
+      "call": "essentia.standard.Histogram(normalize='unit_sum', minValue=0, maxValue=8, numberBins=8)(x)[0] in single precision"
+    },
+    {
+      "feature": "histogram",
+      "data": "noisy_envelope_1024_quantised_to_256_levels",
+      "arguments": {
+        "levels": 256
+      },
+      "expected": [
+        0.0009765625,
+        0.0,
+        0.0439453125,
+        0.0517578125,
+        0.046875,
+        0.0322265625,
+        0.033203125,
+        0.025390625,
+        0.0263671875,
+        0.0185546875,
+        0.01953125,
+        0.01953125,
+        0.0146484375,
+        0.013671875,
+        0.0146484375,
+        0.01171875,
+        0.01171875,
+        0.013671875,
+        0.0107421875,
+        0.0068359375,
+        0.01171875,
+        0.0087890625,
+        0.0126953125,
+        0.005859375,
+        0.0078125,
+        0.0107421875,
+        0.0029296875,
+        0.0087890625,
+        0.0087890625,
+        0.0078125,
+        0.0048828125,
+        0.0087890625,
+        0.0029296875,
+        0.0087890625,
+        0.0048828125,
+        0.0078125,
+        0.005859375,
+        0.0048828125,
+        0.0029296875,
+        0.0078125,
+        0.005859375,
+        0.0048828125,
+        0.005859375,
+        0.001953125,
+        0.0048828125,
+        0.0068359375,
+        0.0048828125,
+        0.0029296875,
+        0.0068359375,
+        0.0029296875,
+        0.00390625,
+        0.0068359375,
+        0.001953125,
+        0.00390625,
+        0.0048828125,
+        0.001953125,
+        0.0029296875,
+        0.001953125,
+        0.0078125,
+        0.00390625,
+        0.001953125,
+        0.0078125,
+        0.001953125,
+        0.005859375,
+        0.001953125,
+        0.0029296875,
+        0.00390625,
+        0.001953125,
+        0.001953125,
+        0.00390625,
+        0.00390625,
+        0.0048828125,
+        0.001953125,
+        0.0029296875,
+        0.001953125,
+        0.001953125,
+        0.0029296875,
+        0.0029296875,
+        0.0029296875,
+        0.0029296875,
+        0.0009765625,
+        0.001953125,
+        0.001953125,
+        0.00390625,
+        0.00390625,
+        0.0029296875,
+        0.001953125,
+        0.0029296875,
+        0.001953125,
+        0.0048828125,
+        0.001953125,
+        0.00390625,
+        0.0029296875,
+        0.0,
+        0.0,
+        0.0029296875,
+        0.001953125,
+        0.0009765625,
+        0.0029296875,
+        0.00390625,
+        0.00390625,
+        0.001953125,
+        0.001953125,
+        0.0009765625,
+        0.00390625,
+        0.00390625,
+        0.0,
+        0.00390625,
+        0.0009765625,
+        0.0029296875,
+        0.00390625,
+        0.0029296875,
+        0.0,
+        0.0009765625,
+        0.001953125,
+        0.0048828125,
+        0.001953125,
+        0.0029296875,
+        0.0029296875,
+        0.0009765625,
+        0.0,
+        0.001953125,
+        0.0009765625,
+        0.0009765625,
+        0.0029296875,
+        0.001953125,
+        0.0029296875,
+        0.005859375,
+        0.0,
+        0.001953125,
+        0.0,
+        0.001953125,
+        0.001953125,
+        0.0009765625,
+        0.0009765625,
+        0.0029296875,
+        0.0029296875,
+        0.001953125,
+        0.0,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.0029296875,
+        0.0009765625,
+        0.0029296875,
+        0.0009765625,
+        0.005859375,
+        0.0029296875,
+        0.001953125,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.001953125,
+        0.0,
+        0.001953125,
+        0.0029296875,
+        0.0009765625,
+        0.0,
+        0.0029296875,
+        0.00390625,
+        0.0009765625,
+        0.001953125,
+        0.00390625,
+        0.0009765625,
+        0.0009765625,
+        0.001953125,
+        0.0009765625,
+        0.0,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.001953125,
+        0.0029296875,
+        0.0009765625,
+        0.0009765625,
+        0.001953125,
+        0.0029296875,
+        0.001953125,
+        0.0009765625,
+        0.001953125,
+        0.001953125,
+        0.0009765625,
+        0.0029296875,
+        0.0009765625,
+        0.0029296875,
+        0.0,
+        0.001953125,
+        0.0009765625,
+        0.0,
+        0.0009765625,
+        0.001953125,
+        0.001953125,
+        0.0,
+        0.0029296875,
+        0.001953125,
+        0.0,
+        0.0,
+        0.001953125,
+        0.0,
+        0.0029296875,
+        0.001953125,
+        0.0029296875,
+        0.0009765625,
+        0.001953125,
+        0.0009765625,
+        0.0009765625,
+        0.001953125,
+        0.0029296875,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.0009765625,
+        0.001953125,
+        0.001953125,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0009765625,
+        0.0029296875,
+        0.0,
+        0.0029296875,
+        0.001953125,
+        0.0009765625,
+        0.0,
+        0.0029296875,
+        0.0,
+        0.0,
+        0.0029296875,
+        0.0009765625,
+        0.0,
+        0.001953125,
+        0.001953125,
+        0.0,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.001953125,
+        0.0,
+        0.001953125,
+        0.0,
+        0.0009765625,
+        0.001953125,
+        0.0009765625,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0009765625,
+        0.0,
+        0.0,
+        0.0009765625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a count divided by the length of the data, a power of two, exact in single precision"
+      },
+      "call": "essentia.standard.Histogram(normalize='unit_sum', minValue=0, maxValue=256, numberBins=256)(x)[0] in single precision"
+    },
+    {
+      "feature": "flux",
+      "data": "white_noise_1024",
+      "arguments": {
+        "order": 1.0,
+        "filter": 1
+      },
+      "expected": [
+        291.95806884765625
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "flux = essentia.standard.Flux(norm='L1', halfRectify=True), flux(x[len(x) // 2:]), then flux(x[:len(x) // 2]), in single precision"
+    },
+    {
+      "feature": "flux",
+      "data": "white_noise_1024",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "expected": [
+        32.13162612915039
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "flux = essentia.standard.Flux(norm='L2', halfRectify=False), flux(x[len(x) // 2:]), then flux(x[:len(x) // 2]), in single precision"
+    },
+    {
+      "feature": "flux",
+      "data": "white_noise_1024",
+      "arguments": {
+        "order": 2.0,
+        "filter": 1
+      },
+      "expected": [
+        22.91073226928711
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "flux = essentia.standard.Flux(norm='L2', halfRectify=True), flux(x[len(x) // 2:]), then flux(x[:len(x) // 2]), in single precision"
+    },
+    {
+      "feature": "flux",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "order": 1.0,
+        "filter": 1
+      },
+      "expected": [
+        868.803466796875
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "flux = essentia.standard.Flux(norm='L1', halfRectify=True), flux(x[len(x) // 2:]), then flux(x[:len(x) // 2]), in single precision"
+    },
+    {
+      "feature": "flux",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "expected": [
+        77.72581481933594
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "flux = essentia.standard.Flux(norm='L2', halfRectify=False), flux(x[len(x) // 2:]), then flux(x[:len(x) // 2]), in single precision"
+    },
+    {
+      "feature": "flux",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "order": 2.0,
+        "filter": 1
+      },
+      "expected": [
+        64.8857192993164
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "flux = essentia.standard.Flux(norm='L2', halfRectify=True), flux(x[len(x) // 2:]), then flux(x[:len(x) // 2]), in single precision"
+    },
+    {
+      "feature": "flux",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "order": 1.0,
+        "filter": 1
+      },
+      "expected": [
+        176.27957153320312
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "flux = essentia.standard.Flux(norm='L1', halfRectify=True), flux(x[len(x) // 2:]), then flux(x[:len(x) // 2]), in single precision"
+    },
+    {
+      "feature": "flux",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "expected": [
+        17.982683181762695
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "flux = essentia.standard.Flux(norm='L2', halfRectify=False), flux(x[len(x) // 2:]), then flux(x[:len(x) // 2]), in single precision"
+    },
+    {
+      "feature": "flux",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "order": 2.0,
+        "filter": 1
+      },
+      "expected": [
+        12.735674858093262
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "flux = essentia.standard.Flux(norm='L2', halfRectify=True), flux(x[len(x) // 2:]), then flux(x[:len(x) // 2]), in single precision"
+    },
+    {
+      "feature": "flux",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "order": 1.0,
+        "filter": 1
+      },
+      "expected": [
+        414.49261474609375
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "flux = essentia.standard.Flux(norm='L1', halfRectify=True), flux(x[len(x) // 2:]), then flux(x[:len(x) // 2]), in single precision"
+    },
+    {
+      "feature": "flux",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "expected": [
+        34.94533157348633
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "flux = essentia.standard.Flux(norm='L2', halfRectify=False), flux(x[len(x) // 2:]), then flux(x[:len(x) // 2]), in single precision"
+    },
+    {
+      "feature": "flux",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "order": 2.0,
+        "filter": 1
+      },
+      "expected": [
+        26.786619186401367
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "flux = essentia.standard.Flux(norm='L2', halfRectify=True), flux(x[len(x) // 2:]), then flux(x[:len(x) // 2]), in single precision"
+    },
+    {
+      "feature": "flux",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "order": 1.0,
+        "filter": 1
+      },
+      "expected": [
+        3.259035587310791
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "flux = essentia.standard.Flux(norm='L1', halfRectify=True), flux(x[len(x) // 2:]), then flux(x[:len(x) // 2]), in single precision"
+    },
+    {
+      "feature": "flux",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "expected": [
+        20.104413986206055
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "flux = essentia.standard.Flux(norm='L2', halfRectify=False), flux(x[len(x) // 2:]), then flux(x[:len(x) // 2]), in single precision"
+    },
+    {
+      "feature": "flux",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "order": 2.0,
+        "filter": 1
+      },
+      "expected": [
+        0.5591036081314087
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "flux = essentia.standard.Flux(norm='L2', halfRectify=True), flux(x[len(x) // 2:]), then flux(x[:len(x) // 2]), in single precision"
+    },
+    {
+      "feature": "flux",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "expected": [
+        45.43461990356445
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "flux = essentia.standard.Flux(norm='L2', halfRectify=False), flux(x[len(x) // 2:]), then flux(x[:len(x) // 2]), in single precision"
+    }
+  ]
+}

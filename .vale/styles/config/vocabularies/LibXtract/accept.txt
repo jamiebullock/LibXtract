@@ -111,3 +111,7 @@ antropy
 EntropyHub
 NeuroKit2
 nolds
+audioflux
+Essentia
+tsfel
+aubio
