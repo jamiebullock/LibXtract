@@ -1094,7 +1094,7 @@ static const char *const authors_cqt_0[] = {"Brown"};
 static const char *const authors_cqt_1[] = {"Brown", "Puckette"};
 static const xtract_source_t sources_cqt[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_cqt_0, 1991, "Calculation of a constant Q spectral transform", "Journal of the Acoustical Society of America 89(1)", "section II, equations 1 to 3 and 5", "doi:10.1121/1.400476"},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_cqt_1, 1992, "An efficient algorithm for the calculation of a constant Q transform", "Journal of the Acoustical Society of America 92(5)", "equations 1 to 7", "doi:10.1121/1.404385"},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_cqt_1, 1992, "An efficient algorithm for the calculation of a constant Q transform", "Journal of the Acoustical Society of America 92(5)", "equations 1 to 7 and the window, pages 2698-2699", "doi:10.1121/1.404385"},
 };
 static const xtract_argument_descriptor_t arguments_cqt[] = {
     {.name = "kernel", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_CQT_KERNEL, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder = &builder_init_cqt},

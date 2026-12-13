@@ -23,7 +23,7 @@ four bands from 1 Hz, one to the octave, so that the quality is 1, the
 windows have 32, 16, 8 and 4 places and every angle of the kernel is a whole
 number of parts of a turn of 32. The script writes the two rationals either
 side of the cosine and of the sine of each part of that turn, and of the
-cosine of each part of a turn of one less than the length of each window,
+cosine of each part of a turn of the length of each window,
 as Turns.lean defines them, with a theorem a turn that the lists are the
 ones the kernel computes. The script repeats the arithmetic of `Cqt.lean`
 that the kernel carries from those to the bounds of each coefficient of the
@@ -124,17 +124,14 @@ def band_bounds(b, threshold, xs, tables):
     p, length = 2**b, SIZE // 2**b
     start = (SIZE - length) // 2
     cosines, sines = tables[SIZE]
-    window = tables[length - 1][0]
+    window = tables[length][0]
 
-    def hann(n):
-        return Bounds.sub(Bounds.exactly(Fraction(1, 2)), Bounds.mul(Bounds.exactly(Fraction(1, 2)), window[n % (length - 1)]))
-
-    total = Bounds.sum([hann(n) for n in range(length)])
-    assert total[0] > 0
+    def hamming(n):
+        return Bounds.sub(Bounds.exactly(Fraction(25, 46)), Bounds.mul(Bounds.exactly(Fraction(21, 46)), window[n % length]))
 
     def part(turn, j):
-        terms = [Bounds.mul(hann(n), turn[(p * n + (SIZE - 1) * j * (n + start)) % SIZE]) for n in range(length)]
-        return outward(Bounds.div(Bounds.sum(terms), total))
+        terms = [Bounds.mul(hamming(n), turn[(p * n + (SIZE - 1) * j * (n + start)) % SIZE]) for n in range(length)]
+        return outward(Bounds.div(Bounds.sum(terms), Bounds.exactly(Fraction(length))))
 
     kernel = [(part(cosines, j), part(sines, j)) for j in range(SIZE // 2)]
     squares = [Bounds.add(square(z[0]), square(z[1])) for z in kernel]
@@ -206,15 +203,15 @@ def exponential_sum(alpha, length):
     return ratio * function_of(phase, "cos"), ratio * function_of(phase, "sin")
 
 
-def hann_sum(alpha, beta, length):
-    """The library's sum of the Hann window of `length` places times the
+def hamming_sum(alpha, beta, length):
+    """The library's sum of the Hamming window of `length` places times the
     complex exponentials of a carried angle."""
     centre = exponential_sum(alpha, length)
     upper = exponential_sum(alpha + beta, length)
     lower = exponential_sum(alpha - beta, length)
     return (
-        Fraction(1, 2) * centre[0] - Fraction(1, 4) * (upper[0] + lower[0]),
-        Fraction(1, 2) * centre[1] - Fraction(1, 4) * (upper[1] + lower[1]),
+        (Carried(25) * centre[0] - Carried(Fraction(21, 2)) * (upper[0] + lower[0])) / Carried(46),
+        (Carried(25) * centre[1] - Carried(Fraction(21, 2)) * (upper[1] + lower[1])) / Carried(46),
     )
 
 
@@ -228,17 +225,16 @@ def library_band(b, threshold, xs, pi):
     assert length == SIZE // 2**b
     start = (SIZE - length) // 2
     omega = 2 * pi * frequency / RATE
-    beta = 2 * pi / (length - 1)
-    window_sum = hann_sum(Carried(0), beta, length)[0]
+    beta = 2 * pi / length
     kernel = []
     for j in range(SIZE // 2):
         shift = -2 * pi * j * start / SIZE
         shift_real, shift_imaginary = function_of(shift, "cos"), function_of(shift, "sin")
-        sum_real, sum_imaginary = hann_sum(omega - 2 * pi * j / SIZE, beta, length)
+        sum_real, sum_imaginary = hamming_sum(omega - 2 * pi * j / SIZE, beta, length)
         kernel.append(
             (
-                (sum_real * shift_real - sum_imaginary * shift_imaginary) / window_sum,
-                (sum_real * shift_imaginary + sum_imaginary * shift_real) / window_sum,
+                (sum_real * shift_real - sum_imaginary * shift_imaginary) / Carried(length),
+                (sum_real * shift_imaginary + sum_imaginary * shift_real) / Carried(length),
             )
         )
     magnitudes = [z[0].exact ** 2 + z[1].exact ** 2 for z in kernel]
@@ -278,8 +274,8 @@ def main():
         return (cosines, sine_table), {"cosine": cosine, "sine": sine}
 
     tables[SIZE], proofs[SIZE] = turn(SIZE, True)
-    for b in range(COUNT):
-        count = SIZE // 2**b - 1
+    for b in range(1, COUNT):
+        count = SIZE // 2**b
         tables[count], proofs[count] = turn(count, False)
 
     for name, threshold_text in RECORDS.items():
@@ -305,10 +301,10 @@ def main():
                 f"      ({SPECTRUM}.map (↑) : List ℝ) - {cast(Fraction(d))}| ≤ {cast(e)} :=\n"
                 f"  cqtBand_one_within (p := {2**b}) (length := {length}) (expected := ({lean(Fraction(d))}, {lean(e)}))\n"
                 f"    {DECIDE} {DECIDE} {DECIDE} {DECIDE} {DECIDE}\n"
-                f"    {proofs[length - 1]['cosine']}\n"
+                f"    {proofs[length]['cosine']}\n"
                 f"    {proofs[SIZE]['cosine']}\n"
                 f"    {proofs[SIZE]['sine']}\n"
-                f"    {DECIDE} {DECIDE}\n"
+                f"    {DECIDE}\n"
             )
             band_proofs.append(theorem_name)
         expected_frequencies = [LOWEST * 2**b for b in range(COUNT)]
