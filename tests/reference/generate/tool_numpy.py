@@ -18,8 +18,8 @@ from tools import EXACT
 TRANSFORM = 1e-15
 TRANSFORM_REASON = ("measured at most 4.3e-16 with the library's transforms on macOS and on Linux: the transform of "
                     "another implementation, whose roundings differ in order from the library's")
-EIGENVALUES = 1e-15
-EIGENVALUES_REASON = ("measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, "
+EIGENVALUES = 1e-14
+EIGENVALUES_REASON = ("measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, "
                       "found by another iteration")
 
 WINDOWS = [(2, "hanning"), (1, "hamming"), (6, "blackman"), (3, "bartlett"), (7, "kaiser")]
@@ -75,33 +75,33 @@ def main():
                     arguments={"lambda": scale})
 
         out.add("spectrum", name, stored.spectrum(x),
-                "z = np.fft.rfft(x, norm='forward')[:N/2]: z.real, then z.imag", TRANSFORM, TRANSFORM_REASON)
+                "z = np.fft.rfft(x, norm='forward')[:len(x) // 2]: z.real, then z.imag", TRANSFORM, TRANSFORM_REASON)
         spectrum = tools.series(stored.spectrum_name(name))
         half = len(spectrum) // 2
         bins = spectrum[:half] + 1j * spectrum[half:]
         frequencies = np.fft.rfftfreq(len(spectrum), 1.0 / stored.SAMPLE_RATE)[:half]
         spacing = stored.SAMPLE_RATE / len(spectrum)
         out.add("magnitude_spectrum", stored.spectrum_name(name), np.concatenate([np.abs(bins), frequencies]),
-                "np.abs(z), then np.fft.rfftfreq(N, 1 / 44100)[:N/2], z the bins of the spectrum",
+                "np.abs(z), then np.fft.rfftfreq(len(x), 1 / 44100)[:len(x) // 2], z = x[:len(x) // 2] + 1j * x[len(x) // 2:]",
                 arguments={"bin_spacing": spacing})
         out.add("phase_spectrum", stored.spectrum_name(name), np.concatenate([np.angle(bins), frequencies]),
-                "np.angle(z), then np.fft.rfftfreq(N, 1 / 44100)[:N/2], z the bins of the spectrum",
+                "np.angle(z), then np.fft.rfftfreq(len(x), 1 / 44100)[:len(x) // 2], z = x[:len(x) // 2] + 1j * x[len(x) // 2:]",
                 arguments={"bin_spacing": spacing})
 
         for channels in stored.CHANNELS:
             rows = x.reshape(channels, len(x) // channels)
             out.add("covariance_matrix", name, np.cov(rows).ravel(),
-                    f"np.cov(x.reshape({channels}, N / {channels})).ravel()", arguments={"series": channels})
+                    f"np.cov(x.reshape({channels}, -1)).ravel()", arguments={"series": channels})
             for matrix in (stored.covariances_name(name, channels), stored.correlations_name(name, channels)):
                 values = tools.series(matrix).reshape(channels, channels)
-                out.add("principal_variances", matrix, np.linalg.eigvalsh(values)[::-1],
-                        "np.linalg.eigvalsh(S)[::-1]", EIGENVALUES, EIGENVALUES_REASON)
+                out.add("principal_variances", matrix, np.linalg.eigvalsh(values, UPLO="U")[::-1],
+                        "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)", EIGENVALUES, EIGENVALUES_REASON)
 
     for name in stored.PAIRED:
         x = tools.series(name)
         half = len(x) // 2
         out.add("pearson_correlation", name, np.corrcoef(x[:half], x[half:])[0, 1],
-                "np.corrcoef(x[:N/2], x[N/2:])[0, 1]")
+                "np.corrcoef(x[:len(x) // 2], x[len(x) // 2:])[0, 1]")
 
     length = len(tools.series(stored.ONES))
     for kind, name in WINDOWS:

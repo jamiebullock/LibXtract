@@ -1091,7 +1091,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) x[0]])[0], a = 0.1"
+      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) * x[0]])[0], a = 0.1"
     },
     {
       "feature": "ewma_average",
@@ -2129,7 +2129,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) x[0]])[0], a = 0.5"
+      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) * x[0]])[0], a = 0.5"
     },
     {
       "feature": "spectral_entropy",
@@ -2141,7 +2141,7 @@
         "relative": 1e-12,
         "reason": "SciPy's value is 2.6e-16 from the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits"
       },
-      "call": "scipy.stats.entropy(x, base=N)"
+      "call": "scipy.stats.entropy(x, base=len(x))"
     },
     {
       "feature": "skewness",
@@ -3226,7 +3226,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) x[0]])[0], a = 0.1"
+      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) * x[0]])[0], a = 0.1"
     },
     {
       "feature": "ewma_average",
@@ -4264,7 +4264,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) x[0]])[0], a = 0.5"
+      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) * x[0]])[0], a = 0.5"
     },
     {
       "feature": "spectral_entropy",
@@ -4276,7 +4276,7 @@
         "relative": 1e-12,
         "reason": "SciPy's value is 9.3e-17 from the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits"
       },
-      "call": "scipy.stats.entropy(x, base=N)"
+      "call": "scipy.stats.entropy(x, base=len(x))"
     },
     {
       "feature": "skewness",
@@ -5361,7 +5361,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) x[0]])[0], a = 0.1"
+      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) * x[0]])[0], a = 0.1"
     },
     {
       "feature": "ewma_average",
@@ -6399,7 +6399,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) x[0]])[0], a = 0.5"
+      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) * x[0]])[0], a = 0.5"
     },
     {
       "feature": "spectral_entropy",
@@ -6411,7 +6411,7 @@
         "relative": 1e-12,
         "reason": "SciPy's value is 3.0e-17 from the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits"
       },
-      "call": "scipy.stats.entropy(x, base=N)"
+      "call": "scipy.stats.entropy(x, base=len(x))"
     },
     {
       "feature": "skewness",
@@ -7496,7 +7496,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) x[0]])[0], a = 0.1"
+      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) * x[0]])[0], a = 0.1"
     },
     {
       "feature": "ewma_average",
@@ -8534,7 +8534,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) x[0]])[0], a = 0.5"
+      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) * x[0]])[0], a = 0.5"
     },
     {
       "feature": "spectral_entropy",
@@ -8546,7 +8546,7 @@
         "relative": 1e-12,
         "reason": "SciPy's value is 3.2e-16 from the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits"
       },
-      "call": "scipy.stats.entropy(x, base=N)"
+      "call": "scipy.stats.entropy(x, base=len(x))"
     },
     {
       "feature": "skewness",
@@ -9631,7 +9631,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) x[0]])[0], a = 0.1"
+      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) * x[0]])[0], a = 0.1"
     },
     {
       "feature": "ewma_average",
@@ -10669,7 +10669,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) x[0]])[0], a = 0.5"
+      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) * x[0]])[0], a = 0.5"
     },
     {
       "feature": "spectral_entropy",
@@ -10681,7 +10681,7 @@
         "relative": 1e-12,
         "reason": "SciPy's value is 2.0e-16 from the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits"
       },
-      "call": "scipy.stats.entropy(x, base=N)"
+      "call": "scipy.stats.entropy(x, base=len(x))"
     },
     {
       "feature": "skewness",
@@ -11766,7 +11766,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) x[0]])[0], a = 0.1"
+      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) * x[0]])[0], a = 0.1"
     },
     {
       "feature": "ewma_average",
@@ -12804,7 +12804,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) x[0]])[0], a = 0.5"
+      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) * x[0]])[0], a = 0.5"
     },
     {
       "feature": "spectral_entropy",
@@ -12816,7 +12816,7 @@
         "relative": 1e-12,
         "reason": "SciPy's value is 1.5e-16 from the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits"
       },
-      "call": "scipy.stats.entropy(x, base=N)"
+      "call": "scipy.stats.entropy(x, base=len(x))"
     },
     {
       "feature": "skewness",
@@ -13901,7 +13901,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) x[0]])[0], a = 0.1"
+      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) * x[0]])[0], a = 0.1"
     },
     {
       "feature": "ewma_average",
@@ -14939,7 +14939,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) x[0]])[0], a = 0.5"
+      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) * x[0]])[0], a = 0.5"
     },
     {
       "feature": "spectral_entropy",
@@ -14951,7 +14951,7 @@
         "relative": 0.0001,
         "reason": "SciPy's value is 4.8e-05 from the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits: one bin holds nearly all the power, and SciPy rounds its share to a double before taking its logarithm"
       },
-      "call": "scipy.stats.entropy(x, base=N)"
+      "call": "scipy.stats.entropy(x, base=len(x))"
     },
     {
       "feature": "skewness",
@@ -16036,7 +16036,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) x[0]])[0], a = 0.1"
+      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) * x[0]])[0], a = 0.1"
     },
     {
       "feature": "ewma_average",
@@ -17074,7 +17074,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) x[0]])[0], a = 0.5"
+      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) * x[0]])[0], a = 0.5"
     },
     {
       "feature": "spectral_entropy",
@@ -17086,7 +17086,7 @@
         "relative": 1e-12,
         "reason": "SciPy's value is 1.9e-16 from the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits"
       },
-      "call": "scipy.stats.entropy(x, base=N)"
+      "call": "scipy.stats.entropy(x, base=len(x))"
     },
     {
       "feature": "skewness",
@@ -18171,7 +18171,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) x[0]])[0], a = 0.1"
+      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) * x[0]])[0], a = 0.1"
     },
     {
       "feature": "ewma_average",
@@ -19209,7 +19209,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) x[0]])[0], a = 0.5"
+      "call": "scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) * x[0]])[0], a = 0.5"
     },
     {
       "feature": "spectral_entropy",
@@ -19221,7 +19221,7 @@
         "relative": 1e-12,
         "reason": "SciPy's value is 2.6e-16 from the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits"
       },
-      "call": "scipy.stats.entropy(x, base=N)"
+      "call": "scipy.stats.entropy(x, base=len(x))"
     },
     {
       "feature": "pearson_correlation",
@@ -19233,7 +19233,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "scipy.stats.pearsonr(x[:N/2], x[N/2:]).statistic"
+      "call": "scipy.stats.pearsonr(x[:len(x) // 2], x[len(x) // 2:]).statistic"
     },
     {
       "feature": "coherence",
@@ -19263,7 +19263,7 @@
         "relative": 1e-10,
         "reason": "measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
-      "call": "scipy.signal.coherence(x[:N/2], x[N/2:], window='hann', nperseg=32, noverlap=16, detrend='constant')[1][:16]"
+      "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=32, noverlap=16, detrend='constant')[1][:16]"
     },
     {
       "feature": "coherence",
@@ -19341,7 +19341,7 @@
         "relative": 1e-10,
         "reason": "measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
-      "call": "scipy.signal.coherence(x[:N/2], x[N/2:], window='hann', nperseg=128, noverlap=64, detrend='constant')[1][:64]"
+      "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=128, noverlap=64, detrend='constant')[1][:64]"
     },
     {
       "feature": "pearson_correlation",
@@ -19353,7 +19353,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "scipy.stats.pearsonr(x[:N/2], x[N/2:]).statistic"
+      "call": "scipy.stats.pearsonr(x[:len(x) // 2], x[len(x) // 2:]).statistic"
     },
     {
       "feature": "coherence",
@@ -19383,7 +19383,7 @@
         "relative": 1e-10,
         "reason": "measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
-      "call": "scipy.signal.coherence(x[:N/2], x[N/2:], window='hann', nperseg=32, noverlap=16, detrend='constant')[1][:16]"
+      "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=32, noverlap=16, detrend='constant')[1][:16]"
     },
     {
       "feature": "coherence",
@@ -19461,7 +19461,7 @@
         "relative": 1e-10,
         "reason": "measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
-      "call": "scipy.signal.coherence(x[:N/2], x[N/2:], window='hann', nperseg=128, noverlap=64, detrend='constant')[1][:64]"
+      "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=128, noverlap=64, detrend='constant')[1][:64]"
     },
     {
       "feature": "pearson_correlation",
@@ -19473,7 +19473,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "scipy.stats.pearsonr(x[:N/2], x[N/2:]).statistic"
+      "call": "scipy.stats.pearsonr(x[:len(x) // 2], x[len(x) // 2:]).statistic"
     },
     {
       "feature": "coherence",
@@ -19503,7 +19503,7 @@
         "relative": 1e-10,
         "reason": "measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
-      "call": "scipy.signal.coherence(x[:N/2], x[N/2:], window='hann', nperseg=32, noverlap=16, detrend='constant')[1][:16]"
+      "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=32, noverlap=16, detrend='constant')[1][:16]"
     },
     {
       "feature": "coherence",
@@ -19581,7 +19581,7 @@
         "relative": 1e-10,
         "reason": "measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
-      "call": "scipy.signal.coherence(x[:N/2], x[N/2:], window='hann', nperseg=128, noverlap=64, detrend='constant')[1][:64]"
+      "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=128, noverlap=64, detrend='constant')[1][:64]"
     },
     {
       "feature": "pearson_correlation",
@@ -19593,7 +19593,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "scipy.stats.pearsonr(x[:N/2], x[N/2:]).statistic"
+      "call": "scipy.stats.pearsonr(x[:len(x) // 2], x[len(x) // 2:]).statistic"
     },
     {
       "feature": "coherence",
@@ -19623,7 +19623,7 @@
         "relative": 1e-10,
         "reason": "measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
-      "call": "scipy.signal.coherence(x[:N/2], x[N/2:], window='hann', nperseg=32, noverlap=16, detrend='constant')[1][:16]"
+      "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=32, noverlap=16, detrend='constant')[1][:16]"
     },
     {
       "feature": "coherence",
@@ -19701,7 +19701,7 @@
         "relative": 1e-10,
         "reason": "measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
-      "call": "scipy.signal.coherence(x[:N/2], x[N/2:], window='hann', nperseg=128, noverlap=64, detrend='constant')[1][:64]"
+      "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=128, noverlap=64, detrend='constant')[1][:64]"
     },
     {
       "feature": "pearson_correlation",
@@ -19713,7 +19713,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "scipy.stats.pearsonr(x[:N/2], x[N/2:]).statistic"
+      "call": "scipy.stats.pearsonr(x[:len(x) // 2], x[len(x) // 2:]).statistic"
     },
     {
       "feature": "coherence",
@@ -19743,7 +19743,7 @@
         "relative": 1e-10,
         "reason": "measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
-      "call": "scipy.signal.coherence(x[:N/2], x[N/2:], window='hann', nperseg=32, noverlap=16, detrend='constant')[1][:16]"
+      "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=32, noverlap=16, detrend='constant')[1][:16]"
     },
     {
       "feature": "coherence",
@@ -19821,7 +19821,7 @@
         "relative": 1e-10,
         "reason": "measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
-      "call": "scipy.signal.coherence(x[:N/2], x[N/2:], window='hann', nperseg=128, noverlap=64, detrend='constant')[1][:64]"
+      "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=128, noverlap=64, detrend='constant')[1][:64]"
     },
     {
       "feature": "pearson_correlation",
@@ -19833,7 +19833,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "scipy.stats.pearsonr(x[:N/2], x[N/2:]).statistic"
+      "call": "scipy.stats.pearsonr(x[:len(x) // 2], x[len(x) // 2:]).statistic"
     },
     {
       "feature": "coherence",
@@ -19863,7 +19863,7 @@
         "relative": 1e-10,
         "reason": "measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
-      "call": "scipy.signal.coherence(x[:N/2], x[N/2:], window='hann', nperseg=32, noverlap=16, detrend='constant')[1][:16]"
+      "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=32, noverlap=16, detrend='constant')[1][:16]"
     },
     {
       "feature": "coherence",
@@ -19941,7 +19941,7 @@
         "relative": 1e-10,
         "reason": "measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
-      "call": "scipy.signal.coherence(x[:N/2], x[N/2:], window='hann', nperseg=128, noverlap=64, detrend='constant')[1][:64]"
+      "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=128, noverlap=64, detrend='constant')[1][:64]"
     },
     {
       "feature": "windowed",

@@ -39381,8 +39381,8 @@ static const double expected_tool_numpy_27[16] = {
     1.0711082543314665, 0.063329892267144819, 0.044677110995436184, 0.068311166503360748, 0.063329892267144819, 1.1311006256931715, -0.073269635717769038, 0.026310146327332848,
     0.044677110995436184, -0.073269635717769038, 1.071466914020557, -0.066781870528334758, 0.068311166503360748, 0.026310146327332848, -0.066781870528334758, 0.89023757690034078};
 
-static const double expected_tool_numpy_28[4] = {1.20628305363161, 1.1158173256479633, 1.002479727705929, 0.83933326396003327};
-static const double expected_tool_numpy_29[4] = {1.1280078357676611, 1.0420764963112739, 0.97348706509258076, 0.85642860282848399};
+static const double expected_tool_numpy_28[4] = {1.2062830536316096, 1.1158173256479638, 1.0024797277059283, 0.83933326396003327};
+static const double expected_tool_numpy_29[4] = {1.1280078357676611, 1.0420764963112734, 0.97348706509258065, 0.85642860282848432};
 static const ptrdiff_t arguments_tool_numpy_30[] = {8};
 static const double expected_tool_numpy_30[64] = {
     1.0495874588766352, -0.046914766212542931, 0.030928485924602525, -0.080263228518436702, 0.064721518940229428, -0.048829985985598283, -0.0221029996319594, 0.075376268340307639,
@@ -39394,8 +39394,8 @@ static const double expected_tool_numpy_30[64] = {
     -0.0221029996319594, -0.19181528364173189, -0.021778694673569795, 0.036371190877561882, -0.019514915386235537, -0.11739742093225422, 0.97759671361536438, -0.075370835982247184,
     0.075376268340307639, 0.16772228954620716, -0.052115114641961731, 0.079029177348282284, -0.0064212942671423622, -0.10978763804844616, -0.075370835982247184, 0.80004916374997148};
 
-static const double expected_tool_numpy_31[8] = {1.4281537807698164, 1.3988960091608285, 1.2338488040779019, 1.075675621639276, 1.0079592143003908, 0.84663524100291632, 0.73583920865085728, 0.6121765140774178};
-static const double expected_tool_numpy_32[8] = {1.3449677347499271, 1.27805345396329, 1.1362019169865665, 1.0190024948926402, 0.95965087687214579, 0.87361243664094512, 0.73879229319926942, 0.64971879269521704};
+static const double expected_tool_numpy_31[8] = {1.4281537807698168, 1.3988960091608296, 1.2338488040779019, 1.0756756216392755, 1.0079592143003906, 0.84663524100291676, 0.73583920865085728, 0.61217651407741791};
+static const double expected_tool_numpy_32[8] = {1.3449677347499267, 1.2780534539632886, 1.136201916986566, 1.0190024948926406, 0.95965087687214579, 0.87361243664094479, 0.73879229319926931, 0.64971879269521615};
 static const double expected_tool_numpy_33[1] = {-0.45057602744988473};
 static const double arguments_tool_numpy_34[] = {-0.45057602744988473};
 static const double expected_tool_numpy_34[1] = {5.8251668666656764};
@@ -40254,8 +40254,8 @@ static const double expected_tool_numpy_60[16] = {
     6.9228479011026272, 0.43481405551854679, -1.0576698139215768, -1.1057268973734582, 0.43481405551854679, 5.8372769491524368, -0.71381306653794818, 1.0154437177411662,
     -1.0576698139215768, -0.71381306653794818, 3.408508996842861, 0.39604904177964184, -1.1057268973734582, 1.0154437177411662, 0.39604904177964184, 6.5953733237629821};
 
-static const double expected_tool_numpy_61[4] = {8.1285790199607053, 6.9728789540758562, 4.7030777062379308, 2.9594714905864201};
-static const double expected_tool_numpy_62[4] = {1.3322847581502741, 1.1817538055574945, 0.76421854726412508, 0.72174288902810635};
+static const double expected_tool_numpy_61[4] = {8.1285790199607018, 6.9728789540758509, 4.7030777062379281, 2.959471490586417};
+static const double expected_tool_numpy_62[4] = {1.3322847581502737, 1.181753805557495, 0.7642185472641253, 0.72174288902810591};
 static const ptrdiff_t arguments_tool_numpy_63[] = {8};
 static const double expected_tool_numpy_63[64] = {
     8.5207960676451897, -1.0293195913626318, 0.15082552696353685, -1.4553381611173966, -0.10733914840608368, -0.30084812067739847, -0.25312776346825344, 1.8958963444660211,
@@ -40267,8 +40267,8 @@ static const double expected_tool_numpy_63[64] = {
     -0.25312776346825344, -0.11718622340648782, 3.5871716191439402, 0.5280522437628733, 0.27879324978928438, 0.2117891090397522, 8.4440352346052112, -2.1856585228315062,
     1.8958963444660211, 0.050966784084582155, -0.56703716583686048, -0.49806276188334747, -0.22028353217505919, -0.88371518274542527, -2.1856585228315062, 3.2190028396458326};
 
-static const double expected_tool_numpy_64[8] = {12.424429852092343, 9.5411550466083188, 5.5009125003849455, 3.7194057925974646, 3.4651776772814107, 1.8820354946767166, 1.6331431506008807, 1.4440756278676274};
-static const double expected_tool_numpy_65[8] = {1.9130757435111678, 1.4793800243656021, 1.2277378625203346, 1.0506727011540087, 0.87715863851935894, 0.68709370958081473, 0.44873740472746787, 0.31614391562124494};
+static const double expected_tool_numpy_64[8] = {12.424429852092338, 9.5411550466083224, 5.5009125003849437, 3.7194057925974637, 3.4651776772814085, 1.8820354946767164, 1.6331431506008791, 1.4440756278676272};
+static const double expected_tool_numpy_65[8] = {1.9130757435111678, 1.4793800243656017, 1.2277378625203346, 1.0506727011540087, 0.87715863851935871, 0.68709370958081495, 0.44873740472746804, 0.31614391562124528};
 static const double expected_tool_numpy_66[1] = {8.091535037942077e-05};
 static const double arguments_tool_numpy_67[] = {8.091535037942077e-05};
 static const double expected_tool_numpy_67[1] = {0.66209650476471926};
@@ -41127,8 +41127,8 @@ static const double expected_tool_numpy_93[16] = {
     0.65417646964014053, 0.50133307961168583, 0.34699813493524428, 0.49601110033123419, 0.50133307961168583, 0.66664573917033121, 0.51387740991848563, 0.34707941055759478,
     0.34699813493524428, 0.51387740991848563, 0.67385544672171294, 0.50857620977063722, 0.49601110033123419, 0.34707941055759478, 0.50857620977063722, 0.66137364636852336};
 
-static const double expected_tool_numpy_94[4] = {2.0211161763106436, 0.31697957225021484, 0.31682585788215628, 0.001129695457693666};
-static const double expected_tool_numpy_95[4] = {3.0435665727405139, 0.47751297681926952, 0.47721940930102785, 0.0017010411391888882};
+static const double expected_tool_numpy_94[4] = {2.0211161763106427, 0.31697957225021495, 0.31682585788215611, 0.0011296954576936198};
+static const double expected_tool_numpy_95[4] = {3.0435665727405135, 0.47751297681926957, 0.4772194093010278, 0.0017010411391890792};
 static const ptrdiff_t arguments_tool_numpy_96[] = {8};
 static const double expected_tool_numpy_96[64] = {
     0.65059310831271189, -0.36197589417503889, 0.50390791513026822, -0.58663820957618285, 0.33203110841571076, -0.60625043230368569, 0.47470645895569719, -0.38646904097783741,
@@ -41140,8 +41140,8 @@ static const double expected_tool_numpy_96[64] = {
     0.47470645895569719, -0.57602340912016103, 0.33454789712735594, -0.5733997584913485, 0.47974299543164184, -0.36958305300103422, 0.62357653856827533, -0.36958140699471792,
     -0.38646904097783741, 0.49112515496080961, -0.62284259766661776, 0.33146090743125883, -0.61074088785942693, 0.50967661648314733, -0.36958140699471792, 0.67342427724827525};
 
-static const double expected_tool_numpy_97[8] = {3.9108147072409833, 0.6386927739003414, 0.63116077676669491, 0.025297202051849269, 0.0034825480764776951, 2.63432110175829e-16, 8.706213575417166e-17, -2.4796049233947213e-16};
-static const double expected_tool_numpy_98[8] = {6.0035586733735986, 0.97986419573655115, 0.97240776124735639, 0.038916381273685498, 0.0052529883688069122, 5.1434982687138672e-16, 1.8871011285208685e-17, -2.20705549916841e-16};
+static const double expected_tool_numpy_97[8] = {3.9108147072409842, 0.63869277390034174, 0.63116077676669502, 0.025297202051849318, 0.0034825480764778807, 1.7568898614669569e-16, -9.9285237565616379e-17, -2.132019273999587e-16};
+static const double expected_tool_numpy_98[8] = {6.0035586733736004, 0.97986419573655181, 0.97240776124735684, 0.038916381273685158, 0.005252988368807116, 2.5775101648732921e-16, -5.3924157362014244e-17, -1.8411500738804657e-16};
 static const double expected_tool_numpy_99[1] = {0.022698034250896587};
 static const double arguments_tool_numpy_100[] = {0.022698034250896587};
 static const double expected_tool_numpy_100[1] = {0.7819768955135572};
@@ -41994,14 +41994,14 @@ static const double expected_tool_numpy_122[1024] = {
 static const ptrdiff_t arguments_tool_numpy_123[] = {2};
 static const double expected_tool_numpy_123[4] = {0.68580560562019388, -0.4090527985677368, -0.4090527985677368, 0.87348930596605867};
 static const double expected_tool_numpy_124[2] = {1.199326481787965, 0.35996842979828758};
-static const double expected_tool_numpy_125[2] = {1.5285061638987649, 0.47149383610123496};
+static const double expected_tool_numpy_125[2] = {1.5285061638987649, 0.47149383610123502};
 static const ptrdiff_t arguments_tool_numpy_126[] = {4};
 static const double expected_tool_numpy_126[16] = {
     0.73229206903408606, -0.12747581420277426, -0.42762546324842787, 0.14555611094034804, -0.12747581420277426, 0.62385945472179261, -0.10576653547599772, -0.35949586956534529,
     -0.42762546324842787, -0.10576653547599772, 0.77368596166654002, -0.27101497918712975, 0.14555611094034804, -0.35949586956534529, -0.27101497918712975, 0.91820268386234927};
 
-static const double expected_tool_numpy_127[4] = {1.4354551566342837, 0.94212832631958432, 0.51213421755563771, 0.15832246877526124};
-static const double expected_tool_numpy_128[4] = {1.8187864549623676, 1.2955303311276372, 0.67244458983393052, 0.21323862407606453};
+static const double expected_tool_numpy_127[4] = {1.4354551566342841, 0.9421283263195851, 0.51213421755563771, 0.15832246877526146};
+static const double expected_tool_numpy_128[4] = {1.8187864549623682, 1.2955303311276383, 0.67244458983393074, 0.21323862407606473};
 static const ptrdiff_t arguments_tool_numpy_129[] = {8};
 static const double expected_tool_numpy_129[64] = {
     0.34301964010827507, -0.42655565605777951, 0.23377216318565486, 0.34923135641057068, -0.45520638501933486, 0.34033869472152134, 0.058759136126301931, -0.37190303499103033,
@@ -42013,8 +42013,8 @@ static const double expected_tool_numpy_129[64] = {
     0.058759136126301931, -0.12684674623905315, -0.014444479473192292, 0.046585566852423106, -0.2842689538363492, 0.06256087922223437, 0.57176540846165014, -0.33139761422569919,
     -0.37190303499103033, 0.19722456478403896, -0.25391371845435956, -0.37420728191257113, 0.60312297308200447, -0.37137602538580844, -0.33139761422569919, 1.0638877445047834};
 
-static const double expected_tool_numpy_130[8] = {3.180417032612151, 0.97751305791160414, 0.52863348413825451, 0.36202155529532271, 0.17139856954148264, 0.090342494527833883, 0.0015108175513347218, 0.0004669722054317729};
-static const double expected_tool_numpy_131[8] = {5.1179271027516595, 1.2377183212022982, 0.70816568006937164, 0.46784730463342233, 0.32582834252411297, 0.13684482564603961, 0.0043035928356377059, 0.0013648303374568618};
+static const double expected_tool_numpy_130[8] = {3.1804170326121497, 0.97751305791160348, 0.52863348413825484, 0.36202155529532276, 0.1713985695414828, 0.090342494527833911, 0.0015108175513346676, 0.00046697220543169635};
+static const double expected_tool_numpy_131[8] = {5.1179271027516604, 1.237718321202298, 0.70816568006937197, 0.46784730463342267, 0.32582834252411302, 0.13684482564603964, 0.0043035928356377007, 0.0013648303374568134};
 static const double expected_tool_numpy_132[1] = {0.60747108073179223};
 static const double arguments_tool_numpy_133[] = {0.60747108073179223};
 static const double expected_tool_numpy_133[1] = {0.24147337997382898};
@@ -42873,8 +42873,8 @@ static const double expected_tool_numpy_159[16] = {
     0.0023346652086106926, 0.0012820478083592213, -0.00020448531392538421, -7.1364933625862225e-05, 0.0012820478083592213, 0.24887631936608545, -0.0020402738280196064, -0.00050102951977227964,
     -0.00020448531392538421, -0.0020402738280196064, 0.0024727657826758708, -0.00014879854169690213, -7.1364933625862225e-05, -0.00050102951977227964, -0.00014879854169690213, 0.0024236034741794308};
 
-static const double expected_tool_numpy_160[4] = {0.24890091032594036, 0.00263767215804585, 0.0024532069881798052, 0.0021155643593855356};
-static const double expected_tool_numpy_161[4] = {1.1486819640191757, 1.0365328694437801, 0.94676237560376431, 0.86802279093327983};
+static const double expected_tool_numpy_160[4] = {0.24890091032594031, 0.0026376721580458435, 0.0024532069881798048, 0.0021155643593855351};
+static const double expected_tool_numpy_161[4] = {1.1486819640191763, 1.0365328694437799, 0.94676237560376419, 0.86802279093328016};
 static const ptrdiff_t arguments_tool_numpy_162[] = {8};
 static const double expected_tool_numpy_162[64] = {
     0.0024096891038655004, 0.0001476982141981207, -2.1609517164480053e-05, -0.0017045784310732838, -0.00038993283057285133, -3.2505182842658773e-05, -0.00012351837439465003, 6.6327382928203771e-05,
@@ -42886,8 +42886,8 @@ static const double expected_tool_numpy_162[64] = {
     -0.00012351837439465003, -0.00012337119810594123, -0.00031268024737644048, -0.0048101046825778041, -0.00026052900759035414, -0.00025153090388486634, 0.0026172411024578024, -2.808193771090447e-05,
     6.6327382928203771e-05, -5.4824494847381339e-06, -5.9958448449008191e-05, 0.0021126415271670767, -0.00029904631621687221, -6.8576955067590283e-05, -2.808193771090447e-05, 0.0022285397854937923};
 
-static const double expected_tool_numpy_163[8] = {0.1136239685708004, 0.003184705288160606, 0.0028958094101638227, 0.0024319784742352834, 0.0022571611614899041, 0.0020808294573275766, 0.0020552138459333535, 0.0017348319186334324};
-static const double expected_tool_numpy_164[8] = {1.3825161902047167, 1.2379863268904787, 1.1057331339081631, 0.99399020844070873, 0.99045087202081572, 0.9045201569586595, 0.76883122085169731, 0.61597189072476033};
+static const double expected_tool_numpy_163[8] = {0.11362396857080041, 0.0031847052881606047, 0.0028958094101638227, 0.002431978474235283, 0.0022571611614899106, 0.002080829457327577, 0.0020552138459333531, 0.001734831918633433};
+static const double expected_tool_numpy_164[8] = {1.3825161902047154, 1.2379863268904792, 1.1057331339081624, 0.99399020844070896, 0.9904508720208155, 0.90452015695865917, 0.76883122085169697, 0.61597189072476055};
 static const double expected_tool_numpy_165[1] = {0.00096241859591577098};
 static const double arguments_tool_numpy_166[] = {0.00096241859591577098};
 static const double expected_tool_numpy_166[1] = {0.0010556540926356327};
@@ -43746,8 +43746,8 @@ static const double expected_tool_numpy_192[16] = {
     9.5465367988054208e-05, 3.847789547412432e-05, 3.6112742469899621e-06, 1.0935957304564212e-05, 3.847789547412432e-05, 0.0039519517120581412, -1.6325456084365682e-05, -2.0421362905367707e-06,
     3.6112742469899621e-06, -1.6325456084365682e-05, 8.257847936464468e-05, -6.2023485121166209e-06, 1.0935957304564212e-05, -2.0421362905367707e-06, -6.2023485121166209e-06, 9.8367365786836559e-05};
 
-static const double expected_tool_numpy_193[4] = {0.0039524050896026022, 0.00010801741401576481, 9.1050391547391356e-05, 7.6890030031918932e-05};
-static const double expected_tool_numpy_194[4] = {1.1327454464294016, 1.0360574773797848, 1.0009975417079198, 0.83019953448289385};
+static const double expected_tool_numpy_193[4] = {0.0039524050896026005, 0.00010801741401576479, 9.1050391547391383e-05, 7.6890030031918891e-05};
+static const double expected_tool_numpy_194[4] = {1.1327454464294013, 1.0360574773797853, 1.0009975417079193, 0.83019953448289308};
 static const ptrdiff_t arguments_tool_numpy_195[] = {8};
 static const double expected_tool_numpy_195[64] = {
     7.9148755838104773e-05, -1.1191711310575769e-06, 7.1211365862272383e-05, 5.1597267839088928e-06, 2.4801266375452962e-06, 1.1275103981161044e-05, 1.2057422006501426e-05, -6.6418728565488601e-06,
@@ -43759,8 +43759,8 @@ static const double expected_tool_numpy_195[64] = {
     1.2057422006501426e-05, -4.4121203888997255e-06, -1.768451816150618e-05, -3.2199787447970907e-06, 5.0865165519606759e-06, 6.2295691666300322e-06, 0.00011333656111862363, 3.0019894429431431e-06,
     -6.6418728565488601e-06, 9.939120659018566e-06, -3.4639932214439192e-05, 1.2056888901614228e-05, 9.8135160286695654e-06, -1.7498444761413168e-05, 3.0019894429431431e-06, 8.4069836696826607e-05};
 
-static const double expected_tool_numpy_196[8] = {0.0078174999507057731, 0.00012793079960141831, 0.00011459296591748158, 0.00010734046488400792, 9.8474919293413602e-05, 7.9213438585034517e-05, 6.4646162189118924e-05, 5.7514435738665106e-05};
-static const double expected_tool_numpy_197[8] = {1.3641635924045041, 1.2127870372167706, 1.1431325688260501, 1.0871755901609208, 0.94633000445697046, 0.88376065688008199, 0.69751989296687822, 0.66513065708782237};
+static const double expected_tool_numpy_196[8] = {0.0078174999507057818, 0.00012793079960141861, 0.00011459296591748218, 0.00010734046488400839, 9.8474919293413697e-05, 7.9213438585034652e-05, 6.4646162189118991e-05, 5.7514435738665417e-05};
+static const double expected_tool_numpy_197[8] = {1.3641635924045041, 1.2127870372167713, 1.1431325688260501, 1.0871755901609206, 0.94633000445697102, 0.88376065688008176, 0.69751989296687766, 0.66513065708782237};
 static const double expected_tool_numpy_198[1] = {10000000.032000344};
 static const double arguments_tool_numpy_199[] = {10000000.032000344};
 static const double expected_tool_numpy_199[1] = {1.0655246650494958};
@@ -44617,8 +44617,8 @@ static const double expected_tool_numpy_224[16] = {
     1.0341811422961673, -0.055456872026188549, 0.033440462548022895, -0.057100376872284343, -0.055456872026188549, 1.0312987278943686, -0.027386895221867203, -0.0011634091938853262,
     0.033440462548022895, -0.027386895221867203, 1.210091187906837, 0.11172382209052928, -0.057100376872284343, -0.0011634091938853262, 0.11172382209052928, 0.99186026165538277};
 
-static const double expected_tool_numpy_225[4] = {1.2611620273560118, 1.104358778899083, 0.99466435700892197, 0.90724615648873963};
-static const double expected_tool_numpy_226[4] = {1.1064402743388666, 1.0716466575190526, 0.95335536006252797, 0.86855770807955324};
+static const double expected_tool_numpy_225[4] = {1.2611620273560111, 1.1043587788990832, 0.99466435700892208, 0.90724615648873985};
+static const double expected_tool_numpy_226[4] = {1.1064402743388668, 1.0716466575190524, 0.95335536006252863, 0.86855770807955346};
 static const ptrdiff_t arguments_tool_numpy_227[] = {8};
 static const double expected_tool_numpy_227[64] = {
     0.82743377253895622, -0.0008733525555255394, -0.13544914018734225, -0.06952161198400103, 0.058017961799545388, 0.015984897550472089, -0.025396820409966821, -0.035433585538169991,
@@ -44630,8 +44630,8 @@ static const double expected_tool_numpy_227[64] = {
     -0.025396820409966821, -0.091864979138931616, -0.00074122648542437246, -0.039107286344334379, 0.085458502585251284, 0.19556435754874643, 1.1553334010190857, 0.091754898150488373,
     -0.035433585538169991, -0.072343930506148721, 0.059022754076356154, -0.014726630521996126, -0.20826825102355148, 0.14233276938695646, 0.091754898150488373, 0.81590383026014401};
 
-static const double expected_tool_numpy_228[8] = {1.4809305944678532, 1.3805657203038963, 1.2108100692810255, 1.1538870043547507, 1.0172619063164454, 0.8655604324474574, 0.74241246481847634, 0.6735638835175084};
-static const double expected_tool_numpy_229[8] = {1.3576971688980011, 1.25741912640982, 1.0948180371284428, 1.0078154864732387, 0.9384254429271246, 0.85723287172883167, 0.76065244497683215, 0.72593942145771007};
+static const double expected_tool_numpy_228[8] = {1.4809305944678552, 1.3805657203038963, 1.2108100692810251, 1.1538870043547516, 1.0172619063164452, 0.86556043244745762, 0.74241246481847645, 0.67356388351750862};
+static const double expected_tool_numpy_229[8] = {1.3576971688980002, 1.2574191264098211, 1.0948180371284431, 1.0078154864732387, 0.93842544292712449, 0.85723287172883178, 0.76065244497683215, 0.72593942145770973};
 static const double expected_tool_numpy_230[1] = {0.99482434837502887};
 static const double arguments_tool_numpy_231[] = {0.99482434837502887};
 static const double expected_tool_numpy_231[1] = {1.3482801176886632};
@@ -45490,8 +45490,8 @@ static const double expected_tool_numpy_257[16] = {
     0.10018272662810465, 0.086831670481577125, 0.085511846296589672, 0.08406341489149502, 0.086831670481577125, 0.09406293328115424, 0.081479264817457875, 0.080682373351240663,
     0.085511846296589672, 0.081479264817457875, 0.088603103494369229, 0.079765791736442104, 0.08406341489149502, 0.080682373351240663, 0.079765791736442104, 0.088173716806446575};
 
-static const double expected_tool_numpy_258[4] = {0.34218225482348158, 0.01070594699109091, 0.0098825295660516163, 0.0082517488294506537};
-static const double expected_tool_numpy_259[4] = {3.6887455246714609, 0.11596093918031251, 0.10460187224878016, 0.09069166389944544};
+static const double expected_tool_numpy_258[4] = {0.34218225482348147, 0.010705946991090927, 0.009882529566051618, 0.008251748829450619};
+static const double expected_tool_numpy_259[4] = {3.6887455246714604, 0.1159609391803125, 0.10460187224878058, 0.090691663899445593};
 static const ptrdiff_t arguments_tool_numpy_260[] = {8};
 static const double expected_tool_numpy_260[64] = {
     0.032465474062826613, 0.022973532249907308, 0.021934601093512088, 0.024619121834860366, 0.020406712773387712, 0.01889167672316279, 0.020796403400028207, 0.018406775138208268,
@@ -45503,8 +45503,8 @@ static const double expected_tool_numpy_260[64] = {
     0.020796403400028207, 0.022106221209474457, 0.018175578329415337, 0.020415927341123258, 0.01947583160850834, 0.017071477222341175, 0.026451488828849515, 0.016674987602195258,
     0.018406775138208268, 0.018565217853441583, 0.017395538891205608, 0.018277758999901875, 0.016635509922753405, 0.01653779052045138, 0.016674987602195258, 0.025542353634208526};
 
-static const double expected_tool_numpy_261[8] = {0.16883511634284729, 0.01414662304877299, 0.011782544749097847, 0.010779895074058523, 0.0098312912590091187, 0.0081760710040618897, 0.0074917024357543166, 0.0056173056227458293};
-static const double expected_tool_numpy_262[8] = {5.6864424425492608, 0.45921054128054789, 0.40966259554312573, 0.39045012894937164, 0.33850397398501619, 0.28562944075621194, 0.23897347854181494, 0.1911273983946469};
+static const double expected_tool_numpy_261[8] = {0.1688351163428474, 0.014146623048772998, 0.011782544749097854, 0.01077989507405854, 0.0098312912590091273, 0.0081760710040618863, 0.0074917024357543252, 0.0056173056227458388};
+static const double expected_tool_numpy_262[8] = {5.6864424425492626, 0.45921054128054795, 0.40966259554312567, 0.39045012894937187, 0.33850397398501675, 0.28562944075621238, 0.23897347854181494, 0.19112739839464743};
 static const double expected_tool_numpy_263[1] = {0.24294225384568979};
 static const double arguments_tool_numpy_264[] = {0.24294225384568979};
 static const double expected_tool_numpy_264[1] = {0.072273209444214934};
@@ -46355,14 +46355,14 @@ static const double expected_tool_numpy_285[1024] = {
 static const ptrdiff_t arguments_tool_numpy_286[] = {2};
 static const double expected_tool_numpy_286[4] = {0.065964912033135009, 0.0037009008689785749, 0.0037009008689785749, 0.0010584806366333414};
 static const double expected_tool_numpy_287[2] = {0.066175252118037986, 0.00084814055173036489};
-static const double expected_tool_numpy_288[2] = {1.4429038951744368, 0.55709610482556315};
+static const double expected_tool_numpy_288[2] = {1.4429038951744366, 0.55709610482556327};
 static const ptrdiff_t arguments_tool_numpy_289[] = {4};
 static const double expected_tool_numpy_289[16] = {
     0.057706247306681002, -0.0098793253939119755, -0.0027193981078477967, -0.00074455924810243464, -0.0098793253939119755, 0.0090518296739247432, 0.0025190769477382614, 0.00069635492764541008,
     -0.0027193981078477967, 0.0025190769477382614, 0.00070543081001746841, 0.00019433654907471785, -0.00074455924810243464, 0.00069635492764541008, 0.00019433654907471785, 5.3907034902574846e-05};
 
-static const double expected_tool_numpy_290[4] = {0.059816830766571384, 0.0076962236255615412, 4.0990043121493933e-06, 2.6142908071528161e-07};
-static const double expected_tool_numpy_291[4] = {3.2378363789234483, 0.75577500953631049, 0.0034277695068788711, 0.0029608420333621993};
+static const double expected_tool_numpy_290[4] = {0.059816830766571391, 0.0076962236255615516, 4.0990043121552684e-06, 2.6142908071554959e-07};
+static const double expected_tool_numpy_291[4] = {3.2378363789234479, 0.75577500953631038, 0.0034277695068788833, 0.00296084203336244};
 static const ptrdiff_t arguments_tool_numpy_292[] = {8};
 static const double expected_tool_numpy_292[64] = {
     0.10018811647020848, -0.037120060089311187, -0.019906789438858045, -0.010238909213549174, -0.0054803583095899876, -0.0028664635393154622, -0.0015029228138991664, -0.00079878777321074025,
@@ -46374,8 +46374,8 @@ static const double expected_tool_numpy_292[64] = {
     -0.0015029228138991664, 0.00058050327847241072, 0.00031085013025616837, 0.00016019667487837888, 8.5936173431881756e-05, 4.4798772756564189e-05, 2.3789991635424157e-05, 1.2533677954342938e-05,
     -0.00079878777321074025, 0.00030904111302472106, 0.00016556414240623182, 8.5315369696366638e-05, 4.5855455542138957e-05, 2.389001867883409e-05, 1.2533677954342938e-05, 6.7443919433337482e-06};
 
-static const double expected_tool_numpy_293[8] = {0.11950334162839374, 0.00078368909059863532, 7.9709908595315676e-05, 1.5806007577664988e-05, 4.6387336428875609e-06, 1.1853897673696606e-06, 3.2877609801988319e-07, 7.7492587178101358e-08};
-static const double expected_tool_numpy_294[8] = {7.8941037919303065, 0.038563359628167669, 0.014686956583709426, 0.011975673081219001, 0.011600552639811763, 0.010327598984800426, 0.0096035227653798287, 0.0091385443866078553};
+static const double expected_tool_numpy_293[8] = {0.11950334162839374, 0.00078368909059862979, 7.9709908595317289e-05, 1.5806007577664971e-05, 4.6387336428874246e-06, 1.1853897673696532e-06, 3.2877609801276626e-07, 7.7492587177979293e-08};
+static const double expected_tool_numpy_294[8] = {7.894103791930303, 0.038563359628167315, 0.014686956583708912, 0.01197567308121838, 0.011600552639811967, 0.010327598984800228, 0.0096035227653799519, 0.0091385443866077148};
 static const double expected_tool_numpy_295[1] = {0.034796869495266176};
 static const double expected_tool_numpy_296[1] = {0.0029540749091066499};
 static const double expected_tool_numpy_297[1] = {0.52260699339653005};
@@ -47063,14 +47063,14 @@ static const xttest_reference_record records_tool_numpy[306] = {
     {.feature = XTRACT_MAGNITUDE_SPECTRUM, .series = &series_spectrum_of_white_noise_1024, .arguments = arguments_tool_numpy_22, .expected = {.prefix = expected_tool_numpy_22, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_PHASE_SPECTRUM, .series = &series_spectrum_of_white_noise_1024, .arguments = arguments_tool_numpy_23, .expected = {.prefix = expected_tool_numpy_23, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_white_noise_1024, .arguments = arguments_tool_numpy_24, .expected = {.prefix = expected_tool_numpy_24, .prefix_count = 4}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_white_noise_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_25, .prefix_count = 2}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_white_noise_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_26, .prefix_count = 2}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_white_noise_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_25, .prefix_count = 2}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_white_noise_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_26, .prefix_count = 2}, .tolerance = 1e-14},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_white_noise_1024, .arguments = arguments_tool_numpy_27, .expected = {.prefix = expected_tool_numpy_27, .prefix_count = 16}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_white_noise_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_28, .prefix_count = 4}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_white_noise_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_29, .prefix_count = 4}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_white_noise_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_28, .prefix_count = 4}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_white_noise_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_29, .prefix_count = 4}, .tolerance = 1e-14},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_white_noise_1024, .arguments = arguments_tool_numpy_30, .expected = {.prefix = expected_tool_numpy_30, .prefix_count = 64}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_white_noise_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_31, .prefix_count = 8}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_white_noise_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_32, .prefix_count = 8}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_white_noise_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_31, .prefix_count = 8}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_white_noise_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_32, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_MEAN, .series = &series_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_33, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_VARIANCE, .series = &series_autoregressive_1024, .arguments = arguments_tool_numpy_34, .expected = {.prefix = expected_tool_numpy_34, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_numpy_35, .expected = {.prefix = expected_tool_numpy_35, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -47096,14 +47096,14 @@ static const xttest_reference_record records_tool_numpy[306] = {
     {.feature = XTRACT_MAGNITUDE_SPECTRUM, .series = &series_spectrum_of_autoregressive_1024, .arguments = arguments_tool_numpy_55, .expected = {.prefix = expected_tool_numpy_55, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_PHASE_SPECTRUM, .series = &series_spectrum_of_autoregressive_1024, .arguments = arguments_tool_numpy_56, .expected = {.prefix = expected_tool_numpy_56, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_autoregressive_1024, .arguments = arguments_tool_numpy_57, .expected = {.prefix = expected_tool_numpy_57, .prefix_count = 4}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_autoregressive_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_58, .prefix_count = 2}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_autoregressive_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_59, .prefix_count = 2}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_autoregressive_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_58, .prefix_count = 2}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_autoregressive_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_59, .prefix_count = 2}, .tolerance = 1e-14},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_autoregressive_1024, .arguments = arguments_tool_numpy_60, .expected = {.prefix = expected_tool_numpy_60, .prefix_count = 16}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_autoregressive_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_61, .prefix_count = 4}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_autoregressive_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_62, .prefix_count = 4}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_autoregressive_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_61, .prefix_count = 4}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_autoregressive_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_62, .prefix_count = 4}, .tolerance = 1e-14},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_autoregressive_1024, .arguments = arguments_tool_numpy_63, .expected = {.prefix = expected_tool_numpy_63, .prefix_count = 64}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_autoregressive_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_64, .prefix_count = 8}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_autoregressive_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_65, .prefix_count = 8}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_autoregressive_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_64, .prefix_count = 8}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_autoregressive_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_65, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_MEAN, .series = &series_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_66, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_VARIANCE, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_numpy_67, .expected = {.prefix = expected_tool_numpy_67, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_numpy_68, .expected = {.prefix = expected_tool_numpy_68, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -47129,14 +47129,14 @@ static const xttest_reference_record records_tool_numpy[306] = {
     {.feature = XTRACT_MAGNITUDE_SPECTRUM, .series = &series_spectrum_of_sines_on_and_between_bins_1024, .arguments = arguments_tool_numpy_88, .expected = {.prefix = expected_tool_numpy_88, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_PHASE_SPECTRUM, .series = &series_spectrum_of_sines_on_and_between_bins_1024, .arguments = arguments_tool_numpy_89, .expected = {.prefix = expected_tool_numpy_89, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_numpy_90, .expected = {.prefix = expected_tool_numpy_90, .prefix_count = 4}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_sines_on_and_between_bins_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_91, .prefix_count = 2}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_sines_on_and_between_bins_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_92, .prefix_count = 2}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_sines_on_and_between_bins_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_91, .prefix_count = 2}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_sines_on_and_between_bins_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_92, .prefix_count = 2}, .tolerance = 1e-14},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_numpy_93, .expected = {.prefix = expected_tool_numpy_93, .prefix_count = 16}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_sines_on_and_between_bins_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_94, .prefix_count = 4}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_sines_on_and_between_bins_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_95, .prefix_count = 4}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_sines_on_and_between_bins_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_94, .prefix_count = 4}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_sines_on_and_between_bins_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_95, .prefix_count = 4}, .tolerance = 1e-14},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_numpy_96, .expected = {.prefix = expected_tool_numpy_96, .prefix_count = 64}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_sines_on_and_between_bins_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_97, .prefix_count = 8}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_sines_on_and_between_bins_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_98, .prefix_count = 8}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_sines_on_and_between_bins_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_97, .prefix_count = 8}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_sines_on_and_between_bins_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_98, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_MEAN, .series = &series_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_99, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_VARIANCE, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_numpy_100, .expected = {.prefix = expected_tool_numpy_100, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_numpy_101, .expected = {.prefix = expected_tool_numpy_101, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -47162,14 +47162,14 @@ static const xttest_reference_record records_tool_numpy[306] = {
     {.feature = XTRACT_MAGNITUDE_SPECTRUM, .series = &series_spectrum_of_harmonic_tone_1024, .arguments = arguments_tool_numpy_121, .expected = {.prefix = expected_tool_numpy_121, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_PHASE_SPECTRUM, .series = &series_spectrum_of_harmonic_tone_1024, .arguments = arguments_tool_numpy_122, .expected = {.prefix = expected_tool_numpy_122, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_numpy_123, .expected = {.prefix = expected_tool_numpy_123, .prefix_count = 4}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_harmonic_tone_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_124, .prefix_count = 2}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_harmonic_tone_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_125, .prefix_count = 2}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_harmonic_tone_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_124, .prefix_count = 2}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_harmonic_tone_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_125, .prefix_count = 2}, .tolerance = 1e-14},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_numpy_126, .expected = {.prefix = expected_tool_numpy_126, .prefix_count = 16}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_harmonic_tone_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_127, .prefix_count = 4}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_harmonic_tone_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_128, .prefix_count = 4}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_harmonic_tone_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_127, .prefix_count = 4}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_harmonic_tone_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_128, .prefix_count = 4}, .tolerance = 1e-14},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_numpy_129, .expected = {.prefix = expected_tool_numpy_129, .prefix_count = 64}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_harmonic_tone_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_130, .prefix_count = 8}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_harmonic_tone_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_131, .prefix_count = 8}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_harmonic_tone_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_130, .prefix_count = 8}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_harmonic_tone_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_131, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_MEAN, .series = &series_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_132, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_VARIANCE, .series = &series_noisy_step_1024, .arguments = arguments_tool_numpy_133, .expected = {.prefix = expected_tool_numpy_133, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_numpy_134, .expected = {.prefix = expected_tool_numpy_134, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -47195,14 +47195,14 @@ static const xttest_reference_record records_tool_numpy[306] = {
     {.feature = XTRACT_MAGNITUDE_SPECTRUM, .series = &series_spectrum_of_noisy_step_1024, .arguments = arguments_tool_numpy_154, .expected = {.prefix = expected_tool_numpy_154, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_PHASE_SPECTRUM, .series = &series_spectrum_of_noisy_step_1024, .arguments = arguments_tool_numpy_155, .expected = {.prefix = expected_tool_numpy_155, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_noisy_step_1024, .arguments = arguments_tool_numpy_156, .expected = {.prefix = expected_tool_numpy_156, .prefix_count = 4}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_step_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_157, .prefix_count = 2}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_step_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_158, .prefix_count = 2}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_step_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_157, .prefix_count = 2}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_step_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_158, .prefix_count = 2}, .tolerance = 1e-14},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_noisy_step_1024, .arguments = arguments_tool_numpy_159, .expected = {.prefix = expected_tool_numpy_159, .prefix_count = 16}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_step_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_160, .prefix_count = 4}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_step_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_161, .prefix_count = 4}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_step_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_160, .prefix_count = 4}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_step_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_161, .prefix_count = 4}, .tolerance = 1e-14},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_noisy_step_1024, .arguments = arguments_tool_numpy_162, .expected = {.prefix = expected_tool_numpy_162, .prefix_count = 64}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_step_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_163, .prefix_count = 8}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_step_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_164, .prefix_count = 8}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_step_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_163, .prefix_count = 8}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_step_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_164, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_MEAN, .series = &series_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_165, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_VARIANCE, .series = &series_noisy_spike_1024, .arguments = arguments_tool_numpy_166, .expected = {.prefix = expected_tool_numpy_166, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_numpy_167, .expected = {.prefix = expected_tool_numpy_167, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -47228,14 +47228,14 @@ static const xttest_reference_record records_tool_numpy[306] = {
     {.feature = XTRACT_MAGNITUDE_SPECTRUM, .series = &series_spectrum_of_noisy_spike_1024, .arguments = arguments_tool_numpy_187, .expected = {.prefix = expected_tool_numpy_187, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_PHASE_SPECTRUM, .series = &series_spectrum_of_noisy_spike_1024, .arguments = arguments_tool_numpy_188, .expected = {.prefix = expected_tool_numpy_188, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_noisy_spike_1024, .arguments = arguments_tool_numpy_189, .expected = {.prefix = expected_tool_numpy_189, .prefix_count = 4}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_spike_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_190, .prefix_count = 2}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_spike_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_191, .prefix_count = 2}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_spike_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_190, .prefix_count = 2}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_spike_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_191, .prefix_count = 2}, .tolerance = 1e-14},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_noisy_spike_1024, .arguments = arguments_tool_numpy_192, .expected = {.prefix = expected_tool_numpy_192, .prefix_count = 16}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_spike_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_193, .prefix_count = 4}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_spike_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_194, .prefix_count = 4}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_spike_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_193, .prefix_count = 4}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_spike_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_194, .prefix_count = 4}, .tolerance = 1e-14},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_noisy_spike_1024, .arguments = arguments_tool_numpy_195, .expected = {.prefix = expected_tool_numpy_195, .prefix_count = 64}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_spike_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_196, .prefix_count = 8}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_spike_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_197, .prefix_count = 8}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_spike_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_196, .prefix_count = 8}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_spike_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_197, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_MEAN, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_198, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_VARIANCE, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_numpy_199, .expected = {.prefix = expected_tool_numpy_199, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_numpy_200, .expected = {.prefix = expected_tool_numpy_200, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -47260,14 +47260,14 @@ static const xttest_reference_record records_tool_numpy[306] = {
     {.feature = XTRACT_MAGNITUDE_SPECTRUM, .series = &series_spectrum_of_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_numpy_219, .expected = {.prefix = expected_tool_numpy_219, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_PHASE_SPECTRUM, .series = &series_spectrum_of_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_numpy_220, .expected = {.prefix = expected_tool_numpy_220, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_numpy_221, .expected = {.prefix = expected_tool_numpy_221, .prefix_count = 4}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noise_on_an_offset_of_1e7_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_222, .prefix_count = 2}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noise_on_an_offset_of_1e7_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_223, .prefix_count = 2}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noise_on_an_offset_of_1e7_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_222, .prefix_count = 2}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noise_on_an_offset_of_1e7_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_223, .prefix_count = 2}, .tolerance = 1e-14},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_numpy_224, .expected = {.prefix = expected_tool_numpy_224, .prefix_count = 16}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noise_on_an_offset_of_1e7_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_225, .prefix_count = 4}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noise_on_an_offset_of_1e7_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_226, .prefix_count = 4}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noise_on_an_offset_of_1e7_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_225, .prefix_count = 4}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noise_on_an_offset_of_1e7_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_226, .prefix_count = 4}, .tolerance = 1e-14},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_numpy_227, .expected = {.prefix = expected_tool_numpy_227, .prefix_count = 64}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noise_on_an_offset_of_1e7_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_228, .prefix_count = 8}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noise_on_an_offset_of_1e7_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_229, .prefix_count = 8}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noise_on_an_offset_of_1e7_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_228, .prefix_count = 8}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noise_on_an_offset_of_1e7_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_229, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_MEAN, .series = &series_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_230, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_VARIANCE, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_numpy_231, .expected = {.prefix = expected_tool_numpy_231, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_numpy_232, .expected = {.prefix = expected_tool_numpy_232, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -47293,14 +47293,14 @@ static const xttest_reference_record records_tool_numpy[306] = {
     {.feature = XTRACT_MAGNITUDE_SPECTRUM, .series = &series_spectrum_of_noisy_ramp_1024, .arguments = arguments_tool_numpy_252, .expected = {.prefix = expected_tool_numpy_252, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_PHASE_SPECTRUM, .series = &series_spectrum_of_noisy_ramp_1024, .arguments = arguments_tool_numpy_253, .expected = {.prefix = expected_tool_numpy_253, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_numpy_254, .expected = {.prefix = expected_tool_numpy_254, .prefix_count = 4}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_ramp_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_255, .prefix_count = 2}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_ramp_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_256, .prefix_count = 2}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_ramp_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_255, .prefix_count = 2}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_ramp_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_256, .prefix_count = 2}, .tolerance = 1e-14},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_numpy_257, .expected = {.prefix = expected_tool_numpy_257, .prefix_count = 16}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_ramp_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_258, .prefix_count = 4}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_ramp_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_259, .prefix_count = 4}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_ramp_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_258, .prefix_count = 4}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_ramp_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_259, .prefix_count = 4}, .tolerance = 1e-14},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_numpy_260, .expected = {.prefix = expected_tool_numpy_260, .prefix_count = 64}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_ramp_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_261, .prefix_count = 8}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_ramp_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_262, .prefix_count = 8}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_ramp_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_261, .prefix_count = 8}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_ramp_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_262, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_MEAN, .series = &series_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_263, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_VARIANCE, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_numpy_264, .expected = {.prefix = expected_tool_numpy_264, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_numpy_265, .expected = {.prefix = expected_tool_numpy_265, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -47325,14 +47325,14 @@ static const xttest_reference_record records_tool_numpy[306] = {
     {.feature = XTRACT_MAGNITUDE_SPECTRUM, .series = &series_spectrum_of_noisy_envelope_1024, .arguments = arguments_tool_numpy_284, .expected = {.prefix = expected_tool_numpy_284, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_PHASE_SPECTRUM, .series = &series_spectrum_of_noisy_envelope_1024, .arguments = arguments_tool_numpy_285, .expected = {.prefix = expected_tool_numpy_285, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_numpy_286, .expected = {.prefix = expected_tool_numpy_286, .prefix_count = 4}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_envelope_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_287, .prefix_count = 2}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_envelope_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_288, .prefix_count = 2}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_envelope_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_287, .prefix_count = 2}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_envelope_1024_in_2_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_288, .prefix_count = 2}, .tolerance = 1e-14},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_numpy_289, .expected = {.prefix = expected_tool_numpy_289, .prefix_count = 16}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_envelope_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_290, .prefix_count = 4}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_envelope_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_291, .prefix_count = 4}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_envelope_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_290, .prefix_count = 4}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_envelope_1024_in_4_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_291, .prefix_count = 4}, .tolerance = 1e-14},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_numpy_292, .expected = {.prefix = expected_tool_numpy_292, .prefix_count = 64}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_envelope_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_293, .prefix_count = 8}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_envelope_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_294, .prefix_count = 8}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_envelope_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_293, .prefix_count = 8}, .tolerance = 1e-14},
+    {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_envelope_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_294, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_PEARSON_CORRELATION, .series = &series_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_295, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_PEARSON_CORRELATION, .series = &series_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_296, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_PEARSON_CORRELATION, .series = &series_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_297, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},

@@ -4676,7 +4676,7 @@
         "relative": 1e-15,
         "reason": "measured at most 4.3e-16 with the library's transforms on macOS and on Linux: the transform of another implementation, whose roundings differ in order from the library's"
       },
-      "call": "z = np.fft.rfft(x, norm='forward')[:N/2]: z.real, then z.imag"
+      "call": "z = np.fft.rfft(x, norm='forward')[:len(x) // 2]: z.real, then z.imag"
     },
     {
       "feature": "magnitude_spectrum",
@@ -5714,7 +5714,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.abs(z), then np.fft.rfftfreq(N, 1 / 44100)[:N/2], z the bins of the spectrum"
+      "call": "np.abs(z), then np.fft.rfftfreq(len(x), 1 / 44100)[:len(x) // 2], z = x[:len(x) // 2] + 1j * x[len(x) // 2:]"
     },
     {
       "feature": "phase_spectrum",
@@ -6752,7 +6752,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.angle(z), then np.fft.rfftfreq(N, 1 / 44100)[:N/2], z the bins of the spectrum"
+      "call": "np.angle(z), then np.fft.rfftfreq(len(x), 1 / 44100)[:len(x) // 2], z = x[:len(x) // 2] + 1j * x[len(x) // 2:]"
     },
     {
       "feature": "covariance_matrix",
@@ -6770,7 +6770,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(2, N / 2)).ravel()"
+      "call": "np.cov(x.reshape(2, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
@@ -6780,10 +6780,10 @@
         0.9698333897949306
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
@@ -6793,10 +6793,10 @@
         0.9652031305047337
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "covariance_matrix",
@@ -6826,37 +6826,37 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(4, N / 4)).ravel()"
+      "call": "np.cov(x.reshape(4, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
       "data": "covariances_of_white_noise_1024_in_4_series",
       "expected": [
-        1.20628305363161,
-        1.1158173256479633,
-        1.002479727705929,
+        1.2062830536316096,
+        1.1158173256479638,
+        1.0024797277059283,
         0.8393332639600333
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
       "data": "correlations_of_white_noise_1024_in_4_series",
       "expected": [
         1.128007835767661,
-        1.0420764963112739,
-        0.9734870650925808,
-        0.856428602828484
+        1.0420764963112734,
+        0.9734870650925807,
+        0.8564286028284843
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "covariance_matrix",
@@ -6934,45 +6934,45 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(8, N / 8)).ravel()"
+      "call": "np.cov(x.reshape(8, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
       "data": "covariances_of_white_noise_1024_in_8_series",
       "expected": [
-        1.4281537807698164,
-        1.3988960091608285,
+        1.4281537807698168,
+        1.3988960091608296,
         1.2338488040779019,
-        1.075675621639276,
-        1.0079592143003908,
-        0.8466352410029163,
+        1.0756756216392755,
+        1.0079592143003906,
+        0.8466352410029168,
         0.7358392086508573,
-        0.6121765140774178
+        0.6121765140774179
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
       "data": "correlations_of_white_noise_1024_in_8_series",
       "expected": [
-        1.3449677347499271,
-        1.27805345396329,
-        1.1362019169865665,
-        1.0190024948926402,
+        1.3449677347499267,
+        1.2780534539632886,
+        1.136201916986566,
+        1.0190024948926406,
         0.9596508768721458,
-        0.8736124366409451,
-        0.7387922931992694,
-        0.649718792695217
+        0.8736124366409448,
+        0.7387922931992693,
+        0.6497187926952162
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "mean",
@@ -11642,7 +11642,7 @@
         "relative": 1e-15,
         "reason": "measured at most 4.3e-16 with the library's transforms on macOS and on Linux: the transform of another implementation, whose roundings differ in order from the library's"
       },
-      "call": "z = np.fft.rfft(x, norm='forward')[:N/2]: z.real, then z.imag"
+      "call": "z = np.fft.rfft(x, norm='forward')[:len(x) // 2]: z.real, then z.imag"
     },
     {
       "feature": "magnitude_spectrum",
@@ -12680,7 +12680,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.abs(z), then np.fft.rfftfreq(N, 1 / 44100)[:N/2], z the bins of the spectrum"
+      "call": "np.abs(z), then np.fft.rfftfreq(len(x), 1 / 44100)[:len(x) // 2], z = x[:len(x) // 2] + 1j * x[len(x) // 2:]"
     },
     {
       "feature": "phase_spectrum",
@@ -13718,7 +13718,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.angle(z), then np.fft.rfftfreq(N, 1 / 44100)[:N/2], z the bins of the spectrum"
+      "call": "np.angle(z), then np.fft.rfftfreq(len(x), 1 / 44100)[:len(x) // 2], z = x[:len(x) // 2] + 1j * x[len(x) // 2:]"
     },
     {
       "feature": "covariance_matrix",
@@ -13736,7 +13736,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(2, N / 2)).ravel()"
+      "call": "np.cov(x.reshape(2, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
@@ -13746,10 +13746,10 @@
         5.007541885053232
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
@@ -13759,10 +13759,10 @@
         0.9970459250908932
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "covariance_matrix",
@@ -13792,37 +13792,37 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(4, N / 4)).ravel()"
+      "call": "np.cov(x.reshape(4, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
       "data": "covariances_of_autoregressive_1024_in_4_series",
       "expected": [
-        8.128579019960705,
-        6.972878954075856,
-        4.703077706237931,
-        2.95947149058642
+        8.128579019960702,
+        6.972878954075851,
+        4.703077706237928,
+        2.959471490586417
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
       "data": "correlations_of_autoregressive_1024_in_4_series",
       "expected": [
-        1.3322847581502741,
-        1.1817538055574945,
-        0.7642185472641251,
-        0.7217428890281063
+        1.3322847581502737,
+        1.181753805557495,
+        0.7642185472641253,
+        0.7217428890281059
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "covariance_matrix",
@@ -13900,45 +13900,45 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(8, N / 8)).ravel()"
+      "call": "np.cov(x.reshape(8, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
       "data": "covariances_of_autoregressive_1024_in_8_series",
       "expected": [
-        12.424429852092343,
-        9.541155046608319,
-        5.5009125003849455,
-        3.7194057925974646,
-        3.4651776772814107,
-        1.8820354946767166,
-        1.6331431506008807,
-        1.4440756278676274
+        12.424429852092338,
+        9.541155046608322,
+        5.500912500384944,
+        3.7194057925974637,
+        3.4651776772814085,
+        1.8820354946767164,
+        1.6331431506008791,
+        1.4440756278676272
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
       "data": "correlations_of_autoregressive_1024_in_8_series",
       "expected": [
         1.9130757435111678,
-        1.4793800243656021,
+        1.4793800243656017,
         1.2277378625203346,
         1.0506727011540087,
-        0.8771586385193589,
-        0.6870937095808147,
-        0.44873740472746787,
-        0.31614391562124494
+        0.8771586385193587,
+        0.687093709580815,
+        0.44873740472746804,
+        0.3161439156212453
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "mean",
@@ -18608,7 +18608,7 @@
         "relative": 1e-15,
         "reason": "measured at most 4.3e-16 with the library's transforms on macOS and on Linux: the transform of another implementation, whose roundings differ in order from the library's"
       },
-      "call": "z = np.fft.rfft(x, norm='forward')[:N/2]: z.real, then z.imag"
+      "call": "z = np.fft.rfft(x, norm='forward')[:len(x) // 2]: z.real, then z.imag"
     },
     {
       "feature": "magnitude_spectrum",
@@ -19646,7 +19646,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.abs(z), then np.fft.rfftfreq(N, 1 / 44100)[:N/2], z the bins of the spectrum"
+      "call": "np.abs(z), then np.fft.rfftfreq(len(x), 1 / 44100)[:len(x) // 2], z = x[:len(x) // 2] + 1j * x[len(x) // 2:]"
     },
     {
       "feature": "phase_spectrum",
@@ -20684,7 +20684,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.angle(z), then np.fft.rfftfreq(N, 1 / 44100)[:N/2], z the bins of the spectrum"
+      "call": "np.angle(z), then np.fft.rfftfreq(len(x), 1 / 44100)[:len(x) // 2], z = x[:len(x) // 2] + 1j * x[len(x) // 2:]"
     },
     {
       "feature": "covariance_matrix",
@@ -20702,7 +20702,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(2, N / 2)).ravel()"
+      "call": "np.cov(x.reshape(2, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
@@ -20712,10 +20712,10 @@
         0.31636935767767616
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
@@ -20725,10 +20725,10 @@
         0.47739300660346995
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "covariance_matrix",
@@ -20758,37 +20758,37 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(4, N / 4)).ravel()"
+      "call": "np.cov(x.reshape(4, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
       "data": "covariances_of_sines_on_and_between_bins_1024_in_4_series",
       "expected": [
-        2.0211161763106436,
-        0.31697957225021484,
-        0.3168258578821563,
-        0.001129695457693666
+        2.0211161763106427,
+        0.31697957225021495,
+        0.3168258578821561,
+        0.0011296954576936198
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
       "data": "correlations_of_sines_on_and_between_bins_1024_in_4_series",
       "expected": [
-        3.043566572740514,
-        0.4775129768192695,
-        0.47721940930102785,
-        0.0017010411391888882
+        3.0435665727405135,
+        0.4775129768192696,
+        0.4772194093010278,
+        0.0017010411391890792
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "covariance_matrix",
@@ -20866,45 +20866,45 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(8, N / 8)).ravel()"
+      "call": "np.cov(x.reshape(8, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
       "data": "covariances_of_sines_on_and_between_bins_1024_in_8_series",
       "expected": [
-        3.9108147072409833,
-        0.6386927739003414,
-        0.6311607767666949,
-        0.02529720205184927,
-        0.003482548076477695,
-        2.63432110175829e-16,
-        8.706213575417166e-17,
-        -2.4796049233947213e-16
+        3.9108147072409842,
+        0.6386927739003417,
+        0.631160776766695,
+        0.025297202051849318,
+        0.0034825480764778807,
+        1.756889861466957e-16,
+        -9.928523756561638e-17,
+        -2.132019273999587e-16
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
       "data": "correlations_of_sines_on_and_between_bins_1024_in_8_series",
       "expected": [
-        6.003558673373599,
-        0.9798641957365511,
-        0.9724077612473564,
-        0.0389163812736855,
-        0.005252988368806912,
-        5.143498268713867e-16,
-        1.8871011285208685e-17,
-        -2.20705549916841e-16
+        6.0035586733736,
+        0.9798641957365518,
+        0.9724077612473568,
+        0.03891638127368516,
+        0.005252988368807116,
+        2.577510164873292e-16,
+        -5.3924157362014244e-17,
+        -1.8411500738804657e-16
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "mean",
@@ -25574,7 +25574,7 @@
         "relative": 1e-15,
         "reason": "measured at most 4.3e-16 with the library's transforms on macOS and on Linux: the transform of another implementation, whose roundings differ in order from the library's"
       },
-      "call": "z = np.fft.rfft(x, norm='forward')[:N/2]: z.real, then z.imag"
+      "call": "z = np.fft.rfft(x, norm='forward')[:len(x) // 2]: z.real, then z.imag"
     },
     {
       "feature": "magnitude_spectrum",
@@ -26612,7 +26612,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.abs(z), then np.fft.rfftfreq(N, 1 / 44100)[:N/2], z the bins of the spectrum"
+      "call": "np.abs(z), then np.fft.rfftfreq(len(x), 1 / 44100)[:len(x) // 2], z = x[:len(x) // 2] + 1j * x[len(x) // 2:]"
     },
     {
       "feature": "phase_spectrum",
@@ -27650,7 +27650,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.angle(z), then np.fft.rfftfreq(N, 1 / 44100)[:N/2], z the bins of the spectrum"
+      "call": "np.angle(z), then np.fft.rfftfreq(len(x), 1 / 44100)[:len(x) // 2], z = x[:len(x) // 2] + 1j * x[len(x) // 2:]"
     },
     {
       "feature": "covariance_matrix",
@@ -27668,7 +27668,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(2, N / 2)).ravel()"
+      "call": "np.cov(x.reshape(2, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
@@ -27678,23 +27678,23 @@
         0.3599684297982876
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
       "data": "correlations_of_harmonic_tone_1024_in_2_series",
       "expected": [
         1.528506163898765,
-        0.47149383610123496
+        0.471493836101235
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "covariance_matrix",
@@ -27724,37 +27724,37 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(4, N / 4)).ravel()"
+      "call": "np.cov(x.reshape(4, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
       "data": "covariances_of_harmonic_tone_1024_in_4_series",
       "expected": [
-        1.4354551566342837,
-        0.9421283263195843,
+        1.4354551566342841,
+        0.9421283263195851,
         0.5121342175556377,
-        0.15832246877526124
+        0.15832246877526146
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
       "data": "correlations_of_harmonic_tone_1024_in_4_series",
       "expected": [
-        1.8187864549623676,
-        1.2955303311276372,
-        0.6724445898339305,
-        0.21323862407606453
+        1.8187864549623682,
+        1.2955303311276383,
+        0.6724445898339307,
+        0.21323862407606473
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "covariance_matrix",
@@ -27832,45 +27832,45 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(8, N / 8)).ravel()"
+      "call": "np.cov(x.reshape(8, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
       "data": "covariances_of_harmonic_tone_1024_in_8_series",
       "expected": [
-        3.180417032612151,
-        0.9775130579116041,
-        0.5286334841382545,
-        0.3620215552953227,
-        0.17139856954148264,
-        0.09034249452783388,
-        0.0015108175513347218,
-        0.0004669722054317729
+        3.1804170326121497,
+        0.9775130579116035,
+        0.5286334841382548,
+        0.36202155529532276,
+        0.1713985695414828,
+        0.09034249452783391,
+        0.0015108175513346676,
+        0.00046697220543169635
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
       "data": "correlations_of_harmonic_tone_1024_in_8_series",
       "expected": [
-        5.1179271027516595,
-        1.2377183212022982,
-        0.7081656800693716,
-        0.46784730463342233,
-        0.32582834252411297,
-        0.13684482564603961,
-        0.004303592835637706,
-        0.0013648303374568618
+        5.11792710275166,
+        1.237718321202298,
+        0.708165680069372,
+        0.46784730463342267,
+        0.325828342524113,
+        0.13684482564603964,
+        0.004303592835637701,
+        0.0013648303374568134
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "mean",
@@ -32540,7 +32540,7 @@
         "relative": 1e-15,
         "reason": "measured at most 4.3e-16 with the library's transforms on macOS and on Linux: the transform of another implementation, whose roundings differ in order from the library's"
       },
-      "call": "z = np.fft.rfft(x, norm='forward')[:N/2]: z.real, then z.imag"
+      "call": "z = np.fft.rfft(x, norm='forward')[:len(x) // 2]: z.real, then z.imag"
     },
     {
       "feature": "magnitude_spectrum",
@@ -33578,7 +33578,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.abs(z), then np.fft.rfftfreq(N, 1 / 44100)[:N/2], z the bins of the spectrum"
+      "call": "np.abs(z), then np.fft.rfftfreq(len(x), 1 / 44100)[:len(x) // 2], z = x[:len(x) // 2] + 1j * x[len(x) // 2:]"
     },
     {
       "feature": "phase_spectrum",
@@ -34616,7 +34616,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.angle(z), then np.fft.rfftfreq(N, 1 / 44100)[:N/2], z the bins of the spectrum"
+      "call": "np.angle(z), then np.fft.rfftfreq(len(x), 1 / 44100)[:len(x) // 2], z = x[:len(x) // 2] + 1j * x[len(x) // 2:]"
     },
     {
       "feature": "covariance_matrix",
@@ -34634,7 +34634,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(2, N / 2)).ravel()"
+      "call": "np.cov(x.reshape(2, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
@@ -34644,10 +34644,10 @@
         0.002442420691362145
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
@@ -34657,10 +34657,10 @@
         0.9737455060948702
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "covariance_matrix",
@@ -34690,37 +34690,37 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(4, N / 4)).ravel()"
+      "call": "np.cov(x.reshape(4, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
       "data": "covariances_of_noisy_step_1024_in_4_series",
       "expected": [
-        0.24890091032594036,
-        0.00263767215804585,
-        0.0024532069881798052,
-        0.0021155643593855356
+        0.2489009103259403,
+        0.0026376721580458435,
+        0.002453206988179805,
+        0.002115564359385535
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
       "data": "correlations_of_noisy_step_1024_in_4_series",
       "expected": [
-        1.1486819640191757,
-        1.03653286944378,
-        0.9467623756037643,
-        0.8680227909332798
+        1.1486819640191763,
+        1.0365328694437799,
+        0.9467623756037642,
+        0.8680227909332802
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "covariance_matrix",
@@ -34798,45 +34798,45 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(8, N / 8)).ravel()"
+      "call": "np.cov(x.reshape(8, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
       "data": "covariances_of_noisy_step_1024_in_8_series",
       "expected": [
-        0.1136239685708004,
-        0.003184705288160606,
+        0.11362396857080041,
+        0.0031847052881606047,
         0.0028958094101638227,
-        0.0024319784742352834,
-        0.002257161161489904,
-        0.0020808294573275766,
-        0.0020552138459333535,
-        0.0017348319186334324
+        0.002431978474235283,
+        0.0022571611614899106,
+        0.002080829457327577,
+        0.002055213845933353,
+        0.001734831918633433
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
       "data": "correlations_of_noisy_step_1024_in_8_series",
       "expected": [
-        1.3825161902047167,
-        1.2379863268904787,
-        1.105733133908163,
-        0.9939902084407087,
-        0.9904508720208157,
-        0.9045201569586595,
-        0.7688312208516973,
-        0.6159718907247603
+        1.3825161902047154,
+        1.2379863268904792,
+        1.1057331339081624,
+        0.993990208440709,
+        0.9904508720208155,
+        0.9045201569586592,
+        0.768831220851697,
+        0.6159718907247606
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "mean",
@@ -39506,7 +39506,7 @@
         "relative": 1e-15,
         "reason": "measured at most 4.3e-16 with the library's transforms on macOS and on Linux: the transform of another implementation, whose roundings differ in order from the library's"
       },
-      "call": "z = np.fft.rfft(x, norm='forward')[:N/2]: z.real, then z.imag"
+      "call": "z = np.fft.rfft(x, norm='forward')[:len(x) // 2]: z.real, then z.imag"
     },
     {
       "feature": "magnitude_spectrum",
@@ -40544,7 +40544,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.abs(z), then np.fft.rfftfreq(N, 1 / 44100)[:N/2], z the bins of the spectrum"
+      "call": "np.abs(z), then np.fft.rfftfreq(len(x), 1 / 44100)[:len(x) // 2], z = x[:len(x) // 2] + 1j * x[len(x) // 2:]"
     },
     {
       "feature": "phase_spectrum",
@@ -41582,7 +41582,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.angle(z), then np.fft.rfftfreq(N, 1 / 44100)[:N/2], z the bins of the spectrum"
+      "call": "np.angle(z), then np.fft.rfftfreq(len(x), 1 / 44100)[:len(x) // 2], z = x[:len(x) // 2] + 1j * x[len(x) // 2:]"
     },
     {
       "feature": "covariance_matrix",
@@ -41600,7 +41600,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(2, N / 2)).ravel()"
+      "call": "np.cov(x.reshape(2, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
@@ -41610,10 +41610,10 @@
         9.068326124675003e-05
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
@@ -41623,10 +41623,10 @@
         0.9998116639880039
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "covariance_matrix",
@@ -41656,37 +41656,37 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(4, N / 4)).ravel()"
+      "call": "np.cov(x.reshape(4, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
       "data": "covariances_of_noisy_spike_1024_in_4_series",
       "expected": [
-        0.003952405089602602,
-        0.0001080174140157648,
-        9.105039154739136e-05,
-        7.689003003191893e-05
+        0.0039524050896026005,
+        0.00010801741401576479,
+        9.105039154739138e-05,
+        7.689003003191889e-05
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
       "data": "correlations_of_noisy_spike_1024_in_4_series",
       "expected": [
-        1.1327454464294016,
-        1.0360574773797848,
-        1.0009975417079198,
-        0.8301995344828939
+        1.1327454464294013,
+        1.0360574773797853,
+        1.0009975417079193,
+        0.8301995344828931
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "covariance_matrix",
@@ -41764,45 +41764,45 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(8, N / 8)).ravel()"
+      "call": "np.cov(x.reshape(8, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
       "data": "covariances_of_noisy_spike_1024_in_8_series",
       "expected": [
-        0.007817499950705773,
-        0.0001279307996014183,
-        0.00011459296591748158,
-        0.00010734046488400792,
-        9.84749192934136e-05,
-        7.921343858503452e-05,
-        6.464616218911892e-05,
-        5.7514435738665106e-05
+        0.007817499950705782,
+        0.0001279307996014186,
+        0.00011459296591748218,
+        0.00010734046488400839,
+        9.84749192934137e-05,
+        7.921343858503465e-05,
+        6.464616218911899e-05,
+        5.751443573866542e-05
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
       "data": "correlations_of_noisy_spike_1024_in_8_series",
       "expected": [
         1.3641635924045041,
-        1.2127870372167706,
+        1.2127870372167713,
         1.14313256882605,
-        1.0871755901609208,
-        0.9463300044569705,
-        0.883760656880082,
-        0.6975198929668782,
+        1.0871755901609206,
+        0.946330004456971,
+        0.8837606568800818,
+        0.6975198929668777,
         0.6651306570878224
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "mean",
@@ -46456,7 +46456,7 @@
         "relative": 1e-15,
         "reason": "measured at most 4.3e-16 with the library's transforms on macOS and on Linux: the transform of another implementation, whose roundings differ in order from the library's"
       },
-      "call": "z = np.fft.rfft(x, norm='forward')[:N/2]: z.real, then z.imag"
+      "call": "z = np.fft.rfft(x, norm='forward')[:len(x) // 2]: z.real, then z.imag"
     },
     {
       "feature": "magnitude_spectrum",
@@ -47494,7 +47494,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.abs(z), then np.fft.rfftfreq(N, 1 / 44100)[:N/2], z the bins of the spectrum"
+      "call": "np.abs(z), then np.fft.rfftfreq(len(x), 1 / 44100)[:len(x) // 2], z = x[:len(x) // 2] + 1j * x[len(x) // 2:]"
     },
     {
       "feature": "phase_spectrum",
@@ -48532,7 +48532,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.angle(z), then np.fft.rfftfreq(N, 1 / 44100)[:N/2], z the bins of the spectrum"
+      "call": "np.angle(z), then np.fft.rfftfreq(len(x), 1 / 44100)[:len(x) // 2], z = x[:len(x) // 2] + 1j * x[len(x) // 2:]"
     },
     {
       "feature": "covariance_matrix",
@@ -48550,7 +48550,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(2, N / 2)).ravel()"
+      "call": "np.cov(x.reshape(2, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
@@ -48560,10 +48560,10 @@
         1.0271016120673508
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
@@ -48573,10 +48573,10 @@
         0.9847913779079736
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "covariance_matrix",
@@ -48606,37 +48606,37 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(4, N / 4)).ravel()"
+      "call": "np.cov(x.reshape(4, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
       "data": "covariances_of_noise_on_an_offset_of_1e7_1024_in_4_series",
       "expected": [
-        1.2611620273560118,
-        1.104358778899083,
-        0.994664357008922,
-        0.9072461564887396
+        1.2611620273560111,
+        1.1043587788990832,
+        0.9946643570089221,
+        0.9072461564887399
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
       "data": "correlations_of_noise_on_an_offset_of_1e7_1024_in_4_series",
       "expected": [
-        1.1064402743388666,
-        1.0716466575190526,
-        0.953355360062528,
-        0.8685577080795532
+        1.1064402743388668,
+        1.0716466575190524,
+        0.9533553600625286,
+        0.8685577080795535
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "covariance_matrix",
@@ -48714,45 +48714,45 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(8, N / 8)).ravel()"
+      "call": "np.cov(x.reshape(8, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
       "data": "covariances_of_noise_on_an_offset_of_1e7_1024_in_8_series",
       "expected": [
-        1.4809305944678532,
+        1.4809305944678552,
         1.3805657203038963,
-        1.2108100692810255,
-        1.1538870043547507,
-        1.0172619063164454,
-        0.8655604324474574,
-        0.7424124648184763,
-        0.6735638835175084
+        1.210810069281025,
+        1.1538870043547516,
+        1.0172619063164452,
+        0.8655604324474576,
+        0.7424124648184764,
+        0.6735638835175086
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
       "data": "correlations_of_noise_on_an_offset_of_1e7_1024_in_8_series",
       "expected": [
-        1.357697168898001,
-        1.25741912640982,
-        1.0948180371284428,
+        1.3576971688980002,
+        1.2574191264098211,
+        1.094818037128443,
         1.0078154864732387,
-        0.9384254429271246,
-        0.8572328717288317,
+        0.9384254429271245,
+        0.8572328717288318,
         0.7606524449768322,
-        0.7259394214577101
+        0.7259394214577097
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "mean",
@@ -53422,7 +53422,7 @@
         "relative": 1e-15,
         "reason": "measured at most 4.3e-16 with the library's transforms on macOS and on Linux: the transform of another implementation, whose roundings differ in order from the library's"
       },
-      "call": "z = np.fft.rfft(x, norm='forward')[:N/2]: z.real, then z.imag"
+      "call": "z = np.fft.rfft(x, norm='forward')[:len(x) // 2]: z.real, then z.imag"
     },
     {
       "feature": "magnitude_spectrum",
@@ -54460,7 +54460,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.abs(z), then np.fft.rfftfreq(N, 1 / 44100)[:N/2], z the bins of the spectrum"
+      "call": "np.abs(z), then np.fft.rfftfreq(len(x), 1 / 44100)[:len(x) // 2], z = x[:len(x) // 2] + 1j * x[len(x) // 2:]"
     },
     {
       "feature": "phase_spectrum",
@@ -55498,7 +55498,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.angle(z), then np.fft.rfftfreq(N, 1 / 44100)[:N/2], z the bins of the spectrum"
+      "call": "np.angle(z), then np.fft.rfftfreq(len(x), 1 / 44100)[:len(x) // 2], z = x[:len(x) // 2] + 1j * x[len(x) // 2:]"
     },
     {
       "feature": "covariance_matrix",
@@ -55516,7 +55516,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(2, N / 2)).ravel()"
+      "call": "np.cov(x.reshape(2, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
@@ -55526,10 +55526,10 @@
         0.009621665620512606
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
@@ -55539,10 +55539,10 @@
         0.02793354812027643
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "covariance_matrix",
@@ -55572,37 +55572,37 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(4, N / 4)).ravel()"
+      "call": "np.cov(x.reshape(4, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
       "data": "covariances_of_noisy_ramp_1024_in_4_series",
       "expected": [
-        0.3421822548234816,
-        0.01070594699109091,
-        0.009882529566051616,
-        0.008251748829450654
+        0.34218225482348147,
+        0.010705946991090927,
+        0.009882529566051618,
+        0.008251748829450619
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
       "data": "correlations_of_noisy_ramp_1024_in_4_series",
       "expected": [
-        3.688745524671461,
-        0.11596093918031251,
-        0.10460187224878016,
-        0.09069166389944544
+        3.6887455246714604,
+        0.1159609391803125,
+        0.10460187224878058,
+        0.0906916638994456
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "covariance_matrix",
@@ -55680,45 +55680,45 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(8, N / 8)).ravel()"
+      "call": "np.cov(x.reshape(8, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
       "data": "covariances_of_noisy_ramp_1024_in_8_series",
       "expected": [
-        0.16883511634284729,
-        0.01414662304877299,
-        0.011782544749097847,
-        0.010779895074058523,
-        0.009831291259009119,
-        0.00817607100406189,
-        0.007491702435754317,
-        0.005617305622745829
+        0.1688351163428474,
+        0.014146623048772998,
+        0.011782544749097854,
+        0.01077989507405854,
+        0.009831291259009127,
+        0.008176071004061886,
+        0.007491702435754325,
+        0.005617305622745839
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
       "data": "correlations_of_noisy_ramp_1024_in_8_series",
       "expected": [
-        5.686442442549261,
-        0.4592105412805479,
-        0.40966259554312573,
-        0.39045012894937164,
-        0.3385039739850162,
-        0.28562944075621194,
+        5.686442442549263,
+        0.45921054128054795,
+        0.4096625955431257,
+        0.39045012894937187,
+        0.33850397398501675,
+        0.2856294407562124,
         0.23897347854181494,
-        0.1911273983946469
+        0.19112739839464743
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "mean",
@@ -60372,7 +60372,7 @@
         "relative": 1e-15,
         "reason": "measured at most 4.3e-16 with the library's transforms on macOS and on Linux: the transform of another implementation, whose roundings differ in order from the library's"
       },
-      "call": "z = np.fft.rfft(x, norm='forward')[:N/2]: z.real, then z.imag"
+      "call": "z = np.fft.rfft(x, norm='forward')[:len(x) // 2]: z.real, then z.imag"
     },
     {
       "feature": "magnitude_spectrum",
@@ -61410,7 +61410,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.abs(z), then np.fft.rfftfreq(N, 1 / 44100)[:N/2], z the bins of the spectrum"
+      "call": "np.abs(z), then np.fft.rfftfreq(len(x), 1 / 44100)[:len(x) // 2], z = x[:len(x) // 2] + 1j * x[len(x) // 2:]"
     },
     {
       "feature": "phase_spectrum",
@@ -62448,7 +62448,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.angle(z), then np.fft.rfftfreq(N, 1 / 44100)[:N/2], z the bins of the spectrum"
+      "call": "np.angle(z), then np.fft.rfftfreq(len(x), 1 / 44100)[:len(x) // 2], z = x[:len(x) // 2] + 1j * x[len(x) // 2:]"
     },
     {
       "feature": "covariance_matrix",
@@ -62466,7 +62466,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(2, N / 2)).ravel()"
+      "call": "np.cov(x.reshape(2, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
@@ -62476,23 +62476,23 @@
         0.0008481405517303649
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
       "data": "correlations_of_noisy_envelope_1024_in_2_series",
       "expected": [
-        1.4429038951744368,
-        0.5570961048255632
+        1.4429038951744366,
+        0.5570961048255633
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "covariance_matrix",
@@ -62522,37 +62522,37 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(4, N / 4)).ravel()"
+      "call": "np.cov(x.reshape(4, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
       "data": "covariances_of_noisy_envelope_1024_in_4_series",
       "expected": [
-        0.059816830766571384,
-        0.007696223625561541,
-        4.099004312149393e-06,
-        2.614290807152816e-07
+        0.05981683076657139,
+        0.007696223625561552,
+        4.099004312155268e-06,
+        2.614290807155496e-07
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
       "data": "correlations_of_noisy_envelope_1024_in_4_series",
       "expected": [
-        3.2378363789234483,
-        0.7557750095363105,
-        0.003427769506878871,
-        0.0029608420333621993
+        3.237836378923448,
+        0.7557750095363104,
+        0.0034277695068788833,
+        0.00296084203336244
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "covariance_matrix",
@@ -62630,45 +62630,45 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.cov(x.reshape(8, N / 8)).ravel()"
+      "call": "np.cov(x.reshape(8, -1)).ravel()"
     },
     {
       "feature": "principal_variances",
       "data": "covariances_of_noisy_envelope_1024_in_8_series",
       "expected": [
         0.11950334162839374,
-        0.0007836890905986353,
-        7.970990859531568e-05,
-        1.5806007577664988e-05,
-        4.638733642887561e-06,
-        1.1853897673696606e-06,
-        3.287760980198832e-07,
-        7.749258717810136e-08
+        0.0007836890905986298,
+        7.970990859531729e-05,
+        1.580600757766497e-05,
+        4.6387336428874246e-06,
+        1.1853897673696532e-06,
+        3.2877609801276626e-07,
+        7.749258717797929e-08
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "principal_variances",
       "data": "correlations_of_noisy_envelope_1024_in_8_series",
       "expected": [
-        7.8941037919303065,
-        0.03856335962816767,
-        0.014686956583709426,
-        0.011975673081219001,
-        0.011600552639811763,
-        0.010327598984800426,
-        0.009603522765379829,
-        0.009138544386607855
+        7.894103791930303,
+        0.038563359628167315,
+        0.014686956583708912,
+        0.01197567308121838,
+        0.011600552639811967,
+        0.010327598984800228,
+        0.009603522765379952,
+        0.009138544386607715
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "measured at most 9.9e-16 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
+        "relative": 1e-14,
+        "reason": "measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, found by another iteration"
       },
-      "call": "np.linalg.eigvalsh(S)[::-1]"
+      "call": "np.linalg.eigvalsh(x.reshape(n, n), UPLO='U')[::-1], n * n = len(x)"
     },
     {
       "feature": "pearson_correlation",
@@ -62680,7 +62680,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.corrcoef(x[:N/2], x[N/2:])[0, 1]"
+      "call": "np.corrcoef(x[:len(x) // 2], x[len(x) // 2:])[0, 1]"
     },
     {
       "feature": "pearson_correlation",
@@ -62692,7 +62692,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.corrcoef(x[:N/2], x[N/2:])[0, 1]"
+      "call": "np.corrcoef(x[:len(x) // 2], x[len(x) // 2:])[0, 1]"
     },
     {
       "feature": "pearson_correlation",
@@ -62704,7 +62704,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.corrcoef(x[:N/2], x[N/2:])[0, 1]"
+      "call": "np.corrcoef(x[:len(x) // 2], x[len(x) // 2:])[0, 1]"
     },
     {
       "feature": "pearson_correlation",
@@ -62716,7 +62716,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.corrcoef(x[:N/2], x[N/2:])[0, 1]"
+      "call": "np.corrcoef(x[:len(x) // 2], x[len(x) // 2:])[0, 1]"
     },
     {
       "feature": "pearson_correlation",
@@ -62728,7 +62728,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.corrcoef(x[:N/2], x[N/2:])[0, 1]"
+      "call": "np.corrcoef(x[:len(x) // 2], x[len(x) // 2:])[0, 1]"
     },
     {
       "feature": "pearson_correlation",
@@ -62740,7 +62740,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "np.corrcoef(x[:N/2], x[N/2:])[0, 1]"
+      "call": "np.corrcoef(x[:len(x) // 2], x[len(x) // 2:])[0, 1]"
     },
     {
       "feature": "windowed",

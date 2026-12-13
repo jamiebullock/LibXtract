@@ -94,23 +94,23 @@ def main():
                 "scipy.stats.median_abs_deviation(x, scale=1.0)", arguments={"median": median})
         for weight in WEIGHTS:
             out.add("ewma_average", name, signal.lfilter([weight], [1.0, weight - 1.0], x, zi=[(1.0 - weight) * x[0]])[0],
-                    f"scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) x[0]])[0], a = {weight}",
+                    f"scipy.signal.lfilter([a], [1, a - 1], x, zi=[(1 - a) * x[0]])[0], a = {weight}",
                     arguments={"weight": weight})
         powers = tools.series(stored.powers_name(name))
         entropy = stats.entropy(powers, base=len(powers))
-        out.add("spectral_entropy", stored.powers_name(name), entropy, "scipy.stats.entropy(x, base=N)",
+        out.add("spectral_entropy", stored.powers_name(name), entropy, "scipy.stats.entropy(x, base=len(x))",
                 *entropy_tolerance(powers, entropy))
 
     for name in stored.PAIRED:
         x = tools.series(name)
         half = len(x) // 2
         out.add("pearson_correlation", name, stats.pearsonr(x[:half], x[half:]).statistic,
-                "scipy.stats.pearsonr(x[:N/2], x[N/2:]).statistic")
+                "scipy.stats.pearsonr(x[:len(x) // 2], x[len(x) // 2:]).statistic")
         for length in SEGMENT_LENGTHS:
             coherence = signal.coherence(x[:half], x[half:], fs=1.0, window="hann", nperseg=length,
                                          noverlap=length // 2, detrend="constant")[1]
             out.add("coherence", name, coherence[: length // 2],
-                    f"scipy.signal.coherence(x[:N/2], x[N/2:], window='hann', nperseg={length}, "
+                    f"scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg={length}, "
                     f"noverlap={length // 2}, detrend='constant')[1][:{length // 2}]",
                     COHERENCE, COHERENCE_REASON, arguments={"segment_length": length})
 
