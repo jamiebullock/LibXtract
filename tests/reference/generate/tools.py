@@ -15,6 +15,7 @@ it has no record.
 """
 
 import json
+import math
 import pathlib
 import platform
 
@@ -31,6 +32,16 @@ SAME_FORM_REASON = "the same closed form evaluated in double by another implemen
 # The result is an element of the data, a count, or a value that the
 # implementation and the library both round once from the same operands
 EXACT = 0.0
+
+
+def exact_tolerance(tool, distance, exact, cause):
+    """The tool's distance from the exact value, relatively, rounded up to a
+    power of ten and at least SAME_FORM, and the reason. The exact value is
+    described by `exact`, and `cause` explains a distance above SAME_FORM."""
+    reason = f"{tool}'s value is {distance:.1e} from {exact}"
+    if distance <= SAME_FORM:
+        return SAME_FORM, reason
+    return 10.0 ** math.ceil(math.log10(distance)), f"{reason}: {cause}"
 
 
 def series(name):
