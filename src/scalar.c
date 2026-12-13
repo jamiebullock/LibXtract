@@ -2306,18 +2306,19 @@ int xtract_time_reversal_asymmetry(xtract_context *ctx, const double *data, cons
     return XTRACT_SUCCESS;
 }
 
-/* The entropy is taken relative to the largest bin m: with q_k = x_k / m
- * for the other bins above 0, r = sum q_k and t = sum q_k ln q_k, it is
- * ln(1 + r) - t / (1 + r). Both terms are at least 0, so neither cancels
- * the other when one bin holds nearly all the power, and no sum can
+/* The entropy is taken relative to the largest value m: with q_k = x_k / m
+ * for the bins above 0 but one bin of m, r = sum q_k and t = sum q_k ln q_k,
+ * it is ln(1 + r) - t / (1 + r). Both terms are at least 0, so neither
+ * cancels the other when one bin holds nearly all the power, and no sum can
  * overflow */
 int xtract_spectral_entropy(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     ptrdiff_t n;
-    ptrdiff_t largest = -1;
+    double largest = 0.0;
     double rest = 0.0;
     double weighted_log = 0.0;
     double share;
+    int reference_skipped = 0;
 
     if (N < 2)
     {
@@ -2326,12 +2327,9 @@ int xtract_spectral_entropy(xtract_context *ctx, const double *data, const ptrdi
     }
 
     for (n = 0; n < N; n++)
-    {
-        if (data[n] > 0.0 && (largest < 0 || data[n] > data[largest]))
-            largest = n;
-    }
+        largest = fmax(largest, data[n]);
 
-    if (largest < 0)
+    if (!(largest > 0.0))
     {
         *result = 0.0;
         return XTRACT_NO_RESULT;
@@ -2341,9 +2339,12 @@ int xtract_spectral_entropy(xtract_context *ctx, const double *data, const ptrdi
      * nothing: 0 ln 0 is NaN */
     for (n = 0; n < N; n++)
     {
-        if (n == largest)
+        if (data[n] == largest && !reference_skipped)
+        {
+            reference_skipped = 1;
             continue;
-        share = data[n] / data[largest];
+        }
+        share = data[n] / largest;
         if (share > 0.0)
         {
             rest += share;
