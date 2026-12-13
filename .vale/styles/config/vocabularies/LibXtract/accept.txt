@@ -105,3 +105,7 @@ unmodelled
 unnormalised
 xtbench
 xtract
+antropy
+EntropyHub
+NeuroKit2
+nolds

@@ -1,0 +1,2424 @@
+{
+  "source": {
+    "name": "NeuroKit2",
+    "version": "neurokit2 0.3.0, numpy 2.5.5, under Python 3.12.16",
+    "url": "https://github.com/neuropsychology/NeuroKit",
+    "licence": "MIT",
+    "how": "each expected value is the result of the call its record gives, on the stored series and arguments of the record; written by tests/reference/generate/tool_neurokit2.py",
+    "level": 1
+  },
+  "records": [
+    {
+      "feature": "hjorth_activity",
+      "data": "white_noise_1024",
+      "expected": [
+        1.0445029502263994
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[1]['Activity']"
+    },
+    {
+      "feature": "hjorth_mobility",
+      "data": "white_noise_1024",
+      "expected": [
+        1.4148582422660765
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[1]['Mobility']"
+    },
+    {
+      "feature": "hjorth_complexity",
+      "data": "white_noise_1024",
+      "expected": [
+        1.2267664837698478
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[0]"
+    },
+    {
+      "feature": "katz_fractal_dimension",
+      "data": "white_noise_1024",
+      "expected": [
+        5.8579955284949605
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_katz(x)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "white_noise_1024",
+      "arguments": {
+        "k_max": 5
+      },
+      "expected": [
+        2.012588072479011
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=5)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "white_noise_1024",
+      "arguments": {
+        "k_max": 10
+      },
+      "expected": [
+        2.0027429929560934
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=10)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "white_noise_1024",
+      "arguments": {
+        "k_max": 32
+      },
+      "expected": [
+        1.9983987033037431
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=32)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "expected": [
+        0.9986109530648083
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=3, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "order": 4,
+        "delay": 1
+      },
+      "expected": [
+        0.9961265521586034
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=4, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "order": 5,
+        "delay": 2
+      },
+      "expected": [
+        0.9896918081649946
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=2, dimension=5, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "order": 6,
+        "delay": 1
+      },
+      "expected": [
+        0.9369055444607193
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=6, corrected=True)[0]"
+    },
+    {
+      "feature": "lempel_ziv_complexity",
+      "data": "white_noise_1024",
+      "arguments": {
+        "threshold": -0.00027122663068754283
+      },
+      "expected": [
+        1.064453125
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_lempelziv(x, symbolize='mean')[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.20440185422117865
+      },
+      "expected": [
+        2.2660806873349926
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=2, tolerance=0.2 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.20440185422117865
+      },
+      "expected": [
+        1.7207998818563865
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=2, tolerance=0.2 * np.std(x))[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.15330139066588397
+      },
+      "expected": [
+        2.5039955915589696
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=1, tolerance=0.15 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.15330139066588397
+      },
+      "expected": [
+        2.4779464875034694
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=1, tolerance=0.15 * np.std(x))[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.2555023177764733
+      },
+      "expected": [
+        1.8392576926470539
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=3, tolerance=0.25 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.2555023177764733
+      },
+      "expected": [
+        0.7780956050070476
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=3, tolerance=0.25 * np.std(x))[0]"
+    },
+    {
+      "feature": "hjorth_activity",
+      "data": "autoregressive_1024",
+      "expected": [
+        5.819478227147449
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[1]['Activity']"
+    },
+    {
+      "feature": "hjorth_mobility",
+      "data": "autoregressive_1024",
+      "expected": [
+        0.4295575097467696
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[1]['Mobility']"
+    },
+    {
+      "feature": "hjorth_complexity",
+      "data": "autoregressive_1024",
+      "expected": [
+        3.355027425610057
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[0]"
+    },
+    {
+      "feature": "katz_fractal_dimension",
+      "data": "autoregressive_1024",
+      "expected": [
+        3.0532844561283885
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_katz(x)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "k_max": 5
+      },
+      "expected": [
+        1.581482924081203
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=5)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "k_max": 10
+      },
+      "expected": [
+        1.5981690090035785
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=10)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "k_max": 32
+      },
+      "expected": [
+        1.7022709885892404
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=32)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "expected": [
+        0.9746859054848299
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=3, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "order": 4,
+        "delay": 1
+      },
+      "expected": [
+        0.950978367768952
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=4, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "order": 5,
+        "delay": 2
+      },
+      "expected": [
+        0.9379223158019853
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=2, dimension=5, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "order": 6,
+        "delay": 1
+      },
+      "expected": [
+        0.8707241746628842
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=6, corrected=True)[0]"
+    },
+    {
+      "feature": "lempel_ziv_complexity",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "threshold": -0.45057602744988473
+      },
+      "expected": [
+        0.615234375
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_lempelziv(x, symbolize='mean')[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.4824718946072382
+      },
+      "expected": [
+        1.344834721715489
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=2, tolerance=0.2 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.4824718946072382
+      },
+      "expected": [
+        1.28928395839772
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=2, tolerance=0.2 * np.std(x))[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.3618539209554286
+      },
+      "expected": [
+        1.6067670895689117
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=1, tolerance=0.15 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.3618539209554286
+      },
+      "expected": [
+        1.680743061929249
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=1, tolerance=0.15 * np.std(x))[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.6030898682590478
+      },
+      "expected": [
+        1.1503385711692193
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=3, tolerance=0.25 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.6030898682590478
+      },
+      "expected": [
+        1.007145757557372
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=3, tolerance=0.25 * np.std(x))[0]"
+    },
+    {
+      "feature": "hjorth_activity",
+      "data": "sines_on_and_between_bins_1024",
+      "expected": [
+        0.661449926146785
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[1]['Activity']"
+    },
+    {
+      "feature": "hjorth_mobility",
+      "data": "sines_on_and_between_bins_1024",
+      "expected": [
+        0.24279982270570724
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[1]['Mobility']"
+    },
+    {
+      "feature": "hjorth_complexity",
+      "data": "sines_on_and_between_bins_1024",
+      "expected": [
+        2.676381150203479
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[0]"
+    },
+    {
+      "feature": "katz_fractal_dimension",
+      "data": "sines_on_and_between_bins_1024",
+      "expected": [
+        2.434791750928758
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_katz(x)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "k_max": 5
+      },
+      "expected": [
+        1.1838746862215666
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=5)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "k_max": 10
+      },
+      "expected": [
+        1.2809723814243856
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=10)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "k_max": 32
+      },
+      "expected": [
+        1.4408643311066924
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=32)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "expected": [
+        0.7653165294913604
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=3, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "order": 4,
+        "delay": 1
+      },
+      "expected": [
+        0.6748314277517987
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=4, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "order": 5,
+        "delay": 2
+      },
+      "expected": [
+        0.7867437414844196
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=2, dimension=5, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "order": 6,
+        "delay": 1
+      },
+      "expected": [
+        0.5753418884241134
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=6, corrected=True)[0]"
+    },
+    {
+      "feature": "lempel_ziv_complexity",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "threshold": 8.091535037942077e-05
+      },
+      "expected": [
+        0.283203125
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_lempelziv(x, symbolize='mean')[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.16265914375119342
+      },
+      "expected": [
+        0.7010270325636131
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=2, tolerance=0.2 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.16265914375119342
+      },
+      "expected": [
+        0.7040085793593054
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=2, tolerance=0.2 * np.std(x))[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.12199435781339506
+      },
+      "expected": [
+        1.1225373935680396
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=1, tolerance=0.15 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.12199435781339506
+      },
+      "expected": [
+        1.1754189969229607
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=1, tolerance=0.15 * np.std(x))[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.20332392968899177
+      },
+      "expected": [
+        0.5977640621820235
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=3, tolerance=0.25 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.20332392968899177
+      },
+      "expected": [
+        0.5908972851842731
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=3, tolerance=0.25 * np.std(x))[0]"
+    },
+    {
+      "feature": "hjorth_activity",
+      "data": "harmonic_tone_1024",
+      "expected": [
+        0.7812132462015322
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[1]['Activity']"
+    },
+    {
+      "feature": "hjorth_mobility",
+      "data": "harmonic_tone_1024",
+      "expected": [
+        0.07996786149699238
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[1]['Mobility']"
+    },
+    {
+      "feature": "hjorth_complexity",
+      "data": "harmonic_tone_1024",
+      "expected": [
+        4.832146424370515
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[0]"
+    },
+    {
+      "feature": "katz_fractal_dimension",
+      "data": "harmonic_tone_1024",
+      "expected": [
+        1.6196247525604677
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_katz(x)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "k_max": 5
+      },
+      "expected": [
+        1.0655897259025928
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=5)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "k_max": 10
+      },
+      "expected": [
+        1.0885870237118822
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=10)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "k_max": 32
+      },
+      "expected": [
+        1.1466573537882758
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=32)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "expected": [
+        0.7460518067759956
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=3, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "order": 4,
+        "delay": 1
+      },
+      "expected": [
+        0.6609524663860638
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=4, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "order": 5,
+        "delay": 2
+      },
+      "expected": [
+        0.5649801306017518
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=2, dimension=5, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "order": 6,
+        "delay": 1
+      },
+      "expected": [
+        0.5326153158836677
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=6, corrected=True)[0]"
+    },
+    {
+      "feature": "lempel_ziv_complexity",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "threshold": 0.022698034250896587
+      },
+      "expected": [
+        0.068359375
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_lempelziv(x, symbolize='mean')[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.1767725370301091
+      },
+      "expected": [
+        0.09436430858860034
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=2, tolerance=0.2 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.1767725370301091
+      },
+      "expected": [
+        0.15845154444669918
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=2, tolerance=0.2 * np.std(x))[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.13257940277258182
+      },
+      "expected": [
+        0.18188203440120498
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=1, tolerance=0.15 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.13257940277258182
+      },
+      "expected": [
+        0.292632773921786
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=1, tolerance=0.15 * np.std(x))[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.22096567128763636
+      },
+      "expected": [
+        0.058483665752311544
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=3, tolerance=0.25 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.22096567128763636
+      },
+      "expected": [
+        0.07218465789873152
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=3, tolerance=0.25 * np.std(x))[0]"
+    },
+    {
+      "feature": "hjorth_activity",
+      "data": "noisy_step_1024",
+      "expected": [
+        0.2412375661261983
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[1]['Activity']"
+    },
+    {
+      "feature": "hjorth_mobility",
+      "data": "noisy_step_1024",
+      "expected": [
+        0.16239604231831653
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[1]['Mobility']"
+    },
+    {
+      "feature": "hjorth_complexity",
+      "data": "noisy_step_1024",
+      "expected": [
+        10.556640118729549
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[0]"
+    },
+    {
+      "feature": "katz_fractal_dimension",
+      "data": "noisy_step_1024",
+      "expected": [
+        2.348755460101405
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_katz(x)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "k_max": 5
+      },
+      "expected": [
+        1.9652396802373628
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=5)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "k_max": 10
+      },
+      "expected": [
+        1.9440068508069224
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=10)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "k_max": 32
+      },
+      "expected": [
+        1.8658914729921707
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=32)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "expected": [
+        0.9993752006887913
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=3, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "order": 4,
+        "delay": 1
+      },
+      "expected": [
+        0.9968453268775501
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=4, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "order": 5,
+        "delay": 2
+      },
+      "expected": [
+        0.9891214955977937
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=2, dimension=5, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "order": 6,
+        "delay": 1
+      },
+      "expected": [
+        0.9387988953103295
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=6, corrected=True)[0]"
+    },
+    {
+      "feature": "lempel_ziv_complexity",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "threshold": 0.6074710807317922
+      },
+      "expected": [
+        0.029296875
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_lempelziv(x, symbolize='mean')[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.09823188201927077
+      },
+      "expected": [
+        0.184925726311297
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=2, tolerance=0.2 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.09823188201927077
+      },
+      "expected": [
+        0.2102415602046639
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=2, tolerance=0.2 * np.std(x))[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.07367391151445307
+      },
+      "expected": [
+        0.3603318281727726
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=1, tolerance=0.15 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.07367391151445307
+      },
+      "expected": [
+        0.41176924447290975
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=1, tolerance=0.15 * np.std(x))[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.12278985252408846
+      },
+      "expected": [
+        0.08967475865449318
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=3, tolerance=0.25 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.12278985252408846
+      },
+      "expected": [
+        0.10178403625277321
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=3, tolerance=0.25 * np.std(x))[0]"
+    },
+    {
+      "feature": "hjorth_activity",
+      "data": "noisy_spike_1024",
+      "expected": [
+        0.0010546231804357932
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[1]['Activity']"
+    },
+    {
+      "feature": "hjorth_mobility",
+      "data": "noisy_spike_1024",
+      "expected": [
+        1.4204454719414195
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[1]['Mobility']"
+    },
+    {
+      "feature": "hjorth_complexity",
+      "data": "noisy_spike_1024",
+      "expected": [
+        1.2171181599802592
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[0]"
+    },
+    {
+      "feature": "katz_fractal_dimension",
+      "data": "noisy_spike_1024",
+      "expected": [
+        1.601622406221029
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_katz(x)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "k_max": 5
+      },
+      "expected": [
+        2.0105648801491247
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=5)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "k_max": 10
+      },
+      "expected": [
+        2.004876116016349
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=10)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "k_max": 32
+      },
+      "expected": [
+        1.998789186280846
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=32)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "expected": [
+        0.9985151291184643
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=3, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "order": 4,
+        "delay": 1
+      },
+      "expected": [
+        0.9960347040537703
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=4, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "order": 5,
+        "delay": 2
+      },
+      "expected": [
+        0.9907223237750489
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=2, dimension=5, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "order": 6,
+        "delay": 1
+      },
+      "expected": [
+        0.9427396621038288
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=6, corrected=True)[0]"
+    },
+    {
+      "feature": "lempel_ziv_complexity",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "threshold": 0.000962418595915771
+      },
+      "expected": [
+        1.09375
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_lempelziv(x, symbolize='mean')[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.006494992472469212
+      },
+      "expected": [
+        1.0070822299518107
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=2, tolerance=0.2 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.006494992472469212
+      },
+      "expected": [
+        1.094578963491064
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=2, tolerance=0.2 * np.std(x))[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.004871244354351908
+      },
+      "expected": [
+        1.2845062997236052
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=1, tolerance=0.15 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.004871244354351908
+      },
+      "expected": [
+        1.3951744561422301
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=1, tolerance=0.15 * np.std(x))[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.008118740590586515
+      },
+      "expected": [
+        0.817102519475037
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=3, tolerance=0.25 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.008118740590586515
+      },
+      "expected": [
+        0.8736649581942508
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=3, tolerance=0.25 * np.std(x))[0]"
+    },
+    {
+      "feature": "hjorth_activity",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "expected": [
+        1.0644841136187835
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[1]['Activity']"
+    },
+    {
+      "feature": "hjorth_mobility",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "expected": [
+        1.3971587322933776
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[1]['Mobility']"
+    },
+    {
+      "feature": "hjorth_complexity",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "expected": [
+        1.2326214605103074
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[0]"
+    },
+    {
+      "feature": "katz_fractal_dimension",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "expected": [
+        6.150968851938828
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_katz(x)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "k_max": 5
+      },
+      "expected": [
+        1.9950720522286784
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=5)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "k_max": 10
+      },
+      "expected": [
+        1.9972780176779519
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=10)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "k_max": 32
+      },
+      "expected": [
+        1.9907005489297611
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=32)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "expected": [
+        0.9977740050788165
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=3, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "order": 4,
+        "delay": 1
+      },
+      "expected": [
+        0.9956571965187442
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=4, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "order": 5,
+        "delay": 2
+      },
+      "expected": [
+        0.9873384013686397
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=2, dimension=5, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "order": 6,
+        "delay": 1
+      },
+      "expected": [
+        0.9323066806618792
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=6, corrected=True)[0]"
+    },
+    {
+      "feature": "lempel_ziv_complexity",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "threshold": 10000000.032000344
+      },
+      "expected": [
+        1.07421875
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_lempelziv(x, symbolize='mean')[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.20634767879661584
+      },
+      "expected": [
+        2.113566548721238
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=2, tolerance=0.2 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.20634767879661584
+      },
+      "expected": [
+        1.6471315528698147
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=2, tolerance=0.2 * np.std(x))[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.15476075909746187
+      },
+      "expected": [
+        2.416108548054375
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=1, tolerance=0.15 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.15476075909746187
+      },
+      "expected": [
+        2.4212487287586706
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=1, tolerance=0.15 * np.std(x))[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.2579345984957698
+      },
+      "expected": [
+        1.8606634478752662
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=3, tolerance=0.25 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.2579345984957698
+      },
+      "expected": [
+        0.8554511191843943
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=3, tolerance=0.25 * np.std(x))[0]"
+    },
+    {
+      "feature": "hjorth_activity",
+      "data": "noisy_ramp_1024",
+      "expected": [
+        1.3469634378862327
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[1]['Activity']"
+    },
+    {
+      "feature": "hjorth_mobility",
+      "data": "noisy_ramp_1024",
+      "expected": [
+        0.12220106419631974
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[1]['Mobility']"
+    },
+    {
+      "feature": "hjorth_complexity",
+      "data": "noisy_ramp_1024",
+      "expected": [
+        14.206496626799032
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[0]"
+    },
+    {
+      "feature": "katz_fractal_dimension",
+      "data": "noisy_ramp_1024",
+      "expected": [
+        1.905927203263192
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_katz(x)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "k_max": 5
+      },
+      "expected": [
+        2.008368085204891
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=5)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "k_max": 10
+      },
+      "expected": [
+        1.9902653289078158
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=10)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "k_max": 32
+      },
+      "expected": [
+        1.9010837276731138
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=32)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "expected": [
+        0.9988051426922646
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=3, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "order": 4,
+        "delay": 1
+      },
+      "expected": [
+        0.9961201653977053
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=4, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "order": 5,
+        "delay": 2
+      },
+      "expected": [
+        0.9813786532666743
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=2, dimension=5, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "order": 6,
+        "delay": 1
+      },
+      "expected": [
+        0.9367237424520819
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=6, corrected=True)[0]"
+    },
+    {
+      "feature": "lempel_ziv_complexity",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "threshold": 0.9948243483750289
+      },
+      "expected": [
+        0.126953125
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_lempelziv(x, symbolize='mean')[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.2321175079899173
+      },
+      "expected": [
+        0.28919016456558
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=2, tolerance=0.2 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.2321175079899173
+      },
+      "expected": [
+        0.3045375315142236
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=2, tolerance=0.2 * np.std(x))[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.17408813099243794
+      },
+      "expected": [
+        0.5646591253870014
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=1, tolerance=0.15 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.17408813099243794
+      },
+      "expected": [
+        0.6053272865029706
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=1, tolerance=0.15 * np.std(x))[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.2901468849873966
+      },
+      "expected": [
+        0.16002970712028475
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=3, tolerance=0.25 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.2901468849873966
+      },
+      "expected": [
+        0.16483858973368726
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=3, tolerance=0.25 * np.std(x))[0]"
+    },
+    {
+      "feature": "hjorth_activity",
+      "data": "noisy_envelope_1024",
+      "expected": [
+        0.07220263013811706
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[1]['Activity']"
+    },
+    {
+      "feature": "hjorth_mobility",
+      "data": "noisy_envelope_1024",
+      "expected": [
+        0.03892589035390683
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[1]['Mobility']"
+    },
+    {
+      "feature": "hjorth_complexity",
+      "data": "noisy_envelope_1024",
+      "expected": [
+        41.16951705792364
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_hjorth(x)[0]"
+    },
+    {
+      "feature": "katz_fractal_dimension",
+      "data": "noisy_envelope_1024",
+      "expected": [
+        1.3330305456791132
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_katz(x)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "k_max": 5
+      },
+      "expected": [
+        1.6087888392189973
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=5)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "k_max": 10
+      },
+      "expected": [
+        1.4505332258462311
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=10)[0]"
+    },
+    {
+      "feature": "higuchi_fractal_dimension",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "k_max": 32
+      },
+      "expected": [
+        1.2378892183754362
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.fractal_higuchi(x, k_max=32)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "expected": [
+        0.988981886472472
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=3, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "order": 4,
+        "delay": 1
+      },
+      "expected": [
+        0.9747254737405906
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=4, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "order": 5,
+        "delay": 2
+      },
+      "expected": [
+        0.833893531886571
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=2, dimension=5, corrected=True)[0]"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "order": 6,
+        "delay": 1
+      },
+      "expected": [
+        0.8851999780794707
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_permutation(x, delay=1, dimension=6, corrected=True)[0]"
+    },
+    {
+      "feature": "lempel_ziv_complexity",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "threshold": 0.2429422538456898
+      },
+      "expected": [
+        0.05859375
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.complexity_lempelziv(x, symbolize='mean')[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.05374109419731499
+      },
+      "expected": [
+        0.017717467024794965
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=2, tolerance=0.2 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.05374109419731499
+      },
+      "expected": [
+        0.05751487152800583
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=2, tolerance=0.2 * np.std(x))[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.04030582064798624
+      },
+      "expected": [
+        0.035198953138617324
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=1, tolerance=0.15 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.04030582064798624
+      },
+      "expected": [
+        0.11617955083414122
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=1, tolerance=0.15 * np.std(x))[0]"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.06717636774664373
+      },
+      "expected": [
+        0.011870039313006975
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_sample(x, dimension=3, tolerance=0.25 * np.std(x))[0]"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.06717636774664373
+      },
+      "expected": [
+        0.03795290159385378
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nk.entropy_approximate(x, dimension=3, tolerance=0.25 * np.std(x))[0]"
+    }
+  ]
+}
