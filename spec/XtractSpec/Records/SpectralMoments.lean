@@ -50,10 +50,6 @@ theorem spectral_variance_uneven_spectrum_with_a_zero :
     spectralVariance (uneven_spectrum_with_a_zero.map (↑) : List ℝ) ((1475 / 4 : ℚ) : ℝ) = ((5599375 / 16 : ℚ) : ℝ) :=
   eq_of_rat (spectralVariance_cast _ _) (by decide +kernel)
 
-theorem spread_uneven_spectrum_with_a_zero :
-    spread (uneven_spectrum_with_a_zero.map (↑) : List ℝ) ((1475 / 4 : ℚ) : ℝ) = ((5599375 / 16 : ℚ) : ℝ) :=
-  eq_of_rat (spectralVariance_cast _ _) (by decide +kernel)
-
 theorem spectral_standard_deviation_uneven_spectrum_with_a_zero :
     |spectralStandardDeviation ((5599375 / 16 : ℚ) : ℝ) - ((5203548409001175 / 8796093022208 : ℚ) : ℝ)| ≤ ((1 / 17592186044416 : ℚ) : ℝ) :=
   sqrt_within_of_rat rfl (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
@@ -208,10 +204,6 @@ theorem spectral_variance_decaying_spectrum_128_bins :
     |spectralVariance (decaying_spectrum_128_bins.map (↑) : List ℝ) ((66636477807493 / 17179869184 : ℚ) : ℝ) - ((119787202329249 / 4194304 : ℚ) : ℝ)| ≤ ((1 / 536870912 : ℚ) : ℝ) :=
   within_of_rat (spectralVariance_cast _ _) (by decide +kernel)
 
-theorem spread_decaying_spectrum_128_bins :
-    |spread (decaying_spectrum_128_bins.map (↑) : List ℝ) ((66636477807493 / 17179869184 : ℚ) : ℝ) - ((119787202329249 / 4194304 : ℚ) : ℝ)| ≤ ((1 / 536870912 : ℚ) : ℝ) :=
-  within_of_rat (spectralVariance_cast _ _) (by decide +kernel)
-
 theorem spectral_standard_deviation_decaying_spectrum_128_bins :
     |spectralStandardDeviation ((119787202329249 / 4194304 : ℚ) : ℝ) - ((5875909324140447 / 1099511627776 : ℚ) : ℝ)| ≤ ((1 / 2199023255552 : ℚ) : ℝ) :=
   sqrt_within_of_rat rfl (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
@@ -234,10 +226,6 @@ theorem spectral_mean_spectrum_512_bins_seed_4 :
 
 theorem spectral_variance_spectrum_512_bins_seed_4 :
     |spectralVariance (spectrum_512_bins_seed_4.map (↑) : List ℝ) ((6041191212864357 / 549755813888 : ℚ) : ℝ) - ((5697111374729743 / 134217728 : ℚ) : ℝ)| ≤ ((1 / 268435456 : ℚ) : ℝ) :=
-  within_of_rat (spectralVariance_cast _ _) (by decide +kernel)
-
-theorem spread_spectrum_512_bins_seed_4 :
-    |spread (spectrum_512_bins_seed_4.map (↑) : List ℝ) ((6041191212864357 / 549755813888 : ℚ) : ℝ) - ((5697111374729743 / 134217728 : ℚ) : ℝ)| ≤ ((1 / 268435456 : ℚ) : ℝ) :=
   within_of_rat (spectralVariance_cast _ _) (by decide +kernel)
 
 theorem spectral_standard_deviation_spectrum_512_bins_seed_4 :
@@ -264,10 +252,6 @@ theorem spectral_variance_flat_spectrum_512_bins :
     spectralVariance (flat_spectrum_512_bins.map (↑) : List ℝ) ((5633775 / 512 : ℚ) : ℝ) = ((10621215163125 / 262144 : ℚ) : ℝ) :=
   eq_of_rat (spectralVariance_cast _ _) (by decide +kernel)
 
-theorem spread_flat_spectrum_512_bins :
-    spread (flat_spectrum_512_bins.map (↑) : List ℝ) ((5633775 / 512 : ℚ) : ℝ) = ((10621215163125 / 262144 : ℚ) : ℝ) :=
-  eq_of_rat (spectralVariance_cast _ _) (by decide +kernel)
-
 theorem spectral_standard_deviation_flat_spectrum_512_bins :
     |spectralStandardDeviation ((10621215163125 / 262144 : ℚ) : ℝ) - ((1749673352844977 / 274877906944 : ℚ) : ℝ)| ≤ ((1 / 2199023255552 : ℚ) : ℝ) :=
   sqrt_within_of_rat rfl (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
@@ -288,10 +272,6 @@ theorem spectral_variance_spectrum_512_bins_seed_4_times_65536 :
     |spectralVariance (spectrum_512_bins_seed_4_times_65536.map (↑) : List ℝ) ((6041191212864357 / 549755813888 : ℚ) : ℝ) - ((5697111374729743 / 134217728 : ℚ) : ℝ)| ≤ ((1 / 268435456 : ℚ) : ℝ) :=
   within_of_rat (spectralVariance_cast _ _) (by decide +kernel)
 
-theorem spread_spectrum_512_bins_seed_4_times_65536 :
-    |spread (spectrum_512_bins_seed_4_times_65536.map (↑) : List ℝ) ((6041191212864357 / 549755813888 : ℚ) : ℝ) - ((5697111374729743 / 134217728 : ℚ) : ℝ)| ≤ ((1 / 268435456 : ℚ) : ℝ) :=
-  within_of_rat (spectralVariance_cast _ _) (by decide +kernel)
-
 theorem spectral_skewness_spectrum_512_bins_seed_4_times_65536 :
     |spectralSkewness (spectrum_512_bins_seed_4_times_65536.map (↑) : List ℝ) ((6041191212864357 / 549755813888 : ℚ) : ℝ) ((7163450099542969 / 1099511627776 : ℚ) : ℝ) - ((1345261461521273 / 1152921504606846976 : ℚ) : ℝ)| ≤ ((1 / 9223372036854775808 : ℚ) : ℝ) :=
   within_of_rat (spectralSkewness_cast _ _ _) (by decide +kernel)
@@ -310,10 +290,6 @@ theorem spectral_mean_spectrum_512_bins_seed_4_over_65536 :
 
 theorem spectral_variance_spectrum_512_bins_seed_4_over_65536 :
     |spectralVariance (spectrum_512_bins_seed_4_over_65536.map (↑) : List ℝ) ((6041191212864357 / 549755813888 : ℚ) : ℝ) - ((5697111374729743 / 134217728 : ℚ) : ℝ)| ≤ ((1 / 268435456 : ℚ) : ℝ) :=
-  within_of_rat (spectralVariance_cast _ _) (by decide +kernel)
-
-theorem spread_spectrum_512_bins_seed_4_over_65536 :
-    |spread (spectrum_512_bins_seed_4_over_65536.map (↑) : List ℝ) ((6041191212864357 / 549755813888 : ℚ) : ℝ) - ((5697111374729743 / 134217728 : ℚ) : ℝ)| ≤ ((1 / 268435456 : ℚ) : ℝ) :=
   within_of_rat (spectralVariance_cast _ _) (by decide +kernel)
 
 theorem spectral_skewness_spectrum_512_bins_seed_4_over_65536 :
@@ -337,11 +313,6 @@ theorem spectral_mean_spectrum_2048_bins_seed_5 :
 set_option maxRecDepth 32768 in
 theorem spectral_variance_spectrum_2048_bins_seed_5 :
     |spectralVariance (spectrum_2048_bins_seed_5.map (↑) : List ℝ) ((6020343911974187 / 549755813888 : ℚ) : ℝ) - ((5406513241610847 / 134217728 : ℚ) : ℝ)| ≤ ((1 / 268435456 : ℚ) : ℝ) :=
-  within_of_rat (spectralVariance_cast _ _) (by decide +kernel)
-
-set_option maxRecDepth 32768 in
-theorem spread_spectrum_2048_bins_seed_5 :
-    |spread (spectrum_2048_bins_seed_5.map (↑) : List ℝ) ((6020343911974187 / 549755813888 : ℚ) : ℝ) - ((5406513241610847 / 134217728 : ℚ) : ℝ)| ≤ ((1 / 268435456 : ℚ) : ℝ) :=
   within_of_rat (spectralVariance_cast _ _) (by decide +kernel)
 
 theorem spectral_standard_deviation_spectrum_2048_bins_seed_5 :
@@ -370,10 +341,6 @@ theorem spectral_variance_spectrum_of_one_bin :
     spectralVariance (spectrum_of_one_bin.map (↑) : List ℝ) ((100 : ℚ) : ℝ) = ((0 : ℚ) : ℝ) :=
   eq_of_rat (spectralVariance_cast _ _) (by decide +kernel)
 
-theorem spread_spectrum_of_one_bin :
-    spread (spectrum_of_one_bin.map (↑) : List ℝ) ((100 : ℚ) : ℝ) = ((0 : ℚ) : ℝ) :=
-  eq_of_rat (spectralVariance_cast _ _) (by decide +kernel)
-
 theorem spectral_standard_deviation_spectrum_of_one_bin :
     spectralStandardDeviation ((0 : ℚ) : ℝ) = ((0 : ℚ) : ℝ) :=
   sqrt_eq_of_rat rfl (by decide +kernel) (by decide +kernel)
@@ -398,10 +365,6 @@ theorem spectral_variance_spectrum_with_the_least_amplitude_sum :
     spectralVariance (spectrum_with_the_least_amplitude_sum.map (↑) : List ℝ) ((100 : ℚ) : ℝ) = ((0 : ℚ) : ℝ) :=
   eq_of_rat (spectralVariance_cast _ _) (by decide +kernel)
 
-theorem spread_spectrum_with_the_least_amplitude_sum :
-    spread (spectrum_with_the_least_amplitude_sum.map (↑) : List ℝ) ((100 : ℚ) : ℝ) = ((0 : ℚ) : ℝ) :=
-  eq_of_rat (spectralVariance_cast _ _) (by decide +kernel)
-
 theorem spectral_skewness_spectrum_with_the_least_amplitude_sum :
     spectralSkewness (spectrum_with_the_least_amplitude_sum.map (↑) : List ℝ) ((99 : ℚ) : ℝ) ((1 : ℚ) : ℝ) = ((1 : ℚ) : ℝ) :=
   eq_of_rat (spectralSkewness_cast _ _ _) (by decide +kernel)
@@ -420,10 +383,6 @@ theorem spectral_mean_spectrum_with_a_small_standard_deviation :
 
 theorem spectral_variance_spectrum_with_a_small_standard_deviation :
     |spectralVariance (spectrum_with_a_small_standard_deviation.map (↑) : List ℝ) ((100 : ℚ) : ℝ) - ((1 / 353001744838527187118638605275578482918919238981447190585425241357836728795149812488234240124403749621362233187285499572265412108234798868453319136060868263303849511435339515071579009061587940965469669934854316295716864 : ℚ) : ℝ)| ≤ ((1 / 3179557053031851899185109992371205233166102563054994659612778573877352351101699863205638981281067986842598872467724437926239395930347139873677900339284338973090723790890700606566943304973513615002138622348731328001828550356615286489088 : ℚ) : ℝ) :=
-  within_of_rat (spectralVariance_cast _ _) (by decide +kernel)
-
-theorem spread_spectrum_with_a_small_standard_deviation :
-    |spread (spectrum_with_a_small_standard_deviation.map (↑) : List ℝ) ((100 : ℚ) : ℝ) - ((1 / 353001744838527187118638605275578482918919238981447190585425241357836728795149812488234240124403749621362233187285499572265412108234798868453319136060868263303849511435339515071579009061587940965469669934854316295716864 : ℚ) : ℝ)| ≤ ((1 / 3179557053031851899185109992371205233166102563054994659612778573877352351101699863205638981281067986842598872467724437926239395930347139873677900339284338973090723790890700606566943304973513615002138622348731328001828550356615286489088 : ℚ) : ℝ) :=
   within_of_rat (spectralVariance_cast _ _) (by decide +kernel)
 
 theorem spectral_standard_deviation_spectrum_with_a_small_standard_deviation :

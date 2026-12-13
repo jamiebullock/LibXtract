@@ -9,7 +9,7 @@ import Mathlib
 # Moments of a spectrum
 
 The definitions in `src/features.json` of `spectral_centroid`,
-`spectral_mean`, `spectral_variance`, `spread`, `spectral_standard_deviation`,
+`spectral_mean`, `spectral_variance`, `spectral_standard_deviation`,
 `spectral_skewness` and `spectral_kurtosis`. The data of each but the
 standard deviation is one list: the amplitudes of the bins of a spectrum,
 then the frequencies of the same bins in the same order. `bins` pairs each amplitude with its frequency, and a
@@ -98,10 +98,6 @@ amplitude, over the sum of the amplitudes. -/
 def spectralVariance (xs : List α) (μ : α) : α :=
   ((bins xs).map fun bin => (bin.2 - μ) ^ 2 * bin.1).sum / ((bins xs).map Prod.fst).sum
 
-/-- The spectral variance. -/
-abbrev spread (xs : List α) (μ : α) : α :=
-  spectralVariance xs μ
-
 /-- The sum of the cubed differences of each frequency from the mean given, `μ`, each times its
 amplitude, over the cube of the standard deviation given, `σ`, times the sum of the amplitudes. -/
 def spectralSkewness (xs : List α) (μ σ : α) : α :=
@@ -160,11 +156,6 @@ theorem spectralMean_perm {xs ys : List ℝ} (h : (bins xs).Perm (bins ys)) :
 theorem spectralVariance_perm {xs ys : List ℝ} (μ : ℝ) (h : (bins xs).Perm (bins ys)) :
     spectralVariance xs μ = spectralVariance ys μ := by
   simp [spectralVariance, (h.map _).sum_eq]
-
-/-- `order`: unchanged. -/
-theorem spread_perm {xs ys : List ℝ} (μ : ℝ) (h : (bins xs).Perm (bins ys)) :
-    spread xs μ = spread ys μ :=
-  spectralVariance_perm μ h
 
 /-- `order`: unchanged. -/
 theorem spectralSkewness_perm {xs ys : List ℝ} (μ σ : ℝ) (h : (bins xs).Perm (bins ys)) :
@@ -260,11 +251,6 @@ theorem spectralVariance_level (xs : List ℝ) (μ : ℝ) {level : ℝ} (h : 0 <
   beta_reduce at weighted
   rw [bins_amplitudesTimes, amplitudeSum_scale, weighted]
   exact mul_div_mul_left _ _ h.ne'
-
-/-- `level`: unit. -/
-theorem spread_level (xs : List ℝ) (μ : ℝ) {level : ℝ} (h : 0 < level) :
-    spread (amplitudesTimes level xs) μ = spread xs μ :=
-  spectralVariance_level xs μ h
 
 /-- `level`: unit. -/
 theorem spectralSkewness_level (xs : List ℝ) (μ σ : ℝ) {level : ℝ} (h : 0 < level) :

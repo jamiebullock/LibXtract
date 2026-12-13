@@ -11021,11 +11021,11 @@ static const ptrdiff_t arguments_lean_bands_6[] = {0, 4, 1, 1};
 static const double expected_lean_bands_6[4] = {3.25, 1.9166666666666667, 2.1666666666666665, 2.25};
 static const ptrdiff_t arguments_lean_bands_7[] = {0, 4, 0, 1};
 static const double expected_lean_bands_7[4] = {1.25, 4.25, 1.6875, 2.8125};
-static const ptrdiff_t arguments_lean_bands_8[] = {33, 4, 1, 1};
+static const ptrdiff_t arguments_lean_bands_8[] = {32, 4, 1, 1};
 static const double expected_lean_bands_8[4] = {5.25, 4.5, 3.0, 4.25};
-static const ptrdiff_t arguments_lean_bands_9[] = {34, 4, 1, 1};
+static const ptrdiff_t arguments_lean_bands_9[] = {33, 4, 1, 1};
 static const double expected_lean_bands_9[4] = {9.75, 5.75, 6.5, 6.75};
-static const ptrdiff_t arguments_lean_bands_10[] = {27, 4, 1, 1};
+static const ptrdiff_t arguments_lean_bands_10[] = {26, 4, 1, 1};
 static const double expected_lean_bands_10[4] = {0.49445722950244031, 0.49757443793380357, 0.49430491540909277, 0.49494431961390595};
 static const ptrdiff_t arguments_lean_bands_11[] = {0, 1, 1, 1};
 static const double expected_lean_bands_11[1] = {2.6000000000000001};
@@ -11037,9 +11037,9 @@ static const ptrdiff_t arguments_lean_bands_14[] = {0, 4, 1, 0};
 static const double expected_lean_bands_14[4] = {3.125, 1.6875, 2.0, 3.625};
 static const ptrdiff_t arguments_lean_bands_15[] = {0, 4, 1, 2};
 static const double expected_lean_bands_15[4] = {3.0, 2.0833333333333335, 1.9166666666666667, 3.3333333333333335};
-static const ptrdiff_t arguments_lean_bands_16[] = {33, 4, 0, 1};
+static const ptrdiff_t arguments_lean_bands_16[] = {32, 4, 0, 1};
 static const double expected_lean_bands_16[4] = {0.75, 2.5, 4.5, 0.0};
-static const ptrdiff_t arguments_lean_bands_17[] = {34, 9, 0, 3};
+static const ptrdiff_t arguments_lean_bands_17[] = {33, 9, 0, 3};
 static const double expected_lean_bands_17[9] = {
     1.6000000000000001, 2.3500000000000001, 5.2000000000000002, 10.35, 20.699999999999999, 41.399999999999999, 82.799999999999997, 165.59999999999999,
     0.0};
@@ -30582,197 +30582,167 @@ static const double expected_lean_spectral_moments_0[1] = {368.75};
 static const double expected_lean_spectral_moments_1[1] = {368.75};
 static const double arguments_lean_spectral_moments_2[] = {368.75};
 static const double expected_lean_spectral_moments_2[1] = {349960.9375};
-static const double arguments_lean_spectral_moments_3[] = {368.75};
-static const double expected_lean_spectral_moments_3[1] = {349960.9375};
-static const double arguments_lean_spectral_moments_4[] = {349960.9375};
-static const double expected_lean_spectral_moments_4[1] = {591.57496355068986};
+static const double arguments_lean_spectral_moments_3[] = {349960.9375};
+static const double expected_lean_spectral_moments_3[1] = {591.57496355068986};
+static const double arguments_lean_spectral_moments_4[] = {368.75, 591.57496355068986};
+static const double expected_lean_spectral_moments_4[1] = {3.6831286391858105};
 static const double arguments_lean_spectral_moments_5[] = {368.75, 591.57496355068986};
-static const double expected_lean_spectral_moments_5[1] = {3.6831286391858105};
-static const double arguments_lean_spectral_moments_6[] = {368.75, 591.57496355068986};
-static const double expected_lean_spectral_moments_6[1] = {14.021266455496848};
+static const double expected_lean_spectral_moments_5[1] = {14.021266455496848};
+static const double expected_lean_spectral_moments_6[1] = {3878.7535046863486};
 static const double expected_lean_spectral_moments_7[1] = {3878.7535046863486};
-static const double expected_lean_spectral_moments_8[1] = {3878.7535046863486};
-static const double arguments_lean_spectral_moments_9[] = {3878.7535046863486};
-static const double expected_lean_spectral_moments_9[1] = {28559494.573890924};
-static const double arguments_lean_spectral_moments_10[] = {3878.7535046863486};
-static const double expected_lean_spectral_moments_10[1] = {28559494.573890924};
-static const double arguments_lean_spectral_moments_11[] = {28559494.573890924};
-static const double expected_lean_spectral_moments_11[1] = {5344.1083984038842};
-static const double arguments_lean_spectral_moments_12[] = {3878.7535046863486, 5344.1083984038842};
-static const double expected_lean_spectral_moments_12[1] = {1.6366275047795322};
-static const double arguments_lean_spectral_moments_13[] = {3878.7535046863486, 5344.1083984038842};
-static const double expected_lean_spectral_moments_13[1] = {1.7582761902403139};
-static const double expected_lean_spectral_moments_14[1] = {10988.862800994606};
-static const double expected_lean_spectral_moments_15[1] = {10988.862800994606};
-static const double arguments_lean_spectral_moments_16[] = {10988.862800994606};
-static const double expected_lean_spectral_moments_16[1] = {42446787.46707546};
-static const double arguments_lean_spectral_moments_17[] = {10988.862800994606};
-static const double expected_lean_spectral_moments_17[1] = {42446787.46707546};
-static const double arguments_lean_spectral_moments_18[] = {42446787.46707546};
-static const double expected_lean_spectral_moments_18[1] = {6515.1199119490857};
-static const double arguments_lean_spectral_moments_19[] = {10988.862800994606, 6515.1199119490857};
-static const double expected_lean_spectral_moments_19[1] = {0.0011668283193139112};
-static const double arguments_lean_spectral_moments_20[] = {10988.862800994606, 6515.1199119490857};
-static const double expected_lean_spectral_moments_20[1] = {-1.2780145766260447};
-static const double expected_lean_spectral_moments_21[1] = {11003.466796875};
-static const double expected_lean_spectral_moments_22[1] = {11003.466796875};
-static const double arguments_lean_spectral_moments_23[] = {11003.466796875};
-static const double expected_lean_spectral_moments_23[1] = {40516720.440387726};
-static const double arguments_lean_spectral_moments_24[] = {11003.466796875};
-static const double expected_lean_spectral_moments_24[1] = {40516720.440387726};
-static const double arguments_lean_spectral_moments_25[] = {40516720.440387726};
-static const double expected_lean_spectral_moments_25[1] = {6365.2745769831272};
-static const double arguments_lean_spectral_moments_26[] = {11003.466796875, 6365.2745769831272};
-static const double expected_lean_spectral_moments_26[1] = {-1.2000091553083625};
-static const double expected_lean_spectral_moments_27[1] = {10988.862800994606};
+static const double arguments_lean_spectral_moments_8[] = {3878.7535046863486};
+static const double expected_lean_spectral_moments_8[1] = {28559494.573890924};
+static const double arguments_lean_spectral_moments_9[] = {28559494.573890924};
+static const double expected_lean_spectral_moments_9[1] = {5344.1083984038842};
+static const double arguments_lean_spectral_moments_10[] = {3878.7535046863486, 5344.1083984038842};
+static const double expected_lean_spectral_moments_10[1] = {1.6366275047795322};
+static const double arguments_lean_spectral_moments_11[] = {3878.7535046863486, 5344.1083984038842};
+static const double expected_lean_spectral_moments_11[1] = {1.7582761902403139};
+static const double expected_lean_spectral_moments_12[1] = {10988.862800994606};
+static const double expected_lean_spectral_moments_13[1] = {10988.862800994606};
+static const double arguments_lean_spectral_moments_14[] = {10988.862800994606};
+static const double expected_lean_spectral_moments_14[1] = {42446787.46707546};
+static const double arguments_lean_spectral_moments_15[] = {42446787.46707546};
+static const double expected_lean_spectral_moments_15[1] = {6515.1199119490857};
+static const double arguments_lean_spectral_moments_16[] = {10988.862800994606, 6515.1199119490857};
+static const double expected_lean_spectral_moments_16[1] = {0.0011668283193139112};
+static const double arguments_lean_spectral_moments_17[] = {10988.862800994606, 6515.1199119490857};
+static const double expected_lean_spectral_moments_17[1] = {-1.2780145766260447};
+static const double expected_lean_spectral_moments_18[1] = {11003.466796875};
+static const double expected_lean_spectral_moments_19[1] = {11003.466796875};
+static const double arguments_lean_spectral_moments_20[] = {11003.466796875};
+static const double expected_lean_spectral_moments_20[1] = {40516720.440387726};
+static const double arguments_lean_spectral_moments_21[] = {40516720.440387726};
+static const double expected_lean_spectral_moments_21[1] = {6365.2745769831272};
+static const double arguments_lean_spectral_moments_22[] = {11003.466796875, 6365.2745769831272};
+static const double expected_lean_spectral_moments_22[1] = {-1.2000091553083625};
+static const double expected_lean_spectral_moments_23[1] = {10988.862800994606};
+static const double expected_lean_spectral_moments_24[1] = {10988.862800994606};
+static const double arguments_lean_spectral_moments_25[] = {10988.862800994606};
+static const double expected_lean_spectral_moments_25[1] = {42446787.46707546};
+static const double arguments_lean_spectral_moments_26[] = {10988.862800994606, 6515.1199119490857};
+static const double expected_lean_spectral_moments_26[1] = {0.0011668283193139112};
+static const double arguments_lean_spectral_moments_27[] = {10988.862800994606, 6515.1199119490857};
+static const double expected_lean_spectral_moments_27[1] = {-1.2780145766260447};
 static const double expected_lean_spectral_moments_28[1] = {10988.862800994606};
-static const double arguments_lean_spectral_moments_29[] = {10988.862800994606};
-static const double expected_lean_spectral_moments_29[1] = {42446787.46707546};
+static const double expected_lean_spectral_moments_29[1] = {10988.862800994606};
 static const double arguments_lean_spectral_moments_30[] = {10988.862800994606};
 static const double expected_lean_spectral_moments_30[1] = {42446787.46707546};
 static const double arguments_lean_spectral_moments_31[] = {10988.862800994606, 6515.1199119490857};
 static const double expected_lean_spectral_moments_31[1] = {0.0011668283193139112};
 static const double arguments_lean_spectral_moments_32[] = {10988.862800994606, 6515.1199119490857};
 static const double expected_lean_spectral_moments_32[1] = {-1.2780145766260447};
-static const double expected_lean_spectral_moments_33[1] = {10988.862800994606};
-static const double expected_lean_spectral_moments_34[1] = {10988.862800994606};
-static const double arguments_lean_spectral_moments_35[] = {10988.862800994606};
-static const double expected_lean_spectral_moments_35[1] = {42446787.46707546};
-static const double arguments_lean_spectral_moments_36[] = {10988.862800994606};
-static const double expected_lean_spectral_moments_36[1] = {42446787.46707546};
-static const double arguments_lean_spectral_moments_37[] = {10988.862800994606, 6515.1199119490857};
-static const double expected_lean_spectral_moments_37[1] = {0.0011668283193139112};
-static const double arguments_lean_spectral_moments_38[] = {10988.862800994606, 6515.1199119490857};
-static const double expected_lean_spectral_moments_38[1] = {-1.2780145766260447};
-static const double expected_lean_spectral_moments_39[1] = {10950.941781582855};
-static const double expected_lean_spectral_moments_40[1] = {10950.941781582855};
-static const double arguments_lean_spectral_moments_41[] = {10950.941781582855};
-static const double expected_lean_spectral_moments_41[1] = {40281662.654957525};
-static const double arguments_lean_spectral_moments_42[] = {10950.941781582855};
-static const double expected_lean_spectral_moments_42[1] = {40281662.654957525};
-static const double arguments_lean_spectral_moments_43[] = {40281662.654957525};
-static const double expected_lean_spectral_moments_43[1] = {6346.7836464588527};
-static const double arguments_lean_spectral_moments_44[] = {10950.941781582855, 6346.7836464588527};
-static const double expected_lean_spectral_moments_44[1] = {0.029544595688568147};
-static const double arguments_lean_spectral_moments_45[] = {10950.941781582855, 6346.7836464588527};
-static const double expected_lean_spectral_moments_45[1] = {-1.2065115132535575};
+static const double expected_lean_spectral_moments_33[1] = {10950.941781582855};
+static const double expected_lean_spectral_moments_34[1] = {10950.941781582855};
+static const double arguments_lean_spectral_moments_35[] = {10950.941781582855};
+static const double expected_lean_spectral_moments_35[1] = {40281662.654957525};
+static const double arguments_lean_spectral_moments_36[] = {40281662.654957525};
+static const double expected_lean_spectral_moments_36[1] = {6346.7836464588527};
+static const double arguments_lean_spectral_moments_37[] = {10950.941781582855, 6346.7836464588527};
+static const double expected_lean_spectral_moments_37[1] = {0.029544595688568147};
+static const double arguments_lean_spectral_moments_38[] = {10950.941781582855, 6346.7836464588527};
+static const double expected_lean_spectral_moments_38[1] = {-1.2065115132535575};
+static const double expected_lean_spectral_moments_39[1] = {100.0};
+static const double expected_lean_spectral_moments_40[1] = {100.0};
+static const double arguments_lean_spectral_moments_41[] = {100.0};
+static const double expected_lean_spectral_moments_41[1] = {0.0};
+static const double arguments_lean_spectral_moments_42[] = {0.0};
+static const double expected_lean_spectral_moments_42[1] = {0.0};
+static const double arguments_lean_spectral_moments_43[] = {99.0, 1.0};
+static const double expected_lean_spectral_moments_43[1] = {1.0};
+static const double arguments_lean_spectral_moments_44[] = {99.0, 1.0};
+static const double expected_lean_spectral_moments_44[1] = {-2.0};
+static const double expected_lean_spectral_moments_45[1] = {100.0};
 static const double expected_lean_spectral_moments_46[1] = {100.0};
-static const double expected_lean_spectral_moments_47[1] = {100.0};
-static const double arguments_lean_spectral_moments_48[] = {100.0};
-static const double expected_lean_spectral_moments_48[1] = {0.0};
-static const double arguments_lean_spectral_moments_49[] = {100.0};
-static const double expected_lean_spectral_moments_49[1] = {0.0};
-static const double arguments_lean_spectral_moments_50[] = {0.0};
-static const double expected_lean_spectral_moments_50[1] = {0.0};
-static const double arguments_lean_spectral_moments_51[] = {99.0, 1.0};
-static const double expected_lean_spectral_moments_51[1] = {1.0};
-static const double arguments_lean_spectral_moments_52[] = {99.0, 1.0};
-static const double expected_lean_spectral_moments_52[1] = {-2.0};
-static const double expected_lean_spectral_moments_53[1] = {100.0};
-static const double expected_lean_spectral_moments_54[1] = {100.0};
-static const double arguments_lean_spectral_moments_55[] = {100.0};
-static const double expected_lean_spectral_moments_55[1] = {0.0};
-static const double arguments_lean_spectral_moments_56[] = {100.0};
+static const double arguments_lean_spectral_moments_47[] = {100.0};
+static const double expected_lean_spectral_moments_47[1] = {0.0};
+static const double arguments_lean_spectral_moments_48[] = {99.0, 1.0};
+static const double expected_lean_spectral_moments_48[1] = {1.0};
+static const double arguments_lean_spectral_moments_49[] = {99.0, 1.0};
+static const double expected_lean_spectral_moments_49[1] = {-2.0};
+static const double expected_lean_spectral_moments_50[1] = {100.0};
+static const double expected_lean_spectral_moments_51[1] = {100.0};
+static const double arguments_lean_spectral_moments_52[] = {100.0};
+static const double expected_lean_spectral_moments_52[1] = {2.8328471873628494e-219};
+static const double arguments_lean_spectral_moments_53[] = {2.8328471873628494e-219};
+static const double expected_lean_spectral_moments_53[1] = {5.3224498000101884e-110};
+static const double arguments_lean_spectral_moments_54[] = {100.0, 5.3224498000101884e-110};
+static const double expected_lean_spectral_moments_54[1] = {2.4049076047604052e+111};
+static const double arguments_lean_spectral_moments_55[] = {100.0, 5.3224498000101884e-110};
+static const double expected_lean_spectral_moments_55[1] = {5.7835805874344294e+222};
+static const double arguments_lean_spectral_moments_56[] = {100.0, 2.2250738585072014e-308};
 static const double expected_lean_spectral_moments_56[1] = {0.0};
-static const double arguments_lean_spectral_moments_57[] = {99.0, 1.0};
-static const double expected_lean_spectral_moments_57[1] = {1.0};
-static const double arguments_lean_spectral_moments_58[] = {99.0, 1.0};
-static const double expected_lean_spectral_moments_58[1] = {-2.0};
-static const double expected_lean_spectral_moments_59[1] = {100.0};
-static const double expected_lean_spectral_moments_60[1] = {100.0};
-static const double arguments_lean_spectral_moments_61[] = {100.0};
-static const double expected_lean_spectral_moments_61[1] = {2.8328471873628494e-219};
-static const double arguments_lean_spectral_moments_62[] = {100.0};
-static const double expected_lean_spectral_moments_62[1] = {2.8328471873628494e-219};
-static const double arguments_lean_spectral_moments_63[] = {2.8328471873628494e-219};
-static const double expected_lean_spectral_moments_63[1] = {5.3224498000101884e-110};
-static const double arguments_lean_spectral_moments_64[] = {100.0, 5.3224498000101884e-110};
-static const double expected_lean_spectral_moments_64[1] = {2.4049076047604052e+111};
-static const double arguments_lean_spectral_moments_65[] = {100.0, 5.3224498000101884e-110};
-static const double expected_lean_spectral_moments_65[1] = {5.7835805874344294e+222};
-static const double arguments_lean_spectral_moments_66[] = {100.0, 2.2250738585072014e-308};
-static const double expected_lean_spectral_moments_66[1] = {0.0};
-static const double arguments_lean_spectral_moments_67[] = {100.0, 2.2250738585072014e-308};
-static const double expected_lean_spectral_moments_67[1] = {-3.0};
-static const double arguments_lean_spectral_moments_68[] = {0.0, 3.5221018286841338e-133};
-static const double expected_lean_spectral_moments_68[1] = {1.7668470647783843e+72};
-static const double arguments_lean_spectral_moments_69[] = {0.0, 3.5221018286841338e-133};
-static const double expected_lean_spectral_moments_69[1] = {3.1217485503159922e+144};
+static const double arguments_lean_spectral_moments_57[] = {100.0, 2.2250738585072014e-308};
+static const double expected_lean_spectral_moments_57[1] = {-3.0};
+static const double arguments_lean_spectral_moments_58[] = {0.0, 3.5221018286841338e-133};
+static const double expected_lean_spectral_moments_58[1] = {1.7668470647783843e+72};
+static const double arguments_lean_spectral_moments_59[] = {0.0, 3.5221018286841338e-133};
+static const double expected_lean_spectral_moments_59[1] = {3.1217485503159922e+144};
 
-static const xttest_reference_record records_lean_spectral_moments[70] = {
+static const xttest_reference_record records_lean_spectral_moments[60] = {
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_uneven_spectrum_with_a_zero, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_0, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SPECTRAL_MEAN, .series = &series_uneven_spectrum_with_a_zero, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_1, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_uneven_spectrum_with_a_zero, .arguments = arguments_lean_spectral_moments_2, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_2, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPREAD, .series = &series_uneven_spectrum_with_a_zero, .arguments = arguments_lean_spectral_moments_3, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_3, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_spectral_moments_4, .expected = {.prefix = expected_lean_spectral_moments_4, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_uneven_spectrum_with_a_zero, .arguments = arguments_lean_spectral_moments_5, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_5, .prefix_count = 1}, .tolerance = 2.67e-15},
-    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_uneven_spectrum_with_a_zero, .arguments = arguments_lean_spectral_moments_6, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_6, .prefix_count = 1}, .tolerance = 3.6700000000000001e-15},
-    {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_decaying_spectrum_128_bins, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_7, .prefix_count = 1}, .tolerance = 2.8599999999999999e-14},
-    {.feature = XTRACT_SPECTRAL_MEAN, .series = &series_decaying_spectrum_128_bins, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_8, .prefix_count = 1}, .tolerance = 2.8599999999999999e-14},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_decaying_spectrum_128_bins, .arguments = arguments_lean_spectral_moments_9, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_9, .prefix_count = 1}, .tolerance = 2.8900000000000002e-14},
-    {.feature = XTRACT_SPREAD, .series = &series_decaying_spectrum_128_bins, .arguments = arguments_lean_spectral_moments_10, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_10, .prefix_count = 1}, .tolerance = 2.8900000000000002e-14},
-    {.feature = XTRACT_SPECTRAL_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_spectral_moments_11, .expected = {.prefix = expected_lean_spectral_moments_11, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_decaying_spectrum_128_bins, .arguments = arguments_lean_spectral_moments_12, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_12, .prefix_count = 1}, .tolerance = 3.24e-14},
-    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_decaying_spectrum_128_bins, .arguments = arguments_lean_spectral_moments_13, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_13, .prefix_count = 1}, .tolerance = 8.0499999999999998e-14},
-    {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_spectrum_512_bins_seed_4, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_moments_14, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_SPECTRAL_MEAN, .series = &series_spectrum_512_bins_seed_4, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_moments_15, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_512_bins_seed_4, .arguments = arguments_lean_spectral_moments_16, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_moments_16, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
-    {.feature = XTRACT_SPREAD, .series = &series_spectrum_512_bins_seed_4, .arguments = arguments_lean_spectral_moments_17, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_moments_17, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
-    {.feature = XTRACT_SPECTRAL_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_spectral_moments_18, .expected = {.prefix = expected_lean_spectral_moments_18, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_512_bins_seed_4, .arguments = arguments_lean_spectral_moments_19, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_moments_19, .prefix_count = 1}, .tolerance = 6.2599999999999996e-11},
-    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_512_bins_seed_4, .arguments = arguments_lean_spectral_moments_20, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_moments_20, .prefix_count = 1}, .tolerance = 1.5599999999999999e-13},
-    {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_flat_spectrum_512_bins, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_spectral_moments_21, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_MEAN, .series = &series_flat_spectrum_512_bins, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_spectral_moments_22, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_flat_spectrum_512_bins, .arguments = arguments_lean_spectral_moments_23, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_spectral_moments_23, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
-    {.feature = XTRACT_SPREAD, .series = &series_flat_spectrum_512_bins, .arguments = arguments_lean_spectral_moments_24, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_spectral_moments_24, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
-    {.feature = XTRACT_SPECTRAL_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_spectral_moments_25, .expected = {.prefix = expected_lean_spectral_moments_25, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_flat_spectrum_512_bins, .arguments = arguments_lean_spectral_moments_26, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_spectral_moments_26, .prefix_count = 1}, .tolerance = 1.7299999999999999e-13},
-    {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_moments_27, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_SPECTRAL_MEAN, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_moments_28, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = arguments_lean_spectral_moments_29, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_moments_29, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
-    {.feature = XTRACT_SPREAD, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = arguments_lean_spectral_moments_30, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_moments_30, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = arguments_lean_spectral_moments_31, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_moments_31, .prefix_count = 1}, .tolerance = 6.2599999999999996e-11},
-    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = arguments_lean_spectral_moments_32, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_moments_32, .prefix_count = 1}, .tolerance = 1.5599999999999999e-13},
-    {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_moments_33, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_SPECTRAL_MEAN, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_moments_34, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = arguments_lean_spectral_moments_35, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_moments_35, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
-    {.feature = XTRACT_SPREAD, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = arguments_lean_spectral_moments_36, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_moments_36, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = arguments_lean_spectral_moments_37, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_moments_37, .prefix_count = 1}, .tolerance = 6.2599999999999996e-11},
-    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = arguments_lean_spectral_moments_38, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_moments_38, .prefix_count = 1}, .tolerance = 1.5599999999999999e-13},
-    {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_spectrum_2048_bins_seed_5, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_moments_39, .prefix_count = 1}, .tolerance = 4.5499999999999998e-13},
-    {.feature = XTRACT_SPECTRAL_MEAN, .series = &series_spectrum_2048_bins_seed_5, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_moments_40, .prefix_count = 1}, .tolerance = 4.5499999999999998e-13},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_2048_bins_seed_5, .arguments = arguments_lean_spectral_moments_41, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_moments_41, .prefix_count = 1}, .tolerance = 4.5599999999999998e-13},
-    {.feature = XTRACT_SPREAD, .series = &series_spectrum_2048_bins_seed_5, .arguments = arguments_lean_spectral_moments_42, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_moments_42, .prefix_count = 1}, .tolerance = 4.5599999999999998e-13},
-    {.feature = XTRACT_SPECTRAL_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_spectral_moments_43, .expected = {.prefix = expected_lean_spectral_moments_43, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_2048_bins_seed_5, .arguments = arguments_lean_spectral_moments_44, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_moments_44, .prefix_count = 1}, .tolerance = 1.0299999999999999e-11},
-    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_2048_bins_seed_5, .arguments = arguments_lean_spectral_moments_45, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_moments_45, .prefix_count = 1}, .tolerance = 6.7900000000000004e-13},
-    {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_spectrum_of_one_bin, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_moments_46, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_MEAN, .series = &series_spectrum_of_one_bin, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_moments_47, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_of_one_bin, .arguments = arguments_lean_spectral_moments_48, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_moments_48, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPREAD, .series = &series_spectrum_of_one_bin, .arguments = arguments_lean_spectral_moments_49, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_moments_49, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_spectral_moments_50, .expected = {.prefix = expected_lean_spectral_moments_50, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_of_one_bin, .arguments = arguments_lean_spectral_moments_51, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_moments_51, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_of_one_bin, .arguments = arguments_lean_spectral_moments_52, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_moments_52, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_spectrum_with_the_least_amplitude_sum, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_53, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_MEAN, .series = &series_spectrum_with_the_least_amplitude_sum, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_54, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_with_the_least_amplitude_sum, .arguments = arguments_lean_spectral_moments_55, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_55, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPREAD, .series = &series_spectrum_with_the_least_amplitude_sum, .arguments = arguments_lean_spectral_moments_56, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_56, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_with_the_least_amplitude_sum, .arguments = arguments_lean_spectral_moments_57, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_57, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_with_the_least_amplitude_sum, .arguments = arguments_lean_spectral_moments_58, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_58, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_spectrum_with_a_small_standard_deviation, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_59, .prefix_count = 1}, .tolerance = 5.5599999999999996e-16},
-    {.feature = XTRACT_SPECTRAL_MEAN, .series = &series_spectrum_with_a_small_standard_deviation, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_60, .prefix_count = 1}, .tolerance = 5.5599999999999996e-16},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_with_a_small_standard_deviation, .arguments = arguments_lean_spectral_moments_61, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_61, .prefix_count = 1}, .tolerance = 8.8900000000000005e-16},
-    {.feature = XTRACT_SPREAD, .series = &series_spectrum_with_a_small_standard_deviation, .arguments = arguments_lean_spectral_moments_62, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_62, .prefix_count = 1}, .tolerance = 8.8900000000000005e-16},
-    {.feature = XTRACT_SPECTRAL_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_spectral_moments_63, .expected = {.prefix = expected_lean_spectral_moments_63, .prefix_count = 1}, .tolerance = 1.12e-16},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_with_a_small_standard_deviation, .arguments = arguments_lean_spectral_moments_64, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_64, .prefix_count = 1}, .tolerance = 1.4500000000000001e-15},
-    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_with_a_small_standard_deviation, .arguments = arguments_lean_spectral_moments_65, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_65, .prefix_count = 1}, .tolerance = 2.0000000000000002e-15},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_of_one_bin, .arguments = arguments_lean_spectral_moments_66, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_66, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_of_one_bin, .arguments = arguments_lean_spectral_moments_67, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_67, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_with_small_third_and_fourth_moments, .arguments = arguments_lean_spectral_moments_68, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_68, .prefix_count = 1}, .tolerance = 1.4500000000000001e-15},
-    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_with_small_third_and_fourth_moments, .arguments = arguments_lean_spectral_moments_69, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_69, .prefix_count = 1}, .tolerance = 2.0000000000000002e-15},
+    {.feature = XTRACT_SPECTRAL_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_spectral_moments_3, .expected = {.prefix = expected_lean_spectral_moments_3, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_uneven_spectrum_with_a_zero, .arguments = arguments_lean_spectral_moments_4, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_4, .prefix_count = 1}, .tolerance = 2.67e-15},
+    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_uneven_spectrum_with_a_zero, .arguments = arguments_lean_spectral_moments_5, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_5, .prefix_count = 1}, .tolerance = 3.6700000000000001e-15},
+    {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_decaying_spectrum_128_bins, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_6, .prefix_count = 1}, .tolerance = 2.8599999999999999e-14},
+    {.feature = XTRACT_SPECTRAL_MEAN, .series = &series_decaying_spectrum_128_bins, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_7, .prefix_count = 1}, .tolerance = 2.8599999999999999e-14},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_decaying_spectrum_128_bins, .arguments = arguments_lean_spectral_moments_8, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_8, .prefix_count = 1}, .tolerance = 2.8900000000000002e-14},
+    {.feature = XTRACT_SPECTRAL_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_spectral_moments_9, .expected = {.prefix = expected_lean_spectral_moments_9, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_decaying_spectrum_128_bins, .arguments = arguments_lean_spectral_moments_10, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_10, .prefix_count = 1}, .tolerance = 3.24e-14},
+    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_decaying_spectrum_128_bins, .arguments = arguments_lean_spectral_moments_11, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_11, .prefix_count = 1}, .tolerance = 8.0499999999999998e-14},
+    {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_spectrum_512_bins_seed_4, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_moments_12, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_MEAN, .series = &series_spectrum_512_bins_seed_4, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_moments_13, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_512_bins_seed_4, .arguments = arguments_lean_spectral_moments_14, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_moments_14, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_spectral_moments_15, .expected = {.prefix = expected_lean_spectral_moments_15, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_512_bins_seed_4, .arguments = arguments_lean_spectral_moments_16, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_moments_16, .prefix_count = 1}, .tolerance = 6.2599999999999996e-11},
+    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_512_bins_seed_4, .arguments = arguments_lean_spectral_moments_17, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_moments_17, .prefix_count = 1}, .tolerance = 1.5599999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_flat_spectrum_512_bins, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_spectral_moments_18, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_MEAN, .series = &series_flat_spectrum_512_bins, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_spectral_moments_19, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_flat_spectrum_512_bins, .arguments = arguments_lean_spectral_moments_20, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_spectral_moments_20, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_spectral_moments_21, .expected = {.prefix = expected_lean_spectral_moments_21, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_flat_spectrum_512_bins, .arguments = arguments_lean_spectral_moments_22, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_spectral_moments_22, .prefix_count = 1}, .tolerance = 1.7299999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_moments_23, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_MEAN, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_moments_24, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = arguments_lean_spectral_moments_25, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_moments_25, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = arguments_lean_spectral_moments_26, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_moments_26, .prefix_count = 1}, .tolerance = 6.2599999999999996e-11},
+    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = arguments_lean_spectral_moments_27, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_moments_27, .prefix_count = 1}, .tolerance = 1.5599999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_moments_28, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_MEAN, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_moments_29, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = arguments_lean_spectral_moments_30, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_moments_30, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = arguments_lean_spectral_moments_31, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_moments_31, .prefix_count = 1}, .tolerance = 6.2599999999999996e-11},
+    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = arguments_lean_spectral_moments_32, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_moments_32, .prefix_count = 1}, .tolerance = 1.5599999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_spectrum_2048_bins_seed_5, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_moments_33, .prefix_count = 1}, .tolerance = 4.5499999999999998e-13},
+    {.feature = XTRACT_SPECTRAL_MEAN, .series = &series_spectrum_2048_bins_seed_5, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_moments_34, .prefix_count = 1}, .tolerance = 4.5499999999999998e-13},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_2048_bins_seed_5, .arguments = arguments_lean_spectral_moments_35, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_moments_35, .prefix_count = 1}, .tolerance = 4.5599999999999998e-13},
+    {.feature = XTRACT_SPECTRAL_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_spectral_moments_36, .expected = {.prefix = expected_lean_spectral_moments_36, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_2048_bins_seed_5, .arguments = arguments_lean_spectral_moments_37, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_moments_37, .prefix_count = 1}, .tolerance = 1.0299999999999999e-11},
+    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_2048_bins_seed_5, .arguments = arguments_lean_spectral_moments_38, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_moments_38, .prefix_count = 1}, .tolerance = 6.7900000000000004e-13},
+    {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_spectrum_of_one_bin, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_moments_39, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_MEAN, .series = &series_spectrum_of_one_bin, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_moments_40, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_of_one_bin, .arguments = arguments_lean_spectral_moments_41, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_moments_41, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_spectral_moments_42, .expected = {.prefix = expected_lean_spectral_moments_42, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_of_one_bin, .arguments = arguments_lean_spectral_moments_43, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_moments_43, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_of_one_bin, .arguments = arguments_lean_spectral_moments_44, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_moments_44, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_spectrum_with_the_least_amplitude_sum, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_45, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_MEAN, .series = &series_spectrum_with_the_least_amplitude_sum, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_46, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_with_the_least_amplitude_sum, .arguments = arguments_lean_spectral_moments_47, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_47, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_with_the_least_amplitude_sum, .arguments = arguments_lean_spectral_moments_48, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_48, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_with_the_least_amplitude_sum, .arguments = arguments_lean_spectral_moments_49, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_49, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_spectrum_with_a_small_standard_deviation, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_50, .prefix_count = 1}, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_SPECTRAL_MEAN, .series = &series_spectrum_with_a_small_standard_deviation, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_51, .prefix_count = 1}, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_with_a_small_standard_deviation, .arguments = arguments_lean_spectral_moments_52, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_52, .prefix_count = 1}, .tolerance = 8.8900000000000005e-16},
+    {.feature = XTRACT_SPECTRAL_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_spectral_moments_53, .expected = {.prefix = expected_lean_spectral_moments_53, .prefix_count = 1}, .tolerance = 1.12e-16},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_with_a_small_standard_deviation, .arguments = arguments_lean_spectral_moments_54, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_54, .prefix_count = 1}, .tolerance = 1.4500000000000001e-15},
+    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_with_a_small_standard_deviation, .arguments = arguments_lean_spectral_moments_55, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_55, .prefix_count = 1}, .tolerance = 2.0000000000000002e-15},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_of_one_bin, .arguments = arguments_lean_spectral_moments_56, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_56, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_of_one_bin, .arguments = arguments_lean_spectral_moments_57, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_57, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_with_small_third_and_fourth_moments, .arguments = arguments_lean_spectral_moments_58, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_58, .prefix_count = 1}, .tolerance = 1.4500000000000001e-15},
+    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_with_small_third_and_fourth_moments, .arguments = arguments_lean_spectral_moments_59, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_59, .prefix_count = 1}, .tolerance = 2.0000000000000002e-15},
 };
 
-static const xttest_reference_source source_lean_spectral_moments = {.id = "lean_spectral_moments", .name = "Theorems about the definitions of the spectral moments, checked by Lean", .level = 3, .record_count = 70, .records = records_lean_spectral_moments};
+static const xttest_reference_source source_lean_spectral_moments = {.id = "lean_spectral_moments", .name = "Theorems about the definitions of the spectral moments, checked by Lean", .level = 3, .record_count = 60, .records = records_lean_spectral_moments};
 
 static const double expected_lean_spectral_shape_0[1] = {0.375};
 static const double expected_lean_spectral_shape_1[1] = {0.34375};

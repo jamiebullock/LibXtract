@@ -35,7 +35,6 @@ extern "C"
         XTRACT_TRISTIMULUS_2,
         XTRACT_TRISTIMULUS_3,
         XTRACT_SMOOTHNESS,
-        XTRACT_SPREAD,
         XTRACT_ZCR,
         XTRACT_ROLLOFF,
         XTRACT_LOUDNESS,
