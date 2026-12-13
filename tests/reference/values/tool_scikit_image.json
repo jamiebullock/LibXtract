@@ -1,0 +1,5220 @@
+{
+  "source": {
+    "name": "scikit-image",
+    "version": "scikit-image 0.26.0, numpy 2.5.5, under Python 3.12.16",
+    "url": "https://scikit-image.org",
+    "licence": "BSD-3-Clause",
+    "how": "each expected value is the result of the call its record gives, on the stored series and arguments of the record; written by tests/reference/generate/tool_scikit_image.py",
+    "level": 1
+  },
+  "records": [
+    {
+      "feature": "grid_moments",
+      "data": "two_peaks_40_by_33",
+      "arguments": {
+        "width": 33
+      },
+      "expected": [
+        176.510006174922,
+        3390.9562606344816,
+        2383.8305457335655,
+        69641.6060198289,
+        43562.95775460636,
+        41455.35317803114,
+        1499370.9967279169,
+        875589.0957106443,
+        705286.4891400246,
+        853118.185919379
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "m = skimage.measure.moments(x.reshape(-1, width), order=3): m[q, p] for each (p, q) of the library's order"
+    },
+    {
+      "feature": "grid_central_moments",
+      "data": "two_peaks_40_by_33",
+      "arguments": {
+        "width": 33
+      },
+      "expected": [
+        176.510006174922,
+        4497.512431496856,
+        -2233.115162280883,
+        9260.872004307395,
+        -11327.357353243977,
+        20855.70538947056,
+        -30799.560254414217,
+        43106.11115763255
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "m = skimage.measure.moments_central(x.reshape(-1, width), order=3): m[q, p] for each (p, q) of the library's order"
+    },
+    {
+      "feature": "normalised_moments",
+      "data": "central_moments_of_two_peaks_40_by_33",
+      "expected": [
+        0.1443556252606948,
+        -0.07167578532360072,
+        0.2972440852589549,
+        -0.027365619015591293,
+        0.05038503423097424,
+        -0.07440826712584221,
+        0.10413950742409213
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "m = skimage.measure.moments_normalized(c, order=3), c[q, p] the element of x of the order (p, q): m[q, p] for each (p, q) of the library's order"
+    },
+    {
+      "feature": "hu_moments",
+      "data": "normalised_moments_of_two_peaks_40_by_33",
+      "expected": [
+        0.4415997105196497,
+        0.04392455400765917,
+        0.040571285513968325,
+        0.03423575787403782,
+        0.001273706493988642,
+        0.006575893275393989,
+        7.541576211564869e-05
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.measure.moments_hu(n), n[p, q] the element of x of the order (p, q)"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "two_peaks_40_by_33_quantised_to_8_levels",
+      "arguments": {
+        "width": 33,
+        "levels": 8,
+        "column_offset": 1,
+        "row_offset": 0,
+        "symmetric": 0
+      },
+      "expected": [
+        0.678125,
+        0.025,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.025,
+        0.0625,
+        0.01875,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.01875,
+        0.034375,
+        0.01328125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.01328125,
+        0.0125,
+        0.009375,
+        0.00234375,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.009375,
+        0.00625,
+        0.0078125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.00234375,
+        0.0078125,
+        0.009375,
+        0.00703125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.00703125,
+        0.00625,
+        0.00546875,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.00546875,
+        0.0125
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [1], [np.arctan2(0, 1)], levels=8, symmetric=False, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "two_peaks_40_by_33_quantised_to_8_levels",
+      "arguments": {
+        "width": 33,
+        "levels": 8,
+        "column_offset": 1,
+        "row_offset": 0,
+        "symmetric": 1
+      },
+      "expected": [
+        0.678125,
+        0.025,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.025,
+        0.0625,
+        0.01875,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.01875,
+        0.034375,
+        0.01328125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.01328125,
+        0.0125,
+        0.009375,
+        0.00234375,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.009375,
+        0.00625,
+        0.0078125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.00234375,
+        0.0078125,
+        0.009375,
+        0.00703125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.00703125,
+        0.00625,
+        0.00546875,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.00546875,
+        0.0125
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [1], [np.arctan2(0, 1)], levels=8, symmetric=True, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "two_peaks_40_by_33_quantised_to_8_levels",
+      "arguments": {
+        "width": 33,
+        "levels": 8,
+        "column_offset": 0,
+        "row_offset": 1,
+        "symmetric": 0
+      },
+      "expected": [
+        0.6930846930846931,
+        0.011655011655011656,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.017094017094017096,
+        0.07459207459207459,
+        0.013986013986013986,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.013986013986013986,
+        0.04351204351204351,
+        0.008547008547008548,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.008547008547008548,
+        0.021756021756021756,
+        0.006993006993006993,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.006993006993006993,
+        0.009324009324009324,
+        0.006993006993006993,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.006993006993006993,
+        0.013986013986013986,
+        0.005439005439005439,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.005439005439005439,
+        0.009324009324009324,
+        0.003885003885003885,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003885003885003885,
+        0.013986013986013986
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [1], [np.arctan2(1, 0)], levels=8, symmetric=False, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "two_peaks_40_by_33_quantised_to_8_levels",
+      "arguments": {
+        "width": 33,
+        "levels": 8,
+        "column_offset": 0,
+        "row_offset": 1,
+        "symmetric": 1
+      },
+      "expected": [
+        0.6930846930846931,
+        0.014374514374514374,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.014374514374514374,
+        0.07459207459207459,
+        0.013986013986013986,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.013986013986013986,
+        0.04351204351204351,
+        0.008547008547008548,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.008547008547008548,
+        0.021756021756021756,
+        0.006993006993006993,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.006993006993006993,
+        0.009324009324009324,
+        0.006993006993006993,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.006993006993006993,
+        0.013986013986013986,
+        0.005439005439005439,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.005439005439005439,
+        0.009324009324009324,
+        0.003885003885003885,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003885003885003885,
+        0.013986013986013986
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [1], [np.arctan2(1, 0)], levels=8, symmetric=True, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "two_peaks_40_by_33_quantised_to_8_levels",
+      "arguments": {
+        "width": 33,
+        "levels": 8,
+        "column_offset": 2,
+        "row_offset": 0,
+        "symmetric": 0
+      },
+      "expected": [
+        0.6419354838709678,
+        0.04516129032258064,
+        0.0064516129032258064,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.04516129032258064,
+        0.03225806451612903,
+        0.025806451612903226,
+        0.0064516129032258064,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0064516129032258064,
+        0.025806451612903226,
+        0.01532258064516129,
+        0.012096774193548387,
+        0.0064516129032258064,
+        0.0024193548387096775,
+        0.0,
+        0.0,
+        0.0,
+        0.0064516129032258064,
+        0.012096774193548387,
+        0.004838709677419355,
+        0.0064516129032258064,
+        0.0064516129032258064,
+        0.0024193548387096775,
+        0.0,
+        0.0,
+        0.0,
+        0.0064516129032258064,
+        0.0064516129032258064,
+        0.0032258064516129032,
+        0.004838709677419355,
+        0.0032258064516129032,
+        0.0,
+        0.0,
+        0.0,
+        0.0024193548387096775,
+        0.0064516129032258064,
+        0.004838709677419355,
+        0.004838709677419355,
+        0.004838709677419355,
+        0.004032258064516129,
+        0.0,
+        0.0,
+        0.0,
+        0.0024193548387096775,
+        0.0032258064516129032,
+        0.004838709677419355,
+        0.0032258064516129032,
+        0.00564516129032258,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.004032258064516129,
+        0.00564516129032258,
+        0.008870967741935484
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [2], [np.arctan2(0, 2)], levels=8, symmetric=False, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "two_peaks_40_by_33_quantised_to_8_levels",
+      "arguments": {
+        "width": 33,
+        "levels": 8,
+        "column_offset": 2,
+        "row_offset": 0,
+        "symmetric": 1
+      },
+      "expected": [
+        0.6419354838709678,
+        0.04516129032258064,
+        0.0064516129032258064,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.04516129032258064,
+        0.03225806451612903,
+        0.025806451612903226,
+        0.0064516129032258064,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0064516129032258064,
+        0.025806451612903226,
+        0.01532258064516129,
+        0.012096774193548387,
+        0.0064516129032258064,
+        0.0024193548387096775,
+        0.0,
+        0.0,
+        0.0,
+        0.0064516129032258064,
+        0.012096774193548387,
+        0.004838709677419355,
+        0.0064516129032258064,
+        0.0064516129032258064,
+        0.0024193548387096775,
+        0.0,
+        0.0,
+        0.0,
+        0.0064516129032258064,
+        0.0064516129032258064,
+        0.0032258064516129032,
+        0.004838709677419355,
+        0.0032258064516129032,
+        0.0,
+        0.0,
+        0.0,
+        0.0024193548387096775,
+        0.0064516129032258064,
+        0.004838709677419355,
+        0.004838709677419355,
+        0.004838709677419355,
+        0.004032258064516129,
+        0.0,
+        0.0,
+        0.0,
+        0.0024193548387096775,
+        0.0032258064516129032,
+        0.004838709677419355,
+        0.0032258064516129032,
+        0.00564516129032258,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.004032258064516129,
+        0.00564516129032258,
+        0.008870967741935484
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [2], [np.arctan2(0, 2)], levels=8, symmetric=True, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "two_peaks_40_by_33_quantised_to_8_levels",
+      "arguments": {
+        "width": 33,
+        "levels": 8,
+        "column_offset": 0,
+        "row_offset": 3,
+        "symmetric": 0
+      },
+      "expected": [
+        0.6568386568386568,
+        0.029484029484029485,
+        0.002457002457002457,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0475020475020475,
+        0.02620802620802621,
+        0.030303030303030304,
+        0.007371007371007371,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.006552006552006552,
+        0.030303030303030304,
+        0.013104013104013105,
+        0.009828009828009828,
+        0.009009009009009009,
+        0.000819000819000819,
+        0.0,
+        0.0,
+        0.0,
+        0.007371007371007371,
+        0.009828009828009828,
+        0.009828009828009828,
+        0.003276003276003276,
+        0.009009009009009009,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.009009009009009009,
+        0.003276003276003276,
+        0.0,
+        0.006552006552006552,
+        0.005733005733005733,
+        0.0,
+        0.0,
+        0.0,
+        0.000819000819000819,
+        0.009009009009009009,
+        0.006552006552006552,
+        0.0,
+        0.006552006552006552,
+        0.004914004914004914,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.005733005733005733,
+        0.006552006552006552,
+        0.0,
+        0.007371007371007371,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.004914004914004914,
+        0.007371007371007371,
+        0.006552006552006552
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [3], [np.arctan2(3, 0)], levels=8, symmetric=False, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "two_peaks_40_by_33_quantised_to_8_levels",
+      "arguments": {
+        "width": 33,
+        "levels": 8,
+        "column_offset": 0,
+        "row_offset": 3,
+        "symmetric": 1
+      },
+      "expected": [
+        0.6568386568386568,
+        0.03849303849303849,
+        0.0045045045045045045,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.03849303849303849,
+        0.02620802620802621,
+        0.030303030303030304,
+        0.007371007371007371,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0045045045045045045,
+        0.030303030303030304,
+        0.013104013104013105,
+        0.009828009828009828,
+        0.009009009009009009,
+        0.000819000819000819,
+        0.0,
+        0.0,
+        0.0,
+        0.007371007371007371,
+        0.009828009828009828,
+        0.009828009828009828,
+        0.003276003276003276,
+        0.009009009009009009,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.009009009009009009,
+        0.003276003276003276,
+        0.0,
+        0.006552006552006552,
+        0.005733005733005733,
+        0.0,
+        0.0,
+        0.0,
+        0.000819000819000819,
+        0.009009009009009009,
+        0.006552006552006552,
+        0.0,
+        0.006552006552006552,
+        0.004914004914004914,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.005733005733005733,
+        0.006552006552006552,
+        0.0,
+        0.007371007371007371,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.004914004914004914,
+        0.007371007371007371,
+        0.006552006552006552
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [3], [np.arctan2(3, 0)], levels=8, symmetric=True, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "cooccurrence_of_two_peaks_40_by_33_at_1_0",
+      "expected": [
+        0.1921875
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "cooccurrence_of_two_peaks_40_by_33_at_1_0",
+      "expected": [
+        0.9635647908689813
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "cooccurrence_of_two_peaks_40_by_33_at_1_0",
+      "expected": [
+        0.46819335937499995
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "cooccurrence_of_two_peaks_40_by_33_at_1_0",
+      "expected": [
+        0.9095312499999999
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_1_0",
+      "expected": [
+        0.1921875
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_1_0",
+      "expected": [
+        0.9635647908689813
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_1_0",
+      "expected": [
+        0.46819335937499995
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_1_0",
+      "expected": [
+        0.9095312499999999
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "cooccurrence_of_two_peaks_40_by_33_at_0_1",
+      "expected": [
+        0.12043512043512042
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "cooccurrence_of_two_peaks_40_by_33_at_0_1",
+      "expected": [
+        0.9770948672437688
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "cooccurrence_of_two_peaks_40_by_33_at_0_1",
+      "expected": [
+        0.4901124085273268
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "cooccurrence_of_two_peaks_40_by_33_at_0_1",
+      "expected": [
+        0.9397824397824397
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_0_1",
+      "expected": [
+        0.1204351204351204
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_0_1",
+      "expected": [
+        0.977089103958686
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_0_1",
+      "expected": [
+        0.4900976171372441
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_0_1",
+      "expected": [
+        0.9397824397824398
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "cooccurrence_of_two_peaks_40_by_33_at_1_1",
+      "expected": [
+        0.24599358974358976
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "cooccurrence_of_two_peaks_40_by_33_at_1_1",
+      "expected": [
+        0.9542714906202698
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "cooccurrence_of_two_peaks_40_by_33_at_1_1",
+      "expected": [
+        0.4554389587442473
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "cooccurrence_of_two_peaks_40_by_33_at_1_1",
+      "expected": [
+        0.8923878205128206
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_1_1",
+      "expected": [
+        0.24599358974358976
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_1_1",
+      "expected": [
+        0.954265543016998
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_1_1",
+      "expected": [
+        0.45542322844756744
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_1_1",
+      "expected": [
+        0.8923878205128206
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "cooccurrence_of_two_peaks_40_by_33_at_minus_1_1",
+      "expected": [
+        0.24599358974358976
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "cooccurrence_of_two_peaks_40_by_33_at_minus_1_1",
+      "expected": [
+        0.9542714906202698
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "cooccurrence_of_two_peaks_40_by_33_at_minus_1_1",
+      "expected": [
+        0.4554389587442473
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "cooccurrence_of_two_peaks_40_by_33_at_minus_1_1",
+      "expected": [
+        0.8923878205128206
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_minus_1_1",
+      "expected": [
+        0.24599358974358976
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_minus_1_1",
+      "expected": [
+        0.954265543016998
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_minus_1_1",
+      "expected": [
+        0.45542322844756744
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_minus_1_1",
+      "expected": [
+        0.8923878205128206
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "cooccurrence_of_two_peaks_40_by_33_at_2_0",
+      "expected": [
+        0.5612903225806452
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "cooccurrence_of_two_peaks_40_by_33_at_2_0",
+      "expected": [
+        0.8960677370912599
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "cooccurrence_of_two_peaks_40_by_33_at_2_0",
+      "expected": [
+        0.4198569198751301
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "cooccurrence_of_two_peaks_40_by_33_at_2_0",
+      "expected": [
+        0.8335483870967744
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_2_0",
+      "expected": [
+        0.5612903225806452
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_2_0",
+      "expected": [
+        0.8960677370912599
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_2_0",
+      "expected": [
+        0.4198569198751301
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_2_0",
+      "expected": [
+        0.8335483870967744
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "cooccurrence_of_two_peaks_40_by_33_at_0_3",
+      "expected": [
+        0.5438165438165438
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "cooccurrence_of_two_peaks_40_by_33_at_0_3",
+      "expected": [
+        0.9007435790747503
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "cooccurrence_of_two_peaks_40_by_33_at_0_3",
+      "expected": [
+        0.4384900871387358
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "cooccurrence_of_two_peaks_40_by_33_at_0_3",
+      "expected": [
+        0.8312858312858313
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_0_3",
+      "expected": [
+        0.5438165438165438
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_0_3",
+      "expected": [
+        0.9006228538606423
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_0_3",
+      "expected": [
+        0.4383193781228179
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_0_3",
+      "expected": [
+        0.8312858312858312
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "grid_moments",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "width": 32
+      },
+      "expected": [
+        248.7728679379864,
+        3852.5087521940686,
+        1785.1625257236885,
+        80899.57904554108,
+        27014.96602301343,
+        20908.16062629177,
+        1911023.9685768457,
+        560944.2569740887,
+        315256.4414548966,
+        331279.94740366196
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "m = skimage.measure.moments(x.reshape(-1, width), order=3): m[q, p] for each (p, q) of the library's order"
+    },
+    {
+      "feature": "grid_central_moments",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "width": 32
+      },
+      "expected": [
+        248.7728679379864,
+        21239.440828894236,
+        -630.1478169482216,
+        8098.060917015679,
+        379.11557665863074,
+        -63.8547858055681,
+        515.3689372071531,
+        65024.32579565336
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "m = skimage.measure.moments_central(x.reshape(-1, width), order=3): m[q, p] for each (p, q) of the library's order"
+    },
+    {
+      "feature": "normalised_moments",
+      "data": "central_moments_of_noisy_envelope_1024",
+      "expected": [
+        0.3431919189740558,
+        -0.010182077780577468,
+        0.1308503876570324,
+        0.0003883864736970041,
+        -6.541629153370364e-05,
+        0.0005279717756237241,
+        0.066614431469427
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "m = skimage.measure.moments_normalized(c, order=3), c[q, p] the element of x of the order (p, q): m[q, p] for each (p, q) of the library's order"
+    },
+    {
+      "feature": "hu_moments",
+      "data": "normalised_moments_of_noisy_envelope_1024",
+      "expected": [
+        0.47404230663108826,
+        0.04550362475377735,
+        0.004465096297270676,
+        0.004429611133588571,
+        1.9694491095344158e-05,
+        -0.0009427175235627264,
+        4.612119625628897e-07
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.measure.moments_hu(n), n[p, q] the element of x of the order (p, q)"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "noisy_envelope_1024_quantised_to_8_levels",
+      "arguments": {
+        "width": 32,
+        "levels": 8,
+        "column_offset": 1,
+        "row_offset": 0,
+        "symmetric": 0
+      },
+      "expected": [
+        0.5120967741935484,
+        0.0030241935483870967,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0030241935483870967,
+        0.14717741935483872,
+        0.0020161290322580645,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0020161290322580645,
+        0.08064516129032258,
+        0.0020161290322580645,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0010080645161290322,
+        0.0715725806451613,
+        0.0030241935483870967,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0030241935483870967,
+        0.04435483870967742,
+        0.0020161290322580645,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0020161290322580645,
+        0.04536290322580645,
+        0.0030241935483870967,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0030241935483870967,
+        0.03528225806451613,
+        0.0030241935483870967,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0030241935483870967,
+        0.028225806451612902
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [1], [np.arctan2(0, 1)], levels=8, symmetric=False, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "noisy_envelope_1024_quantised_to_8_levels",
+      "arguments": {
+        "width": 32,
+        "levels": 8,
+        "column_offset": 1,
+        "row_offset": 0,
+        "symmetric": 1
+      },
+      "expected": [
+        0.5120967741935484,
+        0.0030241935483870967,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0030241935483870967,
+        0.14717741935483872,
+        0.0020161290322580645,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0020161290322580645,
+        0.08064516129032258,
+        0.0015120967741935483,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0015120967741935483,
+        0.0715725806451613,
+        0.0030241935483870967,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0030241935483870967,
+        0.04435483870967742,
+        0.0020161290322580645,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0020161290322580645,
+        0.04536290322580645,
+        0.0030241935483870967,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0030241935483870967,
+        0.03528225806451613,
+        0.0030241935483870967,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0030241935483870967,
+        0.028225806451612902
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [1], [np.arctan2(0, 1)], levels=8, symmetric=True, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "noisy_envelope_1024_quantised_to_8_levels",
+      "arguments": {
+        "width": 32,
+        "levels": 8,
+        "column_offset": 0,
+        "row_offset": 1,
+        "symmetric": 0
+      },
+      "expected": [
+        0.48689516129032256,
+        0.0,
+        0.006048387096774193,
+        0.007056451612903226,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.03225806451612903,
+        0.10987903225806452,
+        0.0,
+        0.008064516129032258,
+        0.006048387096774193,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.03225806451612903,
+        0.04435483870967742,
+        0.0,
+        0.0030241935483870967,
+        0.008064516129032258,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.03225806451612903,
+        0.03024193548387097,
+        0.0,
+        0.008064516129032258,
+        0.007056451612903226,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.03225806451612903,
+        0.010080645161290322,
+        0.0,
+        0.005040322580645161,
+        0.004032258064516129,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.03225806451612903,
+        0.004032258064516129,
+        0.0,
+        0.016129032258064516,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.029233870967741934,
+        0.0020161290322580645,
+        0.011088709677419355,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0030241935483870967,
+        0.028225806451612902,
+        0.0010080645161290322
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [1], [np.arctan2(1, 0)], levels=8, symmetric=False, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "noisy_envelope_1024_quantised_to_8_levels",
+      "arguments": {
+        "width": 32,
+        "levels": 8,
+        "column_offset": 0,
+        "row_offset": 1,
+        "symmetric": 1
+      },
+      "expected": [
+        0.48689516129032256,
+        0.016129032258064516,
+        0.0030241935483870967,
+        0.003528225806451613,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.016129032258064516,
+        0.10987903225806452,
+        0.016129032258064516,
+        0.004032258064516129,
+        0.0030241935483870967,
+        0.0,
+        0.0,
+        0.0,
+        0.0030241935483870967,
+        0.016129032258064516,
+        0.04435483870967742,
+        0.016129032258064516,
+        0.0015120967741935483,
+        0.004032258064516129,
+        0.0,
+        0.0,
+        0.003528225806451613,
+        0.004032258064516129,
+        0.016129032258064516,
+        0.03024193548387097,
+        0.016129032258064516,
+        0.004032258064516129,
+        0.003528225806451613,
+        0.0,
+        0.0,
+        0.0030241935483870967,
+        0.0015120967741935483,
+        0.016129032258064516,
+        0.010080645161290322,
+        0.016129032258064516,
+        0.0025201612903225806,
+        0.0020161290322580645,
+        0.0,
+        0.0,
+        0.004032258064516129,
+        0.004032258064516129,
+        0.016129032258064516,
+        0.004032258064516129,
+        0.014616935483870967,
+        0.009576612903225807,
+        0.0,
+        0.0,
+        0.0,
+        0.003528225806451613,
+        0.0025201612903225806,
+        0.014616935483870967,
+        0.0020161290322580645,
+        0.01965725806451613,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0020161290322580645,
+        0.009576612903225807,
+        0.01965725806451613,
+        0.0010080645161290322
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [1], [np.arctan2(1, 0)], levels=8, symmetric=True, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "noisy_envelope_1024_quantised_to_8_levels",
+      "arguments": {
+        "width": 32,
+        "levels": 8,
+        "column_offset": 2,
+        "row_offset": 0,
+        "symmetric": 0
+      },
+      "expected": [
+        0.5114583333333333,
+        0.003125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003125,
+        0.146875,
+        0.003125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003125,
+        0.078125,
+        0.003125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0020833333333333333,
+        0.071875,
+        0.0020833333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0020833333333333333,
+        0.04375,
+        0.003125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003125,
+        0.042708333333333334,
+        0.004166666666666667,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.004166666666666667,
+        0.034375,
+        0.003125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003125,
+        0.028125
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [2], [np.arctan2(0, 2)], levels=8, symmetric=False, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "noisy_envelope_1024_quantised_to_8_levels",
+      "arguments": {
+        "width": 32,
+        "levels": 8,
+        "column_offset": 2,
+        "row_offset": 0,
+        "symmetric": 1
+      },
+      "expected": [
+        0.5114583333333333,
+        0.003125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003125,
+        0.146875,
+        0.003125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003125,
+        0.078125,
+        0.0026041666666666665,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0026041666666666665,
+        0.071875,
+        0.0020833333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0020833333333333333,
+        0.04375,
+        0.003125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003125,
+        0.042708333333333334,
+        0.004166666666666667,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.004166666666666667,
+        0.034375,
+        0.003125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003125,
+        0.028125
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [2], [np.arctan2(0, 2)], levels=8, symmetric=True, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "noisy_envelope_1024_quantised_to_8_levels",
+      "arguments": {
+        "width": 32,
+        "levels": 8,
+        "column_offset": 0,
+        "row_offset": 3,
+        "symmetric": 0
+      },
+      "expected": [
+        0.4515086206896552,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.014008620689655173,
+        0.10344827586206896,
+        0.04849137931034483,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0010775862068965517,
+        0.014008620689655173,
+        0.0,
+        0.08189655172413793,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.011853448275862068,
+        0.0,
+        0.0,
+        0.021551724137931036,
+        0.04525862068965517,
+        0.0,
+        0.0,
+        0.0021551724137931034,
+        0.014008620689655173,
+        0.0,
+        0.0,
+        0.0,
+        0.036637931034482756,
+        0.008620689655172414,
+        0.0,
+        0.004310344827586207,
+        0.005387931034482759,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.03879310344827586,
+        0.0,
+        0.017241379310344827,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.01939655172413793,
+        0.014008620689655173,
+        0.011853448275862068,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.03125,
+        0.003232758620689655,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [3], [np.arctan2(3, 0)], levels=8, symmetric=False, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "noisy_envelope_1024_quantised_to_8_levels",
+      "arguments": {
+        "width": 32,
+        "levels": 8,
+        "column_offset": 0,
+        "row_offset": 3,
+        "symmetric": 1
+      },
+      "expected": [
+        0.4515086206896552,
+        0.05172413793103448,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.007004310344827586,
+        0.05172413793103448,
+        0.04849137931034483,
+        0.040948275862068964,
+        0.010775862068965518,
+        0.0,
+        0.0,
+        0.0005387931034482759,
+        0.007004310344827586,
+        0.0,
+        0.040948275862068964,
+        0.0,
+        0.022629310344827586,
+        0.018318965517241378,
+        0.0,
+        0.005926724137931034,
+        0.0,
+        0.0,
+        0.010775862068965518,
+        0.022629310344827586,
+        0.0,
+        0.004310344827586207,
+        0.020474137931034482,
+        0.01670258620689655,
+        0.0,
+        0.0,
+        0.0,
+        0.018318965517241378,
+        0.004310344827586207,
+        0.0,
+        0.0021551724137931034,
+        0.009698275862068966,
+        0.015625,
+        0.0,
+        0.0,
+        0.0,
+        0.020474137931034482,
+        0.0021551724137931034,
+        0.017241379310344827,
+        0.005926724137931034,
+        0.0016163793103448276,
+        0.0,
+        0.0005387931034482759,
+        0.005926724137931034,
+        0.01670258620689655,
+        0.009698275862068966,
+        0.005926724137931034,
+        0.0,
+        0.0,
+        0.007004310344827586,
+        0.007004310344827586,
+        0.0,
+        0.0,
+        0.015625,
+        0.0016163793103448276,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [3], [np.arctan2(3, 0)], levels=8, symmetric=True, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "cooccurrence_of_noisy_envelope_1024_at_1_0",
+      "expected": [
+        0.035282258064516125
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "cooccurrence_of_noisy_envelope_1024_at_1_0",
+      "expected": [
+        0.995693841915273
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "cooccurrence_of_noisy_envelope_1024_at_1_0",
+      "expected": [
+        0.3016917598855358
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "cooccurrence_of_noisy_envelope_1024_at_1_0",
+      "expected": [
+        0.982358870967742
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_1_0",
+      "expected": [
+        0.035282258064516125
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_1_0",
+      "expected": [
+        0.9956936858731131
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_1_0",
+      "expected": [
+        0.3016912517885015
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_1_0",
+      "expected": [
+        0.982358870967742
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "cooccurrence_of_noisy_envelope_1024_at_0_1",
+      "expected": [
+        0.717741935483871
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "cooccurrence_of_noisy_envelope_1024_at_0_1",
+      "expected": [
+        0.9141486094672577
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "cooccurrence_of_noisy_envelope_1024_at_0_1",
+      "expected": [
+        0.25981033753902183
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "cooccurrence_of_noisy_envelope_1024_at_0_1",
+      "expected": [
+        0.8165322580645161
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_0_1",
+      "expected": [
+        0.717741935483871
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_0_1",
+      "expected": [
+        0.9140719285541878
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_0_1",
+      "expected": [
+        0.2563395266974506
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_0_1",
+      "expected": [
+        0.8165322580645161
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "cooccurrence_of_noisy_envelope_1024_at_1_1",
+      "expected": [
+        0.7544224765868888
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "cooccurrence_of_noisy_envelope_1024_at_1_1",
+      "expected": [
+        0.9097734686308063
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "cooccurrence_of_noisy_envelope_1024_at_1_1",
+      "expected": [
+        0.25874777075995026
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "cooccurrence_of_noisy_envelope_1024_at_1_1",
+      "expected": [
+        0.8138397502601457
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_1_1",
+      "expected": [
+        0.7544224765868888
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_1_1",
+      "expected": [
+        0.9096967054867038
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_1_1",
+      "expected": [
+        0.25522754761396876
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_1_1",
+      "expected": [
+        0.8138397502601458
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "cooccurrence_of_noisy_envelope_1024_at_minus_1_1",
+      "expected": [
+        0.6795005202913631
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "cooccurrence_of_noisy_envelope_1024_at_minus_1_1",
+      "expected": [
+        0.9187185292387591
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "cooccurrence_of_noisy_envelope_1024_at_minus_1_1",
+      "expected": [
+        0.26017491751676464
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "cooccurrence_of_noisy_envelope_1024_at_minus_1_1",
+      "expected": [
+        0.8200832466181062
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_minus_1_1",
+      "expected": [
+        0.6795005202913632
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_minus_1_1",
+      "expected": [
+        0.9186444690320411
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_minus_1_1",
+      "expected": [
+        0.2567754279545349
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_minus_1_1",
+      "expected": [
+        0.8200832466181062
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "cooccurrence_of_noisy_envelope_1024_at_2_0",
+      "expected": [
+        0.042708333333333334
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "cooccurrence_of_noisy_envelope_1024_at_2_0",
+      "expected": [
+        0.9947863107311825
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "cooccurrence_of_noisy_envelope_1024_at_2_0",
+      "expected": [
+        0.30027777777777775
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "cooccurrence_of_noisy_envelope_1024_at_2_0",
+      "expected": [
+        0.9786458333333333
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_2_0",
+      "expected": [
+        0.042708333333333334
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_2_0",
+      "expected": [
+        0.9947861441515896
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_2_0",
+      "expected": [
+        0.3002772352430556
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_2_0",
+      "expected": [
+        0.9786458333333333
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "cooccurrence_of_noisy_envelope_1024_at_0_3",
+      "expected": [
+        2.7316810344827585
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "cooccurrence_of_noisy_envelope_1024_at_0_3",
+      "expected": [
+        0.6722697986464351
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "cooccurrence_of_noisy_envelope_1024_at_0_3",
+      "expected": [
+        0.2318343118311534
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "cooccurrence_of_noisy_envelope_1024_at_0_3",
+      "expected": [
+        0.6771518014152397
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_0_3",
+      "expected": [
+        2.731681034482758
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_0_3",
+      "expected": [
+        0.6585921759981365
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_0_3",
+      "expected": [
+        0.2196023149524375
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_0_3",
+      "expected": [
+        0.6771518014152395
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "grid_moments",
+      "data": "powers_of_white_noise_1024",
+      "arguments": {
+        "width": 32
+      },
+      "expected": [
+        0.5219784163789672,
+        8.072982970579947,
+        3.8949100249591737,
+        168.48954477370387,
+        62.13992225833965,
+        40.30453309193242,
+        3970.37374235353,
+        1313.7033262564603,
+        645.28053245027,
+        466.12640802580677
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "m = skimage.measure.moments(x.reshape(-1, width), order=3): m[q, p] for each (p, q) of the library's order"
+    },
+    {
+      "feature": "grid_central_moments",
+      "data": "powers_of_white_noise_1024",
+      "arguments": {
+        "width": 32
+      },
+      "expected": [
+        0.5219784163789672,
+        43.631788210917534,
+        1.9007604141306444,
+        11.241407823715395,
+        14.864228363881466,
+        -2.3304567381826473,
+        -6.440650261337282,
+        -2.38161140924268
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "m = skimage.measure.moments_central(x.reshape(-1, width), order=3): m[q, p] for each (p, q) of the library's order"
+    },
+    {
+      "feature": "normalised_moments",
+      "data": "central_moments_of_powers_of_white_noise_1024",
+      "expected": [
+        160.13929846606638,
+        6.976254051278726,
+        41.258706930794354,
+        75.51113623860053,
+        -11.838854459651436,
+        -32.71887429627472,
+        -12.09872313504675
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "m = skimage.measure.moments_normalized(c, order=3), c[q, p] the element of x of the order (p, q): m[q, p] for each (p, q) of the library's order"
+    },
+    {
+      "feature": "hu_moments",
+      "data": "normalised_moments_of_powers_of_white_noise_1024",
+      "expected": [
+        201.39800539686073,
+        14327.267526128124,
+        30708.885802030378,
+        2404.1853032428226,
+        3591774.882105432,
+        120987.69056271843,
+        20343146.14481662
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.measure.moments_hu(n), n[p, q] the element of x of the order (p, q)"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "powers_of_white_noise_1024_quantised_to_8_levels",
+      "arguments": {
+        "width": 32,
+        "levels": 8,
+        "column_offset": 1,
+        "row_offset": 0,
+        "symmetric": 0
+      },
+      "expected": [
+        0.3387096774193548,
+        0.1431451612903226,
+        0.046370967741935484,
+        0.028225806451612902,
+        0.008064516129032258,
+        0.004032258064516129,
+        0.0,
+        0.006048387096774193,
+        0.14112903225806453,
+        0.06048387096774194,
+        0.03024193548387097,
+        0.018145161290322582,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.05040322580645161,
+        0.028225806451612902,
+        0.008064516129032258,
+        0.008064516129032258,
+        0.0,
+        0.0,
+        0.0,
+        0.0020161290322580645,
+        0.03225806451612903,
+        0.010080645161290322,
+        0.008064516129032258,
+        0.004032258064516129,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0020161290322580645,
+        0.006048387096774193,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.006048387096774193,
+        0.0020161290322580645,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0020161290322580645,
+        0.0,
+        0.006048387096774193,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [1], [np.arctan2(0, 1)], levels=8, symmetric=False, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "powers_of_white_noise_1024_quantised_to_8_levels",
+      "arguments": {
+        "width": 32,
+        "levels": 8,
+        "column_offset": 1,
+        "row_offset": 0,
+        "symmetric": 1
+      },
+      "expected": [
+        0.3387096774193548,
+        0.14213709677419356,
+        0.04838709677419355,
+        0.03024193548387097,
+        0.005040322580645161,
+        0.005040322580645161,
+        0.0,
+        0.004032258064516129,
+        0.14213709677419356,
+        0.06048387096774194,
+        0.029233870967741934,
+        0.014112903225806451,
+        0.0030241935483870967,
+        0.0010080645161290322,
+        0.0,
+        0.0,
+        0.04838709677419355,
+        0.029233870967741934,
+        0.008064516129032258,
+        0.008064516129032258,
+        0.0,
+        0.0,
+        0.0,
+        0.004032258064516129,
+        0.03024193548387097,
+        0.014112903225806451,
+        0.008064516129032258,
+        0.004032258064516129,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.005040322580645161,
+        0.0030241935483870967,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.005040322580645161,
+        0.0010080645161290322,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.004032258064516129,
+        0.0,
+        0.004032258064516129,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [1], [np.arctan2(0, 1)], levels=8, symmetric=True, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "powers_of_white_noise_1024_quantised_to_8_levels",
+      "arguments": {
+        "width": 32,
+        "levels": 8,
+        "column_offset": 0,
+        "row_offset": 1,
+        "symmetric": 0
+      },
+      "expected": [
+        0.35,
+        0.13333333333333333,
+        0.06041666666666667,
+        0.025,
+        0.0020833333333333333,
+        0.00625,
+        0.0,
+        0.004166666666666667,
+        0.13333333333333333,
+        0.06458333333333334,
+        0.025,
+        0.014583333333333334,
+        0.0020833333333333333,
+        0.0020833333333333333,
+        0.0,
+        0.0,
+        0.052083333333333336,
+        0.025,
+        0.008333333333333333,
+        0.008333333333333333,
+        0.0020833333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.025,
+        0.020833333333333332,
+        0.0020833333333333333,
+        0.00625,
+        0.0,
+        0.0,
+        0.0,
+        0.0020833333333333333,
+        0.008333333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.004166666666666667,
+        0.004166666666666667,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.004166666666666667,
+        0.004166666666666667,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [1], [np.arctan2(1, 0)], levels=8, symmetric=False, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "powers_of_white_noise_1024_quantised_to_8_levels",
+      "arguments": {
+        "width": 32,
+        "levels": 8,
+        "column_offset": 0,
+        "row_offset": 1,
+        "symmetric": 1
+      },
+      "expected": [
+        0.35,
+        0.13333333333333333,
+        0.05625,
+        0.025,
+        0.005208333333333333,
+        0.005208333333333333,
+        0.0,
+        0.004166666666666667,
+        0.13333333333333333,
+        0.06458333333333334,
+        0.025,
+        0.017708333333333333,
+        0.0010416666666666667,
+        0.003125,
+        0.0,
+        0.0020833333333333333,
+        0.05625,
+        0.025,
+        0.008333333333333333,
+        0.005208333333333333,
+        0.0010416666666666667,
+        0.0,
+        0.0,
+        0.0,
+        0.025,
+        0.017708333333333333,
+        0.005208333333333333,
+        0.00625,
+        0.0,
+        0.0,
+        0.0,
+        0.0010416666666666667,
+        0.005208333333333333,
+        0.0010416666666666667,
+        0.0010416666666666667,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.005208333333333333,
+        0.003125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.004166666666666667,
+        0.0020833333333333333,
+        0.0,
+        0.0010416666666666667,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [1], [np.arctan2(1, 0)], levels=8, symmetric=True, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "powers_of_white_noise_1024_quantised_to_8_levels",
+      "arguments": {
+        "width": 32,
+        "levels": 8,
+        "column_offset": 2,
+        "row_offset": 0,
+        "symmetric": 0
+      },
+      "expected": [
+        0.33958333333333335,
+        0.13125,
+        0.05625,
+        0.03333333333333333,
+        0.004166666666666667,
+        0.004166666666666667,
+        0.0,
+        0.004166666666666667,
+        0.14791666666666667,
+        0.075,
+        0.016666666666666666,
+        0.0125,
+        0.0020833333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.0375,
+        0.029166666666666667,
+        0.014583333333333334,
+        0.008333333333333333,
+        0.0020833333333333333,
+        0.0,
+        0.0,
+        0.0020833333333333333,
+        0.035416666666666666,
+        0.008333333333333333,
+        0.008333333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0020833333333333333,
+        0.004166666666666667,
+        0.0020833333333333333,
+        0.0,
+        0.0020833333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.00625,
+        0.0020833333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0020833333333333333,
+        0.004166666666666667,
+        0.0020833333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [2], [np.arctan2(0, 2)], levels=8, symmetric=False, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "powers_of_white_noise_1024_quantised_to_8_levels",
+      "arguments": {
+        "width": 32,
+        "levels": 8,
+        "column_offset": 2,
+        "row_offset": 0,
+        "symmetric": 1
+      },
+      "expected": [
+        0.33958333333333335,
+        0.13958333333333334,
+        0.046875,
+        0.034375,
+        0.004166666666666667,
+        0.005208333333333333,
+        0.0,
+        0.003125,
+        0.13958333333333334,
+        0.075,
+        0.022916666666666665,
+        0.010416666666666666,
+        0.0020833333333333333,
+        0.0010416666666666667,
+        0.0,
+        0.0020833333333333333,
+        0.046875,
+        0.022916666666666665,
+        0.014583333333333334,
+        0.008333333333333333,
+        0.0010416666666666667,
+        0.0,
+        0.0,
+        0.0020833333333333333,
+        0.034375,
+        0.010416666666666666,
+        0.008333333333333333,
+        0.0,
+        0.0010416666666666667,
+        0.0,
+        0.0,
+        0.0010416666666666667,
+        0.004166666666666667,
+        0.0020833333333333333,
+        0.0010416666666666667,
+        0.0010416666666666667,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.005208333333333333,
+        0.0010416666666666667,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003125,
+        0.0020833333333333333,
+        0.0020833333333333333,
+        0.0010416666666666667,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [2], [np.arctan2(0, 2)], levels=8, symmetric=True, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "powers_of_white_noise_1024_quantised_to_8_levels",
+      "arguments": {
+        "width": 32,
+        "levels": 8,
+        "column_offset": 0,
+        "row_offset": 3,
+        "symmetric": 0
+      },
+      "expected": [
+        0.3245192307692308,
+        0.1466346153846154,
+        0.06490384615384616,
+        0.028846153846153848,
+        0.004807692307692308,
+        0.004807692307692308,
+        0.0,
+        0.007211538461538462,
+        0.12980769230769232,
+        0.07211538461538461,
+        0.021634615384615384,
+        0.014423076923076924,
+        0.0,
+        0.002403846153846154,
+        0.0,
+        0.0,
+        0.05048076923076923,
+        0.028846153846153848,
+        0.01201923076923077,
+        0.002403846153846154,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.04326923076923077,
+        0.009615384615384616,
+        0.0,
+        0.002403846153846154,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.009615384615384616,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.002403846153846154,
+        0.007211538461538462,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.004807692307692308,
+        0.002403846153846154,
+        0.002403846153846154,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [3], [np.arctan2(3, 0)], levels=8, symmetric=False, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "powers_of_white_noise_1024_quantised_to_8_levels",
+      "arguments": {
+        "width": 32,
+        "levels": 8,
+        "column_offset": 0,
+        "row_offset": 3,
+        "symmetric": 1
+      },
+      "expected": [
+        0.3245192307692308,
+        0.13822115384615385,
+        0.057692307692307696,
+        0.036057692307692304,
+        0.007211538461538462,
+        0.003605769230769231,
+        0.0,
+        0.006009615384615385,
+        0.13822115384615385,
+        0.07211538461538461,
+        0.025240384615384616,
+        0.01201923076923077,
+        0.0,
+        0.004807692307692308,
+        0.0,
+        0.001201923076923077,
+        0.057692307692307696,
+        0.025240384615384616,
+        0.01201923076923077,
+        0.001201923076923077,
+        0.0,
+        0.0,
+        0.0,
+        0.001201923076923077,
+        0.036057692307692304,
+        0.01201923076923077,
+        0.001201923076923077,
+        0.002403846153846154,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.007211538461538462,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003605769230769231,
+        0.004807692307692308,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.006009615384615385,
+        0.001201923076923077,
+        0.001201923076923077,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [3], [np.arctan2(3, 0)], levels=8, symmetric=True, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "cooccurrence_of_powers_of_white_noise_1024_at_1_0",
+      "expected": [
+        2.499999999999999
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "cooccurrence_of_powers_of_white_noise_1024_at_1_0",
+      "expected": [
+        0.028025246216445865
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "cooccurrence_of_powers_of_white_noise_1024_at_1_0",
+      "expected": [
+        0.16791590790842864
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "cooccurrence_of_powers_of_white_noise_1024_at_1_0",
+      "expected": [
+        0.6239497883520653
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_1_0",
+      "expected": [
+        2.5
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_1_0",
+      "expected": [
+        0.028016587438049943
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_1_0",
+      "expected": [
+        0.16780615894901144
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_1_0",
+      "expected": [
+        0.6239497883520656
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "cooccurrence_of_powers_of_white_noise_1024_at_0_1",
+      "expected": [
+        2.514583333333333
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "cooccurrence_of_powers_of_white_noise_1024_at_0_1",
+      "expected": [
+        0.019545760569254413
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "cooccurrence_of_powers_of_white_noise_1024_at_0_1",
+      "expected": [
+        0.17213541666666665
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "cooccurrence_of_powers_of_white_noise_1024_at_0_1",
+      "expected": [
+        0.6296995281480576
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_0_1",
+      "expected": [
+        2.514583333333333
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_0_1",
+      "expected": [
+        0.019455687558125438
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_0_1",
+      "expected": [
+        0.17202256944444438
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_0_1",
+      "expected": [
+        0.6296995281480575
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "cooccurrence_of_powers_of_white_noise_1024_at_1_1",
+      "expected": [
+        2.5978494623655912
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "cooccurrence_of_powers_of_white_noise_1024_at_1_1",
+      "expected": [
+        -0.030286081012109323
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "cooccurrence_of_powers_of_white_noise_1024_at_1_1",
+      "expected": [
+        0.16499942189848538
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "cooccurrence_of_powers_of_white_noise_1024_at_1_1",
+      "expected": [
+        0.6197102126210285
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_1_1",
+      "expected": [
+        2.5978494623655917
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_1_1",
+      "expected": [
+        -0.030342383588479363
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_1_1",
+      "expected": [
+        0.16483292866227311
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_1_1",
+      "expected": [
+        0.6197102126210285
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "cooccurrence_of_powers_of_white_noise_1024_at_minus_1_1",
+      "expected": [
+        2.3376344086021503
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "cooccurrence_of_powers_of_white_noise_1024_at_minus_1_1",
+      "expected": [
+        0.07328713764681129
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "cooccurrence_of_powers_of_white_noise_1024_at_minus_1_1",
+      "expected": [
+        0.17507226268932824
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "cooccurrence_of_powers_of_white_noise_1024_at_minus_1_1",
+      "expected": [
+        0.6335535050449661
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_minus_1_1",
+      "expected": [
+        2.3376344086021503
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_minus_1_1",
+      "expected": [
+        0.0732134851650533
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_minus_1_1",
+      "expected": [
+        0.1748040235865418
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_minus_1_1",
+      "expected": [
+        0.6335535050449661
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "cooccurrence_of_powers_of_white_noise_1024_at_2_0",
+      "expected": [
+        2.4875
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "cooccurrence_of_powers_of_white_noise_1024_at_2_0",
+      "expected": [
+        0.03846470114850748
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "cooccurrence_of_powers_of_white_noise_1024_at_2_0",
+      "expected": [
+        0.16885416666666667
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "cooccurrence_of_powers_of_white_noise_1024_at_2_0",
+      "expected": [
+        0.6332004708328238
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_2_0",
+      "expected": [
+        2.4874999999999994
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_2_0",
+      "expected": [
+        0.03844088907978094
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_2_0",
+      "expected": [
+        0.16842881944444435
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_2_0",
+      "expected": [
+        0.6332004708328236
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "cooccurrence_of_powers_of_white_noise_1024_at_0_3",
+      "expected": [
+        2.8365384615384617
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "cooccurrence_of_powers_of_white_noise_1024_at_0_3",
+      "expected": [
+        -0.08395468960422721
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "cooccurrence_of_powers_of_white_noise_1024_at_0_3",
+      "expected": [
+        0.16037583210059173
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "cooccurrence_of_powers_of_white_noise_1024_at_0_3",
+      "expected": [
+        0.6129065107571894
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_0_3",
+      "expected": [
+        2.8365384615384612
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_0_3",
+      "expected": [
+        -0.08379735321001666
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_0_3",
+      "expected": [
+        0.15995111409023666
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_0_3",
+      "expected": [
+        0.6129065107571895
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "grid_moments",
+      "data": "powers_of_harmonic_tone_1024",
+      "arguments": {
+        "width": 16
+      },
+      "expected": [
+        0.39112181779023825,
+        2.558781060460136,
+        0.07177004909361187,
+        20.76680443045082,
+        0.4857507136153661,
+        0.12908729336795796,
+        205.08847694607317,
+        4.754373233516668,
+        0.8652444186932304,
+        0.6395911126006312
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "m = skimage.measure.moments(x.reshape(-1, width), order=3): m[q, p] for each (p, q) of the library's order"
+    },
+    {
+      "feature": "grid_central_moments",
+      "data": "powers_of_harmonic_tone_1024",
+      "arguments": {
+        "width": 16
+      },
+      "expected": [
+        0.39112181779023825,
+        4.026852278559101,
+        0.016219651997325946,
+        0.11591763697803509,
+        16.540129101763057,
+        0.73148425469022,
+        0.014782294806688953,
+        0.5733625638528593
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "m = skimage.measure.moments_central(x.reshape(-1, width), order=3): m[q, p] for each (p, q) of the library's order"
+    },
+    {
+      "feature": "normalised_moments",
+      "data": "central_moments_of_powers_of_harmonic_tone_1024",
+      "expected": [
+        26.3233775497671,
+        0.1060272375832524,
+        0.7577491081797273,
+        172.88558678804642,
+        7.645834190306034,
+        0.1545118357906776,
+        5.993068293731438
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "m = skimage.measure.moments_normalized(c, order=3), c[q, p] the element of x of the order (p, q): m[q, p] for each (p, q) of the library's order"
+    },
+    {
+      "feature": "hu_moments",
+      "data": "normalised_moments_of_powers_of_harmonic_tone_1024",
+      "expected": [
+        27.081126657946825,
+        653.6463247137393,
+        30016.477620809408,
+        30128.895392716357,
+        897440018.2637812,
+        761753.6556876138,
+        -124649578.6990991
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.measure.moments_hu(n), n[p, q] the element of x of the order (p, q)"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "powers_of_harmonic_tone_1024_quantised_to_8_levels",
+      "arguments": {
+        "width": 16,
+        "levels": 8,
+        "column_offset": 1,
+        "row_offset": 0,
+        "symmetric": 0
+      },
+      "expected": [
+        0.9916666666666667,
+        0.0020833333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0020833333333333333,
+        0.0020833333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0020833333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [1], [np.arctan2(0, 1)], levels=8, symmetric=False, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "powers_of_harmonic_tone_1024_quantised_to_8_levels",
+      "arguments": {
+        "width": 16,
+        "levels": 8,
+        "column_offset": 1,
+        "row_offset": 0,
+        "symmetric": 1
+      },
+      "expected": [
+        0.9916666666666667,
+        0.0020833333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0020833333333333333,
+        0.0020833333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0020833333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [1], [np.arctan2(0, 1)], levels=8, symmetric=True, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "powers_of_harmonic_tone_1024_quantised_to_8_levels",
+      "arguments": {
+        "width": 16,
+        "levels": 8,
+        "column_offset": 0,
+        "row_offset": 1,
+        "symmetric": 0
+      },
+      "expected": [
+        0.9959677419354839,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0020161290322580645,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0020161290322580645,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [1], [np.arctan2(1, 0)], levels=8, symmetric=False, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "powers_of_harmonic_tone_1024_quantised_to_8_levels",
+      "arguments": {
+        "width": 16,
+        "levels": 8,
+        "column_offset": 0,
+        "row_offset": 1,
+        "symmetric": 1
+      },
+      "expected": [
+        0.9959677419354839,
+        0.0010080645161290322,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0010080645161290322,
+        0.0010080645161290322,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0010080645161290322,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [1], [np.arctan2(1, 0)], levels=8, symmetric=True, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "powers_of_harmonic_tone_1024_quantised_to_8_levels",
+      "arguments": {
+        "width": 16,
+        "levels": 8,
+        "column_offset": 2,
+        "row_offset": 0,
+        "symmetric": 0
+      },
+      "expected": [
+        0.9910714285714286,
+        0.002232142857142857,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.002232142857142857,
+        0.002232142857142857,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.002232142857142857,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [2], [np.arctan2(0, 2)], levels=8, symmetric=False, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "powers_of_harmonic_tone_1024_quantised_to_8_levels",
+      "arguments": {
+        "width": 16,
+        "levels": 8,
+        "column_offset": 2,
+        "row_offset": 0,
+        "symmetric": 1
+      },
+      "expected": [
+        0.9910714285714286,
+        0.002232142857142857,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.002232142857142857,
+        0.002232142857142857,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.002232142857142857,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [2], [np.arctan2(0, 2)], levels=8, symmetric=True, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "powers_of_harmonic_tone_1024_quantised_to_8_levels",
+      "arguments": {
+        "width": 16,
+        "levels": 8,
+        "column_offset": 0,
+        "row_offset": 3,
+        "symmetric": 0
+      },
+      "expected": [
+        0.9956896551724138,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0021551724137931034,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0021551724137931034,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [3], [np.arctan2(3, 0)], levels=8, symmetric=False, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_matrix",
+      "data": "powers_of_harmonic_tone_1024_quantised_to_8_levels",
+      "arguments": {
+        "width": 16,
+        "levels": 8,
+        "column_offset": 0,
+        "row_offset": 3,
+        "symmetric": 1
+      },
+      "expected": [
+        0.9956896551724138,
+        0.0010775862068965517,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0010775862068965517,
+        0.0010775862068965517,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0010775862068965517,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycomatrix(x.reshape(-1, width).astype(np.uint8), [3], [np.arctan2(3, 0)], levels=8, symmetric=True, normed=True)[:, :, 0, 0].ravel()"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "cooccurrence_of_powers_of_harmonic_tone_1024_at_1_0",
+      "expected": [
+        0.20833333333333334
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "cooccurrence_of_powers_of_harmonic_tone_1024_at_1_0",
+      "expected": [
+        -0.0026737967914438497
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "cooccurrence_of_powers_of_harmonic_tone_1024_at_1_0",
+      "expected": [
+        0.9834201388888888
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "cooccurrence_of_powers_of_harmonic_tone_1024_at_1_0",
+      "expected": [
+        0.9938333333333336
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_1_0",
+      "expected": [
+        0.20833333333333334
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_1_0",
+      "expected": [
+        -0.0026737967914438497
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_1_0",
+      "expected": [
+        0.9834201388888888
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_1_0",
+      "expected": [
+        0.9938333333333336
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "cooccurrence_of_powers_of_harmonic_tone_1024_at_0_1",
+      "expected": [
+        0.10080645161290322
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "cooccurrence_of_powers_of_harmonic_tone_1024_at_0_1",
+      "expected": [
+        0.991959872528616
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "cooccurrence_of_powers_of_harmonic_tone_1024_at_0_1",
+      "expected": [
+        0.997016129032258
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_0_1",
+      "expected": [
+        0.10080645161290325
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_0_1",
+      "expected": [
+        -0.0012919896640826876
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_0_1",
+      "expected": [
+        0.9919558077523415
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_0_1",
+      "expected": [
+        0.9970161290322581
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "cooccurrence_of_powers_of_harmonic_tone_1024_at_1_1",
+      "expected": [
+        0.10752688172043011
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "cooccurrence_of_powers_of_harmonic_tone_1024_at_1_1",
+      "expected": [
+        0.9914255983350678
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "cooccurrence_of_powers_of_harmonic_tone_1024_at_1_1",
+      "expected": [
+        0.9968172043010753
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_1_1",
+      "expected": [
+        0.10752688172043011
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_1_1",
+      "expected": [
+        -0.001378241019898354
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_1_1",
+      "expected": [
+        0.9914209735229506
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_1_1",
+      "expected": [
+        0.9968172043010751
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "cooccurrence_of_powers_of_harmonic_tone_1024_at_minus_1_1",
+      "expected": [
+        0.10752688172043011
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "cooccurrence_of_powers_of_harmonic_tone_1024_at_minus_1_1",
+      "expected": [
+        0.9914255983350678
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "cooccurrence_of_powers_of_harmonic_tone_1024_at_minus_1_1",
+      "expected": [
+        0.9968172043010753
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_minus_1_1",
+      "expected": [
+        0.10752688172043011
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_minus_1_1",
+      "expected": [
+        -0.001378241019898354
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_minus_1_1",
+      "expected": [
+        0.9914209735229506
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_minus_1_1",
+      "expected": [
+        0.9968172043010751
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "cooccurrence_of_powers_of_harmonic_tone_1024_at_2_0",
+      "expected": [
+        0.22321428571428567
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "cooccurrence_of_powers_of_harmonic_tone_1024_at_2_0",
+      "expected": [
+        -0.002865329512893982
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "cooccurrence_of_powers_of_harmonic_tone_1024_at_2_0",
+      "expected": [
+        0.9822425063775508
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "cooccurrence_of_powers_of_harmonic_tone_1024_at_2_0",
+      "expected": [
+        0.993392857142857
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_2_0",
+      "expected": [
+        0.22321428571428567
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_2_0",
+      "expected": [
+        -0.002865329512893982
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_2_0",
+      "expected": [
+        0.9822425063775508
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_2_0",
+      "expected": [
+        0.993392857142857
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "cooccurrence_of_powers_of_harmonic_tone_1024_at_0_3",
+      "expected": [
+        0.10775862068965518
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "cooccurrence_of_powers_of_harmonic_tone_1024_at_0_3",
+      "expected": [
+        0.9914071789536267
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "cooccurrence_of_powers_of_harmonic_tone_1024_at_0_3",
+      "expected": [
+        0.9968103448275862
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_0_3",
+      "expected": [
+        0.10775862068965518
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'contrast')[0, 0]"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_0_3",
+      "expected": [
+        -0.00138121546961326
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'correlation')[0, 0]"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_0_3",
+      "expected": [
+        0.9914025341854935
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'ASM')[0, 0]"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_0_3",
+      "expected": [
+        0.9968103448275863
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "skimage.feature.graycoprops(x.reshape(8, 8, 1, 1), 'homogeneity')[0, 0]"
+    }
+  ]
+}

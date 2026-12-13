@@ -34,6 +34,13 @@ ENVELOPE = "noisy_envelope_1024"
 ONES = "ones_1024"
 
 SYNTHETIC = [WHITE, AUTOREGRESSIVE, SINES, HARMONIC, STEP, SPIKE, OFFSET, RAMP, ENVELOPE]
+TWO_PEAKS = "two_peaks_40_by_33"
+# The grids, row after row, and their widths: each is at least 0, so its
+# moments can be normalised by its total
+GRIDS = [(TWO_PEAKS, 33), (ENVELOPE, 32), ("powers_of_" + WHITE, 32), ("powers_of_" + HARMONIC, 16)]
+GRID_LEVELS = 8
+# (column offset, row offset) of the co-occurrence matrices
+OFFSETS = [(1, 0), (0, 1), (1, 1), (-1, 1), (2, 0), (0, 3)]
 # The series whose halves are two signals that differ, for the features of
 # two subframes
 PAIRED = [WHITE, AUTOREGRESSIVE, SINES, HARMONIC, STEP, RAMP]
@@ -95,6 +102,21 @@ def correlations_name(name, channels):
     return f"correlations_of_{name}_in_{channels}_series"
 
 
+def cooccurrence_name(name, column_offset, row_offset, symmetric):
+    def signed(offset):
+        return f"minus_{-offset}" if offset < 0 else str(offset)
+    kind = "symmetric_" if symmetric else ""
+    return f"{kind}cooccurrence_of_{name}_at_{signed(column_offset)}_{signed(row_offset)}"
+
+
+def central_moments_name(name):
+    return f"central_moments_of_{name}"
+
+
+def normalised_moments_name(name):
+    return f"normalised_moments_of_{name}"
+
+
 def quantised_name(name, levels):
     return f"{name}_quantised_to_{levels}_levels"
 
@@ -121,6 +143,51 @@ def quantised(values, levels):
     return np.digitize(values, edges).astype(np.float64)
 
 
+def two_peaks():
+    """Two Gaussian peaks of unequal height on a grid of 40 rows and 33
+    columns."""
+    rows, columns = np.arange(40)[:, None], np.arange(33)[None, :]
+    return (np.exp(-(((columns - 20) / 6.0) ** 2 + ((rows - 12) / 9.0) ** 2))
+            + 0.3 * np.exp(-(((columns - 8) / 3.0) ** 2 + ((rows - 30) / 4.0) ** 2)))
+
+
+def cooccurrence(levels, width, column_offset, row_offset, symmetric):
+    """The share of the pairs of a level and the level at the offset from it,
+    the second level along the rows of the result."""
+    grid = levels.reshape(-1, width).astype(int)
+    count = np.zeros((GRID_LEVELS, GRID_LEVELS))
+    height = grid.shape[0]
+    for row in range(height):
+        for column in range(width):
+            other_row, other_column = row + row_offset, column + column_offset
+            if 0 <= other_row < height and 0 <= other_column < width:
+                count[grid[row, column], grid[other_row, other_column]] += 1
+                if symmetric:
+                    count[grid[other_row, other_column], grid[row, column]] += 1
+    return (count / count.sum()).ravel()
+
+
+CENTRAL_ORDERS = [(2, 0), (1, 1), (0, 2), (3, 0), (2, 1), (1, 2), (0, 3)]
+
+
+def central_moments(values, width):
+    """The total, then the central moments mu_pq of the orders in
+    CENTRAL_ORDERS, p the power of the column and q of the row."""
+    grid = values.reshape(-1, width)
+    rows, columns = np.indices(grid.shape)
+    total = grid.sum()
+    column_centre = (columns * grid).sum() / total
+    row_centre = (rows * grid).sum() / total
+    return np.array([total] + [((columns - column_centre) ** p * (rows - row_centre) ** q * grid).sum()
+                               for p, q in CENTRAL_ORDERS])
+
+
+def normalised_moments(central):
+    """The central moments of the orders in CENTRAL_ORDERS divided by the
+    total to the power 1 + (p + q) / 2."""
+    return np.array([moment / central[0] ** (1 + (p + q) / 2) for moment, (p, q) in zip(central[1:], CENTRAL_ORDERS)])
+
+
 def main():
     made = synthetic()
     for name, values in made.items():
@@ -137,6 +204,18 @@ def main():
             tools.write_series(correlations_name(name, channels), np.corrcoef(rows).ravel())
         for levels in QUANTISE_LEVELS:
             tools.write_series(quantised_name(name, levels), quantised(values, levels))
+    tools.write_series(TWO_PEAKS, two_peaks().ravel())
+    for name, width in GRIDS:
+        values = tools.series(name)
+        levels = quantised(values, GRID_LEVELS)
+        tools.write_series(quantised_name(name, GRID_LEVELS), levels)
+        for column_offset, row_offset in OFFSETS:
+            for symmetric in (False, True):
+                tools.write_series(cooccurrence_name(name, column_offset, row_offset, symmetric),
+                                   cooccurrence(levels, width, column_offset, row_offset, symmetric))
+        central = central_moments(values, width)
+        tools.write_series(central_moments_name(name), central)
+        tools.write_series(normalised_moments_name(name), normalised_moments(central))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,780 @@
+{
+  "source": {
+    "name": "mahotas",
+    "version": "mahotas 1.4.19, numpy 2.5.5, under Python 3.12.16",
+    "url": "https://github.com/luispedro/mahotas",
+    "licence": "MIT",
+    "how": "each expected value is the result of the call its record gives, on the stored series and arguments of the record; written by tests/reference/generate/tool_mahotas.py",
+    "level": 1
+  },
+  "records": [
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_1_0",
+      "expected": [
+        0.46819335937500006
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[0, 0], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_1_0",
+      "expected": [
+        0.19218749999999996
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[0, 1], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_1_0",
+      "expected": [
+        0.9635647908689812
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[0, 2], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_1_0",
+      "expected": [
+        0.9095312499999999
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[0, 4], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_1_1",
+      "expected": [
+        0.4554232284475674
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[1, 0], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_1_1",
+      "expected": [
+        0.24599358974358976
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[1, 1], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_1_1",
+      "expected": [
+        0.9542655430169983
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[1, 2], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_1_1",
+      "expected": [
+        0.8923878205128205
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[1, 4], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_0_1",
+      "expected": [
+        0.4900976171372442
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[2, 0], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_0_1",
+      "expected": [
+        0.12043512043512043
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[2, 1], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_0_1",
+      "expected": [
+        0.977089103958686
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[2, 2], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_0_1",
+      "expected": [
+        0.9397824397824398
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[2, 4], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_minus_1_1",
+      "expected": [
+        0.4554232284475674
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[3, 0], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_minus_1_1",
+      "expected": [
+        0.24599358974358976
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[3, 1], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_minus_1_1",
+      "expected": [
+        0.9542655430169983
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[3, 2], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_two_peaks_40_by_33_at_minus_1_1",
+      "expected": [
+        0.8923878205128205
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[3, 4], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_1_0",
+      "expected": [
+        0.30169125178850154
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[0, 0], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_1_0",
+      "expected": [
+        0.035282258064516125
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[0, 1], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_1_0",
+      "expected": [
+        0.9956936858731129
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[0, 2], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_1_0",
+      "expected": [
+        0.9823588709677419
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[0, 4], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_1_1",
+      "expected": [
+        0.25522754761396876
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[1, 0], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_1_1",
+      "expected": [
+        0.7544224765868887
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[1, 1], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_1_1",
+      "expected": [
+        0.9096967054867036
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[1, 2], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_1_1",
+      "expected": [
+        0.8138397502601457
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[1, 4], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_0_1",
+      "expected": [
+        0.2563395266974505
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[2, 0], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_0_1",
+      "expected": [
+        0.717741935483871
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[2, 1], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_0_1",
+      "expected": [
+        0.9140719285541878
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[2, 2], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_0_1",
+      "expected": [
+        0.8165322580645161
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[2, 4], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_minus_1_1",
+      "expected": [
+        0.25677542795453484
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[3, 0], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_minus_1_1",
+      "expected": [
+        0.6795005202913631
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[3, 1], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_minus_1_1",
+      "expected": [
+        0.9186444690320413
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[3, 2], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_noisy_envelope_1024_at_minus_1_1",
+      "expected": [
+        0.8200832466181062
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[3, 4], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_1_0",
+      "expected": [
+        0.1678061589490114
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[0, 0], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_1_0",
+      "expected": [
+        2.5
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[0, 1], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_1_0",
+      "expected": [
+        0.028016587438049908
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[0, 2], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_1_0",
+      "expected": [
+        0.6239497883520654
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[0, 4], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_1_1",
+      "expected": [
+        0.16483292866227311
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[1, 0], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_1_1",
+      "expected": [
+        2.5978494623655912
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[1, 1], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_1_1",
+      "expected": [
+        -0.030342383588479294
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[1, 2], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_1_1",
+      "expected": [
+        0.6197102126210285
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[1, 4], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_0_1",
+      "expected": [
+        0.1720225694444444
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[2, 0], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_0_1",
+      "expected": [
+        2.5145833333333334
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[2, 1], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_0_1",
+      "expected": [
+        0.01945568755812563
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[2, 2], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_0_1",
+      "expected": [
+        0.6296995281480575
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[2, 4], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_minus_1_1",
+      "expected": [
+        0.1748040235865418
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[3, 0], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_minus_1_1",
+      "expected": [
+        2.3376344086021508
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[3, 1], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_minus_1_1",
+      "expected": [
+        0.07321348516505326
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[3, 2], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_white_noise_1024_at_minus_1_1",
+      "expected": [
+        0.6335535050449661
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[3, 4], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_1_0",
+      "expected": [
+        0.983420138888889
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[0, 0], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_1_0",
+      "expected": [
+        0.20833333333333334
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[0, 1], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_1_0",
+      "expected": [
+        -0.00267379679144385
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[0, 2], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_1_0",
+      "expected": [
+        0.9938333333333333
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[0, 4], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_1_1",
+      "expected": [
+        0.9914209735229508
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[1, 0], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_1_1",
+      "expected": [
+        0.10752688172043011
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[1, 1], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_1_1",
+      "expected": [
+        -0.0013782410198983548
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[1, 2], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_1_1",
+      "expected": [
+        0.9968172043010753
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[1, 4], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_0_1",
+      "expected": [
+        0.9919558077523413
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[2, 0], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_0_1",
+      "expected": [
+        0.10080645161290322
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[2, 1], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_0_1",
+      "expected": [
+        -0.0012919896640826872
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[2, 2], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_0_1",
+      "expected": [
+        0.997016129032258
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[2, 4], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "angular_second_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_minus_1_1",
+      "expected": [
+        0.9914209735229508
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[3, 0], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_contrast",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_minus_1_1",
+      "expected": [
+        0.10752688172043011
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[3, 1], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "cooccurrence_correlation",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_minus_1_1",
+      "expected": [
+        -0.0013782410198983548
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[3, 2], g the grid of 8 levels that x counts the pairs of"
+    },
+    {
+      "feature": "inverse_difference_moment",
+      "data": "symmetric_cooccurrence_of_powers_of_harmonic_tone_1024_at_minus_1_1",
+      "expected": [
+        0.9968172043010753
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "mahotas.features.haralick(g, ignore_zeros=False, return_mean=False)[3, 4], g the grid of 8 levels that x counts the pairs of"
+    }
+  ]
+}
