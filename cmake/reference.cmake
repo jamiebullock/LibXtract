@@ -55,12 +55,15 @@ function(c_values out where json key c_name)
     set(rows "")
     set(row "")
     set(in_row 0)
-    math(EXPR last "${count} - 1")
-    foreach(i RANGE ${last})
-        # One read of each member: a series may have thousands
-        string(JSON value GET "${array}" ${i})
+    # Each string(JSON) call parses the whole array again, and a series has
+    # thousands of members, so they are split from the array's text. A
+    # member that is not a number leaves a piece that does not match NUMBER
+    string(REGEX REPLACE "[ \t\r\n]" "" members "${array}")
+    string(REGEX REPLACE "^\\[(.*)\\]$" "\\1" members "${members}")
+    string(REPLACE "," ";" members "${members}")
+    foreach(value IN LISTS members)
         if(NOT value MATCHES "${NUMBER}")
-            fail("${where}" "'${key}' has the member '${value}', which is not a number")
+            fail("${where}" "'${key}' has a member that is not a number, at '${value}'")
         endif()
         if(in_row EQUAL VALUES_PER_LINE)
             string(APPEND rows "    ${row},\n")
