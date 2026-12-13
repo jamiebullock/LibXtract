@@ -171,7 +171,6 @@ src/scalar.c	cxx_gt_to_ge	13	xtract_flatness	1	if (*result > 1.0)	at equality th
 src/scalar.c	cxx_gt_to_ge	13	xtract_spectral_entropy	1	if (*result > 1.0)	at equality the clamp assigns the value already there
 src/scalar.c	cxx_sub_to_add	29	xtract_attack_time	1	for (stop = start; stop < N - 1 && data[stop] < args[2] * peak; stop++)	bounds the scan for the model checker: a fraction of a positive maximum is at most the maximum, so the scan stops by the maximum
 src/scalar.c	cxx_gt_to_ge	31	wavelet_extrema	1	if ((x[j] <= mean && x[j - 1] > mean) || (x[j] >= mean && x[j - 1] < mean))	differs only when the previous value is the mean, and recording is already enabled then
-src/scalar.c	cxx_lt_to_le	13	xtract_spectral_entropy	1	if (*result < 0.0)	at equality the clamp assigns the value already there
 src/scalar.c	cxx_add_assign_to_sub_assign	6	ordinal_pattern	1	code += smaller * weight;	every pattern keeps a code of its own, and permutation entropy reads only which codes are equal
 src/scalar.c	cxx_assign_const	11	xtract_flatness	1	has_empty = 1;	read only for its truth, and 42 is true
 src/scalar.c	cxx_assign_const	12	wavelet_extrema	1	can_record = 1;	read only for its truth, and 42 is true

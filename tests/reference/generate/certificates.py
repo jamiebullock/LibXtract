@@ -339,6 +339,25 @@ def logarithm_of(argument, base=None):
     return Carried(value, coarser(moved + TWO_UNITS * (abs(value) + moved) + Fraction(1, 10**50)))
 
 
+def log1p_of(argument):
+    """The library's log1p of a carried value at least 0: the logarithm of
+    one more than the exact value to 50 digits, and the most that the
+    library's is from that, by the rules of `logarithm_of`: the bound of the
+    argument moves it by at most the bound over one more than the least the
+    argument can be. The log1p of a double of 0 is 0."""
+    argument = Carried.of(argument)
+    least = argument.exact - argument.bound
+    assert least >= 0
+    if argument.exact == 0 and argument.bound == 0:
+        return Carried(0)
+    with localcontext() as context:
+        context.prec = 60
+        one_more = 1 + argument.exact
+        value = Fraction((Decimal(one_more.numerator) / Decimal(one_more.denominator)).ln())
+    moved = argument.bound / (1 + least) * (1 + Fraction(1, 10**40))
+    return Carried(value, coarser(moved + TWO_UNITS * (abs(value) + moved) + Fraction(1, 10**50)))
+
+
 def exponential_of(argument):
     """The library's exponential of a carried value: the exponential of the
     exact value to 50 digits, and the most that the library's is from that.

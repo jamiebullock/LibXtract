@@ -122,6 +122,7 @@ from certificates import (
     half_unit,
     kernel_logarithm,
     lean,
+    log1p_of,
     logarithm_of,
 )
 from lean_series import (
@@ -251,6 +252,12 @@ LOG = (
     "assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, "
     "hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no "
     "library promises a bound)"
+)
+LOG_AND_LOG1P = (
+    "each call of log and of log1p is taken as within two units in the last place of its value, which is 4 "
+    "roundings (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and "
+    "Zimmermann, hal-03141101, are 0.520 units for log and 0.899 for log1p in GNU libc, 0.508 and 0.667 in "
+    "Apple's library and 0.577 and 1.44 in Microsoft's, and no library promises a bound)"
 )
 
 
@@ -496,27 +503,31 @@ def spectral_tolerance(series, xs, value, expected):
     """The roundings of the library's spectral entropy of the coefficients,
     and the reason."""
     positive = [x for x in xs if x > 0]
-    # The library's expressions, in its order
-    total_carried = Carried(0)
+    # The library's expressions, in its order: the first largest coefficient,
+    # then the shares of the others in it
+    largest = xs.index(max(positive))
+    rest = Carried(0)
     weighted_log = Carried(0)
-    for x in positive:
-        total_carried = total_carried + x
-        weighted_log = weighted_log + Carried(x) * logarithm_of(x)
-    library = (logarithm_of(total_carried) - weighted_log / total_carried) / logarithm_of(len(xs))
+    for place, x in enumerate(xs):
+        if place == largest or not x > 0:
+            continue
+        share = Carried(x) / xs[largest]
+        rest = rest + share
+        weighted_log = weighted_log + share * logarithm_of(share)
+    library = (log1p_of(rest) - weighted_log / (1 + rest)) / logarithm_of(len(xs))
     assert abs(library.exact - Fraction(value)) < Fraction(1, 10**40)
     assert (len(positive) == 1) == (series == SINGLE) and (len(set(xs)) == 1) == (series in (FLAT, CONSTANT_64))
     if series == SINGLE:
-        # One coefficient of 2: its logarithm times 2, over 2, is that logarithm again
-        assert positive == [2] and expected == 0
+        assert expected == 0
         return 0, (
-            "the one coefficient above 0 is 2: the product of its logarithm by 2 and the quotient of that by 2 "
-            "are exact, and the difference of the logarithm from itself is 0"
+            "the one coefficient above 0 is the largest, so the sums of the shares of the others and of their "
+            "weighted logarithms are 0, and log1p of 0 is 0"
         )
     roundings = math.ceil((library.bound + Fraction(1, 10**40)) / (ROUNDING * Fraction(expected)))
     return roundings, (
-        f"at most {roundings} times the rounding of the result, which the library limits to the range from 0 "
-        f"to 1: its expressions carried from the coefficients, through each logarithm, product, sum, "
-        f"quotient and difference; {LOG}"
+        f"at most {roundings} times the rounding of the result, which the library limits to at most 1: its "
+        f"expressions carried from the coefficients, through each share in the largest, logarithm, product, "
+        f"sum, quotient and difference; {LOG_AND_LOG1P}"
     )
 
 
