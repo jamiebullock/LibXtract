@@ -23,10 +23,10 @@ are about the kernel and the transform together.
 
 Band `b` is centred at the lowest frequency times 2 to the power of `b` over
 the bands to the octave. Its kernel at bin `j` is the sum over the `L` places
-of a Hann window of the window times the complex exponential of the band's
+of a Hamming window of the window times the complex exponential of the band's
 frequency at the place, times that of minus bin `j` at the place moved by the
-start of the window, over the sum of the window; a coefficient whose magnitude
-is below the threshold times the largest magnitude of the band is 0.
+start of the window, over `L`; a coefficient whose magnitude is below the
+threshold times the largest magnitude of the band is 0.
 
 A theorem about a record is at one band to the octave, where the quality is 1
 and the centre frequencies are the lowest times powers of 2. A record has the
@@ -34,7 +34,7 @@ lowest frequency times the transform size over the sample rate 1, so every
 angle of the kernel is a whole number of parts of a turn of the transform
 size, which a table of the cosines and the sines of those parts places, and
 every value of a window one of a table of the cosines of the parts of a turn
-of one less than its length.
+of its length.
 -/
 
 namespace XtractSpec
@@ -58,14 +58,16 @@ def cqtStart (size length : ℕ) : ℕ := (size - length) / 2
 noncomputable def cqtAngle (size : ℕ) (rate frequency : ℝ) (start j n : ℕ) : ℝ :=
   2 * Real.pi * frequency * n / rate - 2 * Real.pi * j * (n + start) / size
 
+/-- The Hamming window of `L` places at place `n`: 25/46 less 21/46 times the cosine of
+`2π n / L`. -/
+noncomputable def cqtWindow (L n : ℕ) : ℝ := 25 / 46 - 21 / 46 * Real.cos (2 * Real.pi * n / L)
+
 /-- The real and the imaginary part of the kernel of a band at bin `j`. -/
 noncomputable def cqtKernel (size : ℕ) (rate frequency : ℝ) (length j : ℕ) : ℝ × ℝ :=
-  (((List.range length).map fun n => hann (length - 1) n *
-      Real.cos (cqtAngle size rate frequency (cqtStart size length) j n)).sum /
-      ((List.range length).map fun n => hann (length - 1) n).sum,
-    ((List.range length).map fun n => hann (length - 1) n *
-      Real.sin (cqtAngle size rate frequency (cqtStart size length) j n)).sum /
-      ((List.range length).map fun n => hann (length - 1) n).sum)
+  (((List.range length).map fun n => cqtWindow length n *
+      Real.cos (cqtAngle size rate frequency (cqtStart size length) j n)).sum / length,
+    ((List.range length).map fun n => cqtWindow length n *
+      Real.sin (cqtAngle size rate frequency (cqtStart size length) j n)).sum / length)
 
 /-- The magnitude of a complex number of two parts. -/
 noncomputable def magnitude (z : ℝ × ℝ) : ℝ := Real.sqrt (z.1 ^ 2 + z.2 ^ 2)
@@ -146,15 +148,11 @@ theorem sin_cqtAngle {size p : ℕ} {rate frequency : ℝ} (hsize : 0 < size) (h
 
 /-! ## Bounds of the kernel -/
 
-/-- The bounds of the Hann window of `length` places at place `n`, from a table of the cosines
-of the parts of a turn of one less than the length. -/
+/-- The bounds of the Hamming window of `length` places at place `n`, from a table of the
+cosines of the parts of a turn of the length. -/
 def cqtWindowBounds (cosines : List (ℚ × ℚ)) (length n : ℕ) : ℚ × ℚ :=
-  Bounds.sub (Bounds.exactly (1 / 2))
-    (Bounds.mul (Bounds.exactly (1 / 2)) (cosines.getD (n % (length - 1)) (0, 0)))
-
-/-- The bounds of the sum of the Hann window. -/
-def cqtWindowSumBounds (cosines : List (ℚ × ℚ)) (length : ℕ) : ℚ × ℚ :=
-  Bounds.sum ((List.range length).map (cqtWindowBounds cosines length))
+  Bounds.sub (Bounds.exactly (25 / 46))
+    (Bounds.mul (Bounds.exactly (21 / 46)) (cosines.getD (n % length) (0, 0)))
 
 /-- The bounds of a part of the kernel of a band at bin `j`, from the table `turn` of the
 cosines or of the sines of the parts of a turn of the transform size. -/
@@ -162,42 +160,38 @@ def kernelPartBounds (size p length : ℕ) (window turn : List (ℚ × ℚ)) (j 
   Bounds.outward 40 (Bounds.div (Bounds.sum ((List.range length).map fun n =>
       Bounds.mul (cqtWindowBounds window length n)
         (turn.getD ((p * n + (size - 1) * j * (n + cqtStart size length)) % size) (0, 0))))
-    (cqtWindowSumBounds window length))
+    (Bounds.exactly length))
 
 /-- A table of the values of a function at each part of a turn of `count`. -/
 def TurnTable (f : ℝ → ℝ) (count : ℕ) (table : List (ℚ × ℚ)) : Prop :=
   List.Forall₂ (fun (k : ℕ) (b : ℚ × ℚ) => Between (f (2 * Real.pi * k / (count : ℕ))) b)
     (List.range count) table
 
-theorem between_cqtWindow {window : List (ℚ × ℚ)} {length : ℕ} (hlength : 1 < length)
-    (hw : TurnTable Real.cos (length - 1) window) (n : ℕ) :
-    Between (hann (length - 1) n) (cqtWindowBounds window length n) := by
-  have positive : 0 < length - 1 := by omega
-  have entry := between_of_table (f := fun k => Real.cos (2 * Real.pi * k / (length - 1 : ℕ))) hw
-    (Nat.mod_lt n positive)
-  have half : Between ((1 / 2 : ℚ) : ℝ) (Bounds.exactly (1 / 2)) := between_exactly _
-  have value := between_sub half (between_mul half entry)
-  unfold hann cqtWindowBounds
-  rw [cos_turn_mod _ _ positive]
+theorem between_cqtWindow {window : List (ℚ × ℚ)} {length : ℕ} (hlength : 0 < length)
+    (hw : TurnTable Real.cos length window) (n : ℕ) :
+    Between (cqtWindow length n) (cqtWindowBounds window length n) := by
+  have entry := between_of_table (f := fun k => Real.cos (2 * Real.pi * k / (length : ℕ))) hw
+    (Nat.mod_lt n hlength)
+  have value := between_sub (between_exactly (25 / 46))
+    (between_mul (between_exactly (21 / 46)) entry)
+  unfold cqtWindow cqtWindowBounds
+  rw [cos_turn_mod _ _ hlength]
   push_cast at value ⊢
   exact value
 
 theorem between_kernelPart {size p length : ℕ} {rate frequency : ℝ} {window turn : List (ℚ × ℚ)}
-    {f : ℝ → ℝ} (hsize : 0 < size) (hlength : 1 < length)
+    {f : ℝ → ℝ} (hsize : 0 < size) (hlength : 0 < length)
     (periodic : ∀ start j n : ℕ, f (cqtAngle size rate frequency start j n) =
       f (2 * Real.pi * (((p * n + (size - 1) * j * (n + start)) % size : ℕ) : ℝ) / (size : ℕ)))
-    (hw : TurnTable Real.cos (length - 1) window) (ht : TurnTable f size turn)
-    (positive : 0 < (cqtWindowSumBounds window length).1) (j : ℕ) :
+    (hw : TurnTable Real.cos length window) (ht : TurnTable f size turn) (j : ℕ) :
     Between (((List.range length).map fun n =>
-        hann (length - 1) n * f (cqtAngle size rate frequency (cqtStart size length) j n)).sum /
-        ((List.range length).map fun n => hann (length - 1) n).sum)
+        cqtWindow length n * f (cqtAngle size rate frequency (cqtStart size length) j n)).sum /
+        (length : ℝ))
       (kernelPartBounds size p length window turn j) := by
-  have total : Between ((List.range length).map fun n => hann (length - 1) n).sum
-      (cqtWindowSumBounds window length) := by
-    unfold cqtWindowSumBounds
-    apply between_sum
-    rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
-    exact fun n _ => between_cqtWindow hlength hw n
+  have total : Between (length : ℝ) (Bounds.exactly length) := by
+    simpa using between_exactly (length : ℚ)
+  have positive : 0 < (Bounds.exactly (length : ℚ)).1 := by
+    simpa [Bounds.exactly] using hlength
   unfold kernelPartBounds
   refine between_outward 40 (between_div ?_ total positive)
   apply between_sum
@@ -448,9 +442,8 @@ bounds of its kernel give the certificate. -/
 theorem cqtBand_one_within {size b p length : ℕ} {rate lowest θ : ℚ} {qs : List ℚ}
     {window cosines sines : List (ℚ × ℚ)} {expected : ℚ × ℚ} (hsize : 0 < size) (hrate : rate ≠ 0)
     (hp : lowest * 2 ^ b / rate = p / size) (hlength : ⌊rate / (lowest * 2 ^ b) + 1 / 2⌋₊ = length)
-    (hl : 1 < length) (hw : TurnTable Real.cos (length - 1) window)
+    (hl : 0 < length) (hw : TurnTable Real.cos length window)
     (hc : TurnTable Real.cos size cosines) (hs : TurnTable Real.sin size sines)
-    (positive : 0 < (cqtWindowSumBounds window length).1)
     (hd : BandCertificate θ qs (cqtKernelBounds size p length window cosines sines) expected) :
     |cqtBand (cqtKernelOf size (rate : ℝ) (lowest : ℝ) 1 b) (θ : ℝ) (qs.map (↑)) - expected.1| ≤
       expected.2 := by
@@ -464,8 +457,8 @@ theorem cqtBand_one_within {size b p length : ℕ} {rate lowest θ : ℚ} {qs : 
   rw [cqtFrequency_one, cqtLength_one, hlength, List.forall₂_map_left_iff,
     List.forall₂_map_right_iff, List.forall₂_same]
   intro j _
-  exact ⟨between_kernelPart hsize hl (cos_cqtAngle hsize hrate' hf) hw hc positive j,
-    between_kernelPart hsize hl (sin_cqtAngle hsize hrate' hf) hw hs positive j⟩
+  exact ⟨between_kernelPart hsize hl (cos_cqtAngle hsize hrate' hf) hw hc j,
+    between_kernelPart hsize hl (sin_cqtAngle hsize hrate' hf) hw hs j⟩
 
 theorem eachWithin_of_forall₂_abs {xs : List ℝ} {expected : List (ℚ × ℚ)}
     (h : List.Forall₂ (fun (x : ℝ) (e : ℚ × ℚ) => |x - e.1| ≤ e.2) xs expected) :

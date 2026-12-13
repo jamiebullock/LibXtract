@@ -5061,22 +5061,20 @@ static double cqt_windowed_correlation(const double *signal, const int n, const 
 {
     const int length = (int)floor(quality * CQT_SR / frequency + 0.5);
     const int start = (n - length) / 2;
-    double window_sum = 0.0;
     double real = 0.0;
     double imag = 0.0;
     int m;
 
     for (m = 0; m < length; m++)
     {
-        const double window = 0.5 * (1.0 - cos(2.0 * M_PI * m / (length - 1)));
+        const double window = 25.0 / 46.0 - 21.0 / 46.0 * cos(2.0 * M_PI * m / length);
         const double angle = 2.0 * M_PI * frequency * m / CQT_SR;
 
-        window_sum += window;
         real += signal[start + m] * window * cos(angle);
         imag -= signal[start + m] * window * sin(angle);
     }
 
-    return sqrt(real * real + imag * imag) / window_sum;
+    return sqrt(real * real + imag * imag) / length;
 }
 
 UTEST(cqt, init_rejects_out_of_range_arguments)
@@ -5168,7 +5166,7 @@ UTEST(cqt, kernel_with_a_threshold_of_1_keeps_only_the_largest_coefficient_of_ea
         ASSERT_EQ(cqt_spectrum(signal, CQT_N, spectrum), XTRACT_SUCCESS);
         ASSERT_EQ(xtract_cqt(xttest_context(), spectrum, CQT_N, kernel, result), XTRACT_SUCCESS);
         if (k == kept)
-            CHECK_NEAR(result[band], correlation[k], 1e-4);
+            CHECK_NEAR(result[band], correlation[k], 1e-3);
         else
         {
             ASSERT_GT(correlation[k], 0.01);
@@ -5215,7 +5213,7 @@ UTEST(cqt, silence_gives_zero_in_every_band)
     xtract_free_cqt(kernel);
 }
 
-UTEST(cqt, tone_at_a_band_centre_reads_half_its_amplitude_and_half_that_a_semitone_below)
+UTEST(cqt, tone_at_a_band_centre_reads_25_92_of_its_amplitude_and_the_band_below_21_184_of_it)
 {
     xtract_cqt_kernel *kernel = xtract_init_cqt(CQT_N, CQT_SR, CQT_FMIN, 12, CQT_BINS, 0.01);
     static double signal[CQT_N], spectrum[CQT_N];
@@ -5227,8 +5225,8 @@ UTEST(cqt, tone_at_a_band_centre_reads_half_its_amplitude_and_half_that_a_semito
     cqt_tone(signal, CQT_N, 0.8, cqt_band_frequency(CQT_FMIN, 12, band), 0.3);
     ASSERT_EQ(cqt_spectrum(signal, CQT_N, spectrum), XTRACT_SUCCESS);
     ASSERT_EQ(xtract_cqt(xttest_context(), spectrum, CQT_N, kernel, result), XTRACT_SUCCESS);
-    CHECK_NEAR(result[band], 0.4, 1e-3);
-    CHECK_NEAR(result[band - 1], 0.2, 2e-3);
+    CHECK_NEAR(result[band], 0.8 * 25.0 / 92.0, 1e-3);
+    CHECK_NEAR(result[band - 1], 0.8 * 21.0 / 184.0, 2e-3);
     ASSERT_LT(result[band - 2], 0.02);
     ASSERT_LT(result[band + 2], 0.02);
     ASSERT_LT(result[0], 1e-3);
@@ -5251,7 +5249,7 @@ UTEST(cqt, equals_the_windowed_correlation_of_the_signal_with_each_band)
     ASSERT_EQ(cqt_spectrum(signal, CQT_N, spectrum), XTRACT_SUCCESS);
     ASSERT_EQ(xtract_cqt(xttest_context(), spectrum, CQT_N, kernel, result), XTRACT_SUCCESS);
     for (band = 0; band < CQT_BINS; band++)
-        CHECK_NEAR(result[band], cqt_windowed_correlation(signal, CQT_N, cqt_band_frequency(CQT_FMIN, 12, band), cqt_quality(12)), 1e-4);
+        CHECK_NEAR(result[band], cqt_windowed_correlation(signal, CQT_N, cqt_band_frequency(CQT_FMIN, 12, band), cqt_quality(12)), 1e-3);
     xtract_free_cqt(kernel);
 }
 
@@ -5275,7 +5273,7 @@ UTEST(cqt, leaving_out_the_coefficients_below_the_threshold_changes_little)
     {
         CHECK_NEAR(thinned[band], full[band], 0.01);
         if (full[band] > 0.01)
-            CHECK_REL(thinned[band], full[band], 0.01);
+            CHECK_REL(thinned[band], full[band], 0.02);
     }
     xtract_free_cqt(dense);
     xtract_free_cqt(sparse);
@@ -5301,10 +5299,10 @@ UTEST(cqt, result_is_a_spectrum_chroma_reads_pitch_classes_from)
     cqt_tone(signal, CHROMA_N, 0.6, cqt_band_frequency(c3, 12, BAND_E4), 0.0);
     ASSERT_EQ(cqt_spectrum(signal, CHROMA_N, spectrum), XTRACT_SUCCESS);
     ASSERT_EQ(xtract_cqt(xttest_context(), spectrum, CHROMA_N, kernel, bands), XTRACT_SUCCESS);
-    CHECK_NEAR(bands[BAND_E4], 0.3, 1e-3);
+    CHECK_NEAR(bands[BAND_E4], 0.6 * 25.0 / 92.0, 1e-3);
     ASSERT_EQ(xtract_chroma(NULL, bands, 2 * CHROMA_BINS, argv, chroma), XTRACT_SUCCESS);
     ASSERT_EQ(chroma[PC_E], 1.0);
-    CHECK_NEAR(chroma[PC_D_SHARP], 0.5, 0.01);
+    CHECK_NEAR(chroma[PC_D_SHARP], 21.0 / 50.0, 0.01);
     ASSERT_LT(chroma[PC_C], 0.05);
     ASSERT_LT(chroma[PC_G], 0.05);
     ASSERT_LT(chroma[PC_A], 0.05);

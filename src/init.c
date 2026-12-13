@@ -373,16 +373,16 @@ static void exponential_sum(const double alpha, const ptrdiff_t length, double *
     *imag = ratio * sin(phase);
 }
 
-static void hann_exponential_sum(const double alpha, const ptrdiff_t length, double *real, double *imag)
+static void hamming_exponential_sum(const double alpha, const ptrdiff_t length, double *real, double *imag)
 {
-    const double beta = 2.0 * M_PI / (double)(length - 1);
+    const double beta = 2.0 * M_PI / (double)length;
     double centre_real, centre_imag, upper_real, upper_imag, lower_real, lower_imag;
 
     exponential_sum(alpha, length, &centre_real, &centre_imag);
     exponential_sum(alpha + beta, length, &upper_real, &upper_imag);
     exponential_sum(alpha - beta, length, &lower_real, &lower_imag);
-    *real = 0.5 * centre_real - 0.25 * (upper_real + lower_real);
-    *imag = 0.5 * centre_imag - 0.25 * (upper_imag + lower_imag);
+    *real = (25.0 * centre_real - 10.5 * (upper_real + lower_real)) / 46.0;
+    *imag = (25.0 * centre_imag - 10.5 * (upper_imag + lower_imag)) / 46.0;
 }
 
 static int cqt_append_band(xtract_cqt_kernel *kernel, const ptrdiff_t band, const double *real, const double *imag, const ptrdiff_t M, const double threshold)
@@ -477,9 +477,7 @@ xtract_cqt_kernel *xtract_init_cqt(const ptrdiff_t N, const double sr, const dou
         const ptrdiff_t length = (ptrdiff_t)floor(quality * sr / frequency + 0.5);
         const ptrdiff_t start = (N - length) / 2;
         const double omega = 2.0 * M_PI * frequency / sr;
-        double window_sum, unused;
 
-        hann_exponential_sum(0.0, length, &window_sum, &unused);
         for (j = 0; j < M; j++)
         {
             const double shift = -2.0 * M_PI * (double)j * (double)start / (double)N;
@@ -487,9 +485,9 @@ xtract_cqt_kernel *xtract_init_cqt(const ptrdiff_t N, const double sr, const dou
             const double shift_imag = sin(shift);
             double sum_real, sum_imag;
 
-            hann_exponential_sum(omega - 2.0 * M_PI * (double)j / (double)N, length, &sum_real, &sum_imag);
-            real[j] = (sum_real * shift_real - sum_imag * shift_imag) / window_sum;
-            imag[j] = (sum_real * shift_imag + sum_imag * shift_real) / window_sum;
+            hamming_exponential_sum(omega - 2.0 * M_PI * (double)j / (double)N, length, &sum_real, &sum_imag);
+            real[j] = (sum_real * shift_real - sum_imag * shift_imag) / (double)length;
+            imag[j] = (sum_real * shift_imag + sum_imag * shift_real) / (double)length;
         }
         kernel->frequencies[band] = frequency;
         if (!cqt_append_band(kernel, band, real, imag, M, threshold))

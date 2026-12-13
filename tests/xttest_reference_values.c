@@ -11714,13 +11714,13 @@ static const xttest_reference_record records_lean_correlation[25] = {
 static const xttest_reference_source source_lean_correlation = {.id = "lean_correlation", .name = "Theorems about the definitions of the correlation of two frames, checked by Lean", .level = 3, .record_count = 25, .records = records_lean_correlation};
 
 static const double parameters_lean_cqt_0[] = {32, 32.0, 1.0, 1, 4, 0.0};
-static const double expected_lean_cqt_0[8] = {2.2037056897779257, 4.3336294909202486, 5.6557685668979651, 4.3238721007277858, 1.0, 2.0, 4.0, 8.0};
+static const double expected_lean_cqt_0[8] = {1.048399006731545, 2.0751941143505772, 3.2026562186890706, 0.4939991551530496, 1.0, 2.0, 4.0, 8.0};
 static const double parameters_lean_cqt_1[] = {32, 32.0, 1.0, 1, 4, 0.01};
-static const double expected_lean_cqt_1[8] = {2.208825237063194, 4.3310019316305928, 5.6600824214124881, 4.3238721007277858, 1.0, 2.0, 4.0, 8.0};
+static const double expected_lean_cqt_1[8] = {1.048399006731545, 2.0751941143505772, 3.2026562186890706, 0.4939991551530496, 1.0, 2.0, 4.0, 8.0};
 
 static const xttest_reference_record records_lean_cqt[2] = {
-    {.feature = XTRACT_CQT, .series = &series_sixteen_complex_bins_for_the_constant_q_transform, .arguments = NULL, .parameters = parameters_lean_cqt_0, .expected = {.prefix = expected_lean_cqt_0, .prefix_count = 8}, .tolerance = 1.96e-13},
-    {.feature = XTRACT_CQT, .series = &series_sixteen_complex_bins_for_the_constant_q_transform, .arguments = NULL, .parameters = parameters_lean_cqt_1, .expected = {.prefix = expected_lean_cqt_1, .prefix_count = 8}, .tolerance = 1.96e-13},
+    {.feature = XTRACT_CQT, .series = &series_sixteen_complex_bins_for_the_constant_q_transform, .arguments = NULL, .parameters = parameters_lean_cqt_0, .expected = {.prefix = expected_lean_cqt_0, .prefix_count = 8}, .tolerance = 8.7100000000000002e-14},
+    {.feature = XTRACT_CQT, .series = &series_sixteen_complex_bins_for_the_constant_q_transform, .arguments = NULL, .parameters = parameters_lean_cqt_1, .expected = {.prefix = expected_lean_cqt_1, .prefix_count = 8}, .tolerance = 8.7100000000000002e-14},
 };
 
 static const xttest_reference_source source_lean_cqt = {.id = "lean_cqt", .name = "Theorems about the definitions of the constant-Q transform, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_cqt};
