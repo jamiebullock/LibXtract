@@ -153,23 +153,22 @@ def records_on(out, series, doubles, deviations):
         and exact_total
         and is_double(sum(squares) / total)
     )
-    for feature, definition in (("spectral_variance", "spectralVariance"), ("spread", "spread")):
-        variance = out.rational(
-            feature,
-            series,
-            f"{definition} {data(series)} {cast(mean)}",
-            "spectralVariance_cast _ _",
-            sum(squares) / total,
-            0 if exact else 2 * bins + 3,
-            "each difference from the mean, each square and each product with an amplitude is a double; "
-            f"{exact_sum('product', squares)}; {exact_sum('amplitude', amplitudes)}; the quotient is a double"
-            if exact
-            else "the difference from the mean, which its square counts twice, the square and the product "
-            "with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in "
-            "any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division",
-            {"mean": mean},
-        )
-        expected[feature] = variance
+    variance = out.rational(
+        "spectral_variance",
+        series,
+        f"spectralVariance {data(series)} {cast(mean)}",
+        "spectralVariance_cast _ _",
+        sum(squares) / total,
+        0 if exact else 2 * bins + 3,
+        "each difference from the mean, each square and each product with an amplitude is a double; "
+        f"{exact_sum('product', squares)}; {exact_sum('amplitude', amplitudes)}; the quotient is a double"
+        if exact
+        else "the difference from the mean, which its square counts twice, the square and the product "
+        "with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in "
+        "any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division",
+        {"mean": mean},
+    )
+    expected["spectral_variance"] = variance
 
     if variance not in deviations:
         # The variance of the spectrum is near no threshold of the root

@@ -2266,16 +2266,6 @@ UTEST(scalar, noisiness_rejects_a_frequency_that_is_nan_or_lower_than_one_before
     result = 99.0;
 }
 
-UTEST(scalar, spread_delegates_to_variance)
-{
-    /* Same test as spectral_variance: should give identical result */
-    double result = 0.0;
-    double data[] = {1.0, 3.0, 100.0, 300.0};
-    double argv[] = {250.0};
-    xtract_spread(NULL, data, 4, argv, &result);
-    CHECK_REL(result, 7500.0, EPSILON);
-}
-
 /* An element counts as no lower than this many decibels below the largest. */
 static double smoothness_range(void)
 {
@@ -4120,7 +4110,6 @@ UTEST(scalar, spectral_features_reject_an_odd_or_too_short_input_and_a_null_argv
     ASSERT_REJECTED(xtract_spectral_mean(NULL, data, 1, NULL, &result));
     ASSERT_REJECTED(xtract_spectral_variance(NULL, data, 3, moments, &result));
     ASSERT_REJECTED(xtract_spectral_variance(NULL, data, 4, NULL, &result));
-    ASSERT_REJECTED(xtract_spread(NULL, data, 3, moments, &result));
     ASSERT_REJECTED(xtract_spectral_skewness(NULL, data, 3, moments, &result));
     ASSERT_REJECTED(xtract_spectral_skewness(NULL, data, 4, NULL, &result));
     ASSERT_REJECTED(xtract_spectral_kurtosis(NULL, data, 3, moments, &result));
@@ -4149,16 +4138,13 @@ UTEST(scalar, spectral_centroid_of_a_silent_spectrum_has_no_result)
     ASSERT_EQ(result, 0.0);
 }
 
-UTEST(scalar, spectral_variance_and_spread_of_a_silent_spectrum_have_no_result)
+UTEST(scalar, spectral_variance_of_a_silent_spectrum_has_no_result)
 {
     double data[4] = {0.0, 0.0, 100.0, 200.0};
     double mean = 150.0;
     double result = 1.0;
 
     ASSERT_EQ(xtract_spectral_variance(NULL, data, 4, &mean, &result), XTRACT_NO_RESULT);
-    ASSERT_EQ(result, 0.0);
-    result = 1.0;
-    ASSERT_EQ(xtract_spread(NULL, data, 4, &mean, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
 }
 

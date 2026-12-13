@@ -163,7 +163,7 @@ UTEST(descriptors, a_variance_is_in_the_square_of_the_unit_it_is_taken_of)
     static const int vectors[] = {
         XTRACT_MOVING_VARIANCE, XTRACT_EWMA_VARIANCE, XTRACT_AUTOCORRELATION,
         XTRACT_AUTOCORRELATION_FFT, XTRACT_ASDF, XTRACT_COVARIANCE_MATRIX};
-    static const int in_hertz[] = {XTRACT_SPECTRAL_VARIANCE, XTRACT_SPREAD};
+    static const int in_hertz[] = {XTRACT_SPECTRAL_VARIANCE};
     size_t i;
 
     for (i = 0; i < sizeof(scalars) / sizeof(scalars[0]); i++)
@@ -326,7 +326,7 @@ UTEST(descriptors, an_argument_has_the_unit_of_the_value_it_takes)
         XTRACT_VARIANCE, XTRACT_AVERAGE_DEVIATION, XTRACT_MEDIAN_ABSOLUTE_DEVIATION,
         XTRACT_LEMPEL_ZIV_COMPLEXITY, XTRACT_LOWEST_VALUE};
     /* A spectral mean or centroid. */
-    static const int hertz[] = {XTRACT_SPECTRAL_VARIANCE, XTRACT_SPREAD};
+    static const int hertz[] = {XTRACT_SPECTRAL_VARIANCE};
     /* A flatness from 0 to 1, a filterbank or a kernel. */
     static const int no_unit[] = {
         XTRACT_FLATNESS_DB, XTRACT_MFCC, XTRACT_MEL_SPECTROGRAM, XTRACT_GFCC,
@@ -418,10 +418,10 @@ UTEST(descriptors, argv_ranges_match_the_functions)
 
     CHECK_REL(xtract_descriptor(XTRACT_SUBBANDS)->argv[0].max, (double)(XTRACT_FEATURES - 1), EPSILON);
     CHECK_REL(xtract_descriptor(XTRACT_SUBBANDS)->argv[2].max, (double)XTRACT_LINEAR_SUBBANDS, EPSILON);
-    ASSERT_EQ(xtract_descriptor(XTRACT_SPREAD)->argc, 1);
-    ASSERT_EQ(xtract_descriptor(XTRACT_SPREAD)->argv[0].accepts->providers[0].feature, XTRACT_SPECTRAL_MEAN);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_VARIANCE)->argc, 1);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_VARIANCE)->argv[0].accepts->providers[0].feature, XTRACT_SPECTRAL_MEAN);
 
-    ASSERT_EQ(xtract_descriptor(XTRACT_SPREAD)->data.format, XTRACT_SPECTRAL);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_VARIANCE)->data.format, XTRACT_SPECTRAL);
     ASSERT_EQ(xtract_descriptor(XTRACT_HPS)->data.format, XTRACT_SPECTRAL);
 }
 
@@ -1216,9 +1216,8 @@ UTEST(descriptors, a_quantity_named_after_a_feature_comes_first_from_that_featur
     ASSERT_EQ(spectral_mean->providers[0].feature, XTRACT_SPECTRAL_MEAN);
     ASSERT_EQ(spectral_mean->providers[1].feature, XTRACT_SPECTRAL_CENTROID);
 
-    ASSERT_EQ(spectral_variance->provider_count, 2);
+    ASSERT_EQ(spectral_variance->provider_count, 1);
     ASSERT_EQ(spectral_variance->providers[0].feature, XTRACT_SPECTRAL_VARIANCE);
-    ASSERT_EQ(spectral_variance->providers[1].feature, XTRACT_SPREAD);
 }
 
 UTEST(descriptors, a_builder_gives_what_its_function_gives)
@@ -1432,7 +1431,7 @@ UTEST(descriptors, coefficients_with_their_frequencies_come_from_five_features)
 UTEST(descriptors, the_spectral_moments_take_a_magnitude_spectrum)
 {
     static const int takers[] = {XTRACT_SPECTRAL_MEAN, XTRACT_SPECTRAL_VARIANCE, XTRACT_SPECTRAL_SKEWNESS,
-                                 XTRACT_SPECTRAL_KURTOSIS, XTRACT_SPECTRAL_CENTROID, XTRACT_SPREAD};
+                                 XTRACT_SPECTRAL_KURTOSIS, XTRACT_SPECTRAL_CENTROID};
     size_t t;
 
     for (t = 0; t < sizeof(takers) / sizeof(takers[0]); t++)

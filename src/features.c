@@ -36,7 +36,6 @@ int (*xtract[])(xtract_context *, const double *, const ptrdiff_t, const void *,
         xtract_tristimulus_2,
         xtract_tristimulus_3,
         xtract_smoothness,
-        xtract_spread,
         xtract_zcr,
         xtract_rolloff,
         xtract_loudness,
@@ -256,9 +255,8 @@ static const xtract_quantity_t quantity_spectral_mean = {"spectral_mean", XTRACT
 
 static const xtract_provider_t providers_spectral_variance[] = {
     {XTRACT_SPECTRAL_VARIANCE, XTRACT_PART_WHOLE, NULL},
-    {XTRACT_SPREAD, XTRACT_PART_WHOLE, NULL},
 };
-static const xtract_quantity_t quantity_spectral_variance = {"spectral_variance", XTRACT_TRUE, XTRACT_ARBITRARY_SERIES, 2, providers_spectral_variance};
+static const xtract_quantity_t quantity_spectral_variance = {"spectral_variance", XTRACT_TRUE, XTRACT_ARBITRARY_SERIES, 1, providers_spectral_variance};
 
 static const xtract_provider_t providers_spectral_standard_deviation[] = {
     {XTRACT_SPECTRAL_STANDARD_DEVIATION, XTRACT_PART_WHOLE, NULL},
@@ -421,7 +419,6 @@ static const xtract_quantity_t *const accepted_tristimulus_1[] = {&quantity_harm
 static const xtract_quantity_t *const accepted_tristimulus_2[] = {&quantity_harmonic_spectrum};
 static const xtract_quantity_t *const accepted_tristimulus_3[] = {&quantity_harmonic_spectrum};
 static const xtract_quantity_t *const accepted_smoothness[] = {&quantity_peak_spectrum, &quantity_harmonic_spectrum};
-static const xtract_quantity_t *const accepted_spread[] = {&quantity_magnitude_spectrum};
 static const xtract_quantity_t *const accepted_rolloff[] = {&quantity_power_bins};
 static const xtract_quantity_t *const accepted_loudness[] = {&quantity_bark_energies};
 static const xtract_quantity_t *const accepted_flatness[] = {&quantity_power_bins};
@@ -583,14 +580,6 @@ static const xtract_source_t sources_smoothness[] = {
     {XTRACT_SOURCE_ORIGIN, 3, authors_smoothness_0, 1994, "Caracterisation du timbre des sons complexes. II. Analyses acoustiques et quantification psychophysique", "Journal de Physique IV 4(C5)", "equation 4", "doi:10.1051/jp4:19945134"},
     {XTRACT_SOURCE_FORMULATION, 1, authors_smoothness_1, 1999, "Perspectives on the contribution of timbre to musical structure", "Computer Music Journal 23(3)", "equation 7", "doi:10.1162/014892699559797"},
 };
-static const char *const authors_spread_0[] = {"Peeters"};
-static const xtract_source_t sources_spread[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_spread_0, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 6.1.2", NULL},
-};
-static const xtract_argument_descriptor_t arguments_spread[] = {
-    {.name = "mean", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_mean, .subject = XTRACT_SUBJECT_INPUT},
-};
-
 static const char *const authors_zcr_0[] = {"Gouyon", "Pachet", "Delerue"};
 static const xtract_source_t sources_zcr[] = {
     {XTRACT_SOURCE_ORIGIN, 3, authors_zcr_0, 2000, "On the use of zero-crossing rate for an application of classification of percussive sounds", "Proceedings of the COST G-6 Conference on Digital Audio Effects (DAFX-00)", "section 2.2.1", "https://dafx.de/paper-archive/details/PMPmCG4vt7Eeuvn0803ULA"},
@@ -1526,23 +1515,6 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .is_scalar = XTRACT_TRUE,
         .is_delta = XTRACT_FALSE,
         .result = {.scalar = {0, XTRACT_UNBOUNDED_MAX, XTRACT_DECIBELS}},
-    },
-    [XTRACT_SPREAD] = {
-        .id = XTRACT_SPREAD,
-        .name = "spread",
-        .title = "Spectral Spread",
-        .description = "Extract the spectral spread of a spectrum",
-        .source_count = 1,
-        .sources = sources_spread,
-        .validation_level = 3,
-        .tags = 0,
-        .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, 1, accepted_spread, 1, "N >= 2 && N % 2 == 0"},
-        .argc = 1,
-        .argv = arguments_spread,
-        .relation = NULL,
-        .is_scalar = XTRACT_TRUE,
-        .is_delta = XTRACT_FALSE,
-        .result = {.scalar = {0, XTRACT_UNBOUNDED_MAX, XTRACT_HERTZ_SQUARED}},
     },
     [XTRACT_ZCR] = {
         .id = XTRACT_ZCR,
@@ -3477,8 +3449,6 @@ int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *
         return (n >= 2LL && n % 2LL == 0LL) != 0;
     case XTRACT_SMOOTHNESS:
         return (n >= 6LL && n % 2LL == 0LL) != 0;
-    case XTRACT_SPREAD:
-        return (n >= 2LL && n % 2LL == 0LL) != 0;
     case XTRACT_ZCR:
         return (n >= 1LL) != 0;
     case XTRACT_ROLLOFF:

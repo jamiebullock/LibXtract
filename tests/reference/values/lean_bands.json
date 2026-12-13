@@ -187,7 +187,7 @@
       "feature": "subbands",
       "data": "sixteen_quarters",
       "arguments": {
-        "feature": 33,
+        "feature": 32,
         "bands": 4,
         "scale": 1,
         "start": 1
@@ -210,7 +210,7 @@
       "feature": "subbands",
       "data": "sixteen_quarters",
       "arguments": {
-        "feature": 34,
+        "feature": 33,
         "bands": 4,
         "scale": 1,
         "start": 1
@@ -233,7 +233,7 @@
       "feature": "subbands",
       "data": "tenths_in_four_bands_cycle",
       "arguments": {
-        "feature": 27,
+        "feature": 26,
         "bands": 4,
         "scale": 1,
         "start": 1
@@ -369,7 +369,7 @@
       "feature": "subbands",
       "data": "twelve_quarters_in_octaves",
       "arguments": {
-        "feature": 33,
+        "feature": 32,
         "bands": 4,
         "scale": 0,
         "start": 1
@@ -390,7 +390,7 @@
       "feature": "subbands",
       "data": "tenths_in_octaves_cycle",
       "arguments": {
-        "feature": 34,
+        "feature": 33,
         "bands": 9,
         "scale": 0,
         "start": 3

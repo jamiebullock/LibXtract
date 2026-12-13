@@ -325,22 +325,6 @@
       "result": {"kind": "scalar", "unit": "decibels", "min": 0}
     },
     {
-      "name": "spread",
-      "title": "Spectral Spread",
-      "description": "Extract the spectral spread of a spectrum",
-      "definition": "\\sigma^2 = \\frac{\\sum_{k=0}^{M-1} (f_k - \\mu)^2 a_k}{\\sum_{k=0}^{M-1} a_k}, \\quad \\mu \\text{ the spectral mean given in argv}, \\quad M = N/2, \\; a_k = x_k, \\; f_k = x_{M+k}; \\text{ no result when } \\sum_k a_k = 0",
-      "sources": [{"role": "origin", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "section 6.1.2"}],
-      "validation_level": 3,
-      "provides": ["spectral_variance"],
-      "input": {"format": "spectral", "unit": "any", "accepts": ["magnitude_spectrum"], "length": "N >= 2 && N % 2 == 0"},
-      "argument_type": "float",
-      "arguments": [
-        {"name": "mean", "kind": "result", "accepts": "spectral_mean", "of": "input", "unit": "hertz"}
-      ],
-      "invariance": {"order": "unchanged"},
-      "result": {"kind": "scalar", "unit": "hertz_squared", "min": 0}
-    },
-    {
       "name": "zcr",
       "title": "Zero Crossing Rate",
       "description": "Extract the zero crossing rate of a vector",

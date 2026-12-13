@@ -207,16 +207,6 @@ extern "C"
      */
     int xtract_smoothness(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the spectral spread of a spectrum: the variance of its frequencies weighted by its coefficients, which Peeters (2004, section 6.1.2) calls the spread. It is the quantity xtract_spectral_variance() gives
-     *
-     * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing the spectrum of an audio vector: N/2 amplitudes, each at least 0, followed by their N/2 frequencies, as the array pointed to by *result from xtract_magnitude_spectrum(), xtract_peak_spectrum() or xtract_harmonic_spectrum() holds them
-     * \param N: the size of the array pointed to by *data, at least 2 and even
-     * \param *argv: a pointer to a double corresponding to the spectral centroid
-     * \param *result: the spectral spread of N values from the array pointed to by *data
-     */
-    int xtract_spread(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
-
     /* Zero crossing rate */
 
     /** \brief Extract the zero crossing rate of an input vector

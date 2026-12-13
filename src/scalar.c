@@ -598,11 +598,6 @@ int xtract_smoothness(xtract_context *ctx, const double *data, const ptrdiff_t N
     return XTRACT_SUCCESS;
 }
 
-int xtract_spread(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
-{
-    return xtract_spectral_variance(ctx, data, N, argv, result);
-}
-
 int xtract_zcr(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     ptrdiff_t n = 0;

@@ -50,22 +50,6 @@
       "call": "theorem XtractSpec.Records.spectral_variance_uneven_spectrum_with_a_zero"
     },
     {
-      "feature": "spread",
-      "data": "uneven_spectrum_with_a_zero",
-      "arguments": {
-        "mean": 368.75
-      },
-      "varies": "count_small",
-      "expected": [
-        349960.9375
-      ],
-      "tolerance": {
-        "relative": 0.0,
-        "reason": "no rounding: each difference from the mean, each square and each product with an amplitude is a double; every product is a multiple of 1/64 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; every amplitude is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient is a double; the expected value is exact"
-      },
-      "call": "theorem XtractSpec.Records.spread_uneven_spectrum_with_a_zero"
-    },
-    {
       "feature": "spectral_standard_deviation",
       "arguments": {
         "variance": 349960.9375
@@ -154,22 +138,6 @@
         "reason": "260 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, the square and the product with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_variance_decaying_spectrum_128_bins"
-    },
-    {
-      "feature": "spread",
-      "data": "decaying_spectrum_128_bins",
-      "arguments": {
-        "mean": 3878.7535046863486
-      },
-      "varies": "count_small",
-      "expected": [
-        28559494.573890924
-      ],
-      "tolerance": {
-        "relative": 2.89e-14,
-        "reason": "260 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, the square and the product with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.spread_decaying_spectrum_128_bins"
     },
     {
       "feature": "spectral_standard_deviation",
@@ -262,22 +230,6 @@
       "call": "theorem XtractSpec.Records.spectral_variance_spectrum_512_bins_seed_4"
     },
     {
-      "feature": "spread",
-      "data": "spectrum_512_bins_seed_4",
-      "arguments": {
-        "mean": 10988.862800994606
-      },
-      "varies": "nothing",
-      "expected": [
-        42446787.46707546
-      ],
-      "tolerance": {
-        "relative": 1.15e-13,
-        "reason": "1028 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, the square and the product with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.spread_spectrum_512_bins_seed_4"
-    },
-    {
       "feature": "spectral_standard_deviation",
       "arguments": {
         "variance": 42446787.46707546
@@ -368,22 +320,6 @@
       "call": "theorem XtractSpec.Records.spectral_variance_flat_spectrum_512_bins"
     },
     {
-      "feature": "spread",
-      "data": "flat_spectrum_512_bins",
-      "arguments": {
-        "mean": 11003.466796875
-      },
-      "varies": "constant",
-      "expected": [
-        40516720.440387726
-      ],
-      "tolerance": {
-        "relative": 1.15e-13,
-        "reason": "1027 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, the square and the product with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; the expected value is exact"
-      },
-      "call": "theorem XtractSpec.Records.spread_flat_spectrum_512_bins"
-    },
-    {
       "feature": "spectral_standard_deviation",
       "arguments": {
         "variance": 40516720.440387726
@@ -455,22 +391,6 @@
         "reason": "1028 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, the square and the product with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_variance_spectrum_512_bins_seed_4_times_65536"
-    },
-    {
-      "feature": "spread",
-      "data": "spectrum_512_bins_seed_4_times_65536",
-      "arguments": {
-        "mean": 10988.862800994606
-      },
-      "varies": "level_up",
-      "expected": [
-        42446787.46707546
-      ],
-      "tolerance": {
-        "relative": 1.15e-13,
-        "reason": "1028 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, the square and the product with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.spread_spectrum_512_bins_seed_4_times_65536"
     },
     {
       "feature": "spectral_skewness",
@@ -549,22 +469,6 @@
       "call": "theorem XtractSpec.Records.spectral_variance_spectrum_512_bins_seed_4_over_65536"
     },
     {
-      "feature": "spread",
-      "data": "spectrum_512_bins_seed_4_over_65536",
-      "arguments": {
-        "mean": 10988.862800994606
-      },
-      "varies": "level_down",
-      "expected": [
-        42446787.46707546
-      ],
-      "tolerance": {
-        "relative": 1.15e-13,
-        "reason": "1028 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, the square and the product with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.spread_spectrum_512_bins_seed_4_over_65536"
-    },
-    {
       "feature": "spectral_skewness",
       "data": "spectrum_512_bins_seed_4_over_65536",
       "arguments": {
@@ -639,22 +543,6 @@
         "reason": "4100 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, the square and the product with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_variance_spectrum_2048_bins_seed_5"
-    },
-    {
-      "feature": "spread",
-      "data": "spectrum_2048_bins_seed_5",
-      "arguments": {
-        "mean": 10950.941781582855
-      },
-      "varies": "count_large",
-      "expected": [
-        40281662.654957525
-      ],
-      "tolerance": {
-        "relative": 4.56e-13,
-        "reason": "4100 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, the square and the product with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.spread_spectrum_2048_bins_seed_5"
     },
     {
       "feature": "spectral_standard_deviation",
@@ -747,22 +635,6 @@
       "call": "theorem XtractSpec.Records.spectral_variance_spectrum_of_one_bin"
     },
     {
-      "feature": "spread",
-      "data": "spectrum_of_one_bin",
-      "arguments": {
-        "mean": 100.0
-      },
-      "varies": "count_least",
-      "expected": [
-        0.0
-      ],
-      "tolerance": {
-        "relative": 0.0,
-        "reason": "no rounding: each difference from the mean, each square and each product with an amplitude is a double; every product is 0, so each addition is exact; every amplitude is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient is a double; the expected value is exact"
-      },
-      "call": "theorem XtractSpec.Records.spread_spectrum_of_one_bin"
-    },
-    {
       "feature": "spectral_standard_deviation",
       "arguments": {
         "variance": 0.0
@@ -853,22 +725,6 @@
       "call": "theorem XtractSpec.Records.spectral_variance_spectrum_with_the_least_amplitude_sum"
     },
     {
-      "feature": "spread",
-      "data": "spectrum_with_the_least_amplitude_sum",
-      "arguments": {
-        "mean": 100.0
-      },
-      "varies": "threshold",
-      "expected": [
-        0.0
-      ],
-      "tolerance": {
-        "relative": 0.0,
-        "reason": "no rounding: each difference from the mean, each square and each product with an amplitude is a double; every product is 0, so each addition is exact; every amplitude is a multiple of 2^-1022 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient is a double; the expected value is exact"
-      },
-      "call": "theorem XtractSpec.Records.spread_spectrum_with_the_least_amplitude_sum"
-    },
-    {
       "feature": "spectral_skewness",
       "data": "spectrum_with_the_least_amplitude_sum",
       "arguments": {
@@ -943,22 +799,6 @@
         "reason": "8 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, the square and the product with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_variance_spectrum_with_a_small_standard_deviation"
-    },
-    {
-      "feature": "spread",
-      "data": "spectrum_with_a_small_standard_deviation",
-      "arguments": {
-        "mean": 100.0
-      },
-      "varies": "threshold",
-      "expected": [
-        2.8328471873628494e-219
-      ],
-      "tolerance": {
-        "relative": 8.89e-16,
-        "reason": "8 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, the square and the product with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.spread_spectrum_with_a_small_standard_deviation"
     },
     {
       "feature": "spectral_standard_deviation",
