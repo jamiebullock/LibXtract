@@ -6,3 +6,7 @@
 numpy==2.5.5
 scipy==1.18.1
 librosa==1.0.1
+antropy==0.2.3
+nolds==0.6.3
+neurokit2==0.3.0
+EntropyHub==2.0

@@ -1,0 +1,444 @@
+{
+  "source": {
+    "name": "nolds",
+    "version": "nolds 0.6.3, numpy 2.5.5, under Python 3.12.16",
+    "url": "https://github.com/CSchoel/nolds",
+    "licence": "MIT",
+    "how": "each expected value is the result of the call its record gives, on the stored series and arguments of the record; written by tests/reference/generate/tool_nolds.py",
+    "level": 1
+  },
+  "records": [
+    {
+      "feature": "sample_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.20440185422117865
+      },
+      "expected": [
+        2.2660806873349926
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=2, tolerance=0.2 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.15330139066588397
+      },
+      "expected": [
+        2.5039955915589696
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=1, tolerance=0.15 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.2555023177764733
+      },
+      "expected": [
+        1.8392576926470539
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=3, tolerance=0.25 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.4824718946072382
+      },
+      "expected": [
+        1.3448347217154888
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=2, tolerance=0.2 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.3618539209554286
+      },
+      "expected": [
+        1.6067670895689115
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=1, tolerance=0.15 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.6030898682590478
+      },
+      "expected": [
+        1.1503385711692193
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=3, tolerance=0.25 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.16265914375119342
+      },
+      "expected": [
+        0.7010270325636132
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=2, tolerance=0.2 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.12199435781339506
+      },
+      "expected": [
+        1.1225373935680396
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=1, tolerance=0.15 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.20332392968899177
+      },
+      "expected": [
+        0.5977640621820235
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=3, tolerance=0.25 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.1767725370301091
+      },
+      "expected": [
+        0.09436430858860047
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=2, tolerance=0.2 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.13257940277258182
+      },
+      "expected": [
+        0.18188203440120485
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=1, tolerance=0.15 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.22096567128763636
+      },
+      "expected": [
+        0.058483665752311544
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=3, tolerance=0.25 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.09823188201927077
+      },
+      "expected": [
+        0.18492572631129714
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=2, tolerance=0.2 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.07367391151445307
+      },
+      "expected": [
+        0.36033182817277243
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=1, tolerance=0.15 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.12278985252408846
+      },
+      "expected": [
+        0.08967475865449318
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=3, tolerance=0.25 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.006494992472469212
+      },
+      "expected": [
+        1.0070822299518105
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=2, tolerance=0.2 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.004871244354351908
+      },
+      "expected": [
+        1.2845062997236052
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=1, tolerance=0.15 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.008118740590586515
+      },
+      "expected": [
+        0.8171025194750372
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=3, tolerance=0.25 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.20634767879661584
+      },
+      "expected": [
+        2.113566548721238
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=2, tolerance=0.2 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.15476075909746187
+      },
+      "expected": [
+        2.4161085480543747
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=1, tolerance=0.15 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.2579345984957698
+      },
+      "expected": [
+        1.8606634478752662
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=3, tolerance=0.25 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.2321175079899173
+      },
+      "expected": [
+        0.2891901645655803
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=2, tolerance=0.2 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.17408813099243794
+      },
+      "expected": [
+        0.5646591253870014
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=1, tolerance=0.15 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.2901468849873966
+      },
+      "expected": [
+        0.16002970712028475
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=3, tolerance=0.25 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.05374109419731499
+      },
+      "expected": [
+        0.01771746702479519
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=2, tolerance=0.2 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.04030582064798624
+      },
+      "expected": [
+        0.03519895313861755
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=1, tolerance=0.15 * np.std(x))"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.06717636774664373
+      },
+      "expected": [
+        0.011870039313007088
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "nolds.sampen(x, emb_dim=3, tolerance=0.25 * np.std(x))"
+    }
+  ]
+}
