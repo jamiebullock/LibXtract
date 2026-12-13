@@ -47,6 +47,8 @@ PAIRED = [WHITE, AUTOREGRESSIVE, SINES, HARMONIC, STEP, RAMP]
 # The counts of series that a stored series is split into, for the matrices
 CHANNELS = [2, 4, 8]
 QUANTISE_LEVELS = [8, 256]
+# The orders of the linear prediction of the autocorrelations
+LPC_ORDERS = [4, 12, 32]
 
 
 def synthetic():
@@ -117,6 +119,10 @@ def normalised_moments_name(name):
     return f"normalised_moments_of_{name}"
 
 
+def autocorrelation_name(name, order):
+    return f"autocorrelation_of_{name}_to_lag_{order}"
+
+
 def quantised_name(name, levels):
     return f"{name}_quantised_to_{levels}_levels"
 
@@ -134,6 +140,12 @@ def magnitudes(values):
     transform = np.fft.rfft(values, norm="forward")[: len(values) // 2]
     frequencies = np.fft.rfftfreq(len(values), 1.0 / SAMPLE_RATE)[: len(values) // 2]
     return np.concatenate([np.abs(transform), frequencies])
+
+
+def autocorrelation(values, order):
+    """The sums of the products of the values and the values the lag after
+    them, divided by the number of values, for the lags 0 to the order."""
+    return np.correlate(values, values, "full")[len(values) - 1:len(values) + order] / len(values)
 
 
 def quantised(values, levels):
@@ -204,6 +216,8 @@ def main():
             tools.write_series(correlations_name(name, channels), np.corrcoef(rows).ravel())
         for levels in QUANTISE_LEVELS:
             tools.write_series(quantised_name(name, levels), quantised(values, levels))
+        for order in LPC_ORDERS:
+            tools.write_series(autocorrelation_name(name, order), autocorrelation(values, order))
     tools.write_series(TWO_PEAKS, two_peaks().ravel())
     for name, width in GRIDS:
         values = tools.series(name)

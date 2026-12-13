@@ -9,7 +9,6 @@ series.py writes, to tests/reference/values/tool_scipy.json.
 usage: tool_scipy.py
 """
 
-import math
 from decimal import Decimal, localcontext
 from fractions import Fraction
 
@@ -58,16 +57,10 @@ def entropy_tolerance(values, result):
     """The distance of SciPy's value from the exact entropy, relatively,
     rounded up to a power of ten and at least 1e-12, and the reason."""
     exact = exact_entropy(values)
-    distance = float(abs(Decimal(result) - exact) / exact)
-    reason = (
-        f"SciPy's value is {distance:.1e} from the exact entropy of the stored powers, computed in rational "
-        "arithmetic with logarithms to 60 digits"
-    )
-    if distance <= tools.SAME_FORM:
-        return tools.SAME_FORM, reason
-    return 10.0 ** math.ceil(math.log10(distance)), reason + (
-        ": one bin holds nearly all the power, and SciPy rounds its share to a double before taking its logarithm"
-    )
+    return tools.exact_tolerance(
+        "SciPy", float(abs(Decimal(result) - exact) / exact),
+        "the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits",
+        "one bin holds nearly all the power, and SciPy rounds its share to a double before taking its logarithm")
 
 
 def window(name, length):

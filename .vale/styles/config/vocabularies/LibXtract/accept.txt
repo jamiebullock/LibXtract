@@ -63,6 +63,7 @@ Sapp
 Schedl
 Scheirer
 SciPy
+statsmodels
 Shanmugam
 Shao
 Slaney
