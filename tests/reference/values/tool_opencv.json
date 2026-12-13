@@ -1,0 +1,268 @@
+{
+  "source": {
+    "name": "OpenCV",
+    "version": "opencv-python-headless 5.1.0.95, numpy 2.5.5, under Python 3.12.16",
+    "url": "https://opencv.org",
+    "licence": "Apache-2.0",
+    "how": "each expected value is the result of the call its record gives, on the stored series and arguments of the record; written by tests/reference/generate/tool_opencv.py",
+    "level": 1
+  },
+  "records": [
+    {
+      "feature": "grid_moments",
+      "data": "two_peaks_40_by_33",
+      "arguments": {
+        "width": 33
+      },
+      "expected": [
+        176.51000617492204,
+        3390.956260634483,
+        2383.8305457335646,
+        69641.60601982889,
+        43562.95775460634,
+        41455.353178031146,
+        1499370.9967279162,
+        875589.0957106444,
+        705286.4891400245,
+        853118.1859193791
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "m = cv2.moments(x.reshape(-1, width), binaryImage=False): m['m' + p + q] for each (p, q) of the library's order"
+    },
+    {
+      "feature": "grid_central_moments",
+      "data": "two_peaks_40_by_33",
+      "arguments": {
+        "width": 33
+      },
+      "expected": [
+        176.51000617492204,
+        4497.512431496805,
+        -2233.1151622809025,
+        9260.872004307432,
+        -11327.357353242545,
+        20855.70538947205,
+        -30799.56025441423,
+        43106.111157632025
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "m = cv2.moments(x.reshape(-1, width), binaryImage=False): m['m00'], then m['mu' + p + q] for each (p, q) of the library's order"
+    },
+    {
+      "feature": "hu_moments",
+      "data": "normalised_moments_of_two_peaks_40_by_33",
+      "expected": [
+        0.4415997105196497,
+        0.04392455400765917,
+        0.040571285513968325,
+        0.03423575787403782,
+        0.001273706493988642,
+        0.006575893275393989,
+        7.541576211564869e-05
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "cv2.HuMoments({'nu' + p + q: the element of x of the order (p, q)}).ravel()"
+    },
+    {
+      "feature": "grid_moments",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "width": 32
+      },
+      "expected": [
+        248.77286793798635,
+        3852.508752194068,
+        1785.162525723688,
+        80899.57904554103,
+        27014.966023013425,
+        20908.16062629177,
+        1911023.9685768455,
+        560944.2569740887,
+        315256.4414548966,
+        331279.9474036619
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "m = cv2.moments(x.reshape(-1, width), binaryImage=False): m['m' + p + q] for each (p, q) of the library's order"
+    },
+    {
+      "feature": "grid_central_moments",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "width": 32
+      },
+      "expected": [
+        248.77286793798635,
+        21239.4408288942,
+        -630.1478169482173,
+        8098.060917015684,
+        379.11557665995076,
+        -63.85478580523463,
+        515.3689372070878,
+        65024.325795653276
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "m = cv2.moments(x.reshape(-1, width), binaryImage=False): m['m00'], then m['mu' + p + q] for each (p, q) of the library's order"
+    },
+    {
+      "feature": "hu_moments",
+      "data": "normalised_moments_of_noisy_envelope_1024",
+      "expected": [
+        0.47404230663108826,
+        0.04550362475377735,
+        0.004465096297270676,
+        0.004429611133588571,
+        1.9694491095344158e-05,
+        -0.0009427175235627264,
+        4.612119625628897e-07
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "cv2.HuMoments({'nu' + p + q: the element of x of the order (p, q)}).ravel()"
+    },
+    {
+      "feature": "grid_moments",
+      "data": "powers_of_white_noise_1024",
+      "arguments": {
+        "width": 32
+      },
+      "expected": [
+        0.5219784163789672,
+        8.072982970579949,
+        3.894910024959174,
+        168.48954477370387,
+        62.139922258339645,
+        40.30453309193242,
+        3970.3737423535295,
+        1313.7033262564603,
+        645.28053245027,
+        466.12640802580677
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "m = cv2.moments(x.reshape(-1, width), binaryImage=False): m['m' + p + q] for each (p, q) of the library's order"
+    },
+    {
+      "feature": "grid_central_moments",
+      "data": "powers_of_white_noise_1024",
+      "arguments": {
+        "width": 32
+      },
+      "expected": [
+        0.5219784163789672,
+        43.63178821091747,
+        1.9007604141306198,
+        11.241407823715386,
+        14.864228363882482,
+        -2.3304567381820074,
+        -6.4406502613370735,
+        -2.381611409242546
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "m = cv2.moments(x.reshape(-1, width), binaryImage=False): m['m00'], then m['mu' + p + q] for each (p, q) of the library's order"
+    },
+    {
+      "feature": "hu_moments",
+      "data": "normalised_moments_of_powers_of_white_noise_1024",
+      "expected": [
+        201.39800539686073,
+        14327.267526128124,
+        30708.885802030378,
+        2404.1853032428226,
+        3591774.882105432,
+        120987.69056271843,
+        20343146.14481662
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "cv2.HuMoments({'nu' + p + q: the element of x of the order (p, q)}).ravel()"
+    },
+    {
+      "feature": "grid_moments",
+      "data": "powers_of_harmonic_tone_1024",
+      "arguments": {
+        "width": 16
+      },
+      "expected": [
+        0.3911218177902382,
+        2.558781060460136,
+        0.07177004909361188,
+        20.76680443045082,
+        0.48575071361536615,
+        0.12908729336795796,
+        205.08847694607317,
+        4.754373233516668,
+        0.8652444186932308,
+        0.6395911126006312
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "m = cv2.moments(x.reshape(-1, width), binaryImage=False): m['m' + p + q] for each (p, q) of the library's order"
+    },
+    {
+      "feature": "grid_central_moments",
+      "data": "powers_of_harmonic_tone_1024",
+      "arguments": {
+        "width": 16
+      },
+      "expected": [
+        0.3911218177902382,
+        4.026852278559098,
+        0.01621965199732585,
+        0.11591763697803509,
+        16.540129101762993,
+        0.7314842546902193,
+        0.01478229480668905,
+        0.5733625638528593
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "m = cv2.moments(x.reshape(-1, width), binaryImage=False): m['m00'], then m['mu' + p + q] for each (p, q) of the library's order"
+    },
+    {
+      "feature": "hu_moments",
+      "data": "normalised_moments_of_powers_of_harmonic_tone_1024",
+      "expected": [
+        27.081126657946825,
+        653.6463247137393,
+        30016.477620809408,
+        30128.895392716357,
+        897440018.2637812,
+        761753.6556876138,
+        -124649578.6990991
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "cv2.HuMoments({'nu' + p + q: the element of x of the order (p, q)}).ravel()"
+    }
+  ]
+}

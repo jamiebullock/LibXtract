@@ -37,6 +37,7 @@ Krimphoff
 Larson
 librosa
 Maddox
+mahotas
 Maenpaa
 Makhoul
 Markel
