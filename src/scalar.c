@@ -2197,20 +2197,19 @@ static double difference_of_order(const double *data, const ptrdiff_t n, const p
 static double population_variance_of_difference(const double *data, const ptrdiff_t N, const ptrdiff_t order, const double unit)
 {
     const ptrdiff_t count = N - order;
-    double mean = 0.0;
-    double m2 = 0.0;
-    double value, delta;
+    double sum = 0.0;
+    double squares = 0.0;
+    double mean;
     ptrdiff_t n;
 
     for (n = 0; n < count; n++)
-    {
-        value = difference_of_order(data, n, order, unit);
-        delta = value - mean;
-        mean += delta / (n + 1);
-        m2 += delta * (value - mean);
-    }
+        sum += difference_of_order(data, n, order, unit);
+    mean = sum / count;
 
-    return XTRACT_MAX(m2, 0.0) / count;
+    for (n = 0; n < count; n++)
+        squares += XTRACT_SQ(difference_of_order(data, n, order, unit) - mean);
+
+    return squares / count;
 }
 
 int xtract_hjorth_activity(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
