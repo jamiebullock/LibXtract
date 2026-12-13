@@ -12,9 +12,11 @@ Delerue
 Dinstein
 Dobb's
 Durrieu
+Fakotakis
 Fastl
 Fevotte
 Fujishima
+Ganchev
 Glasberg
 Gouyon
 Hainsworth
@@ -30,6 +32,7 @@ Joanes
 Juang
 Jutta
 Kaspar
+Kokkinakis
 Krimphoff
 Larson
 Maddox
