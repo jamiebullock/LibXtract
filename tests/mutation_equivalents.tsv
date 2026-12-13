@@ -168,6 +168,7 @@ src/scalar.c	cxx_le_to_lt	18	wavelet_extrema	1	else if (climber <= 0 && rise > 0
 src/scalar.c	cxx_gt_to_ge	19	unit_exponent	1	if (fabs(data[n]) > largest)	at equality both forms assign or keep the same value
 src/scalar.c	cxx_lt_to_le	19	xtract_f0	1	else if (input[n] < -threshold_centre)	a value at the clipping level gives +0 either way
 src/scalar.c	cxx_gt_to_ge	13	xtract_flatness	1	if (*result > 1.0)	at equality the clamp assigns the value already there
+src/scalar.c	cxx_assign_const	19	xtract_spectral_entropy	1	reference_skipped = 1;	read only for its truth, and 42 is true
 src/scalar.c	cxx_gt_to_ge	13	xtract_spectral_entropy	1	if (*result > 1.0)	at equality the clamp assigns the value already there
 src/scalar.c	cxx_sub_to_add	29	xtract_attack_time	1	for (stop = start; stop < N - 1 && data[stop] < args[2] * peak; stop++)	bounds the scan for the model checker: a fraction of a positive maximum is at most the maximum, so the scan stops by the maximum
 src/scalar.c	cxx_gt_to_ge	31	wavelet_extrema	1	if ((x[j] <= mean && x[j - 1] > mean) || (x[j] >= mean && x[j - 1] < mean))	differs only when the previous value is the mean, and recording is already enabled then
