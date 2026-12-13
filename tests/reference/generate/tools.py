@@ -1,0 +1,112 @@
+# Part of LibXtract
+#
+# SPDX-FileCopyrightText: 2026 Jamie Bullock
+# SPDX-License-Identifier: Zlib
+
+"""What the scripts that write the values of another implementation have in
+common: the stored series as arrays, the source of a file of values, and its
+records.
+
+A record's expected value is the implementation's own result, or a selection
+of its elements, from a call whose inputs are the record's data and arguments
+arranged as the implementation takes them. Nothing is computed from the
+result: where the implementation has no option for the library's convention,
+it has no record.
+"""
+
+import json
+import pathlib
+import platform
+
+import numpy as np
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent.parent.parent
+REFERENCE = ROOT / "tests" / "reference"
+FEATURES = {feature["name"]: feature for feature in json.loads((ROOT / "src" / "features.json").read_text(encoding="utf-8"))["features"]}
+
+# The same closed form evaluated in double by another implementation, in an
+# order of its own
+SAME_FORM = 1e-12
+SAME_FORM_REASON = "the same closed form evaluated in double by another implementation, in an order of its own"
+# The result is an element of the data, a count, or a value that the
+# implementation and the library both round once from the same operands
+EXACT = 0.0
+
+
+def series(name):
+    """The stored series as an array of doubles."""
+    document = json.loads((REFERENCE / "series" / f"{name}.json").read_text(encoding="ascii"))
+    values = list(document.get("prefix", []))
+    if "cycle" in document:
+        values += list(document["cycle"]) * document["repeats"]
+    return np.array(values, dtype=np.float64)
+
+
+def write_series(name, values):
+    """Writes a series to tests/reference/series as the C test reads it."""
+    path = REFERENCE / "series" / f"{name}.json"
+    document = {"prefix": [float(value) for value in np.asarray(values, dtype=np.float64)]}
+    with open(path, "w", encoding="ascii", newline="\n") as file:
+        file.write(json.dumps(document, indent=2) + "\n")
+
+
+class Values:
+    """The records of one implementation, written to
+    tests/reference/values/<name>.json."""
+
+    def __init__(self, name, title, version, url, licence, script):
+        self.name = name
+        self.source = {
+            "name": title,
+            "version": f"{version}, under Python {platform.python_version()}",
+            "url": url,
+            "licence": licence,
+            "how": f"each expected value is the result of the call its record gives, on the stored series and "
+            f"arguments of the record; written by tests/reference/generate/{script}",
+            "level": 1,
+        }
+        self.records = []
+
+    def add(self, feature, data, expected, call, tolerance=SAME_FORM, reason=SAME_FORM_REASON, arguments=None):
+        expected = np.atleast_1d(np.asarray(expected, dtype=np.float64))
+        if not np.all(np.isfinite(expected)):
+            raise ValueError(f"{feature} on {data}: the result is not finite")
+        record = {"feature": feature}
+        if data is not None:
+            record["data"] = data
+        arguments = _with_defaults(feature, arguments or {})
+        if arguments:
+            record["arguments"] = {key: _number(value) for key, value in arguments.items()}
+        record["expected"] = [float(value) for value in expected]
+        record["tolerance"] = {"relative": tolerance, "reason": reason}
+        record["call"] = call
+        self.records.append(record)
+
+    def write(self):
+        document = {"source": self.source, "records": self.records}
+        path = REFERENCE / "values" / f"{self.name}.json"
+        with open(path, "w", encoding="ascii", newline="\n") as file:
+            file.write(json.dumps(document, indent=2) + "\n")
+
+
+def _with_defaults(feature, given):
+    """The arguments given, and each setting of the feature that is not given
+    at its default."""
+    arguments = {}
+    for argument in FEATURES[feature].get("arguments", []):
+        name = argument["name"]
+        if name in given:
+            arguments[name] = given[name]
+        elif argument["kind"] == "setting":
+            arguments[name] = argument["default"]
+        else:
+            raise ValueError(f"{feature}: the argument '{name}' is not given")
+    return arguments
+
+
+def _number(value):
+    if isinstance(value, dict):
+        return {key: _number(item) for key, item in value.items()}
+    if isinstance(value, (int, np.integer)):
+        return int(value)
+    return float(value)
