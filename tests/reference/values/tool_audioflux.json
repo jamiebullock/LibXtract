@@ -1,0 +1,1168 @@
+{
+  "source": {
+    "name": "audioflux",
+    "version": "audioflux 0.1.9, numpy 2.5.5, under Python 3.12.16",
+    "url": "https://github.com/libAudioFlux/audioFlux",
+    "licence": "MIT",
+    "how": "each expected value is the result of the call its record gives, on the stored series and arguments of the record; written by tests/reference/generate/tool_audioflux.py",
+    "level": 1
+  },
+  "records": [
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_white_noise_1024",
+      "expected": [
+        10996.7294921875
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.centroid on x[:len(x) // 2][:, None] in single precision"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "magnitudes_of_white_noise_1024",
+      "arguments": {
+        "mean": 10996.7294921875,
+        "standard_deviation": 6378.662109375
+      },
+      "expected": [
+        -0.02412780560553074
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 3.3e-05: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.skewness on x[:len(x) // 2][:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_white_noise_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        20801.07421875
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.95) on x[:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_white_noise_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        18561.62109375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.85) on x[:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_white_noise_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        11412.59765625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.5) on x[:, None] in single precision"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_white_noise_1024",
+      "expected": [
+        0.5813719034194946
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 3.6e-06: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.flatness on x[:, None] in single precision"
+    },
+    {
+      "feature": "spectral_entropy",
+      "data": "powers_of_white_noise_1024",
+      "expected": [
+        0.9347131252288818
+      ],
+      "tolerance": {
+        "relative": 1e-07,
+        "reason": "audioflux's value is 9.3e-08 from the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits: audioflux sums in single precision and adds 1e-16 to each share before its logarithm, which changes the logarithm of a share below about 1e-14"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.entropy(is_norm=True) on x[:, None] in single precision"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_autoregressive_1024",
+      "expected": [
+        5594.009765625
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.centroid on x[:len(x) // 2][:, None] in single precision"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "magnitudes_of_autoregressive_1024",
+      "arguments": {
+        "mean": 5594.009765625,
+        "standard_deviation": 6031.95263671875
+      },
+      "expected": [
+        1.1216850280761719
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 3.3e-05: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.skewness on x[:len(x) // 2][:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_autoregressive_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        7881.15234375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.95) on x[:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_autoregressive_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        2368.65234375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.85) on x[:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_autoregressive_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        645.99609375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.5) on x[:, None] in single precision"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_autoregressive_1024",
+      "expected": [
+        0.09921354055404663
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 3.6e-06: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.flatness on x[:, None] in single precision"
+    },
+    {
+      "feature": "spectral_entropy",
+      "data": "powers_of_autoregressive_1024",
+      "expected": [
+        0.6509485244750977
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "audioflux's value is 6.7e-07 from the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits: audioflux sums in single precision and adds 1e-16 to each share before its logarithm, which changes the logarithm of a share below about 1e-14"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.entropy(is_norm=True) on x[:, None] in single precision"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_sines_on_and_between_bins_1024",
+      "expected": [
+        3333.956298828125
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.centroid on x[:len(x) // 2][:, None] in single precision"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "magnitudes_of_sines_on_and_between_bins_1024",
+      "arguments": {
+        "mean": 3333.956298828125,
+        "standard_deviation": 3607.25927734375
+      },
+      "expected": [
+        1.8445392847061157
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 3.3e-05: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.skewness on x[:len(x) // 2][:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_sines_on_and_between_bins_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        4866.50390625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.95) on x[:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_sines_on_and_between_bins_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        2024.12109375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.85) on x[:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_sines_on_and_between_bins_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        861.328125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.5) on x[:, None] in single precision"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_sines_on_and_between_bins_1024",
+      "expected": [
+        5.410298763308674e-05
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 3.6e-06: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.flatness on x[:, None] in single precision"
+    },
+    {
+      "feature": "spectral_entropy",
+      "data": "powers_of_sines_on_and_between_bins_1024",
+      "expected": [
+        0.11510147154331207
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "audioflux's value is 1.5e-07 from the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits: audioflux sums in single precision and adds 1e-16 to each share before its logarithm, which changes the logarithm of a share below about 1e-14"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.entropy(is_norm=True) on x[:, None] in single precision"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_harmonic_tone_1024",
+      "expected": [
+        1388.732177734375
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.centroid on x[:len(x) // 2][:, None] in single precision"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "magnitudes_of_harmonic_tone_1024",
+      "arguments": {
+        "mean": 1388.732177734375,
+        "standard_deviation": 2974.045166015625
+      },
+      "expected": [
+        4.707505226135254
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 3.3e-05: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.skewness on x[:len(x) // 2][:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_harmonic_tone_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        1291.9921875
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.95) on x[:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_harmonic_tone_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        645.99609375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.85) on x[:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_harmonic_tone_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        215.33203125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.5) on x[:, None] in single precision"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_harmonic_tone_1024",
+      "expected": [
+        0.0002752135624177754
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 3.6e-06: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.flatness on x[:, None] in single precision"
+    },
+    {
+      "feature": "spectral_entropy",
+      "data": "powers_of_harmonic_tone_1024",
+      "expected": [
+        0.2612849771976471
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "audioflux's value is 1.0e-06 from the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits: audioflux sums in single precision and adds 1e-16 to each share before its logarithm, which changes the logarithm of a share below about 1e-14"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.entropy(is_norm=True) on x[:, None] in single precision"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_noisy_step_1024",
+      "expected": [
+        3974.243408203125
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.centroid on x[:len(x) // 2][:, None] in single precision"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "magnitudes_of_noisy_step_1024",
+      "arguments": {
+        "mean": 3974.243408203125,
+        "standard_deviation": 6255.26513671875
+      },
+      "expected": [
+        1.528625249862671
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 3.3e-05: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.skewness on x[:len(x) // 2][:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_step_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        86.1328125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.95) on x[:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_step_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        43.06640625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.85) on x[:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_step_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.5) on x[:, None] in single precision"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_noisy_step_1024",
+      "expected": [
+        0.0034304873552173376
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 3.6e-06: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.flatness on x[:, None] in single precision"
+    },
+    {
+      "feature": "spectral_entropy",
+      "data": "powers_of_noisy_step_1024",
+      "expected": [
+        0.1383935511112213
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "audioflux's value is 8.8e-07 from the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits: audioflux sums in single precision and adds 1e-16 to each share before its logarithm, which changes the logarithm of a share below about 1e-14"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.entropy(is_norm=True) on x[:, None] in single precision"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_noisy_spike_1024",
+      "expected": [
+        11012.9873046875
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.centroid on x[:len(x) // 2][:, None] in single precision"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "magnitudes_of_noisy_spike_1024",
+      "arguments": {
+        "mean": 11012.9873046875,
+        "standard_deviation": 6304.3935546875
+      },
+      "expected": [
+        -0.012058158405125141
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 3.3e-05: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.skewness on x[:len(x) // 2][:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_spike_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        20801.07421875
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.95) on x[:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_spike_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        18561.62109375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.85) on x[:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_spike_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        11283.3984375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.5) on x[:, None] in single precision"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_noisy_spike_1024",
+      "expected": [
+        0.9122300744056702
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 3.6e-06: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.flatness on x[:, None] in single precision"
+    },
+    {
+      "feature": "spectral_entropy",
+      "data": "powers_of_noisy_spike_1024",
+      "expected": [
+        0.986454427242279
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "audioflux's value is 5.3e-07 from the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits: audioflux sums in single precision and adds 1e-16 to each share before its logarithm, which changes the logarithm of a share below about 1e-14"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.entropy(is_norm=True) on x[:, None] in single precision"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_noise_on_an_offset_of_1e7_1024",
+      "expected": [
+        0.01594390720129013
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.centroid on x[:len(x) // 2][:, None] in single precision"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "magnitudes_of_noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "mean": 0.01594390720129013,
+        "standard_deviation": 15.264913558959961
+      },
+      "expected": [
+        1078.505126953125
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 3.3e-05: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.skewness on x[:len(x) // 2][:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.95) on x[:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.85) on x[:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.5) on x[:, None] in single precision"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_noise_on_an_offset_of_1e7_1024",
+      "expected": [
+        3.285219615266409e-15
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 3.6e-06: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.flatness on x[:, None] in single precision"
+    },
+    {
+      "feature": "spectral_entropy",
+      "data": "powers_of_noise_on_an_offset_of_1e7_1024",
+      "expected": [
+        3.125974075402459e-14
+      ],
+      "tolerance": {
+        "relative": 0.1,
+        "reason": "audioflux's value is 7.6e-02 from the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits: audioflux sums in single precision and adds 1e-16 to each share before its logarithm, which changes the logarithm of a share below about 1e-14"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.entropy(is_norm=True) on x[:, None] in single precision"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_noisy_ramp_1024",
+      "expected": [
+        3822.59228515625
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.centroid on x[:len(x) // 2][:, None] in single precision"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "magnitudes_of_noisy_ramp_1024",
+      "arguments": {
+        "mean": 3822.59228515625,
+        "standard_deviation": 5929.95654296875
+      },
+      "expected": [
+        1.6016219854354858
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 3.3e-05: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.skewness on x[:len(x) // 2][:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_ramp_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        215.33203125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.95) on x[:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_ramp_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        86.1328125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.85) on x[:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_ramp_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.5) on x[:, None] in single precision"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_noisy_ramp_1024",
+      "expected": [
+        0.006552399136126041
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 3.6e-06: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.flatness on x[:, None] in single precision"
+    },
+    {
+      "feature": "spectral_entropy",
+      "data": "powers_of_noisy_ramp_1024",
+      "expected": [
+        0.2177259624004364
+      ],
+      "tolerance": {
+        "relative": 1e-07,
+        "reason": "audioflux's value is 2.4e-08 from the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits: audioflux sums in single precision and adds 1e-16 to each share before its logarithm, which changes the logarithm of a share below about 1e-14"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.entropy(is_norm=True) on x[:, None] in single precision"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_noisy_envelope_1024",
+      "expected": [
+        1520.252197265625
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 1.3e-06: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.centroid on x[:len(x) // 2][:, None] in single precision"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "magnitudes_of_noisy_envelope_1024",
+      "arguments": {
+        "mean": 1520.252197265625,
+        "standard_deviation": 4261.00244140625
+      },
+      "expected": [
+        3.1655945777893066
+      ],
+      "tolerance": {
+        "relative": 0.0001,
+        "reason": "measured at most 3.3e-05: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.skewness on x[:len(x) // 2][:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_envelope_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        129.19921875
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.95) on x[:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_envelope_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        43.06640625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.85) on x[:, None] in single precision"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_envelope_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.rolloff(threshold=0.5) on x[:, None] in single precision"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_noisy_envelope_1024",
+      "expected": [
+        0.00025106585235334933
+      ],
+      "tolerance": {
+        "relative": 1e-05,
+        "reason": "measured at most 3.6e-06: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.flatness on x[:, None] in single precision"
+    },
+    {
+      "feature": "spectral_entropy",
+      "data": "powers_of_noisy_envelope_1024",
+      "expected": [
+        0.17492307722568512
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "audioflux's value is 5.9e-07 from the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits: audioflux sums in single precision and adds 1e-16 to each share before its logarithm, which changes the logarithm of a share below about 1e-14"
+      },
+      "call": "audioflux.Spectral(num=len(x), fre_band_arr=np.arange(len(x)) * 44100 / 1024), set_time_length(1),.entropy(is_norm=True) on x[:, None] in single precision"
+    },
+    {
+      "feature": "flux",
+      "data": "white_noise_1024",
+      "arguments": {
+        "order": 1.0,
+        "filter": 1
+      },
+      "expected": [
+        291.95806884765625
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=np.arange(len(x) // 2) * 44100 / 1024), set_time_length(2),.flux(step=1, p=1, is_positive=True, is_exp=False) on np.column_stack([x[len(x) // 2:], x[:len(x) // 2]]) in single precision, its second element"
+    },
+    {
+      "feature": "flux",
+      "data": "white_noise_1024",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "expected": [
+        32.13162612915039
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=np.arange(len(x) // 2) * 44100 / 1024), set_time_length(2),.flux(step=1, p=2, is_positive=False, is_exp=True) on np.column_stack([x[len(x) // 2:], x[:len(x) // 2]]) in single precision, its second element"
+    },
+    {
+      "feature": "flux",
+      "data": "white_noise_1024",
+      "arguments": {
+        "order": 2.0,
+        "filter": 1
+      },
+      "expected": [
+        22.91073226928711
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=np.arange(len(x) // 2) * 44100 / 1024), set_time_length(2),.flux(step=1, p=2, is_positive=True, is_exp=True) on np.column_stack([x[len(x) // 2:], x[:len(x) // 2]]) in single precision, its second element"
+    },
+    {
+      "feature": "flux",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "order": 1.0,
+        "filter": 1
+      },
+      "expected": [
+        868.803466796875
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=np.arange(len(x) // 2) * 44100 / 1024), set_time_length(2),.flux(step=1, p=1, is_positive=True, is_exp=False) on np.column_stack([x[len(x) // 2:], x[:len(x) // 2]]) in single precision, its second element"
+    },
+    {
+      "feature": "flux",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "expected": [
+        77.72581481933594
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=np.arange(len(x) // 2) * 44100 / 1024), set_time_length(2),.flux(step=1, p=2, is_positive=False, is_exp=True) on np.column_stack([x[len(x) // 2:], x[:len(x) // 2]]) in single precision, its second element"
+    },
+    {
+      "feature": "flux",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "order": 2.0,
+        "filter": 1
+      },
+      "expected": [
+        64.8857192993164
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=np.arange(len(x) // 2) * 44100 / 1024), set_time_length(2),.flux(step=1, p=2, is_positive=True, is_exp=True) on np.column_stack([x[len(x) // 2:], x[:len(x) // 2]]) in single precision, its second element"
+    },
+    {
+      "feature": "flux",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "order": 1.0,
+        "filter": 1
+      },
+      "expected": [
+        176.27957153320312
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=np.arange(len(x) // 2) * 44100 / 1024), set_time_length(2),.flux(step=1, p=1, is_positive=True, is_exp=False) on np.column_stack([x[len(x) // 2:], x[:len(x) // 2]]) in single precision, its second element"
+    },
+    {
+      "feature": "flux",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "expected": [
+        17.982683181762695
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=np.arange(len(x) // 2) * 44100 / 1024), set_time_length(2),.flux(step=1, p=2, is_positive=False, is_exp=True) on np.column_stack([x[len(x) // 2:], x[:len(x) // 2]]) in single precision, its second element"
+    },
+    {
+      "feature": "flux",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "order": 2.0,
+        "filter": 1
+      },
+      "expected": [
+        12.735675811767578
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=np.arange(len(x) // 2) * 44100 / 1024), set_time_length(2),.flux(step=1, p=2, is_positive=True, is_exp=True) on np.column_stack([x[len(x) // 2:], x[:len(x) // 2]]) in single precision, its second element"
+    },
+    {
+      "feature": "flux",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "order": 1.0,
+        "filter": 1
+      },
+      "expected": [
+        414.49261474609375
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=np.arange(len(x) // 2) * 44100 / 1024), set_time_length(2),.flux(step=1, p=1, is_positive=True, is_exp=False) on np.column_stack([x[len(x) // 2:], x[:len(x) // 2]]) in single precision, its second element"
+    },
+    {
+      "feature": "flux",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "expected": [
+        34.94533157348633
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=np.arange(len(x) // 2) * 44100 / 1024), set_time_length(2),.flux(step=1, p=2, is_positive=False, is_exp=True) on np.column_stack([x[len(x) // 2:], x[:len(x) // 2]]) in single precision, its second element"
+    },
+    {
+      "feature": "flux",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "order": 2.0,
+        "filter": 1
+      },
+      "expected": [
+        26.786619186401367
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=np.arange(len(x) // 2) * 44100 / 1024), set_time_length(2),.flux(step=1, p=2, is_positive=True, is_exp=True) on np.column_stack([x[len(x) // 2:], x[:len(x) // 2]]) in single precision, its second element"
+    },
+    {
+      "feature": "flux",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "order": 1.0,
+        "filter": 1
+      },
+      "expected": [
+        3.259035587310791
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=np.arange(len(x) // 2) * 44100 / 1024), set_time_length(2),.flux(step=1, p=1, is_positive=True, is_exp=False) on np.column_stack([x[len(x) // 2:], x[:len(x) // 2]]) in single precision, its second element"
+    },
+    {
+      "feature": "flux",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "expected": [
+        20.104413986206055
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=np.arange(len(x) // 2) * 44100 / 1024), set_time_length(2),.flux(step=1, p=2, is_positive=False, is_exp=True) on np.column_stack([x[len(x) // 2:], x[:len(x) // 2]]) in single precision, its second element"
+    },
+    {
+      "feature": "flux",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "order": 2.0,
+        "filter": 1
+      },
+      "expected": [
+        0.5591035485267639
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=np.arange(len(x) // 2) * 44100 / 1024), set_time_length(2),.flux(step=1, p=2, is_positive=True, is_exp=True) on np.column_stack([x[len(x) // 2:], x[:len(x) // 2]]) in single precision, its second element"
+    },
+    {
+      "feature": "flux",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "order": 2.0,
+        "filter": 0
+      },
+      "expected": [
+        45.43461990356445
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 3.3e-07: audioflux takes its data in single precision and sums in single precision"
+      },
+      "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=np.arange(len(x) // 2) * 44100 / 1024), set_time_length(2),.flux(step=1, p=2, is_positive=False, is_exp=True) on np.column_stack([x[len(x) // 2:], x[:len(x) // 2]]) in single precision, its second element"
+    }
+  ]
+}

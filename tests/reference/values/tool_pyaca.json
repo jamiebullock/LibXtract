@@ -1,0 +1,660 @@
+{
+  "source": {
+    "name": "pyACA",
+    "version": "pyACA 0.3.1, numpy 2.5.5, under Python 3.12.16",
+    "url": "https://github.com/alexanderlerch/pyACA",
+    "licence": "MIT",
+    "how": "each expected value is the result of the call its record gives, on the stored series and arguments of the record; written by tests/reference/generate/tool_pyaca.py",
+    "level": 1
+  },
+  "records": [
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_white_noise_1024",
+      "expected": [
+        10996.728012926627
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "pyACA.FeatureSpectralCentroid(x[:len(x) // 2], 2 * x[-1])"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_white_noise_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        20801.07421875
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.95)[0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_white_noise_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        18561.62109375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.85)[0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_white_noise_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        11412.59765625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.5)[0]"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_white_noise_1024",
+      "expected": [
+        0.5813717711924423
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "pyACA.FeatureSpectralFlatness(x[:, None], 2 * (len(x) - 1) * 44100 / 1024)[0]"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_autoregressive_1024",
+      "expected": [
+        5594.007972650592
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "pyACA.FeatureSpectralCentroid(x[:len(x) // 2], 2 * x[-1])"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_autoregressive_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        7881.15234375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.95)[0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_autoregressive_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        2368.65234375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.85)[0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_autoregressive_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        645.99609375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.5)[0]"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_autoregressive_1024",
+      "expected": [
+        0.09921355069061429
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "pyACA.FeatureSpectralFlatness(x[:, None], 2 * (len(x) - 1) * 44100 / 1024)[0]"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_sines_on_and_between_bins_1024",
+      "expected": [
+        3333.9604372212575
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "pyACA.FeatureSpectralCentroid(x[:len(x) // 2], 2 * x[-1])"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_sines_on_and_between_bins_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        4866.50390625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.95)[0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_sines_on_and_between_bins_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        2024.12109375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.85)[0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_sines_on_and_between_bins_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        861.328125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.5)[0]"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_sines_on_and_between_bins_1024",
+      "expected": [
+        5.410279473409891e-05
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "pyACA.FeatureSpectralFlatness(x[:, None], 2 * (len(x) - 1) * 44100 / 1024)[0]"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_harmonic_tone_1024",
+      "expected": [
+        1388.7323817004058
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "pyACA.FeatureSpectralCentroid(x[:len(x) // 2], 2 * x[-1])"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_harmonic_tone_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        1291.9921875
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.95)[0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_harmonic_tone_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        645.99609375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.85)[0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_harmonic_tone_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        215.33203125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.5)[0]"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_harmonic_tone_1024",
+      "expected": [
+        0.0002752133703052732
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "pyACA.FeatureSpectralFlatness(x[:, None], 2 * (len(x) - 1) * 44100 / 1024)[0]"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_noisy_step_1024",
+      "expected": [
+        3974.242297689433
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "pyACA.FeatureSpectralCentroid(x[:len(x) // 2], 2 * x[-1])"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_step_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        86.1328125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.95)[0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_step_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        43.06640625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.85)[0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_step_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.5)[0]"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_noisy_step_1024",
+      "expected": [
+        0.003430486568330433
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "pyACA.FeatureSpectralFlatness(x[:, None], 2 * (len(x) - 1) * 44100 / 1024)[0]"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_noisy_spike_1024",
+      "expected": [
+        11012.980985614944
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "pyACA.FeatureSpectralCentroid(x[:len(x) // 2], 2 * x[-1])"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_spike_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        20801.07421875
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.95)[0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_spike_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        18561.62109375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.85)[0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_spike_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        11283.3984375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.5)[0]"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_noisy_spike_1024",
+      "expected": [
+        0.9122302807553186
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "pyACA.FeatureSpectralFlatness(x[:, None], 2 * (len(x) - 1) * 44100 / 1024)[0]"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_noise_on_an_offset_of_1e7_1024",
+      "expected": [
+        0.01594388701626416
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "pyACA.FeatureSpectralCentroid(x[:len(x) // 2], 2 * x[-1])"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.95)[0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.85)[0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.5)[0]"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_noise_on_an_offset_of_1e7_1024",
+      "expected": [
+        3.2852193772348487e-15
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "pyACA.FeatureSpectralFlatness(x[:, None], 2 * (len(x) - 1) * 44100 / 1024)[0]"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_noisy_ramp_1024",
+      "expected": [
+        3822.5907255566676
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "pyACA.FeatureSpectralCentroid(x[:len(x) // 2], 2 * x[-1])"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_ramp_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        215.33203125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.95)[0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_ramp_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        86.1328125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.85)[0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_ramp_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.5)[0]"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_noisy_ramp_1024",
+      "expected": [
+        0.006552399362075216
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "pyACA.FeatureSpectralFlatness(x[:, None], 2 * (len(x) - 1) * 44100 / 1024)[0]"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_noisy_envelope_1024",
+      "expected": [
+        1520.250630462691
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "pyACA.FeatureSpectralCentroid(x[:len(x) // 2], 2 * x[-1])"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_envelope_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        129.19921875
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.95)[0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_envelope_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        43.06640625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.85)[0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_envelope_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "measured 0 on macOS and on Linux: a frequency of the bins, chosen by a running sum of the powers that reaches the same bin"
+      },
+      "call": "pyACA.FeatureSpectralRolloff(x[:, None], 2 * (len(x) - 1) * 44100 / 1024, kappa=0.5)[0]"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_noisy_envelope_1024",
+      "expected": [
+        0.0002510656319328893
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "pyACA.FeatureSpectralFlatness(x[:, None], 2 * (len(x) - 1) * 44100 / 1024)[0]"
+    }
+  ]
+}

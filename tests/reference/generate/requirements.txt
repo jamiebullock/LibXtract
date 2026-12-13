@@ -16,3 +16,8 @@ mahotas==1.4.19
 pandas==3.1.2
 statsmodels==0.15.0
 spectrum==0.10.0
+tsfel==0.3.0
+pyACA==0.3.1
+audioflux==0.1.9
+essentia==2.1b6.dev1389
+aubio @ git+https://github.com/aubio/aubio@ad5cf975aed08cc4562dd008cf9f83b12b82ffb8
