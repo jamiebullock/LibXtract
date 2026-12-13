@@ -4689,9 +4689,8 @@ UTEST(scalar, spectral_entropy_of_a_single_bin_is_0)
     ASSERT_EQ(result, 0.0);
 }
 
-UTEST(scalar, spectral_entropy_of_a_single_bin_at_any_level_is_at_least_0)
+UTEST(scalar, spectral_entropy_of_a_single_bin_at_any_level_is_0)
 {
-    /* log(t) - t log(t) / t rounds below 0 at some levels */
     double data[8] = {0.0};
     double result;
     int level;
@@ -4700,9 +4699,28 @@ UTEST(scalar, spectral_entropy_of_a_single_bin_at_any_level_is_at_least_0)
     {
         data[3] = 0.001 * level;
         ASSERT_EQ(xtract_spectral_entropy(NULL, data, 8, NULL, &result), XTRACT_SUCCESS);
-        ASSERT_GE(result, 0.0);
-        ASSERT_LT(result, 1e-12);
+        ASSERT_EQ(result, 0.0);
     }
+}
+
+UTEST(scalar, spectral_entropy_of_one_bin_far_above_the_rest_has_every_digit)
+{
+    /* -sum p ln p / ln 4 with p = (2^40, 1, 1, 1) / (2^40 + 3), evaluated to
+     * 50 digits */
+    double data[4] = {0x1p40, 1.0, 1.0, 1.0};
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_spectral_entropy(NULL, data, 4, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 5.6537867350168002e-11, 4 * DBL_EPSILON);
+}
+
+UTEST(scalar, spectral_entropy_of_bins_too_small_to_share_with_the_largest_is_0)
+{
+    double data[3] = {1e300, 1e-300, 0.0};
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_spectral_entropy(NULL, data, 3, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
 }
 
 UTEST(scalar, spectral_entropy_of_two_equal_bins_among_four_is_a_half)

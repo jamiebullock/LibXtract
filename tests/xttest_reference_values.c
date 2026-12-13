@@ -30565,15 +30565,15 @@ static const double expected_lean_spectral_entropy_7[1] = {0.94320653960670575};
 static const double expected_lean_spectral_entropy_8[1] = {0.94320653960670575};
 
 static const xttest_reference_record records_lean_spectral_entropy[9] = {
-    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_positive_64_seed_22, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_entropy_0, .prefix_count = 1}, .tolerance = 6.1100000000000003e-15},
-    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_constant_64, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_spectral_entropy_1, .prefix_count = 1}, .tolerance = 2.45e-15},
-    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_eight_powers_two_of_0, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_entropy_2, .prefix_count = 1}, .tolerance = 2.3400000000000002e-15},
-    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_six_equal_powers, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_entropy_3, .prefix_count = 1}, .tolerance = 1.6699999999999999e-15},
-    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_two_powers, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_entropy_4, .prefix_count = 1}, .tolerance = 3.2199999999999999e-15},
-    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_positive_256_seed_8, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_entropy_5, .prefix_count = 1}, .tolerance = 1.43e-14},
+    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_positive_64_seed_22, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_entropy_0, .prefix_count = 1}, .tolerance = 3.2199999999999999e-15},
+    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_constant_64, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_spectral_entropy_1, .prefix_count = 1}, .tolerance = 1.3400000000000001e-15},
+    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_eight_powers_two_of_0, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_entropy_2, .prefix_count = 1}, .tolerance = 1.8899999999999999e-15},
+    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_six_equal_powers, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_entropy_3, .prefix_count = 1}, .tolerance = 1.3400000000000001e-15},
+    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_two_powers, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_entropy_4, .prefix_count = 1}, .tolerance = 1.7800000000000001e-15},
+    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_positive_256_seed_8, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_entropy_5, .prefix_count = 1}, .tolerance = 6.8900000000000003e-15},
     {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_eight_powers_one_above_0, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_entropy_6, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_positive_64_seed_22_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_entropy_7, .prefix_count = 1}, .tolerance = 2.9800000000000003e-14},
-    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_positive_64_seed_22_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_entropy_8, .prefix_count = 1}, .tolerance = 2.1300000000000001e-14},
+    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_positive_64_seed_22_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_entropy_7, .prefix_count = 1}, .tolerance = 3.2199999999999999e-15},
+    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_positive_64_seed_22_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_entropy_8, .prefix_count = 1}, .tolerance = 3.2199999999999999e-15},
 };
 
 static const xttest_reference_source source_lean_spectral_entropy = {.id = "lean_spectral_entropy", .name = "Theorems about the definitions of the spectral entropy, checked by Lean", .level = 3, .record_count = 9, .records = records_lean_spectral_entropy};
