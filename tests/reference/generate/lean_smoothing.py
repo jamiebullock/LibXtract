@@ -117,19 +117,21 @@ def state(out, feature, series, xs, setting, values, roundings, reason, name, fo
         out.vector(*record, f"{definition}_cast _ _", *rest, **form)
 
 
-def averages_of(xs, weight):
+def averages_of(xs, weight, of_xs=None):
     """The averages of the recursion and the most that the library's is
-    from each. A step rounds the difference from the average before it,
-    its product with the weight and the sum, and carries what the average
-    before it is moved by with the factor 1 - weight."""
+    from each, where the library's value of each element is within the one
+    of `of_xs` at its place of it, or exact. A step rounds the difference
+    from the average before it, its product with the weight and the sum,
+    and carries what the average before it is moved by with the factor
+    1 - weight."""
     by_weight, kept = abs(weight.fraction()), abs(1 - weight.fraction())
     averages = [xs[0]]
     errors = [Fraction(0)]
-    for x in xs[1:]:
+    for x, of_x in zip(xs[1:], of_xs[1:] if of_xs else [Fraction(0)] * len(xs)):
         difference = x - averages[-1]
         product = weight * difference
         average = averages[-1] + product
-        of_difference = rounding(difference, errors[-1])
+        of_difference = of_x + rounding(difference, errors[-1] + of_x)
         of_product = rounding(product, by_weight * (errors[-1] + of_difference))
         moved = kept * errors[-1] + by_weight * of_difference + of_product
         errors.append(coarser(moved + rounding(average, moved)))
@@ -154,21 +156,25 @@ def average(out, series, xs, weight, name=None, **form):
 
 
 def variance(out, series, xs, weight, name=None, **form):
-    """Adds the record of the weighted variance of the series. The variance
-    takes the difference from the average, whose rounding it takes with it,
-    and carries its own with the factor 1 - weight."""
-    averages, errors = averages_of(xs, weight)
+    """Adds the record of the weighted variance of the series. The library
+    runs the recursion on each value's difference from the first, rounded,
+    which leaves the variance unchanged. The variance takes the difference
+    from the average, whose rounding it takes with it, and carries its own
+    with the factor 1 - weight."""
+    shifted = [x - xs[0] for x in xs]
+    of_shifted = [rounding(y, Fraction(0)) for y in shifted]
+    averages, errors = averages_of(shifted, weight, of_shifted)
     by_weight, kept = abs(weight.fraction()), abs(1 - weight.fraction())
     of_kept = rounding(1 - weight, Fraction(0))
     spreads = [Dyadic(0)]
     spread_errors = [Fraction(0)]
-    for x, before, error in zip(xs[1:], averages, errors):
-        difference = x - before
+    for y, of_y, before, error in zip(shifted[1:], of_shifted[1:], averages, errors):
+        difference = y - before
         product = weight * difference
         term = product * difference
         total = spreads[-1] + term
         spread = (1 - weight) * total
-        of_difference = error + rounding(difference, error)
+        of_difference = error + of_y + rounding(difference, error + of_y)
         moved = by_weight * of_difference
         of_product = moved + rounding(product, moved)
         moved = product.above() * of_difference + difference.above() * of_product + of_product * of_difference
@@ -184,8 +190,9 @@ def variance(out, series, xs, weight, name=None, **form):
         step, which a series of one value has none of."""
         if len(xs) > 1:
             yield 1 - weight
-        for x, before, spread in zip(xs[1:], averages, spreads):
-            difference = x - before
+        yield from shifted
+        for y, before, spread in zip(shifted[1:], averages, spreads):
+            difference = y - before
             yield difference
             yield weight * difference
             yield weight * difference * difference
@@ -201,8 +208,9 @@ def variance(out, series, xs, weight, name=None, **form):
         reason = "every difference from the average is zero, so every result is a product with zero"
     else:
         reason = (
-            "a step rounds the difference from the average, whose own rounding it takes with it, the two "
-            "products of its square with the weight, the sum, one less the weight and the last product, and "
+            "a step rounds the value's difference from the first value and then from the average, whose own "
+            "rounding it takes with it, the two products of the square of that difference with the weight, the "
+            "sum, one less the weight and the last product, and "
             "carries the rounding of the variance before it with the factor 1 - w; the bound that this gives "
             f"from the exact values is at most {rounded_up(bound)} roundings of the largest result"
         )

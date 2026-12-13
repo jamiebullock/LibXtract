@@ -3316,8 +3316,8 @@
         7.098215182770961
       ],
       "tolerance": {
-        "relative": 6.56e-15,
-        "reason": "59 roundings, each within 2^-53 relatively: a step rounds the difference from the average, whose own rounding it takes with it, the two products of its square with the weight, the sum, one less the weight and the last product, and carries the rounding of the variance before it with the factor 1 - w; the bound that this gives from the exact values is at most 57.3 roundings of the largest result; and the expected value"
+        "relative": 4.33e-15,
+        "reason": "39 roundings, each within 2^-53 relatively: a step rounds the value's difference from the first value and then from the average, whose own rounding it takes with it, the two products of the square of that difference with the weight, the sum, one less the weight and the last product, and carries the rounding of the variance before it with the factor 1 - w; the bound that this gives from the exact values is at most 38.0 roundings of the largest result; and the expected value"
       },
       "call": "theorem XtractSpec.Records.ewma_variance_positive_1024_seed_1"
     },
@@ -4355,8 +4355,8 @@
         30.649114519721973
       ],
       "tolerance": {
-        "relative": 3.78e-15,
-        "reason": "34 roundings, each within 2^-53 relatively: a step rounds the difference from the average, whose own rounding it takes with it, the two products of its square with the weight, the sum, one less the weight and the last product, and carries the rounding of the variance before it with the factor 1 - w; the bound that this gives from the exact values is at most 32.3 roundings of the largest result; and the expected value"
+        "relative": 5e-15,
+        "reason": "45 roundings, each within 2^-53 relatively: a step rounds the value's difference from the first value and then from the average, whose own rounding it takes with it, the two products of the square of that difference with the weight, the sum, one less the weight and the last product, and carries the rounding of the variance before it with the factor 1 - w; the bound that this gives from the exact values is at most 43.9 roundings of the largest result; and the expected value"
       },
       "call": "theorem XtractSpec.Records.ewma_variance_signed_1024_seed_2"
     },
@@ -4406,8 +4406,8 @@
         "times": 4294967296.0
       },
       "tolerance": {
-        "relative": 6.56e-15,
-        "reason": "59 roundings, each within 2^-53 relatively: a step rounds the difference from the average, whose own rounding it takes with it, the two products of its square with the weight, the sum, one less the weight and the last product, and carries the rounding of the variance before it with the factor 1 - w; the bound that this gives from the exact values is at most 57.3 roundings of the largest result; and the expected value"
+        "relative": 4.33e-15,
+        "reason": "39 roundings, each within 2^-53 relatively: a step rounds the value's difference from the first value and then from the average, whose own rounding it takes with it, the two products of the square of that difference with the weight, the sum, one less the weight and the last product, and carries the rounding of the variance before it with the factor 1 - w; the bound that this gives from the exact values is at most 38.0 roundings of the largest result; and the expected value"
       },
       "call": "theorem XtractSpec.Records.ewma_variance_positive_1024_seed_1_times_65536"
     },
@@ -4422,8 +4422,8 @@
         "times": 2.3283064365386963e-10
       },
       "tolerance": {
-        "relative": 6.56e-15,
-        "reason": "59 roundings, each within 2^-53 relatively: a step rounds the difference from the average, whose own rounding it takes with it, the two products of its square with the weight, the sum, one less the weight and the last product, and carries the rounding of the variance before it with the factor 1 - w; the bound that this gives from the exact values is at most 57.3 roundings of the largest result; and the expected value"
+        "relative": 4.33e-15,
+        "reason": "39 roundings, each within 2^-53 relatively: a step rounds the value's difference from the first value and then from the average, whose own rounding it takes with it, the two products of the square of that difference with the weight, the sum, one less the weight and the last product, and carries the rounding of the variance before it with the factor 1 - w; the bound that this gives from the exact values is at most 38.0 roundings of the largest result; and the expected value"
       },
       "call": "theorem XtractSpec.Records.ewma_variance_positive_1024_seed_1_over_65536"
     },
@@ -4477,8 +4477,8 @@
         0.09624073114254203
       ],
       "tolerance": {
-        "relative": 6.67e-15,
-        "reason": "60 roundings, each within 2^-53 relatively: a step rounds the difference from the average, whose own rounding it takes with it, the two products of its square with the weight, the sum, one less the weight and the last product, and carries the rounding of the variance before it with the factor 1 - w; the bound that this gives from the exact values is at most 58.3 roundings of the largest result; and the expected value"
+        "relative": 4.89e-15,
+        "reason": "44 roundings, each within 2^-53 relatively: a step rounds the value's difference from the first value and then from the average, whose own rounding it takes with it, the two products of the square of that difference with the weight, the sum, one less the weight and the last product, and carries the rounding of the variance before it with the factor 1 - w; the bound that this gives from the exact values is at most 42.1 roundings of the largest result; and the expected value"
       },
       "call": "theorem XtractSpec.Records.ewma_variance_tenths_to_smooth_cycle"
     },

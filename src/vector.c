@@ -1146,18 +1146,21 @@ int xtract_ewma_average(xtract_context *ctx, const double *data, const ptrdiff_t
 
 int xtract_ewma_variance(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    double alpha, mean, delta;
+    double alpha, delta;
+    double mean_from_first = 0.0;
     ptrdiff_t n;
 
     if (N < 1 || !ewma_alpha(argv, &alpha))
         return XTRACT_ARGUMENT_ERROR;
 
-    mean = data[0];
+    /* The recursion runs on each element's difference from the first: the
+     * variance is the same, and the average is rounded at the size of the
+     * differences, which may be far smaller than the values */
     result[0] = 0.0;
     for (n = 1; n < N; n++)
     {
-        delta = data[n] - mean;
-        mean += alpha * delta;
+        delta = data[n] - data[0] - mean_from_first;
+        mean_from_first += alpha * delta;
         result[n] = (1.0 - alpha) * (result[n - 1] + alpha * delta * delta);
     }
 
