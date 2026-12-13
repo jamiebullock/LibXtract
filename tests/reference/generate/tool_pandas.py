@@ -24,6 +24,8 @@ MOVING = [("moving_sum", "sum"), ("moving_average", "mean"), ("moving_variance",
           ("moving_standard_deviation", "std"), ("moving_max", "max"), ("moving_min", "min")]
 # The features whose window is at least 2
 TWO_OR_MORE = {"moving_variance", "moving_standard_deviation"}
+# The features whose every element is an element of the data
+SELECTIONS = {"moving_max", "moving_min"}
 
 
 EXACT_HOW = "computed in decimal arithmetic to 60 digits"
@@ -96,6 +98,8 @@ def main():
                     continue
                 result = getattr(series.rolling(window), method)().to_numpy()[window - 1:]
                 limits = ()
+                if feature in SELECTIONS:
+                    limits = (tools.EXACT, "elements of the data")
                 if feature in TWO_OR_MORE:
                     exact = exact_moving_variance(x, window, feature == "moving_standard_deviation")
                     limits = tolerance(result, exact, f"{feature.replace('_', ' ')} of the series", MOVING_CAUSE)

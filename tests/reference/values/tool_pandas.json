@@ -15482,8 +15482,8 @@
         1.1358695269233945
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(1).max().to_numpy()[0:]"
     },
@@ -16519,8 +16519,8 @@
         1.1358695269233945
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(2).max().to_numpy()[1:]"
     },
@@ -17553,8 +17553,8 @@
         1.1358695269233945
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(5).max().to_numpy()[4:]"
     },
@@ -18560,8 +18560,8 @@
         1.4786684471208307
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(32).max().to_numpy()[31:]"
     },
@@ -19598,8 +19598,8 @@
         1.1358695269233945
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(1).min().to_numpy()[0:]"
     },
@@ -20635,8 +20635,8 @@
         -1.2383542320490197
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(2).min().to_numpy()[1:]"
     },
@@ -21669,8 +21669,8 @@
         -1.2383542320490197
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(5).min().to_numpy()[4:]"
     },
@@ -22676,8 +22676,8 @@
         -1.8317313196348226
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(32).min().to_numpy()[31:]"
     },
@@ -42433,8 +42433,8 @@
         0.7747205869374032
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(1).max().to_numpy()[0:]"
     },
@@ -43470,8 +43470,8 @@
         0.7747205869374032
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(2).max().to_numpy()[1:]"
     },
@@ -44504,8 +44504,8 @@
         1.6459148044677177
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(5).max().to_numpy()[4:]"
     },
@@ -45511,8 +45511,8 @@
         1.6459148044677177
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(32).max().to_numpy()[31:]"
     },
@@ -46549,8 +46549,8 @@
         0.7747205869374032
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(1).min().to_numpy()[0:]"
     },
@@ -47586,8 +47586,8 @@
         -0.36363829221454996
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(2).min().to_numpy()[1:]"
     },
@@ -48620,8 +48620,8 @@
         -0.9238575099608983
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(5).min().to_numpy()[4:]"
     },
@@ -49627,8 +49627,8 @@
         -4.832469959376457
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(32).min().to_numpy()[31:]"
     },
@@ -69384,8 +69384,8 @@
         0.869289061044566
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(1).max().to_numpy()[0:]"
     },
@@ -70421,8 +70421,8 @@
         0.869289061044566
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(2).max().to_numpy()[1:]"
     },
@@ -71455,8 +71455,8 @@
         0.869289061044566
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(5).max().to_numpy()[4:]"
     },
@@ -72462,8 +72462,8 @@
         0.869289061044566
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(32).max().to_numpy()[31:]"
     },
@@ -73500,8 +73500,8 @@
         0.869289061044566
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(1).min().to_numpy()[0:]"
     },
@@ -74537,8 +74537,8 @@
         0.4348889080376176
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(2).min().to_numpy()[1:]"
     },
@@ -75571,8 +75571,8 @@
         -0.6618360636384695
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(5).min().to_numpy()[4:]"
     },
@@ -76578,8 +76578,8 @@
         -1.4542875886658704
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(32).min().to_numpy()[31:]"
     },
@@ -96335,8 +96335,8 @@
         0.8729783801192363
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(1).max().to_numpy()[0:]"
     },
@@ -97372,8 +97372,8 @@
         0.8815580841795492
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(2).max().to_numpy()[1:]"
     },
@@ -98406,8 +98406,8 @@
         0.8832421649220622
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(5).max().to_numpy()[4:]"
     },
@@ -99413,8 +99413,8 @@
         1.5862780856565692
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(32).max().to_numpy()[31:]"
     },
@@ -100451,8 +100451,8 @@
         0.8729783801192363
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(1).min().to_numpy()[0:]"
     },
@@ -101488,8 +101488,8 @@
         0.8729783801192363
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(2).min().to_numpy()[1:]"
     },
@@ -102522,8 +102522,8 @@
         0.8721890865598764
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(5).min().to_numpy()[4:]"
     },
@@ -103529,8 +103529,8 @@
         0.8721890865598764
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(32).min().to_numpy()[31:]"
     },
@@ -123286,8 +123286,8 @@
         0.9508784774519663
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(1).max().to_numpy()[0:]"
     },
@@ -124323,8 +124323,8 @@
         0.9789460619221914
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(2).max().to_numpy()[1:]"
     },
@@ -125357,8 +125357,8 @@
         1.030711407712268
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(5).max().to_numpy()[4:]"
     },
@@ -126364,8 +126364,8 @@
         1.1230333169956874
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(32).max().to_numpy()[31:]"
     },
@@ -127402,8 +127402,8 @@
         0.9508784774519663
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(1).min().to_numpy()[0:]"
     },
@@ -128439,8 +128439,8 @@
         0.9508784774519663
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(2).min().to_numpy()[1:]"
     },
@@ -129473,8 +129473,8 @@
         0.9508784774519663
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(5).min().to_numpy()[4:]"
     },
@@ -130480,8 +130480,8 @@
         0.9099849701759236
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(32).min().to_numpy()[31:]"
     },
@@ -150237,8 +150237,8 @@
         -0.026806630128234758
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(1).max().to_numpy()[0:]"
     },
@@ -151274,8 +151274,8 @@
         -0.00492696731529401
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(2).max().to_numpy()[1:]"
     },
@@ -152308,8 +152308,8 @@
         0.01703685364798843
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(5).max().to_numpy()[4:]"
     },
@@ -153315,8 +153315,8 @@
         0.01703685364798843
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(32).max().to_numpy()[31:]"
     },
@@ -154353,8 +154353,8 @@
         -0.026806630128234758
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(1).min().to_numpy()[0:]"
     },
@@ -155390,8 +155390,8 @@
         -0.026806630128234758
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(2).min().to_numpy()[1:]"
     },
@@ -156424,8 +156424,8 @@
         -0.026806630128234758
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(5).min().to_numpy()[4:]"
     },
@@ -157431,8 +157431,8 @@
         -0.026806630128234758
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(32).min().to_numpy()[31:]"
     },
@@ -177188,8 +177188,8 @@
         10000000.270376712
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(1).max().to_numpy()[0:]"
     },
@@ -178225,8 +178225,8 @@
         10000000.326736428
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(2).max().to_numpy()[1:]"
     },
@@ -179259,8 +179259,8 @@
         10000000.326736428
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(5).max().to_numpy()[4:]"
     },
@@ -180266,8 +180266,8 @@
         10000001.928153135
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(32).max().to_numpy()[31:]"
     },
@@ -181304,8 +181304,8 @@
         10000000.270376712
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(1).min().to_numpy()[0:]"
     },
@@ -182341,8 +182341,8 @@
         10000000.270376712
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(2).min().to_numpy()[1:]"
     },
@@ -183375,8 +183375,8 @@
         9999999.349993879
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(5).min().to_numpy()[4:]"
     },
@@ -184382,8 +184382,8 @@
         9999997.610852163
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(32).min().to_numpy()[31:]"
     },
@@ -204139,8 +204139,8 @@
         2.9628247409060777
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(1).max().to_numpy()[0:]"
     },
@@ -205176,8 +205176,8 @@
         2.9843534871914987
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(2).max().to_numpy()[1:]"
     },
@@ -206210,8 +206210,8 @@
         2.999998446082979
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(5).max().to_numpy()[4:]"
     },
@@ -207217,8 +207217,8 @@
         3.1463920423978022
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(32).max().to_numpy()[31:]"
     },
@@ -208255,8 +208255,8 @@
         2.9628247409060777
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(1).min().to_numpy()[0:]"
     },
@@ -209292,8 +209292,8 @@
         2.9628247409060777
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(2).min().to_numpy()[1:]"
     },
@@ -210326,8 +210326,8 @@
         2.865872000903401
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(5).min().to_numpy()[4:]"
     },
@@ -211333,8 +211333,8 @@
         2.698170110815973
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(32).min().to_numpy()[31:]"
     },
@@ -231090,8 +231090,8 @@
         0.009819247303811552
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(1).max().to_numpy()[0:]"
     },
@@ -232127,8 +232127,8 @@
         0.009850246784252776
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(2).max().to_numpy()[1:]"
     },
@@ -233161,8 +233161,8 @@
         0.010128178567114805
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(5).max().to_numpy()[4:]"
     },
@@ -234168,8 +234168,8 @@
         0.012019572627129478
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(32).max().to_numpy()[31:]"
     },
@@ -235206,8 +235206,8 @@
         0.009819247303811552
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(1).min().to_numpy()[0:]"
     },
@@ -236243,8 +236243,8 @@
         0.009819247303811552
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(2).min().to_numpy()[1:]"
     },
@@ -237277,8 +237277,8 @@
         0.009819247303811552
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(5).min().to_numpy()[4:]"
     },
@@ -238284,8 +238284,8 @@
         0.009819247303811552
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 0.0,
+        "reason": "elements of the data"
       },
       "call": "pd.Series(x).rolling(32).min().to_numpy()[31:]"
     },
