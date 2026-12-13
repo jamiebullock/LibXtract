@@ -4407,6 +4407,35 @@ UTEST(scalar, hjorth_activity_is_the_population_variance)
     CHECK_REL(result, 2.0, EPSILON);
 }
 
+UTEST(scalar, hjorth_parameters_of_a_series_with_a_large_mean_are_those_of_its_deviations)
+{
+    double data[8];
+    double activity, mobility, complexity;
+    int i;
+
+    for (i = 0; i < 8; i++)
+        data[i] = 1.0e7 + (i % 4) - 1.5;
+
+    ASSERT_EQ(xtract_hjorth_activity(NULL, data, 8, NULL, &activity), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_hjorth_mobility(NULL, data, 8, NULL, &mobility), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_hjorth_complexity(NULL, data, 8, NULL, &complexity), XTRACT_SUCCESS);
+    ASSERT_EQ(activity, 1.25);
+    CHECK_REL(mobility, sqrt(384.0 / 245.0), 4.0 * DBL_EPSILON);
+    CHECK_REL(complexity, sqrt(49.0 / 18.0) / sqrt(384.0 / 245.0), 4.0 * DBL_EPSILON);
+}
+
+UTEST(scalar, hjorth_activity_of_equal_values_whose_sum_rounds_is_0_and_mobility_has_no_result)
+{
+    double data[3] = {0.1, 0.1, 0.1};
+    double activity = -1.0;
+    double mobility = -1.0;
+
+    ASSERT_EQ(xtract_hjorth_activity(NULL, data, 3, NULL, &activity), XTRACT_SUCCESS);
+    ASSERT_EQ(activity, 0.0);
+    ASSERT_EQ(xtract_hjorth_mobility(NULL, data, 3, NULL, &mobility), XTRACT_NO_RESULT);
+    ASSERT_EQ(mobility, 0.0);
+}
+
 UTEST(scalar, hjorth_parameters_of_a_geometric_series_match_the_definitions)
 {
     double data[5] = {1.0, 2.0, 4.0, 8.0, 16.0};
