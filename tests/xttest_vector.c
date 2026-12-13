@@ -4589,7 +4589,27 @@ UTEST(vector, ewma_variance_of_a_series_with_a_large_offset_is_that_of_its_devia
     ASSERT_EQ(xtract_ewma_variance(NULL, deviations, 32, &alpha, expected), XTRACT_SUCCESS);
     ASSERT_EQ(xtract_ewma_variance(NULL, offset, 32, &alpha, result), XTRACT_SUCCESS);
     for (i = 0; i < 32; i++)
-        ASSERT_EQ(result[i], expected[i]);
+        CHECK_REL(result[i], expected[i], 8 * DBL_EPSILON);
+}
+
+UTEST(vector, ewma_variance_after_a_distant_first_value_keeps_the_variation_of_the_rest)
+{
+    double distant[256];
+    double near[256];
+    double expected[256];
+    double result[256];
+    double alpha = 0.5;
+    int i;
+
+    distant[0] = 0x1p54;
+    near[0] = 0.0;
+    for (i = 1; i < 256; i++)
+        distant[i] = near[i] = (double)((i - 1) % 2);
+
+    ASSERT_EQ(xtract_ewma_variance(NULL, near, 256, &alpha, expected), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_ewma_variance(NULL, distant, 256, &alpha, result), XTRACT_SUCCESS);
+    for (i = 224; i < 256; i++)
+        CHECK_REL(result[i], expected[i], 8 * DBL_EPSILON);
 }
 
 UTEST(vector, ewma_variance_with_an_alpha_of_1_is_exactly_zero)
