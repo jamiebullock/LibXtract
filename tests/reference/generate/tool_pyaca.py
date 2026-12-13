@@ -46,7 +46,7 @@ def main():
                     f"kappa={threshold / 100:g})[0]", tools.EXACT, ROLLOFF_REASON,
                     arguments={"bin_spacing": BIN_SPACING, "threshold": threshold})
         out.add("flatness", stored.powers_name(name), pyACA.FeatureSpectralFlatness(powers[:, None], rate)[0],
-                f"pyACA.FeatureSpectralFlatness(x[:, None], {stored.SAMPLE_RATE:g})[0]")
+                f"pyACA.FeatureSpectralFlatness(x[:, None], 2 * (len(x) - 1) * {stored.SAMPLE_RATE:g} / {stored.N})[0]")
     out.write()
 
 
