@@ -816,10 +816,12 @@ static const xtract_argument_descriptor_t arguments_subbands[] = {
 static const char *const authors_mel_spectrogram_0[] = {"Davis", "Mermelstein"};
 static const char *const authors_mel_spectrogram_1[] = {"Rabiner", "Juang"};
 static const char *const authors_mel_spectrogram_2[] = {"Young", "Evermann", "Gales", "Hain", "Kershaw", "Liu", "Moore", "Odell", "Ollason", "Povey", "Valtchev", "Woodland"};
+static const char *const authors_mel_spectrogram_3[] = {"Ganchev", "Fakotakis", "Kokkinakis"};
 static const xtract_source_t sources_mel_spectrogram[] = {
     {XTRACT_SOURCE_ORIGIN, 2, authors_mel_spectrogram_0, 1980, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "equation 1 and figure 1", "doi:10.1109/TASSP.1980.1163420"},
     {XTRACT_SOURCE_FORMULATION, 2, authors_mel_spectrogram_1, 1993, "Fundamentals of speech recognition", "PTR Prentice Hall", "section 4.5.6, equation 4.90", NULL},
     {XTRACT_SOURCE_FORMULATION, 12, authors_mel_spectrogram_2, 2009, "The HTK book, for HTK version 3.4", "Cambridge University Engineering Department", "section 5.4, equation 5.13", NULL},
+    {XTRACT_SOURCE_FORMULATION, 3, authors_mel_spectrogram_3, 2005, "Comparative evaluation of various MFCC implementations on the speaker verification task", NULL, "section 2.3, equations 17 and 18", NULL},
 };
 static const xtract_argument_descriptor_t arguments_mel_spectrogram[] = {
     {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder = &builder_init_mfcc},
@@ -2218,7 +2220,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "mel_spectrogram",
         .title = "Mel Spectrogram",
         .description = "Extract log mel energies from a spectrum",
-        .source_count = 3,
+        .source_count = 4,
         .sources = sources_mel_spectrogram,
         .validation_level = 3,
         .tags = XTRACT_TAG_SOUND,
