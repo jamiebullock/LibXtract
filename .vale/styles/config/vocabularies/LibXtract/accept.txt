@@ -35,6 +35,7 @@ Kaspar
 Kokkinakis
 Krimphoff
 Larson
+librosa
 Maddox
 Maenpaa
 Makhoul

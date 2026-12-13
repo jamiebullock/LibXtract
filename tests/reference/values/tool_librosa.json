@@ -1,0 +1,876 @@
+{
+  "source": {
+    "name": "librosa",
+    "version": "librosa 1.0.1, numpy 2.5.5, under Python 3.12.16",
+    "url": "https://librosa.org",
+    "licence": "ISC",
+    "how": "each expected value is the result of the call its record gives, on the stored series and arguments of the record; written by tests/reference/generate/tool_librosa.py",
+    "level": 1
+  },
+  "records": [
+    {
+      "feature": "rms_amplitude",
+      "data": "white_noise_1024",
+      "expected": [
+        1.0220093070957252
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.rms(y=x, frame_length=len(x), hop_length=len(x), center=False, dtype=np.float64)[0, 0]"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_white_noise_1024",
+      "expected": [
+        10996.728012926626
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_centroid(S=x[:len(x) // 2, None], freq=x[len(x) // 2:])[0, 0]"
+    },
+    {
+      "feature": "spectral_mean",
+      "data": "magnitudes_of_white_noise_1024",
+      "expected": [
+        10996.728012926626
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_centroid(S=x[:len(x) // 2, None], freq=x[len(x) // 2:])[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_white_noise_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        20801.07421875
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.95)[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_white_noise_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        18561.62109375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.85)[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_white_noise_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        11412.59765625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.5)[0, 0]"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_white_noise_1024",
+      "expected": [
+        0.5813717711924423
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_flatness(S=x[:, None], power=1.0, amin=1e-300)[0, 0]"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "autoregressive_1024",
+      "expected": [
+        2.454077623804913
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.rms(y=x, frame_length=len(x), hop_length=len(x), center=False, dtype=np.float64)[0, 0]"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_autoregressive_1024",
+      "expected": [
+        5594.007972650591
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_centroid(S=x[:len(x) // 2, None], freq=x[len(x) // 2:])[0, 0]"
+    },
+    {
+      "feature": "spectral_mean",
+      "data": "magnitudes_of_autoregressive_1024",
+      "expected": [
+        5594.007972650591
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_centroid(S=x[:len(x) // 2, None], freq=x[len(x) // 2:])[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_autoregressive_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        7881.15234375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.95)[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_autoregressive_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        2368.65234375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.85)[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_autoregressive_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        645.99609375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.5)[0, 0]"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_autoregressive_1024",
+      "expected": [
+        0.09921355069061429
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_flatness(S=x[:, None], power=1.0, amin=1e-300)[0, 0]"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "sines_on_and_between_bins_1024",
+      "expected": [
+        0.813295722781129
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.rms(y=x, frame_length=len(x), hop_length=len(x), center=False, dtype=np.float64)[0, 0]"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_sines_on_and_between_bins_1024",
+      "expected": [
+        3333.960437221257
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_centroid(S=x[:len(x) // 2, None], freq=x[len(x) // 2:])[0, 0]"
+    },
+    {
+      "feature": "spectral_mean",
+      "data": "magnitudes_of_sines_on_and_between_bins_1024",
+      "expected": [
+        3333.960437221257
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_centroid(S=x[:len(x) // 2, None], freq=x[len(x) // 2:])[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_sines_on_and_between_bins_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        4866.50390625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.95)[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_sines_on_and_between_bins_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        2024.12109375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.85)[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_sines_on_and_between_bins_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        861.328125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.5)[0, 0]"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_sines_on_and_between_bins_1024",
+      "expected": [
+        5.4102794734065075e-05
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_flatness(S=x[:, None], power=1.0, amin=1e-300)[0, 0]"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "harmonic_tone_1024",
+      "expected": [
+        0.8841540855305636
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.rms(y=x, frame_length=len(x), hop_length=len(x), center=False, dtype=np.float64)[0, 0]"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_harmonic_tone_1024",
+      "expected": [
+        1388.7323817004055
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_centroid(S=x[:len(x) // 2, None], freq=x[len(x) // 2:])[0, 0]"
+    },
+    {
+      "feature": "spectral_mean",
+      "data": "magnitudes_of_harmonic_tone_1024",
+      "expected": [
+        1388.7323817004055
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_centroid(S=x[:len(x) // 2, None], freq=x[len(x) // 2:])[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_harmonic_tone_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        1291.9921875
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.95)[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_harmonic_tone_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        645.99609375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.85)[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_harmonic_tone_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        215.33203125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.5)[0, 0]"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_harmonic_tone_1024",
+      "expected": [
+        0.00027521337030517835
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_flatness(S=x[:, None], power=1.0, amin=1e-300)[0, 0]"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "noisy_step_1024",
+      "expected": [
+        0.7811905529713284
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.rms(y=x, frame_length=len(x), hop_length=len(x), center=False, dtype=np.float64)[0, 0]"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_noisy_step_1024",
+      "expected": [
+        3974.2422976894327
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_centroid(S=x[:len(x) // 2, None], freq=x[len(x) // 2:])[0, 0]"
+    },
+    {
+      "feature": "spectral_mean",
+      "data": "magnitudes_of_noisy_step_1024",
+      "expected": [
+        3974.2422976894327
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_centroid(S=x[:len(x) // 2, None], freq=x[len(x) // 2:])[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_step_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        86.1328125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.95)[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_step_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        43.06640625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.85)[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_step_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.5)[0, 0]"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_noisy_step_1024",
+      "expected": [
+        0.0034304865683275143
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_flatness(S=x[:, None], power=1.0, amin=1e-300)[0, 0]"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "noisy_spike_1024",
+      "expected": [
+        0.03248922021208816
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.rms(y=x, frame_length=len(x), hop_length=len(x), center=False, dtype=np.float64)[0, 0]"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_noisy_spike_1024",
+      "expected": [
+        11012.980985614942
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_centroid(S=x[:len(x) // 2, None], freq=x[len(x) // 2:])[0, 0]"
+    },
+    {
+      "feature": "spectral_mean",
+      "data": "magnitudes_of_noisy_spike_1024",
+      "expected": [
+        11012.980985614942
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_centroid(S=x[:len(x) // 2, None], freq=x[len(x) // 2:])[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_spike_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        20801.07421875
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.95)[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_spike_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        18561.62109375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.85)[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_spike_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        11283.3984375
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.5)[0, 0]"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_noisy_spike_1024",
+      "expected": [
+        0.9122302807553089
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_flatness(S=x[:, None], power=1.0, amin=1e-300)[0, 0]"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "expected": [
+        10000000.032000398
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.rms(y=x, frame_length=len(x), hop_length=len(x), center=False, dtype=np.float64)[0, 0]"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_noise_on_an_offset_of_1e7_1024",
+      "expected": [
+        0.015943887016264154
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_centroid(S=x[:len(x) // 2, None], freq=x[len(x) // 2:])[0, 0]"
+    },
+    {
+      "feature": "spectral_mean",
+      "data": "magnitudes_of_noise_on_an_offset_of_1e7_1024",
+      "expected": [
+        0.015943887016264154
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_centroid(S=x[:len(x) // 2, None], freq=x[len(x) // 2:])[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.95)[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.85)[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.5)[0, 0]"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_noise_on_an_offset_of_1e7_1024",
+      "expected": [
+        3.2852193772348487e-15
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_flatness(S=x[:, None], power=1.0, amin=1e-300)[0, 0]"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "noisy_ramp_1024",
+      "expected": [
+        1.528606856587407
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.rms(y=x, frame_length=len(x), hop_length=len(x), center=False, dtype=np.float64)[0, 0]"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_noisy_ramp_1024",
+      "expected": [
+        3822.5907255566685
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_centroid(S=x[:len(x) // 2, None], freq=x[len(x) // 2:])[0, 0]"
+    },
+    {
+      "feature": "spectral_mean",
+      "data": "magnitudes_of_noisy_ramp_1024",
+      "expected": [
+        3822.5907255566685
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_centroid(S=x[:len(x) // 2, None], freq=x[len(x) // 2:])[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_ramp_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        215.33203125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.95)[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_ramp_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        86.1328125
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.85)[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_ramp_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.5)[0, 0]"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_noisy_ramp_1024",
+      "expected": [
+        0.0065523993620752044
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_flatness(S=x[:, None], power=1.0, amin=1e-300)[0, 0]"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "noisy_envelope_1024",
+      "expected": [
+        0.36224793835402386
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.rms(y=x, frame_length=len(x), hop_length=len(x), center=False, dtype=np.float64)[0, 0]"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "magnitudes_of_noisy_envelope_1024",
+      "expected": [
+        1520.2506304626913
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_centroid(S=x[:len(x) // 2, None], freq=x[len(x) // 2:])[0, 0]"
+    },
+    {
+      "feature": "spectral_mean",
+      "data": "magnitudes_of_noisy_envelope_1024",
+      "expected": [
+        1520.2506304626913
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_centroid(S=x[:len(x) // 2, None], freq=x[len(x) // 2:])[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_envelope_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 95.0
+      },
+      "expected": [
+        129.19921875
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.95)[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_envelope_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 85.0
+      },
+      "expected": [
+        43.06640625
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.85)[0, 0]"
+    },
+    {
+      "feature": "rolloff",
+      "data": "powers_of_noisy_envelope_1024",
+      "arguments": {
+        "bin_spacing": 43.06640625,
+        "threshold": 50.0
+      },
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "a frequency of the bins, a whole multiple of a bin spacing that is exact in binary, chosen by the same running sum of the same powers"
+      },
+      "call": "librosa.feature.spectral_rolloff(S=x[:, None], freq=np.arange(len(x)) * 44100 / 1024, roll_percent=0.5)[0, 0]"
+    },
+    {
+      "feature": "flatness",
+      "data": "powers_of_noisy_envelope_1024",
+      "expected": [
+        0.0002510656319326645
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "librosa.feature.spectral_flatness(S=x[:, None], power=1.0, amin=1e-300)[0, 0]"
+    }
+  ]
+}
