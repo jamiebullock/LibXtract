@@ -10,10 +10,11 @@ usage: tool_timbre_toolbox.py <TimbreToolbox-R2021a>
 
 The argument is a checkout of the Timbre Toolbox. It is not in this
 repository: the record states the commit of the checkout, and the generator
-stops when a tracked file of the checkout differs from that commit. The
-toolbox's descriptors are methods of the classes cHarmDescs and cSpecDescs,
-whose data are properties of a subclass; the generator writes the two
-subclasses below to a temporary folder.
+stops when a tracked file of the checkout differs from that commit or when
+MATLAB would run a file of the toolbox from elsewhere. The toolbox's
+descriptors are methods of the classes cHarmDescs and cSpecDescs, whose
+data are properties of a subclass; the generator writes the two subclasses
+below to a temporary folder.
 """
 
 import pathlib
@@ -67,10 +68,11 @@ def main():
     with tempfile.TemporaryDirectory() as folder:
         write_subclasses(pathlib.Path(folder))
         session.engine.addpath(folder, nargout=0)
-        for parent in ("cHarmDescs", "cSpecDescs"):
-            found = pathlib.Path(session.text(f"which('{parent}')")).resolve()
-            if checkout not in found.parents:
-                raise SystemExit(f"MATLAB runs {parent} from {found}, outside {checkout}")
+        subclasses = pathlib.Path(folder).resolve()
+        for file in session.engine.matlab.codetools.requiredFilesAndProducts(list(SUBCLASSES)):
+            file = pathlib.Path(file).resolve()
+            if checkout not in file.parents and file.parent != subclasses:
+                raise SystemExit(f"MATLAB runs {file}, outside {checkout}")
         out = tools.Values("tool_timbre_toolbox", "Timbre Toolbox",
                            f"TimbreToolbox-R2021a at commit {commit}, run under MATLAB {session.text('version')}",
                            "https://github.com/MPCL-McGill/TimbreToolbox-R2021a", "none stated",
@@ -80,10 +82,10 @@ def main():
 
 
 def record(out, session):
-    def add(feature, data, setup, field, tolerance=(tools.SAME_FORM, tools.SAME_FORM_REASON), arguments=None):
+    def add(feature, data, setup, field, tolerance=(tools.SAME_FORM, tools.SAME_FORM_REASON), arguments=None, on=None):
         code = f"{setup}{field}"
         result = session.value(code)
-        out.add(feature, data, result, code, *tolerance, arguments=arguments)
+        out.add(feature, data, result, f"{code}, x the series {on}" if on else code, *tolerance, arguments=arguments)
         return result[0]
 
     for name in stored.HARMONIC_SETS:
@@ -95,7 +97,7 @@ def record(out, session):
         add("spectral_inharmonicity", data, HARMONICS, f"o.Pitch = {fundamental:g}; o = inharmonicity(o); o.Inharmonicity",
             arguments={"fundamental": fundamental})
         add("odd_even_ratio", stored.harmonic_powers_name(name), HARMONICS,
-            "o = harmonicOddToEvenRatio(o); o.HarmonicOddToEvenRatio")
+            "o = harmonicOddToEvenRatio(o); o.HarmonicOddToEvenRatio", on=data)
 
     for name in stored.SYNTHETIC:
         data = stored.magnitudes_name(name)

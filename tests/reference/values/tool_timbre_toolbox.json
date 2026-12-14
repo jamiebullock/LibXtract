@@ -69,7 +69,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "o = HarmonicDescriptors(); o.PartialsAmplitudes = x(1:end / 2); o.PartialsFrequencies = x(end / 2 + 1:end); o.HarmonicAmps = o.PartialsAmplitudes; o.HarmonicFreqs = o.PartialsFrequencies; o = harmonicOddToEvenRatio(o); o.HarmonicOddToEvenRatio"
+      "call": "o = HarmonicDescriptors(); o.PartialsAmplitudes = x(1:end / 2); o.PartialsFrequencies = x(end / 2 + 1:end); o.HarmonicAmps = o.PartialsAmplitudes; o.HarmonicFreqs = o.PartialsFrequencies; o = harmonicOddToEvenRatio(o); o.HarmonicOddToEvenRatio, x the series harmonics_falling_from_220"
     },
     {
       "feature": "tristimulus_1",
@@ -132,7 +132,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "o = HarmonicDescriptors(); o.PartialsAmplitudes = x(1:end / 2); o.PartialsFrequencies = x(end / 2 + 1:end); o.HarmonicAmps = o.PartialsAmplitudes; o.HarmonicFreqs = o.PartialsFrequencies; o = harmonicOddToEvenRatio(o); o.HarmonicOddToEvenRatio"
+      "call": "o = HarmonicDescriptors(); o.PartialsAmplitudes = x(1:end / 2); o.PartialsFrequencies = x(end / 2 + 1:end); o.HarmonicAmps = o.PartialsAmplitudes; o.HarmonicFreqs = o.PartialsFrequencies; o = harmonicOddToEvenRatio(o); o.HarmonicOddToEvenRatio, x the series harmonics_odd_heavy_from_330"
     },
     {
       "feature": "tristimulus_1",
@@ -195,7 +195,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "o = HarmonicDescriptors(); o.PartialsAmplitudes = x(1:end / 2); o.PartialsFrequencies = x(end / 2 + 1:end); o.HarmonicAmps = o.PartialsAmplitudes; o.HarmonicFreqs = o.PartialsFrequencies; o = harmonicOddToEvenRatio(o); o.HarmonicOddToEvenRatio"
+      "call": "o = HarmonicDescriptors(); o.PartialsAmplitudes = x(1:end / 2); o.PartialsFrequencies = x(end / 2 + 1:end); o.HarmonicAmps = o.PartialsAmplitudes; o.HarmonicFreqs = o.PartialsFrequencies; o = harmonicOddToEvenRatio(o); o.HarmonicOddToEvenRatio, x the series harmonics_stretched_from_110"
     },
     {
       "feature": "tristimulus_1",
@@ -258,7 +258,7 @@
         "relative": 1e-12,
         "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
       },
-      "call": "o = HarmonicDescriptors(); o.PartialsAmplitudes = x(1:end / 2); o.PartialsFrequencies = x(end / 2 + 1:end); o.HarmonicAmps = o.PartialsAmplitudes; o.HarmonicFreqs = o.PartialsFrequencies; o = harmonicOddToEvenRatio(o); o.HarmonicOddToEvenRatio"
+      "call": "o = HarmonicDescriptors(); o.PartialsAmplitudes = x(1:end / 2); o.PartialsFrequencies = x(end / 2 + 1:end); o.HarmonicAmps = o.PartialsAmplitudes; o.HarmonicFreqs = o.PartialsFrequencies; o = harmonicOddToEvenRatio(o); o.HarmonicOddToEvenRatio, x the series harmonics_bright_from_440"
     },
     {
       "feature": "spectral_centroid",
