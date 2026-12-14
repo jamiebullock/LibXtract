@@ -1,0 +1,1704 @@
+{
+  "source": {
+    "name": "hctsa",
+    "version": "hctsa at commit 9865de5b7afe23d87c795b6c04e4d55f136d5877, run under MATLAB 26.2.0.3476561 (R2026b) Update 3, under Python 3.12.16",
+    "url": "https://github.com/benfulcher/hctsa",
+    "licence": "GPL-3.0 for the operations, CC BY-NC-SA 4.0 for the rest of hctsa",
+    "how": "each expected value is the result of the call its record gives, on the stored series and arguments of the record; written by tests/reference/generate/tool_hctsa.py",
+    "level": 1
+  },
+  "records": [
+    {
+      "feature": "skewness",
+      "data": "white_noise_1024",
+      "arguments": {
+        "mean": -0.00027122663068753546,
+        "standard_deviation": 1.0220092711058935
+      },
+      "expected": [
+        0.07336722461055616
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "DN_Moments(x, 3, true)"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "white_noise_1024",
+      "expected": [
+        1.0220093070957255
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "DN_Mean(x, 'rms')"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.20440185422117865
+      },
+      "expected": [
+        2.2660806873349926
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 2, 0.20440185422117865); o.sampen2"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.20450173297339924
+      },
+      "expected": [
+        1.7214058088596413
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 2, 0.2)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.15330139066588397
+      },
+      "expected": [
+        2.5039955915589696
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 1, 0.15330139066588397); o.sampen1"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.1533762997300494
+      },
+      "expected": [
+        2.4769250358283204
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 1, 0.15)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.2555023177764733
+      },
+      "expected": [
+        1.8392576926470539
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 3, 0.2555023177764733); o.sampen3"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.255627166216749
+      },
+      "expected": [
+        0.7791783647509849
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 3, 0.25)"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "expected": [
+        0.9986109530648081
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 3, 1); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "order": 4,
+        "delay": 1
+      },
+      "expected": [
+        0.9961265521586034
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 4, 1); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "order": 5,
+        "delay": 2
+      },
+      "expected": [
+        0.9896918081649947
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 5, 2); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "white_noise_1024",
+      "arguments": {
+        "order": 6,
+        "delay": 1
+      },
+      "expected": [
+        0.9369055444607204
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 6, 1); o.normPermEn"
+    },
+    {
+      "feature": "skewness",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "mean": -0.45057602744988473,
+        "standard_deviation": 2.4123594730361915
+      },
+      "expected": [
+        0.13380275368875372
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "DN_Moments(x, 3, true)"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "autoregressive_1024",
+      "expected": [
+        2.454077623804913
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "DN_Mean(x, 'rms')"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.4824718946072382
+      },
+      "expected": [
+        1.3448347217154888
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 2, 0.4824718946072382); o.sampen2"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.4827076492729602
+      },
+      "expected": [
+        1.2892472258534564
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 2, 0.2)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.3618539209554286
+      },
+      "expected": [
+        1.6067670895689115
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 1, 0.3618539209554286); o.sampen1"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.36203073695472016
+      },
+      "expected": [
+        1.6796105004680677
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 1, 0.15)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.6030898682590478
+      },
+      "expected": [
+        1.1503385711692193
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 3, 0.6030898682590478); o.sampen3"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.6033845615912002
+      },
+      "expected": [
+        1.008057739335749
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 3, 0.25)"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "expected": [
+        0.9746859054848296
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 3, 1); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "order": 4,
+        "delay": 1
+      },
+      "expected": [
+        0.950978367768952
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 4, 1); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "order": 5,
+        "delay": 2
+      },
+      "expected": [
+        0.9379223158019852
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 5, 2); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "autoregressive_1024",
+      "arguments": {
+        "order": 6,
+        "delay": 1
+      },
+      "expected": [
+        0.8707241746628855
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 6, 1); o.normPermEn"
+    },
+    {
+      "feature": "skewness",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "mean": 8.091535037942234e-05,
+        "standard_deviation": 0.8132957187559671
+      },
+      "expected": [
+        0.0004449291989546431
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "DN_Moments(x, 3, true)"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "sines_on_and_between_bins_1024",
+      "expected": [
+        0.813295722781129
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "DN_Mean(x, 'rms')"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.16265914375119342
+      },
+      "expected": [
+        0.7010270325636132
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 2, 0.16265914375119342); o.sampen2"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.1627386253800516
+      },
+      "expected": [
+        0.7039838418097357
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 2, 0.2)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.12199435781339506
+      },
+      "expected": [
+        1.1225373935680396
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 1, 0.12199435781339506); o.sampen1"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.12205396903503869
+      },
+      "expected": [
+        1.1751637124290095
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 1, 0.15)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.20332392968899177
+      },
+      "expected": [
+        0.5977640621820235
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 3, 0.20332392968899177); o.sampen3"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.2034232817250645
+      },
+      "expected": [
+        0.5907866853421235
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 3, 0.25)"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "expected": [
+        0.7653165294913604
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 3, 1); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "order": 4,
+        "delay": 1
+      },
+      "expected": [
+        0.6748314277517986
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 4, 1); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "order": 5,
+        "delay": 2
+      },
+      "expected": [
+        0.7867437414844194
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 5, 2); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "sines_on_and_between_bins_1024",
+      "arguments": {
+        "order": 6,
+        "delay": 1
+      },
+      "expected": [
+        0.5753418884241134
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 6, 1); o.normPermEn"
+    },
+    {
+      "feature": "skewness",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "mean": 0.022698034250896566,
+        "standard_deviation": 0.8838626851505454
+      },
+      "expected": [
+        -0.038122568521642974
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "DN_Moments(x, 3, true)"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "harmonic_tone_1024",
+      "expected": [
+        0.8841540855305637
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "DN_Mean(x, 'rms')"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.1767725370301091
+      },
+      "expected": [
+        0.09436430858860047
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 2, 0.1767725370301091); o.sampen2"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.1768589150157331
+      },
+      "expected": [
+        0.158464822892443
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 2, 0.2)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.13257940277258182
+      },
+      "expected": [
+        0.18188203440120485
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 1, 0.13257940277258182); o.sampen1"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.1326441862617998
+      },
+      "expected": [
+        0.2925357106151405
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 1, 0.15)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.22096567128763636
+      },
+      "expected": [
+        0.058483665752311544
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 3, 0.22096567128763636); o.sampen3"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.22107364376966634
+      },
+      "expected": [
+        0.07210180999634952
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 3, 0.25)"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "expected": [
+        0.7460518067759957
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 3, 1); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "order": 4,
+        "delay": 1
+      },
+      "expected": [
+        0.660952466386064
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 4, 1); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "order": 5,
+        "delay": 2
+      },
+      "expected": [
+        0.5649801306017519
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 5, 2); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "harmonic_tone_1024",
+      "arguments": {
+        "order": 6,
+        "delay": 1
+      },
+      "expected": [
+        0.5326153158836675
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 6, 1); o.normPermEn"
+    },
+    {
+      "feature": "skewness",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "mean": 0.6074710807317923,
+        "standard_deviation": 0.49115941009635394
+      },
+      "expected": [
+        -0.44044739425689333
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "DN_Moments(x, 3, true)"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "noisy_step_1024",
+      "expected": [
+        0.7811905529713286
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "DN_Mean(x, 'rms')"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.09823188201927077
+      },
+      "expected": [
+        0.18492572631129714
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 2, 0.09823188201927077); o.sampen2"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.09827988196448531
+      },
+      "expected": [
+        0.21006341964495867
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 2, 0.2)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.07367391151445307
+      },
+      "expected": [
+        0.36033182817277243
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 1, 0.07367391151445307); o.sampen1"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.07370991147336398
+      },
+      "expected": [
+        0.4113531611136805
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 1, 0.15)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.12278985252408846
+      },
+      "expected": [
+        0.08967475865449318
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 3, 0.12278985252408846); o.sampen3"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.12284985245560663
+      },
+      "expected": [
+        0.10159044705075382
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 3, 0.25)"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "expected": [
+        0.999375200688791
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 3, 1); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "order": 4,
+        "delay": 1
+      },
+      "expected": [
+        0.9968453268775497
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 4, 1); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "order": 5,
+        "delay": 2
+      },
+      "expected": [
+        0.9891214955977937
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 5, 2); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_step_1024",
+      "arguments": {
+        "order": 6,
+        "delay": 1
+      },
+      "expected": [
+        0.9387988953103307
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 6, 1); o.normPermEn"
+    },
+    {
+      "feature": "skewness",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "mean": 0.00096241859591577,
+        "standard_deviation": 0.03247496236234606
+      },
+      "expected": [
+        27.788563276809775
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "DN_Moments(x, 3, true)"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "noisy_spike_1024",
+      "expected": [
+        0.03248922021208816
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "DN_Mean(x, 'rms')"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.006494992472469212
+      },
+      "expected": [
+        1.0070822299518105
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 2, 0.006494992472469212); o.sampen2"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.006498166180194633
+      },
+      "expected": [
+        1.0943147086359573
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 2, 0.2)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.004871244354351908
+      },
+      "expected": [
+        1.2845062997236052
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 1, 0.004871244354351908); o.sampen1"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.004873624635145974
+      },
+      "expected": [
+        1.3944470734790448
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 1, 0.15)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.008118740590586515
+      },
+      "expected": [
+        0.8171025194750372
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 3, 0.008118740590586515); o.sampen3"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.00812270772524329
+      },
+      "expected": [
+        0.8717198910291777
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 3, 0.25)"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "expected": [
+        0.9985151291184643
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 3, 1); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "order": 4,
+        "delay": 1
+      },
+      "expected": [
+        0.9960347040537701
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 4, 1); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "order": 5,
+        "delay": 2
+      },
+      "expected": [
+        0.9907223237750489
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 5, 2); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_spike_1024",
+      "arguments": {
+        "order": 6,
+        "delay": 1
+      },
+      "expected": [
+        0.9427396621038301
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 6, 1); o.normPermEn"
+    },
+    {
+      "feature": "skewness",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "mean": 10000000.032000348,
+        "standard_deviation": 1.031738393983079
+      },
+      "expected": [
+        -0.008115425281655873
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "DN_Moments(x, 3, true)"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "expected": [
+        10000000.032000402
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "DN_Mean(x, 'rms')"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.20634767879661584
+      },
+      "expected": [
+        2.113566548721238
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 2, 0.20634767879661584); o.sampen2"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.20644850835494025
+      },
+      "expected": [
+        1.6473033203659533
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 2, 0.2)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.15476075909746187
+      },
+      "expected": [
+        2.4161085480543747
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 1, 0.15476075909746187); o.sampen1"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.15483638126620516
+      },
+      "expected": [
+        2.420987230689429
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 1, 0.15)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.2579345984957698
+      },
+      "expected": [
+        1.8606634478752662
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 3, 0.2579345984957698); o.sampen3"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.2580606354436753
+      },
+      "expected": [
+        0.8554511191843792
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 3, 0.25)"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "expected": [
+        0.9977740050788162
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 3, 1); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "order": 4,
+        "delay": 1
+      },
+      "expected": [
+        0.9956571965187442
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 4, 1); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "order": 5,
+        "delay": 2
+      },
+      "expected": [
+        0.9873384013686395
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 5, 2); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "order": 6,
+        "delay": 1
+      },
+      "expected": [
+        0.9323066806618807
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 6, 1); o.normPermEn"
+    },
+    {
+      "feature": "skewness",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "mean": 0.9948243483750289,
+        "standard_deviation": 1.1605875399495864
+      },
+      "expected": [
+        -0.00805752535078296
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "DN_Moments(x, 3, true)"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "noisy_ramp_1024",
+      "expected": [
+        1.5286068565874071
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "DN_Mean(x, 'rms')"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.2321175079899173
+      },
+      "expected": [
+        0.2891901645655803
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 2, 0.2321175079899173); o.sampen2"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.23223092969616804
+      },
+      "expected": [
+        0.30424882988116453
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 2, 0.2)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.17408813099243794
+      },
+      "expected": [
+        0.5646591253870014
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 1, 0.17408813099243794); o.sampen1"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.17417319727212602
+      },
+      "expected": [
+        0.6051265363675999
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 1, 0.15)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.2901468849873966
+      },
+      "expected": [
+        0.16002970712028475
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 3, 0.2901468849873966); o.sampen3"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.29028866212021004
+      },
+      "expected": [
+        0.16474258328695868
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 3, 0.25)"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "expected": [
+        0.9988051426922646
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 3, 1); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "order": 4,
+        "delay": 1
+      },
+      "expected": [
+        0.9961201653977053
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 4, 1); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "order": 5,
+        "delay": 2
+      },
+      "expected": [
+        0.9813786532666742
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 5, 2); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_ramp_1024",
+      "arguments": {
+        "order": 6,
+        "delay": 1
+      },
+      "expected": [
+        0.9367237424520836
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 6, 1); o.normPermEn"
+    },
+    {
+      "feature": "skewness",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "mean": 0.2429422538456898,
+        "standard_deviation": 0.26870547098657493
+      },
+      "expected": [
+        1.224809743004459
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "DN_Moments(x, 3, true)"
+    },
+    {
+      "feature": "rms_amplitude",
+      "data": "noisy_envelope_1024",
+      "expected": [
+        0.36224793835402386
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "DN_Mean(x, 'rms')"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.05374109419731499
+      },
+      "expected": [
+        0.01771746702479519
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 2, 0.05374109419731499); o.sampen2"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "template_length": 2,
+        "tolerance": 0.05376735420093309
+      },
+      "expected": [
+        0.05733521624737015
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 2, 0.2)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.04030582064798624
+      },
+      "expected": [
+        0.03519895313861755
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 1, 0.04030582064798624); o.sampen1"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "template_length": 1,
+        "tolerance": 0.04032551565069982
+      },
+      "expected": [
+        0.11614733008453682
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 1, 0.15)"
+    },
+    {
+      "feature": "sample_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.06717636774664373
+      },
+      "expected": [
+        0.011870039313007088
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_SampEn(x, 3, 0.06717636774664373); o.sampen3"
+    },
+    {
+      "feature": "approximate_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "template_length": 3,
+        "tolerance": 0.06720919275116637
+      },
+      "expected": [
+        0.03797034203868055
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "EN_ApEn(x, 3, 0.25)"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "order": 3,
+        "delay": 1
+      },
+      "expected": [
+        0.9889818864724719
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 3, 1); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "order": 4,
+        "delay": 1
+      },
+      "expected": [
+        0.9747254737405903
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 4, 1); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "order": 5,
+        "delay": 2
+      },
+      "expected": [
+        0.8338935318865709
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 5, 2); o.normPermEn"
+    },
+    {
+      "feature": "permutation_entropy",
+      "data": "noisy_envelope_1024",
+      "arguments": {
+        "order": 6,
+        "delay": 1
+      },
+      "expected": [
+        0.8851999780794712
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "o = EN_PermEn(x, 6, 1); o.normPermEn"
+    }
+  ]
+}
