@@ -35,6 +35,9 @@ def main():
     digest = hashlib.sha256(code.read_bytes()).hexdigest()
     session = tool_matlab.Matlab()
     session.engine.addpath(str(code.parent), nargout=0)
+    found = pathlib.Path(session.text("which('wavePitch')")).resolve()
+    if found != code:
+        raise SystemExit(f"MATLAB runs {found}, not {code}")
     out = tools.Values(
         "tool_wavepitch", "wavePitch.m, Larson and Maddox 2005, appendix A",
         f"the code printed on pages 11 and 12, transcribed with its comments left out and its argument-default line, "
