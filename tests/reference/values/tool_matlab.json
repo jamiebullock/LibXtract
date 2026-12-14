@@ -23976,18 +23976,6 @@
       "call": "spectralCentroid(x(1:end / 2), x(end / 2 + 1:end))"
     },
     {
-      "feature": "spectral_mean",
-      "data": "magnitudes_of_white_noise_1024",
-      "expected": [
-        10996.728012926622
-      ],
-      "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
-      },
-      "call": "spectralCentroid(x(1:end / 2), x(end / 2 + 1:end))"
-    },
-    {
       "feature": "spectral_skewness",
       "data": "magnitudes_of_white_noise_1024",
       "arguments": {
@@ -48387,18 +48375,6 @@
     },
     {
       "feature": "spectral_centroid",
-      "data": "magnitudes_of_autoregressive_1024",
-      "expected": [
-        5594.007972650594
-      ],
-      "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
-      },
-      "call": "spectralCentroid(x(1:end / 2), x(end / 2 + 1:end))"
-    },
-    {
-      "feature": "spectral_mean",
       "data": "magnitudes_of_autoregressive_1024",
       "expected": [
         5594.007972650594
@@ -72820,18 +72796,6 @@
       "call": "spectralCentroid(x(1:end / 2), x(end / 2 + 1:end))"
     },
     {
-      "feature": "spectral_mean",
-      "data": "magnitudes_of_sines_on_and_between_bins_1024",
-      "expected": [
-        3333.9604372212557
-      ],
-      "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
-      },
-      "call": "spectralCentroid(x(1:end / 2), x(end / 2 + 1:end))"
-    },
-    {
       "feature": "spectral_skewness",
       "data": "magnitudes_of_sines_on_and_between_bins_1024",
       "arguments": {
@@ -97231,18 +97195,6 @@
     },
     {
       "feature": "spectral_centroid",
-      "data": "magnitudes_of_harmonic_tone_1024",
-      "expected": [
-        1388.7323817004055
-      ],
-      "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
-      },
-      "call": "spectralCentroid(x(1:end / 2), x(end / 2 + 1:end))"
-    },
-    {
-      "feature": "spectral_mean",
       "data": "magnitudes_of_harmonic_tone_1024",
       "expected": [
         1388.7323817004055
@@ -121664,18 +121616,6 @@
       "call": "spectralCentroid(x(1:end / 2), x(end / 2 + 1:end))"
     },
     {
-      "feature": "spectral_mean",
-      "data": "magnitudes_of_noisy_step_1024",
-      "expected": [
-        3974.2422976894345
-      ],
-      "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
-      },
-      "call": "spectralCentroid(x(1:end / 2), x(end / 2 + 1:end))"
-    },
-    {
       "feature": "spectral_skewness",
       "data": "magnitudes_of_noisy_step_1024",
       "arguments": {
@@ -146075,18 +146015,6 @@
     },
     {
       "feature": "spectral_centroid",
-      "data": "magnitudes_of_noisy_spike_1024",
-      "expected": [
-        11012.980985614937
-      ],
-      "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
-      },
-      "call": "spectralCentroid(x(1:end / 2), x(end / 2 + 1:end))"
-    },
-    {
-      "feature": "spectral_mean",
       "data": "magnitudes_of_noisy_spike_1024",
       "expected": [
         11012.980985614937
@@ -170508,18 +170436,6 @@
       "call": "spectralCentroid(x(1:end / 2), x(end / 2 + 1:end))"
     },
     {
-      "feature": "spectral_mean",
-      "data": "magnitudes_of_noise_on_an_offset_of_1e7_1024",
-      "expected": [
-        0.015943887016264157
-      ],
-      "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
-      },
-      "call": "spectralCentroid(x(1:end / 2), x(end / 2 + 1:end))"
-    },
-    {
       "feature": "spectral_skewness",
       "data": "magnitudes_of_noise_on_an_offset_of_1e7_1024",
       "arguments": {
@@ -194930,18 +194846,6 @@
       "call": "spectralCentroid(x(1:end / 2), x(end / 2 + 1:end))"
     },
     {
-      "feature": "spectral_mean",
-      "data": "magnitudes_of_noisy_ramp_1024",
-      "expected": [
-        3822.590725556667
-      ],
-      "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
-      },
-      "call": "spectralCentroid(x(1:end / 2), x(end / 2 + 1:end))"
-    },
-    {
       "feature": "spectral_skewness",
       "data": "magnitudes_of_noisy_ramp_1024",
       "arguments": {
@@ -219341,18 +219245,6 @@
     },
     {
       "feature": "spectral_centroid",
-      "data": "magnitudes_of_noisy_envelope_1024",
-      "expected": [
-        1520.2506304626909
-      ],
-      "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
-      },
-      "call": "spectralCentroid(x(1:end / 2), x(end / 2 + 1:end))"
-    },
-    {
-      "feature": "spectral_mean",
       "data": "magnitudes_of_noisy_envelope_1024",
       "expected": [
         1520.2506304626909

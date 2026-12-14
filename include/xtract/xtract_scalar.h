@@ -84,22 +84,12 @@ extern "C"
      */
     int xtract_kurtosis(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the spectral mean of an input spectrum: its amplitude-weighted mean frequency, as xtract_spectral_centroid() gives it
-     *
-     * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing the spectrum of an audio vector: N/2 amplitudes, each at least 0, followed by their N/2 frequencies, as the array pointed to by *result from xtract_magnitude_spectrum(), xtract_peak_spectrum() or xtract_harmonic_spectrum() holds them
-     * \param N: the size of the array pointed to by *data, at least 2 and even
-     * \param *argv: a pointer to NULL
-     * \param *result: the spectral mean of the spectrum pointed to by *data, or 0 with no result when the amplitudes sum to 0
-     */
-    int xtract_spectral_mean(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
-
     /** \brief Extract the variance of an input spectrum
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles representing the spectrum of an audio vector: N/2 amplitudes, each at least 0, followed by their N/2 frequencies, as the array pointed to by *result from xtract_magnitude_spectrum(), xtract_peak_spectrum() or xtract_harmonic_spectrum() holds them
      * \param N: the size of the array pointed to by *data, at least 2 and even
-     * \param *argv: a pointer to a double representing the spectral mean of the input spectrum
+     * \param *argv: a pointer to a double representing the spectral mean of the input spectrum, as xtract_spectral_centroid() gives it
      * \param *result: the variance of the spectrum pointed to by *data: the amplitude-weighted mean of the squared deviations of the frequencies from the spectral mean given, or 0 with no result when the amplitudes sum to 0
      */
     int xtract_spectral_variance(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
@@ -119,7 +109,7 @@ extern "C"
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles representing the spectrum of an audio vector: N/2 amplitudes, each at least 0, followed by their N/2 frequencies, as the array pointed to by *result from xtract_magnitude_spectrum(), xtract_peak_spectrum() or xtract_harmonic_spectrum() holds them
      * \param N: the size of the array pointed to by *data, at least 2 and even
-     * \param *argv: a pointer to an array of doubles representing the spectral mean and spectral standard deviation of the input spectrum, the standard deviation at least 0
+     * \param *argv: a pointer to an array of doubles representing the spectral mean and spectral standard deviation of the input spectrum, as xtract_spectral_centroid() and xtract_spectral_standard_deviation() give them, the standard deviation at least 0
      * \param *result: the skewness of the spectrum pointed to by *data: the amplitude-weighted mean of the cubed deviations of the frequencies from the spectral mean given, divided by the cube of the spectral standard deviation given, or 0 with no result when the standard deviation is 0 or the amplitudes sum to 0
      */
     int xtract_spectral_skewness(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
@@ -129,7 +119,7 @@ extern "C"
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles representing the spectrum of an audio vector: N/2 amplitudes, each at least 0, followed by their N/2 frequencies, as the array pointed to by *result from xtract_magnitude_spectrum(), xtract_peak_spectrum() or xtract_harmonic_spectrum() holds them
      * \param N: the size of the array pointed to by *data, at least 2 and even
-     * \param *argv: a pointer to an array of values representing the spectral mean and spectral standard deviation of the input spectrum, the standard deviation at least 0
+     * \param *argv: a pointer to an array of values representing the spectral mean and spectral standard deviation of the input spectrum, as xtract_spectral_centroid() and xtract_spectral_standard_deviation() give them, the standard deviation at least 0
      * \param *result: the excess kurtosis of the spectrum pointed to by *data: the amplitude-weighted mean of the fourth powers of the deviations of the frequencies from the spectral mean given, divided by the fourth power of the spectral standard deviation given, less 3, which makes the value for a normal distribution 0; or 0 with no result when the standard deviation is 0 or the amplitudes sum to 0
      */
     int xtract_spectral_kurtosis(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);

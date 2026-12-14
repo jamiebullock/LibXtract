@@ -24,7 +24,6 @@ int (*xtract[])(xtract_context *, const double *, const ptrdiff_t, const void *,
         xtract_average_deviation,
         xtract_skewness,
         xtract_kurtosis,
-        xtract_spectral_mean,
         xtract_spectral_variance,
         xtract_spectral_standard_deviation,
         xtract_spectral_skewness,
@@ -247,11 +246,10 @@ static const xtract_provider_t providers_magnitude_spectrum[] = {
 };
 static const xtract_quantity_t quantity_magnitude_spectrum = {"magnitude_spectrum", XTRACT_FALSE, XTRACT_SPECTRAL, 1, providers_magnitude_spectrum};
 
-static const xtract_provider_t providers_spectral_mean[] = {
-    {XTRACT_SPECTRAL_MEAN, XTRACT_PART_WHOLE, NULL},
+static const xtract_provider_t providers_spectral_centroid[] = {
     {XTRACT_SPECTRAL_CENTROID, XTRACT_PART_WHOLE, NULL},
 };
-static const xtract_quantity_t quantity_spectral_mean = {"spectral_mean", XTRACT_TRUE, XTRACT_ARBITRARY_SERIES, 2, providers_spectral_mean};
+static const xtract_quantity_t quantity_spectral_centroid = {"spectral_centroid", XTRACT_TRUE, XTRACT_ARBITRARY_SERIES, 1, providers_spectral_centroid};
 
 static const xtract_provider_t providers_spectral_variance[] = {
     {XTRACT_SPECTRAL_VARIANCE, XTRACT_PART_WHOLE, NULL},
@@ -409,7 +407,6 @@ static const xtract_provider_t providers_cooccurrence_matrix[] = {
 };
 static const xtract_quantity_t quantity_cooccurrence_matrix = {"cooccurrence_matrix", XTRACT_FALSE, XTRACT_SQUARE_MATRIX, 1, providers_cooccurrence_matrix};
 
-static const xtract_quantity_t *const accepted_spectral_mean[] = {&quantity_magnitude_spectrum};
 static const xtract_quantity_t *const accepted_spectral_variance[] = {&quantity_magnitude_spectrum};
 static const xtract_quantity_t *const accepted_spectral_skewness[] = {&quantity_magnitude_spectrum};
 static const xtract_quantity_t *const accepted_spectral_kurtosis[] = {&quantity_magnitude_spectrum};
@@ -502,16 +499,12 @@ static const xtract_argument_descriptor_t arguments_kurtosis[] = {
     {.name = "standard_deviation", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_standard_deviation, .subject = XTRACT_SUBJECT_INPUT},
 };
 
-static const char *const authors_spectral_mean_0[] = {"Peeters"};
-static const xtract_source_t sources_spectral_mean[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_spectral_mean_0, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 6.1.1", NULL},
-};
 static const char *const authors_spectral_variance_0[] = {"Peeters"};
 static const xtract_source_t sources_spectral_variance[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_spectral_variance_0, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 6.1.2", NULL},
 };
 static const xtract_argument_descriptor_t arguments_spectral_variance[] = {
-    {.name = "mean", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_mean, .subject = XTRACT_SUBJECT_INPUT},
+    {.name = "mean", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_centroid, .subject = XTRACT_SUBJECT_INPUT},
 };
 
 static const char *const authors_spectral_standard_deviation_0[] = {"Peeters"};
@@ -527,7 +520,7 @@ static const xtract_source_t sources_spectral_skewness[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_spectral_skewness_0, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 6.1.3", NULL},
 };
 static const xtract_argument_descriptor_t arguments_spectral_skewness[] = {
-    {.name = "mean", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_mean, .subject = XTRACT_SUBJECT_INPUT},
+    {.name = "mean", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_centroid, .subject = XTRACT_SUBJECT_INPUT},
     {.name = "standard_deviation", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_standard_deviation, .subject = XTRACT_SUBJECT_INPUT},
 };
 
@@ -536,7 +529,7 @@ static const xtract_source_t sources_spectral_kurtosis[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_spectral_kurtosis_0, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 6.1.4", NULL},
 };
 static const xtract_argument_descriptor_t arguments_spectral_kurtosis[] = {
-    {.name = "mean", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_mean, .subject = XTRACT_SUBJECT_INPUT},
+    {.name = "mean", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_centroid, .subject = XTRACT_SUBJECT_INPUT},
     {.name = "standard_deviation", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_standard_deviation, .subject = XTRACT_SUBJECT_INPUT},
 };
 
@@ -1313,23 +1306,6 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .is_scalar = XTRACT_TRUE,
         .is_delta = XTRACT_FALSE,
         .result = {.scalar = {XTRACT_UNBOUNDED_MIN, XTRACT_UNBOUNDED_MAX, XTRACT_UNIT_NONE}},
-    },
-    [XTRACT_SPECTRAL_MEAN] = {
-        .id = XTRACT_SPECTRAL_MEAN,
-        .name = "spectral_mean",
-        .title = "Spectral Mean",
-        .description = "Extract the mean of an input spectrum",
-        .source_count = 1,
-        .sources = sources_spectral_mean,
-        .validation_level = 3,
-        .tags = 0,
-        .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, 1, accepted_spectral_mean, 1, "N >= 2 && N % 2 == 0"},
-        .argc = 0,
-        .argv = NULL,
-        .relation = NULL,
-        .is_scalar = XTRACT_TRUE,
-        .is_delta = XTRACT_FALSE,
-        .result = {.scalar = {0, XTRACT_UNBOUNDED_MAX, XTRACT_HERTZ}},
     },
     [XTRACT_SPECTRAL_VARIANCE] = {
         .id = XTRACT_SPECTRAL_VARIANCE,
@@ -3427,8 +3403,6 @@ int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *
         return (n >= 1LL) != 0;
     case XTRACT_KURTOSIS:
         return (n >= 1LL) != 0;
-    case XTRACT_SPECTRAL_MEAN:
-        return (n >= 2LL && n % 2LL == 0LL) != 0;
     case XTRACT_SPECTRAL_VARIANCE:
         return (n >= 2LL && n % 2LL == 0LL) != 0;
     case XTRACT_SPECTRAL_STANDARD_DEVIATION:

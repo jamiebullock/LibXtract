@@ -139,8 +139,7 @@ def spectral(out, session, name):
     magnitudes = stored.magnitudes_name(name)
     session.put(tools.series(magnitudes))
     centroid = session.value("spectralCentroid(x(1:end / 2), x(end / 2 + 1:end))")[0]
-    for feature in ("spectral_centroid", "spectral_mean"):
-        out.add(feature, magnitudes, centroid, "spectralCentroid(x(1:end / 2), x(end / 2 + 1:end))")
+    out.add("spectral_centroid", magnitudes, centroid, "spectralCentroid(x(1:end / 2), x(end / 2 + 1:end))")
     spread = session.value("spectralSpread(x(1:end / 2), x(end / 2 + 1:end))")[0]
     out.add("spectral_skewness", magnitudes, session.value("spectralSkewness(x(1:end / 2), x(end / 2 + 1:end))"),
             "spectralSkewness(x(1:end / 2), x(end / 2 + 1:end))",

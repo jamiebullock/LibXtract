@@ -170,18 +170,6 @@
       "result": {"kind": "scalar", "unit": "none"}
     },
     {
-      "name": "spectral_mean",
-      "title": "Spectral Mean",
-      "description": "Extract the mean of an input spectrum",
-      "definition": "\\mu = \\frac{\\sum_{k=0}^{M-1} f_k a_k}{\\sum_{k=0}^{M-1} a_k}, \\quad M = N/2, \\; a_k = x_k, \\; f_k = x_{M+k}; \\text{ no result when } \\sum_k a_k = 0",
-      "sources": [{"role": "origin", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "section 6.1.1"}],
-      "validation_level": 3,
-      "input": {"format": "spectral", "unit": "any", "accepts": ["magnitude_spectrum"], "length": "N >= 2 && N % 2 == 0"},
-      "arguments": [],
-      "invariance": {"order": "unchanged"},
-      "result": {"kind": "scalar", "unit": "hertz", "min": 0}
-    },
-    {
       "name": "spectral_variance",
       "title": "Spectral Variance",
       "description": "Extract the variance of an input spectrum",
@@ -191,7 +179,7 @@
       "input": {"format": "spectral", "unit": "any", "accepts": ["magnitude_spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [
-        {"name": "mean", "kind": "result", "accepts": "spectral_mean", "of": "input", "unit": "hertz"}
+        {"name": "mean", "kind": "result", "accepts": "spectral_centroid", "of": "input", "unit": "hertz"}
       ],
       "invariance": {"order": "unchanged"},
       "result": {"kind": "scalar", "unit": "hertz_squared", "min": 0}
@@ -220,7 +208,7 @@
       "input": {"format": "spectral", "unit": "any", "accepts": ["magnitude_spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [
-        {"name": "mean", "kind": "result", "accepts": "spectral_mean", "of": "input", "unit": "hertz"},
+        {"name": "mean", "kind": "result", "accepts": "spectral_centroid", "of": "input", "unit": "hertz"},
         {"name": "standard_deviation", "kind": "result", "accepts": "spectral_standard_deviation", "of": "input", "unit": "hertz"}
       ],
       "invariance": {"order": "unchanged"},
@@ -236,7 +224,7 @@
       "input": {"format": "spectral", "unit": "any", "accepts": ["magnitude_spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [
-        {"name": "mean", "kind": "result", "accepts": "spectral_mean", "of": "input", "unit": "hertz"},
+        {"name": "mean", "kind": "result", "accepts": "spectral_centroid", "of": "input", "unit": "hertz"},
         {"name": "standard_deviation", "kind": "result", "accepts": "spectral_standard_deviation", "of": "input", "unit": "hertz"}
       ],
       "invariance": {"order": "unchanged"},
@@ -249,7 +237,6 @@
       "definition": "\\mu = \\frac{\\sum_{k=0}^{M-1} f_k a_k}{\\sum_{k=0}^{M-1} a_k}, \\quad M = N/2, \\; a_k = x_k, \\; f_k = x_{M+k}; \\text{ no result when } \\sum_k a_k = 0",
       "sources": [{"role": "origin", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "section 6.1.1"}],
       "validation_level": 3,
-      "provides": ["spectral_mean"],
       "input": {"format": "spectral", "unit": "any", "accepts": ["magnitude_spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "arguments": [],
       "invariance": {"order": "unchanged"},

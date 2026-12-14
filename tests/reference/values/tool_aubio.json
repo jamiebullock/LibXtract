@@ -21,18 +21,6 @@
       "call": "spectrum = aubio.cvec(2 * (len(x) // 2 - 1)), spectrum.norm = x[:len(x) // 2] in single precision, aubio.specdesc('centroid', 2 * (len(x) // 2 - 1))(spectrum)[0]"
     },
     {
-      "feature": "spectral_mean",
-      "data": "magnitudes_by_bin_of_white_noise_1024",
-      "expected": [
-        255.3435821533203
-      ],
-      "tolerance": {
-        "relative": 1e-05,
-        "reason": "measured at most 1.4e-06: aubio takes its data in single precision and computes in single precision"
-      },
-      "call": "spectrum = aubio.cvec(2 * (len(x) // 2 - 1)), spectrum.norm = x[:len(x) // 2] in single precision, aubio.specdesc('centroid', 2 * (len(x) // 2 - 1))(spectrum)[0]"
-    },
-    {
       "feature": "spectral_variance",
       "data": "magnitudes_by_bin_of_white_noise_1024",
       "arguments": {
@@ -93,18 +81,6 @@
     },
     {
       "feature": "spectral_centroid",
-      "data": "magnitudes_by_bin_of_autoregressive_1024",
-      "expected": [
-        129.8926544189453
-      ],
-      "tolerance": {
-        "relative": 1e-05,
-        "reason": "measured at most 1.4e-06: aubio takes its data in single precision and computes in single precision"
-      },
-      "call": "spectrum = aubio.cvec(2 * (len(x) // 2 - 1)), spectrum.norm = x[:len(x) // 2] in single precision, aubio.specdesc('centroid', 2 * (len(x) // 2 - 1))(spectrum)[0]"
-    },
-    {
-      "feature": "spectral_mean",
       "data": "magnitudes_by_bin_of_autoregressive_1024",
       "expected": [
         129.8926544189453
@@ -187,18 +163,6 @@
       "call": "spectrum = aubio.cvec(2 * (len(x) // 2 - 1)), spectrum.norm = x[:len(x) // 2] in single precision, aubio.specdesc('centroid', 2 * (len(x) // 2 - 1))(spectrum)[0]"
     },
     {
-      "feature": "spectral_mean",
-      "data": "magnitudes_by_bin_of_sines_on_and_between_bins_1024",
-      "expected": [
-        77.41433715820312
-      ],
-      "tolerance": {
-        "relative": 1e-05,
-        "reason": "measured at most 1.4e-06: aubio takes its data in single precision and computes in single precision"
-      },
-      "call": "spectrum = aubio.cvec(2 * (len(x) // 2 - 1)), spectrum.norm = x[:len(x) // 2] in single precision, aubio.specdesc('centroid', 2 * (len(x) // 2 - 1))(spectrum)[0]"
-    },
-    {
       "feature": "spectral_variance",
       "data": "magnitudes_by_bin_of_sines_on_and_between_bins_1024",
       "arguments": {
@@ -259,18 +223,6 @@
     },
     {
       "feature": "spectral_centroid",
-      "data": "magnitudes_by_bin_of_harmonic_tone_1024",
-      "expected": [
-        32.24629592895508
-      ],
-      "tolerance": {
-        "relative": 1e-05,
-        "reason": "measured at most 1.4e-06: aubio takes its data in single precision and computes in single precision"
-      },
-      "call": "spectrum = aubio.cvec(2 * (len(x) // 2 - 1)), spectrum.norm = x[:len(x) // 2] in single precision, aubio.specdesc('centroid', 2 * (len(x) // 2 - 1))(spectrum)[0]"
-    },
-    {
-      "feature": "spectral_mean",
       "data": "magnitudes_by_bin_of_harmonic_tone_1024",
       "expected": [
         32.24629592895508
@@ -353,18 +305,6 @@
       "call": "spectrum = aubio.cvec(2 * (len(x) // 2 - 1)), spectrum.norm = x[:len(x) // 2] in single precision, aubio.specdesc('centroid', 2 * (len(x) // 2 - 1))(spectrum)[0]"
     },
     {
-      "feature": "spectral_mean",
-      "data": "magnitudes_by_bin_of_noisy_step_1024",
-      "expected": [
-        92.28170776367188
-      ],
-      "tolerance": {
-        "relative": 1e-05,
-        "reason": "measured at most 1.4e-06: aubio takes its data in single precision and computes in single precision"
-      },
-      "call": "spectrum = aubio.cvec(2 * (len(x) // 2 - 1)), spectrum.norm = x[:len(x) // 2] in single precision, aubio.specdesc('centroid', 2 * (len(x) // 2 - 1))(spectrum)[0]"
-    },
-    {
       "feature": "spectral_variance",
       "data": "magnitudes_by_bin_of_noisy_step_1024",
       "arguments": {
@@ -425,18 +365,6 @@
     },
     {
       "feature": "spectral_centroid",
-      "data": "magnitudes_by_bin_of_noisy_spike_1024",
-      "expected": [
-        255.72093200683594
-      ],
-      "tolerance": {
-        "relative": 1e-05,
-        "reason": "measured at most 1.4e-06: aubio takes its data in single precision and computes in single precision"
-      },
-      "call": "spectrum = aubio.cvec(2 * (len(x) // 2 - 1)), spectrum.norm = x[:len(x) // 2] in single precision, aubio.specdesc('centroid', 2 * (len(x) // 2 - 1))(spectrum)[0]"
-    },
-    {
-      "feature": "spectral_mean",
       "data": "magnitudes_by_bin_of_noisy_spike_1024",
       "expected": [
         255.72093200683594
@@ -519,18 +447,6 @@
       "call": "spectrum = aubio.cvec(2 * (len(x) // 2 - 1)), spectrum.norm = x[:len(x) // 2] in single precision, aubio.specdesc('centroid', 2 * (len(x) // 2 - 1))(spectrum)[0]"
     },
     {
-      "feature": "spectral_mean",
-      "data": "magnitudes_by_bin_of_noise_on_an_offset_of_1e7_1024",
-      "expected": [
-        0.0003702168178278953
-      ],
-      "tolerance": {
-        "relative": 1e-05,
-        "reason": "measured at most 1.4e-06: aubio takes its data in single precision and computes in single precision"
-      },
-      "call": "spectrum = aubio.cvec(2 * (len(x) // 2 - 1)), spectrum.norm = x[:len(x) // 2] in single precision, aubio.specdesc('centroid', 2 * (len(x) // 2 - 1))(spectrum)[0]"
-    },
-    {
       "feature": "spectral_variance",
       "data": "magnitudes_by_bin_of_noise_on_an_offset_of_1e7_1024",
       "arguments": {
@@ -602,18 +518,6 @@
       "call": "spectrum = aubio.cvec(2 * (len(x) // 2 - 1)), spectrum.norm = x[:len(x) // 2] in single precision, aubio.specdesc('centroid', 2 * (len(x) // 2 - 1))(spectrum)[0]"
     },
     {
-      "feature": "spectral_mean",
-      "data": "magnitudes_by_bin_of_noisy_ramp_1024",
-      "expected": [
-        88.76042175292969
-      ],
-      "tolerance": {
-        "relative": 1e-05,
-        "reason": "measured at most 1.4e-06: aubio takes its data in single precision and computes in single precision"
-      },
-      "call": "spectrum = aubio.cvec(2 * (len(x) // 2 - 1)), spectrum.norm = x[:len(x) // 2] in single precision, aubio.specdesc('centroid', 2 * (len(x) // 2 - 1))(spectrum)[0]"
-    },
-    {
       "feature": "spectral_variance",
       "data": "magnitudes_by_bin_of_noisy_ramp_1024",
       "arguments": {
@@ -674,18 +578,6 @@
     },
     {
       "feature": "spectral_centroid",
-      "data": "magnitudes_by_bin_of_noisy_envelope_1024",
-      "expected": [
-        35.300193786621094
-      ],
-      "tolerance": {
-        "relative": 1e-05,
-        "reason": "measured at most 1.4e-06: aubio takes its data in single precision and computes in single precision"
-      },
-      "call": "spectrum = aubio.cvec(2 * (len(x) // 2 - 1)), spectrum.norm = x[:len(x) // 2] in single precision, aubio.specdesc('centroid', 2 * (len(x) // 2 - 1))(spectrum)[0]"
-    },
-    {
-      "feature": "spectral_mean",
       "data": "magnitudes_by_bin_of_noisy_envelope_1024",
       "expected": [
         35.300193786621094

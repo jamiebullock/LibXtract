@@ -35,7 +35,6 @@ def main():
         centroid = librosa.feature.spectral_centroid(S=layout[:half, None], freq=layout[half:])[0, 0]
         call = "librosa.feature.spectral_centroid(S=x[:len(x) // 2, None], freq=x[len(x) // 2:])[0, 0]"
         out.add("spectral_centroid", stored.magnitudes_name(name), centroid, call)
-        out.add("spectral_mean", stored.magnitudes_name(name), centroid, call)
 
         powers = tools.series(stored.powers_name(name))
         frequencies = np.arange(len(powers)) * BIN_SPACING

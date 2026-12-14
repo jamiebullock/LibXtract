@@ -28,7 +28,7 @@ import tools
 SINGLE = "aubio takes its data in single precision and computes in single precision"
 # The tolerance, and the largest relative difference measured on macOS and on
 # Linux that it is rounded up from
-MEASURED = {"spectral_centroid": (1e-5, 1.4e-6), "spectral_mean": (1e-5, 1.4e-6), "spectral_variance": (1e-5, 2.0e-6),
+MEASURED = {"spectral_centroid": (1e-5, 1.4e-6), "spectral_variance": (1e-5, 2.0e-6),
             "spectral_skewness": (1e-4, 4.4e-5), "spectral_slope": (1e-3, 4.2e-4)}
 ROLLOFF_REASON = ("measured 0 on macOS and on Linux: the number of a bin, chosen by a running sum of the squares of "
                   "the magnitudes that reaches the same bin")
@@ -65,7 +65,6 @@ def main():
         deviation = np.sqrt(np.sum((bins - mean) ** 2 * magnitudes) / np.sum(magnitudes))
         centroid = describe("centroid", magnitudes)
         add("spectral_centroid", data, centroid, made.format("centroid"))
-        add("spectral_mean", data, centroid, made.format("centroid"))
         add("spectral_variance", data, describe("spread", magnitudes), made.format("spread"), arguments={"mean": mean})
         add("spectral_skewness", data, describe("skewness", magnitudes), made.format("skewness"),
             arguments={"mean": mean, "standard_deviation": deviation})

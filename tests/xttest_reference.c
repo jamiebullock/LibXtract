@@ -235,7 +235,6 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_AVERAGE_DEVIATION] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_SKEWNESS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(THRESHOLD)},
     [XTRACT_KURTOSIS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(THRESHOLD)},
-    [XTRACT_SPECTRAL_MEAN] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_SPECTRAL_VARIANCE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_SPECTRAL_SKEWNESS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(THRESHOLD)},
     [XTRACT_SPECTRAL_KURTOSIS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},

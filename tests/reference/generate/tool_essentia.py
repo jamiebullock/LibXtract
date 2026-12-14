@@ -31,7 +31,7 @@ SINGLE = "Essentia takes its data in single precision and computes in single pre
 # Linux that it is rounded up from
 MEASURED = {"mean": (1e-4, 8.7e-5), "median": (1e-6, 1.1e-7), "rms_amplitude": (1e-6, 4.3e-7),
             "skewness": (1e-4, 1.2e-5), "kurtosis": (1e-5, 1.6e-6), "temporal_centroid": (1e-5, 6.5e-6),
-            "spectral_centroid": (1e-5, 1.4e-6), "spectral_mean": (1e-5, 1.4e-6), "spectral_variance": (1e-7, 5.3e-8),
+            "spectral_centroid": (1e-5, 1.4e-6), "spectral_variance": (1e-7, 5.3e-8),
             "spectral_skewness": (1e-6, 1.4e-7), "spectral_kurtosis": (1e-5, 1.3e-6), "tristimulus_1": (1e-5, 1.5e-6),
             "tristimulus_2": (1e-5, 1.5e-6), "tristimulus_3": (1e-5, 1.3e-6), "flatness": (1e-5, 8.7e-6),
             "flux": (1e-6, 3.3e-7)}
@@ -80,7 +80,6 @@ def main():
         centroid = es.Centroid(range=float(frequencies[-1]))(single(magnitudes))
         call = f"essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) {on}"
         add("spectral_centroid", data, centroid, call)
-        add("spectral_mean", data, centroid, call)
         mean = np.sum(frequencies * magnitudes) / np.sum(magnitudes)
         deviation = np.sqrt(np.sum((frequencies - mean) ** 2 * magnitudes) / np.sum(magnitudes))
         shape = es.DistributionShape()(es.CentralMoments(range=float(frequencies[-1]))(single(magnitudes)))

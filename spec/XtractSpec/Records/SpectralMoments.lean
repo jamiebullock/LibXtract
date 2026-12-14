@@ -42,10 +42,6 @@ theorem spectral_centroid_uneven_spectrum_with_a_zero :
     spectralCentroid (uneven_spectrum_with_a_zero.map (↑) : List ℝ) = ((1475 / 4 : ℚ) : ℝ) :=
   eq_of_rat (spectralCentroid_cast _) (by decide +kernel)
 
-theorem spectral_mean_uneven_spectrum_with_a_zero :
-    spectralMean (uneven_spectrum_with_a_zero.map (↑) : List ℝ) = ((1475 / 4 : ℚ) : ℝ) :=
-  eq_of_rat (spectralCentroid_cast _) (by decide +kernel)
-
 theorem spectral_variance_uneven_spectrum_with_a_zero :
     spectralVariance (uneven_spectrum_with_a_zero.map (↑) : List ℝ) ((1475 / 4 : ℚ) : ℝ) = ((5599375 / 16 : ℚ) : ℝ) :=
   eq_of_rat (spectralVariance_cast _ _) (by decide +kernel)
@@ -196,10 +192,6 @@ theorem spectral_centroid_decaying_spectrum_128_bins :
     |spectralCentroid (decaying_spectrum_128_bins.map (↑) : List ℝ) - ((66636477807493 / 17179869184 : ℚ) : ℝ)| ≤ ((1 / 4398046511104 : ℚ) : ℝ) :=
   within_of_rat (spectralCentroid_cast _) (by decide +kernel)
 
-theorem spectral_mean_decaying_spectrum_128_bins :
-    |spectralMean (decaying_spectrum_128_bins.map (↑) : List ℝ) - ((66636477807493 / 17179869184 : ℚ) : ℝ)| ≤ ((1 / 4398046511104 : ℚ) : ℝ) :=
-  within_of_rat (spectralCentroid_cast _) (by decide +kernel)
-
 theorem spectral_variance_decaying_spectrum_128_bins :
     |spectralVariance (decaying_spectrum_128_bins.map (↑) : List ℝ) ((66636477807493 / 17179869184 : ℚ) : ℝ) - ((119787202329249 / 4194304 : ℚ) : ℝ)| ≤ ((1 / 536870912 : ℚ) : ℝ) :=
   within_of_rat (spectralVariance_cast _ _) (by decide +kernel)
@@ -218,10 +210,6 @@ theorem spectral_kurtosis_decaying_spectrum_128_bins :
 
 theorem spectral_centroid_spectrum_512_bins_seed_4 :
     |spectralCentroid (spectrum_512_bins_seed_4.map (↑) : List ℝ) - ((6041191212864357 / 549755813888 : ℚ) : ℝ)| ≤ ((1 / 1099511627776 : ℚ) : ℝ) :=
-  within_of_rat (spectralCentroid_cast _) (by decide +kernel)
-
-theorem spectral_mean_spectrum_512_bins_seed_4 :
-    |spectralMean (spectrum_512_bins_seed_4.map (↑) : List ℝ) - ((6041191212864357 / 549755813888 : ℚ) : ℝ)| ≤ ((1 / 1099511627776 : ℚ) : ℝ) :=
   within_of_rat (spectralCentroid_cast _) (by decide +kernel)
 
 theorem spectral_variance_spectrum_512_bins_seed_4 :
@@ -244,10 +232,6 @@ theorem spectral_centroid_flat_spectrum_512_bins :
     spectralCentroid (flat_spectrum_512_bins.map (↑) : List ℝ) = ((5633775 / 512 : ℚ) : ℝ) :=
   eq_of_rat (spectralCentroid_cast _) (by decide +kernel)
 
-theorem spectral_mean_flat_spectrum_512_bins :
-    spectralMean (flat_spectrum_512_bins.map (↑) : List ℝ) = ((5633775 / 512 : ℚ) : ℝ) :=
-  eq_of_rat (spectralCentroid_cast _) (by decide +kernel)
-
 theorem spectral_variance_flat_spectrum_512_bins :
     spectralVariance (flat_spectrum_512_bins.map (↑) : List ℝ) ((5633775 / 512 : ℚ) : ℝ) = ((10621215163125 / 262144 : ℚ) : ℝ) :=
   eq_of_rat (spectralVariance_cast _ _) (by decide +kernel)
@@ -262,10 +246,6 @@ theorem spectral_kurtosis_flat_spectrum_512_bins :
 
 theorem spectral_centroid_spectrum_512_bins_seed_4_times_65536 :
     |spectralCentroid (spectrum_512_bins_seed_4_times_65536.map (↑) : List ℝ) - ((6041191212864357 / 549755813888 : ℚ) : ℝ)| ≤ ((1 / 1099511627776 : ℚ) : ℝ) :=
-  within_of_rat (spectralCentroid_cast _) (by decide +kernel)
-
-theorem spectral_mean_spectrum_512_bins_seed_4_times_65536 :
-    |spectralMean (spectrum_512_bins_seed_4_times_65536.map (↑) : List ℝ) - ((6041191212864357 / 549755813888 : ℚ) : ℝ)| ≤ ((1 / 1099511627776 : ℚ) : ℝ) :=
   within_of_rat (spectralCentroid_cast _) (by decide +kernel)
 
 theorem spectral_variance_spectrum_512_bins_seed_4_times_65536 :
@@ -284,10 +264,6 @@ theorem spectral_centroid_spectrum_512_bins_seed_4_over_65536 :
     |spectralCentroid (spectrum_512_bins_seed_4_over_65536.map (↑) : List ℝ) - ((6041191212864357 / 549755813888 : ℚ) : ℝ)| ≤ ((1 / 1099511627776 : ℚ) : ℝ) :=
   within_of_rat (spectralCentroid_cast _) (by decide +kernel)
 
-theorem spectral_mean_spectrum_512_bins_seed_4_over_65536 :
-    |spectralMean (spectrum_512_bins_seed_4_over_65536.map (↑) : List ℝ) - ((6041191212864357 / 549755813888 : ℚ) : ℝ)| ≤ ((1 / 1099511627776 : ℚ) : ℝ) :=
-  within_of_rat (spectralCentroid_cast _) (by decide +kernel)
-
 theorem spectral_variance_spectrum_512_bins_seed_4_over_65536 :
     |spectralVariance (spectrum_512_bins_seed_4_over_65536.map (↑) : List ℝ) ((6041191212864357 / 549755813888 : ℚ) : ℝ) - ((5697111374729743 / 134217728 : ℚ) : ℝ)| ≤ ((1 / 268435456 : ℚ) : ℝ) :=
   within_of_rat (spectralVariance_cast _ _) (by decide +kernel)
@@ -303,11 +279,6 @@ theorem spectral_kurtosis_spectrum_512_bins_seed_4_over_65536 :
 set_option maxRecDepth 32768 in
 theorem spectral_centroid_spectrum_2048_bins_seed_5 :
     |spectralCentroid (spectrum_2048_bins_seed_5.map (↑) : List ℝ) - ((6020343911974187 / 549755813888 : ℚ) : ℝ)| ≤ ((1 / 1099511627776 : ℚ) : ℝ) :=
-  within_of_rat (spectralCentroid_cast _) (by decide +kernel)
-
-set_option maxRecDepth 32768 in
-theorem spectral_mean_spectrum_2048_bins_seed_5 :
-    |spectralMean (spectrum_2048_bins_seed_5.map (↑) : List ℝ) - ((6020343911974187 / 549755813888 : ℚ) : ℝ)| ≤ ((1 / 1099511627776 : ℚ) : ℝ) :=
   within_of_rat (spectralCentroid_cast _) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -333,10 +304,6 @@ theorem spectral_centroid_spectrum_of_one_bin :
     spectralCentroid (spectrum_of_one_bin.map (↑) : List ℝ) = ((100 : ℚ) : ℝ) :=
   eq_of_rat (spectralCentroid_cast _) (by decide +kernel)
 
-theorem spectral_mean_spectrum_of_one_bin :
-    spectralMean (spectrum_of_one_bin.map (↑) : List ℝ) = ((100 : ℚ) : ℝ) :=
-  eq_of_rat (spectralCentroid_cast _) (by decide +kernel)
-
 theorem spectral_variance_spectrum_of_one_bin :
     spectralVariance (spectrum_of_one_bin.map (↑) : List ℝ) ((100 : ℚ) : ℝ) = ((0 : ℚ) : ℝ) :=
   eq_of_rat (spectralVariance_cast _ _) (by decide +kernel)
@@ -357,10 +324,6 @@ theorem spectral_centroid_spectrum_with_the_least_amplitude_sum :
     spectralCentroid (spectrum_with_the_least_amplitude_sum.map (↑) : List ℝ) = ((100 : ℚ) : ℝ) :=
   eq_of_rat (spectralCentroid_cast _) (by decide +kernel)
 
-theorem spectral_mean_spectrum_with_the_least_amplitude_sum :
-    spectralMean (spectrum_with_the_least_amplitude_sum.map (↑) : List ℝ) = ((100 : ℚ) : ℝ) :=
-  eq_of_rat (spectralCentroid_cast _) (by decide +kernel)
-
 theorem spectral_variance_spectrum_with_the_least_amplitude_sum :
     spectralVariance (spectrum_with_the_least_amplitude_sum.map (↑) : List ℝ) ((100 : ℚ) : ℝ) = ((0 : ℚ) : ℝ) :=
   eq_of_rat (spectralVariance_cast _ _) (by decide +kernel)
@@ -375,10 +338,6 @@ theorem spectral_kurtosis_spectrum_with_the_least_amplitude_sum :
 
 theorem spectral_centroid_spectrum_with_a_small_standard_deviation :
     |spectralCentroid (spectrum_with_a_small_standard_deviation.map (↑) : List ℝ) - ((100 : ℚ) : ℝ)| ≤ ((1 / 140737488355328 : ℚ) : ℝ) :=
-  within_of_rat (spectralCentroid_cast _) (by decide +kernel)
-
-theorem spectral_mean_spectrum_with_a_small_standard_deviation :
-    |spectralMean (spectrum_with_a_small_standard_deviation.map (↑) : List ℝ) - ((100 : ℚ) : ℝ)| ≤ ((1 / 140737488355328 : ℚ) : ℝ) :=
   within_of_rat (spectralCentroid_cast _) (by decide +kernel)
 
 theorem spectral_variance_spectrum_with_a_small_standard_deviation :

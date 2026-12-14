@@ -83,17 +83,6 @@ Sources:
 
 Validation level 3, certified.
 
-\section definition_spectral_mean Spectral Mean
-
-xtract_spectral_mean()
-
-\f[ \mu = \frac{\sum_{k=0}^{M-1} f_k a_k}{\sum_{k=0}^{M-1} a_k}, \quad M = N/2, \; a_k = x_k, \; f_k = x_{M+k}; \text{ no result when } \sum_k a_k = 0 \f]
-
-Sources:
-- Origin: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 6.1.1
-
-Validation level 3, certified.
-
 \section definition_spectral_variance Spectral Variance
 
 xtract_spectral_variance()

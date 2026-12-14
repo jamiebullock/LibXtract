@@ -127,22 +127,21 @@ def records_on(out, series, doubles, deviations):
     products = [f * a for f, a in zip(frequencies, amplitudes)]
     centroid = sum(products) / total
     exact = all(map(is_double, products)) and adds_exactly(products) and exact_total and is_double(centroid)
-    for feature, definition in (("spectral_centroid", "spectralCentroid"), ("spectral_mean", "spectralMean")):
-        mean = out.rational(
-            feature,
-            series,
-            f"{definition} {data(series)}",
-            "spectralCentroid_cast _",
-            centroid,
-            0 if exact else 2 * bins,
-            "each product of a frequency and its amplitude is a double; "
-            f"{exact_sum('product', products)}; {exact_sum('amplitude', amplitudes)}; the quotient is a double"
-            if exact
-            else "the product of a frequency and its amplitude in every term, and the M - 1 additions of "
-            "those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one "
-            "sign, in any order; the division",
-        )
-        expected[feature] = mean
+    mean = out.rational(
+        "spectral_centroid",
+        series,
+        f"spectralCentroid {data(series)}",
+        "spectralCentroid_cast _",
+        centroid,
+        0 if exact else 2 * bins,
+        "each product of a frequency and its amplitude is a double; "
+        f"{exact_sum('product', products)}; {exact_sum('amplitude', amplitudes)}; the quotient is a double"
+        if exact
+        else "the product of a frequency and its amplitude in every term, and the M - 1 additions of "
+        "those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one "
+        "sign, in any order; the division",
+    )
+    expected["spectral_centroid"] = mean
 
     differences = [f - Fraction(mean) for f in frequencies]
     squares = [d**2 * a for d, a in zip(differences, amplitudes)]
@@ -316,7 +315,7 @@ def main():
             out,
             ONE_BIN,
             shared[ONE_BIN],
-            varied[ONE_BIN]["spectral_mean"],
+            varied[ONE_BIN]["spectral_centroid"],
             LEAST_DEVIATION,
             f"{ONE_BIN}_at_the_least_standard_deviation",
         )

@@ -419,7 +419,7 @@ UTEST(descriptors, argv_ranges_match_the_functions)
     CHECK_REL(xtract_descriptor(XTRACT_SUBBANDS)->argv[0].max, (double)(XTRACT_FEATURES - 1), EPSILON);
     CHECK_REL(xtract_descriptor(XTRACT_SUBBANDS)->argv[2].max, (double)XTRACT_LINEAR_SUBBANDS, EPSILON);
     ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_VARIANCE)->argc, 1);
-    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_VARIANCE)->argv[0].accepts->providers[0].feature, XTRACT_SPECTRAL_MEAN);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_VARIANCE)->argv[0].accepts->providers[0].feature, XTRACT_SPECTRAL_CENTROID);
 
     ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_VARIANCE)->data.format, XTRACT_SPECTRAL);
     ASSERT_EQ(xtract_descriptor(XTRACT_HPS)->data.format, XTRACT_SPECTRAL);
@@ -1174,6 +1174,19 @@ UTEST(descriptors, subbands_takes_the_features_its_descriptor_names_and_no_other
     ASSERT_EQ(named, 4);
 }
 
+UTEST(descriptors, the_spectral_moments_take_the_mean_from_the_spectral_centroid)
+{
+    static const int takers[] = {XTRACT_SPECTRAL_VARIANCE, XTRACT_SPECTRAL_SKEWNESS, XTRACT_SPECTRAL_KURTOSIS};
+    const xtract_quantity_t *centroid = xtract_descriptor(XTRACT_SPECTRAL_VARIANCE)->argv[0].accepts;
+    size_t t;
+
+    ASSERT_STREQ(centroid->name, "spectral_centroid");
+    ASSERT_EQ(centroid->provider_count, 1);
+    ASSERT_EQ(centroid->providers[0].feature, XTRACT_SPECTRAL_CENTROID);
+    for (t = 0; t < sizeof(takers) / sizeof(takers[0]); t++)
+        ASSERT_TRUE_MSG(xtract_descriptor(takers[t])->argv[0].accepts == centroid, xtract_descriptor(takers[t])->name);
+}
+
 UTEST(descriptors, a_fundamental_comes_from_any_pitch_feature_and_first_from_the_one_that_always_answers)
 {
     static const int takers[] = {XTRACT_NOISINESS, XTRACT_SPECTRAL_INHARMONICITY, XTRACT_HARMONIC_SPECTRUM, XTRACT_MIDICENT};
@@ -1203,18 +1216,12 @@ UTEST(descriptors, a_fundamental_comes_from_any_pitch_feature_and_first_from_the
 UTEST(descriptors, a_quantity_named_after_a_feature_comes_first_from_that_feature)
 {
     const xtract_quantity_t *mean = xtract_descriptor(XTRACT_VARIANCE)->argv[0].accepts;
-    const xtract_quantity_t *spectral_mean = xtract_descriptor(XTRACT_SPECTRAL_VARIANCE)->argv[0].accepts;
     const xtract_quantity_t *spectral_variance = xtract_descriptor(XTRACT_SPECTRAL_STANDARD_DEVIATION)->argv[0].accepts;
 
     ASSERT_STREQ(mean->name, "mean");
     ASSERT_EQ(mean->provider_count, 1);
     ASSERT_EQ(mean->providers[0].feature, XTRACT_MEAN);
     ASSERT_EQ(xtract_descriptor(XTRACT_VARIANCE)->argv[0].subject, XTRACT_SUBJECT_INPUT);
-
-    ASSERT_STREQ(spectral_mean->name, "spectral_mean");
-    ASSERT_EQ(spectral_mean->provider_count, 2);
-    ASSERT_EQ(spectral_mean->providers[0].feature, XTRACT_SPECTRAL_MEAN);
-    ASSERT_EQ(spectral_mean->providers[1].feature, XTRACT_SPECTRAL_CENTROID);
 
     ASSERT_EQ(spectral_variance->provider_count, 1);
     ASSERT_EQ(spectral_variance->providers[0].feature, XTRACT_SPECTRAL_VARIANCE);
@@ -1352,7 +1359,7 @@ UTEST(descriptors, each_spectrum_is_the_quantity_of_its_own_name)
 {
     const xtract_quantity_t *complex_spectrum = xtract_descriptor(XTRACT_CQT)->data.accepts[0];
     const xtract_quantity_t *magnitudes = xtract_descriptor(XTRACT_HPS)->data.accepts[0];
-    const xtract_quantity_t *with_frequencies = xtract_descriptor(XTRACT_SPECTRAL_MEAN)->data.accepts[0];
+    const xtract_quantity_t *with_frequencies = xtract_descriptor(XTRACT_SPECTRAL_CENTROID)->data.accepts[0];
     int i;
 
     /* The complex spectrum is the data of the four spectra and of the two
@@ -1430,8 +1437,8 @@ UTEST(descriptors, coefficients_with_their_frequencies_come_from_five_features)
 
 UTEST(descriptors, the_spectral_moments_take_a_magnitude_spectrum)
 {
-    static const int takers[] = {XTRACT_SPECTRAL_MEAN, XTRACT_SPECTRAL_VARIANCE, XTRACT_SPECTRAL_SKEWNESS,
-                                 XTRACT_SPECTRAL_KURTOSIS, XTRACT_SPECTRAL_CENTROID};
+    static const int takers[] = {XTRACT_SPECTRAL_VARIANCE, XTRACT_SPECTRAL_SKEWNESS, XTRACT_SPECTRAL_KURTOSIS,
+                                 XTRACT_SPECTRAL_CENTROID};
     size_t t;
 
     for (t = 0; t < sizeof(takers) / sizeof(takers[0]); t++)
@@ -1587,7 +1594,7 @@ UTEST(descriptors, the_features_that_model_hearing_or_a_musical_scale_are_tagged
 
 UTEST(descriptors, a_result_in_hertz_has_no_upper_bound)
 {
-    static const int in_hertz[] = {XTRACT_SPECTRAL_MEAN, XTRACT_SPECTRAL_STANDARD_DEVIATION, XTRACT_SPECTRAL_CENTROID, XTRACT_ROLLOFF,
+    static const int in_hertz[] = {XTRACT_SPECTRAL_STANDARD_DEVIATION, XTRACT_SPECTRAL_CENTROID, XTRACT_ROLLOFF,
                                    XTRACT_HPS, XTRACT_F0, XTRACT_FAILSAFE_F0, XTRACT_WAVELET_F0, XTRACT_MCLEOD_F0};
     size_t i;
 
