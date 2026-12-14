@@ -47634,6 +47634,327 @@ static const xttest_reference_record records_tool_essentia[161] = {
 
 static const xttest_reference_source source_tool_essentia = {.id = "tool_essentia", .name = "Essentia", .level = 1, .record_count = 161, .records = records_tool_essentia};
 
+static const double arguments_tool_hctsa_0[] = {-0.00027122663068753546, 1.0220092711058935};
+static const double expected_tool_hctsa_0[1] = {0.073367224610556156};
+static const double expected_tool_hctsa_1[1] = {1.0220093070957255};
+static const double arguments_tool_hctsa_2[] = {2, 0.20440185422117865};
+static const double expected_tool_hctsa_2[1] = {2.2660806873349926};
+static const double arguments_tool_hctsa_3[] = {2, 0.20450173297339924};
+static const double expected_tool_hctsa_3[1] = {1.7214058088596413};
+static const double arguments_tool_hctsa_4[] = {1, 0.15330139066588397};
+static const double expected_tool_hctsa_4[1] = {2.5039955915589696};
+static const double arguments_tool_hctsa_5[] = {1, 0.1533762997300494};
+static const double expected_tool_hctsa_5[1] = {2.4769250358283204};
+static const double arguments_tool_hctsa_6[] = {3, 0.25550231777647331};
+static const double expected_tool_hctsa_6[1] = {1.8392576926470539};
+static const double arguments_tool_hctsa_7[] = {3, 0.25562716621674902};
+static const double expected_tool_hctsa_7[1] = {0.7791783647509849};
+static const ptrdiff_t arguments_tool_hctsa_8[] = {3, 1};
+static const double expected_tool_hctsa_8[1] = {0.99861095306480807};
+static const ptrdiff_t arguments_tool_hctsa_9[] = {4, 1};
+static const double expected_tool_hctsa_9[1] = {0.99612655215860335};
+static const ptrdiff_t arguments_tool_hctsa_10[] = {5, 2};
+static const double expected_tool_hctsa_10[1] = {0.98969180816499469};
+static const ptrdiff_t arguments_tool_hctsa_11[] = {6, 1};
+static const double expected_tool_hctsa_11[1] = {0.93690554446072039};
+static const double arguments_tool_hctsa_12[] = {-0.45057602744988473, 2.4123594730361915};
+static const double expected_tool_hctsa_12[1] = {0.13380275368875372};
+static const double expected_tool_hctsa_13[1] = {2.4540776238049129};
+static const double arguments_tool_hctsa_14[] = {2, 0.48247189460723822};
+static const double expected_tool_hctsa_14[1] = {1.3448347217154888};
+static const double arguments_tool_hctsa_15[] = {2, 0.48270764927296023};
+static const double expected_tool_hctsa_15[1] = {1.2892472258534564};
+static const double arguments_tool_hctsa_16[] = {1, 0.36185392095542862};
+static const double expected_tool_hctsa_16[1] = {1.6067670895689115};
+static const double arguments_tool_hctsa_17[] = {1, 0.36203073695472016};
+static const double expected_tool_hctsa_17[1] = {1.6796105004680677};
+static const double arguments_tool_hctsa_18[] = {3, 0.60308986825904776};
+static const double expected_tool_hctsa_18[1] = {1.1503385711692193};
+static const double arguments_tool_hctsa_19[] = {3, 0.60338456159120024};
+static const double expected_tool_hctsa_19[1] = {1.008057739335749};
+static const ptrdiff_t arguments_tool_hctsa_20[] = {3, 1};
+static const double expected_tool_hctsa_20[1] = {0.97468590548482958};
+static const ptrdiff_t arguments_tool_hctsa_21[] = {4, 1};
+static const double expected_tool_hctsa_21[1] = {0.95097836776895195};
+static const ptrdiff_t arguments_tool_hctsa_22[] = {5, 2};
+static const double expected_tool_hctsa_22[1] = {0.93792231580198515};
+static const ptrdiff_t arguments_tool_hctsa_23[] = {6, 1};
+static const double expected_tool_hctsa_23[1] = {0.87072417466288554};
+static const double arguments_tool_hctsa_24[] = {8.0915350379422342e-05, 0.81329571875596707};
+static const double expected_tool_hctsa_24[1] = {0.00044492919895464312};
+static const double expected_tool_hctsa_25[1] = {0.81329572278112905};
+static const double arguments_tool_hctsa_26[] = {2, 0.16265914375119342};
+static const double expected_tool_hctsa_26[1] = {0.70102703256361321};
+static const double arguments_tool_hctsa_27[] = {2, 0.1627386253800516};
+static const double expected_tool_hctsa_27[1] = {0.70398384180973572};
+static const double arguments_tool_hctsa_28[] = {1, 0.12199435781339506};
+static const double expected_tool_hctsa_28[1] = {1.1225373935680396};
+static const double arguments_tool_hctsa_29[] = {1, 0.12205396903503869};
+static const double expected_tool_hctsa_29[1] = {1.1751637124290095};
+static const double arguments_tool_hctsa_30[] = {3, 0.20332392968899177};
+static const double expected_tool_hctsa_30[1] = {0.59776406218202349};
+static const double arguments_tool_hctsa_31[] = {3, 0.20342328172506449};
+static const double expected_tool_hctsa_31[1] = {0.59078668534212353};
+static const ptrdiff_t arguments_tool_hctsa_32[] = {3, 1};
+static const double expected_tool_hctsa_32[1] = {0.76531652949136042};
+static const ptrdiff_t arguments_tool_hctsa_33[] = {4, 1};
+static const double expected_tool_hctsa_33[1] = {0.67483142775179861};
+static const ptrdiff_t arguments_tool_hctsa_34[] = {5, 2};
+static const double expected_tool_hctsa_34[1] = {0.78674374148441939};
+static const ptrdiff_t arguments_tool_hctsa_35[] = {6, 1};
+static const double expected_tool_hctsa_35[1] = {0.57534188842411338};
+static const double arguments_tool_hctsa_36[] = {0.022698034250896566, 0.88386268515054545};
+static const double expected_tool_hctsa_36[1] = {-0.038122568521642974};
+static const double expected_tool_hctsa_37[1] = {0.88415408553056374};
+static const double arguments_tool_hctsa_38[] = {2, 0.17677253703010909};
+static const double expected_tool_hctsa_38[1] = {0.094364308588600468};
+static const double arguments_tool_hctsa_39[] = {2, 0.17685891501573309};
+static const double expected_tool_hctsa_39[1] = {0.15846482289244301};
+static const double arguments_tool_hctsa_40[] = {1, 0.13257940277258182};
+static const double expected_tool_hctsa_40[1] = {0.18188203440120485};
+static const double arguments_tool_hctsa_41[] = {1, 0.1326441862617998};
+static const double expected_tool_hctsa_41[1] = {0.2925357106151405};
+static const double arguments_tool_hctsa_42[] = {3, 0.22096567128763636};
+static const double expected_tool_hctsa_42[1] = {0.058483665752311544};
+static const double arguments_tool_hctsa_43[] = {3, 0.22107364376966634};
+static const double expected_tool_hctsa_43[1] = {0.07210180999634952};
+static const ptrdiff_t arguments_tool_hctsa_44[] = {3, 1};
+static const double expected_tool_hctsa_44[1] = {0.7460518067759957};
+static const ptrdiff_t arguments_tool_hctsa_45[] = {4, 1};
+static const double expected_tool_hctsa_45[1] = {0.66095246638606397};
+static const ptrdiff_t arguments_tool_hctsa_46[] = {5, 2};
+static const double expected_tool_hctsa_46[1] = {0.5649801306017519};
+static const ptrdiff_t arguments_tool_hctsa_47[] = {6, 1};
+static const double expected_tool_hctsa_47[1] = {0.53261531588366751};
+static const double arguments_tool_hctsa_48[] = {0.60747108073179235, 0.49115941009635394};
+static const double expected_tool_hctsa_48[1] = {-0.44044739425689333};
+static const double expected_tool_hctsa_49[1] = {0.78119055297132856};
+static const double arguments_tool_hctsa_50[] = {2, 0.098231882019270772};
+static const double expected_tool_hctsa_50[1] = {0.18492572631129714};
+static const double arguments_tool_hctsa_51[] = {2, 0.098279881964485311};
+static const double expected_tool_hctsa_51[1] = {0.21006341964495867};
+static const double arguments_tool_hctsa_52[] = {1, 0.073673911514453072};
+static const double expected_tool_hctsa_52[1] = {0.36033182817277243};
+static const double arguments_tool_hctsa_53[] = {1, 0.073709911473363976};
+static const double expected_tool_hctsa_53[1] = {0.41135316111368048};
+static const double arguments_tool_hctsa_54[] = {3, 0.12278985252408846};
+static const double expected_tool_hctsa_54[1] = {0.089674758654493175};
+static const double arguments_tool_hctsa_55[] = {3, 0.12284985245560663};
+static const double expected_tool_hctsa_55[1] = {0.10159044705075382};
+static const ptrdiff_t arguments_tool_hctsa_56[] = {3, 1};
+static const double expected_tool_hctsa_56[1] = {0.99937520068879104};
+static const ptrdiff_t arguments_tool_hctsa_57[] = {4, 1};
+static const double expected_tool_hctsa_57[1] = {0.99684532687754968};
+static const ptrdiff_t arguments_tool_hctsa_58[] = {5, 2};
+static const double expected_tool_hctsa_58[1] = {0.98912149559779372};
+static const ptrdiff_t arguments_tool_hctsa_59[] = {6, 1};
+static const double expected_tool_hctsa_59[1] = {0.93879889531033067};
+static const double arguments_tool_hctsa_60[] = {0.00096241859591577, 0.032474962362346059};
+static const double expected_tool_hctsa_60[1] = {27.788563276809775};
+static const double expected_tool_hctsa_61[1] = {0.032489220212088159};
+static const double arguments_tool_hctsa_62[] = {2, 0.006494992472469212};
+static const double expected_tool_hctsa_62[1] = {1.0070822299518105};
+static const double arguments_tool_hctsa_63[] = {2, 0.0064981661801946332};
+static const double expected_tool_hctsa_63[1] = {1.0943147086359573};
+static const double arguments_tool_hctsa_64[] = {1, 0.0048712443543519083};
+static const double expected_tool_hctsa_64[1] = {1.2845062997236052};
+static const double arguments_tool_hctsa_65[] = {1, 0.004873624635145974};
+static const double expected_tool_hctsa_65[1] = {1.3944470734790448};
+static const double arguments_tool_hctsa_66[] = {3, 0.0081187405905865147};
+static const double expected_tool_hctsa_66[1] = {0.8171025194750372};
+static const double arguments_tool_hctsa_67[] = {3, 0.0081227077252432906};
+static const double expected_tool_hctsa_67[1] = {0.87171989102917768};
+static const ptrdiff_t arguments_tool_hctsa_68[] = {3, 1};
+static const double expected_tool_hctsa_68[1] = {0.9985151291184643};
+static const ptrdiff_t arguments_tool_hctsa_69[] = {4, 1};
+static const double expected_tool_hctsa_69[1] = {0.99603470405377015};
+static const ptrdiff_t arguments_tool_hctsa_70[] = {5, 2};
+static const double expected_tool_hctsa_70[1] = {0.99072232377504887};
+static const ptrdiff_t arguments_tool_hctsa_71[] = {6, 1};
+static const double expected_tool_hctsa_71[1] = {0.94273966210383009};
+static const double arguments_tool_hctsa_72[] = {10000000.032000348, 1.0317383939830791};
+static const double expected_tool_hctsa_72[1] = {-0.008115425281655873};
+static const double expected_tool_hctsa_73[1] = {10000000.032000402};
+static const double arguments_tool_hctsa_74[] = {2, 0.20634767879661584};
+static const double expected_tool_hctsa_74[1] = {2.1135665487212378};
+static const double arguments_tool_hctsa_75[] = {2, 0.20644850835494025};
+static const double expected_tool_hctsa_75[1] = {1.6473033203659533};
+static const double arguments_tool_hctsa_76[] = {1, 0.15476075909746187};
+static const double expected_tool_hctsa_76[1] = {2.4161085480543747};
+static const double arguments_tool_hctsa_77[] = {1, 0.15483638126620516};
+static const double expected_tool_hctsa_77[1] = {2.4209872306894291};
+static const double arguments_tool_hctsa_78[] = {3, 0.25793459849576977};
+static const double expected_tool_hctsa_78[1] = {1.8606634478752662};
+static const double arguments_tool_hctsa_79[] = {3, 0.2580606354436753};
+static const double expected_tool_hctsa_79[1] = {0.85545111918437922};
+static const ptrdiff_t arguments_tool_hctsa_80[] = {3, 1};
+static const double expected_tool_hctsa_80[1] = {0.9977740050788162};
+static const ptrdiff_t arguments_tool_hctsa_81[] = {4, 1};
+static const double expected_tool_hctsa_81[1] = {0.99565719651874418};
+static const ptrdiff_t arguments_tool_hctsa_82[] = {5, 2};
+static const double expected_tool_hctsa_82[1] = {0.98733840136863948};
+static const ptrdiff_t arguments_tool_hctsa_83[] = {6, 1};
+static const double expected_tool_hctsa_83[1] = {0.93230668066188072};
+static const double arguments_tool_hctsa_84[] = {0.99482434837502887, 1.1605875399495864};
+static const double expected_tool_hctsa_84[1] = {-0.0080575253507829594};
+static const double expected_tool_hctsa_85[1] = {1.5286068565874071};
+static const double arguments_tool_hctsa_86[] = {2, 0.23211750798991729};
+static const double expected_tool_hctsa_86[1] = {0.28919016456558028};
+static const double arguments_tool_hctsa_87[] = {2, 0.23223092969616804};
+static const double expected_tool_hctsa_87[1] = {0.30424882988116453};
+static const double arguments_tool_hctsa_88[] = {1, 0.17408813099243794};
+static const double expected_tool_hctsa_88[1] = {0.56465912538700136};
+static const double arguments_tool_hctsa_89[] = {1, 0.17417319727212602};
+static const double expected_tool_hctsa_89[1] = {0.60512653636759994};
+static const double arguments_tool_hctsa_90[] = {3, 0.2901468849873966};
+static const double expected_tool_hctsa_90[1] = {0.16002970712028475};
+static const double arguments_tool_hctsa_91[] = {3, 0.29028866212021004};
+static const double expected_tool_hctsa_91[1] = {0.16474258328695868};
+static const ptrdiff_t arguments_tool_hctsa_92[] = {3, 1};
+static const double expected_tool_hctsa_92[1] = {0.99880514269226461};
+static const ptrdiff_t arguments_tool_hctsa_93[] = {4, 1};
+static const double expected_tool_hctsa_93[1] = {0.99612016539770531};
+static const ptrdiff_t arguments_tool_hctsa_94[] = {5, 2};
+static const double expected_tool_hctsa_94[1] = {0.98137865326667417};
+static const ptrdiff_t arguments_tool_hctsa_95[] = {6, 1};
+static const double expected_tool_hctsa_95[1] = {0.93672374245208356};
+static const double arguments_tool_hctsa_96[] = {0.24294225384568979, 0.26870547098657493};
+static const double expected_tool_hctsa_96[1] = {1.2248097430044591};
+static const double expected_tool_hctsa_97[1] = {0.36224793835402386};
+static const double arguments_tool_hctsa_98[] = {2, 0.053741094197314987};
+static const double expected_tool_hctsa_98[1] = {0.017717467024795191};
+static const double arguments_tool_hctsa_99[] = {2, 0.053767354200933093};
+static const double expected_tool_hctsa_99[1] = {0.057335216247370147};
+static const double arguments_tool_hctsa_100[] = {1, 0.04030582064798624};
+static const double expected_tool_hctsa_100[1] = {0.035198953138617553};
+static const double arguments_tool_hctsa_101[] = {1, 0.04032551565069982};
+static const double expected_tool_hctsa_101[1] = {0.11614733008453682};
+static const double arguments_tool_hctsa_102[] = {3, 0.067176367746643734};
+static const double expected_tool_hctsa_102[1] = {0.011870039313007088};
+static const double arguments_tool_hctsa_103[] = {3, 0.067209192751166366};
+static const double expected_tool_hctsa_103[1] = {0.037970342038680549};
+static const ptrdiff_t arguments_tool_hctsa_104[] = {3, 1};
+static const double expected_tool_hctsa_104[1] = {0.98898188647247187};
+static const ptrdiff_t arguments_tool_hctsa_105[] = {4, 1};
+static const double expected_tool_hctsa_105[1] = {0.97472547374059026};
+static const ptrdiff_t arguments_tool_hctsa_106[] = {5, 2};
+static const double expected_tool_hctsa_106[1] = {0.83389353188657089};
+static const ptrdiff_t arguments_tool_hctsa_107[] = {6, 1};
+static const double expected_tool_hctsa_107[1] = {0.88519997807947115};
+
+static const xttest_reference_record records_tool_hctsa[108] = {
+    {.feature = XTRACT_SKEWNESS, .series = &series_white_noise_1024, .arguments = arguments_tool_hctsa_0, .expected = {.prefix = expected_tool_hctsa_0, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_hctsa_1, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_white_noise_1024, .arguments = arguments_tool_hctsa_2, .expected = {.prefix = expected_tool_hctsa_2, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_white_noise_1024, .arguments = arguments_tool_hctsa_3, .expected = {.prefix = expected_tool_hctsa_3, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_white_noise_1024, .arguments = arguments_tool_hctsa_4, .expected = {.prefix = expected_tool_hctsa_4, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_white_noise_1024, .arguments = arguments_tool_hctsa_5, .expected = {.prefix = expected_tool_hctsa_5, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_white_noise_1024, .arguments = arguments_tool_hctsa_6, .expected = {.prefix = expected_tool_hctsa_6, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_white_noise_1024, .arguments = arguments_tool_hctsa_7, .expected = {.prefix = expected_tool_hctsa_7, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_white_noise_1024, .arguments = arguments_tool_hctsa_8, .expected = {.prefix = expected_tool_hctsa_8, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_white_noise_1024, .arguments = arguments_tool_hctsa_9, .expected = {.prefix = expected_tool_hctsa_9, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_white_noise_1024, .arguments = arguments_tool_hctsa_10, .expected = {.prefix = expected_tool_hctsa_10, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_white_noise_1024, .arguments = arguments_tool_hctsa_11, .expected = {.prefix = expected_tool_hctsa_11, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_autoregressive_1024, .arguments = arguments_tool_hctsa_12, .expected = {.prefix = expected_tool_hctsa_12, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_hctsa_13, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_autoregressive_1024, .arguments = arguments_tool_hctsa_14, .expected = {.prefix = expected_tool_hctsa_14, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_autoregressive_1024, .arguments = arguments_tool_hctsa_15, .expected = {.prefix = expected_tool_hctsa_15, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_autoregressive_1024, .arguments = arguments_tool_hctsa_16, .expected = {.prefix = expected_tool_hctsa_16, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_autoregressive_1024, .arguments = arguments_tool_hctsa_17, .expected = {.prefix = expected_tool_hctsa_17, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_autoregressive_1024, .arguments = arguments_tool_hctsa_18, .expected = {.prefix = expected_tool_hctsa_18, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_autoregressive_1024, .arguments = arguments_tool_hctsa_19, .expected = {.prefix = expected_tool_hctsa_19, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_autoregressive_1024, .arguments = arguments_tool_hctsa_20, .expected = {.prefix = expected_tool_hctsa_20, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_autoregressive_1024, .arguments = arguments_tool_hctsa_21, .expected = {.prefix = expected_tool_hctsa_21, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_autoregressive_1024, .arguments = arguments_tool_hctsa_22, .expected = {.prefix = expected_tool_hctsa_22, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_autoregressive_1024, .arguments = arguments_tool_hctsa_23, .expected = {.prefix = expected_tool_hctsa_23, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_hctsa_24, .expected = {.prefix = expected_tool_hctsa_24, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_hctsa_25, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_hctsa_26, .expected = {.prefix = expected_tool_hctsa_26, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_hctsa_27, .expected = {.prefix = expected_tool_hctsa_27, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_hctsa_28, .expected = {.prefix = expected_tool_hctsa_28, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_hctsa_29, .expected = {.prefix = expected_tool_hctsa_29, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_hctsa_30, .expected = {.prefix = expected_tool_hctsa_30, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_hctsa_31, .expected = {.prefix = expected_tool_hctsa_31, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_hctsa_32, .expected = {.prefix = expected_tool_hctsa_32, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_hctsa_33, .expected = {.prefix = expected_tool_hctsa_33, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_hctsa_34, .expected = {.prefix = expected_tool_hctsa_34, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_hctsa_35, .expected = {.prefix = expected_tool_hctsa_35, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_hctsa_36, .expected = {.prefix = expected_tool_hctsa_36, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_hctsa_37, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_hctsa_38, .expected = {.prefix = expected_tool_hctsa_38, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_hctsa_39, .expected = {.prefix = expected_tool_hctsa_39, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_hctsa_40, .expected = {.prefix = expected_tool_hctsa_40, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_hctsa_41, .expected = {.prefix = expected_tool_hctsa_41, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_hctsa_42, .expected = {.prefix = expected_tool_hctsa_42, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_hctsa_43, .expected = {.prefix = expected_tool_hctsa_43, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_hctsa_44, .expected = {.prefix = expected_tool_hctsa_44, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_hctsa_45, .expected = {.prefix = expected_tool_hctsa_45, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_hctsa_46, .expected = {.prefix = expected_tool_hctsa_46, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_hctsa_47, .expected = {.prefix = expected_tool_hctsa_47, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_noisy_step_1024, .arguments = arguments_tool_hctsa_48, .expected = {.prefix = expected_tool_hctsa_48, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_hctsa_49, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_noisy_step_1024, .arguments = arguments_tool_hctsa_50, .expected = {.prefix = expected_tool_hctsa_50, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_noisy_step_1024, .arguments = arguments_tool_hctsa_51, .expected = {.prefix = expected_tool_hctsa_51, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_noisy_step_1024, .arguments = arguments_tool_hctsa_52, .expected = {.prefix = expected_tool_hctsa_52, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_noisy_step_1024, .arguments = arguments_tool_hctsa_53, .expected = {.prefix = expected_tool_hctsa_53, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_noisy_step_1024, .arguments = arguments_tool_hctsa_54, .expected = {.prefix = expected_tool_hctsa_54, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_noisy_step_1024, .arguments = arguments_tool_hctsa_55, .expected = {.prefix = expected_tool_hctsa_55, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_noisy_step_1024, .arguments = arguments_tool_hctsa_56, .expected = {.prefix = expected_tool_hctsa_56, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_noisy_step_1024, .arguments = arguments_tool_hctsa_57, .expected = {.prefix = expected_tool_hctsa_57, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_noisy_step_1024, .arguments = arguments_tool_hctsa_58, .expected = {.prefix = expected_tool_hctsa_58, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_noisy_step_1024, .arguments = arguments_tool_hctsa_59, .expected = {.prefix = expected_tool_hctsa_59, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_noisy_spike_1024, .arguments = arguments_tool_hctsa_60, .expected = {.prefix = expected_tool_hctsa_60, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_hctsa_61, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_noisy_spike_1024, .arguments = arguments_tool_hctsa_62, .expected = {.prefix = expected_tool_hctsa_62, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_noisy_spike_1024, .arguments = arguments_tool_hctsa_63, .expected = {.prefix = expected_tool_hctsa_63, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_noisy_spike_1024, .arguments = arguments_tool_hctsa_64, .expected = {.prefix = expected_tool_hctsa_64, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_noisy_spike_1024, .arguments = arguments_tool_hctsa_65, .expected = {.prefix = expected_tool_hctsa_65, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_noisy_spike_1024, .arguments = arguments_tool_hctsa_66, .expected = {.prefix = expected_tool_hctsa_66, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_noisy_spike_1024, .arguments = arguments_tool_hctsa_67, .expected = {.prefix = expected_tool_hctsa_67, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_noisy_spike_1024, .arguments = arguments_tool_hctsa_68, .expected = {.prefix = expected_tool_hctsa_68, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_noisy_spike_1024, .arguments = arguments_tool_hctsa_69, .expected = {.prefix = expected_tool_hctsa_69, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_noisy_spike_1024, .arguments = arguments_tool_hctsa_70, .expected = {.prefix = expected_tool_hctsa_70, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_noisy_spike_1024, .arguments = arguments_tool_hctsa_71, .expected = {.prefix = expected_tool_hctsa_71, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_hctsa_72, .expected = {.prefix = expected_tool_hctsa_72, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_hctsa_73, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_hctsa_74, .expected = {.prefix = expected_tool_hctsa_74, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_hctsa_75, .expected = {.prefix = expected_tool_hctsa_75, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_hctsa_76, .expected = {.prefix = expected_tool_hctsa_76, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_hctsa_77, .expected = {.prefix = expected_tool_hctsa_77, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_hctsa_78, .expected = {.prefix = expected_tool_hctsa_78, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_hctsa_79, .expected = {.prefix = expected_tool_hctsa_79, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_hctsa_80, .expected = {.prefix = expected_tool_hctsa_80, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_hctsa_81, .expected = {.prefix = expected_tool_hctsa_81, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_hctsa_82, .expected = {.prefix = expected_tool_hctsa_82, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_hctsa_83, .expected = {.prefix = expected_tool_hctsa_83, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_hctsa_84, .expected = {.prefix = expected_tool_hctsa_84, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_hctsa_85, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_hctsa_86, .expected = {.prefix = expected_tool_hctsa_86, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_hctsa_87, .expected = {.prefix = expected_tool_hctsa_87, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_hctsa_88, .expected = {.prefix = expected_tool_hctsa_88, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_hctsa_89, .expected = {.prefix = expected_tool_hctsa_89, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_hctsa_90, .expected = {.prefix = expected_tool_hctsa_90, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_hctsa_91, .expected = {.prefix = expected_tool_hctsa_91, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_hctsa_92, .expected = {.prefix = expected_tool_hctsa_92, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_hctsa_93, .expected = {.prefix = expected_tool_hctsa_93, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_hctsa_94, .expected = {.prefix = expected_tool_hctsa_94, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_hctsa_95, .expected = {.prefix = expected_tool_hctsa_95, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_hctsa_96, .expected = {.prefix = expected_tool_hctsa_96, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_hctsa_97, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_hctsa_98, .expected = {.prefix = expected_tool_hctsa_98, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_hctsa_99, .expected = {.prefix = expected_tool_hctsa_99, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_hctsa_100, .expected = {.prefix = expected_tool_hctsa_100, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_hctsa_101, .expected = {.prefix = expected_tool_hctsa_101, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_hctsa_102, .expected = {.prefix = expected_tool_hctsa_102, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_hctsa_103, .expected = {.prefix = expected_tool_hctsa_103, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_hctsa_104, .expected = {.prefix = expected_tool_hctsa_104, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_hctsa_105, .expected = {.prefix = expected_tool_hctsa_105, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_hctsa_106, .expected = {.prefix = expected_tool_hctsa_106, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_hctsa_107, .expected = {.prefix = expected_tool_hctsa_107, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+};
+
+static const xttest_reference_source source_tool_hctsa = {.id = "tool_hctsa", .name = "hctsa", .level = 1, .record_count = 108, .records = records_tool_hctsa};
+
 static const double expected_tool_librosa_0[1] = {1.0220093070957252};
 static const double expected_tool_librosa_1[1] = {10996.728012926626};
 static const double expected_tool_librosa_2[1] = {10996.728012926626};
@@ -125170,9 +125491,9 @@ static const xttest_reference_record records_tool_wavepitch[44] = {
 
 static const xttest_reference_source source_tool_wavepitch = {.id = "tool_wavepitch", .name = "wavePitch.m, Larson and Maddox 2005, appendix A", .level = 1, .record_count = 44, .records = records_tool_wavepitch};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_coherence, &source_lean_coherence_large, &source_lean_contrast, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_cqt, &source_lean_dct, &source_lean_decay_rate, &source_lean_divergence, &source_lean_eigenvalues, &source_lean_eigenvalues_large, &source_lean_entropy, &source_lean_failsafe, &source_lean_filterbank, &source_lean_flatness, &source_lean_fourier, &source_lean_fractal, &source_lean_fractal_large, &source_lean_gammatone_spectrogram, &source_lean_grid, &source_lean_harmonic_product, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_log_spectrum, &source_lean_log_spectrum_large, &source_lean_logarithm, &source_lean_loudness, &source_lean_mcleod, &source_lean_mel_spectrogram, &source_lean_mmbses, &source_lean_moving, &source_lean_moving_large, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_permutation_entropy, &source_lean_phase_spectrum, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothing_large, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_entropy, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_spectral_subband_centroids, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window, &source_tool_antropy, &source_tool_aubio, &source_tool_audioflux, &source_tool_entropyhub, &source_tool_essentia, &source_tool_librosa, &source_tool_mahotas, &source_tool_matlab, &source_tool_neurokit2, &source_tool_nolds, &source_tool_numpy, &source_tool_opencv, &source_tool_pandas, &source_tool_pyaca, &source_tool_scikit_image, &source_tool_scipy, &source_tool_spectrum, &source_tool_statsmodels, &source_tool_tsfel, &source_tool_wavepitch};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_coherence, &source_lean_coherence_large, &source_lean_contrast, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_cqt, &source_lean_dct, &source_lean_decay_rate, &source_lean_divergence, &source_lean_eigenvalues, &source_lean_eigenvalues_large, &source_lean_entropy, &source_lean_failsafe, &source_lean_filterbank, &source_lean_flatness, &source_lean_fourier, &source_lean_fractal, &source_lean_fractal_large, &source_lean_gammatone_spectrogram, &source_lean_grid, &source_lean_harmonic_product, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_log_spectrum, &source_lean_log_spectrum_large, &source_lean_logarithm, &source_lean_loudness, &source_lean_mcleod, &source_lean_mel_spectrogram, &source_lean_mmbses, &source_lean_moving, &source_lean_moving_large, &source_lean_multivariate, &source_lean_norms, &source_lean_patterns, &source_lean_peaks, &source_lean_permutation_entropy, &source_lean_phase_spectrum, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothing_large, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_entropy, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_spectral_subband_centroids, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_window, &source_tool_antropy, &source_tool_aubio, &source_tool_audioflux, &source_tool_entropyhub, &source_tool_essentia, &source_tool_hctsa, &source_tool_librosa, &source_tool_mahotas, &source_tool_matlab, &source_tool_neurokit2, &source_tool_nolds, &source_tool_numpy, &source_tool_opencv, &source_tool_pandas, &source_tool_pyaca, &source_tool_scikit_image, &source_tool_scipy, &source_tool_spectrum, &source_tool_statsmodels, &source_tool_tsfel, &source_tool_wavepitch};
 
-const int xttest_reference_source_count = 80;
+const int xttest_reference_source_count = 81;
 
 UTEST(reference, results_agree_with_lean_bands)
 {
@@ -125497,6 +125818,11 @@ UTEST(reference, results_agree_with_tool_entropyhub)
 UTEST(reference, results_agree_with_tool_essentia)
 {
     xttest_reference_check(&source_tool_essentia, utest_result);
+}
+
+UTEST(reference, results_agree_with_tool_hctsa)
+{
+    xttest_reference_check(&source_tool_hctsa, utest_result);
 }
 
 UTEST(reference, results_agree_with_tool_librosa)

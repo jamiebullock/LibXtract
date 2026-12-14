@@ -115,3 +115,4 @@ audioflux
 Essentia
 tsfel
 aubio
+hctsa
