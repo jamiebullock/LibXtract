@@ -86,6 +86,31 @@ def tone_name(kind, period, length):
     return f"{kind}_of_period_{period}_{length}"
 
 
+# Sets of harmonics: (fundamental, amplitudes, stretch), the frequency of
+# harmonic h being h f0 sqrt(1 + stretch h^2)
+HARMONIC_SETS = {
+    "falling_from_220": (220.0, [1.0 / h for h in range(1, 13)], 0.0),
+    "odd_heavy_from_330": (330.0, [1.0 if h % 2 else 0.2 for h in range(1, 11)], 0.0),
+    "stretched_from_110": (110.0, [0.9**h for h in range(1, 16)], 4e-4),
+    "bright_from_440": (440.0, [0.3, 0.6, 1.0, 0.8, 0.5, 0.4, 0.3, 0.2], 0.0),
+}
+
+
+def harmonic_set(name):
+    """The amplitudes and frequencies of a set of harmonics."""
+    fundamental, amplitudes, stretch = HARMONIC_SETS[name]
+    h = np.arange(1, len(amplitudes) + 1)
+    return np.array(amplitudes), h * fundamental * np.sqrt(1 + stretch * h * h)
+
+
+def harmonics_name(name):
+    return f"harmonics_{name}"
+
+
+def harmonic_powers_name(name):
+    return f"harmonic_powers_{name}"
+
+
 def synthetic():
     """The synthetic series, in the order their values are drawn."""
     rng = np.random.default_rng(SEED)
@@ -256,6 +281,10 @@ def main():
     for (kind, period), values in tones().items():
         for length in PITCH_LENGTHS:
             tools.write_periodic(tone_name(kind, period, length), values, length)
+    for name in HARMONIC_SETS:
+        amplitudes, frequencies = harmonic_set(name)
+        tools.write_series(harmonics_name(name), np.concatenate([amplitudes, frequencies]))
+        tools.write_series(harmonic_powers_name(name), np.concatenate([amplitudes**2, frequencies]))
     tools.write_series(TWO_PEAKS, two_peaks().ravel())
     for name, width in GRIDS:
         values = tools.series(name)
