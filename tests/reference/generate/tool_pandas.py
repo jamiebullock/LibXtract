@@ -28,25 +28,9 @@ TWO_OR_MORE = {"moving_variance", "moving_standard_deviation"}
 SELECTIONS = {"moving_max", "moving_min"}
 
 
-EXACT_HOW = "computed in decimal arithmetic to 60 digits"
 MOVING_CAUSE = ("pandas adds each value to a running mean and sum of squared deviations of the window and removes it "
                 "again as the window moves")
 EWMA_CAUSE = "pandas forms each mean as a weighted sum of the mean before and the value"
-
-
-def exact_moving_variance(x, window, root):
-    """The variance of each window of the doubles, divided by one less than
-    the window, or its square root when `root` is true, to 60 digits."""
-    with localcontext() as context:
-        context.prec = 60
-        values = [Decimal(float(value)) for value in x]
-        result = []
-        for start in range(len(values) - window + 1):
-            part = values[start:start + window]
-            mean = sum(part) / window
-            variance = sum((value - mean) ** 2 for value in part) / (window - 1)
-            result.append(variance.sqrt() if root else variance)
-        return result
 
 
 def exact_ewma_variance(x, weight):
@@ -66,17 +50,8 @@ def exact_ewma_variance(x, weight):
         return result
 
 
-def distance(result, exact):
-    """The largest distance of the result from the exact values, relative to
-    the largest exact value."""
-    with localcontext() as context:
-        context.prec = 60
-        largest = max(abs(value) for value in exact)
-        return float(max(abs(Decimal(float(value)) - truth) for value, truth in zip(result, exact)) / largest)
-
-
 def tolerance(result, exact, what, cause):
-    return tools.exact_tolerance("pandas", distance(result, exact), f"the exact {what}, {EXACT_HOW}", cause)
+    return tools.exact_tolerance("pandas", tools.distance(result, exact), f"the exact {what}, {tools.EXACT_HOW}", cause)
 
 
 def main():
@@ -101,7 +76,7 @@ def main():
                 if feature in SELECTIONS:
                     limits = (tools.EXACT, "elements of the data")
                 if feature in TWO_OR_MORE:
-                    exact = exact_moving_variance(x, window, feature == "moving_standard_deviation")
+                    exact = tools.exact_moving_variance(x, window, feature == "moving_standard_deviation")
                     limits = tolerance(result, exact, f"{feature.replace('_', ' ')} of the series", MOVING_CAUSE)
                 out.add(feature, name, result, f"pd.Series(x).rolling({window}).{method}().to_numpy()[{window - 1}:]",
                         *limits, arguments={"window": window})

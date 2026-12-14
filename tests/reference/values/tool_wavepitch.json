@@ -1,0 +1,672 @@
+{
+  "source": {
+    "name": "wavePitch.m, Larson and Maddox 2005, appendix A",
+    "version": "the code printed on pages 11 and 12, transcribed with its comments left out and its argument-default line, which does not parse as printed, written as separate statements (SHA-256 cc33ff108edce896783ebd03222a5e038b7b23070f6a4ae368dd871ff479e379), run under MATLAB 26.2.0.3476561 (R2026b) Update 3, under Python 3.12.16",
+    "url": "https://courses.physics.illinois.edu/phys406/sp2017/NSF_REU_Reports/2005_reu/Real-Time_Time-Domain_Pitch_Tracking_Using_Wavelets.pdf",
+    "licence": "none stated; copyright 2005 Ross Maddox and Eric Larson; not in this repository",
+    "how": "each expected value is the result of the call its record gives, on the stored series and arguments of the record; written by tests/reference/generate/tool_wavepitch.py",
+    "level": 1
+  },
+  "records": [
+    {
+      "feature": "wavelet_f0",
+      "data": "sine_of_period_535_2048",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        82.48129675810475
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "sine_of_period_535_4096",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        82.44176013805004
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_of_period_535_2048",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        82.3785803237858
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_of_period_535_4096",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        82.41805635422656
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_without_the_fundamental_of_period_535_2048",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        82.42990654205607
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_without_the_fundamental_of_period_535_4096",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        82.42990654205607
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "sine_of_period_401_2048",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        109.97506234413964
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "sine_of_period_401_4096",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        109.98949855605144
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_of_period_401_2048",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        110.00554323725055
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_of_period_401_4096",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        109.98949855605144
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_without_the_fundamental_of_period_401_2048",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        109.99616270145818
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_without_the_fundamental_of_period_401_4096",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        109.9946552645644
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "sine_of_period_225_2048",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        196.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "sine_of_period_225_4096",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        196.05125523012552
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_of_period_225_2048",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        196.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_of_period_225_4096",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        196.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_without_the_fundamental_of_period_225_2048",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        196.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_without_the_fundamental_of_period_225_4096",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        195.9665014527431
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "sine_of_period_169_2048",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        260.94674556213016
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "sine_of_period_169_4096",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        260.91389728096675
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_of_period_169_2048",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        261.08719052744885
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_of_period_169_4096",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        261.0138960370561
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_without_the_fundamental_of_period_169_2048",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        260.94674556213016
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_without_the_fundamental_of_period_169_4096",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        260.94674556213016
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "sine_of_period_100_2048",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        441.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "sine_of_period_100_4096",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        441.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_of_period_100_2048",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        441.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_of_period_100_4096",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        441.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_without_the_fundamental_of_period_100_2048",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        441.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_without_the_fundamental_of_period_100_4096",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        441.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "sine_of_period_67_2048",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        658.0424886191199
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "sine_of_period_67_4096",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        658.2089552238806
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_of_period_67_2048",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        658.0424886191199
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_of_period_67_4096",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        658.2089552238806
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "sine_of_period_50_2048",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        882.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "sine_of_period_50_4096",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        882.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_of_period_50_2048",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        882.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_of_period_50_4096",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        882.0
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "sine_of_period_33_2048",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        1335.700099304866
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "sine_of_period_33_4096",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        1336.0344827586207
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_of_period_33_2048",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        1336.3636363636363
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "harmonics_of_period_33_4096",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        1336.3636363636363
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "sine_of_period_25_2048",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        1764.4383697813123
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    },
+    {
+      "feature": "wavelet_f0",
+      "data": "sine_of_period_25_4096",
+      "arguments": {
+        "sample_rate": 44100.0
+      },
+      "expected": [
+        1763.3489173228347
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+      },
+      "call": "wavePitch(x.', 44100, 0)"
+    }
+  ]
+}
