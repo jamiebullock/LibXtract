@@ -12,9 +12,10 @@ usage: tool_hctsa.py <hctsa>
 The argument is a checkout of hctsa, with its MEX files compiled. hctsa is
 not in this repository: the record states the commit of the checkout, and
 the generator stops when a tracked file of the checkout differs from that
-commit or when MATLAB would run an operation from elsewhere. The operations
-that only call a MATLAB function, such as DN_Mean(x, 'norm'), have no
-record: MATLAB's own values are in tool_matlab.json.
+commit or when MATLAB would run an operation, or a file it calls, from
+elsewhere. The operations that only call a MATLAB function, such as
+DN_Mean(x, 'norm'), have no record: MATLAB's own values are in
+tool_matlab.json.
 """
 
 import pathlib
@@ -46,10 +47,10 @@ def main():
     session = tool_matlab.Matlab()
     for folder in FOLDERS:
         session.engine.addpath(session.engine.genpath(str(checkout / folder)), nargout=0)
-    for operation in OPERATIONS + ["sampen_mex"]:
-        found = pathlib.Path(session.text(f"which('{operation}')")).resolve()
-        if checkout not in found.parents:
-            raise SystemExit(f"MATLAB runs {operation} from {found}, outside {checkout}")
+    files = session.engine.matlab.codetools.requiredFilesAndProducts(OPERATIONS)
+    for file in [pathlib.Path(file).resolve() for file in files]:
+        if checkout not in file.parents:
+            raise SystemExit(f"MATLAB runs {file}, outside {checkout}")
     out = tools.Values("tool_hctsa", "hctsa", f"hctsa at commit {commit}, run under MATLAB {session.text('version')}",
                        "https://github.com/benfulcher/hctsa",
                        "GPL-3.0 for the operations, CC BY-NC-SA 4.0 for the rest of hctsa", "tool_hctsa.py")
