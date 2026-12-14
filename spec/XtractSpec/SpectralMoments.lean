@@ -9,8 +9,8 @@ import Mathlib
 # Moments of a spectrum
 
 The definitions in `src/features.json` of `spectral_centroid`,
-`spectral_mean`, `spectral_variance`, `spectral_standard_deviation`,
-`spectral_skewness` and `spectral_kurtosis`. The data of each but the
+`spectral_variance`, `spectral_standard_deviation`, `spectral_skewness` and
+`spectral_kurtosis`. The data of each but the
 standard deviation is one list: the amplitudes of the bins of a spectrum,
 then the frequencies of the same bins in the same order. `bins` pairs each amplitude with its frequency, and a
 definition without a square root is stated on the pairs, over any field: over
@@ -89,10 +89,6 @@ amplitudes. -/
 def spectralCentroid (xs : List α) : α :=
   ((bins xs).map fun bin => bin.2 * bin.1).sum / ((bins xs).map Prod.fst).sum
 
-/-- The spectral centroid. -/
-abbrev spectralMean (xs : List α) : α :=
-  spectralCentroid xs
-
 /-- The sum of the squared differences of each frequency from the mean given, `μ`, each times its
 amplitude, over the sum of the amplitudes. -/
 def spectralVariance (xs : List α) (μ : α) : α :=
@@ -146,11 +142,6 @@ change.
 theorem spectralCentroid_perm {xs ys : List ℝ} (h : (bins xs).Perm (bins ys)) :
     spectralCentroid xs = spectralCentroid ys := by
   simp [spectralCentroid, (h.map _).sum_eq]
-
-/-- `order`: unchanged. -/
-theorem spectralMean_perm {xs ys : List ℝ} (h : (bins xs).Perm (bins ys)) :
-    spectralMean xs = spectralMean ys :=
-  spectralCentroid_perm h
 
 /-- `order`: unchanged. -/
 theorem spectralVariance_perm {xs ys : List ℝ} (μ : ℝ) (h : (bins xs).Perm (bins ys)) :
@@ -237,11 +228,6 @@ theorem spectralCentroid_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
   beta_reduce at weighted
   rw [bins_amplitudesTimes, amplitudeSum_scale, weighted]
   exact mul_div_mul_left _ _ h.ne'
-
-/-- `level`: unit. -/
-theorem spectralMean_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
-    spectralMean (amplitudesTimes level xs) = spectralMean xs :=
-  spectralCentroid_level xs h
 
 /-- `level`: unit. -/
 theorem spectralVariance_level (xs : List ℝ) (μ : ℝ) {level : ℝ} (h : 0 < level) :

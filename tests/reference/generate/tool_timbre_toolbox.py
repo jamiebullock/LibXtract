@@ -103,7 +103,6 @@ def record(out, session):
         data = stored.magnitudes_name(name)
         session.put(tools.series(data))
         centroid = add("spectral_centroid", data, SPECTRUM, "o = spectralCentroid(o); o.SpectralCentroid")
-        add("spectral_mean", data, SPECTRUM, "o = spectralCentroid(o); o.SpectralCentroid")
         spread = session.value(f"{SPECTRUM}o = spectralSpread(o); o.SpectralSpread")[0]
         add("spectral_skewness", data, SPECTRUM, "o = spectralSkewness(o); o.SpectralSkewness",
             arguments={"mean": centroid, "standard_deviation": spread})

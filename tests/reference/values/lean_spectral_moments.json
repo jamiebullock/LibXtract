@@ -21,19 +21,6 @@
       "call": "theorem XtractSpec.Records.spectral_centroid_uneven_spectrum_with_a_zero"
     },
     {
-      "feature": "spectral_mean",
-      "data": "uneven_spectrum_with_a_zero",
-      "varies": "count_small",
-      "expected": [
-        368.75
-      ],
-      "tolerance": {
-        "relative": 0.0,
-        "reason": "no rounding: each product of a frequency and its amplitude is a double; every product is a whole number and their magnitudes sum to no more than 2^53, so each addition is exact; every amplitude is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient is a double; the expected value is exact"
-      },
-      "call": "theorem XtractSpec.Records.spectral_mean_uneven_spectrum_with_a_zero"
-    },
-    {
       "feature": "spectral_variance",
       "data": "uneven_spectrum_with_a_zero",
       "arguments": {
@@ -109,19 +96,6 @@
         "reason": "257 roundings, each within 2^-53 relatively: the product of a frequency and its amplitude in every term, and the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_centroid_decaying_spectrum_128_bins"
-    },
-    {
-      "feature": "spectral_mean",
-      "data": "decaying_spectrum_128_bins",
-      "varies": "count_small",
-      "expected": [
-        3878.7535046863486
-      ],
-      "tolerance": {
-        "relative": 2.86e-14,
-        "reason": "257 roundings, each within 2^-53 relatively: the product of a frequency and its amplitude in every term, and the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.spectral_mean_decaying_spectrum_128_bins"
     },
     {
       "feature": "spectral_variance",
@@ -201,19 +175,6 @@
       "call": "theorem XtractSpec.Records.spectral_centroid_spectrum_512_bins_seed_4"
     },
     {
-      "feature": "spectral_mean",
-      "data": "spectrum_512_bins_seed_4",
-      "varies": "nothing",
-      "expected": [
-        10988.862800994606
-      ],
-      "tolerance": {
-        "relative": 1.14e-13,
-        "reason": "1025 roundings, each within 2^-53 relatively: the product of a frequency and its amplitude in every term, and the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.spectral_mean_spectrum_512_bins_seed_4"
-    },
-    {
       "feature": "spectral_variance",
       "data": "spectrum_512_bins_seed_4",
       "arguments": {
@@ -291,19 +252,6 @@
       "call": "theorem XtractSpec.Records.spectral_centroid_flat_spectrum_512_bins"
     },
     {
-      "feature": "spectral_mean",
-      "data": "flat_spectrum_512_bins",
-      "varies": "constant",
-      "expected": [
-        11003.466796875
-      ],
-      "tolerance": {
-        "relative": 0.0,
-        "reason": "no rounding: each product of a frequency and its amplitude is a double; every product is a multiple of 1/1024 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; every amplitude is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient is a double; the expected value is exact"
-      },
-      "call": "theorem XtractSpec.Records.spectral_mean_flat_spectrum_512_bins"
-    },
-    {
       "feature": "spectral_variance",
       "data": "flat_spectrum_512_bins",
       "arguments": {
@@ -362,19 +310,6 @@
         "reason": "1025 roundings, each within 2^-53 relatively: the product of a frequency and its amplitude in every term, and the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_centroid_spectrum_512_bins_seed_4_times_65536"
-    },
-    {
-      "feature": "spectral_mean",
-      "data": "spectrum_512_bins_seed_4_times_65536",
-      "varies": "level_up",
-      "expected": [
-        10988.862800994606
-      ],
-      "tolerance": {
-        "relative": 1.14e-13,
-        "reason": "1025 roundings, each within 2^-53 relatively: the product of a frequency and its amplitude in every term, and the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.spectral_mean_spectrum_512_bins_seed_4_times_65536"
     },
     {
       "feature": "spectral_variance",
@@ -440,19 +375,6 @@
       "call": "theorem XtractSpec.Records.spectral_centroid_spectrum_512_bins_seed_4_over_65536"
     },
     {
-      "feature": "spectral_mean",
-      "data": "spectrum_512_bins_seed_4_over_65536",
-      "varies": "level_down",
-      "expected": [
-        10988.862800994606
-      ],
-      "tolerance": {
-        "relative": 1.14e-13,
-        "reason": "1025 roundings, each within 2^-53 relatively: the product of a frequency and its amplitude in every term, and the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.spectral_mean_spectrum_512_bins_seed_4_over_65536"
-    },
-    {
       "feature": "spectral_variance",
       "data": "spectrum_512_bins_seed_4_over_65536",
       "arguments": {
@@ -514,19 +436,6 @@
         "reason": "4097 roundings, each within 2^-53 relatively: the product of a frequency and its amplitude in every term, and the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_centroid_spectrum_2048_bins_seed_5"
-    },
-    {
-      "feature": "spectral_mean",
-      "data": "spectrum_2048_bins_seed_5",
-      "varies": "count_large",
-      "expected": [
-        10950.941781582855
-      ],
-      "tolerance": {
-        "relative": 4.55e-13,
-        "reason": "4097 roundings, each within 2^-53 relatively: the product of a frequency and its amplitude in every term, and the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.spectral_mean_spectrum_2048_bins_seed_5"
     },
     {
       "feature": "spectral_variance",
@@ -606,19 +515,6 @@
       "call": "theorem XtractSpec.Records.spectral_centroid_spectrum_of_one_bin"
     },
     {
-      "feature": "spectral_mean",
-      "data": "spectrum_of_one_bin",
-      "varies": "count_least",
-      "expected": [
-        100.0
-      ],
-      "tolerance": {
-        "relative": 0.0,
-        "reason": "no rounding: each product of a frequency and its amplitude is a double; every product is a whole number and their magnitudes sum to no more than 2^53, so each addition is exact; every amplitude is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient is a double; the expected value is exact"
-      },
-      "call": "theorem XtractSpec.Records.spectral_mean_spectrum_of_one_bin"
-    },
-    {
       "feature": "spectral_variance",
       "data": "spectrum_of_one_bin",
       "arguments": {
@@ -696,19 +592,6 @@
       "call": "theorem XtractSpec.Records.spectral_centroid_spectrum_with_the_least_amplitude_sum"
     },
     {
-      "feature": "spectral_mean",
-      "data": "spectrum_with_the_least_amplitude_sum",
-      "varies": "threshold",
-      "expected": [
-        100.0
-      ],
-      "tolerance": {
-        "relative": 0.0,
-        "reason": "no rounding: each product of a frequency and its amplitude is a double; every product is a multiple of 2^-1020 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; every amplitude is a multiple of 2^-1022 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient is a double; the expected value is exact"
-      },
-      "call": "theorem XtractSpec.Records.spectral_mean_spectrum_with_the_least_amplitude_sum"
-    },
-    {
       "feature": "spectral_variance",
       "data": "spectrum_with_the_least_amplitude_sum",
       "arguments": {
@@ -770,19 +653,6 @@
         "reason": "5 roundings, each within 2^-53 relatively: the product of a frequency and its amplitude in every term, and the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_centroid_spectrum_with_a_small_standard_deviation"
-    },
-    {
-      "feature": "spectral_mean",
-      "data": "spectrum_with_a_small_standard_deviation",
-      "varies": "threshold",
-      "expected": [
-        100.0
-      ],
-      "tolerance": {
-        "relative": 5.56e-16,
-        "reason": "5 roundings, each within 2^-53 relatively: the product of a frequency and its amplitude in every term, and the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.spectral_mean_spectrum_with_a_small_standard_deviation"
     },
     {
       "feature": "spectral_variance",

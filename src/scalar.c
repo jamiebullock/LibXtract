@@ -229,11 +229,6 @@ int xtract_spectral_centroid(xtract_context *ctx, const double *data, const ptrd
     return XTRACT_SUCCESS;
 }
 
-int xtract_spectral_mean(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
-{
-    return xtract_spectral_centroid(ctx, data, N, argv, result);
-}
-
 int xtract_spectral_variance(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     const ptrdiff_t m = N >> 1;

@@ -89,18 +89,6 @@
       "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
     },
     {
-      "feature": "spectral_mean",
-      "data": "magnitudes_of_white_noise_1024",
-      "expected": [
-        10996.73046875
-      ],
-      "tolerance": {
-        "relative": 1e-05,
-        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
-      },
-      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
-    },
-    {
       "feature": "spectral_variance",
       "data": "magnitudes_of_white_noise_1024",
       "arguments": {
@@ -557,18 +545,6 @@
     },
     {
       "feature": "spectral_centroid",
-      "data": "magnitudes_of_autoregressive_1024",
-      "expected": [
-        5594.009765625
-      ],
-      "tolerance": {
-        "relative": 1e-05,
-        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
-      },
-      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
-    },
-    {
-      "feature": "spectral_mean",
       "data": "magnitudes_of_autoregressive_1024",
       "expected": [
         5594.009765625
@@ -1059,18 +1035,6 @@
       "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
     },
     {
-      "feature": "spectral_mean",
-      "data": "magnitudes_of_sines_on_and_between_bins_1024",
-      "expected": [
-        3333.957275390625
-      ],
-      "tolerance": {
-        "relative": 1e-05,
-        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
-      },
-      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
-    },
-    {
       "feature": "spectral_variance",
       "data": "magnitudes_of_sines_on_and_between_bins_1024",
       "arguments": {
@@ -1539,18 +1503,6 @@
     },
     {
       "feature": "spectral_centroid",
-      "data": "magnitudes_of_harmonic_tone_1024",
-      "expected": [
-        1388.7320556640625
-      ],
-      "tolerance": {
-        "relative": 1e-05,
-        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
-      },
-      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
-    },
-    {
-      "feature": "spectral_mean",
       "data": "magnitudes_of_harmonic_tone_1024",
       "expected": [
         1388.7320556640625
@@ -2041,18 +1993,6 @@
       "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
     },
     {
-      "feature": "spectral_mean",
-      "data": "magnitudes_of_noisy_step_1024",
-      "expected": [
-        3974.2412109375
-      ],
-      "tolerance": {
-        "relative": 1e-05,
-        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
-      },
-      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
-    },
-    {
       "feature": "spectral_variance",
       "data": "magnitudes_of_noisy_step_1024",
       "arguments": {
@@ -2532,18 +2472,6 @@
       "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
     },
     {
-      "feature": "spectral_mean",
-      "data": "magnitudes_of_noisy_spike_1024",
-      "expected": [
-        11012.9814453125
-      ],
-      "tolerance": {
-        "relative": 1e-05,
-        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
-      },
-      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
-    },
-    {
       "feature": "spectral_variance",
       "data": "magnitudes_of_noisy_spike_1024",
       "arguments": {
@@ -2932,18 +2860,6 @@
     },
     {
       "feature": "spectral_centroid",
-      "data": "magnitudes_of_noise_on_an_offset_of_1e7_1024",
-      "expected": [
-        0.01594390906393528
-      ],
-      "tolerance": {
-        "relative": 1e-05,
-        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
-      },
-      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
-    },
-    {
-      "feature": "spectral_mean",
       "data": "magnitudes_of_noise_on_an_offset_of_1e7_1024",
       "expected": [
         0.01594390906393528
@@ -3434,18 +3350,6 @@
       "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
     },
     {
-      "feature": "spectral_mean",
-      "data": "magnitudes_of_noisy_ramp_1024",
-      "expected": [
-        3822.59228515625
-      ],
-      "tolerance": {
-        "relative": 1e-05,
-        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
-      },
-      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
-    },
-    {
       "feature": "spectral_variance",
       "data": "magnitudes_of_noisy_ramp_1024",
       "arguments": {
@@ -3914,18 +3818,6 @@
     },
     {
       "feature": "spectral_centroid",
-      "data": "magnitudes_of_noisy_envelope_1024",
-      "expected": [
-        1520.25244140625
-      ],
-      "tolerance": {
-        "relative": 1e-05,
-        "reason": "measured at most 1.4e-06: Essentia takes its data in single precision and computes in single precision"
-      },
-      "call": "essentia.standard.Centroid(range=x[-1])(x[:len(x) // 2]) on x[:len(x) // 2] in single precision"
-    },
-    {
-      "feature": "spectral_mean",
       "data": "magnitudes_of_noisy_envelope_1024",
       "expected": [
         1520.25244140625

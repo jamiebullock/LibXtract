@@ -1648,21 +1648,10 @@ UTEST(scalar, spectral_centroid_weighted)
     CHECK_REL(result, 200.0, EPSILON);
 }
 
-UTEST(scalar, spectral_mean_is_centroid)
-{
-    /* spectral_mean delegates to spectral_centroid
-     * centroid = (1*200 + 1*800) / (1+1) = 500 */
-    double result = 0.0;
-    double data[] = {1.0, 1.0,      /* amplitudes */
-                     200.0, 800.0}; /* frequencies */
-    xtract_spectral_mean(NULL, data, 4, NULL, &result);
-    CHECK_REL(result, 500.0, EPSILON);
-}
-
 UTEST(scalar, spectral_variance_2_bin)
 {
     /* Amplitudes [1, 3] at frequencies [100, 300]
-     * spectral_mean (amplitude-weighted freq mean) = (1*100 + 3*300)/(1+3) = 1000/4 = 250
+     * spectral centroid (amplitude-weighted freq mean) = (1*100 + 3*300)/(1+3) = 1000/4 = 250
      * spectral_variance = (1*(100-250)^2 + 3*(300-250)^2) / (1+3)
      *                   = (1*22500 + 3*2500) / 4
      *                   = (22500 + 7500) / 4 = 7500 */
@@ -4107,7 +4096,7 @@ UTEST(scalar, spectral_features_reject_an_odd_or_too_short_input_and_a_null_argv
 
     ASSERT_REJECTED(xtract_spectral_centroid(NULL, data, 3, NULL, &result));
     ASSERT_REJECTED(xtract_spectral_centroid(NULL, data, 0, NULL, &result));
-    ASSERT_REJECTED(xtract_spectral_mean(NULL, data, 1, NULL, &result));
+    ASSERT_REJECTED(xtract_spectral_centroid(NULL, data, 1, NULL, &result));
     ASSERT_REJECTED(xtract_spectral_variance(NULL, data, 3, moments, &result));
     ASSERT_REJECTED(xtract_spectral_variance(NULL, data, 4, NULL, &result));
     ASSERT_REJECTED(xtract_spectral_skewness(NULL, data, 3, moments, &result));
@@ -4132,9 +4121,6 @@ UTEST(scalar, spectral_centroid_of_a_silent_spectrum_has_no_result)
     double result = 1.0;
 
     ASSERT_EQ(xtract_spectral_centroid(NULL, data, 4, NULL, &result), XTRACT_NO_RESULT);
-    ASSERT_EQ(result, 0.0);
-    result = 1.0;
-    ASSERT_EQ(xtract_spectral_mean(NULL, data, 4, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
 }
 
