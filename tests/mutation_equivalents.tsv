@@ -195,6 +195,7 @@ src/sort.c	cxx_gt_to_ge	23	xtract_sort_ascending	1	for (n = count - 1; n > 0; n-
 src/sort.c	cxx_le_to_lt	19	sift_down	1	if (values[child] <= moved)	differs only for equal values, whose order cannot change the sorted array
 src/sort.c	cxx_lt_to_le	36	larger_child	1	return right < end && values[left] < values[right] ? right : left;	differs only for equal values, whose order cannot change the sorted array
 src/stateful.c	cxx_gt_to_ge	30	xtract_last_n_state_new	1	if (capacity < 1 || capacity > XTRACT_MAX_LENGTH)	at XTRACT_MAX_LENGTH the ring buffer of that many doubles cannot be allocated, so the call fails either way
+src/vector.c	cxx_add_to_sub	12	xtract_ewma_variance	1	sum = mean + step;	the error-free addition that follows takes the error of the sum with step, so mean_error gains twice step and the split restores the sum, leaving only a rounding at the size of step
 src/vector.c	cxx_gt_to_ge	11	log_covariance_determinant	1	if (!(sxx > 0.0 && syy > 0.0))	a variance of 0 gives a correlation of NaN and a result of minus infinity either way
 src/vector.c	cxx_gt_to_ge	35	cepstral_coefficients	1	temp = xtract_scratch_take(ctx, N > f->n_filters ? N : f->n_filters, (size_t)f->n_filters);	at equality both forms assign or keep the same value
 src/vector.c	cxx_gt_to_ge	29	log_covariance_determinant	1	if (!(one_minus_rho_squared > 4.0 * (count + 2) * DBL_EPSILON))	differs only for a value exactly at the rounding threshold, which has no meaning of its own
