@@ -137,6 +137,43 @@ def averages_of(xs, weight):
     return averages, errors
 
 
+def compensated_averages_of(xs, weight):
+    """The averages of the recursion as the variance takes them, the most
+    that the library's is from each, and the most that each difference
+    from the one before is moved by. The library keeps the average as a
+    double and the rounding it lost. A step rounds the value less the
+    first part, and that less the second, each at the size of the
+    difference, and the product with the weight. The sum of the first part
+    and that product is split again without loss, and the second part's
+    update, and its split from the first part where that is not exact,
+    lose a rounding of the second part, which is itself at most a rounding
+    of the average."""
+    by_weight, kept = abs(weight.fraction()), abs(1 - weight.fraction())
+    averages = [xs[0]]
+    errors = [Fraction(0)]
+    difference_errors = [Fraction(0)]
+    low = Fraction(0)
+    for x in xs[1:]:
+        before, error = averages[-1], errors[-1]
+        difference = x - before
+        product = weight * difference
+        average = before + product
+        first_less = rounding(difference, error + low)
+        both_less = rounding(difference, error + first_less)
+        of_difference = error + first_less + both_less
+        of_product = rounding(product, by_weight * of_difference)
+        lost = rounding(average, error + low + by_weight * of_difference + of_product)
+        updated = low + lost
+        of_update = ROUNDING * updated
+        of_split = 4 * ROUNDING * (updated + of_update)
+        moved = kept * error + by_weight * (first_less + both_less) + of_product + of_update + of_split
+        errors.append(coarser(moved))
+        difference_errors.append(coarser(of_difference))
+        low = coarser(min(updated + of_update, ROUNDING * (average.above() + errors[-1] + updated + of_update)))
+        averages.append(average)
+    return averages, errors, difference_errors
+
+
 def average(out, series, xs, weight, name=None, **form):
     """Adds the record of the weighted average of the series."""
     averages, errors = averages_of(xs, weight)
@@ -155,20 +192,20 @@ def average(out, series, xs, weight, name=None, **form):
 
 def variance(out, series, xs, weight, name=None, **form):
     """Adds the record of the weighted variance of the series. The variance
-    takes the difference from the average, whose rounding it takes with it,
-    and carries its own with the factor 1 - weight."""
-    averages, errors = averages_of(xs, weight)
+    takes the difference from the average, kept as two doubles, with what
+    it is moved by, and carries its own rounding with the factor
+    1 - weight."""
+    averages, _, difference_errors = compensated_averages_of(xs, weight)
     by_weight, kept = abs(weight.fraction()), abs(1 - weight.fraction())
     of_kept = rounding(1 - weight, Fraction(0))
     spreads = [Dyadic(0)]
     spread_errors = [Fraction(0)]
-    for x, before, error in zip(xs[1:], averages, errors):
+    for x, before, of_difference in zip(xs[1:], averages, difference_errors[1:]):
         difference = x - before
         product = weight * difference
         term = product * difference
         total = spreads[-1] + term
         spread = (1 - weight) * total
-        of_difference = error + rounding(difference, error)
         moved = by_weight * of_difference
         of_product = moved + rounding(product, moved)
         moved = product.above() * of_difference + difference.above() * of_product + of_product * of_difference
@@ -201,8 +238,9 @@ def variance(out, series, xs, weight, name=None, **form):
         reason = "every difference from the average is zero, so every result is a product with zero"
     else:
         reason = (
-            "a step rounds the difference from the average, whose own rounding it takes with it, the two "
-            "products of its square with the weight, the sum, one less the weight and the last product, and "
+            "a step rounds the two subtractions of the average, kept as a double and the rounding it lost, "
+            "and its update, the two products of the square of the difference with the weight, the sum, one "
+            "less the weight and the last product, and "
             "carries the rounding of the variance before it with the factor 1 - w; the bound that this gives "
             f"from the exact values is at most {rounded_up(bound)} roundings of the largest result"
         )
