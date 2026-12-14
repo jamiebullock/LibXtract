@@ -63,6 +63,47 @@ def exact_entropy(values):
         return entropy / Decimal(len(values)).ln()
 
 
+EXACT_HOW = "computed in decimal arithmetic to 60 digits"
+
+
+def exact_moving_variance(x, window, root):
+    """The variance of each window of the doubles, divided by one less than
+    the window, or its square root when `root` is true, to 60 digits."""
+    with localcontext() as context:
+        context.prec = 60
+        values = [Decimal(float(value)) for value in x]
+        result = []
+        for start in range(len(values) - window + 1):
+            part = values[start:start + window]
+            mean = sum(part) / window
+            variance = sum((value - mean) ** 2 for value in part) / (window - 1)
+            result.append(variance.sqrt() if root else variance)
+        return result
+
+
+def exact_flatness(values):
+    """The spectral flatness of the doubles, the geometric mean of the
+    powers over their arithmetic mean, with logarithms to 60 digits, and 0
+    when some power is not above 0."""
+    powers = [Fraction(float(value)) for value in values]
+    if any(power <= 0 for power in powers):
+        return Decimal(0)
+    with localcontext() as context:
+        context.prec = 60
+        logarithm = sum((Decimal(power.numerator).ln() - Decimal(power.denominator).ln() for power in powers), Decimal(0))
+        mean = sum(powers, Fraction(0)) / len(powers)
+        return (logarithm / len(powers)).exp() / (Decimal(mean.numerator) / Decimal(mean.denominator))
+
+
+def distance(result, exact):
+    """The largest distance of the result from the exact values, relative to
+    the largest exact value."""
+    with localcontext() as context:
+        context.prec = 60
+        largest = max(abs(value) for value in exact)
+        return float(max(abs(Decimal(float(value)) - truth) for value, truth in zip(result, exact)) / largest)
+
+
 def series(name):
     """The stored series as an array of doubles."""
     document = json.loads((REFERENCE / "series" / f"{name}.json").read_text(encoding="ascii"))
@@ -77,6 +118,18 @@ def write_series(name, values):
     path = REFERENCE / "series" / f"{name}.json"
     document = {"prefix": [float(value) for value in np.asarray(values, dtype=np.float64)]}
     with open(path, "w", encoding="ascii", newline="\n") as file:
+        file.write(json.dumps(document, indent=2) + "\n")
+
+
+def write_periodic(name, period, length):
+    """Writes a series of the given length that repeats the values of
+    `period` from its first, stored as the values that the whole periods
+    leave over, then one period and the count of its repeats."""
+    period = [float(value) for value in np.asarray(period, dtype=np.float64)]
+    spare = length % len(period)
+    cycle = period[spare:] + period[:spare]
+    document = {"prefix": period[:spare], "cycle": cycle, "repeats": length // len(period)}
+    with open(REFERENCE / "series" / f"{name}.json", "w", encoding="ascii", newline="\n") as file:
         file.write(json.dumps(document, indent=2) + "\n")
 
 

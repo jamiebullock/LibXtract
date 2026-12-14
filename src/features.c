@@ -1865,7 +1865,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .description = "Extract the fundamental frequency of a signal (wavelet method)",
         .source_count = 1,
         .sources = sources_wavelet_f0,
-        .validation_level = 0,
+        .validation_level = 1,
         .tags = 0,
         .data = {XTRACT_AUDIO_SAMPLES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 1"},
         .argc = 1,

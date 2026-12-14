@@ -51,6 +51,41 @@ QUANTISE_LEVELS = [8, 256]
 LPC_ORDERS = [4, 12, 32]
 
 
+# Tones whose period is a whole number of samples, for the fundamental
+# frequency: near 82.41, 110, 196, 261.63, 440, 659.26, 880, 1318.51 and
+# 1760 Hz at SAMPLE_RATE, at lengths that are multiples of 64
+PERIODS = [535, 401, 225, 169, 100, 67, 50, 33, 25]
+PITCH_LENGTHS = [2048, 4096]
+HARMONICS = 10
+# The shortest periods of the tones of harmonics and of those without their
+# fundamental: at shorter ones wavePitch.m finds no pitch
+HARMONICS_FROM = 33
+MISSING_FROM = 100
+
+
+def tones():
+    """One period of each tone: a sine, the first HARMONICS harmonics with
+    amplitudes 1/h, and the same without the first, each harmonic below
+    half SAMPLE_RATE, at phases drawn from a generator with a fixed seed."""
+    rng = np.random.default_rng(SEED + 1)
+    made = {}
+    for period in PERIODS:
+        n = np.arange(period)
+        phases = rng.uniform(0.0, 2 * np.pi, HARMONICS)
+        partials = [np.sin(2 * np.pi * h * n / period + phases[h - 1]) / h
+                    for h in range(1, HARMONICS + 1) if 2 * h < period]
+        made[("sine", period)] = np.sin(2 * np.pi * n / period + 0.3)
+        if period >= HARMONICS_FROM:
+            made[("harmonics", period)] = sum(partials)
+        if period >= MISSING_FROM:
+            made[("harmonics_without_the_fundamental", period)] = sum(partials[1:])
+    return made
+
+
+def tone_name(kind, period, length):
+    return f"{kind}_of_period_{period}_{length}"
+
+
 def synthetic():
     """The synthetic series, in the order their values are drawn."""
     rng = np.random.default_rng(SEED)
@@ -218,6 +253,9 @@ def main():
             tools.write_series(quantised_name(name, levels), quantised(values, levels))
         for order in LPC_ORDERS:
             tools.write_series(autocorrelation_name(name, order), autocorrelation(values, order))
+    for (kind, period), values in tones().items():
+        for length in PITCH_LENGTHS:
+            tools.write_periodic(tone_name(kind, period, length), values, length)
     tools.write_series(TWO_PEAKS, two_peaks().ravel())
     for name, width in GRIDS:
         values = tools.series(name)
