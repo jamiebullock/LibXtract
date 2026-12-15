@@ -195,11 +195,13 @@ int xtract_kurtosis(xtract_context *ctx, const double *data, const ptrdiff_t N, 
  * amplitude, when that is above 1. Near the top of the range of a double
  * either sum can overflow while the moment is in range. The division is
  * exact for an amplitude above 2^-1022 times the largest, and it cancels in
- * the moment */
+ * the moment. The sums given stay when a scaled sum is not finite, as it
+ * is when the spectrum holds an infinity or a NaN */
 static void scaled_moment_sums(const double *amps, const double *freqs, const ptrdiff_t m, const double mean, const int power,
                                double *sum, double *total)
 {
     double largest = 1.0, scale, term;
+    double scaled_sum = 0.0, scaled_total = 0.0;
     ptrdiff_t k;
     int p;
 
@@ -207,15 +209,18 @@ static void scaled_moment_sums(const double *amps, const double *freqs, const pt
         largest = fmax(largest, amps[k]);
     scale = ldexp(1.0, -ilogb(largest));
 
-    *sum = 0.0;
-    *total = 0.0;
     for (k = 0; k < m; k++)
     {
         term = freqs[k] - mean;
         for (p = 1; p < power; p++)
             term *= freqs[k] - mean;
-        *sum += term * (amps[k] * scale);
-        *total += amps[k] * scale;
+        scaled_sum += term * (amps[k] * scale);
+        scaled_total += amps[k] * scale;
+    }
+    if (isfinite(scaled_sum) && isfinite(scaled_total))
+    {
+        *sum = scaled_sum;
+        *total = scaled_total;
     }
 }
 
