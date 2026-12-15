@@ -19,6 +19,12 @@
 #define VERIFY_SMALL_N 8
 #endif
 
+#ifdef VERIFY_ANY_LENGTH
+#define VERIFY_LENGTH_IS_ANY 1
+#else
+#define VERIFY_LENGTH_IS_ANY 0
+#endif
+
 #ifdef __cplusplus
 extern "C"
 {
@@ -42,22 +48,33 @@ extern "C"
         return value;
     }
 
-    /** \brief A length anywhere in [0, VERIFY_MAX_N] */
+    /** \brief A length anywhere up to XTRACT_MAX_LENGTH, the most a caller may pass, negative lengths included */
+    static inline ptrdiff_t nondet_any_length(void)
+    {
+        const ptrdiff_t value = nondet_ptrdiff();
+
+        __CPROVER_assume(value <= XTRACT_MAX_LENGTH);
+
+        return value;
+    }
+
+    /** \brief A length anywhere in [0, VERIFY_MAX_N], or any length when VERIFY_ANY_LENGTH is defined */
     static inline ptrdiff_t nondet_length(void)
     {
-        return nondet_between(0, VERIFY_MAX_N);
+        return VERIFY_LENGTH_IS_ANY ? nondet_any_length() : nondet_between(0, VERIFY_MAX_N);
     }
 
-    /** \brief A length anywhere in [0, VERIFY_SMALL_N], for the proofs whose cost grows faster than N */
+    /** \brief A length anywhere in [0, VERIFY_SMALL_N], for the proofs whose cost grows faster than N, or any length when
+     * VERIFY_ANY_LENGTH is defined */
     static inline ptrdiff_t nondet_small_length(void)
     {
-        return nondet_between(0, VERIFY_SMALL_N);
+        return VERIFY_LENGTH_IS_ANY ? nondet_any_length() : nondet_between(0, VERIFY_SMALL_N);
     }
 
-    /** \brief A non-NULL buffer of n doubles, each of any value; n may be 0, giving a buffer nothing may be read from */
-    static inline double *nondet_doubles(const int n)
+    /** \brief A non-NULL buffer of n doubles, each of any value; n may be 0 or below, giving a buffer nothing may be read from */
+    static inline double *nondet_doubles(const ptrdiff_t n)
     {
-        double *buffer = (double *)malloc((size_t)n * sizeof(double));
+        double *buffer = (double *)malloc(VERIFY_LENGTH_IS_ANY && n < 0 ? 0 : (size_t)n * sizeof(double));
 
         __CPROVER_assume(buffer != NULL);
 
@@ -66,9 +83,9 @@ extern "C"
 
     /** \brief A non-NULL buffer of n ints, each of any value */
     /** \brief A non-NULL buffer of n ptrdiff_t, each of any value */
-    static inline ptrdiff_t *nondet_indices(const int n)
+    static inline ptrdiff_t *nondet_indices(const ptrdiff_t n)
     {
-        ptrdiff_t *buffer = (ptrdiff_t *)malloc((size_t)n * sizeof(ptrdiff_t));
+        ptrdiff_t *buffer = (ptrdiff_t *)malloc(VERIFY_LENGTH_IS_ANY && n < 0 ? 0 : (size_t)n * sizeof(ptrdiff_t));
 
         __CPROVER_assume(buffer != NULL);
 

@@ -83,7 +83,7 @@ HEADERS := verify.h $(wildcard ../include/xtract/*.h ../src/*.h ../src/ooura/*.h
 
 # goto-cc reports a call to a function that nothing declares as a warning,
 # which -Wall prints and -Werror makes an error.
-CFLAGS = -Wall -Werror -U__APPLE__ -DVERIFY_MAX_N=$(VERIFY_MAX_N) -DVERIFY_SMALL_N=$(VERIFY_SMALL_N) \
+CFLAGS = -Wall -Werror -U__APPLE__ $(if $(VERIFY_ANY_LENGTH),-DVERIFY_ANY_LENGTH) -DVERIFY_MAX_N=$(VERIFY_MAX_N) -DVERIFY_SMALL_N=$(VERIFY_SMALL_N) \
 	-DVERIFY_MAX_FILTERS=$(VERIFY_MAX_FILTERS) -DXTRACT_JACOBI_MAX_SWEEPS=$(VERIFY_MAX_SWEEPS) \
 	-Dsqrt=stub_sqrt -std=c99 -I../include -I../src
 
@@ -130,7 +130,8 @@ $(PROOF_DIR)/verify_sort_ascending.proved: CBMC_FLAGS += --unwindset sift_down.0
 # on, and Bitwuzla decides what remains in a fraction of the time and memory
 # of the built-in SAT solver. CBMC_SOLVER= (empty) uses the built-in solver.
 CBMC_SOLVER ?= --bitwuzla
-CBMC_FLAGS = --unwind $(UNWIND) --unwinding-assertions --slice-formula $(CBMC_SOLVER) \
+UNWINDING_ASSERTIONS ?= --unwinding-assertions
+CBMC_FLAGS = --unwind $(UNWIND) $(UNWINDING_ASSERTIONS) --slice-formula $(CBMC_SOLVER) \
 	--bounds-check --pointer-check --div-by-zero-check --signed-overflow-check \
 	--pointer-overflow-check --conversion-check --malloc-may-fail --malloc-fail-null --drop-unused-functions
 
@@ -189,11 +190,29 @@ $(PROOF_DIR)/%.proved: $(GOTO_BINARY) $(CBMC_FLAGS_STAMP)
 		exit 1; \
 	fi
 
+# The proofs again with VERIFY_ANY_LENGTH, in a binary and a proof directory
+# of their own: a harness's length is any value up to XTRACT_MAX_LENGTH,
+# negative lengths included. Every loop is cut after ANY_LENGTH_UNWIND
+# iterations with no unwinding assertion, so these check the argument checks,
+# the size arithmetic and the first iterations of each loop at every length,
+# and the bounded proofs above check the loops whole. CBMC does not make an
+# object above 2^56 bytes, so a length of more than 2^53 elements is not
+# reached.
+ANY_LENGTH_UNWIND ?= 3
+ANY_LENGTH = $(MAKE) GOTO_BINARY=xtract_any_length.gb PROOF_DIR=.proofs-any-length VERIFY_ANY_LENGTH=1 \
+	UNWIND=$(ANY_LENGTH_UNWIND) SMALL_UNWIND=$(ANY_LENGTH_UNWIND) UNWINDING_ASSERTIONS=--no-unwinding-assertions
+
+any-length:
+	@$(ANY_LENGTH) all
+
+any-length-binary:
+	@$(ANY_LENGTH) xtract_any_length.gb
+
 clean:
-	@$(RM) -r $(GOTO_BINARY) $(PROOF_DIR)
+	@$(RM) -r $(GOTO_BINARY) $(PROOF_DIR) xtract_any_length.gb .proofs-any-length
 
 # goto-cc writes the binary before -Werror fails the build, and a binary left
 # in place would be taken for a good one by the next run.
 .DELETE_ON_ERROR:
 
-.PHONY: all proofs clean force
+.PHONY: all proofs any-length any-length-binary clean force

@@ -240,8 +240,10 @@ jobs:
 
       - uses: ./.github/actions/install-cbmc
 
-      - name: Build the proof binary
-        run: make -C verify xtract.gb
+      - name: Build the proof binaries
+        run: |
+          make -C verify xtract.gb
+          make -C verify any-length-binary
 
   # The proofs take about fifteen minutes, so they run on every push to main
   # and develop and not on pull requests. A failure opens an issue, or adds
@@ -275,13 +277,16 @@ jobs:
           make -C verify .proofs/verify_higuchi_fractal_dimension.proved
           make -C verify .proofs/verify_last_n.proved
           make -C verify -j3
+          make -C verify -j3 any-length
 
       - name: Upload proof logs on failure
         if: failure() || cancelled()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: verify-logs
-          path: verify/.proofs/*.log
+          path: |
+            verify/.proofs/*.log
+            verify/.proofs-any-length/*.log
           include-hidden-files: true
           if-no-files-found: ignore
 

@@ -31,12 +31,12 @@
 #define VERIFY_MAX_BAND_ENTRIES 1
 #endif
 
-static int at_least_zero(const int n)
+static ptrdiff_t at_least_zero(const ptrdiff_t n)
 {
     return n > 0 ? n : 0;
 }
 
-static xtract_dct_table *nondet_dct_table(const int N)
+static xtract_dct_table *nondet_dct_table(const ptrdiff_t N)
 {
     xtract_dct_table *table = (xtract_dct_table *)malloc(sizeof(xtract_dct_table));
 
@@ -130,10 +130,10 @@ VECTOR_HARNESS(autocorrelation, nondet_length(), XTRACT_MAXARGS, N)
 VECTOR_HARNESS(autocorrelation_fft, nondet_length(), XTRACT_MAXARGS, N)
 VECTOR_HARNESS(amdf, nondet_length(), XTRACT_MAXARGS, N)
 VECTOR_HARNESS(asdf, nondet_length(), XTRACT_MAXARGS, N)
-VECTOR_HARNESS(peak_spectrum, nondet_length(), XTRACT_MAXARGS, 2 * N)
+VECTOR_HARNESS(peak_spectrum, nondet_length(), XTRACT_MAXARGS, 2 * at_least_zero(N))
 VECTOR_HARNESS(harmonic_spectrum, nondet_length(), XTRACT_MAXARGS, N)
 VECTOR_HARNESS(log, nondet_length(), XTRACT_MAXARGS, N)
-VECTOR_HARNESS(lpc, nondet_length(), XTRACT_MAXARGS, 2 * at_least_zero(N - 1))
+VECTOR_HARNESS(lpc, nondet_length(), XTRACT_MAXARGS, N > 1 ? 2 * (N - 1) : 0)
 VECTOR_HARNESS(smoothed, nondet_length(), XTRACT_MAXARGS, N)
 VECTOR_HARNESS(chroma, nondet_small_length(), XTRACT_MAXARGS, XTRACT_PITCH_CLASSES)
 
@@ -152,7 +152,7 @@ void verify_dct(void)
 {
     const ptrdiff_t N = nondet_length();
     double *data = nondet_doubles(N);
-    xtract_dct_table *table = nondet_dct_table(nondet_length());
+    xtract_dct_table *table = nondet_dct_table(nondet_between(0, VERIFY_MAX_N));
     double *result = nondet_doubles(N);
 
     (void)xtract_dct(NULL, data, N, nondet_argv(table), result);
@@ -189,7 +189,11 @@ static xtract_cqt_kernel *nondet_cqt_kernel(const ptrdiff_t N)
     total = kernel->first[kernel->n_bins];
     kernel->bin = nondet_indices(total);
     for (e = 0; e < total; e++)
-        kernel->bin[e] = kernel->N >= 2 ? nondet_between(0, kernel->N / 2 - 1) : 0;
+    {
+        const ptrdiff_t bin = nondet_ptrdiff();
+        __CPROVER_assume(bin >= 0 && (kernel->N < 2 ? bin == 0 : bin <= kernel->N / 2 - 1));
+        kernel->bin[e] = bin;
+    }
     kernel->real = nondet_doubles(total);
     kernel->imag = nondet_doubles(total);
     kernel->frequencies = nondet_doubles(kernel->n_bins);
@@ -213,12 +217,15 @@ void verify_cqt(void)
 void verify_spectral_contrast(void)
 {
     const ptrdiff_t N = nondet_small_length();
-    const int bands = nondet_small_length();
+    const ptrdiff_t bands = nondet_small_length();
     double *data = nondet_doubles(N);
     double *argv = nondet_doubles(XTRACT_MAXARGS);
-    double *result = nondet_doubles(bands + 1);
+    double *result = nondet_doubles(bands >= 0 ? bands + 1 : 0);
 
     argv[0] = bands;
+    /* CBMC's conversion check refuses a double of exactly PTRDIFF_MIN, which
+     * ptrdiff_t holds; the bands nearest PTRDIFF_MIN round to it */
+    __CPROVER_assume(argv[0] != (double)PTRDIFF_MIN);
     (void)xtract_spectral_contrast(NULL, data, N, nondet_argv(argv), result);
     free(data);
     free(argv);
@@ -238,18 +245,18 @@ void verify_bark_coefficients(void)
     free(result);
 }
 
-#define MOVING_HARNESS(feature, length, max_window)                     \
-    void verify_##feature(void)                                         \
-    {                                                                   \
-        const ptrdiff_t N = length;                                     \
-        double *data = nondet_doubles(N);                               \
-        const ptrdiff_t window = nondet_between(-1, max_window + 1);    \
-        const void *argv = nondet_argv(&window);                        \
-        double *result = nondet_doubles(at_least_zero(N - window + 1)); \
-                                                                        \
-        (void)xtract_##feature(NULL, data, N, argv, result);            \
-        free(data);                                                     \
-        free(result);                                                   \
+#define MOVING_HARNESS(feature, length, max_window)                        \
+    void verify_##feature(void)                                            \
+    {                                                                      \
+        const ptrdiff_t N = length;                                        \
+        double *data = nondet_doubles(N);                                  \
+        const ptrdiff_t window = nondet_between(-1, max_window + 1);       \
+        const void *argv = nondet_argv(&window);                           \
+        double *result = nondet_doubles(N >= window ? N - window + 1 : 0); \
+                                                                           \
+        (void)xtract_##feature(NULL, data, N, argv, result);               \
+        free(data);                                                        \
+        free(result);                                                      \
     }
 
 MOVING_HARNESS(moving_sum, nondet_length(), VERIFY_MAX_N)
