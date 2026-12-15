@@ -100,8 +100,8 @@ static void mean_scale_and_spread(const double *series, const ptrdiff_t M, doubl
 
 /* The number of rows of a square matrix of N elements, or 0 when N is not a
  * positive perfect square. The root is tested against the range of N before
- * its conversion to ptrdiff_t. It is then at most the square root of
- * PTRDIFF_MAX plus one, so its square is exact in size_t */
+ * its conversion to ptrdiff_t. C <= N / C holds for every root of N and keeps
+ * C * C from overflowing, so the answer is exact whatever sqrt returns */
 ptrdiff_t xtract_matrix_rows(const ptrdiff_t N)
 {
     double root;
@@ -114,7 +114,7 @@ ptrdiff_t xtract_matrix_rows(const ptrdiff_t N)
         return 0;
     C = (ptrdiff_t)root;
 
-    return (size_t)C * (size_t)C == (size_t)N ? C : 0;
+    return C <= N / C && C * C == N ? C : 0;
 }
 
 /* Rounding can take a correlation coefficient just outside [-1, 1]. NaN is
