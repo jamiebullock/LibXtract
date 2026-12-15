@@ -258,9 +258,7 @@ int xtract_cooccurrence_matrix(xtract_context *ctx, const double *data, const pt
 
     cells = (size_t)levels * (size_t)levels;
     memset(result, 0, cells * sizeof(double));
-    /* The magnitude of the row offset, which size_t holds for the most
-     * negative one */
-    rows_apart = row_offset < 0 ? 0 - (size_t)row_offset : (size_t)row_offset;
+    rows_apart = (size_t)(row_offset < 0 ? -row_offset : row_offset);
     if (column_offset <= -width || column_offset >= width || !xtract_spans_fit(N - width, width, rows_apart))
         return XTRACT_NO_RESULT;
 
