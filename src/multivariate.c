@@ -545,14 +545,26 @@ static void segment_bins(xtract_context *ctx, double *segment, const ptrdiff_t L
 
 static void windowed_segment(const double *series, const double scale, const double *window, const ptrdiff_t L, double *segment)
 {
-    double mean;
+    double sum = 0.0, sum_error = 0.0, total, added, mean, mean_error;
     ptrdiff_t n;
 
+    /* The total is kept in two parts, sum + sum_error, the second holding
+     * what the error-free addition of each value finds the first lost to
+     * rounding, so that each difference from the mean is accurate at the
+     * size of the difference, however large the values. L is a power of two,
+     * so each part divides by it exactly */
     for (n = 0; n < L; n++)
+    {
         segment[n] = scale * series[n];
-    mean = series_mean(segment, L);
+        total = sum + segment[n];
+        added = total - sum;
+        sum_error += (sum - (total - added)) + (segment[n] - added);
+        sum = total;
+    }
+    mean = sum / L;
+    mean_error = sum_error / L;
     for (n = 0; n < L; n++)
-        segment[n] = (segment[n] - mean) * window[n];
+        segment[n] = ((segment[n] - mean) - mean_error) * window[n];
 }
 
 int xtract_coherence(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
