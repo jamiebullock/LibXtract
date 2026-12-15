@@ -1671,6 +1671,22 @@ UTEST(descriptors, the_largest_side_is_the_whole_square_root_of_the_largest_leng
     ASSERT_GT((XTRACT_MAX_SIDE + 1) * (XTRACT_MAX_SIDE + 1), XTRACT_MAX_LENGTH);
 }
 
+UTEST(descriptors, the_root_rule_finds_the_largest_square_a_ptrdiff_t_holds_and_not_its_neighbours)
+{
+    long long root = (long long)sqrt((double)PTRDIFF_MAX);
+
+    while (root > PTRDIFF_MAX / root)
+        root--;
+    while (root + 1 <= PTRDIFF_MAX / (root + 1))
+        root++;
+
+    ASSERT_EQ(xtract_rule_root(root * root), root);
+    ASSERT_EQ(xtract_rule_root(root * root - 1), 0);
+    ASSERT_EQ(xtract_rule_root(root * root + 1), 0);
+    ASSERT_EQ(xtract_rule_root((root - 1) * (root - 1)), root - 1);
+    ASSERT_EQ(xtract_rule_root(PTRDIFF_MAX), 0);
+}
+
 UTEST(descriptors, a_length_is_accepted_up_to_the_largest_length)
 {
     const double sample_rate = 44100.0;
