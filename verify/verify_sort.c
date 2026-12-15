@@ -19,6 +19,8 @@ void verify_sort_ascending(void)
     const ptrdiff_t N = nondet_length();
     double *values = nondet_doubles(N);
 
+    /* The library sorts only counts of 0 or more */
+    __CPROVER_assume(N >= 0);
     sort_ascending_as_compiled(values, N);
     free(values);
 }
