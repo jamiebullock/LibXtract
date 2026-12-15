@@ -316,17 +316,6 @@ static std::vector<carried> spectrum(tables &t, const std::vector<carried> &data
 /* M_PI, the double nearest pi, which is within 1.23e-16 of it */
 static const carried pi_double(M_PI, 0x1.2p-53);
 
-/* series_mean() of src/multivariate.c */
-static carried series_mean(const carried *series, const int M)
-{
-    carried offset = 0.0;
-    int n;
-
-    for (n = 1; n < M; n++)
-        offset += series[n] - series[0];
-    return series[0] + offset / M;
-}
-
 /* unit_scale() of src/multivariate.c at a centre of 0 */
 static double unit_scale(const carried *series, const int M)
 {
@@ -351,14 +340,30 @@ static void segment_bins(tables &t, const carried *series, const double scale, c
                          const int L, carried *real, carried *imaginary)
 {
     std::vector<carried> segment((size_t)L);
-    carried mean;
+    carried sum_error = 0.0, mean, mean_error;
+    double sum = 0.0, total, added, of_values = 0.0;
     int n, k;
 
+    /* Each error is Knuth's error-free addition, exact, so sum plus the exact
+     * sum of the errors is the sum of the values as computed, and those are
+     * within of_values of the exact ones. Only the additions of the errors
+     * round. The mean is then taken to be the double sum / L, and the rest
+     * of the exact mean the part mean_error stands for */
     for (n = 0; n < L; n++)
+    {
         segment[n] = carried(scale * series[n].value, scale * series[n].bound);
-    mean = series_mean(segment.data(), L);
+        total = sum + segment[n].value;
+        added = total - sum;
+        sum_error += carried((sum - (total - added)) + (segment[n].value - added));
+        sum = total;
+        of_values = up(of_values + segment[n].bound);
+    }
+    if ((sum / L) * L != sum || (sum_error.value / L) * L != sum_error.value)
+        fail("a part of the mean is not exact over the length of a segment");
+    mean = carried(sum / L);
+    mean_error = carried(sum_error.value / L, up(up(sum_error.bound + of_values) / L));
     for (n = 0; n < L; n++)
-        segment[n] = (segment[n] - mean) * window[n];
+        segment[n] = ((segment[n] - mean) - mean_error) * window[n];
     transform(t, L, 1, segment.data());
     real[0] = segment[0];
     for (k = 1; k < L / 2; k++)

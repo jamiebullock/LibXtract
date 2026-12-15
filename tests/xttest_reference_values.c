@@ -24627,16 +24627,16 @@ static const ptrdiff_t arguments_lean_coherence_9[] = {8};
 static const double expected_lean_coherence_9[4] = {0.0058130315276948659, 0.55992489884204855, 0.70237183770604894, 0.24105257493798343};
 
 static const xttest_reference_record records_lean_coherence[10] = {
-    {.feature = XTRACT_COHERENCE, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_coherence_0, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_coherence_0, .prefix_count = 128}, .tolerance = 8.2799999999999995e-12},
-    {.feature = XTRACT_COHERENCE, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_coherence_1, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_coherence_1, .prefix_count = 128}, .tolerance = 7.4599999999999993e-12},
-    {.feature = XTRACT_COHERENCE, .series = &series_positive_896_seed_30, .arguments = arguments_lean_coherence_2, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_coherence_2, .prefix_count = 128}, .tolerance = 5.8299999999999995e-11},
-    {.feature = XTRACT_COHERENCE, .series = &series_positive_768_seed_31, .arguments = arguments_lean_coherence_3, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_coherence_3, .prefix_count = 128}, .tolerance = 1.6900000000000001e-11},
-    {.feature = XTRACT_COHERENCE, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_coherence_4, .varies = XTTEST_VARIES_LEVEL_UP, .base = &records_lean_coherence[0], .times = 1.0, .tolerance = 8.2799999999999995e-12},
-    {.feature = XTRACT_COHERENCE, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_coherence_5, .varies = XTTEST_VARIES_LEVEL_DOWN, .base = &records_lean_coherence[0], .times = 1.0, .tolerance = 8.2799999999999995e-12},
-    {.feature = XTRACT_COHERENCE, .series = &series_positive_1024_seed_1_at_the_least_level, .arguments = arguments_lean_coherence_6, .varies = XTTEST_VARIES_LEVEL_DOWN, .base = &records_lean_coherence[0], .times = 1.0, .tolerance = 8.2799999999999995e-12},
-    {.feature = XTRACT_COHERENCE, .series = &series_two_frames_of_three_for_coherence, .arguments = arguments_lean_coherence_7, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_coherence_7, .prefix_count = 1}, .tolerance = 2.7099999999999999e-14},
-    {.feature = XTRACT_COHERENCE, .series = &series_two_frames_of_eight_for_coherence, .arguments = arguments_lean_coherence_8, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_coherence_8, .prefix_count = 2}, .tolerance = 5.1999999999999999e-14},
-    {.feature = XTRACT_COHERENCE, .series = &series_two_frames_of_thirty_two_for_coherence, .arguments = arguments_lean_coherence_9, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_coherence_9, .prefix_count = 4}, .tolerance = 9.2800000000000006e-14},
+    {.feature = XTRACT_COHERENCE, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_coherence_0, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_coherence_0, .prefix_count = 128}, .tolerance = 1.1999999999999999e-12},
+    {.feature = XTRACT_COHERENCE, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_coherence_1, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_coherence_1, .prefix_count = 128}, .tolerance = 1.5399999999999999e-12},
+    {.feature = XTRACT_COHERENCE, .series = &series_positive_896_seed_30, .arguments = arguments_lean_coherence_2, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_coherence_2, .prefix_count = 128}, .tolerance = 7.3300000000000005e-12},
+    {.feature = XTRACT_COHERENCE, .series = &series_positive_768_seed_31, .arguments = arguments_lean_coherence_3, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_coherence_3, .prefix_count = 128}, .tolerance = 2.5999999999999998e-12},
+    {.feature = XTRACT_COHERENCE, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_coherence_4, .varies = XTTEST_VARIES_LEVEL_UP, .base = &records_lean_coherence[0], .times = 1.0, .tolerance = 1.1999999999999999e-12},
+    {.feature = XTRACT_COHERENCE, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_coherence_5, .varies = XTTEST_VARIES_LEVEL_DOWN, .base = &records_lean_coherence[0], .times = 1.0, .tolerance = 1.1999999999999999e-12},
+    {.feature = XTRACT_COHERENCE, .series = &series_positive_1024_seed_1_at_the_least_level, .arguments = arguments_lean_coherence_6, .varies = XTTEST_VARIES_LEVEL_DOWN, .base = &records_lean_coherence[0], .times = 1.0, .tolerance = 1.1999999999999999e-12},
+    {.feature = XTRACT_COHERENCE, .series = &series_two_frames_of_three_for_coherence, .arguments = arguments_lean_coherence_7, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_coherence_7, .prefix_count = 1}, .tolerance = 2.38e-14},
+    {.feature = XTRACT_COHERENCE, .series = &series_two_frames_of_eight_for_coherence, .arguments = arguments_lean_coherence_8, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_coherence_8, .prefix_count = 2}, .tolerance = 4.61e-14},
+    {.feature = XTRACT_COHERENCE, .series = &series_two_frames_of_thirty_two_for_coherence, .arguments = arguments_lean_coherence_9, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_coherence_9, .prefix_count = 4}, .tolerance = 7.4e-14},
 };
 
 static const xttest_reference_source source_lean_coherence = {.id = "lean_coherence", .name = "Theorems about the definitions of the coherence of two series, checked by Lean", .level = 3, .record_count = 10, .records = records_lean_coherence};
@@ -24661,7 +24661,7 @@ static const double expected_lean_coherence_large_0[128] = {
     0.030885501499630867, 0.066610012772090998, 0.082356950618553276, 0.057616197302585249, 0.027324187485042669, 0.012787744370563545, 0.0020006617702470492, 0.062668471010730573};
 
 static const xttest_reference_record records_lean_coherence_large[1] = {
-    {.feature = XTRACT_COHERENCE, .series = &series_positive_2048_seed_29, .arguments = arguments_lean_coherence_large_0, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_coherence_large_0, .prefix_count = 128}, .tolerance = 5.3900000000000003e-12},
+    {.feature = XTRACT_COHERENCE, .series = &series_positive_2048_seed_29, .arguments = arguments_lean_coherence_large_0, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_coherence_large_0, .prefix_count = 128}, .tolerance = 1.2100000000000001e-12},
 };
 
 static const xttest_reference_source source_lean_coherence_large = {.id = "lean_coherence_large", .name = "Theorems about the definitions of the coherence of two series at a large count of values, checked by Lean", .level = 3, .record_count = 1, .records = records_lean_coherence_large};

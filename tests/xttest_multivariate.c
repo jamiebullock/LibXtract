@@ -1112,6 +1112,29 @@ UTEST(coherence, one_at_every_frequency_for_a_scaled_and_offset_copy)
     xtract_context_delete(ctx);
 }
 
+UTEST(coherence, of_series_with_a_large_offset_is_that_of_their_deviations)
+{
+    double offset[64];
+    double deviations[64];
+    double expected[8];
+    double result[8];
+    ptrdiff_t L = 16;
+    xtract_context *ctx = xtract_context_new(64);
+    int i;
+
+    for (i = 0; i < 64; i++)
+    {
+        offset[i] = 1.0e7 + ((i * 7) % 11 - 5) / 3.0;
+        deviations[i] = offset[i] - 1.0e7;
+    }
+
+    ASSERT_EQ(xtract_coherence(ctx, deviations, 64, &L, expected), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_coherence(ctx, offset, 64, &L, result), XTRACT_SUCCESS);
+    for (i = 0; i < 8; i++)
+        CHECK_REL(result[i], expected[i], 64 * DBL_EPSILON);
+    xtract_context_delete(ctx);
+}
+
 UTEST(coherence, elements_after_the_last_whole_segment_are_not_used)
 {
     double whole[] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 2.0, 1.0, 4.0, 3.0, 6.0, 2.0};
