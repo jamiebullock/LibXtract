@@ -1435,18 +1435,27 @@ UTEST(descriptors, coefficients_with_their_frequencies_come_from_five_features)
     ASSERT_EQ(quantity->providers[4].feature, XTRACT_LOG_SPECTRUM);
 }
 
-UTEST(descriptors, the_spectral_moments_take_a_magnitude_spectrum)
+UTEST(descriptors, the_spectral_moments_take_a_magnitude_or_a_power_spectrum)
 {
-    static const int takers[] = {XTRACT_SPECTRAL_VARIANCE, XTRACT_SPECTRAL_SKEWNESS, XTRACT_SPECTRAL_KURTOSIS,
-                                 XTRACT_SPECTRAL_CENTROID};
+    static const int takers[] = {XTRACT_SPECTRAL_VARIANCE, XTRACT_SPECTRAL_SKEWNESS, XTRACT_SPECTRAL_CENTROID};
     size_t t;
 
     for (t = 0; t < sizeof(takers) / sizeof(takers[0]); t++)
     {
-        ASSERT_EQ_MSG(xtract_descriptor(takers[t])->data.accept_count, 1, xtract_descriptor(takers[t])->name);
-        ASSERT_STREQ_MSG(xtract_descriptor(takers[t])->data.accepts[0]->name, "magnitude_spectrum",
-                         xtract_descriptor(takers[t])->name);
+        const xtract_function_descriptor_t *d = xtract_descriptor(takers[t]);
+
+        ASSERT_EQ_MSG(d->data.accept_count, 2, d->name);
+        ASSERT_STREQ_MSG(d->data.accepts[0]->name, "magnitude_spectrum", d->name);
+        ASSERT_STREQ_MSG(d->data.accepts[1]->name, "power_spectrum", d->name);
     }
+}
+
+UTEST(descriptors, the_spectral_kurtosis_takes_a_power_spectrum)
+{
+    const xtract_function_descriptor_t *d = xtract_descriptor(XTRACT_SPECTRAL_KURTOSIS);
+
+    ASSERT_EQ(d->data.accept_count, 1);
+    ASSERT_STREQ(d->data.accepts[0]->name, "power_spectrum");
 }
 
 UTEST(descriptors, the_tristimulus_takes_a_harmonic_spectrum_as_it_is_given)

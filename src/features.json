@@ -174,9 +174,9 @@
       "title": "Spectral Variance",
       "description": "Extract the variance of an input spectrum",
       "definition": "\\sigma^2 = \\frac{\\sum_{k=0}^{M-1} (f_k - \\mu)^2 a_k}{\\sum_{k=0}^{M-1} a_k}, \\quad \\mu \\text{ the spectral mean given in argv}, \\quad M = N/2, \\; a_k = x_k, \\; f_k = x_{M+k}; \\text{ no result when } \\sum_k a_k = 0",
-      "sources": [{"role": "origin", "authors": ["Forrest", "Weismer", "Milenkovic", "Dougall"], "year": 1988, "title": "Statistical analysis of word-initial voiceless obstruents: preliminary data", "venue": "Journal of the Acoustical Society of America 84(1)", "locator": "page 117"}, {"role": "formulation", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "section 6.1.2"}],
+      "sources": [{"role": "origin", "authors": ["Forrest", "Weismer", "Milenkovic", "Dougall"], "year": 1988, "title": "Statistical analysis of word-initial voiceless obstruents: preliminary data", "venue": "Journal of the Acoustical Society of America 84(1)", "locator": "page 117"}, {"role": "formulation", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "sections 2.5.1 and 6.1.2"}],
       "validation_level": 3,
-      "input": {"format": "spectral", "unit": "any", "accepts": ["magnitude_spectrum"], "length": "N >= 2 && N % 2 == 0"},
+      "input": {"format": "spectral", "unit": "any", "accepts": ["magnitude_spectrum", "power_spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [
         {"name": "mean", "kind": "result", "accepts": "spectral_centroid", "of": "input", "unit": "hertz"}
@@ -203,9 +203,9 @@
       "title": "Spectral Skewness",
       "description": "Extract the skewness of an input spectrum",
       "definition": "\\gamma_1 = \\frac{\\sum_{k=0}^{M-1} (f_k - \\mu)^3 a_k}{\\sigma^3 \\sum_{k=0}^{M-1} a_k}, \\quad \\mu, \\sigma \\text{ the spectral mean and standard deviation given in argv}, \\; \\sigma \\ge 0, \\quad M = N/2, \\; a_k = x_k, \\; f_k = x_{M+k}; \\text{ no result when } \\sigma = 0 \\text{ or } \\sum_k a_k = 0",
-      "sources": [{"role": "origin", "authors": ["Forrest", "Weismer", "Milenkovic", "Dougall"], "year": 1988, "title": "Statistical analysis of word-initial voiceless obstruents: preliminary data", "venue": "Journal of the Acoustical Society of America 84(1)", "locator": "page 118"}, {"role": "formulation", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "section 6.1.3"}],
+      "sources": [{"role": "origin", "authors": ["Forrest", "Weismer", "Milenkovic", "Dougall"], "year": 1988, "title": "Statistical analysis of word-initial voiceless obstruents: preliminary data", "venue": "Journal of the Acoustical Society of America 84(1)", "locator": "page 118"}, {"role": "formulation", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "sections 2.5.1 and 6.1.3"}],
       "validation_level": 3,
-      "input": {"format": "spectral", "unit": "any", "accepts": ["magnitude_spectrum"], "length": "N >= 2 && N % 2 == 0"},
+      "input": {"format": "spectral", "unit": "any", "accepts": ["magnitude_spectrum", "power_spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [
         {"name": "mean", "kind": "result", "accepts": "spectral_centroid", "of": "input", "unit": "hertz"},
@@ -221,7 +221,7 @@
       "definition": "\\mathrm{Kurt} = \\frac{\\sum_{k=0}^{M-1} (f_k - \\mu)^4 a_k}{\\sigma^4 \\sum_{k=0}^{M-1} a_k} - 3, \\quad \\mu, \\sigma \\text{ the spectral mean and standard deviation given in argv}, \\; \\sigma \\ge 0, \\quad M = N/2, \\; a_k = x_k, \\; f_k = x_{M+k}; \\text{ no result when } \\sigma = 0 \\text{ or } \\sum_k a_k = 0",
       "sources": [{"role": "origin", "authors": ["Forrest", "Weismer", "Milenkovic", "Dougall"], "year": 1988, "title": "Statistical analysis of word-initial voiceless obstruents: preliminary data", "venue": "Journal of the Acoustical Society of America 84(1)", "locator": "page 118"}],
       "validation_level": 3,
-      "input": {"format": "spectral", "unit": "any", "accepts": ["magnitude_spectrum"], "length": "N >= 2 && N % 2 == 0"},
+      "input": {"format": "spectral", "unit": "any", "accepts": ["power_spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [
         {"name": "mean", "kind": "result", "accepts": "spectral_centroid", "of": "input", "unit": "hertz"},
@@ -235,9 +235,9 @@
       "title": "Spectral Centroid",
       "description": "Extract the spectral centroid of a spectrum",
       "definition": "\\mu = \\frac{\\sum_{k=0}^{M-1} f_k a_k}{\\sum_{k=0}^{M-1} a_k}, \\quad M = N/2, \\; a_k = x_k, \\; f_k = x_{M+k}; \\text{ no result when } \\sum_k a_k = 0",
-      "sources": [{"role": "origin", "authors": ["Grey", "Gordon"], "year": 1978, "title": "Perceptual effects of spectral modifications on musical timbres", "venue": "Journal of the Acoustical Society of America 63(5)", "locator": "section IV, page 1497", "permalink": "doi:10.1121/1.381843"}, {"role": "formulation", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "section 6.1.1"}],
+      "sources": [{"role": "origin", "authors": ["Grey", "Gordon"], "year": 1978, "title": "Perceptual effects of spectral modifications on musical timbres", "venue": "Journal of the Acoustical Society of America 63(5)", "locator": "section IV, pages 1497-1498", "permalink": "doi:10.1121/1.381843"}, {"role": "formulation", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "sections 2.5.1 and 6.1.1"}],
       "validation_level": 3,
-      "input": {"format": "spectral", "unit": "any", "accepts": ["magnitude_spectrum"], "length": "N >= 2 && N % 2 == 0"},
+      "input": {"format": "spectral", "unit": "any", "accepts": ["magnitude_spectrum", "power_spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "arguments": [],
       "invariance": {"order": "unchanged"},
       "result": {"kind": "scalar", "unit": "hertz", "min": 0}
