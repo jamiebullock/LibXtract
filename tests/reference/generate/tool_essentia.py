@@ -13,6 +13,15 @@ Essentia takes its data in single precision, where the noise on the offset of
 moments treat a spectrum of K bins as a distribution over K points from 0 to
 the range it is given, so a stored spectrum is given to it with the frequency
 of its last bin as the range.
+
+Its HPCP with no weighting and no harmonics adds the squared magnitude of
+each peak to the pitch class nearest its frequency, which is the chroma's
+binning, so it is given the magnitudes and the library the powers of the same
+spectrum. Its classes start at the reference A and the library's at C, so
+the record takes its elements from the fourth on. A bin whose place among the
+semitones is near the edge of a class could fall on either side in single
+precision, so the script asserts that every bin counted is at least
+CHROMA_MARGIN of a semitone from an edge.
 """
 
 from importlib.metadata import version
@@ -34,7 +43,10 @@ MEASURED = {"mean": (1e-4, 8.7e-5), "median": (1e-6, 1.1e-7), "rms_amplitude": (
             "spectral_centroid": (1e-5, 1.4e-6), "spectral_variance": (1e-7, 5.3e-8),
             "spectral_skewness": (1e-6, 1.4e-7), "spectral_kurtosis": (1e-5, 1.3e-6), "tristimulus_1": (1e-5, 1.5e-6),
             "tristimulus_2": (1e-5, 1.5e-6), "tristimulus_3": (1e-5, 1.3e-6), "flatness": (1e-5, 8.7e-6),
-            "flux": (1e-6, 3.3e-7)}
+            "flux": (1e-6, 3.3e-7), "chroma": (1e-6, 2.2e-7)}
+CHROMA_TUNINGS = [440.0, 415.3]
+CHROMA_MARGIN = 1e-4
+CHROMA_ORDER = [(index + 3) % 12 for index in range(12)]
 HISTOGRAM_REASON = "a count divided by the length of the data, a power of two, exact in single precision"
 
 
@@ -54,6 +66,28 @@ def time_domain(add, name, x):
     add("kurtosis", name, shape[2], f"{made}[2] {on}", arguments=moments)
     if x.sum() > 0:
         add("temporal_centroid", name, es.TCToTotal()(single(x)), f"essentia.standard.TCToTotal()(x) {on}")
+
+
+def chroma(add, name):
+    data = stored.power_spectrum_name(name)
+    given = stored.magnitudes_name(name)
+    layout = tools.series(given)
+    half = len(layout) // 2
+    magnitudes, frequencies = layout[:half], layout[half:]
+    assert np.array_equal(frequencies, tools.series(data)[half:])
+    for tuning in CHROMA_TUNINGS:
+        for lowest, highest in ((float(frequencies[1]), float(frequencies[-1])), (100.0, 4000.0)):
+            counted = frequencies[(frequencies >= lowest) & (frequencies <= highest)]
+            place = 12 * np.log2(counted / tuning)
+            assert np.min(np.abs(place - np.floor(place) - 0.5)) >= CHROMA_MARGIN
+            hpcp = es.HPCP(size=12, referenceFrequency=tuning, harmonics=0, bandPreset=False, minFrequency=lowest,
+                           maxFrequency=highest, weightType="none", normalized="unitMax")
+            call = (f"essentia.standard.HPCP(size=12, referenceFrequency={tuning!r}, harmonics=0, bandPreset=False, "
+                    f"minFrequency={lowest!r}, maxFrequency={highest!r}, weightType='none', normalized='unitMax')"
+                    f"(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, "
+                    f"x the series {given}")
+            add("chroma", data, np.asarray(hpcp(single(frequencies), single(magnitudes)))[CHROMA_ORDER], call,
+                arguments={"tuning": tuning, "lowest": lowest, "highest": highest})
 
 
 def main():
@@ -93,6 +127,8 @@ def main():
         for index in range(3):
             add(f"tristimulus_{index + 1}", data, tristimulus[index],
                 f"essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[{index}] in single precision")
+
+        chroma(add, name)
 
         data = stored.powers_name(name)
         add("flatness", data, es.Flatness()(single(tools.series(data))), "essentia.standard.Flatness()(x) in single precision")
