@@ -80,7 +80,11 @@ SERIES = {
     )
 }
 # The name of each record and its threshold
-RECORDS = {"cqt_of_four_octaves": "0", "cqt_of_four_octaves_above_a_hundredth": "0.01"}
+RECORDS = {
+    "cqt_of_four_octaves": "0",
+    "cqt_of_four_octaves_above_a_hundredth": "0.01",
+    "cqt_of_four_octaves_above_a_half": "0.5",
+}
 PLACES = 40
 PAPER = "table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101"
 

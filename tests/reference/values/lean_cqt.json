@@ -64,6 +64,35 @@
         "reason": "784 roundings, each within 2^-53 relatively: at most 783 times the rounding of the largest value: the library's expressions carried from the exact values, through the quality, the centre frequencies, the lengths, the sums of the complex exponentials in closed form, the shifts and the kernel, the sums of the band and the magnitude, each call of sin, cos, pow and hypot taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below 1.25 units for each of these on GNU libc, Apple's library and MSVC, and no library promises a bound); a sum whose angle is 0 bounded directly, as the ratio of two sines of angles within the rounding of the library's angle of 0; and every length and every coefficient left out or kept decided by the bounds; and the expected value"
       },
       "call": "theorem XtractSpec.Records.cqt_of_four_octaves_above_a_hundredth"
+    },
+    {
+      "feature": "cqt",
+      "data": "sixteen_complex_bins_for_the_constant_q_transform",
+      "arguments": {
+        "kernel": {
+          "transform_size": 32,
+          "sample_rate": 32.0,
+          "fmin": 1.0,
+          "bins_per_octave": 1,
+          "n_bins": 4,
+          "threshold": 0.5
+        }
+      },
+      "expected": [
+        0.4803714546104263,
+        1.4615851249764122,
+        3.3001333937343564,
+        0.6560671396088744,
+        1.0,
+        2.0,
+        4.0,
+        8.0
+      ],
+      "tolerance": {
+        "relative": 8.61e-14,
+        "reason": "775 roundings, each within 2^-53 relatively: at most 774 times the rounding of the largest value: the library's expressions carried from the exact values, through the quality, the centre frequencies, the lengths, the sums of the complex exponentials in closed form, the shifts and the kernel, the sums of the band and the magnitude, each call of sin, cos, pow and hypot taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below 1.25 units for each of these on GNU libc, Apple's library and MSVC, and no library promises a bound); a sum whose angle is 0 bounded directly, as the ratio of two sines of angles within the rounding of the library's angle of 0; and every length and every coefficient left out or kept decided by the bounds; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.cqt_of_four_octaves_above_a_half"
     }
   ]
 }

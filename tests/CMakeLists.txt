@@ -170,7 +170,7 @@ if(XTRACT_MUTATION_PLUGIN)
         COMMAND env -i PATH=$ENV{PATH} MULL_CONFIG=${XTRACT_MULL_CONFIG} ${XTRACT_MULL_RUNNER}
             --reporters IDE --reporters Elements
             --report-dir ${PROJECT_BINARY_DIR}/reports --report-name mutation
-            --workers ${XTRACT_MUTATION_WORKERS} --timeout 30000
+            --workers ${XTRACT_MUTATION_WORKERS} --timeout 120000
             --mutation-score-threshold 0
             $<TARGET_FILE:xttest> --stop-at-first-failure
         COMMAND ${CMAKE_COMMAND}

@@ -257,4 +257,52 @@ theorem cqt_of_four_octaves_above_a_hundredth :
   cqt_within (.cons cqt_of_four_octaves_above_a_hundredth_band_0 (.cons cqt_of_four_octaves_above_a_hundredth_band_1 (.cons cqt_of_four_octaves_above_a_hundredth_band_2 (.cons cqt_of_four_octaves_above_a_hundredth_band_3 .nil))))
     (by decide +kernel)
 
+theorem cqt_of_four_octaves_above_a_half_band_0 :
+    |cqtBand (cqtKernelOf 32 ((32 : ℚ) : ℝ) ((1 : ℚ) : ℝ) 1 0) ((1 / 2 : ℚ) : ℝ)
+      (sixteen_complex_bins_for_the_constant_q_transform.map (↑) : List ℝ) - ((2163400703982939 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 36028797018963968 : ℚ) : ℝ) :=
+  cqtBand_one_within (p := 1) (length := 32) (expected := (2163400703982939 / 4503599627370496, 1 / 36028797018963968))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (turnCosines_of_eq cqt_tables_of_32.1)
+    (turnCosines_of_eq cqt_tables_of_32.1)
+    (turnSines_of_eq cqt_tables_of_32.2)
+    (by decide +kernel)
+
+theorem cqt_of_four_octaves_above_a_half_band_1 :
+    |cqtBand (cqtKernelOf 32 ((32 : ℚ) : ℝ) ((1 : ℚ) : ℝ) 1 1) ((1 / 2 : ℚ) : ℝ)
+      (sixteen_complex_bins_for_the_constant_q_transform.map (↑) : List ℝ) - ((3291197112107015 / 2251799813685248 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+  cqtBand_one_within (p := 2) (length := 16) (expected := (3291197112107015 / 2251799813685248, 1 / 9007199254740992))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (turnCosines_of_eq cqt_tables_of_16)
+    (turnCosines_of_eq cqt_tables_of_32.1)
+    (turnSines_of_eq cqt_tables_of_32.2)
+    (by decide +kernel)
+
+theorem cqt_of_four_octaves_above_a_half_band_2 :
+    |cqtBand (cqtKernelOf 32 ((32 : ℚ) : ℝ) ((1 : ℚ) : ℝ) 1 2) ((1 / 2 : ℚ) : ℝ)
+      (sixteen_complex_bins_for_the_constant_q_transform.map (↑) : List ℝ) - ((7431239761147489 / 2251799813685248 : ℚ) : ℝ)| ≤ ((1 / 4503599627370496 : ℚ) : ℝ) :=
+  cqtBand_one_within (p := 4) (length := 8) (expected := (7431239761147489 / 2251799813685248, 1 / 4503599627370496))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (turnCosines_of_eq cqt_tables_of_8)
+    (turnCosines_of_eq cqt_tables_of_32.1)
+    (turnSines_of_eq cqt_tables_of_32.2)
+    (by decide +kernel)
+
+theorem cqt_of_four_octaves_above_a_half_band_3 :
+    |cqtBand (cqtKernelOf 32 ((32 : ℚ) : ℝ) ((1 : ℚ) : ℝ) 1 3) ((1 / 2 : ℚ) : ℝ)
+      (sixteen_complex_bins_for_the_constant_q_transform.map (↑) : List ℝ) - ((1477331862736277 / 2251799813685248 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  cqtBand_one_within (p := 8) (length := 4) (expected := (1477331862736277 / 2251799813685248, 1 / 18014398509481984))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (turnCosines_of_eq cqt_tables_of_4)
+    (turnCosines_of_eq cqt_tables_of_32.1)
+    (turnSines_of_eq cqt_tables_of_32.2)
+    (by decide +kernel)
+
+theorem cqt_of_four_octaves_above_a_half :
+    EachWithin (cqt 32 ((32 : ℚ) : ℝ) ((1 : ℚ) : ℝ) 1 4 ((1 / 2 : ℚ) : ℝ)
+      (sixteen_complex_bins_for_the_constant_q_transform.map (↑) : List ℝ))
+    ([((2163400703982939 / 4503599627370496 : ℚ), (1 / 36028797018963968 : ℚ)), ((3291197112107015 / 2251799813685248 : ℚ), (1 / 9007199254740992 : ℚ)), ((7431239761147489 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ)), ((1477331862736277 / 2251799813685248 : ℚ), (1 / 18014398509481984 : ℚ))] ++
+      [((1 : ℚ), (0 : ℚ)), ((2 : ℚ), (0 : ℚ)), ((4 : ℚ), (0 : ℚ)), ((8 : ℚ), (0 : ℚ))]) :=
+  cqt_within (.cons cqt_of_four_octaves_above_a_half_band_0 (.cons cqt_of_four_octaves_above_a_half_band_1 (.cons cqt_of_four_octaves_above_a_half_band_2 (.cons cqt_of_four_octaves_above_a_half_band_3 .nil))))
+    (by decide +kernel)
+
 end XtractSpec.Records

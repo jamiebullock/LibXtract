@@ -25030,13 +25030,16 @@ static const double parameters_lean_cqt_0[] = {32, 32.0, 1.0, 1, 4, 0.0};
 static const double expected_lean_cqt_0[8] = {1.048399006731545, 2.0751941143505772, 3.2026562186890706, 0.4939991551530496, 1.0, 2.0, 4.0, 8.0};
 static const double parameters_lean_cqt_1[] = {32, 32.0, 1.0, 1, 4, 0.01};
 static const double expected_lean_cqt_1[8] = {1.048399006731545, 2.0751941143505772, 3.2026562186890706, 0.4939991551530496, 1.0, 2.0, 4.0, 8.0};
+static const double parameters_lean_cqt_2[] = {32, 32.0, 1.0, 1, 4, 0.5};
+static const double expected_lean_cqt_2[8] = {0.4803714546104263, 1.4615851249764122, 3.3001333937343564, 0.65606713960887442, 1.0, 2.0, 4.0, 8.0};
 
-static const xttest_reference_record records_lean_cqt[2] = {
+static const xttest_reference_record records_lean_cqt[3] = {
     {.feature = XTRACT_CQT, .series = &series_sixteen_complex_bins_for_the_constant_q_transform, .arguments = NULL, .parameters = parameters_lean_cqt_0, .expected = {.prefix = expected_lean_cqt_0, .prefix_count = 8}, .tolerance = 8.7100000000000002e-14},
     {.feature = XTRACT_CQT, .series = &series_sixteen_complex_bins_for_the_constant_q_transform, .arguments = NULL, .parameters = parameters_lean_cqt_1, .expected = {.prefix = expected_lean_cqt_1, .prefix_count = 8}, .tolerance = 8.7100000000000002e-14},
+    {.feature = XTRACT_CQT, .series = &series_sixteen_complex_bins_for_the_constant_q_transform, .arguments = NULL, .parameters = parameters_lean_cqt_2, .expected = {.prefix = expected_lean_cqt_2, .prefix_count = 8}, .tolerance = 8.6099999999999994e-14},
 };
 
-static const xttest_reference_source source_lean_cqt = {.id = "lean_cqt", .name = "Theorems about the definitions of the constant-Q transform, checked by Lean", .level = 3, .record_count = 2, .records = records_lean_cqt};
+static const xttest_reference_source source_lean_cqt = {.id = "lean_cqt", .name = "Theorems about the definitions of the constant-Q transform, checked by Lean", .level = 3, .record_count = 3, .records = records_lean_cqt};
 
 static const double parameters_lean_dct_0[] = {8};
 static const double expected_lean_dct_0[8] = {1.5, 3.3011894706849469, 0.01359823708767826, -1.4027553954303207, 0.35355339059327379, 1.1674159148200791, 6.4999857759804449, -1.1276371140818142};
