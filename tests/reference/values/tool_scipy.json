@@ -19261,7 +19261,7 @@
       ],
       "tolerance": {
         "relative": 1e-10,
-        "reason": "measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+        "reason": "measured at most 6.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
       "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=32, noverlap=16, detrend='constant')[1][:16]"
     },
@@ -19339,7 +19339,7 @@
       ],
       "tolerance": {
         "relative": 1e-10,
-        "reason": "measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+        "reason": "measured at most 6.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
       "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=128, noverlap=64, detrend='constant')[1][:64]"
     },
@@ -19381,7 +19381,7 @@
       ],
       "tolerance": {
         "relative": 1e-10,
-        "reason": "measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+        "reason": "measured at most 6.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
       "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=32, noverlap=16, detrend='constant')[1][:16]"
     },
@@ -19459,7 +19459,7 @@
       ],
       "tolerance": {
         "relative": 1e-10,
-        "reason": "measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+        "reason": "measured at most 6.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
       "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=128, noverlap=64, detrend='constant')[1][:64]"
     },
@@ -19501,7 +19501,7 @@
       ],
       "tolerance": {
         "relative": 1e-10,
-        "reason": "measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+        "reason": "measured at most 6.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
       "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=32, noverlap=16, detrend='constant')[1][:16]"
     },
@@ -19579,7 +19579,7 @@
       ],
       "tolerance": {
         "relative": 1e-10,
-        "reason": "measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+        "reason": "measured at most 6.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
       "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=128, noverlap=64, detrend='constant')[1][:64]"
     },
@@ -19621,7 +19621,7 @@
       ],
       "tolerance": {
         "relative": 1e-10,
-        "reason": "measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+        "reason": "measured at most 6.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
       "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=32, noverlap=16, detrend='constant')[1][:16]"
     },
@@ -19699,7 +19699,7 @@
       ],
       "tolerance": {
         "relative": 1e-10,
-        "reason": "measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+        "reason": "measured at most 6.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
       "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=128, noverlap=64, detrend='constant')[1][:64]"
     },
@@ -19741,7 +19741,7 @@
       ],
       "tolerance": {
         "relative": 1e-10,
-        "reason": "measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+        "reason": "measured at most 6.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
       "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=32, noverlap=16, detrend='constant')[1][:16]"
     },
@@ -19819,7 +19819,7 @@
       ],
       "tolerance": {
         "relative": 1e-10,
-        "reason": "measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+        "reason": "measured at most 6.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
       "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=128, noverlap=64, detrend='constant')[1][:64]"
     },
@@ -19861,7 +19861,7 @@
       ],
       "tolerance": {
         "relative": 1e-10,
-        "reason": "measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+        "reason": "measured at most 6.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
       "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=32, noverlap=16, detrend='constant')[1][:16]"
     },
@@ -19939,7 +19939,115 @@
       ],
       "tolerance": {
         "relative": 1e-10,
-        "reason": "measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+        "reason": "measured at most 6.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+      },
+      "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=128, noverlap=64, detrend='constant')[1][:64]"
+    },
+    {
+      "feature": "coherence",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "segment_length": 32
+      },
+      "expected": [
+        0.003001952418556506,
+        0.03687958493060339,
+        0.03787207556317367,
+        0.10596716357457057,
+        0.12830161773092827,
+        0.030242100716454664,
+        0.05031387984943257,
+        0.020225731258235867,
+        0.013432706617599264,
+        0.03565604621817557,
+        0.020036681599845986,
+        0.010697741137825862,
+        0.042719931055487485,
+        0.014851808846495732,
+        0.023242514902916237,
+        0.02721028584983883
+      ],
+      "tolerance": {
+        "relative": 1e-08,
+        "reason": "SciPy's value is 1.7e-09 from the exact coherence of the stored series, computed in decimal arithmetic to 70 digits: SciPy subtracts the mean of each segment rounded to a double at the magnitude of the values, so every deviation carries that rounding, which the window adds up at bin 0"
+      },
+      "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=32, noverlap=16, detrend='constant')[1][:16]"
+    },
+    {
+      "feature": "coherence",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "segment_length": 128
+      },
+      "expected": [
+        0.2430330376613054,
+        0.1463748765309937,
+        0.08651864749439267,
+        0.045482854469701406,
+        0.1490028957860217,
+        0.6359201828514035,
+        0.021049867761364974,
+        0.17851893793990264,
+        0.025594669398969153,
+        0.014993429135049623,
+        0.16983216645626206,
+        0.24865135583450654,
+        0.541624836140611,
+        0.5016418915959754,
+        0.0743555420620638,
+        0.07939994403666385,
+        0.2104945066765714,
+        0.042205546410858726,
+        0.11040611805678767,
+        0.3153530729438658,
+        0.03202516344106562,
+        0.16694209676423885,
+        0.0028042381171916307,
+        0.2447837116824298,
+        0.3059803821986068,
+        0.06493536256635454,
+        0.3563564746425725,
+        0.04271527675674952,
+        0.16010772199630607,
+        0.03650707213331917,
+        0.09798260784361834,
+        0.03359360379586677,
+        0.05342131771883307,
+        0.18783392269426652,
+        0.0019540844925367883,
+        0.003191593638542063,
+        0.013491216200547104,
+        0.1688771447498701,
+        0.42330557786179523,
+        0.26043663062091693,
+        0.046982545719783345,
+        0.03152135868718469,
+        0.2742164342503826,
+        0.022461725275690392,
+        0.05500027241861197,
+        0.35465929685977393,
+        0.1768343448895524,
+        0.0648094931612656,
+        0.04950473502898417,
+        0.07283094040788278,
+        0.04601087522190505,
+        0.020326593982288366,
+        0.0276421258844398,
+        0.021466413503095222,
+        0.00940550913739167,
+        0.030044177828400114,
+        0.03683644179538997,
+        0.01678731819105267,
+        0.13809023532235615,
+        0.21693484174768488,
+        0.2987856473142963,
+        0.0036045175476104715,
+        0.03744755773023401,
+        0.02762691244496426
+      ],
+      "tolerance": {
+        "relative": 1e-07,
+        "reason": "SciPy's value is 1.6e-08 from the exact coherence of the stored series, computed in decimal arithmetic to 70 digits: SciPy subtracts the mean of each segment rounded to a double at the magnitude of the values, so every deviation carries that rounding, which the window adds up at bin 0"
       },
       "call": "scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg=128, noverlap=64, detrend='constant')[1][:64]"
     },

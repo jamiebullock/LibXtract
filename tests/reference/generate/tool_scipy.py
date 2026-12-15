@@ -10,6 +10,7 @@ usage: tool_scipy.py
 """
 
 from decimal import Decimal
+from fractions import Fraction
 
 import numpy as np
 import scipy
@@ -18,6 +19,7 @@ import scipy.stats as stats
 
 import series as stored
 import tools
+from lean_coherence import exact_coherence
 
 WINDOWS = [
     (0, "gaussian"),
@@ -32,9 +34,11 @@ WINDOWS = [
 ]
 SEGMENT_LENGTHS = [32, 128]
 COHERENCE = 1e-10
-COHERENCE_REASON = ("measured at most 5.8e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over "
+COHERENCE_REASON = ("measured at most 6.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over "
                     "segments are near the roundings of the transform, which another implementation makes in "
                     "another order")
+OFFSET_CAUSE = ("SciPy subtracts the mean of each segment rounded to a double at the magnitude of the values, so every "
+                "deviation carries that rounding, which the window adds up at bin 0")
 WEIGHTS = [0.1, 0.5]
 
 
@@ -55,6 +59,15 @@ def window(name, length):
         return signal.windows.kaiser(length, beta=3 * np.pi, sym=True), \
             f"scipy.signal.windows.kaiser({length}, beta=3 * np.pi, sym=True)"
     return getattr(signal.windows, name)(length, sym=True), f"scipy.signal.windows.{name}({length}, sym=True)"
+
+
+def coherence(x, length):
+    half = len(x) // 2
+    result = signal.coherence(x[:half], x[half:], fs=1.0, window="hann", nperseg=length, noverlap=length // 2,
+                              detrend="constant")[1]
+    call = (f"scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg={length}, "
+            f"noverlap={length // 2}, detrend='constant')[1][:{length // 2}]")
+    return result[: length // 2], call
 
 
 def main():
@@ -84,12 +97,18 @@ def main():
         out.add("pearson_correlation", name, stats.pearsonr(x[:half], x[half:]).statistic,
                 "scipy.stats.pearsonr(x[:len(x) // 2], x[len(x) // 2:]).statistic")
         for length in SEGMENT_LENGTHS:
-            coherence = signal.coherence(x[:half], x[half:], fs=1.0, window="hann", nperseg=length,
-                                         noverlap=length // 2, detrend="constant")[1]
-            out.add("coherence", name, coherence[: length // 2],
-                    f"scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg={length}, "
-                    f"noverlap={length // 2}, detrend='constant')[1][:{length // 2}]",
-                    COHERENCE, COHERENCE_REASON, arguments={"segment_length": length})
+            out.add("coherence", name, *coherence(x, length), COHERENCE, COHERENCE_REASON,
+                    arguments={"segment_length": length})
+
+    x = tools.series(stored.OFFSET)
+    for length in SEGMENT_LENGTHS:
+        result, call = coherence(x, length)
+        exact = exact_coherence([Fraction(float(value)) for value in x], length)
+        out.add("coherence", stored.OFFSET, result, call,
+                *tools.exact_tolerance("SciPy", tools.distance(result, exact),
+                                       "the exact coherence of the stored series, computed in decimal arithmetic to 70 "
+                                       "digits", OFFSET_CAUSE),
+                arguments={"segment_length": length})
 
     length = len(tools.series(stored.ONES))
     for kind, name in WINDOWS:

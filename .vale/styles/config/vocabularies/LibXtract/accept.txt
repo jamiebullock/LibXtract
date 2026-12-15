@@ -41,6 +41,7 @@ Maddox
 mahotas
 Maenpaa
 Makhoul
+matplotlib
 Markel
 Milenkovic
 Natarajan
