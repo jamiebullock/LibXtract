@@ -156,6 +156,10 @@ def magnitudes_name(name):
     return f"magnitudes_of_{name}"
 
 
+def power_spectrum_name(name):
+    return f"power_spectrum_of_{name}"
+
+
 def covariances_name(name, channels):
     return f"covariances_of_{name}_in_{channels}_series"
 
@@ -200,6 +204,14 @@ def magnitudes(values):
     transform = np.fft.rfft(values, norm="forward")[: len(values) // 2]
     frequencies = np.fft.rfftfreq(len(values), 1.0 / SAMPLE_RATE)[: len(values) // 2]
     return np.concatenate([np.abs(transform), frequencies])
+
+
+def power_spectrum(values):
+    """The squared magnitudes of the first N/2 bins of the transform divided
+    by N, then the frequencies of those bins."""
+    transform = np.fft.rfft(values, norm="forward")[: len(values) // 2]
+    frequencies = np.fft.rfftfreq(len(values), 1.0 / SAMPLE_RATE)[: len(values) // 2]
+    return np.concatenate([np.abs(transform) ** 2, frequencies])
 
 
 def autocorrelation(values, order):
@@ -270,6 +282,7 @@ def main():
         tools.write_series(spectrum_name(name), spectrum(values))
         tools.write_series(powers_name(name), np.abs(np.fft.rfft(values, norm="forward")[: N // 2]) ** 2)
         tools.write_series(magnitudes_name(name), magnitudes(values))
+        tools.write_series(power_spectrum_name(name), power_spectrum(values))
         for channels in CHANNELS:
             rows = values.reshape(channels, N // channels)
             tools.write_series(covariances_name(name, channels), np.cov(rows).ravel())

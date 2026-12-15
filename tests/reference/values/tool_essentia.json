@@ -172,6 +172,118 @@
       "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[2] in single precision"
     },
     {
+      "feature": "chroma",
+      "data": "power_spectrum_of_white_noise_1024",
+      "arguments": {
+        "tuning": 440.0,
+        "lowest": 43.06640625,
+        "highest": 22006.93359375
+      },
+      "expected": [
+        0.9362996220588684,
+        0.6511266231536865,
+        0.7782443165779114,
+        0.5006312131881714,
+        1.0,
+        0.5325822830200195,
+        0.5249592065811157,
+        0.5731339454650879,
+        0.5238816142082214,
+        0.7729170322418213,
+        0.6554539799690247,
+        0.5884490609169006
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=440.0, harmonics=0, bandPreset=False, minFrequency=43.06640625, maxFrequency=22006.93359375, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_white_noise_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_white_noise_1024",
+      "arguments": {
+        "tuning": 440.0,
+        "lowest": 100.0,
+        "highest": 4000.0
+      },
+      "expected": [
+        1.0,
+        0.08877500146627426,
+        0.41612139344215393,
+        0.18406912684440613,
+        0.40010544657707214,
+        0.5340507626533508,
+        0.532880961894989,
+        0.8516129851341248,
+        0.43908581137657166,
+        0.8912764191627502,
+        0.5873071551322937,
+        0.3220067620277405
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=440.0, harmonics=0, bandPreset=False, minFrequency=100.0, maxFrequency=4000.0, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_white_noise_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_white_noise_1024",
+      "arguments": {
+        "tuning": 415.3,
+        "lowest": 43.06640625,
+        "highest": 22006.93359375
+      },
+      "expected": [
+        0.5884490609169006,
+        0.9362996220588684,
+        0.6511266231536865,
+        0.7782443165779114,
+        0.5006312131881714,
+        1.0,
+        0.5325822830200195,
+        0.5249592065811157,
+        0.5731339454650879,
+        0.5238816142082214,
+        0.7729170322418213,
+        0.6554539799690247
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=415.3, harmonics=0, bandPreset=False, minFrequency=43.06640625, maxFrequency=22006.93359375, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_white_noise_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_white_noise_1024",
+      "arguments": {
+        "tuning": 415.3,
+        "lowest": 100.0,
+        "highest": 4000.0
+      },
+      "expected": [
+        0.3220067620277405,
+        1.0,
+        0.08877500146627426,
+        0.41612139344215393,
+        0.18406912684440613,
+        0.40010544657707214,
+        0.5340507626533508,
+        0.532880961894989,
+        0.8516129851341248,
+        0.43908581137657166,
+        0.8912764191627502,
+        0.5873071551322937
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=415.3, harmonics=0, bandPreset=False, minFrequency=100.0, maxFrequency=4000.0, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_white_noise_1024"
+    },
+    {
       "feature": "flatness",
       "data": "powers_of_white_noise_1024",
       "expected": [
@@ -637,6 +749,118 @@
         "reason": "measured at most 1.3e-06: Essentia takes its data in single precision and computes in single precision"
       },
       "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[2] in single precision"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_autoregressive_1024",
+      "arguments": {
+        "tuning": 440.0,
+        "lowest": 43.06640625,
+        "highest": 22006.93359375
+      },
+      "expected": [
+        1.0,
+        0.09569983929395676,
+        0.6316747665405273,
+        0.14809761941432953,
+        0.20122170448303223,
+        0.6807020306587219,
+        0.1414584517478943,
+        0.3747773766517639,
+        0.10457322001457214,
+        0.5507035255432129,
+        0.19932277500629425,
+        0.2982575595378876
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=440.0, harmonics=0, bandPreset=False, minFrequency=43.06640625, maxFrequency=22006.93359375, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_autoregressive_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_autoregressive_1024",
+      "arguments": {
+        "tuning": 440.0,
+        "lowest": 100.0,
+        "highest": 4000.0
+      },
+      "expected": [
+        1.0,
+        0.04641337692737579,
+        0.6075261831283569,
+        0.10557449609041214,
+        0.16864320635795593,
+        0.47758057713508606,
+        0.12770476937294006,
+        0.35909488797187805,
+        0.08092260360717773,
+        0.5587301254272461,
+        0.1805783063173294,
+        0.2712544798851013
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=440.0, harmonics=0, bandPreset=False, minFrequency=100.0, maxFrequency=4000.0, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_autoregressive_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_autoregressive_1024",
+      "arguments": {
+        "tuning": 415.3,
+        "lowest": 43.06640625,
+        "highest": 22006.93359375
+      },
+      "expected": [
+        0.2982575595378876,
+        1.0,
+        0.09569983929395676,
+        0.6316747665405273,
+        0.14809761941432953,
+        0.20122170448303223,
+        0.6807020306587219,
+        0.1414584517478943,
+        0.3747773766517639,
+        0.10457322001457214,
+        0.5507035255432129,
+        0.19932277500629425
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=415.3, harmonics=0, bandPreset=False, minFrequency=43.06640625, maxFrequency=22006.93359375, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_autoregressive_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_autoregressive_1024",
+      "arguments": {
+        "tuning": 415.3,
+        "lowest": 100.0,
+        "highest": 4000.0
+      },
+      "expected": [
+        0.2712544798851013,
+        1.0,
+        0.04641337692737579,
+        0.6075261831283569,
+        0.10557449609041214,
+        0.16864320635795593,
+        0.47758057713508606,
+        0.12770476937294006,
+        0.35909488797187805,
+        0.08092260360717773,
+        0.5587301254272461,
+        0.1805783063173294
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=415.3, harmonics=0, bandPreset=False, minFrequency=100.0, maxFrequency=4000.0, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_autoregressive_1024"
     },
     {
       "feature": "flatness",
@@ -1118,6 +1342,118 @@
       "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[2] in single precision"
     },
     {
+      "feature": "chroma",
+      "data": "power_spectrum_of_sines_on_and_between_bins_1024",
+      "arguments": {
+        "tuning": 440.0,
+        "lowest": 43.06640625,
+        "highest": 22006.93359375
+      },
+      "expected": [
+        0.00705053610727191,
+        0.002799547975882888,
+        4.5213080738903955e-05,
+        0.06261520087718964,
+        9.82050369202625e-06,
+        6.015350209054304e-06,
+        4.711007477453677e-06,
+        4.692553375207353e-06,
+        5.437411800812697e-06,
+        1.0,
+        1.3123994904162828e-05,
+        0.25017303228378296
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=440.0, harmonics=0, bandPreset=False, minFrequency=43.06640625, maxFrequency=22006.93359375, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_sines_on_and_between_bins_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_sines_on_and_between_bins_1024",
+      "arguments": {
+        "tuning": 440.0,
+        "lowest": 100.0,
+        "highest": 4000.0
+      },
+      "expected": [
+        2.3382447977837728e-07,
+        1.2238328395142162e-07,
+        2.4922650254666223e-07,
+        1.3736554649312893e-07,
+        2.3538780169474194e-07,
+        2.558951450737368e-07,
+        2.509636942704674e-07,
+        2.8756056735801394e-07,
+        3.2054867915576324e-07,
+        1.0,
+        3.903921310666192e-07,
+        0.25014230608940125
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=440.0, harmonics=0, bandPreset=False, minFrequency=100.0, maxFrequency=4000.0, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_sines_on_and_between_bins_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_sines_on_and_between_bins_1024",
+      "arguments": {
+        "tuning": 415.3,
+        "lowest": 43.06640625,
+        "highest": 22006.93359375
+      },
+      "expected": [
+        0.25017303228378296,
+        0.00705053610727191,
+        0.002799547975882888,
+        4.5213080738903955e-05,
+        0.06261520087718964,
+        9.82050369202625e-06,
+        6.015350209054304e-06,
+        4.711007477453677e-06,
+        4.692553375207353e-06,
+        5.437411800812697e-06,
+        1.0,
+        1.3123994904162828e-05
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=415.3, harmonics=0, bandPreset=False, minFrequency=43.06640625, maxFrequency=22006.93359375, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_sines_on_and_between_bins_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_sines_on_and_between_bins_1024",
+      "arguments": {
+        "tuning": 415.3,
+        "lowest": 100.0,
+        "highest": 4000.0
+      },
+      "expected": [
+        0.25014230608940125,
+        2.3382447977837728e-07,
+        1.2238328395142162e-07,
+        2.4922650254666223e-07,
+        1.3736554649312893e-07,
+        2.3538780169474194e-07,
+        2.558951450737368e-07,
+        2.509636942704674e-07,
+        2.8756056735801394e-07,
+        3.2054867915576324e-07,
+        1.0,
+        3.903921310666192e-07
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=415.3, harmonics=0, bandPreset=False, minFrequency=100.0, maxFrequency=4000.0, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_sines_on_and_between_bins_1024"
+    },
+    {
       "feature": "flatness",
       "data": "powers_of_sines_on_and_between_bins_1024",
       "expected": [
@@ -1595,6 +1931,118 @@
         "reason": "measured at most 1.3e-06: Essentia takes its data in single precision and computes in single precision"
       },
       "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[2] in single precision"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_harmonic_tone_1024",
+      "arguments": {
+        "tuning": 440.0,
+        "lowest": 43.06640625,
+        "highest": 22006.93359375
+      },
+      "expected": [
+        0.03132585063576698,
+        0.024404408410191536,
+        0.009225278161466122,
+        0.00139685720205307,
+        0.07853822410106659,
+        0.032782554626464844,
+        0.005760110914707184,
+        0.02031795121729374,
+        0.0036058486439287663,
+        1.0,
+        0.016930637881159782,
+        0.011921776458621025
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=440.0, harmonics=0, bandPreset=False, minFrequency=43.06640625, maxFrequency=22006.93359375, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_harmonic_tone_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_harmonic_tone_1024",
+      "arguments": {
+        "tuning": 440.0,
+        "lowest": 100.0,
+        "highest": 4000.0
+      },
+      "expected": [
+        0.03130649775266647,
+        0.024389395490288734,
+        0.009209700860083103,
+        0.0013815929414704442,
+        0.0785197839140892,
+        0.02888498269021511,
+        0.005750767420977354,
+        0.020306413993239403,
+        0.003594066482037306,
+        1.0,
+        0.01691642962396145,
+        0.011911227367818356
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=440.0, harmonics=0, bandPreset=False, minFrequency=100.0, maxFrequency=4000.0, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_harmonic_tone_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_harmonic_tone_1024",
+      "arguments": {
+        "tuning": 415.3,
+        "lowest": 43.06640625,
+        "highest": 22006.93359375
+      },
+      "expected": [
+        0.011921776458621025,
+        0.03132585063576698,
+        0.024404408410191536,
+        0.009225278161466122,
+        0.00139685720205307,
+        0.07853822410106659,
+        0.032782554626464844,
+        0.005760110914707184,
+        0.02031795121729374,
+        0.0036058486439287663,
+        1.0,
+        0.016930637881159782
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=415.3, harmonics=0, bandPreset=False, minFrequency=43.06640625, maxFrequency=22006.93359375, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_harmonic_tone_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_harmonic_tone_1024",
+      "arguments": {
+        "tuning": 415.3,
+        "lowest": 100.0,
+        "highest": 4000.0
+      },
+      "expected": [
+        0.011911227367818356,
+        0.03130649775266647,
+        0.024389395490288734,
+        0.009209700860083103,
+        0.0013815929414704442,
+        0.0785197839140892,
+        0.02888498269021511,
+        0.005750767420977354,
+        0.020306413993239403,
+        0.003594066482037306,
+        1.0,
+        0.01691642962396145
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=415.3, harmonics=0, bandPreset=False, minFrequency=100.0, maxFrequency=4000.0, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_harmonic_tone_1024"
     },
     {
       "feature": "flatness",
@@ -2076,6 +2524,118 @@
       "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[2] in single precision"
     },
     {
+      "feature": "chroma",
+      "data": "power_spectrum_of_noisy_step_1024",
+      "arguments": {
+        "tuning": 440.0,
+        "lowest": 43.06640625,
+        "highest": 22006.93359375
+      },
+      "expected": [
+        0.05706493556499481,
+        0.0022369916550815105,
+        0.018245389685034752,
+        0.0028170032892376184,
+        0.004656121134757996,
+        1.0,
+        0.004845350980758667,
+        0.013788408599793911,
+        0.004234978463500738,
+        0.006540471687912941,
+        0.009143856354057789,
+        0.0024524186737835407
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=440.0, harmonics=0, bandPreset=False, minFrequency=43.06640625, maxFrequency=22006.93359375, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_noisy_step_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_noisy_step_1024",
+      "arguments": {
+        "tuning": 440.0,
+        "lowest": 100.0,
+        "highest": 4000.0
+      },
+      "expected": [
+        0.9004612565040588,
+        0.01358814723789692,
+        0.27399206161499023,
+        0.015322822146117687,
+        0.045180544257164,
+        1.0,
+        0.06686597317457199,
+        0.20937307178974152,
+        0.056015029549598694,
+        0.09096670150756836,
+        0.1286015659570694,
+        0.019148292019963264
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=440.0, harmonics=0, bandPreset=False, minFrequency=100.0, maxFrequency=4000.0, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_noisy_step_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_noisy_step_1024",
+      "arguments": {
+        "tuning": 415.3,
+        "lowest": 43.06640625,
+        "highest": 22006.93359375
+      },
+      "expected": [
+        0.0024524186737835407,
+        0.05706493556499481,
+        0.0022369916550815105,
+        0.018245389685034752,
+        0.0028170032892376184,
+        0.004656121134757996,
+        1.0,
+        0.004845350980758667,
+        0.013788408599793911,
+        0.004234978463500738,
+        0.006540471687912941,
+        0.009143856354057789
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=415.3, harmonics=0, bandPreset=False, minFrequency=43.06640625, maxFrequency=22006.93359375, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_noisy_step_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_noisy_step_1024",
+      "arguments": {
+        "tuning": 415.3,
+        "lowest": 100.0,
+        "highest": 4000.0
+      },
+      "expected": [
+        0.019148292019963264,
+        0.9004612565040588,
+        0.01358814723789692,
+        0.27399206161499023,
+        0.015322822146117687,
+        0.045180544257164,
+        1.0,
+        0.06686597317457199,
+        0.20937307178974152,
+        0.056015029549598694,
+        0.09096670150756836,
+        0.1286015659570694
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=415.3, harmonics=0, bandPreset=False, minFrequency=100.0, maxFrequency=4000.0, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_noisy_step_1024"
+    },
+    {
       "feature": "flatness",
       "data": "powers_of_noisy_step_1024",
       "expected": [
@@ -2555,6 +3115,118 @@
       "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[2] in single precision"
     },
     {
+      "feature": "chroma",
+      "data": "power_spectrum_of_noisy_spike_1024",
+      "arguments": {
+        "tuning": 440.0,
+        "lowest": 43.06640625,
+        "highest": 22006.93359375
+      },
+      "expected": [
+        0.7722699046134949,
+        0.6808968782424927,
+        1.0,
+        0.7902250289916992,
+        0.8357422351837158,
+        0.6070502996444702,
+        0.4781455099582672,
+        0.6151560544967651,
+        0.5680296421051025,
+        0.7358697652816772,
+        0.6458893418312073,
+        0.6976732015609741
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=440.0, harmonics=0, bandPreset=False, minFrequency=43.06640625, maxFrequency=22006.93359375, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_noisy_spike_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_noisy_spike_1024",
+      "arguments": {
+        "tuning": 440.0,
+        "lowest": 100.0,
+        "highest": 4000.0
+      },
+      "expected": [
+        0.503365695476532,
+        0.31262531876564026,
+        0.49022990465164185,
+        0.3445431590080261,
+        0.5401317477226257,
+        0.7005249857902527,
+        0.4195880889892578,
+        0.7793286442756653,
+        0.5901918411254883,
+        1.0,
+        0.6313978433609009,
+        0.4680720269680023
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=440.0, harmonics=0, bandPreset=False, minFrequency=100.0, maxFrequency=4000.0, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_noisy_spike_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_noisy_spike_1024",
+      "arguments": {
+        "tuning": 415.3,
+        "lowest": 43.06640625,
+        "highest": 22006.93359375
+      },
+      "expected": [
+        0.6976732015609741,
+        0.7722699046134949,
+        0.6808968782424927,
+        1.0,
+        0.7902250289916992,
+        0.8357422351837158,
+        0.6070502996444702,
+        0.4781455099582672,
+        0.6151560544967651,
+        0.5680296421051025,
+        0.7358697652816772,
+        0.6458893418312073
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=415.3, harmonics=0, bandPreset=False, minFrequency=43.06640625, maxFrequency=22006.93359375, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_noisy_spike_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_noisy_spike_1024",
+      "arguments": {
+        "tuning": 415.3,
+        "lowest": 100.0,
+        "highest": 4000.0
+      },
+      "expected": [
+        0.4680720269680023,
+        0.503365695476532,
+        0.31262531876564026,
+        0.49022990465164185,
+        0.3445431590080261,
+        0.5401317477226257,
+        0.7005249857902527,
+        0.4195880889892578,
+        0.7793286442756653,
+        0.5901918411254883,
+        1.0,
+        0.6313978433609009
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=415.3, harmonics=0, bandPreset=False, minFrequency=100.0, maxFrequency=4000.0, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_noisy_spike_1024"
+    },
+    {
       "feature": "flatness",
       "data": "powers_of_noisy_spike_1024",
       "expected": [
@@ -2952,6 +3624,118 @@
         "reason": "measured at most 1.3e-06: Essentia takes its data in single precision and computes in single precision"
       },
       "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[2] in single precision"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "tuning": 440.0,
+        "lowest": 43.06640625,
+        "highest": 22006.93359375
+      },
+      "expected": [
+        0.8276995420455933,
+        0.8148026466369629,
+        0.9615040421485901,
+        0.7650654315948486,
+        1.0,
+        0.596562385559082,
+        0.4576261043548584,
+        0.515194833278656,
+        0.7708266377449036,
+        0.579735517501831,
+        0.4764837920665741,
+        0.7513096928596497
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=440.0, harmonics=0, bandPreset=False, minFrequency=43.06640625, maxFrequency=22006.93359375, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_noise_on_an_offset_of_1e7_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "tuning": 440.0,
+        "lowest": 100.0,
+        "highest": 4000.0
+      },
+      "expected": [
+        0.6222605109214783,
+        0.33647796511650085,
+        0.7316727042198181,
+        0.31538674235343933,
+        0.6843220591545105,
+        0.40987059473991394,
+        0.43974950909614563,
+        0.4044204354286194,
+        0.32644930481910706,
+        0.6177115440368652,
+        0.36341461539268494,
+        1.0
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=440.0, harmonics=0, bandPreset=False, minFrequency=100.0, maxFrequency=4000.0, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_noise_on_an_offset_of_1e7_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "tuning": 415.3,
+        "lowest": 43.06640625,
+        "highest": 22006.93359375
+      },
+      "expected": [
+        0.7513096928596497,
+        0.8276995420455933,
+        0.8148026466369629,
+        0.9615040421485901,
+        0.7650654315948486,
+        1.0,
+        0.596562385559082,
+        0.4576261043548584,
+        0.515194833278656,
+        0.7708266377449036,
+        0.579735517501831,
+        0.4764837920665741
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=415.3, harmonics=0, bandPreset=False, minFrequency=43.06640625, maxFrequency=22006.93359375, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_noise_on_an_offset_of_1e7_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "tuning": 415.3,
+        "lowest": 100.0,
+        "highest": 4000.0
+      },
+      "expected": [
+        1.0,
+        0.6222605109214783,
+        0.33647796511650085,
+        0.7316727042198181,
+        0.31538674235343933,
+        0.6843220591545105,
+        0.40987059473991394,
+        0.43974950909614563,
+        0.4044204354286194,
+        0.32644930481910706,
+        0.6177115440368652,
+        0.36341461539268494
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=415.3, harmonics=0, bandPreset=False, minFrequency=100.0, maxFrequency=4000.0, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_noise_on_an_offset_of_1e7_1024"
     },
     {
       "feature": "flatness",
@@ -3433,6 +4217,118 @@
       "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[2] in single precision"
     },
     {
+      "feature": "chroma",
+      "data": "power_spectrum_of_noisy_ramp_1024",
+      "arguments": {
+        "tuning": 440.0,
+        "lowest": 43.06640625,
+        "highest": 22006.93359375
+      },
+      "expected": [
+        0.11777079850435257,
+        0.007541952654719353,
+        0.023824933916330338,
+        0.0030999178998172283,
+        0.007567703258246183,
+        1.0,
+        0.0050217146053910255,
+        0.014528056606650352,
+        0.0050994157791137695,
+        0.04463139921426773,
+        0.009212084114551544,
+        0.0038778192829340696
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=440.0, harmonics=0, bandPreset=False, minFrequency=43.06640625, maxFrequency=22006.93359375, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_noisy_ramp_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_noisy_ramp_1024",
+      "arguments": {
+        "tuning": 440.0,
+        "lowest": 100.0,
+        "highest": 4000.0
+      },
+      "expected": [
+        1.0,
+        0.055014535784721375,
+        0.1906501203775406,
+        0.01292936410754919,
+        0.05089813098311424,
+        0.5378975868225098,
+        0.032985489815473557,
+        0.11987775564193726,
+        0.034670475870370865,
+        0.3763849437236786,
+        0.06900131702423096,
+        0.025101300328969955
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=440.0, harmonics=0, bandPreset=False, minFrequency=100.0, maxFrequency=4000.0, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_noisy_ramp_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_noisy_ramp_1024",
+      "arguments": {
+        "tuning": 415.3,
+        "lowest": 43.06640625,
+        "highest": 22006.93359375
+      },
+      "expected": [
+        0.0038778192829340696,
+        0.11777079850435257,
+        0.007541952654719353,
+        0.023824933916330338,
+        0.0030999178998172283,
+        0.007567703258246183,
+        1.0,
+        0.0050217146053910255,
+        0.014528056606650352,
+        0.0050994157791137695,
+        0.04463139921426773,
+        0.009212084114551544
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=415.3, harmonics=0, bandPreset=False, minFrequency=43.06640625, maxFrequency=22006.93359375, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_noisy_ramp_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_noisy_ramp_1024",
+      "arguments": {
+        "tuning": 415.3,
+        "lowest": 100.0,
+        "highest": 4000.0
+      },
+      "expected": [
+        0.025101300328969955,
+        1.0,
+        0.055014535784721375,
+        0.1906501203775406,
+        0.01292936410754919,
+        0.05089813098311424,
+        0.5378975868225098,
+        0.032985489815473557,
+        0.11987775564193726,
+        0.034670475870370865,
+        0.3763849437236786,
+        0.06900131702423096
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=415.3, harmonics=0, bandPreset=False, minFrequency=100.0, maxFrequency=4000.0, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_noisy_ramp_1024"
+    },
+    {
       "feature": "flatness",
       "data": "powers_of_noisy_ramp_1024",
       "expected": [
@@ -3910,6 +4806,118 @@
         "reason": "measured at most 1.3e-06: Essentia takes its data in single precision and computes in single precision"
       },
       "call": "essentia.standard.Tristimulus()(x[len(x) // 2:], x[:len(x) // 2])[2] in single precision"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_noisy_envelope_1024",
+      "arguments": {
+        "tuning": 440.0,
+        "lowest": 43.06640625,
+        "highest": 22006.93359375
+      },
+      "expected": [
+        0.10721909999847412,
+        0.0003097901353612542,
+        0.004593786783516407,
+        0.00010392619878984988,
+        0.0003803357540164143,
+        1.0,
+        0.0002445396385155618,
+        0.0006131439586170018,
+        0.000115220456791576,
+        0.021592877805233,
+        0.0001379109889967367,
+        0.00014681529137305915
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=440.0, harmonics=0, bandPreset=False, minFrequency=43.06640625, maxFrequency=22006.93359375, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_noisy_envelope_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_noisy_envelope_1024",
+      "arguments": {
+        "tuning": 440.0,
+        "lowest": 100.0,
+        "highest": 4000.0
+      },
+      "expected": [
+        1.0,
+        0.002475130371749401,
+        0.042304810136556625,
+        0.00037764309672638774,
+        0.0029299166053533554,
+        0.4317556619644165,
+        0.0019432189874351025,
+        0.005411153193563223,
+        0.0005858478834852576,
+        0.20113684237003326,
+        0.0007701716967858374,
+        0.0006978086894378066
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=440.0, harmonics=0, bandPreset=False, minFrequency=100.0, maxFrequency=4000.0, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_noisy_envelope_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_noisy_envelope_1024",
+      "arguments": {
+        "tuning": 415.3,
+        "lowest": 43.06640625,
+        "highest": 22006.93359375
+      },
+      "expected": [
+        0.00014681529137305915,
+        0.10721909999847412,
+        0.0003097901353612542,
+        0.004593786783516407,
+        0.00010392619878984988,
+        0.0003803357540164143,
+        1.0,
+        0.0002445396385155618,
+        0.0006131439586170018,
+        0.000115220456791576,
+        0.021592877805233,
+        0.0001379109889967367
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=415.3, harmonics=0, bandPreset=False, minFrequency=43.06640625, maxFrequency=22006.93359375, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_noisy_envelope_1024"
+    },
+    {
+      "feature": "chroma",
+      "data": "power_spectrum_of_noisy_envelope_1024",
+      "arguments": {
+        "tuning": 415.3,
+        "lowest": 100.0,
+        "highest": 4000.0
+      },
+      "expected": [
+        0.0006978086894378066,
+        1.0,
+        0.002475130371749401,
+        0.042304810136556625,
+        0.00037764309672638774,
+        0.0029299166053533554,
+        0.4317556619644165,
+        0.0019432189874351025,
+        0.005411153193563223,
+        0.0005858478834852576,
+        0.20113684237003326,
+        0.0007701716967858374
+      ],
+      "tolerance": {
+        "relative": 1e-06,
+        "reason": "measured at most 2.2e-07: Essentia takes its data in single precision and computes in single precision"
+      },
+      "call": "essentia.standard.HPCP(size=12, referenceFrequency=415.3, harmonics=0, bandPreset=False, minFrequency=100.0, maxFrequency=4000.0, weightType='none', normalized='unitMax')(x[len(x) // 2:], x[:len(x) // 2])[[(p + 3) % 12 for p in range(12)]] in single precision, x the series magnitudes_of_noisy_envelope_1024"
     },
     {
       "feature": "flatness",
