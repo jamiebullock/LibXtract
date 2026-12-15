@@ -4124,6 +4124,15 @@ UTEST(scalar, spectral_centroid_of_a_silent_spectrum_has_no_result)
     ASSERT_EQ(result, 0.0);
 }
 
+UTEST(scalar, spectral_centroid_of_the_least_amplitude_at_an_infinite_frequency_is_infinite)
+{
+    double data[4] = {0x1p-1074, 0.0, INFINITY, 100.0};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_spectral_centroid(NULL, data, 4, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_TRUE(isinf(result) && result > 0.0);
+}
+
 UTEST(scalar, spectral_variance_of_a_silent_spectrum_has_no_result)
 {
     double data[4] = {0.0, 0.0, 100.0, 200.0};
