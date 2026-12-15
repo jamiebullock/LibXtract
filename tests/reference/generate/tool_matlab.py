@@ -8,6 +8,10 @@ series.py writes, to tests/reference/values/tool_matlab.json.
 
 usage: tool_matlab.py
 
+mscohere has no argument that removes the mean of each segment, so it is
+given each paired series with the mean of every block of half a segment
+subtracted, which the library is given too.
+
 MATLAB runs through the MATLAB Engine for Python. Each series is put in
 MATLAB's workspace as the column x, and each record's call is the MATLAB
 code that gives its expected value there.
@@ -56,6 +60,8 @@ LPC_REASON = ("measured at most 2.1e-12 on macOS and on Linux: the recursion of 
 MOVING_CAUSE = ("the noise on an offset of 1e7 has deviations from the mean of each window 1e7 times smaller than its "
                 "values")
 FLATNESS_CAUSE = "MATLAB adds eps, 2.2e-16, to each power before taking its logarithm, and some powers are of that order"
+COHERENCE = 1e-14
+COHERENCE_REASON = "measured at most 7.8e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
 ENTROPY_CAUSE = ("one bin holds nearly all the power, and MATLAB rounds its share to a double before taking its "
                  "logarithm")
 
@@ -194,6 +200,14 @@ def main():
         for feature, code in (("pearson_correlation", "corr(x(1:end / 2), x(end / 2 + 1:end))"),
                               ("cross_correlation", "xcorr(x(1:end / 2), x(end / 2 + 1:end), 'biased')")):
             out.add(feature, name, session.value(code), code)
+        for segment in stored.CENTRED_SEGMENTS:
+            data = stored.centred_blocks_name(name, segment)
+            session.put(tools.series(data))
+            code = (f"c = mscohere(x(1:end / 2), x(end / 2 + 1:end), hann({segment}, 'periodic'), {segment // 2}, "
+                    f"{segment}); c(1:{segment // 2})")
+            out.add("coherence", data, session.value(code),
+                    f"{code}, x a series whose blocks of {segment // 2} values each have a mean within rounding of 0",
+                    COHERENCE, COHERENCE_REASON, arguments={"segment_length": segment})
     length = len(tools.series(stored.ONES))
     for kind, call in WINDOWS:
         code = call.format(n=length)

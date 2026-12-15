@@ -43,6 +43,9 @@ GRID_LEVELS = 8
 OFFSETS = [(1, 0), (0, 1), (1, 1), (-1, 1), (2, 0), (0, 3)]
 # The series whose halves are two signals that differ, for the features of
 # two subframes
+# The segment lengths of the coherence at which each paired series is also
+# stored with the mean of every block of half a segment subtracted
+CENTRED_SEGMENTS = [32, 128]
 PAIRED = [WHITE, AUTOREGRESSIVE, SINES, HARMONIC, STEP, RAMP]
 # The counts of series that a stored series is split into, for the matrices
 CHANNELS = [2, 4, 8]
@@ -160,6 +163,10 @@ def power_spectrum_name(name):
     return f"power_spectrum_of_{name}"
 
 
+def centred_blocks_name(name, segment):
+    return f"{name}_in_blocks_of_{segment // 2}_about_0"
+
+
 def covariances_name(name, channels):
     return f"covariances_of_{name}_in_{channels}_series"
 
@@ -212,6 +219,14 @@ def power_spectrum(values):
     transform = np.fft.rfft(values, norm="forward")[: len(values) // 2]
     frequencies = np.fft.rfftfreq(len(values), 1.0 / SAMPLE_RATE)[: len(values) // 2]
     return np.concatenate([np.abs(transform) ** 2, frequencies])
+
+
+def centred_blocks(values, segment):
+    """Each half of a paired series with the mean of each block of half a
+    segment subtracted, so that each segment of the coherence at that
+    length, two such blocks, has a mean within rounding of 0."""
+    halves = np.array(values, dtype=np.float64).reshape(2, -1, segment // 2)
+    return (halves - halves.mean(axis=2, keepdims=True)).ravel()
 
 
 def autocorrelation(values, order):
@@ -291,6 +306,9 @@ def main():
             tools.write_series(quantised_name(name, levels), quantised(values, levels))
         for order in LPC_ORDERS:
             tools.write_series(autocorrelation_name(name, order), autocorrelation(values, order))
+    for name in PAIRED:
+        for segment in CENTRED_SEGMENTS:
+            tools.write_series(centred_blocks_name(name, segment), centred_blocks(made[name], segment))
     for (kind, period), values in tones().items():
         for length in PITCH_LENGTHS:
             tools.write_periodic(tone_name(kind, period, length), values, length)
