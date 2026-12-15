@@ -786,7 +786,10 @@ def recursion_limit(length):
 
 def is_double(value):
     """Whether the fraction is a double."""
-    return Fraction(float(value)) == value
+    try:
+        return Fraction(float(value)) == value
+    except OverflowError:
+        return False
 
 
 def adds_exactly(terms):

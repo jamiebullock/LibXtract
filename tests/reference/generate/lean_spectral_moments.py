@@ -24,6 +24,13 @@ multiple of 1/4, on which the library's arithmetic is exact. The second has
 the 128 bins of a transform of 256 samples at 44100 Hz, from 0 Hz, with an
 amplitude in bin k of 1 / (k + 1) cut to four decimal places.
 
+Two spectra are at the top of the range of a double. The first is the first
+spectrum with its amplitudes times 2^1021, which sum to 2^1024, and every
+sum of the features is past the range; its moments are those of the first.
+The second has three amplitudes that sum to 2^1024, at frequencies below 1,
+and the sums of its moments are in the range while the sum of its
+amplitudes is not.
+
 Every feature also has a record on each spectrum of VARIATIONS, which
 lean_series.py writes, and the record states what its spectrum varies.
 `records_on` counts the tolerance of a record from the values of its
@@ -60,6 +67,21 @@ SERIES = {
     ),
     DECAYING: (
         [str(Decimal(10000 // (k + 1)) / 10000) for k in range(128)] + [str(k * BIN_WIDTH) for k in range(128)],
+        [],
+        0,
+    ),
+}
+
+TOP_OF_THE_RANGE = "uneven_spectrum_with_a_zero_times_2_1021"
+TOTAL_PAST_THE_RANGE = "spectrum_whose_amplitudes_sum_past_the_range"
+RANGE = {
+    TOP_OF_THE_RANGE: (
+        [repr(float(Fraction(a) * 2**1021)) for a in SERIES[UNEVEN][0][:7]] + SERIES[UNEVEN][0][7:],
+        [],
+        0,
+    ),
+    TOTAL_PAST_THE_RANGE: (
+        [repr(float.fromhex(a)) for a in ("0x1p1023", "0x1p1022", "0x1p1022")] + ["0", "0.5", "0.75"],
         [],
         0,
     ),
@@ -293,9 +315,16 @@ def standardised(out, series, doubles, mean, deviation, name=None):
 def main():
     out = Certificates()
     deviations = {}
+    small = {}
     with out.varying("count_small"):
         for series, (prefix, cycle, repeats) in SERIES.items():
-            records_on(out, series, out.series(series, prefix, cycle, repeats), deviations)
+            small[series] = records_on(out, series, out.series(series, prefix, cycle, repeats), deviations)
+    with out.varying("threshold"):
+        top = {
+            series: records_on(out, series, out.series(series, prefix, cycle, repeats), deviations)
+            for series, (prefix, cycle, repeats) in RANGE.items()
+        }
+    assert top[TOP_OF_THE_RANGE] == small[UNEVEN]
 
     varied = {}
     shared = {}
