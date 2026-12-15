@@ -4694,6 +4694,22 @@ UTEST(scalar, spectral_entropy_of_a_flat_spectrum_is_1)
     CHECK_REL(result, 1.0, EPSILON);
 }
 
+UTEST(scalar, spectral_entropy_of_a_flat_spectrum_of_any_length_is_1_and_no_more)
+{
+    double data[1024];
+    double result = -1.0;
+    ptrdiff_t n;
+
+    for (n = 0; n < 1024; n++)
+        data[n] = 0.5;
+    for (n = 2; n <= 1024; n++)
+    {
+        ASSERT_EQ(xtract_spectral_entropy(NULL, data, n, NULL, &result), XTRACT_SUCCESS);
+        ASSERT_LE(result, 1.0);
+        CHECK_REL(result, 1.0, EPSILON);
+    }
+}
+
 UTEST(scalar, spectral_entropy_of_a_single_bin_is_0)
 {
     double data[6] = {0.0, 0.0, 7.0, 0.0, 0.0, 0.0};
