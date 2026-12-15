@@ -7,6 +7,7 @@
 #undef sqrt
 
 #include <float.h>
+#include <limits.h>
 #include <math.h>
 
 #include "verify.h"
@@ -59,4 +60,19 @@ double frexp(double x, int *exponent)
 double ldexp(double x, int exponent)
 {
     return nondet_double();
+}
+
+int ilogb(double x)
+{
+    int exponent = nondet_int();
+
+    if (x == 0.0)
+        return FP_ILOGB0;
+    if (__CPROVER_isnand(x))
+        return FP_ILOGBNAN;
+    if (__CPROVER_isinfd(x))
+        return INT_MAX;
+    __CPROVER_assume(exponent >= DBL_MIN_EXP - DBL_MANT_DIG && exponent < DBL_MAX_EXP);
+
+    return exponent;
 }

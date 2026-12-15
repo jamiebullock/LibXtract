@@ -189,6 +189,47 @@ int xtract_kurtosis(xtract_context *ctx, const double *data, const ptrdiff_t N, 
     return XTRACT_SUCCESS;
 }
 
+/* The sum of each amplitude times the power of the deviation of its
+ * frequency from the mean, and the sum of the amplitudes, each divided by
+ * the greatest power of two at or below the largest amplitude, when that is
+ * above 1. Near the top of the range of a double either sum can overflow
+ * while the moment is in range. The division is exact for a value above
+ * 2^-1022 times that power of two, and it cancels in the moment. A term
+ * whose product is finite is divided after the product, so that it keeps
+ * its value when its amplitude alone is too small to divide. The sums given
+ * stay when a scaled sum is not finite, as it is when the spectrum holds an
+ * infinity or a NaN */
+static void scaled_moment_sums(const double *amps, const double *freqs, const ptrdiff_t m, const double mean, const int power,
+                               double *sum, double *total)
+{
+    double largest = 1.0, scale, deviation_power, product;
+    double scaled_sum = 0.0, scaled_total = 0.0;
+    ptrdiff_t k;
+    int p;
+
+    for (k = 0; k < m; k++)
+        largest = fmax(largest, amps[k]);
+    scale = ldexp(1.0, -ilogb(largest));
+
+    for (k = 0; k < m; k++)
+    {
+        deviation_power = freqs[k] - mean;
+        for (p = 1; p < power; p++)
+            deviation_power *= freqs[k] - mean;
+        product = deviation_power * amps[k];
+        if (isfinite(product))
+            scaled_sum += product * scale;
+        else
+            scaled_sum += deviation_power * (amps[k] * scale);
+        scaled_total += amps[k] * scale;
+    }
+    if (isfinite(scaled_sum) && isfinite(scaled_total))
+    {
+        *sum = scaled_sum;
+        *total = scaled_total;
+    }
+}
+
 int xtract_spectral_centroid(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     const ptrdiff_t n = (N >> 1);
@@ -217,6 +258,9 @@ int xtract_spectral_centroid(xtract_context *ctx, const double *data, const ptrd
         A += amps[m];
     }
 #endif
+
+    if (!isfinite(FA) || !isfinite(A))
+        scaled_moment_sums(amps, freqs, n, 0.0, 1, &FA, &A);
 
     if (A == 0.0)
     {
@@ -254,6 +298,8 @@ int xtract_spectral_variance(xtract_context *ctx, const double *data, const ptrd
         A += amps[mm];
         sum += XTRACT_SQ(freqs[mm] - arg0) * amps[mm];
     }
+    if (!isfinite(sum) || !isfinite(A))
+        scaled_moment_sums(amps, freqs, m, arg0, 2, &sum, &A);
 
     *result = sum;
 
@@ -340,6 +386,8 @@ int xtract_spectral_skewness(xtract_context *ctx, const double *data, const ptrd
         sum += XTRACT_POW3(freqs[mm] - arg0) * amps[mm];
         sum_amps += amps[mm];
     }
+    if (!isfinite(sum) || !isfinite(sum_amps))
+        scaled_moment_sums(amps, freqs, m, arg0, 3, &sum, &sum_amps);
 
     if (sum_amps == 0.0)
     {
@@ -390,6 +438,8 @@ int xtract_spectral_kurtosis(xtract_context *ctx, const double *data, const ptrd
         sum += XTRACT_POW4(freqs[mm] - arg0) * amps[mm];
         sum_amps += amps[mm];
     }
+    if (!isfinite(sum) || !isfinite(sum_amps))
+        scaled_moment_sums(amps, freqs, m, arg0, 4, &sum, &sum_amps);
 
     if (sum_amps == 0.0)
     {

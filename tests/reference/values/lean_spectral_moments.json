@@ -163,6 +163,146 @@
     },
     {
       "feature": "spectral_centroid",
+      "data": "uneven_spectrum_with_a_zero_times_2_1021",
+      "varies": "threshold",
+      "expected": [
+        368.75
+      ],
+      "tolerance": {
+        "relative": 1.56e-15,
+        "reason": "14 roundings, each within 2^-53 relatively: the product of a frequency and its amplitude in every term, and the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.spectral_centroid_uneven_spectrum_with_a_zero_times_2_1021"
+    },
+    {
+      "feature": "spectral_variance",
+      "data": "uneven_spectrum_with_a_zero_times_2_1021",
+      "arguments": {
+        "mean": 368.75
+      },
+      "varies": "threshold",
+      "expected": [
+        349960.9375
+      ],
+      "tolerance": {
+        "relative": 1.89e-15,
+        "reason": "17 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, the square and the product with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.spectral_variance_uneven_spectrum_with_a_zero_times_2_1021"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "uneven_spectrum_with_a_zero_times_2_1021",
+      "arguments": {
+        "mean": 368.75,
+        "standard_deviation": 591.5749635506899
+      },
+      "varies": "threshold",
+      "expected": [
+        3.6831286391858105
+      ],
+      "tolerance": {
+        "relative": 2.67e-15,
+        "reason": "24 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 1.03 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the division by their sum and the three divisions by the standard deviation, each of the fraction of a double, which a power of two then scales; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_skewness_uneven_spectrum_with_a_zero_times_2_1021"
+    },
+    {
+      "feature": "spectral_kurtosis",
+      "data": "uneven_spectrum_with_a_zero_times_2_1021",
+      "arguments": {
+        "mean": 368.75,
+        "standard_deviation": 591.5749635506899
+      },
+      "varies": "threshold",
+      "expected": [
+        14.021266455496848
+      ],
+      "tolerance": {
+        "relative": 3.67e-15,
+        "reason": "33 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the division by their sum and the four divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, are 2M + 11 roundings of a ratio that is 1.22 times the magnitude of the result; the subtraction of 3; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_kurtosis_uneven_spectrum_with_a_zero_times_2_1021"
+    },
+    {
+      "feature": "spectral_centroid",
+      "data": "spectrum_whose_amplitudes_sum_past_the_range",
+      "varies": "threshold",
+      "expected": [
+        0.3125
+      ],
+      "tolerance": {
+        "relative": 6.67e-16,
+        "reason": "6 roundings, each within 2^-53 relatively: the product of a frequency and its amplitude in every term, and the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.spectral_centroid_spectrum_whose_amplitudes_sum_past_the_range"
+    },
+    {
+      "feature": "spectral_variance",
+      "data": "spectrum_whose_amplitudes_sum_past_the_range",
+      "arguments": {
+        "mean": 0.3125
+      },
+      "varies": "threshold",
+      "expected": [
+        0.10546875
+      ],
+      "tolerance": {
+        "relative": 1e-15,
+        "reason": "9 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, the square and the product with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.spectral_variance_spectrum_whose_amplitudes_sum_past_the_range"
+    },
+    {
+      "feature": "spectral_standard_deviation",
+      "arguments": {
+        "variance": 0.10546875
+      },
+      "expected": [
+        0.3247595264191645
+      ],
+      "tolerance": {
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: the square root, which is correctly rounded; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_standard_deviation_spectrum_whose_amplitudes_sum_past_the_range"
+    },
+    {
+      "feature": "spectral_skewness",
+      "data": "spectrum_whose_amplitudes_sum_past_the_range",
+      "arguments": {
+        "mean": 0.3125,
+        "standard_deviation": 0.3247595264191645
+      },
+      "varies": "threshold",
+      "expected": [
+        0.21383343303319471
+      ],
+      "tolerance": {
+        "relative": 5.45e-15,
+        "reason": "49 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 5.17 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the division by their sum and the three divisions by the standard deviation, each of the fraction of a double, which a power of two then scales; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_skewness_spectrum_whose_amplitudes_sum_past_the_range"
+    },
+    {
+      "feature": "spectral_kurtosis",
+      "data": "spectrum_whose_amplitudes_sum_past_the_range",
+      "arguments": {
+        "mean": 0.3125,
+        "standard_deviation": 0.3247595264191645
+      },
+      "varies": "threshold",
+      "expected": [
+        -1.720164609053498
+      ],
+      "tolerance": {
+        "relative": 1.67e-15,
+        "reason": "15 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the division by their sum and the four divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, are 2M + 11 roundings of a ratio that is 0.745 times the magnitude of the result; the subtraction of 3; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.spectral_kurtosis_spectrum_whose_amplitudes_sum_past_the_range"
+    },
+    {
+      "feature": "spectral_centroid",
       "data": "spectrum_512_bins_seed_4",
       "varies": "nothing",
       "expected": [

@@ -4124,6 +4124,34 @@ UTEST(scalar, spectral_centroid_of_a_silent_spectrum_has_no_result)
     ASSERT_EQ(result, 0.0);
 }
 
+UTEST(scalar, spectral_centroid_of_the_least_amplitude_at_an_infinite_frequency_beside_a_large_one_is_infinite)
+{
+    double data[4] = {0x1p100, 0x1p-1074, 0.0, INFINITY};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_spectral_centroid(NULL, data, 4, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_TRUE(isinf(result) && result > 0.0);
+}
+
+UTEST(scalar, spectral_centroid_keeps_a_small_amplitude_at_a_large_frequency_beside_amplitudes_at_the_top_of_the_range)
+{
+    double data[6] = {0x1p1023, 0x1p1023, 0x1p-100, 0.0, 0.0, 0x1p1023};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_spectral_centroid(NULL, data, 6, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0x1p-101);
+}
+
+UTEST(scalar, spectral_kurtosis_of_two_equal_amplitudes_at_the_top_of_the_range_is_minus_2)
+{
+    double data[4] = {0x1p1023, 0x1p1023, 0.0, 32768.0};
+    double moments[2] = {16384.0, 16384.0};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_spectral_kurtosis(NULL, data, 4, moments, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, -2.0);
+}
+
 UTEST(scalar, spectral_variance_of_a_silent_spectrum_has_no_result)
 {
     double data[4] = {0.0, 0.0, 100.0, 200.0};
