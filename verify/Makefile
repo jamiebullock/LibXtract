@@ -8,8 +8,9 @@
 # verify_* in it is a proof, run as a separate CBMC invocation so that `make
 # -j` runs them in parallel. A proof covers every input vector of length 0 to
 # VERIFY_MAX_N, every argv value and a missing argv, and reports any out of
-# bounds access, invalid pointer, integer division by zero, signed overflow,
-# or loop that the bound cannot unwind. NaN and infinity are valid inputs and
+# bounds access, invalid pointer, pointer formed outside its object, integer
+# division by zero, signed overflow, conversion to a type that cannot hold the
+# value, or loop that the bound cannot unwind. NaN and infinity are valid inputs and
 # are not checked for. The portable code path is checked on every host, with
 # __APPLE__ undefined; the transform is replaced by a stub that fills the
 # buffer with arbitrary values, so the transform-based proofs cover the
@@ -131,7 +132,7 @@ $(PROOF_DIR)/verify_sort_ascending.proved: CBMC_FLAGS += --unwindset sift_down.0
 CBMC_SOLVER ?= --bitwuzla
 CBMC_FLAGS = --unwind $(UNWIND) --unwinding-assertions --slice-formula $(CBMC_SOLVER) \
 	--bounds-check --pointer-check --div-by-zero-check --signed-overflow-check \
-	--malloc-may-fail --malloc-fail-null --drop-unused-functions
+	--pointer-overflow-check --conversion-check --malloc-may-fail --malloc-fail-null --drop-unused-functions
 
 # The stamps hold the flags and the source list each product was made with, so
 # that a changed bound, solver or source set rebuilds the binary or reruns the

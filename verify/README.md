@@ -19,7 +19,7 @@ Two functions have no proof, each because the formula outgrows both solvers befo
 
 The unit tests, built with the address and undefined behaviour sanitizers, remain the evidence for those two, and the fuzz job covers `xtract_subbands`. `xtract_features_from_subframes` has no fuzz harness.
 
-CBMC then checks every array bound, pointer dereference, integer division, signed overflow and loop bound on every path. `malloc` may return NULL. NaN and infinity are valid inputs, so floating-point results are not checked. A passing proof means the function returns a status code for every such input without reading or writing outside its buffers.
+CBMC then checks every array bound, pointer dereference, pointer formed outside its object, integer division, signed overflow, conversion to a type that cannot hold the value and loop bound on every path. The conversion check covers a double converted to an integer, NaN included, and a negative value converted to an unsigned type. `malloc` may return NULL. NaN and infinity are valid inputs, so floating-point results are not checked. A passing proof means the function returns a status code for every such input without reading or writing outside its buffers.
 
 ## What is stubbed
 
