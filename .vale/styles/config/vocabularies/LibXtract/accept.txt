@@ -11,6 +11,7 @@ Degener
 Delerue
 Dinstein
 Dobb's
+Dougall
 Durrieu
 Fakotakis
 Fastl
@@ -41,6 +42,7 @@ mahotas
 Maenpaa
 Makhoul
 Markel
+Milenkovic
 Natarajan
 Mermelstein
 Nyquist
@@ -73,6 +75,7 @@ Suan
 Tae
 Takuya
 Valero
+Weismer
 Winsberg
 Wyvill
 acums

@@ -407,10 +407,10 @@ static const xtract_provider_t providers_cooccurrence_matrix[] = {
 };
 static const xtract_quantity_t quantity_cooccurrence_matrix = {"cooccurrence_matrix", XTRACT_FALSE, XTRACT_SQUARE_MATRIX, 1, providers_cooccurrence_matrix};
 
-static const xtract_quantity_t *const accepted_spectral_variance[] = {&quantity_magnitude_spectrum};
-static const xtract_quantity_t *const accepted_spectral_skewness[] = {&quantity_magnitude_spectrum};
-static const xtract_quantity_t *const accepted_spectral_kurtosis[] = {&quantity_magnitude_spectrum};
-static const xtract_quantity_t *const accepted_spectral_centroid[] = {&quantity_magnitude_spectrum};
+static const xtract_quantity_t *const accepted_spectral_variance[] = {&quantity_magnitude_spectrum, &quantity_power_spectrum};
+static const xtract_quantity_t *const accepted_spectral_skewness[] = {&quantity_magnitude_spectrum, &quantity_power_spectrum};
+static const xtract_quantity_t *const accepted_spectral_kurtosis[] = {&quantity_power_spectrum};
+static const xtract_quantity_t *const accepted_spectral_centroid[] = {&quantity_magnitude_spectrum, &quantity_power_spectrum};
 static const xtract_quantity_t *const accepted_irregularity_j[] = {&quantity_peak_spectrum, &quantity_harmonic_spectrum, &quantity_magnitude_spectrum};
 static const xtract_quantity_t *const accepted_tristimulus_1[] = {&quantity_harmonic_spectrum};
 static const xtract_quantity_t *const accepted_tristimulus_2[] = {&quantity_harmonic_spectrum};
@@ -499,43 +499,51 @@ static const xtract_argument_descriptor_t arguments_kurtosis[] = {
     {.name = "standard_deviation", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_standard_deviation, .subject = XTRACT_SUBJECT_INPUT},
 };
 
-static const char *const authors_spectral_variance_0[] = {"Peeters"};
+static const char *const authors_spectral_variance_0[] = {"Forrest", "Weismer", "Milenkovic", "Dougall"};
+static const char *const authors_spectral_variance_1[] = {"Peeters"};
 static const xtract_source_t sources_spectral_variance[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_spectral_variance_0, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 6.1.2", NULL},
+    {XTRACT_SOURCE_ORIGIN, 4, authors_spectral_variance_0, 1988, "Statistical analysis of word-initial voiceless obstruents: preliminary data", "Journal of the Acoustical Society of America 84(1)", "page 117", NULL},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_spectral_variance_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "sections 2.5.1 and 6.1.2", NULL},
 };
 static const xtract_argument_descriptor_t arguments_spectral_variance[] = {
     {.name = "mean", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_centroid, .subject = XTRACT_SUBJECT_INPUT},
 };
 
-static const char *const authors_spectral_standard_deviation_0[] = {"Peeters"};
+static const char *const authors_spectral_standard_deviation_0[] = {"Forrest", "Weismer", "Milenkovic", "Dougall"};
+static const char *const authors_spectral_standard_deviation_1[] = {"Peeters"};
 static const xtract_source_t sources_spectral_standard_deviation[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_spectral_standard_deviation_0, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 6.1.2", NULL},
+    {XTRACT_SOURCE_ORIGIN, 4, authors_spectral_standard_deviation_0, 1988, "Statistical analysis of word-initial voiceless obstruents: preliminary data", "Journal of the Acoustical Society of America 84(1)", "page 117", NULL},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_spectral_standard_deviation_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 6.1.2", NULL},
 };
 static const xtract_argument_descriptor_t arguments_spectral_standard_deviation[] = {
     {.name = "variance", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ_SQUARED, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_variance},
 };
 
-static const char *const authors_spectral_skewness_0[] = {"Peeters"};
+static const char *const authors_spectral_skewness_0[] = {"Forrest", "Weismer", "Milenkovic", "Dougall"};
+static const char *const authors_spectral_skewness_1[] = {"Peeters"};
 static const xtract_source_t sources_spectral_skewness[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_spectral_skewness_0, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 6.1.3", NULL},
+    {XTRACT_SOURCE_ORIGIN, 4, authors_spectral_skewness_0, 1988, "Statistical analysis of word-initial voiceless obstruents: preliminary data", "Journal of the Acoustical Society of America 84(1)", "page 118", NULL},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_spectral_skewness_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "sections 2.5.1 and 6.1.3", NULL},
 };
 static const xtract_argument_descriptor_t arguments_spectral_skewness[] = {
     {.name = "mean", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_centroid, .subject = XTRACT_SUBJECT_INPUT},
     {.name = "standard_deviation", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_standard_deviation, .subject = XTRACT_SUBJECT_INPUT},
 };
 
-static const char *const authors_spectral_kurtosis_0[] = {"Peeters"};
+static const char *const authors_spectral_kurtosis_0[] = {"Forrest", "Weismer", "Milenkovic", "Dougall"};
 static const xtract_source_t sources_spectral_kurtosis[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_spectral_kurtosis_0, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 6.1.4", NULL},
+    {XTRACT_SOURCE_ORIGIN, 4, authors_spectral_kurtosis_0, 1988, "Statistical analysis of word-initial voiceless obstruents: preliminary data", "Journal of the Acoustical Society of America 84(1)", "page 118", NULL},
 };
 static const xtract_argument_descriptor_t arguments_spectral_kurtosis[] = {
     {.name = "mean", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_centroid, .subject = XTRACT_SUBJECT_INPUT},
     {.name = "standard_deviation", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_standard_deviation, .subject = XTRACT_SUBJECT_INPUT},
 };
 
-static const char *const authors_spectral_centroid_0[] = {"Peeters"};
+static const char *const authors_spectral_centroid_0[] = {"Grey", "Gordon"};
+static const char *const authors_spectral_centroid_1[] = {"Peeters"};
 static const xtract_source_t sources_spectral_centroid[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_spectral_centroid_0, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 6.1.1", NULL},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_spectral_centroid_0, 1978, "Perceptual effects of spectral modifications on musical timbres", "Journal of the Acoustical Society of America 63(5)", "section IV, pages 1497-1498", "doi:10.1121/1.381843"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_spectral_centroid_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "sections 2.5.1 and 6.1.1", NULL},
 };
 static const char *const authors_irregularity_k_0[] = {"Krimphoff", "McAdams", "Winsberg"};
 static const xtract_source_t sources_irregularity_k[] = {
@@ -1312,11 +1320,11 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "spectral_variance",
         .title = "Spectral Variance",
         .description = "Extract the variance of an input spectrum",
-        .source_count = 1,
+        .source_count = 2,
         .sources = sources_spectral_variance,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, 1, accepted_spectral_variance, 1, "N >= 2 && N % 2 == 0"},
+        .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, 2, accepted_spectral_variance, 1, "N >= 2 && N % 2 == 0"},
         .argc = 1,
         .argv = arguments_spectral_variance,
         .relation = NULL,
@@ -1329,7 +1337,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "spectral_standard_deviation",
         .title = "Spectral Standard Deviation",
         .description = "Extract the standard deviation of an input spectrum",
-        .source_count = 1,
+        .source_count = 2,
         .sources = sources_spectral_standard_deviation,
         .validation_level = 3,
         .tags = 0,
@@ -1346,11 +1354,11 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "spectral_skewness",
         .title = "Spectral Skewness",
         .description = "Extract the skewness of an input spectrum",
-        .source_count = 1,
+        .source_count = 2,
         .sources = sources_spectral_skewness,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, 1, accepted_spectral_skewness, 1, "N >= 2 && N % 2 == 0"},
+        .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, 2, accepted_spectral_skewness, 1, "N >= 2 && N % 2 == 0"},
         .argc = 2,
         .argv = arguments_spectral_skewness,
         .relation = NULL,
@@ -1380,11 +1388,11 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "spectral_centroid",
         .title = "Spectral Centroid",
         .description = "Extract the spectral centroid of a spectrum",
-        .source_count = 1,
+        .source_count = 2,
         .sources = sources_spectral_centroid,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, 1, accepted_spectral_centroid, 1, "N >= 2 && N % 2 == 0"},
+        .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, 2, accepted_spectral_centroid, 1, "N >= 2 && N % 2 == 0"},
         .argc = 0,
         .argv = NULL,
         .relation = NULL,
