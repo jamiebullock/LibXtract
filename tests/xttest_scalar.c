@@ -4133,6 +4133,15 @@ UTEST(scalar, spectral_centroid_of_the_least_amplitude_at_an_infinite_frequency_
     ASSERT_TRUE(isinf(result) && result > 0.0);
 }
 
+UTEST(scalar, spectral_centroid_keeps_a_small_amplitude_at_a_large_frequency_beside_amplitudes_at_the_top_of_the_range)
+{
+    double data[6] = {0x1p1023, 0x1p1023, 0x1p-100, 0.0, 0.0, 0x1p1023};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_spectral_centroid(NULL, data, 6, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0x1p-101);
+}
+
 UTEST(scalar, spectral_kurtosis_of_two_equal_amplitudes_at_the_top_of_the_range_is_minus_2)
 {
     double data[4] = {0x1p1023, 0x1p1023, 0.0, 32768.0};
