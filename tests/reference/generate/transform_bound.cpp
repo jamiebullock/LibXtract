@@ -287,6 +287,33 @@ static std::vector<carried> autocorrelation_fft(tables &t, const std::vector<car
     return result;
 }
 
+/* xtract_mean_in_two_parts() of src/mean.c. An element less the first part,
+ * less the second, is the element less the mean whatever number the first
+ * part is. So the first part is taken as the double that the library
+ * computes, an exact number, and its rounding moves no difference from the
+ * mean */
+static void mean_in_two_parts(const carried *series, const int count, carried *mean, carried *rest)
+{
+    carried offsets = 0.0, differences = 0.0;
+    int n;
+
+    for (n = 1; n < count; n++)
+        offsets += series[n] - series[0];
+    *mean = carried((series[0] + offsets / count).value);
+    for (n = 0; n < count; n++)
+        differences += series[n] - *mean;
+    *rest = differences / count;
+}
+
+/* Whether a - b is a double, as lost_by_difference() of src/vector.c finds */
+static bool difference_is_exact(const double a, const double b)
+{
+    const double difference = a - b;
+    const double part = difference - a;
+
+    return (a - (difference - part)) - (b + part) == 0.0;
+}
+
 /* xtract_spectrum() of src/vector.c */
 static std::vector<carried> spectrum(tables &t, const std::vector<carried> &data)
 {
@@ -294,13 +321,22 @@ static std::vector<carried> spectrum(tables &t, const std::vector<carried> &data
     const int M = N / 2;
     std::vector<carried> fft(data);
     std::vector<carried> result((size_t)N);
-    carried scale;
+    carried scale, mean, rest;
+    bool centred = true;
     int n;
 
     if (N < 2 || (N & (N - 1)) != 0)
         fail("spectrum takes a power of two of at least 2 values");
     scale = 1.0 / carried((double)N);
 
+    /* The library takes the mean off every element where each subtraction
+     * is exact, and those differences carry only what their elements carry */
+    mean_in_two_parts(data.data(), N, &mean, &rest);
+    for (n = 0; n < N; n++)
+        centred = centred && difference_is_exact(data[n].value, mean.value);
+    if (centred)
+        for (n = 0; n < N; n++)
+            fft[n] = carried(data[n].value - mean.value, data[n].bound);
     transform(t, N, 1, fft.data());
 
     for (n = 0; n < M; n++)
@@ -310,6 +346,8 @@ static std::vector<carried> spectrum(tables &t, const std::vector<carried> &data
         result[n] = real * scale;
         result[M + n] = imag * scale;
     }
+    if (centred)
+        result[0] = mean + result[0];
     return result;
 }
 
@@ -340,22 +378,12 @@ static void segment_bins(tables &t, const carried *series, const double scale, c
                          const int L, carried *real, carried *imaginary)
 {
     std::vector<carried> segment((size_t)L);
-    carried offsets = 0.0, differences = 0.0, mean, rest;
+    carried mean, rest;
     int n, k;
 
-    /* xtract_mean_in_two_parts(). An element less the first part, less the
-     * mean of those differences, is the element less the mean whatever number
-     * the first part is. So the first part is taken as the double that the
-     * library computes, an exact number, and its rounding moves no difference
-     * from the mean */
     for (n = 0; n < L; n++)
         segment[n] = carried(scale * series[n].value, scale * series[n].bound);
-    for (n = 1; n < L; n++)
-        offsets += segment[n] - segment[0];
-    mean = carried((segment[0] + offsets / L).value);
-    for (n = 0; n < L; n++)
-        differences += segment[n] - mean;
-    rest = differences / L;
+    mean_in_two_parts(segment.data(), L, &mean, &rest);
     for (n = 0; n < L; n++)
         segment[n] = ((segment[n] - mean) - rest) * window[n];
     transform(t, L, 1, segment.data());

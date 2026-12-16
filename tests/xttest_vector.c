@@ -1643,6 +1643,85 @@ UTEST(vector, spectrum_of_a_constant_signal_has_its_power_in_bin_0)
     xtract_context_delete(ctx);
 }
 
+UTEST(vector, spectrum_of_data_with_a_large_mean_has_the_bins_of_its_deviations_and_the_mean_in_bin_0)
+{
+    /* Units in the last place of 2^40, with a mean of 4 */
+    const double units[8] = {1.0, 5.0, 2.0, 7.0, 3.0, 4.0, 6.0, 4.0};
+    double data[8], deviations[8], result[8], of_deviations[8];
+    xtract_context *ctx = xtract_context_new(8);
+    int n;
+
+    for (n = 0; n < 8; n++)
+    {
+        data[n] = 0x1p40 + units[n] * 0x1p-12;
+        deviations[n] = (units[n] - 4.0) * 0x1p-12;
+    }
+
+    ASSERT_EQ(xtract_spectrum(ctx, data, 8, NULL, result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_spectrum(ctx, deviations, 8, NULL, of_deviations), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 0x1p40 + 4.0 * 0x1p-12);
+    ASSERT_EQ(of_deviations[0], 0.0);
+    for (n = 1; n < 8; n++)
+        ASSERT_EQ(result[n], of_deviations[n]);
+    ASSERT_EQ(result[2], -0x1p-13);
+    ASSERT_EQ(result[4 + 2], 0x1p-14);
+    xtract_context_delete(ctx);
+}
+
+UTEST(vector, spectrum_of_a_constant_at_the_largest_double_has_it_in_bin_0_and_0_elsewhere)
+{
+    const double data[8] = {DBL_MAX, DBL_MAX, DBL_MAX, DBL_MAX, DBL_MAX, DBL_MAX, DBL_MAX, DBL_MAX};
+    double result[8];
+    xtract_context *ctx = xtract_context_new(8);
+    int n;
+
+    ASSERT_EQ(xtract_spectrum(ctx, data, 8, NULL, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], DBL_MAX);
+    for (n = 1; n < 8; n++)
+        ASSERT_EQ(result[n], 0.0);
+    xtract_context_delete(ctx);
+}
+
+UTEST(vector, spectrum_bin_0_of_data_whose_mean_is_no_double_is_the_double_nearest_the_mean)
+{
+    /* Units in the last place of 2^40, with a mean of 4 and 3/8 */
+    const double units[8] = {1.0, 5.0, 2.0, 7.0, 3.0, 4.0, 6.0, 7.0};
+    double data[8], result[8];
+    xtract_context *ctx = xtract_context_new(8);
+    int n;
+
+    for (n = 0; n < 8; n++)
+        data[n] = 0x1p40 + units[n] * 0x1p-12;
+
+    ASSERT_EQ(xtract_spectrum(ctx, data, 8, NULL, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 0x1p40 + 4.0 * 0x1p-12);
+    xtract_context_delete(ctx);
+}
+
+UTEST(vector, spectrum_bin_0_is_the_double_nearest_the_mean_where_the_offsets_from_the_first_element_round_in_their_sum)
+{
+    const double data[8] = {0.75, 0.75, 1.5 + 0x1p-51, 1.5 + 0x1p-52, 1.5 + 0x1p-52, 1.5 + 0x1p-52, 0.75, 0.75};
+    double result[8];
+    xtract_context *ctx = xtract_context_new(8);
+
+    ASSERT_EQ(xtract_spectrum(ctx, data, 8, NULL, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 1.125 + 0x1p-52);
+    xtract_context_delete(ctx);
+}
+
+UTEST(vector, spectrum_of_data_with_an_element_that_taking_the_mean_off_would_round_is_that_of_the_data)
+{
+    const double data[4] = {0x1p56, 1.0, 0x1p56, 0.0};
+    double result[4];
+    xtract_context *ctx = xtract_context_new(4);
+
+    ASSERT_EQ(xtract_spectrum(ctx, data, 4, NULL, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 0x1p55);
+    ASSERT_EQ(result[1], 0.0);
+    ASSERT_EQ(result[2 + 1], -0.25);
+    xtract_context_delete(ctx);
+}
+
 UTEST(vector, spectrum_of_single_cosine_peaks_at_cosine_frequency)
 {
     const int N = 8;

@@ -238,6 +238,8 @@ src/vector.c	cxx_assign_const	18	xtract_harmonic_spectrum	1	nearest_distance = p
 src/vector.c	cxx_assign_const	35	xtract_harmonic_spectrum	1	nearest_distance = peak_amplitude = 0.0;	read only once the index it goes with is at least 0, and that index is set together with it
 src/vector.c	cxx_assign_const	6	xtract_harmonic_spectrum	1	peak = nearest = -1;	the first harmonic number met is 1, which resets it to -1 before any read
 src/vector.c	cxx_assign_const	9	xtract_harmonic_spectrum	1	written = 1;	read only for its truth, and 42 is true
+src/vector.c	cxx_sub_to_add	34	lost_by_difference	1	return (a - (difference - part)) - (b + part);	read only for whether it is 0, and for every pair of doubles the sum of the two parts is 0 exactly when their difference is
+src/vector.c	cxx_init_const	5	xtract_spectrum	1	int centred = 1;	read only for its truth, and 42 is true
 src/window.c	cxx_mul_to_div	32	bessel_i0	1	for (k = 1; term > DBL_EPSILON * sum; k++)	changes only how many converged terms of the series are added, which moves the window by rounding
 src/window.c	cxx_gt_to_ge	18	bessel_i0	1	for (k = 1; term > DBL_EPSILON * sum; k++)	changes only how many converged terms of the series are added, which moves the window by rounding
 src/xtract_macros_private.h	cxx_ge_to_gt	13	xtract_whole_length	1	if (!(value >= (double)PTRDIFF_MIN && value < -(double)PTRDIFF_MIN) || value != (double)(ptrdiff_t)value)	PTRDIFF_MIN is refused as a length by every builder either way
