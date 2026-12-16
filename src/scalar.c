@@ -54,9 +54,11 @@ int xtract_mean(xtract_context *ctx, const double *data, const ptrdiff_t N, cons
     return XTRACT_SUCCESS;
 }
 
-void xtract_mean_in_two_parts(const double *series, const ptrdiff_t count, double *mean, double *rest)
+/* The two parts of the mean, each found from the elements times `scale`, a
+ * power of two, and divided by it */
+static void mean_in_two_parts_at(const double scale, const double *series, const ptrdiff_t count, double *mean, double *rest)
 {
-    double offsets = 0.0, differences = 0.0;
+    double offsets = 0.0, differences = 0.0, scaled_mean;
     ptrdiff_t n;
 
     /* The first part is taken from each element's offset from the first, so
@@ -65,12 +67,29 @@ void xtract_mean_in_two_parts(const double *series, const ptrdiff_t count, doubl
      * elements, and the differences from it are not: their mean is the part
      * of the mean that the rounding lost */
     for (n = 1; n < count; n++)
-        offsets += series[n] - series[0];
-    *mean = series[0] + offsets / count;
+        offsets += series[n] * scale - series[0] * scale;
+    scaled_mean = series[0] * scale + offsets / count;
 
     for (n = 0; n < count; n++)
-        differences += series[n] - *mean;
-    *rest = differences / count;
+        differences += series[n] * scale - scaled_mean;
+    *mean = scaled_mean / scale;
+    *rest = differences / count / scale;
+}
+
+void xtract_mean_in_two_parts(const double *series, const ptrdiff_t count, double *mean, double *rest)
+{
+    int exponent;
+
+    mean_in_two_parts_at(1.0, series, count, mean, rest);
+
+    /* A sum of offsets or of differences that overflows leaves a second part
+     * that is not finite. Neither sum can overflow at a scale below
+     * 1 / (2 count), where every term is below DBL_MAX / count */
+    if (!isfinite(*rest))
+    {
+        (void)frexp((double)count, &exponent);
+        mean_in_two_parts_at(ldexp(0.5, -exponent), series, count, mean, rest);
+    }
 }
 
 int xtract_variance(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)

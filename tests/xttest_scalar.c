@@ -1858,6 +1858,43 @@ UTEST(mean_in_two_parts, the_first_part_is_near_the_mean_when_the_first_element_
     ASSERT_EQ(mean, 0x1p58);
 }
 
+/* The three offsets from the first element add up to 3 * 2^1023, which is
+ * more than a double holds */
+UTEST(mean_in_two_parts, offsets_whose_sum_overflows_still_give_the_mean)
+{
+    const double series[] = {-0x1p1023, 0.0, 0.0, 0.0};
+    double mean = -1.0, rest = -1.0;
+
+    xtract_mean_in_two_parts(series, 4, &mean, &rest);
+    ASSERT_EQ(mean, -0x1p1021);
+    ASSERT_EQ(rest, 0.0);
+}
+
+/* The mean is -2^1023 / 3, which no double holds: the first part is the
+ * double below it, and the second is the third of 2^970 that it is below by */
+UTEST(mean_in_two_parts, offsets_whose_sum_overflows_still_give_a_second_part)
+{
+    const double series[] = {-0x1p1023, 0.0, 0.0};
+    double mean = -1.0, rest = -1.0;
+
+    xtract_mean_in_two_parts(series, 3, &mean, &rest);
+    ASSERT_EQ(mean, -0x1.5555555555556p1021);
+    ASSERT_EQ(rest, 0x1.5555555555555p968);
+}
+
+/* The offsets from the first element add up to -1.5 * 2^1023. The mean is
+ * -2^1021, and the first three differences from it add up to 2.25 * 2^1023,
+ * which is more than a double holds */
+UTEST(mean_in_two_parts, differences_whose_sum_overflows_still_give_the_mean)
+{
+    const double series[] = {0.0, 0x1p1023, 0x1p1022, -0x1p1023, -0x1p1023, -0x1p1023};
+    double mean = -1.0, rest = -1.0;
+
+    xtract_mean_in_two_parts(series, 6, &mean, &rest);
+    ASSERT_EQ(mean, -0x1p1021);
+    ASSERT_EQ(rest, 0.0);
+}
+
 UTEST(scalar, mean_return_value)
 {
     double result = 0.0;
@@ -4079,6 +4116,22 @@ UTEST(scalar, kurtosis_of_a_series_far_from_zero_is_that_of_its_differences_from
 
     ASSERT_EQ(xtract_kurtosis(NULL, FAR_FROM_ZERO, 7, &deviation, &result), XTRACT_SUCCESS);
     CHECK_REL(result, -18269.0 / 9604.0, 16.0 * DBL_EPSILON);
+}
+
+/* The mean is -2^1021, and the differences from it are -3 and 1, 1, 1 times
+ * 2^1021 */
+UTEST(scalar, average_deviation_skewness_and_kurtosis_are_found_when_the_offsets_from_the_first_element_overflow)
+{
+    const double data[] = {-0x1p1023, 0.0, 0.0, 0.0};
+    const double deviation = 0x1p1021;
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_average_deviation(NULL, data, 4, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0x1.8p1021);
+    ASSERT_EQ(xtract_skewness(NULL, data, 4, &deviation, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, -6.0);
+    ASSERT_EQ(xtract_kurtosis(NULL, data, 4, &deviation, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 18.0);
 }
 
 UTEST(scalar, standard_deviation_rejects_a_negative_variance_and_a_null_argv)
