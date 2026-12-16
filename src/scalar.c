@@ -1121,6 +1121,12 @@ int xtract_spectral_slope(xtract_context *ctx, const double *data, const ptrdiff
         A += amps[n];
     }
 
+    /* Each mean is one double. The deviations of a series from its exact
+     * mean add up to 0, which leaves the rounding of the two means in the sum
+     * of products only as the count times the product of the two rounding
+     * errors, and in the sum of squares as the count times the square of
+     * one. The offsets keep the rounding of their mean small beside their
+     * spread */
     mean_offset = F / points;
     mean_amp = A / points;
 
@@ -2983,6 +2989,12 @@ int xtract_decay_rate(xtract_context *ctx, const double *data, const ptrdiff_t N
         return XTRACT_NO_RESULT;
     }
 
+    /* Each mean is one double. The deviations of a series from its exact
+     * mean add up to 0, which leaves the rounding of the two means in the
+     * covariance only as the count times the product of the two rounding
+     * errors, and in the variance as the count times the square of one. A
+     * time is at most N / sr and a logarithm at most 745 in magnitude, which
+     * bounds both errors */
     mean_time /= count;
     mean_log /= count;
     covariance = 0.0;
