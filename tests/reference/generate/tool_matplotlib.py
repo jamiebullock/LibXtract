@@ -25,7 +25,7 @@ from lean_coherence import exact_coherence
 
 SEGMENT_LENGTHS = [32, 128]
 COHERENCE = 1e-10
-COHERENCE_REASON = ("measured at most 9.2e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the "
+COHERENCE_REASON = ("measured at most 9.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the "
                     "sums over segments are near the roundings of the transform, which another implementation makes in "
                     "another order")
 OFFSET_CAUSE = ("matplotlib subtracts the mean of each segment rounded to a double at the magnitude of the values, so "

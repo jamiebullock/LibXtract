@@ -57,6 +57,7 @@ from certificates import (
     Certificates,
     cast,
     half_unit,
+    mean_in_two_parts,
     nearest_root,
     pairs,
     stated_signed_roots,
@@ -109,12 +110,11 @@ LAGGED = "two_frames_of_20_for_correlation"
 LAGGED_SERIES = ([], SERIES[LONG][1], 5)
 
 
-def mean(values):
-    """The mean of a frame by the library's operations in its order."""
-    offset = Carried(0)
-    for value in values[1:]:
-        offset = offset + (value - values[0])
-    return values[0] + offset / len(values)
+def from_the_mean(values):
+    """The differences of a frame from its mean by the library's operations
+    in its order."""
+    mean, rest = mean_in_two_parts(values)
+    return [(value - mean) - rest for value in values]
 
 
 def scaled(differences):
@@ -147,9 +147,7 @@ def scales(first, second):
     differences of the two frames by."""
     product = Fraction(1)
     for frame in (first, second):
-        carried = [Carried(x) for x in frame]
-        centre = mean(carried)
-        product *= scaled([value - centre for value in carried])[1]
+        product *= scaled(from_the_mean([Carried(x) for x in frame]))[1]
     return product
 
 
@@ -159,9 +157,8 @@ def lagged_sums_as_the_library(first, second):
     powers of two that the library multiplies the differences by."""
 
     count = len(first)
-    mean_first, mean_second = mean(first), mean(second)
-    of_first, scale_first = scaled([value - mean_first for value in first])
-    of_second, scale_second = scaled([value - mean_second for value in second])
+    of_first, scale_first = scaled(from_the_mean(first))
+    of_second, scale_second = scaled(from_the_mean(second))
     sums = []
     for lag in range(-(count - 1), count):
         total = Carried(0)
@@ -183,9 +180,8 @@ def sums_as_the_library(first, second):
             total = total + difference * difference
         return total
 
-    mean_first, mean_second = mean(first), mean(second)
-    of_first, scale_first = scaled([value - mean_first for value in first])
-    of_second, scale_second = scaled([value - mean_second for value in second])
+    of_first, scale_first = scaled(from_the_mean(first))
+    of_second, scale_second = scaled(from_the_mean(second))
     products = Carried(0)
     for a, b in zip(of_first, of_second):
         products = products + a * b

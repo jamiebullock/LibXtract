@@ -340,30 +340,24 @@ static void segment_bins(tables &t, const carried *series, const double scale, c
                          const int L, carried *real, carried *imaginary)
 {
     std::vector<carried> segment((size_t)L);
-    carried sum_error = 0.0, mean, mean_error;
-    double sum = 0.0, total, added, of_values = 0.0;
+    carried offsets = 0.0, differences = 0.0, mean, rest;
     int n, k;
 
-    /* Each error is Knuth's error-free addition, exact, so sum plus the exact
-     * sum of the errors is the sum of the values as computed, and those are
-     * within of_values of the exact ones. Only the additions of the errors
-     * round. The mean is then taken to be the double sum / L, and the rest
-     * of the exact mean the part mean_error stands for */
+    /* xtract_mean_in_two_parts(). An element less the first part, less the
+     * mean of those differences, is the element less the mean whatever number
+     * the first part is. So the first part is taken as the double that the
+     * library computes, an exact number, and its rounding moves no difference
+     * from the mean */
     for (n = 0; n < L; n++)
-    {
         segment[n] = carried(scale * series[n].value, scale * series[n].bound);
-        total = sum + segment[n].value;
-        added = total - sum;
-        sum_error += carried((sum - (total - added)) + (segment[n].value - added));
-        sum = total;
-        of_values = up(of_values + segment[n].bound);
-    }
-    if ((sum / L) * L != sum || (sum_error.value / L) * L != sum_error.value)
-        fail("a part of the mean is not exact over the length of a segment");
-    mean = carried(sum / L);
-    mean_error = carried(sum_error.value / L, up(up(sum_error.bound + of_values) / L));
+    for (n = 1; n < L; n++)
+        offsets += segment[n] - segment[0];
+    mean = carried((segment[0] + offsets / L).value);
     for (n = 0; n < L; n++)
-        segment[n] = ((segment[n] - mean) - mean_error) * window[n];
+        differences += segment[n] - mean;
+    rest = differences / L;
+    for (n = 0; n < L; n++)
+        segment[n] = ((segment[n] - mean) - rest) * window[n];
     transform(t, L, 1, segment.data());
     real[0] = segment[0];
     for (k = 1; k < L / 2; k++)

@@ -10,6 +10,8 @@
 #include "xttest_util.h"
 #include "xttest_approx.h"
 
+#include "xtract_mean_private.h"
+
 #include <float.h>
 #include <math.h>
 #include <stdint.h>
@@ -1820,6 +1822,48 @@ UTEST(scalar, rolloff_with_a_bin_spacing_of_0_is_0_hz)
 
     ASSERT_EQ(xtract_rolloff(NULL, data, 3, argv, &result), XTRACT_SUCCESS);
     ASSERT_EQ(result, 0.0);
+}
+
+UTEST(mean_in_two_parts, equal_elements_give_themselves_and_a_second_part_of_zero)
+{
+    const double series[] = {0.1, 0.1, 0.1};
+    double mean = -1.0, rest = -1.0;
+
+    xtract_mean_in_two_parts(series, 3, &mean, &rest);
+    ASSERT_EQ(mean, 0.1);
+    ASSERT_EQ(rest, 0.0);
+}
+
+UTEST(mean_in_two_parts, one_element_is_its_own_mean)
+{
+    const double series[] = {0.3};
+    double mean = -1.0, rest = -1.0;
+
+    xtract_mean_in_two_parts(series, 1, &mean, &rest);
+    ASSERT_EQ(mean, 0.3);
+    ASSERT_EQ(rest, 0.0);
+}
+
+/* The mean is 2^50 + 22 / 7. A double holds quarters there, so the first part
+ * is 2^50 + 3.25 and the second is the 0.75 / 7 that it is above the mean */
+UTEST(mean_in_two_parts, the_parts_add_up_to_a_mean_that_no_double_holds)
+{
+    const double series[] = {0x1p50 + 3.0, 0x1p50 + 1.0, 0x1p50 + 4.0, 0x1p50 + 1.0, 0x1p50 + 5.0, 0x1p50 + 2.0, 0x1p50 + 6.0};
+    double mean = -1.0, rest = -1.0;
+
+    xtract_mean_in_two_parts(series, 7, &mean, &rest);
+    ASSERT_EQ(mean, 0x1p50 + 3.25);
+    ASSERT_EQ(rest, -0.75 / 7.0);
+}
+
+/* The mean is 2^58 + 1.5, whose nearest double is 2^58 */
+UTEST(mean_in_two_parts, the_first_part_is_near_the_mean_when_the_first_element_is_far_from_the_rest)
+{
+    const double series[] = {0x1p60, 1.0, 2.0, 3.0};
+    double mean = -1.0, rest = -1.0;
+
+    xtract_mean_in_two_parts(series, 4, &mean, &rest);
+    ASSERT_EQ(mean, 0x1p58);
 }
 
 UTEST(scalar, mean_return_value)

@@ -15,8 +15,8 @@
         -0.019651865137993073
       ],
       "tolerance": {
-        "relative": 2.04e-12,
-        "reason": "18351 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 18346 times its rounding; the two square roots, their product and the division; and the expected value"
+        "relative": 2.15e-13,
+        "reason": "1936 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 1931 times its rounding; the two square roots, their product and the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.pearson_correlation_positive_1024_seed_1"
     },
@@ -28,8 +28,8 @@
         0.04879084133385496
       ],
       "tolerance": {
-        "relative": 7.73e-13,
-        "reason": "6961 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 6956 times its rounding; the two square roots, their product and the division; and the expected value"
+        "relative": 1.12e-13,
+        "reason": "1004 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 999 times its rounding; the two square roots, their product and the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.pearson_correlation_signed_1024_seed_2"
     },
@@ -41,8 +41,8 @@
         -0.02861854991142212
       ],
       "tolerance": {
-        "relative": 8.58e-12,
-        "reason": "77257 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 77252 times its rounding; the two square roots, their product and the division; and the expected value"
+        "relative": 4.07e-13,
+        "reason": "3662 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 3657 times its rounding; the two square roots, their product and the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.pearson_correlation_positive_4096_seed_3"
     },
@@ -54,8 +54,8 @@
         -0.019651865137993073
       ],
       "tolerance": {
-        "relative": 2.04e-12,
-        "reason": "18351 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 18346 times its rounding; the two square roots, their product and the division; and the expected value"
+        "relative": 2.15e-13,
+        "reason": "1936 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 1931 times its rounding; the two square roots, their product and the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.pearson_correlation_positive_1024_seed_1_times_65536"
     },
@@ -67,8 +67,8 @@
         -0.019651865137993073
       ],
       "tolerance": {
-        "relative": 2.04e-12,
-        "reason": "18351 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 18346 times its rounding; the two square roots, their product and the division; and the expected value"
+        "relative": 2.15e-13,
+        "reason": "1936 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 1931 times its rounding; the two square roots, their product and the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.pearson_correlation_positive_1024_seed_1_over_65536"
     },
@@ -93,8 +93,8 @@
         -0.6937708059228459
       ],
       "tolerance": {
-        "relative": 2.73e-13,
-        "reason": "2452 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 2447 times its rounding; the two square roots, their product and the division; and the expected value"
+        "relative": 8.6e-14,
+        "reason": "774 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 769 times its rounding; the two square roots, their product and the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.pearson_correlation_two_frames_of_500_for_correlation"
     },
@@ -386,8 +386,8 @@
         0.004336338348205628
       ],
       "tolerance": {
-        "relative": 1.1e-13,
-        "reason": "983 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its sums, carried through them from the exact values, moves a quotient by at most 978 times the rounding of the largest; the two square roots, their product and the division; and the expected value"
+        "relative": 2.55e-14,
+        "reason": "229 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its sums, carried through them from the exact values, moves a quotient by at most 224 times the rounding of the largest; the two square roots, their product and the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.normalised_cross_correlation_positive_256_seed_8"
     },
@@ -666,8 +666,8 @@
         -0.01216074467559558
       ],
       "tolerance": {
-        "relative": 1.05e-13,
-        "reason": "944 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its sums, carried through them from the exact values, moves a quotient by at most 939 times the rounding of the largest; the two square roots, their product and the division; and the expected value"
+        "relative": 2.67e-14,
+        "reason": "240 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its sums, carried through them from the exact values, moves a quotient by at most 235 times the rounding of the largest; the two square roots, their product and the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.normalised_cross_correlation_signed_256_seed_9"
     },
@@ -692,8 +692,8 @@
         "times": 1.0
       },
       "tolerance": {
-        "relative": 1.1e-13,
-        "reason": "983 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its sums, carried through them from the exact values, moves a quotient by at most 978 times the rounding of the largest; the two square roots, their product and the division; and the expected value"
+        "relative": 2.55e-14,
+        "reason": "229 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its sums, carried through them from the exact values, moves a quotient by at most 224 times the rounding of the largest; the two square roots, their product and the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.normalised_cross_correlation_positive_256_seed_8_times_65536"
     },
@@ -718,8 +718,8 @@
         "times": 1.0
       },
       "tolerance": {
-        "relative": 1.1e-13,
-        "reason": "983 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its sums, carried through them from the exact values, moves a quotient by at most 978 times the rounding of the largest; the two square roots, their product and the division; and the expected value"
+        "relative": 2.55e-14,
+        "reason": "229 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its sums, carried through them from the exact values, moves a quotient by at most 224 times the rounding of the largest; the two square roots, their product and the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.normalised_cross_correlation_positive_256_seed_8_over_65536"
     },
@@ -829,8 +829,8 @@
         0.02477851614121147
       ],
       "tolerance": {
-        "relative": 1.38e-14,
-        "reason": "124 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its sums, carried through them from the exact values, moves a quotient by at most 119 times the rounding of the largest; the two square roots, their product and the division; and the expected value"
+        "relative": 5.78e-15,
+        "reason": "52 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its sums, carried through them from the exact values, moves a quotient by at most 47 times the rounding of the largest; the two square roots, their product and the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.normalised_cross_correlation_two_frames_of_20_for_correlation"
     },

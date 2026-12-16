@@ -24,6 +24,7 @@
 #include "xtract/xtract_helper.h"
 #include "xtract_context_private.h"
 #include "xtract_macros_private.h"
+#include "xtract_mean_private.h"
 #include "xtract_sort_private.h"
 #include "xtract_stateful_private.h"
 
@@ -51,6 +52,25 @@ int xtract_mean(xtract_context *ctx, const double *data, const ptrdiff_t N, cons
 #endif
 
     return XTRACT_SUCCESS;
+}
+
+void xtract_mean_in_two_parts(const double *series, const ptrdiff_t count, double *mean, double *rest)
+{
+    double offsets = 0.0, differences = 0.0;
+    ptrdiff_t n;
+
+    /* The first part is taken from each element's offset from the first, so
+     * that equal elements have a mean equal to them and differences of
+     * exactly zero whatever their value. It is rounded at the size of the
+     * elements, and the differences from it are not: their mean is the part
+     * of the mean that the rounding lost */
+    for (n = 1; n < count; n++)
+        offsets += series[n] - series[0];
+    *mean = series[0] + offsets / count;
+
+    for (n = 0; n < count; n++)
+        differences += series[n] - *mean;
+    *rest = differences / count;
 }
 
 int xtract_variance(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)

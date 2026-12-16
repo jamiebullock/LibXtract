@@ -61,7 +61,7 @@ MOVING_CAUSE = ("the noise on an offset of 1e7 has deviations from the mean of e
                 "values")
 FLATNESS_CAUSE = "MATLAB adds eps, 2.2e-16, to each power before taking its logarithm, and some powers are of that order"
 COHERENCE = 1e-14
-COHERENCE_REASON = "measured at most 7.8e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
+COHERENCE_REASON = "measured at most 7.4e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
 ENTROPY_CAUSE = ("one bin holds nearly all the power, and MATLAB rounds its share to a double before taking its "
                  "logarithm")
 

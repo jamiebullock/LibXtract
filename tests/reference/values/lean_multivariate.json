@@ -33,8 +33,8 @@
         8.619507230392157
       ],
       "tolerance": {
-        "relative": 4.31e-14,
-        "reason": "388 roundings, each within 2^-53 relatively: the rounding of each mean, each difference, each product, each addition and the division, carried through the library's operations from the exact values, moves a result by at most 387 times the rounding of the largest; and the expected value"
+        "relative": 1.56e-14,
+        "reason": "140 roundings, each within 2^-53 relatively: the rounding of each mean, each difference, each product, each addition and the division, carried through the library's operations from the exact values, moves a result by at most 139 times the rounding of the largest; and the expected value"
       },
       "call": "theorem XtractSpec.Records.covariance_matrix_positive_1024_seed_1"
     },
@@ -64,8 +64,8 @@
         30.562474485294118
       ],
       "tolerance": {
-        "relative": 4.51e-14,
-        "reason": "406 roundings, each within 2^-53 relatively: the rounding of each mean, each difference, each product, each addition and the division, carried through the library's operations from the exact values, moves a result by at most 405 times the rounding of the largest; and the expected value"
+        "relative": 1.73e-14,
+        "reason": "155 roundings, each within 2^-53 relatively: the rounding of each mean, each difference, each product, each addition and the division, carried through the library's operations from the exact values, moves a result by at most 154 times the rounding of the largest; and the expected value"
       },
       "call": "theorem XtractSpec.Records.covariance_matrix_signed_1024_seed_2"
     },
@@ -114,8 +114,8 @@
         8.688185503631324
       ],
       "tolerance": {
-        "relative": 1.85e-13,
-        "reason": "1659 roundings, each within 2^-53 relatively: the rounding of each mean, each difference, each product, each addition and the division, carried through the library's operations from the exact values, moves a result by at most 1658 times the rounding of the largest; and the expected value"
+        "relative": 5.96e-14,
+        "reason": "536 roundings, each within 2^-53 relatively: the rounding of each mean, each difference, each product, each addition and the division, carried through the library's operations from the exact values, moves a result by at most 535 times the rounding of the largest; and the expected value"
       },
       "call": "theorem XtractSpec.Records.covariance_matrix_positive_4096_seed_3"
     },
@@ -130,8 +130,8 @@
         "times": 4294967296.0
       },
       "tolerance": {
-        "relative": 4.31e-14,
-        "reason": "388 roundings, each within 2^-53 relatively: the rounding of each mean, each difference, each product, each addition and the division, carried through the library's operations from the exact values, moves a result by at most 387 times the rounding of the largest; and the expected value"
+        "relative": 1.56e-14,
+        "reason": "140 roundings, each within 2^-53 relatively: the rounding of each mean, each difference, each product, each addition and the division, carried through the library's operations from the exact values, moves a result by at most 139 times the rounding of the largest; and the expected value"
       },
       "call": "theorem XtractSpec.Records.covariance_matrix_positive_1024_seed_1_times_65536"
     },
@@ -146,8 +146,8 @@
         "times": 2.3283064365386963e-10
       },
       "tolerance": {
-        "relative": 4.31e-14,
-        "reason": "388 roundings, each within 2^-53 relatively: the rounding of each mean, each difference, each product, each addition and the division, carried through the library's operations from the exact values, moves a result by at most 387 times the rounding of the largest; and the expected value"
+        "relative": 1.56e-14,
+        "reason": "140 roundings, each within 2^-53 relatively: the rounding of each mean, each difference, each product, each addition and the division, carried through the library's operations from the exact values, moves a result by at most 139 times the rounding of the largest; and the expected value"
       },
       "call": "theorem XtractSpec.Records.covariance_matrix_positive_1024_seed_1_over_65536"
     },
@@ -205,8 +205,8 @@
         0.08059472934472935
       ],
       "tolerance": {
-        "relative": 5.02e-14,
-        "reason": "452 roundings, each within 2^-53 relatively: the rounding of each mean, each difference, each product, each addition and the division, carried through the library's operations from the exact values, moves a result by at most 451 times the rounding of the largest; and the expected value"
+        "relative": 1.9e-14,
+        "reason": "171 roundings, each within 2^-53 relatively: the rounding of each mean, each difference, each product, each addition and the division, carried through the library's operations from the exact values, moves a result by at most 170 times the rounding of the largest; and the expected value"
       },
       "call": "theorem XtractSpec.Records.covariance_matrix_three_series_of_325_cycle"
     },

@@ -14,6 +14,7 @@
 #include "xtract_context_private.h"
 #include "xtract_macros_private.h"
 #include "xtract_matrix_private.h"
+#include "xtract_mean_private.h"
 #include "xtract_sort_private.h"
 
 /* The largest eigenvalues settle to rounding error within about ten cyclic
@@ -27,20 +28,6 @@
 #define XTRACT_JACOBI_MAX_SWEEPS 30
 #endif
 
-/* The mean is taken from each element's offset from the first, so that a
- * constant series has a mean equal to its elements and deviations of exactly
- * zero whatever its value */
-static double series_mean(const double *series, const ptrdiff_t M)
-{
-    double offset = 0.0;
-    ptrdiff_t n;
-
-    for (n = 1; n < M; n++)
-        offset += series[n] - series[0];
-
-    return series[0] + offset / M;
-}
-
 /* A power of two that brings a finite magnitude above 0 into [0.5, 1), or as
  * near to it as a double allows, and 1 for a magnitude of 0 */
 static double scale_to_unit(const double magnitude)
@@ -52,21 +39,37 @@ static double scale_to_unit(const double magnitude)
     return ldexp(1.0, exponent < DBL_MIN_EXP ? -DBL_MIN_EXP : -exponent);
 }
 
+/* What is taken off each element of a series, in the two parts that
+ * xtract_mean_in_two_parts() gives its mean in, and the power of two that the
+ * difference is then multiplied by */
+typedef struct centred_series_
+{
+    double mean;
+    double rest;
+    double scale;
+} centred_series;
+
+static double scaled_difference(const double value, const centred_series *of)
+{
+    return of->scale * ((value - of->mean) - of->rest);
+}
+
 /* A power of two that brings the largest difference of an element from the
- * centre into [0.5, 1), or as near to it as a double allows: 0 when every
- * element is the centre, and 1 when a difference is not finite. A correlation is a ratio of a sum of products of the
- * differences of two series and the square roots of the sums of their
- * squares, so it is the same for the differences of a series times any
- * factor, and multiplying by a power of two is exact. With it every square
- * and sum of the differences stays in the range of a double. */
-static double unit_scale(const double *series, const ptrdiff_t M, const double centre)
+ * centre, given in two parts as centre + rest, into [0.5, 1), or as near to
+ * it as a double allows: 0 when every element is the centre, and 1 when a
+ * difference is not finite. A correlation is a ratio of a sum of products of the differences of
+ * two series and the square roots of the sums of their squares, so it is the
+ * same for the differences of a series times any factor, and multiplying by a
+ * power of two is exact. With it every square and sum of the differences
+ * stays in the range of a double. */
+static double unit_scale(const double *series, const ptrdiff_t M, const double centre, const double rest)
 {
     double largest = 0.0;
     ptrdiff_t n;
 
     for (n = 0; n < M; n++)
     {
-        const double magnitude = fabs(series[n] - centre);
+        const double magnitude = fabs((series[n] - centre) - rest);
 
         if (!isfinite(magnitude))
             return 1.0;
@@ -79,22 +82,17 @@ static double unit_scale(const double *series, const ptrdiff_t M, const double c
     return scale_to_unit(largest);
 }
 
-static double scaled_difference(const double value, const double mean, const double scale)
-{
-    return scale * (value - mean);
-}
-
 /* The mean of the series, the scale of its differences from it, and the sum
  * of the squares of those differences at that scale */
-static void mean_scale_and_spread(const double *series, const ptrdiff_t M, double *mean, double *scale, double *spread)
+static void mean_scale_and_spread(const double *series, const ptrdiff_t M, centred_series *of, double *spread)
 {
     double squares = 0.0;
     ptrdiff_t n;
 
-    *mean = series_mean(series, M);
-    *scale = unit_scale(series, M, *mean);
+    xtract_mean_in_two_parts(series, M, &of->mean, &of->rest);
+    of->scale = unit_scale(series, M, of->mean, of->rest);
     for (n = 0; n < M; n++)
-        squares += XTRACT_SQ(scaled_difference(series[n], *mean, *scale));
+        squares += XTRACT_SQ(scaled_difference(series[n], of));
     *spread = squares;
 }
 
@@ -125,10 +123,9 @@ static double limited_to_unit(const double coefficient)
 }
 
 /* The sum of products of the two halves of data at each lag, the first
- * series shifted, divided by divisor. Each series has its mean taken off
- * first when the means are given, and is then multiplied by its scale */
-static void lagged_products(const double *data, const ptrdiff_t M, const double mean_x, const double mean_y, const double scale_x,
-                            const double scale_y, const double divisor, double *result)
+ * series shifted, divided by divisor */
+static void lagged_products(const double *data, const ptrdiff_t M, const centred_series *of_x, const centred_series *of_y,
+                            const double divisor, double *result)
 {
     const double *x = data;
     const double *y = data + M;
@@ -141,19 +138,20 @@ static void lagged_products(const double *data, const ptrdiff_t M, const double 
         double sum = 0.0;
 
         for (n = first; n <= last; n++)
-            sum += scaled_difference(x[n + lag], mean_x, scale_x) * scaled_difference(y[n], mean_y, scale_y);
+            sum += scaled_difference(x[n + lag], of_x) * scaled_difference(y[n], of_y);
         result[lag + M - 1] = sum / divisor;
     }
 }
 
 int xtract_cross_correlation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
+    static const centred_series as_given = {0.0, 0.0, 1.0};
     const ptrdiff_t M = N >> 1;
 
     if (N < 2 || (N & 1))
         return XTRACT_ARGUMENT_ERROR;
 
-    lagged_products(data, M, 0.0, 0.0, 1.0, 1.0, M, result);
+    lagged_products(data, M, &as_given, &as_given, M, result);
 
     return XTRACT_SUCCESS;
 }
@@ -161,20 +159,21 @@ int xtract_cross_correlation(xtract_context *ctx, const double *data, const ptrd
 int xtract_normalised_cross_correlation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     const ptrdiff_t M = N >> 1;
-    double mean_x, mean_y, scale_x, scale_y, spread_x, spread_y;
+    centred_series of_x, of_y;
+    double spread_x, spread_y;
     ptrdiff_t lag;
 
     if (N < 4 || (N & 1))
         return XTRACT_ARGUMENT_ERROR;
 
-    mean_scale_and_spread(data, M, &mean_x, &scale_x, &spread_x);
-    mean_scale_and_spread(data + M, M, &mean_y, &scale_y, &spread_y);
-    if (scale_x == 0.0 || scale_y == 0.0)
+    mean_scale_and_spread(data, M, &of_x, &spread_x);
+    mean_scale_and_spread(data + M, M, &of_y, &spread_y);
+    if (of_x.scale == 0.0 || of_y.scale == 0.0)
     {
         memset(result, 0, (N - 1) * sizeof(double));
         return XTRACT_NO_RESULT;
     }
-    lagged_products(data, M, mean_x, mean_y, scale_x, scale_y, sqrt(spread_x) * sqrt(spread_y), result);
+    lagged_products(data, M, &of_x, &of_y, sqrt(spread_x) * sqrt(spread_y), result);
     for (lag = 0; lag < N - 1; lag++)
         result[lag] = limited_to_unit(result[lag]);
 
@@ -227,7 +226,8 @@ int xtract_pearson_correlation(xtract_context *ctx, const double *data, const pt
     const ptrdiff_t M = N >> 1;
     const double *x = data;
     const double *y;
-    double mean_x, mean_y, scale_x, scale_y, spread_x, spread_y, coefficient;
+    centred_series of_x, of_y;
+    double spread_x, spread_y, coefficient;
     double sum = 0.0;
     ptrdiff_t n;
 
@@ -238,16 +238,16 @@ int xtract_pearson_correlation(xtract_context *ctx, const double *data, const pt
     }
 
     y = data + M;
-    mean_scale_and_spread(x, M, &mean_x, &scale_x, &spread_x);
-    mean_scale_and_spread(y, M, &mean_y, &scale_y, &spread_y);
-    if (scale_x == 0.0 || scale_y == 0.0)
+    mean_scale_and_spread(x, M, &of_x, &spread_x);
+    mean_scale_and_spread(y, M, &of_y, &spread_y);
+    if (of_x.scale == 0.0 || of_y.scale == 0.0)
     {
         *result = 0.0;
         return XTRACT_NO_RESULT;
     }
 
     for (n = 0; n < M; n++)
-        sum += scaled_difference(x[n], mean_x, scale_x) * scaled_difference(y[n], mean_y, scale_y);
+        sum += scaled_difference(x[n], &of_x) * scaled_difference(y[n], &of_y);
     coefficient = sum / (sqrt(spread_x) * sqrt(spread_y));
 
     if (coefficient > 1.0)
@@ -262,6 +262,7 @@ int xtract_pearson_correlation(xtract_context *ctx, const double *data, const pt
 int xtract_covariance_matrix(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     size_t channels;
+    double last_rest;
     ptrdiff_t C, M, i, j, n;
 
     if (N < 2 || argv == NULL)
@@ -274,32 +275,37 @@ int xtract_covariance_matrix(xtract_context *ctx, const double *data, const ptrd
     M = N / C;
     channels = (size_t)C;
 
-    /* Each mean waits on the diagonal until its row is reached: row i reads
-     * the means of series i and above, then replaces its own with the variance */
-    for (i = 0; i < C; i++)
-        result[i * channels + i] = series_mean(data + i * M, M);
+    /* The two parts of each mean wait in the result until its row is reached:
+     * the first on the diagonal and the second in the element after it, which
+     * no row before its own writes, and its own only after reading both. The
+     * last series has no element after its diagonal */
+    for (i = 0; i + 1 < C; i++)
+        xtract_mean_in_two_parts(data + i * M, M, &result[i * channels + i], &result[i * channels + i + 1]);
+    xtract_mean_in_two_parts(data + (C - 1) * M, M, &result[channels * channels - 1], &last_rest);
 
     for (i = 0; i < C; i++)
     {
         const double *x = data + i * M;
         const double mean_x = result[i * channels + i];
+        const double rest_x = i + 1 < C ? result[i * channels + i + 1] : last_rest;
         double squares = 0.0;
 
         for (j = i + 1; j < C; j++)
         {
             const double *y = data + j * M;
             const double mean_y = result[j * channels + j];
+            const double rest_y = j + 1 < C ? result[j * channels + j + 1] : last_rest;
             double products = 0.0;
 
             for (n = 0; n < M; n++)
-                products += (x[n] - mean_x) * (y[n] - mean_y);
+                products += ((x[n] - mean_x) - rest_x) * ((y[n] - mean_y) - rest_y);
             products /= M - 1;
             result[i * channels + j] = products;
             result[j * channels + i] = products;
         }
 
         for (n = 0; n < M; n++)
-            squares += XTRACT_SQ(x[n] - mean_x);
+            squares += XTRACT_SQ((x[n] - mean_x) - rest_x);
         result[i * channels + i] = squares / (M - 1);
     }
 
@@ -545,26 +551,14 @@ static void segment_bins(xtract_context *ctx, double *segment, const ptrdiff_t L
 
 static void windowed_segment(const double *series, const double scale, const double *window, const ptrdiff_t L, double *segment)
 {
-    double sum = 0.0, sum_error = 0.0, total, added, mean, mean_error;
+    double mean, rest;
     ptrdiff_t n;
 
-    /* The total is kept in two parts, sum + sum_error, the second holding
-     * what the error-free addition of each value finds the first lost to
-     * rounding, so that each difference from the mean is accurate at the
-     * size of the difference, however large the values. L is a power of two,
-     * so each part divides by it exactly */
     for (n = 0; n < L; n++)
-    {
         segment[n] = scale * series[n];
-        total = sum + segment[n];
-        added = total - sum;
-        sum_error += (sum - (total - added)) + (segment[n] - added);
-        sum = total;
-    }
-    mean = sum / L;
-    mean_error = sum_error / L;
+    xtract_mean_in_two_parts(segment, L, &mean, &rest);
     for (n = 0; n < L; n++)
-        segment[n] = ((segment[n] - mean) - mean_error) * window[n];
+        segment[n] = ((segment[n] - mean) - rest) * window[n];
 }
 
 int xtract_coherence(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
@@ -609,8 +603,8 @@ int xtract_coherence(xtract_context *ctx, const double *data, const ptrdiff_t N,
      * segments read into [0.5, 1), which is exact and keeps every square and
      * sum of its transforms in the range of a double */
     read = ((M - L) & ~(hop - 1)) + L;
-    scale_x = unit_scale(data, read, 0.0);
-    scale_y = unit_scale(data + M, read, 0.0);
+    scale_x = unit_scale(data, read, 0.0, 0.0);
+    scale_y = unit_scale(data + M, read, 0.0, 0.0);
 
     for (start = 0; start + L <= M; start += hop)
     {
