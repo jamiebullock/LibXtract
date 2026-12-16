@@ -96,7 +96,7 @@ extern "C"
      * \param *data: a pointer to the first element in an array of doubles representing an audio vector
      * \param N: the number of array elements to be considered, a power of two of at least 2
      * \param *argv: a pointer to NULL
-     * \param *result: the autocorrelation of N values from the array pointed to by *data, as xtract_autocorrelation() gives it. Each lag is accurate relative to the value at lag 0, and a lag far smaller than that value may have no correct digit. xtract_autocorrelation() is accurate at each lag relative to the sum of the magnitudes of the products at that lag
+     * \param *result: a pointer to an array of N doubles: the autocorrelation of N values from the array pointed to by *data, as xtract_autocorrelation() gives it. Each lag is accurate relative to the value at lag 0, and a lag far smaller than that value may have no correct digit. xtract_autocorrelation() is accurate at each lag relative to the sum of the magnitudes of the products at that lag
      */
     int xtract_autocorrelation_fft(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
@@ -189,7 +189,7 @@ extern "C"
      * \param *data: a pointer to the first element in an array of doubles representing an audio vector
      * \param N: the number of array elements to be considered, at least 1
      * \param *argv: a pointer to NULL
-     * \param *result: the autocorrelation of N values from the array pointed to by *data: for each lag from 0 to N - 1, the sum of the products of the elements that lag apart, divided by N. The mean is not removed
+     * \param *result: a pointer to an array of N doubles: the autocorrelation of N values from the array pointed to by *data, which is, for each lag from 0 to N - 1, the sum of the products of the elements that lag apart, divided by N. The mean is not removed
      */
     int xtract_autocorrelation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
