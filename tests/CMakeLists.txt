@@ -73,9 +73,11 @@ set_target_properties(xttest PROPERTIES
     C_STANDARD_REQUIRED ON
     C_EXTENSIONS OFF)
 
-# xttest_context.c tests the scratch and the transform, and xttest_descriptors.c
-# the functions the rules call, through the library's private headers
-set_source_files_properties(xttest_context.c xttest_descriptors.c PROPERTIES INCLUDE_DIRECTORIES ${PROJECT_SOURCE_DIR}/src)
+# xttest_context.c tests the scratch and the transform, xttest_descriptors.c
+# the functions the rules call, and xttest_scalar.c the mean in two parts,
+# through the library's private headers
+set_source_files_properties(xttest_context.c xttest_descriptors.c xttest_scalar.c
+    PROPERTIES INCLUDE_DIRECTORIES ${PROJECT_SOURCE_DIR}/src)
 
 # With the library linked into the test binary, GNU ld and lld can pass
 # every allocation the library makes through the wrappers in
