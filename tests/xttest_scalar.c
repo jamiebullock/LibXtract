@@ -4601,6 +4601,32 @@ UTEST(scalar, hjorth_parameters_of_a_series_with_a_large_mean_are_those_of_its_d
     CHECK_REL(complexity, sqrt(49.0 / 18.0) / sqrt(384.0 / 245.0), 4.0 * DBL_EPSILON);
 }
 
+UTEST(scalar, hjorth_activity_and_mobility_of_values_whose_mean_is_no_double_are_those_of_their_deviations)
+{
+    const double data[3] = {0x1p40, 0x1p40, 0x1p40 + 0x1p-12};
+    double activity = -1.0;
+    double mobility = -1.0;
+
+    ASSERT_EQ(xtract_hjorth_activity(NULL, data, 3, NULL, &activity), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_hjorth_mobility(NULL, data, 3, NULL, &mobility), XTRACT_SUCCESS);
+    CHECK_REL(activity, 0x1p-24 * 2.0 / 9.0, 4.0 * DBL_EPSILON);
+    CHECK_REL(mobility, sqrt(9.0 / 8.0), 4.0 * DBL_EPSILON);
+}
+
+UTEST(scalar, hjorth_complexity_of_values_just_below_a_power_of_two_is_that_of_their_deviations)
+{
+    const double deviations[5] = {0.0, 12.0, 1.0, 12.0, 0.0};
+    double data[5];
+    double complexity = -1.0;
+    int i;
+
+    for (i = 0; i < 5; i++)
+        data[i] = 0x1p53 - 16.0 + deviations[i];
+
+    ASSERT_EQ(xtract_hjorth_complexity(NULL, data, 5, NULL, &complexity), XTRACT_SUCCESS);
+    CHECK_REL(complexity, sqrt(11808.0 / 14045.0), 4.0 * DBL_EPSILON);
+}
+
 UTEST(scalar, hjorth_activity_of_equal_values_whose_sum_rounds_is_0_and_mobility_has_no_result)
 {
     double data[3] = {0.1, 0.1, 0.1};

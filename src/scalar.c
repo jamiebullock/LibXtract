@@ -2236,28 +2236,35 @@ static double difference_of_order(const double *data, const ptrdiff_t n, const p
         return unit * data[n];
     if (order == 1)
         return unit * data[n + 1] - unit * data[n];
-    return unit * data[n + 2] - 2.0 * (unit * data[n + 1]) + unit * data[n];
+    return (unit * data[n + 2] - unit * data[n + 1]) - (unit * data[n + 1] - unit * data[n]);
 }
 
 /* The population variance of the differences of the given order of the
- * elements times unit. The mean is taken from the differences less the
- * first, so equal differences have a mean equal to each of them and a
- * variance of exactly 0 however their sum rounds. */
+ * elements times unit. The mean is in two parts: a double from the offsets
+ * of the differences to the first, and the mean of their deviations from
+ * that double, which is the part that its rounding lost. Equal differences
+ * have a first part equal to each of them and a variance of exactly 0
+ * however their sum rounds. */
 static double population_variance_of_difference(const double *data, const ptrdiff_t N, const ptrdiff_t order, const double unit)
 {
     const ptrdiff_t count = N - order;
     const double first = difference_of_order(data, 0, order, unit);
-    double sum = 0.0;
+    double offsets = 0.0;
+    double deviations = 0.0;
     double squares = 0.0;
-    double mean;
+    double mean, rest;
     ptrdiff_t n;
 
-    for (n = 0; n < count; n++)
-        sum += difference_of_order(data, n, order, unit) - first;
-    mean = first + sum / count;
+    for (n = 1; n < count; n++)
+        offsets += difference_of_order(data, n, order, unit) - first;
+    mean = first + offsets / count;
 
     for (n = 0; n < count; n++)
-        squares += XTRACT_SQ(difference_of_order(data, n, order, unit) - mean);
+        deviations += difference_of_order(data, n, order, unit) - mean;
+    rest = deviations / count;
+
+    for (n = 0; n < count; n++)
+        squares += XTRACT_SQ((difference_of_order(data, n, order, unit) - mean) - rest);
 
     return squares / count;
 }

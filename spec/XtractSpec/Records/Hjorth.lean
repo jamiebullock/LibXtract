@@ -102,7 +102,7 @@ theorem hjorth_mobility_two_values :
     hjorthMobility (two_values.map (↑) : List ℝ) = ((0 : ℚ) : ℝ) :=
   sqrt_eq_of_rat (mobilityRatio_cast _) (by decide +kernel) (by decide +kernel)
 
-def running_means_in_binary : List ℚ :=
+def whole_numbers_with_a_mean_in_binary : List ℚ :=
   [(1 : ℚ), (3 : ℚ),
     (-1 : ℚ), (5 : ℚ),
     (-3 : ℚ), (7 : ℚ),
@@ -118,7 +118,7 @@ def three_values_for_hjorth : List ℚ :=
   [(1 : ℚ), (3 : ℚ),
     (-1 : ℚ)]
 
-def running_means_in_binary_at_the_least_level : List ℚ :=
+def whole_numbers_with_a_mean_in_binary_at_the_least_level : List ℚ :=
   [(1 / 44942328371557897693232629769725618340449424473557664318357520289433168951375240783177119330601884005280028469967848339414697442203604155623211857659868531094441973356216371319075554900311523529863270738021251442209537670585615720368478277635206809290837627671146574559986811484619929076208839082406056034304 : ℚ), (3 / 44942328371557897693232629769725618340449424473557664318357520289433168951375240783177119330601884005280028469967848339414697442203604155623211857659868531094441973356216371319075554900311523529863270738021251442209537670585615720368478277635206809290837627671146574559986811484619929076208839082406056034304 : ℚ),
     (-1 / 44942328371557897693232629769725618340449424473557664318357520289433168951375240783177119330601884005280028469967848339414697442203604155623211857659868531094441973356216371319075554900311523529863270738021251442209537670585615720368478277635206809290837627671146574559986811484619929076208839082406056034304 : ℚ), (5 / 44942328371557897693232629769725618340449424473557664318357520289433168951375240783177119330601884005280028469967848339414697442203604155623211857659868531094441973356216371319075554900311523529863270738021251442209537670585615720368478277635206809290837627671146574559986811484619929076208839082406056034304 : ℚ),
     (-3 / 44942328371557897693232629769725618340449424473557664318357520289433168951375240783177119330601884005280028469967848339414697442203604155623211857659868531094441973356216371319075554900311523529863270738021251442209537670585615720368478277635206809290837627671146574559986811484619929076208839082406056034304 : ℚ), (7 / 44942328371557897693232629769725618340449424473557664318357520289433168951375240783177119330601884005280028469967848339414697442203604155623211857659868531094441973356216371319075554900311523529863270738021251442209537670585615720368478277635206809290837627671146574559986811484619929076208839082406056034304 : ℚ),
@@ -126,7 +126,7 @@ def running_means_in_binary_at_the_least_level : List ℚ :=
 
 def three_ones_then_a_value_just_above_for_hjorth : List ℚ :=
   [(1 : ℚ), (1 : ℚ),
-    (1 : ℚ), (1125899906842625 / 1125899906842624 : ℚ)]
+    (1 : ℚ), (4503599627370497 / 4503599627370496 : ℚ)]
 
 def a_ramp_with_a_last_step_just_shorter_for_hjorth : List ℚ :=
   [(1 / 4 : ℚ), (1 / 2 : ℚ),
@@ -136,16 +136,16 @@ theorem hjorth_complexity_three_values_for_hjorth :
     |hjorthComplexity (three_values_for_hjorth.map (↑) : List ℝ) - ((0 : ℚ) : ℝ)| ≤ ((0 : ℚ) : ℝ) :=
   hjorthComplexity_within_of_rat (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-theorem hjorth_activity_running_means_in_binary :
-    hjorthActivity (running_means_in_binary.map (↑) : List ℝ) = ((147 / 16 : ℚ) : ℝ) :=
+theorem hjorth_activity_whole_numbers_with_a_mean_in_binary :
+    hjorthActivity (whole_numbers_with_a_mean_in_binary.map (↑) : List ℝ) = ((147 / 16 : ℚ) : ℝ) :=
   eq_of_rat (hjorthActivity_cast _) (by decide +kernel)
 
-theorem hjorth_mobility_running_means_in_binary :
-    |hjorthMobility (running_means_in_binary.map (↑) : List ℝ) - ((8838683953709235 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+theorem hjorth_mobility_whole_numbers_with_a_mean_in_binary :
+    |hjorthMobility (whole_numbers_with_a_mean_in_binary.map (↑) : List ℝ) - ((8838683953709235 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
   sqrt_within_of_rat (mobilityRatio_cast _) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-theorem hjorth_complexity_running_means_in_binary :
-    |hjorthComplexity (running_means_in_binary.map (↑) : List ℝ) - ((37519869304193 / 35184372088832 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+theorem hjorth_complexity_whole_numbers_with_a_mean_in_binary :
+    |hjorthComplexity (whole_numbers_with_a_mean_in_binary.map (↑) : List ℝ) - ((37519869304193 / 35184372088832 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
   hjorthComplexity_within_of_rat (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 theorem hjorth_activity_tenths_cycle_for_hjorth :
@@ -160,12 +160,12 @@ theorem hjorth_complexity_tenths_cycle_for_hjorth :
     |hjorthComplexity (tenths_cycle_for_hjorth.map (↑) : List ℝ) - ((2394445116109041 / 2251799813685248 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
   hjorthComplexity_within_of_rat (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-theorem hjorth_mobility_running_means_in_binary_at_the_least_level :
-    |hjorthMobility (running_means_in_binary_at_the_least_level.map (↑) : List ℝ) - ((8838683953709235 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+theorem hjorth_mobility_whole_numbers_with_a_mean_in_binary_at_the_least_level :
+    |hjorthMobility (whole_numbers_with_a_mean_in_binary_at_the_least_level.map (↑) : List ℝ) - ((8838683953709235 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
   sqrt_within_of_rat (mobilityRatio_cast _) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-theorem hjorth_complexity_running_means_in_binary_at_the_least_level :
-    |hjorthComplexity (running_means_in_binary_at_the_least_level.map (↑) : List ℝ) - ((37519869304193 / 35184372088832 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+theorem hjorth_complexity_whole_numbers_with_a_mean_in_binary_at_the_least_level :
+    |hjorthComplexity (whole_numbers_with_a_mean_in_binary_at_the_least_level.map (↑) : List ℝ) - ((37519869304193 / 35184372088832 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
   hjorthComplexity_within_of_rat (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 theorem hjorth_mobility_three_ones_then_a_value_just_above_for_hjorth :

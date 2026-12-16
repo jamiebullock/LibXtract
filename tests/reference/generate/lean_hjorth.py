@@ -28,47 +28,46 @@ whose activity is 0. The least count of the mobility is two values and that
 of the complexity three, where each is 0, since one difference has no
 variance.
 
-The library takes a variance by a running mean, of each value times the
-power of two that brings the largest magnitude into the range from 1/2 to 1,
-which is exact. The first series of this script has eight whole numbers of
-both signs, chosen so that each running mean is a double, on which the
-library's arithmetic is exact for the activity. The running means of its
-differences are not all doubles. The second repeats eight values between
-0.05 and 0.95, 1000 values in all. The third is the first three values of
-the first. The fourth is the first times the least normal double, where the
-square of every value is below the least double: the mobility and the
-complexity are those of the first.
+The library takes a variance about a mean in two parts, of each value times
+the power of two that brings the largest magnitude into the range from 1/2
+to 1, which is exact. The first series of this script has eight whole
+numbers of both signs whose mean is a double, on which the library's
+arithmetic is exact for the activity. The mean of its differences is no
+double. The second repeats eight values between 0.05 and 0.95, 1000 values
+in all. The third is the first three values of the first. The fourth is the
+first times the least normal double, where the square of every value is
+below the least double: the mobility and the complexity are those of the
+first.
 
 The mobility and the complexity have a result where the library's activity
 is above 0, and the complexity where its variance of the differences is too.
 The fifth series states the first threshold of both: three values of 1 and
-one four units in its last place above them, the least such difference at
-which the mean of the four is a double, so that the library's activity is
-the exact one, three squares of half a unit in the last place of the values
-it carries. At a difference of one unit the mean is no double, and the bound
-that this script carries through the library's operations is two thirds of
-the activity. The sixth states the second threshold of the complexity: steps
-of 1/4 from 1/4 with the last three units in the last place of 1 shorter,
-where the library's variance of the differences is the exact one, two such
-squares.
+one a unit in its last place above them, the least difference there is. The
+second part of the mean is a quarter of a unit in the last place of the
+values that the library carries, and the library's activity is the exact
+one, three squares of that quarter. The sixth states the second threshold of
+the complexity: steps of 1/4 from 1/4 with the last three units in the last
+place of the values shorter, the least such difference at which the
+library's variance of the differences is the exact one, two squares of a
+unit.
 """
 
 import math
 import sys
 from fractions import Fraction
 
-from certificates import ROUNDING, Carried, Certificates
+from certificates import ROUNDING, Carried, Certificates, mean_in_two_parts
 from lean_series import CONSTANT, LARGE, ONE_VALUE, POSITIVE, SCALED_DOWN, SCALED_UP, SIGNED, TWO_VALUES
 from lean_series import SERIES as SHARED
 
-SHORT = "running_means_in_binary"
+SHORT = "whole_numbers_with_a_mean_in_binary"
 LONG = "tenths_cycle_for_hjorth"
 THREE = "three_values_for_hjorth"
-LEAST = "running_means_in_binary_at_the_least_level"
+LEAST = "whole_numbers_with_a_mean_in_binary_at_the_least_level"
 NEAR_CONSTANT = "three_ones_then_a_value_just_above_for_hjorth"
 NEAR_RAMP = "a_ramp_with_a_last_step_just_shorter_for_hjorth"
-# Half a unit in the last place of a value between 1/2 and 1, as the library carries the largest magnitude
-HALF_UNIT = Fraction(1, 2**53)
+# A unit in the last place of a value between 1/2 and 1, as the library carries the largest magnitude
+UNIT = Fraction(1, 2**53)
 EIGHT = ["1", "3", "-1", "5", "-3", "7", "2", "4"]
 # A series is a prefix, then a cycle taken a number of times
 SERIES = {
@@ -76,7 +75,7 @@ SERIES = {
     LONG: ([], ["0.35", "0.8", "0.15", "0.5", "0.95", "0.25", "0.6", "0.05"], 125),
     THREE: (EIGHT[:3], [], 0),
     LEAST: ([repr(float(value) * sys.float_info.min) for value in EIGHT], [], 0),
-    NEAR_CONSTANT: (["1", "1", "1", repr(1 + 4 * sys.float_info.epsilon)], [], 0),
+    NEAR_CONSTANT: (["1", "1", "1", repr(1 + sys.float_info.epsilon)], [], 0),
     NEAR_RAMP: (["0.25", "0.5", "0.75", repr(1 - 3 * sys.float_info.epsilon / 2)], [], 0),
 }
 # What the records of every parameter at a series of lean_series.py vary
@@ -109,20 +108,25 @@ def scaled(values):
 def variance_as_the_library(values, order):
     """The variance, over their count, of the values or of their differences
     of the first or the second order, by the library's operations in its
-    order: a running mean, and the sum of the products of the difference of
-    each term from the mean before it and from the mean after it."""
+    order: the mean of the terms in two parts, and the sum of the squares of
+    each term less the first part, less the second."""
+    assert all(value.bound == 0 for value in values)
+    doubles = [float(value.exact) for value in values]
     if order == 0:
-        terms = values
+        terms, computed = values, doubles
     elif order == 1:
         terms = [after - before for before, after in zip(values, values[1:])]
+        computed = [after - before for before, after in zip(doubles, doubles[1:])]
     else:
-        terms = [last - 2 * middle + first for first, middle, last in zip(values, values[1:], values[2:])]
-    mean = Carried(0)
+        triples = zip(values, values[1:], values[2:])
+        terms = [(last - middle) - (middle - first) for first, middle, last in triples]
+        triples = zip(doubles, doubles[1:], doubles[2:])
+        computed = [(last - middle) - (middle - first) for first, middle, last in triples]
+    mean, rest = mean_in_two_parts(terms, computed)
     squares = Carried(0)
-    for n, term in enumerate(terms):
-        delta = term - mean
-        mean = mean + delta / (n + 1)
-        squares = squares + delta * (term - mean)
+    for term in terms:
+        difference = (term - mean) - rest
+        squares = squares + difference * difference
     return squares / len(terms)
 
 
@@ -157,9 +161,9 @@ def activity(out, series, xs):
         "hjorthActivity_cast _",
         exact,
         roundings,
-        "each running mean is a double, and so is the exact result of each of the library's other operations"
+        "each part of the mean is a double, and so is the exact result of each of the library's other operations"
         if roundings == 0
-        else "the library takes the variance by a running mean; the rounding of each of its operations, "
+        else "the library takes the variance about a mean in two parts; the rounding of each of its operations, "
         f"carried through them from the exact values, moves the result by at most {roundings} times its "
         "rounding",
     )
@@ -182,9 +186,9 @@ def mobility(out, series, xs):
         "(mobilityRatio_cast _)",
         ratio.exact,
         moved + 1,
-        "the library takes each variance by a running mean; the rounding of each of its operations, carried "
-        f"through them from the exact values, moves the ratio of the variances by at most {moved} times its "
-        "rounding, and its square root by no more; the square root, which is correctly rounded",
+        "the library takes each variance about a mean in two parts; the rounding of each of its operations, "
+        f"carried through them from the exact values, moves the ratio of the variances by at most {moved} times "
+        "its rounding, and its square root by no more; the square root, which is correctly rounded",
         True,
     )
     return ratio.exact
@@ -214,8 +218,8 @@ def complexity(out, series, xs):
         "",
         square,
         moved,
-        "the library takes each variance by a running mean and multiplies the square roots of two ratios of "
-        "variances; the rounding of each of its operations, carried through them from the exact values, "
+        "the library takes each variance about a mean in two parts and multiplies the square roots of two ratios "
+        "of variances; the rounding of each of its operations, carried through them from the exact values, "
         f"the two square roots and the product move the result by at most {moved} times its rounding",
         True,
         within="hjorthComplexity_within_of_rat",
@@ -255,12 +259,12 @@ def main():
     with out.varying("threshold"):
         xs = doubles[NEAR_CONSTANT]
         carried = variance_as_the_library(scaled(xs), 0)
-        assert carried.bound == 0 and carried.exact == 3 * HALF_UNIT**2
+        assert carried.bound == 0 and carried.exact == 3 * (UNIT / 4) ** 2
         squares = (mobility(out, NEAR_CONSTANT, xs), complexity(out, NEAR_CONSTANT, xs))
         assert squares[0] > 0 and squares[1] > 0
         xs = doubles[NEAR_RAMP]
         carried = variance_as_the_library(scaled(xs), 1)
-        assert carried.bound == 0 and carried.exact == 2 * HALF_UNIT**2
+        assert carried.bound == 0 and carried.exact == 2 * UNIT**2
         square = complexity(out, NEAR_RAMP, xs)
         assert square > 0
 

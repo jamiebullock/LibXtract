@@ -311,15 +311,18 @@ class Carried:
         return Carried.of(other) - self
 
 
-def mean_in_two_parts(values):
-    """The two parts of the mean of exact doubles as the library takes it:
-    a double from the offsets of the values to the first, which is known
-    exactly as the library computes it, and the mean of the differences of
-    the values from that double. A value less the first part, less the
-    second, is the value less the mean, whatever double the first part is,
-    so the rounding of the first part moves no difference from the mean."""
-    assert all(value.bound == 0 and is_double(value.exact) for value in values)
-    doubles = [float(value.exact) for value in values]
+def mean_in_two_parts(values, doubles=None):
+    """The two parts of the mean of values as the library takes it: a double
+    from the offsets of the values to the first, which is known exactly as
+    the library computes it, and the mean of the differences of the values
+    from that double. `doubles` holds the values as the library computes
+    them, and may be left out where the values are exact doubles. A value
+    less the first part, less the second, is the value less the mean,
+    whatever double the first part is, so the rounding of the first part
+    moves no difference from the mean."""
+    if doubles is None:
+        assert all(value.bound == 0 and is_double(value.exact) for value in values)
+        doubles = [float(value.exact) for value in values]
     offsets = 0.0
     for double in doubles[1:]:
         offsets += double - doubles[0]
