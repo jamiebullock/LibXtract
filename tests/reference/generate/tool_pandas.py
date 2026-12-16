@@ -63,7 +63,8 @@ def main():
         mean = series.mean()
         variance = series.var()
         out.add("mean", name, mean, "pd.Series(x).mean()")
-        out.add("variance", name, variance, "pd.Series(x).var()", arguments={"mean": mean})
+        out.add("variance", name, variance, "pd.Series(x).var()",
+                *tools.about_the_mean_tolerance("pandas", "variance", x, variance))
         out.add("standard_deviation", None, series.std(), f"pd.Series(x).std(), x the series {name}",
                 arguments={"variance": variance})
         out.add("median", name, series.median(), "pd.Series(x).median()")

@@ -12,7 +12,6 @@
       "feature": "skewness",
       "data": "white_noise_1024",
       "arguments": {
-        "mean": -0.00027122663068754283,
         "standard_deviation": 1.0220092711058932
       },
       "expected": [
@@ -20,7 +19,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "SciPy's value is 8.5e-16 from the exact skewness of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "scipy.stats.skew(x, bias=True)"
     },
@@ -28,7 +27,6 @@
       "feature": "kurtosis",
       "data": "white_noise_1024",
       "arguments": {
-        "mean": -0.00027122663068754283,
         "standard_deviation": 1.0220092711058932
       },
       "expected": [
@@ -36,7 +34,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "SciPy's value is 6.3e-15 from the exact kurtosis of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "scipy.stats.kurtosis(x, fisher=True, bias=True)"
     },
@@ -2147,7 +2145,6 @@
       "feature": "skewness",
       "data": "autoregressive_1024",
       "arguments": {
-        "mean": -0.45057602744988473,
         "standard_deviation": 2.412359473036191
       },
       "expected": [
@@ -2155,7 +2152,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "SciPy's value is 1.7e-15 from the exact skewness of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "scipy.stats.skew(x, bias=True)"
     },
@@ -2163,7 +2160,6 @@
       "feature": "kurtosis",
       "data": "autoregressive_1024",
       "arguments": {
-        "mean": -0.45057602744988473,
         "standard_deviation": 2.412359473036191
       },
       "expected": [
@@ -2171,7 +2167,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "SciPy's value is 3.3e-15 from the exact kurtosis of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "scipy.stats.kurtosis(x, fisher=True, bias=True)"
     },
@@ -4282,7 +4278,6 @@
       "feature": "skewness",
       "data": "sines_on_and_between_bins_1024",
       "arguments": {
-        "mean": 8.091535037942077e-05,
         "standard_deviation": 0.8132957187559671
       },
       "expected": [
@@ -4290,7 +4285,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "SciPy's value is 2.4e-13 from the exact skewness of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "scipy.stats.skew(x, bias=True)"
     },
@@ -4298,7 +4293,6 @@
       "feature": "kurtosis",
       "data": "sines_on_and_between_bins_1024",
       "arguments": {
-        "mean": 8.091535037942077e-05,
         "standard_deviation": 0.8132957187559671
       },
       "expected": [
@@ -4306,7 +4300,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "SciPy's value is 3.9e-16 from the exact kurtosis of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "scipy.stats.kurtosis(x, fisher=True, bias=True)"
     },
@@ -6417,7 +6411,6 @@
       "feature": "skewness",
       "data": "harmonic_tone_1024",
       "arguments": {
-        "mean": 0.022698034250896587,
         "standard_deviation": 0.8838626851505454
       },
       "expected": [
@@ -6425,7 +6418,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "SciPy's value is 4.8e-15 from the exact skewness of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "scipy.stats.skew(x, bias=True)"
     },
@@ -6433,7 +6426,6 @@
       "feature": "kurtosis",
       "data": "harmonic_tone_1024",
       "arguments": {
-        "mean": 0.022698034250896587,
         "standard_deviation": 0.8838626851505454
       },
       "expected": [
@@ -6441,7 +6433,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "SciPy's value is 2.5e-17 from the exact kurtosis of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "scipy.stats.kurtosis(x, fisher=True, bias=True)"
     },
@@ -8552,7 +8544,6 @@
       "feature": "skewness",
       "data": "noisy_step_1024",
       "arguments": {
-        "mean": 0.6074710807317922,
         "standard_deviation": 0.49115941009635383
       },
       "expected": [
@@ -8560,7 +8551,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "SciPy's value is 2.0e-16 from the exact skewness of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "scipy.stats.skew(x, bias=True)"
     },
@@ -8568,7 +8559,6 @@
       "feature": "kurtosis",
       "data": "noisy_step_1024",
       "arguments": {
-        "mean": 0.6074710807317922,
         "standard_deviation": 0.49115941009635383
       },
       "expected": [
@@ -8576,7 +8566,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "SciPy's value is 3.6e-17 from the exact kurtosis of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "scipy.stats.kurtosis(x, fisher=True, bias=True)"
     },
@@ -10687,7 +10677,6 @@
       "feature": "skewness",
       "data": "noisy_spike_1024",
       "arguments": {
-        "mean": 0.000962418595915771,
         "standard_deviation": 0.03247496236234606
       },
       "expected": [
@@ -10695,7 +10684,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "SciPy's value is 3.9e-17 from the exact skewness of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "scipy.stats.skew(x, bias=True)"
     },
@@ -10703,7 +10692,6 @@
       "feature": "kurtosis",
       "data": "noisy_spike_1024",
       "arguments": {
-        "mean": 0.000962418595915771,
         "standard_deviation": 0.03247496236234606
       },
       "expected": [
@@ -10711,7 +10699,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "SciPy's value is 2.0e-16 from the exact kurtosis of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "scipy.stats.kurtosis(x, fisher=True, bias=True)"
     },
@@ -12822,15 +12810,14 @@
       "feature": "skewness",
       "data": "noise_on_an_offset_of_1e7_1024",
       "arguments": {
-        "mean": 10000000.032000344,
         "standard_deviation": 1.031738393983079
       },
       "expected": [
         -0.008115414449577784
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 1e-06,
+        "reason": "SciPy's value is 5.0e-07 from the exact skewness of the series, computed in decimal arithmetic to 60 digits: the noise on an offset of 1e7 has deviations from its mean 1e7 times smaller than its values"
       },
       "call": "scipy.stats.skew(x, bias=True)"
     },
@@ -12838,15 +12825,14 @@
       "feature": "kurtosis",
       "data": "noise_on_an_offset_of_1e7_1024",
       "arguments": {
-        "mean": 10000000.032000344,
         "standard_deviation": 1.031738393983079
       },
       "expected": [
         0.11342313565718021
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 1e-09,
+        "reason": "SciPy's value is 3.8e-10 from the exact kurtosis of the series, computed in decimal arithmetic to 60 digits: the noise on an offset of 1e7 has deviations from its mean 1e7 times smaller than its values"
       },
       "call": "scipy.stats.kurtosis(x, fisher=True, bias=True)"
     },
@@ -14957,7 +14943,6 @@
       "feature": "skewness",
       "data": "noisy_ramp_1024",
       "arguments": {
-        "mean": 0.9948243483750289,
         "standard_deviation": 1.1605875399495864
       },
       "expected": [
@@ -14965,7 +14950,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "SciPy's value is 7.0e-15 from the exact skewness of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "scipy.stats.skew(x, bias=True)"
     },
@@ -14973,7 +14958,6 @@
       "feature": "kurtosis",
       "data": "noisy_ramp_1024",
       "arguments": {
-        "mean": 0.9948243483750289,
         "standard_deviation": 1.1605875399495864
       },
       "expected": [
@@ -14981,7 +14965,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "SciPy's value is 3.7e-16 from the exact kurtosis of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "scipy.stats.kurtosis(x, fisher=True, bias=True)"
     },
@@ -17092,7 +17076,6 @@
       "feature": "skewness",
       "data": "noisy_envelope_1024",
       "arguments": {
-        "mean": 0.2429422538456898,
         "standard_deviation": 0.26870547098657493
       },
       "expected": [
@@ -17100,7 +17083,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "SciPy's value is 2.3e-16 from the exact skewness of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "scipy.stats.skew(x, bias=True)"
     },
@@ -17108,7 +17091,6 @@
       "feature": "kurtosis",
       "data": "noisy_envelope_1024",
       "arguments": {
-        "mean": 0.2429422538456898,
         "standard_deviation": 0.26870547098657493
       },
       "expected": [
@@ -17116,7 +17098,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "SciPy's value is 1.4e-15 from the exact kurtosis of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "scipy.stats.kurtosis(x, fisher=True, bias=True)"
     },

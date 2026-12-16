@@ -129,7 +129,7 @@ def movingAverage (xs : List α) (width : ℕ) : List α :=
 
 /-- The variance of each window of the width given, about the mean of that window. -/
 def movingVariance (xs : List α) (width : ℕ) : List α :=
-  (windows width xs).map fun window => variance window (mean window)
+  (windows width xs).map variance
 
 end Field
 
@@ -211,7 +211,7 @@ theorem movingAverage_cast (xs : List ℚ) (width : ℕ) :
 
 /-- The variance of each window about its mean, over the windows in order. -/
 def variancesInOrder (xs : List ℚ) (width : ℕ) : List ℚ :=
-  (windowsInOrder width xs).map fun window => variance window (mean window)
+  (windowsInOrder width xs).map variance
 
 theorem movingVariance_cast (xs : List ℚ) (width : ℕ) :
     movingVariance (xs.map (↑) : List ℝ) width = (variancesInOrder xs width).map (↑) := by
@@ -220,7 +220,7 @@ theorem movingVariance_cast (xs : List ℚ) (width : ℕ) :
   apply List.map_congr_left
   intro window _
   simp only [Function.comp_apply]
-  rw [mean_cast, variance_cast]
+  rw [variance_cast]
 
 theorem movingStandardDeviation_cast (xs : List ℚ) (width : ℕ) :
     movingStandardDeviation (xs.map (↑) : List ℝ) width =
@@ -368,7 +368,7 @@ theorem movingVariance_offset (xs : List ℝ) (c : ℝ) {width : ℕ} (h : 0 < w
   apply List.map_congr_left
   intro window hwindow
   simp only [Function.comp_apply]
-  rw [mean_offset window c (ne_nil_of_mem_windows h hwindow), variance_offset]
+  rw [variance_offset window c (ne_nil_of_mem_windows h hwindow)]
 
 /-- `sign`: unchanged. -/
 theorem movingVariance_neg (xs : List ℝ) (width : ℕ) :
@@ -378,7 +378,7 @@ theorem movingVariance_neg (xs : List ℝ) (width : ℕ) :
   apply List.map_congr_left
   intro window _
   simp only [Function.comp_apply]
-  rw [mean_neg, variance_neg]
+  rw [variance_neg]
 
 /-- `reversal`: reversed. -/
 theorem movingVariance_reverse (xs : List ℝ) (width : ℕ) :
@@ -389,7 +389,7 @@ theorem movingVariance_reverse (xs : List ℝ) (width : ℕ) :
   apply List.map_congr_left
   intro window _
   simp only [Function.comp_apply]
-  rw [mean_reverse, variance_reverse]
+  rw [variance_reverse]
 
 /-- `offset`: unchanged. -/
 theorem movingStandardDeviation_offset (xs : List ℝ) (c : ℝ) {width : ℕ} (h : 0 < width) :
@@ -435,7 +435,7 @@ theorem movingVariance_level (xs : List ℝ) (width : ℕ) (level : ℝ) :
   apply List.map_congr_left
   intro window _
   simp only [Function.comp_apply]
-  rw [mean_level, variance_level]
+  rw [variance_level]
 
 /-- `level`: unit. -/
 theorem movingStandardDeviation_level (xs : List ℝ) (width : ℕ) {level : ℝ} (h : 0 < level) :

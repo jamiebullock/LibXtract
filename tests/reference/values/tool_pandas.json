@@ -23,15 +23,12 @@
     {
       "feature": "variance",
       "data": "white_noise_1024",
-      "arguments": {
-        "mean": -0.00027122663068754283
-      },
       "expected": [
         1.045523969728087
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "pandas's value is 1.4e-16 from the exact variance of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "pd.Series(x).var()"
     },
@@ -26974,15 +26971,12 @@
     {
       "feature": "variance",
       "data": "autoregressive_1024",
-      "arguments": {
-        "mean": -0.45057602744988473
-      },
       "expected": [
         5.825166866665676
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "pandas's value is 4.8e-17 from the exact variance of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "pd.Series(x).var()"
     },
@@ -53925,15 +53919,12 @@
     {
       "feature": "variance",
       "data": "sines_on_and_between_bins_1024",
-      "arguments": {
-        "mean": 8.091535037942077e-05
-      },
       "expected": [
         0.6620965047647193
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "pandas's value is 1.4e-16 from the exact variance of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "pd.Series(x).var()"
     },
@@ -80876,15 +80867,12 @@
     {
       "feature": "variance",
       "data": "harmonic_tone_1024",
-      "arguments": {
-        "mean": 0.022698034250896587
-      },
       "expected": [
         0.7819768955135572
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "pandas's value is 5.5e-17 from the exact variance of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "pd.Series(x).var()"
     },
@@ -107827,15 +107815,12 @@
     {
       "feature": "variance",
       "data": "noisy_step_1024",
-      "arguments": {
-        "mean": 0.6074710807317922
-      },
       "expected": [
         0.24147337997382898
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "pandas's value is 9.9e-17 from the exact variance of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "pd.Series(x).var()"
     },
@@ -134778,15 +134763,12 @@
     {
       "feature": "variance",
       "data": "noisy_spike_1024",
-      "arguments": {
-        "mean": 0.000962418595915771
-      },
       "expected": [
         0.0010556540926356327
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "pandas's value is 7.1e-17 from the exact variance of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "pd.Series(x).var()"
     },
@@ -161729,15 +161711,12 @@
     {
       "feature": "variance",
       "data": "noise_on_an_offset_of_1e7_1024",
-      "arguments": {
-        "mean": 10000000.032000344
-      },
       "expected": [
         1.0655246650494958
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "pandas's value is 1.4e-16 from the exact variance of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "pd.Series(x).var()"
     },
@@ -188680,15 +188659,12 @@
     {
       "feature": "variance",
       "data": "noisy_ramp_1024",
-      "arguments": {
-        "mean": 0.9948243483750289
-      },
       "expected": [
         1.3482801176886632
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "pandas's value is 1.3e-16 from the exact variance of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "pd.Series(x).var()"
     },
@@ -215631,15 +215607,12 @@
     {
       "feature": "variance",
       "data": "noisy_envelope_1024",
-      "arguments": {
-        "mean": 0.2429422538456898
-      },
       "expected": [
         0.07227320944421493
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "pandas's value is 4.7e-17 from the exact variance of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "pd.Series(x).var()"
     },

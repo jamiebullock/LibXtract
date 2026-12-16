@@ -1109,8 +1109,7 @@ UTEST(scalar, variance_of_2_4_6)
      *                 = (4 + 0 + 4) / 2 = 4.0 */
     double result = 0.0;
     double data[] = {2.0, 4.0, 6.0};
-    double mean = 4.0;
-    xtract_variance(NULL, data, 3, &mean, &result);
+    xtract_variance(NULL, data, 3, NULL, &result);
     CHECK_REL(result, 4.0, EPSILON);
 }
 
@@ -1118,8 +1117,7 @@ UTEST(scalar, variance_of_constant_array)
 {
     double result = 0.0;
     double data[] = {5.0, 5.0, 5.0, 5.0};
-    double mean = 5.0;
-    xtract_variance(NULL, data, 4, &mean, &result);
+    xtract_variance(NULL, data, 4, NULL, &result);
     CHECK_NEAR(result, 0.0, EPSILON);
 }
 
@@ -1129,8 +1127,7 @@ UTEST(scalar, variance_of_1_to_5)
      *                 = (4 + 1 + 0 + 1 + 4) / 4 = 10/4 = 2.5 */
     double result = 0.0;
     double data[] = {1.0, 2.0, 3.0, 4.0, 5.0};
-    double mean = 3.0;
-    xtract_variance(NULL, data, 5, &mean, &result);
+    xtract_variance(NULL, data, 5, NULL, &result);
     CHECK_REL(result, 2.5, EPSILON);
 }
 
@@ -1159,8 +1156,7 @@ UTEST(scalar, average_deviation_of_1_to_5)
      *         = (2 + 1 + 0 + 1 + 2) / 5 = 6/5 = 1.2 */
     double result = 0.0;
     double data[] = {1.0, 2.0, 3.0, 4.0, 5.0};
-    double mean = 3.0;
-    xtract_average_deviation(NULL, data, 5, &mean, &result);
+    xtract_average_deviation(NULL, data, 5, NULL, &result);
     CHECK_REL(result, 1.2, EPSILON);
 }
 
@@ -1168,8 +1164,7 @@ UTEST(scalar, average_deviation_of_constant_array)
 {
     double result = 0.0;
     double data[] = {3.0, 3.0, 3.0};
-    double mean = 3.0;
-    xtract_average_deviation(NULL, data, 3, &mean, &result);
+    xtract_average_deviation(NULL, data, 3, NULL, &result);
     CHECK_NEAR(result, 0.0, EPSILON);
 }
 
@@ -1179,8 +1174,8 @@ UTEST(scalar, skewness_of_symmetric_data)
     double result = 0.0;
     double data[] = {1.0, 2.0, 3.0, 4.0, 5.0};
     /* mean=3, stddev=sqrt(2.5) */
-    double argv[] = {3.0, sqrt(2.5)};
-    xtract_skewness(NULL, data, 5, argv, &result);
+    double stddev = sqrt(2.5);
+    xtract_skewness(NULL, data, 5, &stddev, &result);
     CHECK_NEAR(result, 0.0, 1e-9);
 }
 
@@ -1194,8 +1189,7 @@ UTEST(scalar, skewness_of_positively_skewed_data)
     double var_sum = 4.0 * (1.0 - mean) * (1.0 - mean) + (10.0 - mean) * (10.0 - mean);
     double variance = var_sum / 4.0;
     double stddev = sqrt(variance);
-    double argv[] = {mean, stddev};
-    xtract_skewness(NULL, data, 5, argv, &result);
+    xtract_skewness(NULL, data, 5, &stddev, &result);
     ASSERT_GT(result, 0.0);
 }
 
@@ -1205,8 +1199,8 @@ UTEST(scalar, kurtosis_of_uniform_like_data)
      * [1,2,3,4,5] is uniform-like, so kurtosis should be negative. */
     double result = 0.0;
     double data[] = {1.0, 2.0, 3.0, 4.0, 5.0};
-    double argv[] = {3.0, sqrt(2.5)};
-    xtract_kurtosis(NULL, data, 5, argv, &result);
+    double stddev = sqrt(2.5);
+    xtract_kurtosis(NULL, data, 5, &stddev, &result);
     ASSERT_LT(result, 0.0);
 }
 
@@ -1220,43 +1214,41 @@ UTEST(scalar, kurtosis_of_peaked_data)
      * excess = 2.08 - 3 = -0.92 (platykurtic because N is small) */
     double result = 0.0;
     double data[] = {0.0, 0.0, 10.0, 0.0, 0.0};
-    double mean = 2.0;
     double stddev = sqrt(20.0);
-    double argv[] = {mean, stddev};
-    xtract_kurtosis(NULL, data, 5, argv, &result);
+    xtract_kurtosis(NULL, data, 5, &stddev, &result);
     CHECK_REL(result, -0.92, 0.01);
 }
 
 UTEST(scalar, skewness_and_kurtosis_of_a_zero_deviation_have_no_result)
 {
     double data[] = {2.0, 2.0, 2.0};
-    double argv[] = {2.0, 0.0};
+    double deviation = 0.0;
     double result = 1.0;
 
-    ASSERT_EQ(xtract_skewness(NULL, data, 3, argv, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_skewness(NULL, data, 3, &deviation, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
     result = 1.0;
-    ASSERT_EQ(xtract_kurtosis(NULL, data, 3, argv, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_kurtosis(NULL, data, 3, &deviation, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
 }
 
 UTEST(scalar, skewness_and_kurtosis_reject_a_negative_or_nan_deviation)
 {
     double data[] = {1.0, 1.0, 1.0, 1.0, 10.0};
-    double negative[] = {2.8, -sqrt(16.2)};
-    double nan[] = {2.8, NAN};
+    double negative = -sqrt(16.2);
+    double nan = NAN;
     double result = 1.0;
 
-    ASSERT_EQ(xtract_skewness(NULL, data, 5, negative, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(xtract_skewness(NULL, data, 5, &negative, &result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result, 0.0);
     result = 1.0;
-    ASSERT_EQ(xtract_skewness(NULL, data, 5, nan, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(xtract_skewness(NULL, data, 5, &nan, &result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result, 0.0);
     result = 1.0;
-    ASSERT_EQ(xtract_kurtosis(NULL, data, 5, negative, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(xtract_kurtosis(NULL, data, 5, &negative, &result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result, 0.0);
     result = 1.0;
-    ASSERT_EQ(xtract_kurtosis(NULL, data, 5, nan, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(xtract_kurtosis(NULL, data, 5, &nan, &result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result, 0.0);
 }
 
@@ -1864,6 +1856,70 @@ UTEST(mean_in_two_parts, the_first_part_is_near_the_mean_when_the_first_element_
 
     xtract_mean_in_two_parts(series, 4, &mean, &rest);
     ASSERT_EQ(mean, 0x1p58);
+}
+
+/* The three offsets from the first element add up to 3 * 2^1023, which is
+ * more than a double holds */
+UTEST(mean_in_two_parts, offsets_whose_sum_overflows_still_give_the_mean)
+{
+    const double series[] = {-0x1p1023, 0.0, 0.0, 0.0};
+    double mean = -1.0, rest = -1.0;
+
+    xtract_mean_in_two_parts(series, 4, &mean, &rest);
+    ASSERT_EQ(mean, -0x1p1021);
+    ASSERT_EQ(rest, 0.0);
+}
+
+/* The mean is -2^1023 / 3, which no double holds: the first part is the
+ * double below it, and the second is the third of 2^970 that it is below by */
+UTEST(mean_in_two_parts, offsets_whose_sum_overflows_still_give_a_second_part)
+{
+    const double series[] = {-0x1p1023, 0.0, 0.0};
+    double mean = -1.0, rest = -1.0;
+
+    xtract_mean_in_two_parts(series, 3, &mean, &rest);
+    ASSERT_EQ(mean, -0x1.5555555555556p1021);
+    ASSERT_EQ(rest, 0x1.5555555555555p968);
+}
+
+/* The mean is a third of 2^-1000. The first part is 0, and the second keeps
+ * every bit of the mean */
+UTEST(mean_in_two_parts, an_element_far_smaller_than_the_rest_keeps_its_bits_when_the_offsets_overflow)
+{
+    const double series[] = {-0x1p1023, 0x1p1023, 0x1p-1000};
+    double mean = -1.0, rest = -1.0;
+
+    xtract_mean_in_two_parts(series, 3, &mean, &rest);
+    ASSERT_EQ(mean, 0.0);
+    ASSERT_EQ(rest, 0x1.5555555555555p-1002);
+}
+
+/* Fifteen offsets of twice DBL_MAX: the mean is DBL_MAX less an eighth of
+ * it */
+UTEST(mean_in_two_parts, elements_at_both_ends_of_the_range_give_their_mean)
+{
+    double series[16];
+    double mean = -1.0, rest = -1.0;
+    int n;
+
+    series[0] = -DBL_MAX;
+    for (n = 1; n < 16; n++)
+        series[n] = DBL_MAX;
+    xtract_mean_in_two_parts(series, 16, &mean, &rest);
+    CHECK_REL(mean + rest, 0.875 * DBL_MAX, 2.0 * DBL_EPSILON);
+}
+
+/* The offsets from the first element add up to -1.5 * 2^1023. The mean is
+ * -2^1021, and the first three differences from it add up to 2.25 * 2^1023,
+ * which is more than a double holds */
+UTEST(mean_in_two_parts, differences_whose_sum_overflows_still_give_the_mean)
+{
+    const double series[] = {0.0, 0x1p1023, 0x1p1022, -0x1p1023, -0x1p1023, -0x1p1023};
+    double mean = -1.0, rest = -1.0;
+
+    xtract_mean_in_two_parts(series, 6, &mean, &rest);
+    ASSERT_EQ(mean, -0x1p1021);
+    ASSERT_EQ(rest, 0.0);
 }
 
 UTEST(scalar, mean_return_value)
@@ -4023,28 +4079,86 @@ UTEST(scalar, peak_below_threshold)
         ASSERT_EQ(result, 0.0);                   \
     } while (0)
 
-UTEST(scalar, statistics_reject_too_few_elements_and_a_null_argv)
+UTEST(scalar, statistics_reject_too_few_elements_and_a_deviation_that_is_not_given)
 {
     double data[2] = {1.0, 3.0};
-    double moments[2] = {2.0, 1.0};
+    double deviation = 1.0;
     double result;
 
     ASSERT_REJECTED(xtract_mean(NULL, data, 0, NULL, &result));
-    ASSERT_REJECTED(xtract_variance(NULL, data, 1, moments, &result));
-    ASSERT_REJECTED(xtract_variance(NULL, data, 2, NULL, &result));
-    ASSERT_REJECTED(xtract_average_deviation(NULL, data, 0, moments, &result));
-    ASSERT_REJECTED(xtract_average_deviation(NULL, data, 2, NULL, &result));
-    ASSERT_REJECTED(xtract_skewness(NULL, data, 0, moments, &result));
+    ASSERT_REJECTED(xtract_variance(NULL, data, 1, NULL, &result));
+    ASSERT_REJECTED(xtract_average_deviation(NULL, data, 0, NULL, &result));
+    ASSERT_REJECTED(xtract_skewness(NULL, data, 0, &deviation, &result));
     ASSERT_REJECTED(xtract_skewness(NULL, data, 2, NULL, &result));
-    ASSERT_REJECTED(xtract_kurtosis(NULL, data, 0, moments, &result));
+    ASSERT_REJECTED(xtract_kurtosis(NULL, data, 0, &deviation, &result));
     ASSERT_REJECTED(xtract_kurtosis(NULL, data, 2, NULL, &result));
 
     ASSERT_EQ(xtract_mean(NULL, data, 1, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 1.0, EPSILON);
-    ASSERT_EQ(xtract_variance(NULL, data, 2, moments, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_variance(NULL, data, 2, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 2.0, EPSILON);
-    ASSERT_EQ(xtract_average_deviation(NULL, data, 1, moments, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_average_deviation(NULL, data, 2, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 1.0, EPSILON);
+    ASSERT_EQ(xtract_average_deviation(NULL, data, 1, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
+    ASSERT_EQ(xtract_skewness(NULL, data, 1, &deviation, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
+    ASSERT_EQ(xtract_kurtosis(NULL, data, 1, &deviation, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, -3.0);
+}
+
+/* Seven whole numbers above 2^50 whose mean, 2^50 + 22 / 7, is not a double.
+ * Their differences from it are the sevenths -1, -15, 6, -15, 13, -8 and 20 */
+static const double FAR_FROM_ZERO[7] = {0x1p50 + 3.0, 0x1p50 + 1.0, 0x1p50 + 4.0, 0x1p50 + 1.0, 0x1p50 + 5.0, 0x1p50 + 2.0, 0x1p50 + 6.0};
+
+UTEST(scalar, variance_of_a_series_far_from_zero_is_that_of_its_differences_from_the_mean)
+{
+    double result;
+
+    ASSERT_EQ(xtract_variance(NULL, FAR_FROM_ZERO, 7, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 80.0 / 21.0, 4.0 * DBL_EPSILON);
+}
+
+UTEST(scalar, average_deviation_of_a_series_far_from_zero_is_that_of_its_differences_from_the_mean)
+{
+    double result;
+
+    ASSERT_EQ(xtract_average_deviation(NULL, FAR_FROM_ZERO, 7, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 78.0 / 49.0, 4.0 * DBL_EPSILON);
+}
+
+UTEST(scalar, skewness_of_a_series_far_from_zero_is_that_of_its_differences_from_the_mean)
+{
+    const double deviation = 2.0;
+    double result;
+
+    ASSERT_EQ(xtract_skewness(NULL, FAR_FROM_ZERO, 7, &deviation, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 225.0 / 1372.0, 16.0 * DBL_EPSILON);
+}
+
+UTEST(scalar, kurtosis_of_a_series_far_from_zero_is_that_of_its_differences_from_the_mean)
+{
+    const double deviation = 2.0;
+    double result;
+
+    ASSERT_EQ(xtract_kurtosis(NULL, FAR_FROM_ZERO, 7, &deviation, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, -18269.0 / 9604.0, 16.0 * DBL_EPSILON);
+}
+
+/* The mean is -2^1021, and the differences from it are -3 and 1, 1, 1 times
+ * 2^1021 */
+UTEST(scalar, average_deviation_skewness_and_kurtosis_are_found_when_the_offsets_from_the_first_element_overflow)
+{
+    const double data[] = {-0x1p1023, 0.0, 0.0, 0.0};
+    const double deviation = 0x1p1021;
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_average_deviation(NULL, data, 4, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0x1.8p1021);
+    ASSERT_EQ(xtract_skewness(NULL, data, 4, &deviation, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, -6.0);
+    ASSERT_EQ(xtract_kurtosis(NULL, data, 4, &deviation, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 18.0);
 }
 
 UTEST(scalar, standard_deviation_rejects_a_negative_variance_and_a_null_argv)

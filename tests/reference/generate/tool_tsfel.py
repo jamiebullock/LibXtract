@@ -40,8 +40,9 @@ def main():
     rate = stored.SAMPLE_RATE
     for name in stored.SYNTHETIC:
         x = tools.series(name)
-        out.add("average_deviation", name, tsfel.mean_abs_deviation(x), "tsfel.mean_abs_deviation(x)",
-                arguments={"mean": np.mean(x)})
+        deviation = tsfel.mean_abs_deviation(x)
+        out.add("average_deviation", name, deviation, "tsfel.mean_abs_deviation(x)",
+                *tools.about_the_mean_tolerance("tsfel", "average_deviation", x, deviation))
         out.add("median_absolute_deviation", name, tsfel.median_abs_deviation(x), "tsfel.median_abs_deviation(x)",
                 arguments={"median": np.median(x)})
         out.add("rms_amplitude", name, tsfel.rms(x), "tsfel.rms(x)")

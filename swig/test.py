@@ -59,12 +59,16 @@ mean = xtract.xtract_mean(None, a,len,None)[1]
 
 print('The mean of ' + ', '.join(temp) + ' is: %.2f' % mean)
 
-argv = xtract.doubleArray(1)
-argv[0] = mean
-
-variance = xtract.xtract_variance(None, a, len, argv)[1]
+variance = xtract.xtract_variance(None, a, len, None)[1]
 
 print('The variance is %.2f' % variance)
+
+argv = xtract.doubleArray(1)
+argv[0] = variance
+
+deviation = xtract.xtract_standard_deviation(None, a, len, argv)[1]
+
+print('The standard deviation is %.2f' % deviation)
 
 print('Computing spectrum...')
 

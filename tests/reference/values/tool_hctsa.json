@@ -12,7 +12,6 @@
       "feature": "skewness",
       "data": "white_noise_1024",
       "arguments": {
-        "mean": -0.00027122663068753546,
         "standard_deviation": 1.0220092711058935
       },
       "expected": [
@@ -20,7 +19,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "hctsa's value is 7.6e-16 from the exact skewness of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "DN_Moments(x, 3, true)"
     },
@@ -200,7 +199,6 @@
       "feature": "skewness",
       "data": "autoregressive_1024",
       "arguments": {
-        "mean": -0.45057602744988473,
         "standard_deviation": 2.4123594730361915
       },
       "expected": [
@@ -208,7 +206,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "hctsa's value is 2.3e-15 from the exact skewness of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "DN_Moments(x, 3, true)"
     },
@@ -388,7 +386,6 @@
       "feature": "skewness",
       "data": "sines_on_and_between_bins_1024",
       "arguments": {
-        "mean": 8.091535037942234e-05,
         "standard_deviation": 0.8132957187559671
       },
       "expected": [
@@ -396,7 +393,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "hctsa's value is 2.6e-13 from the exact skewness of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "DN_Moments(x, 3, true)"
     },
@@ -576,7 +573,6 @@
       "feature": "skewness",
       "data": "harmonic_tone_1024",
       "arguments": {
-        "mean": 0.022698034250896566,
         "standard_deviation": 0.8838626851505454
       },
       "expected": [
@@ -584,7 +580,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "hctsa's value is 5.3e-15 from the exact skewness of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "DN_Moments(x, 3, true)"
     },
@@ -764,7 +760,6 @@
       "feature": "skewness",
       "data": "noisy_step_1024",
       "arguments": {
-        "mean": 0.6074710807317923,
         "standard_deviation": 0.49115941009635394
       },
       "expected": [
@@ -772,7 +767,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "hctsa's value is 1.6e-15 from the exact skewness of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "DN_Moments(x, 3, true)"
     },
@@ -952,7 +947,6 @@
       "feature": "skewness",
       "data": "noisy_spike_1024",
       "arguments": {
-        "mean": 0.00096241859591577,
         "standard_deviation": 0.03247496236234606
       },
       "expected": [
@@ -960,7 +954,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "hctsa's value is 2.2e-16 from the exact skewness of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "DN_Moments(x, 3, true)"
     },
@@ -1140,15 +1134,14 @@
       "feature": "skewness",
       "data": "noise_on_an_offset_of_1e7_1024",
       "arguments": {
-        "mean": 10000000.032000348,
         "standard_deviation": 1.031738393983079
       },
       "expected": [
         -0.008115425281655873
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 1e-06,
+        "reason": "hctsa's value is 8.4e-07 from the exact skewness of the series, computed in decimal arithmetic to 60 digits: the noise on an offset of 1e7 has deviations from its mean 1e7 times smaller than its values"
       },
       "call": "DN_Moments(x, 3, true)"
     },
@@ -1328,7 +1321,6 @@
       "feature": "skewness",
       "data": "noisy_ramp_1024",
       "arguments": {
-        "mean": 0.9948243483750289,
         "standard_deviation": 1.1605875399495864
       },
       "expected": [
@@ -1336,7 +1328,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "hctsa's value is 8.7e-15 from the exact skewness of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "DN_Moments(x, 3, true)"
     },
@@ -1516,7 +1508,6 @@
       "feature": "skewness",
       "data": "noisy_envelope_1024",
       "arguments": {
-        "mean": 0.2429422538456898,
         "standard_deviation": 0.26870547098657493
       },
       "expected": [
@@ -1524,7 +1515,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "hctsa's value is 4.9e-17 from the exact skewness of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "DN_Moments(x, 3, true)"
     },

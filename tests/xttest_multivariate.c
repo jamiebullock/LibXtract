@@ -174,6 +174,42 @@ UTEST(pearson_correlation, of_series_with_a_large_offset_is_that_of_their_deviat
     CHECK_NEAR(result, expected, 8 * DBL_EPSILON);
 }
 
+/* The first series has three offsets of 2^1023 from its first element, whose
+ * sum is more than a double holds. A correlation is the same for a series
+ * times any factor */
+static const double WIDE[] = {-0x1p1023, 0.0, 0.0, 0.0, 0.125, 0.25, 0.5, 1.0};
+static const double WIDE_OVER_2_TO_THE_1023[] = {-1.0, 0.0, 0.0, 0.0, 0.125, 0.25, 0.5, 1.0};
+
+UTEST(normalised_cross_correlation, of_a_series_whose_offsets_from_its_first_element_overflow_is_that_of_the_series_at_a_smaller_scale)
+{
+    double expected[7], result[7];
+    int n;
+
+    ASSERT_EQ(xtract_normalised_cross_correlation(NULL, WIDE_OVER_2_TO_THE_1023, 8, NULL, expected), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_normalised_cross_correlation(NULL, WIDE, 8, NULL, result), XTRACT_SUCCESS);
+    for (n = 0; n < 7; n++)
+        CHECK_NEAR(result[n], expected[n], 8 * DBL_EPSILON);
+}
+
+UTEST(pearson_correlation, of_a_series_whose_offsets_from_its_first_element_overflow_is_that_of_the_series_at_a_smaller_scale)
+{
+    double expected = -2.0, result = -2.0;
+
+    ASSERT_EQ(xtract_pearson_correlation(NULL, WIDE_OVER_2_TO_THE_1023, 8, NULL, &expected), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_pearson_correlation(NULL, WIDE, 8, NULL, &result), XTRACT_SUCCESS);
+    CHECK_NEAR(result, expected, 8 * DBL_EPSILON);
+}
+
+/* The second series is the first, one element later and at half a unit */
+UTEST(cross_correlation_lag, of_a_series_whose_offsets_from_its_first_element_overflow_is_found)
+{
+    const double data[] = {-0x1p1023, 0.0, 0.0, 0.0, 0.0, -0.5, 0.0, 0.0};
+    double result = -99.0;
+
+    ASSERT_EQ(xtract_cross_correlation_lag(xttest_context(), data, 8, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, -1.0);
+}
+
 UTEST(cross_correlation, both_reject_an_odd_or_short_input)
 {
     double data[] = {1.0, 2.0, 3.0, 4.0};
@@ -471,6 +507,21 @@ UTEST(covariance_matrix, does_not_change_when_1e12_is_added_to_a_series)
 /* The series are whole numbers above 2^50, 2^51 and 2^52, and no mean is a
  * double: each has its own part that its rounding lost. The result has one
  * element more than the matrix, which the call leaves as it was */
+/* The variance of the first series is more than a double holds, and its
+ * covariance with the second is not */
+UTEST(covariance_matrix, of_a_series_whose_offsets_from_its_first_element_overflow_is_that_of_the_series_at_a_smaller_scale)
+{
+    const ptrdiff_t channels = 2;
+    double expected[4], result[4];
+
+    ASSERT_EQ(xtract_covariance_matrix(NULL, WIDE_OVER_2_TO_THE_1023, 8, &channels, expected), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_covariance_matrix(NULL, WIDE, 8, &channels, result), XTRACT_SUCCESS);
+    ASSERT_TRUE(isinf(result[0]) && result[0] > 0.0);
+    CHECK_REL(result[1], ldexp(expected[1], 1023), 8 * DBL_EPSILON);
+    CHECK_REL(result[2], ldexp(expected[2], 1023), 8 * DBL_EPSILON);
+    CHECK_REL(result[3], expected[3], 8 * DBL_EPSILON);
+}
+
 UTEST(covariance_matrix, of_series_with_large_offsets_is_that_of_their_deviations)
 {
     const double deviations[] = {3.0, 1.0, 4.0, 1.0, 5.0, 9.0, 2.0, 6.0, 5.0, 3.0, 2.0, 7.0, 1.0, 8.0, 3.0};
@@ -503,14 +554,13 @@ UTEST(covariance_matrix, diagonal_matches_variance)
     double data[] = {1.0, 5.0, 2.0, 8.0, 3.0, 7.0, 0.5, 0.25, 4.0, 1.0};
     ptrdiff_t channels = 2;
     double result[4] = {0};
-    double mean = 0.0, variance = 0.0;
+    double variance = 0.0;
     int i;
 
     ASSERT_EQ(xtract_covariance_matrix(NULL, data, 10, &channels, result), XTRACT_SUCCESS);
     for (i = 0; i < 2; i++)
     {
-        ASSERT_EQ(xtract_mean(NULL, data + i * 5, 5, NULL, &mean), XTRACT_SUCCESS);
-        ASSERT_EQ(xtract_variance(NULL, data + i * 5, 5, &mean, &variance), XTRACT_SUCCESS);
+        ASSERT_EQ(xtract_variance(NULL, data + i * 5, 5, NULL, &variance), XTRACT_SUCCESS);
         CHECK_REL(result[i * 2 + i], variance, EPSILON);
     }
 }
@@ -1235,6 +1285,28 @@ UTEST(coherence, the_same_at_every_power_of_two_a_double_allows)
         ASSERT_EQ(result[0], expected[0]);
         ASSERT_EQ(result[1], expected[1]);
     }
+    xtract_context_delete(ctx);
+}
+
+/* The offsets of a segment's elements from its first add up to more than a
+ * double holds: each series is brought into [0.5, 1) before its segments are
+ * centred */
+UTEST(coherence, the_same_for_series_of_both_signs_at_the_top_of_the_range)
+{
+    const double data[20] = {-2.0, 0.0, -1.0, 2.0, 1.0, -2.0, -3.0, -1.0, 3.0, 0.0, -1.0, -2.0, 1.0, 0.0, 3.0, -1.0, -2.0, -3.0, 0.0, 2.0};
+    double scaled[20];
+    double expected[2] = {0};
+    double result[2] = {0};
+    ptrdiff_t L = 4;
+    xtract_context *ctx = xtract_context_new(20);
+    int n;
+
+    for (n = 0; n < 20; n++)
+        scaled[n] = ldexp(data[n], 1022);
+    ASSERT_EQ(xtract_coherence(ctx, data, 20, &L, expected), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_coherence(ctx, scaled, 20, &L, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], expected[0]);
+    ASSERT_EQ(result[1], expected[1]);
     xtract_context_delete(ctx);
 }
 

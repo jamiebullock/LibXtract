@@ -100,13 +100,10 @@
       "name": "variance",
       "title": "Variance",
       "description": "Extract the variance of an input vector",
-      "definition": "s^2 = \\frac{1}{N-1} \\sum_{n=0}^{N-1} (x_n - m)^2, \\quad m \\text{ the mean given in argv}",
+      "definition": "s^2 = \\frac{1}{N-1} \\sum_{n=0}^{N-1} (x_n - \\bar{x})^2, \\quad \\bar{x} = \\frac{1}{N} \\sum_{n=0}^{N-1} x_n",
       "validation_level": 3,
       "input": {"format": "arbitrary_series", "unit": "any", "length": "N >= 2"},
-      "argument_type": "float",
-      "arguments": [
-        {"name": "mean", "kind": "result", "accepts": "mean", "of": "input", "unit": "any"}
-      ],
+      "arguments": [],
       "invariance": {"offset": "unchanged", "sign": "unchanged", "order": "unchanged", "reversal": "unchanged"},
       "result": {"kind": "scalar", "unit": "any_squared"}
     },
@@ -127,13 +124,10 @@
       "name": "average_deviation",
       "title": "Average Deviation",
       "description": "Extract the average deviation of an input vector",
-      "definition": "\\frac{1}{N} \\sum_{n=0}^{N-1} |x_n - m|, \\quad m \\text{ the mean given in argv}",
+      "definition": "\\frac{1}{N} \\sum_{n=0}^{N-1} |x_n - \\bar{x}|, \\quad \\bar{x} = \\frac{1}{N} \\sum_{n=0}^{N-1} x_n",
       "validation_level": 3,
       "input": {"format": "arbitrary_series", "unit": "any"},
-      "argument_type": "float",
-      "arguments": [
-        {"name": "mean", "kind": "result", "accepts": "mean", "of": "input", "unit": "any"}
-      ],
+      "arguments": [],
       "invariance": {"offset": "unchanged", "sign": "unchanged", "order": "unchanged", "reversal": "unchanged"},
       "result": {"kind": "scalar", "unit": "any"}
     },
@@ -141,13 +135,12 @@
       "name": "skewness",
       "title": "Skewness",
       "description": "Extract the skewness of an input vector",
-      "definition": "\\mathrm{Skew} = \\frac{1}{N} \\sum_{n=0}^{N-1} \\left(\\frac{x_n - m}{s}\\right)^3, \\quad m, s \\text{ the mean and standard deviation given in argv}, \\; s \\ge 0; \\text{ no result when } s = 0. \\text{ It is } b_1 \\text{ when } s \\text{ divides by } N - 1, \\text{ and } g_1 \\text{ when } s \\text{ divides by } N",
+      "definition": "\\mathrm{Skew} = \\frac{1}{N} \\sum_{n=0}^{N-1} \\left(\\frac{x_n - \\bar{x}}{s}\\right)^3, \\quad \\bar{x} = \\frac{1}{N} \\sum_{n=0}^{N-1} x_n, \\quad s \\ge 0 \\text{ the standard deviation given in argv}; \\text{ no result when } s = 0. \\text{ It is } b_1 \\text{ when } s \\text{ divides by } N - 1, \\text{ and } g_1 \\text{ when } s \\text{ divides by } N",
       "sources": [{"role": "origin", "authors": ["Pearson"], "year": 1895, "title": "Contributions to the mathematical theory of evolution. II. Skew variation in homogeneous material", "venue": "Philosophical Transactions of the Royal Society of London, Series A 186", "locator": "page 348, beta 1", "permalink": "doi:10.1098/rsta.1895.0010"}, {"role": "formulation", "authors": ["Joanes", "Gill"], "year": 1998, "title": "Comparing measures of sample skewness and kurtosis", "venue": "Journal of the Royal Statistical Society: Series D (The Statistician) 47(1)", "locator": "section 2, page 184, b1", "permalink": "doi:10.1111/1467-9884.00122"}],
       "validation_level": 3,
       "input": {"format": "arbitrary_series", "unit": "any"},
       "argument_type": "float",
       "arguments": [
-        {"name": "mean", "kind": "result", "accepts": "mean", "of": "input", "unit": "any"},
         {"name": "standard_deviation", "kind": "result", "accepts": "standard_deviation", "of": "input", "unit": "any"}
       ],
       "invariance": {"offset": "unchanged", "sign": "negated", "order": "unchanged", "reversal": "unchanged"},
@@ -157,13 +150,12 @@
       "name": "kurtosis",
       "title": "Kurtosis",
       "description": "Extract the kurtosis of an input vector",
-      "definition": "\\mathrm{Kurt} = \\frac{1}{N} \\sum_{n=0}^{N-1} \\left(\\frac{x_n - m}{s}\\right)^4 - 3, \\quad m, s \\text{ the mean and standard deviation given in argv}, \\; s \\ge 0; \\text{ no result when } s = 0. \\text{ It is } b_2 \\text{ when } s \\text{ divides by } N - 1, \\text{ and } g_2 \\text{ when } s \\text{ divides by } N",
+      "definition": "\\mathrm{Kurt} = \\frac{1}{N} \\sum_{n=0}^{N-1} \\left(\\frac{x_n - \\bar{x}}{s}\\right)^4 - 3, \\quad \\bar{x} = \\frac{1}{N} \\sum_{n=0}^{N-1} x_n, \\quad s \\ge 0 \\text{ the standard deviation given in argv}; \\text{ no result when } s = 0. \\text{ It is } b_2 \\text{ when } s \\text{ divides by } N - 1, \\text{ and } g_2 \\text{ when } s \\text{ divides by } N",
       "sources": [{"role": "origin", "authors": ["Pearson"], "year": 1905, "title": "Das Fehlergesetz und seine Verallgemeinerungen durch Fechner und Pearson. A rejoinder", "venue": "Biometrika 4(1-2)", "locator": "pages 173 and 174, beta 2", "permalink": "doi:10.1093/biomet/4.1-2.169"}, {"role": "formulation", "authors": ["Joanes", "Gill"], "year": 1998, "title": "Comparing measures of sample skewness and kurtosis", "venue": "Journal of the Royal Statistical Society: Series D (The Statistician) 47(1)", "locator": "section 2, page 185, b2", "permalink": "doi:10.1111/1467-9884.00122"}],
       "validation_level": 3,
       "input": {"format": "arbitrary_series", "unit": "any"},
       "argument_type": "float",
       "arguments": [
-        {"name": "mean", "kind": "result", "accepts": "mean", "of": "input", "unit": "any"},
         {"name": "standard_deviation", "kind": "result", "accepts": "standard_deviation", "of": "input", "unit": "any"}
       ],
       "invariance": {"offset": "unchanged", "sign": "unchanged", "order": "unchanged", "reversal": "unchanged"},

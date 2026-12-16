@@ -36,13 +36,13 @@ int xtract_feature(xtract_context *ctx, const double *data, const ptrdiff_t N, c
 
 `ctx` is a context made by `xtract_context_new`, or NULL. `data` points to `N` input values, `argv` points to the arguments the feature needs, and the function writes its output to `result` and returns a status code.
 
-A feature that depends on another takes it as an argument. The variance takes the mean, the skewness takes the mean and the standard deviation, and a spectral feature takes a spectrum from `xtract_magnitude_spectrum`:
+A feature that depends on another takes it as an argument. The standard deviation takes the variance, the skewness takes the standard deviation, and a spectral feature takes a spectrum from `xtract_magnitude_spectrum`:
 
 ```c
-double mean, variance;
+double variance, deviation;
 
-xtract_mean(NULL, data, N, NULL, &mean);
-xtract_variance(NULL, data, N, &mean, &variance);
+xtract_variance(NULL, data, N, NULL, &variance);
+xtract_standard_deviation(NULL, data, N, &variance, &deviation);
 ```
 
 A value is therefore computed once however many features use it, and features can be combined: the irregularity of a set of MFCCs is a valid call. Functions that work from precomputed tables, such as the mel filterbank and the constant-Q kernel, have an `xtract_init_` function to call first.

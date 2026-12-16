@@ -34,9 +34,9 @@ variable {α : Type*} [Field α]
 def mean (xs : List α) : α :=
   xs.sum / (xs.length : α)
 
-/-- The sum of the squared differences from the mean given, `μ`, over the count less one. -/
-def variance (xs : List α) (μ : α) : α :=
-  (xs.map fun x => (x - μ) ^ 2).sum / ((xs.length : α) - 1)
+/-- The sum of the squared differences from the mean, over the count less one. -/
+def variance (xs : List α) : α :=
+  (xs.map fun x => (x - mean xs) ^ 2).sum / ((xs.length : α) - 1)
 
 /-- The sum of the values. -/
 def sum (xs : List α) : α :=
@@ -46,15 +46,15 @@ def sum (xs : List α) : α :=
 def meanSquare (xs : List α) : α :=
   (xs.map fun x => x ^ 2).sum / (xs.length : α)
 
-/-- The mean of the cubes of the differences from the mean given, `μ`, each over the standard
-deviation given, `s`. -/
-def skewness (xs : List α) (μ s : α) : α :=
-  (xs.map fun x => ((x - μ) / s) ^ 3).sum / (xs.length : α)
+/-- The mean of the cubes of the differences from the mean, each over the standard deviation
+given, `s`. -/
+def skewness (xs : List α) (s : α) : α :=
+  (xs.map fun x => ((x - mean xs) / s) ^ 3).sum / (xs.length : α)
 
-/-- The mean of the fourth powers of the differences from the mean given, `μ`, each over the
-standard deviation given, `s`, less 3. -/
-def kurtosis (xs : List α) (μ s : α) : α :=
-  (xs.map fun x => ((x - μ) / s) ^ 4).sum / (xs.length : α) - 3
+/-- The mean of the fourth powers of the differences from the mean, each over the standard
+deviation given, `s`, less 3. -/
+def kurtosis (xs : List α) (s : α) : α :=
+  (xs.map fun x => ((x - mean xs) / s) ^ 4).sum / (xs.length : α) - 3
 
 /-- The count of the values that are not zero. -/
 def nonzeroCount [DecidableEq α] (xs : List α) : α :=
@@ -66,9 +66,9 @@ section Ordered
 
 variable {α : Type*} [Field α] [LinearOrder α] [IsStrictOrderedRing α]
 
-/-- The sum of the distances from the mean given, `μ`, over the count. -/
-def averageDeviation (xs : List α) (μ : α) : α :=
-  (xs.map fun x => |x - μ|).sum / (xs.length : α)
+/-- The sum of the distances from the mean over the count. -/
+def averageDeviation (xs : List α) : α :=
+  (xs.map fun x => |x - mean xs|).sum / (xs.length : α)
 
 /-- The largest value. -/
 def highestValue : List α → α
@@ -110,9 +110,9 @@ noncomputable def rmsAmplitude (xs : List ℝ) : ℝ :=
 theorem mean_cast (xs : List ℚ) : mean (xs.map (↑) : List ℝ) = ((mean xs : ℚ) : ℝ) := by
   simp [mean]
 
-theorem variance_cast (xs : List ℚ) (μ : ℚ) :
-    variance (xs.map (↑) : List ℝ) (μ : ℝ) = ((variance xs μ : ℚ) : ℝ) := by
-  simp [variance, List.map_map, Function.comp_def]
+theorem variance_cast (xs : List ℚ) :
+    variance (xs.map (↑) : List ℝ) = ((variance xs : ℚ) : ℝ) := by
+  simp [variance, mean_cast, List.map_map, Function.comp_def]
 
 theorem sum_cast (xs : List ℚ) : sum (xs.map (↑) : List ℝ) = ((sum xs : ℚ) : ℝ) := by
   simp [sum]
@@ -121,17 +121,17 @@ theorem meanSquare_cast (xs : List ℚ) :
     meanSquare (xs.map (↑) : List ℝ) = ((meanSquare xs : ℚ) : ℝ) := by
   simp [meanSquare, List.map_map, Function.comp_def]
 
-theorem averageDeviation_cast (xs : List ℚ) (μ : ℚ) :
-    averageDeviation (xs.map (↑) : List ℝ) (μ : ℝ) = ((averageDeviation xs μ : ℚ) : ℝ) := by
-  simp [averageDeviation, List.map_map, Function.comp_def]
+theorem averageDeviation_cast (xs : List ℚ) :
+    averageDeviation (xs.map (↑) : List ℝ) = ((averageDeviation xs : ℚ) : ℝ) := by
+  simp [averageDeviation, mean_cast, List.map_map, Function.comp_def]
 
-theorem skewness_cast (xs : List ℚ) (μ s : ℚ) :
-    skewness (xs.map (↑) : List ℝ) (μ : ℝ) (s : ℝ) = ((skewness xs μ s : ℚ) : ℝ) := by
-  simp [skewness, List.map_map, Function.comp_def]
+theorem skewness_cast (xs : List ℚ) (s : ℚ) :
+    skewness (xs.map (↑) : List ℝ) (s : ℝ) = ((skewness xs s : ℚ) : ℝ) := by
+  simp [skewness, mean_cast, List.map_map, Function.comp_def]
 
-theorem kurtosis_cast (xs : List ℚ) (μ s : ℚ) :
-    kurtosis (xs.map (↑) : List ℝ) (μ : ℝ) (s : ℝ) = ((kurtosis xs μ s : ℚ) : ℝ) := by
-  simp [kurtosis, List.map_map, Function.comp_def]
+theorem kurtosis_cast (xs : List ℚ) (s : ℚ) :
+    kurtosis (xs.map (↑) : List ℝ) (s : ℝ) = ((kurtosis xs s : ℚ) : ℝ) := by
+  simp [kurtosis, mean_cast, List.map_map, Function.comp_def]
 
 theorem nonzeroCount_cast (xs : List ℚ) :
     nonzeroCount (xs.map (↑) : List ℝ) = ((nonzeroCount xs : ℚ) : ℝ) := by
@@ -187,7 +187,8 @@ theorem zcr_cast (qs : List ℚ) : zcr (qs.map (↑) : List ℝ) = ((zcr qs : �
 
 The laws that `invariance` states for each feature in `src/features.json`. An
 argument that is a statistic of the data is that statistic of the transformed
-data.
+data. `offset` is stated for a series that has a value: the mean of none is
+zero here, which an offset does not move.
 -/
 
 theorem sum_map_neg (xs : List ℝ) : (xs.map (-·)).sum = -xs.sum := by
@@ -224,34 +225,33 @@ theorem mean_level (xs : List ℝ) (level : ℝ) : mean (xs.map (level * ·)) = 
   rw [List.length_map, List.sum_map_mul_left, List.map_id', mul_div_assoc]
 
 /-- `offset`: unchanged. -/
-theorem variance_offset (xs : List ℝ) (μ c : ℝ) :
-    variance (xs.map (· + c)) (μ + c) = variance xs μ := by
-  simp [variance, List.map_map, Function.comp_def]
+theorem variance_offset (xs : List ℝ) (c : ℝ) (h : xs ≠ []) :
+    variance (xs.map (· + c)) = variance xs := by
+  simp [variance, mean_offset xs c h, List.map_map, Function.comp_def]
 
 /-- `sign`: unchanged. -/
-theorem variance_neg (xs : List ℝ) (μ : ℝ) :
-    variance (xs.map (-·)) (-μ) = variance xs μ := by
-  simp only [variance, List.map_map, Function.comp_def, List.length_map]
+theorem variance_neg (xs : List ℝ) : variance (xs.map (-·)) = variance xs := by
+  simp only [variance, mean_neg, List.map_map, Function.comp_def, List.length_map]
   congr 2
   apply List.map_congr_left
   intro x _
   ring
 
 /-- `order`: unchanged. -/
-theorem variance_perm {xs ys : List ℝ} (μ : ℝ) (h : xs.Perm ys) :
-    variance xs μ = variance ys μ := by
-  simp [variance, (h.map _).sum_eq, h.length_eq]
+theorem variance_perm {xs ys : List ℝ} (h : xs.Perm ys) : variance xs = variance ys := by
+  simp [variance, mean_perm h, (h.map _).sum_eq, h.length_eq]
 
 /-- `reversal`: unchanged. -/
-theorem variance_reverse (xs : List ℝ) (μ : ℝ) : variance xs.reverse μ = variance xs μ :=
-  variance_perm μ (List.reverse_perm xs)
+theorem variance_reverse (xs : List ℝ) : variance xs.reverse = variance xs :=
+  variance_perm (List.reverse_perm xs)
 
 /-- `level`: unit. -/
-theorem variance_level (xs : List ℝ) (μ level : ℝ) :
-    variance (xs.map (level * ·)) (level * μ) = level ^ 2 * variance xs μ := by
+theorem variance_level (xs : List ℝ) (level : ℝ) :
+    variance (xs.map (level * ·)) = level ^ 2 * variance xs := by
   unfold variance
-  rw [List.length_map, List.map_map]
-  have squared : ((fun x => (x - level * μ) ^ 2) ∘ (level * ·)) = fun x => level ^ 2 * (x - μ) ^ 2 := by
+  rw [mean_level, List.length_map, List.map_map]
+  have squared : ((fun x => (x - level * mean xs) ^ 2) ∘ (level * ·)) =
+      fun x => level ^ 2 * (x - mean xs) ^ 2 := by
     funext x
     simp only [Function.comp_apply]
     ring
@@ -264,36 +264,37 @@ theorem standardDeviation_level (v : ℝ) {level : ℝ} (h : 0 < level) :
   rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq h.le]
 
 /-- `offset`: unchanged. -/
-theorem skewness_offset (xs : List ℝ) (μ s c : ℝ) :
-    skewness (xs.map (· + c)) (μ + c) s = skewness xs μ s := by
-  simp [skewness, List.map_map, Function.comp_def]
+theorem skewness_offset (xs : List ℝ) (s c : ℝ) (h : xs ≠ []) :
+    skewness (xs.map (· + c)) s = skewness xs s := by
+  simp [skewness, mean_offset xs c h, List.map_map, Function.comp_def]
 
 /-- `sign`: negated. -/
-theorem skewness_neg (xs : List ℝ) (μ s : ℝ) :
-    skewness (xs.map (-·)) (-μ) s = -skewness xs μ s := by
-  have h : (xs.map fun x => ((-x - -μ) / s) ^ 3) = (xs.map fun x => ((x - μ) / s) ^ 3).map (-·) := by
+theorem skewness_neg (xs : List ℝ) (s : ℝ) :
+    skewness (xs.map (-·)) s = -skewness xs s := by
+  have h : (xs.map fun x => ((-x - -mean xs) / s) ^ 3) =
+      (xs.map fun x => ((x - mean xs) / s) ^ 3).map (-·) := by
     rw [List.map_map]
     apply List.map_congr_left
     intro x _
     simp only [Function.comp_apply]
     ring
-  simp only [skewness, List.map_map, Function.comp_def, List.length_map]
+  simp only [skewness, mean_neg, List.map_map, Function.comp_def, List.length_map]
   rw [h, sum_map_neg, neg_div]
 
 /-- `order`: unchanged. -/
-theorem skewness_perm {xs ys : List ℝ} (μ s : ℝ) (h : xs.Perm ys) :
-    skewness xs μ s = skewness ys μ s := by
-  simp [skewness, (h.map _).sum_eq, h.length_eq]
+theorem skewness_perm {xs ys : List ℝ} (s : ℝ) (h : xs.Perm ys) :
+    skewness xs s = skewness ys s := by
+  simp [skewness, mean_perm h, (h.map _).sum_eq, h.length_eq]
 
 /-- `reversal`: unchanged. -/
-theorem skewness_reverse (xs : List ℝ) (μ s : ℝ) : skewness xs.reverse μ s = skewness xs μ s :=
-  skewness_perm μ s (List.reverse_perm xs)
+theorem skewness_reverse (xs : List ℝ) (s : ℝ) : skewness xs.reverse s = skewness xs s :=
+  skewness_perm s (List.reverse_perm xs)
 
 /-- `level`: unit. -/
-theorem skewness_level (xs : List ℝ) (μ s : ℝ) {level : ℝ} (h : 0 < level) :
-    skewness (xs.map (level * ·)) (level * μ) (level * s) = skewness xs μ s := by
+theorem skewness_level (xs : List ℝ) (s : ℝ) {level : ℝ} (h : 0 < level) :
+    skewness (xs.map (level * ·)) (level * s) = skewness xs s := by
   unfold skewness
-  rw [List.length_map, List.map_map]
+  rw [mean_level, List.length_map, List.map_map]
   congr 2
   apply List.map_congr_left
   intro x _
@@ -301,33 +302,33 @@ theorem skewness_level (xs : List ℝ) (μ s : ℝ) {level : ℝ} (h : 0 < level
   rw [← mul_sub, mul_div_mul_left _ _ h.ne']
 
 /-- `offset`: unchanged. -/
-theorem kurtosis_offset (xs : List ℝ) (μ s c : ℝ) :
-    kurtosis (xs.map (· + c)) (μ + c) s = kurtosis xs μ s := by
-  simp [kurtosis, List.map_map, Function.comp_def]
+theorem kurtosis_offset (xs : List ℝ) (s c : ℝ) (h : xs ≠ []) :
+    kurtosis (xs.map (· + c)) s = kurtosis xs s := by
+  simp [kurtosis, mean_offset xs c h, List.map_map, Function.comp_def]
 
 /-- `sign`: unchanged. -/
-theorem kurtosis_neg (xs : List ℝ) (μ s : ℝ) :
-    kurtosis (xs.map (-·)) (-μ) s = kurtosis xs μ s := by
-  simp only [kurtosis, List.map_map, Function.comp_def, List.length_map]
+theorem kurtosis_neg (xs : List ℝ) (s : ℝ) :
+    kurtosis (xs.map (-·)) s = kurtosis xs s := by
+  simp only [kurtosis, mean_neg, List.map_map, Function.comp_def, List.length_map]
   congr 3
   apply List.map_congr_left
   intro x _
   ring
 
 /-- `order`: unchanged. -/
-theorem kurtosis_perm {xs ys : List ℝ} (μ s : ℝ) (h : xs.Perm ys) :
-    kurtosis xs μ s = kurtosis ys μ s := by
-  simp [kurtosis, (h.map _).sum_eq, h.length_eq]
+theorem kurtosis_perm {xs ys : List ℝ} (s : ℝ) (h : xs.Perm ys) :
+    kurtosis xs s = kurtosis ys s := by
+  simp [kurtosis, mean_perm h, (h.map _).sum_eq, h.length_eq]
 
 /-- `reversal`: unchanged. -/
-theorem kurtosis_reverse (xs : List ℝ) (μ s : ℝ) : kurtosis xs.reverse μ s = kurtosis xs μ s :=
-  kurtosis_perm μ s (List.reverse_perm xs)
+theorem kurtosis_reverse (xs : List ℝ) (s : ℝ) : kurtosis xs.reverse s = kurtosis xs s :=
+  kurtosis_perm s (List.reverse_perm xs)
 
 /-- `level`: unit. -/
-theorem kurtosis_level (xs : List ℝ) (μ s : ℝ) {level : ℝ} (h : 0 < level) :
-    kurtosis (xs.map (level * ·)) (level * μ) (level * s) = kurtosis xs μ s := by
+theorem kurtosis_level (xs : List ℝ) (s : ℝ) {level : ℝ} (h : 0 < level) :
+    kurtosis (xs.map (level * ·)) (level * s) = kurtosis xs s := by
   unfold kurtosis
-  rw [List.length_map, List.map_map]
+  rw [mean_level, List.length_map, List.map_map]
   congr 3
   apply List.map_congr_left
   intro x _
@@ -352,14 +353,14 @@ theorem sum_level (xs : List ℝ) (level : ℝ) : sum (xs.map (level * ·)) = le
   rw [List.sum_map_mul_left, List.map_id']
 
 /-- `offset`: unchanged. -/
-theorem averageDeviation_offset (xs : List ℝ) (μ c : ℝ) :
-    averageDeviation (xs.map (· + c)) (μ + c) = averageDeviation xs μ := by
-  simp [averageDeviation, List.map_map, Function.comp_def]
+theorem averageDeviation_offset (xs : List ℝ) (c : ℝ) (h : xs ≠ []) :
+    averageDeviation (xs.map (· + c)) = averageDeviation xs := by
+  simp [averageDeviation, mean_offset xs c h, List.map_map, Function.comp_def]
 
 /-- `sign`: unchanged. -/
-theorem averageDeviation_neg (xs : List ℝ) (μ : ℝ) :
-    averageDeviation (xs.map (-·)) (-μ) = averageDeviation xs μ := by
-  simp only [averageDeviation, List.map_map, Function.comp_def, List.length_map]
+theorem averageDeviation_neg (xs : List ℝ) :
+    averageDeviation (xs.map (-·)) = averageDeviation xs := by
+  simp only [averageDeviation, mean_neg, List.map_map, Function.comp_def, List.length_map]
   congr 2
   apply List.map_congr_left
   intro x _
@@ -367,21 +368,22 @@ theorem averageDeviation_neg (xs : List ℝ) (μ : ℝ) :
   ring_nf
 
 /-- `order`: unchanged. -/
-theorem averageDeviation_perm {xs ys : List ℝ} (μ : ℝ) (h : xs.Perm ys) :
-    averageDeviation xs μ = averageDeviation ys μ := by
-  simp [averageDeviation, (h.map _).sum_eq, h.length_eq]
+theorem averageDeviation_perm {xs ys : List ℝ} (h : xs.Perm ys) :
+    averageDeviation xs = averageDeviation ys := by
+  simp [averageDeviation, mean_perm h, (h.map _).sum_eq, h.length_eq]
 
 /-- `reversal`: unchanged. -/
-theorem averageDeviation_reverse (xs : List ℝ) (μ : ℝ) :
-    averageDeviation xs.reverse μ = averageDeviation xs μ :=
-  averageDeviation_perm μ (List.reverse_perm xs)
+theorem averageDeviation_reverse (xs : List ℝ) :
+    averageDeviation xs.reverse = averageDeviation xs :=
+  averageDeviation_perm (List.reverse_perm xs)
 
 /-- `level`: unit. -/
-theorem averageDeviation_level (xs : List ℝ) (μ : ℝ) {level : ℝ} (h : 0 < level) :
-    averageDeviation (xs.map (level * ·)) (level * μ) = level * averageDeviation xs μ := by
+theorem averageDeviation_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    averageDeviation (xs.map (level * ·)) = level * averageDeviation xs := by
   unfold averageDeviation
-  rw [List.length_map, List.map_map]
-  have distances : ((fun x => |x - level * μ|) ∘ (level * ·)) = fun x => level * |x - μ| := by
+  rw [mean_level, List.length_map, List.map_map]
+  have distances : ((fun x => |x - level * mean xs|) ∘ (level * ·)) =
+      fun x => level * |x - mean xs| := by
     funext x
     simp only [Function.comp_apply]
     rw [← mul_sub, abs_mul, abs_of_pos h]

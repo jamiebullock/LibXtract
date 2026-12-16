@@ -81,6 +81,36 @@ def exact_moving_variance(x, window, root):
         return result
 
 
+OFFSET_CAUSE = "the noise on an offset of 1e7 has deviations from its mean 1e7 times smaller than its values"
+
+
+def exact_about_the_mean(feature, x, deviation=None):
+    """The variance, average deviation, skewness or kurtosis of the doubles
+    about their mean, the last two at the standard deviation given, to 60
+    digits."""
+    with localcontext() as context:
+        context.prec = 60
+        values = [Decimal(float(value)) for value in x]
+        count = len(values)
+        mean = sum(values) / count
+        if feature == "variance":
+            return sum((value - mean) ** 2 for value in values) / (count - 1)
+        if feature == "average_deviation":
+            return sum(abs(value - mean) for value in values) / count
+        power = {"skewness": 3, "kurtosis": 4}[feature]
+        moment = sum(((value - mean) / Decimal(float(deviation))) ** power for value in values) / count
+        return moment if power == 3 else moment - 3
+
+
+def about_the_mean_tolerance(tool, feature, x, result, deviation=None):
+    """The tolerance and the reason of the tool's variance, average
+    deviation, skewness or kurtosis of the doubles: its distance from the
+    exact value."""
+    exact = exact_about_the_mean(feature, x, deviation)
+    what = f"the exact {feature.replace('_', ' ')} of the series, {EXACT_HOW}"
+    return exact_tolerance(tool, distance([result], [exact]), what, OFFSET_CAUSE)
+
+
 def exact_flatness(values):
     """The spectral flatness of the doubles, the geometric mean of the
     powers over their arithmetic mean, with logarithms to 60 digits, and 0

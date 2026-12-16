@@ -54,42 +54,23 @@ int xtract_mean(xtract_context *ctx, const double *data, const ptrdiff_t N, cons
     return XTRACT_SUCCESS;
 }
 
-void xtract_mean_in_two_parts(const double *series, const ptrdiff_t count, double *mean, double *rest)
-{
-    double offsets = 0.0, differences = 0.0;
-    ptrdiff_t n;
-
-    /* The first part is taken from each element's offset from the first, so
-     * that equal elements have a mean equal to them and differences of
-     * exactly zero whatever their value. It is rounded at the size of the
-     * elements, and the differences from it are not: their mean is the part
-     * of the mean that the rounding lost */
-    for (n = 1; n < count; n++)
-        offsets += series[n] - series[0];
-    *mean = series[0] + offsets / count;
-
-    for (n = 0; n < count; n++)
-        differences += series[n] - *mean;
-    *rest = differences / count;
-}
-
 int xtract_variance(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     ptrdiff_t n;
     double sum = 0.0;
-    double mean;
+    double mean, rest;
 
-    if (N < 2 || argv == NULL)
+    if (N < 2)
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
     }
 
-    mean = *(double *)argv;
+    xtract_mean_in_two_parts(data, N, &mean, &rest);
 
 #pragma omp simd reduction(+ : sum)
     for (n = 0; n < N; n++)
-        sum += XTRACT_SQ(data[n] - mean);
+        sum += XTRACT_SQ((data[n] - mean) - rest);
 
     *result = sum / (N - 1);
 
@@ -113,19 +94,19 @@ int xtract_average_deviation(xtract_context *ctx, const double *data, const ptrd
 {
     ptrdiff_t n;
     double sum = 0.0;
-    double mean;
+    double mean, rest;
 
-    if (N < 1 || argv == NULL)
+    if (N < 1)
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
     }
 
-    mean = *(double *)argv;
+    xtract_mean_in_two_parts(data, N, &mean, &rest);
 
 #pragma omp simd reduction(+ : sum)
     for (n = 0; n < N; n++)
-        sum += fabs(data[n] - mean);
+        sum += fabs((data[n] - mean) - rest);
 
     *result = sum / N;
 
@@ -136,7 +117,7 @@ int xtract_skewness(xtract_context *ctx, const double *data, const ptrdiff_t N, 
 {
     ptrdiff_t n = N;
     double temp;
-    double arg0, arg1;
+    double deviation, mean, rest;
 
     if (N < 1 || argv == NULL)
     {
@@ -144,22 +125,23 @@ int xtract_skewness(xtract_context *ctx, const double *data, const ptrdiff_t N, 
         return XTRACT_ARGUMENT_ERROR;
     }
 
-    arg0 = ((double *)argv)[0];
-    arg1 = ((double *)argv)[1];
+    deviation = *(double *)argv;
 
     *result = 0.0;
 
-    if (!(arg1 >= 0.0))
+    if (!(deviation >= 0.0))
         return XTRACT_ARGUMENT_ERROR;
 
-    if (arg1 == 0)
+    if (deviation == 0)
     {
         return XTRACT_NO_RESULT;
     }
 
+    xtract_mean_in_two_parts(data, N, &mean, &rest);
+
     while (n--)
     {
-        temp = (data[n] - arg0) / arg1;
+        temp = ((data[n] - mean) - rest) / deviation;
         *result += XTRACT_POW3(temp);
     }
 
@@ -172,7 +154,7 @@ int xtract_kurtosis(xtract_context *ctx, const double *data, const ptrdiff_t N, 
 {
     ptrdiff_t n = N;
     double temp;
-    double arg0, arg1;
+    double deviation, mean, rest;
 
     if (N < 1 || argv == NULL)
     {
@@ -180,26 +162,27 @@ int xtract_kurtosis(xtract_context *ctx, const double *data, const ptrdiff_t N, 
         return XTRACT_ARGUMENT_ERROR;
     }
 
-    arg0 = ((double *)argv)[0];
-    arg1 = ((double *)argv)[1];
+    deviation = *(double *)argv;
 
-    if (!(arg1 >= 0.0))
+    if (!(deviation >= 0.0))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
     }
 
-    if (arg1 == 0)
+    if (deviation == 0)
     {
         *result = 0.0;
         return XTRACT_NO_RESULT;
     }
 
+    xtract_mean_in_two_parts(data, N, &mean, &rest);
+
     *result = 0.0;
 
     while (n--)
     {
-        temp = (data[n] - arg0) / arg1;
+        temp = ((data[n] - mean) - rest) / deviation;
         *result += XTRACT_POW4(temp);
     }
 

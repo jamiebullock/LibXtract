@@ -36,13 +36,17 @@ public class test {
         double mean = meanResult[0];
         System.out.printf("The mean of %s is: %.2f%n", temp, mean);
 
-        doubleArray argv = new doubleArray(1);
-        argv.setitem(0, mean);
-
         double[] varianceResult = new double[1];
-        xtract.xtract_variance(null, a.cast(), len,
-                xtract.doublea_to_voidp(argv.cast()), varianceResult);
+        xtract.xtract_variance(null, a.cast(), len, null, varianceResult);
         System.out.printf("The variance is %.2f%n", varianceResult[0]);
+
+        doubleArray argv = new doubleArray(1);
+        argv.setitem(0, varianceResult[0]);
+
+        double[] deviationResult = new double[1];
+        xtract.xtract_standard_deviation(null, a.cast(), len,
+                xtract.doublea_to_voidp(argv.cast()), deviationResult);
+        System.out.printf("The standard deviation is %.2f%n", deviationResult[0]);
 
         System.out.println("Computing spectrum...");
 

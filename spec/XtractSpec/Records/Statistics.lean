@@ -67,8 +67,8 @@ theorem mean_offset_1e7_integers :
   eq_of_rat (mean_cast _) (by decide +kernel)
 
 theorem variance_offset_1e7_integers :
-    variance (offset_1e7_integers.map (↑) : List ℝ) ((10000002 : ℚ) : ℝ) = ((1 : ℚ) : ℝ) :=
-  eq_of_rat (variance_cast _ _) (by decide +kernel)
+    variance (offset_1e7_integers.map (↑) : List ℝ) = ((1 : ℚ) : ℝ) :=
+  eq_of_rat (variance_cast _) (by decide +kernel)
 
 theorem standard_deviation_offset_1e7_integers :
     standardDeviation ((1 : ℚ) : ℝ) = ((1 : ℚ) : ℝ) :=
@@ -79,8 +79,8 @@ theorem mean_offset_1_tenths :
   within_of_rat (mean_cast _) (by decide +kernel)
 
 theorem variance_offset_1_tenths :
-    |variance (offset_1_tenths.map (↑) : List ℝ) ((5404319552844595 / 4503599627370496 : ℚ) : ℝ) - ((720575940379279 / 72057594037927936 : ℚ) : ℝ)| ≤ ((1 / 1152921504606846976 : ℚ) : ℝ) :=
-  within_of_rat (variance_cast _ _) (by decide +kernel)
+    |variance (offset_1_tenths.map (↑) : List ℝ) - ((720575940379279 / 72057594037927936 : ℚ) : ℝ)| ≤ ((1 / 1152921504606846976 : ℚ) : ℝ) :=
+  within_of_rat (variance_cast _) (by decide +kernel)
 
 theorem standard_deviation_offset_1_tenths :
     |standardDeviation ((720575940379279 / 72057594037927936 : ℚ) : ℝ) - ((900719925474099 / 9007199254740992 : ℚ) : ℝ)| ≤ ((1 / 144115188075855872 : ℚ) : ℝ) :=
@@ -91,8 +91,8 @@ theorem mean_offset_1e6_tenths :
   within_of_rat (mean_cast _) (by decide +kernel)
 
 theorem variance_offset_1e6_tenths :
-    |variance (offset_1e6_tenths.map (↑) : List ℝ) ((4294968154993459 / 4294967296 : ℚ) : ℝ) - ((5764607527060767 / 576460752303423488 : ℚ) : ℝ)| ≤ ((1 / 1152921504606846976 : ℚ) : ℝ) :=
-  within_of_rat (variance_cast _ _) (by decide +kernel)
+    |variance (offset_1e6_tenths.map (↑) : List ℝ) - ((5764607527060767 / 576460752303423488 : ℚ) : ℝ)| ≤ ((1 / 1152921504606846976 : ℚ) : ℝ) :=
+  within_of_rat (variance_cast _) (by decide +kernel)
 
 theorem standard_deviation_offset_1e6_tenths :
     |standardDeviation ((5764607527060767 / 576460752303423488 : ℚ) : ℝ) - ((1717986919 / 17179869184 : ℚ) : ℝ)| ≤ ((1 / 144115188075855872 : ℚ) : ℝ) :=
@@ -103,8 +103,8 @@ theorem mean_offset_1e7_tenths :
   within_of_rat (mean_cast _) (by decide +kernel)
 
 theorem variance_offset_1e7_tenths :
-    variance (offset_1e7_tenths.map (↑) : List ℝ) ((2684354613687091 / 268435456 : ℚ) : ℝ) = ((5764607587458745 / 576460752303423488 : ℚ) : ℝ) :=
-  eq_of_rat (variance_cast _ _) (by decide +kernel)
+    |variance (offset_1e7_tenths.map (↑) : List ℝ) - ((5764607587458745 / 576460752303423488 : ℚ) : ℝ)| ≤ ((1 / 1152921504606846976 : ℚ) : ℝ) :=
+  within_of_rat (variance_cast _) (by decide +kernel)
 
 theorem standard_deviation_offset_1e7_tenths :
     |standardDeviation ((5764607587458745 / 576460752303423488 : ℚ) : ℝ) - ((107374183 / 1073741824 : ℚ) : ℝ)| ≤ ((1 / 144115188075855872 : ℚ) : ℝ) :=
@@ -115,8 +115,8 @@ theorem sum_quarters_with_a_zero :
   eq_of_rat (sum_cast _) (by decide +kernel)
 
 theorem average_deviation_quarters_with_a_zero :
-    averageDeviation (quarters_with_a_zero.map (↑) : List ℝ) ((49 / 32 : ℚ) : ℝ) = ((101 / 32 : ℚ) : ℝ) :=
-  eq_of_rat (averageDeviation_cast _ _) (by decide +kernel)
+    averageDeviation (quarters_with_a_zero.map (↑) : List ℝ) = ((101 / 32 : ℚ) : ℝ) :=
+  eq_of_rat (averageDeviation_cast _) (by decide +kernel)
 
 theorem rms_amplitude_quarters_with_a_zero :
     |rmsAmplitude (quarters_with_a_zero.map (↑) : List ℝ) - ((2522010293763347 / 562949953421312 : ℚ) : ℝ)| ≤ ((1 / 2251799813685248 : ℚ) : ℝ) :=
@@ -139,8 +139,8 @@ theorem sum_offset_1_tenths :
   within_of_rat (sum_cast _) (by decide +kernel)
 
 theorem average_deviation_offset_1_tenths :
-    |averageDeviation (offset_1_tenths.map (↑) : List ℝ) ((5404319552844595 / 4503599627370496 : ℚ) : ℝ) - ((3599280421474921 / 36028797018963968 : ℚ) : ℝ)| ≤ ((1 / 144115188075855872 : ℚ) : ℝ) :=
-  within_of_rat (averageDeviation_cast _ _) (by decide +kernel)
+    |averageDeviation (offset_1_tenths.map (↑) : List ℝ) - ((3599280421474921 / 36028797018963968 : ℚ) : ℝ)| ≤ ((1 / 144115188075855872 : ℚ) : ℝ) :=
+  within_of_rat (averageDeviation_cast _) (by decide +kernel)
 
 theorem rms_amplitude_offset_1_tenths :
     |rmsAmplitude (offset_1_tenths.map (↑) : List ℝ) - ((5423033404269271 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
@@ -159,20 +159,20 @@ theorem nonzero_count_offset_1_tenths :
   eq_of_rat (nonzeroCount_cast _) (by decide +kernel)
 
 theorem skewness_quarters_with_a_zero :
-    |skewness (quarters_with_a_zero.map (↑) : List ℝ) ((49 / 32 : ℚ) : ℝ) ((2533763415106861 / 562949953421312 : ℚ) : ℝ) - ((6977091572567347 / 72057594037927936 : ℚ) : ℝ)| ≤ ((1 / 144115188075855872 : ℚ) : ℝ) :=
-  within_of_rat (skewness_cast _ _ _) (by decide +kernel)
+    |skewness (quarters_with_a_zero.map (↑) : List ℝ) ((2533763415106861 / 562949953421312 : ℚ) : ℝ) - ((6977091572567347 / 72057594037927936 : ℚ) : ℝ)| ≤ ((1 / 144115188075855872 : ℚ) : ℝ) :=
+  within_of_rat (skewness_cast _ _) (by decide +kernel)
 
 theorem kurtosis_quarters_with_a_zero :
-    |kurtosis (quarters_with_a_zero.map (↑) : List ℝ) ((49 / 32 : ℚ) : ℝ) ((2533763415106861 / 562949953421312 : ℚ) : ℝ) - ((-3361206567134781 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
-  within_of_rat (kurtosis_cast _ _ _) (by decide +kernel)
+    |kurtosis (quarters_with_a_zero.map (↑) : List ℝ) ((2533763415106861 / 562949953421312 : ℚ) : ℝ) - ((-3361206567134781 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  within_of_rat (kurtosis_cast _ _) (by decide +kernel)
 
 theorem skewness_powers_of_two_cycle :
-    |skewness (powers_of_two_cycle.map (↑) : List ℝ) ((255 / 32 : ℚ) : ℝ) ((5830551679355131 / 562949953421312 : ℚ) : ℝ) - ((6539466318242137 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
-  within_of_rat (skewness_cast _ _ _) (by decide +kernel)
+    |skewness (powers_of_two_cycle.map (↑) : List ℝ) ((5830551679355131 / 562949953421312 : ℚ) : ℝ) - ((6539466318242137 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+  within_of_rat (skewness_cast _ _) (by decide +kernel)
 
 theorem kurtosis_powers_of_two_cycle :
-    |kurtosis (powers_of_two_cycle.map (↑) : List ℝ) ((255 / 32 : ℚ) : ℝ) ((5830551679355131 / 562949953421312 : ℚ) : ℝ) - ((7048633697023977 / 9007199254740992 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
-  within_of_rat (kurtosis_cast _ _ _) (by decide +kernel)
+    |kurtosis (powers_of_two_cycle.map (↑) : List ℝ) ((5830551679355131 / 562949953421312 : ℚ) : ℝ) - ((7048633697023977 / 9007199254740992 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
+  within_of_rat (kurtosis_cast _ _) (by decide +kernel)
 
 theorem median_quarters_with_a_zero :
     median (quarters_with_a_zero.map (↑) : List ℝ) = ((3 / 2 : ℚ) : ℝ) :=
@@ -231,24 +231,24 @@ theorem mean_positive_1024_seed_1 :
   within_of_rat (mean_cast _) (by decide +kernel)
 
 theorem variance_positive_1024_seed_1 :
-    |variance (positive_1024_seed_1.map (↑) : List ℝ) ((1424804891632599 / 281474976710656 : ℚ) : ℝ) - ((4697597194522863 / 562949953421312 : ℚ) : ℝ)| ≤ ((1 / 1125899906842624 : ℚ) : ℝ) :=
-  within_of_rat (variance_cast _ _) (by decide +kernel)
+    |variance (positive_1024_seed_1.map (↑) : List ℝ) - ((4697597194522863 / 562949953421312 : ℚ) : ℝ)| ≤ ((1 / 1125899906842624 : ℚ) : ℝ) :=
+  within_of_rat (variance_cast _) (by decide +kernel)
 
 theorem standard_deviation_positive_1024_seed_1 :
     |standardDeviation ((4697597194522863 / 562949953421312 : ℚ) : ℝ) - ((6504782390639959 / 2251799813685248 : ℚ) : ℝ)| ≤ ((1 / 4503599627370496 : ℚ) : ℝ) :=
   sqrt_within_of_rat rfl (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 theorem average_deviation_positive_1024_seed_1 :
-    |averageDeviation (positive_1024_seed_1.map (↑) : List ℝ) ((1424804891632599 / 281474976710656 : ℚ) : ℝ) - ((2813748374006661 / 1125899906842624 : ℚ) : ℝ)| ≤ ((1 / 4503599627370496 : ℚ) : ℝ) :=
-  within_of_rat (averageDeviation_cast _ _) (by decide +kernel)
+    |averageDeviation (positive_1024_seed_1.map (↑) : List ℝ) - ((2813748374006661 / 1125899906842624 : ℚ) : ℝ)| ≤ ((1 / 4503599627370496 : ℚ) : ℝ) :=
+  within_of_rat (averageDeviation_cast _) (by decide +kernel)
 
 theorem skewness_positive_1024_seed_1 :
-    |skewness (positive_1024_seed_1.map (↑) : List ℝ) ((1424804891632599 / 281474976710656 : ℚ) : ℝ) ((6504782390639959 / 2251799813685248 : ℚ) : ℝ) - ((-6661381509790475 / 288230376151711744 : ℚ) : ℝ)| ≤ ((1 / 576460752303423488 : ℚ) : ℝ) :=
-  within_of_rat (skewness_cast _ _ _) (by decide +kernel)
+    |skewness (positive_1024_seed_1.map (↑) : List ℝ) ((6504782390639959 / 2251799813685248 : ℚ) : ℝ) - ((-6661381509790515 / 288230376151711744 : ℚ) : ℝ)| ≤ ((1 / 576460752303423488 : ℚ) : ℝ) :=
+  within_of_rat (skewness_cast _ _) (by decide +kernel)
 
 theorem kurtosis_positive_1024_seed_1 :
-    |kurtosis (positive_1024_seed_1.map (↑) : List ℝ) ((1424804891632599 / 281474976710656 : ℚ) : ℝ) ((6504782390639959 / 2251799813685248 : ℚ) : ℝ) - ((-5398537681593533 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
-  within_of_rat (kurtosis_cast _ _ _) (by decide +kernel)
+    |kurtosis (positive_1024_seed_1.map (↑) : List ℝ) ((6504782390639959 / 2251799813685248 : ℚ) : ℝ) - ((-5398537681593533 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+  within_of_rat (kurtosis_cast _ _) (by decide +kernel)
 
 theorem sum_positive_1024_seed_1 :
     |sum (positive_1024_seed_1.map (↑) : List ℝ) - ((1424804891632599 / 274877906944 : ℚ) : ℝ)| ≤ ((1 / 2199023255552 : ℚ) : ℝ) :=
@@ -291,24 +291,24 @@ theorem mean_signed_1024_seed_2 :
   within_of_rat (mean_cast _) (by decide +kernel)
 
 theorem variance_signed_1024_seed_2 :
-    |variance (signed_1024_seed_2.map (↑) : List ℝ) ((6324742726688441 / 36028797018963968 : ℚ) : ℝ) - ((1105406667644215 / 35184372088832 : ℚ) : ℝ)| ≤ ((1 / 562949953421312 : ℚ) : ℝ) :=
-  within_of_rat (variance_cast _ _) (by decide +kernel)
+    |variance (signed_1024_seed_2.map (↑) : List ℝ) - ((1105406667644215 / 35184372088832 : ℚ) : ℝ)| ≤ ((1 / 562949953421312 : ℚ) : ℝ) :=
+  within_of_rat (variance_cast _) (by decide +kernel)
 
 theorem standard_deviation_signed_1024_seed_2 :
     |standardDeviation ((1105406667644215 / 35184372088832 : ℚ) : ℝ) - ((6310821852339265 / 1125899906842624 : ℚ) : ℝ)| ≤ ((1 / 2251799813685248 : ℚ) : ℝ) :=
   sqrt_within_of_rat rfl (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 theorem average_deviation_signed_1024_seed_2 :
-    |averageDeviation (signed_1024_seed_2.map (↑) : List ℝ) ((6324742726688441 / 36028797018963968 : ℚ) : ℝ) - ((2701314355059753 / 562949953421312 : ℚ) : ℝ)| ≤ ((1 / 2251799813685248 : ℚ) : ℝ) :=
-  within_of_rat (averageDeviation_cast _ _) (by decide +kernel)
+    |averageDeviation (signed_1024_seed_2.map (↑) : List ℝ) - ((2701314355059753 / 562949953421312 : ℚ) : ℝ)| ≤ ((1 / 2251799813685248 : ℚ) : ℝ) :=
+  within_of_rat (averageDeviation_cast _) (by decide +kernel)
 
 theorem skewness_signed_1024_seed_2 :
-    |skewness (signed_1024_seed_2.map (↑) : List ℝ) ((6324742726688441 / 36028797018963968 : ℚ) : ℝ) ((6310821852339265 / 1125899906842624 : ℚ) : ℝ) - ((8323174694513235 / 1152921504606846976 : ℚ) : ℝ)| ≤ ((1 / 2305843009213693952 : ℚ) : ℝ) :=
-  within_of_rat (skewness_cast _ _ _) (by decide +kernel)
+    |skewness (signed_1024_seed_2.map (↑) : List ℝ) ((6310821852339265 / 1125899906842624 : ℚ) : ℝ) - ((8323174694513243 / 1152921504606846976 : ℚ) : ℝ)| ≤ ((1 / 2305843009213693952 : ℚ) : ℝ) :=
+  within_of_rat (skewness_cast _ _) (by decide +kernel)
 
 theorem kurtosis_signed_1024_seed_2 :
-    |kurtosis (signed_1024_seed_2.map (↑) : List ℝ) ((6324742726688441 / 36028797018963968 : ℚ) : ℝ) ((6310821852339265 / 1125899906842624 : ℚ) : ℝ) - ((-2541096386018467 / 2251799813685248 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
-  within_of_rat (kurtosis_cast _ _ _) (by decide +kernel)
+    |kurtosis (signed_1024_seed_2.map (↑) : List ℝ) ((6310821852339265 / 1125899906842624 : ℚ) : ℝ) - ((-2541096386018467 / 2251799813685248 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+  within_of_rat (kurtosis_cast _ _) (by decide +kernel)
 
 theorem sum_signed_1024_seed_2 :
     |sum (signed_1024_seed_2.map (↑) : List ℝ) - ((6324742726688441 / 35184372088832 : ℚ) : ℝ)| ≤ ((1 / 70368744177664 : ℚ) : ℝ) :=
@@ -351,24 +351,24 @@ theorem mean_constant_1024 :
   eq_of_rat (mean_cast _) (by decide +kernel)
 
 theorem variance_constant_1024 :
-    variance (constant_1024.map (↑) : List ℝ) ((11 / 4 : ℚ) : ℝ) = ((0 : ℚ) : ℝ) :=
-  eq_of_rat (variance_cast _ _) (by decide +kernel)
+    variance (constant_1024.map (↑) : List ℝ) = ((0 : ℚ) : ℝ) :=
+  eq_of_rat (variance_cast _) (by decide +kernel)
 
 theorem standard_deviation_constant_1024 :
     standardDeviation ((0 : ℚ) : ℝ) = ((0 : ℚ) : ℝ) :=
   sqrt_eq_of_rat rfl (by decide +kernel) (by decide +kernel)
 
 theorem average_deviation_constant_1024 :
-    averageDeviation (constant_1024.map (↑) : List ℝ) ((11 / 4 : ℚ) : ℝ) = ((0 : ℚ) : ℝ) :=
-  eq_of_rat (averageDeviation_cast _ _) (by decide +kernel)
+    averageDeviation (constant_1024.map (↑) : List ℝ) = ((0 : ℚ) : ℝ) :=
+  eq_of_rat (averageDeviation_cast _) (by decide +kernel)
 
 theorem skewness_constant_1024 :
-    skewness (constant_1024.map (↑) : List ℝ) ((11 / 4 : ℚ) : ℝ) ((1 / 44942328371557897693232629769725618340449424473557664318357520289433168951375240783177119330601884005280028469967848339414697442203604155623211857659868531094441973356216371319075554900311523529863270738021251442209537670585615720368478277635206809290837627671146574559986811484619929076208839082406056034304 : ℚ) : ℝ) = ((0 : ℚ) : ℝ) :=
-  eq_of_rat (skewness_cast _ _ _) (by decide +kernel)
+    skewness (constant_1024.map (↑) : List ℝ) ((1 / 44942328371557897693232629769725618340449424473557664318357520289433168951375240783177119330601884005280028469967848339414697442203604155623211857659868531094441973356216371319075554900311523529863270738021251442209537670585615720368478277635206809290837627671146574559986811484619929076208839082406056034304 : ℚ) : ℝ) = ((0 : ℚ) : ℝ) :=
+  eq_of_rat (skewness_cast _ _) (by decide +kernel)
 
 theorem kurtosis_constant_1024 :
-    kurtosis (constant_1024.map (↑) : List ℝ) ((11 / 4 : ℚ) : ℝ) ((1 / 44942328371557897693232629769725618340449424473557664318357520289433168951375240783177119330601884005280028469967848339414697442203604155623211857659868531094441973356216371319075554900311523529863270738021251442209537670585615720368478277635206809290837627671146574559986811484619929076208839082406056034304 : ℚ) : ℝ) = ((-3 : ℚ) : ℝ) :=
-  eq_of_rat (kurtosis_cast _ _ _) (by decide +kernel)
+    kurtosis (constant_1024.map (↑) : List ℝ) ((1 / 44942328371557897693232629769725618340449424473557664318357520289433168951375240783177119330601884005280028469967848339414697442203604155623211857659868531094441973356216371319075554900311523529863270738021251442209537670585615720368478277635206809290837627671146574559986811484619929076208839082406056034304 : ℚ) : ℝ) = ((-3 : ℚ) : ℝ) :=
+  eq_of_rat (kurtosis_cast _ _) (by decide +kernel)
 
 theorem sum_constant_1024 :
     sum (constant_1024.map (↑) : List ℝ) = ((2816 : ℚ) : ℝ) :=
@@ -411,24 +411,24 @@ theorem mean_positive_1024_seed_1_times_65536 :
   within_of_rat (mean_cast _) (by decide +kernel)
 
 theorem variance_positive_1024_seed_1_times_65536 :
-    |variance (positive_1024_seed_1_times_65536.map (↑) : List ℝ) ((1424804891632599 / 4294967296 : ℚ) : ℝ) - ((4697597194522863 / 131072 : ℚ) : ℝ)| ≤ ((1 / 262144 : ℚ) : ℝ) :=
-  within_of_rat (variance_cast _ _) (by decide +kernel)
+    |variance (positive_1024_seed_1_times_65536.map (↑) : List ℝ) - ((4697597194522863 / 131072 : ℚ) : ℝ)| ≤ ((1 / 262144 : ℚ) : ℝ) :=
+  within_of_rat (variance_cast _) (by decide +kernel)
 
 theorem standard_deviation_positive_1024_seed_1_times_65536 :
     |standardDeviation ((4697597194522863 / 131072 : ℚ) : ℝ) - ((6504782390639959 / 34359738368 : ℚ) : ℝ)| ≤ ((1 / 68719476736 : ℚ) : ℝ) :=
   sqrt_within_of_rat rfl (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 theorem average_deviation_positive_1024_seed_1_times_65536 :
-    |averageDeviation (positive_1024_seed_1_times_65536.map (↑) : List ℝ) ((1424804891632599 / 4294967296 : ℚ) : ℝ) - ((2813748374006661 / 17179869184 : ℚ) : ℝ)| ≤ ((1 / 68719476736 : ℚ) : ℝ) :=
-  within_of_rat (averageDeviation_cast _ _) (by decide +kernel)
+    |averageDeviation (positive_1024_seed_1_times_65536.map (↑) : List ℝ) - ((2813748374006661 / 17179869184 : ℚ) : ℝ)| ≤ ((1 / 68719476736 : ℚ) : ℝ) :=
+  within_of_rat (averageDeviation_cast _) (by decide +kernel)
 
 theorem skewness_positive_1024_seed_1_times_65536 :
-    |skewness (positive_1024_seed_1_times_65536.map (↑) : List ℝ) ((1424804891632599 / 4294967296 : ℚ) : ℝ) ((6504782390639959 / 34359738368 : ℚ) : ℝ) - ((-6661381509790475 / 288230376151711744 : ℚ) : ℝ)| ≤ ((1 / 576460752303423488 : ℚ) : ℝ) :=
-  within_of_rat (skewness_cast _ _ _) (by decide +kernel)
+    |skewness (positive_1024_seed_1_times_65536.map (↑) : List ℝ) ((6504782390639959 / 34359738368 : ℚ) : ℝ) - ((-6661381509790515 / 288230376151711744 : ℚ) : ℝ)| ≤ ((1 / 576460752303423488 : ℚ) : ℝ) :=
+  within_of_rat (skewness_cast _ _) (by decide +kernel)
 
 theorem kurtosis_positive_1024_seed_1_times_65536 :
-    |kurtosis (positive_1024_seed_1_times_65536.map (↑) : List ℝ) ((1424804891632599 / 4294967296 : ℚ) : ℝ) ((6504782390639959 / 34359738368 : ℚ) : ℝ) - ((-5398537681593533 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
-  within_of_rat (kurtosis_cast _ _ _) (by decide +kernel)
+    |kurtosis (positive_1024_seed_1_times_65536.map (↑) : List ℝ) ((6504782390639959 / 34359738368 : ℚ) : ℝ) - ((-5398537681593533 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+  within_of_rat (kurtosis_cast _ _) (by decide +kernel)
 
 theorem sum_positive_1024_seed_1_times_65536 :
     |sum (positive_1024_seed_1_times_65536.map (↑) : List ℝ) - ((1424804891632599 / 4194304 : ℚ) : ℝ)| ≤ ((1 / 33554432 : ℚ) : ℝ) :=
@@ -471,24 +471,24 @@ theorem mean_positive_1024_seed_1_over_65536 :
   within_of_rat (mean_cast _) (by decide +kernel)
 
 theorem variance_positive_1024_seed_1_over_65536 :
-    |variance (positive_1024_seed_1_over_65536.map (↑) : List ℝ) ((1424804891632599 / 18446744073709551616 : ℚ) : ℝ) - ((4697597194522863 / 2417851639229258349412352 : ℚ) : ℝ)| ≤ ((1 / 4835703278458516698824704 : ℚ) : ℝ) :=
-  within_of_rat (variance_cast _ _) (by decide +kernel)
+    |variance (positive_1024_seed_1_over_65536.map (↑) : List ℝ) - ((4697597194522863 / 2417851639229258349412352 : ℚ) : ℝ)| ≤ ((1 / 4835703278458516698824704 : ℚ) : ℝ) :=
+  within_of_rat (variance_cast _) (by decide +kernel)
 
 theorem standard_deviation_positive_1024_seed_1_over_65536 :
     |standardDeviation ((4697597194522863 / 2417851639229258349412352 : ℚ) : ℝ) - ((6504782390639959 / 147573952589676412928 : ℚ) : ℝ)| ≤ ((1 / 295147905179352825856 : ℚ) : ℝ) :=
   sqrt_within_of_rat rfl (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 theorem average_deviation_positive_1024_seed_1_over_65536 :
-    |averageDeviation (positive_1024_seed_1_over_65536.map (↑) : List ℝ) ((1424804891632599 / 18446744073709551616 : ℚ) : ℝ) - ((2813748374006661 / 73786976294838206464 : ℚ) : ℝ)| ≤ ((1 / 295147905179352825856 : ℚ) : ℝ) :=
-  within_of_rat (averageDeviation_cast _ _) (by decide +kernel)
+    |averageDeviation (positive_1024_seed_1_over_65536.map (↑) : List ℝ) - ((2813748374006661 / 73786976294838206464 : ℚ) : ℝ)| ≤ ((1 / 295147905179352825856 : ℚ) : ℝ) :=
+  within_of_rat (averageDeviation_cast _) (by decide +kernel)
 
 theorem skewness_positive_1024_seed_1_over_65536 :
-    |skewness (positive_1024_seed_1_over_65536.map (↑) : List ℝ) ((1424804891632599 / 18446744073709551616 : ℚ) : ℝ) ((6504782390639959 / 147573952589676412928 : ℚ) : ℝ) - ((-6661381509790475 / 288230376151711744 : ℚ) : ℝ)| ≤ ((1 / 576460752303423488 : ℚ) : ℝ) :=
-  within_of_rat (skewness_cast _ _ _) (by decide +kernel)
+    |skewness (positive_1024_seed_1_over_65536.map (↑) : List ℝ) ((6504782390639959 / 147573952589676412928 : ℚ) : ℝ) - ((-6661381509790515 / 288230376151711744 : ℚ) : ℝ)| ≤ ((1 / 576460752303423488 : ℚ) : ℝ) :=
+  within_of_rat (skewness_cast _ _) (by decide +kernel)
 
 theorem kurtosis_positive_1024_seed_1_over_65536 :
-    |kurtosis (positive_1024_seed_1_over_65536.map (↑) : List ℝ) ((1424804891632599 / 18446744073709551616 : ℚ) : ℝ) ((6504782390639959 / 147573952589676412928 : ℚ) : ℝ) - ((-5398537681593533 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
-  within_of_rat (kurtosis_cast _ _ _) (by decide +kernel)
+    |kurtosis (positive_1024_seed_1_over_65536.map (↑) : List ℝ) ((6504782390639959 / 147573952589676412928 : ℚ) : ℝ) - ((-5398537681593533 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+  within_of_rat (kurtosis_cast _ _) (by decide +kernel)
 
 theorem sum_positive_1024_seed_1_over_65536 :
     |sum (positive_1024_seed_1_over_65536.map (↑) : List ℝ) - ((1424804891632599 / 18014398509481984 : ℚ) : ℝ)| ≤ ((1 / 144115188075855872 : ℚ) : ℝ) :=
@@ -533,8 +533,8 @@ theorem mean_positive_4096_seed_3 :
 
 set_option maxRecDepth 32768 in
 theorem variance_positive_4096_seed_3 :
-    |variance (positive_4096_seed_3.map (↑) : List ℝ) ((2831427984110387 / 562949953421312 : ℚ) : ℝ) - ((4667911992735945 / 562949953421312 : ℚ) : ℝ)| ≤ ((1 / 1125899906842624 : ℚ) : ℝ) :=
-  within_of_rat (variance_cast _ _) (by decide +kernel)
+    |variance (positive_4096_seed_3.map (↑) : List ℝ) - ((4667911992735945 / 562949953421312 : ℚ) : ℝ)| ≤ ((1 / 1125899906842624 : ℚ) : ℝ) :=
+  within_of_rat (variance_cast _) (by decide +kernel)
 
 theorem standard_deviation_positive_4096_seed_3 :
     |standardDeviation ((4667911992735945 / 562949953421312 : ℚ) : ℝ) - ((6484197207223709 / 2251799813685248 : ℚ) : ℝ)| ≤ ((1 / 4503599627370496 : ℚ) : ℝ) :=
@@ -542,18 +542,18 @@ theorem standard_deviation_positive_4096_seed_3 :
 
 set_option maxRecDepth 32768 in
 theorem average_deviation_positive_4096_seed_3 :
-    |averageDeviation (positive_4096_seed_3.map (↑) : List ℝ) ((2831427984110387 / 562949953421312 : ℚ) : ℝ) - ((703236622212137 / 281474976710656 : ℚ) : ℝ)| ≤ ((1 / 4503599627370496 : ℚ) : ℝ) :=
-  within_of_rat (averageDeviation_cast _ _) (by decide +kernel)
+    |averageDeviation (positive_4096_seed_3.map (↑) : List ℝ) - ((703236622212137 / 281474976710656 : ℚ) : ℝ)| ≤ ((1 / 4503599627370496 : ℚ) : ℝ) :=
+  within_of_rat (averageDeviation_cast _) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
 theorem skewness_positive_4096_seed_3 :
-    |skewness (positive_4096_seed_3.map (↑) : List ℝ) ((2831427984110387 / 562949953421312 : ℚ) : ℝ) ((6484197207223709 / 2251799813685248 : ℚ) : ℝ) - ((-976803125050883 / 36028797018963968 : ℚ) : ℝ)| ≤ ((1 / 576460752303423488 : ℚ) : ℝ) :=
-  within_of_rat (skewness_cast _ _ _) (by decide +kernel)
+    |skewness (positive_4096_seed_3.map (↑) : List ℝ) ((6484197207223709 / 2251799813685248 : ℚ) : ℝ) - ((-3907212500203585 / 144115188075855872 : ℚ) : ℝ)| ≤ ((1 / 576460752303423488 : ℚ) : ℝ) :=
+  within_of_rat (skewness_cast _ _) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
 theorem kurtosis_positive_4096_seed_3 :
-    |kurtosis (positive_4096_seed_3.map (↑) : List ℝ) ((2831427984110387 / 562949953421312 : ℚ) : ℝ) ((6484197207223709 / 2251799813685248 : ℚ) : ℝ) - ((-2708940823909551 / 2251799813685248 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
-  within_of_rat (kurtosis_cast _ _ _) (by decide +kernel)
+    |kurtosis (positive_4096_seed_3.map (↑) : List ℝ) ((6484197207223709 / 2251799813685248 : ℚ) : ℝ) - ((-5417881647819101 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+  within_of_rat (kurtosis_cast _ _) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
 theorem sum_positive_4096_seed_3 :
@@ -604,16 +604,16 @@ theorem mean_one_value :
   eq_of_rat (mean_cast _) (by decide +kernel)
 
 theorem average_deviation_one_value :
-    averageDeviation (one_value.map (↑) : List ℝ) ((5 / 4 : ℚ) : ℝ) = ((0 : ℚ) : ℝ) :=
-  eq_of_rat (averageDeviation_cast _ _) (by decide +kernel)
+    averageDeviation (one_value.map (↑) : List ℝ) = ((0 : ℚ) : ℝ) :=
+  eq_of_rat (averageDeviation_cast _) (by decide +kernel)
 
 theorem skewness_one_value :
-    skewness (one_value.map (↑) : List ℝ) ((1 / 2 : ℚ) : ℝ) ((1 / 4 : ℚ) : ℝ) = ((27 : ℚ) : ℝ) :=
-  eq_of_rat (skewness_cast _ _ _) (by decide +kernel)
+    skewness (one_value.map (↑) : List ℝ) ((1 / 4 : ℚ) : ℝ) = ((0 : ℚ) : ℝ) :=
+  eq_of_rat (skewness_cast _ _) (by decide +kernel)
 
 theorem kurtosis_one_value :
-    kurtosis (one_value.map (↑) : List ℝ) ((1 / 2 : ℚ) : ℝ) ((1 / 4 : ℚ) : ℝ) = ((78 : ℚ) : ℝ) :=
-  eq_of_rat (kurtosis_cast _ _ _) (by decide +kernel)
+    kurtosis (one_value.map (↑) : List ℝ) ((1 / 4 : ℚ) : ℝ) = ((-3 : ℚ) : ℝ) :=
+  eq_of_rat (kurtosis_cast _ _) (by decide +kernel)
 
 theorem sum_one_value :
     sum (one_value.map (↑) : List ℝ) = ((5 / 4 : ℚ) : ℝ) :=
@@ -656,8 +656,8 @@ theorem mean_two_values :
   eq_of_rat (mean_cast _) (by decide +kernel)
 
 theorem variance_two_values :
-    variance (two_values.map (↑) : List ℝ) ((3 / 8 : ℚ) : ℝ) = ((49 / 32 : ℚ) : ℝ) :=
-  eq_of_rat (variance_cast _ _) (by decide +kernel)
+    variance (two_values.map (↑) : List ℝ) = ((49 / 32 : ℚ) : ℝ) :=
+  eq_of_rat (variance_cast _) (by decide +kernel)
 
 theorem standard_deviation_two_values :
     |standardDeviation ((49 / 32 : ℚ) : ℝ) - ((5572920213460051 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=

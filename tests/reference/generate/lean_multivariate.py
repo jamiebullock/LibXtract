@@ -48,7 +48,7 @@ that is the product of those roots. The second has six rows in decimal.
 import math
 from fractions import Fraction
 
-from certificates import DECIDE, ROUNDING, UNLIMITED, Carried, Certificates, is_double, mean_in_two_parts
+from certificates import DECIDE, ROUNDING, UNLIMITED, Carried, Certificates, from_the_mean, is_double
 from certificates import stated_signed_roots
 from lean_series import (
     CONSTANT,
@@ -127,8 +127,7 @@ def covariance_matrix(out, series, xs, count, **form):
     each = [xs[i * length : (i + 1) * length] for i in range(count)]
     differences = []
     for one in each:
-        mean, rest = mean_in_two_parts([Carried(x) for x in one])
-        differences.append([(Carried(x) - mean) - rest for x in one])
+        differences.append(from_the_mean(one))
     assert all(sum(difference.exact for difference in one) == 0 for one in differences)
     upper = {}
     for i in range(count):

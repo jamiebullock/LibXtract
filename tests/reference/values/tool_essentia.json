@@ -48,7 +48,6 @@
       "feature": "skewness",
       "data": "white_noise_1024",
       "arguments": {
-        "mean": -0.00027122663068754283,
         "standard_deviation": 1.0220092711058932
       },
       "expected": [
@@ -64,7 +63,6 @@
       "feature": "kurtosis",
       "data": "white_noise_1024",
       "arguments": {
-        "mean": -0.00027122663068754283,
         "standard_deviation": 1.0220092711058932
       },
       "expected": [
@@ -627,7 +625,6 @@
       "feature": "skewness",
       "data": "autoregressive_1024",
       "arguments": {
-        "mean": -0.45057602744988473,
         "standard_deviation": 2.412359473036191
       },
       "expected": [
@@ -643,7 +640,6 @@
       "feature": "kurtosis",
       "data": "autoregressive_1024",
       "arguments": {
-        "mean": -0.45057602744988473,
         "standard_deviation": 2.412359473036191
       },
       "expected": [
@@ -1206,7 +1202,6 @@
       "feature": "skewness",
       "data": "sines_on_and_between_bins_1024",
       "arguments": {
-        "mean": 8.091535037942077e-05,
         "standard_deviation": 0.8132957187559671
       },
       "expected": [
@@ -1222,7 +1217,6 @@
       "feature": "kurtosis",
       "data": "sines_on_and_between_bins_1024",
       "arguments": {
-        "mean": 8.091535037942077e-05,
         "standard_deviation": 0.8132957187559671
       },
       "expected": [
@@ -1797,7 +1791,6 @@
       "feature": "skewness",
       "data": "harmonic_tone_1024",
       "arguments": {
-        "mean": 0.022698034250896587,
         "standard_deviation": 0.8838626851505454
       },
       "expected": [
@@ -1813,7 +1806,6 @@
       "feature": "kurtosis",
       "data": "harmonic_tone_1024",
       "arguments": {
-        "mean": 0.022698034250896587,
         "standard_deviation": 0.8838626851505454
       },
       "expected": [
@@ -2388,7 +2380,6 @@
       "feature": "skewness",
       "data": "noisy_step_1024",
       "arguments": {
-        "mean": 0.6074710807317922,
         "standard_deviation": 0.49115941009635383
       },
       "expected": [
@@ -2404,7 +2395,6 @@
       "feature": "kurtosis",
       "data": "noisy_step_1024",
       "arguments": {
-        "mean": 0.6074710807317922,
         "standard_deviation": 0.49115941009635383
       },
       "expected": [
@@ -2979,7 +2969,6 @@
       "feature": "skewness",
       "data": "noisy_spike_1024",
       "arguments": {
-        "mean": 0.000962418595915771,
         "standard_deviation": 0.03247496236234606
       },
       "expected": [
@@ -2995,7 +2984,6 @@
       "feature": "kurtosis",
       "data": "noisy_spike_1024",
       "arguments": {
-        "mean": 0.000962418595915771,
         "standard_deviation": 0.03247496236234606
       },
       "expected": [
@@ -4081,7 +4069,6 @@
       "feature": "skewness",
       "data": "noisy_ramp_1024",
       "arguments": {
-        "mean": 0.9948243483750289,
         "standard_deviation": 1.1605875399495864
       },
       "expected": [
@@ -4097,7 +4084,6 @@
       "feature": "kurtosis",
       "data": "noisy_ramp_1024",
       "arguments": {
-        "mean": 0.9948243483750289,
         "standard_deviation": 1.1605875399495864
       },
       "expected": [
@@ -4672,7 +4658,6 @@
       "feature": "skewness",
       "data": "noisy_envelope_1024",
       "arguments": {
-        "mean": 0.2429422538456898,
         "standard_deviation": 0.26870547098657493
       },
       "expected": [
@@ -4688,7 +4673,6 @@
       "feature": "kurtosis",
       "data": "noisy_envelope_1024",
       "arguments": {
-        "mean": 0.2429422538456898,
         "standard_deviation": 0.26870547098657493
       },
       "expected": [

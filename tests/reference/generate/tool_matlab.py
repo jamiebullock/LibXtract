@@ -108,12 +108,16 @@ def time_domain(out, session, name):
         out.add(feature, data, result, code if data else f"{code}, x the series {name}", tolerance, reason, arguments)
         return result[0]
 
-    mean = add("mean", "mean(x)")
-    variance = add("variance", "var(x)", arguments={"mean": mean})
+    def about_the_mean(feature, code, deviation=None):
+        return tools.about_the_mean_tolerance("MATLAB", feature, x, session.value(code)[0], deviation)
+
+    add("mean", "mean(x)")
+    variance = add("variance", "var(x)", *about_the_mean("variance", "var(x)"))
     add("standard_deviation", "std(x)", arguments={"variance": variance}, data=None)
-    add("average_deviation", "mad(x, 0)", arguments={"mean": mean})
-    moments = {"mean": mean, "standard_deviation": session.value("std(x, 1)")[0]}
-    add("skewness", "skewness(x, 1)", arguments=moments)
+    add("average_deviation", "mad(x, 0)", *about_the_mean("average_deviation", "mad(x, 0)"))
+    deviation = session.value("std(x, 1)")[0]
+    add("skewness", "skewness(x, 1)", *about_the_mean("skewness", "skewness(x, 1)", deviation),
+        arguments={"standard_deviation": deviation})
     median = add("median", "median(x)")
     add("median_absolute_deviation", "mad(x, 1)", arguments={"median": median})
     add("sum", "sum(x)")

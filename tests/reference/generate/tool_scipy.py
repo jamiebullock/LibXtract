@@ -75,10 +75,13 @@ def main():
                        "https://scipy.org", "BSD-3-Clause", "tool_scipy.py")
     for name in stored.SYNTHETIC:
         x = tools.series(name)
-        moments = {"mean": np.mean(x), "standard_deviation": np.std(x)}
-        out.add("skewness", name, stats.skew(x, bias=True), "scipy.stats.skew(x, bias=True)", arguments=moments)
-        out.add("kurtosis", name, stats.kurtosis(x, fisher=True, bias=True),
-                "scipy.stats.kurtosis(x, fisher=True, bias=True)", arguments=moments)
+        deviation = np.std(x)
+        for feature, value, call in (
+                ("skewness", stats.skew(x, bias=True), "scipy.stats.skew(x, bias=True)"),
+                ("kurtosis", stats.kurtosis(x, fisher=True, bias=True),
+                 "scipy.stats.kurtosis(x, fisher=True, bias=True)")):
+            out.add(feature, name, value, call, *tools.about_the_mean_tolerance("SciPy", feature, x, value, deviation),
+                    arguments={"standard_deviation": deviation})
         median = np.median(x)
         out.add("median_absolute_deviation", name, stats.median_abs_deviation(x, scale=1.0),
                 "scipy.stats.median_abs_deviation(x, scale=1.0)", arguments={"median": median})
