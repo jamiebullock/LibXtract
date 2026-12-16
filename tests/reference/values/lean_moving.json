@@ -10077,8 +10077,8 @@
         4.658580000000001
       ],
       "tolerance": {
-        "relative": 1.12e-15,
-        "reason": "10 roundings, each within 2^-53 relatively: the rounding of the mean of a window, which changes the sum of the squares by less than one rounding; the difference from the mean, which its square counts twice, and the square, in every term; the w - 1 additions of the terms, in any order; the division; and the expected value"
+        "relative": 1.45e-15,
+        "reason": "13 roundings, each within 2^-53 relatively: the rounding of each part of the mean of a window, each difference from the mean, each square, the w - 1 additions in any order and the division, carried through the library's operations from the exact values, moves a result by at most 12 times the rounding of the largest; and the expected value"
       },
       "call": "theorem XtractSpec.Records.moving_variance_positive_1024_seed_1"
     },
@@ -11112,8 +11112,8 @@
         19.58212
       ],
       "tolerance": {
-        "relative": 1.12e-15,
-        "reason": "10 roundings, each within 2^-53 relatively: the rounding of the mean of a window, which changes the sum of the squares by less than one rounding; the difference from the mean, which its square counts twice, and the square, in every term; the w - 1 additions of the terms, in any order; the division; and the expected value"
+        "relative": 1.45e-15,
+        "reason": "13 roundings, each within 2^-53 relatively: the rounding of each part of the mean of a window, each difference from the mean, each square, the w - 1 additions in any order and the division, carried through the library's operations from the exact values, moves a result by at most 12 times the rounding of the largest; and the expected value"
       },
       "call": "theorem XtractSpec.Records.moving_variance_signed_1024_seed_2"
     },
@@ -11132,7 +11132,7 @@
       },
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: the mean of every window is a double, which the library's is, and each difference from it, each square and each sum of squares is a double; the expected value is exact"
+        "reason": "no rounding: each part of the mean of every window, each difference from the mean, each square, each sum of squares and each quotient by w - 1 is a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.moving_variance_constant_1024"
     },
@@ -11147,8 +11147,8 @@
         "times": 4294967296.0
       },
       "tolerance": {
-        "relative": 1.12e-15,
-        "reason": "10 roundings, each within 2^-53 relatively: the rounding of the mean of a window, which changes the sum of the squares by less than one rounding; the difference from the mean, which its square counts twice, and the square, in every term; the w - 1 additions of the terms, in any order; the division; and the expected value"
+        "relative": 1.45e-15,
+        "reason": "13 roundings, each within 2^-53 relatively: the rounding of each part of the mean of a window, each difference from the mean, each square, the w - 1 additions in any order and the division, carried through the library's operations from the exact values, moves a result by at most 12 times the rounding of the largest; and the expected value"
       },
       "call": "theorem XtractSpec.Records.moving_variance_positive_1024_seed_1_times_65536"
     },
@@ -11163,8 +11163,8 @@
         "times": 2.3283064365386963e-10
       },
       "tolerance": {
-        "relative": 1.12e-15,
-        "reason": "10 roundings, each within 2^-53 relatively: the rounding of the mean of a window, which changes the sum of the squares by less than one rounding; the difference from the mean, which its square counts twice, and the square, in every term; the w - 1 additions of the terms, in any order; the division; and the expected value"
+        "relative": 1.45e-15,
+        "reason": "13 roundings, each within 2^-53 relatively: the rounding of each part of the mean of a window, each difference from the mean, each square, the w - 1 additions in any order and the division, carried through the library's operations from the exact values, moves a result by at most 12 times the rounding of the largest; and the expected value"
       },
       "call": "theorem XtractSpec.Records.moving_variance_positive_1024_seed_1_over_65536"
     },
@@ -11179,8 +11179,8 @@
         6.45
       ],
       "tolerance": {
-        "relative": 1.12e-15,
-        "reason": "10 roundings, each within 2^-53 relatively: the rounding of the mean of a window, which changes the sum of the squares by less than one rounding; the difference from the mean, which its square counts twice, and the square, in every term; the w - 1 additions of the terms, in any order; the division; and the expected value"
+        "relative": 1.45e-15,
+        "reason": "13 roundings, each within 2^-53 relatively: the rounding of each part of the mean of a window, each difference from the mean, each square, the w - 1 additions in any order and the division, carried through the library's operations from the exact values, moves a result by at most 12 times the rounding of the largest; and the expected value"
       },
       "call": "theorem XtractSpec.Records.moving_variance_five_quarters_of_both_signs"
     },
@@ -11200,7 +11200,7 @@
       ],
       "tolerance": {
         "relative": 1.12e-15,
-        "reason": "10 roundings, each within 2^-53 relatively: the rounding of the mean of a window, which changes the sum of the squares by less than one rounding; the difference from the mean, which its square counts twice, and the square, in every term; the w - 1 additions of the terms, in any order; the division; and the expected value"
+        "reason": "10 roundings, each within 2^-53 relatively: the rounding of each part of the mean of a window, each difference from the mean, each square, the w - 1 additions in any order and the division, carried through the library's operations from the exact values, moves a result by at most 9 times the rounding of the largest; and the expected value"
       },
       "call": "theorem XtractSpec.Records.moving_variance_quarters_of_both_signs"
     },
@@ -11222,7 +11222,7 @@
       ],
       "tolerance": {
         "relative": 2.23e-16,
-        "reason": "2 roundings, each within 2^-53 relatively: the division by w - 1; the mean of every window is a double, which the library's is, and each difference from it, each square and each sum of squares is a double; and the expected value"
+        "reason": "2 roundings, each within 2^-53 relatively: the rounding of each part of the mean of a window, each difference from the mean, each square, the w - 1 additions in any order and the division, carried through the library's operations from the exact values, moves a result by at most 1 times the rounding of the largest; and the expected value"
       },
       "call": "theorem XtractSpec.Records.moving_variance_quarters_of_both_signs_window_4"
     },
@@ -11238,8 +11238,8 @@
         6.715277777777778
       ],
       "tolerance": {
-        "relative": 1.56e-15,
-        "reason": "14 roundings, each within 2^-53 relatively: the rounding of the mean of a window, which changes the sum of the squares by less than one rounding; the difference from the mean, which its square counts twice, and the square, in every term; the w - 1 additions of the terms, in any order; the division; and the expected value"
+        "relative": 2e-15,
+        "reason": "18 roundings, each within 2^-53 relatively: the rounding of each part of the mean of a window, each difference from the mean, each square, the w - 1 additions in any order and the division, carried through the library's operations from the exact values, moves a result by at most 17 times the rounding of the largest; and the expected value"
       },
       "call": "theorem XtractSpec.Records.moving_variance_quarters_of_both_signs_window_9"
     },
@@ -11263,7 +11263,7 @@
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: the mean of every window is a double, which the library's is, and each difference from it, each square and each sum of squares is a double; the expected value is exact"
+        "reason": "no rounding: each part of the mean of every window, each difference from the mean, each square, each sum of squares and each quotient by w - 1 is a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.moving_variance_quarters_of_both_signs_window_2"
     },
@@ -11286,8 +11286,8 @@
         0.08036788771399798
       ],
       "tolerance": {
-        "relative": 1.11e-13,
-        "reason": "998 roundings, each within 2^-53 relatively: the rounding of the mean of a window, which changes the sum of the squares by less than one rounding; the difference from the mean, which its square counts twice, and the square, in every term; the w - 1 additions of the terms, in any order; the division; and the expected value"
+        "relative": 1.12e-13,
+        "reason": "1000 roundings, each within 2^-53 relatively: the rounding of each part of the mean of a window, each difference from the mean, each square, the w - 1 additions in any order and the division, carried through the library's operations from the exact values, moves a result by at most 999 times the rounding of the largest; and the expected value"
       },
       "call": "theorem XtractSpec.Records.moving_variance_tenths_cycle_of_1000"
     },
@@ -12321,8 +12321,8 @@
         2.1583743882839235
       ],
       "tolerance": {
-        "relative": 1.23e-15,
-        "reason": "11 roundings, each within 2^-53 relatively: the rounding of the mean of a window, which changes the sum of the squares by less than one rounding; the difference from the mean, which its square counts twice, and the square, in every term; the w - 1 additions of the terms, in any order; the division; the square root, which these move by no more than they move the variance; and the expected value"
+        "relative": 1.56e-15,
+        "reason": "14 roundings, each within 2^-53 relatively: the rounding of each part of the mean of a window, each difference from the mean, each square, the w - 1 additions in any order and the division, carried through the library's operations from the exact values, moves a result by at most 12 times the rounding of the largest; the square root, which these move by no more than they move the variance; and the expected value"
       },
       "call": "theorem XtractSpec.Records.moving_standard_deviation_positive_1024_seed_1"
     },
@@ -13356,8 +13356,8 @@
         4.425168923329368
       ],
       "tolerance": {
-        "relative": 1.23e-15,
-        "reason": "11 roundings, each within 2^-53 relatively: the rounding of the mean of a window, which changes the sum of the squares by less than one rounding; the difference from the mean, which its square counts twice, and the square, in every term; the w - 1 additions of the terms, in any order; the division; the square root, which these move by no more than they move the variance; and the expected value"
+        "relative": 1.56e-15,
+        "reason": "14 roundings, each within 2^-53 relatively: the rounding of each part of the mean of a window, each difference from the mean, each square, the w - 1 additions in any order and the division, carried through the library's operations from the exact values, moves a result by at most 12 times the rounding of the largest; the square root, which these move by no more than they move the variance; and the expected value"
       },
       "call": "theorem XtractSpec.Records.moving_standard_deviation_signed_1024_seed_2"
     },
@@ -13376,7 +13376,7 @@
       },
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: the mean of every window is a double, which the library's is, and each difference from it, each square and each sum of squares is a double; each square root is a double; the expected value is exact"
+        "reason": "no rounding: each part of the mean of every window, each difference from the mean, each square, each sum of squares and each quotient by w - 1 is a double; each square root is a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.moving_standard_deviation_constant_1024"
     },
@@ -13391,8 +13391,8 @@
         "times": 65536.0
       },
       "tolerance": {
-        "relative": 1.23e-15,
-        "reason": "11 roundings, each within 2^-53 relatively: the rounding of the mean of a window, which changes the sum of the squares by less than one rounding; the difference from the mean, which its square counts twice, and the square, in every term; the w - 1 additions of the terms, in any order; the division; the square root, which these move by no more than they move the variance; and the expected value"
+        "relative": 1.56e-15,
+        "reason": "14 roundings, each within 2^-53 relatively: the rounding of each part of the mean of a window, each difference from the mean, each square, the w - 1 additions in any order and the division, carried through the library's operations from the exact values, moves a result by at most 12 times the rounding of the largest; the square root, which these move by no more than they move the variance; and the expected value"
       },
       "call": "theorem XtractSpec.Records.moving_standard_deviation_positive_1024_seed_1_times_65536"
     },
@@ -13407,8 +13407,8 @@
         "times": 1.52587890625e-05
       },
       "tolerance": {
-        "relative": 1.23e-15,
-        "reason": "11 roundings, each within 2^-53 relatively: the rounding of the mean of a window, which changes the sum of the squares by less than one rounding; the difference from the mean, which its square counts twice, and the square, in every term; the w - 1 additions of the terms, in any order; the division; the square root, which these move by no more than they move the variance; and the expected value"
+        "relative": 1.56e-15,
+        "reason": "14 roundings, each within 2^-53 relatively: the rounding of each part of the mean of a window, each difference from the mean, each square, the w - 1 additions in any order and the division, carried through the library's operations from the exact values, moves a result by at most 12 times the rounding of the largest; the square root, which these move by no more than they move the variance; and the expected value"
       },
       "call": "theorem XtractSpec.Records.moving_standard_deviation_positive_1024_seed_1_over_65536"
     },
@@ -13423,8 +13423,8 @@
         2.539685019840059
       ],
       "tolerance": {
-        "relative": 1.23e-15,
-        "reason": "11 roundings, each within 2^-53 relatively: the rounding of the mean of a window, which changes the sum of the squares by less than one rounding; the difference from the mean, which its square counts twice, and the square, in every term; the w - 1 additions of the terms, in any order; the division; the square root, which these move by no more than they move the variance; and the expected value"
+        "relative": 1.56e-15,
+        "reason": "14 roundings, each within 2^-53 relatively: the rounding of each part of the mean of a window, each difference from the mean, each square, the w - 1 additions in any order and the division, carried through the library's operations from the exact values, moves a result by at most 12 times the rounding of the largest; the square root, which these move by no more than they move the variance; and the expected value"
       },
       "call": "theorem XtractSpec.Records.moving_standard_deviation_five_quarters_of_both_signs"
     },
@@ -13444,7 +13444,7 @@
       ],
       "tolerance": {
         "relative": 1.23e-15,
-        "reason": "11 roundings, each within 2^-53 relatively: the rounding of the mean of a window, which changes the sum of the squares by less than one rounding; the difference from the mean, which its square counts twice, and the square, in every term; the w - 1 additions of the terms, in any order; the division; the square root, which these move by no more than they move the variance; and the expected value"
+        "reason": "11 roundings, each within 2^-53 relatively: the rounding of each part of the mean of a window, each difference from the mean, each square, the w - 1 additions in any order and the division, carried through the library's operations from the exact values, moves a result by at most 9 times the rounding of the largest; the square root, which these move by no more than they move the variance; and the expected value"
       },
       "call": "theorem XtractSpec.Records.moving_standard_deviation_quarters_of_both_signs"
     },
@@ -13466,7 +13466,7 @@
       ],
       "tolerance": {
         "relative": 3.34e-16,
-        "reason": "3 roundings, each within 2^-53 relatively: the division by w - 1; the mean of every window is a double, which the library's is, and each difference from it, each square and each sum of squares is a double; the square root, which these move by no more than they move the variance; and the expected value"
+        "reason": "3 roundings, each within 2^-53 relatively: the rounding of each part of the mean of a window, each difference from the mean, each square, the w - 1 additions in any order and the division, carried through the library's operations from the exact values, moves a result by at most 1 times the rounding of the largest; the square root, which these move by no more than they move the variance; and the expected value"
       },
       "call": "theorem XtractSpec.Records.moving_standard_deviation_quarters_of_both_signs_window_4"
     },
@@ -13482,8 +13482,8 @@
         2.5913853009110355
       ],
       "tolerance": {
-        "relative": 1.67e-15,
-        "reason": "15 roundings, each within 2^-53 relatively: the rounding of the mean of a window, which changes the sum of the squares by less than one rounding; the difference from the mean, which its square counts twice, and the square, in every term; the w - 1 additions of the terms, in any order; the division; the square root, which these move by no more than they move the variance; and the expected value"
+        "relative": 2.11e-15,
+        "reason": "19 roundings, each within 2^-53 relatively: the rounding of each part of the mean of a window, each difference from the mean, each square, the w - 1 additions in any order and the division, carried through the library's operations from the exact values, moves a result by at most 17 times the rounding of the largest; the square root, which these move by no more than they move the variance; and the expected value"
       },
       "call": "theorem XtractSpec.Records.moving_standard_deviation_quarters_of_both_signs_window_9"
     },
@@ -13507,7 +13507,7 @@
       ],
       "tolerance": {
         "relative": 2.23e-16,
-        "reason": "2 roundings, each within 2^-53 relatively: the mean of every window is a double, which the library's is, and each difference from it, each square and each sum of squares is a double; the square root, which these move by no more than they move the variance; and the expected value"
+        "reason": "2 roundings, each within 2^-53 relatively: each part of the mean of every window, each difference from the mean, each square, each sum of squares and each quotient by w - 1 is a double; the square root, which these move by no more than they move the variance; and the expected value"
       },
       "call": "theorem XtractSpec.Records.moving_standard_deviation_quarters_of_both_signs_window_2"
     },
@@ -13530,8 +13530,8 @@
         0.28349230626949645
       ],
       "tolerance": {
-        "relative": 1.11e-13,
-        "reason": "999 roundings, each within 2^-53 relatively: the rounding of the mean of a window, which changes the sum of the squares by less than one rounding; the difference from the mean, which its square counts twice, and the square, in every term; the w - 1 additions of the terms, in any order; the division; the square root, which these move by no more than they move the variance; and the expected value"
+        "relative": 1.12e-13,
+        "reason": "1001 roundings, each within 2^-53 relatively: the rounding of each part of the mean of a window, each difference from the mean, each square, the w - 1 additions in any order and the division, carried through the library's operations from the exact values, moves a result by at most 999 times the rounding of the largest; the square root, which these move by no more than they move the variance; and the expected value"
       },
       "call": "theorem XtractSpec.Records.moving_standard_deviation_tenths_cycle_of_1000"
     }

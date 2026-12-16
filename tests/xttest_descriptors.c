@@ -276,11 +276,13 @@ UTEST(descriptors, a_ratio_or_a_count_has_no_unit_and_its_arguments_have_theirs)
     /* Crossings for each sample: the feature takes no sample rate. */
     ASSERT_EQ(xtract_descriptor(XTRACT_ZCR)->result.scalar.unit, XTRACT_UNIT_NONE);
 
-    /* A mean and a standard deviation, or a maximum and a mean. */
+    /* A standard deviation. */
+    ASSERT_EQ(xtract_descriptor(XTRACT_SKEWNESS)->argv[0].unit, XTRACT_UNIT_ANY);
+    ASSERT_EQ(xtract_descriptor(XTRACT_KURTOSIS)->argv[0].unit, XTRACT_UNIT_ANY);
+
+    /* A maximum and a mean, or a mean and a standard deviation. */
     for (i = 0; i < 2; i++)
     {
-        ASSERT_EQ(xtract_descriptor(XTRACT_SKEWNESS)->argv[i].unit, XTRACT_UNIT_ANY);
-        ASSERT_EQ(xtract_descriptor(XTRACT_KURTOSIS)->argv[i].unit, XTRACT_UNIT_ANY);
         ASSERT_EQ(xtract_descriptor(XTRACT_CREST)->argv[i].unit, XTRACT_UNIT_ANY);
         ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SKEWNESS)->argv[i].unit, XTRACT_HERTZ);
         ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_KURTOSIS)->argv[i].unit, XTRACT_HERTZ);
@@ -321,10 +323,9 @@ UTEST(descriptors, data_has_no_unit_exactly_when_every_feature_that_gives_it_has
 
 UTEST(descriptors, an_argument_has_the_unit_of_the_value_it_takes)
 {
-    /* A mean, a median or a threshold of the data. */
+    /* A median or a threshold of the data. */
     static const int unit_of_the_data[] = {
-        XTRACT_VARIANCE, XTRACT_AVERAGE_DEVIATION, XTRACT_MEDIAN_ABSOLUTE_DEVIATION,
-        XTRACT_LEMPEL_ZIV_COMPLEXITY, XTRACT_LOWEST_VALUE};
+        XTRACT_MEDIAN_ABSOLUTE_DEVIATION, XTRACT_LEMPEL_ZIV_COMPLEXITY, XTRACT_LOWEST_VALUE};
     /* A spectral mean or centroid. */
     static const int hertz[] = {XTRACT_SPECTRAL_VARIANCE};
     /* A flatness from 0 to 1, a filterbank or a kernel. */
@@ -379,7 +380,7 @@ UTEST(descriptors, argv_ranges_match_the_functions)
     CHECK_REL(xtract_descriptor(XTRACT_ROLLOFF)->argv[1].max, 100.0, EPSILON);
 
     ASSERT_EQ(xtract_descriptor(XTRACT_SKEWNESS)->argv[0].min, XTRACT_UNBOUNDED_MIN);
-    ASSERT_EQ(xtract_descriptor(XTRACT_SKEWNESS)->argv[1].max, XTRACT_UNBOUNDED_MAX);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SKEWNESS)->argv[0].max, XTRACT_UNBOUNDED_MAX);
     ASSERT_EQ(xtract_descriptor(XTRACT_CREST)->argv[1].min, XTRACT_UNBOUNDED_MIN);
     ASSERT_EQ(xtract_descriptor(XTRACT_NOISINESS)->argv[0].max, XTRACT_UNBOUNDED_MAX);
 
@@ -1215,13 +1216,13 @@ UTEST(descriptors, a_fundamental_comes_from_any_pitch_feature_and_first_from_the
 
 UTEST(descriptors, a_quantity_named_after_a_feature_comes_first_from_that_feature)
 {
-    const xtract_quantity_t *mean = xtract_descriptor(XTRACT_VARIANCE)->argv[0].accepts;
+    const xtract_quantity_t *mean = xtract_descriptor(XTRACT_LEMPEL_ZIV_COMPLEXITY)->argv[0].accepts;
     const xtract_quantity_t *spectral_variance = xtract_descriptor(XTRACT_SPECTRAL_STANDARD_DEVIATION)->argv[0].accepts;
 
     ASSERT_STREQ(mean->name, "mean");
     ASSERT_EQ(mean->provider_count, 1);
     ASSERT_EQ(mean->providers[0].feature, XTRACT_MEAN);
-    ASSERT_EQ(xtract_descriptor(XTRACT_VARIANCE)->argv[0].subject, XTRACT_SUBJECT_INPUT);
+    ASSERT_EQ(xtract_descriptor(XTRACT_LEMPEL_ZIV_COMPLEXITY)->argv[0].subject, XTRACT_SUBJECT_INPUT);
 
     ASSERT_EQ(spectral_variance->provider_count, 1);
     ASSERT_EQ(spectral_variance->providers[0].feature, XTRACT_SPECTRAL_VARIANCE);

@@ -1033,16 +1033,12 @@ int xtract_moving_variance(xtract_context *ctx, const double *data, const ptrdif
 {
     const ptrdiff_t window = moving_window(N, argv, 2);
     ptrdiff_t n;
-    double mean;
 
     if (window == 0)
         return XTRACT_ARGUMENT_ERROR;
 
     for (n = 0; n <= N - window; n++)
-    {
-        xtract_mean(ctx, data + n, window, NULL, &mean);
-        xtract_variance(ctx, data + n, window, &mean, result + n);
-    }
+        xtract_variance(ctx, data + n, window, NULL, result + n);
 
     return XTRACT_SUCCESS;
 }

@@ -28,8 +28,6 @@ static double data_512[512];
 static double data_4096[4096];
 static double spectrum_512[512];
 static double spectrum_4096[4096];
-static double mean_512;
-static double mean_4096;
 static double centroid_512;
 static double centroid_4096;
 static double variance_512;
@@ -50,8 +48,6 @@ static void setup(void)
     int i;
     fill_data(data_512, 512);
     fill_data(data_4096, 4096);
-    xtract_mean(NULL, data_512, 512, NULL, &mean_512);
-    xtract_mean(NULL, data_4096, 4096, NULL, &mean_4096);
     /* Magnitude spectrum approximation for spectral benchmarks.
      * Real spectrum data has [magnitudes..., frequencies...] layout,
      * but for benchmarking we only need representative non-negative
@@ -123,14 +119,14 @@ UBENCH(rms_amplitude, N4096)
 UBENCH(variance, N512)
 {
     double result;
-    xtract_variance(NULL, data_512, 512, &mean_512, &result);
+    xtract_variance(NULL, data_512, 512, NULL, &result);
     UBENCH_DO_NOTHING(&result);
 }
 
 UBENCH(variance, N4096)
 {
     double result;
-    xtract_variance(NULL, data_4096, 4096, &mean_4096, &result);
+    xtract_variance(NULL, data_4096, 4096, NULL, &result);
     UBENCH_DO_NOTHING(&result);
 }
 
@@ -139,14 +135,14 @@ UBENCH(variance, N4096)
 UBENCH(average_deviation, N512)
 {
     double result;
-    xtract_average_deviation(NULL, data_512, 512, &mean_512, &result);
+    xtract_average_deviation(NULL, data_512, 512, NULL, &result);
     UBENCH_DO_NOTHING(&result);
 }
 
 UBENCH(average_deviation, N4096)
 {
     double result;
-    xtract_average_deviation(NULL, data_4096, 4096, &mean_4096, &result);
+    xtract_average_deviation(NULL, data_4096, 4096, NULL, &result);
     UBENCH_DO_NOTHING(&result);
 }
 

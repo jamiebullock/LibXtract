@@ -41,7 +41,8 @@ def main():
         variance = np.var(x, ddof=1)
         median = np.median(x)
         out.add("mean", name, mean, "np.mean(x)")
-        out.add("variance", name, variance, "np.var(x, ddof=1)", arguments={"mean": mean})
+        out.add("variance", name, variance, "np.var(x, ddof=1)",
+                *tools.about_the_mean_tolerance("numpy", "variance", x, variance))
         out.add("standard_deviation", None, np.std(x, ddof=1), f"np.std(x, ddof=1), x the series {name}",
                 arguments={"variance": variance})
         out.add("median", name, median, "np.median(x)")

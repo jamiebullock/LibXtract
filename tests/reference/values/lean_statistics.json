@@ -23,16 +23,13 @@
     {
       "feature": "variance",
       "data": "offset_1e7_integers",
-      "arguments": {
-        "mean": 10000002.0
-      },
       "varies": "count_small",
       "expected": [
         1.0
       ],
       "tolerance": {
-        "relative": 6.67e-16,
-        "reason": "6 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, and the square, in every term; the N - 1 additions of terms of one sign, in any order; the division; the expected value is exact"
+        "relative": 0.0,
+        "reason": "no rounding: each part of the mean, each difference from the mean and each square is a double; the squares add without rounding in any order; the quotient is a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.variance_offset_1e7_integers"
     },
@@ -66,16 +63,13 @@
     {
       "feature": "variance",
       "data": "offset_1_tenths",
-      "arguments": {
-        "mean": 1.2
-      },
       "varies": "count_small",
       "expected": [
         0.009999999999999995
       ],
       "tolerance": {
         "relative": 1.12e-13,
-        "reason": "1005 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, and the square, in every term; the N - 1 additions of terms of one sign, in any order; the division; and the expected value"
+        "reason": "1006 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, each square, the N - 1 additions in any order and the division, carried through the library's operations from the exact values, moves the result by at most 1005 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.variance_offset_1_tenths"
     },
@@ -109,16 +103,13 @@
     {
       "feature": "variance",
       "data": "offset_1e6_tenths",
-      "arguments": {
-        "mean": 1000000.2
-      },
       "varies": "count_small",
       "expected": [
         0.01000000000698492
       ],
       "tolerance": {
         "relative": 1.12e-13,
-        "reason": "1005 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, and the square, in every term; the N - 1 additions of terms of one sign, in any order; the division; and the expected value"
+        "reason": "1006 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, each square, the N - 1 additions in any order and the division, carried through the library's operations from the exact values, moves the result by at most 1005 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.variance_offset_1e6_tenths"
     },
@@ -152,16 +143,13 @@
     {
       "feature": "variance",
       "data": "offset_1e7_tenths",
-      "arguments": {
-        "mean": 10000000.2
-      },
       "varies": "count_small",
       "expected": [
         0.01000000011175871
       ],
       "tolerance": {
         "relative": 1.12e-13,
-        "reason": "1004 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, and the square, in every term; the N - 1 additions of terms of one sign, in any order; the division; the expected value is exact"
+        "reason": "1006 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, each square, the N - 1 additions in any order and the division, carried through the library's operations from the exact values, moves the result by at most 1005 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.variance_offset_1e7_tenths"
     },
@@ -195,16 +183,13 @@
     {
       "feature": "average_deviation",
       "data": "quarters_with_a_zero",
-      "arguments": {
-        "mean": 1.53125
-      },
       "varies": "count_small",
       "expected": [
         3.15625
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: every value and the mean are multiples of 1/32, so each difference, each addition and the division by 8 are exact; the expected value is exact"
+        "reason": "no rounding: each part of the mean and each difference from the mean is a double; the distances add without rounding in any order; the quotient is a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.average_deviation_quarters_with_a_zero"
     },
@@ -280,16 +265,13 @@
     {
       "feature": "average_deviation",
       "data": "offset_1_tenths",
-      "arguments": {
-        "mean": 1.2
-      },
       "varies": "count_small",
       "expected": [
         0.09990009990009988
       ],
       "tolerance": {
         "relative": 1.12e-13,
-        "reason": "1003 roundings, each within 2^-53 relatively: the difference from the mean in every term; the N - 1 additions of terms of one sign, in any order; the division; and the expected value"
+        "reason": "1004 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, the N - 1 additions in any order and the division, carried through the library's operations from the exact values, moves the result by at most 1003 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.average_deviation_offset_1_tenths"
     },
@@ -353,7 +335,6 @@
       "feature": "skewness",
       "data": "quarters_with_a_zero",
       "arguments": {
-        "mean": 1.53125,
         "standard_deviation": 4.500867971847208
       },
       "varies": "count_small",
@@ -361,8 +342,8 @@
         0.09682659635978012
       ],
       "tolerance": {
-        "relative": 2.36e-14,
-        "reason": "212 roundings, each within 2^-53 relatively: the difference from the mean and the division, which the cube counts three times, and the two multiplications of the cube, in every term, and the N - 1 additions, in any order, are N + 7 roundings of a sum of magnitudes that is 14.0 times the magnitude of the sum; the division by N; and the expected value"
+        "relative": 1.89e-14,
+        "reason": "170 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, each quotient, each multiplication of a power, the N - 1 additions and the division by N, carried through the library's operations from the exact values, moves the result by at most 169 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.skewness_quarters_with_a_zero"
     },
@@ -370,7 +351,6 @@
       "feature": "kurtosis",
       "data": "quarters_with_a_zero",
       "arguments": {
-        "mean": 1.53125,
         "standard_deviation": 4.500867971847208
       },
       "varies": "count_small",
@@ -378,8 +358,8 @@
         -0.7463377842708632
       ],
       "tolerance": {
-        "relative": 6.67e-15,
-        "reason": "60 roundings, each within 2^-53 relatively: the difference from the mean and the division, which the fourth power counts four times, and the three multiplications of the power, in every term, the N - 1 additions, in any order, and the division by N are N + 11 roundings of a mean that is 3.02 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "relative": 5.33e-15,
+        "reason": "48 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, each quotient, each multiplication of a power, the N - 1 additions, the division by N and the subtraction of 3, carried through the library's operations from the exact values, moves the result by at most 47 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.kurtosis_quarters_with_a_zero"
     },
@@ -387,7 +367,6 @@
       "feature": "skewness",
       "data": "powers_of_two_cycle",
       "arguments": {
-        "mean": 7.96875,
         "standard_deviation": 10.357140353099103
       },
       "varies": "count_small",
@@ -396,7 +375,7 @@
       ],
       "tolerance": {
         "relative": 1.38e-13,
-        "reason": "1242 roundings, each within 2^-53 relatively: the difference from the mean and the division, which the cube counts three times, and the two multiplications of the cube, in every term, and the N - 1 additions, in any order, are N + 7 roundings of a sum of magnitudes that is 1.24 times the magnitude of the sum; the division by N; and the expected value"
+        "reason": "1238 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, each quotient, each multiplication of a power, the N - 1 additions and the division by N, carried through the library's operations from the exact values, moves the result by at most 1237 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.skewness_powers_of_two_cycle"
     },
@@ -404,7 +383,6 @@
       "feature": "kurtosis",
       "data": "powers_of_two_cycle",
       "arguments": {
-        "mean": 7.96875,
         "standard_deviation": 10.357140353099103
       },
       "varies": "count_small",
@@ -412,8 +390,8 @@
         0.7825555422584759
       ],
       "tolerance": {
-        "relative": 5.43e-13,
-        "reason": "4889 roundings, each within 2^-53 relatively: the difference from the mean and the division, which the fourth power counts four times, and the three multiplications of the power, in every term, the N - 1 additions, in any order, and the division by N are N + 11 roundings of a mean that is 4.84 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "relative": 5.41e-13,
+        "reason": "4870 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, each quotient, each multiplication of a power, the N - 1 additions, the division by N and the subtraction of 3, carried through the library's operations from the exact values, moves the result by at most 4869 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.kurtosis_powers_of_two_cycle"
     },
@@ -625,16 +603,13 @@
     {
       "feature": "variance",
       "data": "positive_1024_seed_1",
-      "arguments": {
-        "mean": 5.061923828125
-      },
       "varies": "nothing",
       "expected": [
         8.344608905238116
       ],
       "tolerance": {
-        "relative": 1.15e-13,
-        "reason": "1028 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, and the square, in every term; the N - 1 additions of terms of one sign, in any order; the division; and the expected value"
+        "relative": 1.16e-13,
+        "reason": "1041 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, each square, the N - 1 additions in any order and the division, carried through the library's operations from the exact values, moves the result by at most 1040 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.variance_positive_1024_seed_1"
     },
@@ -655,16 +630,13 @@
     {
       "feature": "average_deviation",
       "data": "positive_1024_seed_1",
-      "arguments": {
-        "mean": 5.061923828125
-      },
       "varies": "nothing",
       "expected": [
         2.499110584259033
       ],
       "tolerance": {
-        "relative": 1.14e-13,
-        "reason": "1026 roundings, each within 2^-53 relatively: the difference from the mean in every term; the N - 1 additions of terms of one sign, in any order; the division; and the expected value"
+        "relative": 1.15e-13,
+        "reason": "1034 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, the N - 1 additions in any order and the division, carried through the library's operations from the exact values, moves the result by at most 1033 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.average_deviation_positive_1024_seed_1"
     },
@@ -672,16 +644,15 @@
       "feature": "skewness",
       "data": "positive_1024_seed_1",
       "arguments": {
-        "mean": 5.061923828125,
         "standard_deviation": 2.8887036721059007
       },
       "varies": "nothing",
       "expected": [
-        -0.023111309774942728
+        -0.023111309774942867
       ],
       "tolerance": {
-        "relative": 6.44e-12,
-        "reason": "57940 roundings, each within 2^-53 relatively: the difference from the mean and the division, which the cube counts three times, and the two multiplications of the cube, in every term, and the N - 1 additions, in any order, are N + 7 roundings of a sum of magnitudes that is 56.2 times the magnitude of the sum; the division by N; and the expected value"
+        "relative": 6.54e-12,
+        "reason": "58854 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, each quotient, each multiplication of a power, the N - 1 additions and the division by N, carried through the library's operations from the exact values, moves the result by at most 58853 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.skewness_positive_1024_seed_1"
     },
@@ -689,7 +660,6 @@
       "feature": "kurtosis",
       "data": "positive_1024_seed_1",
       "arguments": {
-        "mean": 5.061923828125,
         "standard_deviation": 2.8887036721059007
       },
       "varies": "nothing",
@@ -697,8 +667,8 @@
         -1.1987161666823305
       ],
       "tolerance": {
-        "relative": 1.73e-13,
-        "reason": "1558 roundings, each within 2^-53 relatively: the difference from the mean and the division, which the fourth power counts four times, and the three multiplications of the power, in every term, the N - 1 additions, in any order, and the division by N are N + 11 roundings of a mean that is 1.51 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "relative": 1.77e-13,
+        "reason": "1589 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, each quotient, each multiplication of a power, the N - 1 additions, the division by N and the subtraction of 3, carried through the library's operations from the exact values, moves the result by at most 1588 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.kurtosis_positive_1024_seed_1"
     },
@@ -843,16 +813,13 @@
     {
       "feature": "variance",
       "data": "signed_1024_seed_2",
-      "arguments": {
-        "mean": 0.17554687500000002
-      },
       "varies": "sign",
       "expected": [
         31.417547110215054
       ],
       "tolerance": {
-        "relative": 1.15e-13,
-        "reason": "1028 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, and the square, in every term; the N - 1 additions of terms of one sign, in any order; the division; and the expected value"
+        "relative": 1.16e-13,
+        "reason": "1042 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, each square, the N - 1 additions in any order and the division, carried through the library's operations from the exact values, moves the result by at most 1041 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.variance_signed_1024_seed_2"
     },
@@ -873,16 +840,13 @@
     {
       "feature": "average_deviation",
       "data": "signed_1024_seed_2",
-      "arguments": {
-        "mean": 0.17554687500000002
-      },
       "varies": "sign",
       "expected": [
         4.798498229980469
       ],
       "tolerance": {
-        "relative": 1.14e-13,
-        "reason": "1026 roundings, each within 2^-53 relatively: the difference from the mean in every term; the N - 1 additions of terms of one sign, in any order; the division; and the expected value"
+        "relative": 1.16e-13,
+        "reason": "1036 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, the N - 1 additions in any order and the division, carried through the library's operations from the exact values, moves the result by at most 1035 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.average_deviation_signed_1024_seed_2"
     },
@@ -890,16 +854,15 @@
       "feature": "skewness",
       "data": "signed_1024_seed_2",
       "arguments": {
-        "mean": 0.17554687500000002,
         "standard_deviation": 5.6051357798197055
       },
       "varies": "sign",
       "expected": [
-        0.007219203268614099
+        0.007219203268614106
       ],
       "tolerance": {
-        "relative": 2.1e-11,
-        "reason": "188643 roundings, each within 2^-53 relatively: the difference from the mean and the division, which the cube counts three times, and the two multiplications of the cube, in every term, and the N - 1 additions, in any order, are N + 7 roundings of a sum of magnitudes that is 183 times the magnitude of the sum; the division by N; and the expected value"
+        "relative": 2.14e-11,
+        "reason": "192034 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, each quotient, each multiplication of a power, the N - 1 additions and the division by N, carried through the library's operations from the exact values, moves the result by at most 192033 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.skewness_signed_1024_seed_2"
     },
@@ -907,7 +870,6 @@
       "feature": "kurtosis",
       "data": "signed_1024_seed_2",
       "arguments": {
-        "mean": 0.17554687500000002,
         "standard_deviation": 5.6051357798197055
       },
       "varies": "sign",
@@ -915,8 +877,8 @@
         -1.1284734862197907
       ],
       "tolerance": {
-        "relative": 1.91e-13,
-        "reason": "1719 roundings, each within 2^-53 relatively: the difference from the mean and the division, which the fourth power counts four times, and the three multiplications of the power, in every term, the N - 1 additions, in any order, and the division by N are N + 11 roundings of a mean that is 1.66 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "relative": 1.96e-13,
+        "reason": "1758 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, each quotient, each multiplication of a power, the N - 1 additions, the division by N and the subtraction of 3, carried through the library's operations from the exact values, moves the result by at most 1757 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.kurtosis_signed_1024_seed_2"
     },
@@ -1061,16 +1023,13 @@
     {
       "feature": "variance",
       "data": "constant_1024",
-      "arguments": {
-        "mean": 2.75
-      },
       "varies": "constant",
       "expected": [
         0.0
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: each difference from the mean and each square is a double; every square is 0, so each addition is exact; the quotient is a double; the expected value is exact"
+        "reason": "no rounding: each part of the mean, each difference from the mean and each square is a double; the squares add without rounding in any order; the quotient is a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.variance_constant_1024"
     },
@@ -1091,16 +1050,13 @@
     {
       "feature": "average_deviation",
       "data": "constant_1024",
-      "arguments": {
-        "mean": 2.75
-      },
       "varies": "constant",
       "expected": [
         0.0
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: each difference from the mean is a double; every difference is 0, so each addition is exact; the quotient is a double; the expected value is exact"
+        "reason": "no rounding: each part of the mean and each difference from the mean is a double; the distances add without rounding in any order; the quotient is a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.average_deviation_constant_1024"
     },
@@ -1108,7 +1064,6 @@
       "feature": "skewness",
       "data": "constant_1024",
       "arguments": {
-        "mean": 2.75,
         "standard_deviation": 2.2250738585072014e-308
       },
       "varies": "threshold",
@@ -1117,7 +1072,7 @@
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: each difference from the mean, each quotient and each power of it is a double; every cube is 0, so each addition is exact; the quotient by N is a double; the expected value is exact"
+        "reason": "no rounding: each part of the mean, each difference from the mean, each quotient and each power of it is a double; the cubes add without rounding in any order; the quotient by N is a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.skewness_constant_1024"
     },
@@ -1125,7 +1080,6 @@
       "feature": "kurtosis",
       "data": "constant_1024",
       "arguments": {
-        "mean": 2.75,
         "standard_deviation": 2.2250738585072014e-308
       },
       "varies": "threshold",
@@ -1134,7 +1088,7 @@
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: each difference from the mean, each quotient and each power of it is a double; every fourth power is 0, so each addition is exact; the quotient by N and its difference from 3 are doubles; the expected value is exact"
+        "reason": "no rounding: each part of the mean, each difference from the mean, each quotient and each power of it is a double; the fourth powers add without rounding in any order; the quotient by N and its difference from 3 are doubles; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.kurtosis_constant_1024"
     },
@@ -1279,16 +1233,13 @@
     {
       "feature": "variance",
       "data": "positive_1024_seed_1_times_65536",
-      "arguments": {
-        "mean": 331738.24
-      },
       "varies": "level_up",
       "expected": [
         35839822345.90807
       ],
       "tolerance": {
-        "relative": 1.15e-13,
-        "reason": "1028 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, and the square, in every term; the N - 1 additions of terms of one sign, in any order; the division; and the expected value"
+        "relative": 1.16e-13,
+        "reason": "1041 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, each square, the N - 1 additions in any order and the division, carried through the library's operations from the exact values, moves the result by at most 1040 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.variance_positive_1024_seed_1_times_65536"
     },
@@ -1309,16 +1260,13 @@
     {
       "feature": "average_deviation",
       "data": "positive_1024_seed_1_times_65536",
-      "arguments": {
-        "mean": 331738.24
-      },
       "varies": "level_up",
       "expected": [
         163781.71125
       ],
       "tolerance": {
-        "relative": 1.14e-13,
-        "reason": "1026 roundings, each within 2^-53 relatively: the difference from the mean in every term; the N - 1 additions of terms of one sign, in any order; the division; and the expected value"
+        "relative": 1.15e-13,
+        "reason": "1034 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, the N - 1 additions in any order and the division, carried through the library's operations from the exact values, moves the result by at most 1033 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.average_deviation_positive_1024_seed_1_times_65536"
     },
@@ -1326,16 +1274,15 @@
       "feature": "skewness",
       "data": "positive_1024_seed_1_times_65536",
       "arguments": {
-        "mean": 331738.24,
         "standard_deviation": 189314.0838551323
       },
       "varies": "level_up",
       "expected": [
-        -0.023111309774942728
+        -0.023111309774942867
       ],
       "tolerance": {
-        "relative": 6.44e-12,
-        "reason": "57940 roundings, each within 2^-53 relatively: the difference from the mean and the division, which the cube counts three times, and the two multiplications of the cube, in every term, and the N - 1 additions, in any order, are N + 7 roundings of a sum of magnitudes that is 56.2 times the magnitude of the sum; the division by N; and the expected value"
+        "relative": 6.54e-12,
+        "reason": "58854 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, each quotient, each multiplication of a power, the N - 1 additions and the division by N, carried through the library's operations from the exact values, moves the result by at most 58853 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.skewness_positive_1024_seed_1_times_65536"
     },
@@ -1343,7 +1290,6 @@
       "feature": "kurtosis",
       "data": "positive_1024_seed_1_times_65536",
       "arguments": {
-        "mean": 331738.24,
         "standard_deviation": 189314.0838551323
       },
       "varies": "level_up",
@@ -1351,8 +1297,8 @@
         -1.1987161666823305
       ],
       "tolerance": {
-        "relative": 1.73e-13,
-        "reason": "1558 roundings, each within 2^-53 relatively: the difference from the mean and the division, which the fourth power counts four times, and the three multiplications of the power, in every term, the N - 1 additions, in any order, and the division by N are N + 11 roundings of a mean that is 1.51 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "relative": 1.77e-13,
+        "reason": "1589 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, each quotient, each multiplication of a power, the N - 1 additions, the division by N and the subtraction of 3, carried through the library's operations from the exact values, moves the result by at most 1588 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.kurtosis_positive_1024_seed_1_times_65536"
     },
@@ -1497,16 +1443,13 @@
     {
       "feature": "variance",
       "data": "positive_1024_seed_1_over_65536",
-      "arguments": {
-        "mean": 7.723882794380188e-05
-      },
       "varies": "level_down",
       "expected": [
         1.942880662446403e-09
       ],
       "tolerance": {
-        "relative": 1.15e-13,
-        "reason": "1028 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, and the square, in every term; the N - 1 additions of terms of one sign, in any order; the division; and the expected value"
+        "relative": 1.16e-13,
+        "reason": "1041 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, each square, the N - 1 additions in any order and the division, carried through the library's operations from the exact values, moves the result by at most 1040 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.variance_positive_1024_seed_1_over_65536"
     },
@@ -1527,16 +1470,13 @@
     {
       "feature": "average_deviation",
       "data": "positive_1024_seed_1_over_65536",
-      "arguments": {
-        "mean": 7.723882794380188e-05
-      },
       "varies": "level_down",
       "expected": [
         3.813340124906972e-05
       ],
       "tolerance": {
-        "relative": 1.14e-13,
-        "reason": "1026 roundings, each within 2^-53 relatively: the difference from the mean in every term; the N - 1 additions of terms of one sign, in any order; the division; and the expected value"
+        "relative": 1.15e-13,
+        "reason": "1034 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, the N - 1 additions in any order and the division, carried through the library's operations from the exact values, moves the result by at most 1033 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.average_deviation_positive_1024_seed_1_over_65536"
     },
@@ -1544,16 +1484,15 @@
       "feature": "skewness",
       "data": "positive_1024_seed_1_over_65536",
       "arguments": {
-        "mean": 7.723882794380188e-05,
         "standard_deviation": 4.4078119996733104e-05
       },
       "varies": "level_down",
       "expected": [
-        -0.023111309774942728
+        -0.023111309774942867
       ],
       "tolerance": {
-        "relative": 6.44e-12,
-        "reason": "57940 roundings, each within 2^-53 relatively: the difference from the mean and the division, which the cube counts three times, and the two multiplications of the cube, in every term, and the N - 1 additions, in any order, are N + 7 roundings of a sum of magnitudes that is 56.2 times the magnitude of the sum; the division by N; and the expected value"
+        "relative": 6.54e-12,
+        "reason": "58854 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, each quotient, each multiplication of a power, the N - 1 additions and the division by N, carried through the library's operations from the exact values, moves the result by at most 58853 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.skewness_positive_1024_seed_1_over_65536"
     },
@@ -1561,7 +1500,6 @@
       "feature": "kurtosis",
       "data": "positive_1024_seed_1_over_65536",
       "arguments": {
-        "mean": 7.723882794380188e-05,
         "standard_deviation": 4.4078119996733104e-05
       },
       "varies": "level_down",
@@ -1569,8 +1507,8 @@
         -1.1987161666823305
       ],
       "tolerance": {
-        "relative": 1.73e-13,
-        "reason": "1558 roundings, each within 2^-53 relatively: the difference from the mean and the division, which the fourth power counts four times, and the three multiplications of the power, in every term, the N - 1 additions, in any order, and the division by N are N + 11 roundings of a mean that is 1.51 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "relative": 1.77e-13,
+        "reason": "1589 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, each quotient, each multiplication of a power, the N - 1 additions, the division by N and the subtraction of 3, carried through the library's operations from the exact values, moves the result by at most 1588 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.kurtosis_positive_1024_seed_1_over_65536"
     },
@@ -1715,16 +1653,13 @@
     {
       "feature": "variance",
       "data": "positive_4096_seed_3",
-      "arguments": {
-        "mean": 5.02962646484375
-      },
       "varies": "count_large",
       "expected": [
         8.291877394014948
       ],
       "tolerance": {
-        "relative": 4.56e-13,
-        "reason": "4100 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, and the square, in every term; the N - 1 additions of terms of one sign, in any order; the division; and the expected value"
+        "relative": 4.58e-13,
+        "reason": "4124 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, each square, the N - 1 additions in any order and the division, carried through the library's operations from the exact values, moves the result by at most 4123 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.variance_positive_4096_seed_3"
     },
@@ -1745,16 +1680,13 @@
     {
       "feature": "average_deviation",
       "data": "positive_4096_seed_3",
-      "arguments": {
-        "mean": 5.02962646484375
-      },
       "varies": "count_large",
       "expected": [
         2.4983983671665193
       ],
       "tolerance": {
-        "relative": 4.55e-13,
-        "reason": "4098 roundings, each within 2^-53 relatively: the difference from the mean in every term; the N - 1 additions of terms of one sign, in any order; the division; and the expected value"
+        "relative": 4.57e-13,
+        "reason": "4114 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, the N - 1 additions in any order and the division, carried through the library's operations from the exact values, moves the result by at most 4113 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.average_deviation_positive_4096_seed_3"
     },
@@ -1762,16 +1694,15 @@
       "feature": "skewness",
       "data": "positive_4096_seed_3",
       "arguments": {
-        "mean": 5.02962646484375,
         "standard_deviation": 2.8795620142679597
       },
       "varies": "count_large",
       "expected": [
-        -0.02711173299893241
+        -0.027111732998932776
       ],
       "tolerance": {
-        "relative": 2.18e-11,
-        "reason": "196326 roundings, each within 2^-53 relatively: the difference from the mean and the division, which the cube counts three times, and the two multiplications of the cube, in every term, and the N - 1 additions, in any order, are N + 7 roundings of a sum of magnitudes that is 47.9 times the magnitude of the sum; the division by N; and the expected value"
+        "relative": 2.2e-11,
+        "reason": "197838 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, each quotient, each multiplication of a power, the N - 1 additions and the division by N, carried through the library's operations from the exact values, moves the result by at most 197837 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.skewness_positive_4096_seed_3"
     },
@@ -1779,16 +1710,15 @@
       "feature": "kurtosis",
       "data": "positive_4096_seed_3",
       "arguments": {
-        "mean": 5.02962646484375,
         "standard_deviation": 2.8795620142679597
       },
       "varies": "count_large",
       "expected": [
-        -1.2030113900205701
+        -1.20301139002057
       ],
       "tolerance": {
-        "relative": 6.82e-13,
-        "reason": "6137 roundings, each within 2^-53 relatively: the difference from the mean and the division, which the fourth power counts four times, and the three multiplications of the power, in every term, the N - 1 additions, in any order, and the division by N are N + 11 roundings of a mean that is 1.50 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "relative": 6.89e-13,
+        "reason": "6197 roundings, each within 2^-53 relatively: the rounding of each part of the mean, each difference from the mean, each quotient, each multiplication of a power, the N - 1 additions, the division by N and the subtraction of 3, carried through the library's operations from the exact values, moves the result by at most 6196 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.kurtosis_positive_4096_seed_3"
     },
@@ -1933,16 +1863,13 @@
     {
       "feature": "average_deviation",
       "data": "one_value",
-      "arguments": {
-        "mean": 1.25
-      },
       "varies": "count_least",
       "expected": [
         0.0
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: each difference from the mean is a double; every difference is 0, so each addition is exact; the quotient is a double; the expected value is exact"
+        "reason": "no rounding: each part of the mean and each difference from the mean is a double; the distances add without rounding in any order; the quotient is a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.average_deviation_one_value"
     },
@@ -1950,16 +1877,15 @@
       "feature": "skewness",
       "data": "one_value",
       "arguments": {
-        "mean": 0.5,
         "standard_deviation": 0.25
       },
       "varies": "count_least",
       "expected": [
-        27.0
+        0.0
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: each difference from the mean, each quotient and each power of it is a double; every cube is a whole number and their magnitudes sum to no more than 2^53, so each addition is exact; the quotient by N is a double; the expected value is exact"
+        "reason": "no rounding: each part of the mean, each difference from the mean, each quotient and each power of it is a double; the cubes add without rounding in any order; the quotient by N is a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.skewness_one_value"
     },
@@ -1967,16 +1893,15 @@
       "feature": "kurtosis",
       "data": "one_value",
       "arguments": {
-        "mean": 0.5,
         "standard_deviation": 0.25
       },
       "varies": "count_least",
       "expected": [
-        78.0
+        -3.0
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: each difference from the mean, each quotient and each power of it is a double; every fourth power is a whole number and their magnitudes sum to no more than 2^53, so each addition is exact; the quotient by N and its difference from 3 are doubles; the expected value is exact"
+        "reason": "no rounding: each part of the mean, each difference from the mean, each quotient and each power of it is a double; the fourth powers add without rounding in any order; the quotient by N and its difference from 3 are doubles; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.kurtosis_one_value"
     },
@@ -2121,16 +2046,13 @@
     {
       "feature": "variance",
       "data": "two_values",
-      "arguments": {
-        "mean": 0.375
-      },
       "varies": "count_least",
       "expected": [
         1.53125
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: each difference from the mean and each square is a double; every square is a multiple of 1/64 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient is a double; the expected value is exact"
+        "reason": "no rounding: each part of the mean, each difference from the mean and each square is a double; the squares add without rounding in any order; the quotient is a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.variance_two_values"
     },

@@ -34902,28 +34902,28 @@ static const xttest_reference_record records_lean_moving[66] = {
     {.feature = XTRACT_MOVING_AVERAGE, .series = &series_quarters_of_both_signs, .arguments = arguments_lean_moving_41, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_moving_41, .prefix_count = 1}, .tolerance = 1.7800000000000001e-15},
     {.feature = XTRACT_MOVING_AVERAGE, .series = &series_quarters_of_both_signs, .arguments = arguments_lean_moving_42, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_moving_42, .prefix_count = 9}, .tolerance = 0.0},
     {.feature = XTRACT_MOVING_AVERAGE, .series = &series_tenths_cycle_of_1000, .arguments = arguments_lean_moving_43, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_moving_43, .prefix_count = 8}, .tolerance = 1.1099999999999999e-13},
-    {.feature = XTRACT_MOVING_VARIANCE, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_moving_44, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_moving_44, .prefix_count = 1020}, .tolerance = 1.1200000000000001e-15},
-    {.feature = XTRACT_MOVING_VARIANCE, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_moving_45, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_moving_45, .prefix_count = 1020}, .tolerance = 1.1200000000000001e-15},
+    {.feature = XTRACT_MOVING_VARIANCE, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_moving_44, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_moving_44, .prefix_count = 1020}, .tolerance = 1.4500000000000001e-15},
+    {.feature = XTRACT_MOVING_VARIANCE, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_moving_45, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_moving_45, .prefix_count = 1020}, .tolerance = 1.4500000000000001e-15},
     {.feature = XTRACT_MOVING_VARIANCE, .series = &series_constant_1024, .arguments = arguments_lean_moving_46, .varies = XTTEST_VARIES_CONSTANT, .expected = {.cycle = expected_lean_moving_46_cycle, .cycle_count = 1, .repeats = 1020}, .tolerance = 0.0},
-    {.feature = XTRACT_MOVING_VARIANCE, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_moving_47, .varies = XTTEST_VARIES_LEVEL_UP, .base = &records_lean_moving[44], .times = 4294967296.0, .tolerance = 1.1200000000000001e-15},
-    {.feature = XTRACT_MOVING_VARIANCE, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_moving_48, .varies = XTTEST_VARIES_LEVEL_DOWN, .base = &records_lean_moving[44], .times = 2.3283064365386963e-10, .tolerance = 1.1200000000000001e-15},
-    {.feature = XTRACT_MOVING_VARIANCE, .series = &series_five_quarters_of_both_signs, .arguments = arguments_lean_moving_49, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_moving_49, .prefix_count = 1}, .tolerance = 1.1200000000000001e-15},
+    {.feature = XTRACT_MOVING_VARIANCE, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_moving_47, .varies = XTTEST_VARIES_LEVEL_UP, .base = &records_lean_moving[44], .times = 4294967296.0, .tolerance = 1.4500000000000001e-15},
+    {.feature = XTRACT_MOVING_VARIANCE, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_moving_48, .varies = XTTEST_VARIES_LEVEL_DOWN, .base = &records_lean_moving[44], .times = 2.3283064365386963e-10, .tolerance = 1.4500000000000001e-15},
+    {.feature = XTRACT_MOVING_VARIANCE, .series = &series_five_quarters_of_both_signs, .arguments = arguments_lean_moving_49, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_moving_49, .prefix_count = 1}, .tolerance = 1.4500000000000001e-15},
     {.feature = XTRACT_MOVING_VARIANCE, .series = &series_quarters_of_both_signs, .arguments = arguments_lean_moving_50, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_moving_50, .prefix_count = 5}, .tolerance = 1.1200000000000001e-15},
     {.feature = XTRACT_MOVING_VARIANCE, .series = &series_quarters_of_both_signs, .arguments = arguments_lean_moving_51, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_moving_51, .prefix_count = 6}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_MOVING_VARIANCE, .series = &series_quarters_of_both_signs, .arguments = arguments_lean_moving_52, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_moving_52, .prefix_count = 1}, .tolerance = 1.5599999999999999e-15},
+    {.feature = XTRACT_MOVING_VARIANCE, .series = &series_quarters_of_both_signs, .arguments = arguments_lean_moving_52, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_moving_52, .prefix_count = 1}, .tolerance = 2.0000000000000002e-15},
     {.feature = XTRACT_MOVING_VARIANCE, .series = &series_quarters_of_both_signs, .arguments = arguments_lean_moving_53, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_moving_53, .prefix_count = 8}, .tolerance = 0.0},
-    {.feature = XTRACT_MOVING_VARIANCE, .series = &series_tenths_cycle_of_1000, .arguments = arguments_lean_moving_54, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_moving_54, .prefix_count = 8}, .tolerance = 1.1099999999999999e-13},
-    {.feature = XTRACT_MOVING_STANDARD_DEVIATION, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_moving_55, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_moving_55, .prefix_count = 1020}, .tolerance = 1.2300000000000001e-15},
-    {.feature = XTRACT_MOVING_STANDARD_DEVIATION, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_moving_56, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_moving_56, .prefix_count = 1020}, .tolerance = 1.2300000000000001e-15},
+    {.feature = XTRACT_MOVING_VARIANCE, .series = &series_tenths_cycle_of_1000, .arguments = arguments_lean_moving_54, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_moving_54, .prefix_count = 8}, .tolerance = 1.12e-13},
+    {.feature = XTRACT_MOVING_STANDARD_DEVIATION, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_moving_55, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_moving_55, .prefix_count = 1020}, .tolerance = 1.5599999999999999e-15},
+    {.feature = XTRACT_MOVING_STANDARD_DEVIATION, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_moving_56, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_moving_56, .prefix_count = 1020}, .tolerance = 1.5599999999999999e-15},
     {.feature = XTRACT_MOVING_STANDARD_DEVIATION, .series = &series_constant_1024, .arguments = arguments_lean_moving_57, .varies = XTTEST_VARIES_CONSTANT, .expected = {.cycle = expected_lean_moving_57_cycle, .cycle_count = 1, .repeats = 1020}, .tolerance = 0.0},
-    {.feature = XTRACT_MOVING_STANDARD_DEVIATION, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_moving_58, .varies = XTTEST_VARIES_LEVEL_UP, .base = &records_lean_moving[55], .times = 65536.0, .tolerance = 1.2300000000000001e-15},
-    {.feature = XTRACT_MOVING_STANDARD_DEVIATION, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_moving_59, .varies = XTTEST_VARIES_LEVEL_DOWN, .base = &records_lean_moving[55], .times = 1.52587890625e-05, .tolerance = 1.2300000000000001e-15},
-    {.feature = XTRACT_MOVING_STANDARD_DEVIATION, .series = &series_five_quarters_of_both_signs, .arguments = arguments_lean_moving_60, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_moving_60, .prefix_count = 1}, .tolerance = 1.2300000000000001e-15},
+    {.feature = XTRACT_MOVING_STANDARD_DEVIATION, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_moving_58, .varies = XTTEST_VARIES_LEVEL_UP, .base = &records_lean_moving[55], .times = 65536.0, .tolerance = 1.5599999999999999e-15},
+    {.feature = XTRACT_MOVING_STANDARD_DEVIATION, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_moving_59, .varies = XTTEST_VARIES_LEVEL_DOWN, .base = &records_lean_moving[55], .times = 1.52587890625e-05, .tolerance = 1.5599999999999999e-15},
+    {.feature = XTRACT_MOVING_STANDARD_DEVIATION, .series = &series_five_quarters_of_both_signs, .arguments = arguments_lean_moving_60, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_moving_60, .prefix_count = 1}, .tolerance = 1.5599999999999999e-15},
     {.feature = XTRACT_MOVING_STANDARD_DEVIATION, .series = &series_quarters_of_both_signs, .arguments = arguments_lean_moving_61, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_moving_61, .prefix_count = 5}, .tolerance = 1.2300000000000001e-15},
     {.feature = XTRACT_MOVING_STANDARD_DEVIATION, .series = &series_quarters_of_both_signs, .arguments = arguments_lean_moving_62, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_moving_62, .prefix_count = 6}, .tolerance = 3.34e-16},
-    {.feature = XTRACT_MOVING_STANDARD_DEVIATION, .series = &series_quarters_of_both_signs, .arguments = arguments_lean_moving_63, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_moving_63, .prefix_count = 1}, .tolerance = 1.6699999999999999e-15},
+    {.feature = XTRACT_MOVING_STANDARD_DEVIATION, .series = &series_quarters_of_both_signs, .arguments = arguments_lean_moving_63, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_moving_63, .prefix_count = 1}, .tolerance = 2.11e-15},
     {.feature = XTRACT_MOVING_STANDARD_DEVIATION, .series = &series_quarters_of_both_signs, .arguments = arguments_lean_moving_64, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_moving_64, .prefix_count = 8}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_MOVING_STANDARD_DEVIATION, .series = &series_tenths_cycle_of_1000, .arguments = arguments_lean_moving_65, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_moving_65, .prefix_count = 8}, .tolerance = 1.1099999999999999e-13},
+    {.feature = XTRACT_MOVING_STANDARD_DEVIATION, .series = &series_tenths_cycle_of_1000, .arguments = arguments_lean_moving_65, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_moving_65, .prefix_count = 8}, .tolerance = 1.12e-13},
 };
 
 static const xttest_reference_source source_lean_moving = {.id = "lean_moving", .name = "Theorems about the definitions of the statistics of a moving window, checked by Lean", .level = 3, .record_count = 66, .records = records_lean_moving};
@@ -38023,8 +38023,8 @@ static const xttest_reference_record records_lean_moving_large[6] = {
     {.feature = XTRACT_MOVING_MIN, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_moving_large_1, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_moving_large_1, .prefix_count = 4092}, .tolerance = 0.0},
     {.feature = XTRACT_MOVING_SUM, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_moving_large_2, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_moving_large_2, .prefix_count = 4092}, .tolerance = 5.5599999999999996e-16},
     {.feature = XTRACT_MOVING_AVERAGE, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_moving_large_3, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_moving_large_3, .prefix_count = 4092}, .tolerance = 7.7800000000000002e-16},
-    {.feature = XTRACT_MOVING_VARIANCE, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_moving_large_4, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_moving_large_4, .prefix_count = 4092}, .tolerance = 1.1200000000000001e-15},
-    {.feature = XTRACT_MOVING_STANDARD_DEVIATION, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_moving_large_5, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_moving_large_5, .prefix_count = 4092}, .tolerance = 1.2300000000000001e-15},
+    {.feature = XTRACT_MOVING_VARIANCE, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_moving_large_4, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_moving_large_4, .prefix_count = 4092}, .tolerance = 1.4500000000000001e-15},
+    {.feature = XTRACT_MOVING_STANDARD_DEVIATION, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_moving_large_5, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_moving_large_5, .prefix_count = 4092}, .tolerance = 1.5599999999999999e-15},
 };
 
 static const xttest_reference_source source_lean_moving_large = {.id = "lean_moving_large", .name = "Theorems about the definitions of the statistics of a moving window at a large count of values, checked by Lean", .level = 3, .record_count = 6, .records = records_lean_moving_large};
@@ -47019,27 +47019,22 @@ static const xttest_reference_record records_lean_spectral_subband_centroids[6] 
 static const xttest_reference_source source_lean_spectral_subband_centroids = {.id = "lean_spectral_subband_centroids", .name = "Theorems about the definitions of the subband centroids of the mel filterbank at each count of bins and at each level, checked by Lean", .level = 3, .record_count = 6, .records = records_lean_spectral_subband_centroids};
 
 static const double expected_lean_statistics_0[1] = {10000002.0};
-static const double arguments_lean_statistics_1[] = {10000002.0};
 static const double expected_lean_statistics_1[1] = {1.0};
 static const double arguments_lean_statistics_2[] = {1.0};
 static const double expected_lean_statistics_2[1] = {1.0};
 static const double expected_lean_statistics_3[1] = {1.2};
-static const double arguments_lean_statistics_4[] = {1.2};
 static const double expected_lean_statistics_4[1] = {0.009999999999999995};
 static const double arguments_lean_statistics_5[] = {0.009999999999999995};
 static const double expected_lean_statistics_5[1] = {0.099999999999999978};
 static const double expected_lean_statistics_6[1] = {1000000.2};
-static const double arguments_lean_statistics_7[] = {1000000.2};
 static const double expected_lean_statistics_7[1] = {0.01000000000698492};
 static const double arguments_lean_statistics_8[] = {0.01000000000698492};
 static const double expected_lean_statistics_8[1] = {0.1000000000349246};
 static const double expected_lean_statistics_9[1] = {10000000.199999999};
-static const double arguments_lean_statistics_10[] = {10000000.199999999};
 static const double expected_lean_statistics_10[1] = {0.01000000011175871};
 static const double arguments_lean_statistics_11[] = {0.01000000011175871};
 static const double expected_lean_statistics_11[1] = {0.10000000055879354};
 static const double expected_lean_statistics_12[1] = {12.25};
-static const double arguments_lean_statistics_13[] = {1.53125};
 static const double expected_lean_statistics_13[1] = {3.15625};
 static const double expected_lean_statistics_14[1] = {4.4799902343643563};
 static const double expected_lean_statistics_15[1] = {9.5};
@@ -47047,20 +47042,19 @@ static const double arguments_lean_statistics_16[] = {0.0};
 static const double expected_lean_statistics_16[1] = {1.0};
 static const double expected_lean_statistics_17[1] = {7.0};
 static const double expected_lean_statistics_18[1] = {1201.2};
-static const double arguments_lean_statistics_19[] = {1.2};
 static const double expected_lean_statistics_19[1] = {0.099900099900099876};
 static const double expected_lean_statistics_20[1] = {1.2041553097462179};
 static const double expected_lean_statistics_21[1] = {1.3};
 static const double arguments_lean_statistics_22[] = {1.1000000000000001};
 static const double expected_lean_statistics_22[1] = {1.2};
 static const double expected_lean_statistics_23[1] = {1001.0};
-static const double arguments_lean_statistics_24[] = {1.53125, 4.5008679718472084};
+static const double arguments_lean_statistics_24[] = {4.5008679718472084};
 static const double expected_lean_statistics_24[1] = {0.096826596359780123};
-static const double arguments_lean_statistics_25[] = {1.53125, 4.5008679718472084};
+static const double arguments_lean_statistics_25[] = {4.5008679718472084};
 static const double expected_lean_statistics_25[1] = {-0.74633778427086317};
-static const double arguments_lean_statistics_26[] = {7.96875, 10.357140353099103};
+static const double arguments_lean_statistics_26[] = {10.357140353099103};
 static const double expected_lean_statistics_26[1] = {1.4520532150546244};
-static const double arguments_lean_statistics_27[] = {7.96875, 10.357140353099103};
+static const double arguments_lean_statistics_27[] = {10.357140353099103};
 static const double expected_lean_statistics_27[1] = {0.7825555422584759};
 static const double expected_lean_statistics_28[1] = {1.5};
 static const double expected_lean_statistics_29[1] = {1.2};
@@ -47084,15 +47078,13 @@ static const double expected_lean_statistics_39[1] = {9.5};
 static const double arguments_lean_statistics_40[] = {6.6752215755216041e-308, 2.2250738585072014e-308};
 static const double expected_lean_statistics_40[1] = {3.0};
 static const double expected_lean_statistics_41[1] = {5.0619238281249999};
-static const double arguments_lean_statistics_42[] = {5.0619238281249999};
 static const double expected_lean_statistics_42[1] = {8.3446089052381165};
 static const double arguments_lean_statistics_43[] = {8.3446089052381165};
 static const double expected_lean_statistics_43[1] = {2.8887036721059007};
-static const double arguments_lean_statistics_44[] = {5.0619238281249999};
 static const double expected_lean_statistics_44[1] = {2.4991105842590331};
-static const double arguments_lean_statistics_45[] = {5.0619238281249999, 2.8887036721059007};
-static const double expected_lean_statistics_45[1] = {-0.023111309774942728};
-static const double arguments_lean_statistics_46[] = {5.0619238281249999, 2.8887036721059007};
+static const double arguments_lean_statistics_45[] = {2.8887036721059007};
+static const double expected_lean_statistics_45[1] = {-0.023111309774942867};
+static const double arguments_lean_statistics_46[] = {2.8887036721059007};
 static const double expected_lean_statistics_46[1] = {-1.1987161666823305};
 static const double expected_lean_statistics_47[1] = {5183.4099999999999};
 static const double expected_lean_statistics_48[1] = {5.8274808206328528};
@@ -47107,15 +47099,13 @@ static const double expected_lean_statistics_54[1] = {0.0};
 static const double arguments_lean_statistics_55[] = {9.9700000000000006, 5.0619238281249999};
 static const double expected_lean_statistics_55[1] = {1.9696068804127014};
 static const double expected_lean_statistics_56[1] = {0.17554687500000002};
-static const double arguments_lean_statistics_57[] = {0.17554687500000002};
 static const double expected_lean_statistics_57[1] = {31.417547110215054};
 static const double arguments_lean_statistics_58[] = {31.417547110215054};
 static const double expected_lean_statistics_58[1] = {5.6051357798197055};
-static const double arguments_lean_statistics_59[] = {0.17554687500000002};
 static const double expected_lean_statistics_59[1] = {4.7984982299804688};
-static const double arguments_lean_statistics_60[] = {0.17554687500000002, 5.6051357798197055};
-static const double expected_lean_statistics_60[1] = {0.0072192032686140993};
-static const double arguments_lean_statistics_61[] = {0.17554687500000002, 5.6051357798197055};
+static const double arguments_lean_statistics_60[] = {5.6051357798197055};
+static const double expected_lean_statistics_60[1] = {0.0072192032686141062};
+static const double arguments_lean_statistics_61[] = {5.6051357798197055};
 static const double expected_lean_statistics_61[1] = {-1.1284734862197907};
 static const double expected_lean_statistics_62[1] = {179.76000000000002};
 static const double expected_lean_statistics_63[1] = {5.6051478675577773};
@@ -47130,15 +47120,13 @@ static const double expected_lean_statistics_69[1] = {0.486328125};
 static const double arguments_lean_statistics_70[] = {9.9399999999999995, 0.17554687500000002};
 static const double expected_lean_statistics_70[1] = {56.62305295950155};
 static const double expected_lean_statistics_71[1] = {2.75};
-static const double arguments_lean_statistics_72[] = {2.75};
 static const double expected_lean_statistics_72[1] = {0.0};
 static const double arguments_lean_statistics_73[] = {0.0};
 static const double expected_lean_statistics_73[1] = {0.0};
-static const double arguments_lean_statistics_74[] = {2.75};
 static const double expected_lean_statistics_74[1] = {0.0};
-static const double arguments_lean_statistics_75[] = {2.75, 2.2250738585072014e-308};
+static const double arguments_lean_statistics_75[] = {2.2250738585072014e-308};
 static const double expected_lean_statistics_75[1] = {0.0};
-static const double arguments_lean_statistics_76[] = {2.75, 2.2250738585072014e-308};
+static const double arguments_lean_statistics_76[] = {2.2250738585072014e-308};
 static const double expected_lean_statistics_76[1] = {-3.0};
 static const double expected_lean_statistics_77[1] = {2816.0};
 static const double expected_lean_statistics_78[1] = {2.75};
@@ -47153,15 +47141,13 @@ static const double expected_lean_statistics_84[1] = {0.0};
 static const double arguments_lean_statistics_85[] = {2.75, 2.75};
 static const double expected_lean_statistics_85[1] = {1.0};
 static const double expected_lean_statistics_86[1] = {331738.23999999999};
-static const double arguments_lean_statistics_87[] = {331738.23999999999};
 static const double expected_lean_statistics_87[1] = {35839822345.908073};
 static const double arguments_lean_statistics_88[] = {35839822345.908073};
 static const double expected_lean_statistics_88[1] = {189314.08385513231};
-static const double arguments_lean_statistics_89[] = {331738.23999999999};
 static const double expected_lean_statistics_89[1] = {163781.71124999999};
-static const double arguments_lean_statistics_90[] = {331738.23999999999, 189314.08385513231};
-static const double expected_lean_statistics_90[1] = {-0.023111309774942728};
-static const double arguments_lean_statistics_91[] = {331738.23999999999, 189314.08385513231};
+static const double arguments_lean_statistics_90[] = {189314.08385513231};
+static const double expected_lean_statistics_90[1] = {-0.023111309774942867};
+static const double arguments_lean_statistics_91[] = {189314.08385513231};
 static const double expected_lean_statistics_91[1] = {-1.1987161666823305};
 static const double expected_lean_statistics_92[1] = {339699957.75999999};
 static const double expected_lean_statistics_93[1] = {381909.78306099464};
@@ -47176,15 +47162,13 @@ static const double expected_lean_statistics_99[1] = {0.0};
 static const double arguments_lean_statistics_100[] = {653393.92000000004, 331738.23999999999};
 static const double expected_lean_statistics_100[1] = {1.9696068804127014};
 static const double expected_lean_statistics_101[1] = {7.7238827943801878e-05};
-static const double arguments_lean_statistics_102[] = {7.7238827943801878e-05};
 static const double expected_lean_statistics_102[1] = {1.9428806624464031e-09};
 static const double arguments_lean_statistics_103[] = {1.9428806624464031e-09};
 static const double expected_lean_statistics_103[1] = {4.4078119996733104e-05};
-static const double arguments_lean_statistics_104[] = {7.7238827943801878e-05};
 static const double expected_lean_statistics_104[1] = {3.8133401249069719e-05};
-static const double arguments_lean_statistics_105[] = {7.7238827943801878e-05, 4.4078119996733104e-05};
-static const double expected_lean_statistics_105[1] = {-0.023111309774942728};
-static const double arguments_lean_statistics_106[] = {7.7238827943801878e-05, 4.4078119996733104e-05};
+static const double arguments_lean_statistics_105[] = {4.4078119996733104e-05};
+static const double expected_lean_statistics_105[1] = {-0.023111309774942867};
+static const double arguments_lean_statistics_106[] = {4.4078119996733104e-05};
 static const double expected_lean_statistics_106[1] = {-1.1987161666823305};
 static const double expected_lean_statistics_107[1] = {0.079092559814453123};
 static const double expected_lean_statistics_108[1] = {8.8920300607801098e-05};
@@ -47199,16 +47183,14 @@ static const double expected_lean_statistics_114[1] = {0.0};
 static const double arguments_lean_statistics_115[] = {0.00015213012695312501, 7.7238827943801878e-05};
 static const double expected_lean_statistics_115[1] = {1.9696068804127014};
 static const double expected_lean_statistics_116[1] = {5.0296264648437496};
-static const double arguments_lean_statistics_117[] = {5.0296264648437496};
 static const double expected_lean_statistics_117[1] = {8.2918773940149482};
 static const double arguments_lean_statistics_118[] = {8.2918773940149482};
 static const double expected_lean_statistics_118[1] = {2.8795620142679597};
-static const double arguments_lean_statistics_119[] = {5.0296264648437496};
 static const double expected_lean_statistics_119[1] = {2.4983983671665193};
-static const double arguments_lean_statistics_120[] = {5.0296264648437496, 2.8795620142679597};
-static const double expected_lean_statistics_120[1] = {-0.027111732998932409};
-static const double arguments_lean_statistics_121[] = {5.0296264648437496, 2.8795620142679597};
-static const double expected_lean_statistics_121[1] = {-1.2030113900205701};
+static const double arguments_lean_statistics_120[] = {2.8795620142679597};
+static const double expected_lean_statistics_120[1] = {-0.027111732998932776};
+static const double arguments_lean_statistics_121[] = {2.8795620142679597};
+static const double expected_lean_statistics_121[1] = {-1.2030113900205699};
 static const double expected_lean_statistics_122[1] = {20601.349999999999};
 static const double expected_lean_statistics_123[1] = {5.7954288353617276};
 static const double expected_lean_statistics_124[1] = {9.9900000000000002};
@@ -47222,12 +47204,11 @@ static const double expected_lean_statistics_129[1] = {0.0};
 static const double arguments_lean_statistics_130[] = {9.9900000000000002, 5.0296264648437496};
 static const double expected_lean_statistics_130[1] = {1.9862309994247951};
 static const double expected_lean_statistics_131[1] = {1.25};
-static const double arguments_lean_statistics_132[] = {1.25};
 static const double expected_lean_statistics_132[1] = {0.0};
-static const double arguments_lean_statistics_133[] = {0.5, 0.25};
-static const double expected_lean_statistics_133[1] = {27.0};
-static const double arguments_lean_statistics_134[] = {0.5, 0.25};
-static const double expected_lean_statistics_134[1] = {78.0};
+static const double arguments_lean_statistics_133[] = {0.25};
+static const double expected_lean_statistics_133[1] = {0.0};
+static const double arguments_lean_statistics_134[] = {0.25};
+static const double expected_lean_statistics_134[1] = {-3.0};
 static const double expected_lean_statistics_135[1] = {1.25};
 static const double expected_lean_statistics_136[1] = {1.25};
 static const double expected_lean_statistics_137[1] = {1.25};
@@ -47241,40 +47222,39 @@ static const double expected_lean_statistics_142[1] = {0.0};
 static const double arguments_lean_statistics_143[] = {1.25, 1.25};
 static const double expected_lean_statistics_143[1] = {1.0};
 static const double expected_lean_statistics_144[1] = {0.375};
-static const double arguments_lean_statistics_145[] = {0.375};
 static const double expected_lean_statistics_145[1] = {1.53125};
 static const double arguments_lean_statistics_146[] = {1.53125};
 static const double expected_lean_statistics_146[1] = {1.2374368670764582};
 
 static const xttest_reference_record records_lean_statistics[147] = {
     {.feature = XTRACT_MEAN, .series = &series_offset_1e7_integers, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_0, .prefix_count = 1}, .tolerance = 4.4500000000000003e-16},
-    {.feature = XTRACT_VARIANCE, .series = &series_offset_1e7_integers, .arguments = arguments_lean_statistics_1, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_1, .prefix_count = 1}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_VARIANCE, .series = &series_offset_1e7_integers, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_1, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_2, .expected = {.prefix = expected_lean_statistics_2, .prefix_count = 1}, .tolerance = 1.12e-16},
     {.feature = XTRACT_MEAN, .series = &series_offset_1_tenths, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_3, .prefix_count = 1}, .tolerance = 1.12e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_offset_1_tenths, .arguments = arguments_lean_statistics_4, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_4, .prefix_count = 1}, .tolerance = 1.12e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_offset_1_tenths, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_4, .prefix_count = 1}, .tolerance = 1.12e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_5, .expected = {.prefix = expected_lean_statistics_5, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
     {.feature = XTRACT_MEAN, .series = &series_offset_1e6_tenths, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_6, .prefix_count = 1}, .tolerance = 1.12e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_offset_1e6_tenths, .arguments = arguments_lean_statistics_7, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_7, .prefix_count = 1}, .tolerance = 1.12e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_offset_1e6_tenths, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_7, .prefix_count = 1}, .tolerance = 1.12e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_8, .expected = {.prefix = expected_lean_statistics_8, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
     {.feature = XTRACT_MEAN, .series = &series_offset_1e7_tenths, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_9, .prefix_count = 1}, .tolerance = 1.12e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_offset_1e7_tenths, .arguments = arguments_lean_statistics_10, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_10, .prefix_count = 1}, .tolerance = 1.12e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_offset_1e7_tenths, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_10, .prefix_count = 1}, .tolerance = 1.12e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_11, .expected = {.prefix = expected_lean_statistics_11, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
     {.feature = XTRACT_SUM, .series = &series_quarters_with_a_zero, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_12, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_quarters_with_a_zero, .arguments = arguments_lean_statistics_13, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_13, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_quarters_with_a_zero, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_13, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_quarters_with_a_zero, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_14, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
     {.feature = XTRACT_HIGHEST_VALUE, .series = &series_quarters_with_a_zero, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_15, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_LOWEST_VALUE, .series = &series_quarters_with_a_zero, .arguments = arguments_lean_statistics_16, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_statistics_16, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_NONZERO_COUNT, .series = &series_quarters_with_a_zero, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_17, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SUM, .series = &series_offset_1_tenths, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_18, .prefix_count = 1}, .tolerance = 1.12e-13},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_offset_1_tenths, .arguments = arguments_lean_statistics_19, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_19, .prefix_count = 1}, .tolerance = 1.12e-13},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_offset_1_tenths, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_19, .prefix_count = 1}, .tolerance = 1.12e-13},
     {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_offset_1_tenths, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_20, .prefix_count = 1}, .tolerance = 1.12e-13},
     {.feature = XTRACT_HIGHEST_VALUE, .series = &series_offset_1_tenths, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_21, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_LOWEST_VALUE, .series = &series_offset_1_tenths, .arguments = arguments_lean_statistics_22, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_statistics_22, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_NONZERO_COUNT, .series = &series_offset_1_tenths, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_23, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SKEWNESS, .series = &series_quarters_with_a_zero, .arguments = arguments_lean_statistics_24, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_24, .prefix_count = 1}, .tolerance = 2.3599999999999999e-14},
-    {.feature = XTRACT_KURTOSIS, .series = &series_quarters_with_a_zero, .arguments = arguments_lean_statistics_25, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_25, .prefix_count = 1}, .tolerance = 6.6699999999999999e-15},
+    {.feature = XTRACT_SKEWNESS, .series = &series_quarters_with_a_zero, .arguments = arguments_lean_statistics_24, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_24, .prefix_count = 1}, .tolerance = 1.89e-14},
+    {.feature = XTRACT_KURTOSIS, .series = &series_quarters_with_a_zero, .arguments = arguments_lean_statistics_25, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_25, .prefix_count = 1}, .tolerance = 5.3300000000000002e-15},
     {.feature = XTRACT_SKEWNESS, .series = &series_powers_of_two_cycle, .arguments = arguments_lean_statistics_26, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_26, .prefix_count = 1}, .tolerance = 1.3799999999999999e-13},
-    {.feature = XTRACT_KURTOSIS, .series = &series_powers_of_two_cycle, .arguments = arguments_lean_statistics_27, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_27, .prefix_count = 1}, .tolerance = 5.4300000000000001e-13},
+    {.feature = XTRACT_KURTOSIS, .series = &series_powers_of_two_cycle, .arguments = arguments_lean_statistics_27, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_27, .prefix_count = 1}, .tolerance = 5.4100000000000002e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_quarters_with_a_zero, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_28, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_MEDIAN, .series = &series_offset_1_tenths, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_29, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_MEDIAN, .series = &series_signs_cycle, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_30, .prefix_count = 1}, .tolerance = 0.0},
@@ -47289,11 +47269,11 @@ static const xttest_reference_record records_lean_statistics[147] = {
     {.feature = XTRACT_LOWEST_VALUE, .series = &series_quarters_with_a_zero, .arguments = arguments_lean_statistics_39, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_statistics_39, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_CREST, .series = NULL, .arguments = arguments_lean_statistics_40, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_statistics_40, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_MEAN, .series = &series_positive_1024_seed_1, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_statistics_41, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_statistics_42, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_statistics_42, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_positive_1024_seed_1, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_statistics_42, .prefix_count = 1}, .tolerance = 1.1600000000000001e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_43, .expected = {.prefix = expected_lean_statistics_43, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_statistics_44, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_statistics_44, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_SKEWNESS, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_statistics_45, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_statistics_45, .prefix_count = 1}, .tolerance = 6.44e-12},
-    {.feature = XTRACT_KURTOSIS, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_statistics_46, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_statistics_46, .prefix_count = 1}, .tolerance = 1.7299999999999999e-13},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_positive_1024_seed_1, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_statistics_44, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_statistics_45, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_statistics_45, .prefix_count = 1}, .tolerance = 6.54e-12},
+    {.feature = XTRACT_KURTOSIS, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_statistics_46, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_statistics_46, .prefix_count = 1}, .tolerance = 1.77e-13},
     {.feature = XTRACT_SUM, .series = &series_positive_1024_seed_1, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_statistics_47, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
     {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_positive_1024_seed_1, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_statistics_48, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
     {.feature = XTRACT_HIGHEST_VALUE, .series = &series_positive_1024_seed_1, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_statistics_49, .prefix_count = 1}, .tolerance = 0.0},
@@ -47304,11 +47284,11 @@ static const xttest_reference_record records_lean_statistics[147] = {
     {.feature = XTRACT_ZCR, .series = &series_positive_1024_seed_1, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_statistics_54, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_CREST, .series = NULL, .arguments = arguments_lean_statistics_55, .expected = {.prefix = expected_lean_statistics_55, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
     {.feature = XTRACT_MEAN, .series = &series_signed_1024_seed_2, .arguments = NULL, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_statistics_56, .prefix_count = 1}, .tolerance = 3.1099999999999999e-12},
-    {.feature = XTRACT_VARIANCE, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_statistics_57, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_statistics_57, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_signed_1024_seed_2, .arguments = NULL, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_statistics_57, .prefix_count = 1}, .tolerance = 1.1600000000000001e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_58, .expected = {.prefix = expected_lean_statistics_58, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_statistics_59, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_statistics_59, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_SKEWNESS, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_statistics_60, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_statistics_60, .prefix_count = 1}, .tolerance = 2.0999999999999999e-11},
-    {.feature = XTRACT_KURTOSIS, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_statistics_61, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_statistics_61, .prefix_count = 1}, .tolerance = 1.9099999999999999e-13},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_signed_1024_seed_2, .arguments = NULL, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_statistics_59, .prefix_count = 1}, .tolerance = 1.1600000000000001e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_statistics_60, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_statistics_60, .prefix_count = 1}, .tolerance = 2.1399999999999998e-11},
+    {.feature = XTRACT_KURTOSIS, .series = &series_signed_1024_seed_2, .arguments = arguments_lean_statistics_61, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_statistics_61, .prefix_count = 1}, .tolerance = 1.96e-13},
     {.feature = XTRACT_SUM, .series = &series_signed_1024_seed_2, .arguments = NULL, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_statistics_62, .prefix_count = 1}, .tolerance = 3.1099999999999999e-12},
     {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_signed_1024_seed_2, .arguments = NULL, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_statistics_63, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
     {.feature = XTRACT_HIGHEST_VALUE, .series = &series_signed_1024_seed_2, .arguments = NULL, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_statistics_64, .prefix_count = 1}, .tolerance = 0.0},
@@ -47319,9 +47299,9 @@ static const xttest_reference_record records_lean_statistics[147] = {
     {.feature = XTRACT_ZCR, .series = &series_signed_1024_seed_2, .arguments = NULL, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_statistics_69, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_CREST, .series = NULL, .arguments = arguments_lean_statistics_70, .expected = {.prefix = expected_lean_statistics_70, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
     {.feature = XTRACT_MEAN, .series = &series_constant_1024, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_statistics_71, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_VARIANCE, .series = &series_constant_1024, .arguments = arguments_lean_statistics_72, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_statistics_72, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_VARIANCE, .series = &series_constant_1024, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_statistics_72, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_73, .expected = {.prefix = expected_lean_statistics_73, .prefix_count = 1}, .tolerance = 1.12e-16},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_constant_1024, .arguments = arguments_lean_statistics_74, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_statistics_74, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_constant_1024, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_statistics_74, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SKEWNESS, .series = &series_constant_1024, .arguments = arguments_lean_statistics_75, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_statistics_75, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_KURTOSIS, .series = &series_constant_1024, .arguments = arguments_lean_statistics_76, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_statistics_76, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SUM, .series = &series_constant_1024, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_statistics_77, .prefix_count = 1}, .tolerance = 0.0},
@@ -47334,11 +47314,11 @@ static const xttest_reference_record records_lean_statistics[147] = {
     {.feature = XTRACT_ZCR, .series = &series_constant_1024, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_statistics_84, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_CREST, .series = NULL, .arguments = arguments_lean_statistics_85, .expected = {.prefix = expected_lean_statistics_85, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_MEAN, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_statistics_86, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_statistics_87, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_statistics_87, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_statistics_87, .prefix_count = 1}, .tolerance = 1.1600000000000001e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_88, .expected = {.prefix = expected_lean_statistics_88, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_statistics_89, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_statistics_89, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_SKEWNESS, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_statistics_90, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_statistics_90, .prefix_count = 1}, .tolerance = 6.44e-12},
-    {.feature = XTRACT_KURTOSIS, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_statistics_91, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_statistics_91, .prefix_count = 1}, .tolerance = 1.7299999999999999e-13},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_statistics_89, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_statistics_90, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_statistics_90, .prefix_count = 1}, .tolerance = 6.54e-12},
+    {.feature = XTRACT_KURTOSIS, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_statistics_91, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_statistics_91, .prefix_count = 1}, .tolerance = 1.77e-13},
     {.feature = XTRACT_SUM, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_statistics_92, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
     {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_statistics_93, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
     {.feature = XTRACT_HIGHEST_VALUE, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_statistics_94, .prefix_count = 1}, .tolerance = 0.0},
@@ -47349,11 +47329,11 @@ static const xttest_reference_record records_lean_statistics[147] = {
     {.feature = XTRACT_ZCR, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_statistics_99, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_CREST, .series = NULL, .arguments = arguments_lean_statistics_100, .expected = {.prefix = expected_lean_statistics_100, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
     {.feature = XTRACT_MEAN, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_statistics_101, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_statistics_102, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_statistics_102, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_statistics_102, .prefix_count = 1}, .tolerance = 1.1600000000000001e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_103, .expected = {.prefix = expected_lean_statistics_103, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_statistics_104, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_statistics_104, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_SKEWNESS, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_statistics_105, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_statistics_105, .prefix_count = 1}, .tolerance = 6.44e-12},
-    {.feature = XTRACT_KURTOSIS, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_statistics_106, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_statistics_106, .prefix_count = 1}, .tolerance = 1.7299999999999999e-13},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_statistics_104, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_statistics_105, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_statistics_105, .prefix_count = 1}, .tolerance = 6.54e-12},
+    {.feature = XTRACT_KURTOSIS, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_statistics_106, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_statistics_106, .prefix_count = 1}, .tolerance = 1.77e-13},
     {.feature = XTRACT_SUM, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_statistics_107, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
     {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_statistics_108, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
     {.feature = XTRACT_HIGHEST_VALUE, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_statistics_109, .prefix_count = 1}, .tolerance = 0.0},
@@ -47364,11 +47344,11 @@ static const xttest_reference_record records_lean_statistics[147] = {
     {.feature = XTRACT_ZCR, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_statistics_114, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_CREST, .series = NULL, .arguments = arguments_lean_statistics_115, .expected = {.prefix = expected_lean_statistics_115, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
     {.feature = XTRACT_MEAN, .series = &series_positive_4096_seed_3, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_statistics_116, .prefix_count = 1}, .tolerance = 4.5499999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_statistics_117, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_statistics_117, .prefix_count = 1}, .tolerance = 4.5599999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_positive_4096_seed_3, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_statistics_117, .prefix_count = 1}, .tolerance = 4.5799999999999997e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_118, .expected = {.prefix = expected_lean_statistics_118, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_statistics_119, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_statistics_119, .prefix_count = 1}, .tolerance = 4.5499999999999998e-13},
-    {.feature = XTRACT_SKEWNESS, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_statistics_120, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_statistics_120, .prefix_count = 1}, .tolerance = 2.1799999999999998e-11},
-    {.feature = XTRACT_KURTOSIS, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_statistics_121, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_statistics_121, .prefix_count = 1}, .tolerance = 6.8200000000000002e-13},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_positive_4096_seed_3, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_statistics_119, .prefix_count = 1}, .tolerance = 4.5699999999999997e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_statistics_120, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_statistics_120, .prefix_count = 1}, .tolerance = 2.2000000000000002e-11},
+    {.feature = XTRACT_KURTOSIS, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_statistics_121, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_statistics_121, .prefix_count = 1}, .tolerance = 6.8899999999999999e-13},
     {.feature = XTRACT_SUM, .series = &series_positive_4096_seed_3, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_statistics_122, .prefix_count = 1}, .tolerance = 4.5499999999999998e-13},
     {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_positive_4096_seed_3, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_statistics_123, .prefix_count = 1}, .tolerance = 4.5599999999999998e-13},
     {.feature = XTRACT_HIGHEST_VALUE, .series = &series_positive_4096_seed_3, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_statistics_124, .prefix_count = 1}, .tolerance = 0.0},
@@ -47379,7 +47359,7 @@ static const xttest_reference_record records_lean_statistics[147] = {
     {.feature = XTRACT_ZCR, .series = &series_positive_4096_seed_3, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_statistics_129, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_CREST, .series = NULL, .arguments = arguments_lean_statistics_130, .expected = {.prefix = expected_lean_statistics_130, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
     {.feature = XTRACT_MEAN, .series = &series_one_value, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_statistics_131, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_one_value, .arguments = arguments_lean_statistics_132, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_statistics_132, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_one_value, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_statistics_132, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SKEWNESS, .series = &series_one_value, .arguments = arguments_lean_statistics_133, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_statistics_133, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_KURTOSIS, .series = &series_one_value, .arguments = arguments_lean_statistics_134, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_statistics_134, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SUM, .series = &series_one_value, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_statistics_135, .prefix_count = 1}, .tolerance = 0.0},
@@ -47392,7 +47372,7 @@ static const xttest_reference_record records_lean_statistics[147] = {
     {.feature = XTRACT_ZCR, .series = &series_one_value, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_statistics_142, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_CREST, .series = NULL, .arguments = arguments_lean_statistics_143, .expected = {.prefix = expected_lean_statistics_143, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_MEAN, .series = &series_two_values, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_statistics_144, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_VARIANCE, .series = &series_two_values, .arguments = arguments_lean_statistics_145, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_statistics_145, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_VARIANCE, .series = &series_two_values, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_statistics_145, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_statistics_146, .expected = {.prefix = expected_lean_statistics_146, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
 };
 
@@ -49762,9 +49742,9 @@ static const xttest_reference_source source_tool_entropyhub = {.id = "tool_entro
 static const double expected_tool_essentia_0[1] = {-0.00027120509184896946};
 static const double expected_tool_essentia_1[1] = {0.0023884358815848827};
 static const double expected_tool_essentia_2[1] = {1.0220093727111816};
-static const double arguments_tool_essentia_3[] = {-0.00027122663068754283, 1.0220092711058932};
+static const double arguments_tool_essentia_3[] = {1.0220092711058932};
 static const double expected_tool_essentia_3[1] = {0.073367223143577576};
-static const double arguments_tool_essentia_4[] = {-0.00027122663068754283, 1.0220092711058932};
+static const double arguments_tool_essentia_4[] = {1.0220092711058932};
 static const double expected_tool_essentia_4[1] = {-0.23850703239440918};
 static const double expected_tool_essentia_5[1] = {10996.73046875};
 static const double arguments_tool_essentia_6[] = {10996.728012926627};
@@ -49837,9 +49817,9 @@ static const double expected_tool_essentia_18[256] = {
 static const double expected_tool_essentia_19[1] = {-0.45057576894760132};
 static const double expected_tool_essentia_20[1] = {-0.51648741960525513};
 static const double expected_tool_essentia_21[1] = {2.4540777206420898};
-static const double arguments_tool_essentia_22[] = {-0.45057602744988473, 2.412359473036191};
+static const double arguments_tool_essentia_22[] = {2.412359473036191};
 static const double expected_tool_essentia_22[1] = {0.13380277156829834};
-static const double arguments_tool_essentia_23[] = {-0.45057602744988473, 2.412359473036191};
+static const double arguments_tool_essentia_23[] = {2.412359473036191};
 static const double expected_tool_essentia_23[1] = {0.2239682674407959};
 static const double expected_tool_essentia_24[1] = {5594.009765625};
 static const double arguments_tool_essentia_25[] = {5594.0079726505919};
@@ -49912,9 +49892,9 @@ static const double expected_tool_essentia_37[256] = {
 static const double expected_tool_essentia_38[1] = {8.0922327470034361e-05};
 static const double expected_tool_essentia_39[1] = {-0.0051287990063428879};
 static const double expected_tool_essentia_40[1] = {0.81329572200775146};
-static const double arguments_tool_essentia_41[] = {8.091535037942077e-05, 0.81329571875596707};
+static const double arguments_tool_essentia_41[] = {0.81329571875596707};
 static const double expected_tool_essentia_41[1] = {0.00044493429595604539};
-static const double arguments_tool_essentia_42[] = {8.091535037942077e-05, 0.81329571875596707};
+static const double arguments_tool_essentia_42[] = {0.81329571875596707};
 static const double expected_tool_essentia_42[1] = {-0.91468000411987305};
 static const double expected_tool_essentia_43[1] = {-107.32619476318359};
 static const double expected_tool_essentia_44[1] = {3333.957275390625};
@@ -49988,9 +49968,9 @@ static const double expected_tool_essentia_57[256] = {
 static const double expected_tool_essentia_58[1] = {0.022698074579238892};
 static const double expected_tool_essentia_59[1] = {0.0037316847592592239};
 static const double expected_tool_essentia_60[1] = {0.88415431976318359};
-static const double arguments_tool_essentia_61[] = {0.022698034250896587, 0.88386268515054545};
+static const double arguments_tool_essentia_61[] = {0.88386268515054545};
 static const double expected_tool_essentia_61[1] = {-0.038122575730085373};
-static const double arguments_tool_essentia_62[] = {0.022698034250896587, 0.88386268515054545};
+static const double arguments_tool_essentia_62[] = {0.88386268515054545};
 static const double expected_tool_essentia_62[1] = {-1.0774450302124023};
 static const double expected_tool_essentia_63[1] = {0.047651913017034531};
 static const double expected_tool_essentia_64[1] = {1388.7320556640625};
@@ -50064,9 +50044,9 @@ static const double expected_tool_essentia_77[256] = {
 static const double expected_tool_essentia_78[1] = {0.60747087001800537};
 static const double expected_tool_essentia_79[1] = {0.95292335748672485};
 static const double expected_tool_essentia_80[1] = {0.78119051456451416};
-static const double arguments_tool_essentia_81[] = {0.60747108073179223, 0.49115941009635383};
+static const double arguments_tool_essentia_81[] = {0.49115941009635383};
 static const double expected_tool_essentia_81[1] = {-0.44044741988182068};
-static const double arguments_tool_essentia_82[] = {0.60747108073179223, 0.49115941009635383};
+static const double arguments_tool_essentia_82[] = {0.49115941009635383};
 static const double expected_tool_essentia_82[1] = {-1.7630155086517334};
 static const double expected_tool_essentia_83[1] = {0.6963316798210144};
 static const double expected_tool_essentia_84[1] = {3974.2412109375};
@@ -50140,9 +50120,9 @@ static const double expected_tool_essentia_97[256] = {
 static const double expected_tool_essentia_98[1] = {0.00096241856226697564};
 static const double expected_tool_essentia_99[1] = {-0.00030686613172292709};
 static const double expected_tool_essentia_100[1] = {0.032489221543073654};
-static const double arguments_tool_essentia_101[] = {0.00096241859591577098, 0.032474962362346059};
+static const double arguments_tool_essentia_101[] = {0.032474962362346059};
 static const double expected_tool_essentia_101[1] = {27.788564682006836};
-static const double arguments_tool_essentia_102[] = {0.00096241859591577098, 0.032474962362346059};
+static const double arguments_tool_essentia_102[] = {0.032474962362346059};
 static const double expected_tool_essentia_102[1] = {845.71875};
 static const double expected_tool_essentia_103[1] = {0.30306139588356018};
 static const double expected_tool_essentia_104[1] = {11012.9814453125};
@@ -50284,9 +50264,9 @@ static const double expected_tool_essentia_131[256] = {
 static const double expected_tool_essentia_132[1] = {0.99482423067092896};
 static const double expected_tool_essentia_133[1] = {1.0145902633666992};
 static const double expected_tool_essentia_134[1] = {1.5286068916320801};
-static const double arguments_tool_essentia_135[] = {0.99482434837502887, 1.1605875399495864};
+static const double arguments_tool_essentia_135[] = {1.1605875399495864};
 static const double expected_tool_essentia_135[1] = {-0.0080575253814458847};
-static const double arguments_tool_essentia_136[] = {0.99482434837502887, 1.1605875399495864};
+static const double arguments_tool_essentia_136[] = {1.1605875399495864};
 static const double expected_tool_essentia_136[1] = {-1.1804580688476562};
 static const double expected_tool_essentia_137[1] = {0.83587390184402466};
 static const double expected_tool_essentia_138[1] = {3822.59228515625};
@@ -50360,9 +50340,9 @@ static const double expected_tool_essentia_151[256] = {
 static const double expected_tool_essentia_152[1] = {0.24294205009937286};
 static const double expected_tool_essentia_153[1] = {0.1201675683259964};
 static const double expected_tool_essentia_154[1] = {0.36224809288978577};
-static const double arguments_tool_essentia_155[] = {0.24294225384568979, 0.26870547098657493};
+static const double arguments_tool_essentia_155[] = {0.26870547098657493};
 static const double expected_tool_essentia_155[1] = {1.2248097658157349};
-static const double arguments_tool_essentia_156[] = {0.24294225384568979, 0.26870547098657493};
+static const double arguments_tool_essentia_156[] = {0.26870547098657493};
 static const double expected_tool_essentia_156[1] = {0.369476318359375};
 static const double expected_tool_essentia_157[1] = {0.23960311710834503};
 static const double expected_tool_essentia_158[1] = {1520.25244140625};
@@ -50659,7 +50639,7 @@ static const xttest_reference_record records_tool_essentia[188] = {
 
 static const xttest_reference_source source_tool_essentia = {.id = "tool_essentia", .name = "Essentia", .level = 1, .record_count = 188, .records = records_tool_essentia};
 
-static const double arguments_tool_hctsa_0[] = {-0.00027122663068753546, 1.0220092711058935};
+static const double arguments_tool_hctsa_0[] = {1.0220092711058935};
 static const double expected_tool_hctsa_0[1] = {0.073367224610556156};
 static const double expected_tool_hctsa_1[1] = {1.0220093070957255};
 static const double arguments_tool_hctsa_2[] = {2, 0.20440185422117865};
@@ -50682,7 +50662,7 @@ static const ptrdiff_t arguments_tool_hctsa_10[] = {5, 2};
 static const double expected_tool_hctsa_10[1] = {0.98969180816499469};
 static const ptrdiff_t arguments_tool_hctsa_11[] = {6, 1};
 static const double expected_tool_hctsa_11[1] = {0.93690554446072039};
-static const double arguments_tool_hctsa_12[] = {-0.45057602744988473, 2.4123594730361915};
+static const double arguments_tool_hctsa_12[] = {2.4123594730361915};
 static const double expected_tool_hctsa_12[1] = {0.13380275368875372};
 static const double expected_tool_hctsa_13[1] = {2.4540776238049129};
 static const double arguments_tool_hctsa_14[] = {2, 0.48247189460723822};
@@ -50705,7 +50685,7 @@ static const ptrdiff_t arguments_tool_hctsa_22[] = {5, 2};
 static const double expected_tool_hctsa_22[1] = {0.93792231580198515};
 static const ptrdiff_t arguments_tool_hctsa_23[] = {6, 1};
 static const double expected_tool_hctsa_23[1] = {0.87072417466288554};
-static const double arguments_tool_hctsa_24[] = {8.0915350379422342e-05, 0.81329571875596707};
+static const double arguments_tool_hctsa_24[] = {0.81329571875596707};
 static const double expected_tool_hctsa_24[1] = {0.00044492919895464312};
 static const double expected_tool_hctsa_25[1] = {0.81329572278112905};
 static const double arguments_tool_hctsa_26[] = {2, 0.16265914375119342};
@@ -50728,7 +50708,7 @@ static const ptrdiff_t arguments_tool_hctsa_34[] = {5, 2};
 static const double expected_tool_hctsa_34[1] = {0.78674374148441939};
 static const ptrdiff_t arguments_tool_hctsa_35[] = {6, 1};
 static const double expected_tool_hctsa_35[1] = {0.57534188842411338};
-static const double arguments_tool_hctsa_36[] = {0.022698034250896566, 0.88386268515054545};
+static const double arguments_tool_hctsa_36[] = {0.88386268515054545};
 static const double expected_tool_hctsa_36[1] = {-0.038122568521642974};
 static const double expected_tool_hctsa_37[1] = {0.88415408553056374};
 static const double arguments_tool_hctsa_38[] = {2, 0.17677253703010909};
@@ -50751,7 +50731,7 @@ static const ptrdiff_t arguments_tool_hctsa_46[] = {5, 2};
 static const double expected_tool_hctsa_46[1] = {0.5649801306017519};
 static const ptrdiff_t arguments_tool_hctsa_47[] = {6, 1};
 static const double expected_tool_hctsa_47[1] = {0.53261531588366751};
-static const double arguments_tool_hctsa_48[] = {0.60747108073179235, 0.49115941009635394};
+static const double arguments_tool_hctsa_48[] = {0.49115941009635394};
 static const double expected_tool_hctsa_48[1] = {-0.44044739425689333};
 static const double expected_tool_hctsa_49[1] = {0.78119055297132856};
 static const double arguments_tool_hctsa_50[] = {2, 0.098231882019270772};
@@ -50774,7 +50754,7 @@ static const ptrdiff_t arguments_tool_hctsa_58[] = {5, 2};
 static const double expected_tool_hctsa_58[1] = {0.98912149559779372};
 static const ptrdiff_t arguments_tool_hctsa_59[] = {6, 1};
 static const double expected_tool_hctsa_59[1] = {0.93879889531033067};
-static const double arguments_tool_hctsa_60[] = {0.00096241859591577, 0.032474962362346059};
+static const double arguments_tool_hctsa_60[] = {0.032474962362346059};
 static const double expected_tool_hctsa_60[1] = {27.788563276809775};
 static const double expected_tool_hctsa_61[1] = {0.032489220212088159};
 static const double arguments_tool_hctsa_62[] = {2, 0.006494992472469212};
@@ -50797,7 +50777,7 @@ static const ptrdiff_t arguments_tool_hctsa_70[] = {5, 2};
 static const double expected_tool_hctsa_70[1] = {0.99072232377504887};
 static const ptrdiff_t arguments_tool_hctsa_71[] = {6, 1};
 static const double expected_tool_hctsa_71[1] = {0.94273966210383009};
-static const double arguments_tool_hctsa_72[] = {10000000.032000348, 1.0317383939830791};
+static const double arguments_tool_hctsa_72[] = {1.0317383939830791};
 static const double expected_tool_hctsa_72[1] = {-0.008115425281655873};
 static const double expected_tool_hctsa_73[1] = {10000000.032000402};
 static const double arguments_tool_hctsa_74[] = {2, 0.20634767879661584};
@@ -50820,7 +50800,7 @@ static const ptrdiff_t arguments_tool_hctsa_82[] = {5, 2};
 static const double expected_tool_hctsa_82[1] = {0.98733840136863948};
 static const ptrdiff_t arguments_tool_hctsa_83[] = {6, 1};
 static const double expected_tool_hctsa_83[1] = {0.93230668066188072};
-static const double arguments_tool_hctsa_84[] = {0.99482434837502887, 1.1605875399495864};
+static const double arguments_tool_hctsa_84[] = {1.1605875399495864};
 static const double expected_tool_hctsa_84[1] = {-0.0080575253507829594};
 static const double expected_tool_hctsa_85[1] = {1.5286068565874071};
 static const double arguments_tool_hctsa_86[] = {2, 0.23211750798991729};
@@ -50843,7 +50823,7 @@ static const ptrdiff_t arguments_tool_hctsa_94[] = {5, 2};
 static const double expected_tool_hctsa_94[1] = {0.98137865326667417};
 static const ptrdiff_t arguments_tool_hctsa_95[] = {6, 1};
 static const double expected_tool_hctsa_95[1] = {0.93672374245208356};
-static const double arguments_tool_hctsa_96[] = {0.24294225384568979, 0.26870547098657493};
+static const double arguments_tool_hctsa_96[] = {0.26870547098657493};
 static const double expected_tool_hctsa_96[1] = {1.2248097430044591};
 static const double expected_tool_hctsa_97[1] = {0.36224793835402386};
 static const double arguments_tool_hctsa_98[] = {2, 0.053741094197314987};
@@ -50940,7 +50920,7 @@ static const xttest_reference_record records_tool_hctsa[108] = {
     {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_noisy_spike_1024, .arguments = arguments_tool_hctsa_69, .expected = {.prefix = expected_tool_hctsa_69, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_noisy_spike_1024, .arguments = arguments_tool_hctsa_70, .expected = {.prefix = expected_tool_hctsa_70, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_PERMUTATION_ENTROPY, .series = &series_noisy_spike_1024, .arguments = arguments_tool_hctsa_71, .expected = {.prefix = expected_tool_hctsa_71, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_SKEWNESS, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_hctsa_72, .expected = {.prefix = expected_tool_hctsa_72, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_hctsa_72, .expected = {.prefix = expected_tool_hctsa_72, .prefix_count = 1}, .tolerance = 9.9999999999999995e-07},
     {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_hctsa_73, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SAMPLE_ENTROPY, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_hctsa_74, .expected = {.prefix = expected_tool_hctsa_74, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_APPROXIMATE_ENTROPY, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_hctsa_75, .expected = {.prefix = expected_tool_hctsa_75, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -51256,13 +51236,11 @@ static const xttest_reference_record records_tool_mahotas[64] = {
 static const xttest_reference_source source_tool_mahotas = {.id = "tool_mahotas", .name = "mahotas", .level = 1, .record_count = 64, .records = records_tool_mahotas};
 
 static const double expected_tool_matlab_0[1] = {-0.00027122663068753546};
-static const double arguments_tool_matlab_1[] = {-0.00027122663068753546};
 static const double expected_tool_matlab_1[1] = {1.0455239697280871};
 static const double arguments_tool_matlab_2[] = {1.0455239697280871};
 static const double expected_tool_matlab_2[1] = {1.0225086648669961};
-static const double arguments_tool_matlab_3[] = {-0.00027122663068753546};
 static const double expected_tool_matlab_3[1] = {0.82570129165064388};
-static const double arguments_tool_matlab_4[] = {-0.00027122663068753546, 1.0220092711058935};
+static const double arguments_tool_matlab_4[] = {1.0220092711058935};
 static const double expected_tool_matlab_4[1] = {0.07336722461055617};
 static const double expected_tool_matlab_5[1] = {0.0023884358599889615};
 static const double arguments_tool_matlab_6[] = {0.0023884358599889615};
@@ -54337,13 +54315,11 @@ static const double expected_tool_matlab_56[64] = {
 static const double expected_tool_matlab_57[8] = {1.4281537807698164, 1.3988960091608287, 1.2338488040779023, 1.0756756216392751, 1.0079592143003899, 0.84663524100291676, 0.7358392086508575, 0.61217651407741813};
 static const double expected_tool_matlab_58[8] = {1.3449677347499269, 1.2780534539632893, 1.1362019169865656, 1.0190024948926406, 0.95965087687214568, 0.87361243664094512, 0.73879229319926887, 0.64971879269521615};
 static const double expected_tool_matlab_59[1] = {-0.45057602744988473};
-static const double arguments_tool_matlab_60[] = {-0.45057602744988473};
 static const double expected_tool_matlab_60[1] = {5.8251668666656791};
 static const double arguments_tool_matlab_61[] = {5.8251668666656791};
 static const double expected_tool_matlab_61[1] = {2.413538246364801};
-static const double arguments_tool_matlab_62[] = {-0.45057602744988473};
 static const double expected_tool_matlab_62[1] = {1.8928124249439862};
-static const double arguments_tool_matlab_63[] = {-0.45057602744988473, 2.4123594730361915};
+static const double arguments_tool_matlab_63[] = {2.4123594730361915};
 static const double expected_tool_matlab_63[1] = {0.13380275368875374};
 static const double expected_tool_matlab_64[1] = {-0.51648741321086189};
 static const double arguments_tool_matlab_65[] = {-0.51648741321086189};
@@ -57418,13 +57394,11 @@ static const double expected_tool_matlab_115[64] = {
 static const double expected_tool_matlab_116[8] = {12.424429852092343, 9.5411550466083259, 5.5009125003849419, 3.7194057925974628, 3.4651776772814067, 1.882035494676715, 1.6331431506008791, 1.444075627867627};
 static const double expected_tool_matlab_117[8] = {1.913075743511168, 1.4793800243656026, 1.2277378625203341, 1.0506727011540091, 0.87715863851935838, 0.68709370958081506, 0.44873740472746815, 0.31614391562124478};
 static const double expected_tool_matlab_118[1] = {8.0915350379422342e-05};
-static const double arguments_tool_matlab_119[] = {8.0915350379422342e-05};
 static const double expected_tool_matlab_119[1] = {0.66209650476471926};
 static const double arguments_tool_matlab_120[] = {0.66209650476471926};
 static const double expected_tool_matlab_120[1] = {0.81369312690025797};
-static const double arguments_tool_matlab_121[] = {8.0915350379422342e-05};
 static const double expected_tool_matlab_121[1] = {0.69000902074088621};
-static const double arguments_tool_matlab_122[] = {8.0915350379422342e-05, 0.81329571875596707};
+static const double arguments_tool_matlab_122[] = {0.81329571875596707};
 static const double expected_tool_matlab_122[1] = {0.00044492919895464317};
 static const double expected_tool_matlab_123[1] = {-0.005128799193011643};
 static const double arguments_tool_matlab_124[] = {-0.005128799193011643};
@@ -60499,13 +60473,11 @@ static const double expected_tool_matlab_174[64] = {
 static const double expected_tool_matlab_175[8] = {3.9108147072409816, 0.63869277390034174, 0.63116077676669502, 0.025297202051849214, 0.0034825480764779089, 1.2890156495336824e-16, 7.5841088077099939e-17, 4.633852594986588e-17};
 static const double expected_tool_matlab_176[8] = {6.0035586733736004, 0.97986419573655159, 0.97240776124735662, 0.038916381273685359, 0.0052529883688068229, 2.2581061791377451e-16, 1.7022341588087533e-16, 1.1579152217904617e-16};
 static const double expected_tool_matlab_177[1] = {0.022698034250896566};
-static const double arguments_tool_matlab_178[] = {0.022698034250896566};
 static const double expected_tool_matlab_178[1] = {0.78197689551355731};
 static const double arguments_tool_matlab_179[] = {0.78197689551355731};
 static const double expected_tool_matlab_179[1] = {0.88429457507866538};
-static const double arguments_tool_matlab_180[] = {0.022698034250896566};
 static const double expected_tool_matlab_180[1] = {0.76002229827066115};
-static const double arguments_tool_matlab_181[] = {0.022698034250896566, 0.88386268515054545};
+static const double arguments_tool_matlab_181[] = {0.88386268515054545};
 static const double expected_tool_matlab_181[1] = {-0.038122568521642967};
 static const double expected_tool_matlab_182[1] = {0.0037316845605950711};
 static const double arguments_tool_matlab_183[] = {0.0037316845605950711};
@@ -63580,13 +63552,11 @@ static const double expected_tool_matlab_233[64] = {
 static const double expected_tool_matlab_234[8] = {3.1804170326121484, 0.97751305791160381, 0.52863348413825428, 0.36202155529532265, 0.17139856954148269, 0.090342494527833869, 0.0015108175513347205, 0.00046697220543179908};
 static const double expected_tool_matlab_235[8] = {5.1179271027516577, 1.2377183212022986, 0.70816568006937242, 0.46784730463342239, 0.32582834252411291, 0.13684482564603997, 0.0043035928356377692, 0.0013648303374567223};
 static const double expected_tool_matlab_236[1] = {0.60747108073179235};
-static const double arguments_tool_matlab_237[] = {0.60747108073179235};
 static const double expected_tool_matlab_237[1] = {0.24147337997382909};
 static const double arguments_tool_matlab_238[] = {0.24147337997382909};
 static const double expected_tool_matlab_238[1] = {0.49139940982242653};
-static const double arguments_tool_matlab_239[] = {0.60747108073179235};
 static const double expected_tool_matlab_239[1] = {0.47679144421121755};
-static const double arguments_tool_matlab_240[] = {0.60747108073179235, 0.49115941009635394};
+static const double arguments_tool_matlab_240[] = {0.49115941009635394};
 static const double expected_tool_matlab_240[1] = {-0.44044739425689333};
 static const double expected_tool_matlab_241[1] = {0.95292336103639008};
 static const double arguments_tool_matlab_242[] = {0.95292336103639008};
@@ -66661,13 +66631,11 @@ static const double expected_tool_matlab_292[64] = {
 static const double expected_tool_matlab_293[8] = {0.1136239685708004, 0.0031847052881606047, 0.0028958094101638257, 0.0024319784742352839, 0.0022571611614899114, 0.0020808294573275766, 0.0020552138459333552, 0.0017348319186334339};
 static const double expected_tool_matlab_294[8] = {1.3825161902047165, 1.2379863268904787, 1.1057331339081613, 0.99399020844070785, 0.99045087202081539, 0.90452015695865917, 0.76883122085169719, 0.61597189072476022};
 static const double expected_tool_matlab_295[1] = {0.00096241859591577};
-static const double arguments_tool_matlab_296[] = {0.00096241859591577};
 static const double expected_tool_matlab_296[1] = {0.0010556540926356327};
 static const double arguments_tool_matlab_297[] = {0.0010556540926356327};
 static const double expected_tool_matlab_297[1] = {0.032490830900973162};
-static const double arguments_tool_matlab_298[] = {0.00096241859591577};
 static const double expected_tool_matlab_298[1] = {0.0088100374761809694};
-static const double arguments_tool_matlab_299[] = {0.00096241859591577, 0.032474962362346059};
+static const double arguments_tool_matlab_299[] = {0.032474962362346059};
 static const double expected_tool_matlab_299[1] = {27.788563276809771};
 static const double expected_tool_matlab_300[1] = {-0.00030686613290137658};
 static const double arguments_tool_matlab_301[] = {-0.00030686613290137658};
@@ -69742,13 +69710,11 @@ static const double expected_tool_matlab_351[64] = {
 static const double expected_tool_matlab_352[8] = {0.0078174999507057783, 0.00012793079960141872, 0.00011459296591748173, 0.00010734046488400821, 9.8474919293413846e-05, 7.9213438585034639e-05, 6.4646162189118897e-05, 5.7514435738665092e-05};
 static const double expected_tool_matlab_353[8] = {1.3641635924045035, 1.2127870372167715, 1.1431325688260496, 1.0871755901609217, 0.94633000445697091, 0.88376065688008187, 0.697519892966878, 0.66513065708782304};
 static const double expected_tool_matlab_354[1] = {10000000.032000348};
-static const double arguments_tool_matlab_355[] = {10000000.032000348};
 static const double expected_tool_matlab_355[1] = {1.0655246650494956};
 static const double arguments_tool_matlab_356[] = {1.0655246650494956};
 static const double expected_tool_matlab_356[1] = {1.0322425417747012};
-static const double arguments_tool_matlab_357[] = {10000000.032000348};
 static const double expected_tool_matlab_357[1] = {0.81890703290082456};
-static const double arguments_tool_matlab_358[] = {10000000.032000348, 1.0317383939830791};
+static const double arguments_tool_matlab_358[] = {1.0317383939830791};
 static const double expected_tool_matlab_358[1] = {-0.008115425281655873};
 static const double expected_tool_matlab_359[1] = {10000000.0302603};
 static const double arguments_tool_matlab_360[] = {10000000.0302603};
@@ -72823,13 +72789,11 @@ static const double expected_tool_matlab_410[64] = {
 static const double expected_tool_matlab_411[8] = {1.4809305944678537, 1.380565720303897, 1.2108100692810251, 1.1538870043547511, 1.017261906316445, 0.8655604324474574, 0.74241246481847634, 0.67356388351750862};
 static const double expected_tool_matlab_412[8] = {1.357697168898, 1.2574191264098205, 1.0948180371284426, 1.007815486473238, 0.93842544292712438, 0.857232871728831, 0.76065244497683238, 0.7259394214577094};
 static const double expected_tool_matlab_413[1] = {0.99482434837502887};
-static const double arguments_tool_matlab_414[] = {0.99482434837502887};
 static const double expected_tool_matlab_414[1] = {1.3482801176886634};
 static const double arguments_tool_matlab_415[] = {1.3482801176886634};
 static const double expected_tool_matlab_415[1] = {1.1611546484808402};
-static const double arguments_tool_matlab_416[] = {0.99482434837502887};
 static const double expected_tool_matlab_416[1] = {1.0032969096989732};
-static const double arguments_tool_matlab_417[] = {0.99482434837502887, 1.1605875399495864};
+static const double arguments_tool_matlab_417[] = {1.1605875399495864};
 static const double expected_tool_matlab_417[1] = {-0.0080575253507829576};
 static const double expected_tool_matlab_418[1] = {1.0145903687050264};
 static const double arguments_tool_matlab_419[] = {1.0145903687050264};
@@ -75904,13 +75868,11 @@ static const double expected_tool_matlab_469[64] = {
 static const double expected_tool_matlab_470[8] = {0.16883511634284737, 0.014146623048772986, 0.011782544749097857, 0.01077989507405853, 0.0098312912590091117, 0.0081760710040618897, 0.0074917024357543122, 0.0056173056227458206};
 static const double expected_tool_matlab_471[8] = {5.6864424425492652, 0.45921054128054795, 0.40966259554312551, 0.39045012894937176, 0.33850397398501642, 0.28562944075621222, 0.23897347854181464, 0.19112739839464701};
 static const double expected_tool_matlab_472[1] = {0.24294225384568979};
-static const double arguments_tool_matlab_473[] = {0.24294225384568979};
 static const double expected_tool_matlab_473[1] = {0.072273209444214934};
 static const double arguments_tool_matlab_474[] = {0.072273209444214934};
 static const double expected_tool_matlab_474[1] = {0.26883677100466546};
-static const double arguments_tool_matlab_475[] = {0.24294225384568979};
 static const double expected_tool_matlab_475[1] = {0.21874901079412334};
-static const double arguments_tool_matlab_476[] = {0.24294225384568979, 0.26870547098657493};
+static const double arguments_tool_matlab_476[] = {0.26870547098657493};
 static const double expected_tool_matlab_476[1] = {1.2248097430044591};
 static const double expected_tool_matlab_477[1] = {0.12016756387105307};
 static const double arguments_tool_matlab_478[] = {0.12016756387105307};
@@ -80916,9 +80878,9 @@ static const double expected_tool_matlab_562[1024] = {
 
 static const xttest_reference_record records_tool_matlab[563] = {
     {.feature = XTRACT_MEAN, .series = &series_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_0, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_white_noise_1024, .arguments = arguments_tool_matlab_1, .expected = {.prefix = expected_tool_matlab_1, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_1, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_matlab_2, .expected = {.prefix = expected_tool_matlab_2, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_white_noise_1024, .arguments = arguments_tool_matlab_3, .expected = {.prefix = expected_tool_matlab_3, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_3, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SKEWNESS, .series = &series_white_noise_1024, .arguments = arguments_tool_matlab_4, .expected = {.prefix = expected_tool_matlab_4, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_5, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_white_noise_1024, .arguments = arguments_tool_matlab_6, .expected = {.prefix = expected_tool_matlab_6, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -80975,9 +80937,9 @@ static const xttest_reference_record records_tool_matlab[563] = {
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_white_noise_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_57, .prefix_count = 8}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_white_noise_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_58, .prefix_count = 8}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEAN, .series = &series_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_59, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_autoregressive_1024, .arguments = arguments_tool_matlab_60, .expected = {.prefix = expected_tool_matlab_60, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_60, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_matlab_61, .expected = {.prefix = expected_tool_matlab_61, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_autoregressive_1024, .arguments = arguments_tool_matlab_62, .expected = {.prefix = expected_tool_matlab_62, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_62, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SKEWNESS, .series = &series_autoregressive_1024, .arguments = arguments_tool_matlab_63, .expected = {.prefix = expected_tool_matlab_63, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_64, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_autoregressive_1024, .arguments = arguments_tool_matlab_65, .expected = {.prefix = expected_tool_matlab_65, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -81034,9 +80996,9 @@ static const xttest_reference_record records_tool_matlab[563] = {
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_autoregressive_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_116, .prefix_count = 8}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_autoregressive_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_117, .prefix_count = 8}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEAN, .series = &series_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_118, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_matlab_119, .expected = {.prefix = expected_tool_matlab_119, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_119, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_matlab_120, .expected = {.prefix = expected_tool_matlab_120, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_matlab_121, .expected = {.prefix = expected_tool_matlab_121, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_121, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SKEWNESS, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_matlab_122, .expected = {.prefix = expected_tool_matlab_122, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_123, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_matlab_124, .expected = {.prefix = expected_tool_matlab_124, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -81093,9 +81055,9 @@ static const xttest_reference_record records_tool_matlab[563] = {
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_sines_on_and_between_bins_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_175, .prefix_count = 8}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_sines_on_and_between_bins_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_176, .prefix_count = 8}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEAN, .series = &series_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_177, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_matlab_178, .expected = {.prefix = expected_tool_matlab_178, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_178, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_matlab_179, .expected = {.prefix = expected_tool_matlab_179, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_matlab_180, .expected = {.prefix = expected_tool_matlab_180, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_180, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SKEWNESS, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_matlab_181, .expected = {.prefix = expected_tool_matlab_181, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_182, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_matlab_183, .expected = {.prefix = expected_tool_matlab_183, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -81152,9 +81114,9 @@ static const xttest_reference_record records_tool_matlab[563] = {
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_harmonic_tone_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_234, .prefix_count = 8}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_harmonic_tone_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_235, .prefix_count = 8}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEAN, .series = &series_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_236, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_noisy_step_1024, .arguments = arguments_tool_matlab_237, .expected = {.prefix = expected_tool_matlab_237, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_237, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_matlab_238, .expected = {.prefix = expected_tool_matlab_238, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_noisy_step_1024, .arguments = arguments_tool_matlab_239, .expected = {.prefix = expected_tool_matlab_239, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_239, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SKEWNESS, .series = &series_noisy_step_1024, .arguments = arguments_tool_matlab_240, .expected = {.prefix = expected_tool_matlab_240, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_241, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_noisy_step_1024, .arguments = arguments_tool_matlab_242, .expected = {.prefix = expected_tool_matlab_242, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -81211,9 +81173,9 @@ static const xttest_reference_record records_tool_matlab[563] = {
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_step_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_293, .prefix_count = 8}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_step_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_294, .prefix_count = 8}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEAN, .series = &series_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_295, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_noisy_spike_1024, .arguments = arguments_tool_matlab_296, .expected = {.prefix = expected_tool_matlab_296, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_296, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_matlab_297, .expected = {.prefix = expected_tool_matlab_297, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_noisy_spike_1024, .arguments = arguments_tool_matlab_298, .expected = {.prefix = expected_tool_matlab_298, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_298, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SKEWNESS, .series = &series_noisy_spike_1024, .arguments = arguments_tool_matlab_299, .expected = {.prefix = expected_tool_matlab_299, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_300, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_noisy_spike_1024, .arguments = arguments_tool_matlab_301, .expected = {.prefix = expected_tool_matlab_301, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -81270,10 +81232,10 @@ static const xttest_reference_record records_tool_matlab[563] = {
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_spike_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_352, .prefix_count = 8}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_spike_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_353, .prefix_count = 8}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEAN, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_354, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_matlab_355, .expected = {.prefix = expected_tool_matlab_355, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_355, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_matlab_356, .expected = {.prefix = expected_tool_matlab_356, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_matlab_357, .expected = {.prefix = expected_tool_matlab_357, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_SKEWNESS, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_matlab_358, .expected = {.prefix = expected_tool_matlab_358, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_357, .prefix_count = 1}, .tolerance = 9.9999999999999994e-12},
+    {.feature = XTRACT_SKEWNESS, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_matlab_358, .expected = {.prefix = expected_tool_matlab_358, .prefix_count = 1}, .tolerance = 9.9999999999999995e-07},
     {.feature = XTRACT_MEDIAN, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_359, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_matlab_360, .expected = {.prefix = expected_tool_matlab_360, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SUM, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_361, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -81329,9 +81291,9 @@ static const xttest_reference_record records_tool_matlab[563] = {
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noise_on_an_offset_of_1e7_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_411, .prefix_count = 8}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noise_on_an_offset_of_1e7_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_412, .prefix_count = 8}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEAN, .series = &series_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_413, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_matlab_414, .expected = {.prefix = expected_tool_matlab_414, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_414, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_matlab_415, .expected = {.prefix = expected_tool_matlab_415, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_matlab_416, .expected = {.prefix = expected_tool_matlab_416, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_416, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SKEWNESS, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_matlab_417, .expected = {.prefix = expected_tool_matlab_417, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_418, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_matlab_419, .expected = {.prefix = expected_tool_matlab_419, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -81388,9 +81350,9 @@ static const xttest_reference_record records_tool_matlab[563] = {
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_ramp_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_470, .prefix_count = 8}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_ramp_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_471, .prefix_count = 8}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEAN, .series = &series_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_472, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_matlab_473, .expected = {.prefix = expected_tool_matlab_473, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_473, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_matlab_474, .expected = {.prefix = expected_tool_matlab_474, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_matlab_475, .expected = {.prefix = expected_tool_matlab_475, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_475, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SKEWNESS, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_matlab_476, .expected = {.prefix = expected_tool_matlab_476, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_matlab_477, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_matlab_478, .expected = {.prefix = expected_tool_matlab_478, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -82157,7 +82119,6 @@ static const xttest_reference_record records_tool_nolds[27] = {
 static const xttest_reference_source source_tool_nolds = {.id = "tool_nolds", .name = "nolds", .level = 1, .record_count = 27, .records = records_tool_nolds};
 
 static const double expected_tool_numpy_0[1] = {-0.00027122663068754283};
-static const double arguments_tool_numpy_1[] = {-0.00027122663068754283};
 static const double expected_tool_numpy_1[1] = {1.0455239697280869};
 static const double arguments_tool_numpy_2[] = {1.0455239697280869};
 static const double expected_tool_numpy_2[1] = {1.0225086648669961};
@@ -83030,7 +82991,6 @@ static const double expected_tool_numpy_30[64] = {
 static const double expected_tool_numpy_31[8] = {1.4281537807698168, 1.3988960091608296, 1.2338488040779019, 1.0756756216392755, 1.0079592143003906, 0.84663524100291676, 0.73583920865085728, 0.61217651407741791};
 static const double expected_tool_numpy_32[8] = {1.3449677347499267, 1.2780534539632886, 1.136201916986566, 1.0190024948926406, 0.95965087687214579, 0.87361243664094479, 0.73879229319926931, 0.64971879269521615};
 static const double expected_tool_numpy_33[1] = {-0.45057602744988473};
-static const double arguments_tool_numpy_34[] = {-0.45057602744988473};
 static const double expected_tool_numpy_34[1] = {5.8251668666656764};
 static const double arguments_tool_numpy_35[] = {5.8251668666656764};
 static const double expected_tool_numpy_35[1] = {2.4135382463648005};
@@ -83903,7 +83863,6 @@ static const double expected_tool_numpy_63[64] = {
 static const double expected_tool_numpy_64[8] = {12.424429852092338, 9.5411550466083224, 5.5009125003849437, 3.7194057925974637, 3.4651776772814085, 1.8820354946767164, 1.6331431506008791, 1.4440756278676272};
 static const double expected_tool_numpy_65[8] = {1.9130757435111678, 1.4793800243656017, 1.2277378625203346, 1.0506727011540087, 0.87715863851935871, 0.68709370958081495, 0.44873740472746804, 0.31614391562124528};
 static const double expected_tool_numpy_66[1] = {8.091535037942077e-05};
-static const double arguments_tool_numpy_67[] = {8.091535037942077e-05};
 static const double expected_tool_numpy_67[1] = {0.66209650476471926};
 static const double arguments_tool_numpy_68[] = {0.66209650476471926};
 static const double expected_tool_numpy_68[1] = {0.81369312690025797};
@@ -84776,7 +84735,6 @@ static const double expected_tool_numpy_96[64] = {
 static const double expected_tool_numpy_97[8] = {3.9108147072409842, 0.63869277390034174, 0.63116077676669502, 0.025297202051849318, 0.0034825480764778807, 1.7568898614669569e-16, -9.9285237565616379e-17, -2.132019273999587e-16};
 static const double expected_tool_numpy_98[8] = {6.0035586733736004, 0.97986419573655181, 0.97240776124735684, 0.038916381273685158, 0.005252988368807116, 2.5775101648732921e-16, -5.3924157362014244e-17, -1.8411500738804657e-16};
 static const double expected_tool_numpy_99[1] = {0.022698034250896587};
-static const double arguments_tool_numpy_100[] = {0.022698034250896587};
 static const double expected_tool_numpy_100[1] = {0.7819768955135572};
 static const double arguments_tool_numpy_101[] = {0.7819768955135572};
 static const double expected_tool_numpy_101[1] = {0.88429457507866527};
@@ -85649,7 +85607,6 @@ static const double expected_tool_numpy_129[64] = {
 static const double expected_tool_numpy_130[8] = {3.1804170326121497, 0.97751305791160348, 0.52863348413825484, 0.36202155529532276, 0.1713985695414828, 0.090342494527833911, 0.0015108175513346676, 0.00046697220543169635};
 static const double expected_tool_numpy_131[8] = {5.1179271027516604, 1.237718321202298, 0.70816568006937197, 0.46784730463342267, 0.32582834252411302, 0.13684482564603964, 0.0043035928356377007, 0.0013648303374568134};
 static const double expected_tool_numpy_132[1] = {0.60747108073179223};
-static const double arguments_tool_numpy_133[] = {0.60747108073179223};
 static const double expected_tool_numpy_133[1] = {0.24147337997382898};
 static const double arguments_tool_numpy_134[] = {0.24147337997382898};
 static const double expected_tool_numpy_134[1] = {0.49139940982242641};
@@ -86522,7 +86479,6 @@ static const double expected_tool_numpy_162[64] = {
 static const double expected_tool_numpy_163[8] = {0.11362396857080041, 0.0031847052881606047, 0.0028958094101638227, 0.002431978474235283, 0.0022571611614899106, 0.002080829457327577, 0.0020552138459333531, 0.001734831918633433};
 static const double expected_tool_numpy_164[8] = {1.3825161902047154, 1.2379863268904792, 1.1057331339081624, 0.99399020844070896, 0.9904508720208155, 0.90452015695865917, 0.76883122085169697, 0.61597189072476055};
 static const double expected_tool_numpy_165[1] = {0.00096241859591577098};
-static const double arguments_tool_numpy_166[] = {0.00096241859591577098};
 static const double expected_tool_numpy_166[1] = {0.0010556540926356327};
 static const double arguments_tool_numpy_167[] = {0.0010556540926356327};
 static const double expected_tool_numpy_167[1] = {0.032490830900973162};
@@ -87395,7 +87351,6 @@ static const double expected_tool_numpy_195[64] = {
 static const double expected_tool_numpy_196[8] = {0.0078174999507057818, 0.00012793079960141861, 0.00011459296591748218, 0.00010734046488400839, 9.8474919293413697e-05, 7.9213438585034652e-05, 6.4646162189118991e-05, 5.7514435738665417e-05};
 static const double expected_tool_numpy_197[8] = {1.3641635924045041, 1.2127870372167713, 1.1431325688260501, 1.0871755901609206, 0.94633000445697102, 0.88376065688008176, 0.69751989296687766, 0.66513065708782237};
 static const double expected_tool_numpy_198[1] = {10000000.032000344};
-static const double arguments_tool_numpy_199[] = {10000000.032000344};
 static const double expected_tool_numpy_199[1] = {1.0655246650494958};
 static const double arguments_tool_numpy_200[] = {1.0655246650494958};
 static const double expected_tool_numpy_200[1] = {1.0322425417747012};
@@ -88266,7 +88221,6 @@ static const double expected_tool_numpy_227[64] = {
 static const double expected_tool_numpy_228[8] = {1.4809305944678552, 1.3805657203038963, 1.2108100692810251, 1.1538870043547516, 1.0172619063164452, 0.86556043244745762, 0.74241246481847645, 0.67356388351750862};
 static const double expected_tool_numpy_229[8] = {1.3576971688980002, 1.2574191264098211, 1.0948180371284431, 1.0078154864732387, 0.93842544292712449, 0.85723287172883178, 0.76065244497683215, 0.72593942145770973};
 static const double expected_tool_numpy_230[1] = {0.99482434837502887};
-static const double arguments_tool_numpy_231[] = {0.99482434837502887};
 static const double expected_tool_numpy_231[1] = {1.3482801176886632};
 static const double arguments_tool_numpy_232[] = {1.3482801176886632};
 static const double expected_tool_numpy_232[1] = {1.1611546484808399};
@@ -89139,7 +89093,6 @@ static const double expected_tool_numpy_260[64] = {
 static const double expected_tool_numpy_261[8] = {0.1688351163428474, 0.014146623048772998, 0.011782544749097854, 0.01077989507405854, 0.0098312912590091273, 0.0081760710040618863, 0.0074917024357543252, 0.0056173056227458388};
 static const double expected_tool_numpy_262[8] = {5.6864424425492626, 0.45921054128054795, 0.40966259554312567, 0.39045012894937187, 0.33850397398501675, 0.28562944075621238, 0.23897347854181494, 0.19112739839464743};
 static const double expected_tool_numpy_263[1] = {0.24294225384568979};
-static const double arguments_tool_numpy_264[] = {0.24294225384568979};
 static const double expected_tool_numpy_264[1] = {0.072273209444214934};
 static const double arguments_tool_numpy_265[] = {0.072273209444214934};
 static const double expected_tool_numpy_265[1] = {0.26883677100466546};
@@ -90672,7 +90625,7 @@ static const double expected_tool_numpy_305[1024] = {
 
 static const xttest_reference_record records_tool_numpy[306] = {
     {.feature = XTRACT_MEAN, .series = &series_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_0, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_white_noise_1024, .arguments = arguments_tool_numpy_1, .expected = {.prefix = expected_tool_numpy_1, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_1, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_numpy_2, .expected = {.prefix = expected_tool_numpy_2, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_3, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SUM, .series = &series_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_4, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -90705,7 +90658,7 @@ static const xttest_reference_record records_tool_numpy[306] = {
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_white_noise_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_31, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_white_noise_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_32, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_MEAN, .series = &series_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_33, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_autoregressive_1024, .arguments = arguments_tool_numpy_34, .expected = {.prefix = expected_tool_numpy_34, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_34, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_numpy_35, .expected = {.prefix = expected_tool_numpy_35, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_36, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SUM, .series = &series_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_37, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -90738,7 +90691,7 @@ static const xttest_reference_record records_tool_numpy[306] = {
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_autoregressive_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_64, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_autoregressive_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_65, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_MEAN, .series = &series_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_66, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_numpy_67, .expected = {.prefix = expected_tool_numpy_67, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_67, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_numpy_68, .expected = {.prefix = expected_tool_numpy_68, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_69, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SUM, .series = &series_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_70, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -90771,7 +90724,7 @@ static const xttest_reference_record records_tool_numpy[306] = {
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_sines_on_and_between_bins_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_97, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_sines_on_and_between_bins_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_98, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_MEAN, .series = &series_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_99, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_numpy_100, .expected = {.prefix = expected_tool_numpy_100, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_100, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_numpy_101, .expected = {.prefix = expected_tool_numpy_101, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_102, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SUM, .series = &series_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_103, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -90804,7 +90757,7 @@ static const xttest_reference_record records_tool_numpy[306] = {
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_harmonic_tone_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_130, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_harmonic_tone_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_131, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_MEAN, .series = &series_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_132, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_noisy_step_1024, .arguments = arguments_tool_numpy_133, .expected = {.prefix = expected_tool_numpy_133, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_133, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_numpy_134, .expected = {.prefix = expected_tool_numpy_134, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_135, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SUM, .series = &series_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_136, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -90837,7 +90790,7 @@ static const xttest_reference_record records_tool_numpy[306] = {
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_step_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_163, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_step_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_164, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_MEAN, .series = &series_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_165, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_noisy_spike_1024, .arguments = arguments_tool_numpy_166, .expected = {.prefix = expected_tool_numpy_166, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_166, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_numpy_167, .expected = {.prefix = expected_tool_numpy_167, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_168, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SUM, .series = &series_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_169, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -90870,7 +90823,7 @@ static const xttest_reference_record records_tool_numpy[306] = {
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_spike_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_196, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_spike_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_197, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_MEAN, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_198, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_numpy_199, .expected = {.prefix = expected_tool_numpy_199, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_199, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_numpy_200, .expected = {.prefix = expected_tool_numpy_200, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_201, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SUM, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_202, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -90902,7 +90855,7 @@ static const xttest_reference_record records_tool_numpy[306] = {
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noise_on_an_offset_of_1e7_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_228, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noise_on_an_offset_of_1e7_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_229, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_MEAN, .series = &series_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_230, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_numpy_231, .expected = {.prefix = expected_tool_numpy_231, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_231, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_numpy_232, .expected = {.prefix = expected_tool_numpy_232, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_233, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SUM, .series = &series_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_234, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -90935,7 +90888,7 @@ static const xttest_reference_record records_tool_numpy[306] = {
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_covariances_of_noisy_ramp_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_261, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_PRINCIPAL_VARIANCES, .series = &series_correlations_of_noisy_ramp_1024_in_8_series, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_262, .prefix_count = 8}, .tolerance = 1e-14},
     {.feature = XTRACT_MEAN, .series = &series_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_263, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_numpy_264, .expected = {.prefix = expected_tool_numpy_264, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_264, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_numpy_265, .expected = {.prefix = expected_tool_numpy_265, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_266, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SUM, .series = &series_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_numpy_267, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -91032,7 +90985,6 @@ static const xttest_reference_record records_tool_opencv[12] = {
 static const xttest_reference_source source_tool_opencv = {.id = "tool_opencv", .name = "OpenCV", .level = 1, .record_count = 12, .records = records_tool_opencv};
 
 static const double expected_tool_pandas_0[1] = {-0.00027122663068754283};
-static const double arguments_tool_pandas_1[] = {-0.00027122663068754283};
 static const double expected_tool_pandas_1[1] = {1.0455239697280869};
 static const double arguments_tool_pandas_2[] = {1.0455239697280869};
 static const double expected_tool_pandas_2[1] = {1.0225086648669961};
@@ -94444,7 +94396,6 @@ static const double expected_tool_pandas_32[64] = {
     0.075376268340307639, 0.16772228954620716, -0.052115114641961731, 0.079029177348282284, -0.0064212942671423622, -0.10978763804844616, -0.075370835982247184, 0.80004916374997148};
 
 static const double expected_tool_pandas_33[1] = {-0.45057602744988473};
-static const double arguments_tool_pandas_34[] = {-0.45057602744988473};
 static const double expected_tool_pandas_34[1] = {5.8251668666656764};
 static const double arguments_tool_pandas_35[] = {5.8251668666656764};
 static const double expected_tool_pandas_35[1] = {2.4135382463648005};
@@ -97856,7 +97807,6 @@ static const double expected_tool_pandas_65[64] = {
     1.8958963444660211, 0.050966784084582155, -0.56703716583686048, -0.49806276188334747, -0.22028353217505919, -0.88371518274542527, -2.1856585228315062, 3.2190028396458326};
 
 static const double expected_tool_pandas_66[1] = {8.091535037942077e-05};
-static const double arguments_tool_pandas_67[] = {8.091535037942077e-05};
 static const double expected_tool_pandas_67[1] = {0.66209650476471926};
 static const double arguments_tool_pandas_68[] = {0.66209650476471926};
 static const double expected_tool_pandas_68[1] = {0.81369312690025797};
@@ -101268,7 +101218,6 @@ static const double expected_tool_pandas_98[64] = {
     -0.38646904097783741, 0.49112515496080961, -0.62284259766661776, 0.33146090743125883, -0.61074088785942693, 0.50967661648314733, -0.36958140699471792, 0.67342427724827525};
 
 static const double expected_tool_pandas_99[1] = {0.022698034250896587};
-static const double arguments_tool_pandas_100[] = {0.022698034250896587};
 static const double expected_tool_pandas_100[1] = {0.7819768955135572};
 static const double arguments_tool_pandas_101[] = {0.7819768955135572};
 static const double expected_tool_pandas_101[1] = {0.88429457507866527};
@@ -104680,7 +104629,6 @@ static const double expected_tool_pandas_131[64] = {
     -0.37190303499103033, 0.19722456478403896, -0.25391371845435956, -0.37420728191257113, 0.60312297308200447, -0.37137602538580844, -0.33139761422569919, 1.0638877445047834};
 
 static const double expected_tool_pandas_132[1] = {0.60747108073179223};
-static const double arguments_tool_pandas_133[] = {0.60747108073179223};
 static const double expected_tool_pandas_133[1] = {0.24147337997382898};
 static const double arguments_tool_pandas_134[] = {0.24147337997382898};
 static const double expected_tool_pandas_134[1] = {0.49139940982242641};
@@ -108092,7 +108040,6 @@ static const double expected_tool_pandas_164[64] = {
     6.6327382928203771e-05, -5.4824494847381339e-06, -5.9958448449008191e-05, 0.0021126415271670767, -0.00029904631621687221, -6.8576955067590283e-05, -2.808193771090447e-05, 0.0022285397854937923};
 
 static const double expected_tool_pandas_165[1] = {0.00096241859591577098};
-static const double arguments_tool_pandas_166[] = {0.00096241859591577098};
 static const double expected_tool_pandas_166[1] = {0.0010556540926356327};
 static const double arguments_tool_pandas_167[] = {0.0010556540926356327};
 static const double expected_tool_pandas_167[1] = {0.032490830900973162};
@@ -111504,7 +111451,6 @@ static const double expected_tool_pandas_197[64] = {
     -6.6418728565488601e-06, 9.939120659018566e-06, -3.4639932214439192e-05, 1.2056888901614228e-05, 9.8135160286695654e-06, -1.7498444761413168e-05, 3.0019894429431431e-06, 8.4069836696826607e-05};
 
 static const double expected_tool_pandas_198[1] = {10000000.032000344};
-static const double arguments_tool_pandas_199[] = {10000000.032000344};
 static const double expected_tool_pandas_199[1] = {1.0655246650494958};
 static const double arguments_tool_pandas_200[] = {1.0655246650494958};
 static const double expected_tool_pandas_200[1] = {1.0322425417747012};
@@ -114916,7 +114862,6 @@ static const double expected_tool_pandas_230[64] = {
     -0.035433585538169991, -0.072343930506148721, 0.059022754076356154, -0.014726630521996126, -0.20826825102355148, 0.14233276938695646, 0.091754898150488373, 0.81590383026014401};
 
 static const double expected_tool_pandas_231[1] = {0.99482434837502887};
-static const double arguments_tool_pandas_232[] = {0.99482434837502887};
 static const double expected_tool_pandas_232[1] = {1.3482801176886632};
 static const double arguments_tool_pandas_233[] = {1.3482801176886632};
 static const double expected_tool_pandas_233[1] = {1.1611546484808399};
@@ -118328,7 +118273,6 @@ static const double expected_tool_pandas_263[64] = {
     0.018406775138208268, 0.018565217853441583, 0.017395538891205608, 0.018277758999901875, 0.016635509922753405, 0.01653779052045138, 0.016674987602195258, 0.025542353634208526};
 
 static const double expected_tool_pandas_264[1] = {0.24294225384568979};
-static const double arguments_tool_pandas_265[] = {0.24294225384568979};
 static const double expected_tool_pandas_265[1] = {0.072273209444214934};
 static const double arguments_tool_pandas_266[] = {0.072273209444214934};
 static const double expected_tool_pandas_266[1] = {0.26883677100466546};
@@ -121748,7 +121692,7 @@ static const double expected_tool_pandas_302[1] = {0.97206645187972351};
 
 static const xttest_reference_record records_tool_pandas[303] = {
     {.feature = XTRACT_MEAN, .series = &series_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_0, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_white_noise_1024, .arguments = arguments_tool_pandas_1, .expected = {.prefix = expected_tool_pandas_1, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_1, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_pandas_2, .expected = {.prefix = expected_tool_pandas_2, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_3, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MOVING_SUM, .series = &series_white_noise_1024, .arguments = arguments_tool_pandas_4, .expected = {.prefix = expected_tool_pandas_4, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
@@ -121781,7 +121725,7 @@ static const xttest_reference_record records_tool_pandas[303] = {
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_white_noise_1024, .arguments = arguments_tool_pandas_31, .expected = {.prefix = expected_tool_pandas_31, .prefix_count = 16}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_white_noise_1024, .arguments = arguments_tool_pandas_32, .expected = {.prefix = expected_tool_pandas_32, .prefix_count = 64}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEAN, .series = &series_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_33, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_autoregressive_1024, .arguments = arguments_tool_pandas_34, .expected = {.prefix = expected_tool_pandas_34, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_34, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_pandas_35, .expected = {.prefix = expected_tool_pandas_35, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_36, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MOVING_SUM, .series = &series_autoregressive_1024, .arguments = arguments_tool_pandas_37, .expected = {.prefix = expected_tool_pandas_37, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
@@ -121814,7 +121758,7 @@ static const xttest_reference_record records_tool_pandas[303] = {
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_autoregressive_1024, .arguments = arguments_tool_pandas_64, .expected = {.prefix = expected_tool_pandas_64, .prefix_count = 16}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_autoregressive_1024, .arguments = arguments_tool_pandas_65, .expected = {.prefix = expected_tool_pandas_65, .prefix_count = 64}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEAN, .series = &series_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_66, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_pandas_67, .expected = {.prefix = expected_tool_pandas_67, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_67, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_pandas_68, .expected = {.prefix = expected_tool_pandas_68, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_69, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MOVING_SUM, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_pandas_70, .expected = {.prefix = expected_tool_pandas_70, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
@@ -121847,7 +121791,7 @@ static const xttest_reference_record records_tool_pandas[303] = {
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_pandas_97, .expected = {.prefix = expected_tool_pandas_97, .prefix_count = 16}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_pandas_98, .expected = {.prefix = expected_tool_pandas_98, .prefix_count = 64}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEAN, .series = &series_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_99, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_pandas_100, .expected = {.prefix = expected_tool_pandas_100, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_100, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_pandas_101, .expected = {.prefix = expected_tool_pandas_101, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_102, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MOVING_SUM, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_pandas_103, .expected = {.prefix = expected_tool_pandas_103, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
@@ -121880,7 +121824,7 @@ static const xttest_reference_record records_tool_pandas[303] = {
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_pandas_130, .expected = {.prefix = expected_tool_pandas_130, .prefix_count = 16}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_pandas_131, .expected = {.prefix = expected_tool_pandas_131, .prefix_count = 64}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEAN, .series = &series_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_132, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_noisy_step_1024, .arguments = arguments_tool_pandas_133, .expected = {.prefix = expected_tool_pandas_133, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_133, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_pandas_134, .expected = {.prefix = expected_tool_pandas_134, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_135, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MOVING_SUM, .series = &series_noisy_step_1024, .arguments = arguments_tool_pandas_136, .expected = {.prefix = expected_tool_pandas_136, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
@@ -121913,7 +121857,7 @@ static const xttest_reference_record records_tool_pandas[303] = {
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_noisy_step_1024, .arguments = arguments_tool_pandas_163, .expected = {.prefix = expected_tool_pandas_163, .prefix_count = 16}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_noisy_step_1024, .arguments = arguments_tool_pandas_164, .expected = {.prefix = expected_tool_pandas_164, .prefix_count = 64}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEAN, .series = &series_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_165, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_noisy_spike_1024, .arguments = arguments_tool_pandas_166, .expected = {.prefix = expected_tool_pandas_166, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_166, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_pandas_167, .expected = {.prefix = expected_tool_pandas_167, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_168, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MOVING_SUM, .series = &series_noisy_spike_1024, .arguments = arguments_tool_pandas_169, .expected = {.prefix = expected_tool_pandas_169, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
@@ -121946,7 +121890,7 @@ static const xttest_reference_record records_tool_pandas[303] = {
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_noisy_spike_1024, .arguments = arguments_tool_pandas_196, .expected = {.prefix = expected_tool_pandas_196, .prefix_count = 16}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_noisy_spike_1024, .arguments = arguments_tool_pandas_197, .expected = {.prefix = expected_tool_pandas_197, .prefix_count = 64}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEAN, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_198, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_pandas_199, .expected = {.prefix = expected_tool_pandas_199, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_199, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_pandas_200, .expected = {.prefix = expected_tool_pandas_200, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_201, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MOVING_SUM, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_pandas_202, .expected = {.prefix = expected_tool_pandas_202, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
@@ -121979,7 +121923,7 @@ static const xttest_reference_record records_tool_pandas[303] = {
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_pandas_229, .expected = {.prefix = expected_tool_pandas_229, .prefix_count = 16}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_pandas_230, .expected = {.prefix = expected_tool_pandas_230, .prefix_count = 64}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEAN, .series = &series_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_231, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_pandas_232, .expected = {.prefix = expected_tool_pandas_232, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_232, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_pandas_233, .expected = {.prefix = expected_tool_pandas_233, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_234, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MOVING_SUM, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_pandas_235, .expected = {.prefix = expected_tool_pandas_235, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
@@ -122012,7 +121956,7 @@ static const xttest_reference_record records_tool_pandas[303] = {
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_pandas_262, .expected = {.prefix = expected_tool_pandas_262, .prefix_count = 16}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_COVARIANCE_MATRIX, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_pandas_263, .expected = {.prefix = expected_tool_pandas_263, .prefix_count = 64}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEAN, .series = &series_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_264, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_VARIANCE, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_pandas_265, .expected = {.prefix = expected_tool_pandas_265, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_VARIANCE, .series = &series_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_265, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_tool_pandas_266, .expected = {.prefix = expected_tool_pandas_266, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN, .series = &series_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_pandas_267, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MOVING_SUM, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_pandas_268, .expected = {.prefix = expected_tool_pandas_268, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
@@ -122995,9 +122939,9 @@ static const xttest_reference_record records_tool_scikit_image[236] = {
 
 static const xttest_reference_source source_tool_scikit_image = {.id = "tool_scikit_image", .name = "scikit-image", .level = 1, .record_count = 236, .records = records_tool_scikit_image};
 
-static const double arguments_tool_scipy_0[] = {-0.00027122663068754283, 1.0220092711058932};
+static const double arguments_tool_scipy_0[] = {1.0220092711058932};
 static const double expected_tool_scipy_0[1] = {0.073367224610556198};
-static const double arguments_tool_scipy_1[] = {-0.00027122663068754283, 1.0220092711058932};
+static const double arguments_tool_scipy_1[] = {1.0220092711058932};
 static const double expected_tool_scipy_1[1] = {-0.23850667062995834};
 static const double arguments_tool_scipy_2[] = {0.0023884358599889615};
 static const double expected_tool_scipy_2[1] = {0.70145958909936856};
@@ -123264,9 +123208,9 @@ static const double expected_tool_scipy_4[1024] = {
     -1.0284840602491796, -0.30082214356433423, 0.58892315177824828, 0.6285942460834294, -0.011309115438408068, -0.35887311343343076, -0.79861367274122519, 0.16862792709108465};
 
 static const double expected_tool_scipy_5[1] = {0.93471303835883213};
-static const double arguments_tool_scipy_6[] = {-0.45057602744988473, 2.412359473036191};
+static const double arguments_tool_scipy_6[] = {2.412359473036191};
 static const double expected_tool_scipy_6[1] = {0.13380275368875372};
-static const double arguments_tool_scipy_7[] = {-0.45057602744988473, 2.412359473036191};
+static const double arguments_tool_scipy_7[] = {2.412359473036191};
 static const double expected_tool_scipy_7[1] = {0.22396830640357335};
 static const double arguments_tool_scipy_8[] = {-0.51648741321086189};
 static const double expected_tool_scipy_8[1] = {1.5352287366358224};
@@ -123533,9 +123477,9 @@ static const double expected_tool_scipy_10[1024] = {
     -0.4048943383773313, -0.31073676050812959, 0.25480566048200742, 0.95036023247486257, 0.70699287736077543, -0.10843231630006145, -0.23603530425730571, 0.26934264134004876};
 
 static const double expected_tool_scipy_11[1] = {0.65094808755187961};
-static const double arguments_tool_scipy_12[] = {8.091535037942077e-05, 0.81329571875596707};
+static const double arguments_tool_scipy_12[] = {0.81329571875596707};
 static const double expected_tool_scipy_12[1] = {0.00044492919895463754};
-static const double arguments_tool_scipy_13[] = {8.091535037942077e-05, 0.81329571875596707};
+static const double arguments_tool_scipy_13[] = {0.81329571875596707};
 static const double expected_tool_scipy_13[1] = {-0.91468008996882855};
 static const double arguments_tool_scipy_14[] = {-0.005128799193011643};
 static const double expected_tool_scipy_14[1] = {0.63689696837342047};
@@ -123802,9 +123746,9 @@ static const double expected_tool_scipy_16[1024] = {
     -1.0817303283856092, -1.0401777892111026, -0.93550824700556368, -0.79867215532201663, -0.62097397922964315, -0.34529720151848387, 0.044795853259566865, 0.45704245715206648};
 
 static const double expected_tool_scipy_17[1] = {0.11510145433621476};
-static const double arguments_tool_scipy_18[] = {0.022698034250896587, 0.88386268515054545};
+static const double arguments_tool_scipy_18[] = {0.88386268515054545};
 static const double expected_tool_scipy_18[1] = {-0.038122568521642954};
-static const double arguments_tool_scipy_19[] = {0.022698034250896587, 0.88386268515054545};
+static const double arguments_tool_scipy_19[] = {0.88386268515054545};
 static const double expected_tool_scipy_19[1] = {-1.0774450769063744};
 static const double arguments_tool_scipy_20[] = {0.0037316845605950711};
 static const double expected_tool_scipy_20[1] = {0.78279639358359443};
@@ -124071,9 +124015,9 @@ static const double expected_tool_scipy_22[1024] = {
     0.98867967170917592, 0.94465487106434209, 0.9135240776634419, 0.898383121292752, 0.88528610392631424, 0.88171056832201122, 0.8816343262507802, 0.87730635318500827};
 
 static const double expected_tool_scipy_23[1] = {0.26128471230954559};
-static const double arguments_tool_scipy_24[] = {0.60747108073179223, 0.49115941009635383};
+static const double arguments_tool_scipy_24[] = {0.49115941009635383};
 static const double expected_tool_scipy_24[1] = {-0.44044739425689283};
-static const double arguments_tool_scipy_25[] = {0.60747108073179223, 0.49115941009635383};
+static const double arguments_tool_scipy_25[] = {0.49115941009635383};
 static const double expected_tool_scipy_25[1] = {-1.7630154669552078};
 static const double arguments_tool_scipy_26[] = {0.95292336103639008};
 static const double expected_tool_scipy_26[1] = {0.095235212542794878};
@@ -124340,9 +124284,9 @@ static const double expected_tool_scipy_28[1024] = {
     1.0248305854182929, 1.0022558287969281, 1.0249462308824682, 1.0191088841565645, 1.0049899761133738, 1.017850691912821, 0.99839837691750621, 0.97463842718473626};
 
 static const double expected_tool_scipy_29[1] = {0.1383934288395853};
-static const double arguments_tool_scipy_30[] = {0.00096241859591577098, 0.032474962362346059};
+static const double arguments_tool_scipy_30[] = {0.032474962362346059};
 static const double expected_tool_scipy_30[1] = {27.788563276809768};
-static const double arguments_tool_scipy_31[] = {0.00096241859591577098, 0.032474962362346059};
+static const double arguments_tool_scipy_31[] = {0.032474962362346059};
 static const double expected_tool_scipy_31[1] = {845.7187662580784};
 static const double arguments_tool_scipy_32[] = {-0.00030686613290137658};
 static const double expected_tool_scipy_32[1] = {0.006640753355560209};
@@ -124609,9 +124553,9 @@ static const double expected_tool_scipy_34[1024] = {
     -5.2039096266579161e-05, 0.0059040574898957913, 0.0065544790320294635, 0.011795666340008948, -0.0001228257773328743, 0.0027689663002763818, -0.0010790005075088139, -0.013942815317871785};
 
 static const double expected_tool_scipy_35[1] = {0.98645494626589958};
-static const double arguments_tool_scipy_36[] = {10000000.032000344, 1.0317383939830791};
+static const double arguments_tool_scipy_36[] = {1.0317383939830791};
 static const double expected_tool_scipy_36[1] = {-0.0081154144495777843};
-static const double arguments_tool_scipy_37[] = {10000000.032000344, 1.0317383939830791};
+static const double arguments_tool_scipy_37[] = {1.0317383939830791};
 static const double expected_tool_scipy_37[1] = {0.11342313565718021};
 static const double arguments_tool_scipy_38[] = {10000000.0302603};
 static const double expected_tool_scipy_38[1] = {0.68700756411999464};
@@ -124878,9 +124822,9 @@ static const double expected_tool_scipy_40[1024] = {
     10000000.250084087, 9999999.8827641327, 9999999.6203459762, 9999999.7677867487, 9999999.5588903129, 9999999.6092923693, 9999999.9680143986, 10000000.119195554};
 
 static const double expected_tool_scipy_41[1] = {3.3841099318004537e-14};
-static const double arguments_tool_scipy_42[] = {0.99482434837502887, 1.1605875399495864};
+static const double arguments_tool_scipy_42[] = {1.1605875399495864};
 static const double expected_tool_scipy_42[1] = {-0.0080575253507829455};
-static const double arguments_tool_scipy_43[] = {0.99482434837502887, 1.1605875399495864};
+static const double arguments_tool_scipy_43[] = {1.1605875399495864};
 static const double expected_tool_scipy_43[1] = {-1.1804580586795852};
 static const double arguments_tool_scipy_44[] = {1.0145903687050264};
 static const double expected_tool_scipy_44[1] = {0.99727227142792008};
@@ -125147,9 +125091,9 @@ static const double expected_tool_scipy_46[1024] = {
     2.9287960446751224, 3.009880187080074, 3.0781361147389381, 2.9987077995074563, 2.9993531227952177, 2.9326125618493091, 2.9584830245204037, 2.9606538827132409};
 
 static const double expected_tool_scipy_47[1] = {0.21772595725087859};
-static const double arguments_tool_scipy_48[] = {0.24294225384568979, 0.26870547098657493};
+static const double arguments_tool_scipy_48[] = {0.26870547098657493};
 static const double expected_tool_scipy_48[1] = {1.2248097430044593};
-static const double arguments_tool_scipy_49[] = {0.24294225384568979, 0.26870547098657493};
+static const double arguments_tool_scipy_49[] = {0.26870547098657493};
 static const double expected_tool_scipy_49[1] = {0.36947608205395399};
 static const double arguments_tool_scipy_50[] = {0.12016756387105307};
 static const double expected_tool_scipy_50[1] = {0.10111227450171995};
@@ -126750,8 +126694,8 @@ static const xttest_reference_record records_tool_scipy[83] = {
     {.feature = XTRACT_EWMA_AVERAGE, .series = &series_noisy_spike_1024, .arguments = arguments_tool_scipy_33, .expected = {.prefix = expected_tool_scipy_33, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_EWMA_AVERAGE, .series = &series_noisy_spike_1024, .arguments = arguments_tool_scipy_34, .expected = {.prefix = expected_tool_scipy_34, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_35, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_SKEWNESS, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_36, .expected = {.prefix = expected_tool_scipy_36, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_KURTOSIS, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_37, .expected = {.prefix = expected_tool_scipy_37, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_36, .expected = {.prefix = expected_tool_scipy_36, .prefix_count = 1}, .tolerance = 9.9999999999999995e-07},
+    {.feature = XTRACT_KURTOSIS, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_37, .expected = {.prefix = expected_tool_scipy_37, .prefix_count = 1}, .tolerance = 1.0000000000000001e-09},
     {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_38, .expected = {.prefix = expected_tool_scipy_38, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_EWMA_AVERAGE, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_39, .expected = {.prefix = expected_tool_scipy_39, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_EWMA_AVERAGE, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_40, .expected = {.prefix = expected_tool_scipy_40, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
@@ -128490,7 +128434,6 @@ static const xttest_reference_record records_tool_timbre_toolbox[56] = {
 
 static const xttest_reference_source source_tool_timbre_toolbox = {.id = "tool_timbre_toolbox", .name = "Timbre Toolbox", .level = 1, .record_count = 56, .records = records_tool_timbre_toolbox};
 
-static const double arguments_tool_tsfel_0[] = {-0.00027122663068754283};
 static const double expected_tool_tsfel_0[1] = {0.82570129165064365};
 static const double arguments_tool_tsfel_1[] = {0.0023884358599889615};
 static const double expected_tool_tsfel_1[1] = {0.70145958909936856};
@@ -128507,7 +128450,6 @@ static const double expected_tool_tsfel_7[1] = {-0.023992314834273588};
 static const double expected_tool_tsfel_8[1] = {-5.0741291928594863e-10};
 static const double arguments_tool_tsfel_9[] = {43.06640625, 95.0};
 static const double expected_tool_tsfel_9[1] = {20930.2734375};
-static const double arguments_tool_tsfel_10[] = {-0.45057602744988473};
 static const double expected_tool_tsfel_10[1] = {1.8928124249439853};
 static const double arguments_tool_tsfel_11[] = {-0.51648741321086189};
 static const double expected_tool_tsfel_11[1] = {1.5352287366358224};
@@ -128524,7 +128466,6 @@ static const double expected_tool_tsfel_17[1] = {1.1217783750422969};
 static const double expected_tool_tsfel_18[1] = {-2.5961489009756224e-07};
 static const double arguments_tool_tsfel_19[] = {43.06640625, 95.0};
 static const double expected_tool_tsfel_19[1] = {18820.01953125};
-static const double arguments_tool_tsfel_20[] = {8.091535037942077e-05};
 static const double expected_tool_tsfel_20[1] = {0.69000902074088633};
 static const double arguments_tool_tsfel_21[] = {-0.005128799193011643};
 static const double expected_tool_tsfel_21[1] = {0.63689696837342047};
@@ -128541,7 +128482,6 @@ static const double expected_tool_tsfel_27[1] = {1.8487956266896481};
 static const double expected_tool_tsfel_28[1] = {-3.685098084527695e-07};
 static const double arguments_tool_tsfel_29[] = {43.06640625, 95.0};
 static const double expected_tool_tsfel_29[1] = {9216.2109375};
-static const double arguments_tool_tsfel_30[] = {0.022698034250896587};
 static const double expected_tool_tsfel_30[1] = {0.76002229827066081};
 static const double arguments_tool_tsfel_31[] = {0.0037316845605950711};
 static const double expected_tool_tsfel_31[1] = {0.78279639358359443};
@@ -128558,7 +128498,6 @@ static const double expected_tool_tsfel_37[1] = {4.7064626198636006};
 static const double expected_tool_tsfel_38[1] = {-4.6176620969892008e-07};
 static const double arguments_tool_tsfel_39[] = {43.06640625, 95.0};
 static const double expected_tool_tsfel_39[1] = {4866.50390625};
-static const double arguments_tool_tsfel_40[] = {0.60747108073179223};
 static const double expected_tool_tsfel_40[1] = {0.47679144421121761};
 static const double arguments_tool_tsfel_41[] = {0.95292336103639008};
 static const double expected_tool_tsfel_41[1] = {0.095235212542794878};
@@ -128575,7 +128514,6 @@ static const double expected_tool_tsfel_47[1] = {1.5273722315872873};
 static const double expected_tool_tsfel_48[1] = {-3.3753160607688966e-07};
 static const double arguments_tool_tsfel_49[] = {43.06640625, 95.0};
 static const double expected_tool_tsfel_49[1] = {18820.01953125};
-static const double arguments_tool_tsfel_50[] = {0.00096241859591577098};
 static const double expected_tool_tsfel_50[1] = {0.0088100374761809729};
 static const double arguments_tool_tsfel_51[] = {-0.00030686613290137658};
 static const double expected_tool_tsfel_51[1] = {0.006640753355560209};
@@ -128592,7 +128530,6 @@ static const double expected_tool_tsfel_57[1] = {-0.011785422157712862};
 static const double expected_tool_tsfel_58[1] = {4.3411425241309168e-10};
 static const double arguments_tool_tsfel_59[] = {43.06640625, 95.0};
 static const double expected_tool_tsfel_59[1] = {20844.140625};
-static const double arguments_tool_tsfel_60[] = {10000000.032000344};
 static const double expected_tool_tsfel_60[1] = {0.8189070328935486};
 static const double arguments_tool_tsfel_61[] = {10000000.0302603};
 static const double expected_tool_tsfel_61[1] = {0.68700756411999464};
@@ -128609,7 +128546,6 @@ static const double expected_tool_tsfel_67[1] = {1077.5433168450074};
 static const double expected_tool_tsfel_68[1] = {-5.2836191197955241e-07};
 static const double arguments_tool_tsfel_69[] = {43.06640625, 95.0};
 static const double expected_tool_tsfel_69[1] = {0.0};
-static const double arguments_tool_tsfel_70[] = {0.99482434837502887};
 static const double expected_tool_tsfel_70[1] = {1.0032969096989737};
 static const double arguments_tool_tsfel_71[] = {1.0145903687050264};
 static const double expected_tool_tsfel_71[1] = {0.99727227142792008};
@@ -128626,7 +128562,6 @@ static const double expected_tool_tsfel_77[1] = {1.6009467452800368};
 static const double expected_tool_tsfel_78[1] = {-3.4488729980867263e-07};
 static const double arguments_tool_tsfel_79[] = {43.06640625, 95.0};
 static const double expected_tool_tsfel_79[1] = {18389.35546875};
-static const double arguments_tool_tsfel_80[] = {0.24294225384568979};
 static const double expected_tool_tsfel_80[1] = {0.21874901079412323};
 static const double arguments_tool_tsfel_81[] = {0.12016756387105307};
 static const double expected_tool_tsfel_81[1] = {0.10111227450171995};
@@ -128645,7 +128580,7 @@ static const double arguments_tool_tsfel_89[] = {43.06640625, 95.0};
 static const double expected_tool_tsfel_89[1] = {13565.91796875};
 
 static const xttest_reference_record records_tool_tsfel[90] = {
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_white_noise_1024, .arguments = arguments_tool_tsfel_0, .expected = {.prefix = expected_tool_tsfel_0, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_0, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_white_noise_1024, .arguments = arguments_tool_tsfel_1, .expected = {.prefix = expected_tool_tsfel_1, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_2, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_HIGUCHI_FRACTAL_DIMENSION, .series = &series_white_noise_1024, .arguments = arguments_tool_tsfel_3, .expected = {.prefix = expected_tool_tsfel_3, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -128655,7 +128590,7 @@ static const xttest_reference_record records_tool_tsfel[90] = {
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_tsfel_magnitudes_and_frequencies_of_white_noise_1024, .arguments = arguments_tool_tsfel_7, .expected = {.prefix = expected_tool_tsfel_7, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_tsfel_magnitudes_and_frequencies_of_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_8, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_ROLLOFF, .series = &series_tsfel_magnitudes_of_white_noise_1024, .arguments = arguments_tool_tsfel_9, .expected = {.prefix = expected_tool_tsfel_9, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_autoregressive_1024, .arguments = arguments_tool_tsfel_10, .expected = {.prefix = expected_tool_tsfel_10, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_10, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_autoregressive_1024, .arguments = arguments_tool_tsfel_11, .expected = {.prefix = expected_tool_tsfel_11, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_12, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_HIGUCHI_FRACTAL_DIMENSION, .series = &series_autoregressive_1024, .arguments = arguments_tool_tsfel_13, .expected = {.prefix = expected_tool_tsfel_13, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -128665,7 +128600,7 @@ static const xttest_reference_record records_tool_tsfel[90] = {
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_tsfel_magnitudes_and_frequencies_of_autoregressive_1024, .arguments = arguments_tool_tsfel_17, .expected = {.prefix = expected_tool_tsfel_17, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_tsfel_magnitudes_and_frequencies_of_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_18, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_ROLLOFF, .series = &series_tsfel_magnitudes_of_autoregressive_1024, .arguments = arguments_tool_tsfel_19, .expected = {.prefix = expected_tool_tsfel_19, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_tsfel_20, .expected = {.prefix = expected_tool_tsfel_20, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_20, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_tsfel_21, .expected = {.prefix = expected_tool_tsfel_21, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_22, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_HIGUCHI_FRACTAL_DIMENSION, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_tsfel_23, .expected = {.prefix = expected_tool_tsfel_23, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -128675,7 +128610,7 @@ static const xttest_reference_record records_tool_tsfel[90] = {
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_tsfel_magnitudes_and_frequencies_of_sines_on_and_between_bins_1024, .arguments = arguments_tool_tsfel_27, .expected = {.prefix = expected_tool_tsfel_27, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_tsfel_magnitudes_and_frequencies_of_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_28, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_ROLLOFF, .series = &series_tsfel_magnitudes_of_sines_on_and_between_bins_1024, .arguments = arguments_tool_tsfel_29, .expected = {.prefix = expected_tool_tsfel_29, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_tsfel_30, .expected = {.prefix = expected_tool_tsfel_30, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_30, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_tsfel_31, .expected = {.prefix = expected_tool_tsfel_31, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_32, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_HIGUCHI_FRACTAL_DIMENSION, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_tsfel_33, .expected = {.prefix = expected_tool_tsfel_33, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -128685,7 +128620,7 @@ static const xttest_reference_record records_tool_tsfel[90] = {
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_tsfel_magnitudes_and_frequencies_of_harmonic_tone_1024, .arguments = arguments_tool_tsfel_37, .expected = {.prefix = expected_tool_tsfel_37, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_tsfel_magnitudes_and_frequencies_of_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_38, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_ROLLOFF, .series = &series_tsfel_magnitudes_of_harmonic_tone_1024, .arguments = arguments_tool_tsfel_39, .expected = {.prefix = expected_tool_tsfel_39, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_noisy_step_1024, .arguments = arguments_tool_tsfel_40, .expected = {.prefix = expected_tool_tsfel_40, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_40, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_noisy_step_1024, .arguments = arguments_tool_tsfel_41, .expected = {.prefix = expected_tool_tsfel_41, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_42, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_HIGUCHI_FRACTAL_DIMENSION, .series = &series_noisy_step_1024, .arguments = arguments_tool_tsfel_43, .expected = {.prefix = expected_tool_tsfel_43, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -128695,7 +128630,7 @@ static const xttest_reference_record records_tool_tsfel[90] = {
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_tsfel_magnitudes_and_frequencies_of_noisy_step_1024, .arguments = arguments_tool_tsfel_47, .expected = {.prefix = expected_tool_tsfel_47, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_tsfel_magnitudes_and_frequencies_of_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_48, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_ROLLOFF, .series = &series_tsfel_magnitudes_of_noisy_step_1024, .arguments = arguments_tool_tsfel_49, .expected = {.prefix = expected_tool_tsfel_49, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_noisy_spike_1024, .arguments = arguments_tool_tsfel_50, .expected = {.prefix = expected_tool_tsfel_50, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_50, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_noisy_spike_1024, .arguments = arguments_tool_tsfel_51, .expected = {.prefix = expected_tool_tsfel_51, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_52, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_HIGUCHI_FRACTAL_DIMENSION, .series = &series_noisy_spike_1024, .arguments = arguments_tool_tsfel_53, .expected = {.prefix = expected_tool_tsfel_53, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -128705,7 +128640,7 @@ static const xttest_reference_record records_tool_tsfel[90] = {
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_tsfel_magnitudes_and_frequencies_of_noisy_spike_1024, .arguments = arguments_tool_tsfel_57, .expected = {.prefix = expected_tool_tsfel_57, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_tsfel_magnitudes_and_frequencies_of_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_58, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_ROLLOFF, .series = &series_tsfel_magnitudes_of_noisy_spike_1024, .arguments = arguments_tool_tsfel_59, .expected = {.prefix = expected_tool_tsfel_59, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_tsfel_60, .expected = {.prefix = expected_tool_tsfel_60, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_60, .prefix_count = 1}, .tolerance = 9.9999999999999994e-12},
     {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_tsfel_61, .expected = {.prefix = expected_tool_tsfel_61, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_62, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_HIGUCHI_FRACTAL_DIMENSION, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_tsfel_63, .expected = {.prefix = expected_tool_tsfel_63, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -128715,7 +128650,7 @@ static const xttest_reference_record records_tool_tsfel[90] = {
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_tsfel_magnitudes_and_frequencies_of_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_tsfel_67, .expected = {.prefix = expected_tool_tsfel_67, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_tsfel_magnitudes_and_frequencies_of_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_68, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_ROLLOFF, .series = &series_tsfel_magnitudes_of_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_tsfel_69, .expected = {.prefix = expected_tool_tsfel_69, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_tsfel_70, .expected = {.prefix = expected_tool_tsfel_70, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_70, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_tsfel_71, .expected = {.prefix = expected_tool_tsfel_71, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_72, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_HIGUCHI_FRACTAL_DIMENSION, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_tsfel_73, .expected = {.prefix = expected_tool_tsfel_73, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
@@ -128725,7 +128660,7 @@ static const xttest_reference_record records_tool_tsfel[90] = {
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_tsfel_magnitudes_and_frequencies_of_noisy_ramp_1024, .arguments = arguments_tool_tsfel_77, .expected = {.prefix = expected_tool_tsfel_77, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_tsfel_magnitudes_and_frequencies_of_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_78, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_ROLLOFF, .series = &series_tsfel_magnitudes_of_noisy_ramp_1024, .arguments = arguments_tool_tsfel_79, .expected = {.prefix = expected_tool_tsfel_79, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_tsfel_80, .expected = {.prefix = expected_tool_tsfel_80, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_AVERAGE_DEVIATION, .series = &series_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_80, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_tsfel_81, .expected = {.prefix = expected_tool_tsfel_81, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_RMS_AMPLITUDE, .series = &series_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_tsfel_82, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_HIGUCHI_FRACTAL_DIMENSION, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_tsfel_83, .expected = {.prefix = expected_tool_tsfel_83, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},

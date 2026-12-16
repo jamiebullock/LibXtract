@@ -114,10 +114,10 @@ def main():
         variance = deviation * deviation
         doubles = [Fraction(float(value)) for value in values]
         n = len(doubles)
-        mean_given = float(mean)
         variance_given = float(variance)
-        exact_mean = decimal(sum(doubles) / n)
-        exact_variance = decimal(sum((x - Fraction(mean_given)) ** 2 for x in doubles) / (n - 1))
+        mean_of_doubles = sum(doubles) / n
+        exact_mean = decimal(mean_of_doubles)
+        exact_variance = decimal(sum((x - mean_of_doubles) ** 2 for x in doubles) / (n - 1))
         exact_deviation = decimal(Fraction(variance_given)).sqrt()
 
         records.append(
@@ -133,10 +133,9 @@ def main():
             {
                 "feature": "variance",
                 "data": series,
-                "arguments": {"mean": mean_given},
                 "expected": [variance_given],
-                "tolerance": tolerance(variance, exact_variance, "variance about the mean given", "sum"),
-                "call": "the square of certified s (denominator n - 1), about certified ybar",
+                "tolerance": tolerance(variance, exact_variance, "variance", "sum"),
+                "call": "the square of certified s (denominator n - 1)",
             }
         )
         records.append(

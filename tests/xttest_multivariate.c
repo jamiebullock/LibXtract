@@ -503,14 +503,13 @@ UTEST(covariance_matrix, diagonal_matches_variance)
     double data[] = {1.0, 5.0, 2.0, 8.0, 3.0, 7.0, 0.5, 0.25, 4.0, 1.0};
     ptrdiff_t channels = 2;
     double result[4] = {0};
-    double mean = 0.0, variance = 0.0;
+    double variance = 0.0;
     int i;
 
     ASSERT_EQ(xtract_covariance_matrix(NULL, data, 10, &channels, result), XTRACT_SUCCESS);
     for (i = 0; i < 2; i++)
     {
-        ASSERT_EQ(xtract_mean(NULL, data + i * 5, 5, NULL, &mean), XTRACT_SUCCESS);
-        ASSERT_EQ(xtract_variance(NULL, data + i * 5, 5, &mean, &variance), XTRACT_SUCCESS);
+        ASSERT_EQ(xtract_variance(NULL, data + i * 5, 5, NULL, &variance), XTRACT_SUCCESS);
         CHECK_REL(result[i * 2 + i], variance, EPSILON);
     }
 }

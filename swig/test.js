@@ -21,11 +21,14 @@ for (let i = 0; i < len; i++) {
 const mean = xtract.xtract_mean(null, a.cast(), len, null)[1];
 console.log('The mean of ' + temp.join(', ') + ' is: ' + mean.toFixed(2));
 
-const argv = new xtract.doubleArray(1);
-argv.setitem(0, mean);
-
-const variance = xtract.xtract_variance(null, a.cast(), len, xtract.doublea_to_voidp(argv.cast()))[1];
+const variance = xtract.xtract_variance(null, a.cast(), len, null)[1];
 console.log('The variance is ' + variance.toFixed(2));
+
+const argv = new xtract.doubleArray(1);
+argv.setitem(0, variance);
+
+const deviation = xtract.xtract_standard_deviation(null, a.cast(), len, xtract.doublea_to_voidp(argv.cast()))[1];
+console.log('The standard deviation is ' + deviation.toFixed(2));
 
 console.log('Computing spectrum...');
 

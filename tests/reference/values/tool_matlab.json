@@ -23,15 +23,12 @@
     {
       "feature": "variance",
       "data": "white_noise_1024",
-      "arguments": {
-        "mean": -0.00027122663068753546
-      },
       "expected": [
         1.0455239697280871
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 6.9e-17 from the exact variance of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "var(x)"
     },
@@ -52,15 +49,12 @@
     {
       "feature": "average_deviation",
       "data": "white_noise_1024",
-      "arguments": {
-        "mean": -0.00027122663068753546
-      },
       "expected": [
         0.8257012916506439
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 1.8e-16 from the exact average deviation of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "mad(x, 0)"
     },
@@ -68,7 +62,6 @@
       "feature": "skewness",
       "data": "white_noise_1024",
       "arguments": {
-        "mean": -0.00027122663068753546,
         "standard_deviation": 1.0220092711058935
       },
       "expected": [
@@ -76,7 +69,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 5.8e-16 from the exact skewness of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "skewness(x, 1)"
     },
@@ -24433,15 +24426,12 @@
     {
       "feature": "variance",
       "data": "autoregressive_1024",
-      "arguments": {
-        "mean": -0.45057602744988473
-      },
       "expected": [
         5.825166866665679
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 4.1e-16 from the exact variance of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "var(x)"
     },
@@ -24462,15 +24452,12 @@
     {
       "feature": "average_deviation",
       "data": "autoregressive_1024",
-      "arguments": {
-        "mean": -0.45057602744988473
-      },
       "expected": [
         1.8928124249439862
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 3.8e-16 from the exact average deviation of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "mad(x, 0)"
     },
@@ -24478,7 +24465,6 @@
       "feature": "skewness",
       "data": "autoregressive_1024",
       "arguments": {
-        "mean": -0.45057602744988473,
         "standard_deviation": 2.4123594730361915
       },
       "expected": [
@@ -24486,7 +24472,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 2.5e-15 from the exact skewness of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "skewness(x, 1)"
     },
@@ -48843,15 +48829,12 @@
     {
       "feature": "variance",
       "data": "sines_on_and_between_bins_1024",
-      "arguments": {
-        "mean": 8.091535037942234e-05
-      },
       "expected": [
         0.6620965047647193
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 1.4e-16 from the exact variance of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "var(x)"
     },
@@ -48872,15 +48855,12 @@
     {
       "feature": "average_deviation",
       "data": "sines_on_and_between_bins_1024",
-      "arguments": {
-        "mean": 8.091535037942234e-05
-      },
       "expected": [
         0.6900090207408862
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 1.4e-16 from the exact average deviation of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "mad(x, 0)"
     },
@@ -48888,7 +48868,6 @@
       "feature": "skewness",
       "data": "sines_on_and_between_bins_1024",
       "arguments": {
-        "mean": 8.091535037942234e-05,
         "standard_deviation": 0.8132957187559671
       },
       "expected": [
@@ -48896,7 +48875,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 2.6e-13 from the exact skewness of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "skewness(x, 1)"
     },
@@ -73253,15 +73232,12 @@
     {
       "feature": "variance",
       "data": "harmonic_tone_1024",
-      "arguments": {
-        "mean": 0.022698034250896566
-      },
       "expected": [
         0.7819768955135573
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 8.7e-17 from the exact variance of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "var(x)"
     },
@@ -73282,15 +73258,12 @@
     {
       "feature": "average_deviation",
       "data": "harmonic_tone_1024",
-      "arguments": {
-        "mean": 0.022698034250896566
-      },
       "expected": [
         0.7600222982706611
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 4.7e-16 from the exact average deviation of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "mad(x, 0)"
     },
@@ -73298,7 +73271,6 @@
       "feature": "skewness",
       "data": "harmonic_tone_1024",
       "arguments": {
-        "mean": 0.022698034250896566,
         "standard_deviation": 0.8838626851505454
       },
       "expected": [
@@ -73306,7 +73278,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 5.2e-15 from the exact skewness of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "skewness(x, 1)"
     },
@@ -97663,15 +97635,12 @@
     {
       "feature": "variance",
       "data": "noisy_step_1024",
-      "arguments": {
-        "mean": 0.6074710807317923
-      },
       "expected": [
         0.2414733799738291
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 3.6e-16 from the exact variance of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "var(x)"
     },
@@ -97692,15 +97661,12 @@
     {
       "feature": "average_deviation",
       "data": "noisy_step_1024",
-      "arguments": {
-        "mean": 0.6074710807317923
-      },
       "expected": [
         0.47679144421121755
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 1.4e-16 from the exact average deviation of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "mad(x, 0)"
     },
@@ -97708,7 +97674,6 @@
       "feature": "skewness",
       "data": "noisy_step_1024",
       "arguments": {
-        "mean": 0.6074710807317923,
         "standard_deviation": 0.49115941009635394
       },
       "expected": [
@@ -97716,7 +97681,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 1.6e-15 from the exact skewness of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "skewness(x, 1)"
     },
@@ -122073,15 +122038,12 @@
     {
       "feature": "variance",
       "data": "noisy_spike_1024",
-      "arguments": {
-        "mean": 0.00096241859591577
-      },
       "expected": [
         0.0010556540926356327
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 7.1e-17 from the exact variance of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "var(x)"
     },
@@ -122102,15 +122064,12 @@
     {
       "feature": "average_deviation",
       "data": "noisy_spike_1024",
-      "arguments": {
-        "mean": 0.00096241859591577
-      },
       "expected": [
         0.00881003747618097
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 4.7e-16 from the exact average deviation of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "mad(x, 0)"
     },
@@ -122118,7 +122077,6 @@
       "feature": "skewness",
       "data": "noisy_spike_1024",
       "arguments": {
-        "mean": 0.00096241859591577,
         "standard_deviation": 0.03247496236234606
       },
       "expected": [
@@ -122126,7 +122084,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 8.9e-17 from the exact skewness of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "skewness(x, 1)"
     },
@@ -146483,15 +146441,12 @@
     {
       "feature": "variance",
       "data": "noise_on_an_offset_of_1e7_1024",
-      "arguments": {
-        "mean": 10000000.032000348
-      },
       "expected": [
         1.0655246650494956
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 7.2e-17 from the exact variance of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "var(x)"
     },
@@ -146512,15 +146467,12 @@
     {
       "feature": "average_deviation",
       "data": "noise_on_an_offset_of_1e7_1024",
-      "arguments": {
-        "mean": 10000000.032000348
-      },
       "expected": [
         0.8189070329008246
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 1e-11,
+        "reason": "MATLAB's value is 5.6e-12 from the exact average deviation of the series, computed in decimal arithmetic to 60 digits: the noise on an offset of 1e7 has deviations from its mean 1e7 times smaller than its values"
       },
       "call": "mad(x, 0)"
     },
@@ -146528,15 +146480,14 @@
       "feature": "skewness",
       "data": "noise_on_an_offset_of_1e7_1024",
       "arguments": {
-        "mean": 10000000.032000348,
         "standard_deviation": 1.031738393983079
       },
       "expected": [
         -0.008115425281655873
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 1e-06,
+        "reason": "MATLAB's value is 8.4e-07 from the exact skewness of the series, computed in decimal arithmetic to 60 digits: the noise on an offset of 1e7 has deviations from its mean 1e7 times smaller than its values"
       },
       "call": "skewness(x, 1)"
     },
@@ -170893,15 +170844,12 @@
     {
       "feature": "variance",
       "data": "noisy_ramp_1024",
-      "arguments": {
-        "mean": 0.9948243483750289
-      },
       "expected": [
         1.3482801176886634
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 2.9e-16 from the exact variance of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "var(x)"
     },
@@ -170922,15 +170870,12 @@
     {
       "feature": "average_deviation",
       "data": "noisy_ramp_1024",
-      "arguments": {
-        "mean": 0.9948243483750289
-      },
       "expected": [
         1.0032969096989732
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 2.3e-16 from the exact average deviation of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "mad(x, 0)"
     },
@@ -170938,7 +170883,6 @@
       "feature": "skewness",
       "data": "noisy_ramp_1024",
       "arguments": {
-        "mean": 0.9948243483750289,
         "standard_deviation": 1.1605875399495864
       },
       "expected": [
@@ -170946,7 +170890,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 8.5e-15 from the exact skewness of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "skewness(x, 1)"
     },
@@ -195303,15 +195247,12 @@
     {
       "feature": "variance",
       "data": "noisy_envelope_1024",
-      "arguments": {
-        "mean": 0.2429422538456898
-      },
       "expected": [
         0.07227320944421493
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 4.7e-17 from the exact variance of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "var(x)"
     },
@@ -195332,15 +195273,12 @@
     {
       "feature": "average_deviation",
       "data": "noisy_envelope_1024",
-      "arguments": {
-        "mean": 0.2429422538456898
-      },
       "expected": [
         0.21874901079412334
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 3.3e-16 from the exact average deviation of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "mad(x, 0)"
     },
@@ -195348,7 +195286,6 @@
       "feature": "skewness",
       "data": "noisy_envelope_1024",
       "arguments": {
-        "mean": 0.2429422538456898,
         "standard_deviation": 0.26870547098657493
       },
       "expected": [
@@ -195356,7 +195293,7 @@
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "MATLAB's value is 4.9e-17 from the exact skewness of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "skewness(x, 1)"
     },

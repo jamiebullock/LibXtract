@@ -56,8 +56,8 @@ from certificates import (
     Carried,
     Certificates,
     cast,
+    from_the_mean,
     half_unit,
-    mean_in_two_parts,
     nearest_root,
     pairs,
     stated_signed_roots,
@@ -110,13 +110,6 @@ LAGGED = "two_frames_of_20_for_correlation"
 LAGGED_SERIES = ([], SERIES[LONG][1], 5)
 
 
-def from_the_mean(values):
-    """The differences of a frame from its mean by the library's operations
-    in its order."""
-    mean, rest = mean_in_two_parts(values)
-    return [(value - mean) - rest for value in values]
-
-
 def scaled(differences):
     """The differences of a frame from its mean times the power of two that
     the library multiplies them by, and that power: the one that brings the
@@ -147,7 +140,7 @@ def scales(first, second):
     differences of the two frames by."""
     product = Fraction(1)
     for frame in (first, second):
-        product *= scaled(from_the_mean([Carried(x) for x in frame]))[1]
+        product *= scaled(from_the_mean(frame))[1]
     return product
 
 

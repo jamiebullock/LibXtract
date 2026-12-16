@@ -41,7 +41,7 @@ static void setup(void)
     fill_data(input_16384, 16384);
 }
 
-/* The caller-managed form: one xtract_mean (and xtract_variance) call per
+/* The caller-managed form: one xtract_mean or xtract_variance call per
  * window position, so the cost is O(N * window) against the library's O(N). */
 static void caller_moving_average(const double *data, int N, int window, double *result)
 {
@@ -60,12 +60,8 @@ static void caller_moving_max(const double *data, int N, int window, double *res
 static void caller_moving_variance(const double *data, int N, int window, double *result)
 {
     int i;
-    double mean;
     for (i = 0; i <= N - window; i++)
-    {
-        xtract_mean(NULL, data + i, window, NULL, &mean);
-        xtract_variance(NULL, data + i, window, &mean, &result[i]);
-    }
+        xtract_variance(NULL, data + i, window, NULL, &result[i]);
 }
 
 #define MOVING_BENCH(feature, n, w)                                \

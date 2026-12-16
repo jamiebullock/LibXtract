@@ -38,7 +38,8 @@ before the next one enters, so the results change along the series.
 import math
 from fractions import Fraction
 
-from certificates import ROUNDING, Certificates, adds_exactly, is_double, mean_is_exact, stated, stated_roots
+from certificates import ROUNDING, Certificates, adds_exactly, mean_is_exact, stated, stated_roots
+from certificates import variance_from_the_mean
 from lean_series import CONSTANT, LARGE, POSITIVE, SCALE, SCALED_DOWN, SCALED_UP, SIGNED
 from lean_series import SERIES as SHARED
 
@@ -69,7 +70,7 @@ DEVIATIONS = [(SHORT, 2), (LONG, 993)]
 # law with the arguments that the theorem takes after the data, the power of
 # the level that its values are times, and what its evaluation takes of each
 # window
-WINDOW_VARIANCE = "(fun window => variance window (mean window))"
+WINDOW_VARIANCE = "variance"
 FEATURES = {
     "moving_max": ("movingMax", "movingMax_level _ _ (by norm_num)", 1, "highestValue"),
     "moving_min": ("movingMin", "movingMin_level _ _ (by norm_num)", 1, "leastValue"),
@@ -142,32 +143,23 @@ def averages(windows):
 def variances(windows):
     """The variance of each window about its mean, and the roundings of
     the library's, against the largest variance, with what they are. The
-    library takes the variance about its rounded mean of the window, which
-    adds w times the square of the rounding of the mean to the sum of the
-    squares."""
-    width = len(windows[0])
-    values, exact, divides = [], True, True
-    for window in windows:
-        mean = sum(window) / width
-        squares = [(x - mean) ** 2 for x in window]
-        values.append(sum(squares) / (width - 1))
-        if mean_is_exact(window) and all(is_double(x - mean) for x in window) and adds_exactly(squares):
-            divides = divides and is_double(values[-1])
-            continue
-        exact = False
-        moved = (width + 1) * ROUNDING * sum(abs(x) for x in window) / width
-        assert width * moved**2 < ROUNDING * sum(squares)
-    if exact:
-        reason = (
-            "the mean of every window is a double, which the library's is, and each difference from it, each "
-            "square and each sum of squares is a double"
+    library takes the mean of a window in two parts and the squares of the
+    differences from it."""
+    carried = [variance_from_the_mean(window) for window in windows]
+    values = [value.exact for value in carried]
+    moved = max(value.bound for value in carried)
+    if moved == 0:
+        return values, (
+            0,
+            "each part of the mean of every window, each difference from the mean, each square, each sum of "
+            "squares and each quotient by w - 1 is a double",
         )
-        return values, (0, reason) if divides else (1, f"the division by w - 1; {reason}")
+    count = math.ceil(moved / (ROUNDING * max(abs(value) for value in values)))
     return values, (
-        width + 4,
-        "the rounding of the mean of a window, which changes the sum of the squares by less than one rounding; "
-        "the difference from the mean, which its square counts twice, and the square, in every term; the w - 1 "
-        "additions of the terms, in any order; the division",
+        count,
+        "the rounding of each part of the mean of a window, each difference from the mean, each square, the "
+        "w - 1 additions in any order and the division, carried through the library's operations from the exact "
+        f"values, moves a result by at most {count} times the rounding of the largest",
     )
 
 

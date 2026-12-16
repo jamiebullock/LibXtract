@@ -11,15 +11,12 @@
     {
       "feature": "average_deviation",
       "data": "white_noise_1024",
-      "arguments": {
-        "mean": -0.00027122663068754283
-      },
       "expected": [
         0.8257012916506437
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "tsfel's value is 8.4e-17 from the exact average deviation of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "tsfel.mean_abs_deviation(x)"
     },
@@ -156,15 +153,12 @@
     {
       "feature": "average_deviation",
       "data": "autoregressive_1024",
-      "arguments": {
-        "mean": -0.45057602744988473
-      },
       "expected": [
         1.8928124249439853
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "tsfel's value is 9.4e-17 from the exact average deviation of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "tsfel.mean_abs_deviation(x)"
     },
@@ -301,15 +295,12 @@
     {
       "feature": "average_deviation",
       "data": "sines_on_and_between_bins_1024",
-      "arguments": {
-        "mean": 8.091535037942077e-05
-      },
       "expected": [
         0.6900090207408863
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "tsfel's value is 1.9e-17 from the exact average deviation of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "tsfel.mean_abs_deviation(x)"
     },
@@ -446,15 +437,12 @@
     {
       "feature": "average_deviation",
       "data": "harmonic_tone_1024",
-      "arguments": {
-        "mean": 0.022698034250896587
-      },
       "expected": [
         0.7600222982706608
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "tsfel's value is 3.4e-17 from the exact average deviation of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "tsfel.mean_abs_deviation(x)"
     },
@@ -591,15 +579,12 @@
     {
       "feature": "average_deviation",
       "data": "noisy_step_1024",
-      "arguments": {
-        "mean": 0.6074710807317922
-      },
       "expected": [
         0.4767914442112176
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "tsfel's value is 2.0e-17 from the exact average deviation of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "tsfel.mean_abs_deviation(x)"
     },
@@ -736,15 +721,12 @@
     {
       "feature": "average_deviation",
       "data": "noisy_spike_1024",
-      "arguments": {
-        "mean": 0.000962418595915771
-      },
       "expected": [
         0.008810037476180973
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "tsfel's value is 8.0e-17 from the exact average deviation of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "tsfel.mean_abs_deviation(x)"
     },
@@ -881,15 +863,12 @@
     {
       "feature": "average_deviation",
       "data": "noise_on_an_offset_of_1e7_1024",
-      "arguments": {
-        "mean": 10000000.032000344
-      },
       "expected": [
         0.8189070328935486
       ],
       "tolerance": {
-        "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "relative": 1e-11,
+        "reason": "tsfel's value is 3.3e-12 from the exact average deviation of the series, computed in decimal arithmetic to 60 digits: the noise on an offset of 1e7 has deviations from its mean 1e7 times smaller than its values"
       },
       "call": "tsfel.mean_abs_deviation(x)"
     },
@@ -1026,15 +1005,12 @@
     {
       "feature": "average_deviation",
       "data": "noisy_ramp_1024",
-      "arguments": {
-        "mean": 0.9948243483750289
-      },
       "expected": [
         1.0032969096989737
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "tsfel's value is 2.1e-16 from the exact average deviation of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "tsfel.mean_abs_deviation(x)"
     },
@@ -1171,15 +1147,12 @@
     {
       "feature": "average_deviation",
       "data": "noisy_envelope_1024",
-      "arguments": {
-        "mean": 0.2429422538456898
-      },
       "expected": [
         0.21874901079412323
       ],
       "tolerance": {
         "relative": 1e-12,
-        "reason": "the same closed form evaluated in double by another implementation, in an order of its own"
+        "reason": "tsfel's value is 1.8e-16 from the exact average deviation of the series, computed in decimal arithmetic to 60 digits"
       },
       "call": "tsfel.mean_abs_deviation(x)"
     },

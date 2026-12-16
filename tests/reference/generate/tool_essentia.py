@@ -60,10 +60,10 @@ def time_domain(add, name, x):
     add("median", name, es.Median()(single(x)), f"essentia.standard.Median()(x) {on}")
     add("rms_amplitude", name, es.RMS()(single(x)), f"essentia.standard.RMS()(x) {on}")
     shape = es.DistributionShape()(es.CentralMoments(mode="sample")(single(x)))
-    moments = {"mean": np.mean(x), "standard_deviation": np.std(x)}
+    deviation = {"standard_deviation": np.std(x)}
     made = "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(mode='sample')(x))"
-    add("skewness", name, shape[1], f"{made}[1] {on}", arguments=moments)
-    add("kurtosis", name, shape[2], f"{made}[2] {on}", arguments=moments)
+    add("skewness", name, shape[1], f"{made}[1] {on}", arguments=deviation)
+    add("kurtosis", name, shape[2], f"{made}[2] {on}", arguments=deviation)
     if x.sum() > 0:
         add("temporal_centroid", name, es.TCToTotal()(single(x)), f"essentia.standard.TCToTotal()(x) {on}")
 

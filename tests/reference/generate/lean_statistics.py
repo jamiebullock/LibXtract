@@ -33,7 +33,8 @@ series.
 import math
 from fractions import Fraction
 
-from certificates import DECIDE, Certificates, adds_exactly, cast, exact_sum, is_double, rounded_up, spread
+from certificates import DECIDE, Carried, Certificates, added_in_any_order, adds_exactly, cast, exact_sum
+from certificates import from_the_mean, is_double, rounded_up, rounding_count, spread, variance_from_the_mean
 from lean_series import CONSTANT, LARGE, ONE_VALUE, POSITIVE, SCALE, SCALED_DOWN, SCALED_UP, SIGNED, TWO_VALUES
 from lean_series import SERIES as SHARED
 
@@ -109,6 +110,86 @@ def additions(terms, what, each=0):
     return count, BOTH_SIGNS.format(what, rounded_up(factor))
 
 
+def moved(carried, exact, rounded):
+    """The roundings of a value that the library's operations give, and
+    their reason: `exact` where no operation rounds, and otherwise what
+    rounds, which is `rounded`."""
+    count = rounding_count(carried)
+    if count == 0:
+        return 0, exact
+    return count, (
+        f"the rounding of {rounded}, carried through the library's operations from the exact values, moves the "
+        f"result by at most {count} times its rounding"
+    )
+
+
+def variance_of(xs):
+    """The variance of the fractions about their mean, with the roundings
+    of the library's and their reason."""
+    carried = variance_from_the_mean(xs)
+    return (
+        carried.exact,
+        *moved(
+            carried,
+            "each part of the mean, each difference from the mean and each square is a double; the squares add "
+            "without rounding in any order; the quotient is a double",
+            "each part of the mean, each difference from the mean, each square, the N - 1 additions in any order "
+            "and the division",
+        ),
+    )
+
+
+def average_deviation_of(xs):
+    """The mean distance of the fractions from their mean, with the
+    roundings of the library's and their reason."""
+    carried = added_in_any_order([abs(difference) for difference in from_the_mean(xs)]) / len(xs)
+    return (
+        carried.exact,
+        *moved(
+            carried,
+            "each part of the mean and each difference from the mean is a double; the distances add without "
+            "rounding in any order; the quotient is a double",
+            "each part of the mean, each difference from the mean, the N - 1 additions in any order and the division",
+        ),
+    )
+
+
+def moment_of(xs, deviation, power):
+    """The skewness of the fractions at the standard deviation given, for a
+    power of 3, or their kurtosis, for 4, with the roundings of the
+    library's and their reason. The library multiplies a quotient by itself
+    and the product by the quotient again, once for each further power."""
+    terms = []
+    for difference in from_the_mean(xs):
+        quotient = difference / Carried(Fraction(deviation))
+        term = quotient * quotient
+        for _ in range(power - 2):
+            term = term * quotient
+        terms.append(term)
+    carried = added_in_any_order(terms) / len(xs)
+    doubles = "each part of the mean, each difference from the mean, each quotient and each power of it is a double"
+    rounds = "each part of the mean, each difference from the mean, each quotient, each multiplication of a power"
+    if power == 3:
+        return (
+            carried.exact,
+            *moved(
+                carried,
+                f"{doubles}; the cubes add without rounding in any order; the quotient by N is a double",
+                f"{rounds}, the N - 1 additions and the division by N",
+            ),
+        )
+    carried = carried - 3
+    return (
+        carried.exact,
+        *moved(
+            carried,
+            f"{doubles}; the fourth powers add without rounding in any order; the quotient by N and its difference "
+            "from 3 are doubles",
+            f"{rounds}, the N - 1 additions, the division by N and the subtraction of 3",
+        ),
+    )
+
+
 def records_on(out, series, xs):
     """A record of every feature on the series, whose values are the
     fractions `xs`, each with the arguments that the features before it give.
@@ -131,29 +212,7 @@ def records_on(out, series, xs):
     expected["mean"] = mean
 
     if series != ONE_VALUE:
-        differences = [x - Fraction(mean) for x in xs]
-        squares = [d**2 for d in differences]
-        value = sum(squares) / (n - 1)
-        if all(is_double(d) for d in differences) and adds_exactly(squares) and is_double(value):
-            roundings, reason = 0, (
-                "each difference from the mean and each square is a double; "
-                f"{exact_sum('square', squares)}; the quotient is a double"
-            )
-        else:
-            roundings, reason = n + 3, (
-                "the difference from the mean, which its square counts twice, and the square, in every term; "
-                "the N - 1 additions of terms of one sign, in any order; the division"
-            )
-        variance = out.rational(
-            "variance",
-            series,
-            f"variance {data(series)} {cast(mean)}",
-            "variance_cast _ _",
-            value,
-            roundings,
-            reason,
-            {"mean": mean},
-        )
+        variance = out.rational("variance", series, f"variance {data(series)}", "variance_cast _", *variance_of(xs))
         expected["variance"] = variance
         expected["standard_deviation"] = out.root(
             "standard_deviation",
@@ -169,99 +228,42 @@ def records_on(out, series, xs):
     if series == TWO_VALUES:
         return expected
 
-    distances = [abs(x - Fraction(mean)) for x in xs]
-    value = sum(distances) / n
-    if adds_exactly(distances) and is_double(value):
-        roundings, reason = 0, (
-            f"each difference from the mean is a double; {exact_sum('difference', distances)}; "
-            "the quotient is a double"
-        )
-    else:
-        roundings, reason = n + 1, (
-            "the difference from the mean in every term; the N - 1 additions of terms of one sign, "
-            "in any order; the division"
-        )
     expected["average_deviation"] = out.rational(
         "average_deviation",
         series,
-        f"averageDeviation {data(series)} {cast(mean)}",
-        "averageDeviation_cast _ _",
-        value,
-        roundings,
-        reason,
-        {"mean": mean},
+        f"averageDeviation {data(series)}",
+        "averageDeviation_cast _",
+        *average_deviation_of(xs),
     )
 
-    # One value has no standard deviation, so the mean and the deviation
-    # given with it are doubles that make every operation exact. A constant
+    # One value has no standard deviation: it is given a double. A constant
     # series has one of 0, for which there is no result: it is given a
     # double just above 0
     if series == ONE_VALUE:
-        centre, deviation = 0.5, 0.25
+        deviation = 0.25
     elif series == CONSTANT:
-        centre, deviation = mean, LEAST_POSITIVE
+        deviation = LEAST_POSITIVE
     else:
-        centre, deviation = mean, expected["standard_deviation"]
-    arguments = {"mean": centre, "standard_deviation": deviation}
-    given = f"{cast(centre)} {cast(deviation)}"
-    ratios = [(x - Fraction(centre)) / Fraction(deviation) for x in xs]
-    powers_exact = all(
-        is_double(x - Fraction(centre)) and is_double(r) and is_double(r**2) and is_double(r**3)
-        for x, r in zip(xs, ratios)
-    )
-    exact_powers = "each difference from the mean, each quotient and each power of it is a double"
+        deviation = expected["standard_deviation"]
+    arguments = {"standard_deviation": deviation}
 
     # The standard deviation given with the constant series is just above
     # 0, where the two features have no result
     with out.varying("threshold" if series == CONSTANT else out.varies):
-        cubes = [r**3 for r in ratios]
-        value = sum(cubes) / n
-        if powers_exact and adds_exactly(cubes) and is_double(value):
-            roundings, reason = 0, f"{exact_powers}; {exact_sum('cube', cubes)}; the quotient by N is a double"
-        else:
-            factor = spread(cubes)
-            roundings = math.ceil((n + 7) * factor) + 1
-            reason = (
-                "the difference from the mean and the division, which the cube counts three times, and the two "
-                "multiplications of the cube, in every term, and the N - 1 additions, in any order, are N + 7 "
-                f"roundings of a sum of magnitudes that is {rounded_up(factor)} times the magnitude of the sum; "
-                "the division by N"
-            )
         expected["skewness"] = out.rational(
             "skewness",
             series,
-            f"skewness {data(series)} {given}",
-            "skewness_cast _ _ _",
-            value,
-            roundings,
-            reason,
+            f"skewness {data(series)} {cast(deviation)}",
+            "skewness_cast _ _",
+            *moment_of(xs, deviation, 3),
             arguments,
         )
-
-        fourths = [r**4 for r in ratios]
-        moment = sum(fourths) / n
-        if powers_exact and adds_exactly(fourths) and is_double(moment) and is_double(moment - 3):
-            roundings, reason = 0, (
-                f"{exact_powers}; {exact_sum('fourth power', fourths)}; the quotient by N and its difference from 3 "
-                "are doubles"
-            )
-        else:
-            factor = moment / abs(moment - 3)
-            roundings = math.ceil((n + 11) * factor) + 1
-            reason = (
-                "the difference from the mean and the division, which the fourth power counts four times, and "
-                "the three multiplications of the power, in every term, the N - 1 additions, in any order, and the "
-                f"division by N are N + 11 roundings of a mean that is {rounded_up(factor)} times the magnitude of "
-                "the result; the subtraction of 3"
-            )
         expected["kurtosis"] = out.rational(
             "kurtosis",
             series,
-            f"kurtosis {data(series)} {given}",
-            "kurtosis_cast _ _ _",
-            moment - 3,
-            roundings,
-            reason,
+            f"kurtosis {data(series)} {cast(deviation)}",
+            "kurtosis_cast _ _",
+            *moment_of(xs, deviation, 4),
             arguments,
         )
 
@@ -400,17 +402,7 @@ def small_records(out):
             "or a reciprocal and a multiplication",
         )
         means[series] = mean
-        variance = out.rational(
-            "variance",
-            series,
-            f"variance {data(series)} {cast(mean)}",
-            "variance_cast _ _",
-            sum((x - Fraction(mean)) ** 2 for x in xs) / (n - 1),
-            n + 3,
-            "the difference from the mean, which its square counts twice, and the square, in every term; "
-            "the N - 1 additions of terms of one sign, in any order; the division",
-            {"mean": mean},
-        )
+        variance = out.rational("variance", series, f"variance {data(series)}", "variance_cast _", *variance_of(xs))
         out.root(
             "standard_deviation",
             series,
@@ -435,7 +427,6 @@ def small_records(out):
         xs = doubles[series]
         n = len(xs)
         short = series == QUARTERS
-        mean = means[series]
         out.rational(
             "sum",
             series,
@@ -448,16 +439,9 @@ def small_records(out):
         out.rational(
             "average_deviation",
             series,
-            f"averageDeviation {data(series)} {cast(mean)}",
-            "averageDeviation_cast _ _",
-            sum(abs(x - Fraction(mean)) for x in xs) / n,
-            0 if short else n + 1,
-            "every value and the mean are multiples of 1/32, so each difference, each addition "
-            "and the division by 8 are exact"
-            if short
-            else "the difference from the mean in every term; the N - 1 additions of terms of one sign, "
-            "in any order; the division",
-            {"mean": mean},
+            f"averageDeviation {data(series)}",
+            "averageDeviation_cast _",
+            *average_deviation_of(xs),
         )
         out.root(
             "rms_amplitude",
@@ -503,47 +487,24 @@ def small_records(out):
             "the result is a count below 2^53",
         )
 
-    # The terms of a skewness cancel, and a kurtosis subtracts 3 from a mean
-    # near it: a bound on the rounding is relative to what is summed, which
-    # is larger than the result by the factor each reason states
     for series in (QUARTERS, POWERS):
         xs = doubles[series]
-        n = len(xs)
-        mean = float(sum(xs) / n)
-        deviation = math.sqrt(float(sum((x - Fraction(mean)) ** 2 for x in xs) / (n - 1)))
-        arguments = {"mean": mean, "standard_deviation": deviation}
-        given = f"{cast(mean)} {cast(deviation)}"
-
-        cubes = [((x - Fraction(mean)) / Fraction(deviation)) ** 3 for x in xs]
-        factor = sum(abs(term) for term in cubes) / abs(sum(cubes))
+        deviation = math.sqrt(float(variance_of(xs)[0]))
+        arguments = {"standard_deviation": deviation}
         out.rational(
             "skewness",
             series,
-            f"skewness {data(series)} {given}",
-            "skewness_cast _ _ _",
-            sum(cubes) / n,
-            math.ceil((n + 7) * factor) + 1,
-            "the difference from the mean and the division, which the cube counts three times, and the two "
-            "multiplications of the cube, in every term, and the N - 1 additions, in any order, are N + 7 "
-            f"roundings of a sum of magnitudes that is {rounded_up(factor)} times the magnitude of the sum; "
-            "the division by N",
+            f"skewness {data(series)} {cast(deviation)}",
+            "skewness_cast _ _",
+            *moment_of(xs, deviation, 3),
             arguments,
         )
-
-        fourths = [((x - Fraction(mean)) / Fraction(deviation)) ** 4 for x in xs]
-        moment = sum(fourths) / n
-        factor = moment / abs(moment - 3)
         out.rational(
             "kurtosis",
             series,
-            f"kurtosis {data(series)} {given}",
-            "kurtosis_cast _ _ _",
-            moment - 3,
-            math.ceil((n + 11) * factor) + 1,
-            "the difference from the mean and the division, which the fourth power counts four times, and "
-            "the three multiplications of the power, in every term, the N - 1 additions, in any order, and the "
-            f"division by N are N + 11 roundings of a mean that is {rounded_up(factor)} times the magnitude of "
-            "the result; the subtraction of 3",
+            f"kurtosis {data(series)} {cast(deviation)}",
+            "kurtosis_cast _ _",
+            *moment_of(xs, deviation, 4),
             arguments,
         )
 

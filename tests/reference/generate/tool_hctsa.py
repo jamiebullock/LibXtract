@@ -60,8 +60,11 @@ def main():
         def add(feature, code, arguments=None):
             out.add(feature, name, session.value(code), code, arguments=arguments)
 
-        add("skewness", "DN_Moments(x, 3, true)",
-            {"mean": session.value("mean(x)")[0], "standard_deviation": session.value("std(x, 1)")[0]})
+        skewness = "DN_Moments(x, 3, true)"
+        deviation = session.value("std(x, 1)")[0]
+        out.add("skewness", name, session.value(skewness), skewness,
+                *tools.about_the_mean_tolerance("hctsa", "skewness", x, session.value(skewness)[0], deviation),
+                arguments={"standard_deviation": deviation})
         add("rms_amplitude", "DN_Mean(x, 'rms')")
         for (length, tolerance), (_, fraction) in zip(complexity.templates(x), complexity.TEMPLATES):
             tolerance = float(tolerance)

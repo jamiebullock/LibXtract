@@ -17608,7 +17608,7 @@ def moving_variance_positive_4096_seed_3_expected_0 : List (ℚ × ℚ) :=
 
 set_option maxRecDepth 32768 in
 theorem moving_variance_positive_4096_seed_3_part_0 :
-    EachWithin (windowsPart (fun window => variance window (mean window)) 5 0 1024 positive_4096_seed_3)
+    EachWithin (windowsPart variance 5 0 1024 positive_4096_seed_3)
     moving_variance_positive_4096_seed_3_expected_0 :=
   by decide +kernel
 
@@ -18640,7 +18640,7 @@ def moving_variance_positive_4096_seed_3_expected_1 : List (ℚ × ℚ) :=
 
 set_option maxRecDepth 32768 in
 theorem moving_variance_positive_4096_seed_3_part_1 :
-    EachWithin (windowsPart (fun window => variance window (mean window)) 5 1024 1024 positive_4096_seed_3)
+    EachWithin (windowsPart variance 5 1024 1024 positive_4096_seed_3)
     moving_variance_positive_4096_seed_3_expected_1 :=
   by decide +kernel
 
@@ -19672,7 +19672,7 @@ def moving_variance_positive_4096_seed_3_expected_2 : List (ℚ × ℚ) :=
 
 set_option maxRecDepth 32768 in
 theorem moving_variance_positive_4096_seed_3_part_2 :
-    EachWithin (windowsPart (fun window => variance window (mean window)) 5 2048 1024 positive_4096_seed_3)
+    EachWithin (windowsPart variance 5 2048 1024 positive_4096_seed_3)
     moving_variance_positive_4096_seed_3_expected_2 :=
   by decide +kernel
 
@@ -20700,7 +20700,7 @@ def moving_variance_positive_4096_seed_3_expected_3 : List (ℚ × ℚ) :=
 
 set_option maxRecDepth 32768 in
 theorem moving_variance_positive_4096_seed_3_part_3 :
-    EachWithin (windowsPart (fun window => variance window (mean window)) 5 3072 1020 positive_4096_seed_3)
+    EachWithin (windowsPart variance 5 3072 1020 positive_4096_seed_3)
     moving_variance_positive_4096_seed_3_expected_3 :=
   by decide +kernel
 
@@ -21748,7 +21748,7 @@ def moving_standard_deviation_positive_4096_seed_3_expected_0 : List (ℚ × ℚ
 
 set_option maxRecDepth 32768 in
 theorem moving_standard_deviation_positive_4096_seed_3_part_0 :
-    EachSquareWithin (windowsPart (fun window => variance window (mean window)) 5 0 1024 positive_4096_seed_3)
+    EachSquareWithin (windowsPart variance 5 0 1024 positive_4096_seed_3)
     moving_standard_deviation_positive_4096_seed_3_expected_0 :=
   by decide +kernel
 
@@ -22780,7 +22780,7 @@ def moving_standard_deviation_positive_4096_seed_3_expected_1 : List (ℚ × ℚ
 
 set_option maxRecDepth 32768 in
 theorem moving_standard_deviation_positive_4096_seed_3_part_1 :
-    EachSquareWithin (windowsPart (fun window => variance window (mean window)) 5 1024 1024 positive_4096_seed_3)
+    EachSquareWithin (windowsPart variance 5 1024 1024 positive_4096_seed_3)
     moving_standard_deviation_positive_4096_seed_3_expected_1 :=
   by decide +kernel
 
@@ -23812,7 +23812,7 @@ def moving_standard_deviation_positive_4096_seed_3_expected_2 : List (ℚ × ℚ
 
 set_option maxRecDepth 32768 in
 theorem moving_standard_deviation_positive_4096_seed_3_part_2 :
-    EachSquareWithin (windowsPart (fun window => variance window (mean window)) 5 2048 1024 positive_4096_seed_3)
+    EachSquareWithin (windowsPart variance 5 2048 1024 positive_4096_seed_3)
     moving_standard_deviation_positive_4096_seed_3_expected_2 :=
   by decide +kernel
 
@@ -24840,7 +24840,7 @@ def moving_standard_deviation_positive_4096_seed_3_expected_3 : List (ℚ × ℚ
 
 set_option maxRecDepth 32768 in
 theorem moving_standard_deviation_positive_4096_seed_3_part_3 :
-    EachSquareWithin (windowsPart (fun window => variance window (mean window)) 5 3072 1020 positive_4096_seed_3)
+    EachSquareWithin (windowsPart variance 5 3072 1020 positive_4096_seed_3)
     moving_standard_deviation_positive_4096_seed_3_expected_3 :=
   by decide +kernel
 

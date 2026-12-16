@@ -226,11 +226,6 @@ static const xtract_provider_t providers_magnitude_bins_from_one[] = {
 };
 static const xtract_quantity_t quantity_magnitude_bins_from_one = {"magnitude_bins_from_one", XTRACT_FALSE, XTRACT_SPECTRAL_MAGNITUDES, 1, providers_magnitude_bins_from_one};
 
-static const xtract_provider_t providers_mean[] = {
-    {XTRACT_MEAN, XTRACT_PART_WHOLE, NULL},
-};
-static const xtract_quantity_t quantity_mean = {"mean", XTRACT_TRUE, XTRACT_ARBITRARY_SERIES, 1, providers_mean};
-
 static const xtract_provider_t providers_variance[] = {
     {XTRACT_VARIANCE, XTRACT_PART_WHOLE, NULL},
 };
@@ -295,6 +290,11 @@ static const xtract_provider_t providers_highest_value[] = {
     {XTRACT_HIGHEST_VALUE, XTRACT_PART_WHOLE, NULL},
 };
 static const xtract_quantity_t quantity_highest_value = {"highest_value", XTRACT_TRUE, XTRACT_ARBITRARY_SERIES, 1, providers_highest_value};
+
+static const xtract_provider_t providers_mean[] = {
+    {XTRACT_MEAN, XTRACT_PART_WHOLE, NULL},
+};
+static const xtract_quantity_t quantity_mean = {"mean", XTRACT_TRUE, XTRACT_ARBITRARY_SERIES, 1, providers_mean};
 
 static const xtract_provider_t providers_power_peaks[] = {
     {XTRACT_PEAK_SPECTRUM, XTRACT_PART_WHOLE, &quantity_power_bins},
@@ -465,16 +465,8 @@ static const xtract_quantity_t *const accepted_log_spectrum[] = {&quantity_spect
 static const xtract_quantity_t *const accepted_phase_spectrum[] = {&quantity_spectrum};
 static const xtract_quantity_t *const accepted_log[] = {&quantity_magnitude_bins_from_one};
 
-static const xtract_argument_descriptor_t arguments_variance[] = {
-    {.name = "mean", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_mean, .subject = XTRACT_SUBJECT_INPUT},
-};
-
 static const xtract_argument_descriptor_t arguments_standard_deviation[] = {
     {.name = "variance", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY_SQUARED, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_variance},
-};
-
-static const xtract_argument_descriptor_t arguments_average_deviation[] = {
-    {.name = "mean", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_mean, .subject = XTRACT_SUBJECT_INPUT},
 };
 
 static const char *const authors_skewness_0[] = {"Pearson"};
@@ -484,7 +476,6 @@ static const xtract_source_t sources_skewness[] = {
     {XTRACT_SOURCE_FORMULATION, 2, authors_skewness_1, 1998, "Comparing measures of sample skewness and kurtosis", "Journal of the Royal Statistical Society: Series D (The Statistician) 47(1)", "section 2, page 184, b1", "doi:10.1111/1467-9884.00122"},
 };
 static const xtract_argument_descriptor_t arguments_skewness[] = {
-    {.name = "mean", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_mean, .subject = XTRACT_SUBJECT_INPUT},
     {.name = "standard_deviation", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_standard_deviation, .subject = XTRACT_SUBJECT_INPUT},
 };
 
@@ -495,7 +486,6 @@ static const xtract_source_t sources_kurtosis[] = {
     {XTRACT_SOURCE_FORMULATION, 2, authors_kurtosis_1, 1998, "Comparing measures of sample skewness and kurtosis", "Journal of the Royal Statistical Society: Series D (The Statistician) 47(1)", "section 2, page 185, b2", "doi:10.1111/1467-9884.00122"},
 };
 static const xtract_argument_descriptor_t arguments_kurtosis[] = {
-    {.name = "mean", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_mean, .subject = XTRACT_SUBJECT_INPUT},
     {.name = "standard_deviation", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_standard_deviation, .subject = XTRACT_SUBJECT_INPUT},
 };
 
@@ -1240,8 +1230,8 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 2"},
-        .argc = 1,
-        .argv = arguments_variance,
+        .argc = 0,
+        .argv = NULL,
         .relation = NULL,
         .is_scalar = XTRACT_TRUE,
         .is_delta = XTRACT_FALSE,
@@ -1274,8 +1264,8 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 1"},
-        .argc = 1,
-        .argv = arguments_average_deviation,
+        .argc = 0,
+        .argv = NULL,
         .relation = NULL,
         .is_scalar = XTRACT_TRUE,
         .is_delta = XTRACT_FALSE,
@@ -1291,7 +1281,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 1"},
-        .argc = 2,
+        .argc = 1,
         .argv = arguments_skewness,
         .relation = NULL,
         .is_scalar = XTRACT_TRUE,
@@ -1308,7 +1298,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 1"},
-        .argc = 2,
+        .argc = 1,
         .argv = arguments_kurtosis,
         .relation = NULL,
         .is_scalar = XTRACT_TRUE,

@@ -4198,7 +4198,7 @@ UTEST(vector, moving_variance_matches_xtract_variance_on_every_window)
 {
     double data[8] = {3.0, -1.5, 4.25, 0.0, 2.0, 9.5, -6.0, 1.0};
     double result[8];
-    double mean, variance;
+    double variance;
     ptrdiff_t window;
     int i;
 
@@ -4207,8 +4207,7 @@ UTEST(vector, moving_variance_matches_xtract_variance_on_every_window)
         ASSERT_EQ(xtract_moving_variance(NULL, data, 8, &window, result), XTRACT_SUCCESS);
         for (i = 0; i <= 8 - window; i++)
         {
-            ASSERT_EQ(xtract_mean(NULL, data + i, window, NULL, &mean), XTRACT_SUCCESS);
-            ASSERT_EQ(xtract_variance(NULL, data + i, window, &mean, &variance), XTRACT_SUCCESS);
+            ASSERT_EQ(xtract_variance(NULL, data + i, window, NULL, &variance), XTRACT_SUCCESS);
             ASSERT_EQ(result[i], variance);
         }
     }

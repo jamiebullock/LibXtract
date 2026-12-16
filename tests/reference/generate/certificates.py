@@ -330,6 +330,44 @@ def mean_in_two_parts(values):
     return mean, differences / len(values)
 
 
+def from_the_mean(values):
+    """The difference of each exact double from the mean of them all as
+    the library takes it: the value less the first part of the mean, less
+    the second."""
+    carried = [Carried.of(value) for value in values]
+    mean, rest = mean_in_two_parts(carried)
+    return [(value - mean) - rest for value in carried]
+
+
+def added_in_any_order(terms):
+    """The sum of the terms where the library adds them in an order that is
+    the compiler's to choose. Terms that are exact and add without rounding
+    give their sum. Otherwise each of the N - 1 additions rounds a sum that
+    is no larger than the magnitudes of the terms together, with the
+    roundings before it."""
+    exact = sum(term.exact for term in terms)
+    if all(term.bound == 0 for term in terms) and adds_exactly([term.exact for term in terms]):
+        return Carried(exact)
+    magnitudes = sum(abs(term.exact) + term.bound for term in terms)
+    additions = (len(terms) - 1) * ROUNDING
+    return Carried(exact, coarser(sum(term.bound for term in terms) + magnitudes * additions / (1 - additions)))
+
+
+def variance_from_the_mean(values):
+    """The variance of exact doubles as the library takes it: the squares
+    of their differences from the mean in two parts, added in any order,
+    over the count less one."""
+    return added_in_any_order([difference * difference for difference in from_the_mean(values)]) / (len(values) - 1)
+
+
+def rounding_count(carried, largest=None):
+    """The most that the library's operations move the value, in roundings
+    of `largest`, or of the value itself."""
+    if carried.bound == 0:
+        return 0
+    return math.ceil(carried.bound / (ROUNDING * (abs(carried.exact) if largest is None else largest)))
+
+
 def constant(decimal):
     """A constant of the library: the decimal, and how far the double that
     the compiler reads is from it."""
