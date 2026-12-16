@@ -229,6 +229,10 @@ static void scaled_moment_sums(const double *amps, const double *freqs, const pt
 
     for (k = 0; k < m; k++)
         largest = fmax(largest, amps[k]);
+    /* fmax() gives a NaN for a signalling NaN, and ilogb() of a NaN is an
+     * int that cannot be negated */
+    if (!isfinite(largest))
+        return;
     scale = ldexp(1.0, -ilogb(largest));
 
     for (k = 0; k < m; k++)
