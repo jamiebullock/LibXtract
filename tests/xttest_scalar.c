@@ -4177,6 +4177,25 @@ UTEST(scalar, spectral_centroid_of_the_least_amplitude_at_an_infinite_frequency_
     ASSERT_TRUE(isinf(result) && result > 0.0);
 }
 
+UTEST(scalar, spectral_centroid_and_moments_of_a_spectrum_with_a_signalling_nan_are_nan)
+{
+    const uint64_t signalling = UINT64_C(0x7FF4000000000000);
+    double data[4] = {1.0, 0.0, 100.0, 200.0};
+    double moments[2] = {150.0, 50.0};
+    double result = 0.0;
+
+    memcpy(&data[1], &signalling, sizeof(signalling));
+
+    ASSERT_EQ(xtract_spectral_centroid(NULL, data, 4, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_TRUE(isnan(result));
+    ASSERT_EQ(xtract_spectral_variance(NULL, data, 4, moments, &result), XTRACT_SUCCESS);
+    ASSERT_TRUE(isnan(result));
+    ASSERT_EQ(xtract_spectral_skewness(NULL, data, 4, moments, &result), XTRACT_SUCCESS);
+    ASSERT_TRUE(isnan(result));
+    ASSERT_EQ(xtract_spectral_kurtosis(NULL, data, 4, moments, &result), XTRACT_SUCCESS);
+    ASSERT_TRUE(isnan(result));
+}
+
 UTEST(scalar, spectral_centroid_keeps_a_small_amplitude_at_a_large_frequency_beside_amplitudes_at_the_top_of_the_range)
 {
     double data[6] = {0x1p1023, 0x1p1023, 0x1p-100, 0.0, 0.0, 0x1p1023};
