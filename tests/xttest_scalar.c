@@ -1882,6 +1882,33 @@ UTEST(mean_in_two_parts, offsets_whose_sum_overflows_still_give_a_second_part)
     ASSERT_EQ(rest, 0x1.5555555555555p968);
 }
 
+/* The mean is a third of 2^-1000. The first part is 0, and the second keeps
+ * every bit of the mean */
+UTEST(mean_in_two_parts, an_element_far_smaller_than_the_rest_keeps_its_bits_when_the_offsets_overflow)
+{
+    const double series[] = {-0x1p1023, 0x1p1023, 0x1p-1000};
+    double mean = -1.0, rest = -1.0;
+
+    xtract_mean_in_two_parts(series, 3, &mean, &rest);
+    ASSERT_EQ(mean, 0.0);
+    ASSERT_EQ(rest, 0x1.5555555555555p-1002);
+}
+
+/* Fifteen offsets of twice DBL_MAX: the mean is DBL_MAX less an eighth of
+ * it */
+UTEST(mean_in_two_parts, elements_at_both_ends_of_the_range_give_their_mean)
+{
+    double series[16];
+    double mean = -1.0, rest = -1.0;
+    int n;
+
+    series[0] = -DBL_MAX;
+    for (n = 1; n < 16; n++)
+        series[n] = DBL_MAX;
+    xtract_mean_in_two_parts(series, 16, &mean, &rest);
+    CHECK_REL(mean + rest, 0.875 * DBL_MAX, 2.0 * DBL_EPSILON);
+}
+
 /* The offsets from the first element add up to -1.5 * 2^1023. The mean is
  * -2^1021, and the first three differences from it add up to 2.25 * 2^1023,
  * which is more than a double holds */

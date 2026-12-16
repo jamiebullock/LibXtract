@@ -12,6 +12,7 @@ set(XTRACT_SOURCES
     grid.c
     helper.c
     init.c
+    mean.c
     multivariate.c
     scalar.c
     sort.c
