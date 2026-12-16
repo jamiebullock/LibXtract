@@ -311,6 +311,25 @@ class Carried:
         return Carried.of(other) - self
 
 
+def mean_in_two_parts(values):
+    """The two parts of the mean of exact doubles as the library takes it:
+    a double from the offsets of the values to the first, which is known
+    exactly as the library computes it, and the mean of the differences of
+    the values from that double. A value less the first part, less the
+    second, is the value less the mean, whatever double the first part is,
+    so the rounding of the first part moves no difference from the mean."""
+    assert all(value.bound == 0 and is_double(value.exact) for value in values)
+    doubles = [float(value.exact) for value in values]
+    offsets = 0.0
+    for double in doubles[1:]:
+        offsets += double - doubles[0]
+    mean = Carried(Fraction(doubles[0] + offsets / len(doubles)))
+    differences = Carried(0)
+    for value in values:
+        differences = differences + (value - mean)
+    return mean, differences / len(values)
+
+
 def constant(decimal):
     """A constant of the library: the decimal, and how far the double that
     the compiler reads is from it."""

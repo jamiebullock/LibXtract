@@ -34,7 +34,7 @@
       ],
       "tolerance": {
         "relative": 1e-10,
-        "reason": "measured at most 9.2e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+        "reason": "measured at most 9.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
       "call": "matplotlib.mlab.cohere(x[:len(x) // 2], x[len(x) // 2:], NFFT=32, Fs=1.0, detrend=matplotlib.mlab.detrend_mean, window=scipy.signal.get_window('hann', 32), noverlap=16)[0][:16]"
     },
@@ -112,7 +112,7 @@
       ],
       "tolerance": {
         "relative": 1e-10,
-        "reason": "measured at most 9.2e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+        "reason": "measured at most 9.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
       "call": "matplotlib.mlab.cohere(x[:len(x) // 2], x[len(x) // 2:], NFFT=128, Fs=1.0, detrend=matplotlib.mlab.detrend_mean, window=scipy.signal.get_window('hann', 128), noverlap=64)[0][:64]"
     },
@@ -142,7 +142,7 @@
       ],
       "tolerance": {
         "relative": 1e-10,
-        "reason": "measured at most 9.2e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+        "reason": "measured at most 9.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
       "call": "matplotlib.mlab.cohere(x[:len(x) // 2], x[len(x) // 2:], NFFT=32, Fs=1.0, detrend=matplotlib.mlab.detrend_mean, window=scipy.signal.get_window('hann', 32), noverlap=16)[0][:16]"
     },
@@ -220,7 +220,7 @@
       ],
       "tolerance": {
         "relative": 1e-10,
-        "reason": "measured at most 9.2e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+        "reason": "measured at most 9.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
       "call": "matplotlib.mlab.cohere(x[:len(x) // 2], x[len(x) // 2:], NFFT=128, Fs=1.0, detrend=matplotlib.mlab.detrend_mean, window=scipy.signal.get_window('hann', 128), noverlap=64)[0][:64]"
     },
@@ -250,7 +250,7 @@
       ],
       "tolerance": {
         "relative": 1e-10,
-        "reason": "measured at most 9.2e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+        "reason": "measured at most 9.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
       "call": "matplotlib.mlab.cohere(x[:len(x) // 2], x[len(x) // 2:], NFFT=32, Fs=1.0, detrend=matplotlib.mlab.detrend_mean, window=scipy.signal.get_window('hann', 32), noverlap=16)[0][:16]"
     },
@@ -328,7 +328,7 @@
       ],
       "tolerance": {
         "relative": 1e-10,
-        "reason": "measured at most 9.2e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+        "reason": "measured at most 9.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
       "call": "matplotlib.mlab.cohere(x[:len(x) // 2], x[len(x) // 2:], NFFT=128, Fs=1.0, detrend=matplotlib.mlab.detrend_mean, window=scipy.signal.get_window('hann', 128), noverlap=64)[0][:64]"
     },
@@ -358,7 +358,7 @@
       ],
       "tolerance": {
         "relative": 1e-10,
-        "reason": "measured at most 9.2e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+        "reason": "measured at most 9.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
       "call": "matplotlib.mlab.cohere(x[:len(x) // 2], x[len(x) // 2:], NFFT=32, Fs=1.0, detrend=matplotlib.mlab.detrend_mean, window=scipy.signal.get_window('hann', 32), noverlap=16)[0][:16]"
     },
@@ -436,7 +436,7 @@
       ],
       "tolerance": {
         "relative": 1e-10,
-        "reason": "measured at most 9.2e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+        "reason": "measured at most 9.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
       "call": "matplotlib.mlab.cohere(x[:len(x) // 2], x[len(x) // 2:], NFFT=128, Fs=1.0, detrend=matplotlib.mlab.detrend_mean, window=scipy.signal.get_window('hann', 128), noverlap=64)[0][:64]"
     },
@@ -466,7 +466,7 @@
       ],
       "tolerance": {
         "relative": 1e-10,
-        "reason": "measured at most 9.2e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+        "reason": "measured at most 9.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
       "call": "matplotlib.mlab.cohere(x[:len(x) // 2], x[len(x) // 2:], NFFT=32, Fs=1.0, detrend=matplotlib.mlab.detrend_mean, window=scipy.signal.get_window('hann', 32), noverlap=16)[0][:16]"
     },
@@ -544,7 +544,7 @@
       ],
       "tolerance": {
         "relative": 1e-10,
-        "reason": "measured at most 9.2e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+        "reason": "measured at most 9.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
       "call": "matplotlib.mlab.cohere(x[:len(x) // 2], x[len(x) // 2:], NFFT=128, Fs=1.0, detrend=matplotlib.mlab.detrend_mean, window=scipy.signal.get_window('hann', 128), noverlap=64)[0][:64]"
     },
@@ -574,7 +574,7 @@
       ],
       "tolerance": {
         "relative": 1e-10,
-        "reason": "measured at most 9.2e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+        "reason": "measured at most 9.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
       "call": "matplotlib.mlab.cohere(x[:len(x) // 2], x[len(x) // 2:], NFFT=32, Fs=1.0, detrend=matplotlib.mlab.detrend_mean, window=scipy.signal.get_window('hann', 32), noverlap=16)[0][:16]"
     },
@@ -652,7 +652,7 @@
       ],
       "tolerance": {
         "relative": 1e-10,
-        "reason": "measured at most 9.2e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
+        "reason": "measured at most 9.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over segments are near the roundings of the transform, which another implementation makes in another order"
       },
       "call": "matplotlib.mlab.cohere(x[:len(x) // 2], x[len(x) // 2:], NFFT=128, Fs=1.0, detrend=matplotlib.mlab.detrend_mean, window=scipy.signal.get_window('hann', 128), noverlap=64)[0][:64]"
     },

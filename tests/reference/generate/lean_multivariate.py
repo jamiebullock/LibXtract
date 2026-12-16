@@ -48,7 +48,8 @@ that is the product of those roots. The second has six rows in decimal.
 import math
 from fractions import Fraction
 
-from certificates import DECIDE, ROUNDING, UNLIMITED, Carried, Certificates, is_double, stated_signed_roots
+from certificates import DECIDE, ROUNDING, UNLIMITED, Carried, Certificates, is_double, mean_in_two_parts
+from certificates import stated_signed_roots
 from lean_series import (
     CONSTANT,
     CORRELATIONS,
@@ -119,25 +120,22 @@ def roundings_of(carried):
 def covariance_matrix(out, series, xs, count, **form):
     """Adds the record of the covariances of the `count` series of the
     stored series, and returns whether the library's operations are exact.
-    The library takes the mean of a series as its first value and the sum
-    of the differences of the others from it over the count, adds the
-    products of the differences of two series from their means in order,
-    and divides the sum by the count less one."""
+    The library takes the mean of a series in two parts, adds the products
+    of the differences of two series from their means in order, and divides
+    the sum by the count less one."""
     length = len(xs) // count
     each = [xs[i * length : (i + 1) * length] for i in range(count)]
-    means = []
+    differences = []
     for one in each:
-        offset = Carried(0)
-        for x in one[1:]:
-            offset = offset + (Carried(x) - one[0])
-        means.append(one[0] + offset / length)
-    assert [mean.exact for mean in means] == [sum(one) / length for one in each]
+        mean, rest = mean_in_two_parts([Carried(x) for x in one])
+        differences.append([(Carried(x) - mean) - rest for x in one])
+    assert all(sum(difference.exact for difference in one) == 0 for one in differences)
     upper = {}
     for i in range(count):
         for j in range(i, count):
             total = Carried(0)
-            for a, b in zip(each[i], each[j]):
-                total = total + (a - means[i]) * (b - means[j])
+            for a, b in zip(differences[i], differences[j]):
+                total = total + a * b
             upper[i, j] = total / (length - 1)
     carried = [upper[min(i, j), max(i, j)] for i in range(count) for j in range(count)]
     roundings = roundings_of(carried)

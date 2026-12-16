@@ -220770,7 +220770,7 @@
       ],
       "tolerance": {
         "relative": 1e-14,
-        "reason": "measured at most 7.8e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
+        "reason": "measured at most 7.4e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
       },
       "call": "c = mscohere(x(1:end / 2), x(end / 2 + 1:end), hann(32, 'periodic'), 16, 32); c(1:16), x a series whose blocks of 16 values each have a mean within rounding of 0"
     },
@@ -220848,7 +220848,7 @@
       ],
       "tolerance": {
         "relative": 1e-14,
-        "reason": "measured at most 7.8e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
+        "reason": "measured at most 7.4e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
       },
       "call": "c = mscohere(x(1:end / 2), x(end / 2 + 1:end), hann(128, 'periodic'), 64, 128); c(1:64), x a series whose blocks of 64 values each have a mean within rounding of 0"
     },
@@ -221924,7 +221924,7 @@
       ],
       "tolerance": {
         "relative": 1e-14,
-        "reason": "measured at most 7.8e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
+        "reason": "measured at most 7.4e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
       },
       "call": "c = mscohere(x(1:end / 2), x(end / 2 + 1:end), hann(32, 'periodic'), 16, 32); c(1:16), x a series whose blocks of 16 values each have a mean within rounding of 0"
     },
@@ -222002,7 +222002,7 @@
       ],
       "tolerance": {
         "relative": 1e-14,
-        "reason": "measured at most 7.8e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
+        "reason": "measured at most 7.4e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
       },
       "call": "c = mscohere(x(1:end / 2), x(end / 2 + 1:end), hann(128, 'periodic'), 64, 128); c(1:64), x a series whose blocks of 64 values each have a mean within rounding of 0"
     },
@@ -223078,7 +223078,7 @@
       ],
       "tolerance": {
         "relative": 1e-14,
-        "reason": "measured at most 7.8e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
+        "reason": "measured at most 7.4e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
       },
       "call": "c = mscohere(x(1:end / 2), x(end / 2 + 1:end), hann(32, 'periodic'), 16, 32); c(1:16), x a series whose blocks of 16 values each have a mean within rounding of 0"
     },
@@ -223156,7 +223156,7 @@
       ],
       "tolerance": {
         "relative": 1e-14,
-        "reason": "measured at most 7.8e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
+        "reason": "measured at most 7.4e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
       },
       "call": "c = mscohere(x(1:end / 2), x(end / 2 + 1:end), hann(128, 'periodic'), 64, 128); c(1:64), x a series whose blocks of 64 values each have a mean within rounding of 0"
     },
@@ -224232,7 +224232,7 @@
       ],
       "tolerance": {
         "relative": 1e-14,
-        "reason": "measured at most 7.8e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
+        "reason": "measured at most 7.4e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
       },
       "call": "c = mscohere(x(1:end / 2), x(end / 2 + 1:end), hann(32, 'periodic'), 16, 32); c(1:16), x a series whose blocks of 16 values each have a mean within rounding of 0"
     },
@@ -224310,7 +224310,7 @@
       ],
       "tolerance": {
         "relative": 1e-14,
-        "reason": "measured at most 7.8e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
+        "reason": "measured at most 7.4e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
       },
       "call": "c = mscohere(x(1:end / 2), x(end / 2 + 1:end), hann(128, 'periodic'), 64, 128); c(1:64), x a series whose blocks of 64 values each have a mean within rounding of 0"
     },
@@ -225386,7 +225386,7 @@
       ],
       "tolerance": {
         "relative": 1e-14,
-        "reason": "measured at most 7.8e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
+        "reason": "measured at most 7.4e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
       },
       "call": "c = mscohere(x(1:end / 2), x(end / 2 + 1:end), hann(32, 'periodic'), 16, 32); c(1:16), x a series whose blocks of 16 values each have a mean within rounding of 0"
     },
@@ -225464,7 +225464,7 @@
       ],
       "tolerance": {
         "relative": 1e-14,
-        "reason": "measured at most 7.8e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
+        "reason": "measured at most 7.4e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
       },
       "call": "c = mscohere(x(1:end / 2), x(end / 2 + 1:end), hann(128, 'periodic'), 64, 128); c(1:64), x a series whose blocks of 64 values each have a mean within rounding of 0"
     },
@@ -226540,7 +226540,7 @@
       ],
       "tolerance": {
         "relative": 1e-14,
-        "reason": "measured at most 7.8e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
+        "reason": "measured at most 7.4e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
       },
       "call": "c = mscohere(x(1:end / 2), x(end / 2 + 1:end), hann(32, 'periodic'), 16, 32); c(1:16), x a series whose blocks of 16 values each have a mean within rounding of 0"
     },
@@ -226618,7 +226618,7 @@
       ],
       "tolerance": {
         "relative": 1e-14,
-        "reason": "measured at most 7.8e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
+        "reason": "measured at most 7.4e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
       },
       "call": "c = mscohere(x(1:end / 2), x(end / 2 + 1:end), hann(128, 'periodic'), 64, 128); c(1:64), x a series whose blocks of 64 values each have a mean within rounding of 0"
     },

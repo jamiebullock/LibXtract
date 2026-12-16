@@ -140,6 +140,40 @@ UTEST(normalised_cross_correlation, of_a_constant_series_whose_sum_is_inexact_ha
         ASSERT_EQ(result[k], 0.0);
 }
 
+/* Each element is a whole number above 2^50, where a double holds quarters,
+ * and neither mean is a double: the first is 2^50 + 22 / 7. The deviations
+ * are those of the same series without the 2^50 */
+UTEST(normalised_cross_correlation, of_series_with_a_large_offset_is_that_of_their_deviations)
+{
+    const double deviations[] = {3.0, 1.0, 4.0, 1.0, 5.0, 2.0, 6.0, 2.0, 7.0, 1.0, 8.0, 2.0, 8.0, 3.0};
+    double offset[14];
+    double expected[13], result[13];
+    int n;
+
+    for (n = 0; n < 14; n++)
+        offset[n] = 0x1p50 + deviations[n];
+
+    ASSERT_EQ(xtract_normalised_cross_correlation(NULL, deviations, 14, NULL, expected), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_normalised_cross_correlation(NULL, offset, 14, NULL, result), XTRACT_SUCCESS);
+    for (n = 0; n < 13; n++)
+        CHECK_NEAR(result[n], expected[n], 8 * DBL_EPSILON);
+}
+
+UTEST(pearson_correlation, of_series_with_a_large_offset_is_that_of_their_deviations)
+{
+    const double deviations[] = {3.0, 1.0, 4.0, 1.0, 5.0, 2.0, 6.0, 2.0, 7.0, 1.0, 8.0, 2.0, 8.0, 3.0};
+    double offset[14];
+    double expected = -2.0, result = -2.0;
+    int n;
+
+    for (n = 0; n < 14; n++)
+        offset[n] = 0x1p50 + deviations[n];
+
+    ASSERT_EQ(xtract_pearson_correlation(NULL, deviations, 14, NULL, &expected), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_pearson_correlation(NULL, offset, 14, NULL, &result), XTRACT_SUCCESS);
+    CHECK_NEAR(result, expected, 8 * DBL_EPSILON);
+}
+
 UTEST(cross_correlation, both_reject_an_odd_or_short_input)
 {
     double data[] = {1.0, 2.0, 3.0, 4.0};
@@ -432,6 +466,36 @@ UTEST(covariance_matrix, does_not_change_when_1e12_is_added_to_a_series)
     ASSERT_EQ(xtract_covariance_matrix(NULL, data, 8, &channels, shifted), XTRACT_SUCCESS);
     for (n = 0; n < 4; n++)
         CHECK_REL(shifted[n], result[n], EPSILON);
+}
+
+/* The series are whole numbers above 2^50, 2^51 and 2^52, and no mean is a
+ * double: each has its own part that its rounding lost. The result has one
+ * element more than the matrix, which the call leaves as it was */
+UTEST(covariance_matrix, of_series_with_large_offsets_is_that_of_their_deviations)
+{
+    const double deviations[] = {3.0, 1.0, 4.0, 1.0, 5.0, 9.0, 2.0, 6.0, 5.0, 3.0, 2.0, 7.0, 1.0, 8.0, 3.0};
+    const double offsets[] = {0x1p50, 0x1p51, 0x1p52};
+    double offset[15];
+    double expected[9], result[10];
+    ptrdiff_t channels;
+    int n;
+
+    for (n = 0; n < 15; n++)
+        offset[n] = offsets[n / 5] + deviations[n];
+
+    for (channels = 1; channels <= 3; channels += 2)
+    {
+        const int values = channels == 1 ? 5 : 15;
+        const int cells = (int)(channels * channels);
+
+        for (n = 0; n < 10; n++)
+            result[n] = 0x1p80;
+        ASSERT_EQ(xtract_covariance_matrix(NULL, deviations, values, &channels, expected), XTRACT_SUCCESS);
+        ASSERT_EQ(xtract_covariance_matrix(NULL, offset, values, &channels, result), XTRACT_SUCCESS);
+        for (n = 0; n < cells; n++)
+            CHECK_REL(result[n], expected[n], 8 * DBL_EPSILON);
+        ASSERT_EQ(result[cells], 0x1p80);
+    }
 }
 
 UTEST(covariance_matrix, diagonal_matches_variance)

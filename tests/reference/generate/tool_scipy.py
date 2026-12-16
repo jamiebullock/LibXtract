@@ -34,7 +34,7 @@ WINDOWS = [
 ]
 SEGMENT_LENGTHS = [32, 128]
 COHERENCE = 1e-10
-COHERENCE_REASON = ("measured at most 6.0e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over "
+COHERENCE_REASON = ("measured at most 8.1e-11 on macOS and on Linux: in the bins where the sines leave only leakage, the sums over "
                     "segments are near the roundings of the transform, which another implementation makes in "
                     "another order")
 OFFSET_CAUSE = ("SciPy subtracts the mean of each segment rounded to a double at the magnitude of the values, so every "
