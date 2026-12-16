@@ -1698,17 +1698,27 @@ UTEST(vector, spectrum_bin_0_of_data_whose_mean_is_no_double_is_the_double_neare
     xtract_context_delete(ctx);
 }
 
-UTEST(vector, spectrum_bin_0_is_the_mean_of_data_whose_sum_in_order_loses_an_element)
+UTEST(vector, spectrum_bin_0_is_the_double_nearest_the_mean_where_the_offsets_from_the_first_element_round_in_their_sum)
 {
-    const double lost_from_the_offsets[4] = {1.0, -1.0, 0x1p-60, 0.0};
-    const double lost_from_the_deviations[4] = {1.0, 0x1p-60, -1.0, 0.0};
+    const double data[8] = {0.75, 0.75, 1.5 + 0x1p-51, 1.5 + 0x1p-52, 1.5 + 0x1p-52, 1.5 + 0x1p-52, 0.75, 0.75};
+    double result[8];
+    xtract_context *ctx = xtract_context_new(8);
+
+    ASSERT_EQ(xtract_spectrum(ctx, data, 8, NULL, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 1.125 + 0x1p-52);
+    xtract_context_delete(ctx);
+}
+
+UTEST(vector, spectrum_of_data_with_an_element_that_taking_the_mean_off_would_round_is_that_of_the_data)
+{
+    const double data[4] = {0x1p56, 1.0, 0x1p56, 0.0};
     double result[4];
     xtract_context *ctx = xtract_context_new(4);
 
-    ASSERT_EQ(xtract_spectrum(ctx, lost_from_the_offsets, 4, NULL, result), XTRACT_SUCCESS);
-    ASSERT_EQ(result[0], 0x1p-62);
-    ASSERT_EQ(xtract_spectrum(ctx, lost_from_the_deviations, 4, NULL, result), XTRACT_SUCCESS);
-    ASSERT_EQ(result[0], 0x1p-62);
+    ASSERT_EQ(xtract_spectrum(ctx, data, 4, NULL, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 0x1p55);
+    ASSERT_EQ(result[1], 0.0);
+    ASSERT_EQ(result[2 + 1], -0.25);
     xtract_context_delete(ctx);
 }
 

@@ -28336,14 +28336,14 @@ static const double arguments_lean_failsafe_7[] = {44100};
 static const double expected_lean_failsafe_7[1] = {15019.0387546357};
 
 static const xttest_reference_record records_lean_failsafe[8] = {
-    {.feature = XTRACT_FAILSAFE_F0, .series = &series_wave_256_plus_2, .arguments = arguments_lean_failsafe_0, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_failsafe_0, .prefix_count = 1}, .tolerance = 3.4200000000000002e-14},
-    {.feature = XTRACT_FAILSAFE_F0, .series = &series_wave_256, .arguments = arguments_lean_failsafe_1, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_failsafe_1, .prefix_count = 1}, .tolerance = 4.4500000000000001e-15},
-    {.feature = XTRACT_FAILSAFE_F0, .series = &series_thirty_two_hundredths_of_period_24_6, .arguments = arguments_lean_failsafe_2, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_failsafe_2, .prefix_count = 1}, .tolerance = 2.7799999999999998e-15},
+    {.feature = XTRACT_FAILSAFE_F0, .series = &series_wave_256_plus_2, .arguments = arguments_lean_failsafe_0, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_failsafe_0, .prefix_count = 1}, .tolerance = 2.8900000000000002e-14},
+    {.feature = XTRACT_FAILSAFE_F0, .series = &series_wave_256, .arguments = arguments_lean_failsafe_1, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_failsafe_1, .prefix_count = 1}, .tolerance = 3.5600000000000003e-15},
+    {.feature = XTRACT_FAILSAFE_F0, .series = &series_thirty_two_hundredths_of_period_24_6, .arguments = arguments_lean_failsafe_2, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_failsafe_2, .prefix_count = 1}, .tolerance = 2.11e-15},
     {.feature = XTRACT_FAILSAFE_F0, .series = &series_thirty_two_hundredths_of_period_5_3, .arguments = arguments_lean_failsafe_3, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_failsafe_3, .prefix_count = 1}, .tolerance = 5.5599999999999996e-16},
-    {.feature = XTRACT_FAILSAFE_F0, .series = &series_wave_1024, .arguments = arguments_lean_failsafe_4, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_failsafe_4, .prefix_count = 1}, .tolerance = 5.6700000000000002e-15},
-    {.feature = XTRACT_FAILSAFE_F0, .series = &series_wave_256_plus_2_times_65536, .arguments = arguments_lean_failsafe_5, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_failsafe_5, .prefix_count = 1}, .tolerance = 3.4200000000000002e-14},
-    {.feature = XTRACT_FAILSAFE_F0, .series = &series_wave_256_plus_2_over_65536, .arguments = arguments_lean_failsafe_6, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_failsafe_6, .prefix_count = 1}, .tolerance = 3.4200000000000002e-14},
-    {.feature = XTRACT_FAILSAFE_F0, .series = &series_thirty_two_hundredths_with_a_peak_at_a_tenth_of_the_largest, .arguments = arguments_lean_failsafe_7, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_failsafe_7, .prefix_count = 1}, .tolerance = 3.6700000000000001e-15},
+    {.feature = XTRACT_FAILSAFE_F0, .series = &series_wave_1024, .arguments = arguments_lean_failsafe_4, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_failsafe_4, .prefix_count = 1}, .tolerance = 4.8900000000000002e-15},
+    {.feature = XTRACT_FAILSAFE_F0, .series = &series_wave_256_plus_2_times_65536, .arguments = arguments_lean_failsafe_5, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_failsafe_5, .prefix_count = 1}, .tolerance = 2.8900000000000002e-14},
+    {.feature = XTRACT_FAILSAFE_F0, .series = &series_wave_256_plus_2_over_65536, .arguments = arguments_lean_failsafe_6, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_failsafe_6, .prefix_count = 1}, .tolerance = 2.8900000000000002e-14},
+    {.feature = XTRACT_FAILSAFE_F0, .series = &series_thirty_two_hundredths_with_a_peak_at_a_tenth_of_the_largest, .arguments = arguments_lean_failsafe_7, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_failsafe_7, .prefix_count = 1}, .tolerance = 2.45e-15},
 };
 
 static const xttest_reference_source source_lean_failsafe = {.id = "lean_failsafe", .name = "Theorems about the definitions of the fundamental frequency of a series, with a spectral fallback, checked by Lean", .level = 3, .record_count = 8, .records = records_lean_failsafe};
@@ -28786,14 +28786,14 @@ static const double expected_lean_fourier_8[256] = {
     0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
 
 static const xttest_reference_record records_lean_fourier[9] = {
-    {.feature = XTRACT_SPECTRUM, .series = &series_positive_256_seed_8, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_fourier_0, .prefix_count = 256}, .tolerance = 2.45e-15},
-    {.feature = XTRACT_SPECTRUM, .series = &series_signed_256_seed_9, .arguments = NULL, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_fourier_1, .prefix_count = 256}, .tolerance = 2.6999999999999999e-14},
-    {.feature = XTRACT_SPECTRUM, .series = &series_two_values, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_fourier_2, .prefix_count = 2}, .tolerance = 6.6699999999999999e-16},
-    {.feature = XTRACT_SPECTRUM, .series = &series_eight_quarters_for_the_transform, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_fourier_3, .prefix_count = 8}, .tolerance = 2.3400000000000002e-15},
-    {.feature = XTRACT_SPECTRUM, .series = &series_thirty_two_hundredths_for_the_transform, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_fourier_4, .prefix_count = 32}, .tolerance = 5.78e-15},
-    {.feature = XTRACT_SPECTRUM, .series = &series_positive_1024_seed_1, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_fourier_5, .prefix_count = 1024}, .tolerance = 3.4500000000000001e-15},
-    {.feature = XTRACT_SPECTRUM, .series = &series_positive_256_seed_8_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .base = &records_lean_fourier[0], .times = 65536.0, .tolerance = 2.45e-15},
-    {.feature = XTRACT_SPECTRUM, .series = &series_positive_256_seed_8_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .base = &records_lean_fourier[0], .times = 1.52587890625e-05, .tolerance = 2.45e-15},
+    {.feature = XTRACT_SPECTRUM, .series = &series_positive_256_seed_8, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_fourier_0, .prefix_count = 256}, .tolerance = 2.2299999999999999e-15},
+    {.feature = XTRACT_SPECTRUM, .series = &series_signed_256_seed_9, .arguments = NULL, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_fourier_1, .prefix_count = 256}, .tolerance = 2.3599999999999999e-14},
+    {.feature = XTRACT_SPECTRUM, .series = &series_two_values, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_fourier_2, .prefix_count = 2}, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_SPECTRUM, .series = &series_eight_quarters_for_the_transform, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_fourier_3, .prefix_count = 8}, .tolerance = 1.8899999999999999e-15},
+    {.feature = XTRACT_SPECTRUM, .series = &series_thirty_two_hundredths_for_the_transform, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_fourier_4, .prefix_count = 32}, .tolerance = 4.8900000000000002e-15},
+    {.feature = XTRACT_SPECTRUM, .series = &series_positive_1024_seed_1, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_fourier_5, .prefix_count = 1024}, .tolerance = 3.11e-15},
+    {.feature = XTRACT_SPECTRUM, .series = &series_positive_256_seed_8_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .base = &records_lean_fourier[0], .times = 65536.0, .tolerance = 2.2299999999999999e-15},
+    {.feature = XTRACT_SPECTRUM, .series = &series_positive_256_seed_8_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .base = &records_lean_fourier[0], .times = 1.52587890625e-05, .tolerance = 2.2299999999999999e-15},
     {.feature = XTRACT_SPECTRUM, .series = &series_constant_256, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_fourier_8, .prefix_count = 256}, .tolerance = 2.2300000000000002e-16},
 };
 

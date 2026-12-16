@@ -403,8 +403,8 @@ def main():
     def reason(roundings):
         return REASON.format(
             roundings=roundings,
-            operations="the mean in two parts, the transform of the differences from it, the scaling by 1/N and "
-            "the mean added to bin 0",
+            operations="the transform and the scaling by 1/N, with the mean taken off the elements and added to "
+            "bin 0 where each of those subtractions is exact",
             longest=longest,
         )
 

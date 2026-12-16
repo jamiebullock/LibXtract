@@ -305,28 +305,38 @@ static void mean_in_two_parts(const carried *series, const int count, carried *m
     *rest = differences / count;
 }
 
+/* Whether a - b is a double, as lost_by_difference() of src/vector.c finds */
+static bool difference_is_exact(const double a, const double b)
+{
+    const double difference = a - b;
+    const double part = difference - a;
+
+    return (a - (difference - part)) - (b + part) == 0.0;
+}
+
 /* xtract_spectrum() of src/vector.c */
 static std::vector<carried> spectrum(tables &t, const std::vector<carried> &data)
 {
     const int N = (int)data.size();
     const int M = N / 2;
-    std::vector<carried> fft((size_t)N);
+    std::vector<carried> fft(data);
     std::vector<carried> result((size_t)N);
     carried scale, mean, rest;
+    bool centred = true;
     int n;
 
     if (N < 2 || (N & (N - 1)) != 0)
         fail("spectrum takes a power of two of at least 2 values");
     scale = 1.0 / carried((double)N);
 
-    /* A number taken off every element is in bin 0 alone, and is added to
-     * bin 0 again, whatever number it is. So both parts of the mean are taken
-     * as the doubles that the library computes, exact numbers, and their
-     * rounding moves no bin */
+    /* The library takes the mean off every element where each subtraction
+     * is exact, and those differences carry only what their elements carry */
     mean_in_two_parts(data.data(), N, &mean, &rest);
-    rest = carried(rest.value);
     for (n = 0; n < N; n++)
-        fft[n] = (data[n] - mean) - rest;
+        centred = centred && difference_is_exact(data[n].value, mean.value);
+    if (centred)
+        for (n = 0; n < N; n++)
+            fft[n] = carried(data[n].value - mean.value, data[n].bound);
     transform(t, N, 1, fft.data());
 
     for (n = 0; n < M; n++)
@@ -336,7 +346,8 @@ static std::vector<carried> spectrum(tables &t, const std::vector<carried> &data
         result[n] = real * scale;
         result[M + n] = imag * scale;
     }
-    result[0] = mean + (rest + result[0]);
+    if (centred)
+        result[0] = mean + result[0];
     return result;
 }
 

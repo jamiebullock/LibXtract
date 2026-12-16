@@ -270,8 +270,8 @@
         0.09059181289378829
       ],
       "tolerance": {
-        "relative": 2.45e-15,
-        "reason": "22 roundings, each within 2^-53 relatively: at most 21 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the mean in two parts, the transform of the differences from it, the scaling by 1/N and the mean added to bin 0, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+        "relative": 2.23e-15,
+        "reason": "20 roundings, each within 2^-53 relatively: at most 19 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the transform and the scaling by 1/N, with the mean taken off the elements and added to bin 0 where each of those subtractions is exact, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectrum_positive_256_seed_8"
     },
@@ -538,8 +538,8 @@
         0.08736207534648399
       ],
       "tolerance": {
-        "relative": 2.7e-14,
-        "reason": "243 roundings, each within 2^-53 relatively: at most 242 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the mean in two parts, the transform of the differences from it, the scaling by 1/N and the mean added to bin 0, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+        "relative": 2.36e-14,
+        "reason": "212 roundings, each within 2^-53 relatively: at most 211 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the transform and the scaling by 1/N, with the mean taken off the elements and added to bin 0 where each of those subtractions is exact, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectrum_signed_256_seed_9"
     },
@@ -552,8 +552,8 @@
         0.0
       ],
       "tolerance": {
-        "relative": 6.67e-16,
-        "reason": "6 roundings, each within 2^-53 relatively: at most 6 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the mean in two parts, the transform of the differences from it, the scaling by 1/N and the mean added to bin 0, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); the expected value is exact"
+        "relative": 2.23e-16,
+        "reason": "2 roundings, each within 2^-53 relatively: at most 2 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the transform and the scaling by 1/N, with the mean taken off the elements and added to bin 0 where each of those subtractions is exact, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.spectrum_two_values"
     },
@@ -572,8 +572,8 @@
         -0.45645630368119416
       ],
       "tolerance": {
-        "relative": 2.34e-15,
-        "reason": "21 roundings, each within 2^-53 relatively: at most 20 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the mean in two parts, the transform of the differences from it, the scaling by 1/N and the mean added to bin 0, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+        "relative": 1.89e-15,
+        "reason": "17 roundings, each within 2^-53 relatively: at most 16 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the transform and the scaling by 1/N, with the mean taken off the elements and added to bin 0 where each of those subtractions is exact, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectrum_eight_quarters_for_the_transform"
     },
@@ -616,8 +616,8 @@
         -0.06333195640147536
       ],
       "tolerance": {
-        "relative": 5.78e-15,
-        "reason": "52 roundings, each within 2^-53 relatively: at most 51 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the mean in two parts, the transform of the differences from it, the scaling by 1/N and the mean added to bin 0, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+        "relative": 4.89e-15,
+        "reason": "44 roundings, each within 2^-53 relatively: at most 43 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the transform and the scaling by 1/N, with the mean taken off the elements and added to bin 0 where each of those subtractions is exact, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectrum_thirty_two_hundredths_for_the_transform"
     },
@@ -1652,8 +1652,8 @@
         -0.010710835747037796
       ],
       "tolerance": {
-        "relative": 3.45e-15,
-        "reason": "31 roundings, each within 2^-53 relatively: at most 30 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the mean in two parts, the transform of the differences from it, the scaling by 1/N and the mean added to bin 0, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+        "relative": 3.11e-15,
+        "reason": "28 roundings, each within 2^-53 relatively: at most 27 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the transform and the scaling by 1/N, with the mean taken off the elements and added to bin 0 where each of those subtractions is exact, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectrum_positive_1024_seed_1"
     },
@@ -1665,8 +1665,8 @@
         "times": 65536.0
       },
       "tolerance": {
-        "relative": 2.45e-15,
-        "reason": "22 roundings, each within 2^-53 relatively: at most 21 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the mean in two parts, the transform of the differences from it, the scaling by 1/N and the mean added to bin 0, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+        "relative": 2.23e-15,
+        "reason": "20 roundings, each within 2^-53 relatively: at most 19 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the transform and the scaling by 1/N, with the mean taken off the elements and added to bin 0 where each of those subtractions is exact, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectrum_positive_256_seed_8_times_65536"
     },
@@ -1678,8 +1678,8 @@
         "times": 1.52587890625e-05
       },
       "tolerance": {
-        "relative": 2.45e-15,
-        "reason": "22 roundings, each within 2^-53 relatively: at most 21 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the mean in two parts, the transform of the differences from it, the scaling by 1/N and the mean added to bin 0, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+        "relative": 2.23e-15,
+        "reason": "20 roundings, each within 2^-53 relatively: at most 19 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the transform and the scaling by 1/N, with the mean taken off the elements and added to bin 0 where each of those subtractions is exact, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectrum_positive_256_seed_8_over_65536"
     },
@@ -1947,7 +1947,7 @@
       ],
       "tolerance": {
         "relative": 2.23e-16,
-        "reason": "2 roundings, each within 2^-53 relatively: at most 2 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the mean in two parts, the transform of the differences from it, the scaling by 1/N and the mean added to bin 0, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); the expected value is exact"
+        "reason": "2 roundings, each within 2^-53 relatively: at most 2 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the transform and the scaling by 1/N, with the mean taken off the elements and added to bin 0 where each of those subtractions is exact, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.spectrum_constant_256"
     }

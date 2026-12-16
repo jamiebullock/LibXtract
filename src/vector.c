@@ -29,11 +29,21 @@ static void transform_bin(const double *fft, const ptrdiff_t n, double *real, do
     *imag = n == 0 ? 0.0 : -fft[n * 2 + 1];
 }
 
+/* The part of a - b that the double nearest it, difference, does not hold:
+ * 0 when the subtraction is exact */
+static double lost_by_difference(const double a, const double b, const double difference)
+{
+    const double part = difference - a;
+
+    return (a - (difference - part)) - (b + part);
+}
+
 int xtract_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     double scale;
     double real, imag;
     double mean, rest;
+    int centred = 1;
     ptrdiff_t n;
     const ptrdiff_t M = N >> 1;
     double *fft;
@@ -46,12 +56,19 @@ int xtract_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, 
     if (fft == NULL)
         return XTRACT_BAD_STATE;
 
-    /* The mean of the data is in bin 0 alone, so the transform is taken of
-     * the deviations from it, and each other bin rounds at the size of the
-     * deviations */
+    /* The mean of the data is in bin 0 alone. Where taking it off every
+     * element is exact, the transform is taken of those differences, and each
+     * other bin rounds at their size. An element that would lose digits to
+     * the subtraction leaves the transform to the data as they are */
     xtract_mean_in_two_parts(data, N, &mean, &rest);
     for (n = 0; n < N; n++)
-        fft[n] = (data[n] - mean) - rest;
+    {
+        fft[n] = data[n] - mean;
+        if (lost_by_difference(data[n], mean, fft[n]) != 0.0)
+            centred = 0;
+    }
+    if (!centred)
+        memcpy(fft, data, N * sizeof(double));
     xtract_transform(ctx, N, 1, fft);
 
     for (n = 0; n < M; ++n)
@@ -60,7 +77,8 @@ int xtract_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, 
         result[n] = real * scale;
         result[M + n] = imag * scale;
     }
-    result[0] = mean + (rest + result[0]);
+    if (centred)
+        result[0] = mean + result[0];
 
     xtract_scratch_return(ctx, fft, (size_t)N);
 
