@@ -401,7 +401,12 @@ def main():
         return f"spectrum ({series}.map (↑) : List ℝ)"
 
     def reason(roundings):
-        return REASON.format(roundings=roundings, operations="the transform and the scaling by 1/N", longest=longest)
+        return REASON.format(
+            roundings=roundings,
+            operations="the mean in two parts, the transform of the differences from it, the scaling by 1/N and "
+            "the mean added to bin 0",
+            longest=longest,
+        )
 
     for series, varies in SPECTRA.items():
         xs = doubles[series]
@@ -543,7 +548,7 @@ def main():
                 roundings,
                 REASON.format(
                     roundings=roundings,
-                    operations="the transform, the magnitudes, the comparisons that find the peaks and the vertex "
+                    operations="the spectrum, the magnitudes, the comparisons that find the peaks and the vertex "
                     "of each, after the comparisons of f0, which finds no period",
                     longest=longest,
                 ),

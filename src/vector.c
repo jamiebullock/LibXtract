@@ -17,6 +17,7 @@
 #include "xtract_dct_private.h"
 #include "xtract_filterbank_private.h"
 #include "xtract_macros_private.h"
+#include "xtract_mean_private.h"
 #include "xtract_sort_private.h"
 
 /* rdft leaves DC in fft[0], the Nyquist bin in fft[1] and bin n in the pair
@@ -32,6 +33,7 @@ int xtract_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, 
 {
     double scale;
     double real, imag;
+    double mean, rest;
     ptrdiff_t n;
     const ptrdiff_t M = N >> 1;
     double *fft;
@@ -44,7 +46,12 @@ int xtract_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, 
     if (fft == NULL)
         return XTRACT_BAD_STATE;
 
-    memcpy(fft, data, N * sizeof(double));
+    /* The mean of the data is in bin 0 alone, so the transform is taken of
+     * the deviations from it, and each other bin rounds at the size of the
+     * deviations */
+    xtract_mean_in_two_parts(data, N, &mean, &rest);
+    for (n = 0; n < N; n++)
+        fft[n] = (data[n] - mean) - rest;
     xtract_transform(ctx, N, 1, fft);
 
     for (n = 0; n < M; ++n)
@@ -53,6 +60,7 @@ int xtract_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, 
         result[n] = real * scale;
         result[M + n] = imag * scale;
     }
+    result[0] = mean + (rest + result[0]);
 
     xtract_scratch_return(ctx, fft, (size_t)N);
 
