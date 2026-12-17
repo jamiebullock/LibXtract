@@ -388,13 +388,16 @@ int xtract_cooccurrence_contrast(xtract_context *ctx, const double *data, const 
 
 int xtract_cooccurrence_correlation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    double total, mean_i = 0.0, mean_j = 0.0, spread_i = 0.0, spread_j = 0.0, products = 0.0;
+    double total, smallest, level, shift_i = 0.0, shift_j = 0.0, rest_i = 0.0, rest_j = 0.0;
+    double spread_i = 0.0, spread_j = 0.0, products = 0.0;
     double correlation = 0.0;
+    double of_i[4], of_j[4];
     const ptrdiff_t rows = cooccurrence_rows(data, N, &total);
+    const double middle = (double)(rows - 1) / 2.0;
     int status = XTRACT_NO_RESULT;
     ptrdiff_t first_i = -1, first_j = -1;
     int several_i = 0, several_j = 0;
-    ptrdiff_t i, j, n = 0;
+    ptrdiff_t i, j, n;
 
     (void)argv;
     *result = 0.0;
@@ -403,14 +406,27 @@ int xtract_cooccurrence_correlation(xtract_context *ctx, const double *data, con
     if (!(total > 0.0))
         return XTRACT_NO_RESULT;
 
+    /* Each share is taken as the share of the smallest value, which every
+     * element has, and an offset from it. That level's part of each sum is
+     * the level times sums over the rows and columns alone, which
+     * lattice_sums() gives without adding them up. Only the offsets are
+     * summed, and the sum of products, which is near 0 for the level, then
+     * rounds at the size of the offsets. The offset is taken before the
+     * division, which would round each share at the size of the level */
+    smallest = data[0];
+    for (n = 1; n < rows * rows; n++)
+        smallest = fmin(smallest, data[n]);
+    level = smallest / total;
+
+    n = 0;
     for (i = 0; i < rows; i++)
     {
         for (j = 0; j < rows; j++, n++)
         {
-            const double p = data[n] / total;
+            const double offset = (data[n] - smallest) / total;
 
-            mean_i += p * i;
-            mean_j += p * j;
+            shift_i += offset * (i - middle);
+            shift_j += offset * (j - middle);
             if (data[n] != 0.0)
             {
                 if (first_i < 0)
@@ -423,18 +439,48 @@ int xtract_cooccurrence_correlation(xtract_context *ctx, const double *data, con
             }
         }
     }
+    /* The shares times their distances from the mean row add up to 0. About
+     * the mean as first found they add up to what its rounding lost, which
+     * is the second part of the mean. A row less the first part, less the
+     * second, is then its distance from the mean, rounded at the size of
+     * that distance: a matrix with nearly all of its total in one row has a
+     * mean that close to the row. The columns are the same */
+    lattice_sums(rows, shift_i, of_i);
+    lattice_sums(rows, shift_j, of_j);
     n = 0;
     for (i = 0; i < rows; i++)
     {
         for (j = 0; j < rows; j++, n++)
         {
-            const double p = data[n] / total;
+            const double offset = (data[n] - smallest) / total;
 
-            spread_i += p * (i - mean_i) * (i - mean_i);
-            spread_j += p * (j - mean_j) * (j - mean_j);
-            products += p * (i - mean_i) * (j - mean_j);
+            rest_i += offset * ((i - middle) - shift_i);
+            rest_j += offset * ((j - middle) - shift_j);
         }
     }
+    rest_i += level * of_i[1] * of_j[0];
+    rest_j += level * of_i[0] * of_j[1];
+
+    n = 0;
+    for (i = 0; i < rows; i++)
+    {
+        for (j = 0; j < rows; j++, n++)
+        {
+            const double offset = (data[n] - smallest) / total;
+            const double from_i = ((i - middle) - shift_i) - rest_i;
+            const double from_j = ((j - middle) - shift_j) - rest_j;
+
+            spread_i += offset * from_i * from_i;
+            spread_j += offset * from_j * from_j;
+            products += offset * from_i * from_j;
+        }
+    }
+    lattice_sums(rows, shift_i + rest_i, of_i);
+    lattice_sums(rows, shift_j + rest_j, of_j);
+    spread_i += level * of_i[2] * of_j[0];
+    spread_j += level * of_i[0] * of_j[2];
+    products += level * of_i[1] * of_j[1];
+
     /* Whether each side of the pairs is at more than one level is taken from
      * which rows and columns have a value, since a mean that rounding moves
      * off its only level gives that level a spread */

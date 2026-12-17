@@ -43,7 +43,8 @@ order alone.
 import math
 from fractions import Fraction
 
-from certificates import DECIDE, ROUNDING, UNLIMITED, Carried, Certificates, cast, half_unit, lean, nearest_root
+from certificates import DECIDE, ROUNDING, UNLIMITED, Carried, Certificates, cast, coarser, half_unit, lean
+from certificates import nearest_root
 from lean_series import CONSTANT, GRID_LEVELS, LARGE, LARGE_LEVELS_GRID, LEVELS_GRID, ONE_VALUE, POSITIVE
 from lean_series import SERIES as SHARED
 
@@ -150,26 +151,87 @@ def cooccurrence_matrix(levels_of, width, levels, column_offset, row_offset, sym
     return [Fraction(count, pairs) for count in counts], pairs, cells
 
 
+def lattice_sums(count, shift):
+    """The library's sums over 0 to count - 1 of the powers 0 to 3 of the
+    distance from a centre that is `shift` from the middle, by its
+    operations in its order."""
+    numbers = Carried(count)
+    about_the_middle = numbers * (numbers * numbers - 1) / 12
+    return [
+        numbers,
+        -numbers * shift,
+        about_the_middle + numbers * shift * shift,
+        -3 * shift * about_the_middle - numbers * shift * shift * shift,
+    ]
+
+
+def about_the_mean(offsets, level, places, shift, rows, level_part):
+    """The distance of each place from the mean as the library takes it, and
+    the mean that it gives `lattice_sums`. The library's first part of the
+    mean is a double within the bound of `shift` of the mean, the second is
+    the sum of the offsets times the distances of their places from the
+    first, with the part of the level that `level_part` gives of the first,
+    and a distance is a place less the first, less the second. The second
+    part is exactly the mean less the first, whatever double the first is,
+    so the rounding of the first moves no distance: a distance is moved by
+    its own subtractions and by the operations of the second part."""
+    if shift.bound == 0:
+        first = [Carried(place) - shift for place in places]
+        rest = Carried(0)
+        for offset, distance in zip(offsets, first):
+            rest = rest + offset * distance
+        rest = rest + level_part(shift)
+        return [distance - rest for distance in first], shift + rest
+    # Each operation of the second part rounds a value no larger than the
+    # same operation on these magnitudes gives
+    spans = [abs(place - shift.exact) + shift.bound for place in places]
+    largest = abs(shift.exact) + shift.bound
+    rest = Carried(0)
+    for offset, span in zip(offsets, spans):
+        rest = rest + abs(offset) * Carried(span, ROUNDING * span)
+    of_rest = (rest + abs(level_part(Carried(largest, ROUNDING * largest)))).bound
+    distances = [
+        Carried(place - shift.exact, coarser(ROUNDING * span + of_rest + ROUNDING * (span + ROUNDING * span + of_rest)))
+        for place, span in zip(places, spans)
+    ]
+    return distances, Carried(shift.exact, coarser(of_rest + ROUNDING * (largest + of_rest)))
+
+
 def correlation_sums_as_the_library(values, rows):
     """The sum of the products of the shares about the mean row and the
     mean column, and the spread of the shares about each, by the library's
-    operations in its order."""
+    operations in its order: each share as the share of the smallest value
+    and an offset from it, each mean as the middle and two parts of a shift,
+    and the part of the smallest value in each sum from `lattice_sums`."""
     total = Carried(0)
     for value in values:
         total = total + value
-    mean_row = mean_column = Carried(0)
-    for index, value in enumerate(values):
-        share = value / total
-        mean_row = mean_row + share * (index // rows)
-        mean_column = mean_column + share * (index % rows)
+    smallest = min(values, key=lambda value: value.exact)
+    level = smallest / total
+    middle = Fraction(rows - 1, 2)
+    offsets = [(value - smallest) / total for value in values]
+    row_places = [index // rows - middle for index in range(len(values))]
+    column_places = [index % rows - middle for index in range(len(values))]
+    shift_row = shift_column = Carried(0)
+    for offset, row, column in zip(offsets, row_places, column_places):
+        shift_row = shift_row + offset * row
+        shift_column = shift_column + offset * column
+    from_rows, mean_row = about_the_mean(
+        offsets, level, row_places, shift_row, rows, lambda shift: level * lattice_sums(rows, shift)[1] * rows
+    )
+    from_columns, mean_column = about_the_mean(
+        offsets, level, column_places, shift_column, rows, lambda shift: level * rows * lattice_sums(rows, shift)[1]
+    )
     spread_row = spread_column = products = Carried(0)
-    for index, value in enumerate(values):
-        share = value / total
-        from_row = (index // rows) - mean_row
-        from_column = (index % rows) - mean_column
-        spread_row = spread_row + share * from_row * from_row
-        spread_column = spread_column + share * from_column * from_column
-        products = products + share * from_row * from_column
+    for offset, from_row, from_column in zip(offsets, from_rows, from_columns):
+        spread_row = spread_row + offset * from_row * from_row
+        spread_column = spread_column + offset * from_column * from_column
+        products = products + offset * from_row * from_column
+    of_rows = lattice_sums(rows, mean_row)
+    of_columns = lattice_sums(rows, mean_column)
+    spread_row = spread_row + level * of_rows[2] * of_columns[0]
+    spread_column = spread_column + level * of_rows[0] * of_columns[2]
+    products = products + level * of_rows[1] * of_columns[1]
     return products, spread_row, spread_column
 
 

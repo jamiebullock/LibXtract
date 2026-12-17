@@ -820,6 +820,80 @@ UTEST(cooccurrence_correlation, does_not_change_when_the_values_are_scaled_by_1e
     }
 }
 
+UTEST(cooccurrence_correlation, a_value_that_every_element_shares_leaves_the_correlation_its_digits)
+{
+    /* Three rows of three whole numbers from 1 to 9, each on 2^40. A matrix
+     * of 2^40 alone has a covariance of 0, and that of this one is the
+     * covariance of the whole numbers over a variance near 2/3. The expected
+     * value is the double nearest the exact correlation */
+    const double above[9] = {4.0, 6.0, 8.0, 2.0, 9.0, 7.0, 4.0, 2.0, 1.0};
+    double matrix[9], result = -2.0;
+    int n;
+
+    for (n = 0; n < 9; n++)
+        matrix[n] = 0x1p40 + above[n];
+    ASSERT_EQ(xtract_cooccurrence_correlation(NULL, matrix, 9, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, -1.0610771520633038e-12, EPSILON);
+}
+
+UTEST(cooccurrence_correlation, an_element_far_larger_than_the_others_leaves_the_correlation_its_digits)
+{
+    /* Three rows of three: 2^40, then 1 to 8. The expected value is the
+     * double nearest the exact correlation */
+    double matrix[9], result = -2.0;
+    int n;
+
+    matrix[0] = 0x1p40;
+    for (n = 1; n < 9; n++)
+        matrix[n] = n;
+    ASSERT_EQ(xtract_cooccurrence_correlation(NULL, matrix, 9, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 0.7216878364802306, EPSILON);
+}
+
+UTEST(cooccurrence_correlation, of_a_matrix_of_one_value_is_exactly_0)
+{
+    static double matrix[12 * 12];
+    double result;
+    ptrdiff_t rows, n;
+
+    for (rows = 2; rows <= 12; rows++)
+    {
+        for (n = 0; n < rows * rows; n++)
+            matrix[n] = 0.7;
+        result = -2.0;
+        ASSERT_EQ(xtract_cooccurrence_correlation(NULL, matrix, rows * rows, NULL, &result), XTRACT_SUCCESS);
+        ASSERT_EQ(result, 0.0);
+    }
+}
+
+UTEST(cooccurrence_correlation, a_matrix_with_nearly_all_of_its_total_in_one_element_keeps_its_correlation)
+{
+    /* Two rows of two with 2^60 in a corner, 1 beside it and below it and 0
+     * opposite it: the correlation is -1 / (2^60 + 1) */
+    const double in_the_first[] = {0x1p60, 1.0, 1.0, 0.0};
+    const double in_the_last[] = {0.0, 1.0, 1.0, 0x1p60};
+    double result = -2.0;
+
+    ASSERT_EQ(xtract_cooccurrence_correlation(NULL, in_the_first, 4, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, -0x1p-60, EPSILON);
+    result = -2.0;
+    ASSERT_EQ(xtract_cooccurrence_correlation(NULL, in_the_last, 4, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, -0x1p-60, EPSILON);
+}
+
+UTEST(cooccurrence_correlation, of_independent_sides_with_one_element_far_larger_than_the_others_is_near_0)
+{
+    /* Each element is the product of 2^30 or 1 for its row and 2^30 or 1 for
+     * its column, so the correlation is 0. The sum of products is the part
+     * of the three largest, near -2^-60, and the part of the smallest value,
+     * near 2^-60, over spreads near 2^-30 */
+    const double matrix[] = {0x1p60, 0x1p30, 0x1p30, 1.0};
+    double result = -2.0;
+
+    ASSERT_EQ(xtract_cooccurrence_correlation(NULL, matrix, 4, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_LT(fabs(result), 1e-20);
+}
+
 UTEST(cooccurrence_correlation, is_accurate_for_pairs_at_two_high_levels_with_a_small_share_at_the_lower)
 {
     /* Each side is at level 63 with a share near 1 and at level 62 with a
