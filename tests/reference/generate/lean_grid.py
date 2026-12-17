@@ -156,13 +156,36 @@ def central_as_the_library(values, width, zero):
     shift_x = first_x / total
     shift_y = first_y / total
     met += [len(values) * level, total, shift_x, shift_y]
+    rest_x = rest_y = zero
+    for y in range(height):
+        row = values[y * width : (y + 1) * width]
+        row_sum = row_x = zero
+        for x, value in enumerate(row):
+            offset = value - level
+            row_sum = row_sum + offset
+            row_x = row_x + ((x - middle_x) - shift_x) * offset
+            met += [(x - middle_x) - shift_x, ((x - middle_x) - shift_x) * offset, row_sum, row_x]
+        rest_x = rest_x + row_x
+        rest_y = rest_y + ((y - middle_y) - shift_y) * row_sum
+        met += [(y - middle_y) - shift_y, ((y - middle_y) - shift_y) * row_sum, rest_x, rest_y]
+    if level != 0:
+        of_columns = lattice_sums(width, shift_x, one, met)
+        of_rows = lattice_sums(height, shift_y, one, met)
+        met += [level * of_columns[1], level * of_columns[1] * of_rows[0], level * of_columns[0]]
+        met += [level * of_columns[0] * of_rows[1]]
+        rest_x = rest_x + level * of_columns[1] * of_rows[0]
+        rest_y = rest_y + level * of_columns[0] * of_rows[1]
+        met += [rest_x, rest_y]
+    rest_x = rest_x / total
+    rest_y = rest_y / total
+    met += [rest_x, rest_y]
     mu20 = mu11 = mu02 = mu30 = mu21 = mu12 = mu03 = zero
     for y in range(height):
-        dy = (y - middle_y) - shift_y
+        dy = ((y - middle_y) - shift_y) - rest_y
         row = values[y * width : (y + 1) * width]
         row_sum = row_x = row_xx = row_xxx = zero
         for x, value in enumerate(row):
-            dx = (x - middle_x) - shift_x
+            dx = ((x - middle_x) - shift_x) - rest_x
             offset = value - level
             row_sum = row_sum + offset
             row_x = row_x + dx * offset
@@ -182,8 +205,9 @@ def central_as_the_library(values, width, zero):
     centred = [mu20, mu11, mu02, mu30, mu21, mu12, mu03]
     if level == 0:
         return [total] + centred, met
-    of_columns = lattice_sums(width, shift_x, one, met)
-    of_rows = lattice_sums(height, shift_y, one, met)
+    met += [shift_x + rest_x, shift_y + rest_y]
+    of_columns = lattice_sums(width, shift_x + rest_x, one, met)
+    of_rows = lattice_sums(height, shift_y + rest_y, one, met)
     results = [total]
     for (p, q), of_offsets in zip(CENTRAL[1:], centred):
         of_level = level * of_columns[p] * of_rows[q]
@@ -207,12 +231,17 @@ def lattice_magnitudes(count, shift):
 def central_roundings(xs, width, centre_x, centre_y, p, q):
     """A bound on the rounding of a central moment, in roundings. The
     library takes each element as its offset from the level of the grid,
-    and the centre as the middle of the grid and a shift, which is a ratio
-    of rounded sums. The bound counts the rounding of each offset, of each
-    deviation from the centre, of each product and of each addition of the
-    sum over the offsets, and those of the level's part: at most 7 in a sum
-    over the columns or the rows, what the shift's rounding moves that sum
-    by, the two products with the level and the last addition."""
+    and the centre as the middle of the grid and a shift in two parts: a
+    ratio of rounded sums, and the sum of the elements times their
+    distances from that first part, over the total, which is what the first
+    part lost. The second part is a sum of rounded products of its own,
+    whose rounding is what the centre is off by. The bound counts the
+    rounding of each offset, of the two subtractions of each deviation from
+    the centre, of each product and of each addition of the sum over the
+    offsets, and those of the level's part: at most 7 in a sum over the
+    columns or the rows, what the centre's rounding and that of the sum of
+    its two parts move that sum by, the two products with the level and
+    the last addition."""
     height = len(xs) // width
     count = len(xs)
     level = level_of(xs, Fraction(0))
@@ -225,11 +254,13 @@ def central_roundings(xs, width, centre_x, centre_y, p, q):
     middle_y = Fraction(height - 1, 2)
     shift_x = centre_x - middle_x
     shift_y = centre_y - middle_y
-    of_shift_x = (width + height + 2) * (
-        sum(abs(index % width - middle_x) * offset for index, offset in enumerate(offsets)) + abs(shift_x) * magnitudes
+    of_centre_x = (width + height + 4) * (
+        sum(abs(index % width - centre_x) * offset for index, offset in enumerate(offsets))
+        + abs(shift_x) * count * abs(level)
     ) / total
-    of_shift_y = (width + height + 2) * (
-        sum(abs(index // width - middle_y) * offset for index, offset in enumerate(offsets)) + abs(shift_y) * magnitudes
+    of_centre_y = (width + height + 4) * (
+        sum(abs(index // width - centre_y) * offset for index, offset in enumerate(offsets))
+        + abs(shift_y) * count * abs(level)
     ) / total
     bound = Fraction(0)
     for index, offset in enumerate(offsets):
@@ -237,17 +268,17 @@ def central_roundings(xs, width, centre_x, centre_y, p, q):
         dy = abs(index // width - centre_y)
         term = dx**p * dy**q * offset
         if p:
-            bound += offset * p * dx ** (p - 1) * dy**q * (dx + of_shift_x)
+            bound += offset * p * dx ** (p - 1) * dy**q * (2 * dx + of_centre_x)
         if q:
-            bound += offset * q * dy ** (q - 1) * dx**p * (dy + of_shift_y)
+            bound += offset * q * dy ** (q - 1) * dx**p * (2 * dy + of_centre_y)
         bound += (p + q + width + height) * term
     of_columns = lattice_magnitudes(width, shift_x)
     of_rows = lattice_magnitudes(height, shift_y)
     of_level = 17 * of_columns[p] * of_rows[q]
     if p:
-        of_level += p * of_columns[p - 1] * of_rows[q] * of_shift_x
+        of_level += p * of_columns[p - 1] * of_rows[q] * (of_centre_x + abs(shift_x))
     if q:
-        of_level += q * of_columns[p] * of_rows[q - 1] * of_shift_y
+        of_level += q * of_columns[p] * of_rows[q - 1] * (of_centre_y + abs(shift_y))
     return bound + abs(level) * of_level
 
 
@@ -344,8 +375,9 @@ def moments_of_grids(out):
                 "every value that the library's operations give on the way, repeated in doubles, is the exact one"
                 if exact
                 else "each element is taken as its offset from the level of the grid, the centre is the middle of "
-                "the grid and a shift that is a ratio of rounded sums, and the level's part of a moment is a sum "
-                "over the columns and rows in the shift; the bound that this, the products and the additions give "
+                "the grid and a shift in two parts, the second the sum of the elements times their distances from "
+                "the first over the total, and the level's part of a moment is a sum over the columns and rows in "
+                "the shift; the bound that this, the products and the additions give "
                 f"for a moment, term by term from the exact values, is at most {math.ceil(bound)} roundings of the "
                 "largest moment",
                 {"width": width},

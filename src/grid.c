@@ -106,7 +106,7 @@ int xtract_grid_central_moments(xtract_context *ctx, const double *data, const p
 {
     const ptrdiff_t width = grid_width(N, argv);
     double smallest, largest, level, middle_x, middle_y;
-    double total, first_x = 0.0, first_y = 0.0, shift_x, shift_y;
+    double total, first_x = 0.0, first_y = 0.0, shift_x, shift_y, rest_x = 0.0, rest_y = 0.0;
     double mu20 = 0.0, mu11 = 0.0, mu02 = 0.0, mu30 = 0.0, mu21 = 0.0, mu12 = 0.0, mu03 = 0.0;
     double sum = 0.0, sum_x = 0.0, sum_xx = 0.0, sum_xxx = 0.0;
     double offsets = 0.0;
@@ -158,10 +158,43 @@ int xtract_grid_central_moments(xtract_context *ctx, const double *data, const p
     shift_x = first_x / total;
     shift_y = first_y / total;
 
+    /* The elements times their distances from the centroid add up to 0. About
+     * the centroid as first found they add up to the total times what its
+     * rounding lost, which is the second part of the centroid. A column less
+     * the first part, less the second, is then its distance from the
+     * centroid, rounded at the size of that distance: a grid with nearly all
+     * of its total in one element has a centroid that close to the element's
+     * column. The rows are the same */
     y = 0;
     for (n = 0; n < N; n++)
     {
-        const double dx = (x - middle_x) - shift_x;
+        const double offset = data[n] - level;
+
+        sum += offset;
+        sum_x += ((x - middle_x) - shift_x) * offset;
+        if (++x == width)
+        {
+            rest_x += sum_x;
+            rest_y += ((y - middle_y) - shift_y) * sum;
+            sum = sum_x = 0.0;
+            x = 0;
+            y++;
+        }
+    }
+    if (level != 0.0)
+    {
+        lattice_sums(width, shift_x, of_columns);
+        lattice_sums(N / width, shift_y, of_rows);
+        rest_x += level * of_columns[1] * of_rows[0];
+        rest_y += level * of_columns[0] * of_rows[1];
+    }
+    rest_x /= total;
+    rest_y /= total;
+
+    y = 0;
+    for (n = 0; n < N; n++)
+    {
+        const double dx = ((x - middle_x) - shift_x) - rest_x;
         const double offset = data[n] - level;
 
         sum += offset;
@@ -170,7 +203,7 @@ int xtract_grid_central_moments(xtract_context *ctx, const double *data, const p
         sum_xxx += dx * dx * dx * offset;
         if (++x == width)
         {
-            const double dy = (y - middle_y) - shift_y;
+            const double dy = ((y - middle_y) - shift_y) - rest_y;
 
             mu20 += sum_xx;
             mu11 += dy * sum_x;
@@ -188,8 +221,8 @@ int xtract_grid_central_moments(xtract_context *ctx, const double *data, const p
      * these sums to overflow. Its level is 0 and has no part in a moment */
     if (level != 0.0)
     {
-        lattice_sums(width, shift_x, of_columns);
-        lattice_sums(N / width, shift_y, of_rows);
+        lattice_sums(width, shift_x + rest_x, of_columns);
+        lattice_sums(N / width, shift_y + rest_y, of_rows);
         mu20 += level * of_columns[2] * of_rows[0];
         mu11 += level * of_columns[1] * of_rows[1];
         mu02 += level * of_columns[0] * of_rows[2];

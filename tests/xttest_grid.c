@@ -296,6 +296,37 @@ UTEST(grid_central_moments, an_element_far_from_the_others_leaves_their_moments_
     }
 }
 
+UTEST(grid_central_moments, a_grid_with_nearly_all_of_its_total_in_one_element_keeps_its_moments)
+{
+    /* Two rows of two with 2^60 in a corner, 1 beside it and below it and 0
+     * opposite it. The centroid is 1 / T of a column and of a row from that
+     * corner, for a total T of 2^60 + 2, and mu11 is -1 / T, mu21 and mu12
+     * are (T - 2) / T^2 of either sign, and the others are within 3 / T of
+     * 1 or -1 */
+    const double in_the_first[4] = {0x1p60, 1.0, 1.0, 0.0};
+    const double in_the_last[4] = {0.0, 1.0, 1.0, 0x1p60};
+    ptrdiff_t width = 2;
+    double result[CENTRAL_MOMENTS] = {0};
+
+    ASSERT_EQ(xtract_grid_central_moments(NULL, in_the_first, 4, &width, result), XTRACT_SUCCESS);
+    CHECK_REL(result[MU20], 1.0, EPSILON);
+    CHECK_REL(result[MU11], -0x1p-60, EPSILON);
+    CHECK_REL(result[MU02], 1.0, EPSILON);
+    CHECK_REL(result[MU30], 1.0, EPSILON);
+    CHECK_REL(result[MU21], -0x1p-60, EPSILON);
+    CHECK_REL(result[MU12], -0x1p-60, EPSILON);
+    CHECK_REL(result[MU03], 1.0, EPSILON);
+
+    ASSERT_EQ(xtract_grid_central_moments(NULL, in_the_last, 4, &width, result), XTRACT_SUCCESS);
+    CHECK_REL(result[MU20], 1.0, EPSILON);
+    CHECK_REL(result[MU11], -0x1p-60, EPSILON);
+    CHECK_REL(result[MU02], 1.0, EPSILON);
+    CHECK_REL(result[MU30], -1.0, EPSILON);
+    CHECK_REL(result[MU21], 0x1p-60, EPSILON);
+    CHECK_REL(result[MU12], 0x1p-60, EPSILON);
+    CHECK_REL(result[MU03], -1.0, EPSILON);
+}
+
 UTEST(grid_central_moments, a_grid_of_both_signs_with_its_centroid_far_outside_it_has_finite_moments)
 {
     /* The elements sum to 2^-341, which puts the centroid 2^341 columns from
