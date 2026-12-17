@@ -88,52 +88,89 @@ int xtract_grid_moments(xtract_context *ctx, const double *data, const ptrdiff_t
     return XTRACT_SUCCESS;
 }
 
+/* The sum over the whole numbers 0 to count - 1 of the powers 0, 1, 2 and 3
+ * of a number's distance from a centre, where shift is that centre less the
+ * middle of the numbers, (count - 1) / 2 */
+static void lattice_sums(const ptrdiff_t count, const double shift, double *sums)
+{
+    const double numbers = (double)count;
+    const double about_the_middle = numbers * (numbers * numbers - 1.0) / 12.0;
+
+    sums[0] = numbers;
+    sums[1] = -numbers * shift;
+    sums[2] = about_the_middle + numbers * shift * shift;
+    sums[3] = -3.0 * shift * about_the_middle - numbers * shift * shift * shift;
+}
+
 int xtract_grid_central_moments(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     const ptrdiff_t width = grid_width(N, argv);
-    double total = 0.0, total_x = 0.0, total_y = 0.0, centre_x, centre_y;
+    double smallest, largest, level, middle_x, middle_y;
+    double total, first_x = 0.0, first_y = 0.0, shift_x, shift_y;
     double mu20 = 0.0, mu11 = 0.0, mu02 = 0.0, mu30 = 0.0, mu21 = 0.0, mu12 = 0.0, mu03 = 0.0;
     double sum = 0.0, sum_x = 0.0, sum_xx = 0.0, sum_xxx = 0.0;
+    double offsets = 0.0;
+    double of_columns[4], of_rows[4];
     ptrdiff_t x = 0, y = 0, n;
 
     if (width == 0)
         return XTRACT_ARGUMENT_ERROR;
+    middle_x = (double)(width - 1) / 2.0;
+    middle_y = (double)(N / width - 1) / 2.0;
+
+    /* Each element is taken as a level that all of them share and its offset
+     * from that level: the value nearest 0 that is no less than the smallest
+     * element and no more than the largest. The level's part of a moment is
+     * the level times sums over the columns and rows alone, which
+     * lattice_sums() gives without adding them up. Only the offsets are
+     * summed, and a moment that is near 0 for the level then rounds at the
+     * size of the offsets */
+    smallest = largest = data[0];
+    for (n = 1; n < N; n++)
+    {
+        smallest = fmin(smallest, data[n]);
+        largest = fmax(largest, data[n]);
+    }
+    level = fmin(fmax(0.0, smallest), largest);
 
     for (n = 0; n < N; n++)
     {
-        sum += data[n];
-        sum_x += x * data[n];
+        const double offset = data[n] - level;
+
+        sum += offset;
+        sum_x += (x - middle_x) * offset;
         if (++x == width)
         {
-            total += sum;
-            total_x += sum_x;
-            total_y += y * sum;
+            offsets += sum;
+            first_x += sum_x;
+            first_y += (y - middle_y) * sum;
             sum = sum_x = 0.0;
             x = 0;
             y++;
         }
     }
+    total = (double)N * level + offsets;
     if (total == 0.0)
     {
         memset(result, 0, CENTRAL_MOMENTS * sizeof(double));
         return XTRACT_NO_RESULT;
     }
-    centre_x = total_x / total;
-    centre_y = total_y / total;
+    shift_x = first_x / total;
+    shift_y = first_y / total;
 
     y = 0;
     for (n = 0; n < N; n++)
     {
-        const double dx = x - centre_x;
-        const double value = data[n];
+        const double dx = (x - middle_x) - shift_x;
+        const double offset = data[n] - level;
 
-        sum += value;
-        sum_x += dx * value;
-        sum_xx += dx * dx * value;
-        sum_xxx += dx * dx * dx * value;
+        sum += offset;
+        sum_x += dx * offset;
+        sum_xx += dx * dx * offset;
+        sum_xxx += dx * dx * dx * offset;
         if (++x == width)
         {
-            const double dy = y - centre_y;
+            const double dy = (y - middle_y) - shift_y;
 
             mu20 += sum_xx;
             mu11 += dy * sum_x;
@@ -147,15 +184,17 @@ int xtract_grid_central_moments(xtract_context *ctx, const double *data, const p
             y++;
         }
     }
+    lattice_sums(width, shift_x, of_columns);
+    lattice_sums(N / width, shift_y, of_rows);
 
     result[0] = total;
-    result[1] = mu20;
-    result[2] = mu11;
-    result[3] = mu02;
-    result[4] = mu30;
-    result[5] = mu21;
-    result[6] = mu12;
-    result[7] = mu03;
+    result[1] = mu20 + level * of_columns[2] * of_rows[0];
+    result[2] = mu11 + level * of_columns[1] * of_rows[1];
+    result[3] = mu02 + level * of_columns[0] * of_rows[2];
+    result[4] = mu30 + level * of_columns[3] * of_rows[0];
+    result[5] = mu21 + level * of_columns[2] * of_rows[1];
+    result[6] = mu12 + level * of_columns[1] * of_rows[2];
+    result[7] = mu03 + level * of_columns[0] * of_rows[3];
 
     return XTRACT_SUCCESS;
 }
