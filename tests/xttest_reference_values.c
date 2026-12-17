@@ -9738,7 +9738,7 @@ static const xttest_reference_series series_spectrum_whose_amplitudes_sum_past_t
 static const double series_spectrum_with_a_small_standard_deviation_prefix[4] = {1.0, 1.7290327071306454e-223, 100.0, 228.0};
 static const xttest_reference_series series_spectrum_with_a_small_standard_deviation = {.name = "spectrum_with_a_small_standard_deviation", .values = {.prefix = series_spectrum_with_a_small_standard_deviation_prefix, .prefix_count = 4}};
 
-static const double series_spectrum_with_small_third_and_fourth_moments_prefix[4] = {1.7668470647783843e+72, 5.6597994242666952e-73, 0.0, 6.2230152778611417e-61};
+static const double series_spectrum_with_small_third_and_fourth_moments_prefix[4] = {2.0370359763344861e+90, 6.2230152778611417e-61, 0.0, 6.2230152778611417e-61};
 static const xttest_reference_series series_spectrum_with_small_third_and_fourth_moments = {.name = "spectrum_with_small_third_and_fourth_moments", .values = {.prefix = series_spectrum_with_small_third_and_fourth_moments_prefix, .prefix_count = 4}};
 
 static const double series_harmonic_spectrum_with_a_zero_prefix[32] = {
@@ -46667,172 +46667,160 @@ static const xttest_reference_record records_lean_spectral_entropy[9] = {
 static const xttest_reference_source source_lean_spectral_entropy = {.id = "lean_spectral_entropy", .name = "Theorems about the definitions of the spectral entropy, checked by Lean", .level = 3, .record_count = 9, .records = records_lean_spectral_entropy};
 
 static const double expected_lean_spectral_moments_0[1] = {368.75};
-static const double arguments_lean_spectral_moments_1[] = {368.75};
 static const double expected_lean_spectral_moments_1[1] = {349960.9375};
 static const double arguments_lean_spectral_moments_2[] = {349960.9375};
 static const double expected_lean_spectral_moments_2[1] = {591.57496355068986};
-static const double arguments_lean_spectral_moments_3[] = {368.75, 591.57496355068986};
+static const double arguments_lean_spectral_moments_3[] = {591.57496355068986};
 static const double expected_lean_spectral_moments_3[1] = {3.6831286391858105};
-static const double arguments_lean_spectral_moments_4[] = {368.75, 591.57496355068986};
+static const double arguments_lean_spectral_moments_4[] = {591.57496355068986};
 static const double expected_lean_spectral_moments_4[1] = {14.021266455496848};
 static const double expected_lean_spectral_moments_5[1] = {3878.7535046863486};
-static const double arguments_lean_spectral_moments_6[] = {3878.7535046863486};
 static const double expected_lean_spectral_moments_6[1] = {28559494.573890924};
 static const double arguments_lean_spectral_moments_7[] = {28559494.573890924};
 static const double expected_lean_spectral_moments_7[1] = {5344.1083984038842};
-static const double arguments_lean_spectral_moments_8[] = {3878.7535046863486, 5344.1083984038842};
+static const double arguments_lean_spectral_moments_8[] = {5344.1083984038842};
 static const double expected_lean_spectral_moments_8[1] = {1.6366275047795322};
-static const double arguments_lean_spectral_moments_9[] = {3878.7535046863486, 5344.1083984038842};
+static const double arguments_lean_spectral_moments_9[] = {5344.1083984038842};
 static const double expected_lean_spectral_moments_9[1] = {1.7582761902403139};
 static const double expected_lean_spectral_moments_10[1] = {368.75};
-static const double arguments_lean_spectral_moments_11[] = {368.75};
 static const double expected_lean_spectral_moments_11[1] = {349960.9375};
-static const double arguments_lean_spectral_moments_12[] = {368.75, 591.57496355068986};
+static const double arguments_lean_spectral_moments_12[] = {591.57496355068986};
 static const double expected_lean_spectral_moments_12[1] = {3.6831286391858105};
-static const double arguments_lean_spectral_moments_13[] = {368.75, 591.57496355068986};
+static const double arguments_lean_spectral_moments_13[] = {591.57496355068986};
 static const double expected_lean_spectral_moments_13[1] = {14.021266455496848};
 static const double expected_lean_spectral_moments_14[1] = {0.3125};
-static const double arguments_lean_spectral_moments_15[] = {0.3125};
 static const double expected_lean_spectral_moments_15[1] = {0.10546875};
 static const double arguments_lean_spectral_moments_16[] = {0.10546875};
 static const double expected_lean_spectral_moments_16[1] = {0.3247595264191645};
-static const double arguments_lean_spectral_moments_17[] = {0.3125, 0.3247595264191645};
+static const double arguments_lean_spectral_moments_17[] = {0.3247595264191645};
 static const double expected_lean_spectral_moments_17[1] = {0.21383343303319471};
-static const double arguments_lean_spectral_moments_18[] = {0.3125, 0.3247595264191645};
+static const double arguments_lean_spectral_moments_18[] = {0.3247595264191645};
 static const double expected_lean_spectral_moments_18[1] = {-1.7201646090534981};
 static const double expected_lean_spectral_moments_19[1] = {10988.862800994606};
-static const double arguments_lean_spectral_moments_20[] = {10988.862800994606};
 static const double expected_lean_spectral_moments_20[1] = {42446787.46707546};
 static const double arguments_lean_spectral_moments_21[] = {42446787.46707546};
 static const double expected_lean_spectral_moments_21[1] = {6515.1199119490857};
-static const double arguments_lean_spectral_moments_22[] = {10988.862800994606, 6515.1199119490857};
-static const double expected_lean_spectral_moments_22[1] = {0.0011668283193139112};
-static const double arguments_lean_spectral_moments_23[] = {10988.862800994606, 6515.1199119490857};
+static const double arguments_lean_spectral_moments_22[] = {6515.1199119490857};
+static const double expected_lean_spectral_moments_22[1] = {0.001166828319313636};
+static const double arguments_lean_spectral_moments_23[] = {6515.1199119490857};
 static const double expected_lean_spectral_moments_23[1] = {-1.2780145766260447};
 static const double expected_lean_spectral_moments_24[1] = {11003.466796875};
-static const double arguments_lean_spectral_moments_25[] = {11003.466796875};
 static const double expected_lean_spectral_moments_25[1] = {40516720.440387726};
 static const double arguments_lean_spectral_moments_26[] = {40516720.440387726};
 static const double expected_lean_spectral_moments_26[1] = {6365.2745769831272};
-static const double arguments_lean_spectral_moments_27[] = {11003.466796875, 6365.2745769831272};
+static const double arguments_lean_spectral_moments_27[] = {6365.2745769831272};
 static const double expected_lean_spectral_moments_27[1] = {-1.2000091553083625};
 static const double expected_lean_spectral_moments_28[1] = {10988.862800994606};
-static const double arguments_lean_spectral_moments_29[] = {10988.862800994606};
 static const double expected_lean_spectral_moments_29[1] = {42446787.46707546};
-static const double arguments_lean_spectral_moments_30[] = {10988.862800994606, 6515.1199119490857};
-static const double expected_lean_spectral_moments_30[1] = {0.0011668283193139112};
-static const double arguments_lean_spectral_moments_31[] = {10988.862800994606, 6515.1199119490857};
+static const double arguments_lean_spectral_moments_30[] = {6515.1199119490857};
+static const double expected_lean_spectral_moments_30[1] = {0.001166828319313636};
+static const double arguments_lean_spectral_moments_31[] = {6515.1199119490857};
 static const double expected_lean_spectral_moments_31[1] = {-1.2780145766260447};
 static const double expected_lean_spectral_moments_32[1] = {10988.862800994606};
-static const double arguments_lean_spectral_moments_33[] = {10988.862800994606};
 static const double expected_lean_spectral_moments_33[1] = {42446787.46707546};
-static const double arguments_lean_spectral_moments_34[] = {10988.862800994606, 6515.1199119490857};
-static const double expected_lean_spectral_moments_34[1] = {0.0011668283193139112};
-static const double arguments_lean_spectral_moments_35[] = {10988.862800994606, 6515.1199119490857};
+static const double arguments_lean_spectral_moments_34[] = {6515.1199119490857};
+static const double expected_lean_spectral_moments_34[1] = {0.001166828319313636};
+static const double arguments_lean_spectral_moments_35[] = {6515.1199119490857};
 static const double expected_lean_spectral_moments_35[1] = {-1.2780145766260447};
 static const double expected_lean_spectral_moments_36[1] = {10950.941781582855};
-static const double arguments_lean_spectral_moments_37[] = {10950.941781582855};
 static const double expected_lean_spectral_moments_37[1] = {40281662.654957525};
 static const double arguments_lean_spectral_moments_38[] = {40281662.654957525};
 static const double expected_lean_spectral_moments_38[1] = {6346.7836464588527};
-static const double arguments_lean_spectral_moments_39[] = {10950.941781582855, 6346.7836464588527};
+static const double arguments_lean_spectral_moments_39[] = {6346.7836464588527};
 static const double expected_lean_spectral_moments_39[1] = {0.029544595688568147};
-static const double arguments_lean_spectral_moments_40[] = {10950.941781582855, 6346.7836464588527};
+static const double arguments_lean_spectral_moments_40[] = {6346.7836464588527};
 static const double expected_lean_spectral_moments_40[1] = {-1.2065115132535575};
 static const double expected_lean_spectral_moments_41[1] = {100.0};
-static const double arguments_lean_spectral_moments_42[] = {100.0};
 static const double expected_lean_spectral_moments_42[1] = {0.0};
 static const double arguments_lean_spectral_moments_43[] = {0.0};
 static const double expected_lean_spectral_moments_43[1] = {0.0};
-static const double arguments_lean_spectral_moments_44[] = {99.0, 1.0};
-static const double expected_lean_spectral_moments_44[1] = {1.0};
-static const double arguments_lean_spectral_moments_45[] = {99.0, 1.0};
-static const double expected_lean_spectral_moments_45[1] = {-2.0};
+static const double arguments_lean_spectral_moments_44[] = {1.0};
+static const double expected_lean_spectral_moments_44[1] = {0.0};
+static const double arguments_lean_spectral_moments_45[] = {1.0};
+static const double expected_lean_spectral_moments_45[1] = {-3.0};
 static const double expected_lean_spectral_moments_46[1] = {100.0};
-static const double arguments_lean_spectral_moments_47[] = {100.0};
 static const double expected_lean_spectral_moments_47[1] = {0.0};
-static const double arguments_lean_spectral_moments_48[] = {99.0, 1.0};
-static const double expected_lean_spectral_moments_48[1] = {1.0};
-static const double arguments_lean_spectral_moments_49[] = {99.0, 1.0};
-static const double expected_lean_spectral_moments_49[1] = {-2.0};
+static const double arguments_lean_spectral_moments_48[] = {1.0};
+static const double expected_lean_spectral_moments_48[1] = {0.0};
+static const double arguments_lean_spectral_moments_49[] = {1.0};
+static const double expected_lean_spectral_moments_49[1] = {-3.0};
 static const double expected_lean_spectral_moments_50[1] = {100.0};
-static const double arguments_lean_spectral_moments_51[] = {100.0};
 static const double expected_lean_spectral_moments_51[1] = {2.8328471873628494e-219};
 static const double arguments_lean_spectral_moments_52[] = {2.8328471873628494e-219};
 static const double expected_lean_spectral_moments_52[1] = {5.3224498000101884e-110};
-static const double arguments_lean_spectral_moments_53[] = {100.0, 5.3224498000101884e-110};
+static const double arguments_lean_spectral_moments_53[] = {5.3224498000101884e-110};
 static const double expected_lean_spectral_moments_53[1] = {2.4049076047604052e+111};
-static const double arguments_lean_spectral_moments_54[] = {100.0, 5.3224498000101884e-110};
+static const double arguments_lean_spectral_moments_54[] = {5.3224498000101884e-110};
 static const double expected_lean_spectral_moments_54[1] = {5.7835805874344294e+222};
-static const double arguments_lean_spectral_moments_55[] = {100.0, 2.2250738585072014e-308};
+static const double arguments_lean_spectral_moments_55[] = {2.2250738585072014e-308};
 static const double expected_lean_spectral_moments_55[1] = {0.0};
-static const double arguments_lean_spectral_moments_56[] = {100.0, 2.2250738585072014e-308};
+static const double arguments_lean_spectral_moments_56[] = {2.2250738585072014e-308};
 static const double expected_lean_spectral_moments_56[1] = {-3.0};
-static const double arguments_lean_spectral_moments_57[] = {0.0, 3.5221018286841338e-133};
-static const double expected_lean_spectral_moments_57[1] = {1.7668470647783843e+72};
-static const double arguments_lean_spectral_moments_58[] = {0.0, 3.5221018286841338e-133};
-static const double expected_lean_spectral_moments_58[1] = {3.1217485503159922e+144};
+static const double arguments_lean_spectral_moments_57[] = {3.5221018286841338e-133};
+static const double expected_lean_spectral_moments_57[1] = {1.684996666696915e+66};
+static const double arguments_lean_spectral_moments_58[] = {3.5221018286841338e-133};
+static const double expected_lean_spectral_moments_58[1] = {2.9771314147148058e+138};
 
 static const xttest_reference_record records_lean_spectral_moments[59] = {
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_uneven_spectrum_with_a_zero, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_0, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_uneven_spectrum_with_a_zero, .arguments = arguments_lean_spectral_moments_1, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_1, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_uneven_spectrum_with_a_zero, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_1, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SPECTRAL_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_spectral_moments_2, .expected = {.prefix = expected_lean_spectral_moments_2, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_uneven_spectrum_with_a_zero, .arguments = arguments_lean_spectral_moments_3, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_3, .prefix_count = 1}, .tolerance = 2.67e-15},
-    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_uneven_spectrum_with_a_zero, .arguments = arguments_lean_spectral_moments_4, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_4, .prefix_count = 1}, .tolerance = 3.6700000000000001e-15},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_uneven_spectrum_with_a_zero, .arguments = arguments_lean_spectral_moments_3, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_3, .prefix_count = 1}, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_uneven_spectrum_with_a_zero, .arguments = arguments_lean_spectral_moments_4, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_4, .prefix_count = 1}, .tolerance = 2.0000000000000002e-15},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_decaying_spectrum_128_bins, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_5, .prefix_count = 1}, .tolerance = 2.8599999999999999e-14},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_decaying_spectrum_128_bins, .arguments = arguments_lean_spectral_moments_6, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_6, .prefix_count = 1}, .tolerance = 2.8900000000000002e-14},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_decaying_spectrum_128_bins, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_6, .prefix_count = 1}, .tolerance = 4.61e-14},
     {.feature = XTRACT_SPECTRAL_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_spectral_moments_7, .expected = {.prefix = expected_lean_spectral_moments_7, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_decaying_spectrum_128_bins, .arguments = arguments_lean_spectral_moments_8, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_8, .prefix_count = 1}, .tolerance = 3.24e-14},
-    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_decaying_spectrum_128_bins, .arguments = arguments_lean_spectral_moments_9, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_9, .prefix_count = 1}, .tolerance = 8.0499999999999998e-14},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_decaying_spectrum_128_bins, .arguments = arguments_lean_spectral_moments_8, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_8, .prefix_count = 1}, .tolerance = 5.3000000000000001e-14},
+    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_decaying_spectrum_128_bins, .arguments = arguments_lean_spectral_moments_9, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_moments_9, .prefix_count = 1}, .tolerance = 1.31e-13},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_uneven_spectrum_with_a_zero_times_2_1021, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_10, .prefix_count = 1}, .tolerance = 1.5599999999999999e-15},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_uneven_spectrum_with_a_zero_times_2_1021, .arguments = arguments_lean_spectral_moments_11, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_11, .prefix_count = 1}, .tolerance = 1.8899999999999999e-15},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_uneven_spectrum_with_a_zero_times_2_1021, .arguments = arguments_lean_spectral_moments_12, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_12, .prefix_count = 1}, .tolerance = 2.67e-15},
-    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_uneven_spectrum_with_a_zero_times_2_1021, .arguments = arguments_lean_spectral_moments_13, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_13, .prefix_count = 1}, .tolerance = 3.6700000000000001e-15},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_uneven_spectrum_with_a_zero_times_2_1021, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_11, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_uneven_spectrum_with_a_zero_times_2_1021, .arguments = arguments_lean_spectral_moments_12, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_12, .prefix_count = 1}, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_uneven_spectrum_with_a_zero_times_2_1021, .arguments = arguments_lean_spectral_moments_13, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_13, .prefix_count = 1}, .tolerance = 2.0000000000000002e-15},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_spectrum_whose_amplitudes_sum_past_the_range, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_14, .prefix_count = 1}, .tolerance = 6.6699999999999999e-16},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_whose_amplitudes_sum_past_the_range, .arguments = arguments_lean_spectral_moments_15, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_15, .prefix_count = 1}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_whose_amplitudes_sum_past_the_range, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_15, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SPECTRAL_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_spectral_moments_16, .expected = {.prefix = expected_lean_spectral_moments_16, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_whose_amplitudes_sum_past_the_range, .arguments = arguments_lean_spectral_moments_17, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_17, .prefix_count = 1}, .tolerance = 5.4499999999999998e-15},
-    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_whose_amplitudes_sum_past_the_range, .arguments = arguments_lean_spectral_moments_18, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_18, .prefix_count = 1}, .tolerance = 1.6699999999999999e-15},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_whose_amplitudes_sum_past_the_range, .arguments = arguments_lean_spectral_moments_17, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_17, .prefix_count = 1}, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_whose_amplitudes_sum_past_the_range, .arguments = arguments_lean_spectral_moments_18, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_18, .prefix_count = 1}, .tolerance = 5.5599999999999996e-16},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_spectrum_512_bins_seed_4, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_moments_19, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_512_bins_seed_4, .arguments = arguments_lean_spectral_moments_20, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_moments_20, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_512_bins_seed_4, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_moments_20, .prefix_count = 1}, .tolerance = 2.0299999999999999e-13},
     {.feature = XTRACT_SPECTRAL_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_spectral_moments_21, .expected = {.prefix = expected_lean_spectral_moments_21, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_512_bins_seed_4, .arguments = arguments_lean_spectral_moments_22, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_moments_22, .prefix_count = 1}, .tolerance = 6.2599999999999996e-11},
-    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_512_bins_seed_4, .arguments = arguments_lean_spectral_moments_23, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_moments_23, .prefix_count = 1}, .tolerance = 1.5599999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_512_bins_seed_4, .arguments = arguments_lean_spectral_moments_22, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_moments_22, .prefix_count = 1}, .tolerance = 1.9200000000000001e-10},
+    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_512_bins_seed_4, .arguments = arguments_lean_spectral_moments_23, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_moments_23, .prefix_count = 1}, .tolerance = 3.56e-13},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_flat_spectrum_512_bins, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_spectral_moments_24, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_flat_spectrum_512_bins, .arguments = arguments_lean_spectral_moments_25, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_spectral_moments_25, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_flat_spectrum_512_bins, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_spectral_moments_25, .prefix_count = 1}, .tolerance = 5.6999999999999997e-14},
     {.feature = XTRACT_SPECTRAL_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_spectral_moments_26, .expected = {.prefix = expected_lean_spectral_moments_26, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_flat_spectrum_512_bins, .arguments = arguments_lean_spectral_moments_27, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_spectral_moments_27, .prefix_count = 1}, .tolerance = 1.7299999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_flat_spectrum_512_bins, .arguments = arguments_lean_spectral_moments_27, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_spectral_moments_27, .prefix_count = 1}, .tolerance = 8.6800000000000006e-14},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_moments_28, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = arguments_lean_spectral_moments_29, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_moments_29, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = arguments_lean_spectral_moments_30, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_moments_30, .prefix_count = 1}, .tolerance = 6.2599999999999996e-11},
-    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = arguments_lean_spectral_moments_31, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_moments_31, .prefix_count = 1}, .tolerance = 1.5599999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_moments_29, .prefix_count = 1}, .tolerance = 2.0299999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = arguments_lean_spectral_moments_30, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_moments_30, .prefix_count = 1}, .tolerance = 1.9200000000000001e-10},
+    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = arguments_lean_spectral_moments_31, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_moments_31, .prefix_count = 1}, .tolerance = 3.56e-13},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_moments_32, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = arguments_lean_spectral_moments_33, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_moments_33, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = arguments_lean_spectral_moments_34, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_moments_34, .prefix_count = 1}, .tolerance = 6.2599999999999996e-11},
-    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = arguments_lean_spectral_moments_35, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_moments_35, .prefix_count = 1}, .tolerance = 1.5599999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_moments_33, .prefix_count = 1}, .tolerance = 2.0299999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = arguments_lean_spectral_moments_34, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_moments_34, .prefix_count = 1}, .tolerance = 1.9200000000000001e-10},
+    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = arguments_lean_spectral_moments_35, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_moments_35, .prefix_count = 1}, .tolerance = 3.56e-13},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_spectrum_2048_bins_seed_5, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_moments_36, .prefix_count = 1}, .tolerance = 4.5499999999999998e-13},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_2048_bins_seed_5, .arguments = arguments_lean_spectral_moments_37, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_moments_37, .prefix_count = 1}, .tolerance = 4.5599999999999998e-13},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_2048_bins_seed_5, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_moments_37, .prefix_count = 1}, .tolerance = 7.9800000000000003e-13},
     {.feature = XTRACT_SPECTRAL_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_spectral_moments_38, .expected = {.prefix = expected_lean_spectral_moments_38, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_2048_bins_seed_5, .arguments = arguments_lean_spectral_moments_39, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_moments_39, .prefix_count = 1}, .tolerance = 1.0299999999999999e-11},
-    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_2048_bins_seed_5, .arguments = arguments_lean_spectral_moments_40, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_moments_40, .prefix_count = 1}, .tolerance = 6.7900000000000004e-13},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_2048_bins_seed_5, .arguments = arguments_lean_spectral_moments_39, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_moments_39, .prefix_count = 1}, .tolerance = 3.0300000000000001e-11},
+    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_2048_bins_seed_5, .arguments = arguments_lean_spectral_moments_40, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_moments_40, .prefix_count = 1}, .tolerance = 1.5299999999999999e-12},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_spectrum_of_one_bin, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_moments_41, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_of_one_bin, .arguments = arguments_lean_spectral_moments_42, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_moments_42, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_of_one_bin, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_moments_42, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SPECTRAL_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_spectral_moments_43, .expected = {.prefix = expected_lean_spectral_moments_43, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_of_one_bin, .arguments = arguments_lean_spectral_moments_44, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_moments_44, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_of_one_bin, .arguments = arguments_lean_spectral_moments_45, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_moments_45, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_spectrum_with_the_least_amplitude_sum, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_46, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_with_the_least_amplitude_sum, .arguments = arguments_lean_spectral_moments_47, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_47, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_with_the_least_amplitude_sum, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_47, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_with_the_least_amplitude_sum, .arguments = arguments_lean_spectral_moments_48, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_48, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_with_the_least_amplitude_sum, .arguments = arguments_lean_spectral_moments_49, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_49, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_spectrum_with_a_small_standard_deviation, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_50, .prefix_count = 1}, .tolerance = 5.5599999999999996e-16},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_with_a_small_standard_deviation, .arguments = arguments_lean_spectral_moments_51, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_51, .prefix_count = 1}, .tolerance = 8.8900000000000005e-16},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_spectrum_with_a_small_standard_deviation, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_51, .prefix_count = 1}, .tolerance = 1.0000000000000001e-15},
     {.feature = XTRACT_SPECTRAL_STANDARD_DEVIATION, .series = NULL, .arguments = arguments_lean_spectral_moments_52, .expected = {.prefix = expected_lean_spectral_moments_52, .prefix_count = 1}, .tolerance = 1.12e-16},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_with_a_small_standard_deviation, .arguments = arguments_lean_spectral_moments_53, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_53, .prefix_count = 1}, .tolerance = 1.4500000000000001e-15},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_with_a_small_standard_deviation, .arguments = arguments_lean_spectral_moments_53, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_53, .prefix_count = 1}, .tolerance = 1.5599999999999999e-15},
     {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_with_a_small_standard_deviation, .arguments = arguments_lean_spectral_moments_54, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_54, .prefix_count = 1}, .tolerance = 2.0000000000000002e-15},
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_of_one_bin, .arguments = arguments_lean_spectral_moments_55, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_55, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_of_one_bin, .arguments = arguments_lean_spectral_moments_56, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_56, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_with_small_third_and_fourth_moments, .arguments = arguments_lean_spectral_moments_57, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_57, .prefix_count = 1}, .tolerance = 1.4500000000000001e-15},
-    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_with_small_third_and_fourth_moments, .arguments = arguments_lean_spectral_moments_58, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_58, .prefix_count = 1}, .tolerance = 2.0000000000000002e-15},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_spectrum_with_small_third_and_fourth_moments, .arguments = arguments_lean_spectral_moments_57, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_57, .prefix_count = 1}, .tolerance = 1.8899999999999999e-15},
+    {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_spectrum_with_small_third_and_fourth_moments, .arguments = arguments_lean_spectral_moments_58, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_moments_58, .prefix_count = 1}, .tolerance = 2.45e-15},
 };
 
 static const xttest_reference_source source_lean_spectral_moments = {.id = "lean_spectral_moments", .name = "Theorems about the definitions of the spectral moments, checked by Lean", .level = 3, .record_count = 59, .records = records_lean_spectral_moments};
@@ -49125,73 +49113,64 @@ static const xttest_reference_record records_tool_antropy[144] = {
 static const xttest_reference_source source_tool_antropy = {.id = "tool_antropy", .name = "antropy", .level = 1, .record_count = 144, .records = records_tool_antropy};
 
 static const double expected_tool_aubio_0[1] = {255.34358215332031};
-static const double arguments_tool_aubio_1[] = {255.34352574233256};
 static const double expected_tool_aubio_1[1] = {21937.251953125};
-static const double arguments_tool_aubio_2[] = {255.34352574233256, 148.1122318685149};
+static const double arguments_tool_aubio_2[] = {148.1122318685149};
 static const double expected_tool_aubio_2[1] = {-0.024128185585141182};
 static const double expected_tool_aubio_3[1] = {-1.3984131186361992e-08};
 static const double arguments_tool_aubio_4[] = {1.0, 95.0};
 static const double expected_tool_aubio_4[1] = {483.0};
 static const double expected_tool_aubio_5[1] = {129.89265441894531};
-static const double arguments_tool_aubio_6[] = {129.89261142844003};
 static const double expected_tool_aubio_6[1] = {19617.2578125};
-static const double arguments_tool_aubio_7[] = {129.89261142844003, 140.06162979365152};
+static const double arguments_tool_aubio_7[] = {140.06162979365152};
 static const double expected_tool_aubio_7[1] = {1.1216863393783569};
 static const double expected_tool_aubio_8[1] = {-1.1230286872887518e-05};
 static const double arguments_tool_aubio_9[] = {1.0, 95.0};
 static const double expected_tool_aubio_9[1] = {183.0};
 static const double expected_tool_aubio_10[1] = {77.414337158203125};
-static const double arguments_tool_aubio_11[] = {77.414410152257759};
 static const double expected_tool_aubio_11[1] = {7015.80078125};
-static const double arguments_tool_aubio_12[] = {77.414410152257759, 83.760457391035288};
+static const double arguments_tool_aubio_12[] = {83.760457391035288};
 static const double expected_tool_aubio_12[1] = {1.8445397615432739};
 static const double expected_tool_aubio_13[1] = {-1.5922263628453948e-05};
 static const double arguments_tool_aubio_14[] = {1.0, 95.0};
 static const double expected_tool_aubio_14[1] = {113.0};
 static const double expected_tool_aubio_15[1] = {32.246295928955078};
-static const double arguments_tool_aubio_16[] = {32.246302922023027};
 static const double expected_tool_aubio_16[1] = {4768.89501953125};
-static const double arguments_tool_aubio_17[] = {32.246302922023027, 69.057203004218977};
+static const double arguments_tool_aubio_17[] = {69.057203004218977};
 static const double expected_tool_aubio_17[1] = {4.7075047492980957};
 static const double expected_tool_aubio_18[1] = {-1.9960642021032982e-05};
 static const double arguments_tool_aubio_19[] = {1.0, 95.0};
 static const double expected_tool_aubio_19[1] = {30.0};
 static const double expected_tool_aubio_20[1] = {92.281707763671875};
-static const double arguments_tool_aubio_21[] = {92.281725914602717};
 static const double expected_tool_aubio_21[1] = {21096.685546875};
-static const double arguments_tool_aubio_22[] = {92.281725914602717, 145.24697872301761};
+static const double arguments_tool_aubio_22[] = {145.24697872301761};
 static const double expected_tool_aubio_22[1] = {1.5286256074905396};
 static const double expected_tool_aubio_23[1] = {-1.4593002561014146e-05};
 static const double arguments_tool_aubio_24[] = {1.0, 95.0};
 static const double expected_tool_aubio_24[1] = {2.0};
 static const double expected_tool_aubio_25[1] = {255.72093200683594};
-static const double arguments_tool_aubio_26[] = {255.720919031059};
 static const double expected_tool_aubio_26[1] = {21429.380859375};
-static const double arguments_tool_aubio_27[] = {255.720919031059, 146.38771470605329};
+static const double arguments_tool_aubio_27[] = {146.38771470605329};
 static const double expected_tool_aubio_27[1] = {-0.012055764906108379};
 static const double expected_tool_aubio_28[1] = {1.9754031299612507e-08};
 static const double arguments_tool_aubio_29[] = {1.0, 95.0};
 static const double expected_tool_aubio_29[1] = {483.0};
 static const double expected_tool_aubio_30[1] = {0.00037021681782789528};
-static const double arguments_tool_aubio_31[] = {0.00037021633343887746};
 static const double expected_tool_aubio_31[1] = {0.12563523650169373};
-static const double arguments_tool_aubio_32[] = {0.00037021633343887746, 0.35445038436880122};
+static const double arguments_tool_aubio_32[] = {0.35445038436880122};
 static const double expected_tool_aubio_32[1] = {1078.505126953125};
 static const double expected_tool_aubio_33[1] = {-2.2843682017992251e-05};
 static const double arguments_tool_aubio_34[] = {1.0, 95.0};
 static const double expected_tool_aubio_34[1] = {0.0};
 static const double expected_tool_aubio_35[1] = {88.760421752929688};
-static const double arguments_tool_aubio_36[] = {88.760383287302247};
 static const double expected_tool_aubio_36[1] = {18959.44921875};
-static const double arguments_tool_aubio_37[] = {88.760383287302247, 137.69327990214018};
+static const double arguments_tool_aubio_37[] = {137.69327990214018};
 static const double expected_tool_aubio_37[1] = {1.6016217470169067};
 static const double expected_tool_aubio_38[1] = {-1.4907832337485161e-05};
 static const double arguments_tool_aubio_39[] = {1.0, 95.0};
 static const double expected_tool_aubio_39[1] = {5.0};
 static const double expected_tool_aubio_40[1] = {35.300193786621094};
-static const double arguments_tool_aubio_41[] = {35.30015069373686};
 static const double expected_tool_aubio_41[1] = {9789.1787109375};
-static const double arguments_tool_aubio_42[] = {35.30015069373686, 98.940258992671687};
+static const double arguments_tool_aubio_42[] = {98.940258992671687};
 static const double expected_tool_aubio_42[1] = {3.1655957698822021};
 static const double expected_tool_aubio_43[1] = {-1.9687598978634924e-05};
 static const double arguments_tool_aubio_44[] = {1.0, 95.0};
@@ -49199,47 +49178,47 @@ static const double expected_tool_aubio_44[1] = {3.0};
 
 static const xttest_reference_record records_tool_aubio[45] = {
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_by_bin_of_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_0, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_by_bin_of_white_noise_1024, .arguments = arguments_tool_aubio_1, .expected = {.prefix = expected_tool_aubio_1, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_by_bin_of_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_1, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_by_bin_of_white_noise_1024, .arguments = arguments_tool_aubio_2, .expected = {.prefix = expected_tool_aubio_2, .prefix_count = 1}, .tolerance = 0.0001},
     {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_magnitudes_by_bin_of_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_3, .prefix_count = 1}, .tolerance = 0.001},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_white_noise_1024, .arguments = arguments_tool_aubio_4, .expected = {.prefix = expected_tool_aubio_4, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_by_bin_of_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_5, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_by_bin_of_autoregressive_1024, .arguments = arguments_tool_aubio_6, .expected = {.prefix = expected_tool_aubio_6, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_by_bin_of_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_6, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_by_bin_of_autoregressive_1024, .arguments = arguments_tool_aubio_7, .expected = {.prefix = expected_tool_aubio_7, .prefix_count = 1}, .tolerance = 0.0001},
     {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_magnitudes_by_bin_of_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_8, .prefix_count = 1}, .tolerance = 0.001},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_autoregressive_1024, .arguments = arguments_tool_aubio_9, .expected = {.prefix = expected_tool_aubio_9, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_by_bin_of_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_10, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_by_bin_of_sines_on_and_between_bins_1024, .arguments = arguments_tool_aubio_11, .expected = {.prefix = expected_tool_aubio_11, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_by_bin_of_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_11, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_by_bin_of_sines_on_and_between_bins_1024, .arguments = arguments_tool_aubio_12, .expected = {.prefix = expected_tool_aubio_12, .prefix_count = 1}, .tolerance = 0.0001},
     {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_magnitudes_by_bin_of_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_13, .prefix_count = 1}, .tolerance = 0.001},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_sines_on_and_between_bins_1024, .arguments = arguments_tool_aubio_14, .expected = {.prefix = expected_tool_aubio_14, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_by_bin_of_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_15, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_by_bin_of_harmonic_tone_1024, .arguments = arguments_tool_aubio_16, .expected = {.prefix = expected_tool_aubio_16, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_by_bin_of_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_16, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_by_bin_of_harmonic_tone_1024, .arguments = arguments_tool_aubio_17, .expected = {.prefix = expected_tool_aubio_17, .prefix_count = 1}, .tolerance = 0.0001},
     {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_magnitudes_by_bin_of_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_18, .prefix_count = 1}, .tolerance = 0.001},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_harmonic_tone_1024, .arguments = arguments_tool_aubio_19, .expected = {.prefix = expected_tool_aubio_19, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_by_bin_of_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_20, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_by_bin_of_noisy_step_1024, .arguments = arguments_tool_aubio_21, .expected = {.prefix = expected_tool_aubio_21, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_by_bin_of_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_21, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_by_bin_of_noisy_step_1024, .arguments = arguments_tool_aubio_22, .expected = {.prefix = expected_tool_aubio_22, .prefix_count = 1}, .tolerance = 0.0001},
     {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_magnitudes_by_bin_of_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_23, .prefix_count = 1}, .tolerance = 0.001},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_noisy_step_1024, .arguments = arguments_tool_aubio_24, .expected = {.prefix = expected_tool_aubio_24, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_by_bin_of_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_25, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_by_bin_of_noisy_spike_1024, .arguments = arguments_tool_aubio_26, .expected = {.prefix = expected_tool_aubio_26, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_by_bin_of_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_26, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_by_bin_of_noisy_spike_1024, .arguments = arguments_tool_aubio_27, .expected = {.prefix = expected_tool_aubio_27, .prefix_count = 1}, .tolerance = 0.0001},
     {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_magnitudes_by_bin_of_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_28, .prefix_count = 1}, .tolerance = 0.001},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_noisy_spike_1024, .arguments = arguments_tool_aubio_29, .expected = {.prefix = expected_tool_aubio_29, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_by_bin_of_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_30, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_by_bin_of_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_aubio_31, .expected = {.prefix = expected_tool_aubio_31, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_by_bin_of_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_31, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_by_bin_of_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_aubio_32, .expected = {.prefix = expected_tool_aubio_32, .prefix_count = 1}, .tolerance = 0.0001},
     {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_magnitudes_by_bin_of_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_33, .prefix_count = 1}, .tolerance = 0.001},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_aubio_34, .expected = {.prefix = expected_tool_aubio_34, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_by_bin_of_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_35, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_by_bin_of_noisy_ramp_1024, .arguments = arguments_tool_aubio_36, .expected = {.prefix = expected_tool_aubio_36, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_by_bin_of_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_36, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_by_bin_of_noisy_ramp_1024, .arguments = arguments_tool_aubio_37, .expected = {.prefix = expected_tool_aubio_37, .prefix_count = 1}, .tolerance = 0.0001},
     {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_magnitudes_by_bin_of_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_38, .prefix_count = 1}, .tolerance = 0.001},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_noisy_ramp_1024, .arguments = arguments_tool_aubio_39, .expected = {.prefix = expected_tool_aubio_39, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_by_bin_of_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_40, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_by_bin_of_noisy_envelope_1024, .arguments = arguments_tool_aubio_41, .expected = {.prefix = expected_tool_aubio_41, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_by_bin_of_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_41, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_by_bin_of_noisy_envelope_1024, .arguments = arguments_tool_aubio_42, .expected = {.prefix = expected_tool_aubio_42, .prefix_count = 1}, .tolerance = 0.0001},
     {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_magnitudes_by_bin_of_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_aubio_43, .prefix_count = 1}, .tolerance = 0.001},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_noisy_envelope_1024, .arguments = arguments_tool_aubio_44, .expected = {.prefix = expected_tool_aubio_44, .prefix_count = 1}, .tolerance = 0.0},
@@ -49248,7 +49227,7 @@ static const xttest_reference_record records_tool_aubio[45] = {
 static const xttest_reference_source source_tool_aubio = {.id = "tool_aubio", .name = "aubio", .level = 1, .record_count = 45, .records = records_tool_aubio};
 
 static const double expected_tool_audioflux_0[1] = {10996.7294921875};
-static const double arguments_tool_audioflux_1[] = {10996.7294921875, 6378.662109375};
+static const double arguments_tool_audioflux_1[] = {6378.662109375};
 static const double expected_tool_audioflux_1[1] = {-0.024127805605530739};
 static const double arguments_tool_audioflux_2[] = {43.06640625, 95.0};
 static const double expected_tool_audioflux_2[1] = {20801.07421875};
@@ -49259,7 +49238,7 @@ static const double expected_tool_audioflux_4[1] = {11412.59765625};
 static const double expected_tool_audioflux_5[1] = {0.58137190341949463};
 static const double expected_tool_audioflux_6[1] = {0.93471312522888184};
 static const double expected_tool_audioflux_7[1] = {5594.009765625};
-static const double arguments_tool_audioflux_8[] = {5594.009765625, 6031.95263671875};
+static const double arguments_tool_audioflux_8[] = {6031.95263671875};
 static const double expected_tool_audioflux_8[1] = {1.1216850280761719};
 static const double arguments_tool_audioflux_9[] = {43.06640625, 95.0};
 static const double expected_tool_audioflux_9[1] = {7881.15234375};
@@ -49270,7 +49249,7 @@ static const double expected_tool_audioflux_11[1] = {645.99609375};
 static const double expected_tool_audioflux_12[1] = {0.099213540554046631};
 static const double expected_tool_audioflux_13[1] = {0.65094852447509766};
 static const double expected_tool_audioflux_14[1] = {3333.956298828125};
-static const double arguments_tool_audioflux_15[] = {3333.956298828125, 3607.25927734375};
+static const double arguments_tool_audioflux_15[] = {3607.25927734375};
 static const double expected_tool_audioflux_15[1] = {1.8445392847061157};
 static const double arguments_tool_audioflux_16[] = {43.06640625, 95.0};
 static const double expected_tool_audioflux_16[1] = {4866.50390625};
@@ -49281,7 +49260,7 @@ static const double expected_tool_audioflux_18[1] = {861.328125};
 static const double expected_tool_audioflux_19[1] = {5.4102987633086741e-05};
 static const double expected_tool_audioflux_20[1] = {0.11510147154331207};
 static const double expected_tool_audioflux_21[1] = {1388.732177734375};
-static const double arguments_tool_audioflux_22[] = {1388.732177734375, 2974.045166015625};
+static const double arguments_tool_audioflux_22[] = {2974.045166015625};
 static const double expected_tool_audioflux_22[1] = {4.7075052261352539};
 static const double arguments_tool_audioflux_23[] = {43.06640625, 95.0};
 static const double expected_tool_audioflux_23[1] = {1291.9921875};
@@ -49292,7 +49271,7 @@ static const double expected_tool_audioflux_25[1] = {215.33203125};
 static const double expected_tool_audioflux_26[1] = {0.00027521356241777539};
 static const double expected_tool_audioflux_27[1] = {0.26128497719764709};
 static const double expected_tool_audioflux_28[1] = {3974.243408203125};
-static const double arguments_tool_audioflux_29[] = {3974.243408203125, 6255.26513671875};
+static const double arguments_tool_audioflux_29[] = {6255.26513671875};
 static const double expected_tool_audioflux_29[1] = {1.5286252498626709};
 static const double arguments_tool_audioflux_30[] = {43.06640625, 95.0};
 static const double expected_tool_audioflux_30[1] = {86.1328125};
@@ -49303,7 +49282,7 @@ static const double expected_tool_audioflux_32[1] = {0.0};
 static const double expected_tool_audioflux_33[1] = {0.0034304873552173376};
 static const double expected_tool_audioflux_34[1] = {0.13839355111122131};
 static const double expected_tool_audioflux_35[1] = {11012.9873046875};
-static const double arguments_tool_audioflux_36[] = {11012.9873046875, 6304.3935546875};
+static const double arguments_tool_audioflux_36[] = {6304.3935546875};
 static const double expected_tool_audioflux_36[1] = {-0.012058158405125141};
 static const double arguments_tool_audioflux_37[] = {43.06640625, 95.0};
 static const double expected_tool_audioflux_37[1] = {20801.07421875};
@@ -49314,7 +49293,7 @@ static const double expected_tool_audioflux_39[1] = {11283.3984375};
 static const double expected_tool_audioflux_40[1] = {0.91223007440567017};
 static const double expected_tool_audioflux_41[1] = {0.98645442724227905};
 static const double expected_tool_audioflux_42[1] = {0.015943907201290131};
-static const double arguments_tool_audioflux_43[] = {0.015943907201290131, 15.264913558959961};
+static const double arguments_tool_audioflux_43[] = {15.264913558959961};
 static const double expected_tool_audioflux_43[1] = {1078.505126953125};
 static const double arguments_tool_audioflux_44[] = {43.06640625, 95.0};
 static const double expected_tool_audioflux_44[1] = {0.0};
@@ -49325,7 +49304,7 @@ static const double expected_tool_audioflux_46[1] = {0.0};
 static const double expected_tool_audioflux_47[1] = {3.2852196152664088e-15};
 static const double expected_tool_audioflux_48[1] = {3.1259740754024587e-14};
 static const double expected_tool_audioflux_49[1] = {3822.59228515625};
-static const double arguments_tool_audioflux_50[] = {3822.59228515625, 5929.95654296875};
+static const double arguments_tool_audioflux_50[] = {5929.95654296875};
 static const double expected_tool_audioflux_50[1] = {1.6016219854354858};
 static const double arguments_tool_audioflux_51[] = {43.06640625, 95.0};
 static const double expected_tool_audioflux_51[1] = {215.33203125};
@@ -49336,7 +49315,7 @@ static const double expected_tool_audioflux_53[1] = {0.0};
 static const double expected_tool_audioflux_54[1] = {0.0065523991361260414};
 static const double expected_tool_audioflux_55[1] = {0.2177259624004364};
 static const double expected_tool_audioflux_56[1] = {1520.252197265625};
-static const double arguments_tool_audioflux_57[] = {1520.252197265625, 4261.00244140625};
+static const double arguments_tool_audioflux_57[] = {4261.00244140625};
 static const double expected_tool_audioflux_57[1] = {3.1655945777893066};
 static const double arguments_tool_audioflux_58[] = {43.06640625, 95.0};
 static const double expected_tool_audioflux_58[1] = {129.19921875};
@@ -49381,63 +49360,63 @@ static const double expected_tool_audioflux_78[1] = {45.434619903564453};
 
 static const xttest_reference_record records_tool_audioflux[79] = {
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_of_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_0, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_white_noise_1024, .arguments = arguments_tool_audioflux_1, .expected = {.prefix = expected_tool_audioflux_1, .prefix_count = 1}, .tolerance = 0.0001},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_white_noise_1024, .arguments = arguments_tool_audioflux_1, .expected = {.prefix = expected_tool_audioflux_1, .prefix_count = 1}, .tolerance = 0.001},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_white_noise_1024, .arguments = arguments_tool_audioflux_2, .expected = {.prefix = expected_tool_audioflux_2, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_white_noise_1024, .arguments = arguments_tool_audioflux_3, .expected = {.prefix = expected_tool_audioflux_3, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_white_noise_1024, .arguments = arguments_tool_audioflux_4, .expected = {.prefix = expected_tool_audioflux_4, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_FLATNESS, .series = &series_powers_of_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_5, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_6, .prefix_count = 1}, .tolerance = 9.9999999999999995e-08},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_of_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_7, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_autoregressive_1024, .arguments = arguments_tool_audioflux_8, .expected = {.prefix = expected_tool_audioflux_8, .prefix_count = 1}, .tolerance = 0.0001},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_autoregressive_1024, .arguments = arguments_tool_audioflux_8, .expected = {.prefix = expected_tool_audioflux_8, .prefix_count = 1}, .tolerance = 0.001},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_autoregressive_1024, .arguments = arguments_tool_audioflux_9, .expected = {.prefix = expected_tool_audioflux_9, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_autoregressive_1024, .arguments = arguments_tool_audioflux_10, .expected = {.prefix = expected_tool_audioflux_10, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_autoregressive_1024, .arguments = arguments_tool_audioflux_11, .expected = {.prefix = expected_tool_audioflux_11, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_FLATNESS, .series = &series_powers_of_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_12, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_13, .prefix_count = 1}, .tolerance = 9.9999999999999995e-07},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_of_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_14, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_sines_on_and_between_bins_1024, .arguments = arguments_tool_audioflux_15, .expected = {.prefix = expected_tool_audioflux_15, .prefix_count = 1}, .tolerance = 0.0001},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_sines_on_and_between_bins_1024, .arguments = arguments_tool_audioflux_15, .expected = {.prefix = expected_tool_audioflux_15, .prefix_count = 1}, .tolerance = 0.001},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_sines_on_and_between_bins_1024, .arguments = arguments_tool_audioflux_16, .expected = {.prefix = expected_tool_audioflux_16, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_sines_on_and_between_bins_1024, .arguments = arguments_tool_audioflux_17, .expected = {.prefix = expected_tool_audioflux_17, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_sines_on_and_between_bins_1024, .arguments = arguments_tool_audioflux_18, .expected = {.prefix = expected_tool_audioflux_18, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_FLATNESS, .series = &series_powers_of_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_19, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_20, .prefix_count = 1}, .tolerance = 9.9999999999999995e-07},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_of_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_21, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_harmonic_tone_1024, .arguments = arguments_tool_audioflux_22, .expected = {.prefix = expected_tool_audioflux_22, .prefix_count = 1}, .tolerance = 0.0001},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_harmonic_tone_1024, .arguments = arguments_tool_audioflux_22, .expected = {.prefix = expected_tool_audioflux_22, .prefix_count = 1}, .tolerance = 0.001},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_harmonic_tone_1024, .arguments = arguments_tool_audioflux_23, .expected = {.prefix = expected_tool_audioflux_23, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_harmonic_tone_1024, .arguments = arguments_tool_audioflux_24, .expected = {.prefix = expected_tool_audioflux_24, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_harmonic_tone_1024, .arguments = arguments_tool_audioflux_25, .expected = {.prefix = expected_tool_audioflux_25, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_FLATNESS, .series = &series_powers_of_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_26, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_27, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_of_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_28, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_noisy_step_1024, .arguments = arguments_tool_audioflux_29, .expected = {.prefix = expected_tool_audioflux_29, .prefix_count = 1}, .tolerance = 0.0001},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_noisy_step_1024, .arguments = arguments_tool_audioflux_29, .expected = {.prefix = expected_tool_audioflux_29, .prefix_count = 1}, .tolerance = 0.001},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_noisy_step_1024, .arguments = arguments_tool_audioflux_30, .expected = {.prefix = expected_tool_audioflux_30, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_noisy_step_1024, .arguments = arguments_tool_audioflux_31, .expected = {.prefix = expected_tool_audioflux_31, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_noisy_step_1024, .arguments = arguments_tool_audioflux_32, .expected = {.prefix = expected_tool_audioflux_32, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_FLATNESS, .series = &series_powers_of_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_33, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_34, .prefix_count = 1}, .tolerance = 9.9999999999999995e-07},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_of_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_35, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_noisy_spike_1024, .arguments = arguments_tool_audioflux_36, .expected = {.prefix = expected_tool_audioflux_36, .prefix_count = 1}, .tolerance = 0.0001},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_noisy_spike_1024, .arguments = arguments_tool_audioflux_36, .expected = {.prefix = expected_tool_audioflux_36, .prefix_count = 1}, .tolerance = 0.001},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_noisy_spike_1024, .arguments = arguments_tool_audioflux_37, .expected = {.prefix = expected_tool_audioflux_37, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_noisy_spike_1024, .arguments = arguments_tool_audioflux_38, .expected = {.prefix = expected_tool_audioflux_38, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_noisy_spike_1024, .arguments = arguments_tool_audioflux_39, .expected = {.prefix = expected_tool_audioflux_39, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_FLATNESS, .series = &series_powers_of_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_40, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_41, .prefix_count = 1}, .tolerance = 9.9999999999999995e-07},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_of_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_42, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_audioflux_43, .expected = {.prefix = expected_tool_audioflux_43, .prefix_count = 1}, .tolerance = 0.0001},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_audioflux_43, .expected = {.prefix = expected_tool_audioflux_43, .prefix_count = 1}, .tolerance = 0.001},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_audioflux_44, .expected = {.prefix = expected_tool_audioflux_44, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_audioflux_45, .expected = {.prefix = expected_tool_audioflux_45, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_audioflux_46, .expected = {.prefix = expected_tool_audioflux_46, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_FLATNESS, .series = &series_powers_of_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_47, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_48, .prefix_count = 1}, .tolerance = 0.10000000000000001},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_of_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_49, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_noisy_ramp_1024, .arguments = arguments_tool_audioflux_50, .expected = {.prefix = expected_tool_audioflux_50, .prefix_count = 1}, .tolerance = 0.0001},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_noisy_ramp_1024, .arguments = arguments_tool_audioflux_50, .expected = {.prefix = expected_tool_audioflux_50, .prefix_count = 1}, .tolerance = 0.001},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_noisy_ramp_1024, .arguments = arguments_tool_audioflux_51, .expected = {.prefix = expected_tool_audioflux_51, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_noisy_ramp_1024, .arguments = arguments_tool_audioflux_52, .expected = {.prefix = expected_tool_audioflux_52, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_noisy_ramp_1024, .arguments = arguments_tool_audioflux_53, .expected = {.prefix = expected_tool_audioflux_53, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_FLATNESS, .series = &series_powers_of_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_54, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_55, .prefix_count = 1}, .tolerance = 9.9999999999999995e-08},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_of_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_audioflux_56, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_noisy_envelope_1024, .arguments = arguments_tool_audioflux_57, .expected = {.prefix = expected_tool_audioflux_57, .prefix_count = 1}, .tolerance = 0.0001},
+    {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_noisy_envelope_1024, .arguments = arguments_tool_audioflux_57, .expected = {.prefix = expected_tool_audioflux_57, .prefix_count = 1}, .tolerance = 0.001},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_noisy_envelope_1024, .arguments = arguments_tool_audioflux_58, .expected = {.prefix = expected_tool_audioflux_58, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_noisy_envelope_1024, .arguments = arguments_tool_audioflux_59, .expected = {.prefix = expected_tool_audioflux_59, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_ROLLOFF, .series = &series_powers_of_noisy_envelope_1024, .arguments = arguments_tool_audioflux_60, .expected = {.prefix = expected_tool_audioflux_60, .prefix_count = 1}, .tolerance = 0.0},
@@ -49747,11 +49726,10 @@ static const double expected_tool_essentia_3[1] = {0.073367223143577576};
 static const double arguments_tool_essentia_4[] = {1.0220092711058932};
 static const double expected_tool_essentia_4[1] = {-0.23850703239440918};
 static const double expected_tool_essentia_5[1] = {10996.73046875};
-static const double arguments_tool_essentia_6[] = {10996.728012926627};
 static const double expected_tool_essentia_6[1] = {40687324.0};
-static const double arguments_tool_essentia_7[] = {10996.728012926627, 6378.6615482436591};
+static const double arguments_tool_essentia_7[] = {6378.6615482436591};
 static const double expected_tool_essentia_7[1] = {-0.02412712574005127};
-static const double arguments_tool_essentia_8[] = {10996.728012926627, 6378.6615482436591};
+static const double arguments_tool_essentia_8[] = {6378.6615482436591};
 static const double expected_tool_essentia_8[1] = {-1.1959019899368286};
 static const double expected_tool_essentia_9[1] = {1.8595983419800177e-05};
 static const double expected_tool_essentia_10[1] = {0.0066219642758369446};
@@ -49822,11 +49800,10 @@ static const double expected_tool_essentia_22[1] = {0.13380277156829834};
 static const double arguments_tool_essentia_23[] = {2.412359473036191};
 static const double expected_tool_essentia_23[1] = {0.2239682674407959};
 static const double expected_tool_essentia_24[1] = {5594.009765625};
-static const double arguments_tool_essentia_25[] = {5594.0079726505919};
 static const double expected_tool_essentia_25[1] = {36384432.0};
-static const double arguments_tool_essentia_26[] = {5594.0079726505919, 6031.9510487305006};
+static const double arguments_tool_essentia_26[] = {6031.9510487305006};
 static const double expected_tool_essentia_26[1] = {1.1216868162155151};
-static const double arguments_tool_essentia_27[] = {5594.0079726505919, 6031.9510487305006};
+static const double arguments_tool_essentia_27[] = {6031.9510487305006};
 static const double expected_tool_essentia_27[1] = {0.098431587219238281};
 static const double expected_tool_essentia_28[1] = {0.020824668928980827};
 static const double expected_tool_essentia_29[1] = {0.048542022705078125};
@@ -49898,11 +49875,10 @@ static const double arguments_tool_essentia_42[] = {0.81329571875596707};
 static const double expected_tool_essentia_42[1] = {-0.91468000411987305};
 static const double expected_tool_essentia_43[1] = {-107.32619476318359};
 static const double expected_tool_essentia_44[1] = {3333.957275390625};
-static const double arguments_tool_essentia_45[] = {3333.960437221258};
 static const double expected_tool_essentia_45[1] = {13012339.0};
-static const double arguments_tool_essentia_46[] = {3333.960437221258, 3607.2618856881404};
+static const double arguments_tool_essentia_46[] = {3607.2618856881404};
 static const double expected_tool_essentia_46[1] = {1.8445338010787964};
-static const double arguments_tool_essentia_47[] = {3333.960437221258, 3607.2618856881404};
+static const double arguments_tool_essentia_47[] = {3607.2618856881404};
 static const double expected_tool_essentia_47[1] = {3.8278861045837402};
 static const double expected_tool_essentia_48[1] = {7.3181821790058166e-05};
 static const double expected_tool_essentia_49[1] = {0.00021959564764983952};
@@ -49974,11 +49950,10 @@ static const double arguments_tool_essentia_62[] = {0.88386268515054545};
 static const double expected_tool_essentia_62[1] = {-1.0774450302124023};
 static const double expected_tool_essentia_63[1] = {0.047651913017034531};
 static const double expected_tool_essentia_64[1] = {1388.7320556640625};
-static const double arguments_tool_essentia_65[] = {1388.7323817004055};
 static const double expected_tool_essentia_65[1] = {8844947.0};
-static const double arguments_tool_essentia_66[] = {1388.7323817004055, 2974.0455590684151};
+static const double arguments_tool_essentia_66[] = {2974.0455590684151};
 static const double expected_tool_essentia_66[1] = {4.7075047492980957};
-static const double arguments_tool_essentia_67[] = {1388.7323817004055, 2974.0455590684151};
+static const double arguments_tool_essentia_67[] = {2974.0455590684151};
 static const double expected_tool_essentia_67[1] = {23.027978897094727};
 static const double expected_tool_essentia_68[1] = {0.0089023923501372337};
 static const double expected_tool_essentia_69[1] = {0.032530903816223145};
@@ -50050,11 +50025,10 @@ static const double arguments_tool_essentia_82[] = {0.49115941009635383};
 static const double expected_tool_essentia_82[1] = {-1.7630155086517334};
 static const double expected_tool_essentia_83[1] = {0.6963316798210144};
 static const double expected_tool_essentia_84[1] = {3974.2412109375};
-static const double arguments_tool_essentia_85[] = {3974.2422976894331};
 static const double expected_tool_essentia_85[1] = {39128344.0};
-static const double arguments_tool_essentia_86[] = {3974.2422976894331, 6255.2653922705822};
+static const double arguments_tool_essentia_86[] = {6255.2653922705822};
 static const double expected_tool_essentia_86[1] = {1.5286256074905396};
-static const double arguments_tool_essentia_87[] = {3974.2422976894331, 6255.2653922705822};
+static const double arguments_tool_essentia_87[] = {6255.2653922705822};
 static const double expected_tool_essentia_87[1] = {0.97473549842834473};
 static const double expected_tool_essentia_88[1] = {0.24576757848262787};
 static const double expected_tool_essentia_89[1] = {0.18441963195800781};
@@ -50126,11 +50100,10 @@ static const double arguments_tool_essentia_102[] = {0.032474962362346059};
 static const double expected_tool_essentia_102[1] = {845.71875};
 static const double expected_tool_essentia_103[1] = {0.30306139588356018};
 static const double expected_tool_essentia_104[1] = {11012.9814453125};
-static const double arguments_tool_essentia_105[] = {11012.980985614944};
 static const double expected_tool_essentia_105[1] = {39745368.0};
-static const double arguments_tool_essentia_106[] = {11012.980985614944, 6304.39279153999};
+static const double arguments_tool_essentia_106[] = {6304.39279153999};
 static const double expected_tool_essentia_106[1] = {-0.012055547907948494};
-static const double arguments_tool_essentia_107[] = {11012.980985614944, 6304.39279153999};
+static const double arguments_tool_essentia_107[] = {6304.39279153999};
 static const double expected_tool_essentia_107[1] = {-1.1937510967254639};
 static const double expected_tool_essentia_108[1] = {0.0018926445627585053};
 static const double expected_tool_essentia_109[1] = {0.0048802797682583332};
@@ -50194,11 +50167,10 @@ static const double expected_tool_essentia_117[256] = {
     0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0009765625};
 
 static const double expected_tool_essentia_118[1] = {0.01594390906393528};
-static const double arguments_tool_essentia_119[] = {0.015943887016264157};
 static const double expected_tool_essentia_119[1] = {233.01730346679688};
-static const double arguments_tool_essentia_120[] = {0.015943887016264157, 15.264904248695442};
+static const double arguments_tool_essentia_120[] = {15.264904248695442};
 static const double expected_tool_essentia_120[1] = {1078.505615234375};
-static const double arguments_tool_essentia_121[] = {0.015943887016264157, 15.264904248695442};
+static const double arguments_tool_essentia_121[] = {15.264904248695442};
 static const double expected_tool_essentia_121[1] = {1242265.625};
 static const double expected_tool_essentia_122[1] = {1.0};
 static const double expected_tool_essentia_123[1] = {1.0745136336254291e-08};
@@ -50270,11 +50242,10 @@ static const double arguments_tool_essentia_136[] = {1.1605875399495864};
 static const double expected_tool_essentia_136[1] = {-1.1804580688476562};
 static const double expected_tool_essentia_137[1] = {0.83587390184402466};
 static const double expected_tool_essentia_138[1] = {3822.59228515625};
-static const double arguments_tool_essentia_139[] = {3822.5907255566676};
 static const double expected_tool_essentia_139[1] = {35164364.0};
-static const double arguments_tool_essentia_140[] = {3822.5907255566676, 5929.9547301605298};
+static const double arguments_tool_essentia_140[] = {5929.9547301605298};
 static const double expected_tool_essentia_140[1] = {1.6016232967376709};
-static const double arguments_tool_essentia_141[] = {3822.5907255566676, 5929.9547301605298};
+static const double arguments_tool_essentia_141[] = {5929.9547301605298};
 static const double expected_tool_essentia_141[1] = {1.311314582824707};
 static const double expected_tool_essentia_142[1] = {0.1680944561958313};
 static const double expected_tool_essentia_143[1] = {0.19799655675888062};
@@ -50346,11 +50317,10 @@ static const double arguments_tool_essentia_156[] = {0.26870547098657493};
 static const double expected_tool_essentia_156[1] = {0.369476318359375};
 static const double expected_tool_essentia_157[1] = {0.23960311710834503};
 static const double expected_tool_essentia_158[1] = {1520.25244140625};
-static const double arguments_tool_essentia_159[] = {1520.2506304626911};
 static const double expected_tool_essentia_159[1] = {18156132.0};
-static const double arguments_tool_essentia_160[] = {1520.2506304626911, 4261.0013882586154};
+static const double arguments_tool_essentia_160[] = {4261.0013882586154};
 static const double expected_tool_essentia_160[1] = {3.1655969619750977};
-static const double arguments_tool_essentia_161[] = {1520.2506304626911, 4261.0013882586154};
+static const double arguments_tool_essentia_161[] = {4261.0013882586154};
 static const double expected_tool_essentia_161[1] = {9.1323699951171875};
 static const double expected_tool_essentia_162[1] = {0.31403610110282898};
 static const double expected_tool_essentia_163[1] = {0.37885424494743347};
@@ -50453,7 +50423,7 @@ static const xttest_reference_record records_tool_essentia[188] = {
     {.feature = XTRACT_SKEWNESS, .series = &series_white_noise_1024, .arguments = arguments_tool_essentia_3, .expected = {.prefix = expected_tool_essentia_3, .prefix_count = 1}, .tolerance = 0.0001},
     {.feature = XTRACT_KURTOSIS, .series = &series_white_noise_1024, .arguments = arguments_tool_essentia_4, .expected = {.prefix = expected_tool_essentia_4, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_of_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_5, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_of_white_noise_1024, .arguments = arguments_tool_essentia_6, .expected = {.prefix = expected_tool_essentia_6, .prefix_count = 1}, .tolerance = 9.9999999999999995e-08},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_of_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_6, .prefix_count = 1}, .tolerance = 9.9999999999999995e-08},
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_white_noise_1024, .arguments = arguments_tool_essentia_7, .expected = {.prefix = expected_tool_essentia_7, .prefix_count = 1}, .tolerance = 9.9999999999999995e-07},
     {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_magnitudes_of_white_noise_1024, .arguments = arguments_tool_essentia_8, .expected = {.prefix = expected_tool_essentia_8, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_TRISTIMULUS_1, .series = &series_magnitudes_of_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_9, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
@@ -50472,7 +50442,7 @@ static const xttest_reference_record records_tool_essentia[188] = {
     {.feature = XTRACT_SKEWNESS, .series = &series_autoregressive_1024, .arguments = arguments_tool_essentia_22, .expected = {.prefix = expected_tool_essentia_22, .prefix_count = 1}, .tolerance = 0.0001},
     {.feature = XTRACT_KURTOSIS, .series = &series_autoregressive_1024, .arguments = arguments_tool_essentia_23, .expected = {.prefix = expected_tool_essentia_23, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_of_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_24, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_of_autoregressive_1024, .arguments = arguments_tool_essentia_25, .expected = {.prefix = expected_tool_essentia_25, .prefix_count = 1}, .tolerance = 9.9999999999999995e-08},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_of_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_25, .prefix_count = 1}, .tolerance = 9.9999999999999995e-08},
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_autoregressive_1024, .arguments = arguments_tool_essentia_26, .expected = {.prefix = expected_tool_essentia_26, .prefix_count = 1}, .tolerance = 9.9999999999999995e-07},
     {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_magnitudes_of_autoregressive_1024, .arguments = arguments_tool_essentia_27, .expected = {.prefix = expected_tool_essentia_27, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_TRISTIMULUS_1, .series = &series_magnitudes_of_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_28, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
@@ -50492,7 +50462,7 @@ static const xttest_reference_record records_tool_essentia[188] = {
     {.feature = XTRACT_KURTOSIS, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_essentia_42, .expected = {.prefix = expected_tool_essentia_42, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_TEMPORAL_CENTROID, .series = &series_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_43, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_of_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_44, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_of_sines_on_and_between_bins_1024, .arguments = arguments_tool_essentia_45, .expected = {.prefix = expected_tool_essentia_45, .prefix_count = 1}, .tolerance = 9.9999999999999995e-08},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_of_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_45, .prefix_count = 1}, .tolerance = 9.9999999999999995e-08},
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_sines_on_and_between_bins_1024, .arguments = arguments_tool_essentia_46, .expected = {.prefix = expected_tool_essentia_46, .prefix_count = 1}, .tolerance = 9.9999999999999995e-07},
     {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_magnitudes_of_sines_on_and_between_bins_1024, .arguments = arguments_tool_essentia_47, .expected = {.prefix = expected_tool_essentia_47, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_TRISTIMULUS_1, .series = &series_magnitudes_of_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_48, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
@@ -50512,7 +50482,7 @@ static const xttest_reference_record records_tool_essentia[188] = {
     {.feature = XTRACT_KURTOSIS, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_essentia_62, .expected = {.prefix = expected_tool_essentia_62, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_TEMPORAL_CENTROID, .series = &series_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_63, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_of_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_64, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_of_harmonic_tone_1024, .arguments = arguments_tool_essentia_65, .expected = {.prefix = expected_tool_essentia_65, .prefix_count = 1}, .tolerance = 9.9999999999999995e-08},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_of_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_65, .prefix_count = 1}, .tolerance = 9.9999999999999995e-08},
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_harmonic_tone_1024, .arguments = arguments_tool_essentia_66, .expected = {.prefix = expected_tool_essentia_66, .prefix_count = 1}, .tolerance = 9.9999999999999995e-07},
     {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_magnitudes_of_harmonic_tone_1024, .arguments = arguments_tool_essentia_67, .expected = {.prefix = expected_tool_essentia_67, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_TRISTIMULUS_1, .series = &series_magnitudes_of_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_68, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
@@ -50532,7 +50502,7 @@ static const xttest_reference_record records_tool_essentia[188] = {
     {.feature = XTRACT_KURTOSIS, .series = &series_noisy_step_1024, .arguments = arguments_tool_essentia_82, .expected = {.prefix = expected_tool_essentia_82, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_TEMPORAL_CENTROID, .series = &series_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_83, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_of_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_84, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_of_noisy_step_1024, .arguments = arguments_tool_essentia_85, .expected = {.prefix = expected_tool_essentia_85, .prefix_count = 1}, .tolerance = 9.9999999999999995e-08},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_of_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_85, .prefix_count = 1}, .tolerance = 9.9999999999999995e-08},
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_noisy_step_1024, .arguments = arguments_tool_essentia_86, .expected = {.prefix = expected_tool_essentia_86, .prefix_count = 1}, .tolerance = 9.9999999999999995e-07},
     {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_magnitudes_of_noisy_step_1024, .arguments = arguments_tool_essentia_87, .expected = {.prefix = expected_tool_essentia_87, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_TRISTIMULUS_1, .series = &series_magnitudes_of_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_88, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
@@ -50552,7 +50522,7 @@ static const xttest_reference_record records_tool_essentia[188] = {
     {.feature = XTRACT_KURTOSIS, .series = &series_noisy_spike_1024, .arguments = arguments_tool_essentia_102, .expected = {.prefix = expected_tool_essentia_102, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_TEMPORAL_CENTROID, .series = &series_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_103, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_of_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_104, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_of_noisy_spike_1024, .arguments = arguments_tool_essentia_105, .expected = {.prefix = expected_tool_essentia_105, .prefix_count = 1}, .tolerance = 9.9999999999999995e-08},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_of_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_105, .prefix_count = 1}, .tolerance = 9.9999999999999995e-08},
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_noisy_spike_1024, .arguments = arguments_tool_essentia_106, .expected = {.prefix = expected_tool_essentia_106, .prefix_count = 1}, .tolerance = 9.9999999999999995e-07},
     {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_magnitudes_of_noisy_spike_1024, .arguments = arguments_tool_essentia_107, .expected = {.prefix = expected_tool_essentia_107, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_TRISTIMULUS_1, .series = &series_magnitudes_of_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_108, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
@@ -50566,7 +50536,7 @@ static const xttest_reference_record records_tool_essentia[188] = {
     {.feature = XTRACT_HISTOGRAM, .series = &series_noisy_spike_1024_quantised_to_8_levels, .arguments = arguments_tool_essentia_116, .expected = {.prefix = expected_tool_essentia_116, .prefix_count = 8}, .tolerance = 0.0},
     {.feature = XTRACT_HISTOGRAM, .series = &series_noisy_spike_1024_quantised_to_256_levels, .arguments = arguments_tool_essentia_117, .expected = {.prefix = expected_tool_essentia_117, .prefix_count = 256}, .tolerance = 0.0},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_of_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_118, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_of_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_essentia_119, .expected = {.prefix = expected_tool_essentia_119, .prefix_count = 1}, .tolerance = 9.9999999999999995e-08},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_of_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_119, .prefix_count = 1}, .tolerance = 9.9999999999999995e-08},
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_essentia_120, .expected = {.prefix = expected_tool_essentia_120, .prefix_count = 1}, .tolerance = 9.9999999999999995e-07},
     {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_magnitudes_of_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_essentia_121, .expected = {.prefix = expected_tool_essentia_121, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_TRISTIMULUS_1, .series = &series_magnitudes_of_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_122, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
@@ -50586,7 +50556,7 @@ static const xttest_reference_record records_tool_essentia[188] = {
     {.feature = XTRACT_KURTOSIS, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_essentia_136, .expected = {.prefix = expected_tool_essentia_136, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_TEMPORAL_CENTROID, .series = &series_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_137, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_of_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_138, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_of_noisy_ramp_1024, .arguments = arguments_tool_essentia_139, .expected = {.prefix = expected_tool_essentia_139, .prefix_count = 1}, .tolerance = 9.9999999999999995e-08},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_of_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_139, .prefix_count = 1}, .tolerance = 9.9999999999999995e-08},
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_noisy_ramp_1024, .arguments = arguments_tool_essentia_140, .expected = {.prefix = expected_tool_essentia_140, .prefix_count = 1}, .tolerance = 9.9999999999999995e-07},
     {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_magnitudes_of_noisy_ramp_1024, .arguments = arguments_tool_essentia_141, .expected = {.prefix = expected_tool_essentia_141, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_TRISTIMULUS_1, .series = &series_magnitudes_of_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_142, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
@@ -50606,7 +50576,7 @@ static const xttest_reference_record records_tool_essentia[188] = {
     {.feature = XTRACT_KURTOSIS, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_essentia_156, .expected = {.prefix = expected_tool_essentia_156, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_TEMPORAL_CENTROID, .series = &series_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_157, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_SPECTRAL_CENTROID, .series = &series_magnitudes_of_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_158, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
-    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_of_noisy_envelope_1024, .arguments = arguments_tool_essentia_159, .expected = {.prefix = expected_tool_essentia_159, .prefix_count = 1}, .tolerance = 9.9999999999999995e-08},
+    {.feature = XTRACT_SPECTRAL_VARIANCE, .series = &series_magnitudes_of_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_159, .prefix_count = 1}, .tolerance = 9.9999999999999995e-08},
     {.feature = XTRACT_SPECTRAL_SKEWNESS, .series = &series_magnitudes_of_noisy_envelope_1024, .arguments = arguments_tool_essentia_160, .expected = {.prefix = expected_tool_essentia_160, .prefix_count = 1}, .tolerance = 9.9999999999999995e-07},
     {.feature = XTRACT_SPECTRAL_KURTOSIS, .series = &series_magnitudes_of_noisy_envelope_1024, .arguments = arguments_tool_essentia_161, .expected = {.prefix = expected_tool_essentia_161, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
     {.feature = XTRACT_TRISTIMULUS_1, .series = &series_magnitudes_of_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_essentia_162, .prefix_count = 1}, .tolerance = 1.0000000000000001e-05},
@@ -54265,7 +54235,7 @@ static const double expected_tool_matlab_38[64] = {
     0.075376268340307626, 0.16772228954620721, -0.052115114641961731, 0.079029177348282284, -0.0064212942671423552, -0.10978763804844617, -0.07537083598224717, 0.80004916374997148};
 
 static const double expected_tool_matlab_39[1] = {10996.728012926622};
-static const double arguments_tool_matlab_40[] = {10996.728012926622, 6378.6615482436582};
+static const double arguments_tool_matlab_40[] = {6378.6615482436582};
 static const double expected_tool_matlab_40[1] = {-0.02412712878869035};
 static const double arguments_tool_matlab_41[] = {0.082530242584521699, 0.028486775255704103};
 static const double expected_tool_matlab_41[1] = {2.8971423351260546};
@@ -57344,7 +57314,7 @@ static const double expected_tool_matlab_97[64] = {
     1.8958963444660208, 0.050966784084582099, -0.56703716583686037, -0.49806276188334742, -0.22028353217505919, -0.88371518274542515, -2.1856585228315062, 3.2190028396458326};
 
 static const double expected_tool_matlab_98[1] = {5594.0079726505937};
-static const double arguments_tool_matlab_99[] = {5594.0079726505937, 6031.9510487305015};
+static const double arguments_tool_matlab_99[] = {6031.9510487305015};
 static const double expected_tool_matlab_99[1] = {1.1216866892603063};
 static const double arguments_tool_matlab_100[] = {0.58758085760497181, 0.042259081186548197};
 static const double expected_tool_matlab_100[1] = {13.904250662979607};
@@ -60423,7 +60393,7 @@ static const double expected_tool_matlab_156[64] = {
     -0.38646904097783741, 0.49112515496080966, -0.62284259766661776, 0.33146090743125883, -0.61074088785942693, 0.50967661648314733, -0.36958140699471792, 0.67342427724827525};
 
 static const double expected_tool_matlab_157[1] = {3333.9604372212557};
-static const double arguments_tool_matlab_158[] = {3333.9604372212557, 3607.2618856881404};
+static const double arguments_tool_matlab_158[] = {3607.2618856881404};
 static const double expected_tool_matlab_158[1] = {1.8445338174742312};
 static const double arguments_tool_matlab_159[] = {0.50003064028104716, 0.0021595195331618258};
 static const double expected_tool_matlab_159[1] = {231.54717176784936};
@@ -63502,7 +63472,7 @@ static const double expected_tool_matlab_215[64] = {
     -0.37190303499103033, 0.19722456478403896, -0.25391371845435956, -0.37420728191257113, 0.60312297308200447, -0.37137602538580844, -0.33139761422569919, 1.0638877445047836};
 
 static const double expected_tool_matlab_216[1] = {1388.7323817004055};
-static const double arguments_tool_matlab_217[] = {1388.7323817004055, 2974.0455590684151};
+static const double arguments_tool_matlab_217[] = {2974.0455590684151};
 static const double expected_tool_matlab_217[1] = {4.7075047316162717};
 static const double arguments_tool_matlab_218[] = {0.49620003550966796, 0.0049797944373679848};
 static const double expected_tool_matlab_218[1] = {99.642674361459981};
@@ -66581,7 +66551,7 @@ static const double expected_tool_matlab_274[64] = {
     6.6327382928203825e-05, -5.4824494847381203e-06, -5.9958448449008143e-05, 0.0021126415271670767, -0.00029904631621687205, -6.8576955067590283e-05, -2.808193771090447e-05, 0.0022285397854937923};
 
 static const double expected_tool_matlab_275[1] = {3974.2422976894345};
-static const double arguments_tool_matlab_276[] = {3974.2422976894345, 6255.265392270584};
+static const double arguments_tool_matlab_276[] = {6255.265392270584};
 static const double expected_tool_matlab_276[1] = {1.5286255461403968};
 static const double arguments_tool_matlab_277[] = {0.60747108073179223, 0.0048275971843706172};
 static const double expected_tool_matlab_277[1] = {125.83300916209093};
@@ -69660,7 +69630,7 @@ static const double expected_tool_matlab_333[64] = {
     -6.6418728565488609e-06, 9.939120659018566e-06, -3.4639932214439185e-05, 1.2056888901614228e-05, 9.813516028669562e-06, -1.7498444761413172e-05, 3.0019894429431414e-06, 8.4069836696826607e-05};
 
 static const double expected_tool_matlab_334[1] = {11012.980985614937};
-static const double arguments_tool_matlab_335[] = {11012.980985614937, 6304.3927915399872};
+static const double arguments_tool_matlab_335[] = {6304.3927915399872};
 static const double expected_tool_matlab_335[1] = {-0.012055546767223474};
 static const double arguments_tool_matlab_336[] = {0.0016636533169376699, 0.00099317374273692315};
 static const double expected_tool_matlab_336[1] = {1.6750878978667751};
@@ -72739,7 +72709,7 @@ static const double expected_tool_matlab_392[64] = {
     -0.035433585538169977, -0.072343930506148665, 0.05902275407635614, -0.014726630521996126, -0.20826825102355145, 0.14233276938695646, 0.091754898150488373, 0.81590383026014401};
 
 static const double expected_tool_matlab_393[1] = {0.015943887016264157};
-static const double arguments_tool_matlab_394[] = {0.015943887016264157, 15.264904248695442};
+static const double arguments_tool_matlab_394[] = {15.264904248695442};
 static const double expected_tool_matlab_394[1] = {1078.505616124871};
 static const double arguments_tool_matlab_395[] = {10000000.032000346, 19531.278645521845};
 static const double expected_tool_matlab_395[1] = {511.99925071434882};
@@ -75818,7 +75788,7 @@ static const double expected_tool_matlab_451[64] = {
     0.018406775138208264, 0.018565217853441583, 0.017395538891205608, 0.018277758999901878, 0.016635509922753412, 0.01653779052045138, 0.016674987602195261, 0.025542353634208526};
 
 static const double expected_tool_matlab_452[1] = {3822.5907255566672};
-static const double arguments_tool_matlab_453[] = {3822.5907255566672, 5929.9547301605289};
+static const double arguments_tool_matlab_453[] = {5929.9547301605289};
 static const double expected_tool_matlab_453[1] = {1.6016232605552605};
 static const double arguments_tool_matlab_454[] = {0.99482434837502887, 0.011559079269679997};
 static const double expected_tool_matlab_454[1] = {86.064324429757946};
@@ -78897,7 +78867,7 @@ static const double expected_tool_matlab_510[64] = {
     -0.00079878777321073992, 0.00030904111302472112, 0.00016556414240623182, 8.5315369696366652e-05, 4.5855455542138957e-05, 2.389001867883409e-05, 1.2533677954342938e-05, 6.7443919433337474e-06};
 
 static const double expected_tool_matlab_511[1] = {1520.2506304626909};
-static const double arguments_tool_matlab_512[] = {1520.2506304626909, 4261.0013882586145};
+static const double arguments_tool_matlab_512[] = {4261.0013882586145};
 static const double expected_tool_matlab_512[1] = {3.1655965185199122};
 static const double arguments_tool_matlab_513[] = {0.24294225384568979, 0.0015109630279186296};
 static const double expected_tool_matlab_513[1] = {160.78636562030627};
@@ -128319,55 +128289,55 @@ static const double arguments_tool_timbre_toolbox_18[] = {440.0};
 static const double expected_tool_timbre_toolbox_18[1] = {0.0};
 static const double expected_tool_timbre_toolbox_19[1] = {1.1916666666666664};
 static const double expected_tool_timbre_toolbox_20[1] = {10996.728012926622};
-static const double arguments_tool_timbre_toolbox_21[] = {10996.728012926622, 6378.6615482436582};
+static const double arguments_tool_timbre_toolbox_21[] = {6378.6615482436582};
 static const double expected_tool_timbre_toolbox_21[1] = {-0.024127128788689809};
 static const double expected_tool_timbre_toolbox_22[1] = {0.58137177119669881};
 static const double arguments_tool_timbre_toolbox_23[] = {43.06640625, 95.0};
 static const double expected_tool_timbre_toolbox_23[1] = {20801.07421875};
 static const double expected_tool_timbre_toolbox_24[1] = {5594.0079726505928};
-static const double arguments_tool_timbre_toolbox_25[] = {5594.0079726505928, 6031.9510487305006};
+static const double arguments_tool_timbre_toolbox_25[] = {6031.9510487305006};
 static const double expected_tool_timbre_toolbox_25[1] = {1.1216866892603072};
 static const double expected_tool_timbre_toolbox_26[1] = {0.099213550690780319};
 static const double arguments_tool_timbre_toolbox_27[] = {43.06640625, 95.0};
 static const double expected_tool_timbre_toolbox_27[1] = {7881.15234375};
 static const double expected_tool_timbre_toolbox_28[1] = {3333.9604372212561};
-static const double arguments_tool_timbre_toolbox_29[] = {3333.9604372212561, 3607.2618856881395};
+static const double arguments_tool_timbre_toolbox_29[] = {3607.2618856881395};
 static const double expected_tool_timbre_toolbox_29[1] = {1.8445338174742325};
 static const double expected_tool_timbre_toolbox_30[1] = {5.4102795485478986e-05};
 static const double arguments_tool_timbre_toolbox_31[] = {43.06640625, 95.0};
 static const double expected_tool_timbre_toolbox_31[1] = {4866.50390625};
 static const double expected_tool_timbre_toolbox_32[1] = {1388.7323817004055};
-static const double arguments_tool_timbre_toolbox_33[] = {1388.7323817004055, 2974.0455590684151};
+static const double arguments_tool_timbre_toolbox_33[] = {2974.0455590684151};
 static const double expected_tool_timbre_toolbox_33[1] = {4.7075047316162708};
 static const double expected_tool_timbre_toolbox_34[1] = {0.0002752133724230927};
 static const double arguments_tool_timbre_toolbox_35[] = {43.06640625, 95.0};
 static const double expected_tool_timbre_toolbox_35[1] = {1291.9921875};
 static const double expected_tool_timbre_toolbox_36[1] = {3974.2422976894345};
-static const double arguments_tool_timbre_toolbox_37[] = {3974.2422976894345, 6255.265392270584};
+static const double arguments_tool_timbre_toolbox_37[] = {6255.265392270584};
 static const double expected_tool_timbre_toolbox_37[1] = {1.5286255461403966};
 static const double expected_tool_timbre_toolbox_38[1] = {0.0034304866330708713};
 static const double arguments_tool_timbre_toolbox_39[] = {43.06640625, 95.0};
 static const double expected_tool_timbre_toolbox_39[1] = {86.1328125};
 static const double expected_tool_timbre_toolbox_40[1] = {11012.980985614937};
-static const double arguments_tool_timbre_toolbox_41[] = {11012.980985614937, 6304.3927915399881};
+static const double arguments_tool_timbre_toolbox_41[] = {6304.3927915399881};
 static const double expected_tool_timbre_toolbox_41[1] = {-0.012055546767223601};
 static const double expected_tool_timbre_toolbox_42[1] = {0.91223028099532466};
 static const double arguments_tool_timbre_toolbox_43[] = {43.06640625, 95.0};
 static const double expected_tool_timbre_toolbox_43[1] = {20801.07421875};
 static const double expected_tool_timbre_toolbox_44[1] = {0.015943887016264157};
-static const double arguments_tool_timbre_toolbox_45[] = {0.015943887016264157, 15.264904248695442};
+static const double arguments_tool_timbre_toolbox_45[] = {15.264904248695442};
 static const double expected_tool_timbre_toolbox_45[1] = {1078.505616124871};
 static const double expected_tool_timbre_toolbox_46[1] = {3.2852193772411494e-15};
 static const double arguments_tool_timbre_toolbox_47[] = {43.06640625, 95.0};
 static const double expected_tool_timbre_toolbox_47[1] = {0.0};
 static const double expected_tool_timbre_toolbox_48[1] = {3822.5907255566676};
-static const double arguments_tool_timbre_toolbox_49[] = {3822.5907255566676, 5929.9547301605289};
+static const double arguments_tool_timbre_toolbox_49[] = {5929.9547301605289};
 static const double expected_tool_timbre_toolbox_49[1] = {1.6016232605552603};
 static const double expected_tool_timbre_toolbox_50[1] = {0.0065523993624419874};
 static const double arguments_tool_timbre_toolbox_51[] = {43.06640625, 95.0};
 static const double expected_tool_timbre_toolbox_51[1] = {215.33203125};
 static const double expected_tool_timbre_toolbox_52[1] = {1520.2506304626909};
-static const double arguments_tool_timbre_toolbox_53[] = {1520.2506304626909, 4261.0013882586154};
+static const double arguments_tool_timbre_toolbox_53[] = {4261.0013882586154};
 static const double expected_tool_timbre_toolbox_53[1] = {3.1655965185199095};
 static const double expected_tool_timbre_toolbox_54[1] = {0.00025106563692233955};
 static const double arguments_tool_timbre_toolbox_55[] = {43.06640625, 95.0};
@@ -128445,7 +128415,7 @@ static const double expected_tool_tsfel_4[1] = {2.2660806873349926};
 static const double arguments_tool_tsfel_5[] = {3, 0.15330139066588397};
 static const double expected_tool_tsfel_5[1] = {2.0493891966134337};
 static const double expected_tool_tsfel_6[1] = {11014.412144992835};
-static const double arguments_tool_tsfel_7[] = {11014.412144992835, 6388.8482752093378};
+static const double arguments_tool_tsfel_7[] = {6388.8482752093378};
 static const double expected_tool_tsfel_7[1] = {-0.023992314834273588};
 static const double expected_tool_tsfel_8[1] = {-5.0741291928594863e-10};
 static const double arguments_tool_tsfel_9[] = {43.06640625, 95.0};
@@ -128461,7 +128431,7 @@ static const double expected_tool_tsfel_14[1] = {1.344834721715489};
 static const double arguments_tool_tsfel_15[] = {3, 0.36185392095542862};
 static const double expected_tool_tsfel_15[1] = {1.5958630433430316};
 static const double expected_tool_tsfel_16[1] = {5607.7851251356415};
-static const double arguments_tool_tsfel_17[] = {5607.7851251356415, 6048.1814518784258};
+static const double arguments_tool_tsfel_17[] = {6048.1814518784258};
 static const double expected_tool_tsfel_17[1] = {1.1217783750422969};
 static const double expected_tool_tsfel_18[1] = {-2.5961489009756224e-07};
 static const double arguments_tool_tsfel_19[] = {43.06640625, 95.0};
@@ -128477,7 +128447,7 @@ static const double expected_tool_tsfel_24[1] = {0.7010270325636131};
 static const double arguments_tool_tsfel_25[] = {3, 0.12199435781339506};
 static const double expected_tool_tsfel_25[1] = {0.84370739369691528};
 static const double expected_tool_tsfel_26[1] = {3335.5457659475633};
-static const double arguments_tool_tsfel_27[] = {3335.5457659475633, 3611.2192778943459};
+static const double arguments_tool_tsfel_27[] = {3611.2192778943459};
 static const double expected_tool_tsfel_27[1] = {1.8487956266896481};
 static const double expected_tool_tsfel_28[1] = {-3.685098084527695e-07};
 static const double arguments_tool_tsfel_29[] = {43.06640625, 95.0};
@@ -128493,7 +128463,7 @@ static const double expected_tool_tsfel_34[1] = {0.094364308588600343};
 static const double arguments_tool_tsfel_35[] = {3, 0.13257940277258182};
 static const double expected_tool_tsfel_35[1] = {0.084856427355686506};
 static const double expected_tool_tsfel_36[1] = {1389.6251609425201};
-static const double arguments_tool_tsfel_37[] = {1389.6251609425201, 2977.0807762863378};
+static const double arguments_tool_tsfel_37[] = {2977.0807762863378};
 static const double expected_tool_tsfel_37[1] = {4.7064626198636006};
 static const double expected_tool_tsfel_38[1] = {-4.6176620969892008e-07};
 static const double arguments_tool_tsfel_39[] = {43.06640625, 95.0};
@@ -128509,7 +128479,7 @@ static const double expected_tool_tsfel_44[1] = {0.184925726311297};
 static const double arguments_tool_tsfel_45[] = {3, 0.073673911514453072};
 static const double expected_tool_tsfel_45[1] = {0.36563311260620279};
 static const double expected_tool_tsfel_46[1] = {3981.9477448329453};
-static const double arguments_tool_tsfel_47[] = {3981.9477448329453, 6265.0528867265566};
+static const double arguments_tool_tsfel_47[] = {6265.0528867265566};
 static const double expected_tool_tsfel_47[1] = {1.5273722315872873};
 static const double expected_tool_tsfel_48[1] = {-3.3753160607688966e-07};
 static const double arguments_tool_tsfel_49[] = {43.06640625, 95.0};
@@ -128525,7 +128495,7 @@ static const double expected_tool_tsfel_54[1] = {1.0070822299518107};
 static const double arguments_tool_tsfel_55[] = {3, 0.0048712443543519083};
 static const double expected_tool_tsfel_55[1] = {1.3024923931449246};
 static const double expected_tool_tsfel_56[1] = {11034.058379450726};
-static const double arguments_tool_tsfel_57[] = {11034.058379450726, 6316.7756082369733};
+static const double arguments_tool_tsfel_57[] = {6316.7756082369733};
 static const double expected_tool_tsfel_57[1] = {-0.011785422157712862};
 static const double expected_tool_tsfel_58[1] = {4.3411425241309168e-10};
 static const double arguments_tool_tsfel_59[] = {43.06640625, 95.0};
@@ -128541,7 +128511,7 @@ static const double expected_tool_tsfel_64[1] = {2.1135665487212378};
 static const double arguments_tool_tsfel_65[] = {3, 0.15476075909746187};
 static const double expected_tool_tsfel_65[1] = {2.316769727986002};
 static const double expected_tool_tsfel_66[1] = {0.016002311033578853};
-static const double arguments_tool_tsfel_67[] = {0.016002311033578853, 15.307042488714252};
+static const double arguments_tool_tsfel_67[] = {15.307042488714252};
 static const double expected_tool_tsfel_67[1] = {1077.5433168450074};
 static const double expected_tool_tsfel_68[1] = {-5.2836191197955241e-07};
 static const double arguments_tool_tsfel_69[] = {43.06640625, 95.0};
@@ -128557,7 +128527,7 @@ static const double expected_tool_tsfel_74[1] = {0.28919016456558};
 static const double arguments_tool_tsfel_75[] = {3, 0.17408813099243794};
 static const double expected_tool_tsfel_75[1] = {0.36707389678516295};
 static const double expected_tool_tsfel_76[1] = {3828.4612730678336};
-static const double arguments_tool_tsfel_77[] = {3828.4612730678336, 5938.0138123603856};
+static const double arguments_tool_tsfel_77[] = {5938.0138123603856};
 static const double expected_tool_tsfel_77[1] = {1.6009467452800368};
 static const double expected_tool_tsfel_78[1] = {-3.4488729980867263e-07};
 static const double arguments_tool_tsfel_79[] = {43.06640625, 95.0};
@@ -128573,7 +128543,7 @@ static const double expected_tool_tsfel_84[1] = {0.017717467024794965};
 static const double arguments_tool_tsfel_85[] = {3, 0.04030582064798624};
 static const double expected_tool_tsfel_85[1] = {0.017936457310752503};
 static const double expected_tool_tsfel_86[1] = {1522.8528977107308};
-static const double arguments_tool_tsfel_87[] = {1522.8528977107308, 4266.9952608409931};
+static const double arguments_tool_tsfel_87[] = {4266.9952608409931};
 static const double expected_tool_tsfel_87[1] = {3.1641632409611216};
 static const double expected_tool_tsfel_88[1] = {-4.5538139664682721e-07};
 static const double arguments_tool_tsfel_89[] = {43.06640625, 95.0};

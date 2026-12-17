@@ -241,11 +241,6 @@ static const xtract_provider_t providers_magnitude_spectrum[] = {
 };
 static const xtract_quantity_t quantity_magnitude_spectrum = {"magnitude_spectrum", XTRACT_FALSE, XTRACT_SPECTRAL, 1, providers_magnitude_spectrum};
 
-static const xtract_provider_t providers_spectral_centroid[] = {
-    {XTRACT_SPECTRAL_CENTROID, XTRACT_PART_WHOLE, NULL},
-};
-static const xtract_quantity_t quantity_spectral_centroid = {"spectral_centroid", XTRACT_TRUE, XTRACT_ARBITRARY_SERIES, 1, providers_spectral_centroid};
-
 static const xtract_provider_t providers_spectral_variance[] = {
     {XTRACT_SPECTRAL_VARIANCE, XTRACT_PART_WHOLE, NULL},
 };
@@ -495,10 +490,6 @@ static const xtract_source_t sources_spectral_variance[] = {
     {XTRACT_SOURCE_ORIGIN, 4, authors_spectral_variance_0, 1988, "Statistical analysis of word-initial voiceless obstruents: preliminary data", "Journal of the Acoustical Society of America 84(1)", "page 117", NULL},
     {XTRACT_SOURCE_FORMULATION, 1, authors_spectral_variance_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "sections 2.5.1 and 6.1.2", NULL},
 };
-static const xtract_argument_descriptor_t arguments_spectral_variance[] = {
-    {.name = "mean", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_centroid, .subject = XTRACT_SUBJECT_INPUT},
-};
-
 static const char *const authors_spectral_standard_deviation_0[] = {"Forrest", "Weismer", "Milenkovic", "Dougall"};
 static const char *const authors_spectral_standard_deviation_1[] = {"Peeters"};
 static const xtract_source_t sources_spectral_standard_deviation[] = {
@@ -516,7 +507,6 @@ static const xtract_source_t sources_spectral_skewness[] = {
     {XTRACT_SOURCE_FORMULATION, 1, authors_spectral_skewness_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "sections 2.5.1 and 6.1.3", NULL},
 };
 static const xtract_argument_descriptor_t arguments_spectral_skewness[] = {
-    {.name = "mean", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_centroid, .subject = XTRACT_SUBJECT_INPUT},
     {.name = "standard_deviation", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_standard_deviation, .subject = XTRACT_SUBJECT_INPUT},
 };
 
@@ -525,7 +515,6 @@ static const xtract_source_t sources_spectral_kurtosis[] = {
     {XTRACT_SOURCE_ORIGIN, 4, authors_spectral_kurtosis_0, 1988, "Statistical analysis of word-initial voiceless obstruents: preliminary data", "Journal of the Acoustical Society of America 84(1)", "page 118", NULL},
 };
 static const xtract_argument_descriptor_t arguments_spectral_kurtosis[] = {
-    {.name = "mean", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_centroid, .subject = XTRACT_SUBJECT_INPUT},
     {.name = "standard_deviation", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_standard_deviation, .subject = XTRACT_SUBJECT_INPUT},
 };
 
@@ -1315,8 +1304,8 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, 2, accepted_spectral_variance, 1, "N >= 2 && N % 2 == 0"},
-        .argc = 1,
-        .argv = arguments_spectral_variance,
+        .argc = 0,
+        .argv = NULL,
         .relation = NULL,
         .is_scalar = XTRACT_TRUE,
         .is_delta = XTRACT_FALSE,
@@ -1349,7 +1338,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, 2, accepted_spectral_skewness, 1, "N >= 2 && N % 2 == 0"},
-        .argc = 2,
+        .argc = 1,
         .argv = arguments_spectral_skewness,
         .relation = NULL,
         .is_scalar = XTRACT_TRUE,
@@ -1366,7 +1355,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, 1, accepted_spectral_kurtosis, 1, "N >= 2 && N % 2 == 0"},
-        .argc = 2,
+        .argc = 1,
         .argv = arguments_spectral_kurtosis,
         .relation = NULL,
         .is_scalar = XTRACT_TRUE,

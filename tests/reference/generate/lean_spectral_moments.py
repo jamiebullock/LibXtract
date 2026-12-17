@@ -41,7 +41,8 @@ import math
 from decimal import Decimal
 from fractions import Fraction
 
-from certificates import Certificates, adds_exactly, cast, exact_sum, is_double, rounded_up, spread
+from certificates import ROUNDING, Carried, Certificates, added_in_any_order, adds_exactly, cast, coarser
+from certificates import exact_sum, is_double, moved
 from lean_series import (
     FLAT_SPECTRUM,
     LARGE_SPECTRUM,
@@ -103,10 +104,9 @@ VARIATIONS = {
     SMALL_DEVIATION: "threshold",
 }
 # The spectra whose standard deviation is 0, for which the skewness and the
-# kurtosis have no result: they are given a mean and a standard deviation
-# that make every operation exact
+# kurtosis have no result: they are given a standard deviation that makes
+# every operation exact
 NO_DEVIATION = (ONE_BIN, LEAST_AMPLITUDE)
-GIVEN_MEAN = 99.0
 GIVEN_DEVIATION = 1.0
 LEAST_DEVIATION = float.fromhex("0x1p-1022")
 SMALL_MOMENTS_DEVIATION = float.fromhex("0x1p-440")
@@ -116,19 +116,123 @@ def data(series):
     return f"({series}.map (↑) : List ℝ)"
 
 
-def is_scaled_double(value):
-    """Whether the fraction is a double times a power of two, as a quotient
-    of two fractions of doubles is when it does not round."""
-    odd = abs(value.numerator)
-    while odd and odd % 2 == 0:
-        odd //= 2
-    return value.denominator & (value.denominator - 1) == 0 and odd < 2**53
+def in_the_range(amplitudes):
+    """The amplitudes as the library sums them. Where a sum of theirs is
+    past the range of a double it divides each by the greatest power of two
+    at or below the largest, which is exact, and its operations on the
+    quotients round as its operations on the amplitudes do."""
+    largest = max(amplitudes)
+    if largest < Fraction(2) ** 1000:
+        return amplitudes
+    scale = Fraction(2) ** (math.frexp(float(largest))[1] - 1)
+    assert all(amplitude == 0 or amplitude / scale >= Fraction(2) ** -1022 for amplitude in amplitudes)
+    return [amplitude / scale for amplitude in amplitudes]
 
 
-def powers_are_doubles(values, highest):
-    """Whether each power of each fraction up to the highest is a double,
-    as every product in the repeated multiplication of the power then is."""
-    return all(is_double(value**power) for value in values for power in range(1, highest + 1))
+def first_part(amplitudes, frequencies):
+    """The first part of the centroid as the library takes it, the quotient
+    of the sum of the products of each frequency and its amplitude and the
+    sum of the amplitudes, each added in an order that is the compiler's to
+    choose, and whether it is one double in every order: it is where no
+    operation rounds, and where each product is a double and neither sum
+    has more than two terms that are not 0, which add in one way."""
+    products = [frequency * amplitude for frequency, amplitude in zip(frequencies, amplitudes)]
+    quotient = added_in_any_order(
+        [Carried(frequency) * amplitude for frequency, amplitude in zip(frequencies, amplitudes)]
+    ) / added_in_any_order([Carried(amplitude) for amplitude in amplitudes])
+    if quotient.bound == 0:
+        return quotient, True
+    if all(map(is_double, products)) and max(len(list(filter(None, terms))) for terms in (products, amplitudes)) <= 2:
+        return Carried(Fraction(sum(map(float, products)) / sum(map(float, amplitudes)))), True
+    return quotient, False
+
+
+def from_the_centroid(amplitudes, frequencies):
+    """The difference of each frequency from the centroid as the library
+    takes it: the frequency less the first part of the centroid, less the
+    second, which is the sum of the products of each amplitude and the
+    difference of its frequency from the first part, over the sum of the
+    amplitudes. The second part is exactly the centroid less the first,
+    whatever double the first is, so the rounding of the first moves no
+    difference: a difference is moved by its own subtractions and by the
+    operations of the second part."""
+    total = added_in_any_order([Carried(amplitude) for amplitude in amplitudes])
+    first, known = first_part(amplitudes, frequencies)
+    if known:
+        distances = [Carried(frequency) - first for frequency in frequencies]
+        rest = added_in_any_order([distance * amplitude for distance, amplitude in zip(distances, amplitudes)]) / total
+        return [distance - rest for distance in distances]
+    # The first part is a double within the bound of the centroid, and each
+    # operation of the second part rounds a value no larger than the same
+    # operation on these magnitudes gives
+    centroid = first.exact
+    spans = [abs(frequency - centroid) + first.bound for frequency in frequencies]
+    of_sum = added_in_any_order([Carried(span, ROUNDING * span) * amplitude for span, amplitude in zip(spans, amplitudes)])
+    of_rest = (of_sum.bound + first.bound * total.bound) / (total.exact - total.bound)
+    # The quotient rounds in proportion to its size, or by 2 to the power
+    # -1075 where it is below the least normal double
+    of_rest += ROUNDING * (first.bound + of_rest) + Fraction(2) ** -1075
+    return [
+        Carried(frequency - centroid, coarser(ROUNDING * span + of_rest + ROUNDING * (span + ROUNDING * span + of_rest)))
+        for frequency, span in zip(frequencies, spans)
+    ]
+
+
+def moment_sums(doubles, power):
+    """The sum of the products of each amplitude and the power of the
+    difference of its frequency from the centroid, and the sum of the
+    amplitudes, as the library takes them: the power by repeated
+    multiplication, and each sum in an order that is the compiler's to
+    choose."""
+    bins = len(doubles) // 2
+    amplitudes = in_the_range(doubles[:bins])
+    terms = []
+    for distance, amplitude in zip(from_the_centroid(amplitudes, doubles[bins:]), amplitudes):
+        term = distance
+        for _ in range(power - 1):
+            term = term * distance
+        terms.append(term * amplitude)
+    return added_in_any_order(terms), added_in_any_order([Carried(amplitude) for amplitude in amplitudes])
+
+
+def fraction_of(value):
+    """The power of two that the value is a fraction from one half to 1
+    times."""
+    exponent = value.numerator.bit_length() - value.denominator.bit_length()
+    return exponent + (abs(value) >= Fraction(2) ** exponent)
+
+
+def times_two_to(carried, exponent):
+    """The value times a power of two, which rounds nothing where the
+    product is a normal double."""
+    scaled = Carried(carried.exact * Fraction(2) ** exponent, carried.bound * Fraction(2) ** exponent)
+    assert scaled.exact == 0 or Fraction(2) ** -1022 <= abs(scaled.exact) - scaled.bound
+    return scaled
+
+
+def standardised_as_the_library(doubles, deviation, power):
+    """The sum of the moment over the sum of the amplitudes and over
+    `power` factors of the standard deviation, as the library takes it:
+    each of the three as a fraction from one half to 1, and the quotient of
+    the fractions times their powers of two together."""
+    moment, total = moment_sums(doubles, power)
+    if moment.exact == 0:
+        return moment
+    sigma = Fraction(deviation)
+    exponents = [fraction_of(value) for value in (moment.exact, total.exact, sigma)]
+    quotient = times_two_to(moment, -exponents[0]) / times_two_to(total, -exponents[1])
+    for _ in range(power):
+        quotient = quotient / (sigma / Fraction(2) ** exponents[2])
+    return times_two_to(quotient, exponents[0] - exponents[1] - power * exponents[2])
+
+
+CENTROID_EXACT = "the two parts of the centroid and each difference of a frequency from them are doubles"
+CENTROID_ROUNDED = "the two parts of the centroid and the two subtractions of each difference of a frequency from them"
+SUMS_ROUNDED = "the M - 1 additions of those terms and of the amplitudes, in any order"
+BY_THE_DEVIATION = (
+    "the division by the sum of the amplitudes and the {} divisions by the standard deviation, each of the fraction "
+    "of a double, which a power of two then scales"
+)
 
 
 def records_on(out, series, doubles, deviations):
@@ -149,7 +253,7 @@ def records_on(out, series, doubles, deviations):
     products = [f * a for f, a in zip(frequencies, amplitudes)]
     centroid = sum(products) / total
     exact = all(map(is_double, products)) and adds_exactly(products) and exact_total and is_double(centroid)
-    mean = out.rational(
+    expected["spectral_centroid"] = out.rational(
         "spectral_centroid",
         series,
         f"spectralCentroid {data(series)}",
@@ -163,31 +267,23 @@ def records_on(out, series, doubles, deviations):
         "those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one "
         "sign, in any order; the division",
     )
-    expected["spectral_centroid"] = mean
 
-    differences = [f - Fraction(mean) for f in frequencies]
-    squares = [d**2 * a for d, a in zip(differences, amplitudes)]
-    exact = (
-        powers_are_doubles(differences, 2)
-        and all(map(is_double, squares))
-        and adds_exactly(squares)
-        and exact_total
-        and is_double(sum(squares) / total)
-    )
+    squares, carried_total = moment_sums(doubles, 2)
+    carried = squares / carried_total
+    assert carried.exact == sum((f - centroid) ** 2 * a for f, a in zip(frequencies, amplitudes)) / total
     variance = out.rational(
         "spectral_variance",
         series,
-        f"spectralVariance {data(series)} {cast(mean)}",
-        "spectralVariance_cast _ _",
-        sum(squares) / total,
-        0 if exact else 2 * bins + 3,
-        "each difference from the mean, each square and each product with an amplitude is a double; "
-        f"{exact_sum('product', squares)}; {exact_sum('amplitude', amplitudes)}; the quotient is a double"
-        if exact
-        else "the difference from the mean, which its square counts twice, the square and the product "
-        "with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in "
-        "any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division",
-        {"mean": mean},
+        f"spectralVariance {data(series)}",
+        "spectralVariance_cast _",
+        carried.exact,
+        *moved(
+            carried,
+            f"{CENTROID_EXACT}, as each square and each product with an amplitude is; the products and the "
+            "amplitudes add without rounding in any order; the quotient is a double",
+            f"{CENTROID_ROUNDED}, the square and the product with the amplitude in every term, {SUMS_ROUNDED}, "
+            "and the division",
+        ),
     )
     expected["spectral_variance"] = variance
 
@@ -209,103 +305,58 @@ def records_on(out, series, doubles, deviations):
 
     if series in NO_DEVIATION:
         assert deviation == 0
-        mean, deviation = GIVEN_MEAN, GIVEN_DEVIATION
-    expected.update(standardised(out, series, doubles, mean, deviation))
+        deviation = GIVEN_DEVIATION
+    expected.update(standardised(out, series, doubles, deviation))
     return expected
 
 
-def standardised(out, series, doubles, mean, deviation, name=None):
-    """A record of the skewness and of the kurtosis of the spectrum about
-    the mean and the standard deviation given. `name` follows the feature
-    in the name of each theorem. Returns the expected values by feature."""
-    bins = len(doubles) // 2
-    amplitudes = doubles[:bins]
-    differences = [f - Fraction(mean) for f in doubles[bins:]]
-    total = sum(amplitudes)
-    arguments = {"mean": mean, "standard_deviation": deviation}
-    given = f"{cast(mean)} {cast(deviation)}"
-    sigma = Fraction(deviation)
+def standardised(out, series, doubles, deviation, name=None):
+    """A record of the skewness and of the kurtosis of the spectrum at the
+    standard deviation given. `name` follows the feature in the name of
+    each theorem. Returns the expected values by feature."""
+    arguments = {"standard_deviation": deviation}
     expected = {}
-
-    def exact_ratio(terms, power):
-        return (
-            powers_are_doubles(differences, power)
-            and all(map(is_double, terms))
-            and adds_exactly(terms)
-            and adds_exactly(amplitudes)
-            and all(is_scaled_double(sum(terms) / total / sigma**divisions) for divisions in range(power + 1))
-            and is_double(sum(terms) / total / sigma**power)
-        )
-
     exact_reason = (
-        "each difference from the mean, each power of it and each product with an amplitude is a double; {}; {}; "
-        "the quotient of the two sums, as fractions of doubles, does not round, nor does each quotient by the "
-        "fraction of the standard deviation after it, and the result is a double"
+        f"{CENTROID_EXACT}, as each power of a difference and each product with an amplitude is; the products and "
+        "the amplitudes add without rounding in any order; the quotient of the two sums, as fractions of doubles, "
+        "does not round, nor does each quotient by the fraction of the standard deviation after it, and the result "
+        "is a double"
     )
 
-    # The terms of a skewness cancel, and a kurtosis subtracts 3 from a
-    # ratio near it: a bound on the rounding is relative to what is summed
-    # or to the ratio, which is larger than the result by the factor each
-    # reason states. Terms that cancel to a sum of 0 have no such factor,
-    # and their skewness has no record
-    cubes = [d**3 * a for d, a in zip(differences, amplitudes)]
-    value = sum(cubes) / (sigma**3 * total)
-    if exact_ratio(cubes, 3):
-        roundings, reason = 0, exact_reason.format(exact_sum("product", cubes), exact_sum("amplitude", amplitudes))
-    elif sum(cubes) == 0:
-        roundings = None
-    else:
-        factor = spread(cubes)
-        roundings = math.ceil((bins + 5) * factor) + bins + 3
-        reason = (
-            "the difference from the mean, which the cube counts three times, the two multiplications of the "
-            "cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in "
-            f"any order, are M + 5 roundings of a sum of magnitudes that is {rounded_up(factor)} times the "
-            "magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the "
-            "division by their sum and the three divisions by the standard deviation, each of the fraction of "
-            "a double, which a power of two then scales"
-        )
-    if roundings is not None:
+    # The terms of a skewness cancel. Terms that cancel to a sum of 0 that
+    # the library rounds have no bound that is relative to the skewness, and
+    # no record
+    carried = standardised_as_the_library(doubles, deviation, 3)
+    if carried.exact != 0 or carried.bound == 0:
         expected["spectral_skewness"] = out.rational(
             "spectral_skewness",
             series,
-            f"spectralSkewness {data(series)} {given}",
-            "spectralSkewness_cast _ _ _",
-            value,
-            roundings,
-            reason,
+            f"spectralSkewness {data(series)} {cast(deviation)}",
+            "spectralSkewness_cast _ _",
+            carried.exact,
+            *moved(
+                carried,
+                exact_reason,
+                f"{CENTROID_ROUNDED}, the two multiplications of the cube and the product with the amplitude in "
+                f"every term, {SUMS_ROUNDED}, and {BY_THE_DEVIATION.format('three')}",
+            ),
             arguments,
             name=name and f"spectral_skewness_{name}",
         )
 
-    fourths = [d**4 * a for d, a in zip(differences, amplitudes)]
-    ratio = sum(fourths) / (sigma**4 * total)
-    if exact_ratio(fourths, 4) and is_double(ratio - 3):
-        roundings = 0
-        reason = (
-            exact_reason.format(exact_sum("product", fourths), exact_sum("amplitude", amplitudes))
-            + ", and the difference of the last from 3"
-        )
-    else:
-        factor = ratio / abs(ratio - 3)
-        roundings = math.ceil((2 * bins + 11) * factor) + 1
-        reason = (
-            "the difference from the mean, which the fourth power counts four times, the three multiplications "
-            "of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, "
-            "which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any "
-            "order, the division by their sum and the four divisions by the standard deviation, each of the "
-            "fraction of a double, which a power of two then scales, are 2M + 11 "
-            f"roundings of a ratio that is {rounded_up(factor)} times the magnitude of the result; the "
-            "subtraction of 3"
-        )
+    carried = standardised_as_the_library(doubles, deviation, 4) - 3
     expected["spectral_kurtosis"] = out.rational(
         "spectral_kurtosis",
         series,
-        f"spectralKurtosis {data(series)} {given}",
-        "spectralKurtosis_cast _ _ _",
-        ratio - 3,
-        roundings,
-        reason,
+        f"spectralKurtosis {data(series)} {cast(deviation)}",
+        "spectralKurtosis_cast _ _",
+        carried.exact,
+        *moved(
+            carried,
+            exact_reason + ", as its difference from 3 is",
+            f"{CENTROID_ROUNDED}, the three multiplications of the fourth power and the product with the amplitude "
+            f"in every term, {SUMS_ROUNDED}, {BY_THE_DEVIATION.format('four')}, and the subtraction of 3",
+        ),
         arguments,
         name=name and f"spectral_kurtosis_{name}",
     )
@@ -337,23 +388,18 @@ def main():
     for series in (SPECTRUM_UP, SPECTRUM_DOWN):
         assert varied[series] == varied[SPECTRUM], series
 
-    # The least standard deviation that an argument can state, about the
-    # mean of the spectrum of one bin
+    # The least standard deviation that an argument can state, with the
+    # spectrum of one bin
     with out.varying("threshold"):
         least = standardised(
-            out,
-            ONE_BIN,
-            shared[ONE_BIN],
-            varied[ONE_BIN]["spectral_centroid"],
-            LEAST_DEVIATION,
-            f"{ONE_BIN}_at_the_least_standard_deviation",
+            out, ONE_BIN, shared[ONE_BIN], LEAST_DEVIATION, f"{ONE_BIN}_at_the_least_standard_deviation"
         )
     assert least == {"spectral_skewness": 0.0, "spectral_kurtosis": -3.0}
 
     # A standard deviation whose powers are below the least double, as the
     # quotient of each sum and the sum of the amplitudes is
     with out.varying("threshold"):
-        standardised(out, SMALL_MOMENTS, out.shared(SMALL_MOMENTS, *SHARED[SMALL_MOMENTS]), 0.0, SMALL_MOMENTS_DEVIATION)
+        standardised(out, SMALL_MOMENTS, out.shared(SMALL_MOMENTS, *SHARED[SMALL_MOMENTS]), SMALL_MOMENTS_DEVIATION)
 
     out.store("spectral_moments", "SpectralMoments", ["SpectralMoments"], "the spectral moments")
 

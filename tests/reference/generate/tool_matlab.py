@@ -153,7 +153,7 @@ def spectral(out, session, name):
     spread = session.value("spectralSpread(x(1:end / 2), x(end / 2 + 1:end))")[0]
     out.add("spectral_skewness", magnitudes, session.value("spectralSkewness(x(1:end / 2), x(end / 2 + 1:end))"),
             "spectralSkewness(x(1:end / 2), x(end / 2 + 1:end))",
-            arguments={"mean": centroid, "standard_deviation": spread})
+            arguments={"standard_deviation": spread})
     crest = "spectralCrest(x(1:end / 2), x(end / 2 + 1:end))"
     out.add("crest", None, session.value(crest), f"{crest}, x the series {magnitudes}",
             arguments={"maximum": session.value("max(x(1:end / 2))")[0], "mean": session.value("mean(x(1:end / 2))")[0]})

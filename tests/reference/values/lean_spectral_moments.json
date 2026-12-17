@@ -23,16 +23,13 @@
     {
       "feature": "spectral_variance",
       "data": "uneven_spectrum_with_a_zero",
-      "arguments": {
-        "mean": 368.75
-      },
       "varies": "count_small",
       "expected": [
         349960.9375
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: each difference from the mean, each square and each product with an amplitude is a double; every product is a multiple of 1/64 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; every amplitude is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient is a double; the expected value is exact"
+        "reason": "no rounding: the two parts of the centroid and each difference of a frequency from them are doubles, as each square and each product with an amplitude is; the products and the amplitudes add without rounding in any order; the quotient is a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.spectral_variance_uneven_spectrum_with_a_zero"
     },
@@ -54,7 +51,6 @@
       "feature": "spectral_skewness",
       "data": "uneven_spectrum_with_a_zero",
       "arguments": {
-        "mean": 368.75,
         "standard_deviation": 591.5749635506899
       },
       "varies": "count_small",
@@ -62,8 +58,8 @@
         3.6831286391858105
       ],
       "tolerance": {
-        "relative": 2.67e-15,
-        "reason": "24 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 1.03 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the division by their sum and the three divisions by the standard deviation, each of the fraction of a double, which a power of two then scales; and the expected value"
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the two multiplications of the cube and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, and the division by the sum of the amplitudes and the three divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, carried through the library's operations from the exact values, moves the result by at most 4 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_skewness_uneven_spectrum_with_a_zero"
     },
@@ -71,7 +67,6 @@
       "feature": "spectral_kurtosis",
       "data": "uneven_spectrum_with_a_zero",
       "arguments": {
-        "mean": 368.75,
         "standard_deviation": 591.5749635506899
       },
       "varies": "count_small",
@@ -79,8 +74,8 @@
         14.021266455496848
       ],
       "tolerance": {
-        "relative": 3.67e-15,
-        "reason": "33 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the division by their sum and the four divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, are 2M + 11 roundings of a ratio that is 1.22 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "relative": 2e-15,
+        "reason": "18 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the three multiplications of the fourth power and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, the division by the sum of the amplitudes and the four divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, and the subtraction of 3, carried through the library's operations from the exact values, moves the result by at most 17 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_kurtosis_uneven_spectrum_with_a_zero"
     },
@@ -100,16 +95,13 @@
     {
       "feature": "spectral_variance",
       "data": "decaying_spectrum_128_bins",
-      "arguments": {
-        "mean": 3878.7535046863486
-      },
       "varies": "count_small",
       "expected": [
         28559494.573890924
       ],
       "tolerance": {
-        "relative": 2.89e-14,
-        "reason": "260 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, the square and the product with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
+        "relative": 4.61e-14,
+        "reason": "415 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the square and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, and the division, carried through the library's operations from the exact values, moves the result by at most 414 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_variance_decaying_spectrum_128_bins"
     },
@@ -131,7 +123,6 @@
       "feature": "spectral_skewness",
       "data": "decaying_spectrum_128_bins",
       "arguments": {
-        "mean": 3878.7535046863486,
         "standard_deviation": 5344.108398403884
       },
       "varies": "count_small",
@@ -139,8 +130,8 @@
         1.6366275047795322
       ],
       "tolerance": {
-        "relative": 3.24e-14,
-        "reason": "291 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 1.20 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the division by their sum and the three divisions by the standard deviation, each of the fraction of a double, which a power of two then scales; and the expected value"
+        "relative": 5.3e-14,
+        "reason": "477 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the two multiplications of the cube and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, and the division by the sum of the amplitudes and the three divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, carried through the library's operations from the exact values, moves the result by at most 476 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_skewness_decaying_spectrum_128_bins"
     },
@@ -148,7 +139,6 @@
       "feature": "spectral_kurtosis",
       "data": "decaying_spectrum_128_bins",
       "arguments": {
-        "mean": 3878.7535046863486,
         "standard_deviation": 5344.108398403884
       },
       "varies": "count_small",
@@ -156,8 +146,8 @@
         1.758276190240314
       ],
       "tolerance": {
-        "relative": 8.05e-14,
-        "reason": "725 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the division by their sum and the four divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, are 2M + 11 roundings of a ratio that is 2.71 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "relative": 1.31e-13,
+        "reason": "1177 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the three multiplications of the fourth power and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, the division by the sum of the amplitudes and the four divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, and the subtraction of 3, carried through the library's operations from the exact values, moves the result by at most 1176 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_kurtosis_decaying_spectrum_128_bins"
     },
@@ -177,16 +167,13 @@
     {
       "feature": "spectral_variance",
       "data": "uneven_spectrum_with_a_zero_times_2_1021",
-      "arguments": {
-        "mean": 368.75
-      },
       "varies": "threshold",
       "expected": [
         349960.9375
       ],
       "tolerance": {
-        "relative": 1.89e-15,
-        "reason": "17 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, the square and the product with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; the expected value is exact"
+        "relative": 0.0,
+        "reason": "no rounding: the two parts of the centroid and each difference of a frequency from them are doubles, as each square and each product with an amplitude is; the products and the amplitudes add without rounding in any order; the quotient is a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.spectral_variance_uneven_spectrum_with_a_zero_times_2_1021"
     },
@@ -194,7 +181,6 @@
       "feature": "spectral_skewness",
       "data": "uneven_spectrum_with_a_zero_times_2_1021",
       "arguments": {
-        "mean": 368.75,
         "standard_deviation": 591.5749635506899
       },
       "varies": "threshold",
@@ -202,8 +188,8 @@
         3.6831286391858105
       ],
       "tolerance": {
-        "relative": 2.67e-15,
-        "reason": "24 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 1.03 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the division by their sum and the three divisions by the standard deviation, each of the fraction of a double, which a power of two then scales; and the expected value"
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the two multiplications of the cube and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, and the division by the sum of the amplitudes and the three divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, carried through the library's operations from the exact values, moves the result by at most 4 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_skewness_uneven_spectrum_with_a_zero_times_2_1021"
     },
@@ -211,7 +197,6 @@
       "feature": "spectral_kurtosis",
       "data": "uneven_spectrum_with_a_zero_times_2_1021",
       "arguments": {
-        "mean": 368.75,
         "standard_deviation": 591.5749635506899
       },
       "varies": "threshold",
@@ -219,8 +204,8 @@
         14.021266455496848
       ],
       "tolerance": {
-        "relative": 3.67e-15,
-        "reason": "33 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the division by their sum and the four divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, are 2M + 11 roundings of a ratio that is 1.22 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "relative": 2e-15,
+        "reason": "18 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the three multiplications of the fourth power and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, the division by the sum of the amplitudes and the four divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, and the subtraction of 3, carried through the library's operations from the exact values, moves the result by at most 17 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_kurtosis_uneven_spectrum_with_a_zero_times_2_1021"
     },
@@ -240,16 +225,13 @@
     {
       "feature": "spectral_variance",
       "data": "spectrum_whose_amplitudes_sum_past_the_range",
-      "arguments": {
-        "mean": 0.3125
-      },
       "varies": "threshold",
       "expected": [
         0.10546875
       ],
       "tolerance": {
-        "relative": 1e-15,
-        "reason": "9 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, the square and the product with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; the expected value is exact"
+        "relative": 0.0,
+        "reason": "no rounding: the two parts of the centroid and each difference of a frequency from them are doubles, as each square and each product with an amplitude is; the products and the amplitudes add without rounding in any order; the quotient is a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.spectral_variance_spectrum_whose_amplitudes_sum_past_the_range"
     },
@@ -271,7 +253,6 @@
       "feature": "spectral_skewness",
       "data": "spectrum_whose_amplitudes_sum_past_the_range",
       "arguments": {
-        "mean": 0.3125,
         "standard_deviation": 0.3247595264191645
       },
       "varies": "threshold",
@@ -279,8 +260,8 @@
         0.21383343303319471
       ],
       "tolerance": {
-        "relative": 5.45e-15,
-        "reason": "49 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 5.17 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the division by their sum and the three divisions by the standard deviation, each of the fraction of a double, which a power of two then scales; and the expected value"
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the two multiplications of the cube and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, and the division by the sum of the amplitudes and the three divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, carried through the library's operations from the exact values, moves the result by at most 4 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_skewness_spectrum_whose_amplitudes_sum_past_the_range"
     },
@@ -288,7 +269,6 @@
       "feature": "spectral_kurtosis",
       "data": "spectrum_whose_amplitudes_sum_past_the_range",
       "arguments": {
-        "mean": 0.3125,
         "standard_deviation": 0.3247595264191645
       },
       "varies": "threshold",
@@ -296,8 +276,8 @@
         -1.720164609053498
       ],
       "tolerance": {
-        "relative": 1.67e-15,
-        "reason": "15 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the division by their sum and the four divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, are 2M + 11 roundings of a ratio that is 0.745 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the three multiplications of the fourth power and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, the division by the sum of the amplitudes and the four divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, and the subtraction of 3, carried through the library's operations from the exact values, moves the result by at most 4 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_kurtosis_spectrum_whose_amplitudes_sum_past_the_range"
     },
@@ -317,16 +297,13 @@
     {
       "feature": "spectral_variance",
       "data": "spectrum_512_bins_seed_4",
-      "arguments": {
-        "mean": 10988.862800994606
-      },
       "varies": "nothing",
       "expected": [
         42446787.46707546
       ],
       "tolerance": {
-        "relative": 1.15e-13,
-        "reason": "1028 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, the square and the product with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
+        "relative": 2.03e-13,
+        "reason": "1824 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the square and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, and the division, carried through the library's operations from the exact values, moves the result by at most 1823 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_variance_spectrum_512_bins_seed_4"
     },
@@ -348,16 +325,15 @@
       "feature": "spectral_skewness",
       "data": "spectrum_512_bins_seed_4",
       "arguments": {
-        "mean": 10988.862800994606,
         "standard_deviation": 6515.119911949086
       },
       "varies": "nothing",
       "expected": [
-        0.0011668283193139112
+        0.001166828319313636
       ],
       "tolerance": {
-        "relative": 6.26e-11,
-        "reason": "563798 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 1.09E+3 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the division by their sum and the three divisions by the standard deviation, each of the fraction of a double, which a power of two then scales; and the expected value"
+        "relative": 1.92e-10,
+        "reason": "1727261 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the two multiplications of the cube and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, and the division by the sum of the amplitudes and the three divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, carried through the library's operations from the exact values, moves the result by at most 1727260 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_skewness_spectrum_512_bins_seed_4"
     },
@@ -365,7 +341,6 @@
       "feature": "spectral_kurtosis",
       "data": "spectrum_512_bins_seed_4",
       "arguments": {
-        "mean": 10988.862800994606,
         "standard_deviation": 6515.119911949086
       },
       "varies": "nothing",
@@ -373,8 +348,8 @@
         -1.2780145766260447
       ],
       "tolerance": {
-        "relative": 1.56e-13,
-        "reason": "1397 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the division by their sum and the four divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, are 2M + 11 roundings of a ratio that is 1.35 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "relative": 3.56e-13,
+        "reason": "3198 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the three multiplications of the fourth power and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, the division by the sum of the amplitudes and the four divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, and the subtraction of 3, carried through the library's operations from the exact values, moves the result by at most 3197 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_kurtosis_spectrum_512_bins_seed_4"
     },
@@ -394,16 +369,13 @@
     {
       "feature": "spectral_variance",
       "data": "flat_spectrum_512_bins",
-      "arguments": {
-        "mean": 11003.466796875
-      },
       "varies": "constant",
       "expected": [
         40516720.440387726
       ],
       "tolerance": {
-        "relative": 1.15e-13,
-        "reason": "1027 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, the square and the product with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; the expected value is exact"
+        "relative": 5.7e-14,
+        "reason": "513 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the square and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, and the division, carried through the library's operations from the exact values, moves the result by at most 513 times its rounding; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.spectral_variance_flat_spectrum_512_bins"
     },
@@ -425,7 +397,6 @@
       "feature": "spectral_kurtosis",
       "data": "flat_spectrum_512_bins",
       "arguments": {
-        "mean": 11003.466796875,
         "standard_deviation": 6365.274576983127
       },
       "varies": "constant",
@@ -433,8 +404,8 @@
         -1.2000091553083625
       ],
       "tolerance": {
-        "relative": 1.73e-13,
-        "reason": "1555 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the division by their sum and the four divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, are 2M + 11 roundings of a ratio that is 1.50 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "relative": 8.68e-14,
+        "reason": "781 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the three multiplications of the fourth power and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, the division by the sum of the amplitudes and the four divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, and the subtraction of 3, carried through the library's operations from the exact values, moves the result by at most 780 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_kurtosis_flat_spectrum_512_bins"
     },
@@ -454,16 +425,13 @@
     {
       "feature": "spectral_variance",
       "data": "spectrum_512_bins_seed_4_times_65536",
-      "arguments": {
-        "mean": 10988.862800994606
-      },
       "varies": "level_up",
       "expected": [
         42446787.46707546
       ],
       "tolerance": {
-        "relative": 1.15e-13,
-        "reason": "1028 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, the square and the product with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
+        "relative": 2.03e-13,
+        "reason": "1824 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the square and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, and the division, carried through the library's operations from the exact values, moves the result by at most 1823 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_variance_spectrum_512_bins_seed_4_times_65536"
     },
@@ -471,16 +439,15 @@
       "feature": "spectral_skewness",
       "data": "spectrum_512_bins_seed_4_times_65536",
       "arguments": {
-        "mean": 10988.862800994606,
         "standard_deviation": 6515.119911949086
       },
       "varies": "level_up",
       "expected": [
-        0.0011668283193139112
+        0.001166828319313636
       ],
       "tolerance": {
-        "relative": 6.26e-11,
-        "reason": "563798 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 1.09E+3 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the division by their sum and the three divisions by the standard deviation, each of the fraction of a double, which a power of two then scales; and the expected value"
+        "relative": 1.92e-10,
+        "reason": "1727261 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the two multiplications of the cube and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, and the division by the sum of the amplitudes and the three divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, carried through the library's operations from the exact values, moves the result by at most 1727260 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_skewness_spectrum_512_bins_seed_4_times_65536"
     },
@@ -488,7 +455,6 @@
       "feature": "spectral_kurtosis",
       "data": "spectrum_512_bins_seed_4_times_65536",
       "arguments": {
-        "mean": 10988.862800994606,
         "standard_deviation": 6515.119911949086
       },
       "varies": "level_up",
@@ -496,8 +462,8 @@
         -1.2780145766260447
       ],
       "tolerance": {
-        "relative": 1.56e-13,
-        "reason": "1397 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the division by their sum and the four divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, are 2M + 11 roundings of a ratio that is 1.35 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "relative": 3.56e-13,
+        "reason": "3198 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the three multiplications of the fourth power and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, the division by the sum of the amplitudes and the four divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, and the subtraction of 3, carried through the library's operations from the exact values, moves the result by at most 3197 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_kurtosis_spectrum_512_bins_seed_4_times_65536"
     },
@@ -517,16 +483,13 @@
     {
       "feature": "spectral_variance",
       "data": "spectrum_512_bins_seed_4_over_65536",
-      "arguments": {
-        "mean": 10988.862800994606
-      },
       "varies": "level_down",
       "expected": [
         42446787.46707546
       ],
       "tolerance": {
-        "relative": 1.15e-13,
-        "reason": "1028 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, the square and the product with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
+        "relative": 2.03e-13,
+        "reason": "1824 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the square and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, and the division, carried through the library's operations from the exact values, moves the result by at most 1823 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_variance_spectrum_512_bins_seed_4_over_65536"
     },
@@ -534,16 +497,15 @@
       "feature": "spectral_skewness",
       "data": "spectrum_512_bins_seed_4_over_65536",
       "arguments": {
-        "mean": 10988.862800994606,
         "standard_deviation": 6515.119911949086
       },
       "varies": "level_down",
       "expected": [
-        0.0011668283193139112
+        0.001166828319313636
       ],
       "tolerance": {
-        "relative": 6.26e-11,
-        "reason": "563798 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 1.09E+3 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the division by their sum and the three divisions by the standard deviation, each of the fraction of a double, which a power of two then scales; and the expected value"
+        "relative": 1.92e-10,
+        "reason": "1727261 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the two multiplications of the cube and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, and the division by the sum of the amplitudes and the three divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, carried through the library's operations from the exact values, moves the result by at most 1727260 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_skewness_spectrum_512_bins_seed_4_over_65536"
     },
@@ -551,7 +513,6 @@
       "feature": "spectral_kurtosis",
       "data": "spectrum_512_bins_seed_4_over_65536",
       "arguments": {
-        "mean": 10988.862800994606,
         "standard_deviation": 6515.119911949086
       },
       "varies": "level_down",
@@ -559,8 +520,8 @@
         -1.2780145766260447
       ],
       "tolerance": {
-        "relative": 1.56e-13,
-        "reason": "1397 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the division by their sum and the four divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, are 2M + 11 roundings of a ratio that is 1.35 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "relative": 3.56e-13,
+        "reason": "3198 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the three multiplications of the fourth power and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, the division by the sum of the amplitudes and the four divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, and the subtraction of 3, carried through the library's operations from the exact values, moves the result by at most 3197 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_kurtosis_spectrum_512_bins_seed_4_over_65536"
     },
@@ -580,16 +541,13 @@
     {
       "feature": "spectral_variance",
       "data": "spectrum_2048_bins_seed_5",
-      "arguments": {
-        "mean": 10950.941781582855
-      },
       "varies": "count_large",
       "expected": [
         40281662.654957525
       ],
       "tolerance": {
-        "relative": 4.56e-13,
-        "reason": "4100 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, the square and the product with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
+        "relative": 7.98e-13,
+        "reason": "7187 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the square and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, and the division, carried through the library's operations from the exact values, moves the result by at most 7186 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_variance_spectrum_2048_bins_seed_5"
     },
@@ -611,7 +569,6 @@
       "feature": "spectral_skewness",
       "data": "spectrum_2048_bins_seed_5",
       "arguments": {
-        "mean": 10950.941781582855,
         "standard_deviation": 6346.783646458853
       },
       "varies": "count_large",
@@ -619,8 +576,8 @@
         0.029544595688568147
       ],
       "tolerance": {
-        "relative": 1.03e-11,
-        "reason": "92148 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 43.9 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the division by their sum and the three divisions by the standard deviation, each of the fraction of a double, which a power of two then scales; and the expected value"
+        "relative": 3.03e-11,
+        "reason": "272773 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the two multiplications of the cube and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, and the division by the sum of the amplitudes and the three divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, carried through the library's operations from the exact values, moves the result by at most 272772 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_skewness_spectrum_2048_bins_seed_5"
     },
@@ -628,7 +585,6 @@
       "feature": "spectral_kurtosis",
       "data": "spectrum_2048_bins_seed_5",
       "arguments": {
-        "mean": 10950.941781582855,
         "standard_deviation": 6346.783646458853
       },
       "varies": "count_large",
@@ -636,8 +592,8 @@
         -1.2065115132535575
       ],
       "tolerance": {
-        "relative": 6.79e-13,
-        "reason": "6108 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the division by their sum and the four divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, are 2M + 11 roundings of a ratio that is 1.49 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "relative": 1.53e-12,
+        "reason": "13754 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the three multiplications of the fourth power and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, the division by the sum of the amplitudes and the four divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, and the subtraction of 3, carried through the library's operations from the exact values, moves the result by at most 13753 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_kurtosis_spectrum_2048_bins_seed_5"
     },
@@ -657,16 +613,13 @@
     {
       "feature": "spectral_variance",
       "data": "spectrum_of_one_bin",
-      "arguments": {
-        "mean": 100.0
-      },
       "varies": "count_least",
       "expected": [
         0.0
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: each difference from the mean, each square and each product with an amplitude is a double; every product is 0, so each addition is exact; every amplitude is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient is a double; the expected value is exact"
+        "reason": "no rounding: the two parts of the centroid and each difference of a frequency from them are doubles, as each square and each product with an amplitude is; the products and the amplitudes add without rounding in any order; the quotient is a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.spectral_variance_spectrum_of_one_bin"
     },
@@ -688,16 +641,15 @@
       "feature": "spectral_skewness",
       "data": "spectrum_of_one_bin",
       "arguments": {
-        "mean": 99.0,
         "standard_deviation": 1.0
       },
       "varies": "count_least",
       "expected": [
-        1.0
+        0.0
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: each difference from the mean, each power of it and each product with an amplitude is a double; every product is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; every amplitude is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient of the two sums, as fractions of doubles, does not round, nor does each quotient by the fraction of the standard deviation after it, and the result is a double; the expected value is exact"
+        "reason": "no rounding: the two parts of the centroid and each difference of a frequency from them are doubles, as each power of a difference and each product with an amplitude is; the products and the amplitudes add without rounding in any order; the quotient of the two sums, as fractions of doubles, does not round, nor does each quotient by the fraction of the standard deviation after it, and the result is a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.spectral_skewness_spectrum_of_one_bin"
     },
@@ -705,16 +657,15 @@
       "feature": "spectral_kurtosis",
       "data": "spectrum_of_one_bin",
       "arguments": {
-        "mean": 99.0,
         "standard_deviation": 1.0
       },
       "varies": "count_least",
       "expected": [
-        -2.0
+        -3.0
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: each difference from the mean, each power of it and each product with an amplitude is a double; every product is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; every amplitude is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient of the two sums, as fractions of doubles, does not round, nor does each quotient by the fraction of the standard deviation after it, and the result is a double, and the difference of the last from 3; the expected value is exact"
+        "reason": "no rounding: the two parts of the centroid and each difference of a frequency from them are doubles, as each power of a difference and each product with an amplitude is; the products and the amplitudes add without rounding in any order; the quotient of the two sums, as fractions of doubles, does not round, nor does each quotient by the fraction of the standard deviation after it, and the result is a double, as its difference from 3 is; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.spectral_kurtosis_spectrum_of_one_bin"
     },
@@ -734,16 +685,13 @@
     {
       "feature": "spectral_variance",
       "data": "spectrum_with_the_least_amplitude_sum",
-      "arguments": {
-        "mean": 100.0
-      },
       "varies": "threshold",
       "expected": [
         0.0
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: each difference from the mean, each square and each product with an amplitude is a double; every product is 0, so each addition is exact; every amplitude is a multiple of 2^-1022 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient is a double; the expected value is exact"
+        "reason": "no rounding: the two parts of the centroid and each difference of a frequency from them are doubles, as each square and each product with an amplitude is; the products and the amplitudes add without rounding in any order; the quotient is a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.spectral_variance_spectrum_with_the_least_amplitude_sum"
     },
@@ -751,16 +699,15 @@
       "feature": "spectral_skewness",
       "data": "spectrum_with_the_least_amplitude_sum",
       "arguments": {
-        "mean": 99.0,
         "standard_deviation": 1.0
       },
       "varies": "threshold",
       "expected": [
-        1.0
+        0.0
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: each difference from the mean, each power of it and each product with an amplitude is a double; every product is a multiple of 2^-1022 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; every amplitude is a multiple of 2^-1022 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient of the two sums, as fractions of doubles, does not round, nor does each quotient by the fraction of the standard deviation after it, and the result is a double; the expected value is exact"
+        "reason": "no rounding: the two parts of the centroid and each difference of a frequency from them are doubles, as each power of a difference and each product with an amplitude is; the products and the amplitudes add without rounding in any order; the quotient of the two sums, as fractions of doubles, does not round, nor does each quotient by the fraction of the standard deviation after it, and the result is a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.spectral_skewness_spectrum_with_the_least_amplitude_sum"
     },
@@ -768,16 +715,15 @@
       "feature": "spectral_kurtosis",
       "data": "spectrum_with_the_least_amplitude_sum",
       "arguments": {
-        "mean": 99.0,
         "standard_deviation": 1.0
       },
       "varies": "threshold",
       "expected": [
-        -2.0
+        -3.0
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: each difference from the mean, each power of it and each product with an amplitude is a double; every product is a multiple of 2^-1022 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; every amplitude is a multiple of 2^-1022 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient of the two sums, as fractions of doubles, does not round, nor does each quotient by the fraction of the standard deviation after it, and the result is a double, and the difference of the last from 3; the expected value is exact"
+        "reason": "no rounding: the two parts of the centroid and each difference of a frequency from them are doubles, as each power of a difference and each product with an amplitude is; the products and the amplitudes add without rounding in any order; the quotient of the two sums, as fractions of doubles, does not round, nor does each quotient by the fraction of the standard deviation after it, and the result is a double, as its difference from 3 is; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.spectral_kurtosis_spectrum_with_the_least_amplitude_sum"
     },
@@ -797,16 +743,13 @@
     {
       "feature": "spectral_variance",
       "data": "spectrum_with_a_small_standard_deviation",
-      "arguments": {
-        "mean": 100.0
-      },
       "varies": "threshold",
       "expected": [
         2.8328471873628494e-219
       ],
       "tolerance": {
-        "relative": 8.89e-16,
-        "reason": "8 roundings, each within 2^-53 relatively: the difference from the mean, which its square counts twice, the square and the product with the amplitude, in every term; the M - 1 additions of those terms, which are of one sign, in any order; the M - 1 additions of the amplitudes, of one sign, in any order; the division; and the expected value"
+        "relative": 1e-15,
+        "reason": "9 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the square and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, and the division, carried through the library's operations from the exact values, moves the result by at most 8 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_variance_spectrum_with_a_small_standard_deviation"
     },
@@ -828,7 +771,6 @@
       "feature": "spectral_skewness",
       "data": "spectrum_with_a_small_standard_deviation",
       "arguments": {
-        "mean": 100.0,
         "standard_deviation": 5.3224498000101884e-110
       },
       "varies": "threshold",
@@ -836,8 +778,8 @@
         2.4049076047604052e+111
       ],
       "tolerance": {
-        "relative": 1.45e-15,
-        "reason": "13 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 1.00 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the division by their sum and the three divisions by the standard deviation, each of the fraction of a double, which a power of two then scales; and the expected value"
+        "relative": 1.56e-15,
+        "reason": "14 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the two multiplications of the cube and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, and the division by the sum of the amplitudes and the three divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, carried through the library's operations from the exact values, moves the result by at most 13 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_skewness_spectrum_with_a_small_standard_deviation"
     },
@@ -845,7 +787,6 @@
       "feature": "spectral_kurtosis",
       "data": "spectrum_with_a_small_standard_deviation",
       "arguments": {
-        "mean": 100.0,
         "standard_deviation": 5.3224498000101884e-110
       },
       "varies": "threshold",
@@ -854,7 +795,7 @@
       ],
       "tolerance": {
         "relative": 2e-15,
-        "reason": "18 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the division by their sum and the four divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, are 2M + 11 roundings of a ratio that is 1.00 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "reason": "18 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the three multiplications of the fourth power and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, the division by the sum of the amplitudes and the four divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, and the subtraction of 3, carried through the library's operations from the exact values, moves the result by at most 17 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_kurtosis_spectrum_with_a_small_standard_deviation"
     },
@@ -862,7 +803,6 @@
       "feature": "spectral_skewness",
       "data": "spectrum_of_one_bin",
       "arguments": {
-        "mean": 100.0,
         "standard_deviation": 2.2250738585072014e-308
       },
       "varies": "threshold",
@@ -871,7 +811,7 @@
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: each difference from the mean, each power of it and each product with an amplitude is a double; every product is 0, so each addition is exact; every amplitude is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient of the two sums, as fractions of doubles, does not round, nor does each quotient by the fraction of the standard deviation after it, and the result is a double; the expected value is exact"
+        "reason": "no rounding: the two parts of the centroid and each difference of a frequency from them are doubles, as each power of a difference and each product with an amplitude is; the products and the amplitudes add without rounding in any order; the quotient of the two sums, as fractions of doubles, does not round, nor does each quotient by the fraction of the standard deviation after it, and the result is a double; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.spectral_skewness_spectrum_of_one_bin_at_the_least_standard_deviation"
     },
@@ -879,7 +819,6 @@
       "feature": "spectral_kurtosis",
       "data": "spectrum_of_one_bin",
       "arguments": {
-        "mean": 100.0,
         "standard_deviation": 2.2250738585072014e-308
       },
       "varies": "threshold",
@@ -888,7 +827,7 @@
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: each difference from the mean, each power of it and each product with an amplitude is a double; every product is 0, so each addition is exact; every amplitude is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient of the two sums, as fractions of doubles, does not round, nor does each quotient by the fraction of the standard deviation after it, and the result is a double, and the difference of the last from 3; the expected value is exact"
+        "reason": "no rounding: the two parts of the centroid and each difference of a frequency from them are doubles, as each power of a difference and each product with an amplitude is; the products and the amplitudes add without rounding in any order; the quotient of the two sums, as fractions of doubles, does not round, nor does each quotient by the fraction of the standard deviation after it, and the result is a double, as its difference from 3 is; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.spectral_kurtosis_spectrum_of_one_bin_at_the_least_standard_deviation"
     },
@@ -896,16 +835,15 @@
       "feature": "spectral_skewness",
       "data": "spectrum_with_small_third_and_fourth_moments",
       "arguments": {
-        "mean": 0.0,
         "standard_deviation": 3.522101828684134e-133
       },
       "varies": "threshold",
       "expected": [
-        1.7668470647783843e+72
+        1.684996666696915e+66
       ],
       "tolerance": {
-        "relative": 1.45e-15,
-        "reason": "13 roundings, each within 2^-53 relatively: the difference from the mean, which the cube counts three times, the two multiplications of the cube and the product with the amplitude, in every term, and the M - 1 additions of those terms, in any order, are M + 5 roundings of a sum of magnitudes that is 1.00 times the magnitude of the sum; the M - 1 additions of the amplitudes, of one sign, in any order; the division by their sum and the three divisions by the standard deviation, each of the fraction of a double, which a power of two then scales; and the expected value"
+        "relative": 1.89e-15,
+        "reason": "17 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the two multiplications of the cube and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, and the division by the sum of the amplitudes and the three divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, carried through the library's operations from the exact values, moves the result by at most 16 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_skewness_spectrum_with_small_third_and_fourth_moments"
     },
@@ -913,16 +851,15 @@
       "feature": "spectral_kurtosis",
       "data": "spectrum_with_small_third_and_fourth_moments",
       "arguments": {
-        "mean": 0.0,
         "standard_deviation": 3.522101828684134e-133
       },
       "varies": "threshold",
       "expected": [
-        3.1217485503159922e+144
+        2.977131414714806e+138
       ],
       "tolerance": {
-        "relative": 2e-15,
-        "reason": "18 roundings, each within 2^-53 relatively: the difference from the mean, which the fourth power counts four times, the three multiplications of the power and the product with the amplitude, in every term, the M - 1 additions of those terms, which are of one sign, in any order, the M - 1 additions of the amplitudes, of one sign, in any order, the division by their sum and the four divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, are 2M + 11 roundings of a ratio that is 1.00 times the magnitude of the result; the subtraction of 3; and the expected value"
+        "relative": 2.45e-15,
+        "reason": "22 roundings, each within 2^-53 relatively: the rounding of the two parts of the centroid and the two subtractions of each difference of a frequency from them, the three multiplications of the fourth power and the product with the amplitude in every term, the M - 1 additions of those terms and of the amplitudes, in any order, the division by the sum of the amplitudes and the four divisions by the standard deviation, each of the fraction of a double, which a power of two then scales, and the subtraction of 3, carried through the library's operations from the exact values, moves the result by at most 21 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_kurtosis_spectrum_with_small_third_and_fourth_moments"
     }

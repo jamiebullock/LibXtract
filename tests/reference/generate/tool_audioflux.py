@@ -29,8 +29,11 @@ FLUX = [(1.0, 1, True, False), (2.0, 0, False, True), (2.0, 1, True, True)]
 SINGLE = "audioflux takes its data in single precision and sums in single precision"
 # The largest relative difference measured on macOS and on Linux, rounded up
 # to a power of ten
-MEASURED = {"spectral_centroid": (1e-5, 1.3e-6), "spectral_skewness": (1e-4, 3.3e-5), "flatness": (1e-5, 3.6e-6),
+MEASURED = {"spectral_centroid": (1e-5, 1.3e-6), "spectral_skewness": (1e-3, 2.2e-4), "flatness": (1e-5, 3.6e-6),
             "flux": (1e-6, 3.3e-7)}
+# The cause of a distance that single precision alone does not give
+CAUSES = {"spectral_skewness": SINGLE + ", and takes the skewness about its own centroid, which on the noisy spike is 5.7e-07 "
+                               "of its value from the exact one and moves that spectrum's skewness of -0.012 by 2.2e-04 of its value"}
 ROLLOFF_REASON = ("measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers "
                   "that reaches the same bin")
 ENTROPY_CAUSE = ("audioflux sums in single precision and adds 1e-16 to each share before its logarithm, which changes "
@@ -53,7 +56,8 @@ def main():
 
     def add(feature, data, value, call, arguments=None):
         tolerance, measured = MEASURED[feature]
-        out.add(feature, data, value, call, tolerance, f"measured at most {measured:g}: {SINGLE}", arguments=arguments)
+        out.add(feature, data, value, call, tolerance, f"measured at most {measured:g}: {CAUSES.get(feature, SINGLE)}",
+                arguments=arguments)
 
     for name in stored.SYNTHETIC:
         layout = tools.series(stored.magnitudes_name(name))
@@ -65,7 +69,7 @@ def main():
         spread = spectral(frequencies).spread(magnitudes)[0]
         add("spectral_centroid", stored.magnitudes_name(name), centroid, f"{made}.centroid {on}")
         add("spectral_skewness", stored.magnitudes_name(name), spectral(frequencies).skewness(magnitudes)[0],
-            f"{made}.skewness {on}", arguments={"mean": centroid, "standard_deviation": spread})
+            f"{made}.skewness {on}", arguments={"standard_deviation": spread})
 
         powers = single(tools.series(stored.powers_name(name)))[:, None]
         grid = single(np.arange(len(powers)) * BIN_SPACING)

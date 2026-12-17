@@ -358,7 +358,7 @@ SERIES[ONE_BIN] = (["1.25", "100"], [], 0)
 SERIES[LEAST_AMPLITUDE] = ([repr(float.fromhex("0x1p-1022")), "0", "100", "200"], [], 0)
 SERIES[SMALL_DEVIATION] = (["1", repr(float.fromhex("0x1p-740")), "100", "228"], [], 0)
 SERIES[SMALL_MOMENTS] = (
-    [repr(float.fromhex("0x1p240")), repr(float.fromhex("0x1p-240")), "0", repr(float.fromhex("0x1p-200"))],
+    [repr(float.fromhex("0x1p300")), repr(float.fromhex("0x1p-200")), "0", repr(float.fromhex("0x1p-200"))],
     [],
     0,
 )

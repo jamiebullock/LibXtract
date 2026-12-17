@@ -102,10 +102,10 @@ def record(out, session):
     for name in stored.SYNTHETIC:
         data = stored.magnitudes_name(name)
         session.put(tools.series(data))
-        centroid = add("spectral_centroid", data, SPECTRUM, "o = spectralCentroid(o); o.SpectralCentroid")
+        add("spectral_centroid", data, SPECTRUM, "o = spectralCentroid(o); o.SpectralCentroid")
         spread = session.value(f"{SPECTRUM}o = spectralSpread(o); o.SpectralSpread")[0]
         add("spectral_skewness", data, SPECTRUM, "o = spectralSkewness(o); o.SpectralSkewness",
-            arguments={"mean": centroid, "standard_deviation": spread})
+            arguments={"standard_deviation": spread})
 
         data = stored.powers_name(name)
         powers = tools.series(data)

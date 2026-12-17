@@ -110,7 +110,6 @@
       "feature": "spectral_skewness",
       "data": "tsfel_magnitudes_and_frequencies_of_white_noise_1024",
       "arguments": {
-        "mean": 11014.412144992835,
         "standard_deviation": 6388.848275209338
       },
       "expected": [
@@ -252,7 +251,6 @@
       "feature": "spectral_skewness",
       "data": "tsfel_magnitudes_and_frequencies_of_autoregressive_1024",
       "arguments": {
-        "mean": 5607.7851251356415,
         "standard_deviation": 6048.181451878426
       },
       "expected": [
@@ -394,7 +392,6 @@
       "feature": "spectral_skewness",
       "data": "tsfel_magnitudes_and_frequencies_of_sines_on_and_between_bins_1024",
       "arguments": {
-        "mean": 3335.5457659475633,
         "standard_deviation": 3611.219277894346
       },
       "expected": [
@@ -536,7 +533,6 @@
       "feature": "spectral_skewness",
       "data": "tsfel_magnitudes_and_frequencies_of_harmonic_tone_1024",
       "arguments": {
-        "mean": 1389.62516094252,
         "standard_deviation": 2977.080776286338
       },
       "expected": [
@@ -678,7 +674,6 @@
       "feature": "spectral_skewness",
       "data": "tsfel_magnitudes_and_frequencies_of_noisy_step_1024",
       "arguments": {
-        "mean": 3981.9477448329453,
         "standard_deviation": 6265.052886726557
       },
       "expected": [
@@ -820,7 +815,6 @@
       "feature": "spectral_skewness",
       "data": "tsfel_magnitudes_and_frequencies_of_noisy_spike_1024",
       "arguments": {
-        "mean": 11034.058379450726,
         "standard_deviation": 6316.775608236973
       },
       "expected": [
@@ -962,7 +956,6 @@
       "feature": "spectral_skewness",
       "data": "tsfel_magnitudes_and_frequencies_of_noise_on_an_offset_of_1e7_1024",
       "arguments": {
-        "mean": 0.016002311033578853,
         "standard_deviation": 15.307042488714252
       },
       "expected": [
@@ -1104,7 +1097,6 @@
       "feature": "spectral_skewness",
       "data": "tsfel_magnitudes_and_frequencies_of_noisy_ramp_1024",
       "arguments": {
-        "mean": 3828.4612730678336,
         "standard_deviation": 5938.013812360386
       },
       "expected": [
@@ -1246,7 +1238,6 @@
       "feature": "spectral_skewness",
       "data": "tsfel_magnitudes_and_frequencies_of_noisy_envelope_1024",
       "arguments": {
-        "mean": 1522.8528977107308,
         "standard_deviation": 4266.995260840993
       },
       "expected": [

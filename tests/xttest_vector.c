@@ -2741,11 +2741,12 @@ UTEST(scalar, sharpness_rejects_more_than_bark_bands_or_none)
 
 /* A four-bin spectrum and its moments computed the long way, so that the
  * skewness and kurtosis tests below do not share the library's arithmetic. */
-static void four_bin_moments(double *data, double *centroid, double *spread, double *skew, double *kurt)
+static void four_bin_moments(double *data, double *spread, double *skew, double *kurt)
 {
     const double amps[4] = {1.0, 3.0, 2.0, 0.5};
     const double freqs[4] = {100.0, 200.0, 300.0, 400.0};
     double sum = 0.0, m1 = 0.0, m2 = 0.0, m3 = 0.0, m4 = 0.0;
+    double centroid;
     int n;
 
     for (n = 0; n < 4; n++)
@@ -2755,10 +2756,10 @@ static void four_bin_moments(double *data, double *centroid, double *spread, dou
         sum += amps[n];
         m1 += freqs[n] * amps[n];
     }
-    *centroid = m1 / sum;
+    centroid = m1 / sum;
     for (n = 0; n < 4; n++)
     {
-        const double d = freqs[n] - *centroid;
+        const double d = freqs[n] - centroid;
 
         m2 += d * d * amps[n];
         m3 += d * d * d * amps[n];
@@ -2772,14 +2773,13 @@ static void four_bin_moments(double *data, double *centroid, double *spread, dou
 UTEST(scalar, spectral_skewness_and_kurtosis_match_the_standardised_moments)
 {
     double data[8];
-    double argv[2];
-    double skew, kurt, result;
+    double spread, skew, kurt, result;
 
-    four_bin_moments(data, &argv[0], &argv[1], &skew, &kurt);
+    four_bin_moments(data, &spread, &skew, &kurt);
 
-    ASSERT_EQ(xtract_spectral_skewness(NULL, data, 8, argv, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_spectral_skewness(NULL, data, 8, &spread, &result), XTRACT_SUCCESS);
     CHECK_REL(result, skew, 1e-12);
-    ASSERT_EQ(xtract_spectral_kurtosis(NULL, data, 8, argv, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_spectral_kurtosis(NULL, data, 8, &spread, &result), XTRACT_SUCCESS);
     CHECK_REL(result, kurt, 1e-12);
 }
 
@@ -2787,37 +2787,35 @@ UTEST(scalar, spectral_skewness_is_zero_for_a_symmetric_spectrum_and_signed_by_t
 {
     double symmetric[8] = {1.0, 3.0, 3.0, 1.0, 100.0, 200.0, 300.0, 400.0};
     double right_tail[8] = {3.0, 1.0, 0.5, 0.25, 100.0, 200.0, 300.0, 400.0};
-    double argv[2];
+    double deviation;
     double result;
 
-    argv[0] = 250.0;
-    argv[1] = sqrt((1.0 * 150.0 * 150.0 * 2 + 3.0 * 50.0 * 50.0 * 2) / 8.0);
-    ASSERT_EQ(xtract_spectral_skewness(NULL, symmetric, 8, argv, &result), XTRACT_SUCCESS);
+    deviation = sqrt((1.0 * 150.0 * 150.0 * 2 + 3.0 * 50.0 * 50.0 * 2) / 8.0);
+    ASSERT_EQ(xtract_spectral_skewness(NULL, symmetric, 8, &deviation, &result), XTRACT_SUCCESS);
     CHECK_NEAR(result, 0.0, 1e-12);
 
-    argv[0] = (3.0 * 100 + 1.0 * 200 + 0.5 * 300 + 0.25 * 400) / 4.75;
-    argv[1] = 80.0;
-    ASSERT_EQ(xtract_spectral_skewness(NULL, right_tail, 8, argv, &result), XTRACT_SUCCESS);
+    deviation = 80.0;
+    ASSERT_EQ(xtract_spectral_skewness(NULL, right_tail, 8, &deviation, &result), XTRACT_SUCCESS);
     ASSERT_TRUE(result > 0.0);
 }
 
 UTEST(scalar, spectral_skewness_and_kurtosis_reject_a_negative_or_nan_deviation)
 {
     double data[8] = {1.0, 3.0, 2.0, 0.5, 100.0, 200.0, 300.0, 400.0};
-    double negative[2] = {250.0, -80.0};
-    double nan[2] = {250.0, NAN};
+    double negative = -80.0;
+    double nan = NAN;
     double result = 1.0;
 
-    ASSERT_EQ(xtract_spectral_skewness(NULL, data, 8, negative, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(xtract_spectral_skewness(NULL, data, 8, &negative, &result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result, 0.0);
     result = 1.0;
-    ASSERT_EQ(xtract_spectral_skewness(NULL, data, 8, nan, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(xtract_spectral_skewness(NULL, data, 8, &nan, &result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result, 0.0);
     result = 1.0;
-    ASSERT_EQ(xtract_spectral_kurtosis(NULL, data, 8, negative, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(xtract_spectral_kurtosis(NULL, data, 8, &negative, &result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result, 0.0);
     result = 1.0;
-    ASSERT_EQ(xtract_spectral_kurtosis(NULL, data, 8, nan, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(xtract_spectral_kurtosis(NULL, data, 8, &nan, &result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result, 0.0);
 }
 
@@ -2825,13 +2823,13 @@ UTEST(scalar, spectral_skewness_and_kurtosis_at_an_infinite_deviation_are_0_and_
 {
     /* The sum of the amplitudes times either weighted sum is above the
      * greatest double */
-    double data[4] = {1e200, 1e200, 100.0, 200.0};
-    double argv[2] = {100.0, INFINITY};
+    double data[4] = {1e200, 2e200, 100.0, 200.0};
+    double deviation = INFINITY;
     double result = 1.0;
 
-    ASSERT_EQ(xtract_spectral_skewness(NULL, data, 4, argv, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_spectral_skewness(NULL, data, 4, &deviation, &result), XTRACT_SUCCESS);
     ASSERT_EQ(result, 0.0);
-    ASSERT_EQ(xtract_spectral_kurtosis(NULL, data, 4, argv, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_spectral_kurtosis(NULL, data, 4, &deviation, &result), XTRACT_SUCCESS);
     ASSERT_EQ(result, -3.0);
 }
 
@@ -2839,20 +2837,20 @@ UTEST(scalar, spectral_moments_need_a_nonzero_spread_and_nonzero_amplitudes)
 {
     double data[8] = {1.0, 3.0, 2.0, 0.5, 100.0, 200.0, 300.0, 400.0};
     double silent[8] = {0.0, 0.0, 0.0, 0.0, 100.0, 200.0, 300.0, 400.0};
-    double zero_spread[2] = {250.0, 0.0};
-    double argv[2] = {250.0, 80.0};
+    double zero_spread = 0.0;
+    double spread = 80.0;
     double result = 1.0;
 
-    ASSERT_EQ(xtract_spectral_skewness(NULL, data, 8, zero_spread, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_spectral_skewness(NULL, data, 8, &zero_spread, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
     result = 1.0;
-    ASSERT_EQ(xtract_spectral_kurtosis(NULL, data, 8, zero_spread, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_spectral_kurtosis(NULL, data, 8, &zero_spread, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
     result = 1.0;
-    ASSERT_EQ(xtract_spectral_skewness(NULL, silent, 8, argv, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_spectral_skewness(NULL, silent, 8, &spread, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
     result = 1.0;
-    ASSERT_EQ(xtract_spectral_kurtosis(NULL, silent, 8, argv, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_spectral_kurtosis(NULL, silent, 8, &spread, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
 }
 
@@ -2868,11 +2866,10 @@ UTEST(scalar, spectral_skewness_result_should_not_scale_with_total_energy)
                    2.0 * (200.0 - centroid) * (200.0 - centroid)) /
                   3.0;
     double stddev = sqrt(var1);
-    double argv[] = {centroid, stddev};
     double result1 = 0.0, result2 = 0.0;
 
-    xtract_spectral_skewness(NULL, data1, 4, argv, &result1);
-    xtract_spectral_skewness(NULL, data2, 4, argv, &result2);
+    xtract_spectral_skewness(NULL, data1, 4, &stddev, &result1);
+    xtract_spectral_skewness(NULL, data2, 4, &stddev, &result2);
 
     CHECK_REL(result1, result2, 1e-6);
 }
@@ -2886,11 +2883,10 @@ UTEST(scalar, spectral_kurtosis_result_should_not_scale_with_total_energy)
                    2.0 * (200.0 - centroid) * (200.0 - centroid)) /
                   3.0;
     double stddev = sqrt(var1);
-    double argv[] = {centroid, stddev};
     double result1 = 0.0, result2 = 0.0;
 
-    xtract_spectral_kurtosis(NULL, data1, 4, argv, &result1);
-    xtract_spectral_kurtosis(NULL, data2, 4, argv, &result2);
+    xtract_spectral_kurtosis(NULL, data1, 4, &stddev, &result1);
+    xtract_spectral_kurtosis(NULL, data2, 4, &stddev, &result2);
 
     CHECK_REL(result1, result2, 1e-6);
 }

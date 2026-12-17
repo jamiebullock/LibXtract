@@ -34,7 +34,7 @@ import math
 from fractions import Fraction
 
 from certificates import DECIDE, Carried, Certificates, added_in_any_order, adds_exactly, cast, exact_sum
-from certificates import from_the_mean, is_double, rounded_up, rounding_count, spread, variance_from_the_mean
+from certificates import from_the_mean, is_double, moved, rounded_up, spread, variance_from_the_mean
 from lean_series import CONSTANT, LARGE, ONE_VALUE, POSITIVE, SCALE, SCALED_DOWN, SCALED_UP, SIGNED, TWO_VALUES
 from lean_series import SERIES as SHARED
 
@@ -108,19 +108,6 @@ def additions(terms, what, each=0):
     if factor == 1:
         return count, ONE_SIGN.format(what)
     return count, BOTH_SIGNS.format(what, rounded_up(factor))
-
-
-def moved(carried, exact, rounded):
-    """The roundings of a value that the library's operations give, and
-    their reason: `exact` where no operation rounds, and otherwise what
-    rounds, which is `rounded`."""
-    count = rounding_count(carried)
-    if count == 0:
-        return 0, exact
-    return count, (
-        f"the rounding of {rounded}, carried through the library's operations from the exact values, moves the "
-        f"result by at most {count} times its rounding"
-    )
 
 
 def variance_of(xs):

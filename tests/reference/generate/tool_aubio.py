@@ -65,9 +65,9 @@ def main():
         deviation = np.sqrt(np.sum((bins - mean) ** 2 * magnitudes) / np.sum(magnitudes))
         centroid = describe("centroid", magnitudes)
         add("spectral_centroid", data, centroid, made.format("centroid"))
-        add("spectral_variance", data, describe("spread", magnitudes), made.format("spread"), arguments={"mean": mean})
+        add("spectral_variance", data, describe("spread", magnitudes), made.format("spread"))
         add("spectral_skewness", data, describe("skewness", magnitudes), made.format("skewness"),
-            arguments={"mean": mean, "standard_deviation": deviation})
+            arguments={"standard_deviation": deviation})
         add("spectral_slope", data, describe("slope", magnitudes), made.format("slope"))
 
         data = stored.powers_name(name)

@@ -87,7 +87,7 @@ Validation level 3, certified.
 
 xtract_spectral_variance()
 
-\f[ \sigma^2 = \frac{\sum_{k=0}^{M-1} (f_k - \mu)^2 a_k}{\sum_{k=0}^{M-1} a_k}, \quad \mu \text{ the spectral mean given in argv}, \quad M = N/2, \; a_k = x_k, \; f_k = x_{M+k}; \text{ no result when } \sum_k a_k = 0 \f]
+\f[ \sigma^2 = \frac{\sum_{k=0}^{M-1} (f_k - \mu)^2 a_k}{\sum_{k=0}^{M-1} a_k}, \quad \mu = \frac{\sum_{k=0}^{M-1} f_k a_k}{\sum_{k=0}^{M-1} a_k}, \quad M = N/2, \; a_k = x_k, \; f_k = x_{M+k}; \text{ no result when } \sum_k a_k = 0 \f]
 
 Sources:
 - Origin: Forrest, Weismer, Milenkovic and Dougall (1988). "Statistical analysis of word-initial voiceless obstruents: preliminary data". Journal of the Acoustical Society of America 84(1), page 117
@@ -111,7 +111,7 @@ Validation level 3, certified.
 
 xtract_spectral_skewness()
 
-\f[ \gamma_1 = \frac{\sum_{k=0}^{M-1} (f_k - \mu)^3 a_k}{\sigma^3 \sum_{k=0}^{M-1} a_k}, \quad \mu, \sigma \text{ the spectral mean and standard deviation given in argv}, \; \sigma \ge 0, \quad M = N/2, \; a_k = x_k, \; f_k = x_{M+k}; \text{ no result when } \sigma = 0 \text{ or } \sum_k a_k = 0 \f]
+\f[ \gamma_1 = \frac{\sum_{k=0}^{M-1} (f_k - \mu)^3 a_k}{\sigma^3 \sum_{k=0}^{M-1} a_k}, \quad \mu = \frac{\sum_{k=0}^{M-1} f_k a_k}{\sum_{k=0}^{M-1} a_k}, \quad \sigma \ge 0 \text{ the spectral standard deviation given in argv}, \quad M = N/2, \; a_k = x_k, \; f_k = x_{M+k}; \text{ no result when } \sigma = 0 \text{ or } \sum_k a_k = 0 \f]
 
 Sources:
 - Origin: Forrest, Weismer, Milenkovic and Dougall (1988). "Statistical analysis of word-initial voiceless obstruents: preliminary data". Journal of the Acoustical Society of America 84(1), page 118
@@ -123,7 +123,7 @@ Validation level 3, certified.
 
 xtract_spectral_kurtosis()
 
-\f[ \mathrm{Kurt} = \frac{\sum_{k=0}^{M-1} (f_k - \mu)^4 a_k}{\sigma^4 \sum_{k=0}^{M-1} a_k} - 3, \quad \mu, \sigma \text{ the spectral mean and standard deviation given in argv}, \; \sigma \ge 0, \quad M = N/2, \; a_k = x_k, \; f_k = x_{M+k}; \text{ no result when } \sigma = 0 \text{ or } \sum_k a_k = 0 \f]
+\f[ \mathrm{Kurt} = \frac{\sum_{k=0}^{M-1} (f_k - \mu)^4 a_k}{\sigma^4 \sum_{k=0}^{M-1} a_k} - 3, \quad \mu = \frac{\sum_{k=0}^{M-1} f_k a_k}{\sum_{k=0}^{M-1} a_k}, \quad \sigma \ge 0 \text{ the spectral standard deviation given in argv}, \quad M = N/2, \; a_k = x_k, \; f_k = x_{M+k}; \text{ no result when } \sigma = 0 \text{ or } \sum_k a_k = 0 \f]
 
 Sources:
 - Origin: Forrest, Weismer, Milenkovic and Dougall (1988). "Statistical analysis of word-initial voiceless obstruents: preliminary data". Journal of the Acoustical Society of America 84(1), page 118

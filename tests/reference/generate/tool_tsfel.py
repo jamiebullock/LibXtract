@@ -64,7 +64,7 @@ def main():
         out.add("spectral_centroid", spectrum_name(name), centroid, f"tsfel.spectral_centroid(x, {rate:g}) {on}")
         out.add("spectral_skewness", spectrum_name(name), tsfel.spectral_skewness(x, rate),
                 f"tsfel.spectral_skewness(x, {rate:g}) {on}",
-                arguments={"mean": centroid, "standard_deviation": spread})
+                arguments={"standard_deviation": spread})
         out.add("spectral_slope", spectrum_name(name), tsfel.spectral_slope(x, rate),
                 f"tsfel.spectral_slope(x, {rate:g}) {on}")
         out.add("rolloff", magnitudes_name(name), tsfel.spectral_roll_off(x, rate),
