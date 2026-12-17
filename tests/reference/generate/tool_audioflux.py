@@ -32,8 +32,8 @@ SINGLE = "audioflux takes its data in single precision and sums in single precis
 MEASURED = {"spectral_centroid": (1e-5, 1.3e-6), "spectral_skewness": (1e-3, 2.2e-4), "flatness": (1e-5, 3.6e-6),
             "flux": (1e-6, 3.3e-7)}
 # The cause of a distance that single precision alone does not give
-CAUSES = {"spectral_skewness": SINGLE + ", and its centroid, 5.7e-07 from the exact one on the noisy spike, moves that "
-                               "spectrum's skewness of -0.012 by 2.2e-04"}
+CAUSES = {"spectral_skewness": SINGLE + ", and takes the skewness about its own centroid, which on the noisy spike is 5.7e-07 "
+                               "of its value from the exact one and moves that spectrum's skewness of -0.012 by 2.2e-04 of its value"}
 ROLLOFF_REASON = ("measured 0 on macOS and on Linux: a frequency of the bins, exact in single precision, chosen by a running sum of the powers "
                   "that reaches the same bin")
 ENTROPY_CAUSE = ("audioflux sums in single precision and adds 1e-16 to each share before its logarithm, which changes "

@@ -405,13 +405,16 @@ int xtract_spectral_skewness(xtract_context *ctx, const double *data, const ptrd
     ptrdiff_t mm;
     double sum = 0.0;
 
-    *result = 0.0;
-
     if (N < 2 || (N & 1) || argv == NULL)
+    {
+        *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
+    }
     freqs = data + m;
 
     deviation = *(double *)argv;
+
+    *result = 0.0;
 
     if (!(deviation >= 0.0))
         return XTRACT_ARGUMENT_ERROR;
@@ -443,13 +446,16 @@ int xtract_spectral_kurtosis(xtract_context *ctx, const double *data, const ptrd
     ptrdiff_t mm;
     double sum = 0.0;
 
-    *result = 0.0;
-
     if (N < 2 || (N & 1) || argv == NULL)
+    {
+        *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
+    }
     freqs = data + m;
 
     deviation = *(double *)argv;
+
+    *result = 0.0;
 
     if (!(deviation >= 0.0))
         return XTRACT_ARGUMENT_ERROR;

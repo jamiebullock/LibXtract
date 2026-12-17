@@ -4385,6 +4385,19 @@ UTEST(scalar, spectral_moments_of_close_partials_whose_weighted_deviations_sum_p
     ASSERT_SPACED_MOMENTS(data, 256.0);
 }
 
+UTEST(scalar, spectral_skewness_and_kurtosis_take_the_deviation_from_the_storage_their_result_goes_to)
+{
+    double data[8];
+    double shared = sqrt(SPACED_VARIANCE);
+
+    spaced_partials(1.0, 100.0, 1.0, data);
+    ASSERT_EQ(xtract_spectral_skewness(NULL, data, 8, &shared, &shared), XTRACT_SUCCESS);
+    CHECK_REL(shared, SPACED_SKEWNESS, 1e-13);
+    shared = sqrt(SPACED_VARIANCE);
+    ASSERT_EQ(xtract_spectral_kurtosis(NULL, data, 8, &shared, &shared), XTRACT_SUCCESS);
+    CHECK_REL(shared, SPACED_KURTOSIS, 1e-13);
+}
+
 UTEST(scalar, spectral_skewness_of_amplitudes_on_a_large_common_level_is_accurate_relative_to_the_cubed_deviations)
 {
     /* Amplitudes of 2^40 plus a few units at 100 to 800: the cubed

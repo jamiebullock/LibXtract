@@ -137,9 +137,9 @@ def first_part(amplitudes, frequencies):
     operation rounds, and where each product is a double and neither sum
     has more than two terms that are not 0, which add in one way."""
     products = [frequency * amplitude for frequency, amplitude in zip(frequencies, amplitudes)]
-    quotient = added_in_any_order([Carried(product) for product in products]) / added_in_any_order(
-        [Carried(amplitude) for amplitude in amplitudes]
-    )
+    quotient = added_in_any_order(
+        [Carried(frequency) * amplitude for frequency, amplitude in zip(frequencies, amplitudes)]
+    ) / added_in_any_order([Carried(amplitude) for amplitude in amplitudes])
     if quotient.bound == 0:
         return quotient, True
     if all(map(is_double, products)) and max(len(list(filter(None, terms))) for terms in (products, amplitudes)) <= 2:
