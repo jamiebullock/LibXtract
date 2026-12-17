@@ -258,11 +258,15 @@ class Carried:
         result by at most `moved` before it is rounded."""
         if moved == 0 and abs(exact) < Fraction(2) ** 1000 and Fraction(float(exact)) == exact:
             return Carried(exact)
+        assert abs(exact) < Fraction(2) ** 1000
+        largest = abs(exact) + moved
         # The bound of a rounding is in proportion to the most that the
-        # result can be where that is a normal double: a result below the
-        # least normal double rounds by at most 2 to the power -1075
-        assert exact == 0 or (Fraction(2) ** -1022 <= abs(exact) + moved and abs(exact) < Fraction(2) ** 1000)
-        return Carried(exact, coarser(moved + ROUNDING * (abs(exact) + moved)))
+        # result can be where that is a normal double. A result below the
+        # least normal double rounds by at most 2 to the power -1075, and
+        # by no more than its own size, since it rounds to 0 or away from it
+        if largest < Fraction(2) ** -1022:
+            return Carried(exact, coarser(moved + min(Fraction(2) ** -1075, largest)))
+        return Carried(exact, coarser(moved + ROUNDING * largest))
 
     def __add__(self, other):
         other = Carried.of(other)
@@ -369,6 +373,19 @@ def rounding_count(carried, largest=None):
     if carried.bound == 0:
         return 0
     return math.ceil(carried.bound / (ROUNDING * (abs(carried.exact) if largest is None else largest)))
+
+
+def moved(carried, exact, rounded):
+    """The roundings of a value that the library's operations give, and
+    their reason: `exact` where no operation rounds, and otherwise what
+    rounds, which is `rounded`."""
+    count = rounding_count(carried)
+    if count == 0:
+        return 0, exact
+    return count, (
+        f"the rounding of {rounded}, carried through the library's operations from the exact values, moves the "
+        f"result by at most {count} times its rounding"
+    )
 
 
 def constant(decimal):

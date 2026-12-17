@@ -165,14 +165,11 @@
       "name": "spectral_variance",
       "title": "Spectral Variance",
       "description": "Extract the variance of an input spectrum",
-      "definition": "\\sigma^2 = \\frac{\\sum_{k=0}^{M-1} (f_k - \\mu)^2 a_k}{\\sum_{k=0}^{M-1} a_k}, \\quad \\mu \\text{ the spectral mean given in argv}, \\quad M = N/2, \\; a_k = x_k, \\; f_k = x_{M+k}; \\text{ no result when } \\sum_k a_k = 0",
+      "definition": "\\sigma^2 = \\frac{\\sum_{k=0}^{M-1} (f_k - \\mu)^2 a_k}{\\sum_{k=0}^{M-1} a_k}, \\quad \\mu = \\frac{\\sum_{k=0}^{M-1} f_k a_k}{\\sum_{k=0}^{M-1} a_k}, \\quad M = N/2, \\; a_k = x_k, \\; f_k = x_{M+k}; \\text{ no result when } \\sum_k a_k = 0",
       "sources": [{"role": "origin", "authors": ["Forrest", "Weismer", "Milenkovic", "Dougall"], "year": 1988, "title": "Statistical analysis of word-initial voiceless obstruents: preliminary data", "venue": "Journal of the Acoustical Society of America 84(1)", "locator": "page 117"}, {"role": "formulation", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "sections 2.5.1 and 6.1.2"}],
       "validation_level": 3,
       "input": {"format": "spectral", "unit": "any", "accepts": ["magnitude_spectrum", "power_spectrum"], "length": "N >= 2 && N % 2 == 0"},
-      "argument_type": "float",
-      "arguments": [
-        {"name": "mean", "kind": "result", "accepts": "spectral_centroid", "of": "input", "unit": "hertz"}
-      ],
+      "arguments": [],
       "invariance": {"order": "unchanged"},
       "result": {"kind": "scalar", "unit": "hertz_squared", "min": 0}
     },
@@ -194,13 +191,12 @@
       "name": "spectral_skewness",
       "title": "Spectral Skewness",
       "description": "Extract the skewness of an input spectrum",
-      "definition": "\\gamma_1 = \\frac{\\sum_{k=0}^{M-1} (f_k - \\mu)^3 a_k}{\\sigma^3 \\sum_{k=0}^{M-1} a_k}, \\quad \\mu, \\sigma \\text{ the spectral mean and standard deviation given in argv}, \\; \\sigma \\ge 0, \\quad M = N/2, \\; a_k = x_k, \\; f_k = x_{M+k}; \\text{ no result when } \\sigma = 0 \\text{ or } \\sum_k a_k = 0",
+      "definition": "\\gamma_1 = \\frac{\\sum_{k=0}^{M-1} (f_k - \\mu)^3 a_k}{\\sigma^3 \\sum_{k=0}^{M-1} a_k}, \\quad \\mu = \\frac{\\sum_{k=0}^{M-1} f_k a_k}{\\sum_{k=0}^{M-1} a_k}, \\quad \\sigma \\ge 0 \\text{ the spectral standard deviation given in argv}, \\quad M = N/2, \\; a_k = x_k, \\; f_k = x_{M+k}; \\text{ no result when } \\sigma = 0 \\text{ or } \\sum_k a_k = 0",
       "sources": [{"role": "origin", "authors": ["Forrest", "Weismer", "Milenkovic", "Dougall"], "year": 1988, "title": "Statistical analysis of word-initial voiceless obstruents: preliminary data", "venue": "Journal of the Acoustical Society of America 84(1)", "locator": "page 118"}, {"role": "formulation", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "sections 2.5.1 and 6.1.3"}],
       "validation_level": 3,
       "input": {"format": "spectral", "unit": "any", "accepts": ["magnitude_spectrum", "power_spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [
-        {"name": "mean", "kind": "result", "accepts": "spectral_centroid", "of": "input", "unit": "hertz"},
         {"name": "standard_deviation", "kind": "result", "accepts": "spectral_standard_deviation", "of": "input", "unit": "hertz"}
       ],
       "invariance": {"order": "unchanged"},
@@ -210,13 +206,12 @@
       "name": "spectral_kurtosis",
       "title": "Spectral Kurtosis",
       "description": "Extract the kurtosis of an input spectrum",
-      "definition": "\\mathrm{Kurt} = \\frac{\\sum_{k=0}^{M-1} (f_k - \\mu)^4 a_k}{\\sigma^4 \\sum_{k=0}^{M-1} a_k} - 3, \\quad \\mu, \\sigma \\text{ the spectral mean and standard deviation given in argv}, \\; \\sigma \\ge 0, \\quad M = N/2, \\; a_k = x_k, \\; f_k = x_{M+k}; \\text{ no result when } \\sigma = 0 \\text{ or } \\sum_k a_k = 0",
+      "definition": "\\mathrm{Kurt} = \\frac{\\sum_{k=0}^{M-1} (f_k - \\mu)^4 a_k}{\\sigma^4 \\sum_{k=0}^{M-1} a_k} - 3, \\quad \\mu = \\frac{\\sum_{k=0}^{M-1} f_k a_k}{\\sum_{k=0}^{M-1} a_k}, \\quad \\sigma \\ge 0 \\text{ the spectral standard deviation given in argv}, \\quad M = N/2, \\; a_k = x_k, \\; f_k = x_{M+k}; \\text{ no result when } \\sigma = 0 \\text{ or } \\sum_k a_k = 0",
       "sources": [{"role": "origin", "authors": ["Forrest", "Weismer", "Milenkovic", "Dougall"], "year": 1988, "title": "Statistical analysis of word-initial voiceless obstruents: preliminary data", "venue": "Journal of the Acoustical Society of America 84(1)", "locator": "page 118"}],
       "validation_level": 3,
       "input": {"format": "spectral", "unit": "any", "accepts": ["power_spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [
-        {"name": "mean", "kind": "result", "accepts": "spectral_centroid", "of": "input", "unit": "hertz"},
         {"name": "standard_deviation", "kind": "result", "accepts": "spectral_standard_deviation", "of": "input", "unit": "hertz"}
       ],
       "invariance": {"order": "unchanged"},

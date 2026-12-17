@@ -89,21 +89,24 @@ amplitudes. -/
 def spectralCentroid (xs : List α) : α :=
   ((bins xs).map fun bin => bin.2 * bin.1).sum / ((bins xs).map Prod.fst).sum
 
-/-- The sum of the squared differences of each frequency from the mean given, `μ`, each times its
+/-- The sum of the squared differences of each frequency from the centroid, each times its
 amplitude, over the sum of the amplitudes. -/
-def spectralVariance (xs : List α) (μ : α) : α :=
-  ((bins xs).map fun bin => (bin.2 - μ) ^ 2 * bin.1).sum / ((bins xs).map Prod.fst).sum
+def spectralVariance (xs : List α) : α :=
+  ((bins xs).map fun bin => (bin.2 - spectralCentroid xs) ^ 2 * bin.1).sum /
+    ((bins xs).map Prod.fst).sum
 
-/-- The sum of the cubed differences of each frequency from the mean given, `μ`, each times its
+/-- The sum of the cubed differences of each frequency from the centroid, each times its
 amplitude, over the cube of the standard deviation given, `σ`, times the sum of the amplitudes. -/
-def spectralSkewness (xs : List α) (μ σ : α) : α :=
-  ((bins xs).map fun bin => (bin.2 - μ) ^ 3 * bin.1).sum / (σ ^ 3 * ((bins xs).map Prod.fst).sum)
+def spectralSkewness (xs : List α) (σ : α) : α :=
+  ((bins xs).map fun bin => (bin.2 - spectralCentroid xs) ^ 3 * bin.1).sum /
+    (σ ^ 3 * ((bins xs).map Prod.fst).sum)
 
-/-- The sum of the fourth powers of the differences of each frequency from the mean given, `μ`,
-each times its amplitude, over the fourth power of the standard deviation given, `σ`, times the
-sum of the amplitudes, less 3. -/
-def spectralKurtosis (xs : List α) (μ σ : α) : α :=
-  ((bins xs).map fun bin => (bin.2 - μ) ^ 4 * bin.1).sum / (σ ^ 4 * ((bins xs).map Prod.fst).sum) - 3
+/-- The sum of the fourth powers of the differences of each frequency from the centroid, each
+times its amplitude, over the fourth power of the standard deviation given, `σ`, times the sum of
+the amplitudes, less 3. -/
+def spectralKurtosis (xs : List α) (σ : α) : α :=
+  ((bins xs).map fun bin => (bin.2 - spectralCentroid xs) ^ 4 * bin.1).sum /
+    (σ ^ 4 * ((bins xs).map Prod.fst).sum) - 3
 
 end Field
 
@@ -117,25 +120,25 @@ theorem spectralCentroid_cast (xs : List ℚ) :
     spectralCentroid (xs.map (↑) : List ℝ) = ((spectralCentroid xs : ℚ) : ℝ) := by
   simp [spectralCentroid, bins_map, List.map_map, Function.comp_def]
 
-theorem spectralVariance_cast (xs : List ℚ) (μ : ℚ) :
-    spectralVariance (xs.map (↑) : List ℝ) (μ : ℝ) = ((spectralVariance xs μ : ℚ) : ℝ) := by
-  simp [spectralVariance, bins_map, List.map_map, Function.comp_def]
+theorem spectralVariance_cast (xs : List ℚ) :
+    spectralVariance (xs.map (↑) : List ℝ) = ((spectralVariance xs : ℚ) : ℝ) := by
+  simp [spectralVariance, spectralCentroid_cast, bins_map, List.map_map, Function.comp_def]
 
-theorem spectralSkewness_cast (xs : List ℚ) (μ σ : ℚ) :
-    spectralSkewness (xs.map (↑) : List ℝ) (μ : ℝ) (σ : ℝ) = ((spectralSkewness xs μ σ : ℚ) : ℝ) := by
-  simp [spectralSkewness, bins_map, List.map_map, Function.comp_def]
+theorem spectralSkewness_cast (xs : List ℚ) (σ : ℚ) :
+    spectralSkewness (xs.map (↑) : List ℝ) (σ : ℝ) = ((spectralSkewness xs σ : ℚ) : ℝ) := by
+  simp [spectralSkewness, spectralCentroid_cast, bins_map, List.map_map, Function.comp_def]
 
-theorem spectralKurtosis_cast (xs : List ℚ) (μ σ : ℚ) :
-    spectralKurtosis (xs.map (↑) : List ℝ) (μ : ℝ) (σ : ℝ) = ((spectralKurtosis xs μ σ : ℚ) : ℝ) := by
-  simp [spectralKurtosis, bins_map, List.map_map, Function.comp_def]
+theorem spectralKurtosis_cast (xs : List ℚ) (σ : ℚ) :
+    spectralKurtosis (xs.map (↑) : List ℝ) (σ : ℝ) = ((spectralKurtosis xs σ : ℚ) : ℝ) := by
+  simp [spectralKurtosis, spectralCentroid_cast, bins_map, List.map_map, Function.comp_def]
 
 /-!
 ## Invariance
 
 The law that `invariance` states for each feature in `src/features.json`. The
 order is that of the bins: each amplitude moves with its frequency. An
-argument is a moment of the spectrum, which the order of the bins does not
-change.
+argument is the standard deviation of the spectrum, which the order of the
+bins does not change.
 -/
 
 /-- `order`: unchanged. -/
@@ -144,19 +147,19 @@ theorem spectralCentroid_perm {xs ys : List ℝ} (h : (bins xs).Perm (bins ys)) 
   simp [spectralCentroid, (h.map _).sum_eq]
 
 /-- `order`: unchanged. -/
-theorem spectralVariance_perm {xs ys : List ℝ} (μ : ℝ) (h : (bins xs).Perm (bins ys)) :
-    spectralVariance xs μ = spectralVariance ys μ := by
-  simp [spectralVariance, (h.map _).sum_eq]
+theorem spectralVariance_perm {xs ys : List ℝ} (h : (bins xs).Perm (bins ys)) :
+    spectralVariance xs = spectralVariance ys := by
+  simp [spectralVariance, spectralCentroid_perm h, (h.map _).sum_eq]
 
 /-- `order`: unchanged. -/
-theorem spectralSkewness_perm {xs ys : List ℝ} (μ σ : ℝ) (h : (bins xs).Perm (bins ys)) :
-    spectralSkewness xs μ σ = spectralSkewness ys μ σ := by
-  simp [spectralSkewness, (h.map _).sum_eq]
+theorem spectralSkewness_perm {xs ys : List ℝ} (σ : ℝ) (h : (bins xs).Perm (bins ys)) :
+    spectralSkewness xs σ = spectralSkewness ys σ := by
+  simp [spectralSkewness, spectralCentroid_perm h, (h.map _).sum_eq]
 
 /-- `order`: unchanged. -/
-theorem spectralKurtosis_perm {xs ys : List ℝ} (μ σ : ℝ) (h : (bins xs).Perm (bins ys)) :
-    spectralKurtosis xs μ σ = spectralKurtosis ys μ σ := by
-  simp [spectralKurtosis, (h.map _).sum_eq]
+theorem spectralKurtosis_perm {xs ys : List ℝ} (σ : ℝ) (h : (bins xs).Perm (bins ys)) :
+    spectralKurtosis xs σ = spectralKurtosis ys σ := by
+  simp [spectralKurtosis, spectralCentroid_perm h, (h.map _).sum_eq]
 
 /-!
 ## The level law
@@ -230,28 +233,30 @@ theorem spectralCentroid_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
   exact mul_div_mul_left _ _ h.ne'
 
 /-- `level`: unit. -/
-theorem spectralVariance_level (xs : List ℝ) (μ : ℝ) {level : ℝ} (h : 0 < level) :
-    spectralVariance (amplitudesTimes level xs) μ = spectralVariance xs μ := by
+theorem spectralVariance_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    spectralVariance (amplitudesTimes level xs) = spectralVariance xs := by
   unfold spectralVariance
-  have weighted := weightedSum_scale (bins xs) level fun f => (f - μ) ^ 2
+  have weighted := weightedSum_scale (bins xs) level fun f => (f - spectralCentroid xs) ^ 2
   beta_reduce at weighted
-  rw [bins_amplitudesTimes, amplitudeSum_scale, weighted]
+  rw [spectralCentroid_level xs h, bins_amplitudesTimes, amplitudeSum_scale, weighted]
   exact mul_div_mul_left _ _ h.ne'
 
 /-- `level`: unit. -/
-theorem spectralSkewness_level (xs : List ℝ) (μ σ : ℝ) {level : ℝ} (h : 0 < level) :
-    spectralSkewness (amplitudesTimes level xs) μ σ = spectralSkewness xs μ σ := by
+theorem spectralSkewness_level (xs : List ℝ) (σ : ℝ) {level : ℝ} (h : 0 < level) :
+    spectralSkewness (amplitudesTimes level xs) σ = spectralSkewness xs σ := by
   unfold spectralSkewness
-  have weighted := weightedSum_scale (bins xs) level fun f => (f - μ) ^ 3
+  have weighted := weightedSum_scale (bins xs) level fun f => (f - spectralCentroid xs) ^ 3
   beta_reduce at weighted
-  rw [bins_amplitudesTimes, amplitudeSum_scale, weighted, mul_left_comm, mul_div_mul_left _ _ h.ne']
+  rw [spectralCentroid_level xs h, bins_amplitudesTimes, amplitudeSum_scale, weighted, mul_left_comm,
+    mul_div_mul_left _ _ h.ne']
 
 /-- `level`: unit. -/
-theorem spectralKurtosis_level (xs : List ℝ) (μ σ : ℝ) {level : ℝ} (h : 0 < level) :
-    spectralKurtosis (amplitudesTimes level xs) μ σ = spectralKurtosis xs μ σ := by
+theorem spectralKurtosis_level (xs : List ℝ) (σ : ℝ) {level : ℝ} (h : 0 < level) :
+    spectralKurtosis (amplitudesTimes level xs) σ = spectralKurtosis xs σ := by
   unfold spectralKurtosis
-  have weighted := weightedSum_scale (bins xs) level fun f => (f - μ) ^ 4
+  have weighted := weightedSum_scale (bins xs) level fun f => (f - spectralCentroid xs) ^ 4
   beta_reduce at weighted
-  rw [bins_amplitudesTimes, amplitudeSum_scale, weighted, mul_left_comm, mul_div_mul_left _ _ h.ne']
+  rw [spectralCentroid_level xs h, bins_amplitudesTimes, amplitudeSum_scale, weighted, mul_left_comm,
+    mul_div_mul_left _ _ h.ne']
 
 end XtractSpec

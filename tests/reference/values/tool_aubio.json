@@ -23,9 +23,6 @@
     {
       "feature": "spectral_variance",
       "data": "magnitudes_by_bin_of_white_noise_1024",
-      "arguments": {
-        "mean": 255.34352574233256
-      },
       "expected": [
         21937.251953125
       ],
@@ -39,7 +36,6 @@
       "feature": "spectral_skewness",
       "data": "magnitudes_by_bin_of_white_noise_1024",
       "arguments": {
-        "mean": 255.34352574233256,
         "standard_deviation": 148.1122318685149
       },
       "expected": [
@@ -94,9 +90,6 @@
     {
       "feature": "spectral_variance",
       "data": "magnitudes_by_bin_of_autoregressive_1024",
-      "arguments": {
-        "mean": 129.89261142844003
-      },
       "expected": [
         19617.2578125
       ],
@@ -110,7 +103,6 @@
       "feature": "spectral_skewness",
       "data": "magnitudes_by_bin_of_autoregressive_1024",
       "arguments": {
-        "mean": 129.89261142844003,
         "standard_deviation": 140.06162979365152
       },
       "expected": [
@@ -165,9 +157,6 @@
     {
       "feature": "spectral_variance",
       "data": "magnitudes_by_bin_of_sines_on_and_between_bins_1024",
-      "arguments": {
-        "mean": 77.41441015225776
-      },
       "expected": [
         7015.80078125
       ],
@@ -181,7 +170,6 @@
       "feature": "spectral_skewness",
       "data": "magnitudes_by_bin_of_sines_on_and_between_bins_1024",
       "arguments": {
-        "mean": 77.41441015225776,
         "standard_deviation": 83.76045739103529
       },
       "expected": [
@@ -236,9 +224,6 @@
     {
       "feature": "spectral_variance",
       "data": "magnitudes_by_bin_of_harmonic_tone_1024",
-      "arguments": {
-        "mean": 32.24630292202303
-      },
       "expected": [
         4768.89501953125
       ],
@@ -252,7 +237,6 @@
       "feature": "spectral_skewness",
       "data": "magnitudes_by_bin_of_harmonic_tone_1024",
       "arguments": {
-        "mean": 32.24630292202303,
         "standard_deviation": 69.05720300421898
       },
       "expected": [
@@ -307,9 +291,6 @@
     {
       "feature": "spectral_variance",
       "data": "magnitudes_by_bin_of_noisy_step_1024",
-      "arguments": {
-        "mean": 92.28172591460272
-      },
       "expected": [
         21096.685546875
       ],
@@ -323,7 +304,6 @@
       "feature": "spectral_skewness",
       "data": "magnitudes_by_bin_of_noisy_step_1024",
       "arguments": {
-        "mean": 92.28172591460272,
         "standard_deviation": 145.2469787230176
       },
       "expected": [
@@ -378,9 +358,6 @@
     {
       "feature": "spectral_variance",
       "data": "magnitudes_by_bin_of_noisy_spike_1024",
-      "arguments": {
-        "mean": 255.720919031059
-      },
       "expected": [
         21429.380859375
       ],
@@ -394,7 +371,6 @@
       "feature": "spectral_skewness",
       "data": "magnitudes_by_bin_of_noisy_spike_1024",
       "arguments": {
-        "mean": 255.720919031059,
         "standard_deviation": 146.3877147060533
       },
       "expected": [
@@ -449,9 +425,6 @@
     {
       "feature": "spectral_variance",
       "data": "magnitudes_by_bin_of_noise_on_an_offset_of_1e7_1024",
-      "arguments": {
-        "mean": 0.00037021633343887746
-      },
       "expected": [
         0.12563523650169373
       ],
@@ -465,7 +438,6 @@
       "feature": "spectral_skewness",
       "data": "magnitudes_by_bin_of_noise_on_an_offset_of_1e7_1024",
       "arguments": {
-        "mean": 0.00037021633343887746,
         "standard_deviation": 0.3544503843688012
       },
       "expected": [
@@ -520,9 +492,6 @@
     {
       "feature": "spectral_variance",
       "data": "magnitudes_by_bin_of_noisy_ramp_1024",
-      "arguments": {
-        "mean": 88.76038328730225
-      },
       "expected": [
         18959.44921875
       ],
@@ -536,7 +505,6 @@
       "feature": "spectral_skewness",
       "data": "magnitudes_by_bin_of_noisy_ramp_1024",
       "arguments": {
-        "mean": 88.76038328730225,
         "standard_deviation": 137.69327990214018
       },
       "expected": [
@@ -591,9 +559,6 @@
     {
       "feature": "spectral_variance",
       "data": "magnitudes_by_bin_of_noisy_envelope_1024",
-      "arguments": {
-        "mean": 35.30015069373686
-      },
       "expected": [
         9789.1787109375
       ],
@@ -607,7 +572,6 @@
       "feature": "spectral_skewness",
       "data": "magnitudes_by_bin_of_noisy_envelope_1024",
       "arguments": {
-        "mean": 35.30015069373686,
         "standard_deviation": 98.94025899267169
       },
       "expected": [

@@ -193,19 +193,19 @@ int xtract_kurtosis(xtract_context *ctx, const double *data, const ptrdiff_t N, 
 }
 
 /* The sum of each amplitude times the power of the deviation of its
- * frequency from the mean, and the sum of the amplitudes, each divided by
- * the greatest power of two at or below the largest amplitude, when that is
- * above 1. Near the top of the range of a double either sum can overflow
- * while the moment is in range. The division is exact for a value above
- * 2^-1022 times that power of two, and it cancels in the moment. A term
- * whose product is finite is divided after the product, so that it keeps
- * its value when its amplitude alone is too small to divide. The sums given
- * stay when a scaled sum is not finite, as it is when the spectrum holds an
- * infinity or a NaN */
-static void scaled_moment_sums(const double *amps, const double *freqs, const ptrdiff_t m, const double mean, const int power,
-                               double *sum, double *total)
+ * frequency from the centre, which is `centre` plus `rest`, and the sum of
+ * the amplitudes, each divided by the greatest power of two at or below the
+ * largest amplitude, when that is above 1. Near the top of the range of a
+ * double either sum can overflow while the moment is in range. The division
+ * is exact for a value above 2^-1022 times that power of two, and it
+ * cancels in the moment. A term whose product is finite is divided after
+ * the product, so that it keeps its value when its amplitude alone is too
+ * small to divide. The sums given stay when a scaled sum is not finite, as
+ * it is when the spectrum holds an infinity or a NaN */
+static void scaled_moment_sums(const double *amps, const double *freqs, const ptrdiff_t m, const double centre, const double rest,
+                               const int power, double *sum, double *total)
 {
-    double largest = 1.0, scale, deviation_power, product;
+    double largest = 1.0, scale, deviation, deviation_power, product;
     double scaled_sum = 0.0, scaled_total = 0.0;
     ptrdiff_t k;
     int p;
@@ -220,9 +220,10 @@ static void scaled_moment_sums(const double *amps, const double *freqs, const pt
 
     for (k = 0; k < m; k++)
     {
-        deviation_power = freqs[k] - mean;
+        deviation = (freqs[k] - centre) - rest;
+        deviation_power = deviation;
         for (p = 1; p < power; p++)
-            deviation_power *= freqs[k] - mean;
+            deviation_power *= deviation;
         product = deviation_power * amps[k];
         if (isfinite(product))
             scaled_sum += product * scale;
@@ -237,37 +238,77 @@ static void scaled_moment_sums(const double *amps, const double *freqs, const pt
     }
 }
 
+/* The sum of each frequency times its amplitude and the sum of the
+ * amplitudes, whose quotient is the centroid */
+static void centroid_sums(const double *amps, const double *freqs, const ptrdiff_t m, double *weighted, double *total)
+{
+    double FA = 0.0, A = 0.0;
+#ifndef __APPLE__
+    ptrdiff_t k;
+#endif
+
+#ifdef __APPLE__
+    vDSP_dotprD(amps, 1, freqs, 1, &FA, m);
+    vDSP_sveD(amps, 1, &A, m);
+#else
+#pragma omp simd reduction(+ : FA, A)
+    for (k = 0; k < m; k++)
+    {
+        FA += freqs[k] * amps[k];
+        A += amps[k];
+    }
+#endif
+
+    if (!isfinite(FA) || !isfinite(A))
+        scaled_moment_sums(amps, freqs, m, 0.0, 0.0, 1, &FA, &A);
+
+    *weighted = FA;
+    *total = A;
+}
+
+/* The centroid of a spectrum as the sum of two doubles. Returns 0 when the
+ * amplitudes sum to 0, which has no centroid. The first double is the
+ * quotient of centroid_sums(), which is rounded at the size of the
+ * frequencies. The deviations of the frequencies from it are not, and their
+ * amplitude-weighted mean, the second double, is the part of the centroid
+ * that the rounding lost. A frequency less the first, less the second, is
+ * its deviation from the centroid, rounded at the size of the deviations */
+static int centroid_in_two_parts(const double *amps, const double *freqs, const ptrdiff_t m, double *centroid, double *rest)
+{
+    double weighted, total, deviations = 0.0;
+    ptrdiff_t k;
+
+    centroid_sums(amps, freqs, m, &weighted, &total);
+    if (total == 0.0)
+        return 0;
+    *centroid = weighted / total;
+
+    total = 0.0;
+#pragma omp simd reduction(+ : deviations, total)
+    for (k = 0; k < m; k++)
+    {
+        deviations += (freqs[k] - *centroid) * amps[k];
+        total += amps[k];
+    }
+    if (!isfinite(deviations) || !isfinite(total))
+        scaled_moment_sums(amps, freqs, m, *centroid, 0.0, 1, &deviations, &total);
+    *rest = deviations / total;
+
+    return 1;
+}
+
 int xtract_spectral_centroid(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     const ptrdiff_t n = (N >> 1);
-    const double *amps = data;
-    const double *freqs;
-    double FA = 0.0, A = 0.0;
-#ifndef __APPLE__
-    ptrdiff_t m;
-#endif
+    double FA, A;
 
     if (N < 2 || (N & 1))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
     }
-    freqs = data + n;
 
-#ifdef __APPLE__
-    vDSP_dotprD(amps, 1, freqs, 1, &FA, n);
-    vDSP_sveD(amps, 1, &A, n);
-#else
-#pragma omp simd reduction(+ : FA, A)
-    for (m = 0; m < n; m++)
-    {
-        FA += freqs[m] * amps[m];
-        A += amps[m];
-    }
-#endif
-
-    if (!isfinite(FA) || !isfinite(A))
-        scaled_moment_sums(amps, freqs, n, 0.0, 1, &FA, &A);
+    centroid_sums(data, data + n, n, &FA, &A);
 
     if (A == 0.0)
     {
@@ -286,36 +327,33 @@ int xtract_spectral_variance(xtract_context *ctx, const double *data, const ptrd
     double A = 0.0;
     const double *amps = data;
     const double *freqs;
-    double arg0;
+    double centroid, rest;
     ptrdiff_t mm;
     double sum = 0.0;
 
-    if (N < 2 || (N & 1) || argv == NULL)
+    if (N < 2 || (N & 1))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
     }
     freqs = data + m;
 
-    arg0 = *(double *)argv;
+    if (!centroid_in_two_parts(amps, freqs, m, &centroid, &rest))
+    {
+        *result = 0.0;
+        return XTRACT_NO_RESULT;
+    }
 
 #pragma omp simd reduction(+ : A, sum)
     for (mm = 0; mm < m; mm++)
     {
         A += amps[mm];
-        sum += XTRACT_SQ(freqs[mm] - arg0) * amps[mm];
+        sum += XTRACT_SQ((freqs[mm] - centroid) - rest) * amps[mm];
     }
     if (!isfinite(sum) || !isfinite(A))
-        scaled_moment_sums(amps, freqs, m, arg0, 2, &sum, &A);
+        scaled_moment_sums(amps, freqs, m, centroid, rest, 2, &sum, &A);
 
-    *result = sum;
-
-    if (A == 0.0)
-    {
-        *result = 0.0;
-        return XTRACT_NO_RESULT;
-    }
-    *result = *result / A;
+    *result = sum / A;
 
     return XTRACT_SUCCESS;
 }
@@ -362,47 +400,35 @@ int xtract_spectral_skewness(xtract_context *ctx, const double *data, const ptrd
     const ptrdiff_t m = N >> 1;
     const double *amps = data;
     const double *freqs;
-    double arg0, arg1;
+    double deviation, centroid, rest;
     double sum_amps = 0.0;
     ptrdiff_t mm;
     double sum = 0.0;
 
-    if (N < 2 || (N & 1) || argv == NULL)
-    {
-        *result = 0.0;
-        return XTRACT_ARGUMENT_ERROR;
-    }
-    freqs = data + m;
-
-    arg0 = ((double *)argv)[0];
-    arg1 = ((double *)argv)[1];
-
     *result = 0.0;
 
-    if (!(arg1 >= 0.0))
+    if (N < 2 || (N & 1) || argv == NULL)
+        return XTRACT_ARGUMENT_ERROR;
+    freqs = data + m;
+
+    deviation = *(double *)argv;
+
+    if (!(deviation >= 0.0))
         return XTRACT_ARGUMENT_ERROR;
 
-    if (arg1 == 0.0)
-    {
+    if (deviation == 0.0 || !centroid_in_two_parts(amps, freqs, m, &centroid, &rest))
         return XTRACT_NO_RESULT;
-    }
 
 #pragma omp simd reduction(+ : sum, sum_amps)
     for (mm = 0; mm < m; mm++)
     {
-        sum += XTRACT_POW3(freqs[mm] - arg0) * amps[mm];
+        sum += XTRACT_POW3((freqs[mm] - centroid) - rest) * amps[mm];
         sum_amps += amps[mm];
     }
     if (!isfinite(sum) || !isfinite(sum_amps))
-        scaled_moment_sums(amps, freqs, m, arg0, 3, &sum, &sum_amps);
+        scaled_moment_sums(amps, freqs, m, centroid, rest, 3, &sum, &sum_amps);
 
-    if (sum_amps == 0.0)
-    {
-        *result = 0.0;
-        return XTRACT_NO_RESULT;
-    }
-
-    *result = standardised_moment(sum, sum_amps, arg1, 3);
+    *result = standardised_moment(sum, sum_amps, deviation, 3);
 
     return XTRACT_SUCCESS;
 }
@@ -412,49 +438,35 @@ int xtract_spectral_kurtosis(xtract_context *ctx, const double *data, const ptrd
     const ptrdiff_t m = N >> 1;
     const double *amps = data;
     const double *freqs;
-    double arg0, arg1;
+    double deviation, centroid, rest;
     double sum_amps = 0.0;
     ptrdiff_t mm;
     double sum = 0.0;
 
+    *result = 0.0;
+
     if (N < 2 || (N & 1) || argv == NULL)
-    {
-        *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
-    }
     freqs = data + m;
 
-    arg0 = ((double *)argv)[0];
-    arg1 = ((double *)argv)[1];
+    deviation = *(double *)argv;
 
-    if (!(arg1 >= 0.0))
-    {
-        *result = 0.0;
+    if (!(deviation >= 0.0))
         return XTRACT_ARGUMENT_ERROR;
-    }
 
-    if (arg1 == 0.0)
-    {
-        *result = 0.0;
+    if (deviation == 0.0 || !centroid_in_two_parts(amps, freqs, m, &centroid, &rest))
         return XTRACT_NO_RESULT;
-    }
 
 #pragma omp simd reduction(+ : sum, sum_amps)
     for (mm = 0; mm < m; mm++)
     {
-        sum += XTRACT_POW4(freqs[mm] - arg0) * amps[mm];
+        sum += XTRACT_POW4((freqs[mm] - centroid) - rest) * amps[mm];
         sum_amps += amps[mm];
     }
     if (!isfinite(sum) || !isfinite(sum_amps))
-        scaled_moment_sums(amps, freqs, m, arg0, 4, &sum, &sum_amps);
+        scaled_moment_sums(amps, freqs, m, centroid, rest, 4, &sum, &sum_amps);
 
-    if (sum_amps == 0.0)
-    {
-        *result = 0.0;
-        return XTRACT_NO_RESULT;
-    }
-
-    *result = standardised_moment(sum, sum_amps, arg1, 4) - 3.0;
+    *result = standardised_moment(sum, sum_amps, deviation, 4) - 3.0;
 
     return XTRACT_SUCCESS;
 }

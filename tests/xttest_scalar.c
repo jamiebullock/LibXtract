@@ -1652,8 +1652,7 @@ UTEST(scalar, spectral_variance_2_bin)
     double result = 0.0;
     double data[] = {1.0, 3.0,      /* amplitudes */
                      100.0, 300.0}; /* frequencies */
-    double argv[] = {250.0};        /* spectral centroid */
-    xtract_spectral_variance(NULL, data, 4, argv, &result);
+    xtract_spectral_variance(NULL, data, 4, NULL, &result);
     CHECK_REL(result, 7500.0, EPSILON);
 }
 
@@ -4247,7 +4246,7 @@ UTEST(scalar, pitch_detectors_reject_an_empty_input_and_a_null_argv)
 UTEST(scalar, spectral_features_reject_an_odd_or_too_short_input_and_a_null_argv)
 {
     double data[4] = {1.0, 2.0, 100.0, 200.0};
-    double moments[2] = {150.0, 50.0};
+    double deviation = 50.0;
     double f0 = 100.0;
     double harmonics = 3.0;
     double result;
@@ -4255,11 +4254,10 @@ UTEST(scalar, spectral_features_reject_an_odd_or_too_short_input_and_a_null_argv
     ASSERT_REJECTED(xtract_spectral_centroid(NULL, data, 3, NULL, &result));
     ASSERT_REJECTED(xtract_spectral_centroid(NULL, data, 0, NULL, &result));
     ASSERT_REJECTED(xtract_spectral_centroid(NULL, data, 1, NULL, &result));
-    ASSERT_REJECTED(xtract_spectral_variance(NULL, data, 3, moments, &result));
-    ASSERT_REJECTED(xtract_spectral_variance(NULL, data, 4, NULL, &result));
-    ASSERT_REJECTED(xtract_spectral_skewness(NULL, data, 3, moments, &result));
+    ASSERT_REJECTED(xtract_spectral_variance(NULL, data, 3, NULL, &result));
+    ASSERT_REJECTED(xtract_spectral_skewness(NULL, data, 3, &deviation, &result));
     ASSERT_REJECTED(xtract_spectral_skewness(NULL, data, 4, NULL, &result));
-    ASSERT_REJECTED(xtract_spectral_kurtosis(NULL, data, 3, moments, &result));
+    ASSERT_REJECTED(xtract_spectral_kurtosis(NULL, data, 3, &deviation, &result));
     ASSERT_REJECTED(xtract_spectral_kurtosis(NULL, data, 4, NULL, &result));
     ASSERT_REJECTED(xtract_spectral_slope(NULL, data, 3, NULL, &result));
     ASSERT_REJECTED(xtract_spectral_inharmonicity(NULL, data, 3, &f0, &result));
@@ -4270,7 +4268,7 @@ UTEST(scalar, spectral_features_reject_an_odd_or_too_short_input_and_a_null_argv
 
     ASSERT_EQ(xtract_spectral_centroid(NULL, data, 2, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 2.0, EPSILON);
-    ASSERT_EQ(xtract_spectral_variance(NULL, data, 2, moments, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_spectral_variance(NULL, data, 2, NULL, &result), XTRACT_SUCCESS);
 }
 
 UTEST(scalar, spectral_centroid_of_a_silent_spectrum_has_no_result)
@@ -4295,18 +4293,18 @@ UTEST(scalar, spectral_centroid_and_moments_of_a_spectrum_with_a_signalling_nan_
 {
     const uint64_t signalling = UINT64_C(0x7FF4000000000000);
     double data[4] = {1.0, 0.0, 100.0, 200.0};
-    double moments[2] = {150.0, 50.0};
+    double deviation = 50.0;
     double result = 0.0;
 
     memcpy(&data[1], &signalling, sizeof(signalling));
 
     ASSERT_EQ(xtract_spectral_centroid(NULL, data, 4, NULL, &result), XTRACT_SUCCESS);
     ASSERT_TRUE(isnan(result));
-    ASSERT_EQ(xtract_spectral_variance(NULL, data, 4, moments, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_spectral_variance(NULL, data, 4, NULL, &result), XTRACT_SUCCESS);
     ASSERT_TRUE(isnan(result));
-    ASSERT_EQ(xtract_spectral_skewness(NULL, data, 4, moments, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_spectral_skewness(NULL, data, 4, &deviation, &result), XTRACT_SUCCESS);
     ASSERT_TRUE(isnan(result));
-    ASSERT_EQ(xtract_spectral_kurtosis(NULL, data, 4, moments, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_spectral_kurtosis(NULL, data, 4, &deviation, &result), XTRACT_SUCCESS);
     ASSERT_TRUE(isnan(result));
 }
 
@@ -4322,20 +4320,91 @@ UTEST(scalar, spectral_centroid_keeps_a_small_amplitude_at_a_large_frequency_bes
 UTEST(scalar, spectral_kurtosis_of_two_equal_amplitudes_at_the_top_of_the_range_is_minus_2)
 {
     double data[4] = {0x1p1023, 0x1p1023, 0.0, 32768.0};
-    double moments[2] = {16384.0, 16384.0};
+    double deviation = 16384.0;
     double result = 0.0;
 
-    ASSERT_EQ(xtract_spectral_kurtosis(NULL, data, 4, moments, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_spectral_kurtosis(NULL, data, 4, &deviation, &result), XTRACT_SUCCESS);
     ASSERT_EQ(result, -2.0);
+}
+
+/* Amplitudes of 3, 1, 4 and 1 times `amplitude` at 0, 1, 3 and 4 spacings
+ * above `frequency`. The centroid is 17 / 9 of a spacing above the
+ * frequency, and the variance about it is 188 / 81 squared spacings */
+static void spaced_partials(const double amplitude, const double frequency, const double spacing, double *data)
+{
+    static const double amplitudes[4] = {3.0, 1.0, 4.0, 1.0};
+    static const double places[4] = {0.0, 1.0, 3.0, 4.0};
+    int k;
+
+    for (k = 0; k < 4; k++)
+    {
+        data[k] = amplitudes[k] * amplitude;
+        data[4 + k] = frequency + places[k] * spacing;
+    }
+}
+
+static const double SPACED_VARIANCE = 188.0 / 81.0;
+static const double SPACED_SKEWNESS = -0.18931413790152274;
+static const double SPACED_KURTOSIS = -1.6639882299683113;
+
+#define ASSERT_SPACED_MOMENTS(data, spacing)                                                     \
+    do                                                                                           \
+    {                                                                                            \
+        double deviation = sqrt(SPACED_VARIANCE) * (spacing);                                    \
+        double result = 0.0;                                                                     \
+                                                                                                 \
+        ASSERT_EQ(xtract_spectral_variance(NULL, data, 8, NULL, &result), XTRACT_SUCCESS);       \
+        CHECK_REL(result, SPACED_VARIANCE * (spacing) * (spacing), 1e-14);                       \
+        ASSERT_EQ(xtract_spectral_skewness(NULL, data, 8, &deviation, &result), XTRACT_SUCCESS); \
+        CHECK_REL(result, SPACED_SKEWNESS, 1e-13);                                               \
+        ASSERT_EQ(xtract_spectral_kurtosis(NULL, data, 8, &deviation, &result), XTRACT_SUCCESS); \
+        CHECK_REL(result, SPACED_KURTOSIS, 1e-13);                                               \
+    } while (0)
+
+UTEST(scalar, spectral_moments_of_partials_as_close_as_a_double_at_their_frequency_allows_are_about_their_centroid)
+{
+    double data[8];
+
+    spaced_partials(1.0, 0x1p30, 0x1p-22, data);
+    ASSERT_SPACED_MOMENTS(data, 0x1p-22);
+}
+
+UTEST(scalar, spectral_moments_of_close_partials_whose_amplitudes_sum_past_the_range_are_about_their_centroid)
+{
+    double data[8];
+
+    spaced_partials(0x1p1021, 0x1p30, 0x1p-22, data);
+    ASSERT_SPACED_MOMENTS(data, 0x1p-22);
+}
+
+UTEST(scalar, spectral_moments_of_close_partials_whose_weighted_deviations_sum_past_the_range_are_about_their_centroid)
+{
+    double data[8];
+
+    spaced_partials(0x1p1020, 0x1p60, 256.0, data);
+    ASSERT_SPACED_MOMENTS(data, 256.0);
+}
+
+UTEST(scalar, spectral_skewness_of_amplitudes_on_a_large_common_level_is_accurate_relative_to_the_cubed_deviations)
+{
+    /* Amplitudes of 2^40 plus a few units at 100 to 800: the cubed
+     * deviations have a mean magnitude of 1.29 cubed standard deviations and
+     * cancel to a skewness of 3.59e-13 */
+    double data[16] = {0x1p40 + 4.0, 0x1p40 + 6.0, 0x1p40 + 8.0, 0x1p40 + 2.0, 0x1p40 + 9.0, 0x1p40 + 7.0, 0x1p40 + 4.0, 0x1p40 + 2.0,
+                       100.0, 200.0, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0};
+    double deviation = 229.1287847476729;
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_spectral_skewness(NULL, data, 16, &deviation, &result), XTRACT_SUCCESS);
+    ASSERT_NEAR(result, 3.591325985718054e-13, 4e-15);
 }
 
 UTEST(scalar, spectral_variance_of_a_silent_spectrum_has_no_result)
 {
     double data[4] = {0.0, 0.0, 100.0, 200.0};
-    double mean = 150.0;
     double result = 1.0;
 
-    ASSERT_EQ(xtract_spectral_variance(NULL, data, 4, &mean, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_spectral_variance(NULL, data, 4, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
 }
 

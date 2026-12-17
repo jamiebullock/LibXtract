@@ -118,11 +118,11 @@ def main():
         deviation = np.sqrt(np.sum((frequencies - mean) ** 2 * magnitudes) / np.sum(magnitudes))
         shape = es.DistributionShape()(es.CentralMoments(range=float(frequencies[-1]))(single(magnitudes)))
         made = "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(range=x[-1])(x[:len(x) // 2]))"
-        add("spectral_variance", data, shape[0], f"{made}[0] {on}", arguments={"mean": mean})
+        add("spectral_variance", data, shape[0], f"{made}[0] {on}")
         add("spectral_skewness", data, shape[1], f"{made}[1] {on}",
-            arguments={"mean": mean, "standard_deviation": deviation})
+            arguments={"standard_deviation": deviation})
         add("spectral_kurtosis", data, shape[2], f"{made}[2] {on}",
-            arguments={"mean": mean, "standard_deviation": deviation})
+            arguments={"standard_deviation": deviation})
         tristimulus = es.Tristimulus()(single(frequencies), single(magnitudes))
         for index in range(3):
             add(f"tristimulus_{index + 1}", data, tristimulus[index],

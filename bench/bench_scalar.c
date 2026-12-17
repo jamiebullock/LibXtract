@@ -28,12 +28,10 @@ static double data_512[512];
 static double data_4096[4096];
 static double spectrum_512[512];
 static double spectrum_4096[4096];
-static double centroid_512;
-static double centroid_4096;
 static double variance_512;
 static double variance_4096;
-static double moment_argv_512[2]; /* {centroid, standard deviation} */
-static double moment_argv_4096[2];
+static double deviation_512;
+static double deviation_4096;
 
 static void fill_data(double *buf, int N)
 {
@@ -56,14 +54,10 @@ static void setup(void)
         spectrum_512[i] = fabs(data_512[i]);
     for (i = 0; i < 4096; i++)
         spectrum_4096[i] = fabs(data_4096[i]);
-    xtract_spectral_centroid(NULL, spectrum_512, 512, NULL, &centroid_512);
-    xtract_spectral_centroid(NULL, spectrum_4096, 4096, NULL, &centroid_4096);
-    xtract_spectral_variance(NULL, spectrum_512, 512, &centroid_512, &variance_512);
-    xtract_spectral_variance(NULL, spectrum_4096, 4096, &centroid_4096, &variance_4096);
-    moment_argv_512[0] = centroid_512;
-    moment_argv_512[1] = sqrt(variance_512);
-    moment_argv_4096[0] = centroid_4096;
-    moment_argv_4096[1] = sqrt(variance_4096);
+    xtract_spectral_variance(NULL, spectrum_512, 512, NULL, &variance_512);
+    xtract_spectral_variance(NULL, spectrum_4096, 4096, NULL, &variance_4096);
+    deviation_512 = sqrt(variance_512);
+    deviation_4096 = sqrt(variance_4096);
 }
 
 /* ===== mean ===== */
@@ -199,14 +193,14 @@ UBENCH(spectral_centroid, N4096)
 UBENCH(spectral_variance, N512)
 {
     double result;
-    xtract_spectral_variance(NULL, spectrum_512, 512, &centroid_512, &result);
+    xtract_spectral_variance(NULL, spectrum_512, 512, NULL, &result);
     UBENCH_DO_NOTHING(&result);
 }
 
 UBENCH(spectral_variance, N4096)
 {
     double result;
-    xtract_spectral_variance(NULL, spectrum_4096, 4096, &centroid_4096, &result);
+    xtract_spectral_variance(NULL, spectrum_4096, 4096, NULL, &result);
     UBENCH_DO_NOTHING(&result);
 }
 
@@ -215,14 +209,14 @@ UBENCH(spectral_variance, N4096)
 UBENCH(spectral_skewness, N512)
 {
     double result;
-    xtract_spectral_skewness(NULL, spectrum_512, 512, moment_argv_512, &result);
+    xtract_spectral_skewness(NULL, spectrum_512, 512, &deviation_512, &result);
     UBENCH_DO_NOTHING(&result);
 }
 
 UBENCH(spectral_skewness, N4096)
 {
     double result;
-    xtract_spectral_skewness(NULL, spectrum_4096, 4096, moment_argv_4096, &result);
+    xtract_spectral_skewness(NULL, spectrum_4096, 4096, &deviation_4096, &result);
     UBENCH_DO_NOTHING(&result);
 }
 
@@ -231,14 +225,14 @@ UBENCH(spectral_skewness, N4096)
 UBENCH(spectral_kurtosis, N512)
 {
     double result;
-    xtract_spectral_kurtosis(NULL, spectrum_512, 512, moment_argv_512, &result);
+    xtract_spectral_kurtosis(NULL, spectrum_512, 512, &deviation_512, &result);
     UBENCH_DO_NOTHING(&result);
 }
 
 UBENCH(spectral_kurtosis, N4096)
 {
     double result;
-    xtract_spectral_kurtosis(NULL, spectrum_4096, 4096, moment_argv_4096, &result);
+    xtract_spectral_kurtosis(NULL, spectrum_4096, 4096, &deviation_4096, &result);
     UBENCH_DO_NOTHING(&result);
 }
 

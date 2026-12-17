@@ -280,13 +280,12 @@ UTEST(descriptors, a_ratio_or_a_count_has_no_unit_and_its_arguments_have_theirs)
     ASSERT_EQ(xtract_descriptor(XTRACT_SKEWNESS)->argv[0].unit, XTRACT_UNIT_ANY);
     ASSERT_EQ(xtract_descriptor(XTRACT_KURTOSIS)->argv[0].unit, XTRACT_UNIT_ANY);
 
-    /* A maximum and a mean, or a mean and a standard deviation. */
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SKEWNESS)->argv[0].unit, XTRACT_HERTZ);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_KURTOSIS)->argv[0].unit, XTRACT_HERTZ);
+
+    /* A maximum and a mean. */
     for (i = 0; i < 2; i++)
-    {
         ASSERT_EQ(xtract_descriptor(XTRACT_CREST)->argv[i].unit, XTRACT_UNIT_ANY);
-        ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SKEWNESS)->argv[i].unit, XTRACT_HERTZ);
-        ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_KURTOSIS)->argv[i].unit, XTRACT_HERTZ);
-    }
 
     /* A slope of amplitude over frequency, divided by the sum of the amplitudes. */
     ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SLOPE)->result.scalar.unit, XTRACT_PER_HERTZ);
@@ -326,8 +325,8 @@ UTEST(descriptors, an_argument_has_the_unit_of_the_value_it_takes)
     /* A median or a threshold of the data. */
     static const int unit_of_the_data[] = {
         XTRACT_MEDIAN_ABSOLUTE_DEVIATION, XTRACT_LEMPEL_ZIV_COMPLEXITY, XTRACT_LOWEST_VALUE};
-    /* A spectral mean or centroid. */
-    static const int hertz[] = {XTRACT_SPECTRAL_VARIANCE};
+    /* A spectral standard deviation. */
+    static const int hertz[] = {XTRACT_SPECTRAL_SKEWNESS, XTRACT_SPECTRAL_KURTOSIS};
     /* A flatness from 0 to 1, a filterbank or a kernel. */
     static const int no_unit[] = {
         XTRACT_FLATNESS_DB, XTRACT_MFCC, XTRACT_MEL_SPECTROGRAM, XTRACT_GFCC,
@@ -419,8 +418,7 @@ UTEST(descriptors, argv_ranges_match_the_functions)
 
     CHECK_REL(xtract_descriptor(XTRACT_SUBBANDS)->argv[0].max, (double)(XTRACT_FEATURES - 1), EPSILON);
     CHECK_REL(xtract_descriptor(XTRACT_SUBBANDS)->argv[2].max, (double)XTRACT_LINEAR_SUBBANDS, EPSILON);
-    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_VARIANCE)->argc, 1);
-    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_VARIANCE)->argv[0].accepts->providers[0].feature, XTRACT_SPECTRAL_CENTROID);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_VARIANCE)->argc, 0);
 
     ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_VARIANCE)->data.format, XTRACT_SPECTRAL);
     ASSERT_EQ(xtract_descriptor(XTRACT_HPS)->data.format, XTRACT_SPECTRAL);
@@ -1175,17 +1173,20 @@ UTEST(descriptors, subbands_takes_the_features_its_descriptor_names_and_no_other
     ASSERT_EQ(named, 4);
 }
 
-UTEST(descriptors, the_spectral_moments_take_the_mean_from_the_spectral_centroid)
+UTEST(descriptors, the_spectral_skewness_and_kurtosis_take_the_spectral_standard_deviation_alone)
 {
-    static const int takers[] = {XTRACT_SPECTRAL_VARIANCE, XTRACT_SPECTRAL_SKEWNESS, XTRACT_SPECTRAL_KURTOSIS};
-    const xtract_quantity_t *centroid = xtract_descriptor(XTRACT_SPECTRAL_VARIANCE)->argv[0].accepts;
+    static const int takers[] = {XTRACT_SPECTRAL_SKEWNESS, XTRACT_SPECTRAL_KURTOSIS};
+    const xtract_quantity_t *deviation = xtract_descriptor(XTRACT_SPECTRAL_SKEWNESS)->argv[0].accepts;
     size_t t;
 
-    ASSERT_STREQ(centroid->name, "spectral_centroid");
-    ASSERT_EQ(centroid->provider_count, 1);
-    ASSERT_EQ(centroid->providers[0].feature, XTRACT_SPECTRAL_CENTROID);
+    ASSERT_STREQ(deviation->name, "spectral_standard_deviation");
+    ASSERT_EQ(deviation->provider_count, 1);
+    ASSERT_EQ(deviation->providers[0].feature, XTRACT_SPECTRAL_STANDARD_DEVIATION);
     for (t = 0; t < sizeof(takers) / sizeof(takers[0]); t++)
-        ASSERT_TRUE_MSG(xtract_descriptor(takers[t])->argv[0].accepts == centroid, xtract_descriptor(takers[t])->name);
+    {
+        ASSERT_EQ_MSG(xtract_descriptor(takers[t])->argc, 1, xtract_descriptor(takers[t])->name);
+        ASSERT_TRUE_MSG(xtract_descriptor(takers[t])->argv[0].accepts == deviation, xtract_descriptor(takers[t])->name);
+    }
 }
 
 UTEST(descriptors, a_fundamental_comes_from_any_pitch_feature_and_first_from_the_one_that_always_answers)
