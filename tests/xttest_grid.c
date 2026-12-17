@@ -866,6 +866,34 @@ UTEST(cooccurrence_correlation, of_a_matrix_of_one_value_is_exactly_0)
     }
 }
 
+UTEST(cooccurrence_correlation, a_matrix_with_nearly_all_of_its_total_in_one_element_keeps_its_correlation)
+{
+    /* Two rows of two with 2^60 in a corner, 1 beside it and below it and 0
+     * opposite it: the correlation is -1 / (2^60 + 1) */
+    const double in_the_first[] = {0x1p60, 1.0, 1.0, 0.0};
+    const double in_the_last[] = {0.0, 1.0, 1.0, 0x1p60};
+    double result = -2.0;
+
+    ASSERT_EQ(xtract_cooccurrence_correlation(NULL, in_the_first, 4, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, -0x1p-60, EPSILON);
+    result = -2.0;
+    ASSERT_EQ(xtract_cooccurrence_correlation(NULL, in_the_last, 4, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, -0x1p-60, EPSILON);
+}
+
+UTEST(cooccurrence_correlation, of_independent_sides_with_one_element_far_larger_than_the_others_is_near_0)
+{
+    /* Each element is the product of 2^30 or 1 for its row and 2^30 or 1 for
+     * its column, so the correlation is 0. The sum of products is the part
+     * of the three largest, near -2^-60, and the part of the smallest value,
+     * near 2^-60, over spreads near 2^-30 */
+    const double matrix[] = {0x1p60, 0x1p30, 0x1p30, 1.0};
+    double result = -2.0;
+
+    ASSERT_EQ(xtract_cooccurrence_correlation(NULL, matrix, 4, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_LT(fabs(result), 1e-20);
+}
+
 UTEST(cooccurrence_correlation, is_accurate_for_pairs_at_two_high_levels_with_a_small_share_at_the_lower)
 {
     /* Each side is at level 63 with a share near 1 and at level 62 with a

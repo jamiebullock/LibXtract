@@ -388,7 +388,8 @@ int xtract_cooccurrence_contrast(xtract_context *ctx, const double *data, const 
 
 int xtract_cooccurrence_correlation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    double total, smallest, level, shift_i = 0.0, shift_j = 0.0, spread_i = 0.0, spread_j = 0.0, products = 0.0;
+    double total, smallest, level, shift_i = 0.0, shift_j = 0.0, rest_i = 0.0, rest_j = 0.0;
+    double spread_i = 0.0, spread_j = 0.0, products = 0.0;
     double correlation = 0.0;
     double of_i[4], of_j[4];
     const ptrdiff_t rows = cooccurrence_rows(data, N, &total);
@@ -438,22 +439,44 @@ int xtract_cooccurrence_correlation(xtract_context *ctx, const double *data, con
             }
         }
     }
+    /* The shares times their distances from the mean row add up to 0. About
+     * the mean as first found they add up to what its rounding lost, which
+     * is the second part of the mean. A row less the first part, less the
+     * second, is then its distance from the mean, rounded at the size of
+     * that distance: a matrix with nearly all of its total in one row has a
+     * mean that close to the row. The columns are the same */
+    lattice_sums(rows, shift_i, of_i);
+    lattice_sums(rows, shift_j, of_j);
     n = 0;
     for (i = 0; i < rows; i++)
     {
         for (j = 0; j < rows; j++, n++)
         {
             const double offset = (data[n] - smallest) / total;
-            const double from_i = (i - middle) - shift_i;
-            const double from_j = (j - middle) - shift_j;
+
+            rest_i += offset * ((i - middle) - shift_i);
+            rest_j += offset * ((j - middle) - shift_j);
+        }
+    }
+    rest_i += level * of_i[1] * of_j[0];
+    rest_j += level * of_i[0] * of_j[1];
+
+    n = 0;
+    for (i = 0; i < rows; i++)
+    {
+        for (j = 0; j < rows; j++, n++)
+        {
+            const double offset = (data[n] - smallest) / total;
+            const double from_i = ((i - middle) - shift_i) - rest_i;
+            const double from_j = ((j - middle) - shift_j) - rest_j;
 
             spread_i += offset * from_i * from_i;
             spread_j += offset * from_j * from_j;
             products += offset * from_i * from_j;
         }
     }
-    lattice_sums(rows, shift_i, of_i);
-    lattice_sums(rows, shift_j, of_j);
+    lattice_sums(rows, shift_i + rest_i, of_i);
+    lattice_sums(rows, shift_j + rest_j, of_j);
     spread_i += level * of_i[2] * of_j[0];
     spread_j += level * of_i[0] * of_j[2];
     products += level * of_i[1] * of_j[1];
