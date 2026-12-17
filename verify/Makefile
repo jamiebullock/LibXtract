@@ -27,6 +27,10 @@
 # The mean in two parts is proved the same way, in verify_mean.c. It tests a
 # sum of doubles, which formula slicing cannot drop, and mean_stub.c returns
 # any two values for a series that it checks has an element and can be read.
+# The centroid of a spectrum in two parts is proved the same way, in
+# verify_centroid.c, with the sums behind it and behind the spectral moments.
+# Each tests sums of doubles, and centroid_stub.c returns any values for a
+# spectrum that it checks can be read.
 # The context is proved the same way, in verify_context.c. In context_stub.c
 # a take of scratch is an allocation of exactly the size asked for, which may
 # fail, so that a proof reports a function that writes one element past what
@@ -78,10 +82,11 @@ PROOF_DIR = .proofs
 
 SORT_SRC := ../src/sort.c
 MEAN_SRC := ../src/mean.c
+CENTROID_SRC := ../src/centroid.c
 CONTEXT_SRC := ../src/context.c
-LIB_SRC := $(filter-out ../src/ooura/fftsg.c $(SORT_SRC) $(MEAN_SRC) $(CONTEXT_SRC), \
+LIB_SRC := $(filter-out ../src/ooura/fftsg.c $(SORT_SRC) $(MEAN_SRC) $(CENTROID_SRC) $(CONTEXT_SRC), \
 	$(wildcard ../src/*.c ../src/ooura/*.c ../src/c-ringbuf/*.c))
-HARNESS_SRC := $(wildcard verify_*.c) context_stub.c fft_stub.c math_stub.c mean_stub.c sort_stub.c
+HARNESS_SRC := $(wildcard verify_*.c) centroid_stub.c context_stub.c fft_stub.c math_stub.c mean_stub.c sort_stub.c
 HEADERS := verify.h $(wildcard ../include/xtract/*.h ../src/*.h ../src/ooura/*.h \
 	../src/c-ringbuf/*.h)
 
@@ -165,7 +170,7 @@ $(CBMC_FLAGS_STAMP): force
 # declares. The symbol table gives a file of this tree by its relative path
 # and a system header by its full path. CBMC gives a function named nondet_
 # any value, and the harnesses declare theirs without a body.
-$(GOTO_BINARY): $(LIB_SRC) $(SORT_SRC) $(MEAN_SRC) $(CONTEXT_SRC) $(HARNESS_SRC) $(HEADERS) $(CFLAGS_STAMP)
+$(GOTO_BINARY): $(LIB_SRC) $(SORT_SRC) $(MEAN_SRC) $(CENTROID_SRC) $(CONTEXT_SRC) $(HARNESS_SRC) $(HEADERS) $(CFLAGS_STAMP)
 	$(GOTO_CC) $(CFLAGS) -o $@ $(LIB_SRC) $(HARNESS_SRC)
 	@$(GOTO_INSTRUMENT) --show-symbol-table $@ > $(PROOF_DIR)/symbols
 	@awk '/^Symbol\.+: / { name = $$2 } /^Location\.+: file [^\/<]/ { print name }' \

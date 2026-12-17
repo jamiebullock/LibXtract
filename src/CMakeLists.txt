@@ -5,6 +5,7 @@
 
 set(XTRACT_SOURCES
     builders.c
+    centroid.c
     context.c
     delta.c
     descriptors.c
