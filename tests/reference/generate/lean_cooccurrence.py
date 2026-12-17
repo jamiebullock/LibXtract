@@ -150,26 +150,50 @@ def cooccurrence_matrix(levels_of, width, levels, column_offset, row_offset, sym
     return [Fraction(count, pairs) for count in counts], pairs, cells
 
 
+def lattice_sums(count, shift):
+    """The library's sums over 0 to count - 1 of the powers 0 to 3 of the
+    distance from a centre that is `shift` from the middle, by its
+    operations in its order."""
+    numbers = Carried(count)
+    about_the_middle = numbers * (numbers * numbers - 1) / 12
+    return [
+        numbers,
+        -numbers * shift,
+        about_the_middle + numbers * shift * shift,
+        -3 * shift * about_the_middle - numbers * shift * shift * shift,
+    ]
+
+
 def correlation_sums_as_the_library(values, rows):
     """The sum of the products of the shares about the mean row and the
     mean column, and the spread of the shares about each, by the library's
-    operations in its order."""
+    operations in its order: each share as the share of the smallest value
+    and an offset from it, each mean as the middle and a shift, and the
+    part of the smallest value in each sum from `lattice_sums`."""
     total = Carried(0)
     for value in values:
         total = total + value
-    mean_row = mean_column = Carried(0)
+    smallest = min(values, key=lambda value: value.exact)
+    level = smallest / total
+    middle = Fraction(rows - 1, 2)
+    shift_row = shift_column = Carried(0)
     for index, value in enumerate(values):
-        share = value / total
-        mean_row = mean_row + share * (index // rows)
-        mean_column = mean_column + share * (index % rows)
+        offset = (value - smallest) / total
+        shift_row = shift_row + offset * (index // rows - middle)
+        shift_column = shift_column + offset * (index % rows - middle)
     spread_row = spread_column = products = Carried(0)
     for index, value in enumerate(values):
-        share = value / total
-        from_row = (index // rows) - mean_row
-        from_column = (index % rows) - mean_column
-        spread_row = spread_row + share * from_row * from_row
-        spread_column = spread_column + share * from_column * from_column
-        products = products + share * from_row * from_column
+        offset = (value - smallest) / total
+        from_row = Carried(index // rows - middle) - shift_row
+        from_column = Carried(index % rows - middle) - shift_column
+        spread_row = spread_row + offset * from_row * from_row
+        spread_column = spread_column + offset * from_column * from_column
+        products = products + offset * from_row * from_column
+    of_rows = lattice_sums(rows, shift_row)
+    of_columns = lattice_sums(rows, shift_column)
+    spread_row = spread_row + level * of_rows[2] * of_columns[0]
+    spread_column = spread_column + level * of_rows[0] * of_columns[2]
+    products = products + level * of_rows[1] * of_columns[1]
     return products, spread_row, spread_column
 
 

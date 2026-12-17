@@ -54,8 +54,8 @@
         0.48947768762677485
       ],
       "tolerance": {
-        "relative": 1.57e-12,
-        "reason": "14082 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 14077 times its rounding; the two square roots, their product and the division; and the expected value"
+        "relative": 4.33e-13,
+        "reason": "3895 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 3890 times its rounding; the two square roots, their product and the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.cooccurrence_correlation_matrix_of_32_rows_with_a_ridge"
     },
@@ -301,8 +301,8 @@
         -0.003922149175397208
       ],
       "tolerance": {
-        "relative": 3.59e-10,
-        "reason": "3227577 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 3227572 times its rounding; the two square roots, their product and the division; and the expected value"
+        "relative": 1.64e-10,
+        "reason": "1476936 roundings, each within 2^-53 relatively: the rounding of each of the library's operations on the way to its three sums, carried through them from the exact values, moves the quotient by at most 1476931 times its rounding; the two square roots, their product and the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.cooccurrence_correlation_positive_4096_seed_3"
     },
