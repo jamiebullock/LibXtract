@@ -237,6 +237,80 @@ UTEST(grid_central_moments, a_grid_that_mirrors_itself_has_no_odd_moments)
     CHECK_NEAR(result[MU03], 0.0, EPSILON);
 }
 
+UTEST(grid_central_moments, a_level_that_the_elements_share_leaves_the_moments_near_zero_their_digits)
+{
+    /* Three rows of four whole numbers from 1 to 9, each on 2^40, and the
+     * same below zero. A grid of 2^40 alone has no moment of an odd power,
+     * and those of this one are near 10. Each expected value is the double
+     * nearest the exact moment */
+    const double above[12] = {4.0, 6.0, 8.0, 2.0, 9.0, 7.0, 4.0, 2.0, 1.0, 2.0, 2.0, 6.0};
+    double data[12];
+    ptrdiff_t width = 4;
+    double result[CENTRAL_MOMENTS] = {0};
+    double sign;
+    int i;
+
+    for (sign = 1.0; sign >= -1.0; sign -= 2.0)
+    {
+        for (i = 0; i < 12; i++)
+            data[i] = sign * (0x1p40 + above[i]);
+        ASSERT_EQ(xtract_grid_central_moments(NULL, data, 12, &width, result), XTRACT_SUCCESS);
+        ASSERT_EQ(result[MU00], sign * 13194139533365.0);
+        CHECK_REL(result[MU20], sign * 16492674416701.25, EPSILON);
+        CHECK_REL(result[MU11], sign * 9.499999999995566, EPSILON);
+        CHECK_REL(result[MU02], sign * 8796093022239.0, EPSILON);
+        CHECK_REL(result[MU30], sign * 10.74999999999261, EPSILON);
+        CHECK_REL(result[MU21], sign * 11.000000000005949, EPSILON);
+        CHECK_REL(result[MU12], sign * 9.833333333344159, EPSILON);
+        CHECK_REL(result[MU03], sign * 8.999999999991132, EPSILON);
+    }
+}
+
+UTEST(grid_central_moments, an_element_far_from_the_others_leaves_their_moments_their_digits)
+{
+    /* Two rows of three: 2^40, then 1 to 5, and the same below zero. The
+     * elements sum to T = 2^40 + 15, and the second order is a whole number
+     * over T. The third order is given as the double nearest each exact
+     * value */
+    const double T = 1099511627791.0;
+    double data[6];
+    ptrdiff_t width = 3;
+    double result[CENTRAL_MOMENTS] = {0};
+    double sign;
+    int i;
+
+    for (sign = 1.0; sign >= -1.0; sign -= 2.0)
+    {
+        data[0] = sign * 0x1p40;
+        for (i = 1; i < 6; i++)
+            data[i] = sign * i;
+        ASSERT_EQ(xtract_grid_central_moments(NULL, data, 6, &width, result), XTRACT_SUCCESS);
+        ASSERT_EQ(result[MU00], sign * T);
+        CHECK_REL(result[MU20], sign * 36283883716742.0 / T, EPSILON);
+        CHECK_REL(result[MU11], sign * 15393162788846.0 / T, EPSILON);
+        CHECK_REL(result[MU02], sign * 13194139533348.0 / T, EPSILON);
+        CHECK_REL(result[MU30], sign * 60.99999999828924, EPSILON);
+        CHECK_REL(result[MU21], sign * 23.99999999915599, EPSILON);
+        CHECK_REL(result[MU12], sign * 13.999999999487045, EPSILON);
+        CHECK_REL(result[MU03], sign * 11.999999999607098, EPSILON);
+    }
+}
+
+UTEST(grid_central_moments, a_grid_of_both_signs_with_its_centroid_far_outside_it_has_finite_moments)
+{
+    /* The elements sum to 2^-341, which puts the centroid 2^341 columns from
+     * the grid. The cube of that distance is in range, and three times it is
+     * not */
+    const double data[3] = {1.0, -1.0, 0x1p-341};
+    ptrdiff_t width = 3;
+    double result[CENTRAL_MOMENTS];
+    int i;
+
+    ASSERT_EQ(xtract_grid_central_moments(NULL, data, 3, &width, result), XTRACT_SUCCESS);
+    for (i = 0; i < CENTRAL_MOMENTS; i++)
+        ASSERT_TRUE(isfinite(result[i]));
+}
+
 UTEST(grid_central_moments, no_result_when_the_elements_sum_to_zero)
 {
     double data[] = {1.0, -1.0, 2.0, -2.0};
