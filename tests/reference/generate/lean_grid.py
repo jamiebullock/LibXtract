@@ -179,13 +179,15 @@ def central_as_the_library(values, width, zero):
         mu03 = mu03 + dy * dy * dy * row_sum
         met += [dy, dy * row_x, dy * dy, dy * dy * row_sum, dy * row_xx, dy * dy * row_x, dy * dy * dy]
         met += [dy * dy * dy * row_sum, mu20, mu11, mu02, mu30, mu21, mu12, mu03]
+    centred = [mu20, mu11, mu02, mu30, mu21, mu12, mu03]
+    if level == 0:
+        return [total] + centred, met
     of_columns = lattice_sums(width, shift_x, one, met)
     of_rows = lattice_sums(height, shift_y, one, met)
-    centred = {(2, 0): mu20, (1, 1): mu11, (0, 2): mu02, (3, 0): mu30, (2, 1): mu21, (1, 2): mu12, (0, 3): mu03}
     results = [total]
-    for p, q in CENTRAL[1:]:
+    for (p, q), of_offsets in zip(CENTRAL[1:], centred):
         of_level = level * of_columns[p] * of_rows[q]
-        results.append(centred[p, q] + of_level)
+        results.append(of_offsets + of_level)
         met += [level * of_columns[p], of_level, results[-1]]
     return results, met
 

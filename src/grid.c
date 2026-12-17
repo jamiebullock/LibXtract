@@ -184,17 +184,29 @@ int xtract_grid_central_moments(xtract_context *ctx, const double *data, const p
             y++;
         }
     }
-    lattice_sums(width, shift_x, of_columns);
-    lattice_sums(N / width, shift_y, of_rows);
+    /* The centroid of a grid of both signs can be far enough outside it for
+     * these sums to overflow. Its level is 0 and has no part in a moment */
+    if (level != 0.0)
+    {
+        lattice_sums(width, shift_x, of_columns);
+        lattice_sums(N / width, shift_y, of_rows);
+        mu20 += level * of_columns[2] * of_rows[0];
+        mu11 += level * of_columns[1] * of_rows[1];
+        mu02 += level * of_columns[0] * of_rows[2];
+        mu30 += level * of_columns[3] * of_rows[0];
+        mu21 += level * of_columns[2] * of_rows[1];
+        mu12 += level * of_columns[1] * of_rows[2];
+        mu03 += level * of_columns[0] * of_rows[3];
+    }
 
     result[0] = total;
-    result[1] = mu20 + level * of_columns[2] * of_rows[0];
-    result[2] = mu11 + level * of_columns[1] * of_rows[1];
-    result[3] = mu02 + level * of_columns[0] * of_rows[2];
-    result[4] = mu30 + level * of_columns[3] * of_rows[0];
-    result[5] = mu21 + level * of_columns[2] * of_rows[1];
-    result[6] = mu12 + level * of_columns[1] * of_rows[2];
-    result[7] = mu03 + level * of_columns[0] * of_rows[3];
+    result[1] = mu20;
+    result[2] = mu11;
+    result[3] = mu02;
+    result[4] = mu30;
+    result[5] = mu21;
+    result[6] = mu12;
+    result[7] = mu03;
 
     return XTRACT_SUCCESS;
 }

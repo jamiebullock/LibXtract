@@ -296,6 +296,21 @@ UTEST(grid_central_moments, an_element_far_from_the_others_leaves_their_moments_
     }
 }
 
+UTEST(grid_central_moments, a_grid_of_both_signs_with_its_centroid_far_outside_it_has_finite_moments)
+{
+    /* The elements sum to 2^-341, which puts the centroid 2^341 columns from
+     * the grid. The cube of that distance is in range, and three times it is
+     * not */
+    const double data[3] = {1.0, -1.0, 0x1p-341};
+    ptrdiff_t width = 3;
+    double result[CENTRAL_MOMENTS];
+    int i;
+
+    ASSERT_EQ(xtract_grid_central_moments(NULL, data, 3, &width, result), XTRACT_SUCCESS);
+    for (i = 0; i < CENTRAL_MOMENTS; i++)
+        ASSERT_TRUE(isfinite(result[i]));
+}
+
 UTEST(grid_central_moments, no_result_when_the_elements_sum_to_zero)
 {
     double data[] = {1.0, -1.0, 2.0, -2.0};
