@@ -1143,10 +1143,12 @@ UTEST(cooccurrence_correlation, a_second_level_whose_share_rounds_to_0_gives_no_
 
 UTEST(cooccurrence_correlation, no_result_when_rounding_moves_the_mean_off_the_only_level)
 {
-    /* Every first element is at level 1. The fractions 1/6, 4/6 and 1/6 sum
-     * to just under 1 in a double, which puts the mean just under level 1 */
-    double rows_at_one_level[] = {0.0, 0.0, 0.0, 1.0, 4.0, 1.0, 0.0, 0.0, 0.0};
-    double columns_at_one_level[] = {0.0, 1.0, 0.0, 0.0, 4.0, 0.0, 0.0, 1.0, 0.0};
+    /* Every first element is at level 0. The fractions 1/6, 4/6 and 1/6 sum
+     * to just under 1 in a double, which puts the mean just off level 0. A
+     * mean at the middle level has no rounding, since the means are found as
+     * distances from it */
+    double rows_at_one_level[] = {1.0, 4.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+    double columns_at_one_level[] = {1.0, 0.0, 0.0, 4.0, 0.0, 0.0, 1.0, 0.0, 0.0};
     double result = -1.0;
 
     ASSERT_EQ(xtract_cooccurrence_correlation(NULL, rows_at_one_level, 9, NULL, &result), XTRACT_NO_RESULT);
