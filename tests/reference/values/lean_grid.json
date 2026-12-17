@@ -50,8 +50,8 @@
         -73598.38584676248
       ],
       "tolerance": {
-        "relative": 2.69e-13,
-        "reason": "2420 roundings, each within 2^-53 relatively: each element is taken as its offset from the level of the grid, the centre is the middle of the grid and a shift that is a ratio of rounded sums, and the level's part of a moment is a sum over the columns and rows in the shift; the bound that this, the products and the additions give for a moment, term by term from the exact values, is at most 2419 roundings of the largest moment; and the expected value"
+        "relative": 2.77e-13,
+        "reason": "2490 roundings, each within 2^-53 relatively: each element is taken as its offset from the level of the grid, the centre is the middle of the grid and a shift in two parts, the second the sum of the elements times their distances from the first over the total, and the level's part of a moment is a sum over the columns and rows in the shift; the bound that this, the products and the additions give for a moment, term by term from the exact values, is at most 2489 roundings of the largest moment; and the expected value"
       },
       "call": "theorem XtractSpec.Records.grid_central_moments_positive_1024_seed_1"
     },
@@ -82,8 +82,8 @@
         "times": 65536.0
       },
       "tolerance": {
-        "relative": 2.69e-13,
-        "reason": "2420 roundings, each within 2^-53 relatively: each element is taken as its offset from the level of the grid, the centre is the middle of the grid and a shift that is a ratio of rounded sums, and the level's part of a moment is a sum over the columns and rows in the shift; the bound that this, the products and the additions give for a moment, term by term from the exact values, is at most 2419 roundings of the largest moment; and the expected value"
+        "relative": 2.77e-13,
+        "reason": "2490 roundings, each within 2^-53 relatively: each element is taken as its offset from the level of the grid, the centre is the middle of the grid and a shift in two parts, the second the sum of the elements times their distances from the first over the total, and the level's part of a moment is a sum over the columns and rows in the shift; the bound that this, the products and the additions give for a moment, term by term from the exact values, is at most 2489 roundings of the largest moment; and the expected value"
       },
       "call": "theorem XtractSpec.Records.grid_central_moments_positive_1024_seed_1_times_65536"
     },
@@ -114,8 +114,8 @@
         "times": 1.52587890625e-05
       },
       "tolerance": {
-        "relative": 2.69e-13,
-        "reason": "2420 roundings, each within 2^-53 relatively: each element is taken as its offset from the level of the grid, the centre is the middle of the grid and a shift that is a ratio of rounded sums, and the level's part of a moment is a sum over the columns and rows in the shift; the bound that this, the products and the additions give for a moment, term by term from the exact values, is at most 2419 roundings of the largest moment; and the expected value"
+        "relative": 2.77e-13,
+        "reason": "2490 roundings, each within 2^-53 relatively: each element is taken as its offset from the level of the grid, the centre is the middle of the grid and a shift in two parts, the second the sum of the elements times their distances from the first over the total, and the level's part of a moment is a sum over the columns and rows in the shift; the bound that this, the products and the additions give for a moment, term by term from the exact values, is at most 2489 roundings of the largest moment; and the expected value"
       },
       "call": "theorem XtractSpec.Records.grid_central_moments_positive_1024_seed_1_over_65536"
     },
@@ -162,8 +162,8 @@
         77642.73427358746
       ],
       "tolerance": {
-        "relative": 1.98e-11,
-        "reason": "177566 roundings, each within 2^-53 relatively: each element is taken as its offset from the level of the grid, the centre is the middle of the grid and a shift that is a ratio of rounded sums, and the level's part of a moment is a sum over the columns and rows in the shift; the bound that this, the products and the additions give for a moment, term by term from the exact values, is at most 177565 roundings of the largest moment; and the expected value"
+        "relative": 1.34e-11,
+        "reason": "119970 roundings, each within 2^-53 relatively: each element is taken as its offset from the level of the grid, the centre is the middle of the grid and a shift in two parts, the second the sum of the elements times their distances from the first over the total, and the level's part of a moment is a sum over the columns and rows in the shift; the bound that this, the products and the additions give for a moment, term by term from the exact values, is at most 119969 roundings of the largest moment; and the expected value"
       },
       "call": "theorem XtractSpec.Records.grid_central_moments_signed_1024_seed_2"
     },
@@ -211,7 +211,7 @@
       ],
       "tolerance": {
         "relative": 1.89e-15,
-        "reason": "17 roundings, each within 2^-53 relatively: each element is taken as its offset from the level of the grid, the centre is the middle of the grid and a shift that is a ratio of rounded sums, and the level's part of a moment is a sum over the columns and rows in the shift; the bound that this, the products and the additions give for a moment, term by term from the exact values, is at most 17 roundings of the largest moment; the expected value is exact"
+        "reason": "17 roundings, each within 2^-53 relatively: each element is taken as its offset from the level of the grid, the centre is the middle of the grid and a shift in two parts, the second the sum of the elements times their distances from the first over the total, and the level's part of a moment is a sum over the columns and rows in the shift; the bound that this, the products and the additions give for a moment, term by term from the exact values, is at most 17 roundings of the largest moment; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.grid_central_moments_constant_1024"
     },
@@ -306,8 +306,8 @@
         -6.460231146694215
       ],
       "tolerance": {
-        "relative": 2.4e-13,
-        "reason": "2154 roundings, each within 2^-53 relatively: each element is taken as its offset from the level of the grid, the centre is the middle of the grid and a shift that is a ratio of rounded sums, and the level's part of a moment is a sum over the columns and rows in the shift; the bound that this, the products and the additions give for a moment, term by term from the exact values, is at most 2153 roundings of the largest moment; and the expected value"
+        "relative": 2.42e-13,
+        "reason": "2178 roundings, each within 2^-53 relatively: each element is taken as its offset from the level of the grid, the centre is the middle of the grid and a shift in two parts, the second the sum of the elements times their distances from the first over the total, and the level's part of a moment is a sum over the columns and rows in the shift; the bound that this, the products and the additions give for a moment, term by term from the exact values, is at most 2177 roundings of the largest moment; and the expected value"
       },
       "call": "theorem XtractSpec.Records.grid_central_moments_grid_of_30_rows_cycle"
     },
@@ -403,7 +403,7 @@
       ],
       "tolerance": {
         "relative": 1.08e-12,
-        "reason": "9689 roundings, each within 2^-53 relatively: each element is taken as its offset from the level of the grid, the centre is the middle of the grid and a shift that is a ratio of rounded sums, and the level's part of a moment is a sum over the columns and rows in the shift; the bound that this, the products and the additions give for a moment, term by term from the exact values, is at most 9688 roundings of the largest moment; and the expected value"
+        "reason": "9669 roundings, each within 2^-53 relatively: each element is taken as its offset from the level of the grid, the centre is the middle of the grid and a shift in two parts, the second the sum of the elements times their distances from the first over the total, and the level's part of a moment is a sum over the columns and rows in the shift; the bound that this, the products and the additions give for a moment, term by term from the exact values, is at most 9668 roundings of the largest moment; and the expected value"
       },
       "call": "theorem XtractSpec.Records.grid_central_moments_positive_4096_seed_3"
     },
