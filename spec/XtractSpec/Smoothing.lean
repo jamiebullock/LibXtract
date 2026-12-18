@@ -9,11 +9,12 @@ import XtractSpec.Certificate
 # Smoothing by a weighted recursion
 
 The definitions in `src/features.json` of `ewma_average`, `ewma_variance` and
-`smoothed`. The result of each has one value for each value of the series,
-and each after the first is made from the one before it and the next value
-of the series. `smoothed` first mixes each value with the one after it. A definition is stated over any field: over ℝ it is the
-specification, and over ℚ it computes, which gives its values at a series of
-doubles exactly.
+`smoothed`. The result of each has one value for each value of the series.
+Each value of the first two after the first is made from the one before it
+and the next value of the series, and `smoothed` joins the averages taken
+from the start of the series with those taken from its end. A definition is
+stated over any field: over ℝ it is the specification, and over ℚ it
+computes, which gives its values at a series of doubles exactly.
 
 A definition is stated for any weight or gain. The library refuses one below
 zero or above one, and a series of no values.
@@ -52,26 +53,15 @@ def ewmaVariance : List α → α → List α
   | [], _ => []
   | x :: rest, weight => 0 :: ewmaVarianceFrom weight x 0 rest
 
-/-- Each value mixed with the one after it: the gain times the value, plus one less the gain
-times the next. The last value is as it was. -/
-def mixedWithNext (gain : α) : List α → List α
-  | [] => []
-  | [x] => [x]
-  | x :: y :: rest => (gain * x + (1 - gain) * y) :: mixedWithNext gain (y :: rest)
+/-- The averages of the series taken from its end, each at the place of its value. -/
+def ewmaFromEnd (xs : List α) (weight : α) : List α :=
+  (ewmaAverage xs.reverse weight).reverse
 
-/-- Each value mixed with the result before it, the first with `before`: the gain times the
-value, plus one less the gain times that result. -/
-def mixedWithBefore (gain : α) : α → List α → List α
-  | _, [] => []
-  | before, x :: rest =>
-    (gain * x + (1 - gain) * before) :: mixedWithBefore gain (gain * x + (1 - gain) * before) rest
-
-/-- The values mixed with the ones after them, and then each but the first of those mixed with
-the result before it. -/
+/-- At each value, the average from the start plus the average from the end, less the gain
+times the value, which both averages count, all over two less the gain. -/
 def smoothed (xs : List α) (gain : α) : List α :=
-  match mixedWithNext gain xs with
-  | [] => []
-  | first :: rest => first :: mixedWithBefore gain first rest
+  (((ewmaAverage xs gain).zip (ewmaFromEnd xs gain)).zip xs).map fun at_value =>
+    (at_value.1.1 + at_value.1.2 - gain * at_value.2) / (2 - gain)
 
 end Field
 
@@ -122,40 +112,34 @@ theorem ewmaVariance_cast (xs : List ℚ) (weight : ℚ) :
     push_cast
     rfl
 
-theorem mixedWithNext_map {β : Type*} [Field β] (f : ℚ → β) (gain : ℚ)
-    (mix : ∀ x y : ℚ, (f gain) * f x + (1 - f gain) * f y = f (gain * x + (1 - gain) * y)) :
-    ∀ xs : List ℚ, mixedWithNext (f gain) (xs.map f) = (mixedWithNext gain xs).map f
-  | [] => rfl
-  | [_] => rfl
-  | x :: y :: rest => by
-    have ih := mixedWithNext_map f gain mix (y :: rest)
-    simp only [List.map_cons, mixedWithNext] at ih ⊢
-    rw [ih, mix]
+/-- What a law of `ewmaAverage` under a map of the values gives for the averages from the
+end. -/
+theorem ewmaFromEnd_of_map {β γ : Type*} [Field β] [Field γ] (f : β → γ) (weight : β) (weight' : γ)
+    (average : ∀ xs : List β, ewmaAverage (xs.map f) weight' = (ewmaAverage xs weight).map f)
+    (xs : List β) : ewmaFromEnd (xs.map f) weight' = (ewmaFromEnd xs weight).map f := by
+  unfold ewmaFromEnd
+  have reversed : (xs.map f).reverse = xs.reverse.map f := by simp
+  rw [reversed, average]
+  simp
 
-theorem mixedWithNext_cast (gain : ℚ) (xs : List ℚ) :
-    mixedWithNext (gain : ℝ) (xs.map (↑)) = (mixedWithNext gain xs).map (↑) :=
-  mixedWithNext_map (fun q : ℚ => (q : ℝ)) gain (by intro x y; push_cast; rfl) xs
-
-theorem mixedWithBefore_cast (gain : ℚ) (xs : List ℚ) :
-    ∀ before : ℚ, mixedWithBefore (gain : ℝ) (before : ℝ) (xs.map (↑)) =
-      (mixedWithBefore gain before xs).map (↑) := by
-  induction xs with
-  | nil => intro before; rfl
-  | cons x rest ih =>
-    intro before
-    have next := ih (gain * x + (1 - gain) * before)
-    push_cast at next
-    simp only [List.map_cons, mixedWithBefore, next]
-    push_cast
-    rfl
+/-- What a law of `ewmaAverage` under a map of the values gives for `smoothed`, where the map
+goes through the last step. -/
+theorem smoothed_of_map {β γ : Type*} [Field β] [Field γ] (f : β → γ) (gain : β) (gain' : γ)
+    (average : ∀ xs : List β, ewmaAverage (xs.map f) gain' = (ewmaAverage xs gain).map f)
+    (step : ∀ a b x : β,
+      (f a + f b - gain' * f x) / (2 - gain') = f ((a + b - gain * x) / (2 - gain)))
+    (xs : List β) : smoothed (xs.map f) gain' = (smoothed xs gain).map f := by
+  unfold smoothed
+  rw [average, ewmaFromEnd_of_map f gain gain' average, List.zip_map, List.zip_map, List.map_map,
+    List.map_map]
+  refine List.map_congr_left fun at_value _ => ?_
+  simp only [Function.comp_apply, Prod.map_fst, Prod.map_snd]
+  exact step _ _ _
 
 theorem smoothed_cast (xs : List ℚ) (gain : ℚ) :
-    smoothed (xs.map (↑) : List ℝ) (gain : ℝ) = (smoothed xs gain).map (↑) := by
-  unfold smoothed
-  rw [mixedWithNext_cast]
-  cases mixedWithNext gain xs with
-  | nil => rfl
-  | cons first rest => simp only [List.map_cons, mixedWithBefore_cast]
+    smoothed (xs.map (↑) : List ℝ) (gain : ℝ) = (smoothed xs gain).map (↑) :=
+  smoothed_of_map (fun q : ℚ => (q : ℝ)) gain (gain : ℝ) (fun xs => ewmaAverage_cast xs gain)
+    (by intro a b x; push_cast; ring) xs
 
 /-!
 ## Invariance
@@ -237,64 +221,16 @@ theorem ewmaVariance_neg (xs : List ℝ) (weight : ℝ) :
   | nil => rfl
   | cons x rest => simp only [List.map_cons, ewmaVariance, ewmaVarianceFrom_neg]
 
-theorem mixedWithNext_offset (gain c : ℝ) :
-    ∀ xs : List ℝ, mixedWithNext gain (xs.map (· + c)) = (mixedWithNext gain xs).map (· + c)
-  | [] => rfl
-  | [_] => rfl
-  | x :: y :: rest => by
-    have ih := mixedWithNext_offset gain c (y :: rest)
-    have step : gain * (x + c) + (1 - gain) * (y + c) = gain * x + (1 - gain) * y + c := by ring
-    simp only [List.map_cons, mixedWithNext] at ih ⊢
-    rw [ih, step]
-
-theorem mixedWithNext_neg (gain : ℝ) :
-    ∀ xs : List ℝ, mixedWithNext gain (xs.map (-·)) = (mixedWithNext gain xs).map (-·)
-  | [] => rfl
-  | [_] => rfl
-  | x :: y :: rest => by
-    have ih := mixedWithNext_neg gain (y :: rest)
-    have step : gain * -x + (1 - gain) * -y = -(gain * x + (1 - gain) * y) := by ring
-    simp only [List.map_cons, mixedWithNext] at ih ⊢
-    rw [ih, step]
-
-theorem mixedWithBefore_offset (gain c : ℝ) (xs : List ℝ) :
-    ∀ before : ℝ, mixedWithBefore gain (before + c) (xs.map (· + c)) =
-      (mixedWithBefore gain before xs).map (· + c) := by
-  induction xs with
-  | nil => intro before; rfl
-  | cons x rest ih =>
-    intro before
-    have step : gain * (x + c) + (1 - gain) * (before + c) =
-        gain * x + (1 - gain) * before + c := by ring
-    simp only [List.map_cons, mixedWithBefore, step, ih]
-
-theorem mixedWithBefore_neg (gain : ℝ) (xs : List ℝ) :
-    ∀ before : ℝ, mixedWithBefore gain (-before) (xs.map (-·)) =
-      (mixedWithBefore gain before xs).map (-·) := by
-  induction xs with
-  | nil => intro before; rfl
-  | cons x rest ih =>
-    intro before
-    have step : gain * -x + (1 - gain) * -before = -(gain * x + (1 - gain) * before) := by ring
-    simp only [List.map_cons, mixedWithBefore, step, ih]
-
 /-- `offset`: follows. -/
-theorem smoothed_offset (xs : List ℝ) (gain c : ℝ) :
-    smoothed (xs.map (· + c)) gain = (smoothed xs gain).map (· + c) := by
-  unfold smoothed
-  rw [mixedWithNext_offset]
-  cases mixedWithNext gain xs with
-  | nil => rfl
-  | cons first rest => simp only [List.map_cons, mixedWithBefore_offset]
+theorem smoothed_offset (xs : List ℝ) (gain c : ℝ) (below : 2 - gain ≠ 0) :
+    smoothed (xs.map (· + c)) gain = (smoothed xs gain).map (· + c) :=
+  smoothed_of_map (· + c) gain gain (fun xs => ewmaAverage_offset xs gain c)
+    (by intro a b x; field_simp; ring) xs
 
 /-- `sign`: negated. -/
 theorem smoothed_neg (xs : List ℝ) (gain : ℝ) :
-    smoothed (xs.map (-·)) gain = (smoothed xs gain).map (-·) := by
-  unfold smoothed
-  rw [mixedWithNext_neg]
-  cases mixedWithNext gain xs with
-  | nil => rfl
-  | cons first rest => simp only [List.map_cons, mixedWithBefore_neg]
+    smoothed (xs.map (-·)) gain = (smoothed xs gain).map (-·) :=
+  smoothed_of_map (-·) gain gain (fun xs => ewmaAverage_neg xs gain) (by intro a b x; ring) xs
 
 /-! ## The level law -/
 
@@ -339,36 +275,11 @@ theorem ewmaVariance_level (xs : List ℝ) (weight level : ℝ) :
     rw [mul_zero] at scaled
     simp only [List.map_cons, ewmaVariance, scaled, mul_zero]
 
-theorem mixedWithNext_scale (gain level : ℝ) :
-    ∀ xs : List ℝ, mixedWithNext gain (xs.map (level * ·)) = (mixedWithNext gain xs).map (level * ·)
-  | [] => rfl
-  | [_] => rfl
-  | x :: y :: rest => by
-    have ih := mixedWithNext_scale gain level (y :: rest)
-    have step : gain * (level * x) + (1 - gain) * (level * y) =
-        level * (gain * x + (1 - gain) * y) := by ring
-    simp only [List.map_cons, mixedWithNext] at ih ⊢
-    rw [ih, step]
-
-theorem mixedWithBefore_scale (gain level : ℝ) (xs : List ℝ) :
-    ∀ before : ℝ, mixedWithBefore gain (level * before) (xs.map (level * ·)) =
-      (mixedWithBefore gain before xs).map (level * ·) := by
-  induction xs with
-  | nil => intro before; rfl
-  | cons x rest ih =>
-    intro before
-    have step : gain * (level * x) + (1 - gain) * (level * before) =
-        level * (gain * x + (1 - gain) * before) := by ring
-    simp only [List.map_cons, mixedWithBefore, step, ih]
-
 /-- `level`: unit. -/
 theorem smoothed_level (xs : List ℝ) (gain level : ℝ) :
-    smoothed (xs.map (level * ·)) gain = (smoothed xs gain).map (level * ·) := by
-  unfold smoothed
-  rw [mixedWithNext_scale]
-  cases mixedWithNext gain xs with
-  | nil => rfl
-  | cons first rest => simp only [List.map_cons, mixedWithBefore_scale]
+    smoothed (xs.map (level * ·)) gain = (smoothed xs gain).map (level * ·) :=
+  smoothed_of_map (level * ·) gain gain (fun xs => ewmaAverage_level xs gain level)
+    (by intro a b x; ring) xs
 
 /-!
 ## Evaluation in whole numbers
@@ -406,11 +317,15 @@ def ewmaVarianceWhole (W D : ℤ) : List ℤ → List (ℤ × ℤ)
   | [] => []
   | X :: rest => (0, 1) :: ewmaVarianceFromWhole W D X 1 0 rest
 
-/-- Each value mixed with the one after it at a gain of `G` over `D`, as whole numbers over `D`. -/
-def mixedWithNextWhole (G D : ℤ) : List ℤ → List ℤ
-  | [] => []
-  | [X] => [D * X]
-  | X :: Y :: rest => (G * X + (D - G) * Y) :: mixedWithNextWhole G D (Y :: rest)
+/-- The smoothed values at a gain of `G` over `D`, each as a whole number with the whole number
+that it is over, from the averages from the start and from the end, each a whole number over
+its own. -/
+def smoothedWhole (G D : ℤ) (Xs : List ℤ) : List (ℤ × ℤ) :=
+  (((ewmaAverageWhole G D Xs).zip (ewmaAverageWhole G D Xs.reverse).reverse).zip Xs).map
+    fun at_value =>
+      (at_value.1.1.1 * at_value.1.2.2 * D + at_value.1.2.1 * at_value.1.1.2 * D -
+          G * at_value.2 * at_value.1.1.2 * at_value.1.2.2,
+        at_value.1.1.2 * at_value.1.2.2 * (2 * D - G))
 
 theorem ewmaFrom_whole (W D : ℤ) (hD : D ≠ 0) (xs : List ℤ) :
     ∀ A R : ℤ, R ≠ 0 → ewmaFrom ((W : ℝ) / D) ((A : ℝ) / R) (xs.map (↑)) =
@@ -473,41 +388,54 @@ theorem ewmaVariance_whole (W D : ℤ) (hD : D ≠ 0) (xs : List ℤ) :
     simp only [List.map_cons, ewmaVariance, ewmaVarianceWhole, from_first, Int.cast_one,
       Int.cast_zero, div_one]
 
-theorem mixedWithNext_whole (G D : ℤ) (hD : D ≠ 0) :
-    ∀ xs : List ℤ, mixedWithNext ((G : ℝ) / D) (xs.map (↑)) =
-      ((mixedWithNextWhole G D xs).map (↑) : List ℝ).map ((1 / D : ℝ) * ·)
-  | [] => rfl
-  | [X] => by
-    have hD' : (D : ℝ) ≠ 0 := by exact_mod_cast hD
-    simp only [List.map_cons, List.map_nil, mixedWithNext, mixedWithNextWhole]
-    push_cast
-    field_simp
-  | X :: Y :: rest => by
-    have hD' : (D : ℝ) ≠ 0 := by exact_mod_cast hD
-    have ih := mixedWithNext_whole G D hD (Y :: rest)
-    have step : (G : ℝ) / D * X + (1 - (G : ℝ) / D) * Y =
-        1 / D * ((G * X + (D - G) * Y : ℤ) : ℝ) := by
-      push_cast
-      field_simp
-    simp only [List.map_cons, mixedWithNext, mixedWithNextWhole] at ih ⊢
-    rw [ih, step]
-
-theorem mixedWithBefore_eq_ewmaFrom {α : Type*} [Field α] (gain : α) (xs : List α) :
-    ∀ before : α, mixedWithBefore gain before xs = ewmaFrom gain before xs := by
+theorem ewmaFromWhole_over (W D : ℤ) (hD : D ≠ 0) (xs : List ℤ) :
+    ∀ A R : ℤ, R ≠ 0 → ∀ value ∈ ewmaFromWhole W D A R xs, value.2 ≠ 0 := by
   induction xs with
-  | nil => intro before; rfl
-  | cons x rest ih =>
-    intro before
-    have step : gain * x + (1 - gain) * before = before + gain * (x - before) := by ring
-    simp only [mixedWithBefore, ewmaFrom, step, ih]
+  | nil => intro A R _ value member; simp [ewmaFromWhole] at member
+  | cons X rest ih =>
+    intro A R hR value member
+    simp only [ewmaFromWhole, List.mem_cons] at member
+    rcases member with rfl | member
+    · exact mul_ne_zero hD hR
+    · exact ih _ _ (mul_ne_zero hD hR) value member
 
-/-- The second pass of `smoothed` is the recursion of `ewmaAverage` at the gain. -/
-theorem smoothed_eq_ewmaAverage {α : Type*} [Field α] (xs : List α) (gain : α) :
-    smoothed xs gain = ewmaAverage (mixedWithNext gain xs) gain := by
-  unfold smoothed
-  cases mixedWithNext gain xs with
-  | nil => rfl
-  | cons first rest => simp only [ewmaAverage, mixedWithBefore_eq_ewmaFrom]
+/-- Every average of the recursion in whole numbers is over a whole number that is not zero. -/
+theorem ewmaAverageWhole_over (W D : ℤ) (hD : D ≠ 0) (xs : List ℤ) :
+    ∀ value ∈ ewmaAverageWhole W D xs, value.2 ≠ 0 := by
+  cases xs with
+  | nil => intro value member; simp [ewmaAverageWhole] at member
+  | cons X rest =>
+    intro value member
+    simp only [ewmaAverageWhole, List.mem_cons] at member
+    rcases member with rfl | member
+    · exact one_ne_zero
+    · exact ewmaFromWhole_over W D hD rest X 1 one_ne_zero value member
+
+theorem smoothed_whole (G D : ℤ) (hD : D ≠ 0) (below : 2 * D - G ≠ 0) (Xs : List ℤ) :
+    smoothed (Xs.map (↑) : List ℝ) ((G : ℝ) / D) =
+      (smoothedWhole G D Xs).map fun value => (value.1 : ℝ) / value.2 := by
+  have from_end : ewmaFromEnd (Xs.map (↑) : List ℝ) ((G : ℝ) / D) =
+      (ewmaAverageWhole G D Xs.reverse).reverse.map fun value => (value.1 : ℝ) / value.2 := by
+    unfold ewmaFromEnd
+    have reversed : (Xs.map ((↑) : ℤ → ℝ)).reverse = Xs.reverse.map (↑) := by simp
+    rw [reversed, ewmaAverage_whole G D hD]
+    simp
+  unfold smoothed smoothedWhole
+  rw [from_end, ewmaAverage_whole G D hD, List.zip_map, List.zip_map, List.map_map, List.map_map]
+  refine List.map_congr_left fun at_value member => ?_
+  obtain ⟨⟨⟨A, R⟩, ⟨B, Q⟩⟩, X⟩ := at_value
+  have averages := (List.of_mem_zip member).1
+  have hR : (R : ℝ) ≠ 0 := by
+    exact_mod_cast ewmaAverageWhole_over G D hD Xs (A, R) (List.of_mem_zip averages).1
+  have hQ : (Q : ℝ) ≠ 0 := by
+    exact_mod_cast ewmaAverageWhole_over G D hD Xs.reverse (B, Q)
+      (List.mem_reverse.mp (List.of_mem_zip averages).2)
+  have hD' : (D : ℝ) ≠ 0 := by exact_mod_cast hD
+  have hG : (2 : ℝ) * D - G ≠ 0 := by exact_mod_cast below
+  have two : (2 : ℝ) - (G : ℝ) / D = (2 * D - G) / D := by field_simp
+  simp only [Function.comp_apply, Prod.map_apply, two]
+  push_cast
+  field_simp
 
 /-- The averages of doubles that are each a whole number over `K`, from the recursion in whole
 numbers at the numerators of the doubles times `K`. -/
@@ -543,24 +471,22 @@ theorem ewmaVariance_cast_whole (xs : List ℚ) (weight : ℚ) (K : ℕ)
   push_cast
   rw [one_div, inv_pow, ← one_div, div_mul_div_comm, one_mul]
 
-/-- The smoothed values of doubles that are each a whole number over `K`, from the two passes in
+/-- The smoothed values of doubles that are each a whole number over `K`, from the averages in
 whole numbers at the numerators of the doubles times `K`. -/
 theorem smoothed_cast_whole (xs : List ℚ) (gain : ℚ) (K : ℕ)
-    (whole : xs = (xs.map fun x : ℚ => (x * K).num).map fun X : ℤ => (X : ℚ) / K) :
+    (whole : xs = (xs.map fun x : ℚ => (x * K).num).map fun X : ℤ => (X : ℚ) / K)
+    (below : 2 * (gain.den : ℤ) - gain.num ≠ 0) :
     smoothed (xs.map (↑) : List ℝ) (gain : ℝ) =
-      ((ewmaAverageWhole gain.num gain.den
-        (mixedWithNextWhole gain.num gain.den (xs.map fun x : ℚ => (x * K).num))).map
-        fun value : ℤ × ℤ => ((value.1, (K : ℤ) * gain.den * value.2) : ℤ × ℤ)).map
+      ((smoothedWhole gain.num gain.den (xs.map fun x : ℚ => (x * K).num)).map
+        fun value : ℤ × ℤ => ((value.1, (K : ℤ) * value.2) : ℤ × ℤ)).map
           fun value => (value.1 : ℝ) / value.2 := by
   generalize xs.map (fun x : ℚ => (x * K).num) = Xs at whole ⊢
   subst whole
-  have den : (gain.den : ℤ) ≠ 0 := by exact_mod_cast gain.den_nz
-  rw [map_cast_over_whole, smoothed_level, smoothed_eq_ewmaAverage, cast_eq_num_over_den gain,
-    mixedWithNext_whole _ _ den, ewmaAverage_level, ewmaAverage_whole _ _ den, List.map_map,
-    List.map_map, List.map_map]
+  rw [map_cast_over_whole, smoothed_level, cast_eq_num_over_den gain,
+    smoothed_whole _ _ (by exact_mod_cast gain.den_nz) below, List.map_map, List.map_map]
   refine List.map_congr_left fun value _ => ?_
   simp only [Function.comp]
   push_cast
-  rw [div_mul_div_comm, div_mul_div_comm, one_mul, one_mul, mul_assoc]
+  rw [div_mul_div_comm, one_mul]
 
 end XtractSpec

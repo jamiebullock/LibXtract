@@ -74,7 +74,7 @@ int xtract_smoothed(xtract_context *ctx, const double *data, const ptrdiff_t N, 
 {
     double gain;
     double oneminusgain;
-    double current, next;
+    double before, first;
     ptrdiff_t i;
 
     if (N < 1 || argv == NULL)
@@ -84,21 +84,19 @@ int xtract_smoothed(xtract_context *ctx, const double *data, const ptrdiff_t N, 
     if (!(gain >= 0.0 && gain <= 1.0))
         return XTRACT_ARGUMENT_ERROR;
     oneminusgain = 1.0 - gain;
+    first = data[0];
 
-    next = data[N - 1];
-    result[N - 1] = next;
-
+    result[N - 1] = data[N - 1];
     for (i = N - 2; i >= 0; i--)
-    {
-        current = data[i];
-        result[i] = gain * current + oneminusgain * next;
-        next = current;
-    }
+        result[i] = gain * data[i] + oneminusgain * result[i + 1];
 
+    /* The average that the pass from the start would have reached at the
+     * first element had the vector gone on before it at its first value:
+     * the values before the start have the weight `before` in it */
+    before = oneminusgain / (2.0 - gain);
+    result[0] = (1.0 - before) * result[0] + before * first;
     for (i = 1; i < N; i++)
-    {
         result[i] = gain * result[i] + oneminusgain * result[i - 1];
-    }
 
     return XTRACT_SUCCESS;
 }

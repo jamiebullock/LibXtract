@@ -137,19 +137,66 @@ UTEST(helper, smoothed_output_does_not_depend_on_prior_result_buffer)
         CHECK_REL(result[n], 1.0, EPSILON);
 }
 
-UTEST(helper, smoothed_impulse_response)
+UTEST(helper, smoothed_spreads_an_element_equally_to_both_sides)
 {
-    /* backward: 0, 0, 0.5, 0.5, 0, 0, 0; forward: each the mean of that
-     * value and the previous result */
+    /* The weights of a gain of 0.5 are 1/3 at the element and half as much
+     * at each place further from it */
     double data[7] = {0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0};
-    double expected[7] = {0.0, 0.0, 0.25, 0.375, 0.1875, 0.09375, 0.046875};
+    double expected[7] = {1.0 / 24.0, 1.0 / 12.0, 1.0 / 6.0, 1.0 / 3.0, 1.0 / 6.0, 1.0 / 12.0, 1.0 / 24.0};
     double gain = 0.5;
     double result[7];
     int n;
 
     ASSERT_EQ(xtract_smoothed(NULL, data, 7, &gain, result), XTRACT_SUCCESS);
     for (n = 0; n < 7; n++)
-        ASSERT_EQ(result[n], expected[n]);
+        CHECK_REL(result[n], expected[n], 4.0 * DBL_EPSILON);
+}
+
+UTEST(helper, smoothed_weighs_an_element_by_its_distance_and_holds_the_ends)
+{
+    /* Each result from the weights themselves: (1 - gain)^k for an element
+     * k places away, the first element again for every place before the
+     * start and the last for every place after the end, which the sums of
+     * the two geometric series give */
+    double data[7] = {3.0, -1.0, 4.0, 2.0, -5.0, 0.5, 1.0};
+    double gains[3] = {0.3, 0.5, 0.9};
+    const double roundings_of_the_largest = 8.0 * 5.0 * DBL_EPSILON;
+    double result[7];
+    int g, n, k;
+
+    for (g = 0; g < 3; g++)
+    {
+        const double gain = gains[g];
+        const double rest = 1.0 - gain;
+
+        ASSERT_EQ(xtract_smoothed(NULL, data, 7, &gain, result), XTRACT_SUCCESS);
+        for (n = 0; n < 7; n++)
+        {
+            double sum = pow(rest, n + 1) * data[0] + pow(rest, 7 - n) * data[6];
+
+            for (k = 0; k < 7; k++)
+                sum += gain * pow(rest, abs(n - k)) * data[k];
+            CHECK_NEAR(result[n], sum / (2.0 - gain), roundings_of_the_largest);
+        }
+    }
+}
+
+UTEST(helper, smoothed_of_a_reversed_vector_is_the_smoothed_vector_reversed)
+{
+    double data[7] = {3.0, -1.0, 4.0, 2.0, -5.0, 0.5, 1.0};
+    double reversed[7];
+    double result[7];
+    double result_of_reversed[7];
+    const double roundings_of_the_largest = 8.0 * 5.0 * DBL_EPSILON;
+    double gain = 0.3;
+    int n;
+
+    for (n = 0; n < 7; n++)
+        reversed[n] = data[6 - n];
+    ASSERT_EQ(xtract_smoothed(NULL, data, 7, &gain, result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_smoothed(NULL, reversed, 7, &gain, result_of_reversed), XTRACT_SUCCESS);
+    for (n = 0; n < 7; n++)
+        CHECK_NEAR(result_of_reversed[n], result[6 - n], roundings_of_the_largest);
 }
 
 UTEST(helper, smoothed_at_gains_of_1_and_0)
@@ -165,7 +212,7 @@ UTEST(helper, smoothed_at_gains_of_1_and_0)
     gain = 0.0;
     ASSERT_EQ(xtract_smoothed(NULL, data, 4, &gain, result), XTRACT_SUCCESS);
     for (n = 0; n < 4; n++)
-        ASSERT_EQ(result[n], -1.0);
+        ASSERT_EQ(result[n], 2.5);
 }
 
 UTEST(helper, smoothed_in_place_matches_a_separate_result)
