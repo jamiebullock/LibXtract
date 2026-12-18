@@ -232,6 +232,37 @@ theorem smoothed_neg (xs : List ℝ) (gain : ℝ) :
     smoothed (xs.map (-·)) gain = (smoothed xs gain).map (-·) :=
   smoothed_of_map (-·) gain gain (fun xs => ewmaAverage_neg xs gain) (by intro a b x; ring) xs
 
+theorem ewmaFrom_length (weight average : ℝ) (xs : List ℝ) :
+    (ewmaFrom weight average xs).length = xs.length := by
+  induction xs generalizing average with
+  | nil => rfl
+  | cons x rest ih => simp [ewmaFrom, ih]
+
+theorem ewmaAverage_length (xs : List ℝ) (weight : ℝ) :
+    (ewmaAverage xs weight).length = xs.length := by
+  cases xs with
+  | nil => rfl
+  | cons x rest => simp [ewmaAverage, ewmaFrom_length]
+
+/-- `reversal`: reversed. -/
+theorem smoothed_reverse (xs : List ℝ) (gain : ℝ) :
+    smoothed xs.reverse gain = (smoothed xs gain).reverse := by
+  have from_end : ewmaFromEnd xs.reverse gain = (ewmaAverage xs gain).reverse := by
+    rw [ewmaFromEnd, List.reverse_reverse]
+  have from_start : ewmaAverage xs.reverse gain = (ewmaFromEnd xs gain).reverse := by
+    rw [ewmaFromEnd, List.reverse_reverse]
+  have averages : (ewmaAverage xs gain).length = xs.length := ewmaAverage_length xs gain
+  have from_end_length : (ewmaFromEnd xs gain).length = xs.length := by
+    rw [ewmaFromEnd, List.length_reverse, ewmaAverage_length, List.length_reverse]
+  unfold smoothed
+  rw [from_end, from_start]
+  apply List.ext_getElem
+  · simp [averages, from_end_length]
+  · intro i h₁ h₂
+    simp only [List.getElem_map, List.getElem_zip, List.getElem_reverse, List.length_map,
+      List.length_zip, averages, from_end_length, min_self]
+    ring
+
 /-! ## The level law -/
 
 theorem ewmaFrom_scale (weight level : ℝ) (xs : List ℝ) :
