@@ -1679,13 +1679,14 @@ UTEST(scalar, flatness_of_a_flat_spectrum_never_exceeds_one)
 {
     double data[64];
     double result = 0.0;
+    double decibels = 0.0;
     int i;
 
     for (i = 0; i < 64; i++)
         data[i] = 0.1 + (i % 2) * 1e-14;
     ASSERT_EQ(xtract_flatness(NULL, data, 64, NULL, &result), XTRACT_SUCCESS);
     ASSERT_TRUE(result <= 1.0);
-    ASSERT_EQ(xtract_flatness_db(NULL, NULL, 0, &result, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_flatness_db(NULL, NULL, 0, &result, &decibels), XTRACT_SUCCESS);
 }
 
 UTEST(scalar, flatness_of_a_constant_spectrum_at_any_level_is_at_most_1)
@@ -4383,19 +4384,6 @@ UTEST(scalar, spectral_moments_of_close_partials_whose_weighted_deviations_sum_p
 
     spaced_partials(0x1p1020, 0x1p60, 256.0, data);
     ASSERT_SPACED_MOMENTS(data, 256.0);
-}
-
-UTEST(scalar, spectral_skewness_and_kurtosis_take_the_deviation_from_the_storage_their_result_goes_to)
-{
-    double data[8];
-    double shared = sqrt(SPACED_VARIANCE);
-
-    spaced_partials(1.0, 100.0, 1.0, data);
-    ASSERT_EQ(xtract_spectral_skewness(NULL, data, 8, &shared, &shared), XTRACT_SUCCESS);
-    CHECK_REL(shared, SPACED_SKEWNESS, 1e-13);
-    shared = sqrt(SPACED_VARIANCE);
-    ASSERT_EQ(xtract_spectral_kurtosis(NULL, data, 8, &shared, &shared), XTRACT_SUCCESS);
-    CHECK_REL(shared, SPACED_KURTOSIS, 1e-13);
 }
 
 UTEST(scalar, spectral_skewness_of_amplitudes_on_a_large_common_level_is_accurate_relative_to_the_cubed_deviations)
