@@ -64,12 +64,15 @@ if(NOT APPLE AND NOT MSVC)
 endif()
 
 set(XTRACT_MUTATION_PLUGIN "" CACHE FILEPATH "Mull IR frontend plugin to compile the library with")
-set(XTRACT_MUTATION_DIFF_REF "" CACHE STRING "Git reference: when set, only the lines that differ from it are mutated")
+set(XTRACT_MUTATION_DIFF_REF "" CACHE STRING "Git reference: when set, only what differs from it is mutated")
+set(XTRACT_MUTATION_DIFF_SCOPE lines CACHE STRING "What XTRACT_MUTATION_DIFF_REF limits the mutants to: the lines that differ, or every line of the files that differ as found when the build is configured")
+set_property(CACHE XTRACT_MUTATION_DIFF_SCOPE PROPERTY STRINGS lines files)
 if(XTRACT_MUTATION_PLUGIN)
     if(NOT CMAKE_C_COMPILER_ID MATCHES "Clang")
         message(FATAL_ERROR "XTRACT_MUTATION_PLUGIN needs a Clang compiler, the C compiler is ${CMAKE_C_COMPILER_ID}")
     endif()
     set(XTRACT_MULL_CONFIG ${PROJECT_SOURCE_DIR}/mull.yml)
+    set(XTRACT_MUTATION_FILES "")
     if(XTRACT_MUTATION_DIFF_REF)
         # Mull skips every mutant, and passes, when it cannot resolve the
         # reference. The configuration names the commit, so that configuring
@@ -85,14 +88,44 @@ if(XTRACT_MUTATION_PLUGIN)
         if(diff_ref_missing)
             message(FATAL_ERROR "XTRACT_MUTATION_DIFF_REF '${XTRACT_MUTATION_DIFF_REF}' is not a commit in ${PROJECT_SOURCE_DIR}")
         endif()
+        if(NOT XTRACT_MUTATION_DIFF_SCOPE MATCHES "^(lines|files)$")
+            message(FATAL_ERROR "XTRACT_MUTATION_DIFF_SCOPE is '${XTRACT_MUTATION_DIFF_SCOPE}': it is lines or files")
+        endif()
+        set(mull_scope "gitDiffRef: ${diff_commit}\ngitProjectRoot: ${PROJECT_SOURCE_DIR}\n")
+        if(XTRACT_MUTATION_DIFF_SCOPE STREQUAL "files")
+            # A change can let a mutant survive on a line of the same file
+            # that it does not touch, which the lines that differ do not
+            # show. With no C file that differs, no line of one differs
+            # either, and the scope of lines has no mutant
+            execute_process(
+                COMMAND ${GIT_EXECUTABLE} diff --name-only --diff-filter=d ${diff_commit} -- src include
+                WORKING_DIRECTORY ${PROJECT_SOURCE_DIR}
+                RESULT_VARIABLE diff_failed
+                OUTPUT_VARIABLE files_that_differ
+                OUTPUT_STRIP_TRAILING_WHITESPACE)
+            if(diff_failed)
+                message(FATAL_ERROR "git diff --name-only ${diff_commit} failed in ${PROJECT_SOURCE_DIR}")
+            endif()
+            string(REPLACE "\n" ";" files_that_differ "${files_that_differ}")
+            list(FILTER files_that_differ INCLUDE REGEX "\\.[ch]$")
+            if(files_that_differ)
+                set(mull_scope "includePaths:\n")
+                foreach(file IN LISTS files_that_differ)
+                    string(REGEX REPLACE "([.+])" "\\\\\\1" pattern "${file}")
+                    string(APPEND mull_scope "  - .*/${pattern}\n")
+                endforeach()
+                list(JOIN files_that_differ "," XTRACT_MUTATION_FILES)
+            endif()
+        endif()
         set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${PROJECT_SOURCE_DIR}/mull.yml)
         file(READ ${PROJECT_SOURCE_DIR}/mull.yml mull_config)
         set(XTRACT_MULL_CONFIG ${PROJECT_BINARY_DIR}/mull.yml)
         file(CONFIGURE OUTPUT ${XTRACT_MULL_CONFIG}
-            CONTENT "${mull_config}gitDiffRef: ${diff_commit}\ngitProjectRoot: ${PROJECT_SOURCE_DIR}\n"
+            CONTENT "${mull_config}${mull_scope}"
             @ONLY)
     endif()
     set(XTRACT_MULL_CONFIG ${XTRACT_MULL_CONFIG} PARENT_SCOPE)
+    set(XTRACT_MUTATION_FILES "${XTRACT_MUTATION_FILES}" PARENT_SCOPE)
     # The plugin picks the mutants as it compiles, so the configuration that
     # limits them to the lines of a difference is set for the compiler, and a
     # change to it compiles the library again

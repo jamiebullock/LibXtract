@@ -1,7 +1,8 @@
 name: Mutation
 
 # Every mutant of the library, on develop each night. Pull requests run the
-# mutants of the lines they change in the CI workflow.
+# mutants of the files they change in the CI workflow, and a pull request from
+# a fork those of the lines it changes.
 
 on:
   schedule:

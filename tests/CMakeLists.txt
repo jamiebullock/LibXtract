@@ -159,7 +159,8 @@ if(XTRACT_MUTATION_PLUGIN)
     # tested only to the first test that fails, since no later test can change
     # whether it is killed; the run without a mutant takes every test, and the
     # timeout is for that run. Every mutant that survives must be in the list
-    # of equivalent mutants, and a run over every line must find every entry.
+    # of equivalent mutants, and a run over every line of the library, or of
+    # some of its files, must find every entry, or every entry of those files.
     # The runner's own score threshold is 100 unless it is given one, which
     # would fail every run with an equivalent mutant
     if(XTRACT_MUTATION_DIFF_REF)
@@ -180,6 +181,7 @@ if(XTRACT_MUTATION_PLUGIN)
             -DLIST=${PROJECT_SOURCE_DIR}/tests/mutation_equivalents.tsv
             -DSOURCE_DIR=${PROJECT_SOURCE_DIR}
             -DCOMPLETE=${XTRACT_MUTATION_COMPLETE}
+            -DFILES=${XTRACT_MUTATION_FILES}
             -P ${PROJECT_SOURCE_DIR}/cmake/mutation_survivors.cmake
         WORKING_DIRECTORY ${PROJECT_SOURCE_DIR}
         DEPENDS xttest

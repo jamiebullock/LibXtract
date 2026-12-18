@@ -11,10 +11,12 @@
 # identical lines never share one. With COMPLETE set, also fails on an entry
 # that no surviving mutant matches, which a run over every line would have,
 # unless the run made no mutant with that entry's mutator: one list serves
-# runs with different sets of mutators.
+# runs with different sets of mutators. With FILES set to the files that a
+# run mutated every line of, their paths from SOURCE_DIR separated by commas,
+# the same holds for the entries of those files.
 #
 #   cmake -DREPORT=<mutation.json> -DLIST=<tsv> -DSOURCE_DIR=<dir>
-#         [-DCOMPLETE=ON] -P mutation_survivors.cmake
+#         [-DCOMPLETE=ON] [-DFILES=<path>,<path>] -P mutation_survivors.cmake
 #
 # Each line of the list is: path, mutator, column, function, ordinal, line
 # text, reason, separated by tabs. Lines that begin with # are comments.
@@ -116,11 +118,24 @@ foreach(line IN LISTS list_lines)
     list(APPEND expected "${key}")
 endforeach()
 
-# Mull writes no report when no line it mutates is in the run
+set(whole_files "")
+if(DEFINED FILES)
+    string(REPLACE "," ";" whole_files "${FILES}")
+endif()
+
+# Mull writes no report when no line it mutates is in the run. A file with an
+# entry has a line that Mull mutates
 if(NOT EXISTS "${REPORT}")
     if(COMPLETE)
         message(FATAL_ERROR "mutation_survivors: no report at ${REPORT}")
     endif()
+    foreach(entry IN LISTS expected)
+        string(REPLACE "\t" ";" fields "${entry}")
+        list(GET fields 0 path)
+        if(path IN_LIST whole_files)
+            message(FATAL_ERROR "mutation_survivors: no report at ${REPORT} from a run over ${path}")
+        endif()
+    endforeach()
     return()
 endif()
 
@@ -181,11 +196,15 @@ foreach(entry IN LISTS unlisted)
     message("survived and not in the list of equivalent mutants: ${shown}")
     set(failed ON)
 endforeach()
-if(COMPLETE)
+if(COMPLETE OR whole_files)
     list(REMOVE_DUPLICATES mutators_run)
     foreach(entry IN LISTS expected)
         string(REPLACE "\t" ";" fields "${entry}")
+        list(GET fields 0 path)
         list(GET fields 1 mutator)
+        if(NOT COMPLETE AND NOT path IN_LIST whole_files)
+            continue()
+        endif()
         if(NOT mutator IN_LIST mutators_run)
             continue()
         endif()
