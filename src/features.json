@@ -930,7 +930,7 @@
       "arguments": [
         {"name": "gain", "kind": "setting", "unit": "none", "min": 0, "max": 1, "default": 0.5}
       ],
-      "invariance": {"offset": "follows", "sign": "negated"},
+      "invariance": {"offset": "follows", "sign": "negated", "reversal": "reversed"},
       "result": {"kind": "vector", "format": "arbitrary_series", "unit": "any", "length": "N"}
     },
     {
