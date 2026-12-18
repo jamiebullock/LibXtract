@@ -4,6 +4,8 @@
  * SPDX-License-Identifier: Zlib
  */
 
+#include <float.h>
+
 #include "xtract/xtract_grid.h"
 #include "xtract/xtract_scalar.h"
 #include "xtract/xtract_vector.h"
@@ -325,6 +327,32 @@ UTEST(grid_central_moments, a_grid_with_nearly_all_of_its_total_in_one_element_k
     CHECK_REL(result[MU21], 0x1p-60, EPSILON);
     CHECK_REL(result[MU12], 0x1p-60, EPSILON);
     CHECK_REL(result[MU03], -1.0, EPSILON);
+}
+
+UTEST(grid_central_moments, a_centroid_whose_sums_lose_what_each_row_adds_leaves_the_moments_their_digits)
+{
+    /* Sixteen rows of sixteen: 2^54 in the first element, 16 in the others
+     * and 17 at the end of every row but the first. The two sums that locate
+     * the centroid are near 2^57, where doubles are 16 apart, and each row
+     * adds less than 8 to them. Each expected value is the double nearest
+     * the exact moment */
+    double data[256];
+    ptrdiff_t width = 16;
+    double result[CENTRAL_MOMENTS] = {0};
+    int i;
+
+    for (i = 0; i < 256; i++)
+        data[i] = i > 15 && i % 16 == 15 ? 17.0 : 16.0;
+    data[0] = 0x1p54;
+
+    ASSERT_EQ(xtract_grid_central_moments(NULL, data, 256, &width, result), XTRACT_SUCCESS);
+    CHECK_REL(result[MU20], 320814.99999994686, 2.0 * DBL_EPSILON);
+    CHECK_REL(result[MU11], 232199.99999994703, 2.0 * DBL_EPSILON);
+    CHECK_REL(result[MU02], 318679.9999999472, 2.0 * DBL_EPSILON);
+    CHECK_REL(result[MU30], 3737024.999998347, 2.0 * DBL_EPSILON);
+    CHECK_REL(result[MU21], 2407799.999998653, 2.0 * DBL_EPSILON);
+    CHECK_REL(result[MU12], 2399399.9999986575, 2.0 * DBL_EPSILON);
+    CHECK_REL(result[MU03], 3700799.999998363, 2.0 * DBL_EPSILON);
 }
 
 UTEST(grid_central_moments, a_grid_of_both_signs_with_its_centroid_far_outside_it_has_finite_moments)
