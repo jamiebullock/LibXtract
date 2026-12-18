@@ -27,21 +27,22 @@ gives its one expected value with its count, one at each level, which gives
 the power of two that the expected values of the first record are each
 times, and one at a series of one value, the least count. A result of the
 recursion at 4096 doubles has a denominator of more than 200000 bits. This
-script keeps each value as a whole number over a power of two, and a theorem
-at one of those series takes the values of the definition from the recursion
-in whole numbers.
+script keeps each value of a recursion as a whole number over a power of
+two, and a theorem at one of those series takes the values of the
+definition from the recursion in whole numbers.
 
 The first series of this script has nine multiples of 1/4 of both signs with
 a zero. It is smoothed with a weight or a gain of 1/4, on which the
-library's arithmetic is exact, of 0, the least, and of 1, the greatest. The
-second repeats eight values between 0.05 and 0.9 five times, and is smoothed
-with the default weight, with a gain of 0.3 and with the default gain.
+library's arithmetic is exact but for the first result of `smoothed`, of 0,
+the least, and of 1, the greatest. The second repeats eight values between
+0.05 and 0.9 five times, and is smoothed with the default weight, with a
+gain of 0.3 and with the default gain.
 """
 
 import math
 from fractions import Fraction
 
-from certificates import DECIDE, ROUNDING, UNLIMITED, Certificates, Dyadic, cast, coarser, rounded_up
+from certificates import DECIDE, ROUNDING, UNLIMITED, Carried, Certificates, Dyadic, cast, coarser, rounded_up
 from lean_series import CONSTANT, LARGE, ONE_VALUE, POSITIVE, SCALE, SCALED_DOWN, SCALED_UP, SIGNED
 from lean_series import SERIES as SHARED
 
@@ -65,11 +66,15 @@ VARIATIONS = {
 }
 LEVELS = {SCALED_UP: ("level_up", Fraction(2**SCALE)), SCALED_DOWN: ("level_down", Fraction(1, 2**SCALE))}
 # The definition of each feature in spec/XtractSpec/Smoothing.lean, its level
-# law, the power of the level that its values are times, and its argument
+# law, the power of the level that its values are times, its argument, what
+# its lemma in whole numbers takes after the series, which is that two less
+# the gain is not zero for the feature that divides by it, and the most
+# values at which its theorem in whole numbers is known to take no more
+# steps than Lean allows a declaration by default
 FEATURES = {
-    "ewma_average": ("ewmaAverage", "ewmaAverage_level", 1, "weight"),
-    "ewma_variance": ("ewmaVariance", "ewmaVariance_level", 2, "weight"),
-    "smoothed": ("smoothed", "smoothed_level", 1, "gain"),
+    "ewma_average": ("ewmaAverage", "ewmaAverage_level", 1, "weight", "", 1024),
+    "ewma_variance": ("ewmaVariance", "ewmaVariance_level", 2, "weight", "", 1024),
+    "smoothed": ("smoothed", "smoothed_level", 1, "gain", f" {DECIDE}", 1),
 }
 
 
@@ -105,14 +110,13 @@ def state(out, feature, series, xs, setting, values, roundings, reason, name, fo
     a series of lean_series.py takes the values from the recursion in whole
     numbers, at doubles that are each a whole number over the power of two
     it names, and that of a record at a series of this script from the
-    definition over ℚ. The recursion at more than 1024 values takes more
-    steps than Lean allows a declaration by default."""
-    definition, _, _, argument = FEATURES[feature]
+    definition over ℚ."""
+    definition, _, _, argument, also, within = FEATURES[feature]
     record = (feature, series, call(feature, series, setting.fraction()))
     rest = (values, roundings, reason, {argument: float(setting)}, name)
     if series in SHARED:
-        lemma = f"{definition}_cast_whole _ _ (2 ^ {max(x.power for x in xs)}) {DECIDE}"
-        out.wholes(*record, lemma, *rest, limit=UNLIMITED if len(xs) > 1024 else "", **form)
+        lemma = f"{definition}_cast_whole _ _ (2 ^ {max(x.power for x in xs)}) {DECIDE}{also}"
+        out.wholes(*record, lemma, *rest, limit=UNLIMITED if len(xs) > within else "", **form)
     else:
         out.vector(*record, f"{definition}_cast _ _", *rest, **form)
 
@@ -249,55 +253,46 @@ def variance(out, series, xs, weight, name=None, **form):
 
 
 def smooth(out, series, xs, gain, name=None, **form):
-    """Adds the record of the series smoothed. The first pass rounds the two
-    products, one less the gain and the sum; the second takes the rounding
-    of the first with the factor of the gain and carries its own with the
-    factor 1 - gain."""
-    by_gain, kept = abs(gain.fraction()), abs(1 - gain.fraction())
-    of_kept = rounding(1 - gain, Fraction(0))
-    mixed = [gain * x + (1 - gain) * y for x, y in zip(xs, xs[1:])] + [xs[-1]]
-    mixed_errors = []
-    for x, y, u in zip(xs, xs[1:], mixed):
-        moved = y.above() * of_kept
-        moved = rounding(gain * x, Fraction(0)) + moved + rounding((1 - gain) * y, moved)
-        mixed_errors.append(coarser(moved + rounding(u, moved)))
-    mixed_errors.append(Fraction(0))
-    results = [mixed[0]]
-    result_errors = [mixed_errors[0]]
-    for u, error in zip(mixed[1:], mixed_errors[1:]):
-        before, of_before = results[-1], result_errors[-1]
-        result = gain * u + (1 - gain) * before
-        of_first = by_gain * error
-        of_first += rounding(gain * u, of_first)
-        of_second = kept * of_before + before.above() * of_kept + of_kept * of_before
-        of_second += rounding((1 - gain) * before, of_second)
-        moved = of_first + of_second
-        result_errors.append(coarser(moved + rounding(result, moved)))
-        results.append(result)
+    """Adds the record of the series smoothed. The values are the
+    definition's: at each value the average from the start plus the average
+    from the end, less the gain times the value, over two less the gain.
+    The library takes the averages from the end and then, from the start,
+    the averages of those, the first of them from the weight that the
+    series held at its first value before its start has in it. Each of its
+    operations is carried here with its rounding."""
+    g = gain.fraction()
+    from_start = [xs[0]]
+    for x in xs[1:]:
+        from_start.append(from_start[-1] + gain * (x - from_start[-1]))
+    from_end = [xs[-1]]
+    for x in reversed(xs[:-1]):
+        from_end.append(from_end[-1] + gain * (x - from_end[-1]))
+    from_end.reverse()
+    results = [(f + b - gain * x).fraction() / (2 - g) for f, b, x in zip(from_start, from_end, xs)]
 
-    def operands():
-        """Every operand of the two passes. One less the gain is taken at
-        a step, which a series of one value has none of."""
-        if len(xs) > 1:
-            yield 1 - gain
-        yield from mixed
-        for u, before in zip(mixed[1:], results):
-            yield gain * u
-            yield (1 - gain) * before
-        for x in xs:
-            yield gain * x
-        for y in xs[1:]:
-            yield (1 - gain) * y
+    kept = 1 - Carried(g)
+    passed = [Carried(xs[-1].fraction())]
+    for x in reversed(xs[:-1]):
+        passed.append(g * Carried(x.fraction()) + kept * passed[-1])
+    passed.reverse()
+    before = kept / (2 - Carried(g))
+    carried = [(1 - before) * passed[0] + before * Carried(xs[0].fraction())]
+    for u in passed[1:]:
+        carried.append(g * u + kept * carried[-1])
+    if [value.exact for value in carried] != results:
+        raise ValueError(f"the two passes do not give the definition's values at {series}")
 
-    exact = all_doubles(results) and all_doubles(operands())
-    bound = Fraction(0) if exact else against_largest(result_errors, results)
+    exact = not any(value.bound for value in carried)
+    bound = Fraction(0) if exact else max(value.bound for value in carried) / (ROUNDING * max(map(abs, results)))
     reason = (
-        "every product and every sum of the two passes is a double, so each operation is exact"
+        "every product, every sum and the quotient of the two passes is a double, so each operation is exact"
         if exact
-        else "each pass rounds two products, one less the gain and a sum for every value; the second takes "
-        "the rounding of the first with the factor of the gain and carries its own with the factor 1 - g; "
-        f"the bound that this gives from the exact values is at most {rounded_up(bound)} roundings of the "
-        "largest result"
+        else "the pass from the end rounds one less the gain, and two products and a sum for every value; the "
+        "first result rounds the quotient that is the weight of the values before the start, one less it, two "
+        "products and a sum; the pass from the start rounds two products and a sum for every value after the "
+        "first, takes the rounding of the pass from the end with the factor of the gain and carries its own "
+        f"with the factor 1 - g; the bound that this gives from the exact values is at most {rounded_up(bound)} "
+        "roundings of the largest result"
     )
     state(out, "smoothed", series, xs, gain, results, math.ceil(bound), reason, name, form)
     return exact
@@ -311,7 +306,7 @@ def main():
     out, large = Certificates(), Certificates()
     doubles = {series: [Dyadic.of(x) for x in out.series(series, *of)] for series, of in SERIES.items()}
 
-    for feature, (_, law, power, setting) in FEATURES.items():
+    for feature, (_, law, power, setting, _, _) in FEATURES.items():
         record = RECORDS[feature]
         default = Dyadic.of(Fraction(DEFAULTS[setting]))
         for series, varies in VARIATIONS.items():
@@ -320,8 +315,13 @@ def main():
             with into.varying(varies):
                 exact = record(into, series, xs, default, repeated=series == CONSTANT, named=series == POSITIVE)
             # The seeded values round and a series of one value has nothing to round. One less the default
-            # weight is rounded, which a variance of zero is not moved by
-            assert exact == (series in (CONSTANT, ONE_VALUE) and (feature, series) != ("ewma_variance", CONSTANT))
+            # weight is rounded, which a variance of zero is not moved by. The first result of `smoothed`
+            # takes a weight of a third at the default gain, which is rounded
+            assert exact == (
+                series in (CONSTANT, ONE_VALUE)
+                and feature != "smoothed"
+                and (feature, series) != ("ewma_variance", CONSTANT)
+            )
         for series, (varies, level) in LEVELS.items():
             out.shared(series, *SHARED[series])
             with out.varying(varies):
@@ -341,7 +341,8 @@ def main():
             assert not exact
         with out.varying("setting", setting):
             exact = record(out, SHORT, doubles[SHORT], Dyadic.of(Fraction(1, 4)))
-            assert exact
+            # The first result of `smoothed` takes a weight of three sevenths at this gain
+            assert exact == (feature != "smoothed")
             for value in (0, 1):
                 name = f"{feature}_{SHORT}_at_a_{setting}_of_{value}"
                 exact = record(out, SHORT, doubles[SHORT], Dyadic(value), name)
