@@ -30,8 +30,8 @@
         -0.02412780560553074
       ],
       "tolerance": {
-        "relative": 0.001,
-        "reason": "measured at most 0.00022: audioflux takes its data in single precision and sums in single precision, and takes the skewness about its own centroid, which on the noisy spike is 5.7e-07 of its value from the exact one and moves that spectrum's skewness of -0.012 by 2.2e-04 of its value"
+        "relative": 0.0001,
+        "reason": "measured at most 2.8e-05: audioflux takes its data in single precision and sums in single precision, and takes the skewness about its own centroid, which on the white noise is 1.3e-07 of its value from the exact one and moves a skewness of -0.024 by 2.9e-05 of its value"
       },
       "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.skewness on x[:len(x) // 2][:, None] in single precision"
     },
@@ -129,8 +129,8 @@
         1.1216850280761719
       ],
       "tolerance": {
-        "relative": 0.001,
-        "reason": "measured at most 0.00022: audioflux takes its data in single precision and sums in single precision, and takes the skewness about its own centroid, which on the noisy spike is 5.7e-07 of its value from the exact one and moves that spectrum's skewness of -0.012 by 2.2e-04 of its value"
+        "relative": 0.0001,
+        "reason": "measured at most 2.8e-05: audioflux takes its data in single precision and sums in single precision, and takes the skewness about its own centroid, which on the white noise is 1.3e-07 of its value from the exact one and moves a skewness of -0.024 by 2.9e-05 of its value"
       },
       "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.skewness on x[:len(x) // 2][:, None] in single precision"
     },
@@ -228,8 +228,8 @@
         1.8445392847061157
       ],
       "tolerance": {
-        "relative": 0.001,
-        "reason": "measured at most 0.00022: audioflux takes its data in single precision and sums in single precision, and takes the skewness about its own centroid, which on the noisy spike is 5.7e-07 of its value from the exact one and moves that spectrum's skewness of -0.012 by 2.2e-04 of its value"
+        "relative": 0.0001,
+        "reason": "measured at most 2.8e-05: audioflux takes its data in single precision and sums in single precision, and takes the skewness about its own centroid, which on the white noise is 1.3e-07 of its value from the exact one and moves a skewness of -0.024 by 2.9e-05 of its value"
       },
       "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.skewness on x[:len(x) // 2][:, None] in single precision"
     },
@@ -327,8 +327,8 @@
         4.707505226135254
       ],
       "tolerance": {
-        "relative": 0.001,
-        "reason": "measured at most 0.00022: audioflux takes its data in single precision and sums in single precision, and takes the skewness about its own centroid, which on the noisy spike is 5.7e-07 of its value from the exact one and moves that spectrum's skewness of -0.012 by 2.2e-04 of its value"
+        "relative": 0.0001,
+        "reason": "measured at most 2.8e-05: audioflux takes its data in single precision and sums in single precision, and takes the skewness about its own centroid, which on the white noise is 1.3e-07 of its value from the exact one and moves a skewness of -0.024 by 2.9e-05 of its value"
       },
       "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.skewness on x[:len(x) // 2][:, None] in single precision"
     },
@@ -426,8 +426,8 @@
         1.528625249862671
       ],
       "tolerance": {
-        "relative": 0.001,
-        "reason": "measured at most 0.00022: audioflux takes its data in single precision and sums in single precision, and takes the skewness about its own centroid, which on the noisy spike is 5.7e-07 of its value from the exact one and moves that spectrum's skewness of -0.012 by 2.2e-04 of its value"
+        "relative": 0.0001,
+        "reason": "measured at most 2.8e-05: audioflux takes its data in single precision and sums in single precision, and takes the skewness about its own centroid, which on the white noise is 1.3e-07 of its value from the exact one and moves a skewness of -0.024 by 2.9e-05 of its value"
       },
       "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.skewness on x[:len(x) // 2][:, None] in single precision"
     },
@@ -526,7 +526,7 @@
       ],
       "tolerance": {
         "relative": 0.001,
-        "reason": "measured at most 0.00022: audioflux takes its data in single precision and sums in single precision, and takes the skewness about its own centroid, which on the noisy spike is 5.7e-07 of its value from the exact one and moves that spectrum's skewness of -0.012 by 2.2e-04 of its value"
+        "reason": "measured 0.00022: audioflux takes its data in single precision and sums in single precision, and takes the skewness about its own centroid, which on this spectrum is 5.7e-07 of its value from the exact one and moves a skewness of -0.012 by 2.5e-04 of its value"
       },
       "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.skewness on x[:len(x) // 2][:, None] in single precision"
     },
@@ -624,8 +624,8 @@
         1078.505126953125
       ],
       "tolerance": {
-        "relative": 0.001,
-        "reason": "measured at most 0.00022: audioflux takes its data in single precision and sums in single precision, and takes the skewness about its own centroid, which on the noisy spike is 5.7e-07 of its value from the exact one and moves that spectrum's skewness of -0.012 by 2.2e-04 of its value"
+        "relative": 0.0001,
+        "reason": "measured at most 2.8e-05: audioflux takes its data in single precision and sums in single precision, and takes the skewness about its own centroid, which on the white noise is 1.3e-07 of its value from the exact one and moves a skewness of -0.024 by 2.9e-05 of its value"
       },
       "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.skewness on x[:len(x) // 2][:, None] in single precision"
     },
@@ -723,8 +723,8 @@
         1.6016219854354858
       ],
       "tolerance": {
-        "relative": 0.001,
-        "reason": "measured at most 0.00022: audioflux takes its data in single precision and sums in single precision, and takes the skewness about its own centroid, which on the noisy spike is 5.7e-07 of its value from the exact one and moves that spectrum's skewness of -0.012 by 2.2e-04 of its value"
+        "relative": 0.0001,
+        "reason": "measured at most 2.8e-05: audioflux takes its data in single precision and sums in single precision, and takes the skewness about its own centroid, which on the white noise is 1.3e-07 of its value from the exact one and moves a skewness of -0.024 by 2.9e-05 of its value"
       },
       "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.skewness on x[:len(x) // 2][:, None] in single precision"
     },
@@ -822,8 +822,8 @@
         3.1655945777893066
       ],
       "tolerance": {
-        "relative": 0.001,
-        "reason": "measured at most 0.00022: audioflux takes its data in single precision and sums in single precision, and takes the skewness about its own centroid, which on the noisy spike is 5.7e-07 of its value from the exact one and moves that spectrum's skewness of -0.012 by 2.2e-04 of its value"
+        "relative": 0.0001,
+        "reason": "measured at most 2.8e-05: audioflux takes its data in single precision and sums in single precision, and takes the skewness about its own centroid, which on the white noise is 1.3e-07 of its value from the exact one and moves a skewness of -0.024 by 2.9e-05 of its value"
       },
       "call": "audioflux.Spectral(num=len(x) // 2, fre_band_arr=x[len(x) // 2:]), set_time_length(1),.skewness on x[:len(x) // 2][:, None] in single precision"
     },
