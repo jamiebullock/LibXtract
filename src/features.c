@@ -266,10 +266,10 @@ static const xtract_provider_t providers_harmonic_spectrum[] = {
 };
 static const xtract_quantity_t quantity_harmonic_spectrum = {"harmonic_spectrum", XTRACT_FALSE, XTRACT_SPECTRAL, 1, providers_harmonic_spectrum};
 
-static const xtract_provider_t providers_bark_energies[] = {
+static const xtract_provider_t providers_bark_coefficients[] = {
     {XTRACT_BARK_COEFFICIENTS, XTRACT_PART_WHOLE, NULL},
 };
-static const xtract_quantity_t quantity_bark_energies = {"bark_energies", XTRACT_FALSE, XTRACT_BARK_COEFFS, 1, providers_bark_energies};
+static const xtract_quantity_t quantity_bark_coefficients = {"bark_coefficients", XTRACT_FALSE, XTRACT_BARK_COEFFS, 1, providers_bark_coefficients};
 
 static const xtract_provider_t providers_flatness[] = {
     {XTRACT_FLATNESS, XTRACT_PART_WHOLE, NULL},
@@ -412,12 +412,12 @@ static const xtract_quantity_t *const accepted_tristimulus_2[] = {&quantity_harm
 static const xtract_quantity_t *const accepted_tristimulus_3[] = {&quantity_harmonic_spectrum};
 static const xtract_quantity_t *const accepted_smoothness[] = {&quantity_peak_spectrum, &quantity_harmonic_spectrum};
 static const xtract_quantity_t *const accepted_rolloff[] = {&quantity_power_bins};
-static const xtract_quantity_t *const accepted_loudness[] = {&quantity_bark_energies};
+static const xtract_quantity_t *const accepted_loudness[] = {&quantity_bark_coefficients};
 static const xtract_quantity_t *const accepted_flatness[] = {&quantity_power_bins};
 static const xtract_quantity_t *const accepted_noisiness[] = {&quantity_power_peaks};
 static const xtract_quantity_t *const accepted_spectral_inharmonicity[] = {&quantity_peak_spectrum};
 static const xtract_quantity_t *const accepted_odd_even_ratio[] = {&quantity_power_harmonics};
-static const xtract_quantity_t *const accepted_sharpness[] = {&quantity_bark_energies};
+static const xtract_quantity_t *const accepted_sharpness[] = {&quantity_bark_coefficients};
 static const xtract_quantity_t *const accepted_spectral_slope[] = {&quantity_coefficients_and_frequencies};
 static const xtract_quantity_t *const accepted_hps[] = {&quantity_magnitude_spectrum};
 static const xtract_quantity_t *const accepted_lnorm[] = {&quantity_difference_vector};

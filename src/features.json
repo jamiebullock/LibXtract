@@ -9,8 +9,7 @@
     {"name": "magnitude_bins_from_one", "default": "magnitude_spectrum", "format": "spectral_magnitudes"},
     {"name": "log_bins_from_one", "default": "log", "format": "arbitrary_series"},
     {"name": "power_peaks", "default": "peak_spectrum", "format": "spectral"},
-    {"name": "power_harmonics", "default": "harmonic_spectrum", "format": "spectral"},
-    {"name": "bark_energies", "default": "bark_coefficients", "format": "bark_coeffs"}
+    {"name": "power_harmonics", "default": "harmonic_spectrum", "format": "spectral"}
   ],
   "builders": [
     {
@@ -333,7 +332,7 @@
       "sources": [{"role": "origin", "authors": ["Moore", "Glasberg", "Baer"], "year": 1997, "title": "A model for the prediction of thresholds, loudness, and partial loudness", "venue": "Journal of the Audio Engineering Society 45(4)", "permalink": "https://www.aes.org/e-lib/browse.cfm?elib=10272"}, {"role": "formulation", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "section 8.1.1"}],
       "validation_level": 3,
       "tags": ["sound"],
-      "input": {"format": "bark_coeffs", "unit": "any", "accepts": ["bark_energies"], "length": "N >= 1 && N <= XTRACT_BARK_BANDS"},
+      "input": {"format": "bark_coeffs", "unit": "any", "accepts": ["bark_coefficients"], "length": "N >= 1 && N <= XTRACT_BARK_BANDS"},
       "arguments": [],
       "invariance": {"level": "unstated"},
       "result": {"kind": "scalar", "unit": "none", "min": 0}
@@ -452,7 +451,7 @@
       "sources": [{"role": "origin", "authors": ["von Bismarck"], "year": 1974, "title": "Sharpness as an attribute of the timbre of steady sounds", "venue": "Acustica 30(3)", "locator": "equation 1"}, {"role": "formulation", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "section 8.1.3"}],
       "validation_level": 3,
       "tags": ["sound"],
-      "input": {"format": "bark_coeffs", "unit": "any", "accepts": ["bark_energies"], "length": "N >= 1 && N <= XTRACT_BARK_BANDS"},
+      "input": {"format": "bark_coeffs", "unit": "any", "accepts": ["bark_coefficients"], "length": "N >= 1 && N <= XTRACT_BARK_BANDS"},
       "arguments": [],
       "result": {"kind": "scalar", "unit": "none", "min": 0}
     },
@@ -726,7 +725,6 @@
       "sources": [{"role": "origin", "authors": ["Zwicker"], "year": 1961, "title": "Subdivision of the audible frequency range into critical bands (Frequenzgruppen)", "venue": "Journal of the Acoustical Society of America 33(2)", "locator": "table I", "permalink": "doi:10.1121/1.1908630"}, {"role": "formulation", "authors": ["Smith", "Abel"], "year": 1999, "title": "Bark and ERB bilinear transforms", "venue": "IEEE Transactions on Speech and Audio Processing 7(6)", "locator": "section II, page 699", "permalink": "doi:10.1109/89.799695"}, {"role": "formulation", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "section 2.4.3"}],
       "validation_level": 3,
       "tags": ["sound"],
-      "provides": ["bark_energies"],
       "input": {"format": "spectral_magnitudes", "unit": "any", "accepts": ["power_bins"]},
       "arguments": [
         {"name": "band_limits", "kind": "object", "built_by": "init_bark"}

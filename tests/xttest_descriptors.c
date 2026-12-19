@@ -1492,7 +1492,7 @@ UTEST(descriptors, the_energy_features_are_given_quantities_of_a_power_spectrum)
 {
     const xtract_quantity_t *power_harmonics = xtract_descriptor(XTRACT_ODD_EVEN_RATIO)->data.accepts[0];
     const xtract_quantity_t *power_peaks = xtract_descriptor(XTRACT_NOISINESS)->data.accepts[0];
-    const xtract_quantity_t *bark_energies = xtract_descriptor(XTRACT_LOUDNESS)->data.accepts[0];
+    const xtract_quantity_t *bark_coefficients = xtract_descriptor(XTRACT_LOUDNESS)->data.accepts[0];
 
     ASSERT_STREQ(power_harmonics->name, "power_harmonics");
     ASSERT_EQ(power_harmonics->providers[0].feature, XTRACT_HARMONIC_SPECTRUM);
@@ -1503,10 +1503,13 @@ UTEST(descriptors, the_energy_features_are_given_quantities_of_a_power_spectrum)
     ASSERT_EQ(power_peaks->providers[0].feature, XTRACT_PEAK_SPECTRUM);
     ASSERT_STREQ(power_peaks->providers[0].given->name, "power_bins");
 
-    ASSERT_STREQ(bark_energies->name, "bark_energies");
-    ASSERT_EQ(bark_energies->providers[0].feature, XTRACT_BARK_COEFFICIENTS);
-    ASSERT_TRUE(bark_energies->providers[0].given == NULL);
-    ASSERT_TRUE(xtract_descriptor(XTRACT_SHARPNESS)->data.accepts[0] == bark_energies);
+    ASSERT_STREQ(bark_coefficients->name, "bark_coefficients");
+    ASSERT_EQ(bark_coefficients->provider_count, 1);
+    ASSERT_EQ(bark_coefficients->providers[0].feature, XTRACT_BARK_COEFFICIENTS);
+    ASSERT_EQ(bark_coefficients->providers[0].part, XTRACT_PART_WHOLE);
+    ASSERT_TRUE(bark_coefficients->providers[0].given == NULL);
+    ASSERT_TRUE(xtract_descriptor(XTRACT_SHARPNESS)->data.accepts[0] == bark_coefficients);
+    ASSERT_STREQ(xtract_descriptor(XTRACT_BARK_COEFFICIENTS)->data.accepts[0]->name, "power_bins");
     ASSERT_STREQ(xtract_descriptor(XTRACT_ROLLOFF)->data.accepts[0]->name, "power_bins");
 }
 
