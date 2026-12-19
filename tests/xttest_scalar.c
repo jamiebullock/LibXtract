@@ -6123,6 +6123,20 @@ UTEST(nyquist_coefficient, keeps_the_last_bit_of_an_element_near_the_least_norma
     ASSERT_EQ(result, above_the_least);
 }
 
+UTEST(nyquist_coefficient, keeps_the_last_bit_of_a_small_element_beside_differences_that_overflow)
+{
+    /* The differences of the first two pairs overflow and cancel, which
+     * leaves an eighth of the fifth element. At the scale the sum is taken
+     * again at, that element and its eighth are still normal doubles */
+    const double small = ldexp(nextafter(DBL_MIN, 1.0), 9);
+    double data[8] = {DBL_MAX, -DBL_MAX, -DBL_MAX, DBL_MAX, 0.0, 0.0, 0.0, 0.0};
+    double result = -1.0;
+
+    data[4] = small;
+    ASSERT_EQ(xtract_nyquist_coefficient(NULL, data, 8, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, small / 8.0);
+}
+
 UTEST(nyquist_coefficient, of_an_element_that_is_not_finite_is_not_finite)
 {
     double infinite[2] = {INFINITY, 1.0};
