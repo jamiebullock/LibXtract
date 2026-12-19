@@ -115,7 +115,7 @@ extern "C"
     /** \brief Extract the mel frequency cepstral coefficients of a power spectrum (Davis and Mermelstein 1980): the cosine transform of the natural log of the energy each filter of a mel filterbank passes
      *
      * \param *ctx: a pointer to a context created for at least the larger of N and the filterbank's n_filters elements
-     * \param *data: a pointer to the first element in an array of spectral coefficients, the first half of the array pointed to by *result from xtract_power_spectrum(), so that element k is bin k as the filterbank expects. Davis and Mermelstein, and Rabiner and Juang, define the mel cepstrum on the power spectrum
+     * \param *data: a pointer to the first element in an array of spectral coefficients, the first half of the array pointed to by *result from xtract_power_spectrum(), so that element k is bin k as the filterbank expects. Of a power spectrum that holds the Nyquist bin, pass the coefficients of the bins below it: the filterbank has a gain for bins 0 to N - 1. Davis and Mermelstein, and Rabiner and Juang, define the mel cepstrum on the power spectrum
      * \param N: the number of coefficients, at least 1 and equal to half the N the filterbank was built for
      * \param *argv: a pointer to an xtract_filterbank from xtract_init_mfcc() or xtract_init_filterbank(), built for the size of the transform that produced the spectrum
      * \param *result: a pointer to an array of n_filters doubles containing the coefficients c[0] to c[n_filters - 1]: c[i] is the sum over the filters m from 1 of the log energy of filter m times cos(pi i (m - 1/2) / n_filters), with no scale factor. c[0] is the sum of the log energies; Davis and Mermelstein's coefficients are c[1] onward. An energy below DBL_EPSILON times the largest energy of the filters counts as that. The array is zeroed with no result when no filter has an energy above 0
@@ -125,7 +125,7 @@ extern "C"
     /** \brief Extract the natural log of the energy each filter of a mel filterbank passes, the step of xtract_mfcc() before the cosine transform
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of spectral coefficients, the first half of the array pointed to by *result from xtract_power_spectrum(), so that element k is bin k as the filterbank expects. Davis and Mermelstein, and Rabiner and Juang, define the mel cepstrum on the power spectrum
+     * \param *data: a pointer to the first element in an array of spectral coefficients, the first half of the array pointed to by *result from xtract_power_spectrum(), so that element k is bin k as the filterbank expects. Of a power spectrum that holds the Nyquist bin, pass the coefficients of the bins below it: the filterbank has a gain for bins 0 to N - 1. Davis and Mermelstein, and Rabiner and Juang, define the mel cepstrum on the power spectrum
      * \param N: the number of coefficients, at least 1 and equal to half the N the filterbank was built for
      * \param *argv: a pointer to an xtract_filterbank from xtract_init_mfcc() or xtract_init_filterbank(), built for the size of the transform that produced the spectrum
      * \param *result: a pointer to an array of n_filters doubles containing the resultant log mel energies (one per filter). An energy below DBL_EPSILON times the largest energy of the filters counts as that. The array is zeroed with no result when no filter has an energy above 0
@@ -142,7 +142,7 @@ extern "C"
      * log.
      *
      * \param *ctx: a pointer to a context created for at least the larger of N and the filterbank's n_filters elements
-     * \param *data: a pointer to the first element in an array of spectral coefficients, the first half of the array pointed to by *result from xtract_power_spectrum(), so that element k is bin k as the filterbank expects
+     * \param *data: a pointer to the first element in an array of spectral coefficients, the first half of the array pointed to by *result from xtract_power_spectrum(), so that element k is bin k as the filterbank expects. Of a power spectrum that holds the Nyquist bin, pass the coefficients of the bins below it: the filterbank has a gain for bins 0 to N - 1
      * \param N: the number of coefficients, at least 1 and equal to half the N the filterbank was built for
      * \param *argv: a pointer to an xtract_filterbank from xtract_init_gfcc() or xtract_init_filterbank(), built for the size of the transform that produced the spectrum
      * \param *result: a pointer to an array of n_filters doubles containing the resultant GFCC: the DCT of the log of the energy each filter passes. An energy below DBL_EPSILON times the largest energy of the filters counts as that. The array is zeroed with no result when no filter has an energy above 0
@@ -155,7 +155,7 @@ extern "C"
      * is applied to the power spectrum and the result is log-scaled.
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of spectral coefficients, the first half of the array pointed to by *result from xtract_power_spectrum(), so that element k is bin k as the filterbank expects
+     * \param *data: a pointer to the first element in an array of spectral coefficients, the first half of the array pointed to by *result from xtract_power_spectrum(), so that element k is bin k as the filterbank expects. Of a power spectrum that holds the Nyquist bin, pass the coefficients of the bins below it: the filterbank has a gain for bins 0 to N - 1
      * \param N: the number of coefficients, at least 1 and equal to half the N the filterbank was built for
      * \param *argv: a pointer to an xtract_filterbank from xtract_init_gfcc() or xtract_init_filterbank(), built for the size of the transform that produced the spectrum
      * \param *result: a pointer to an array of n_filters doubles containing the resultant log gammatone energies (one per filter). An energy below DBL_EPSILON times the largest energy of the filters counts as that. The array is zeroed with no result when no filter has an energy above 0
@@ -165,7 +165,7 @@ extern "C"
     /** \brief Extract Mel based Multi-Band Spectral Entropy Signature coefficients
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a complex spectrum, the *result of xtract_spectrum(), so that element k is bin k as the filterbank expects: the first N/2 elements are the real parts of the bins from DC upward and the next N/2 their imaginary parts
+     * \param *data: a complex spectrum, the *result of xtract_spectrum() itself, which has no Nyquist bin, so that element k is bin k as the filterbank expects: the first N/2 elements are the real parts of the bins from DC upward and the next N/2 their imaginary parts
      * \param N: the number of array elements to be considered (the whole complex spectrum; N/2 frequency bins are processed), at least 2 and even, and equal to the N the filterbank was built for
      * \param *argv: a pointer to an xtract_filterbank from xtract_init_mfcc() or xtract_init_filterbank(), built for the size of the transform that produced the spectrum
      * \param *result: a pointer to an array of n_filters elements containing the resultant MEL-MBSES. A determinant below DBL_EPSILON times the largest determinant of the bands counts as that, as does a band of a single bin or of bins on one line through 0, whose determinant is 0. A band that no bin passes is 0. The array is zeroed with no result when no band has a determinant above 0
@@ -177,7 +177,7 @@ extern "C"
     /** \brief Extract centroids of the spectral mel subbands
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing the spectrum of an audio vector: N/2 amplitudes followed by N/2 frequencies, the array pointed to by *result from xtract_magnitude_spectrum(), so that element k is bin k as the filterbank expects
+     * \param *data: a pointer to the first element in an array of doubles representing the spectrum of an audio vector: N/2 amplitudes followed by N/2 frequencies, the array pointed to by *result from xtract_magnitude_spectrum() given the *result of xtract_spectrum() itself, so that element k is bin k as the filterbank expects
      * \param N: the size of the array pointed to by *data, at least 2 and even, and equal to the N the filterbank was built for
      * \param *argv: a pointer to an xtract_filterbank from xtract_init_mfcc() or xtract_init_filterbank(), built for the size of the transform that produced the spectrum
      * \param *result: a pointer to an array of n_filters doubles containing the spectral band centroids, in the unit of the frequencies: for each filter, the mean of the frequencies weighted by the filter's gains times the amplitudes, or 0 for a filter that passes no amplitude. With magnitudes this is the centroid of Paliwal (1997) on the power spectrum raised to 0.5, and with powers raised to 1
@@ -405,7 +405,7 @@ extern "C"
     /** \brief Extract the constant-Q spectrum of a complex spectrum: the magnitude in each band of a kernel from xtract_init_cqt(), followed by the band centre frequencies
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a complex spectrum, the *result of xtract_spectrum(): the first N/2 elements are the real parts of the bins from DC upward and the next N/2 their imaginary parts
+     * \param *data: a complex spectrum, the *result of xtract_spectrum() itself, which has no Nyquist bin: the first N/2 elements are the real parts of the bins from DC upward and the next N/2 their imaginary parts
      * \param N: the number of array elements to be considered, at least 2 and even, and equal to the N the kernel was built for
      * \param *argv: a pointer to an xtract_cqt_kernel from xtract_init_cqt()
      * \param *result: a pointer to an array of twice the kernel's n_bins doubles: the n_bins band magnitudes, on the scale of the magnitudes of the bins, followed by the band centre frequencies in Hz. This is the layout of the *result of xtract_magnitude_spectrum(), so it can be passed on to xtract_chroma(), xtract_spectral_contrast() and the other functions that take a spectrum with its frequencies
