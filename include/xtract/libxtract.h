@@ -201,7 +201,8 @@ extern "C"
         XTRACT_BARK_COEFFS,
         XTRACT_SUBFRAMES,
         XTRACT_NO_DATA,
-        /* N/2 real parts and N/2 imaginary parts, as xtract_spectrum() gives */
+        /* N/2 real parts and N/2 imaginary parts, as xtract_spectrum() and
+         * xtract_spectrum_with_nyquist() give */
         XTRACT_SPECTRAL_COMPLEX,
         /* 12 pitch class values from C to B */
         XTRACT_CHROMA_COEFFS,

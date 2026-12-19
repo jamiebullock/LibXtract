@@ -1725,7 +1725,7 @@
         {"quantity": "magnitude_bins_from_one", "part": "first_half_from_one"}
       ],
       "relation": "bin_spacing > 0.0",
-      "input": {"format": "spectral_complex", "unit": "any", "accepts": ["spectrum"], "length": "N >= 2 && N % 2 == 0"},
+      "input": {"format": "spectral_complex", "unit": "any", "accepts": ["spectrum", "spectrum_with_nyquist"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [
         {"name": "bin_spacing", "kind": "property", "property": "bin_spacing", "unit": "hertz", "min": 0}
@@ -1744,7 +1744,7 @@
         {"quantity": "power_bins", "part": "first_half"}
       ],
       "relation": "bin_spacing > 0.0",
-      "input": {"format": "spectral_complex", "unit": "any", "accepts": ["spectrum"], "length": "N >= 2 && N % 2 == 0"},
+      "input": {"format": "spectral_complex", "unit": "any", "accepts": ["spectrum", "spectrum_with_nyquist"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [
         {"name": "bin_spacing", "kind": "property", "property": "bin_spacing", "unit": "hertz", "min": 0}
@@ -1762,7 +1762,7 @@
         {"quantity": "bins", "part": "first_half"}
       ],
       "relation": "bin_spacing > 0.0",
-      "input": {"format": "spectral_complex", "unit": "any", "accepts": ["spectrum"], "length": "N >= 2 && N % 2 == 0"},
+      "input": {"format": "spectral_complex", "unit": "any", "accepts": ["spectrum", "spectrum_with_nyquist"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [
         {"name": "bin_spacing", "kind": "property", "property": "bin_spacing", "unit": "hertz", "min": 0}
@@ -1776,7 +1776,7 @@
       "description": "Extract the phase spectrum from a complex spectrum",
       "definition": "r_m = \\operatorname{atan2}(b_m, a_m) \\in [-\\pi, \\pi], \\; \\operatorname{atan2}(0, 0) = 0, \\quad r_{M+m} = m \\Delta f, \\quad a_m = x_m, \\; b_m = x_{M+m}, \\quad M = N/2",
       "validation_level": 3,
-      "input": {"format": "spectral_complex", "unit": "any", "accepts": ["spectrum"], "length": "N >= 2 && N % 2 == 0"},
+      "input": {"format": "spectral_complex", "unit": "any", "accepts": ["spectrum", "spectrum_with_nyquist"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [
         {"name": "bin_spacing", "kind": "property", "property": "bin_spacing", "unit": "hertz", "min": 0}
@@ -1822,6 +1822,19 @@
       "arguments": [],
       "invariance": {"offset": "unchanged", "sign": "negated", "reversal": "negated"},
       "result": {"kind": "scalar", "unit": "any"}
+    },
+    {
+      "name": "spectrum_with_nyquist",
+      "title": "Spectrum With the Nyquist Bin",
+      "description": "Extract the complex spectrum that holds the Nyquist bin from a complex spectrum and the Nyquist coefficient",
+      "definition": "r_m = x_m, \\; r_{M+1+m} = x_{M+m}, \\quad m = 0, \\ldots, M-1, \\quad r_M = c, \\; r_{2M+1} = 0, \\quad M = N/2, \\quad c \\text{ the Nyquist coefficient given in argv}",
+      "validation_level": 3,
+      "input": {"format": "spectral_complex", "unit": "any", "accepts": ["spectrum"], "length": "N >= 2 && N % 2 == 0"},
+      "argument_type": "float",
+      "arguments": [
+        {"name": "nyquist_coefficient", "kind": "result", "accepts": "nyquist_coefficient", "of": "source", "unit": "any"}
+      ],
+      "result": {"kind": "vector", "format": "spectral_complex", "unit": "any", "length": "N + 2"}
     }
   ]
 }

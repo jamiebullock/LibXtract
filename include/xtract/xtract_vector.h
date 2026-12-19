@@ -32,16 +32,28 @@ extern "C"
      * \param *argv: NULL. The kind of spectrum is the choice of the function that takes the complex spectrum: xtract_magnitude_spectrum(), xtract_power_spectrum(), xtract_log_spectrum() or xtract_phase_spectrum()
      * \param *result: a pointer to an array of N doubles: the real parts of the N/2 bins and then their imaginary parts. Bin m is from DC at m = 0 to the bin below the Nyquist bin, and its frequency is m * samplerate / N. The phase of a bin is in the convention where a cosine centred on it has phase 0 and a sine -pi/2, on every platform, and the imaginary part of the DC bin is 0
      *
-     * The magnitude of a bin is that of the transform divided by N, so that for data from -1 to 1 it is from 0 to 1. xtract_magnitude_spectrum(), xtract_power_spectrum(), xtract_log_spectrum() and xtract_phase_spectrum() take this array, and the transform is computed once whichever of them a caller needs.
+     * The magnitude of a bin is that of the transform divided by N, so that for data from -1 to 1 it is from 0 to 1. xtract_magnitude_spectrum(), xtract_power_spectrum(), xtract_log_spectrum() and xtract_phase_spectrum() take this array, and the transform is computed once whichever of them a caller needs. xtract_nyquist_coefficient() gives the Nyquist bin, and xtract_spectrum_with_nyquist() puts it after the bins of this array.
      */
     int xtract_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the magnitude spectrum from a complex spectrum
+    /** \brief Extract the complex spectrum that holds the Nyquist bin: the bins of a complex spectrum, then the Nyquist bin
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of N doubles representing a complex spectrum, as the *result of xtract_spectrum() gives it
      * \param N: the number of elements of the complex spectrum, at least 2 and even
-     * \param *argv: a pointer to a double representing the bin spacing in Hz, the sample rate divided by the transform size N, finite and above 0
+     * \param *argv: a pointer to a double representing the Nyquist coefficient of the vector that the spectrum is of, as xtract_nyquist_coefficient() gives it for the array that xtract_spectrum() was given
+     * \param *result: a pointer to an array of N + 2 doubles: the real parts of N/2 + 1 bins and then their imaginary parts. The first N/2 bins are those of *data. The last is the Nyquist bin, at half the sample rate: its real part is the coefficient and its imaginary part is 0
+     *
+     * xtract_magnitude_spectrum(), xtract_power_spectrum(), xtract_log_spectrum() and xtract_phase_spectrum() take this array of N + 2 doubles with the bin spacing of the spectrum it was made from, and the last coefficient each gives is that of the Nyquist bin.
+     */
+    int xtract_spectrum_with_nyquist(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+
+    /** \brief Extract the magnitude spectrum from a complex spectrum
+     *
+     * \param *ctx: a pointer to a context, or NULL
+     * \param *data: a pointer to the first element in an array of N doubles representing a complex spectrum, as the *result of xtract_spectrum() or of xtract_spectrum_with_nyquist() gives it
+     * \param N: the number of elements of the complex spectrum, at least 2 and even
+     * \param *argv: a pointer to a double representing the bin spacing in Hz, the sample rate divided by the size of the transform the spectrum is of, finite and above 0
      * \param *result: a pointer to an array of N doubles: the magnitudes of the N/2 bins, then the frequency of each, bin m at m times the bin spacing
      */
     int xtract_magnitude_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
@@ -49,9 +61,9 @@ extern "C"
     /** \brief Extract the power spectrum from a complex spectrum
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of N doubles representing a complex spectrum, as the *result of xtract_spectrum() gives it
+     * \param *data: a pointer to the first element in an array of N doubles representing a complex spectrum, as the *result of xtract_spectrum() or of xtract_spectrum_with_nyquist() gives it
      * \param N: the number of elements of the complex spectrum, at least 2 and even
-     * \param *argv: a pointer to a double representing the bin spacing in Hz, the sample rate divided by the transform size N, finite and above 0
+     * \param *argv: a pointer to a double representing the bin spacing in Hz, the sample rate divided by the size of the transform the spectrum is of, finite and above 0
      * \param *result: a pointer to an array of N doubles: the squared magnitudes of the N/2 bins, then the frequency of each, bin m at m times the bin spacing
      */
     int xtract_power_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
@@ -59,9 +71,9 @@ extern "C"
     /** \brief Extract the log spectrum from a complex spectrum
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of N doubles representing a complex spectrum, as the *result of xtract_spectrum() gives it
+     * \param *data: a pointer to the first element in an array of N doubles representing a complex spectrum, as the *result of xtract_spectrum() or of xtract_spectrum_with_nyquist() gives it
      * \param N: the number of elements of the complex spectrum, at least 2 and even
-     * \param *argv: a pointer to a double representing the bin spacing in Hz, the sample rate divided by the transform size N, finite and above 0
+     * \param *argv: a pointer to a double representing the bin spacing in Hz, the sample rate divided by the size of the transform the spectrum is of, finite and above 0
      * \param *result: a pointer to an array of N doubles: the log coefficients of the N/2 bins, then the frequency of each, bin m at m times the bin spacing
      *
      * A log coefficient is the natural logarithm of the magnitude of the bin on a scale where a magnitude of 1 gives 1 and a magnitude of DBL_EPSILON or less gives 0. It is never below 0, and is above 1 only for a magnitude above 1.
@@ -71,9 +83,9 @@ extern "C"
     /** \brief Extract the phase spectrum from a complex spectrum
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of N doubles representing a complex spectrum, as the *result of xtract_spectrum() gives it
+     * \param *data: a pointer to the first element in an array of N doubles representing a complex spectrum, as the *result of xtract_spectrum() or of xtract_spectrum_with_nyquist() gives it
      * \param N: the number of elements of the complex spectrum, at least 2 and even
-     * \param *argv: a pointer to a double representing the bin spacing in Hz, the sample rate divided by the transform size N, finite and above 0
+     * \param *argv: a pointer to a double representing the bin spacing in Hz, the sample rate divided by the size of the transform the spectrum is of, finite and above 0
      * \param *result: a pointer to an array of N doubles: the phases of the N/2 bins in radians, from -pi to pi, then the frequency of each, bin m at m times the bin spacing
      */
     int xtract_phase_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
@@ -216,7 +228,7 @@ extern "C"
     /** \brief Extract Bark band coefficients: the sum of the spectral coefficients in each Bark band, which is the energy of the band when the coefficients are the power of each bin (Peeters 2004, section 2.4.3)
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles representing the power of each bin of a spectrum (e.g. the first half of the array pointed to by *result from xtract_power_spectrum()), element k being bin k as the band limits expect. Given magnitudes, each coefficient is the sum of the magnitudes in its band
-     * \param N: the number of coefficients, half the transform size the band limits were initialised with, at least 1
+     * \param N: the number of coefficients, at least 1: half the size of the transform the band limits were made for, or one more when the spectrum holds the Nyquist bin, which the last band then takes
      * \param *argv: a pointer to an array of XTRACT_BARK_BANDS ptrdiff_t representing the limits of each bark band, obtained by calling xtract_init_bark() with the transform size; each limit must be at least 0 and no lower than the one before it
      * \param *result: a pointer to an array of XTRACT_BARK_BANDS doubles containing the resultant bark coefficients, the sum of the coefficients in each band
      *
@@ -229,7 +241,7 @@ extern "C"
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to an array of size N containing N magnitude, power or log coefficients: the first half of the array pointed to by *result from xtract_magnitude_spectrum(), so that coefficient n is bin n and the reported frequencies follow that layout
      * \param N: the size of the input array, at least 1 (note: it is assumed that enough memory has been allocated for an output array twice the size)
-     * \param *argv: a pointer to an array of doubles, the first representing the bin spacing in Hz, the sample rate divided by the transform length (twice N for the first half of an xtract_magnitude_spectrum() output), finite and above 0, the second representing the peak threshold as a percentage of the largest coefficient from bin 1, from 0 to 100
+     * \param *argv: a pointer to an array of doubles, the first representing the bin spacing in Hz, the sample rate divided by the size of the transform the spectrum is of, finite and above 0, the second representing the peak threshold as a percentage of the largest coefficient from bin 1, from 0 to 100
      * \param *result: a pointer to an array of size N * 2 containing N magnitude, power or log coefficients and N bin frequencies. A peak is an element from bin 1 to N - 2 above both its neighbours and at least the threshold; its amplitude and frequency are those of the vertex of the parabola through it and its neighbours (Smith and Serra 1987). Every other element is empty: its coefficient is 0 and its frequency is XTRACT_EMPTY_FREQUENCY
      *
      */

@@ -147,6 +147,7 @@ int (*xtract[])(xtract_context *, const double *, const ptrdiff_t, const void *,
         xtract_log,
         xtract_normalised_cross_correlation,
         xtract_nyquist_coefficient,
+        xtract_spectrum_with_nyquist,
 };
 
 static const char *const values_0[] = {"equal_gain", "equal_area"};
@@ -403,6 +404,16 @@ static const xtract_provider_t providers_cooccurrence_matrix[] = {
 };
 static const xtract_quantity_t quantity_cooccurrence_matrix = {"cooccurrence_matrix", XTRACT_FALSE, XTRACT_SQUARE_MATRIX, 1, providers_cooccurrence_matrix};
 
+static const xtract_provider_t providers_spectrum_with_nyquist[] = {
+    {XTRACT_SPECTRUM_WITH_NYQUIST, XTRACT_PART_WHOLE, NULL},
+};
+static const xtract_quantity_t quantity_spectrum_with_nyquist = {"spectrum_with_nyquist", XTRACT_FALSE, XTRACT_SPECTRAL_COMPLEX, 1, providers_spectrum_with_nyquist};
+
+static const xtract_provider_t providers_nyquist_coefficient[] = {
+    {XTRACT_NYQUIST_COEFFICIENT, XTRACT_PART_WHOLE, NULL},
+};
+static const xtract_quantity_t quantity_nyquist_coefficient = {"nyquist_coefficient", XTRACT_TRUE, XTRACT_ARBITRARY_SERIES, 1, providers_nyquist_coefficient};
+
 static const xtract_quantity_t *const accepted_spectral_variance[] = {&quantity_magnitude_spectrum, &quantity_power_spectrum};
 static const xtract_quantity_t *const accepted_spectral_skewness[] = {&quantity_magnitude_spectrum, &quantity_power_spectrum};
 static const xtract_quantity_t *const accepted_spectral_kurtosis[] = {&quantity_power_spectrum};
@@ -455,11 +466,12 @@ static const xtract_quantity_t *const accepted_cooccurrence_contrast[] = {&quant
 static const xtract_quantity_t *const accepted_cooccurrence_correlation[] = {&quantity_cooccurrence_matrix};
 static const xtract_quantity_t *const accepted_angular_second_moment[] = {&quantity_cooccurrence_matrix};
 static const xtract_quantity_t *const accepted_inverse_difference_moment[] = {&quantity_cooccurrence_matrix};
-static const xtract_quantity_t *const accepted_magnitude_spectrum[] = {&quantity_spectrum};
-static const xtract_quantity_t *const accepted_power_spectrum[] = {&quantity_spectrum};
-static const xtract_quantity_t *const accepted_log_spectrum[] = {&quantity_spectrum};
-static const xtract_quantity_t *const accepted_phase_spectrum[] = {&quantity_spectrum};
+static const xtract_quantity_t *const accepted_magnitude_spectrum[] = {&quantity_spectrum, &quantity_spectrum_with_nyquist};
+static const xtract_quantity_t *const accepted_power_spectrum[] = {&quantity_spectrum, &quantity_spectrum_with_nyquist};
+static const xtract_quantity_t *const accepted_log_spectrum[] = {&quantity_spectrum, &quantity_spectrum_with_nyquist};
+static const xtract_quantity_t *const accepted_phase_spectrum[] = {&quantity_spectrum, &quantity_spectrum_with_nyquist};
 static const xtract_quantity_t *const accepted_log[] = {&quantity_magnitude_bins_from_one};
+static const xtract_quantity_t *const accepted_spectrum_with_nyquist[] = {&quantity_spectrum};
 
 static const xtract_argument_descriptor_t arguments_standard_deviation[] = {
     {.name = "variance", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY_SQUARED, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_variance},
@@ -1192,6 +1204,10 @@ static const xtract_source_t sources_log[] = {
 };
 static const xtract_argument_descriptor_t arguments_log[] = {
     {.name = "lambda", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 1},
+};
+
+static const xtract_argument_descriptor_t arguments_spectrum_with_nyquist[] = {
+    {.name = "nyquist_coefficient", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_nyquist_coefficient, .subject = XTRACT_SUBJECT_SOURCE},
 };
 
 const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
@@ -3278,7 +3294,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .sources = NULL,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_SPECTRAL_COMPLEX, XTRACT_UNIT_ANY, 1, accepted_magnitude_spectrum, 1, "N >= 2 && N % 2 == 0"},
+        .data = {XTRACT_SPECTRAL_COMPLEX, XTRACT_UNIT_ANY, 2, accepted_magnitude_spectrum, 1, "N >= 2 && N % 2 == 0"},
         .argc = 1,
         .argv = arguments_magnitude_spectrum,
         .relation = "bin_spacing > 0.0",
@@ -3295,7 +3311,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .sources = NULL,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_SPECTRAL_COMPLEX, XTRACT_UNIT_ANY, 1, accepted_power_spectrum, 1, "N >= 2 && N % 2 == 0"},
+        .data = {XTRACT_SPECTRAL_COMPLEX, XTRACT_UNIT_ANY, 2, accepted_power_spectrum, 1, "N >= 2 && N % 2 == 0"},
         .argc = 1,
         .argv = arguments_power_spectrum,
         .relation = "bin_spacing > 0.0",
@@ -3312,7 +3328,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .sources = NULL,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_SPECTRAL_COMPLEX, XTRACT_UNIT_ANY, 1, accepted_log_spectrum, 1, "N >= 2 && N % 2 == 0"},
+        .data = {XTRACT_SPECTRAL_COMPLEX, XTRACT_UNIT_ANY, 2, accepted_log_spectrum, 1, "N >= 2 && N % 2 == 0"},
         .argc = 1,
         .argv = arguments_log_spectrum,
         .relation = "bin_spacing > 0.0",
@@ -3329,7 +3345,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .sources = NULL,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_SPECTRAL_COMPLEX, XTRACT_UNIT_ANY, 1, accepted_phase_spectrum, 1, "N >= 2 && N % 2 == 0"},
+        .data = {XTRACT_SPECTRAL_COMPLEX, XTRACT_UNIT_ANY, 2, accepted_phase_spectrum, 1, "N >= 2 && N % 2 == 0"},
         .argc = 1,
         .argv = arguments_phase_spectrum,
         .relation = "bin_spacing > 0.0",
@@ -3387,6 +3403,23 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .is_scalar = XTRACT_TRUE,
         .is_delta = XTRACT_FALSE,
         .result = {.scalar = {XTRACT_UNBOUNDED_MIN, XTRACT_UNBOUNDED_MAX, XTRACT_UNIT_ANY}},
+    },
+    [XTRACT_SPECTRUM_WITH_NYQUIST] = {
+        .id = XTRACT_SPECTRUM_WITH_NYQUIST,
+        .name = "spectrum_with_nyquist",
+        .title = "Spectrum With the Nyquist Bin",
+        .description = "Extract the complex spectrum that holds the Nyquist bin from a complex spectrum and the Nyquist coefficient",
+        .source_count = 0,
+        .sources = NULL,
+        .validation_level = 3,
+        .tags = 0,
+        .data = {XTRACT_SPECTRAL_COMPLEX, XTRACT_UNIT_ANY, 1, accepted_spectrum_with_nyquist, 1, "N >= 2 && N % 2 == 0"},
+        .argc = 1,
+        .argv = arguments_spectrum_with_nyquist,
+        .relation = NULL,
+        .is_scalar = XTRACT_FALSE,
+        .is_delta = XTRACT_FALSE,
+        .result = {.vector = {XTRACT_SPECTRAL_COMPLEX, XTRACT_UNIT_ANY, "N + 2"}},
     },
 };
 
@@ -3656,6 +3689,8 @@ int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *
         return (n >= 4LL && n % 2LL == 0LL) != 0;
     case XTRACT_NYQUIST_COEFFICIENT:
         return (n >= 2LL && n % 2LL == 0LL) != 0;
+    case XTRACT_SPECTRUM_WITH_NYQUIST:
+        return (n >= 2LL && n % 2LL == 0LL) != 0;
     default:
         return 0;
     }
@@ -3908,6 +3943,9 @@ ptrdiff_t xtract_result_length(const int feature, const ptrdiff_t N, const void 
         break;
     case XTRACT_NORMALISED_CROSS_CORRELATION:
         length = n - 1LL;
+        break;
+    case XTRACT_SPECTRUM_WITH_NYQUIST:
+        length = n + 2LL;
         break;
     default:
         length = 1;
