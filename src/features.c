@@ -267,7 +267,7 @@ static const xtract_provider_t providers_harmonic_spectrum[] = {
 static const xtract_quantity_t quantity_harmonic_spectrum = {"harmonic_spectrum", XTRACT_FALSE, XTRACT_SPECTRAL, 1, providers_harmonic_spectrum};
 
 static const xtract_provider_t providers_bark_energies[] = {
-    {XTRACT_BARK_COEFFICIENTS, XTRACT_PART_WHOLE, &quantity_power_bins},
+    {XTRACT_BARK_COEFFICIENTS, XTRACT_PART_WHOLE, NULL},
 };
 static const xtract_quantity_t quantity_bark_energies = {"bark_energies", XTRACT_FALSE, XTRACT_BARK_COEFFS, 1, providers_bark_energies};
 
@@ -423,7 +423,7 @@ static const xtract_quantity_t *const accepted_hps[] = {&quantity_magnitude_spec
 static const xtract_quantity_t *const accepted_lnorm[] = {&quantity_difference_vector};
 static const xtract_quantity_t *const accepted_flux[] = {&quantity_magnitude_bins_from_one, &quantity_log_bins_from_one};
 static const xtract_quantity_t *const accepted_difference_vector[] = {&quantity_bins};
-static const xtract_quantity_t *const accepted_bark_coefficients[] = {&quantity_bins};
+static const xtract_quantity_t *const accepted_bark_coefficients[] = {&quantity_power_bins};
 static const xtract_quantity_t *const accepted_peak_spectrum[] = {&quantity_bins};
 static const xtract_quantity_t *const accepted_mfcc[] = {&quantity_power_bins};
 static const xtract_quantity_t *const accepted_harmonic_spectrum[] = {&quantity_magnitude_spectrum};
@@ -728,9 +728,11 @@ static const xtract_source_t sources_amdf[] = {
 };
 static const char *const authors_bark_coefficients_0[] = {"Zwicker"};
 static const char *const authors_bark_coefficients_1[] = {"Smith", "Abel"};
+static const char *const authors_bark_coefficients_2[] = {"Peeters"};
 static const xtract_source_t sources_bark_coefficients[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_bark_coefficients_0, 1961, "Subdivision of the audible frequency range into critical bands (Frequenzgruppen)", "Journal of the Acoustical Society of America 33(2)", "table I", "doi:10.1121/1.1908630"},
     {XTRACT_SOURCE_FORMULATION, 2, authors_bark_coefficients_1, 1999, "Bark and ERB bilinear transforms", "IEEE Transactions on Speech and Audio Processing 7(6)", "section II, page 699", "doi:10.1109/89.799695"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_bark_coefficients_2, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 2.4.3", NULL},
 };
 static const xtract_argument_descriptor_t arguments_bark_coefficients[] = {
     {.name = "band_limits", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_INTARRAY, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder = &builder_init_bark},
@@ -2012,8 +2014,8 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .id = XTRACT_BARK_COEFFICIENTS,
         .name = "bark_coefficients",
         .title = "Bark Coefficients",
-        .description = "Extract bark coefficients from a spectrum",
-        .source_count = 2,
+        .description = "Extract the energy of each Bark band from a power spectrum",
+        .source_count = 3,
         .sources = sources_bark_coefficients,
         .validation_level = 3,
         .tags = XTRACT_TAG_SOUND,
