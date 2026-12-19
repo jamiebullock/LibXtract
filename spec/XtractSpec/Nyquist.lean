@@ -4,9 +4,10 @@
  - SPDX-License-Identifier: Zlib
  -/
 import XtractSpec.Fourier
+import XtractSpec.SpectralMoments
 
 /-!
-# The Nyquist coefficient of a series
+# The Nyquist coefficient of a series and the spectrum that holds it
 
 The definition in `src/features.json` of `nyquist_coefficient`: the sum of
 the values with alternating signs, the first taken as it is, over their
@@ -20,6 +21,14 @@ of that bin is zero.
 
 The library refuses an odd count and a count below 2. The coefficient of no
 values is zero here, since Lean's division by zero is zero.
+
+`spectrumWithNyquist` is the definition of `spectrum_with_nyquist`: the real
+parts of the bins of a complex spectrum, the coefficient, the imaginary
+parts of the bins, then zero. `bins_spectrumWithNyquist` says that its bins
+are those of the spectrum and then one whose real part is the coefficient and
+whose imaginary part is zero, and `spectrumWithNyquist_spectrum` that, made
+from the spectrum and the Nyquist coefficient of an even count `N` of values,
+it holds every bin of their transform from bin 0 to bin `N / 2`.
 -/
 
 namespace XtractSpec
@@ -167,5 +176,74 @@ theorem binImaginary_half (xs : List ℝ) (h : Even xs.length) :
     unfold binImaginary
     rw [half, hm, vanishes]
     simp
+
+/-!
+## The spectrum that holds the Nyquist bin
+-/
+
+/-- The first half of the values, the coefficient, the second half of the values, then zero. -/
+def spectrumWithNyquist {α : Type*} [Zero α] (xs : List α) (c : α) : List α :=
+  xs.take (xs.length / 2) ++ c :: (xs.drop (xs.length / 2) ++ [0])
+
+theorem spectrumWithNyquist_map {α β : Type*} [Zero α] [Zero β] (f : α → β) (zero : f 0 = 0)
+    (xs : List α) (c : α) :
+    spectrumWithNyquist (xs.map f) (f c) = (spectrumWithNyquist xs c).map f := by
+  simp [spectrumWithNyquist, List.map_take, List.map_drop, zero]
+
+theorem spectrumWithNyquist_cast (xs : List ℚ) (c : ℚ) :
+    spectrumWithNyquist (xs.map (↑) : List ℝ) (c : ℝ) = (spectrumWithNyquist xs c).map (↑) :=
+  spectrumWithNyquist_map _ Rat.cast_zero xs c
+
+/-- `level`: unit, for the spectrum and the coefficient at one level. -/
+theorem spectrumWithNyquist_level (xs : List ℝ) (c level : ℝ) :
+    spectrumWithNyquist (xs.map (level * ·)) (level * c) =
+      (spectrumWithNyquist xs c).map (level * ·) :=
+  spectrumWithNyquist_map _ (mul_zero level) xs c
+
+/-- The result for the spectrum and the coefficient of the negated values is negated. -/
+theorem spectrumWithNyquist_neg (xs : List ℝ) (c : ℝ) :
+    spectrumWithNyquist (xs.map (-·)) (-c) = (spectrumWithNyquist xs c).map (-·) :=
+  spectrumWithNyquist_map _ neg_zero xs c
+
+theorem length_spectrumWithNyquist {α : Type*} [Zero α] (xs : List α) (c : α) :
+    (spectrumWithNyquist xs c).length = xs.length + 2 := by
+  simp only [spectrumWithNyquist, List.length_append, List.length_cons, List.length_take,
+    List.length_drop, List.length_nil]
+  omega
+
+/-- The bins of the result are the bins of the spectrum, then the Nyquist bin. -/
+theorem bins_spectrumWithNyquist {α : Type*} [Zero α] (xs : List α) (c : α)
+    (h : Even xs.length) : bins (spectrumWithNyquist xs c) = bins xs ++ [(c, 0)] := by
+  obtain ⟨m, hm⟩ := h
+  have half : xs.length / 2 = m := by omega
+  have taken : (xs.take m).length = m := by
+    rw [List.length_take]
+    omega
+  have dropped : (xs.drop m).length = m := by
+    rw [List.length_drop]
+    omega
+  have split : xs.take m ++ c :: (xs.drop m ++ [0]) = (xs.take m ++ [c]) ++ (xs.drop m ++ [0]) := by
+    simp
+  unfold spectrumWithNyquist
+  rw [half, split, bins_append (by simp [taken, dropped]),
+    List.zip_append (by rw [taken, dropped])]
+  simp [bins, half]
+
+/-- Made from the spectrum and the Nyquist coefficient of an even count of values, the result is
+the real part of each bin of their transform up to the bin at half the count, then the imaginary
+part of each. -/
+theorem spectrumWithNyquist_spectrum (xs : List ℝ) (h : Even xs.length) :
+    spectrumWithNyquist (spectrum xs) (nyquistCoefficient xs) =
+      (List.range (xs.length / 2 + 1)).map (binReal xs) ++
+        (List.range (xs.length / 2 + 1)).map (binImaginary xs) := by
+  have half : (spectrum xs).length / 2 = xs.length / 2 := by
+    simp only [spectrum, List.length_append, List.length_map, List.length_range]
+    omega
+  unfold spectrumWithNyquist
+  rw [half, List.range_succ, List.map_append, List.map_append, List.map_singleton,
+    List.map_singleton, ← nyquistCoefficient_eq_binReal xs h, binImaginary_half xs h]
+  unfold spectrum
+  rw [List.take_left' (by simp), List.drop_left' (by simp)]
+  simp
 
 end XtractSpec

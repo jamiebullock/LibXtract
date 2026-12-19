@@ -1672,6 +1672,183 @@ UTEST(vector, phase_spectrum_reads_0_at_a_cosine_bin_and_minus_a_quarter_turn_at
     }
 }
 
+UTEST(spectrum_with_nyquist, puts_the_coefficient_after_the_real_parts_and_zero_after_the_imaginary_parts)
+{
+    static const double expected[8] = {1.0, 2.0, 3.0, -7.5, 4.0, 5.0, 6.0, 0.0};
+    const double data[6] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
+    const double coefficient = -7.5;
+    double result[9];
+    int n;
+
+    for (n = 0; n < 9; n++)
+        result[n] = 12345.0;
+    ASSERT_EQ(xtract_spectrum_with_nyquist(NULL, data, 6, &coefficient, result), XTRACT_SUCCESS);
+    for (n = 0; n < 8; n++)
+        ASSERT_EQ(result[n], expected[n]);
+    ASSERT_FALSE(signbit(result[7]));
+    ASSERT_EQ(result[8], 12345.0);
+}
+
+UTEST(spectrum_with_nyquist, of_one_bin_has_two)
+{
+    const double data[2] = {0.25, -0.5};
+    const double coefficient = 0.75;
+    double result[4] = {12345.0, 12345.0, 12345.0, 12345.0};
+
+    ASSERT_EQ(xtract_spectrum_with_nyquist(NULL, data, 2, &coefficient, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 0.25);
+    ASSERT_EQ(result[1], 0.75);
+    ASSERT_EQ(result[2], -0.5);
+    ASSERT_EQ(result[3], 0.0);
+}
+
+UTEST(spectrum_with_nyquist, takes_a_coefficient_that_is_not_finite_as_it_is)
+{
+    const double data[4] = {1.0, 2.0, 3.0, 4.0};
+    const double coefficient = NAN;
+    double result[6] = {0};
+
+    ASSERT_EQ(xtract_spectrum_with_nyquist(NULL, data, 4, &coefficient, result), XTRACT_SUCCESS);
+    ASSERT_TRUE(isnan(result[2]));
+    ASSERT_EQ(result[1], 2.0);
+    ASSERT_EQ(result[3], 3.0);
+    ASSERT_EQ(result[5], 0.0);
+}
+
+UTEST(spectrum_with_nyquist, rejects_a_missing_coefficient_and_an_odd_or_short_spectrum_and_writes_nothing)
+{
+    static const ptrdiff_t refused[5] = {5, 1, 0, -2, PTRDIFF_MIN};
+    const double data[6] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
+    const double coefficient = -7.5;
+    double result[8];
+    int i, n;
+
+    for (n = 0; n < 8; n++)
+        result[n] = 12345.0;
+    ASSERT_EQ(xtract_spectrum_with_nyquist(NULL, data, 6, NULL, result), XTRACT_ARGUMENT_ERROR);
+    for (i = 0; i < 5; i++)
+        ASSERT_EQ(xtract_spectrum_with_nyquist(NULL, data, refused[i], &coefficient, result), XTRACT_ARGUMENT_ERROR);
+    for (n = 0; n < 8; n++)
+        ASSERT_EQ(result[n], 12345.0);
+    ASSERT_EQ(xtract_spectrum_with_nyquist(NULL, data, 2, &coefficient, result), XTRACT_SUCCESS);
+}
+
+/* Gives the spectrum that feature derives from the complex spectrum of the
+ * signal times sign with its Nyquist bin: SPEC_M + 1 coefficients, then
+ * their frequencies. The result is filled with a sentinel first, and the
+ * status of the first call that fails is returned. */
+static int spec_run_with_nyquist(const int feature, const double sign, double *result)
+{
+    double data[SPEC_N];
+    double complex_spectrum[SPEC_N];
+    double with_nyquist[SPEC_N + 2];
+    double coefficient = 0.0;
+    xtract_context *ctx = xtract_context_new(SPEC_N);
+    int n, rv;
+
+    spec_signal(data);
+    for (n = 0; n < SPEC_N; n++)
+        data[n] *= sign;
+    for (n = 0; n < SPEC_N + 2; n++)
+        result[n] = 12345.0;
+    rv = xtract_spectrum(ctx, data, SPEC_N, NULL, complex_spectrum);
+    xtract_context_delete(ctx);
+    if (rv == XTRACT_SUCCESS)
+        rv = xtract_nyquist_coefficient(NULL, data, SPEC_N, NULL, &coefficient);
+    if (rv == XTRACT_SUCCESS)
+        rv = xtract_spectrum_with_nyquist(NULL, complex_spectrum, SPEC_N, &coefficient, with_nyquist);
+    if (rv == XTRACT_SUCCESS)
+        rv = xtract[feature](NULL, with_nyquist, SPEC_N + 2, &SPEC_Q, result);
+
+    return rv;
+}
+
+UTEST(spectrum_with_nyquist, its_magnitude_and_power_match_the_dft_from_dc_to_the_nyquist_bin)
+{
+    double result[SPEC_N + 2];
+    int m;
+
+    ASSERT_EQ(spec_run_with_nyquist(XTRACT_MAGNITUDE_SPECTRUM, 1.0, result), XTRACT_SUCCESS);
+    for (m = 0; m <= SPEC_M; m++)
+    {
+        CHECK_NEAR(result[m], m == SPEC_M ? SPEC_NYQ : spec_bin_magnitude(m), 1e-12);
+        CHECK_NEAR(result[SPEC_M + 1 + m], m * SPEC_Q, 1e-9);
+    }
+    ASSERT_EQ(spec_run_with_nyquist(XTRACT_POWER_SPECTRUM, 1.0, result), XTRACT_SUCCESS);
+    for (m = 0; m <= SPEC_M; m++)
+    {
+        const double mag = m == SPEC_M ? SPEC_NYQ : spec_bin_magnitude(m);
+
+        CHECK_NEAR(result[m], mag * mag, 1e-12);
+        CHECK_NEAR(result[SPEC_M + 1 + m], m * SPEC_Q, 1e-9);
+    }
+}
+
+UTEST(spectrum_with_nyquist, the_phase_of_its_nyquist_bin_is_0_for_a_positive_coefficient_and_pi_for_a_negative_one)
+{
+    double result[SPEC_N + 2];
+
+    ASSERT_EQ(spec_run_with_nyquist(XTRACT_PHASE_SPECTRUM, 1.0, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[SPEC_M], 0.0);
+    CHECK_NEAR(result[SPEC_COS_BIN], 0.0, 1e-9);
+    CHECK_NEAR(result[2 * SPEC_M + 1], SPEC_M * SPEC_Q, 1e-9);
+    ASSERT_EQ(spec_run_with_nyquist(XTRACT_PHASE_SPECTRUM, -1.0, result), XTRACT_SUCCESS);
+    CHECK_NEAR(result[SPEC_M], M_PI, 1e-15);
+}
+
+UTEST(spectrum_with_nyquist, the_powers_of_its_bins_give_the_mean_square_of_the_vector)
+{
+    /* Bin 0 and the Nyquist bin hold the whole of their components, and
+     * each bin between holds half of one */
+    double data[SPEC_N];
+    double result[SPEC_N + 2];
+    double mean_square = 0.0, total;
+    int n, m;
+
+    spec_signal(data);
+    for (n = 0; n < SPEC_N; n++)
+        mean_square += data[n] * data[n] / SPEC_N;
+    ASSERT_EQ(spec_run_with_nyquist(XTRACT_POWER_SPECTRUM, 1.0, result), XTRACT_SUCCESS);
+    total = result[0] + result[SPEC_M];
+    for (m = 1; m < SPEC_M; m++)
+        total += 2.0 * result[m];
+    CHECK_REL(total, mean_square, 1e-12);
+}
+
+UTEST(spectrum_with_nyquist, holds_the_transform_of_a_vector_at_every_bin_from_dc_to_the_nyquist_bin)
+{
+    enum
+    {
+        COUNT = 16,
+        HALF = COUNT / 2
+    };
+    double data[COUNT];
+    double complex_spectrum[COUNT];
+    double result[COUNT + 2];
+    double coefficient = 0.0;
+    xtract_context *ctx = xtract_context_new(COUNT);
+    int n, m;
+
+    for (n = 0; n < COUNT; n++)
+        data[n] = sin(0.7 * n) + 0.3 * cos(2.9 * n) - 0.2 + 0.05 * n;
+    ASSERT_EQ(xtract_spectrum(ctx, data, COUNT, NULL, complex_spectrum), XTRACT_SUCCESS);
+    xtract_context_delete(ctx);
+    ASSERT_EQ(xtract_nyquist_coefficient(NULL, data, COUNT, NULL, &coefficient), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_spectrum_with_nyquist(NULL, complex_spectrum, COUNT, &coefficient, result), XTRACT_SUCCESS);
+    for (m = 0; m <= HALF; m++)
+    {
+        double real = 0.0, imaginary = 0.0;
+
+        for (n = 0; n < COUNT; n++)
+        {
+            real += data[n] * cos(2.0 * M_PI * m * n / COUNT) / COUNT;
+            imaginary -= data[n] * sin(2.0 * M_PI * m * n / COUNT) / COUNT;
+        }
+        CHECK_NEAR(result[m], real, 1e-13);
+        CHECK_NEAR(result[HALF + 1 + m], imaginary, 1e-13);
+    }
+}
+
 UTEST(vector, spectrum_of_a_constant_signal_has_its_power_in_bin_0)
 {
     const int N = 8;

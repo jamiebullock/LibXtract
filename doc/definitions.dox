@@ -1434,4 +1434,14 @@ Defined by the library: this definition is the reference.
 
 Validation level 3, certified.
 
+\section definition_spectrum_with_nyquist Spectrum With the Nyquist Bin
+
+xtract_spectrum_with_nyquist()
+
+\f[ r_m = x_m, \; r_{M+1+m} = x_{M+m}, \quad m = 0, \ldots, M-1, \quad r_M = c, \; r_{2M+1} = 0, \quad M = N/2, \quad c \text{ the Nyquist coefficient given in argv} \f]
+
+Defined by the library: this definition is the reference.
+
+Validation level 3, certified.
+
 */

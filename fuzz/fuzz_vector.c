@@ -15,7 +15,8 @@
  * LLVMFuzzerInitialize. The features that need no such setup (DCT,
  * autocorrelation, AMDF, ASDF, LPC, LPCC, the moving-window features,
  * quantise, histogram, the four spectra taken from a complex
- * spectrum, the logarithm and smoothing), and windowing, are called with a
+ * spectrum, the complex spectrum with the Nyquist bin, the logarithm and
+ * smoothing), and windowing, are called with a
  * fuzzer-chosen N from 0 up to it, which includes the lengths each of them
  * rejects. A filterbank feature and xtract_last_n() are called at the one N
  * their object serves or, when a bit of the input is set, at a fuzzer-chosen
@@ -92,6 +93,7 @@ enum
     FZ_POWER_SPECTRUM,
     FZ_LOG_SPECTRUM,
     FZ_PHASE_SPECTRUM,
+    FZ_SPECTRUM_WITH_NYQUIST,
     FZ_LOG,
     FZ_WINDOWED,
     FZ_SMOOTHED,
@@ -159,6 +161,7 @@ static int input_length(int feature, int n, int any_length)
     case FZ_POWER_SPECTRUM:
     case FZ_LOG_SPECTRUM:
     case FZ_PHASE_SPECTRUM:
+    case FZ_SPECTRUM_WITH_NYQUIST:
     case FZ_LOG:
     case FZ_QUANTISE:
     case FZ_HISTOGRAM:
@@ -414,6 +417,12 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
         static const int spectra[4] = {XTRACT_MAGNITUDE_SPECTRUM, XTRACT_POWER_SPECTRUM, XTRACT_LOG_SPECTRUM, XTRACT_PHASE_SPECTRUM};
         double q = fz[0];
         xtract[spectra[feature - FZ_MAGNITUDE_SPECTRUM]](ctx, input, n, maybe_null(null_argv, &q), result);
+        break;
+    }
+    case FZ_SPECTRUM_WITH_NYQUIST:
+    {
+        double coefficient = fz[0];
+        xtract_spectrum_with_nyquist(ctx, input, n, maybe_null(null_argv, &coefficient), result);
         break;
     }
     case FZ_LOG:

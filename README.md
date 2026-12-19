@@ -14,7 +14,7 @@ The library has more than 100 features:
 - **Distribution:** the levels of a vector on a scale of equal steps, and the fraction of its elements at each level
 - **Moving windows:** moving sum, average, variance, standard deviation, maximum and minimum, and the exponentially weighted average and variance
 - **Complexity:** permutation, sample and approximate entropy, Lempel-Ziv complexity, the Petrosian, Katz and Higuchi fractal dimensions, the Hjorth parameters
-- **Spectrum:** magnitude and power spectra, peak and harmonic spectra, and the centroid, spread, flatness, rolloff, slope, contrast and entropy of a spectrum
+- **Spectrum:** magnitude and power spectra with or without the Nyquist bin, peak and harmonic spectra, and the centroid, spread, flatness, rolloff, slope, contrast and entropy of a spectrum
 - **Periodicity and pitch:** autocorrelation, the average magnitude and squared difference functions, a periodicity measure, and fundamental frequency by the AMDF, wavelet, McLeod and harmonic product spectrum methods
 - **Change:** flux and the Kullback-Leibler and Itakura-Saito divergences between successive frames
 - **Several series:** the covariance and correlation matrices of a set of series, their average correlation and the variances of their principal components, and for two series the Pearson correlation coefficient, the cross-correlation with the lag of its peak and the coherence at each frequency

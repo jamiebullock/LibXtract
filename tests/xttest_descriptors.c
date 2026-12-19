@@ -959,6 +959,29 @@ UTEST(descriptors, appended_features_are_fully_described)
     ASSERT_EQ(xtract_descriptor(XTRACT_NYQUIST_COEFFICIENT)->result.scalar.unit, XTRACT_UNIT_ANY);
     ASSERT_EQ(xtract_descriptor(XTRACT_NYQUIST_COEFFICIENT)->result.scalar.min, XTRACT_UNBOUNDED_MIN);
     ASSERT_EQ(xtract_descriptor(XTRACT_NYQUIST_COEFFICIENT)->result.scalar.max, XTRACT_UNBOUNDED_MAX);
+
+    ASSERT_STREQ(xtract_descriptor(XTRACT_SPECTRUM_WITH_NYQUIST)->name, "spectrum_with_nyquist");
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRUM_WITH_NYQUIST)->argc, 1);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRUM_WITH_NYQUIST)->argv[0].type, XTRACT_FLOAT);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRUM_WITH_NYQUIST)->argv[0].kind, XTRACT_ARGUMENT_RESULT);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRUM_WITH_NYQUIST)->argv[0].unit, XTRACT_UNIT_ANY);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRUM_WITH_NYQUIST)->argv[0].min, XTRACT_UNBOUNDED_MIN);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRUM_WITH_NYQUIST)->argv[0].max, XTRACT_UNBOUNDED_MAX);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRUM_WITH_NYQUIST)->argv[0].subject, XTRACT_SUBJECT_SOURCE);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRUM_WITH_NYQUIST)->argv[0].accepts->provider_count, 1);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRUM_WITH_NYQUIST)->argv[0].accepts->providers[0].feature, XTRACT_NYQUIST_COEFFICIENT);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRUM_WITH_NYQUIST)->source_count, 0);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRUM_WITH_NYQUIST)->data.format, XTRACT_SPECTRAL_COMPLEX);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRUM_WITH_NYQUIST)->data.unit, XTRACT_UNIT_ANY);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRUM_WITH_NYQUIST)->data.accept_count, 1);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRUM_WITH_NYQUIST)->data.accepts[0]->providers[0].feature, XTRACT_SPECTRUM);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRUM_WITH_NYQUIST)->is_scalar, XTRACT_FALSE);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRUM_WITH_NYQUIST)->is_delta, XTRACT_FALSE);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRUM_WITH_NYQUIST)->result.vector.format, XTRACT_SPECTRAL_COMPLEX);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRUM_WITH_NYQUIST)->result.vector.unit, XTRACT_UNIT_ANY);
+    ASSERT_EQ(xtract_result_length(XTRACT_SPECTRUM_WITH_NYQUIST, 512, NULL), 514);
+    ASSERT_EQ(xtract_result_length(XTRACT_SPECTRUM_WITH_NYQUIST, 2, NULL), 4);
+    ASSERT_EQ(xtract_length_is_accepted(XTRACT_SPECTRUM_WITH_NYQUIST, 511, NULL), 0);
 }
 
 UTEST(dispatch, every_feature_slot_points_to_a_function)
@@ -1044,6 +1067,7 @@ UTEST(dispatch, slots_map_to_the_expected_function)
     ASSERT_TRUE(xtract[XTRACT_LOCAL_BINARY_PATTERNS] == xtract_local_binary_patterns);
     ASSERT_TRUE(xtract[XTRACT_LAST_N] == xtract_last_n);
     ASSERT_TRUE(xtract[XTRACT_NYQUIST_COEFFICIENT] == xtract_nyquist_coefficient);
+    ASSERT_TRUE(xtract[XTRACT_SPECTRUM_WITH_NYQUIST] == xtract_spectrum_with_nyquist);
 }
 
 /* ===== Arguments ===== */
@@ -1373,23 +1397,34 @@ UTEST(descriptors, a_part_of_a_spectrum_is_a_quantity_of_its_own)
 UTEST(descriptors, each_spectrum_is_the_quantity_of_its_own_name)
 {
     const xtract_quantity_t *complex_spectrum = xtract_descriptor(XTRACT_CQT)->data.accepts[0];
+    const xtract_quantity_t *with_nyquist = xtract_descriptor(XTRACT_MAGNITUDE_SPECTRUM)->data.accepts[1];
     const xtract_quantity_t *magnitudes = xtract_descriptor(XTRACT_HPS)->data.accepts[0];
     const xtract_quantity_t *with_frequencies = xtract_descriptor(XTRACT_SPECTRAL_CENTROID)->data.accepts[0];
     int i;
 
-    /* The complex spectrum is the data of the four spectra and of the two
-     * features that take real and imaginary parts */
+    /* The complex spectrum is the data of the four spectra, of the two
+     * features that take real and imaginary parts and of the spectrum that
+     * holds the Nyquist bin, which the four spectra take as well */
     ASSERT_STREQ(complex_spectrum->name, "spectrum");
     ASSERT_EQ(complex_spectrum->provider_count, 1);
     ASSERT_EQ(complex_spectrum->providers[0].feature, XTRACT_SPECTRUM);
     ASSERT_EQ(complex_spectrum->format, XTRACT_SPECTRAL_COMPLEX);
     ASSERT_TRUE(xtract_descriptor(XTRACT_MMBSES)->data.accepts[0] == complex_spectrum);
+    ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->data.accept_count, 1);
+    ASSERT_EQ(xtract_descriptor(XTRACT_CQT)->data.accept_count, 1);
+    ASSERT_TRUE(xtract_descriptor(XTRACT_SPECTRUM_WITH_NYQUIST)->data.accepts[0] == complex_spectrum);
+    ASSERT_STREQ(with_nyquist->name, "spectrum_with_nyquist");
+    ASSERT_EQ(with_nyquist->provider_count, 1);
+    ASSERT_EQ(with_nyquist->providers[0].feature, XTRACT_SPECTRUM_WITH_NYQUIST);
+    ASSERT_EQ(with_nyquist->format, XTRACT_SPECTRAL_COMPLEX);
     for (i = 0; i < 4; i++)
     {
         const xtract_function_descriptor_t *derived = xtract_descriptor(XTRACT_MAGNITUDE_SPECTRUM + i);
 
         ASSERT_EQ_MSG(derived->data.format, XTRACT_SPECTRAL_COMPLEX, derived->name);
+        ASSERT_EQ_MSG(derived->data.accept_count, 2, derived->name);
         ASSERT_TRUE_MSG(derived->data.accepts[0] == complex_spectrum, derived->name);
+        ASSERT_TRUE_MSG(derived->data.accepts[1] == with_nyquist, derived->name);
         ASSERT_EQ_MSG(derived->result.vector.format, XTRACT_SPECTRAL, derived->name);
     }
 

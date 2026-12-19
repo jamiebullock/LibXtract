@@ -85,7 +85,7 @@ int xtract_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, 
     return XTRACT_SUCCESS;
 }
 
-/* The checks the four spectra derived from a complex spectrum share: N/2
+/* The checks the features that take a complex spectrum share: N/2
  * bins of real parts then imaginary parts, and a bin spacing when the
  * spectrum has frequencies in its second half */
 static int complex_spectrum_is_valid(const ptrdiff_t N, const void *argv, const int needs_spacing)
@@ -101,6 +101,21 @@ static int complex_spectrum_is_valid(const ptrdiff_t N, const void *argv, const 
     q = *(const double *)argv;
 
     return isfinite(q) && q > 0.0;
+}
+
+int xtract_spectrum_with_nyquist(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
+{
+    const ptrdiff_t M = N >> 1;
+
+    if (argv == NULL || !complex_spectrum_is_valid(N, NULL, 0))
+        return XTRACT_ARGUMENT_ERROR;
+
+    memcpy(result, data, (size_t)M * sizeof(double));
+    result[M] = *(const double *)argv;
+    memcpy(result + M + 1, data + M, (size_t)M * sizeof(double));
+    result[N + 1] = 0.0;
+
+    return XTRACT_SUCCESS;
 }
 
 int xtract_magnitude_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
