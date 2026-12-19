@@ -3051,11 +3051,13 @@ int xtract_nyquist_coefficient(xtract_context *ctx, const double *data, const pt
      * finite. At a scale below 1 / (4 N) every difference is below
      * DBL_MAX / (2 N), so the sum of the N / 2 of them does not reach
      * DBL_MAX / 4 before rounding. The largest such power of two keeps the
-     * most of an element far smaller than the rest */
+     * most of an element far smaller than the rest. N times the scale is
+     * exact, and one division by it keeps a sum that a division by N would
+     * take below DBL_MIN */
     if (!isfinite(*result))
     {
         scale = ldexp(0.125, -ilogb((double)N));
-        *result = sum_of_pair_differences_at(scale, data, N) / N / scale;
+        *result = sum_of_pair_differences_at(scale, data, N) / (N * scale);
     }
 
     return XTRACT_SUCCESS;

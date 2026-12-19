@@ -6127,8 +6127,8 @@ UTEST(nyquist_coefficient, keeps_the_last_bit_of_a_small_element_beside_differen
 {
     /* The differences of the first two pairs overflow and cancel, which
      * leaves an eighth of the fifth element. At the scale the sum is taken
-     * again at, that element and its eighth are still normal doubles */
-    const double small = ldexp(nextafter(DBL_MIN, 1.0), 9);
+     * again at, 1 / 64, that element is the double after DBL_MIN */
+    const double small = ldexp(nextafter(DBL_MIN, 1.0), 6);
     double data[8] = {DBL_MAX, -DBL_MAX, -DBL_MAX, DBL_MAX, 0.0, 0.0, 0.0, 0.0};
     double result = -1.0;
 
