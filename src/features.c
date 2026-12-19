@@ -146,6 +146,7 @@ int (*xtract[])(xtract_context *, const double *, const ptrdiff_t, const void *,
         xtract_phase_spectrum,
         xtract_log,
         xtract_normalised_cross_correlation,
+        xtract_nyquist_coefficient,
 };
 
 static const char *const values_0[] = {"equal_gain", "equal_area"};
@@ -3370,6 +3371,23 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .is_delta = XTRACT_FALSE,
         .result = {.vector = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_NONE, "N - 1"}},
     },
+    [XTRACT_NYQUIST_COEFFICIENT] = {
+        .id = XTRACT_NYQUIST_COEFFICIENT,
+        .name = "nyquist_coefficient",
+        .title = "Nyquist Coefficient",
+        .description = "Extract the coefficient of the transform of an input vector at half the sample rate",
+        .source_count = 0,
+        .sources = NULL,
+        .validation_level = 3,
+        .tags = 0,
+        .data = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 2 && N % 2 == 0"},
+        .argc = 0,
+        .argv = NULL,
+        .relation = NULL,
+        .is_scalar = XTRACT_TRUE,
+        .is_delta = XTRACT_FALSE,
+        .result = {.scalar = {XTRACT_UNBOUNDED_MIN, XTRACT_UNBOUNDED_MAX, XTRACT_UNIT_ANY}},
+    },
 };
 
 int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *argv)
@@ -3636,6 +3654,8 @@ int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *
         return (n >= 1LL) != 0;
     case XTRACT_NORMALISED_CROSS_CORRELATION:
         return (n >= 4LL && n % 2LL == 0LL) != 0;
+    case XTRACT_NYQUIST_COEFFICIENT:
+        return (n >= 2LL && n % 2LL == 0LL) != 0;
     default:
         return 0;
     }

@@ -4676,6 +4676,18 @@
       "call": "z = np.fft.rfft(x, norm='forward')[:len(x) // 2]: z.real, then z.imag"
     },
     {
+      "feature": "nyquist_coefficient",
+      "data": "white_noise_1024",
+      "expected": [
+        -0.023372304042078195
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "numpy's value is 1.7e-17 from the exact coefficient of the series, computed in rational arithmetic"
+      },
+      "call": "np.fft.rfft(x, norm='forward')[len(x) // 2].real"
+    },
+    {
       "feature": "magnitude_spectrum",
       "data": "spectrum_of_white_noise_1024",
       "arguments": {
@@ -11637,6 +11649,18 @@
         "reason": "measured at most 4.3e-16 with the library's transforms on macOS and on Linux: the transform of another implementation, whose roundings differ in order from the library's"
       },
       "call": "z = np.fft.rfft(x, norm='forward')[:len(x) // 2]: z.real, then z.imag"
+    },
+    {
+      "feature": "nyquist_coefficient",
+      "data": "autoregressive_1024",
+      "expected": [
+        -0.018129639019188515
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "numpy's value is 9.0e-16 from the exact coefficient of the series, computed in rational arithmetic"
+      },
+      "call": "np.fft.rfft(x, norm='forward')[len(x) // 2].real"
     },
     {
       "feature": "magnitude_spectrum",
@@ -18602,6 +18626,18 @@
       "call": "z = np.fft.rfft(x, norm='forward')[:len(x) // 2]: z.real, then z.imag"
     },
     {
+      "feature": "nyquist_coefficient",
+      "data": "sines_on_and_between_bins_1024",
+      "expected": [
+        -9.366325802287066e-05
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "numpy's value is 5.8e-15 from the exact coefficient of the series, computed in rational arithmetic"
+      },
+      "call": "np.fft.rfft(x, norm='forward')[len(x) // 2].real"
+    },
+    {
       "feature": "magnitude_spectrum",
       "data": "spectrum_of_sines_on_and_between_bins_1024",
       "arguments": {
@@ -25563,6 +25599,18 @@
         "reason": "measured at most 4.3e-16 with the library's transforms on macOS and on Linux: the transform of another implementation, whose roundings differ in order from the library's"
       },
       "call": "z = np.fft.rfft(x, norm='forward')[:len(x) // 2]: z.real, then z.imag"
+    },
+    {
+      "feature": "nyquist_coefficient",
+      "data": "harmonic_tone_1024",
+      "expected": [
+        0.00011017606673723035
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "numpy's value is 6.4e-15 from the exact coefficient of the series, computed in rational arithmetic"
+      },
+      "call": "np.fft.rfft(x, norm='forward')[len(x) // 2].real"
     },
     {
       "feature": "magnitude_spectrum",
@@ -32528,6 +32576,18 @@
       "call": "z = np.fft.rfft(x, norm='forward')[:len(x) // 2]: z.real, then z.imag"
     },
     {
+      "feature": "nyquist_coefficient",
+      "data": "noisy_step_1024",
+      "expected": [
+        -0.001054113788105271
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "numpy's value is 3.5e-14 from the exact coefficient of the series, computed in rational arithmetic"
+      },
+      "call": "np.fft.rfft(x, norm='forward')[len(x) // 2].real"
+    },
+    {
       "feature": "magnitude_spectrum",
       "data": "spectrum_of_noisy_step_1024",
       "arguments": {
@@ -39491,6 +39551,18 @@
       "call": "z = np.fft.rfft(x, norm='forward')[:len(x) // 2]: z.real, then z.imag"
     },
     {
+      "feature": "nyquist_coefficient",
+      "data": "noisy_spike_1024",
+      "expected": [
+        0.0009729498939062339
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "numpy's value is 8.7e-17 from the exact coefficient of the series, computed in rational arithmetic"
+      },
+      "call": "np.fft.rfft(x, norm='forward')[len(x) // 2].real"
+    },
+    {
       "feature": "magnitude_spectrum",
       "data": "spectrum_of_noisy_spike_1024",
       "arguments": {
@@ -46436,6 +46508,18 @@
         "reason": "measured at most 4.3e-16 with the library's transforms on macOS and on Linux: the transform of another implementation, whose roundings differ in order from the library's"
       },
       "call": "z = np.fft.rfft(x, norm='forward')[:len(x) // 2]: z.real, then z.imag"
+    },
+    {
+      "feature": "nyquist_coefficient",
+      "data": "noise_on_an_offset_of_1e7_1024",
+      "expected": [
+        0.02649621106684208
+      ],
+      "tolerance": {
+        "relative": 1e-07,
+        "reason": "numpy's value is 1.3e-08 from the exact coefficient of the series, computed in rational arithmetic: the transform rounds at the size of the values of the series, and the coefficient is far smaller than they are"
+      },
+      "call": "np.fft.rfft(x, norm='forward')[len(x) // 2].real"
     },
     {
       "feature": "magnitude_spectrum",
@@ -53401,6 +53485,18 @@
       "call": "z = np.fft.rfft(x, norm='forward')[:len(x) // 2]: z.real, then z.imag"
     },
     {
+      "feature": "nyquist_coefficient",
+      "data": "noisy_ramp_1024",
+      "expected": [
+        0.0019067192967681112
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "numpy's value is 1.5e-14 from the exact coefficient of the series, computed in rational arithmetic"
+      },
+      "call": "np.fft.rfft(x, norm='forward')[len(x) // 2].real"
+    },
+    {
       "feature": "magnitude_spectrum",
       "data": "spectrum_of_noisy_ramp_1024",
       "arguments": {
@@ -60346,6 +60442,18 @@
         "reason": "measured at most 4.3e-16 with the library's transforms on macOS and on Linux: the transform of another implementation, whose roundings differ in order from the library's"
       },
       "call": "z = np.fft.rfft(x, norm='forward')[:len(x) // 2]: z.real, then z.imag"
+    },
+    {
+      "feature": "nyquist_coefficient",
+      "data": "noisy_envelope_1024",
+      "expected": [
+        -9.807246693611937e-05
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "numpy's value is 2.7e-14 from the exact coefficient of the series, computed in rational arithmetic"
+      },
+      "call": "np.fft.rfft(x, norm='forward')[len(x) // 2].real"
     },
     {
       "feature": "magnitude_spectrum",

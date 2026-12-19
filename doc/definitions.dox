@@ -1424,4 +1424,14 @@ Defined by the library: this definition is the reference.
 
 Validation level 3, certified.
 
+\section definition_nyquist_coefficient Nyquist Coefficient
+
+xtract_nyquist_coefficient()
+
+\f[ X_{N/2} = \frac{1}{N} \sum_{n=0}^{N-1} (-1)^n x_n, \quad N \text{ even} \f]
+
+Defined by the library: this definition is the reference.
+
+Validation level 3, certified.
+
 */

@@ -1,0 +1,127 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the Nyquist coefficient, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Nyquist.lean; written by tests/reference/generate/lean_nyquist.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "nyquist_coefficient",
+      "data": "positive_1024_seed_1",
+      "varies": "nothing",
+      "expected": [
+        -0.066787109375
+      ],
+      "tolerance": {
+        "relative": 4.38e-14,
+        "reason": "394 roundings, each within 2^-53 relatively: at most 393 times the rounding of the result: the library's expressions carried from the values, each with its bound, through the difference of each pair, the additions of the differences in its order and the division by the count; the magnitudes of the differences sum to 26.0 times the magnitude of their sum; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.nyquist_coefficient_positive_1024_seed_1"
+    },
+    {
+      "feature": "nyquist_coefficient",
+      "data": "signed_1024_seed_2",
+      "varies": "sign",
+      "expected": [
+        -0.03326171875
+      ],
+      "tolerance": {
+        "relative": 1.4e-13,
+        "reason": "1257 roundings, each within 2^-53 relatively: at most 1256 times the rounding of the result: the library's expressions carried from the values, each with its bound, through the difference of each pair, the additions of the differences in its order and the division by the count; the magnitudes of the differences sum to 96.3 times the magnitude of their sum; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.nyquist_coefficient_signed_1024_seed_2"
+    },
+    {
+      "feature": "nyquist_coefficient",
+      "data": "constant_1024",
+      "varies": "constant",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each difference of a pair, each addition of the differences, in the library's order, and the division by the count gives a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.nyquist_coefficient_constant_1024"
+    },
+    {
+      "feature": "nyquist_coefficient",
+      "data": "positive_1024_seed_1_times_65536",
+      "varies": "level_up",
+      "expected": [
+        -4376.96
+      ],
+      "tolerance": {
+        "relative": 4.38e-14,
+        "reason": "394 roundings, each within 2^-53 relatively: at most 393 times the rounding of the result: the library's expressions carried from the values, each with its bound, through the difference of each pair, the additions of the differences in its order and the division by the count; the magnitudes of the differences sum to 26.0 times the magnitude of their sum; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.nyquist_coefficient_positive_1024_seed_1_times_65536"
+    },
+    {
+      "feature": "nyquist_coefficient",
+      "data": "positive_1024_seed_1_over_65536",
+      "varies": "level_down",
+      "expected": [
+        -1.0190904140472412e-06
+      ],
+      "tolerance": {
+        "relative": 4.38e-14,
+        "reason": "394 roundings, each within 2^-53 relatively: at most 393 times the rounding of the result: the library's expressions carried from the values, each with its bound, through the difference of each pair, the additions of the differences in its order and the division by the count; the magnitudes of the differences sum to 26.0 times the magnitude of their sum; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.nyquist_coefficient_positive_1024_seed_1_over_65536"
+    },
+    {
+      "feature": "nyquist_coefficient",
+      "data": "positive_4096_seed_3",
+      "varies": "count_large",
+      "expected": [
+        -0.12387451171875
+      ],
+      "tolerance": {
+        "relative": 1.45e-13,
+        "reason": "1306 roundings, each within 2^-53 relatively: at most 1305 times the rounding of the result: the library's expressions carried from the values, each with its bound, through the difference of each pair, the additions of the differences in its order and the division by the count; the magnitudes of the differences sum to 14.1 times the magnitude of their sum; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.nyquist_coefficient_positive_4096_seed_3"
+    },
+    {
+      "feature": "nyquist_coefficient",
+      "data": "two_values",
+      "varies": "count_least",
+      "expected": [
+        0.875
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each difference of a pair, each addition of the differences, in the library's order, and the division by the count gives a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.nyquist_coefficient_two_values"
+    },
+    {
+      "feature": "nyquist_coefficient",
+      "data": "six_values_of_both_signs",
+      "varies": "count_small",
+      "expected": [
+        2.7083333333333335
+      ],
+      "tolerance": {
+        "relative": 3.34e-16,
+        "reason": "3 roundings, each within 2^-53 relatively: at most 2 times the rounding of the result: the library's expressions carried from the values, each with its bound, through the difference of each pair, the additions of the differences in its order and the division by the count; the magnitudes of the differences sum to 1.00 times the magnitude of their sum; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.nyquist_coefficient_six_values_of_both_signs"
+    },
+    {
+      "feature": "nyquist_coefficient",
+      "data": "alternation_on_an_offset_of_1e7",
+      "expected": [
+        0.10000000055879354
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: each difference of a pair, each addition of the differences, in the library's order, and the division by the count gives a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.nyquist_coefficient_alternation_on_an_offset_of_1e7"
+    }
+  ]
+}
