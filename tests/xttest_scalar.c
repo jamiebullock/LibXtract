@@ -5989,6 +5989,185 @@ UTEST(peak_asymmetry, n_zero_argument_error)
     ASSERT_EQ(result, 0.0);
 }
 
+UTEST(nyquist_coefficient, is_the_sum_with_alternating_signs_over_the_count)
+{
+    /* 3 - 1 + 4 - 1 + 5 - 9 = 1 */
+    double data[6] = {3.0, 1.0, 4.0, 1.0, 5.0, 9.0};
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_nyquist_coefficient(NULL, data, 6, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 1.0 / 6.0, EPSILON);
+}
+
+UTEST(nyquist_coefficient, of_an_alternation_is_its_amplitude_with_the_sign_of_the_first_element)
+{
+    double rising[4] = {0.5, -0.5, 0.5, -0.5};
+    double falling[4] = {-0.5, 0.5, -0.5, 0.5};
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_nyquist_coefficient(NULL, rising, 4, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.5);
+    ASSERT_EQ(xtract_nyquist_coefficient(NULL, falling, 4, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, -0.5);
+}
+
+UTEST(nyquist_coefficient, of_two_elements_is_half_the_first_less_the_second)
+{
+    double data[2] = {1.25, -0.5};
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_nyquist_coefficient(NULL, data, 2, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.875);
+}
+
+UTEST(nyquist_coefficient, picks_the_alternation_out_of_a_sum_of_sinusoids)
+{
+    double data[16];
+    double result = -1.0;
+    int n;
+
+    for (n = 0; n < 16; n++)
+        data[n] = 0.3 + 0.7 * cos(2.0 * M_PI * 3.0 * n / 16.0) + 0.1 * sin(2.0 * M_PI * 5.0 * n / 16.0) + (n % 2 ? -0.2 : 0.2);
+
+    ASSERT_EQ(xtract_nyquist_coefficient(NULL, data, 16, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 0.2, 1e-12);
+}
+
+UTEST(nyquist_coefficient, of_equal_elements_is_exactly_zero)
+{
+    double tenths[6] = {0.1, 0.1, 0.1, 0.1, 0.1, 0.1};
+    double large[4] = {1e200, 1e200, 1e200, 1e200};
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_nyquist_coefficient(NULL, tenths, 6, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
+    result = -1.0;
+    ASSERT_EQ(xtract_nyquist_coefficient(NULL, large, 4, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
+}
+
+UTEST(nyquist_coefficient, of_elements_on_a_large_offset_is_that_of_their_differences_from_it)
+{
+    /* (0.5 + 0.25 + 0.125 + 1) / 4, and each element is a double */
+    const double offset = 1099511627776.0;
+    double data[4] = {offset + 0.5, offset - 0.25, offset + 0.125, offset - 1.0};
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_nyquist_coefficient(NULL, data, 4, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.46875);
+}
+
+UTEST(nyquist_coefficient, changes_sign_when_the_elements_are_reversed)
+{
+    double data[8] = {0.3, -1.2, 2.5, 0.7, -0.4, 1.9, 0.05, -2.2};
+    double reversed[8];
+    double forward = 0.0, backward = 0.0;
+    int n;
+
+    for (n = 0; n < 8; n++)
+        reversed[n] = data[7 - n];
+
+    ASSERT_EQ(xtract_nyquist_coefficient(NULL, data, 8, NULL, &forward), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_nyquist_coefficient(NULL, reversed, 8, NULL, &backward), XTRACT_SUCCESS);
+    /* 0.3 + 1.2 + 2.5 - 0.7 - 0.4 - 1.9 + 0.05 + 2.2 = 3.25 */
+    CHECK_REL(forward, 3.25 / 8.0, EPSILON);
+    CHECK_REL(backward, -3.25 / 8.0, EPSILON);
+}
+
+UTEST(nyquist_coefficient, reads_no_element_past_the_count)
+{
+    double data[6] = {1.0, 2.0, 3.0, 4.0, 100.0, -100.0};
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_nyquist_coefficient(NULL, data, 4, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, -0.5);
+}
+
+UTEST(nyquist_coefficient, of_an_alternation_of_the_largest_double_is_that_double)
+{
+    double data[16];
+    double result = -1.0;
+    int n;
+
+    for (n = 0; n < 16; n++)
+        data[n] = n % 2 ? -DBL_MAX : DBL_MAX;
+
+    ASSERT_EQ(xtract_nyquist_coefficient(NULL, data, 2, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, DBL_MAX);
+    ASSERT_EQ(xtract_nyquist_coefficient(NULL, data, 16, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, DBL_MAX);
+    ASSERT_EQ(xtract_nyquist_coefficient(NULL, data + 1, 2, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, -DBL_MAX);
+}
+
+UTEST(nyquist_coefficient, of_differences_that_overflow_is_finite_where_the_coefficient_is)
+{
+    /* (2 DBL_MAX + 2e300) / 6 */
+    double data[6] = {DBL_MAX, -DBL_MAX, 1e300, -1e300, 0.0, 0.0};
+    double cancelling[4] = {DBL_MAX, -DBL_MAX, -DBL_MAX, DBL_MAX};
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_nyquist_coefficient(NULL, data, 6, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, DBL_MAX / 3.0 + 1e300 / 3.0, 1e-15);
+    ASSERT_EQ(xtract_nyquist_coefficient(NULL, cancelling, 4, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
+}
+
+UTEST(nyquist_coefficient, keeps_the_last_bit_of_an_element_near_the_least_normal_double)
+{
+    const double above_the_least = nextafter(DBL_MIN, 1.0);
+    double data[2] = {2.0 * above_the_least, 0.0};
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_nyquist_coefficient(NULL, data, 2, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, above_the_least);
+}
+
+UTEST(nyquist_coefficient, keeps_the_last_bit_of_a_small_element_beside_differences_that_overflow)
+{
+    /* The differences of the first two pairs overflow and cancel, which
+     * leaves an eighth of the fifth element. At the scale the sum is taken
+     * again at, 1 / 64, that element is the double after DBL_MIN */
+    const double small = ldexp(nextafter(DBL_MIN, 1.0), 6);
+    double data[8] = {DBL_MAX, -DBL_MAX, -DBL_MAX, DBL_MAX, 0.0, 0.0, 0.0, 0.0};
+    double result = -1.0;
+
+    data[4] = small;
+    ASSERT_EQ(xtract_nyquist_coefficient(NULL, data, 8, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, small / 8.0);
+}
+
+UTEST(nyquist_coefficient, of_an_element_that_is_not_finite_is_not_finite)
+{
+    double infinite[2] = {INFINITY, 1.0};
+    double undefined[4] = {1.0, 2.0, NAN, 4.0};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_nyquist_coefficient(NULL, infinite, 2, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_TRUE(isinf(result) && result > 0.0);
+    ASSERT_EQ(xtract_nyquist_coefficient(NULL, undefined, 4, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_TRUE(isnan(result));
+}
+
+UTEST(nyquist_coefficient, rejects_an_odd_count_and_a_count_below_two_and_sets_the_result_to_zero)
+{
+    static const ptrdiff_t refused[6] = {3, 1, 0, -1, -2, PTRDIFF_MIN};
+    double data[4] = {1.0, -2.0, 3.0, -4.0};
+    double result;
+    int i;
+
+    for (i = 0; i < 6; i++)
+    {
+        result = -1.0;
+        ASSERT_EQ_MSG(xtract_nyquist_coefficient(NULL, data, refused[i], NULL, &result), XTRACT_ARGUMENT_ERROR, "a refused count");
+        ASSERT_EQ(result, 0.0);
+    }
+    ASSERT_EQ(xtract_nyquist_coefficient(NULL, data, 2, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 1.5);
+    ASSERT_EQ(xtract_nyquist_coefficient(NULL, data, 4, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 2.5);
+}
+
 typedef int (*scalar_feature)(xtract_context *, const double *, const ptrdiff_t, const void *, double *);
 
 enum

@@ -948,6 +948,17 @@ UTEST(descriptors, appended_features_are_fully_described)
     ASSERT_EQ(xtract_descriptor(XTRACT_LAST_N)->is_delta, XTRACT_FALSE);
     ASSERT_EQ(xtract_descriptor(XTRACT_LAST_N)->result.vector.format, XTRACT_ARBITRARY_SERIES);
     ASSERT_EQ(xtract_descriptor(XTRACT_LAST_N)->result.vector.unit, XTRACT_UNIT_ANY);
+
+    ASSERT_STREQ(xtract_descriptor(XTRACT_NYQUIST_COEFFICIENT)->name, "nyquist_coefficient");
+    ASSERT_EQ(xtract_descriptor(XTRACT_NYQUIST_COEFFICIENT)->argc, 0);
+    ASSERT_EQ(xtract_descriptor(XTRACT_NYQUIST_COEFFICIENT)->source_count, 0);
+    ASSERT_EQ(xtract_descriptor(XTRACT_NYQUIST_COEFFICIENT)->data.format, XTRACT_ARBITRARY_SERIES);
+    ASSERT_EQ(xtract_descriptor(XTRACT_NYQUIST_COEFFICIENT)->data.unit, XTRACT_UNIT_ANY);
+    ASSERT_EQ(xtract_descriptor(XTRACT_NYQUIST_COEFFICIENT)->is_scalar, XTRACT_TRUE);
+    ASSERT_EQ(xtract_descriptor(XTRACT_NYQUIST_COEFFICIENT)->is_delta, XTRACT_FALSE);
+    ASSERT_EQ(xtract_descriptor(XTRACT_NYQUIST_COEFFICIENT)->result.scalar.unit, XTRACT_UNIT_ANY);
+    ASSERT_EQ(xtract_descriptor(XTRACT_NYQUIST_COEFFICIENT)->result.scalar.min, XTRACT_UNBOUNDED_MIN);
+    ASSERT_EQ(xtract_descriptor(XTRACT_NYQUIST_COEFFICIENT)->result.scalar.max, XTRACT_UNBOUNDED_MAX);
 }
 
 UTEST(dispatch, every_feature_slot_points_to_a_function)
@@ -1032,6 +1043,7 @@ UTEST(dispatch, slots_map_to_the_expected_function)
     ASSERT_TRUE(xtract[XTRACT_INVERSE_DIFFERENCE_MOMENT] == xtract_inverse_difference_moment);
     ASSERT_TRUE(xtract[XTRACT_LOCAL_BINARY_PATTERNS] == xtract_local_binary_patterns);
     ASSERT_TRUE(xtract[XTRACT_LAST_N] == xtract_last_n);
+    ASSERT_TRUE(xtract[XTRACT_NYQUIST_COEFFICIENT] == xtract_nyquist_coefficient);
 }
 
 /* ===== Arguments ===== */

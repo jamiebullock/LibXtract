@@ -670,6 +670,18 @@ extern "C"
      */
     int xtract_peak_asymmetry(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
+    /** \brief Extract the Nyquist coefficient of an input vector: the coefficient of its transform at half the sample rate, which is the sum of its elements with alternating signs divided by N
+     *
+     * The coefficient is the Nyquist bin of the transform that xtract_spectrum() takes, on the same scale. The Nyquist bin, like bin 0, holds the whole of its component: an alternation of amplitude a gives a or -a, where a cosine of amplitude a centred on a bin between the two gives a magnitude of a / 2. The mean square of N elements is the square of bin 0, plus twice the squared magnitude of each bin between, plus the square of the Nyquist coefficient.
+     *
+     * \param *ctx: a pointer to a context, or NULL
+     * \param *data: a pointer to the first element in an array of doubles. For the Nyquist bin of a spectrum, the array that xtract_spectrum() is given, after any window
+     * \param N: the number of elements to be considered, an even number of at least 2
+     * \param *argv: a pointer to NULL
+     * \param *result: the Nyquist coefficient of N values from the array pointed to by *data, in the unit of the data: positive when the elements at even indices are the larger, and 0 for equal elements
+     */
+    int xtract_nyquist_coefficient(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+
     /** @} */
 
 #ifdef __cplusplus

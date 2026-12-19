@@ -352,6 +352,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_PHASE_SPECTRUM] = {.typical = 128, .large = 400, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_LOG] = {.typical = 64, .large = 256, .required = COUNTS | VARIES(CONSTANT)},
     [XTRACT_NORMALISED_CROSS_CORRELATION] = {.typical = 256, .required = COUNTS_TO_THE_TYPICAL | LEVELS | VARIES(SIGN) | VARIES(THRESHOLD)},
+    [XTRACT_NYQUIST_COEFFICIENT] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
 };
 
 static const char *const variation_names[XTTEST_VARIATIONS] = {

@@ -1811,6 +1811,17 @@
       "arguments": [],
       "invariance": {"offset": "unchanged", "sign": "unchanged", "swap": "reversed"},
       "result": {"kind": "vector", "format": "arbitrary_series", "unit": "none", "length": "N - 1"}
+    },
+    {
+      "name": "nyquist_coefficient",
+      "title": "Nyquist Coefficient",
+      "description": "Extract the coefficient of the transform of an input vector at half the sample rate",
+      "definition": "X_{N/2} = \\frac{1}{N} \\sum_{n=0}^{N-1} (-1)^n x_n, \\quad N \\text{ even}",
+      "validation_level": 3,
+      "input": {"format": "arbitrary_series", "unit": "any", "length": "N >= 2 && N % 2 == 0"},
+      "arguments": [],
+      "invariance": {"offset": "unchanged", "sign": "negated", "reversal": "negated"},
+      "result": {"kind": "scalar", "unit": "any"}
     }
   ]
 }

@@ -9,6 +9,8 @@ series.py writes, to tests/reference/values/tool_numpy.json.
 usage: tool_numpy.py
 """
 
+from fractions import Fraction
+
 import numpy as np
 
 import series as stored
@@ -22,6 +24,9 @@ EIGENVALUES = 1e-14
 EIGENVALUES_REASON = ("measured at most 1.3e-15 on macOS and on Linux: the eigenvalues of another implementation, "
                       "found by another iteration")
 
+NYQUIST_CAUSE = ("the transform rounds at the size of the values of the series, and the coefficient is far smaller "
+                 "than they are")
+
 WINDOWS = [(2, "hanning"), (1, "hamming"), (6, "blackman"), (3, "bartlett"), (7, "kaiser")]
 KAISER_BETA = 3 * np.pi
 
@@ -30,6 +35,16 @@ def window(name, length):
     if name == "kaiser":
         return np.kaiser(length, KAISER_BETA)
     return getattr(np, name)(length)
+
+
+def nyquist_tolerance(x, result):
+    """The tolerance and the reason of numpy's Nyquist bin of the doubles:
+    its distance from the exact coefficient."""
+    values = [Fraction(float(value)) for value in x]
+    exact = (sum(values[0::2]) - sum(values[1::2])) / len(values)
+    distance = float(abs(Fraction(float(result)) - exact) / abs(exact))
+    what = "the exact coefficient of the series, computed in rational arithmetic"
+    return tools.exact_tolerance("numpy", distance, what, NYQUIST_CAUSE)
 
 
 def main():
@@ -77,6 +92,9 @@ def main():
 
         out.add("spectrum", name, stored.spectrum(x),
                 "z = np.fft.rfft(x, norm='forward')[:len(x) // 2]: z.real, then z.imag", TRANSFORM, TRANSFORM_REASON)
+        nyquist = np.fft.rfft(x, norm="forward")[len(x) // 2].real
+        out.add("nyquist_coefficient", name, nyquist, "np.fft.rfft(x, norm='forward')[len(x) // 2].real",
+                *nyquist_tolerance(x, nyquist))
         spectrum = tools.series(stored.spectrum_name(name))
         half = len(spectrum) // 2
         bins = spectrum[:half] + 1j * spectrum[half:]

@@ -79,4 +79,5 @@ const xttest_properties xttest_property_table[XTRACT_FEATURES] = {
     [XTRACT_LOG_SPECTRUM] = {.level = XTTEST_LEVEL_UNSTATED},
     [XTRACT_LOG] = {.level = XTTEST_LEVEL_UNSTATED, .order = {XTTEST_REORDERED}, .reversal = {XTTEST_REVERSED}},
     [XTRACT_NORMALISED_CROSS_CORRELATION] = {.level = XTTEST_LEVEL_UNIT, .offset = {XTTEST_UNCHANGED}, .sign = {XTTEST_UNCHANGED}, .swap = {XTTEST_REVERSED}},
+    [XTRACT_NYQUIST_COEFFICIENT] = {.level = XTTEST_LEVEL_UNIT, .offset = {XTTEST_UNCHANGED}, .sign = {XTTEST_NEGATED}, .reversal = {XTTEST_NEGATED}},
 };

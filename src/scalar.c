@@ -3018,3 +3018,47 @@ int xtract_peak_asymmetry(xtract_context *ctx, const double *data, const ptrdiff
 
     return XTRACT_SUCCESS;
 }
+
+/* The sum, over each successive pair of elements, of the first less the
+ * second, each element times `scale`, a power of two */
+static double sum_of_pair_differences_at(const double scale, const double *data, const ptrdiff_t N)
+{
+    double sum = 0.0;
+    ptrdiff_t n;
+
+    for (n = 0; n < N; n += 2)
+        sum += data[n] * scale - data[n + 1] * scale;
+
+    return sum;
+}
+
+int xtract_nyquist_coefficient(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
+{
+    double scale;
+
+    if (N < 2 || N % 2 != 0)
+    {
+        *result = 0.0;
+        return XTRACT_ARGUMENT_ERROR;
+    }
+
+    /* The alternating sum is taken as the differences of pairs, so that an
+     * offset the elements share is gone before anything is summed and equal
+     * elements give exactly zero */
+    *result = sum_of_pair_differences_at(1.0, data, N) / N;
+
+    /* A difference or a sum that overflows leaves a result that is not
+     * finite. At a scale below 1 / (4 N) every difference is below
+     * DBL_MAX / (2 N), so the sum of the N / 2 of them does not reach
+     * DBL_MAX / 4 before rounding. The largest such power of two keeps the
+     * most of an element far smaller than the rest. N times the scale is
+     * exact, and one division by it keeps a sum that a division by N would
+     * take below DBL_MIN */
+    if (!isfinite(*result))
+    {
+        scale = ldexp(0.125, -ilogb((double)N));
+        *result = sum_of_pair_differences_at(scale, data, N) / (N * scale);
+    }
+
+    return XTRACT_SUCCESS;
+}
