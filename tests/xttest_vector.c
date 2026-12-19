@@ -1849,6 +1849,195 @@ UTEST(spectrum_with_nyquist, holds_the_transform_of_a_vector_at_every_bin_from_d
     }
 }
 
+enum
+{
+    HELD_N = 64,
+    HELD_M = HELD_N / 2,
+    HELD_FILTERS = 6
+};
+static const double HELD_SR = 1000.0;
+
+/* Gives the complex spectrum of a vector of HELD_N elements that has an
+ * alternation of amplitude 0.25, and that spectrum with its Nyquist bin.
+ * Returns XTRACT_SUCCESS when every call does. */
+static int held_spectra(double *complex_spectrum, double *with_nyquist)
+{
+    double data[HELD_N];
+    double coefficient = 0.0;
+    xtract_context *ctx = xtract_context_new(HELD_N);
+    int n, rv;
+
+    for (n = 0; n < HELD_N; n++)
+        data[n] = 0.4 + sin(0.9 * n) + 0.5 * cos(2.3 * n + 0.3) + (n % 2 ? -0.25 : 0.25);
+    rv = xtract_spectrum(ctx, data, HELD_N, NULL, complex_spectrum);
+    xtract_context_delete(ctx);
+    rv |= xtract_nyquist_coefficient(NULL, data, HELD_N, NULL, &coefficient);
+    rv |= xtract_spectrum_with_nyquist(NULL, complex_spectrum, HELD_N, &coefficient, with_nyquist);
+
+    return rv;
+}
+
+UTEST(spectrum_with_nyquist, its_power_bins_below_the_nyquist_bin_give_a_filterbank_what_the_spectrum_without_it_gives)
+{
+    static const int features[4] = {XTRACT_MFCC, XTRACT_MEL_SPECTROGRAM, XTRACT_GFCC, XTRACT_GAMMATONE_SPECTROGRAM};
+    const double q = HELD_SR / HELD_N;
+    double complex_spectrum[HELD_N], with_nyquist[HELD_N + 2];
+    double powers[HELD_N], longer_powers[HELD_N + 2];
+    double expected[HELD_FILTERS], result[HELD_FILTERS];
+    xtract_filterbank *mel = xtract_init_mfcc(HELD_N, HELD_SR, XTRACT_EQUAL_GAIN, 20.0, 480.0, HELD_FILTERS);
+    xtract_filterbank *gammatone = xtract_init_gfcc(HELD_N, HELD_SR, 20.0, 480.0, HELD_FILTERS);
+    int i, k;
+
+    ASSERT_TRUE(mel != NULL && gammatone != NULL);
+    ASSERT_EQ(held_spectra(complex_spectrum, with_nyquist), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_power_spectrum(NULL, complex_spectrum, HELD_N, &q, powers), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_power_spectrum(NULL, with_nyquist, HELD_N + 2, &q, longer_powers), XTRACT_SUCCESS);
+    ASSERT_TRUE(longer_powers[HELD_M] > 0.01);
+    for (i = 0; i < 4; i++)
+    {
+        const xtract_filterbank *filterbank = i < 2 ? mel : gammatone;
+        const char *name = xtract_descriptor(features[i])->name;
+
+        ASSERT_EQ_MSG(xtract[features[i]](xttest_context(), powers, HELD_M, filterbank, expected), XTRACT_SUCCESS, name);
+        ASSERT_EQ_MSG(xtract[features[i]](xttest_context(), longer_powers, HELD_M + 1, filterbank, result), XTRACT_BAD_STATE, name);
+        ASSERT_EQ_MSG(xtract[features[i]](xttest_context(), longer_powers, HELD_M, filterbank, result), XTRACT_SUCCESS, name);
+        for (k = 0; k < HELD_FILTERS; k++)
+            ASSERT_EQ_MSG(result[k], expected[k], name);
+    }
+    xtract_free_filterbank(mel);
+    xtract_free_filterbank(gammatone);
+}
+
+UTEST(spectrum_with_nyquist, is_refused_by_a_feature_whose_filterbank_or_kernel_was_built_for_the_spectrum_without_the_bin)
+{
+    const double q = HELD_SR / HELD_N;
+    double complex_spectrum[HELD_N], with_nyquist[HELD_N + 2];
+    double magnitudes[HELD_N], longer_magnitudes[HELD_N + 2];
+    double result[HELD_FILTERS];
+    xtract_filterbank *mel = xtract_init_mfcc(HELD_N, HELD_SR, XTRACT_EQUAL_GAIN, 20.0, 480.0, HELD_FILTERS);
+    xtract_cqt_kernel *kernel = xtract_init_cqt(HELD_N, HELD_SR, 100.0, 1, 2, 0.01);
+
+    ASSERT_TRUE(mel != NULL && kernel != NULL);
+    ASSERT_EQ(held_spectra(complex_spectrum, with_nyquist), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_magnitude_spectrum(NULL, complex_spectrum, HELD_N, &q, magnitudes), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_magnitude_spectrum(NULL, with_nyquist, HELD_N + 2, &q, longer_magnitudes), XTRACT_SUCCESS);
+
+    ASSERT_EQ(xtract_mmbses(NULL, with_nyquist, HELD_N + 2, mel, result), XTRACT_BAD_STATE);
+    ASSERT_EQ(xtract_mmbses(NULL, complex_spectrum, HELD_N, mel, result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_spectral_subband_centroids(NULL, longer_magnitudes, HELD_N + 2, mel, result), XTRACT_BAD_STATE);
+    ASSERT_EQ(xtract_spectral_subband_centroids(NULL, magnitudes, HELD_N, mel, result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_cqt(xttest_context(), with_nyquist, HELD_N + 2, kernel, result), XTRACT_BAD_STATE);
+    ASSERT_EQ(xtract_cqt(xttest_context(), complex_spectrum, HELD_N, kernel, result), XTRACT_SUCCESS);
+    xtract_free_filterbank(mel);
+    xtract_free_cqt(kernel);
+}
+
+UTEST(spectrum_with_nyquist, its_power_bins_give_the_last_bark_band_the_power_of_the_nyquist_bin_as_well)
+{
+    const double q = 44100.0 / HELD_N;
+    double complex_spectrum[HELD_N], with_nyquist[HELD_N + 2];
+    double powers[HELD_N], longer_powers[HELD_N + 2];
+    double without[XTRACT_BARK_BANDS], with[XTRACT_BARK_BANDS];
+    ptrdiff_t limits[XTRACT_BARK_BANDS];
+    int band;
+
+    ASSERT_EQ(xtract_init_bark(HELD_N, 44100.0, limits), XTRACT_SUCCESS);
+    ASSERT_TRUE(limits[XTRACT_BARK_BANDS - 1] < HELD_M);
+    ASSERT_EQ(held_spectra(complex_spectrum, with_nyquist), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_power_spectrum(NULL, complex_spectrum, HELD_N, &q, powers), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_power_spectrum(NULL, with_nyquist, HELD_N + 2, &q, longer_powers), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_bark_coefficients(NULL, powers, HELD_M, limits, without), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_bark_coefficients(NULL, longer_powers, HELD_M + 1, limits, with), XTRACT_SUCCESS);
+
+    for (band = 0; band < XTRACT_BARK_BANDS - 1; band++)
+        ASSERT_EQ(with[band], without[band]);
+    ASSERT_EQ(with[XTRACT_BARK_BANDS - 1], without[XTRACT_BARK_BANDS - 1] + longer_powers[HELD_M]);
+    ASSERT_TRUE(with[XTRACT_BARK_BANDS - 1] > without[XTRACT_BARK_BANDS - 1]);
+}
+
+enum
+{
+    TOP_N = 32,
+    TOP_M = TOP_N / 2
+};
+
+/* Gives the magnitudes of the bins of a cosine of `amplitude` at `bin` plus
+ * an alternation of `alternation`, without the Nyquist bin (TOP_M
+ * magnitudes) and with it (TOP_M + 1). Returns XTRACT_SUCCESS when every
+ * call does. */
+static int top_magnitudes(const int bin, const double amplitude, const double alternation, double *without, double *with)
+{
+    const double q = 1.0;
+    double data[TOP_N], complex_spectrum[TOP_N], with_nyquist[TOP_N + 2];
+    double magnitudes[TOP_N + 2];
+    double coefficient = 0.0;
+    xtract_context *ctx = xtract_context_new(TOP_N);
+    int n, rv;
+
+    for (n = 0; n < TOP_N; n++)
+        data[n] = amplitude * cos(2.0 * M_PI * bin * n / TOP_N) + (n % 2 ? -alternation : alternation);
+    rv = xtract_spectrum(ctx, data, TOP_N, NULL, complex_spectrum);
+    xtract_context_delete(ctx);
+    rv |= xtract_nyquist_coefficient(NULL, data, TOP_N, NULL, &coefficient);
+    rv |= xtract_spectrum_with_nyquist(NULL, complex_spectrum, TOP_N, &coefficient, with_nyquist);
+    rv |= xtract_magnitude_spectrum(NULL, complex_spectrum, TOP_N, &q, magnitudes);
+    memcpy(without, magnitudes, TOP_M * sizeof(double));
+    rv |= xtract_magnitude_spectrum(NULL, with_nyquist, TOP_N + 2, &q, magnitudes);
+    memcpy(with, magnitudes, (TOP_M + 1) * sizeof(double));
+
+    return rv;
+}
+
+UTEST(spectrum_with_nyquist, its_magnitudes_give_the_peak_spectrum_a_peak_at_the_bin_below_the_nyquist_bin)
+{
+    const double argv[2] = {1000.0 / TOP_N, 10.0};
+    double without[TOP_M], with[TOP_M + 1];
+    double peaks[2 * TOP_M], longer_peaks[2 * (TOP_M + 1)];
+    int n;
+
+    ASSERT_EQ(top_magnitudes(TOP_M - 1, 1.0, 0.0, without, with), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_peak_spectrum(NULL, without, TOP_M, argv, peaks), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_peak_spectrum(NULL, with, TOP_M + 1, argv, longer_peaks), XTRACT_SUCCESS);
+
+    for (n = 0; n < TOP_M; n++)
+    {
+        ASSERT_EQ(peaks[n], 0.0);
+        ASSERT_EQ(peaks[TOP_M + n], XTRACT_EMPTY_FREQUENCY);
+    }
+    for (n = 0; n <= TOP_M; n++)
+    {
+        if (n == TOP_M - 1)
+            continue;
+        ASSERT_EQ(longer_peaks[n], 0.0);
+        ASSERT_EQ(longer_peaks[TOP_M + 1 + n], XTRACT_EMPTY_FREQUENCY);
+    }
+    CHECK_NEAR(longer_peaks[TOP_M - 1], 0.5, 1e-12);
+    CHECK_NEAR(longer_peaks[TOP_M + 1 + TOP_M - 1], (TOP_M - 1) * argv[0], 1e-9);
+}
+
+UTEST(spectrum_with_nyquist, its_nyquist_bin_counts_in_the_largest_coefficient_of_the_peak_spectrum_and_is_no_peak)
+{
+    /* A magnitude of 0.1 at bin 5 is above half the largest coefficient
+     * until the Nyquist bin, of magnitude 0.5, is among the coefficients */
+    const double argv[2] = {1000.0 / TOP_N, 50.0};
+    double without[TOP_M], with[TOP_M + 1];
+    double peaks[2 * TOP_M], longer_peaks[2 * (TOP_M + 1)];
+    int n;
+
+    ASSERT_EQ(top_magnitudes(5, 0.2, 0.5, without, with), XTRACT_SUCCESS);
+    CHECK_NEAR(with[TOP_M], 0.5, 1e-12);
+    ASSERT_EQ(xtract_peak_spectrum(NULL, without, TOP_M, argv, peaks), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_peak_spectrum(NULL, with, TOP_M + 1, argv, longer_peaks), XTRACT_SUCCESS);
+
+    CHECK_NEAR(peaks[5], 0.1, 1e-12);
+    CHECK_NEAR(peaks[TOP_M + 5], 5 * argv[0], 1e-9);
+    for (n = 0; n <= TOP_M; n++)
+    {
+        ASSERT_EQ(longer_peaks[n], 0.0);
+        ASSERT_EQ(longer_peaks[TOP_M + 1 + n], XTRACT_EMPTY_FREQUENCY);
+    }
+}
+
 UTEST(vector, spectrum_of_a_constant_signal_has_its_power_in_bin_0)
 {
     const int N = 8;
