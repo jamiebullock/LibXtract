@@ -213,9 +213,9 @@ extern "C"
      */
     int xtract_asdf(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract Bark band coefficients: the sum of the spectral coefficients in each Bark band
+    /** \brief Extract Bark band coefficients: the sum of the spectral coefficients in each Bark band, which is the energy of the band when the coefficients are the power of each bin (Peeters 2004, section 2.4.3)
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of spectral coefficients, the first half of the array pointed to by *result from xtract_magnitude_spectrum(), so that element k is bin k as the band limits expect
+     * \param *data: a pointer to the first element in an array of doubles representing the power of each bin of a spectrum (e.g. the first half of the array pointed to by *result from xtract_power_spectrum()), element k being bin k as the band limits expect. Given magnitudes, each coefficient is the sum of the magnitudes in its band
      * \param N: the number of coefficients, half the transform size the band limits were initialised with, at least 1
      * \param *argv: a pointer to an array of XTRACT_BARK_BANDS ptrdiff_t representing the limits of each bark band, obtained by calling xtract_init_bark() with the transform size; each limit must be at least 0 and no lower than the one before it
      * \param *result: a pointer to an array of XTRACT_BARK_BANDS doubles containing the resultant bark coefficients, the sum of the coefficients in each band

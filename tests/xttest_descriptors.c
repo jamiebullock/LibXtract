@@ -1341,7 +1341,6 @@ UTEST(descriptors, a_part_of_a_spectrum_is_a_quantity_of_its_own)
     ASSERT_EQ(bins->providers[2].feature, XTRACT_LOG_SPECTRUM);
     for (p = 0; p < bins->provider_count; p++)
         ASSERT_EQ(bins->providers[p].part, XTRACT_PART_FIRST_HALF);
-    ASSERT_TRUE(xtract_descriptor(XTRACT_BARK_COEFFICIENTS)->data.accepts[0] == bins);
 
     ASSERT_STREQ(magnitudes->name, "magnitude_bins");
     ASSERT_EQ(magnitudes->provider_count, 1);
@@ -1355,6 +1354,8 @@ UTEST(descriptors, a_part_of_a_spectrum_is_a_quantity_of_its_own)
     ASSERT_EQ(xtract_descriptor(XTRACT_MFCC)->data.accept_count, 1);
     ASSERT_TRUE(xtract_descriptor(XTRACT_SPECTRAL_ENTROPY)->data.accepts[0] == powers);
     ASSERT_TRUE(xtract_descriptor(XTRACT_FLATNESS)->data.accepts[0] == powers);
+    ASSERT_TRUE(xtract_descriptor(XTRACT_BARK_COEFFICIENTS)->data.accepts[0] == powers);
+    ASSERT_EQ(xtract_descriptor(XTRACT_BARK_COEFFICIENTS)->data.accept_count, 1);
 }
 
 UTEST(descriptors, each_spectrum_is_the_quantity_of_its_own_name)
@@ -1504,7 +1505,7 @@ UTEST(descriptors, the_energy_features_are_given_quantities_of_a_power_spectrum)
 
     ASSERT_STREQ(bark_energies->name, "bark_energies");
     ASSERT_EQ(bark_energies->providers[0].feature, XTRACT_BARK_COEFFICIENTS);
-    ASSERT_STREQ(bark_energies->providers[0].given->name, "power_bins");
+    ASSERT_TRUE(bark_energies->providers[0].given == NULL);
     ASSERT_TRUE(xtract_descriptor(XTRACT_SHARPNESS)->data.accepts[0] == bark_energies);
     ASSERT_STREQ(xtract_descriptor(XTRACT_ROLLOFF)->data.accepts[0]->name, "power_bins");
 }
