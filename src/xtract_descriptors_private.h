@@ -11,10 +11,10 @@
 
 extern const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES];
 
-void *xtract_build_init_mfcc(const double *parameters);
-void xtract_release_init_mfcc(void *object);
-void *xtract_build_init_gfcc(const double *parameters);
-void xtract_release_init_gfcc(void *object);
+void *xtract_build_init_mel_filterbank(const double *parameters);
+void xtract_release_init_mel_filterbank(void *object);
+void *xtract_build_init_gammatone_filterbank(const double *parameters);
+void xtract_release_init_gammatone_filterbank(void *object);
 void *xtract_build_init_bark(const double *parameters);
 void xtract_release_init_bark(void *object);
 void *xtract_build_init_window(const double *parameters);

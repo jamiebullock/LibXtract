@@ -116,8 +116,8 @@ int LLVMFuzzerInitialize(int *argc, char ***argv)
     (void)argc;
     (void)argv;
 
-    mel = xtract_init_mfcc(VEC_N, SR, XTRACT_EQUAL_GAIN, 20.0, 8000.0, N_FILTERS);
-    gammatone = xtract_init_gfcc(VEC_N, SR, 20.0, 8000.0, N_FILTERS);
+    mel = xtract_init_mel_filterbank(VEC_N, SR, XTRACT_EQUAL_GAIN, 20.0, 8000.0, N_FILTERS);
+    gammatone = xtract_init_gammatone_filterbank(VEC_N, SR, 20.0, 8000.0, N_FILTERS);
 
     xtract_init_bark(VEC_N, SR, bark_limits);
     cqt = xtract_init_cqt(VEC_N, SR, 2000.0, 12, 36, 0.01);

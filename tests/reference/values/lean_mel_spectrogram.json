@@ -12,7 +12,7 @@
       "data": "positive_1024_seed_1",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 2048,
             "sample_rate": 44100.0,
@@ -50,7 +50,7 @@
       "data": "positive_1024_seed_1",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 2048,
             "sample_rate": 44100.0,
@@ -88,7 +88,7 @@
       "data": "positive_4096_seed_3",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 8192,
             "sample_rate": 44100.0,
@@ -126,7 +126,7 @@
       "data": "positive_4096_seed_3",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 8192,
             "sample_rate": 44100.0,
@@ -164,7 +164,7 @@
       "data": "constant_1024",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 2048,
             "sample_rate": 44100.0,
@@ -202,7 +202,7 @@
       "data": "constant_1024",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 2048,
             "sample_rate": 44100.0,
@@ -240,7 +240,7 @@
       "data": "positive_1024_seed_1_times_65536",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 2048,
             "sample_rate": 44100.0,
@@ -278,7 +278,7 @@
       "data": "positive_1024_seed_1_times_65536",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 2048,
             "sample_rate": 44100.0,
@@ -316,7 +316,7 @@
       "data": "positive_1024_seed_1_over_65536",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 2048,
             "sample_rate": 44100.0,
@@ -354,7 +354,7 @@
       "data": "positive_1024_seed_1_over_65536",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 2048,
             "sample_rate": 44100.0,
@@ -392,7 +392,7 @@
       "data": "positive_1024_seed_1",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 2048,
             "sample_rate": 44100.0,
@@ -456,7 +456,7 @@
       "data": "positive_1024_seed_1",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 2048,
             "sample_rate": 44100.0,
@@ -520,7 +520,7 @@
       "data": "positive_4096_seed_3",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 8192,
             "sample_rate": 44100.0,
@@ -584,7 +584,7 @@
       "data": "positive_4096_seed_3",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 8192,
             "sample_rate": 44100.0,

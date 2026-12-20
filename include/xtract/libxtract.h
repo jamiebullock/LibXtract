@@ -71,9 +71,8 @@ extern "C"
         XTRACT_DELTA
     };
 
-    /** \brief Enumeration of MFCC types */
-    /** \brief Mel filterbank gain styles for xtract_init_mfcc(): XTRACT_EQUAL_GAIN gives every filter a peak gain of 1; XTRACT_EQUAL_AREA scales each filter's height inversely to its bandwidth so that every filter has the same area (Ganchev, Fakotakis and Kokkinakis 2005, section 2.3, equations 17 and 18), with the first filter's peak gain 1 */
-    enum xtract_mfcc_types_
+    /** \brief Mel filterbank gain styles for xtract_init_mel_filterbank(): XTRACT_EQUAL_GAIN gives every filter a peak gain of 1; XTRACT_EQUAL_AREA scales each filter's height inversely to its bandwidth so that every filter has the same area (Ganchev, Fakotakis and Kokkinakis 2005, section 2.3, equations 17 and 18), with the first filter's peak gain 1 */
+    enum xtract_mel_filterbank_styles_
     {
         XTRACT_EQUAL_GAIN,
         XTRACT_EQUAL_AREA
@@ -316,7 +315,7 @@ extern "C"
     /** \brief What the library records about one function that builds an object for a feature */
     typedef struct xtract_builder_descriptor_
     {
-        const char *name;                               /**< the name of the function without the xtract_ prefix, e.g. "init_mfcc" */
+        const char *name;                               /**< the name of the function without the xtract_ prefix, e.g. "init_mel_filterbank" */
         xtract_type_t type;                             /**< the type of the object */
         xtract_bool_t is_per_stream;                    /**< the object is the state of one stream of data, which the feature changes; any other object can be shared */
         int argc;                                       /**< the number of parameters the function takes */
@@ -456,7 +455,7 @@ extern "C"
      */
     extern int (*xtract[XTRACT_FEATURES])(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief The filterbank that xtract_mel_spectrogram(), xtract_mfcc() and the other filterbank features apply, built by xtract_init_mfcc(), xtract_init_gfcc() or xtract_init_filterbank() and freed by xtract_free_filterbank() */
+    /** \brief The filterbank that xtract_mel_spectrogram(), xtract_mfcc() and the other filterbank features apply, built by xtract_init_mel_filterbank(), xtract_init_gammatone_filterbank() or xtract_init_filterbank() and freed by xtract_free_filterbank() */
     typedef struct xtract_filterbank_ xtract_filterbank;
 
     /** \brief Build a mel filterbank
@@ -465,13 +464,13 @@ extern "C"
      *
      * \param N: the size of the transform the filters will be applied to, from 2 to XTRACT_MAX_LENGTH and even
      * \param sr: the sample rate in Hz, finite and above 0
-     * \param style: XTRACT_EQUAL_GAIN or XTRACT_EQUAL_AREA, as given in the enumeration xtract_mfcc_types_
+     * \param style: XTRACT_EQUAL_GAIN or XTRACT_EQUAL_AREA, as given in the enumeration xtract_mel_filterbank_styles_
      * \param freq_min: the frequency in Hz at which the first filter starts to rise, finite and at least 0
      * \param freq_max: the frequency in Hz at which the last filter falls to 0, finite and above freq_min
      * \param n_filters: the number of filters, from 2 to XTRACT_MAX_LENGTH
      * \return a pointer to the filterbank, or NULL if an argument is out of range or allocation fails
      */
-    xtract_filterbank *xtract_init_mfcc(const ptrdiff_t N, const double sr, const int style, const double freq_min, const double freq_max, const ptrdiff_t n_filters);
+    xtract_filterbank *xtract_init_mel_filterbank(const ptrdiff_t N, const double sr, const int style, const double freq_min, const double freq_max, const ptrdiff_t n_filters);
 
     /** \brief Build a gammatone filterbank
      *
@@ -484,7 +483,7 @@ extern "C"
      * \param n_filters: the number of filters, from 2 to XTRACT_MAX_LENGTH
      * \return a pointer to the filterbank, or NULL if an argument is out of range or allocation fails
      */
-    xtract_filterbank *xtract_init_gfcc(const ptrdiff_t N, const double sr, const double freq_min, const double freq_max, const ptrdiff_t n_filters);
+    xtract_filterbank *xtract_init_gammatone_filterbank(const ptrdiff_t N, const double sr, const double freq_min, const double freq_max, const ptrdiff_t n_filters);
 
     /** \brief Build a filterbank from the gains of the caller's own filters
      *
@@ -495,7 +494,7 @@ extern "C"
      */
     xtract_filterbank *xtract_init_filterbank(const ptrdiff_t N, const ptrdiff_t n_filters, const double *gains);
 
-    /** \brief Free a filterbank as allocated by xtract_init_mfcc(), xtract_init_gfcc() or xtract_init_filterbank()
+    /** \brief Free a filterbank as allocated by xtract_init_mel_filterbank(), xtract_init_gammatone_filterbank() or xtract_init_filterbank()
      *
      * \param *filterbank: a pointer to a filterbank, or NULL
      */

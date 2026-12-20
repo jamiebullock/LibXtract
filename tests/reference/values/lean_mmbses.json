@@ -12,7 +12,7 @@
       "data": "positive_1024_seed_1",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 1024,
             "sample_rate": 44100.0,
@@ -50,7 +50,7 @@
       "data": "positive_4096_seed_3",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 4096,
             "sample_rate": 44100.0,
@@ -88,7 +88,7 @@
       "data": "signed_1024_seed_2",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 1024,
             "sample_rate": 44100.0,
@@ -126,7 +126,7 @@
       "data": "positive_1024_seed_1_times_65536",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 1024,
             "sample_rate": 44100.0,
@@ -164,7 +164,7 @@
       "data": "positive_1024_seed_1_over_65536",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 1024,
             "sample_rate": 44100.0,

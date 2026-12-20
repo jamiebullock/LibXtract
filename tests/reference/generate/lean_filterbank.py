@@ -13,10 +13,11 @@ The spectrum goes to ../series, the values to ../values/lean_filterbank.json
 and the theorems to spec/XtractSpec/Records/Filterbank.lean. The spectrum is
 stored in decimal, and the log energies are those of the doubles nearest its
 values, which is what the library is given: the theorems state each
-double as a fraction. A record gives the six numbers that xtract_init_mfcc
-builds the filterbank from, and the test has the library build it. A theorem
-says of each expected value of a record that it is within half a unit in its
-last place of the value of the feature's definition at its place. This
+double as a fraction. A record gives the six numbers that
+xtract_init_mel_filterbank builds the filterbank from, and the test has the
+library build it. A theorem says of each expected value of a record that it
+is within half a unit in its last place of the value of the feature's
+definition at its place. This
 script only proposes the values; run `lake build` in spec to have them
 checked.
 
@@ -274,7 +275,7 @@ VARIES = {
     "mmbses_of_equal_gain_at_44100_hz": "count_small",
 }
 # The style, the lowest and the highest frequency and the count of filters
-# that xtract_init_mfcc takes by default
+# that xtract_init_mel_filterbank takes by default
 DEFAULT = (0, 20, 20000, 13)
 # The series of lean_series.py that mel_spectrogram and mfcc have a record
 # at with the default filterbank, as the bins of a transform of twice their
@@ -291,10 +292,10 @@ LEVELS = {
     SCALED_DOWN: (POSITIVE, Fraction(1, 2**SCALE), f"{SCALED_DOWN}, map_cast_over", "level_down"),
 }
 # The lowest and the highest frequency and the count of filters that
-# xtract_init_gfcc takes by default, the series of lean_series.py that
-# gammatone_spectrogram and gfcc have a record at with that filterbank, as
-# GRID has them, and what the name of a table of cosines of those records
-# starts with
+# xtract_init_gammatone_filterbank takes by default, the series of
+# lean_series.py that gammatone_spectrogram and gfcc have a record at with
+# that filterbank, as GRID has them, and what the name of a table of cosines
+# of those records starts with
 GAMMATONE_DEFAULT = (20, 20000, 13)
 GAMMATONE_GRID = {POSITIVE: "nothing", LARGE: "count_large", CONSTANT: "constant", ONE_VALUE: "count_least"}
 GAMMATONE_TABLES = "gammatone"
@@ -799,7 +800,7 @@ def library_log_energies(xs, rows):
 def arguments_of(size, rate, style, low, high, count):
     return {
         "filterbank": {
-            "built_by": "init_mfcc",
+            "built_by": "init_mel_filterbank",
             "parameters": {
                 "transform_size": size,
                 "sample_rate": float(rate),
@@ -1052,7 +1053,7 @@ def fixed_cepstral_parts(logs, library, table, cosines, count):
 def gammatone_arguments(size, rate, low, high, count):
     return {
         "filterbank": {
-            "built_by": "init_gfcc",
+            "built_by": "init_gammatone_filterbank",
             "parameters": {
                 "transform_size": size,
                 "sample_rate": float(rate),

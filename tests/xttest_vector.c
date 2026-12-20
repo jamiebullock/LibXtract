@@ -1884,8 +1884,8 @@ UTEST(spectrum_with_nyquist, its_power_bins_below_the_nyquist_bin_give_a_filterb
     double complex_spectrum[HELD_N], with_nyquist[HELD_N + 2];
     double powers[HELD_N], longer_powers[HELD_N + 2];
     double expected[HELD_FILTERS], result[HELD_FILTERS];
-    xtract_filterbank *mel = xtract_init_mfcc(HELD_N, HELD_SR, XTRACT_EQUAL_GAIN, 20.0, 480.0, HELD_FILTERS);
-    xtract_filterbank *gammatone = xtract_init_gfcc(HELD_N, HELD_SR, 20.0, 480.0, HELD_FILTERS);
+    xtract_filterbank *mel = xtract_init_mel_filterbank(HELD_N, HELD_SR, XTRACT_EQUAL_GAIN, 20.0, 480.0, HELD_FILTERS);
+    xtract_filterbank *gammatone = xtract_init_gammatone_filterbank(HELD_N, HELD_SR, 20.0, 480.0, HELD_FILTERS);
     int i, k;
 
     ASSERT_TRUE(mel != NULL && gammatone != NULL);
@@ -1914,7 +1914,7 @@ UTEST(spectrum_with_nyquist, is_refused_by_a_feature_whose_filterbank_or_kernel_
     double complex_spectrum[HELD_N], with_nyquist[HELD_N + 2];
     double magnitudes[HELD_N], longer_magnitudes[HELD_N + 2];
     double result[HELD_FILTERS];
-    xtract_filterbank *mel = xtract_init_mfcc(HELD_N, HELD_SR, XTRACT_EQUAL_GAIN, 20.0, 480.0, HELD_FILTERS);
+    xtract_filterbank *mel = xtract_init_mel_filterbank(HELD_N, HELD_SR, XTRACT_EQUAL_GAIN, 20.0, 480.0, HELD_FILTERS);
     xtract_cqt_kernel *kernel = xtract_init_cqt(HELD_N, HELD_SR, 100.0, 1, 2, 0.01);
 
     ASSERT_TRUE(mel != NULL && kernel != NULL);
@@ -3708,7 +3708,7 @@ UTEST(vector, mel_spectrogram_produces_log_mel_energies_mfcc_applies_dct_to)
     double data[128];
     double mel_result[13] = {0};
     double mfcc_result[13] = {0};
-    xtract_filterbank *mel_filters = xtract_init_mfcc(2 * N, 22050.0, XTRACT_EQUAL_GAIN, 20, 8000, n_filters);
+    xtract_filterbank *mel_filters = xtract_init_mel_filterbank(2 * N, 22050.0, XTRACT_EQUAL_GAIN, 20, 8000, n_filters);
     double max_energy;
     double dct_of_mel[13] = {0};
     int rv;
@@ -3753,7 +3753,7 @@ UTEST(vector, gfcc_equals_dct_of_gammatone_spectrogram)
     double data[128];
     double gt_result[13] = {0};
     double gfcc_result[13] = {0};
-    xtract_filterbank *gt_filters = xtract_init_gfcc(2 * N, 22050.0, 20, 8000, n_filters);
+    xtract_filterbank *gt_filters = xtract_init_gammatone_filterbank(2 * N, 22050.0, 20, 8000, n_filters);
     double max_energy;
     double dct_of_gt[13] = {0};
     int rv;
@@ -6195,8 +6195,8 @@ static int call_spectral_contrast(xtract_context *ctx, double *result)
 static int call_cepstrum(xtract_context *ctx, double *result, const int gammatone)
 {
     double data[SCRATCH_BINS];
-    xtract_filterbank *filterbank = gammatone ? xtract_init_gfcc(2 * SCRATCH_BINS, 22050.0, 100, 8000, SCRATCH_FILTERS)
-                                              : xtract_init_mfcc(2 * SCRATCH_BINS, 22050.0, XTRACT_EQUAL_GAIN, 100, 8000, SCRATCH_FILTERS);
+    xtract_filterbank *filterbank = gammatone ? xtract_init_gammatone_filterbank(2 * SCRATCH_BINS, 22050.0, 100, 8000, SCRATCH_FILTERS)
+                                              : xtract_init_mel_filterbank(2 * SCRATCH_BINS, 22050.0, XTRACT_EQUAL_GAIN, 100, 8000, SCRATCH_FILTERS);
     int n, rv;
 
     for (n = 0; n < SCRATCH_BINS; n++)

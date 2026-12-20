@@ -459,7 +459,7 @@ UTEST(descriptors, appended_features_are_fully_described)
     ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->argc, 1);
     ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->argv[0].type, XTRACT_FILTERBANK);
     ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->argv[0].builder_count, 1);
-    ASSERT_STREQ(xtract_descriptor(XTRACT_MMBSES)->argv[0].builders[0]->name, "init_mfcc");
+    ASSERT_STREQ(xtract_descriptor(XTRACT_MMBSES)->argv[0].builders[0]->name, "init_mel_filterbank");
     ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->data.format, XTRACT_SPECTRAL_COMPLEX);
     ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->result.vector.format, XTRACT_MEL_COEFFS);
     ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->result.vector.unit, XTRACT_UNIT_NONE);
@@ -468,7 +468,7 @@ UTEST(descriptors, appended_features_are_fully_described)
     ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->argc, 1);
     ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->argv[0].type, XTRACT_FILTERBANK);
     ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->argv[0].builder_count, 1);
-    ASSERT_STREQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->argv[0].builders[0]->name, "init_mfcc");
+    ASSERT_STREQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->argv[0].builders[0]->name, "init_mel_filterbank");
     ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->data.format, XTRACT_SPECTRAL);
     ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->data.unit, XTRACT_UNIT_ANY);
     ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->result.vector.format, XTRACT_MEL_COEFFS);
@@ -1883,7 +1883,7 @@ UTEST(descriptors, a_result_has_the_length_the_descriptor_states)
 {
     const ptrdiff_t window = 5;
     const double contrast[3] = {6.0, 200.0, 0.02};
-    xtract_filterbank *filterbank = xtract_init_mfcc(64, 44100.0, XTRACT_EQUAL_GAIN, 20.0, 20000.0, 13);
+    xtract_filterbank *filterbank = xtract_init_mel_filterbank(64, 44100.0, XTRACT_EQUAL_GAIN, 20.0, 20000.0, 13);
 
     ASSERT_TRUE(filterbank != NULL);
 
