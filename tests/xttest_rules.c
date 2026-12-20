@@ -1025,8 +1025,8 @@ UTEST(rules, a_builder_builds_exactly_where_its_relation_holds)
 
 UTEST(rules, a_filterbank_needs_its_highest_frequency_above_its_lowest)
 {
-    /* The parameters of init_mfcc, then those of init_gfcc, from 100 Hz to
-     * 100 Hz */
+    /* The parameters of init_mel_filterbank, then those of
+     * init_gammatone_filterbank, from 100 Hz to 100 Hz */
     double mfcc[6] = {64.0, 44100.0, XTRACT_EQUAL_GAIN, 100.0, 100.0, 13.0};
     double gfcc[5] = {64.0, 44100.0, 100.0, 100.0, 13.0};
     const xtract_builder_descriptor_t *mel = xtract_descriptor(XTRACT_MFCC)->argv[0].builders[0];

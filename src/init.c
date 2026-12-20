@@ -142,7 +142,7 @@ static double hertz_of_mel(const double mel)
     return 700 * (exp(mel / 1127) - 1);
 }
 
-xtract_filterbank *xtract_init_mfcc(const ptrdiff_t N, const double sr, const int style, const double freq_min, const double freq_max, const ptrdiff_t n_filters)
+xtract_filterbank *xtract_init_mel_filterbank(const ptrdiff_t N, const double sr, const int style, const double freq_min, const double freq_max, const ptrdiff_t n_filters)
 {
     xtract_filterbank *filterbank;
     double mel_min, mel_step, first_base, lower, peak, upper;
@@ -189,7 +189,7 @@ static double hertz_of_erb_rate(const double rate)
     return (exp(rate) - 1.0) / 4.37 * 1000.0;
 }
 
-xtract_filterbank *xtract_init_gfcc(const ptrdiff_t N, const double sr, const double freq_min, const double freq_max, const ptrdiff_t n_filters)
+xtract_filterbank *xtract_init_gammatone_filterbank(const ptrdiff_t N, const double sr, const double freq_min, const double freq_max, const ptrdiff_t n_filters)
 {
     xtract_filterbank *filterbank;
     double erb_min, erb_step;

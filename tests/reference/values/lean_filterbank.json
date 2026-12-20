@@ -12,7 +12,7 @@
       "data": "thirty_two_powers_for_the_mel_filterbank",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 44100.0,
@@ -50,7 +50,7 @@
       "data": "thirty_two_powers_for_the_mel_filterbank",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 44100.0,
@@ -87,7 +87,7 @@
       "data": "thirty_two_powers_for_the_mel_filterbank",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 16000.0,
@@ -117,7 +117,7 @@
       "data": "thirty_two_powers_for_the_mel_filterbank",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 16000.0,
@@ -143,7 +143,7 @@
       "data": "thirty_two_powers_for_the_mel_filterbank",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 44100.0,
@@ -181,7 +181,7 @@
       "data": "thirty_two_powers_for_the_mel_filterbank",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 16000.0,
@@ -211,7 +211,7 @@
       "data": "thirty_two_powers_for_the_mel_filterbank",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 16000.0,
@@ -237,7 +237,7 @@
       "data": "thirty_two_powers_with_one_above_0",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 44100.0,
@@ -275,7 +275,7 @@
       "data": "thirty_two_powers_with_one_above_0",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 44100.0,
@@ -313,7 +313,7 @@
       "data": "thirty_two_powers_with_one_at_2_to_the_minus_1020",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 44100.0,
@@ -351,7 +351,7 @@
       "data": "thirty_two_powers_with_one_at_2_to_the_minus_1020",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 44100.0,
@@ -389,7 +389,7 @@
       "data": "thirty_two_amplitudes_and_bins_at_44100_hz",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 44100.0,
@@ -427,7 +427,7 @@
       "data": "thirty_two_amplitudes_and_bins_at_16000_hz",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 16000.0,
@@ -457,7 +457,7 @@
       "data": "thirty_two_amplitudes_and_bins_at_16000_hz",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 16000.0,
@@ -483,7 +483,7 @@
       "data": "thirty_two_bins_with_one_amplitude_above_0",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 44100.0,
@@ -521,7 +521,7 @@
       "data": "thirty_two_bins_with_one_amplitude_at_2_to_the_minus_1020",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 44100.0,
@@ -559,7 +559,7 @@
       "data": "thirty_two_complex_bins_for_the_mel_filterbank",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 44100.0,
@@ -597,7 +597,7 @@
       "data": "thirty_two_complex_bins_for_the_mel_filterbank",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 16000.0,
@@ -627,7 +627,7 @@
       "data": "thirty_two_complex_bins_for_the_mel_filterbank",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 16000.0,
@@ -653,7 +653,7 @@
       "data": "thirty_two_complex_bins_with_two_parts_above_0",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 44100.0,
@@ -691,7 +691,7 @@
       "data": "thirty_two_complex_bins_with_two_parts_at_2_to_the_minus_507",
       "arguments": {
         "filterbank": {
-          "built_by": "init_mfcc",
+          "built_by": "init_mel_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 44100.0,
@@ -729,7 +729,7 @@
       "data": "thirty_two_powers_for_the_mel_filterbank",
       "arguments": {
         "filterbank": {
-          "built_by": "init_gfcc",
+          "built_by": "init_gammatone_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 44100.0,
@@ -766,7 +766,7 @@
       "data": "thirty_two_powers_for_the_mel_filterbank",
       "arguments": {
         "filterbank": {
-          "built_by": "init_gfcc",
+          "built_by": "init_gammatone_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 16000.0,
@@ -795,7 +795,7 @@
       "data": "thirty_two_powers_for_the_mel_filterbank",
       "arguments": {
         "filterbank": {
-          "built_by": "init_gfcc",
+          "built_by": "init_gammatone_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 16000.0,
@@ -820,7 +820,7 @@
       "data": "thirty_two_powers_for_the_mel_filterbank",
       "arguments": {
         "filterbank": {
-          "built_by": "init_gfcc",
+          "built_by": "init_gammatone_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 44100.0,
@@ -857,7 +857,7 @@
       "data": "thirty_two_powers_for_the_mel_filterbank",
       "arguments": {
         "filterbank": {
-          "built_by": "init_gfcc",
+          "built_by": "init_gammatone_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 16000.0,
@@ -886,7 +886,7 @@
       "data": "thirty_two_powers_for_the_mel_filterbank",
       "arguments": {
         "filterbank": {
-          "built_by": "init_gfcc",
+          "built_by": "init_gammatone_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 16000.0,
@@ -911,7 +911,7 @@
       "data": "thirty_two_powers_with_one_above_0",
       "arguments": {
         "filterbank": {
-          "built_by": "init_gfcc",
+          "built_by": "init_gammatone_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 44100.0,
@@ -948,7 +948,7 @@
       "data": "thirty_two_powers_with_one_above_0",
       "arguments": {
         "filterbank": {
-          "built_by": "init_gfcc",
+          "built_by": "init_gammatone_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 44100.0,
@@ -985,7 +985,7 @@
       "data": "thirty_two_powers_with_one_at_2_to_the_minus_950",
       "arguments": {
         "filterbank": {
-          "built_by": "init_gfcc",
+          "built_by": "init_gammatone_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 44100.0,
@@ -1022,7 +1022,7 @@
       "data": "thirty_two_powers_with_one_at_2_to_the_minus_950",
       "arguments": {
         "filterbank": {
-          "built_by": "init_gfcc",
+          "built_by": "init_gammatone_filterbank",
           "parameters": {
             "transform_size": 64,
             "sample_rate": 44100.0,

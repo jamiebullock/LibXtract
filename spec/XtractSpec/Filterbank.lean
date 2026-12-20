@@ -18,8 +18,8 @@ import XtractSpec.SpectralMoments
 The definition in `src/features.json` of `mel_spectrogram`: the logarithm of
 the energy that each filter of a filterbank passes of a power spectrum, each
 energy taken as at least 2 to the power -52 of the largest, with the
-filterbank as `xtract_init_mfcc()` builds it for a transform size, a sample
-rate, a style, the lowest and the highest frequency and the count of the
+filterbank as `xtract_init_mel_filterbank()` builds it for a transform size, a
+sample rate, a style, the lowest and the highest frequency and the count of the
 filters. A record gives those six numbers, and the theorems here are about the
 filterbank and the logarithms together. The library gives no result for a
 spectrum whose largest energy is not above 0.
@@ -42,8 +42,8 @@ library gives no result. The kernel decides from the bounds of the gains which
 bins a filter passes.
 
 The definition of `gammatone_spectrogram` is that of `mel_spectrogram` with
-the filterbank that `xtract_init_gfcc()` builds: fourth-order gammatone
-filters centred on points equally spaced on the ERB-rate scale
+the filterbank that `xtract_init_gammatone_filterbank()` builds: fourth-order
+gammatone filters centred on points equally spaced on the ERB-rate scale
 `ln(1 + 4.37 f / 1000)` from the lowest to the highest frequency. Centre `i` of
 `s + 1` is 1000 / 4.37 times one less than the `s`-th root of
 `a ^ (s - i) * b ^ i`, for `a` and `b` one more than 4.37 / 1000 times the
@@ -143,8 +143,8 @@ steps apart. -/
 noncomputable def melPoint (low high : ℝ) (steps i : ℕ) : ℝ :=
   hertzOfMel (melOfHertz low + i * ((melOfHertz high - melOfHertz low) / steps))
 
-/-- The filterbank that `xtract_init_mfcc()` builds: `count` triangles on `count + 2` points
-equally spaced on the mel scale from `low` to `high`. -/
+/-- The filterbank that `xtract_init_mel_filterbank()` builds: `count` triangles on `count + 2`
+points equally spaced on the mel scale from `low` to `high`. -/
 noncomputable def melFilterbank (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count : ℕ) :
     List (List ℝ) :=
   triangles (melPoint low high (count + 1)) style size rate count
@@ -1189,8 +1189,8 @@ def gammatones (centre : ℕ → α) (size : ℕ) (rate : α) (count : ℕ) : Li
 
 end Field
 
-/-- The filterbank that `xtract_init_gfcc()` builds: `count` gammatone filters centred on points
-equally spaced on the ERB-rate scale from `low` to `high`. -/
+/-- The filterbank that `xtract_init_gammatone_filterbank()` builds: `count` gammatone filters
+centred on points equally spaced on the ERB-rate scale from `low` to `high`. -/
 noncomputable def gammatoneFilterbank (size : ℕ) (rate low high : ℝ) (count : ℕ) :
     List (List ℝ) :=
   gammatones (gammatoneCentre low high (count - 1)) size rate count

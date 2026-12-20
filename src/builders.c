@@ -25,7 +25,7 @@ static int as_int(const double value, int *whole)
     return 1;
 }
 
-void *xtract_build_init_mfcc(const double *parameters)
+void *xtract_build_init_mel_filterbank(const double *parameters)
 {
     ptrdiff_t N, n_filters;
     int style;
@@ -33,25 +33,25 @@ void *xtract_build_init_mfcc(const double *parameters)
     if (parameters == NULL || !xtract_whole_length(parameters[0], &N) || !as_int(parameters[2], &style) || !xtract_whole_length(parameters[5], &n_filters))
         return NULL;
 
-    return xtract_init_mfcc(N, parameters[1], style, parameters[3], parameters[4], n_filters);
+    return xtract_init_mel_filterbank(N, parameters[1], style, parameters[3], parameters[4], n_filters);
 }
 
-void xtract_release_init_mfcc(void *object)
+void xtract_release_init_mel_filterbank(void *object)
 {
     xtract_free_filterbank((xtract_filterbank *)object);
 }
 
-void *xtract_build_init_gfcc(const double *parameters)
+void *xtract_build_init_gammatone_filterbank(const double *parameters)
 {
     ptrdiff_t N, n_filters;
 
     if (parameters == NULL || !xtract_whole_length(parameters[0], &N) || !xtract_whole_length(parameters[4], &n_filters))
         return NULL;
 
-    return xtract_init_gfcc(N, parameters[1], parameters[2], parameters[3], n_filters);
+    return xtract_init_gammatone_filterbank(N, parameters[1], parameters[2], parameters[3], n_filters);
 }
 
-void xtract_release_init_gfcc(void *object)
+void xtract_release_init_gammatone_filterbank(void *object)
 {
     xtract_free_filterbank((xtract_filterbank *)object);
 }

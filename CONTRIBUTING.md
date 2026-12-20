@@ -268,8 +268,8 @@ greatest, where it has them, and one at another value off its default, or a
 record at each of its named values. That holds for every setting of the
 function that builds an object the feature takes as well, with the
 builder's relation and the parameters of the records, and at the greatest
-value on the same terms as at the least: `xtract_init_mfcc` doesn't need a
-record with a highest frequency of 0 Hz. Where the object of a feature
+value on the same terms as at the least: `xtract_init_mel_filterbank` doesn't
+need a record with a highest frequency of 0 Hz. Where the object of a feature
 lists several builders, all of this holds for each of them among the
 records that name it, and each has its own record that varies `nothing`. An end at `XTRACT_MAX_LENGTH` or
 `-XTRACT_MAX_LENGTH` doesn't need a record, since a record there needs an
