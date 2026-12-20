@@ -1416,7 +1416,7 @@ class Certificates:
             feature, series, call, proof, stated_roots(squares), roundings, reason, arguments, name, repeated, named
         )
 
-    def level(self, feature, series, call, law, base, level, power=1, arguments=None, of_arguments=None):
+    def level(self, feature, series, call, law, base, level, power=1, arguments=None, of_arguments=None, name=None):
         """A record of the feature at a series of lean_series.py that is
         the series of another record times `level`, a power of two. `base`
         names the theorem of that record, which varies nothing and has a
@@ -1428,7 +1428,8 @@ class Certificates:
         since each rounding is relative. With a `power` of 0 the values are
         those of the other record, and the theorem states its list.
         `of_arguments` are the arguments of the other record, where the
-        level moves an argument with the data."""
+        level moves an argument with the data. `name` names the theorem
+        where several records of the feature have the series."""
         exponent = max(level.numerator, level.denominator).bit_length() - 1
         assert level in (Fraction(2) ** exponent, Fraction(1, 2**exponent)) and exponent > 0
         of = next(record for record in self.records if record["call"] == f"theorem XtractSpec.Records.{base}")
@@ -1442,7 +1443,7 @@ class Certificates:
         closing = ""
         if power != 1:
             factor, closing = f"({factor}) ^ {power}", "; push_cast; rfl"
-        name = f"{feature}_{series}"
+        name = name or f"{feature}_{series}"
         if power == 0:
             self.blocks.append(
                 f"theorem {name} :\n    EachWithin ({call})\n    {base}_expected :=\n"

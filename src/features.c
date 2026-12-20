@@ -76,6 +76,7 @@ int (*xtract[])(xtract_context *, const double *, const ptrdiff_t, const void *,
         xtract_lpc,
         xtract_lpcc,
         xtract_subbands,
+        xtract_filterbank_energies,
         xtract_mel_spectrogram,
         xtract_gfcc,
         xtract_gammatone_spectrogram,
@@ -350,6 +351,7 @@ static const xtract_builder_descriptor_t builder_last_n_state_new = {
 static const xtract_builder_descriptor_t *const built_by_init_bark[] = {&builder_init_bark};
 static const xtract_builder_descriptor_t *const built_by_init_mel_filterbank[] = {&builder_init_mel_filterbank};
 static const xtract_builder_descriptor_t *const built_by_init_dct[] = {&builder_init_dct};
+static const xtract_builder_descriptor_t *const built_by_init_mel_filterbank_or_init_gammatone_filterbank[] = {&builder_init_mel_filterbank, &builder_init_gammatone_filterbank};
 static const xtract_builder_descriptor_t *const built_by_init_gammatone_filterbank[] = {&builder_init_gammatone_filterbank};
 static const xtract_builder_descriptor_t *const built_by_init_window[] = {&builder_init_window};
 static const xtract_builder_descriptor_t *const built_by_init_cqt[] = {&builder_init_cqt};
@@ -584,6 +586,7 @@ static const xtract_quantity_t *const accepted_harmonic_spectrum[] = {&quantity_
 static const xtract_quantity_t *const accepted_lpc[] = {&quantity_autocorrelation};
 static const xtract_quantity_t *const accepted_lpcc[] = {&quantity_lpc_coefficients};
 static const xtract_quantity_t *const accepted_subbands[] = {&quantity_bins};
+static const xtract_quantity_t *const accepted_filterbank_energies[] = {&quantity_power_bins};
 static const xtract_quantity_t *const accepted_mel_spectrogram[] = {&quantity_power_bins};
 static const xtract_quantity_t *const accepted_gfcc[] = {&quantity_power_bins};
 static const xtract_quantity_t *const accepted_gammatone_spectrogram[] = {&quantity_power_bins};
@@ -946,6 +949,20 @@ static const xtract_argument_descriptor_t arguments_subbands[] = {
     {.name = "bands", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .default_value = 4, .is_whole = XTRACT_TRUE},
     {.name = "scale", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .value_count = 2, .values = values_4, .default_value = 1, .is_whole = XTRACT_TRUE},
     {.name = "start", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_BINS, .min = 0, .max = (double)XTRACT_MAX_LENGTH, .default_value = 1, .is_whole = XTRACT_TRUE},
+};
+
+static const char *const authors_filterbank_energies_0[] = {"Davis", "Mermelstein"};
+static const char *const authors_filterbank_energies_1[] = {"Rabiner", "Juang"};
+static const char *const authors_filterbank_energies_2[] = {"Young", "Evermann", "Gales", "Hain", "Kershaw", "Liu", "Moore", "Odell", "Ollason", "Povey", "Valtchev", "Woodland"};
+static const char *const authors_filterbank_energies_3[] = {"Valero", "Alias"};
+static const xtract_source_t sources_filterbank_energies[] = {
+    {XTRACT_SOURCE_ORIGIN, 2, authors_filterbank_energies_0, 1980, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "page 359, the energy output of each filter", "doi:10.1109/TASSP.1980.1163420"},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_filterbank_energies_1, 1993, "Fundamentals of speech recognition", "PTR Prentice Hall", "section 4.5.6, the output power of each filter", NULL},
+    {XTRACT_SOURCE_FORMULATION, 12, authors_filterbank_energies_2, 2009, "The HTK book, for HTK version 3.4", "Cambridge University Engineering Department", "section 5.4", NULL},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_filterbank_energies_3, 2012, "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification", "IEEE Transactions on Multimedia 14(6)", "section II-D, the energy of each band", "doi:10.1109/TMM.2012.2199972"},
+};
+static const xtract_argument_descriptor_t arguments_filterbank_energies[] = {
+    {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 2, .builders = built_by_init_mel_filterbank_or_init_gammatone_filterbank},
 };
 
 static const char *const authors_mel_spectrogram_0[] = {"Davis", "Mermelstein"};
@@ -2327,6 +2344,23 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .is_delta = XTRACT_FALSE,
         .result = {.vector = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_ANY, "bands"}},
     },
+    [XTRACT_FILTERBANK_ENERGIES] = {
+        .id = XTRACT_FILTERBANK_ENERGIES,
+        .name = "filterbank_energies",
+        .title = "Filterbank Energies",
+        .description = "Extract the energy each filter of a filterbank passes from a power spectrum",
+        .source_count = 4,
+        .sources = sources_filterbank_energies,
+        .validation_level = 3,
+        .tags = 0,
+        .data = {XTRACT_SPECTRAL_MAGNITUDES, XTRACT_UNIT_ANY, 1, accepted_filterbank_energies, 1, "N >= 1 && 2 * N == filterbank_size(filterbank)"},
+        .argc = 1,
+        .argv = arguments_filterbank_energies,
+        .relation = NULL,
+        .is_scalar = XTRACT_FALSE,
+        .is_delta = XTRACT_FALSE,
+        .result = {.vector = {XTRACT_MEL_COEFFS, XTRACT_UNIT_ANY, "filter_count(filterbank)"}},
+    },
     [XTRACT_MEL_SPECTROGRAM] = {
         .id = XTRACT_MEL_SPECTROGRAM,
         .name = "mel_spectrogram",
@@ -3677,6 +3711,8 @@ int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *
         return (n >= 2LL) != 0;
     case XTRACT_SUBBANDS:
         return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[1], 1, XTRACT_MAX_LENGTH) && xtract_rule_is_in(((const ptrdiff_t *)argv)[3], 0, XTRACT_MAX_LENGTH) && xtract_rule_is_in(((const ptrdiff_t *)argv)[2], 0, 1) && ((long long)((const ptrdiff_t *)argv)[1] >= 1LL && (long long)((const ptrdiff_t *)argv)[3] >= 0LL && (long long)((const ptrdiff_t *)argv)[3] < n && (((long long)((const ptrdiff_t *)argv)[2] == XTRACT_LINEAR_SUBBANDS && n - (long long)((const ptrdiff_t *)argv)[3] >= (long long)((const ptrdiff_t *)argv)[1]) || ((long long)((const ptrdiff_t *)argv)[2] == XTRACT_OCTAVE_SUBBANDS && (long long)((const ptrdiff_t *)argv)[3] >= 1LL))) != 0;
+    case XTRACT_FILTERBANK_ENERGIES:
+        return argv != NULL && (n >= 1LL && 2LL * n == xtract_rule_filterbank_size(argv)) != 0;
     case XTRACT_MEL_SPECTROGRAM:
         return argv != NULL && (n >= 1LL && 2LL * n == xtract_rule_filterbank_size(argv)) != 0;
     case XTRACT_GFCC:
@@ -3925,6 +3961,11 @@ ptrdiff_t xtract_result_length(const int feature, const ptrdiff_t N, const void 
         if (argv == NULL || !(xtract_rule_is_in(((const ptrdiff_t *)argv)[1], 1, XTRACT_MAX_LENGTH) && xtract_arguments_are_accepted(feature, argv)))
             return -1;
         length = (long long)((const ptrdiff_t *)argv)[1];
+        break;
+    case XTRACT_FILTERBANK_ENERGIES:
+        if (argv == NULL || !(xtract_arguments_are_accepted(feature, argv)))
+            return -1;
+        length = xtract_rule_filter_count(argv);
         break;
     case XTRACT_MEL_SPECTROGRAM:
         if (argv == NULL || !(xtract_arguments_are_accepted(feature, argv)))

@@ -319,6 +319,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_LPC] = {.typical = 32, .large = 128, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(THRESHOLD)},
     [XTRACT_LPCC] = {.typical = 32, .large = 128, .required = COUNTS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_SUBBANDS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
+    [XTRACT_FILTERBANK_ENERGIES] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT)},
     [XTRACT_MEL_SPECTROGRAM] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_GFCC] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_GAMMATONE_SPECTROGRAM] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},

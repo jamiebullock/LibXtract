@@ -38,6 +38,15 @@ every filter passes its one bin. Their values go to
 ../values/lean_gammatone_spectrogram.json and their theorems to
 spec/XtractSpec/Records/GammatoneSpectrogram.lean.
 
+filterbank_energies has a record beside each record of mel_spectrogram and
+of gammatone_spectrogram that states no threshold, through the same
+filterbank, with its values and its theorem in the same files, and one of
+a transform of 2 points through the default mel filterbank, the least count,
+whose one bin no filter passes. Its theorem is about the integers either
+side of each energy, which the theorems of the log energies start from. The record at a level gives the level in the place
+of its expected values, and its theorem follows from that of the record that
+varies nothing by the law of the level.
+
 spectral_subband_centroids has a record at each spectrum of lean_series.py,
 amplitudes then the frequencies of the bins of a transform at 44100 Hz,
 through the default filterbank: the record that varies nothing, one at 2048
@@ -264,6 +273,11 @@ CEPSTRA = {
     "mfcc_of_six_filters_at_16000_hz": (POWERS, 64, 16000, 1, 0, 8000, 6),
     "mfcc_of_two_filters_from_300_hz_at_16000_hz": (POWERS, 64, 16000, 0, 300, 8000, 2),
 }
+# What the name of a record of filterbank_energies starts with, for each
+# filterbank: a record has the filterbank and the series of a record of
+# mel_spectrogram or of gammatone_spectrogram, and the rest of its name
+MEL_NAME = "filterbank_energies_of_mel_filters"
+GAMMATONE_NAME = "filterbank_energies_of_gammatone_filters"
 # What a record in RECORDS, CEPSTRA, GAMMATONES, GAMMATONE_CEPSTRA, SUBBANDS or
 # ENTROPIES varies from the record of its feature that varies nothing
 VARIES = {
@@ -341,19 +355,27 @@ TRANSFORM = (
     f"angle (the largest known errors of cos in {PAPER} are below one unit), then the products and the sums in the "
     "library's order"
 )
+CALLS = (
+    "each call of log and of exp taken as within two units in the last place of its value (an assumption: the "
+    f"largest known errors in {PAPER}, are 0.577 units for log and 1.50 for exp, and no library promises a bound)"
+)
 GAMMATONE = (
     "the centres of the filterbank on the ERB-rate scale, the bandwidths, the gains, the sums, the logarithms and the "
-    "floor, with the constants 4.37, 24.7 and 1.019 as the doubles nearest them, each call of log and of exp taken as "
-    f"within two units in the last place of its value (an assumption: the largest known errors in {PAPER}, are 0.577 "
-    "units for log and 1.50 for exp, and no library promises a bound), and every comparison of two energies and of a "
-    "log energy with the floor decided by the bounds"
+    f"floor, with the constants 4.37, 24.7 and 1.019 as the doubles nearest them, {CALLS}, and every comparison of "
+    "two energies and of a log energy with the floor decided by the bounds"
+)
+GAMMATONE_ENERGIES = (
+    "the centres of the filterbank on the ERB-rate scale, the bandwidths, the gains and the sums, with the constants "
+    f"4.37, 24.7 and 1.019 as the doubles nearest them, and {CALLS}"
 )
 MEL = (
-    "the points of the filterbank on the mel scale, the gains, the sums, the logarithms and the floor, each call of "
-    f"log and of exp taken as within two units in the last place of its value (an assumption: the largest known "
-    f"errors in {PAPER}, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every "
-    "comparison of a bin's frequency with a point, of two energies and of a log energy with the floor decided by "
-    "the bounds"
+    f"the points of the filterbank on the mel scale, the gains, the sums, the logarithms and the floor, {CALLS}, and "
+    "every comparison of a bin's frequency with a point, of two energies and of a log energy with the floor decided "
+    "by the bounds"
+)
+MEL_ENERGIES = (
+    f"the points of the filterbank on the mel scale, the gains and the sums, {CALLS}, and every comparison of a "
+    "bin's frequency with a point decided by the bounds"
 )
 
 
@@ -508,13 +530,12 @@ def setting_of(series, bank, size, rate, style):
     return f"{series}_through_{bank}_of_style_{style}_at_{size}_points_and_{whole(rate)}_hz"
 
 
-def mel_energies(out, written, series, xs, size, rate, style, low, high, count):
+def mel_energy_bounds(out, written, series, xs, size, rate, style, low, high, count):
     """Writes, once for a series and a filterbank, the integers either side
     of each energy, a theorem for each filter that its energy is between
-    them and one for them all, then the same for the integers either side
-    of each log energy. Returns the name of the list of the energies and
-    the integers of each log energy."""
-    key = (series, size, rate, style, low, high, count)
+    them and one for them all. Returns the name of the list of the energies
+    and those integers."""
+    key = ("energies", series, size, rate, style, low, high, count)
     if key in written:
         return written[key]
     bank, points = mel_bank(out, written, low, high, count)
@@ -522,10 +543,12 @@ def mel_energies(out, written, series, xs, size, rate, style, low, high, count):
     rows = triangle_rows(points, style, size, rate, count)
     energies = [energy_of(gains, xs[first:last]) for gains, first, last in rows]
     # The first filter of the transform of 64 points at 44100 Hz passes no
-    # bin, and two of its filters pass the bin of the one power above 0
-    empty = rate == 44100 and size == 64
+    # bin, and two of its filters pass the bin of the one power above 0. No
+    # filter passes the one bin of a transform of 2 points
+    empty = rate == 44100 and size in (2, 64)
     assert (rows[0][1] == rows[0][2]) == empty
-    assert sum(energy == (0, 0) for energy in energies) == (count - 2 if series == ONE_POWER else empty)
+    zeros = count if size == 2 else count - 2 if series == ONE_POWER else empty
+    assert sum(energy == (0, 0) for energy in energies) == zeros
     name = f"energies_of_{setting_of(series, bank, size, rate, style)}"
     out.blocks.append(
         f"/-- The integers either side of the energy, at the scale of `Fixed.lean`, that each of {count} mel\n"
@@ -549,6 +572,20 @@ def mel_energies(out, written, series, xs, size, rate, style, low, high, count):
             f"    {DECIDE}\n"
         )
     out.blocks.append(every(name, count, energy))
+    written[key] = name, energies
+    return written[key]
+
+
+def mel_energies(out, written, series, xs, size, rate, style, low, high, count):
+    """Writes, once for a series and a filterbank, what `mel_energy_bounds`
+    does, then the integers either side of each log energy with a theorem
+    for each filter and one for them all. Returns the name of the list of
+    the energies and the integers of each log energy."""
+    key = (series, size, rate, style, low, high, count)
+    if key in written:
+        return written[key]
+    name, energies = mel_energy_bounds(out, written, series, xs, size, rate, style, low, high, count)
+    filterbank = f"{size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}"
     logs = log_bounds([rational(energy) for energy in energies])
     out.blocks.append(
         f"/-- The integers either side of each log energy of `{series}` through the same filters. -/\n"
@@ -772,8 +809,8 @@ def library_gains(size, rate, style, low, high, count):
     return rows
 
 
-def library_log_energies(xs, rows):
-    """The library's log energies for the library's gains, carried from the
+def library_energies(xs, rows):
+    """The library's energies for the library's gains, carried from the
     exact values."""
     energies = []
     for row in rows:
@@ -782,6 +819,13 @@ def library_log_energies(xs, rows):
             if gain is not None:
                 energy = energy + Carried(x) * gain
         energies.append(energy)
+    return energies
+
+
+def library_log_energies(xs, rows):
+    """The library's log energies for the library's gains, carried from the
+    exact values."""
+    energies = library_energies(xs, rows)
     ordered = sorted(energies, key=lambda e: e.exact)
     top = ordered[-1]
     decided(top, ordered[-2])
@@ -952,14 +996,13 @@ def gammatone_rows(centres, size, rate, count):
     return rows
 
 
-def gammatone_parts(out, written, series, xs, size, rate, low, high, count):
+def gammatone_energy_bounds(out, written, series, xs, size, rate, low, high, count):
     """Writes, once for a filterbank, the bounds of the roots of its centres
     with the theorem that they are, and once for a series and a filterbank
-    the integers either side of each energy and of each log energy, with a
-    theorem for each filter and one for them all. Returns the name of the
-    list of the energies, the integers of each log energy, their bounds and
-    the library's log energies."""
-    key = (series, size, rate, low, high, count)
+    the integers either side of each energy, with a theorem for each filter
+    and one for them all. Returns the name of the list of the energies and
+    those integers."""
+    key = ("energies", series, size, rate, low, high, count)
     if key in written:
         return written[key]
     assert len(xs) == size // 2
@@ -1002,6 +1045,21 @@ def gammatone_parts(out, written, series, xs, size, rate, low, high, count):
             f"  fixed_eq (gammatoneEnergy_fixed centres_of_{bank} {DECIDE})\n    {DECIDE}\n"
         )
     out.blocks.append(every(name, count, energy))
+    written[key] = name, energies
+    return written[key]
+
+
+def gammatone_parts(out, written, series, xs, size, rate, low, high, count):
+    """Writes, once for a series and a filterbank, what
+    `gammatone_energy_bounds` does, then the integers either side of each
+    log energy with a theorem for each filter and one for them all. Returns
+    the name of the list of the energies, the integers of each log energy,
+    their bounds and the library's log energies."""
+    key = (series, size, rate, low, high, count)
+    if key in written:
+        return written[key]
+    name, energies = gammatone_energy_bounds(out, written, series, xs, size, rate, low, high, count)
+    filterbank = f"{size} {cast(rate)} {cast(low)} {cast(high)} {count}"
     logs = log_bounds([rational(energy) for energy in energies])
     out.blocks.append(
         f"/-- The integers either side of each log energy of `{series}` through the same filters. -/\n"
@@ -1244,6 +1302,75 @@ def gfcc_record(out, written, name, series, xs, size, rate, low, high, count, ta
     out.add("gfcc", series, theorem, expected, True, arguments, roundings, reason, False, name)
 
 
+def energies_record(out, name, series, call, proof, energies, library, through, arguments):
+    """Adds the record of the energies of a series through a filterbank:
+    `energies` are the integers either side of each, which `proof` shows
+    them to be between, and `library` the library's energies. The record
+    that varies nothing names its list, for the records at a level of it."""
+    bounds = [rational(energy) for energy in energies]
+    assert all(lo - Fraction(1, 10**45) <= c.exact <= hi + Fraction(1, 10**45) for c, (lo, hi) in zip(library, bounds))
+    stated = stated_bounds([c.exact for c in library], bounds)
+    if any(c.exact or c.bound for c in library):
+        roundings = roundings_of(library, stated[0])
+        reason = (
+            f"at most {roundings} times the rounding of the largest energy: the library's expressions carried from "
+            f"the exact values, through {through}"
+        )
+    else:
+        roundings, reason = 0, "no filter passes a bin, so that every energy is a sum of no term"
+    named = out.varies == "nothing"
+    out.each("filterbank_energies", series, call, proof, stated, roundings, reason, arguments, name, False, named)
+
+
+def mel_energies_record(out, written, name, series, xs, size, rate, style, low, high, count, of=None):
+    """Adds the record of the energies of the series through the mel
+    filterbank. `of` gives the series that this one is at a level of, its
+    values and the level, for a record by the law of the level."""
+    rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
+    name = name or f"{MEL_NAME}_{series}"
+    call = (
+        f"energies (melFilterbank {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count})\n"
+        f"      ({series}.map (↑) : List ℝ)"
+    )
+    arguments = arguments_of(size, rate, style, low, high, count)
+    if of is not None:
+        base, base_xs, level = of
+        assert xs == [level * x for x in base_xs]
+        out.level(
+            "filterbank_energies", series, call, "energies_level", f"{MEL_NAME}_{base}", level, arguments=arguments,
+            name=name,
+        )
+        return
+    energies, bounds = mel_energy_bounds(out, written, series, xs, size, rate, style, low, high, count)
+    library = library_energies(xs, library_gains(size, rate, style, low, high, count))
+    proof = f"melEnergies_within (bounds := {energies}) rfl\n    {energies}_fixed\n    {DECIDE}"
+    energies_record(out, name, series, call, proof, bounds, library, MEL_ENERGIES, arguments)
+
+
+def gammatone_energies_record(out, written, name, series, xs, size, rate, low, high, count, of=None):
+    """Adds the record of the energies of the series through the gammatone
+    filterbank, as `mel_energies_record` does for the mel filterbank."""
+    rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
+    name = name or f"{GAMMATONE_NAME}_{series}"
+    call = (
+        f"energies (gammatoneFilterbank {size} {cast(rate)} {cast(low)} {cast(high)} {count})\n"
+        f"      ({series}.map (↑) : List ℝ)"
+    )
+    arguments = gammatone_arguments(size, rate, low, high, count)
+    if of is not None:
+        base, base_xs, level = of
+        assert xs == [level * x for x in base_xs]
+        out.level(
+            "filterbank_energies", series, call, "energies_level", f"{GAMMATONE_NAME}_{base}", level,
+            arguments=arguments, name=name,
+        )
+        return
+    energies, bounds = gammatone_energy_bounds(out, written, series, xs, size, rate, low, high, count)
+    library = library_energies(xs, library_gammatone_gains(size, rate, low, high, count))
+    proof = f"gammatoneEnergies_within (bounds := {energies}) rfl\n    {energies}_fixed\n    {DECIDE}"
+    energies_record(out, name, series, call, proof, bounds, library, GAMMATONE_ENERGIES, arguments)
+
+
 def gammatone_level_parts(out, written, xs, of, of_xs, level, size, rate, low, high, count):
     """As `mel_level_parts`, for the gammatone filterbank."""
     assert xs == [level * x for x in of_xs]
@@ -1471,6 +1598,8 @@ def main():
     for name, (series, *filterbank) in RECORDS.items():
         with out.varying(VARIES.get(name)):
             mel_spectrogram_record(out, written, name, series, stored[series], *filterbank)
+            energies_name = name.replace("mel_spectrogram", MEL_NAME)
+            mel_energies_record(out, written, energies_name, series, stored[series], *filterbank)
 
     for name, (series, *filterbank) in CEPSTRA.items():
         with out.varying(VARIES.get(name)):
@@ -1500,12 +1629,18 @@ def main():
         filterbank = (2 * len(xs), SIZED_RATE, *DEFAULT)
         with sized.varying(varies):
             mel_spectrogram_record(sized, sized_written, None, series, xs, *filterbank)
+            mel_energies_record(sized, sized_written, None, series, xs, *filterbank)
             mfcc_record(sized, sized_written, None, series, xs, *filterbank, tables=SIZED_TABLES)
+    # No mel filter passes the one bin of a transform of 2 points, at 0 Hz
+    xs = sized.shared(ONE_VALUE, *SHARED[ONE_VALUE])
+    with sized.varying("count_least"):
+        mel_energies_record(sized, sized_written, None, ONE_VALUE, xs, 2, SIZED_RATE, *DEFAULT)
     for series, (of, level, rewriting, varies) in LEVELS.items():
         xs, of_xs = sized.shared(series, *SHARED[series]), sized.shared(of, *SHARED[of])
         filterbank = (2 * len(xs), SIZED_RATE, *DEFAULT)
         with sized.varying(varies):
             mel_spectrogram_level_record(sized, sized_written, series, xs, of, of_xs, level, rewriting, *filterbank)
+            mel_energies_record(sized, sized_written, None, series, xs, *filterbank, of=(of, of_xs, level))
             mfcc_level_record(
                 sized, sized_written, series, xs, of, of_xs, level, rewriting, *filterbank, tables=SIZED_TABLES
             )
@@ -1513,6 +1648,7 @@ def main():
         xs = sized.shared(series, *SHARED[series])
         filterbank = (2 * len(xs), SIZED_RATE, *SIZED_FILTERS)
         mel_spectrogram_record(sized, sized_written, f"mel_spectrogram_{series}_{SIZED_NAME}", series, xs, *filterbank)
+        mel_energies_record(sized, sized_written, f"{MEL_NAME}_{series}_{SIZED_NAME}", series, xs, *filterbank)
         mfcc_record(
             sized, sized_written, f"mfcc_{series}_{SIZED_NAME}", series, xs, *filterbank, tables=SIZED_TABLES
         )
@@ -1520,8 +1656,8 @@ def main():
         "mel_spectrogram",
         "MelSpectrogram",
         ["Filterbank"],
-        "the log energies and the cepstral coefficients of the mel filterbank at each count of bins and at each "
-        "level",
+        "the energies, the log energies and the cepstral coefficients of the mel filterbank at each count of bins "
+        "and at each level",
         script="filterbank",
     )
 
@@ -1632,6 +1768,8 @@ def main():
     for name, (series, *filterbank) in GAMMATONES.items():
         with out.varying(VARIES.get(name)):
             gammatone_spectrogram_record(out, written, name, series, stored[series], *filterbank)
+            energies_name = name.replace("gammatone_spectrogram", GAMMATONE_NAME)
+            gammatone_energies_record(out, written, energies_name, series, stored[series], *filterbank)
 
     for name, (series, *filterbank) in GAMMATONE_CEPSTRA.items():
         with out.varying(VARIES.get(name)):
@@ -1668,6 +1806,7 @@ def main():
         filterbank = (2 * len(xs), SIZED_RATE, *GAMMATONE_DEFAULT)
         with sized.varying(varies):
             gammatone_spectrogram_record(sized, sized_written, None, series, xs, *filterbank)
+            gammatone_energies_record(sized, sized_written, None, series, xs, *filterbank)
             gfcc_record(sized, sized_written, None, series, xs, *filterbank, tables=GAMMATONE_TABLES)
     for series, (of, level, rewriting, varies) in LEVELS.items():
         xs, of_xs = sized.shared(series, *SHARED[series]), sized.shared(of, *SHARED[of])
@@ -1676,6 +1815,7 @@ def main():
             gammatone_spectrogram_level_record(
                 sized, sized_written, series, xs, of, of_xs, level, rewriting, *filterbank
             )
+            gammatone_energies_record(sized, sized_written, None, series, xs, *filterbank, of=(of, of_xs, level))
             gfcc_level_record(
                 sized, sized_written, series, xs, of, of_xs, level, rewriting, *filterbank, tables=GAMMATONE_TABLES
             )
@@ -1683,8 +1823,8 @@ def main():
         "gammatone_spectrogram",
         "GammatoneSpectrogram",
         ["Filterbank"],
-        "the log energies and the cepstral coefficients of the gammatone filterbank at each count of bins and at "
-        "each level",
+        "the energies, the log energies and the cepstral coefficients of the gammatone filterbank at each count of "
+        "bins and at each level",
         script="filterbank",
     )
 

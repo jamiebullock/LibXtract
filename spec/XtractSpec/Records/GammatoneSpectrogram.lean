@@ -14,14 +14,16 @@ import XtractSpec.Records.Series.positive_1024_seed_1_times_65536
 import XtractSpec.Records.Series.positive_1024_seed_1_over_65536
 
 /-!
-# Certified values of the log energies and the cepstral coefficients of the gammatone filterbank at each count of bins and at each level
+# Certified values of the energies, the log energies and the cepstral coefficients of the gammatone filterbank at each count of bins and at each level
 
 Written by `tests/reference/generate/lean_filterbank.py` with the records of
 `tests/reference/values/lean_gammatone_spectrogram.json`. A series that other
-modules take too is in a module of its name in `Series`. A list of the cosines
-or of the sines of the parts of a turn is the one that `Turns.lean` defines
-for its count, by the theorem that follows it. Each theorem is about the
-expected value of one record.
+modules take too is in a module of its name in `Series`. A list named for a
+theorem is the expected values of that theorem with their bounds, which the
+theorem of a record at a level of its record states times a factor. A list of
+the cosines or of the sines of the parts of a turn is the one that
+`Turns.lean` defines for its count, by the theorem that follows it. Each
+theorem is about the expected value of one record.
 -/
 
 namespace XtractSpec.Records
@@ -307,6 +309,29 @@ theorem gammatone_spectrogram_positive_1024_seed_1 :
     ((7024836346083953 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ))] :=
   gammatoneSpectrogram_within (ls := log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl
     log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed
+    (by decide +kernel)
+
+def filterbank_energies_of_gammatone_filters_positive_1024_seed_1_expected : List (ℚ × ℚ) :=
+  [((3700456035283631 / 562949953421312 : ℚ), (1 / 2251799813685248 : ℚ)),
+    ((287480114418427 / 35184372088832 : ℚ), (1 / 1125899906842624 : ℚ)),
+    ((3095997177179071 / 281474976710656 : ℚ), (1 / 1125899906842624 : ℚ)),
+    ((3058740948343959 / 140737488355328 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((2878305397805229 / 140737488355328 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((2663078090204545 / 70368744177664 : ℚ), (1 / 281474976710656 : ℚ)),
+    ((4331853951583559 / 70368744177664 : ℚ), (1 / 281474976710656 : ℚ)),
+    ((2844029273786825 / 35184372088832 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((283007523832773 / 2199023255552 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((1419794412492209 / 8796093022208 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((4528021021976085 / 17592186044416 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((204097003569563 / 549755813888 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((4508030733423075 / 8796093022208 : ℚ), (1 / 17592186044416 : ℚ))]
+
+theorem filterbank_energies_of_gammatone_filters_positive_1024_seed_1 :
+    EachWithin (energies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
+      (positive_1024_seed_1.map (↑) : List ℝ))
+    filterbank_energies_of_gammatone_filters_positive_1024_seed_1_expected :=
+  gammatoneEnergies_within (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl
+    energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed
     (by decide +kernel)
 
 def gammatone_fixed_cosines_of_52 : List FixedBounds :=
@@ -666,6 +691,27 @@ theorem gammatone_spectrogram_positive_4096_seed_3 :
     (by decide +kernel)
 
 set_option maxRecDepth 32768 in
+theorem filterbank_energies_of_gammatone_filters_positive_4096_seed_3 :
+    EachWithin (energies (gammatoneFilterbank 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
+      (positive_4096_seed_3.map (↑) : List ℝ))
+    [((6609161004083457 / 281474976710656 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((2374506613555433 / 70368744177664 : ℚ), (1 / 281474976710656 : ℚ)),
+    ((4047314210949739 / 70368744177664 : ℚ), (1 / 281474976710656 : ℚ)),
+    ((5129031221450921 / 70368744177664 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((7664892437637723 / 70368744177664 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((4779291532576441 / 35184372088832 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((8141865689902671 / 35184372088832 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((2973893045817229 / 8796093022208 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((4311283326712449 / 8796093022208 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((5669401051526415 / 8796093022208 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((8345922136237303 / 8796093022208 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((6162362826079641 / 4398046511104 : ℚ), (1 / 8796093022208 : ℚ)),
+    ((8481455392806147 / 4398046511104 : ℚ), (1 / 8796093022208 : ℚ))] :=
+  gammatoneEnergies_within (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl
+    energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed
+    (by decide +kernel)
+
+set_option maxRecDepth 32768 in
 theorem gfcc_positive_4096_seed_3 :
     EachWithin (gfcc 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
       (positive_4096_seed_3.map (↑) : List ℝ))
@@ -947,6 +993,26 @@ theorem gammatone_spectrogram_constant_1024 :
     ((6313973811766053 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ))] :=
   gammatoneSpectrogram_within (ls := log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl
     log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed
+    (by decide +kernel)
+
+theorem filterbank_energies_of_gammatone_filters_constant_1024 :
+    EachWithin (energies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
+      (constant_1024.map (↑) : List ℝ))
+    [((1998843134940025 / 562949953421312 : ℚ), (1 / 4503599627370496 : ℚ)),
+    ((5591587076553901 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
+    ((8040947719514465 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
+    ((5800558972023325 / 562949953421312 : ℚ), (1 / 1125899906842624 : ℚ)),
+    ((2092096930273387 / 140737488355328 : ℚ), (1 / 1125899906842624 : ℚ)),
+    ((3018239763098055 / 140737488355328 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((4354373289830385 / 140737488355328 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((785249351695117 / 17592186044416 : ℚ), (1 / 281474976710656 : ℚ)),
+    ((4531473993725575 / 70368744177664 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((817186941109749 / 8796093022208 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((4715777647498713 / 35184372088832 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((6803380787471037 / 35184372088832 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((4795293096398195 / 17592186044416 : ℚ), (1 / 35184372088832 : ℚ))] :=
+  gammatoneEnergies_within (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl
+    energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed
     (by decide +kernel)
 
 theorem gfcc_constant_1024 :
@@ -1232,6 +1298,26 @@ theorem gammatone_spectrogram_one_value :
     log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed
     (by decide +kernel)
 
+theorem filterbank_energies_of_gammatone_filters_one_value :
+    EachWithin (energies (gammatoneFilterbank 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
+      (one_value.map (↑) : List ℝ))
+    [((8133198952448009 / 36028797018963968 : ℚ), (1 / 72057594037927936 : ℚ)),
+    ((581608116569015 / 9223372036854775808 : ℚ), (1 / 147573952589676412928 : ℚ)),
+    ((2881314972122237 / 1180591620717411303424 : ℚ), (1 / 4722366482869645213696 : ℚ)),
+    ((8536207981491211 / 18889465931478580854784 : ℚ), (1 / 37778931862957161709568 : ℚ)),
+    ((789589729322729 / 4722366482869645213696 : ℚ), (1 / 75557863725914323419136 : ℚ)),
+    ((422902770845311 / 4722366482869645213696 : ℚ), (1 / 151115727451828646838272 : ℚ)),
+    ((4507264290391347 / 75557863725914323419136 : ℚ), (1 / 151115727451828646838272 : ℚ)),
+    ((6880484603501459 / 151115727451828646838272 : ℚ), (1 / 302231454903657293676544 : ℚ)),
+    ((2867468972312499 / 75557863725914323419136 : ℚ), (1 / 302231454903657293676544 : ℚ)),
+    ((316673120649671 / 9444732965739290427392 : ℚ), (1 / 302231454903657293676544 : ℚ)),
+    ((1163745519533717 / 37778931862957161709568 : ℚ), (1 / 302231454903657293676544 : ℚ)),
+    ((8783245535187461 / 302231454903657293676544 : ℚ), (1 / 604462909807314587353088 : ℚ)),
+    ((4218900177554425 / 151115727451828646838272 : ℚ), (1 / 604462909807314587353088 : ℚ))] :=
+  gammatoneEnergies_within (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl
+    energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed
+    (by decide +kernel)
+
 theorem gfcc_one_value :
     EachWithin (gfcc 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
       (one_value.map (↑) : List ℝ))
@@ -1276,6 +1362,13 @@ theorem gammatone_spectrogram_positive_1024_seed_1_times_65536 :
     energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed rfl
     log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed
     (by decide +kernel)
+
+theorem filterbank_energies_of_gammatone_filters_positive_1024_seed_1_times_65536 :
+    EachWithin (energies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
+      (positive_1024_seed_1_times_65536.map (↑) : List ℝ))
+    (scaled (2 ^ 16) filterbank_energies_of_gammatone_filters_positive_1024_seed_1_expected) :=
+  eachWithin_scaled (by rw [positive_1024_seed_1_times_65536, map_cast_times, energies_level])
+    (by norm_num) filterbank_energies_of_gammatone_filters_positive_1024_seed_1
 
 theorem gfcc_positive_1024_seed_1_times_65536 :
     EachWithin (gfcc 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
@@ -1323,6 +1416,13 @@ theorem gammatone_spectrogram_positive_1024_seed_1_over_65536 :
     energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed rfl
     log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed
     (by decide +kernel)
+
+theorem filterbank_energies_of_gammatone_filters_positive_1024_seed_1_over_65536 :
+    EachWithin (energies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
+      (positive_1024_seed_1_over_65536.map (↑) : List ℝ))
+    (scaled (1 / 2 ^ 16) filterbank_energies_of_gammatone_filters_positive_1024_seed_1_expected) :=
+  eachWithin_scaled (by rw [positive_1024_seed_1_over_65536, map_cast_over, energies_level])
+    (by norm_num) filterbank_energies_of_gammatone_filters_positive_1024_seed_1
 
 theorem gfcc_positive_1024_seed_1_over_65536 :
     EachWithin (gfcc 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13

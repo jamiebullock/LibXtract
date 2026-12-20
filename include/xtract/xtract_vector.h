@@ -122,6 +122,16 @@ extern "C"
      */
     int xtract_mfcc(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
+    /** \brief Extract the energy each filter of a filterbank passes
+     *
+     * \param *ctx: a pointer to a context, or NULL
+     * \param *data: a pointer to the first element in an array of spectral coefficients, the first half of the array pointed to by *result from xtract_power_spectrum(), so that element k is bin k as the filterbank expects. Of a power spectrum that holds the Nyquist bin, pass the coefficients of the bins below it: the filterbank has a gain for bins 0 to N - 1
+     * \param N: the number of coefficients, at least 1 and equal to half the N the filterbank was built for
+     * \param *argv: a pointer to an xtract_filterbank from xtract_init_mel_filterbank(), xtract_init_gammatone_filterbank() or xtract_init_filterbank(), built for the size of the transform that produced the spectrum
+     * \param *result: a pointer to an array of n_filters doubles containing the energy of each filter: the sum over the bins at which the filter has a gain other than 0 of the gain times the coefficient of the bin, in the unit of the coefficients. A filter that passes no bin has an energy of 0
+     */
+    int xtract_filterbank_energies(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+
     /** \brief Extract the natural log of the energy each filter of a mel filterbank passes, the step of xtract_mfcc() before the cosine transform
      *
      * \param *ctx: a pointer to a context, or NULL

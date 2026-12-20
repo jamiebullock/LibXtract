@@ -1879,7 +1879,8 @@ static int held_spectra(double *complex_spectrum, double *with_nyquist)
 
 UTEST(spectrum_with_nyquist, its_power_bins_below_the_nyquist_bin_give_a_filterbank_what_the_spectrum_without_it_gives)
 {
-    static const int features[4] = {XTRACT_MFCC, XTRACT_MEL_SPECTROGRAM, XTRACT_GFCC, XTRACT_GAMMATONE_SPECTROGRAM};
+    static const int features[6] = {XTRACT_MFCC, XTRACT_MEL_SPECTROGRAM, XTRACT_FILTERBANK_ENERGIES,
+                                    XTRACT_GFCC, XTRACT_GAMMATONE_SPECTROGRAM, XTRACT_FILTERBANK_ENERGIES};
     const double q = HELD_SR / HELD_N;
     double complex_spectrum[HELD_N], with_nyquist[HELD_N + 2];
     double powers[HELD_N], longer_powers[HELD_N + 2];
@@ -1893,9 +1894,9 @@ UTEST(spectrum_with_nyquist, its_power_bins_below_the_nyquist_bin_give_a_filterb
     ASSERT_EQ(xtract_power_spectrum(NULL, complex_spectrum, HELD_N, &q, powers), XTRACT_SUCCESS);
     ASSERT_EQ(xtract_power_spectrum(NULL, with_nyquist, HELD_N + 2, &q, longer_powers), XTRACT_SUCCESS);
     ASSERT_TRUE(longer_powers[HELD_M] > 0.01);
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < 6; i++)
     {
-        const xtract_filterbank *filterbank = i < 2 ? mel : gammatone;
+        const xtract_filterbank *filterbank = i < 3 ? mel : gammatone;
         const char *name = xtract_descriptor(features[i])->name;
 
         ASSERT_EQ_MSG(xtract[features[i]](xttest_context(), powers, HELD_M, filterbank, expected), XTRACT_SUCCESS, name);
@@ -3855,6 +3856,94 @@ UTEST(vector, mmbses_counts_coefficients_on_one_line_as_rank_deficient_whatever_
         ASSERT_EQ(result[0], 0.0);
     }
     xtract_free_filterbank(mf);
+}
+
+UTEST(vector, filterbank_energies_sums_the_power_each_filter_passes)
+{
+    const double gains[9] = {1.0, 0.5, 0.0, 0.0, 0.25, 2.0, 0.0, 0.0, 0.0};
+    const double data[3] = {4.0, 8.0, 16.0};
+    double result[3] = {-1.0, -1.0, -1.0};
+    xtract_filterbank *f = xtract_init_filterbank(6, 3, gains);
+
+    ASSERT_TRUE(f != NULL);
+    ASSERT_EQ(xtract_filterbank_energies(NULL, data, 3, f, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 8.0);
+    ASSERT_EQ(result[1], 34.0);
+    ASSERT_EQ(result[2], 0.0);
+    xtract_free_filterbank(f);
+}
+
+UTEST(vector, filterbank_energies_of_a_silent_spectrum_are_0)
+{
+    const double gains[4] = {1.0, 0.5, 0.0, 1.0};
+    const double data[2] = {0.0, 0.0};
+    double result[2] = {-1.0, -1.0};
+    xtract_filterbank *f = xtract_init_filterbank(4, 2, gains);
+
+    ASSERT_TRUE(f != NULL);
+    ASSERT_EQ(xtract_filterbank_energies(NULL, data, 2, f, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 0.0);
+    ASSERT_EQ(result[1], 0.0);
+    xtract_free_filterbank(f);
+}
+
+UTEST(vector, filterbank_energies_leaves_out_a_bin_that_a_filter_does_not_pass)
+{
+    const double gains[4] = {1.0, 0.0, 0.0, 0.0};
+    const double data[2] = {3.0, INFINITY};
+    double result[2] = {-1.0, -1.0};
+    xtract_filterbank *f = xtract_init_filterbank(4, 2, gains);
+
+    ASSERT_TRUE(f != NULL);
+    ASSERT_EQ(xtract_filterbank_energies(NULL, data, 2, f, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 3.0);
+    ASSERT_EQ(result[1], 0.0);
+    xtract_free_filterbank(f);
+}
+
+UTEST(vector, filterbank_energies_refuses_what_the_log_energies_refuse)
+{
+    const double gains[4] = {1.0, 0.5, 0.0, 1.0};
+    const double data[3] = {1.0, 2.0, 3.0};
+    double result[2] = {-1.0, -1.0};
+    xtract_filterbank *f = xtract_init_filterbank(4, 2, gains);
+
+    ASSERT_TRUE(f != NULL);
+    ASSERT_EQ(xtract_filterbank_energies(NULL, data, 0, f, result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(xtract_filterbank_energies(NULL, data, 2, NULL, result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(xtract_filterbank_energies(NULL, data, 1, f, result), XTRACT_BAD_STATE);
+    ASSERT_EQ(xtract_filterbank_energies(NULL, data, 3, f, result), XTRACT_BAD_STATE);
+    ASSERT_EQ(result[0], -1.0);
+    ASSERT_EQ(result[1], -1.0);
+    xtract_free_filterbank(f);
+}
+
+UTEST(vector, the_log_energies_are_the_logs_of_the_filterbank_energies_above_the_floor)
+{
+    double data[256], energies[13], logs[13];
+    xtract_filterbank *mel = xtract_init_mel_filterbank(512, 44100.0, XTRACT_EQUAL_GAIN, 20.0, 20000.0, 13);
+    xtract_filterbank *gammatone = xtract_init_gammatone_filterbank(512, 44100.0, 20.0, 20000.0, 13);
+    int n;
+
+    ASSERT_TRUE(mel != NULL && gammatone != NULL);
+    for (n = 0; n < 256; n++)
+        data[n] = 0.25 + (double)((n * 13 + 4) % 19);
+    ASSERT_EQ(xtract_filterbank_energies(NULL, data, 256, mel, energies), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_mel_spectrogram(NULL, data, 256, mel, logs), XTRACT_SUCCESS);
+    for (n = 0; n < 13; n++)
+    {
+        ASSERT_TRUE(energies[n] > 0.0);
+        ASSERT_EQ(logs[n], log(energies[n]));
+    }
+    ASSERT_EQ(xtract_filterbank_energies(NULL, data, 256, gammatone, energies), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_gammatone_spectrogram(NULL, data, 256, gammatone, logs), XTRACT_SUCCESS);
+    for (n = 0; n < 13; n++)
+    {
+        ASSERT_TRUE(energies[n] > 0.0);
+        ASSERT_EQ(logs[n], log(energies[n]));
+    }
+    xtract_free_filterbank(mel);
+    xtract_free_filterbank(gammatone);
 }
 
 UTEST(vector, mel_spectrogram_floors_an_empty_filter_beside_a_subnormal_energy)
