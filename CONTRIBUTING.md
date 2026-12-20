@@ -135,8 +135,10 @@ enumeration:
   - a `result` names in `accepts` the quantity it is, and in `of` whether it
     is that of the `input` or of the `source` the input was made from;
   - a `property` names which `property` of the data it is;
-  - an `object` names in `built_by` the builder that makes it, and is the
-    only argument of its feature;
+  - an `object` lists in `built_by` the builders the feature's definition
+    is stated for, the usual one first, and is the only argument of its
+    feature. The function takes any object of the type, and the validation
+    level holds for the objects these build;
   - a `setting` has a `default`. It can list the names of its `values`, and
     `sets` names a property of the result that its value becomes.
 - `relation` is the rule the arguments must meet beside the range of each,
@@ -227,14 +229,16 @@ and commit the result.
   that follows the prefix `repeats` times. A series that does not repeat has
   only a `prefix`. `arguments` gives a value for each
   argument by its name in `src/features.json`. An argument that is an
-  object is given as the parameters of its builder, each by its name, such
-  as `"window": {"length": 5, "type": 2}`, and the test builds the object
-  from them. An optional object may be left out. `expected` lists every
+  object is given as `built_by`, one of the builders the argument lists,
+  and its `parameters`, each by its name, such as
+  `"window": {"built_by": "init_window", "parameters": {"length": 5, "type": 2}}`,
+  and the test builds the object from them. An optional object may be left
+  out. `expected` lists every
   element of the result, or gives them in the form of a series file, by
   `prefix`, `cycle` and `repeats`. A record that varies a level may give
   `times` there alone, a power of two: its expected values are those of the
-  record of its feature that varies `nothing`, which is in the same file,
-  each times that number. For a feature that reads one value a call, the test
+  record of its feature that varies `nothing`, which is in the same file
+  and names the same builder, each times that number. For a feature that reads one value a call, the test
   gives the values of the series one a call to one object, and `expected` is
   the result of the last call.
 - `tolerance` gives the most an element may differ from its expected value,
@@ -265,7 +269,9 @@ record at each of its named values. That holds for every setting of the
 function that builds an object the feature takes as well, with the
 builder's relation and the parameters of the records, and at the greatest
 value on the same terms as at the least: `xtract_init_mfcc` doesn't need a
-record with a highest frequency of 0 Hz. An end at `XTRACT_MAX_LENGTH` or
+record with a highest frequency of 0 Hz. Where the object of a feature
+lists several builders, all of this holds for each of them among the
+records that name it, and each has its own record that varies `nothing`. An end at `XTRACT_MAX_LENGTH` or
 `-XTRACT_MAX_LENGTH` doesn't need a record, since a record there needs an
 input or a result of that many elements. The table gives the typical and the
 large count of each feature, and the reason for each feature that is exempt.

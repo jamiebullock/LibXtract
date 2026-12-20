@@ -220,6 +220,8 @@ def _with_defaults(feature, given):
 def _number(value):
     if isinstance(value, dict):
         return {key: _number(item) for key, item in value.items()}
+    if isinstance(value, str):
+        return value
     if isinstance(value, (int, np.integer)):
         return int(value)
     return float(value)

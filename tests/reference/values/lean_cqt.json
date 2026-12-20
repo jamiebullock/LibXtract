@@ -12,12 +12,15 @@
       "data": "sixteen_complex_bins_for_the_constant_q_transform",
       "arguments": {
         "kernel": {
-          "transform_size": 32,
-          "sample_rate": 32.0,
-          "fmin": 1.0,
-          "bins_per_octave": 1,
-          "n_bins": 4,
-          "threshold": 0.0
+          "built_by": "init_cqt",
+          "parameters": {
+            "transform_size": 32,
+            "sample_rate": 32.0,
+            "fmin": 1.0,
+            "bins_per_octave": 1,
+            "n_bins": 4,
+            "threshold": 0.0
+          }
         }
       },
       "expected": [
@@ -41,12 +44,15 @@
       "data": "sixteen_complex_bins_for_the_constant_q_transform",
       "arguments": {
         "kernel": {
-          "transform_size": 32,
-          "sample_rate": 32.0,
-          "fmin": 1.0,
-          "bins_per_octave": 1,
-          "n_bins": 4,
-          "threshold": 0.01
+          "built_by": "init_cqt",
+          "parameters": {
+            "transform_size": 32,
+            "sample_rate": 32.0,
+            "fmin": 1.0,
+            "bins_per_octave": 1,
+            "n_bins": 4,
+            "threshold": 0.01
+          }
         }
       },
       "expected": [
@@ -70,12 +76,15 @@
       "data": "sixteen_complex_bins_for_the_constant_q_transform",
       "arguments": {
         "kernel": {
-          "transform_size": 32,
-          "sample_rate": 32.0,
-          "fmin": 1.0,
-          "bins_per_octave": 1,
-          "n_bins": 4,
-          "threshold": 0.5
+          "built_by": "init_cqt",
+          "parameters": {
+            "transform_size": 32,
+            "sample_rate": 32.0,
+            "fmin": 1.0,
+            "bins_per_octave": 1,
+            "n_bins": 4,
+            "threshold": 0.5
+          }
         }
       },
       "expected": [

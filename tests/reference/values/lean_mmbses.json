@@ -12,12 +12,15 @@
       "data": "positive_1024_seed_1",
       "arguments": {
         "filterbank": {
-          "transform_size": 1024,
-          "sample_rate": 44100.0,
-          "style": 0,
-          "freq_min": 20.0,
-          "freq_max": 20000.0,
-          "n_filters": 13
+          "built_by": "init_mfcc",
+          "parameters": {
+            "transform_size": 1024,
+            "sample_rate": 44100.0,
+            "style": 0,
+            "freq_min": 20.0,
+            "freq_max": 20000.0,
+            "n_filters": 13
+          }
         }
       },
       "varies": "nothing",
@@ -47,12 +50,15 @@
       "data": "positive_4096_seed_3",
       "arguments": {
         "filterbank": {
-          "transform_size": 4096,
-          "sample_rate": 44100.0,
-          "style": 0,
-          "freq_min": 20.0,
-          "freq_max": 20000.0,
-          "n_filters": 13
+          "built_by": "init_mfcc",
+          "parameters": {
+            "transform_size": 4096,
+            "sample_rate": 44100.0,
+            "style": 0,
+            "freq_min": 20.0,
+            "freq_max": 20000.0,
+            "n_filters": 13
+          }
         }
       },
       "varies": "count_large",
@@ -82,12 +88,15 @@
       "data": "signed_1024_seed_2",
       "arguments": {
         "filterbank": {
-          "transform_size": 1024,
-          "sample_rate": 44100.0,
-          "style": 0,
-          "freq_min": 20.0,
-          "freq_max": 20000.0,
-          "n_filters": 13
+          "built_by": "init_mfcc",
+          "parameters": {
+            "transform_size": 1024,
+            "sample_rate": 44100.0,
+            "style": 0,
+            "freq_min": 20.0,
+            "freq_max": 20000.0,
+            "n_filters": 13
+          }
         }
       },
       "varies": "sign",
@@ -117,12 +126,15 @@
       "data": "positive_1024_seed_1_times_65536",
       "arguments": {
         "filterbank": {
-          "transform_size": 1024,
-          "sample_rate": 44100.0,
-          "style": 0,
-          "freq_min": 20.0,
-          "freq_max": 20000.0,
-          "n_filters": 13
+          "built_by": "init_mfcc",
+          "parameters": {
+            "transform_size": 1024,
+            "sample_rate": 44100.0,
+            "style": 0,
+            "freq_min": 20.0,
+            "freq_max": 20000.0,
+            "n_filters": 13
+          }
         }
       },
       "varies": "level_up",
@@ -152,12 +164,15 @@
       "data": "positive_1024_seed_1_over_65536",
       "arguments": {
         "filterbank": {
-          "transform_size": 1024,
-          "sample_rate": 44100.0,
-          "style": 0,
-          "freq_min": 20.0,
-          "freq_max": 20000.0,
-          "n_filters": 13
+          "built_by": "init_mfcc",
+          "parameters": {
+            "transform_size": 1024,
+            "sample_rate": 44100.0,
+            "style": 0,
+            "freq_min": 20.0,
+            "freq_max": 20000.0,
+            "n_filters": 13
+          }
         }
       },
       "varies": "level_down",

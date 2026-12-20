@@ -213,6 +213,14 @@ static const xtract_argument_descriptor_t parameters_last_n_state_new[] = {
 };
 static const xtract_builder_descriptor_t builder_last_n_state_new = {"last_n_state_new", XTRACT_LAST_N_STATE, XTRACT_TRUE, 1, parameters_last_n_state_new, NULL, xtract_build_last_n_state_new, xtract_release_last_n_state_new};
 
+static const xtract_builder_descriptor_t *const built_by_init_bark[] = {&builder_init_bark};
+static const xtract_builder_descriptor_t *const built_by_init_mfcc[] = {&builder_init_mfcc};
+static const xtract_builder_descriptor_t *const built_by_init_dct[] = {&builder_init_dct};
+static const xtract_builder_descriptor_t *const built_by_init_gfcc[] = {&builder_init_gfcc};
+static const xtract_builder_descriptor_t *const built_by_init_window[] = {&builder_init_window};
+static const xtract_builder_descriptor_t *const built_by_init_cqt[] = {&builder_init_cqt};
+static const xtract_builder_descriptor_t *const built_by_last_n_state_new[] = {&builder_last_n_state_new};
+
 static const xtract_provider_t providers_power_bins[] = {
     {XTRACT_POWER_SPECTRUM, XTRACT_PART_FIRST_HALF, NULL},
 };
@@ -748,7 +756,7 @@ static const xtract_source_t sources_bark_coefficients[] = {
     {XTRACT_SOURCE_FORMULATION, 1, authors_bark_coefficients_2, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 2.4.3", NULL},
 };
 static const xtract_argument_descriptor_t arguments_bark_coefficients[] = {
-    {.name = "band_limits", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_INTARRAY, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder = &builder_init_bark},
+    {.name = "band_limits", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_INTARRAY, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_init_bark},
 };
 
 static const char *const authors_peak_spectrum_0[] = {"Smith", "Serra"};
@@ -769,7 +777,7 @@ static const xtract_source_t sources_mfcc[] = {
     {XTRACT_SOURCE_FORMULATION, 12, authors_mfcc_2, 2009, "The HTK book, for HTK version 3.4", "Cambridge University Engineering Department", "section 5.4, equation 5.13", NULL},
 };
 static const xtract_argument_descriptor_t arguments_mfcc[] = {
-    {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder = &builder_init_mfcc},
+    {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_init_mfcc},
 };
 
 static const char *const authors_dct_0[] = {"Ahmed", "Natarajan", "Rao"};
@@ -777,7 +785,7 @@ static const xtract_source_t sources_dct[] = {
     {XTRACT_SOURCE_ORIGIN, 3, authors_dct_0, 1974, "Discrete cosine transform", "IEEE Transactions on Computers C-23(1)", "equation 1, without its scale factors", "doi:10.1109/T-C.1974.223784"},
 };
 static const xtract_argument_descriptor_t arguments_dct[] = {
-    {.name = "table", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_DCT_TABLE, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder = &builder_init_dct, .is_optional = XTRACT_TRUE},
+    {.name = "table", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_DCT_TABLE, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_init_dct, .is_optional = XTRACT_TRUE},
 };
 
 static const xtract_argument_descriptor_t arguments_harmonic_spectrum[] = {
@@ -819,7 +827,7 @@ static const xtract_source_t sources_mel_spectrogram[] = {
     {XTRACT_SOURCE_FORMULATION, 3, authors_mel_spectrogram_3, 2005, "Comparative evaluation of various MFCC implementations on the speaker verification task", NULL, "section 2.3, equations 17 and 18", NULL},
 };
 static const xtract_argument_descriptor_t arguments_mel_spectrogram[] = {
-    {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder = &builder_init_mfcc},
+    {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_init_mfcc},
 };
 
 static const char *const authors_gfcc_0[] = {"Valero", "Alias"};
@@ -827,7 +835,7 @@ static const xtract_source_t sources_gfcc[] = {
     {XTRACT_SOURCE_ORIGIN, 2, authors_gfcc_0, 2012, "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification", "IEEE Transactions on Multimedia 14(6)", "equations 3 and 4, and the discrete cosine transform of section II-D", "doi:10.1109/TMM.2012.2199972"},
 };
 static const xtract_argument_descriptor_t arguments_gfcc[] = {
-    {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder = &builder_init_gfcc},
+    {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_init_gfcc},
 };
 
 static const char *const authors_gammatone_spectrogram_0[] = {"Patterson", "Robinson", "Holdsworth", "McKeown", "Zhang", "Allerhand"};
@@ -837,7 +845,7 @@ static const xtract_source_t sources_gammatone_spectrogram[] = {
     {XTRACT_SOURCE_FORMULATION, 2, authors_gammatone_spectrogram_1, 1990, "Derivation of auditory filter shapes from notched-noise data", "Hearing Research 47(1-2)", "equations 3 and 4", "doi:10.1016/0378-5955(90)90170-T"},
 };
 static const xtract_argument_descriptor_t arguments_gammatone_spectrogram[] = {
-    {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder = &builder_init_gfcc},
+    {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_init_gfcc},
 };
 
 static const char *const authors_windowed_0[] = {"Harris"};
@@ -847,7 +855,7 @@ static const xtract_source_t sources_windowed[] = {
     {XTRACT_SOURCE_FORMULATION, 2, authors_windowed_1, 1989, "A new window and comparison to standard windows", "IEEE Transactions on Acoustics, Speech, and Signal Processing 37(2)", "equation 6, the Bartlett-Hann window", "doi:10.1109/29.21693"},
 };
 static const xtract_argument_descriptor_t arguments_windowed[] = {
-    {.name = "window", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_WINDOW, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder = &builder_init_window},
+    {.name = "window", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_WINDOW, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_init_window},
 };
 
 static const xtract_argument_descriptor_t arguments_smoothed[] = {
@@ -871,7 +879,7 @@ static const xtract_source_t sources_mmbses[] = {
     {XTRACT_SOURCE_FORMULATION, 5, authors_mmbses_1, 2013, "A context-aware baby monitor for the automatic selective archiving of the language of infants", "Mexican International Conference on Computer Science (ENC 2013)", "section V.C, equation 5", "doi:10.1109/ENC.2013.15"},
 };
 static const xtract_argument_descriptor_t arguments_mmbses[] = {
-    {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder = &builder_init_mfcc},
+    {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_init_mfcc},
 };
 
 static const char *const authors_spectral_subband_centroids_0[] = {"Paliwal"};
@@ -879,7 +887,7 @@ static const xtract_source_t sources_spectral_subband_centroids[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_spectral_subband_centroids_0, 1997, "Spectral subband centroids as features for speech recognition", "Proceedings of the IEEE Workshop on Automatic Speech Recognition and Understanding", "equation 1", "doi:10.1109/ASRU.1997.658996"},
 };
 static const xtract_argument_descriptor_t arguments_spectral_subband_centroids[] = {
-    {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder = &builder_init_mfcc},
+    {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_init_mfcc},
 };
 
 static const xtract_argument_descriptor_t arguments_moving_sum[] = {
@@ -1083,7 +1091,7 @@ static const xtract_source_t sources_cqt[] = {
     {XTRACT_SOURCE_FORMULATION, 2, authors_cqt_1, 1992, "An efficient algorithm for the calculation of a constant Q transform", "Journal of the Acoustical Society of America 92(5)", "equations 1 to 7 and the window, pages 2698-2699", "doi:10.1121/1.404385"},
 };
 static const xtract_argument_descriptor_t arguments_cqt[] = {
-    {.name = "kernel", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_CQT_KERNEL, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder = &builder_init_cqt},
+    {.name = "kernel", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_CQT_KERNEL, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_init_cqt},
 };
 
 static const char *const authors_pearson_correlation_0[] = {"Pearson"};
@@ -1179,7 +1187,7 @@ static const xtract_argument_descriptor_t arguments_local_binary_patterns[] = {
 };
 
 static const xtract_argument_descriptor_t arguments_last_n[] = {
-    {.name = "state", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_LAST_N_STATE, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder = &builder_last_n_state_new},
+    {.name = "state", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_LAST_N_STATE, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_last_n_state_new},
 };
 
 static const xtract_argument_descriptor_t arguments_magnitude_spectrum[] = {

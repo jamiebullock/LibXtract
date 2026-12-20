@@ -727,7 +727,7 @@
       "tags": ["sound"],
       "input": {"format": "spectral_magnitudes", "unit": "any", "accepts": ["power_bins"]},
       "arguments": [
-        {"name": "band_limits", "kind": "object", "built_by": "init_bark"}
+        {"name": "band_limits", "kind": "object", "built_by": ["init_bark"]}
       ],
       "result": {"kind": "vector", "format": "bark_coeffs", "unit": "any", "length": "XTRACT_BARK_BANDS"}
     },
@@ -781,7 +781,7 @@
       "tags": ["sound"],
       "input": {"format": "spectral_magnitudes", "unit": "any", "accepts": ["power_bins"], "length": "N >= 1 && 2 * N == filterbank_size(filterbank)"},
       "arguments": [
-        {"name": "filterbank", "kind": "object", "built_by": "init_mfcc"}
+        {"name": "filterbank", "kind": "object", "built_by": ["init_mfcc"]}
       ],
       "invariance": {"level": "log"},
       "result": {"kind": "vector", "format": "mel_coeffs", "unit": "none", "length": "filter_count(filterbank)"}
@@ -795,7 +795,7 @@
       "validation_level": 3,
       "input": {"format": "audio_samples", "unit": "any"},
       "arguments": [
-        {"name": "table", "kind": "object", "built_by": "init_dct", "optional": true}
+        {"name": "table", "kind": "object", "built_by": ["init_dct"], "optional": true}
       ],
       "invariance": {"sign": "negated"},
       "result": {"kind": "vector", "format": "arbitrary_series", "unit": "any", "length": "N"}
@@ -869,7 +869,7 @@
       "tags": ["sound"],
       "input": {"format": "spectral_magnitudes", "unit": "any", "accepts": ["power_bins"], "length": "N >= 1 && 2 * N == filterbank_size(filterbank)"},
       "arguments": [
-        {"name": "filterbank", "kind": "object", "built_by": "init_mfcc"}
+        {"name": "filterbank", "kind": "object", "built_by": ["init_mfcc"]}
       ],
       "invariance": {"level": "log"},
       "result": {"kind": "vector", "format": "mel_coeffs", "unit": "none", "length": "filter_count(filterbank)"}
@@ -884,7 +884,7 @@
       "tags": ["sound"],
       "input": {"format": "spectral_magnitudes", "unit": "any", "accepts": ["power_bins"], "length": "N >= 1 && 2 * N == filterbank_size(filterbank)"},
       "arguments": [
-        {"name": "filterbank", "kind": "object", "built_by": "init_gfcc"}
+        {"name": "filterbank", "kind": "object", "built_by": ["init_gfcc"]}
       ],
       "invariance": {"level": "log"},
       "result": {"kind": "vector", "format": "mel_coeffs", "unit": "none", "length": "filter_count(filterbank)"}
@@ -899,7 +899,7 @@
       "tags": ["sound"],
       "input": {"format": "spectral_magnitudes", "unit": "any", "accepts": ["power_bins"], "length": "N >= 1 && 2 * N == filterbank_size(filterbank)"},
       "arguments": [
-        {"name": "filterbank", "kind": "object", "built_by": "init_gfcc"}
+        {"name": "filterbank", "kind": "object", "built_by": ["init_gfcc"]}
       ],
       "invariance": {"level": "log"},
       "result": {"kind": "vector", "format": "mel_coeffs", "unit": "none", "length": "filter_count(filterbank)"}
@@ -913,7 +913,7 @@
       "validation_level": 3,
       "input": {"format": "arbitrary_series", "unit": "any", "length": "N == window_length(window)"},
       "arguments": [
-        {"name": "window", "kind": "object", "built_by": "init_window"}
+        {"name": "window", "kind": "object", "built_by": ["init_window"]}
       ],
       "result": {"kind": "vector", "format": "arbitrary_series", "unit": "any", "length": "N"}
     },
@@ -955,7 +955,7 @@
       "tags": ["sound"],
       "input": {"format": "spectral_complex", "unit": "any", "accepts": ["spectrum"], "length": "N >= 2 && N % 2 == 0 && N == filterbank_size(filterbank)"},
       "arguments": [
-        {"name": "filterbank", "kind": "object", "built_by": "init_mfcc"}
+        {"name": "filterbank", "kind": "object", "built_by": ["init_mfcc"]}
       ],
       "invariance": {"level": "log"},
       "result": {"kind": "vector", "format": "mel_coeffs", "unit": "none", "length": "filter_count(filterbank)"}
@@ -970,7 +970,7 @@
       "tags": ["sound"],
       "input": {"format": "spectral", "unit": "any", "accepts": ["magnitude_spectrum", "power_spectrum"], "length": "N >= 2 && N % 2 == 0 && N == filterbank_size(filterbank)"},
       "arguments": [
-        {"name": "filterbank", "kind": "object", "built_by": "init_mfcc"}
+        {"name": "filterbank", "kind": "object", "built_by": ["init_mfcc"]}
       ],
       "result": {"kind": "vector", "format": "mel_coeffs", "unit": "hertz", "length": "filter_count(filterbank)"}
     },
@@ -1465,7 +1465,7 @@
       "validation_level": 3,
       "input": {"format": "spectral_complex", "unit": "any", "accepts": ["spectrum"], "length": "N >= 2 && N % 2 == 0 && N == kernel_size(kernel)"},
       "arguments": [
-        {"name": "kernel", "kind": "object", "built_by": "init_cqt"}
+        {"name": "kernel", "kind": "object", "built_by": ["init_cqt"]}
       ],
       "result": {"kind": "vector", "format": "spectral", "unit": "any", "length": "2 * band_count(kernel)"}
     },
@@ -1708,7 +1708,7 @@
       "validation_level": 3,
       "input": {"format": "single_value", "unit": "any", "length": "N >= 1 && N == capacity(state)"},
       "arguments": [
-        {"name": "state", "kind": "object", "built_by": "last_n_state_new"}
+        {"name": "state", "kind": "object", "built_by": ["last_n_state_new"]}
       ],
       "result": {"kind": "vector", "format": "arbitrary_series", "unit": "any", "length": "N"}
     },

@@ -114,16 +114,16 @@ UTEST(allocation, a_builder_that_cannot_make_any_one_of_its_allocations_builds_n
     xttest_call call;
     void *object;
     long k;
-    int f, made = 0, built = 0;
+    int f, b, made = 0, built = 0;
 
     ASSERT_TRUE(ctx != NULL);
-    for (f = 0; f < XTRACT_FEATURES; f++)
+    for (f = 0, b = 0; f < XTRACT_FEATURES; xttest_next_call(&f, &b))
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(f);
 
         if (d->argc == 0 || d->argv[0].kind != XTRACT_ARGUMENT_OBJECT)
             continue;
-        ASSERT_TRUE_MSG(xttest_call_reach(&call, f, ctx, 1.0), d->name);
+        ASSERT_TRUE_MSG(xttest_call_reach(&call, f, b, ctx, 1.0), d->name);
         take_small_settings(call.builder, call.parameters);
         for (k = 1;; k++)
         {

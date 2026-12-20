@@ -12,7 +12,10 @@
       "data": "eight_quarters_for_the_cosine_transform",
       "arguments": {
         "table": {
-          "length": 8
+          "built_by": "init_dct",
+          "parameters": {
+            "length": 8
+          }
         }
       },
       "varies": "count_small",
@@ -57,7 +60,10 @@
       "data": "sixteen_hundredths_for_the_cosine_transform",
       "arguments": {
         "table": {
-          "length": 16
+          "built_by": "init_dct",
+          "parameters": {
+            "length": 16
+          }
         }
       },
       "varies": "count_small",
@@ -90,7 +96,10 @@
       "data": "positive_256_seed_8",
       "arguments": {
         "table": {
-          "length": 256
+          "built_by": "init_dct",
+          "parameters": {
+            "length": 256
+          }
         }
       },
       "varies": "nothing",
@@ -363,7 +372,10 @@
       "data": "signed_256_seed_9",
       "arguments": {
         "table": {
-          "length": 256
+          "built_by": "init_dct",
+          "parameters": {
+            "length": 256
+          }
         }
       },
       "varies": "sign",
@@ -636,7 +648,10 @@
       "data": "one_value",
       "arguments": {
         "table": {
-          "length": 1
+          "built_by": "init_dct",
+          "parameters": {
+            "length": 1
+          }
         }
       },
       "varies": "count_least",
@@ -654,7 +669,10 @@
       "data": "positive_1024_seed_1",
       "arguments": {
         "table": {
-          "length": 1024
+          "built_by": "init_dct",
+          "parameters": {
+            "length": 1024
+          }
         }
       },
       "varies": "count_large",
@@ -1695,7 +1713,10 @@
       "data": "positive_256_seed_8_times_65536",
       "arguments": {
         "table": {
-          "length": 256
+          "built_by": "init_dct",
+          "parameters": {
+            "length": 256
+          }
         }
       },
       "varies": "level_up",
@@ -1713,7 +1734,10 @@
       "data": "positive_256_seed_8_over_65536",
       "arguments": {
         "table": {
-          "length": 256
+          "built_by": "init_dct",
+          "parameters": {
+            "length": 256
+          }
         }
       },
       "varies": "level_down",
@@ -1731,7 +1755,10 @@
       "data": "constant_256",
       "arguments": {
         "table": {
-          "length": 256
+          "built_by": "init_dct",
+          "parameters": {
+            "length": 256
+          }
         }
       },
       "varies": "constant",

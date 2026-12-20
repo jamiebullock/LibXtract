@@ -423,6 +423,10 @@ COSINES = (
 NO_COSINE = "the library's expressions carried from the exact values"
 
 
+def with_window(length, number):
+    return {"window": {"built_by": "init_window", "parameters": {"length": length, "type": number}}}
+
+
 def main():
     out = Certificates()
     features = json.loads((ROOT / "src" / "features.json").read_text(encoding="utf-8"))
@@ -444,7 +448,7 @@ def main():
             COSINES if kind in WITH_COSINES else NO_COSINE
         )
         call = f"windowed (window {number} {count}) ({series}.map (↑) : List ℝ)"
-        arguments = {"window": {"length": count, "type": number}}
+        arguments = with_window(count, number)
         name = f"windowed_{kind}_{series}"
         if kind in WITH_COSINES and count != 7:
             # The values to 70 digits are within 10 to the power -60 of the exact ones
@@ -510,7 +514,7 @@ def main():
             stated_bounds(products, bounds),
             roundings,
             reason,
-            {"window": {"length": count, "type": number}},
+            with_window(count, number),
             name,
             False,
             False,
@@ -540,7 +544,7 @@ def main():
                 "windowed_level",
                 f"windowed_hann_{POSITIVE_256}",
                 level,
-                arguments={"window": {"length": 256, "type": numbers.index("hann")}},
+                arguments=with_window(256, numbers.index("hann")),
             )
 
     out.store("window", "Window", ["Window"], "a windowed frame")

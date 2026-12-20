@@ -329,7 +329,7 @@ extern "C"
 
     /** \brief What the library records about one argument of a feature, or one parameter of a function that builds an object
      *
-     * The fields after max are read according to kind: accepts and subject for XTRACT_ARGUMENT_RESULT, data_property for XTRACT_ARGUMENT_PROPERTY, builder and is_optional for XTRACT_ARGUMENT_OBJECT, and result_property and the rest for XTRACT_ARGUMENT_SETTING.
+     * The fields after max are read according to kind: accepts and subject for XTRACT_ARGUMENT_RESULT, data_property for XTRACT_ARGUMENT_PROPERTY, builder_count, builders and is_optional for XTRACT_ARGUMENT_OBJECT, and result_property and the rest for XTRACT_ARGUMENT_SETTING.
      */
     typedef struct xtract_argument_descriptor_
     {
@@ -347,8 +347,9 @@ extern "C"
 
         xtract_property_t result_property; /**< for a setting, the property of the result that its value is, or XTRACT_PROPERTY_NONE */
 
-        const xtract_builder_descriptor_t *builder; /**< the function that builds the object */
-        xtract_bool_t is_optional;                  /**< argv may be NULL in place of the object */
+        int builder_count;                                  /**< the number of entries of builders, at least 1 */
+        const xtract_builder_descriptor_t *const *builders; /**< the functions that build the objects the feature's definition is stated for, the usual one first. The function takes any object of the type, and the validation level holds for the objects these build */
+        xtract_bool_t is_optional;                          /**< argv may be NULL in place of the object */
 
         double default_value;      /**< the value to use when the caller has none of its own */
         xtract_bool_t is_whole;    /**< only whole numbers are values */

@@ -59,10 +59,12 @@ typedef struct xttest_reference_record_
     xttest_varies varies;
     /* For XTTEST_VARIES_SETTING, the index of the argument that is varied */
     int setting;
-    /* For a feature whose argument is an object, the parameters of the
-     * function that builds it, in that function's order, and argv is the
-     * object built from them. NULL for any other feature, and for an
-     * optional object that the record leaves out */
+    /* For a feature whose argument is an object, the name of the function
+     * that builds it, one of those the argument lists, and its parameters
+     * in that function's order: argv is the object built from them. Both
+     * NULL for any other feature, and for an optional object that the
+     * record leaves out */
+    const char *builder;
     const double *parameters;
     /* The elements of the result. A record whose `base` is not NULL gives
      * none: its expected values are those of `base`, the record of its

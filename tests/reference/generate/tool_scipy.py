@@ -116,7 +116,8 @@ def main():
     length = len(tools.series(stored.ONES))
     for kind, name in WINDOWS:
         values, call = window(name, length)
-        out.add("windowed", stored.ONES, values, call, arguments={"window": {"length": length, "type": kind}})
+        built = {"built_by": "init_window", "parameters": {"length": length, "type": kind}}
+        out.add("windowed", stored.ONES, values, call, arguments={"window": built})
     out.write()
 
 

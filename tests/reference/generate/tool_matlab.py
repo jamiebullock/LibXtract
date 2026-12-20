@@ -215,7 +215,8 @@ def main():
     length = len(tools.series(stored.ONES))
     for kind, call in WINDOWS:
         code = call.format(n=length)
-        out.add("windowed", stored.ONES, session.value(code), code, arguments={"window": {"length": length, "type": kind}})
+        built = {"built_by": "init_window", "parameters": {"length": length, "type": kind}}
+        out.add("windowed", stored.ONES, session.value(code), code, arguments={"window": built})
     out.write()
 
 

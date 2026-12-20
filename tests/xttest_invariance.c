@@ -62,21 +62,21 @@ UTEST(invariance, a_feature_that_takes_a_peak_spectrum_is_unchanged_by_elements_
     xttest_source source;
     xttest_call peaks;
     xttest_data given, wider;
-    int f, h, i, checked = 0;
+    int f, b, h, i, checked = 0;
 
     ASSERT_TRUE(ctx != NULL);
     source.ctx = ctx;
     source.base = XTTEST_DRIVER_SHORTEST;
     source.scale = 1.0;
     source.rotation = 0;
-    ASSERT_TRUE(xttest_call_prepare(&peaks, XTRACT_PEAK_SPECTRUM, &source));
+    ASSERT_TRUE(xttest_call_prepare(&peaks, XTRACT_PEAK_SPECTRUM, 0, &source));
     ASSERT_EQ(xttest_call_run(&peaks, ctx), XTRACT_SUCCESS);
     given = peaks.data;
     given.values = peaks.result;
     given.n = peaks.result_length;
     ASSERT_TRUE(with_empty_elements(&given, &wider));
 
-    for (f = 0; f < XTRACT_FEATURES; f++)
+    for (f = 0, b = 0; f < XTRACT_FEATURES; xttest_next_call(&f, &b))
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(f);
         xttest_call call[2];
@@ -84,8 +84,8 @@ UTEST(invariance, a_feature_that_takes_a_peak_spectrum_is_unchanged_by_elements_
 
         if (!accepts_a_peak_spectrum(d))
             continue;
-        ASSERT_TRUE_MSG(xttest_call_prepare_given(&call[0], f, &source, &given), d->name);
-        ASSERT_TRUE_MSG(xttest_call_prepare_given(&call[1], f, &source, &wider), d->name);
+        ASSERT_TRUE_MSG(xttest_call_prepare_given(&call[0], f, b, &source, &given), d->name);
+        ASSERT_TRUE_MSG(xttest_call_prepare_given(&call[1], f, b, &source, &wider), d->name);
         ASSERT_EQ_MSG(xttest_call_run(&call[0], ctx), XTRACT_SUCCESS, d->name);
         ASSERT_EQ_MSG(xttest_call_run(&call[1], ctx), XTRACT_SUCCESS, d->name);
 
@@ -209,11 +209,11 @@ static int changed_data(change c, const xtract_function_descriptor_t *d, const x
     return 1;
 }
 
-static int reach_from(xttest_call *call, int feature, xttest_source *source)
+static int reach_from(xttest_call *call, int feature, int builder, xttest_source *source)
 {
     for (source->base = XTTEST_DRIVER_SHORTEST; source->base <= XTTEST_DRIVER_LIMIT; source->base *= 2)
     {
-        if (xttest_call_prepare(call, feature, source))
+        if (xttest_call_prepare(call, feature, builder, source))
             return 1;
     }
 
@@ -307,14 +307,14 @@ UTEST(invariance, a_result_changes_with_its_data_as_its_feature_states)
 {
     xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
     xttest_source source;
-    int f, c, i, checked = 0, conditional = 0;
+    int f, b, c, i, checked = 0, conditional = 0;
 
     ASSERT_TRUE(ctx != NULL);
     source.ctx = ctx;
     source.scale = 1.0;
     source.rotation = 0;
 
-    for (f = 0; f < XTRACT_FEATURES; f++)
+    for (f = 0, b = 0; f < XTRACT_FEATURES; xttest_next_call(&f, &b))
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(f);
 
@@ -328,9 +328,9 @@ UTEST(invariance, a_result_changes_with_its_data_as_its_feature_states)
 
             if (law.effect == XTTEST_UNSTATED)
                 continue;
-            ASSERT_TRUE_MSG(reach_from(&before, f, &source), d->name);
+            ASSERT_TRUE_MSG(reach_from(&before, f, b, &source), d->name);
             ASSERT_TRUE_MSG(changed_data((change)c, d, &before.data, &data, &offset, &stride), d->name);
-            ASSERT_TRUE_MSG(xttest_call_prepare_given(&after, f, &source, &data), d->name);
+            ASSERT_TRUE_MSG(xttest_call_prepare_given(&after, f, b, &source, &data), d->name);
             free(data.values);
             ASSERT_TRUE_MSG(meets(law.when, &before) && meets(law.when, &after), d->name);
             ASSERT_EQ_MSG(xttest_call_run(&before, ctx), XTRACT_SUCCESS, d->name);
@@ -392,14 +392,14 @@ UTEST(invariance, a_law_with_a_condition_does_not_hold_on_data_that_does_not_mee
 {
     xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
     xttest_source source;
-    int f, c, i, s, checked = 0;
+    int f, b, c, i, s, checked = 0;
 
     ASSERT_TRUE(ctx != NULL);
     source.ctx = ctx;
     source.scale = 1.0;
     source.rotation = 0;
 
-    for (f = 0; f < XTRACT_FEATURES; f++)
+    for (f = 0, b = 0; f < XTRACT_FEATURES; xttest_next_call(&f, &b))
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(f);
 
@@ -418,13 +418,13 @@ UTEST(invariance, a_law_with_a_condition_does_not_hold_on_data_that_does_not_mee
                 continue;
             }
             ASSERT_TRUE_MSG(w != NULL, d->name);
-            ASSERT_TRUE_MSG(reach_from(&usual, f, &source), d->name);
+            ASSERT_TRUE_MSG(reach_from(&usual, f, b, &source), d->name);
             data = usual.data;
             data.values = (double *)w->data;
             data.n = w->n;
-            ASSERT_TRUE_MSG(xttest_call_prepare_given(&before, f, &source, &data), d->name);
+            ASSERT_TRUE_MSG(xttest_call_prepare_given(&before, f, b, &source, &data), d->name);
             ASSERT_TRUE_MSG(changed_data((change)c, d, &before.data, &changed, &offset, &stride), d->name);
-            ASSERT_TRUE_MSG(xttest_call_prepare_given(&after, f, &source, &changed), d->name);
+            ASSERT_TRUE_MSG(xttest_call_prepare_given(&after, f, b, &source, &changed), d->name);
             free(changed.values);
             for (s = 0; s < w->settings; s++)
             {
@@ -459,12 +459,12 @@ static int is_rotation_free_spectrum(int feature)
     return feature == XTRACT_MAGNITUDE_SPECTRUM || feature == XTRACT_POWER_SPECTRUM || feature == XTRACT_LOG_SPECTRUM;
 }
 
-static int is_rotation_free(int feature, const xtract_quantity_t *given);
+static int is_rotation_free(int feature, int builder, const xtract_quantity_t *given);
 
-/* Each argument that is a result, and each parameter of a builder that is,
- * is a result of the data of the call or of a feature whose result does not
- * change with the rotation */
-static int arguments_are_rotation_free(const xtract_argument_descriptor_t *argv, int argc)
+/* Each argument that is a result, and each such parameter of the builder at
+ * that place in an object's list, is a result of the data of the call or of
+ * a feature whose result does not change with the rotation */
+static int arguments_are_rotation_free(const xtract_argument_descriptor_t *argv, int argc, int builder)
 {
     int i;
 
@@ -473,19 +473,21 @@ static int arguments_are_rotation_free(const xtract_argument_descriptor_t *argv,
         const xtract_argument_descriptor_t *argument = &argv[i];
 
         if (argument->kind == XTRACT_ARGUMENT_RESULT && argument->subject != XTRACT_SUBJECT_INPUT &&
-            !is_rotation_free(argument->accepts->providers[0].feature, argument->accepts->providers[0].given))
+            !is_rotation_free(argument->accepts->providers[0].feature, 0, argument->accepts->providers[0].given))
             return 0;
-        if (argument->kind == XTRACT_ARGUMENT_OBJECT && !arguments_are_rotation_free(argument->builder->argv, argument->builder->argc))
+        if (argument->kind == XTRACT_ARGUMENT_OBJECT &&
+            !arguments_are_rotation_free(argument->builders[builder]->argv, argument->builders[builder]->argc, 0))
             return 0;
     }
 
     return 1;
 }
 
-/* Whether the result of the feature, called as the driver calls it, comes
- * only from those spectra of the caller's series: given is the quantity its
- * data is, or NULL for the quantity its data usually is */
-static int is_rotation_free(int feature, const xtract_quantity_t *given)
+/* Whether the result of the feature, called as the driver calls it with
+ * that builder of its object, comes only from those spectra of the caller's
+ * series: given is the quantity its data is, or NULL for the quantity its
+ * data usually is */
+static int is_rotation_free(int feature, int builder, const xtract_quantity_t *given)
 {
     const xtract_function_descriptor_t *d = xtract_descriptor(feature);
     const xtract_provider_t *provider = NULL;
@@ -498,10 +500,10 @@ static int is_rotation_free(int feature, const xtract_quantity_t *given)
         provider = &d->data.accepts[0]->providers[0];
     else if (d->data.format != XTRACT_NO_DATA)
         return 0;
-    if (provider != NULL && !is_rotation_free(provider->feature, provider->given))
+    if (provider != NULL && !is_rotation_free(provider->feature, 0, provider->given))
         return 0;
 
-    return arguments_are_rotation_free(d->argv, d->argc);
+    return arguments_are_rotation_free(d->argv, d->argc, builder);
 }
 
 /* Whether element i of a result is in the second half of a layout that
@@ -515,25 +517,25 @@ UTEST(invariance, a_result_of_a_magnitude_or_power_spectrum_is_unchanged_by_rota
 {
     xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
     xttest_source source, rotated;
-    int f, i, checked = 0;
+    int f, b, i, checked = 0;
 
     ASSERT_TRUE(ctx != NULL);
     source.ctx = ctx;
     source.scale = 1.0;
     source.rotation = 0;
 
-    for (f = 0; f < XTRACT_FEATURES; f++)
+    for (f = 0, b = 0; f < XTRACT_FEATURES; xttest_next_call(&f, &b))
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(f);
         xttest_call before, after;
         double largest[2];
 
-        if (!is_rotation_free(f, NULL))
+        if (!is_rotation_free(f, b, NULL))
             continue;
-        ASSERT_TRUE_MSG(reach_from(&before, f, &source), d->name);
+        ASSERT_TRUE_MSG(reach_from(&before, f, b, &source), d->name);
         rotated = source;
         rotated.rotation = source.base / 3;
-        ASSERT_TRUE_MSG(xttest_call_prepare(&after, f, &rotated), d->name);
+        ASSERT_TRUE_MSG(xttest_call_prepare(&after, f, b, &rotated), d->name);
         ASSERT_EQ_MSG(xttest_call_run(&before, ctx), XTRACT_SUCCESS, d->name);
         ASSERT_EQ_MSG(xttest_call_run(&after, ctx), XTRACT_SUCCESS, d->name);
         ASSERT_EQ_MSG(after.result_length, before.result_length, d->name);
