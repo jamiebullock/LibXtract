@@ -75,25 +75,34 @@ static int is_absent_or_text(const char *text)
     return text == NULL || text[0] != 0;
 }
 
+static void expect_sources(const int count, const xtract_source_t *sources, const char *name, int *utest_result)
+{
+    int s, a;
+
+    ASSERT_TRUE_MSG(count >= 0, name);
+    ASSERT_TRUE_MSG((count == 0) == (sources == NULL), name);
+    for (s = 0; s < count; s++)
+    {
+        const xtract_source_t *source = &sources[s];
+        ASSERT_EQ_MSG(source->role, s == 0 ? XTRACT_SOURCE_ORIGIN : XTRACT_SOURCE_FORMULATION, name);
+        ASSERT_TRUE_MSG(source->author_count >= 1 && source->authors != NULL, name);
+        for (a = 0; a < source->author_count; a++)
+            ASSERT_TRUE_MSG(source->authors[a] != NULL && source->authors[a][0] != 0, name);
+        ASSERT_TRUE_MSG(source->year >= 0, name);
+        ASSERT_TRUE_MSG(is_absent_or_text(source->title) && is_absent_or_text(source->venue), name);
+        ASSERT_TRUE_MSG(is_absent_or_text(source->locator) && is_absent_or_text(source->permalink), name);
+    }
+}
+
 UTEST(descriptors, a_source_names_its_authors_and_the_first_source_is_the_origin)
 {
-    int f, s, a;
+    int f, b;
     for (f = 0; f < XTRACT_FEATURES; f++)
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(f);
-        ASSERT_TRUE_MSG(d->source_count >= 0, d->name);
-        ASSERT_TRUE_MSG((d->source_count == 0) == (d->sources == NULL), d->name);
-        for (s = 0; s < d->source_count; s++)
-        {
-            const xtract_source_t *source = &d->sources[s];
-            ASSERT_EQ_MSG(source->role, s == 0 ? XTRACT_SOURCE_ORIGIN : XTRACT_SOURCE_FORMULATION, d->name);
-            ASSERT_TRUE_MSG(source->author_count >= 1 && source->authors != NULL, d->name);
-            for (a = 0; a < source->author_count; a++)
-                ASSERT_TRUE_MSG(source->authors[a] != NULL && source->authors[a][0] != 0, d->name);
-            ASSERT_TRUE_MSG(source->year >= 0, d->name);
-            ASSERT_TRUE_MSG(is_absent_or_text(source->title) && is_absent_or_text(source->venue), d->name);
-            ASSERT_TRUE_MSG(is_absent_or_text(source->locator) && is_absent_or_text(source->permalink), d->name);
-        }
+        expect_sources(d->source_count, d->sources, d->name, utest_result);
+        for (b = 0; d->argc == 1 && b < d->argv[0].builder_count; b++)
+            expect_sources(d->argv[0].builders[b]->source_count, d->argv[0].builders[b]->sources, d->argv[0].builders[b]->name, utest_result);
     }
 }
 
@@ -1319,6 +1328,56 @@ UTEST(descriptors, a_builder_refuses_values_its_function_cannot_take)
     }
 }
 
+UTEST(descriptors, a_builder_has_a_title_and_a_description)
+{
+    int f, b;
+
+    for (f = 0; f < XTRACT_FEATURES; f++)
+    {
+        const xtract_function_descriptor_t *d = xtract_descriptor(f);
+
+        for (b = 0; d->argc == 1 && b < d->argv[0].builder_count; b++)
+        {
+            const xtract_builder_descriptor_t *builder = d->argv[0].builders[b];
+
+            ASSERT_TRUE_MSG(builder->title != NULL && builder->title[0] != 0, builder->name);
+            ASSERT_TRUE_MSG(builder->description != NULL && builder->description[0] != 0, builder->name);
+        }
+    }
+    ASSERT_STREQ(xtract_descriptor(XTRACT_MFCC)->argv[0].builders[0]->title, "Mel Filterbank");
+}
+
+UTEST(descriptors, a_work_that_defines_an_object_is_a_source_of_its_builder)
+{
+    const xtract_builder_descriptor_t *window = xtract_descriptor(XTRACT_WINDOWED)->argv[0].builders[0];
+    const xtract_builder_descriptor_t *mel = xtract_descriptor(XTRACT_MEL_SPECTROGRAM)->argv[0].builders[0];
+    const xtract_builder_descriptor_t *limits = xtract_descriptor(XTRACT_BARK_COEFFICIENTS)->argv[0].builders[0];
+
+    ASSERT_EQ(window->source_count, 2);
+    ASSERT_STREQ(window->sources[0].authors[0], "Harris");
+    ASSERT_STREQ(window->sources[1].authors[0], "Ha");
+    ASSERT_EQ(xtract_descriptor(XTRACT_WINDOWED)->source_count, 0);
+
+    ASSERT_EQ(mel->source_count, 4);
+    ASSERT_STREQ(mel->sources[0].authors[0], "Davis");
+    ASSERT_STREQ(mel->sources[0].locator, "figure 1");
+    ASSERT_STREQ(mel->sources[3].authors[0], "Ganchev");
+    ASSERT_EQ(xtract_descriptor(XTRACT_MEL_SPECTROGRAM)->source_count, 3);
+    ASSERT_STREQ(xtract_descriptor(XTRACT_MFCC)->sources[0].authors[0], "Davis");
+    ASSERT_STREQ(xtract_descriptor(XTRACT_MFCC)->sources[0].locator, "equation 1");
+
+    ASSERT_EQ(limits->source_count, 2);
+    ASSERT_EQ(limits->sources[0].year, 1961);
+    ASSERT_EQ(xtract_descriptor(XTRACT_BARK_COEFFICIENTS)->source_count, 1);
+    ASSERT_STREQ(xtract_descriptor(XTRACT_BARK_COEFFICIENTS)->sources[0].authors[0], "Peeters");
+}
+
+UTEST(descriptors, an_object_with_no_definition_of_its_own_has_no_source)
+{
+    ASSERT_EQ(xtract_descriptor(XTRACT_DCT)->argv[0].builders[0]->source_count, 0);
+    ASSERT_EQ(xtract_descriptor(XTRACT_LAST_N)->argv[0].builders[0]->source_count, 0);
+}
+
 UTEST(descriptors, a_state_belongs_to_one_stream_and_any_other_object_is_shared)
 {
     int f, b;
@@ -1647,9 +1706,7 @@ UTEST(descriptors, only_the_levels_of_quantise_become_a_property_of_its_result)
 
 UTEST(descriptors, the_features_that_model_hearing_or_a_musical_scale_are_tagged_as_sound)
 {
-    static const int sound[] = {XTRACT_BARK_COEFFICIENTS, XTRACT_LOUDNESS, XTRACT_SHARPNESS, XTRACT_MFCC, XTRACT_MEL_SPECTROGRAM,
-                                XTRACT_GFCC, XTRACT_GAMMATONE_SPECTROGRAM, XTRACT_MMBSES, XTRACT_SPECTRAL_SUBBAND_CENTROIDS,
-                                XTRACT_CHROMA, XTRACT_MIDICENT};
+    static const int sound[] = {XTRACT_LOUDNESS, XTRACT_SHARPNESS, XTRACT_CHROMA, XTRACT_MIDICENT};
     size_t s;
     int f;
 
@@ -1663,6 +1720,31 @@ UTEST(descriptors, the_features_that_model_hearing_or_a_musical_scale_are_tagged
                 expected = XTRACT_TAG_SOUND;
         }
         ASSERT_EQ_MSG(xtract_descriptor(f)->tags, expected, xtract_descriptor(f)->name);
+    }
+}
+
+UTEST(descriptors, the_builders_of_a_model_of_hearing_are_tagged_as_sound)
+{
+    static const char *const sound[] = {"init_mel_filterbank", "init_gammatone_filterbank", "init_bark"};
+    size_t s;
+    int f, b;
+
+    for (f = 0; f < XTRACT_FEATURES; f++)
+    {
+        const xtract_function_descriptor_t *d = xtract_descriptor(f);
+
+        for (b = 0; d->argc == 1 && b < d->argv[0].builder_count; b++)
+        {
+            const xtract_builder_descriptor_t *builder = d->argv[0].builders[b];
+            unsigned int expected = 0;
+
+            for (s = 0; s < sizeof(sound) / sizeof(sound[0]); s++)
+            {
+                if (strcmp(sound[s], builder->name) == 0)
+                    expected = XTRACT_TAG_SOUND;
+            }
+            ASSERT_EQ_MSG(builder->tags, expected, builder->name);
+        }
     }
 }
 

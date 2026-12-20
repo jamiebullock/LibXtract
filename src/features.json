@@ -14,6 +14,11 @@
   "builders": [
     {
       "name": "init_mel_filterbank",
+      "title": "Mel Filterbank",
+      "description": "Build a filterbank of triangular filters equally spaced on the mel scale",
+      "definition": "H_m(k) = h_m \\max\\left(0, \\min\\left(\\frac{k f_s / T - p_{m-1}}{p_m - p_{m-1}}, \\frac{p_{m+1} - k f_s / T}{p_{m+1} - p_m}\\right)\\right), \\quad m = 1, \\dots, F, \\; k = 0, \\dots, T/2 - 1, \\text{ the gain of filter } m \\text{ of } F \\text{ at bin } k \\text{ of a transform of } T \\text{ points at the sample rate } f_s, \\quad p_i = 700\\left(e^{\\mu_i / 1127} - 1\\right), \\; \\mu_i = \\mu(f_{\\min}) + \\frac{i}{F + 1}\\left(\\mu(f_{\\max}) - \\mu(f_{\\min})\\right), \\; \\mu(f) = 1127 \\ln\\left(1 + \\frac{f}{700}\\right), \\; i = 0, \\dots, F + 1, \\quad h_m = 1 \\text{ for equal gain and } \\frac{p_2 - p_0}{p_{m+1} - p_{m-1}} \\text{ for equal area}",
+      "sources": [{"role": "origin", "authors": ["Davis", "Mermelstein"], "year": 1980, "title": "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "venue": "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "locator": "figure 1", "permalink": "doi:10.1109/TASSP.1980.1163420"}, {"role": "formulation", "authors": ["Rabiner", "Juang"], "year": 1993, "title": "Fundamentals of speech recognition", "venue": "PTR Prentice Hall", "locator": "section 4.5.6, figure 4.31"}, {"role": "formulation", "authors": ["Young", "Evermann", "Gales", "Hain", "Kershaw", "Liu", "Moore", "Odell", "Ollason", "Povey", "Valtchev", "Woodland"], "year": 2009, "title": "The HTK book, for HTK version 3.4", "venue": "Cambridge University Engineering Department", "locator": "section 5.4, equation 5.13"}, {"role": "formulation", "authors": ["Ganchev", "Fakotakis", "Kokkinakis"], "year": 2005, "title": "Comparative evaluation of various MFCC implementations on the speaker verification task", "locator": "section 2.3, equations 17 and 18"}],
+      "tags": ["sound"],
       "type": "filterbank",
       "parameters": [
         {"name": "transform_size", "kind": "property", "property": "transform_size", "type": "int", "min": 2},
@@ -27,6 +32,11 @@
     },
     {
       "name": "init_gammatone_filterbank",
+      "title": "Gammatone Filterbank",
+      "description": "Build a filterbank of gammatone filters equally spaced on the ERB-rate scale",
+      "definition": "H_m(k) = \\left(1 + \\left(\\frac{k f_s / T - c_m}{1.019 \\, B(c_m)}\\right)^2\\right)^{-4}, \\quad m = 1, \\dots, F, \\; k = 0, \\dots, T/2 - 1, \\text{ the gain of filter } m \\text{ of } F \\text{ at bin } k \\text{ of a transform of } T \\text{ points at the sample rate } f_s, \\quad B(f) = 24.7\\left(\\frac{4.37 f}{1000} + 1\\right), \\quad c_m \\text{ equally spaced on } \\ln\\left(1 + \\frac{4.37 f}{1000}\\right) \\text{ from } c_1 = f_{\\min} \\text{ to } c_F = f_{\\max}",
+      "sources": [{"role": "origin", "authors": ["Patterson", "Robinson", "Holdsworth", "McKeown", "Zhang", "Allerhand"], "year": 1992, "title": "Complex sounds and auditory images", "venue": "Auditory Physiology and Perception, Proceedings of the 9th International Symposium on Hearing, Pergamon", "locator": "equations 1 and 2", "permalink": "doi:10.1016/B978-0-08-041847-6.50054-X"}, {"role": "formulation", "authors": ["Glasberg", "Moore"], "year": 1990, "title": "Derivation of auditory filter shapes from notched-noise data", "venue": "Hearing Research 47(1-2)", "locator": "equations 3 and 4", "permalink": "doi:10.1016/0378-5955(90)90170-T"}, {"role": "formulation", "authors": ["Valero", "Alias"], "year": 2012, "title": "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification", "venue": "IEEE Transactions on Multimedia 14(6)", "locator": "section II-C, equations 3 and 4", "permalink": "doi:10.1109/TMM.2012.2199972"}],
+      "tags": ["sound"],
       "type": "filterbank",
       "parameters": [
         {"name": "transform_size", "kind": "property", "property": "transform_size", "type": "int", "min": 2},
@@ -39,6 +49,11 @@
     },
     {
       "name": "init_bark",
+      "title": "Bark Band Limits",
+      "description": "Find the bin of a transform at which each Bark band starts",
+      "definition": "l_b = \\left\\lfloor \\frac{e_b T}{f_s} + \\tfrac{1}{2} \\right\\rfloor, \\quad b = 0, \\dots, 25, \\text{ the bin at which band } b \\text{ starts on a transform of } T \\text{ points at the sample rate } f_s, \\quad e_b \\text{ the edges } 0, 100, 200, 300, 400, 510, 630, 770, 920, 1080, 1270, 1480, 1720, 2000, 2320, 2700, 3150, 3700, 4400, 5300, 6400, 7700, 9500, 12000, 15500, 20500 \\text{ Hz}",
+      "sources": [{"role": "origin", "authors": ["Zwicker"], "year": 1961, "title": "Subdivision of the audible frequency range into critical bands (Frequenzgruppen)", "venue": "Journal of the Acoustical Society of America 33(2)", "locator": "table I", "permalink": "doi:10.1121/1.1908630"}, {"role": "formulation", "authors": ["Smith", "Abel"], "year": 1999, "title": "Bark and ERB bilinear transforms", "venue": "IEEE Transactions on Speech and Audio Processing 7(6)", "locator": "section II, page 699", "permalink": "doi:10.1109/89.799695"}],
+      "tags": ["sound"],
       "type": "intarray",
       "parameters": [
         {"name": "transform_size", "kind": "property", "property": "transform_size", "type": "int", "min": 2},
@@ -48,6 +63,10 @@
     },
     {
       "name": "init_window",
+      "title": "Window",
+      "description": "Build a window of one of nine types",
+      "definition": "w_n, \\quad n = 0, \\ldots, N-1, \\text{ the values of a window of } N \\text{ values; with } M = N-1, \\text{ Hann } \\tfrac{1}{2}(1 - \\cos\\tfrac{2\\pi n}{M}), \\text{ Hamming } 0.54 - 0.46\\cos\\tfrac{2\\pi n}{M}, \\text{ Blackman } 0.42 - 0.5\\cos\\tfrac{2\\pi n}{M} + 0.08\\cos\\tfrac{4\\pi n}{M}, \\text{ Blackman-Harris } 0.35875 - 0.48829\\cos\\tfrac{2\\pi n}{M} + 0.14128\\cos\\tfrac{4\\pi n}{M} - 0.01168\\cos\\tfrac{6\\pi n}{M}, \\text{ Bartlett } 1 - \\left|\\tfrac{2n}{M} - 1\\right|, \\text{ triangular } \\tfrac{2}{N}\\left(\\tfrac{N}{2} - \\left|n - \\tfrac{M}{2}\\right|\\right), \\text{ Bartlett-Hann } 0.62 - 0.48\\left|\\tfrac{n}{M} - \\tfrac{1}{2}\\right| - 0.38\\cos\\tfrac{2\\pi n}{M}, \\text{ Gauss } \\exp\\left(-\\tfrac{1}{2}\\left(\\tfrac{n - M/2}{0.4 M/2}\\right)^2\\right), \\text{ Kaiser } \\frac{I_0\\left(3\\pi\\sqrt{1 - (2n/M - 1)^2}\\right)}{I_0(3\\pi)}",
+      "sources": [{"role": "origin", "authors": ["Harris"], "year": 1978, "title": "On the use of windows for harmonic analysis with the discrete Fourier transform", "venue": "Proceedings of the IEEE 66(1)", "locator": "equations 23a, 28a, 30b, 32, 33, 44a and 46a, the coefficients of the 4-term window of -92 dB on page 65, and table I", "permalink": "doi:10.1109/PROC.1978.10837"}, {"role": "formulation", "authors": ["Ha", "Pearce"], "year": 1989, "title": "A new window and comparison to standard windows", "venue": "IEEE Transactions on Acoustics, Speech, and Signal Processing 37(2)", "locator": "equation 6, the Bartlett-Hann window", "permalink": "doi:10.1109/29.21693"}],
       "type": "window",
       "parameters": [
         {"name": "length", "kind": "property", "property": "length", "type": "int", "min": 2},
@@ -56,6 +75,8 @@
     },
     {
       "name": "init_dct",
+      "title": "Cosine Table",
+      "description": "Build the cosine table of a discrete cosine transform",
       "type": "dct_table",
       "parameters": [
         {"name": "length", "kind": "property", "property": "length", "type": "int", "min": 1}
@@ -63,6 +84,10 @@
     },
     {
       "name": "init_cqt",
+      "title": "Constant-Q Kernel",
+      "description": "Build the spectral kernel of a constant-Q transform",
+      "definition": "K_{bj} = \\frac{1}{L_b} \\sum_{n=0}^{L_b-1} w_b(n) \\, e^{2 \\pi i f_b n / f_s} e^{-2 \\pi i j (n + s_b) / T}, \\quad j = 0, \\dots, T/2 - 1, \\text{ the coefficient of band } b \\text{ at bin } j \\text{ of a transform of } T \\text{ points at the sample rate } f_s, \\quad w_b(n) = \\tfrac{25}{46} - \\tfrac{21}{46} \\cos \\frac{2 \\pi n}{L_b}, \\quad L_b = \\mathrm{round}\\left(\\frac{Q f_s}{f_b}\\right), \\; s_b = \\left\\lfloor \\frac{T - L_b}{2} \\right\\rfloor, \\; Q = \\frac{1}{2^{1/B} - 1}, \\; f_b = f_{\\min} 2^{b/B} \\text{ for } B \\text{ bands to the octave}, \\; K_{bj} = 0 \\text{ where } |K_{bj}| < \\theta \\max_j |K_{bj}| \\text{ for the threshold } \\theta",
+      "sources": [{"role": "origin", "authors": ["Brown"], "year": 1991, "title": "Calculation of a constant Q spectral transform", "venue": "Journal of the Acoustical Society of America 89(1)", "permalink": "doi:10.1121/1.400476", "locator": "section II, equations 1 to 3 and the window"}, {"role": "formulation", "authors": ["Brown", "Puckette"], "year": 1992, "title": "An efficient algorithm for the calculation of a constant Q transform", "venue": "Journal of the Acoustical Society of America 92(5)", "permalink": "doi:10.1121/1.404385", "locator": "equations 2, 4, 6 and 7, the window and the cut-off of small values, pages 2698-2700"}],
       "type": "cqt_kernel",
       "parameters": [
         {"name": "transform_size", "kind": "property", "property": "transform_size", "type": "int", "min": 2},
@@ -76,6 +101,8 @@
     },
     {
       "name": "last_n_state_new",
+      "title": "Last N State",
+      "description": "Create the state of one stream for the last N values",
       "type": "last_n_state",
       "per_stream": true,
       "parameters": [
@@ -721,10 +748,9 @@
       "name": "bark_coefficients",
       "title": "Bark Coefficients",
       "description": "Extract the energy of each Bark band from a power spectrum",
-      "definition": "B_b = \\sum_{k=l_b}^{\\min(l_{b+1}, N)-1} x_k, \\; b = 0, \\dots, 24, \\quad B_{25} = \\sum_{k=l_{25}}^{N-1} x_k, \\quad x_k \\text{ the power of bin } k, \\quad l_b \\text{ the band limits given in argv}, \\text{ an empty sum } 0; \\text{ as xtract\\_init\\_bark gives them for a transform of } T \\text{ points at the sample rate } f_s, \\; l_b = \\left\\lfloor \\frac{e_b T}{f_s} + \\tfrac{1}{2} \\right\\rfloor, \\quad e_b \\text{ the edges } 0, 100, 200, 300, 400, 510, 630, 770, 920, 1080, 1270, 1480, 1720, 2000, 2320, 2700, 3150, 3700, 4400, 5300, 6400, 7700, 9500, 12000, 15500, 20500 \\text{ Hz}",
-      "sources": [{"role": "origin", "authors": ["Zwicker"], "year": 1961, "title": "Subdivision of the audible frequency range into critical bands (Frequenzgruppen)", "venue": "Journal of the Acoustical Society of America 33(2)", "locator": "table I", "permalink": "doi:10.1121/1.1908630"}, {"role": "formulation", "authors": ["Smith", "Abel"], "year": 1999, "title": "Bark and ERB bilinear transforms", "venue": "IEEE Transactions on Speech and Audio Processing 7(6)", "locator": "section II, page 699", "permalink": "doi:10.1109/89.799695"}, {"role": "formulation", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "section 2.4.3"}],
+      "definition": "B_b = \\sum_{k=l_b}^{\\min(l_{b+1}, N)-1} x_k, \\; b = 0, \\dots, 24, \\quad B_{25} = \\sum_{k=l_{25}}^{N-1} x_k, \\quad x_k \\text{ the power of bin } k, \\quad l_b \\text{ the band limits given in argv}, \\text{ an empty sum } 0",
+      "sources": [{"role": "origin", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "section 2.4.3"}],
       "validation_level": 3,
-      "tags": ["sound"],
       "input": {"format": "spectral_magnitudes", "unit": "any", "accepts": ["power_bins"]},
       "arguments": [
         {"name": "band_limits", "kind": "object", "built_by": ["init_bark"]}
@@ -775,10 +801,9 @@
       "name": "mfcc",
       "title": "Mel-Frequency Cepstral Coefficients",
       "description": "Extract MFCC from a spectrum",
-      "definition": "c_i = \\sum_{m=1}^{M} \\ln \\max\\left(E_m, \\epsilon \\max_j E_j\\right) \\cos\\left(\\frac{\\pi i (m - \\tfrac{1}{2})}{M}\\right), \\quad i = 0, \\dots, M-1, \\quad E_m = \\sum_k H_m(k) P_k, \\quad \\epsilon = 2^{-52}, \\quad H_m \\text{ the gains of filter } m \\text{ of xtract\\_mel\\_spectrogram}; \\text{ no result when } \\max_j E_j \\le 0",
-      "sources": [{"role": "origin", "authors": ["Davis", "Mermelstein"], "year": 1980, "title": "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "venue": "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "locator": "equation 1 and figure 1", "permalink": "doi:10.1109/TASSP.1980.1163420"}, {"role": "formulation", "authors": ["Rabiner", "Juang"], "year": 1993, "title": "Fundamentals of speech recognition", "venue": "PTR Prentice Hall", "locator": "section 4.5.6, equation 4.90"}, {"role": "formulation", "authors": ["Young", "Evermann", "Gales", "Hain", "Kershaw", "Liu", "Moore", "Odell", "Ollason", "Povey", "Valtchev", "Woodland"], "year": 2009, "title": "The HTK book, for HTK version 3.4", "venue": "Cambridge University Engineering Department", "locator": "section 5.4, equation 5.13"}],
+      "definition": "c_i = \\sum_{m=1}^{M} \\ln \\max\\left(E_m, \\epsilon \\max_j E_j\\right) \\cos\\left(\\frac{\\pi i (m - \\tfrac{1}{2})}{M}\\right), \\quad i = 0, \\dots, M-1, \\quad E_m = \\sum_k H_m(k) P_k, \\quad \\epsilon = 2^{-52}, \\quad H_m \\text{ the gains of filter } m \\text{ of the filterbank given in argv}; \\text{ no result when } \\max_j E_j \\le 0",
+      "sources": [{"role": "origin", "authors": ["Davis", "Mermelstein"], "year": 1980, "title": "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "venue": "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "locator": "equation 1", "permalink": "doi:10.1109/TASSP.1980.1163420"}, {"role": "formulation", "authors": ["Rabiner", "Juang"], "year": 1993, "title": "Fundamentals of speech recognition", "venue": "PTR Prentice Hall", "locator": "section 4.5.6, equation 4.90"}, {"role": "formulation", "authors": ["Young", "Evermann", "Gales", "Hain", "Kershaw", "Liu", "Moore", "Odell", "Ollason", "Povey", "Valtchev", "Woodland"], "year": 2009, "title": "The HTK book, for HTK version 3.4", "venue": "Cambridge University Engineering Department", "locator": "section 5.6, equation 5.14, without its scale factor"}],
       "validation_level": 3,
-      "tags": ["sound"],
       "input": {"format": "spectral_magnitudes", "unit": "any", "accepts": ["power_bins"], "length": "N >= 1 && 2 * N == filterbank_size(filterbank)"},
       "arguments": [
         {"name": "filterbank", "kind": "object", "built_by": ["init_mel_filterbank"]}
@@ -863,10 +888,9 @@
       "name": "mel_spectrogram",
       "title": "Mel Spectrogram",
       "description": "Extract log mel energies from a spectrum",
-      "definition": "L_m = \\ln \\max\\left(E_m, \\epsilon \\max_j E_j\\right), \\quad E_m = \\sum_{k=0}^{N-1} H_m(k) P_k, \\quad \\epsilon = 2^{-52}, \\quad H_m \\text{ the gains of filter } m; \\text{ as xtract\\_init\\_mel\\_filterbank gives them for } F \\text{ filters on a transform of } T \\text{ points at the sample rate } f_s, \\; H_m(k) = h_m \\max\\left(0, \\min\\left(\\frac{k f_s / T - p_{m-1}}{p_m - p_{m-1}}, \\frac{p_{m+1} - k f_s / T}{p_{m+1} - p_m}\\right)\\right), \\; m = 1, \\dots, F, \\quad p_i = 700\\left(e^{\\mu_i / 1127} - 1\\right), \\; \\mu_i = \\mu(f_{\\min}) + \\frac{i}{F + 1}\\left(\\mu(f_{\\max}) - \\mu(f_{\\min})\\right), \\; \\mu(f) = 1127 \\ln\\left(1 + \\frac{f}{700}\\right), \\; i = 0, \\dots, F + 1, \\quad h_m = 1 \\text{ for equal gain and } \\frac{p_2 - p_0}{p_{m+1} - p_{m-1}} \\text{ for equal area}; \\text{ no result when } \\max_j E_j \\le 0",
-      "sources": [{"role": "origin", "authors": ["Davis", "Mermelstein"], "year": 1980, "title": "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "venue": "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "locator": "equation 1 and figure 1", "permalink": "doi:10.1109/TASSP.1980.1163420"}, {"role": "formulation", "authors": ["Rabiner", "Juang"], "year": 1993, "title": "Fundamentals of speech recognition", "venue": "PTR Prentice Hall", "locator": "section 4.5.6, equation 4.90"}, {"role": "formulation", "authors": ["Young", "Evermann", "Gales", "Hain", "Kershaw", "Liu", "Moore", "Odell", "Ollason", "Povey", "Valtchev", "Woodland"], "year": 2009, "title": "The HTK book, for HTK version 3.4", "venue": "Cambridge University Engineering Department", "locator": "section 5.4, equation 5.13"}, {"role": "formulation", "authors": ["Ganchev", "Fakotakis", "Kokkinakis"], "year": 2005, "title": "Comparative evaluation of various MFCC implementations on the speaker verification task", "locator": "section 2.3, equations 17 and 18"}],
+      "definition": "L_m = \\ln \\max\\left(E_m, \\epsilon \\max_j E_j\\right), \\quad E_m = \\sum_{k=0}^{N-1} H_m(k) P_k, \\quad \\epsilon = 2^{-52}, \\quad H_m \\text{ the gains of filter } m\\text{ of the filterbank given in argv}; \\text{ no result when } \\max_j E_j \\le 0",
+      "sources": [{"role": "origin", "authors": ["Davis", "Mermelstein"], "year": 1980, "title": "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "venue": "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "locator": "page 359, the log-energy output of each filter", "permalink": "doi:10.1109/TASSP.1980.1163420"}, {"role": "formulation", "authors": ["Rabiner", "Juang"], "year": 1993, "title": "Fundamentals of speech recognition", "venue": "PTR Prentice Hall", "locator": "section 4.5.6, the logarithm of the output power of each filter in equation 4.90"}, {"role": "formulation", "authors": ["Young", "Evermann", "Gales", "Hain", "Kershaw", "Liu", "Moore", "Odell", "Ollason", "Povey", "Valtchev", "Woodland"], "year": 2009, "title": "The HTK book, for HTK version 3.4", "venue": "Cambridge University Engineering Department", "locator": "section 5.4"}],
       "validation_level": 3,
-      "tags": ["sound"],
       "input": {"format": "spectral_magnitudes", "unit": "any", "accepts": ["power_bins"], "length": "N >= 1 && 2 * N == filterbank_size(filterbank)"},
       "arguments": [
         {"name": "filterbank", "kind": "object", "built_by": ["init_mel_filterbank"]}
@@ -879,9 +903,8 @@
       "title": "Gammatone Frequency Cepstral Coefficients",
       "description": "Extract GFCC from a spectrum",
       "definition": "c_i = \\sum_{m=1}^{F} L_m \\cos\\left(\\frac{\\pi i (m - \\tfrac{1}{2})}{F}\\right), \\quad i = 0, \\dots, F-1, \\text{ the transform of xtract\\_dct applied to } L_m \\text{, the log energies of xtract\\_gammatone\\_spectrogram}; \\text{ no result when it has none}",
-      "sources": [{"role": "origin", "authors": ["Valero", "Alias"], "year": 2012, "title": "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification", "venue": "IEEE Transactions on Multimedia 14(6)", "locator": "equations 3 and 4, and the discrete cosine transform of section II-D", "permalink": "doi:10.1109/TMM.2012.2199972"}],
+      "sources": [{"role": "origin", "authors": ["Valero", "Alias"], "year": 2012, "title": "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification", "venue": "IEEE Transactions on Multimedia 14(6)", "locator": "section II-D, equation 5, without its scale factor", "permalink": "doi:10.1109/TMM.2012.2199972"}],
       "validation_level": 3,
-      "tags": ["sound"],
       "input": {"format": "spectral_magnitudes", "unit": "any", "accepts": ["power_bins"], "length": "N >= 1 && 2 * N == filterbank_size(filterbank)"},
       "arguments": [
         {"name": "filterbank", "kind": "object", "built_by": ["init_gammatone_filterbank"]}
@@ -893,10 +916,9 @@
       "name": "gammatone_spectrogram",
       "title": "Gammatone Spectrogram",
       "description": "Extract log gammatone energies from a spectrum",
-      "definition": "L_m = \\ln \\max\\left(E_m, \\epsilon \\max_j E_j\\right), \\quad E_m = \\sum_{k=0}^{N-1} H_m(k) P_k, \\quad H_m(k) = \\left(1 + \\left(\\frac{k f_s / T - c_m}{1.019 \\, B(c_m)}\\right)^2\\right)^{-4}, \\quad B(f) = 24.7\\left(\\frac{4.37 f}{1000} + 1\\right), \\quad T = 2N, \\; f_s \\text{ the sample rate given to xtract\\_init\\_gammatone\\_filterbank}, \\quad c_m \\text{ equally spaced on } \\ln\\left(1 + \\frac{4.37 f}{1000}\\right) \\text{ from } f_{\\min} \\text{ to } f_{\\max}, \\quad \\epsilon = 2^{-52}; \\text{ no result when } \\max_j E_j \\le 0",
-      "sources": [{"role": "origin", "authors": ["Patterson", "Robinson", "Holdsworth", "McKeown", "Zhang", "Allerhand"], "year": 1992, "title": "Complex sounds and auditory images", "venue": "Auditory Physiology and Perception, Proceedings of the 9th International Symposium on Hearing, Pergamon", "locator": "equations 1 and 2", "permalink": "doi:10.1016/B978-0-08-041847-6.50054-X"}, {"role": "formulation", "authors": ["Glasberg", "Moore"], "year": 1990, "title": "Derivation of auditory filter shapes from notched-noise data", "venue": "Hearing Research 47(1-2)", "locator": "equations 3 and 4", "permalink": "doi:10.1016/0378-5955(90)90170-T"}],
+      "definition": "L_m = \\ln \\max\\left(E_m, \\epsilon \\max_j E_j\\right), \\quad E_m = \\sum_{k=0}^{N-1} H_m(k) P_k, \\quad \\epsilon = 2^{-52}, \\quad H_m \\text{ the gains of filter } m\\text{ of the filterbank given in argv}; \\text{ no result when } \\max_j E_j \\le 0",
+      "sources": [{"role": "origin", "authors": ["Valero", "Alias"], "year": 2012, "title": "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification", "venue": "IEEE Transactions on Multimedia 14(6)", "locator": "section II-D, the logarithm of the energy of each band in equation 5", "permalink": "doi:10.1109/TMM.2012.2199972"}],
       "validation_level": 3,
-      "tags": ["sound"],
       "input": {"format": "spectral_magnitudes", "unit": "any", "accepts": ["power_bins"], "length": "N >= 1 && 2 * N == filterbank_size(filterbank)"},
       "arguments": [
         {"name": "filterbank", "kind": "object", "built_by": ["init_gammatone_filterbank"]}
@@ -908,8 +930,7 @@
       "name": "windowed",
       "title": "Windowed frame",
       "description": "Apply a window function to a frame of data",
-      "definition": "y_n = x_n w_n, \\quad n = 0, \\ldots, N-1, \\quad w \\text{ the window given in argv; with } M = N-1, \\text{ Hann } \\tfrac{1}{2}(1 - \\cos\\tfrac{2\\pi n}{M}), \\text{ Hamming } 0.54 - 0.46\\cos\\tfrac{2\\pi n}{M}, \\text{ Blackman } 0.42 - 0.5\\cos\\tfrac{2\\pi n}{M} + 0.08\\cos\\tfrac{4\\pi n}{M}, \\text{ Blackman-Harris } 0.35875 - 0.48829\\cos\\tfrac{2\\pi n}{M} + 0.14128\\cos\\tfrac{4\\pi n}{M} - 0.01168\\cos\\tfrac{6\\pi n}{M}, \\text{ Bartlett } 1 - \\left|\\tfrac{2n}{M} - 1\\right|, \\text{ triangular } \\tfrac{2}{N}\\left(\\tfrac{N}{2} - \\left|n - \\tfrac{M}{2}\\right|\\right), \\text{ Bartlett-Hann } 0.62 - 0.48\\left|\\tfrac{n}{M} - \\tfrac{1}{2}\\right| - 0.38\\cos\\tfrac{2\\pi n}{M}, \\text{ Gauss } \\exp\\left(-\\tfrac{1}{2}\\left(\\tfrac{n - M/2}{0.4 M/2}\\right)^2\\right), \\text{ Kaiser } \\frac{I_0\\left(3\\pi\\sqrt{1 - (2n/M - 1)^2}\\right)}{I_0(3\\pi)}",
-      "sources": [{"role": "origin", "authors": ["Harris"], "year": 1978, "title": "On the use of windows for harmonic analysis with the discrete Fourier transform", "venue": "Proceedings of the IEEE 66(1)", "locator": "equations 23a, 28a, 30b, 32, 33, 44a and 46a, and table I", "permalink": "doi:10.1109/PROC.1978.10837"}, {"role": "formulation", "authors": ["Ha", "Pearce"], "year": 1989, "title": "A new window and comparison to standard windows", "venue": "IEEE Transactions on Acoustics, Speech, and Signal Processing 37(2)", "locator": "equation 6, the Bartlett-Hann window", "permalink": "doi:10.1109/29.21693"}],
+      "definition": "y_n = x_n w_n, \\quad n = 0, \\ldots, N-1, \\quad w \\text{ the window given in argv}",
       "validation_level": 3,
       "input": {"format": "arbitrary_series", "unit": "any", "length": "N == window_length(window)"},
       "arguments": [
@@ -949,10 +970,9 @@
       "name": "mmbses",
       "title": "Mel Multi-Band Spectral Entropy Signature",
       "description": "Extract mel band spectral entropies from a complex spectrum",
-      "definition": "H_b = \\ln(2 \\pi e) + \\tfrac{1}{2} \\ln \\max\\left(D_b, \\; \\epsilon \\max_{c : K_c \\ne \\emptyset} D_c\\right), \\quad D_b = s_{xx,b} s_{yy,b} - s_{xy,b}^2, \\quad s_{xx,b} = \\frac{1}{|K_b|} \\sum_{k \\in K_b} (w_{bk} \\operatorname{Re} X_k)^2, \\; s_{yy,b} = \\frac{1}{|K_b|} \\sum_{k \\in K_b} (w_{bk} \\operatorname{Im} X_k)^2, \\; s_{xy,b} = \\frac{1}{|K_b|} \\sum_{k \\in K_b} w_{bk}^2 \\operatorname{Re} X_k \\operatorname{Im} X_k, \\quad K_b = \\{k : w_{bk} \\ne 0\\}, \\quad w_{bk} \\text{ the gain of filter } b \\text{ at bin } k \\text{ of xtract\\_mel\\_spectrogram}, \\quad \\epsilon = 2^{-52}, \\quad H_b = 0 \\text{ when } K_b \\text{ is empty}; \\text{ no result when no } D_c > 0",
+      "definition": "H_b = \\ln(2 \\pi e) + \\tfrac{1}{2} \\ln \\max\\left(D_b, \\; \\epsilon \\max_{c : K_c \\ne \\emptyset} D_c\\right), \\quad D_b = s_{xx,b} s_{yy,b} - s_{xy,b}^2, \\quad s_{xx,b} = \\frac{1}{|K_b|} \\sum_{k \\in K_b} (w_{bk} \\operatorname{Re} X_k)^2, \\; s_{yy,b} = \\frac{1}{|K_b|} \\sum_{k \\in K_b} (w_{bk} \\operatorname{Im} X_k)^2, \\; s_{xy,b} = \\frac{1}{|K_b|} \\sum_{k \\in K_b} w_{bk}^2 \\operatorname{Re} X_k \\operatorname{Im} X_k, \\quad K_b = \\{k : w_{bk} \\ne 0\\}, \\quad w_{bk} \\text{ the gain of filter } b \\text{ at bin } k \\text{ of the filterbank given in argv}, \\quad \\epsilon = 2^{-52}, \\quad H_b = 0 \\text{ when } K_b \\text{ is empty}; \\text{ no result when no } D_c > 0",
       "sources": [{"role": "origin", "authors": ["Camarena-Ibarrola", "Chavez"], "year": 2006, "title": "On musical performances identification, entropy and string matching", "venue": "MICAI 2006: Advances in Artificial Intelligence, Lecture Notes in Artificial Intelligence 4293", "locator": "section 1.1, equation 2, page 954", "permalink": "doi:10.1007/11925231_91"}, {"role": "formulation", "authors": ["Rincon", "Beltran", "Tentori", "Favela", "Chavez"], "year": 2013, "title": "A context-aware baby monitor for the automatic selective archiving of the language of infants", "venue": "Mexican International Conference on Computer Science (ENC 2013)", "locator": "section V.C, equation 5", "permalink": "doi:10.1109/ENC.2013.15"}],
       "validation_level": 3,
-      "tags": ["sound"],
       "input": {"format": "spectral_complex", "unit": "any", "accepts": ["spectrum"], "length": "N >= 2 && N % 2 == 0 && N == filterbank_size(filterbank)"},
       "arguments": [
         {"name": "filterbank", "kind": "object", "built_by": ["init_mel_filterbank"]}
@@ -964,10 +984,9 @@
       "name": "spectral_subband_centroids",
       "title": "Spectral Subband Centroids",
       "description": "Extract the centroid of each mel band from a spectrum",
-      "definition": "C_m = \\frac{\\sum_{k=0}^{M-1} f_k H_m(k) a_k}{\\sum_{k=0}^{M-1} H_m(k) a_k}, \\text{ or } 0 \\text{ when the denominator is } 0, \\quad m = 1, \\dots, F, \\quad H_m \\text{ the gains of filter } m \\text{ of xtract\\_mel\\_spectrogram}, \\quad M = N/2, \\; a_k = x_k, \\; f_k = x_{M+k}",
+      "definition": "C_m = \\frac{\\sum_{k=0}^{M-1} f_k H_m(k) a_k}{\\sum_{k=0}^{M-1} H_m(k) a_k}, \\text{ or } 0 \\text{ when the denominator is } 0, \\quad m = 1, \\dots, F, \\quad H_m \\text{ the gains of filter } m \\text{ of the filterbank given in argv}, \\quad M = N/2, \\; a_k = x_k, \\; f_k = x_{M+k}",
       "sources": [{"role": "origin", "authors": ["Paliwal"], "year": 1997, "title": "Spectral subband centroids as features for speech recognition", "venue": "Proceedings of the IEEE Workshop on Automatic Speech Recognition and Understanding", "locator": "equation 1", "permalink": "doi:10.1109/ASRU.1997.658996"}],
       "validation_level": 3,
-      "tags": ["sound"],
       "input": {"format": "spectral", "unit": "any", "accepts": ["magnitude_spectrum", "power_spectrum"], "length": "N >= 2 && N % 2 == 0 && N == filterbank_size(filterbank)"},
       "arguments": [
         {"name": "filterbank", "kind": "object", "built_by": ["init_mel_filterbank"]}
@@ -1460,8 +1479,8 @@
       "name": "cqt",
       "title": "Constant-Q Transform",
       "description": "Extract the constant-Q spectrum of a complex spectrum",
-      "definition": "X_b = \\left| \\sum_{j=0}^{N/2-1} X_j \\, \\overline{K_{bj}} \\right|, \\quad K_{bj} = \\frac{1}{L_b} \\sum_{n=0}^{L_b-1} w_b(n) \\, e^{2 \\pi i f_b n / f_s} e^{-2 \\pi i j (n + s_b) / N}, \\quad w_b(n) = \\tfrac{25}{46} - \\tfrac{21}{46} \\cos \\frac{2 \\pi n}{L_b}, \\quad L_b = \\mathrm{round}\\left(\\frac{Q f_s}{f_b}\\right), \\; s_b = \\left\\lfloor \\frac{N - L_b}{2} \\right\\rfloor, \\; Q = \\frac{1}{2^{1/B} - 1}, \\; f_b = f_{\\min} 2^{b/B}, \\; K_{bj} = 0 \\text{ where } |K_{bj}| < \\theta \\max_j |K_{bj}|, \\quad b = 0, \\dots, n - 1 \\text{ for } n \\text{ bands, followed by } f_0, \\dots, f_{n-1}",
-      "sources": [{"role": "origin", "authors": ["Brown"], "year": 1991, "title": "Calculation of a constant Q spectral transform", "venue": "Journal of the Acoustical Society of America 89(1)", "permalink": "doi:10.1121/1.400476", "locator": "section II, equations 1 to 3 and 5"}, {"role": "formulation", "authors": ["Brown", "Puckette"], "year": 1992, "title": "An efficient algorithm for the calculation of a constant Q transform", "venue": "Journal of the Acoustical Society of America 92(5)", "permalink": "doi:10.1121/1.404385", "locator": "equations 1 to 7 and the window, pages 2698-2699"}],
+      "definition": "X_b = \\left| \\sum_{j=0}^{N/2-1} X_j \\, \\overline{K_{bj}} \\right|, \\quad b = 0, \\dots, n - 1, \\quad K_{bj} \\text{ the coefficient of band } b \\text{ at bin } j \\text{ of the kernel given in argv, which has } n \\text{ bands, followed by the centre frequencies of its bands } f_0, \\dots, f_{n-1}",
+      "sources": [{"role": "origin", "authors": ["Brown"], "year": 1991, "title": "Calculation of a constant Q spectral transform", "venue": "Journal of the Acoustical Society of America 89(1)", "permalink": "doi:10.1121/1.400476", "locator": "section II, equation 5"}, {"role": "formulation", "authors": ["Brown", "Puckette"], "year": 1992, "title": "An efficient algorithm for the calculation of a constant Q transform", "venue": "Journal of the Acoustical Society of America 92(5)", "permalink": "doi:10.1121/1.404385", "locator": "equation 5"}],
       "validation_level": 3,
       "input": {"format": "spectral_complex", "unit": "any", "accepts": ["spectrum"], "length": "N >= 2 && N % 2 == 0 && N == kernel_size(kernel)"},
       "arguments": [

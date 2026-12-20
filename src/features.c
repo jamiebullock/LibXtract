@@ -162,6 +162,16 @@ static const char *const values_3[XTRACT_FEATURES] = {
 static const char *const values_4[] = {"octave", "linear"};
 static const char *const values_5[] = {"off", "on"};
 
+static const char *const authors_init_mel_filterbank_0[] = {"Davis", "Mermelstein"};
+static const char *const authors_init_mel_filterbank_1[] = {"Rabiner", "Juang"};
+static const char *const authors_init_mel_filterbank_2[] = {"Young", "Evermann", "Gales", "Hain", "Kershaw", "Liu", "Moore", "Odell", "Ollason", "Povey", "Valtchev", "Woodland"};
+static const char *const authors_init_mel_filterbank_3[] = {"Ganchev", "Fakotakis", "Kokkinakis"};
+static const xtract_source_t sources_init_mel_filterbank[] = {
+    {XTRACT_SOURCE_ORIGIN, 2, authors_init_mel_filterbank_0, 1980, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "figure 1", "doi:10.1109/TASSP.1980.1163420"},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_init_mel_filterbank_1, 1993, "Fundamentals of speech recognition", "PTR Prentice Hall", "section 4.5.6, figure 4.31", NULL},
+    {XTRACT_SOURCE_FORMULATION, 12, authors_init_mel_filterbank_2, 2009, "The HTK book, for HTK version 3.4", "Cambridge University Engineering Department", "section 5.4, equation 5.13", NULL},
+    {XTRACT_SOURCE_FORMULATION, 3, authors_init_mel_filterbank_3, 2005, "Comparative evaluation of various MFCC implementations on the speaker verification task", NULL, "section 2.3, equations 17 and 18", NULL},
+};
 static const xtract_argument_descriptor_t parameters_init_mel_filterbank[] = {
     {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
     {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
@@ -170,8 +180,30 @@ static const xtract_argument_descriptor_t parameters_init_mel_filterbank[] = {
     {.name = "freq_max", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 20000},
     {.name = "n_filters", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .default_value = 13, .is_whole = XTRACT_TRUE},
 };
-static const xtract_builder_descriptor_t builder_init_mel_filterbank = {"init_mel_filterbank", XTRACT_FILTERBANK, XTRACT_FALSE, 6, parameters_init_mel_filterbank, "sample_rate > 0.0 && transform_size % 2 == 0 && freq_max > freq_min", xtract_build_init_mel_filterbank, xtract_release_init_mel_filterbank};
+static const xtract_builder_descriptor_t builder_init_mel_filterbank = {
+    .name = "init_mel_filterbank",
+    .title = "Mel Filterbank",
+    .description = "Build a filterbank of triangular filters equally spaced on the mel scale",
+    .source_count = 4,
+    .sources = sources_init_mel_filterbank,
+    .tags = XTRACT_TAG_SOUND,
+    .type = XTRACT_FILTERBANK,
+    .is_per_stream = XTRACT_FALSE,
+    .argc = 6,
+    .argv = parameters_init_mel_filterbank,
+    .relation = "sample_rate > 0.0 && transform_size % 2 == 0 && freq_max > freq_min",
+    .build = xtract_build_init_mel_filterbank,
+    .release = xtract_release_init_mel_filterbank,
+};
 
+static const char *const authors_init_gammatone_filterbank_0[] = {"Patterson", "Robinson", "Holdsworth", "McKeown", "Zhang", "Allerhand"};
+static const char *const authors_init_gammatone_filterbank_1[] = {"Glasberg", "Moore"};
+static const char *const authors_init_gammatone_filterbank_2[] = {"Valero", "Alias"};
+static const xtract_source_t sources_init_gammatone_filterbank[] = {
+    {XTRACT_SOURCE_ORIGIN, 6, authors_init_gammatone_filterbank_0, 1992, "Complex sounds and auditory images", "Auditory Physiology and Perception, Proceedings of the 9th International Symposium on Hearing, Pergamon", "equations 1 and 2", "doi:10.1016/B978-0-08-041847-6.50054-X"},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_init_gammatone_filterbank_1, 1990, "Derivation of auditory filter shapes from notched-noise data", "Hearing Research 47(1-2)", "equations 3 and 4", "doi:10.1016/0378-5955(90)90170-T"},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_init_gammatone_filterbank_2, 2012, "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification", "IEEE Transactions on Multimedia 14(6)", "section II-C, equations 3 and 4", "doi:10.1109/TMM.2012.2199972"},
+};
 static const xtract_argument_descriptor_t parameters_init_gammatone_filterbank[] = {
     {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
     {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
@@ -179,25 +211,99 @@ static const xtract_argument_descriptor_t parameters_init_gammatone_filterbank[]
     {.name = "freq_max", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 20000},
     {.name = "n_filters", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .default_value = 13, .is_whole = XTRACT_TRUE},
 };
-static const xtract_builder_descriptor_t builder_init_gammatone_filterbank = {"init_gammatone_filterbank", XTRACT_FILTERBANK, XTRACT_FALSE, 5, parameters_init_gammatone_filterbank, "sample_rate > 0.0 && transform_size % 2 == 0 && freq_max > freq_min", xtract_build_init_gammatone_filterbank, xtract_release_init_gammatone_filterbank};
+static const xtract_builder_descriptor_t builder_init_gammatone_filterbank = {
+    .name = "init_gammatone_filterbank",
+    .title = "Gammatone Filterbank",
+    .description = "Build a filterbank of gammatone filters equally spaced on the ERB-rate scale",
+    .source_count = 3,
+    .sources = sources_init_gammatone_filterbank,
+    .tags = XTRACT_TAG_SOUND,
+    .type = XTRACT_FILTERBANK,
+    .is_per_stream = XTRACT_FALSE,
+    .argc = 5,
+    .argv = parameters_init_gammatone_filterbank,
+    .relation = "sample_rate > 0.0 && transform_size % 2 == 0 && freq_max > freq_min",
+    .build = xtract_build_init_gammatone_filterbank,
+    .release = xtract_release_init_gammatone_filterbank,
+};
 
+static const char *const authors_init_bark_0[] = {"Zwicker"};
+static const char *const authors_init_bark_1[] = {"Smith", "Abel"};
+static const xtract_source_t sources_init_bark[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_init_bark_0, 1961, "Subdivision of the audible frequency range into critical bands (Frequenzgruppen)", "Journal of the Acoustical Society of America 33(2)", "table I", "doi:10.1121/1.1908630"},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_init_bark_1, 1999, "Bark and ERB bilinear transforms", "IEEE Transactions on Speech and Audio Processing 7(6)", "section II, page 699", "doi:10.1109/89.799695"},
+};
 static const xtract_argument_descriptor_t parameters_init_bark[] = {
     {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
     {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
 };
-static const xtract_builder_descriptor_t builder_init_bark = {"init_bark", XTRACT_INTARRAY, XTRACT_FALSE, 2, parameters_init_bark, "sample_rate > 0.0 && floor(20500.0 / sample_rate * real(transform_size) + 0.5) <= real(XTRACT_MAX_LENGTH)", xtract_build_init_bark, xtract_release_init_bark};
+static const xtract_builder_descriptor_t builder_init_bark = {
+    .name = "init_bark",
+    .title = "Bark Band Limits",
+    .description = "Find the bin of a transform at which each Bark band starts",
+    .source_count = 2,
+    .sources = sources_init_bark,
+    .tags = XTRACT_TAG_SOUND,
+    .type = XTRACT_INTARRAY,
+    .is_per_stream = XTRACT_FALSE,
+    .argc = 2,
+    .argv = parameters_init_bark,
+    .relation = "sample_rate > 0.0 && floor(20500.0 / sample_rate * real(transform_size) + 0.5) <= real(XTRACT_MAX_LENGTH)",
+    .build = xtract_build_init_bark,
+    .release = xtract_release_init_bark,
+};
 
+static const char *const authors_init_window_0[] = {"Harris"};
+static const char *const authors_init_window_1[] = {"Ha", "Pearce"};
+static const xtract_source_t sources_init_window[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_0, 1978, "On the use of windows for harmonic analysis with the discrete Fourier transform", "Proceedings of the IEEE 66(1)", "equations 23a, 28a, 30b, 32, 33, 44a and 46a, the coefficients of the 4-term window of -92 dB on page 65, and table I", "doi:10.1109/PROC.1978.10837"},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_init_window_1, 1989, "A new window and comparison to standard windows", "IEEE Transactions on Acoustics, Speech, and Signal Processing 37(2)", "equation 6, the Bartlett-Hann window", "doi:10.1109/29.21693"},
+};
 static const xtract_argument_descriptor_t parameters_init_window[] = {
     {.name = "length", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_LENGTH},
     {.name = "type", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 8, .value_count = 9, .values = values_1, .default_value = 2, .is_whole = XTRACT_TRUE},
 };
-static const xtract_builder_descriptor_t builder_init_window = {"init_window", XTRACT_WINDOW, XTRACT_FALSE, 2, parameters_init_window, NULL, xtract_build_init_window, xtract_release_init_window};
+static const xtract_builder_descriptor_t builder_init_window = {
+    .name = "init_window",
+    .title = "Window",
+    .description = "Build a window of one of nine types",
+    .source_count = 2,
+    .sources = sources_init_window,
+    .tags = 0,
+    .type = XTRACT_WINDOW,
+    .is_per_stream = XTRACT_FALSE,
+    .argc = 2,
+    .argv = parameters_init_window,
+    .relation = NULL,
+    .build = xtract_build_init_window,
+    .release = xtract_release_init_window,
+};
 
 static const xtract_argument_descriptor_t parameters_init_dct[] = {
     {.name = "length", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_LENGTH},
 };
-static const xtract_builder_descriptor_t builder_init_dct = {"init_dct", XTRACT_DCT_TABLE, XTRACT_FALSE, 1, parameters_init_dct, NULL, xtract_build_init_dct, xtract_release_init_dct};
+static const xtract_builder_descriptor_t builder_init_dct = {
+    .name = "init_dct",
+    .title = "Cosine Table",
+    .description = "Build the cosine table of a discrete cosine transform",
+    .source_count = 0,
+    .sources = NULL,
+    .tags = 0,
+    .type = XTRACT_DCT_TABLE,
+    .is_per_stream = XTRACT_FALSE,
+    .argc = 1,
+    .argv = parameters_init_dct,
+    .relation = NULL,
+    .build = xtract_build_init_dct,
+    .release = xtract_release_init_dct,
+};
 
+static const char *const authors_init_cqt_0[] = {"Brown"};
+static const char *const authors_init_cqt_1[] = {"Brown", "Puckette"};
+static const xtract_source_t sources_init_cqt[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_init_cqt_0, 1991, "Calculation of a constant Q spectral transform", "Journal of the Acoustical Society of America 89(1)", "section II, equations 1 to 3 and the window", "doi:10.1121/1.400476"},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_init_cqt_1, 1992, "An efficient algorithm for the calculation of a constant Q transform", "Journal of the Acoustical Society of America 92(5)", "equations 2, 4, 6 and 7, the window and the cut-off of small values, pages 2698-2700", "doi:10.1121/1.404385"},
+};
 static const xtract_argument_descriptor_t parameters_init_cqt[] = {
     {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
     {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
@@ -206,12 +312,40 @@ static const xtract_argument_descriptor_t parameters_init_cqt[] = {
     {.name = "n_bins", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .default_value = 84, .is_whole = XTRACT_TRUE},
     {.name = "threshold", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .default_value = 0.01},
 };
-static const xtract_builder_descriptor_t builder_init_cqt = {"init_cqt", XTRACT_CQT_KERNEL, XTRACT_FALSE, 6, parameters_init_cqt, "sample_rate > 0.0 && fmin > 0.0 && transform_size % 2 == 0 && fmin * pow(2.0, real(n_bins - 1) / real(bins_per_octave)) * (1.0 + 0.5 / (1.0 / (pow(2.0, 1.0 / real(bins_per_octave)) - 1.0))) < 0.5 * sample_rate && floor(1.0 / (pow(2.0, 1.0 / real(bins_per_octave)) - 1.0) * sample_rate / fmin + 0.5) <= real(transform_size)", xtract_build_init_cqt, xtract_release_init_cqt};
+static const xtract_builder_descriptor_t builder_init_cqt = {
+    .name = "init_cqt",
+    .title = "Constant-Q Kernel",
+    .description = "Build the spectral kernel of a constant-Q transform",
+    .source_count = 2,
+    .sources = sources_init_cqt,
+    .tags = 0,
+    .type = XTRACT_CQT_KERNEL,
+    .is_per_stream = XTRACT_FALSE,
+    .argc = 6,
+    .argv = parameters_init_cqt,
+    .relation = "sample_rate > 0.0 && fmin > 0.0 && transform_size % 2 == 0 && fmin * pow(2.0, real(n_bins - 1) / real(bins_per_octave)) * (1.0 + 0.5 / (1.0 / (pow(2.0, 1.0 / real(bins_per_octave)) - 1.0))) < 0.5 * sample_rate && floor(1.0 / (pow(2.0, 1.0 / real(bins_per_octave)) - 1.0) * sample_rate / fmin + 0.5) <= real(transform_size)",
+    .build = xtract_build_init_cqt,
+    .release = xtract_release_init_cqt,
+};
 
 static const xtract_argument_descriptor_t parameters_last_n_state_new[] = {
     {.name = "capacity", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_LENGTH},
 };
-static const xtract_builder_descriptor_t builder_last_n_state_new = {"last_n_state_new", XTRACT_LAST_N_STATE, XTRACT_TRUE, 1, parameters_last_n_state_new, NULL, xtract_build_last_n_state_new, xtract_release_last_n_state_new};
+static const xtract_builder_descriptor_t builder_last_n_state_new = {
+    .name = "last_n_state_new",
+    .title = "Last N State",
+    .description = "Create the state of one stream for the last N values",
+    .source_count = 0,
+    .sources = NULL,
+    .tags = 0,
+    .type = XTRACT_LAST_N_STATE,
+    .is_per_stream = XTRACT_TRUE,
+    .argc = 1,
+    .argv = parameters_last_n_state_new,
+    .relation = NULL,
+    .build = xtract_build_last_n_state_new,
+    .release = xtract_release_last_n_state_new,
+};
 
 static const xtract_builder_descriptor_t *const built_by_init_bark[] = {&builder_init_bark};
 static const xtract_builder_descriptor_t *const built_by_init_mel_filterbank[] = {&builder_init_mel_filterbank};
@@ -747,13 +881,9 @@ static const char *const authors_amdf_0[] = {"Ross", "Shaffer", "Cohen", "Freudb
 static const xtract_source_t sources_amdf[] = {
     {XTRACT_SOURCE_ORIGIN, 5, authors_amdf_0, 1974, "Average magnitude difference function pitch extractor", "IEEE Transactions on Acoustics, Speech, and Signal Processing 22(5)", "equation 5", "doi:10.1109/TASSP.1974.1162598"},
 };
-static const char *const authors_bark_coefficients_0[] = {"Zwicker"};
-static const char *const authors_bark_coefficients_1[] = {"Smith", "Abel"};
-static const char *const authors_bark_coefficients_2[] = {"Peeters"};
+static const char *const authors_bark_coefficients_0[] = {"Peeters"};
 static const xtract_source_t sources_bark_coefficients[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_bark_coefficients_0, 1961, "Subdivision of the audible frequency range into critical bands (Frequenzgruppen)", "Journal of the Acoustical Society of America 33(2)", "table I", "doi:10.1121/1.1908630"},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_bark_coefficients_1, 1999, "Bark and ERB bilinear transforms", "IEEE Transactions on Speech and Audio Processing 7(6)", "section II, page 699", "doi:10.1109/89.799695"},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_bark_coefficients_2, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 2.4.3", NULL},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_bark_coefficients_0, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 2.4.3", NULL},
 };
 static const xtract_argument_descriptor_t arguments_bark_coefficients[] = {
     {.name = "band_limits", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_INTARRAY, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_init_bark},
@@ -772,9 +902,9 @@ static const char *const authors_mfcc_0[] = {"Davis", "Mermelstein"};
 static const char *const authors_mfcc_1[] = {"Rabiner", "Juang"};
 static const char *const authors_mfcc_2[] = {"Young", "Evermann", "Gales", "Hain", "Kershaw", "Liu", "Moore", "Odell", "Ollason", "Povey", "Valtchev", "Woodland"};
 static const xtract_source_t sources_mfcc[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_mfcc_0, 1980, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "equation 1 and figure 1", "doi:10.1109/TASSP.1980.1163420"},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_mfcc_0, 1980, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "equation 1", "doi:10.1109/TASSP.1980.1163420"},
     {XTRACT_SOURCE_FORMULATION, 2, authors_mfcc_1, 1993, "Fundamentals of speech recognition", "PTR Prentice Hall", "section 4.5.6, equation 4.90", NULL},
-    {XTRACT_SOURCE_FORMULATION, 12, authors_mfcc_2, 2009, "The HTK book, for HTK version 3.4", "Cambridge University Engineering Department", "section 5.4, equation 5.13", NULL},
+    {XTRACT_SOURCE_FORMULATION, 12, authors_mfcc_2, 2009, "The HTK book, for HTK version 3.4", "Cambridge University Engineering Department", "section 5.6, equation 5.14, without its scale factor", NULL},
 };
 static const xtract_argument_descriptor_t arguments_mfcc[] = {
     {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_init_mel_filterbank},
@@ -819,12 +949,10 @@ static const xtract_argument_descriptor_t arguments_subbands[] = {
 static const char *const authors_mel_spectrogram_0[] = {"Davis", "Mermelstein"};
 static const char *const authors_mel_spectrogram_1[] = {"Rabiner", "Juang"};
 static const char *const authors_mel_spectrogram_2[] = {"Young", "Evermann", "Gales", "Hain", "Kershaw", "Liu", "Moore", "Odell", "Ollason", "Povey", "Valtchev", "Woodland"};
-static const char *const authors_mel_spectrogram_3[] = {"Ganchev", "Fakotakis", "Kokkinakis"};
 static const xtract_source_t sources_mel_spectrogram[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_mel_spectrogram_0, 1980, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "equation 1 and figure 1", "doi:10.1109/TASSP.1980.1163420"},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_mel_spectrogram_1, 1993, "Fundamentals of speech recognition", "PTR Prentice Hall", "section 4.5.6, equation 4.90", NULL},
-    {XTRACT_SOURCE_FORMULATION, 12, authors_mel_spectrogram_2, 2009, "The HTK book, for HTK version 3.4", "Cambridge University Engineering Department", "section 5.4, equation 5.13", NULL},
-    {XTRACT_SOURCE_FORMULATION, 3, authors_mel_spectrogram_3, 2005, "Comparative evaluation of various MFCC implementations on the speaker verification task", NULL, "section 2.3, equations 17 and 18", NULL},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_mel_spectrogram_0, 1980, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "page 359, the log-energy output of each filter", "doi:10.1109/TASSP.1980.1163420"},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_mel_spectrogram_1, 1993, "Fundamentals of speech recognition", "PTR Prentice Hall", "section 4.5.6, the logarithm of the output power of each filter in equation 4.90", NULL},
+    {XTRACT_SOURCE_FORMULATION, 12, authors_mel_spectrogram_2, 2009, "The HTK book, for HTK version 3.4", "Cambridge University Engineering Department", "section 5.4", NULL},
 };
 static const xtract_argument_descriptor_t arguments_mel_spectrogram[] = {
     {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_init_mel_filterbank},
@@ -832,28 +960,20 @@ static const xtract_argument_descriptor_t arguments_mel_spectrogram[] = {
 
 static const char *const authors_gfcc_0[] = {"Valero", "Alias"};
 static const xtract_source_t sources_gfcc[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_gfcc_0, 2012, "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification", "IEEE Transactions on Multimedia 14(6)", "equations 3 and 4, and the discrete cosine transform of section II-D", "doi:10.1109/TMM.2012.2199972"},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_gfcc_0, 2012, "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification", "IEEE Transactions on Multimedia 14(6)", "section II-D, equation 5, without its scale factor", "doi:10.1109/TMM.2012.2199972"},
 };
 static const xtract_argument_descriptor_t arguments_gfcc[] = {
     {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_init_gammatone_filterbank},
 };
 
-static const char *const authors_gammatone_spectrogram_0[] = {"Patterson", "Robinson", "Holdsworth", "McKeown", "Zhang", "Allerhand"};
-static const char *const authors_gammatone_spectrogram_1[] = {"Glasberg", "Moore"};
+static const char *const authors_gammatone_spectrogram_0[] = {"Valero", "Alias"};
 static const xtract_source_t sources_gammatone_spectrogram[] = {
-    {XTRACT_SOURCE_ORIGIN, 6, authors_gammatone_spectrogram_0, 1992, "Complex sounds and auditory images", "Auditory Physiology and Perception, Proceedings of the 9th International Symposium on Hearing, Pergamon", "equations 1 and 2", "doi:10.1016/B978-0-08-041847-6.50054-X"},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_gammatone_spectrogram_1, 1990, "Derivation of auditory filter shapes from notched-noise data", "Hearing Research 47(1-2)", "equations 3 and 4", "doi:10.1016/0378-5955(90)90170-T"},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_gammatone_spectrogram_0, 2012, "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification", "IEEE Transactions on Multimedia 14(6)", "section II-D, the logarithm of the energy of each band in equation 5", "doi:10.1109/TMM.2012.2199972"},
 };
 static const xtract_argument_descriptor_t arguments_gammatone_spectrogram[] = {
     {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_init_gammatone_filterbank},
 };
 
-static const char *const authors_windowed_0[] = {"Harris"};
-static const char *const authors_windowed_1[] = {"Ha", "Pearce"};
-static const xtract_source_t sources_windowed[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_windowed_0, 1978, "On the use of windows for harmonic analysis with the discrete Fourier transform", "Proceedings of the IEEE 66(1)", "equations 23a, 28a, 30b, 32, 33, 44a and 46a, and table I", "doi:10.1109/PROC.1978.10837"},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_windowed_1, 1989, "A new window and comparison to standard windows", "IEEE Transactions on Acoustics, Speech, and Signal Processing 37(2)", "equation 6, the Bartlett-Hann window", "doi:10.1109/29.21693"},
-};
 static const xtract_argument_descriptor_t arguments_windowed[] = {
     {.name = "window", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_WINDOW, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_init_window},
 };
@@ -1087,8 +1207,8 @@ static const xtract_argument_descriptor_t arguments_chroma[] = {
 static const char *const authors_cqt_0[] = {"Brown"};
 static const char *const authors_cqt_1[] = {"Brown", "Puckette"};
 static const xtract_source_t sources_cqt[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_cqt_0, 1991, "Calculation of a constant Q spectral transform", "Journal of the Acoustical Society of America 89(1)", "section II, equations 1 to 3 and 5", "doi:10.1121/1.400476"},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_cqt_1, 1992, "An efficient algorithm for the calculation of a constant Q transform", "Journal of the Acoustical Society of America 92(5)", "equations 1 to 7 and the window, pages 2698-2699", "doi:10.1121/1.404385"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_cqt_0, 1991, "Calculation of a constant Q spectral transform", "Journal of the Acoustical Society of America 89(1)", "section II, equation 5", "doi:10.1121/1.400476"},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_cqt_1, 1992, "An efficient algorithm for the calculation of a constant Q transform", "Journal of the Acoustical Society of America 92(5)", "equation 5", "doi:10.1121/1.404385"},
 };
 static const xtract_argument_descriptor_t arguments_cqt[] = {
     {.name = "kernel", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_CQT_KERNEL, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_init_cqt},
@@ -2040,10 +2160,10 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "bark_coefficients",
         .title = "Bark Coefficients",
         .description = "Extract the energy of each Bark band from a power spectrum",
-        .source_count = 3,
+        .source_count = 1,
         .sources = sources_bark_coefficients,
         .validation_level = 3,
-        .tags = XTRACT_TAG_SOUND,
+        .tags = 0,
         .data = {XTRACT_SPECTRAL_MAGNITUDES, XTRACT_UNIT_ANY, 1, accepted_bark_coefficients, 1, "N >= 1"},
         .argc = 1,
         .argv = arguments_bark_coefficients,
@@ -2111,7 +2231,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .source_count = 3,
         .sources = sources_mfcc,
         .validation_level = 3,
-        .tags = XTRACT_TAG_SOUND,
+        .tags = 0,
         .data = {XTRACT_SPECTRAL_MAGNITUDES, XTRACT_UNIT_ANY, 1, accepted_mfcc, 1, "N >= 1 && 2 * N == filterbank_size(filterbank)"},
         .argc = 1,
         .argv = arguments_mfcc,
@@ -2210,10 +2330,10 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "mel_spectrogram",
         .title = "Mel Spectrogram",
         .description = "Extract log mel energies from a spectrum",
-        .source_count = 4,
+        .source_count = 3,
         .sources = sources_mel_spectrogram,
         .validation_level = 3,
-        .tags = XTRACT_TAG_SOUND,
+        .tags = 0,
         .data = {XTRACT_SPECTRAL_MAGNITUDES, XTRACT_UNIT_ANY, 1, accepted_mel_spectrogram, 1, "N >= 1 && 2 * N == filterbank_size(filterbank)"},
         .argc = 1,
         .argv = arguments_mel_spectrogram,
@@ -2230,7 +2350,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .source_count = 1,
         .sources = sources_gfcc,
         .validation_level = 3,
-        .tags = XTRACT_TAG_SOUND,
+        .tags = 0,
         .data = {XTRACT_SPECTRAL_MAGNITUDES, XTRACT_UNIT_ANY, 1, accepted_gfcc, 1, "N >= 1 && 2 * N == filterbank_size(filterbank)"},
         .argc = 1,
         .argv = arguments_gfcc,
@@ -2244,10 +2364,10 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "gammatone_spectrogram",
         .title = "Gammatone Spectrogram",
         .description = "Extract log gammatone energies from a spectrum",
-        .source_count = 2,
+        .source_count = 1,
         .sources = sources_gammatone_spectrogram,
         .validation_level = 3,
-        .tags = XTRACT_TAG_SOUND,
+        .tags = 0,
         .data = {XTRACT_SPECTRAL_MAGNITUDES, XTRACT_UNIT_ANY, 1, accepted_gammatone_spectrogram, 1, "N >= 1 && 2 * N == filterbank_size(filterbank)"},
         .argc = 1,
         .argv = arguments_gammatone_spectrogram,
@@ -2261,8 +2381,8 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "windowed",
         .title = "Windowed frame",
         .description = "Apply a window function to a frame of data",
-        .source_count = 2,
-        .sources = sources_windowed,
+        .source_count = 0,
+        .sources = NULL,
         .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_ANY, 0, NULL, 1, "N == window_length(window)"},
@@ -2315,7 +2435,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .source_count = 2,
         .sources = sources_mmbses,
         .validation_level = 3,
-        .tags = XTRACT_TAG_SOUND,
+        .tags = 0,
         .data = {XTRACT_SPECTRAL_COMPLEX, XTRACT_UNIT_ANY, 1, accepted_mmbses, 1, "N >= 2 && N % 2 == 0 && N == filterbank_size(filterbank)"},
         .argc = 1,
         .argv = arguments_mmbses,
@@ -2332,7 +2452,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .source_count = 1,
         .sources = sources_spectral_subband_centroids,
         .validation_level = 3,
-        .tags = XTRACT_TAG_SOUND,
+        .tags = 0,
         .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, 2, accepted_spectral_subband_centroids, 1, "N >= 2 && N % 2 == 0 && N == filterbank_size(filterbank)"},
         .argc = 1,
         .argv = arguments_spectral_subband_centroids,
