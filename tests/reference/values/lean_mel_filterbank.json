@@ -3,12 +3,12 @@
     "name": "Theorems about the definitions of the energies, the log energies and the cepstral coefficients of the mel filterbank at each count of bins and at each level, checked by Lean",
     "version": "Lean 4.36.0, Mathlib v4.36.0",
     "licence": "Zlib, as the library",
-    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/MelSpectrogram.lean; written by tests/reference/generate/lean_filterbank.py and checked by Lean's kernel",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/MelFilterbank.lean; written by tests/reference/generate/lean_filterbank.py and checked by Lean's kernel",
     "level": 3
   },
   "records": [
     {
-      "feature": "mel_spectrogram",
+      "feature": "log_filterbank_energies",
       "data": "positive_1024_seed_1",
       "arguments": {
         "filterbank": {
@@ -43,7 +43,7 @@
         "relative": 1.39e-14,
         "reason": "125 roundings, each within 2^-53 relatively: at most 124 times the rounding of the largest log energy: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the sums, the logarithms and the floor, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point, of two energies and of a log energy with the floor decided by the bounds; and the expected value"
       },
-      "call": "theorem XtractSpec.Records.mel_spectrogram_positive_1024_seed_1"
+      "call": "theorem XtractSpec.Records.log_filterbank_energies_of_mel_filters_positive_1024_seed_1"
     },
     {
       "feature": "filterbank_energies",
@@ -122,7 +122,7 @@
       "call": "theorem XtractSpec.Records.mfcc_positive_1024_seed_1"
     },
     {
-      "feature": "mel_spectrogram",
+      "feature": "log_filterbank_energies",
       "data": "positive_4096_seed_3",
       "arguments": {
         "filterbank": {
@@ -157,7 +157,7 @@
         "relative": 1.77e-14,
         "reason": "159 roundings, each within 2^-53 relatively: at most 158 times the rounding of the largest log energy: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the sums, the logarithms and the floor, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point, of two energies and of a log energy with the floor decided by the bounds; and the expected value"
       },
-      "call": "theorem XtractSpec.Records.mel_spectrogram_positive_4096_seed_3"
+      "call": "theorem XtractSpec.Records.log_filterbank_energies_of_mel_filters_positive_4096_seed_3"
     },
     {
       "feature": "filterbank_energies",
@@ -236,7 +236,7 @@
       "call": "theorem XtractSpec.Records.mfcc_positive_4096_seed_3"
     },
     {
-      "feature": "mel_spectrogram",
+      "feature": "log_filterbank_energies",
       "data": "constant_1024",
       "arguments": {
         "filterbank": {
@@ -271,7 +271,7 @@
         "relative": 1.51e-14,
         "reason": "136 roundings, each within 2^-53 relatively: at most 135 times the rounding of the largest log energy: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the sums, the logarithms and the floor, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point, of two energies and of a log energy with the floor decided by the bounds; and the expected value"
       },
-      "call": "theorem XtractSpec.Records.mel_spectrogram_constant_1024"
+      "call": "theorem XtractSpec.Records.log_filterbank_energies_of_mel_filters_constant_1024"
     },
     {
       "feature": "filterbank_energies",
@@ -388,7 +388,7 @@
       "call": "theorem XtractSpec.Records.filterbank_energies_of_mel_filters_one_value"
     },
     {
-      "feature": "mel_spectrogram",
+      "feature": "log_filterbank_energies",
       "data": "positive_1024_seed_1_times_65536",
       "arguments": {
         "filterbank": {
@@ -423,7 +423,7 @@
         "relative": 5.67e-15,
         "reason": "51 roundings, each within 2^-53 relatively: at most 50 times the rounding of the largest log energy: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the sums, the logarithms and the floor, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point, of two energies and of a log energy with the floor decided by the bounds; and the expected value"
       },
-      "call": "theorem XtractSpec.Records.mel_spectrogram_positive_1024_seed_1_times_65536"
+      "call": "theorem XtractSpec.Records.log_filterbank_energies_of_mel_filters_positive_1024_seed_1_times_65536"
     },
     {
       "feature": "filterbank_energies",
@@ -490,7 +490,7 @@
       "call": "theorem XtractSpec.Records.mfcc_positive_1024_seed_1_times_65536"
     },
     {
-      "feature": "mel_spectrogram",
+      "feature": "log_filterbank_energies",
       "data": "positive_1024_seed_1_over_65536",
       "arguments": {
         "filterbank": {
@@ -525,7 +525,7 @@
         "relative": 1.33e-14,
         "reason": "119 roundings, each within 2^-53 relatively: at most 118 times the rounding of the largest log energy: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the sums, the logarithms and the floor, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point, of two energies and of a log energy with the floor decided by the bounds; and the expected value"
       },
-      "call": "theorem XtractSpec.Records.mel_spectrogram_positive_1024_seed_1_over_65536"
+      "call": "theorem XtractSpec.Records.log_filterbank_energies_of_mel_filters_positive_1024_seed_1_over_65536"
     },
     {
       "feature": "filterbank_energies",
@@ -592,7 +592,7 @@
       "call": "theorem XtractSpec.Records.mfcc_positive_1024_seed_1_over_65536"
     },
     {
-      "feature": "mel_spectrogram",
+      "feature": "log_filterbank_energies",
       "data": "positive_1024_seed_1",
       "arguments": {
         "filterbank": {
@@ -653,7 +653,7 @@
         "relative": 4.15e-14,
         "reason": "373 roundings, each within 2^-53 relatively: at most 372 times the rounding of the largest log energy: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the sums, the logarithms and the floor, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point, of two energies and of a log energy with the floor decided by the bounds; and the expected value"
       },
-      "call": "theorem XtractSpec.Records.mel_spectrogram_positive_1024_seed_1_through_40_filters"
+      "call": "theorem XtractSpec.Records.log_filterbank_energies_of_mel_filters_positive_1024_seed_1_through_40_filters"
     },
     {
       "feature": "filterbank_energies",
@@ -784,7 +784,7 @@
       "call": "theorem XtractSpec.Records.mfcc_positive_1024_seed_1_through_40_filters"
     },
     {
-      "feature": "mel_spectrogram",
+      "feature": "log_filterbank_energies",
       "data": "positive_4096_seed_3",
       "arguments": {
         "filterbank": {
@@ -845,7 +845,7 @@
         "relative": 3.67e-14,
         "reason": "330 roundings, each within 2^-53 relatively: at most 329 times the rounding of the largest log energy: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the sums, the logarithms and the floor, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point, of two energies and of a log energy with the floor decided by the bounds; and the expected value"
       },
-      "call": "theorem XtractSpec.Records.mel_spectrogram_positive_4096_seed_3_through_40_filters"
+      "call": "theorem XtractSpec.Records.log_filterbank_energies_of_mel_filters_positive_4096_seed_3_through_40_filters"
     },
     {
       "feature": "filterbank_energies",

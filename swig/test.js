@@ -56,7 +56,7 @@ const coefficients = new xtract.doubleArray(4);
 
 const filterbank = xtract.xtract_init_filterbank(8, 1, gains.cast());
 const energy = new xtract.doubleArray(1);
-xtract.xtract_mel_spectrogram(null, coefficients.cast(), 4, xtract.filterbank_to_voidp(filterbank), energy.cast());
+xtract.xtract_log_filterbank_energies(null, coefficients.cast(), 4, xtract.filterbank_to_voidp(filterbank), energy.cast());
 xtract.xtract_free_filterbank(filterbank);
 
 console.log('The log energy is ' + energy.getitem(0).toFixed(4));

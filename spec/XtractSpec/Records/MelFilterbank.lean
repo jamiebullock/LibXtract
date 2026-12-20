@@ -17,13 +17,13 @@ import XtractSpec.Records.Series.positive_1024_seed_1_over_65536
 # Certified values of the energies, the log energies and the cepstral coefficients of the mel filterbank at each count of bins and at each level
 
 Written by `tests/reference/generate/lean_filterbank.py` with the records of
-`tests/reference/values/lean_mel_spectrogram.json`. A series that other
-modules take too is in a module of its name in `Series`. A list named for a
-theorem is the expected values of that theorem with their bounds, which the
-theorem of a record at a level of its record states times a factor. A list of
-the cosines or of the sines of the parts of a turn is the one that
-`Turns.lean` defines for its count, by the theorem that follows it. Each
-theorem is about the expected value of one record.
+`tests/reference/values/lean_mel_filterbank.json`. A series that other modules
+take too is in a module of its name in `Series`. A list named for a theorem is
+the expected values of that theorem with their bounds, which the theorem of a
+record at a level of its record states times a factor. A list of the cosines
+or of the sines of the parts of a turn is the one that `Turns.lean` defines
+for its count, by the theorem that follows it. Each theorem is about the
+expected value of one record.
 -/
 
 namespace XtractSpec.Records
@@ -197,85 +197,85 @@ def log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20
     (9792831158042206189111472231780879543366946674, 9792831158042206189111472231780879543367051707)]
 
 theorem log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_0 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 0 0)
     (log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 0 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_1 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 1 0)
     (log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 1 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_2 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 2 0)
     (log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 2 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_3 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 3 0)
     (log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 3 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_4 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 4 0)
     (log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 4 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_5 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 5 0)
     (log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 5 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_6 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 6 0)
     (log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 6 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_7 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 7 0)
     (log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 7 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_8 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 8 0)
     (log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 8 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_9 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 9 0)
     (log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 9 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_10 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 10 0)
     (log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 10 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_11 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 11 0)
     (log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 11 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_12 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 12 0)
     (log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 12 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed :
-    ∀ n < 13, Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    ∀ n < 13, Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD n 0)
     (log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD n (0, 0)) :=
   below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ below_zero
@@ -293,8 +293,8 @@ theorem log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_t
     log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_11)
     log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_12
 
-theorem mel_spectrogram_positive_1024_seed_1 :
-    EachWithin (melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem log_filterbank_energies_of_mel_filters_positive_1024_seed_1 :
+    EachWithin (logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ))
     [((8968988860283207 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ)),
     ((4878312973086125 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
@@ -309,7 +309,7 @@ theorem mel_spectrogram_positive_1024_seed_1 :
     ((7165453897893145 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((7426099089654029 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((965647706501213 / 140737488355328 : ℚ), (1 / 2251799813685248 : ℚ))] :=
-  melSpectrogram_within (ls := log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl
+  melLogEnergies_within (ls := log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl
     log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed
     (by decide +kernel)
 
@@ -575,85 +575,85 @@ def log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20
     (11722170149890630309892688177301779275323004653, 11722170149890630309892688177301779275323110263)]
 
 theorem log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_0 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 0 0)
     (log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 0 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_1 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 1 0)
     (log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 1 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_2 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 2 0)
     (log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 2 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_3 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 3 0)
     (log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 3 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_4 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 4 0)
     (log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 4 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_5 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 5 0)
     (log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 5 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_6 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 6 0)
     (log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 6 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_7 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 7 0)
     (log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 7 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_8 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 8 0)
     (log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 8 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_9 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 9 0)
     (log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 9 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_10 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 10 0)
     (log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 10 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_11 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 11 0)
     (log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 11 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_12 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 12 0)
     (log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 12 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed :
-    ∀ n < 13, Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    ∀ n < 13, Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD n 0)
     (log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD n (0, 0)) :=
   below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ below_zero
@@ -672,8 +672,8 @@ theorem log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_t
     log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_12
 
 set_option maxRecDepth 32768 in
-theorem mel_spectrogram_positive_4096_seed_3 :
-    EachWithin (melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem log_filterbank_energies_of_mel_filters_positive_4096_seed_3 :
+    EachWithin (logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ))
     [((6070771280948877 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((6212221578081751 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
@@ -688,7 +688,7 @@ theorem mel_spectrogram_positive_4096_seed_3 :
     ((8697123643444315 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((4499913369578937 / 562949953421312 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((4623580877798723 / 562949953421312 : ℚ), (1 / 1125899906842624 : ℚ))] :=
-  melSpectrogram_within (ls := log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl
+  melLogEnergies_within (ls := log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl
     log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed
     (by decide +kernel)
 
@@ -881,85 +881,85 @@ def log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_
     (8880397779379352554129696529717946405750890051, 8880397779379352554129696529717946405750995353)]
 
 theorem log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_0 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 0 0)
     (log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 0 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_1 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 1 0)
     (log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 1 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_2 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 2 0)
     (log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 2 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_3 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 3 0)
     (log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 3 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_4 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 4 0)
     (log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 4 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_5 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 5 0)
     (log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 5 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_6 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 6 0)
     (log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 6 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_7 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 7 0)
     (log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 7 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_8 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 8 0)
     (log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 8 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_9 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 9 0)
     (log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 9 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_10 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 10 0)
     (log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 10 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_11 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 11 0)
     (log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 11 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_12 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 12 0)
     (log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 12 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed :
-    ∀ n < 13, Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    ∀ n < 13, Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD n 0)
     (log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD n (0, 0)) :=
   below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ below_zero
@@ -977,8 +977,8 @@ theorem log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000
     log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_11)
     log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_12
 
-theorem mel_spectrogram_constant_1024 :
-    EachWithin (melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem log_filterbank_energies_of_mel_filters_constant_1024 :
+    EachWithin (logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ))
     [((7531285758075429 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ)),
     ((4032987678794069 / 1125899906842624 : ℚ), (1 / 4503599627370496 : ℚ)),
@@ -993,7 +993,7 @@ theorem mel_spectrogram_constant_1024 :
     ((6465182776061303 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((1683822464637891 / 281474976710656 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((7005398630963859 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ))] :=
-  melSpectrogram_within (ls := log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl
+  melLogEnergies_within (ls := log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl
     log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed
     (by decide +kernel)
 
@@ -1187,8 +1187,8 @@ theorem filterbank_energies_of_mel_filters_one_value :
     energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_fixed
     (by decide +kernel)
 
-theorem mel_spectrogram_positive_1024_seed_1_times_65536 :
-    EachWithin (melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem log_filterbank_energies_of_mel_filters_positive_1024_seed_1_times_65536 :
+    EachWithin (logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1_times_65536.map (↑) : List ℝ))
     [((8485561983236161 / 562949953421312 : ℚ), (1 / 1125899906842624 : ℚ)),
     ((4341235627354211 / 281474976710656 : ℚ), (1 / 1125899906842624 : ℚ)),
@@ -1204,7 +1204,7 @@ theorem mel_spectrogram_positive_1024_seed_1_times_65536 :
     ((4978182156496187 / 281474976710656 : ℚ), (1 / 562949953421312 : ℚ)),
     ((2526476398542553 / 140737488355328 : ℚ), (1 / 562949953421312 : ℚ))] := by
   rw [positive_1024_seed_1_times_65536, map_cast_times]
-  exact melSpectrogram_within_at_level (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) (ls := log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz)
+  exact melLogEnergies_within_at_level (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) (ls := log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz)
     (shift := (15828683426557172986495290716356227368539639051, 15828683426557172986495290716356227368539639053)) rfl
     energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed rfl
     log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed
@@ -1241,8 +1241,8 @@ theorem mfcc_positive_1024_seed_1_times_65536 :
     (fixedCosines_of_eq mel_fixed_cosines_of_52_hold)
     (by decide +kernel)
 
-theorem mel_spectrogram_positive_1024_seed_1_over_65536 :
-    EachWithin (melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem log_filterbank_energies_of_mel_filters_positive_1024_seed_1_over_65536 :
+    EachWithin (logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1_over_65536.map (↑) : List ℝ))
     [((-8002135106189115 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((-3804158281622297 / 562949953421312 : ℚ), (1 / 2251799813685248 : ℚ)),
@@ -1258,7 +1258,7 @@ theorem mel_spectrogram_positive_1024_seed_1_over_65536 :
     ((-2530265223338345 / 562949953421312 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((-2380723942160507 / 562949953421312 : ℚ), (1 / 2251799813685248 : ℚ))] := by
   rw [positive_1024_seed_1_over_65536, map_cast_over]
-  exact melSpectrogram_within_at_level (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) (ls := log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz)
+  exact melLogEnergies_within_at_level (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) (ls := log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz)
     (shift := (-15828683426557172986495290716356227368539639053, -15828683426557172986495290716356227368539639051)) rfl
     energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed rfl
     log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed
@@ -1761,247 +1761,247 @@ def log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20
     (8406428683996675025621134142657405285878457914, 8406428683996675025621134142657405285878715931)]
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_0 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 0 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 0 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_1 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 1 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 1 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_2 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 2 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 2 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_3 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 3 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 3 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_4 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 4 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 4 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_5 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 5 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 5 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_6 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 6 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 6 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_7 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 7 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 7 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_8 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 8 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 8 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_9 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 9 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 9 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_10 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 10 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 10 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_11 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 11 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 11 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_12 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 12 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 12 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_13 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 13 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 13 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_14 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 14 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 14 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_15 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 15 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 15 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_16 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 16 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 16 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_17 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 17 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 17 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_18 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 18 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 18 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_19 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 19 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 19 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_20 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 20 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 20 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_21 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 21 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 21 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_22 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 22 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 22 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_23 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 23 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 23 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_24 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 24 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 24 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_25 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 25 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 25 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_26 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 26 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 26 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_27 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 27 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 27 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_28 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 28 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 28 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_29 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 29 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 29 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_30 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 30 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 30 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_31 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 31 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 31 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_32 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 32 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 32 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_33 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 33 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 33 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_34 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 34 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 34 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_35 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 35 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 35 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_36 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 36 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 36 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_37 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 37 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 37 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_38 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 38 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 38 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_39 :
-    Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 39 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD 39 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed :
-    ∀ n < 40, Fixed ((melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    ∀ n < 40, Fixed ((logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD n 0)
     (log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz.getD n (0, 0)) :=
   below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ below_zero
@@ -2046,8 +2046,8 @@ theorem log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_t
     log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_38)
     log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_39
 
-theorem mel_spectrogram_positive_1024_seed_1_through_40_filters :
-    EachWithin (melSpectrogram 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+theorem log_filterbank_energies_of_mel_filters_positive_1024_seed_1_through_40_filters :
+    EachWithin (logEnergies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ))
     [((6425672657751957 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ)),
     ((1485673871752219 / 562949953421312 : ℚ), (1 / 4503599627370496 : ℚ)),
@@ -2089,7 +2089,7 @@ theorem mel_spectrogram_positive_1024_seed_1_through_40_filters :
     ((1630114464588819 / 281474976710656 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((6566188725768745 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((828937867666687 / 140737488355328 : ℚ), (1 / 2251799813685248 : ℚ))] :=
-  melSpectrogram_within (ls := log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl
+  melLogEnergies_within (ls := log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl
     log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed
     (by decide +kernel)
 
@@ -2811,247 +2811,247 @@ def log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20
     (10378111873958802433488144549427335322065171474, 10378111873958802433488144549427335322065430272)]
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_0 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 0 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 0 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_1 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 1 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 1 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_2 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 2 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 2 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_3 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 3 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 3 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_4 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 4 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 4 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_5 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 5 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 5 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_6 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 6 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 6 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_7 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 7 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 7 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_8 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 8 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 8 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_9 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 9 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 9 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_10 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 10 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 10 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_11 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 11 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 11 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_12 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 12 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 12 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_13 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 13 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 13 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_14 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 14 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 14 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_15 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 15 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 15 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_16 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 16 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 16 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_17 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 17 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 17 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_18 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 18 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 18 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_19 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 19 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 19 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_20 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 20 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 20 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_21 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 21 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 21 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_22 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 22 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 22 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_23 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 23 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 23 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_24 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 24 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 24 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_25 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 25 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 25 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_26 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 26 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 26 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_27 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 27 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 27 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_28 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 28 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 28 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_29 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 29 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 29 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_30 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 30 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 30 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_31 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 31 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 31 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_32 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 32 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 32 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_33 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 33 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 33 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_34 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 34 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 34 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_35 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 35 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 35 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_36 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 36 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 36 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_37 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 37 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 37 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_38 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 38 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 38 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_39 :
-    Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 39 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD 39 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed :
-    ∀ n < 40, Fixed ((melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+    ∀ n < 40, Fixed ((logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD n 0)
     (log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz.getD n (0, 0)) :=
   below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ below_zero
@@ -3097,8 +3097,8 @@ theorem log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_t
     log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_39
 
 set_option maxRecDepth 32768 in
-theorem mel_spectrogram_positive_4096_seed_3_through_40_filters :
-    EachWithin (melSpectrogram 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+theorem log_filterbank_energies_of_mel_filters_positive_4096_seed_3_through_40_filters :
+    EachWithin (logEnergies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ))
     [((4832506381721635 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((4579647076347293 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
@@ -3140,7 +3140,7 @@ theorem mel_spectrogram_positive_4096_seed_3_through_40_filters :
     ((8037182034237647 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((4049652681329923 / 562949953421312 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((1023360840922009 / 140737488355328 : ℚ), (1 / 2251799813685248 : ℚ))] :=
-  melSpectrogram_within (ls := log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl
+  melLogEnergies_within (ls := log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl
     log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed
     (by decide +kernel)
 

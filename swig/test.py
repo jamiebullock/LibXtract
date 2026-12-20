@@ -98,7 +98,7 @@ for i, (gain, coefficient) in enumerate(zip([0.5, 0.25, 2.0, 1.0], [1.0, 2.0, 3.
 
 filterbank = xtract.xtract_init_filterbank(8, 1, gains)
 energy = xtract.doubleArray(1)
-xtract.xtract_mel_spectrogram(None, coefficients, 4, filterbank, energy)
+xtract.xtract_log_filterbank_energies(None, coefficients, 4, filterbank, energy)
 xtract.xtract_free_filterbank(filterbank)
 
 print('The log energy is %.4f' % energy[0])

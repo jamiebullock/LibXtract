@@ -62,9 +62,8 @@ enum
     FZ_AUTOCORRELATION_FFT,
     FZ_MFCC,
     FZ_FILTERBANK_ENERGIES,
-    FZ_MEL_SPECTROGRAM,
+    FZ_LOG_FILTERBANK_ENERGIES,
     FZ_GFCC,
-    FZ_GAMMATONE_SPECTROGRAM,
     FZ_MMBSES,
     FZ_SPECTRAL_SUBBAND_CENTROIDS,
     FZ_DCT,
@@ -138,9 +137,8 @@ static int input_length(int feature, int n, int any_length)
     {
     case FZ_MFCC:
     case FZ_FILTERBANK_ENERGIES:
-    case FZ_MEL_SPECTROGRAM:
+    case FZ_LOG_FILTERBANK_ENERGIES:
     case FZ_GFCC:
-    case FZ_GAMMATONE_SPECTROGRAM:
         return any_length ? n : VEC_N / 2;
     case FZ_MMBSES:
     case FZ_SPECTRAL_SUBBAND_CENTROIDS:
@@ -203,6 +201,7 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
     int feature;
     int null_argv;
     int any_length;
+    const xtract_filterbank *either_filterbank;
     int n;
     int in_len;
     uint64_t n_raw;
@@ -219,6 +218,7 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
     feature = data[0] % FZ_N_FEATURES;
     null_argv = data[1] & 1;
     any_length = (data[1] >> 1) & 1;
+    either_filterbank = (data[1] >> 2) & 1 ? gammatone : mel;
     data += 2;
     size -= 2;
 
@@ -285,10 +285,10 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
         xtract_mfcc(ctx, input, in_len, maybe_null(null_argv, mel), result);
         break;
     case FZ_FILTERBANK_ENERGIES:
-        xtract_filterbank_energies(ctx, input, in_len, maybe_null(null_argv, mel), result);
+        xtract_filterbank_energies(ctx, input, in_len, maybe_null(null_argv, either_filterbank), result);
         break;
-    case FZ_MEL_SPECTROGRAM:
-        xtract_mel_spectrogram(ctx, input, in_len, maybe_null(null_argv, mel), result);
+    case FZ_LOG_FILTERBANK_ENERGIES:
+        xtract_log_filterbank_energies(ctx, input, in_len, maybe_null(null_argv, either_filterbank), result);
         break;
     case FZ_MMBSES:
         xtract_mmbses(ctx, input, in_len, maybe_null(null_argv, mel), result);
@@ -298,9 +298,6 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
         break;
     case FZ_GFCC:
         xtract_gfcc(ctx, input, in_len, maybe_null(null_argv, gammatone), result);
-        break;
-    case FZ_GAMMATONE_SPECTROGRAM:
-        xtract_gammatone_spectrogram(ctx, input, in_len, maybe_null(null_argv, gammatone), result);
         break;
     case FZ_BARK_COEFFICIENTS:
         xtract_bark_coefficients(ctx, input, VEC_N, maybe_null(null_argv, bark_limits), result);

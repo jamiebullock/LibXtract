@@ -75,9 +75,8 @@ static xtract_filterbank *nondet_filterbank(void)
     }
 
 FILTERBANK_HARNESS(filterbank_energies)
-FILTERBANK_HARNESS(mel_spectrogram)
+FILTERBANK_HARNESS(log_filterbank_energies)
 FILTERBANK_HARNESS(mfcc)
-FILTERBANK_HARNESS(gammatone_spectrogram)
 FILTERBANK_HARNESS(gfcc)
 FILTERBANK_HARNESS(mmbses)
 FILTERBANK_HARNESS(spectral_subband_centroids)

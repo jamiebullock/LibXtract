@@ -500,85 +500,85 @@ def log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filt
     (3280724045679801355762649559837059721297212372, 3280724045679801355762649559837059721297324164)]
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_0 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 0 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 0 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_1 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 1 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 1 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_2 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 2 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 2 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_3 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 3 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 3 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_4 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 4 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 4 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_5 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 5 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 5 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_6 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 6 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 6 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_7 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 7 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 7 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_8 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 8 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 8 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_9 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 9 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 9 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_10 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 10 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 10 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_11 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 11 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 11 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_12 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 12 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 12 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed :
-    ∀ n < 13, Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    ∀ n < 13, Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD n 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD n (0, 0)) :=
   below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ below_zero
@@ -596,8 +596,8 @@ theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_11)
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_12
 
-theorem mel_spectrogram_of_equal_gain_at_44100_hz :
-    EachWithin (melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem log_filterbank_energies_of_mel_filters_of_equal_gain_at_44100_hz :
+    EachWithin (logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
     [((-4749188881577441 / 140737488355328 : ℚ), (1 / 281474976710656 : ℚ)),
     ((5589007883564125 / 72057594037927936 : ℚ), (1 / 144115188075855872 : ℚ)),
@@ -612,7 +612,7 @@ theorem mel_spectrogram_of_equal_gain_at_44100_hz :
     ((4553060329345319 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ)),
     ((1254544748541031 / 562949953421312 : ℚ), (1 / 4503599627370496 : ℚ)),
     ((647008735113827 / 281474976710656 : ℚ), (1 / 4503599627370496 : ℚ))] :=
-  melSpectrogram_within (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl
+  melLogEnergies_within (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed
     (by decide +kernel)
 
@@ -781,85 +781,85 @@ def log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filt
     (-828082814834354208062009709438035615506578331, -828082814834354208062009709438035615505984213)]
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_0 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 0 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz.getD 0 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_1 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 1 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz.getD 1 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_2 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 2 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz.getD 2 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_3 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 3 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz.getD 3 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_4 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 4 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz.getD 4 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_5 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 5 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz.getD 5 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_6 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 6 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz.getD 6 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_7 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 7 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz.getD 7 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_8 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 8 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz.getD 8 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_9 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 9 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz.getD 9 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_10 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 10 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz.getD 10 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_11 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 11 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz.getD 11 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_12 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 12 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz.getD 12 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed :
-    ∀ n < 13, Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    ∀ n < 13, Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD n 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz.getD n (0, 0)) :=
   below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ below_zero
@@ -877,8 +877,8 @@ theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_11)
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_12
 
-theorem mel_spectrogram_of_equal_area_at_44100_hz :
-    EachWithin (melSpectrogram 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem log_filterbank_energies_of_mel_filters_of_equal_area_at_44100_hz :
+    EachWithin (logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
     [((-4999427093679351 / 140737488355328 : ℚ), (1 / 281474976710656 : ℚ)),
     ((-5848901656520605 / 36028797018963968 : ℚ), (1 / 72057594037927936 : ℚ)),
@@ -893,7 +893,7 @@ theorem mel_spectrogram_of_equal_area_at_44100_hz :
     ((-6792545356750789 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ)),
     ((-7393298837351683 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ)),
     ((-5225937271265537 / 9007199254740992 : ℚ), (1 / 18014398509481984 : ℚ))] :=
-  melSpectrogram_within (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl
+  melLogEnergies_within (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed
     (by decide +kernel)
 
@@ -1009,43 +1009,43 @@ def log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filte
     (1472002437726814837373922922752120010103769205, 1472002437726814837373922922752120010104143066)]
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_0 :
-    Fixed ((melSpectrogram 64 ((16000 : ℚ) : ℝ) 1 ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6
+    Fixed ((logEnergies (melFilterbank 64 ((16000 : ℚ) : ℝ) 1 ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 0 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz.getD 0 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_1 :
-    Fixed ((melSpectrogram 64 ((16000 : ℚ) : ℝ) 1 ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6
+    Fixed ((logEnergies (melFilterbank 64 ((16000 : ℚ) : ℝ) 1 ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 1 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz.getD 1 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_2 :
-    Fixed ((melSpectrogram 64 ((16000 : ℚ) : ℝ) 1 ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6
+    Fixed ((logEnergies (melFilterbank 64 ((16000 : ℚ) : ℝ) 1 ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 2 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz.getD 2 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_3 :
-    Fixed ((melSpectrogram 64 ((16000 : ℚ) : ℝ) 1 ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6
+    Fixed ((logEnergies (melFilterbank 64 ((16000 : ℚ) : ℝ) 1 ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 3 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz.getD 3 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_4 :
-    Fixed ((melSpectrogram 64 ((16000 : ℚ) : ℝ) 1 ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6
+    Fixed ((logEnergies (melFilterbank 64 ((16000 : ℚ) : ℝ) 1 ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 4 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz.getD 4 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_5 :
-    Fixed ((melSpectrogram 64 ((16000 : ℚ) : ℝ) 1 ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6
+    Fixed ((logEnergies (melFilterbank 64 ((16000 : ℚ) : ℝ) 1 ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 5 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz.getD 5 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed :
-    ∀ n < 6, Fixed ((melSpectrogram 64 ((16000 : ℚ) : ℝ) 1 ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6
+    ∀ n < 6, Fixed ((logEnergies (melFilterbank 64 ((16000 : ℚ) : ℝ) 1 ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD n 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz.getD n (0, 0)) :=
   below_succ (below_succ (below_succ (below_succ (below_succ (below_succ below_zero
@@ -1056,8 +1056,8 @@ theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_f
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_4)
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_5
 
-theorem mel_spectrogram_of_six_filters_at_16000_hz :
-    EachWithin (melSpectrogram 64 ((16000 : ℚ) : ℝ) 1 ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6
+theorem log_filterbank_energies_of_mel_filters_of_six_filters_at_16000_hz :
+    EachWithin (logEnergies (melFilterbank 64 ((16000 : ℚ) : ℝ) 1 ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
     [((3520377524896815 / 2251799813685248 : ℚ), (1 / 9007199254740992 : ℚ)),
     ((317858668919907 / 281474976710656 : ℚ), (1 / 9007199254740992 : ℚ)),
@@ -1065,7 +1065,7 @@ theorem mel_spectrogram_of_six_filters_at_16000_hz :
     ((4361437515027905 / 4503599627370496 : ℚ), (1 / 18014398509481984 : ℚ)),
     ((5089881436634755 / 4503599627370496 : ℚ), (1 / 9007199254740992 : ℚ)),
     ((4644820702050845 / 4503599627370496 : ℚ), (1 / 9007199254740992 : ℚ))] :=
-  melSpectrogram_within (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz) rfl
+  melLogEnergies_within (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz) rfl
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed
     (by decide +kernel)
 
@@ -1130,31 +1130,31 @@ def log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filte
     (4664775646138828416942658672607463535452961203, 4664775646138828416942658672607463535453085251)]
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_0 :
-    Fixed ((melSpectrogram 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2
+    Fixed ((logEnergies (melFilterbank 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 0 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz.getD 0 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_1 :
-    Fixed ((melSpectrogram 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2
+    Fixed ((logEnergies (melFilterbank 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 1 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz.getD 1 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed :
-    ∀ n < 2, Fixed ((melSpectrogram 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2
+    ∀ n < 2, Fixed ((logEnergies (melFilterbank 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD n 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz.getD n (0, 0)) :=
   below_succ (below_succ below_zero
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_0)
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_1
 
-theorem mel_spectrogram_of_two_filters_from_300_hz_at_16000_hz :
-    EachWithin (melSpectrogram 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2
+theorem log_filterbank_energies_of_mel_filters_of_two_filters_from_300_hz_at_16000_hz :
+    EachWithin (logEnergies (melFilterbank 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
     [((2846500425521231 / 1125899906842624 : ℚ), (1 / 4503599627370496 : ℚ)),
     ((7359718277732013 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ))] :=
-  melSpectrogram_within (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz) rfl
+  melLogEnergies_within (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz) rfl
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed
     (by decide +kernel)
 
@@ -1469,85 +1469,85 @@ def log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_fr
     (-1045268344962560846731498804692081940715271094, -1045268344962560846731498804692081940715148740)]
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_0 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 0 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 0 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_1 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 1 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 1 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_2 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 2 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 2 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_3 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 3 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 3 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_4 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 4 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 4 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_5 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 5 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 5 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_6 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 6 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 6 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_7 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 7 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 7 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_8 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 8 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 8 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_9 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 9 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 9 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_10 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 10 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 10 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_11 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 11 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 11 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_12 :
-    Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 12 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD 12 (0, 0)) :=
-  melSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  melLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed :
-    ∀ n < 13, Fixed ((melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    ∀ n < 13, Fixed ((logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD n 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz.getD n (0, 0)) :=
   below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ below_zero
@@ -1565,8 +1565,8 @@ theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filter
     log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_11)
     log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_12
 
-theorem mel_spectrogram_thirty_two_powers_with_one_above_0 :
-    EachWithin (melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem log_filterbank_energies_of_mel_filters_thirty_two_powers_with_one_above_0 :
+    EachWithin (logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ))
     [((-5164933749817671 / 140737488355328 : ℚ), (1 / 281474976710656 : ℚ)),
     ((-5164933749817671 / 140737488355328 : ℚ), (1 / 281474976710656 : ℚ)),
@@ -1581,7 +1581,7 @@ theorem mel_spectrogram_thirty_two_powers_with_one_above_0 :
     ((-5164933749817671 / 140737488355328 : ℚ), (1 / 281474976710656 : ℚ)),
     ((-5903392043732241 / 9007199254740992 : ℚ), (1 / 18014398509481984 : ℚ)),
     ((-6596570662448277 / 9007199254740992 : ℚ), (1 / 18014398509481984 : ℚ))] :=
-  melSpectrogram_within (ls := log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl
+  melLogEnergies_within (ls := log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl
     log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed
     (by decide +kernel)
 
@@ -1607,8 +1607,8 @@ theorem mfcc_thirty_two_powers_with_one_above_0 :
     (fixedCosines_of_eq mfcc_fixed_cosines_of_52_hold)
     (by decide +kernel)
 
-theorem mel_spectrogram_thirty_two_powers_with_one_at_2_to_the_minus_1020 :
-    EachWithin (melSpectrogram 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem log_filterbank_energies_of_mel_filters_thirty_two_powers_with_one_at_2_to_the_minus_1020 :
+    EachWithin (logEnergies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_at_2_to_the_minus_1020.map (↑) : List ℝ))
     [((-3270867589607909 / 4398046511104 : ℚ), (1 / 17592186044416 : ℚ)),
     ((-3270867589607909 / 4398046511104 : ℚ), (1 / 17592186044416 : ℚ)),
@@ -1624,7 +1624,7 @@ theorem mel_spectrogram_thirty_two_powers_with_one_at_2_to_the_minus_1020 :
     ((-6224691851144921 / 8796093022208 : ℚ), (1 / 17592186044416 : ℚ)),
     ((-97271387240465 / 137438953472 : ℚ), (1 / 17592186044416 : ℚ))] := by
   rw [thirty_two_powers_with_one_at_2_to_the_minus_1020_eq, map_cast_times]
-  exact melSpectrogram_within_at_level (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) (ls := log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz)
+  exact melLogEnergies_within_at_level (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) (ls := log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz)
     (shift := (-1009078568443019777889074783167709494744401989607, -1009078568443019777889074783167709494744401989601)) rfl
     energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed rfl
     log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed
@@ -3143,85 +3143,85 @@ def log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammaton
     (2832331281875402789489805952903133890176601808, 2832331281875402789489805952903133890176625345)]
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_0 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 0 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 0 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_1 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 1 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 1 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_2 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 2 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 2 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_3 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 3 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 3 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_4 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 4 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 4 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_5 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 5 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 5 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_6 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 6 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 6 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_7 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 7 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 7 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_8 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 8 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 8 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_9 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 9 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 9 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_10 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 10 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 10 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_11 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 11 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 11 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_12 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 12 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 12 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed :
-    ∀ n < 13, Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    ∀ n < 13, Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD n 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD n (0, 0)) :=
   below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ below_zero
@@ -3239,8 +3239,8 @@ theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gamm
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_11)
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_12
 
-theorem gammatone_spectrogram_at_44100_hz :
-    EachWithin (gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem log_filterbank_energies_of_gammatone_filters_at_44100_hz :
+    EachWithin (logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
     [((-4091223657594857 / 2251799813685248 : ℚ), (1 / 9007199254740992 : ℚ)),
     ((-2814723721816839 / 281474976710656 : ℚ), (1 / 1125899906842624 : ℚ)),
@@ -3255,7 +3255,7 @@ theorem gammatone_spectrogram_at_44100_hz :
     ((3244563550873485 / 4503599627370496 : ℚ), (1 / 18014398509481984 : ℚ)),
     ((468521073068891 / 281474976710656 : ℚ), (1 / 9007199254740992 : ℚ)),
     ((2234315418906019 / 1125899906842624 : ℚ), (1 / 9007199254740992 : ℚ))] :=
-  gammatoneSpectrogram_within (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl
+  gammatoneLogEnergies_within (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed
     (by decide +kernel)
 
@@ -3369,43 +3369,43 @@ def log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone
     (1553203356340658987033937606122477357247765795, 1553203356340658987033937606122477357247767193)]
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_0 :
-    Fixed ((gammatoneSpectrogram 64 ((16000 : ℚ) : ℝ) ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((16000 : ℚ) : ℝ) ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 0 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz.getD 0 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_1 :
-    Fixed ((gammatoneSpectrogram 64 ((16000 : ℚ) : ℝ) ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((16000 : ℚ) : ℝ) ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 1 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz.getD 1 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_2 :
-    Fixed ((gammatoneSpectrogram 64 ((16000 : ℚ) : ℝ) ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((16000 : ℚ) : ℝ) ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 2 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz.getD 2 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_3 :
-    Fixed ((gammatoneSpectrogram 64 ((16000 : ℚ) : ℝ) ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((16000 : ℚ) : ℝ) ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 3 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz.getD 3 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_4 :
-    Fixed ((gammatoneSpectrogram 64 ((16000 : ℚ) : ℝ) ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((16000 : ℚ) : ℝ) ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 4 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz.getD 4 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_5 :
-    Fixed ((gammatoneSpectrogram 64 ((16000 : ℚ) : ℝ) ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((16000 : ℚ) : ℝ) ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 5 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz.getD 5 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_fixed :
-    ∀ n < 6, Fixed ((gammatoneSpectrogram 64 ((16000 : ℚ) : ℝ) ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6
+    ∀ n < 6, Fixed ((logEnergies (gammatoneFilterbank 64 ((16000 : ℚ) : ℝ) ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD n 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz.getD n (0, 0)) :=
   below_succ (below_succ (below_succ (below_succ (below_succ (below_succ below_zero
@@ -3416,8 +3416,8 @@ theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gamma
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_4)
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_5
 
-theorem gammatone_spectrogram_of_six_filters_at_16000_hz :
-    EachWithin (gammatoneSpectrogram 64 ((16000 : ℚ) : ℝ) ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6
+theorem log_filterbank_energies_of_gammatone_filters_of_six_filters_at_16000_hz :
+    EachWithin (logEnergies (gammatoneFilterbank 64 ((16000 : ℚ) : ℝ) ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
     [((-949002771316731 / 9007199254740992 : ℚ), (1 / 144115188075855872 : ℚ)),
     ((5298132190326591 / 4503599627370496 : ℚ), (1 / 9007199254740992 : ℚ)),
@@ -3425,7 +3425,7 @@ theorem gammatone_spectrogram_of_six_filters_at_16000_hz :
     ((4715925365289047 / 4503599627370496 : ℚ), (1 / 9007199254740992 : ℚ)),
     ((931476200332361 / 562949953421312 : ℚ), (1 / 9007199254740992 : ℚ)),
     ((612630702837603 / 562949953421312 : ℚ), (1 / 9007199254740992 : ℚ))] :=
-  gammatoneSpectrogram_within (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz) rfl
+  gammatoneLogEnergies_within (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz) rfl
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_fixed
     (by decide +kernel)
 
@@ -3488,31 +3488,31 @@ def log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone
     (1553203356340658987033937606122477357247765795, 1553203356340658987033937606122477357247767193)]
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_0 :
-    Fixed ((gammatoneSpectrogram 64 ((16000 : ℚ) : ℝ) ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((16000 : ℚ) : ℝ) ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 0 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz.getD 0 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_1 :
-    Fixed ((gammatoneSpectrogram 64 ((16000 : ℚ) : ℝ) ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((16000 : ℚ) : ℝ) ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD 1 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz.getD 1 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz) rfl energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_fixed :
-    ∀ n < 2, Fixed ((gammatoneSpectrogram 64 ((16000 : ℚ) : ℝ) ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2
+    ∀ n < 2, Fixed ((logEnergies (gammatoneFilterbank 64 ((16000 : ℚ) : ℝ) ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ)).getD n 0)
     (log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz.getD n (0, 0)) :=
   below_succ (below_succ below_zero
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_0)
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_1
 
-theorem gammatone_spectrogram_of_two_filters_from_300_hz_at_16000_hz :
-    EachWithin (gammatoneSpectrogram 64 ((16000 : ℚ) : ℝ) ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2
+theorem log_filterbank_energies_of_gammatone_filters_of_two_filters_from_300_hz_at_16000_hz :
+    EachWithin (logEnergies (gammatoneFilterbank 64 ((16000 : ℚ) : ℝ) ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
     [((-3953198520953315 / 4503599627370496 : ℚ), (1 / 18014398509481984 : ℚ)),
     ((612630702837603 / 562949953421312 : ℚ), (1 / 9007199254740992 : ℚ))] :=
-  gammatoneSpectrogram_within (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz) rfl
+  gammatoneLogEnergies_within (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz) rfl
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_fixed
     (by decide +kernel)
 
@@ -3722,85 +3722,85 @@ def log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filt
     (-12423384059763092233303827011062419102510131738, -12423384059763092233303827011062419102510059381)]
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_0 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 0 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 0 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_1 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 1 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 1 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_2 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 2 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 2 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_3 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 3 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 3 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_4 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 4 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 4 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_5 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 5 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 5 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_6 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 6 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 6 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_7 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 7 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 7 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_8 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 8 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 8 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_9 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 9 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 9 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_10 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 10 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 10 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_11 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 11 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 11 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_12 :
-    Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD 12 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD 12 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed :
-    ∀ n < 13, Fixed ((gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    ∀ n < 13, Fixed ((logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ)).getD n 0)
     (log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz.getD n (0, 0)) :=
   below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ below_zero
@@ -3818,8 +3818,8 @@ theorem log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_
     log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_11)
     log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_12
 
-theorem gammatone_spectrogram_thirty_two_powers_with_one_above_0 :
-    EachWithin (gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem log_filterbank_energies_of_gammatone_filters_thirty_two_powers_with_one_above_0 :
+    EachWithin (logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ))
     [((-5072724879266215 / 140737488355328 : ℚ), (1 / 281474976710656 : ℚ)),
     ((-5072724879266215 / 140737488355328 : ℚ), (1 / 281474976710656 : ℚ)),
@@ -3834,7 +3834,7 @@ theorem gammatone_spectrogram_thirty_two_powers_with_one_above_0 :
     ((-6394619140751365 / 562949953421312 : ℚ), (1 / 1125899906842624 : ℚ)),
     ((-8291649286459611 / 36893488147419103232 : ℚ), (1 / 73786976294838206464 : ℚ)),
     ((-4900160997646501 / 562949953421312 : ℚ), (1 / 1125899906842624 : ℚ))] :=
-  gammatoneSpectrogram_within (ls := log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl
+  gammatoneLogEnergies_within (ls := log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl
     log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed
     (by decide +kernel)
 
@@ -3860,8 +3860,8 @@ theorem gfcc_thirty_two_powers_with_one_above_0 :
     (fixedCosines_of_eq mfcc_fixed_cosines_of_52_hold)
     (by decide +kernel)
 
-theorem gammatone_spectrogram_thirty_two_powers_with_one_at_2_to_the_minus_950 :
-    EachWithin (gammatoneSpectrogram 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem log_filterbank_energies_of_gammatone_filters_thirty_two_powers_with_one_at_2_to_the_minus_950 :
+    EachWithin (logEnergies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_at_2_to_the_minus_950.map (↑) : List ℝ))
     [((-3054591514663149 / 4398046511104 : ℚ), (1 / 17592186044416 : ℚ)),
     ((-3054591514663149 / 4398046511104 : ℚ), (1 / 17592186044416 : ℚ)),
@@ -3877,7 +3877,7 @@ theorem gammatone_spectrogram_thirty_two_powers_with_one_at_2_to_the_minus_950 :
     ((-5792139701255401 / 8796093022208 : ℚ), (1 / 17592186044416 : ℚ)),
     ((-2934351369980193 / 4398046511104 : ℚ), (1 / 17592186044416 : ℚ))] := by
   rw [thirty_two_powers_with_one_at_2_to_the_minus_950_eq, map_cast_times]
-  exact gammatoneSpectrogram_within_at_level (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) (ls := log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz)
+  exact gammatoneLogEnergies_within_at_level (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) (ls := log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz)
     (shift := (-939828078451832146073157886283651000007041068751, -939828078451832146073157886283651000007041068746)) rfl
     energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed rfl
     log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed

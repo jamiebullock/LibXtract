@@ -329,16 +329,6 @@ static int log_filterbank_energies(const double *data, const xtract_filterbank *
     return XTRACT_SUCCESS;
 }
 
-static int filterbank_spectrogram(const double *data, const ptrdiff_t N, const xtract_filterbank *f, double *result)
-{
-    if (N < 1 || f == NULL)
-        return XTRACT_ARGUMENT_ERROR;
-    if (N != xtract_filterbank_bins(f))
-        return XTRACT_BAD_STATE;
-
-    return log_filterbank_energies(data, f, result);
-}
-
 static int cepstral_coefficients(xtract_context *ctx, const double *data, const ptrdiff_t N, const xtract_filterbank *f, double *result)
 {
     double *temp;
@@ -377,19 +367,21 @@ int xtract_filterbank_energies(xtract_context *ctx, const double *data, const pt
     return XTRACT_SUCCESS;
 }
 
-int xtract_mel_spectrogram(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
+int xtract_log_filterbank_energies(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    return filterbank_spectrogram(data, N, (const xtract_filterbank *)argv, result);
+    const xtract_filterbank *f = (const xtract_filterbank *)argv;
+
+    if (N < 1 || f == NULL)
+        return XTRACT_ARGUMENT_ERROR;
+    if (N != xtract_filterbank_bins(f))
+        return XTRACT_BAD_STATE;
+
+    return log_filterbank_energies(data, f, result);
 }
 
 int xtract_mfcc(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     return cepstral_coefficients(ctx, data, N, (const xtract_filterbank *)argv, result);
-}
-
-int xtract_gammatone_spectrogram(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
-{
-    return filterbank_spectrogram(data, N, (const xtract_filterbank *)argv, result);
 }
 
 int xtract_gfcc(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)

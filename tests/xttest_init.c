@@ -23,7 +23,7 @@ static const double FB_SR = 22050.0;
 static const double FB_MIN = 100.0;
 static const double FB_MAX = 8000.0;
 
-/* Reads every gain of a filterbank through xtract_mel_spectrogram(): a
+/* Reads every gain of a filterbank through xtract_log_filterbank_energies(): a
  * spectrum that is 1 at one bin and 0 elsewhere gives the log of each
  * filter's gain at that bin. A gain below DBL_EPSILON of the largest at that
  * bin reads as the floor and is taken as 0, and a bin no filter passes gives
@@ -37,7 +37,7 @@ static int fb_read(const xtract_filterbank *filterbank, double tables[FB_BANDS][
     for (k = 0; k < FB_M; k++)
     {
         spectrum[k] = 1.0;
-        rv = xtract_mel_spectrogram(NULL, spectrum, FB_M, filterbank, log_gains);
+        rv = xtract_log_filterbank_energies(NULL, spectrum, FB_M, filterbank, log_gains);
         spectrum[k] = 0.0;
         if (rv == XTRACT_NO_RESULT)
         {
@@ -192,7 +192,7 @@ UTEST(init, mfcc_last_filter_passes_nothing_at_the_highest_frequency)
         filterbank = xtract_init_mel_filterbank(FB_N, FB_SR, XTRACT_EQUAL_GAIN, FB_MIN, k * FB_SR / FB_N, FB_BANDS);
         ASSERT_TRUE(filterbank != NULL);
         spectrum[k] = 1.0;
-        ASSERT_EQ(xtract_mel_spectrogram(NULL, spectrum, FB_M, filterbank, log_gains), XTRACT_NO_RESULT);
+        ASSERT_EQ(xtract_log_filterbank_energies(NULL, spectrum, FB_M, filterbank, log_gains), XTRACT_NO_RESULT);
         spectrum[k] = 0.0;
         xtract_free_filterbank(filterbank);
     }
@@ -370,7 +370,7 @@ UTEST(init, gfcc_gains_follow_the_formula_up_to_a_highest_frequency_of_dbl_max)
 
     ASSERT_TRUE(filterbank != NULL);
     spectrum[bin] = 1.0;
-    rv = xtract_mel_spectrogram(NULL, spectrum, FB_M, filterbank, log_gains);
+    rv = xtract_log_filterbank_energies(NULL, spectrum, FB_M, filterbank, log_gains);
     xtract_free_filterbank(filterbank);
 
     ASSERT_EQ(rv, XTRACT_SUCCESS);
@@ -438,12 +438,12 @@ UTEST(init, mfcc_and_gfcc_filterbanks_serve_the_bins_of_the_transform_size_they_
     ASSERT_TRUE(gammatone != NULL);
     for (k = 0; k <= FB_M; k++)
         spectrum[k] = 1.0;
-    ASSERT_EQ(xtract_mel_spectrogram(NULL, spectrum, FB_M, mel, result), XTRACT_SUCCESS);
-    ASSERT_EQ(xtract_mel_spectrogram(NULL, spectrum, FB_M - 1, mel, result), XTRACT_BAD_STATE);
-    ASSERT_EQ(xtract_mel_spectrogram(NULL, spectrum, FB_M + 1, mel, result), XTRACT_BAD_STATE);
-    ASSERT_EQ(xtract_gammatone_spectrogram(NULL, spectrum, FB_M, gammatone, result), XTRACT_SUCCESS);
-    ASSERT_EQ(xtract_gammatone_spectrogram(NULL, spectrum, FB_M - 1, gammatone, result), XTRACT_BAD_STATE);
-    ASSERT_EQ(xtract_gammatone_spectrogram(NULL, spectrum, FB_M + 1, gammatone, result), XTRACT_BAD_STATE);
+    ASSERT_EQ(xtract_log_filterbank_energies(NULL, spectrum, FB_M, mel, result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_log_filterbank_energies(NULL, spectrum, FB_M - 1, mel, result), XTRACT_BAD_STATE);
+    ASSERT_EQ(xtract_log_filterbank_energies(NULL, spectrum, FB_M + 1, mel, result), XTRACT_BAD_STATE);
+    ASSERT_EQ(xtract_log_filterbank_energies(NULL, spectrum, FB_M, gammatone, result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_log_filterbank_energies(NULL, spectrum, FB_M - 1, gammatone, result), XTRACT_BAD_STATE);
+    ASSERT_EQ(xtract_log_filterbank_energies(NULL, spectrum, FB_M + 1, gammatone, result), XTRACT_BAD_STATE);
     xtract_free_filterbank(mel);
     xtract_free_filterbank(gammatone);
 }
@@ -457,7 +457,7 @@ UTEST(init, filterbank_holds_a_copy_of_the_gains_of_each_filter_in_turn)
 
     ASSERT_TRUE(filterbank != NULL);
     gains[0][0] = gains[0][1] = gains[1][0] = gains[1][1] = 100.0;
-    ASSERT_EQ(xtract_mel_spectrogram(NULL, spectrum, 2, filterbank, result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_log_filterbank_energies(NULL, spectrum, 2, filterbank, result), XTRACT_SUCCESS);
     ASSERT_EQ(result[0], log(0.75));
     ASSERT_EQ(result[1], log(6.0));
     xtract_free_filterbank(filterbank);

@@ -24,13 +24,13 @@ as `xtract_init_gammatone_filterbank()` builds it. A record gives the numbers
 that its filterbank is built for, and the theorems here are about the
 filterbank and the energies together.
 
-The definition of `mel_spectrogram`: the logarithm of each of those energies
-through the mel filterbank, each energy taken as at least 2 to the power -52
-of the largest. The library gives no result for a spectrum whose largest
-energy is not above 0.
+The definition of `log_filterbank_energies`: the logarithm of each of those
+energies, each energy taken as at least 2 to the power -52 of the largest. The
+library gives no result for a spectrum whose largest energy is not above 0.
 
-The definition of `mfcc`: the cosine transform of those log energies, and 0
-for each where no energy is above 0, where the library gives no result. The
+The definition of `mfcc`: the cosine transform of those log energies through
+the mel filterbank, and 0 for each where no energy is above 0, where the
+library gives no result. The
 transform of values that are each between two rationals is in `Dct.lean`.
 
 The definition of `spectral_subband_centroids`: for each filter, the sum of
@@ -46,11 +46,10 @@ passes no bin, and for every filter where no determinant is above 0, where the
 library gives no result. The kernel decides from the bounds of the gains which
 bins a filter passes.
 
-The definition of `gammatone_spectrogram` is that of `mel_spectrogram` with
-the filterbank that `xtract_init_gammatone_filterbank()` builds: fourth-order
-gammatone filters centred on points equally spaced on the ERB-rate scale
-`ln(1 + 4.37 f / 1000)` from the lowest to the highest frequency. Centre `i` of
-`s + 1` is 1000 / 4.37 times one less than the `s`-th root of
+The filterbank that `xtract_init_gammatone_filterbank()` builds has
+fourth-order gammatone filters centred on points equally spaced on the
+ERB-rate scale `ln(1 + 4.37 f / 1000)` from the lowest to the highest
+frequency. Centre `i` of `s + 1` is 1000 / 4.37 times one less than the `s`-th root of
 `a ^ (s - i) * b ^ i`, for `a` and `b` one more than 4.37 / 1000 times the
 lowest and the highest frequency, and a certificate places it as it does a
 point of the mel scale. A gain is never 0. The definition of `gfcc` is that of
@@ -161,11 +160,6 @@ points equally spaced on the mel scale from `low` to `high`. -/
 noncomputable def melFilterbank (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count : ℕ) :
     List (List ℝ) :=
   triangles (melPoint low high (count + 1)) style size rate count
-
-/-- The log energies of a power spectrum that the mel filterbank passes. -/
-noncomputable def melSpectrogram (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count : ℕ)
-    (ps : List ℝ) : List ℝ :=
-  logEnergies (melFilterbank size rate style low high count) ps
 
 /-- A point of the mel scale is a root of a product of powers of rationals. -/
 theorem melPoint_eq_root {low high : ℝ} (hlow : 0 ≤ low) (hhigh : 0 ≤ high) {steps i : ℕ}
@@ -604,31 +598,32 @@ theorem forall₂_of_getD {α β : Type*} {R : α → β → Prop} {xs : List α
   rw [List.getD_eq_getElem _ _ h₁, List.getD_eq_getElem _ _ h₂] at this
   simpa using this
 
-theorem melSpectrogram_length (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count : ℕ)
-    (ps : List ℝ) : (melSpectrogram size rate style low high count ps).length = count := by
-  simp [melSpectrogram, logEnergies, energies, melFilterbank, triangles]
+theorem melLogEnergies_length (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count : ℕ)
+    (ps : List ℝ) :
+    (logEnergies (melFilterbank size rate style low high count) ps).length = count := by
+  simp [logEnergies, energies, melFilterbank, triangles]
 
 /-- Log energy `n` of a power spectrum that the mel filterbank passes is between two integers at
 the scale that the bounds of its logarithm are between. -/
-theorem melSpectrogram_fixed_at {size style count : ℕ} {rate low high : ℝ} {ps : List ℝ}
+theorem melLogEnergies_fixed_at {size style count : ℕ} {rate low high : ℝ} {ps : List ℝ}
     {bounds : List FixedBounds} (length : bounds.length = count)
     (h : ∀ n < count, Fixed (melEnergy size rate style low high count n ps) (bounds.getD n (0, 0)))
     {n : ℕ} (hn : n < count) {l : FixedBounds}
     (hd : LogEnergyAtCertificate (bounds.map FixedBounds.toRat) n l) :
-    Fixed ((melSpectrogram size rate style low high count ps).getD n 0) l :=
+    Fixed ((logEnergies (melFilterbank size rate style low high count) ps).getD n 0) l :=
   fixed_logEnergy_at (between_melEnergies length h) (by simpa [length] using hn) hd
 
 /-- The log energies of a power spectrum that the mel filterbank passes are within the
 expected values when the integers either side of each are. -/
-theorem melSpectrogram_within {size style count : ℕ} {rate low high : ℝ} {ps : List ℝ}
+theorem melLogEnergies_within {size style count : ℕ} {rate low high : ℝ} {ps : List ℝ}
     {ls : List FixedBounds} {expected : List (ℚ × ℚ)} (length : ls.length = count)
     (h : ∀ n < count,
-      Fixed ((melSpectrogram size rate style low high count ps).getD n 0) (ls.getD n (0, 0)))
+      Fixed ((logEnergies (melFilterbank size rate style low high count) ps).getD n 0) (ls.getD n (0, 0)))
     (hd : BoundsWithin (ls.map FixedBounds.toRat) expected) :
-    EachWithin (melSpectrogram size rate style low high count ps) expected := by
+    EachWithin (logEnergies (melFilterbank size rate style low high count) ps) expected := by
   refine eachWithin_of_between ?_ hd
   rw [List.forall₂_map_right_iff]
-  exact forall₂_of_getD (R := Fixed) 0 (0, 0) (by rw [melSpectrogram_length, length])
+  exact forall₂_of_getD (R := Fixed) 0 (0, 0) (by rw [melLogEnergies_length, length])
     (by rwa [length])
 
 /-- Every number below `n + 1` has a property that every number below `n` and `n` have. -/
@@ -699,7 +694,7 @@ theorem mfcc_within {size style count : ℕ} {rate low high : ℝ} {ps : List �
     (h : ∀ n < count, Fixed (melEnergy size rate style low high count n ps) (bounds.getD n (0, 0)))
     (logs : ls.length = count)
     (hl : ∀ n < count,
-      Fixed ((melSpectrogram size rate style low high count ps).getD n 0) (ls.getD n (0, 0)))
+      Fixed ((logEnergies (melFilterbank size rate style low high count) ps).getD n 0) (ls.getD n (0, 0)))
     (hcos : List.Forall₂
       (fun (j : ℕ) (b : FixedBounds) => Fixed (Real.cos (2 * Real.pi * j / (4 * count : ℕ))) b)
       (List.range (4 * count)) table)
@@ -708,7 +703,7 @@ theorem mfcc_within {size style count : ℕ} {rate low high : ℝ} {ps : List �
     EachWithin (mfcc size rate style low high count ps) expected :=
   cepstrum_within_of_logs (between_melEnergies length h)
     (forall₂_of_getD 0 (0, 0)
-      ((melSpectrogram_length size rate style low high count ps).trans logs.symm) (by rwa [logs]))
+      ((melLogEnergies_length size rate style low high count ps).trans logs.symm) (by rwa [logs]))
     logs hcos hd
 
 /-! ## Subband centroids -/
@@ -1217,11 +1212,6 @@ noncomputable def gammatoneFilterbank (size : ℕ) (rate low high : ℝ) (count 
     List (List ℝ) :=
   gammatones (gammatoneCentre low high (count - 1)) size rate count
 
-/-- The log energies of a power spectrum that the gammatone filterbank passes. -/
-noncomputable def gammatoneSpectrogram (size : ℕ) (rate low high : ℝ) (count : ℕ)
-    (ps : List ℝ) : List ℝ :=
-  logEnergies (gammatoneFilterbank size rate low high count) ps
-
 /-- The cepstral coefficients of a power spectrum that the gammatone filterbank gives. -/
 noncomputable def gfcc (size : ℕ) (rate low high : ℝ) (count : ℕ) (ps : List ℝ) : List ℝ :=
   cepstrum (gammatoneFilterbank size rate low high count) ps
@@ -1439,32 +1429,32 @@ theorem gammatoneEnergies_within {size count : ℕ} {rate low high : ℝ} {ps : 
     EachWithin (energies (gammatoneFilterbank size rate low high count) ps) expected :=
   eachWithin_of_between (between_gammatoneEnergies length h) hd
 
-theorem gammatoneSpectrogram_length (size : ℕ) (rate low high : ℝ) (count : ℕ) (ps : List ℝ) :
-    (gammatoneSpectrogram size rate low high count ps).length = count := by
-  simp [gammatoneSpectrogram, logEnergies, energies, gammatoneFilterbank, gammatones]
+theorem gammatoneLogEnergies_length (size : ℕ) (rate low high : ℝ) (count : ℕ) (ps : List ℝ) :
+    (logEnergies (gammatoneFilterbank size rate low high count) ps).length = count := by
+  simp [logEnergies, energies, gammatoneFilterbank, gammatones]
 
 /-- A log energy of the gammatone filterbank is between two integers at the scale that the
 bounds of its logarithm are between. -/
-theorem gammatoneSpectrogram_fixed_at {size count : ℕ} {rate low high : ℝ} {ps : List ℝ}
+theorem gammatoneLogEnergies_fixed_at {size count : ℕ} {rate low high : ℝ} {ps : List ℝ}
     {bounds : List FixedBounds} (length : bounds.length = count)
     (h : ∀ n < count,
       Fixed (gammatoneEnergy size rate low high count n ps) (bounds.getD n (0, 0)))
     {n : ℕ} (hn : n < count) {l : FixedBounds}
     (hd : LogEnergyAtCertificate (bounds.map FixedBounds.toRat) n l) :
-    Fixed ((gammatoneSpectrogram size rate low high count ps).getD n 0) l :=
+    Fixed ((logEnergies (gammatoneFilterbank size rate low high count) ps).getD n 0) l :=
   fixed_logEnergy_at (between_gammatoneEnergies length h) (by simpa [length] using hn) hd
 
 /-- The log energies that the gammatone filterbank passes of a power spectrum are within the
 expected values when the integers either side of each are. -/
-theorem gammatoneSpectrogram_within {size count : ℕ} {rate low high : ℝ} {ps : List ℝ}
+theorem gammatoneLogEnergies_within {size count : ℕ} {rate low high : ℝ} {ps : List ℝ}
     {ls : List FixedBounds} {expected : List (ℚ × ℚ)} (length : ls.length = count)
     (h : ∀ n < count,
-      Fixed ((gammatoneSpectrogram size rate low high count ps).getD n 0) (ls.getD n (0, 0)))
+      Fixed ((logEnergies (gammatoneFilterbank size rate low high count) ps).getD n 0) (ls.getD n (0, 0)))
     (hd : BoundsWithin (ls.map FixedBounds.toRat) expected) :
-    EachWithin (gammatoneSpectrogram size rate low high count ps) expected := by
+    EachWithin (logEnergies (gammatoneFilterbank size rate low high count) ps) expected := by
   refine eachWithin_of_between ?_ hd
   rw [List.forall₂_map_right_iff]
-  exact forall₂_of_getD (R := Fixed) 0 (0, 0) (by rw [gammatoneSpectrogram_length, length])
+  exact forall₂_of_getD (R := Fixed) 0 (0, 0) (by rw [gammatoneLogEnergies_length, length])
     (by rwa [length])
 
 /-- The cepstral coefficients of a power spectrum that the gammatone filterbank gives are within
@@ -1477,7 +1467,7 @@ theorem gfcc_within {size count : ℕ} {rate low high : ℝ} {ps : List ℝ}
       Fixed (gammatoneEnergy size rate low high count n ps) (bounds.getD n (0, 0)))
     (logs : ls.length = count)
     (hl : ∀ n < count,
-      Fixed ((gammatoneSpectrogram size rate low high count ps).getD n 0) (ls.getD n (0, 0)))
+      Fixed ((logEnergies (gammatoneFilterbank size rate low high count) ps).getD n 0) (ls.getD n (0, 0)))
     (hcos : List.Forall₂
       (fun (j : ℕ) (b : FixedBounds) => Fixed (Real.cos (2 * Real.pi * j / (4 * count : ℕ))) b)
       (List.range (4 * count)) table)
@@ -1486,15 +1476,15 @@ theorem gfcc_within {size count : ℕ} {rate low high : ℝ} {ps : List ℝ}
     EachWithin (gfcc size rate low high count ps) expected :=
   cepstrum_within_of_logs (between_gammatoneEnergies length h)
     (forall₂_of_getD 0 (0, 0)
-      ((gammatoneSpectrogram_length size rate low high count ps).trans logs.symm) (by rwa [logs]))
+      ((gammatoneLogEnergies_length size rate low high count ps).trans logs.symm) (by rwa [logs]))
     logs hcos hd
 
 /-!
 ## Invariance
 
 The laws that `invariance` states for `filterbank_energies`,
-`mel_spectrogram`, `gammatone_spectrogram`, `mfcc`, `gfcc`,
-`spectral_subband_centroids` and `mmbses` in `src/features.json`: the data
+`log_filterbank_energies`, `mfcc`, `gfcc`, `spectral_subband_centroids` and
+`mmbses` in `src/features.json`: the data
 times a level times every energy by it; a level above 0 times the floor by it
 too, which adds the logarithm of the level to each log energy, and to each
 cepstral coefficient the logarithm times that coefficient of the cosine
@@ -1538,14 +1528,6 @@ theorem logEnergies_level (gains : List (List ℝ)) (ps : List ℝ) {level : ℝ
     lt_of_lt_of_le floor (le_max_right _ _)
   simp only [Function.comp_apply]
   rw [mul_div_assoc, ← mul_max_of_nonneg _ _ h.le, Real.log_mul h.ne' taken.ne']
-
-/-- `level`: log. -/
-theorem melSpectrogram_level (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count : ℕ)
-    (ps : List ℝ) {level : ℝ} (h : 0 < level)
-    (result : 0 < (energies (melFilterbank size rate style low high count) ps).foldr max 0) :
-    melSpectrogram size rate style low high count (ps.map (level * ·)) =
-      (melSpectrogram size rate style low high count ps).map (Real.log level + ·) :=
-  logEnergies_level _ _ h result
 
 theorem dctSum_shift (xs : List ℝ) (c : ℝ) (f : ℕ → ℝ) (start : ℕ) :
     (((xs.map (c + ·)).zipIdx start).map fun p => p.1 * f p.2).sum =
@@ -1703,14 +1685,6 @@ theorem mmbses_level (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (c
   bandEntropies_level _ _ h result
 
 /-- `level`: log. -/
-theorem gammatoneSpectrogram_level (size : ℕ) (rate low high : ℝ) (count : ℕ) (ps : List ℝ)
-    {level : ℝ} (h : 0 < level)
-    (result : 0 < (energies (gammatoneFilterbank size rate low high count) ps).foldr max 0) :
-    gammatoneSpectrogram size rate low high count (ps.map (level * ·)) =
-      (gammatoneSpectrogram size rate low high count ps).map (Real.log level + ·) :=
-  logEnergies_level _ _ h result
-
-/-- `level`: log. -/
 theorem gfcc_level (size : ℕ) (rate low high : ℝ) (count : ℕ) (ps : List ℝ) {level : ℝ}
     (h : 0 < level)
     (result : 0 < (energies (gammatoneFilterbank size rate low high count) ps).foldr max 0) :
@@ -1790,21 +1764,21 @@ theorem cepstrum_within_at_level {gains : List (List ℝ)} {ps : List ℝ} {es :
     (fixed_logEnergies_level (largest_pos he hd.2.1) hl hd.1)
     (by rw [List.length_map]; exact hcount) hcos hd.2.2
 
-theorem melSpectrogram_within_at_level {size style count : ℕ} {rate low high : ℝ} {ps : List ℝ}
+theorem melLogEnergies_within_at_level {size style count : ℕ} {rate low high : ℝ} {ps : List ℝ}
     {bounds ls : List FixedBounds} {level : ℚ} {shift : FixedBounds} {expected : List (ℚ × ℚ)}
     (length : bounds.length = count)
     (h : ∀ n < count, Fixed (melEnergy size rate style low high count n ps) (bounds.getD n (0, 0)))
     (logs : ls.length = count)
     (hl : ∀ n < count,
-      Fixed ((melSpectrogram size rate style low high count ps).getD n 0) (ls.getD n (0, 0)))
+      Fixed ((logEnergies (melFilterbank size rate style low high count) ps).getD n 0) (ls.getD n (0, 0)))
     (hd : LevelCertificate level shift ∧
       0 < ((bounds.map FixedBounds.toRat).foldr Bounds.max (Bounds.exactly 0)).1 ∧
       BoundsWithin ((ls.map (FixedBounds.add shift)).map FixedBounds.toRat) expected) :
-    EachWithin (melSpectrogram size rate style low high count (ps.map ((level : ℝ) * ·)))
+    EachWithin (logEnergies (melFilterbank size rate style low high count) (ps.map ((level : ℝ) * ·)))
       expected :=
   logEnergies_within_at_level (between_melEnergies length h)
     (forall₂_of_getD 0 (0, 0)
-      ((melSpectrogram_length size rate style low high count ps).trans logs.symm) (by rwa [logs]))
+      ((melLogEnergies_length size rate style low high count ps).trans logs.symm) (by rwa [logs]))
     hd
 
 theorem mfcc_within_at_level {size style count : ℕ} {rate low high : ℝ} {ps : List ℝ}
@@ -1813,7 +1787,7 @@ theorem mfcc_within_at_level {size style count : ℕ} {rate low high : ℝ} {ps 
     (h : ∀ n < count, Fixed (melEnergy size rate style low high count n ps) (bounds.getD n (0, 0)))
     (logs : ls.length = count)
     (hl : ∀ n < count,
-      Fixed ((melSpectrogram size rate style low high count ps).getD n 0) (ls.getD n (0, 0)))
+      Fixed ((logEnergies (melFilterbank size rate style low high count) ps).getD n 0) (ls.getD n (0, 0)))
     (hcos : List.Forall₂
       (fun (j : ℕ) (b : FixedBounds) => Fixed (Real.cos (2 * Real.pi * j / (4 * count : ℕ))) b)
       (List.range (4 * count)) table)
@@ -1824,25 +1798,25 @@ theorem mfcc_within_at_level {size style count : ℕ} {rate low high : ℝ} {ps 
     EachWithin (mfcc size rate style low high count (ps.map ((level : ℝ) * ·))) expected :=
   cepstrum_within_at_level (between_melEnergies length h)
     (forall₂_of_getD 0 (0, 0)
-      ((melSpectrogram_length size rate style low high count ps).trans logs.symm) (by rwa [logs]))
+      ((melLogEnergies_length size rate style low high count ps).trans logs.symm) (by rwa [logs]))
     logs hcos hd
 
-theorem gammatoneSpectrogram_within_at_level {size count : ℕ} {rate low high : ℝ} {ps : List ℝ}
+theorem gammatoneLogEnergies_within_at_level {size count : ℕ} {rate low high : ℝ} {ps : List ℝ}
     {bounds ls : List FixedBounds} {level : ℚ} {shift : FixedBounds} {expected : List (ℚ × ℚ)}
     (length : bounds.length = count)
     (h : ∀ n < count,
       Fixed (gammatoneEnergy size rate low high count n ps) (bounds.getD n (0, 0)))
     (logs : ls.length = count)
     (hl : ∀ n < count,
-      Fixed ((gammatoneSpectrogram size rate low high count ps).getD n 0) (ls.getD n (0, 0)))
+      Fixed ((logEnergies (gammatoneFilterbank size rate low high count) ps).getD n 0) (ls.getD n (0, 0)))
     (hd : LevelCertificate level shift ∧
       0 < ((bounds.map FixedBounds.toRat).foldr Bounds.max (Bounds.exactly 0)).1 ∧
       BoundsWithin ((ls.map (FixedBounds.add shift)).map FixedBounds.toRat) expected) :
-    EachWithin (gammatoneSpectrogram size rate low high count (ps.map ((level : ℝ) * ·)))
+    EachWithin (logEnergies (gammatoneFilterbank size rate low high count) (ps.map ((level : ℝ) * ·)))
       expected :=
   logEnergies_within_at_level (between_gammatoneEnergies length h)
     (forall₂_of_getD 0 (0, 0)
-      ((gammatoneSpectrogram_length size rate low high count ps).trans logs.symm)
+      ((gammatoneLogEnergies_length size rate low high count ps).trans logs.symm)
       (by rwa [logs]))
     hd
 
@@ -1853,7 +1827,7 @@ theorem gfcc_within_at_level {size count : ℕ} {rate low high : ℝ} {ps : List
       Fixed (gammatoneEnergy size rate low high count n ps) (bounds.getD n (0, 0)))
     (logs : ls.length = count)
     (hl : ∀ n < count,
-      Fixed ((gammatoneSpectrogram size rate low high count ps).getD n 0) (ls.getD n (0, 0)))
+      Fixed ((logEnergies (gammatoneFilterbank size rate low high count) ps).getD n 0) (ls.getD n (0, 0)))
     (hcos : List.Forall₂
       (fun (j : ℕ) (b : FixedBounds) => Fixed (Real.cos (2 * Real.pi * j / (4 * count : ℕ))) b)
       (List.range (4 * count)) table)
@@ -1864,7 +1838,7 @@ theorem gfcc_within_at_level {size count : ℕ} {rate low high : ℝ} {ps : List
     EachWithin (gfcc size rate low high count (ps.map ((level : ℝ) * ·))) expected :=
   cepstrum_within_at_level (between_gammatoneEnergies length h)
     (forall₂_of_getD 0 (0, 0)
-      ((gammatoneSpectrogram_length size rate low high count ps).trans logs.symm)
+      ((gammatoneLogEnergies_length size rate low high count ps).trans logs.symm)
       (by rwa [logs]))
     logs hcos hd
 

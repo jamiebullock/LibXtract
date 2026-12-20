@@ -233,6 +233,9 @@ typedef struct xttest_coverage_
     /* The sum of VARIES() of each variation that some record must state.
      * Every setting of the feature must be varied as well */
     unsigned required;
+    /* The builder whose object leaves the feature no result at its least
+     * count, so that no record through it states that count, or NULL */
+    const char *no_least_count_from;
     /* Why the feature is exempt, or NULL */
     const char *exception;
 } xttest_coverage;
@@ -265,7 +268,9 @@ typedef struct xttest_coverage_
  * last place of a constant one, where the bounds of a theorem of a record
  * do not separate it from 0. A constant autocorrelation has a prediction
  * error of 0 after one order and no result, and the coefficients of a
- * predictor have no level */
+ * predictor have no level. No filter of a mel filterbank passes the one bin
+ * of a transform of 2 points, so the log energies through one have no
+ * result at the least count */
 static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_MEAN] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_VARIANCE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
@@ -320,9 +325,8 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_LPCC] = {.typical = 32, .large = 128, .required = COUNTS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_SUBBANDS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_FILTERBANK_ENERGIES] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT)},
-    [XTRACT_MEL_SPECTROGRAM] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
+    [XTRACT_LOG_FILTERBANK_ENERGIES] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD), .no_least_count_from = "init_mel_filterbank"},
     [XTRACT_GFCC] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
-    [XTRACT_GAMMATONE_SPECTROGRAM] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_WINDOWED] = {.typical = 256, .large = 1024, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_SMOOTHED] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_PEAK] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT) | VARIES(THRESHOLD)},
@@ -896,6 +900,8 @@ UTEST(reference, the_records_of_a_certified_feature_state_every_variation_its_co
 
     for (f = 0, b = 0; f < XTRACT_FEATURES; xttest_next_call(&f, &b))
     {
+        const int no_least_count = coverage[f].no_least_count_from != NULL && strcmp(xtract_descriptor(f)->argv[0].builders[b]->name, coverage[f].no_least_count_from) == 0;
+        const unsigned required = no_least_count ? coverage[f].required & ~VARIES(COUNT_LEAST) : coverage[f].required;
         unsigned stated = 0;
 
         for (s = 0; s < xttest_reference_source_count; s++)
@@ -912,8 +918,10 @@ UTEST(reference, the_records_of_a_certified_feature_state_every_variation_its_co
         for (v = 0; v < XTTEST_VARIATIONS; v++)
         {
             snprintf(where, sizeof where, "%s has no record that states %s", name, variation_names[v]);
-            EXPECT_TRUE_MSG(!(coverage[f].required & (1u << v)) || (stated & (1u << v)), where);
+            EXPECT_TRUE_MSG(!(required & (1u << v)) || (stated & (1u << v)), where);
         }
+        snprintf(where, sizeof where, "%s has a record at its least count, which its coverage excludes", name);
+        EXPECT_TRUE_MSG(!no_least_count || !(stated & VARIES(COUNT_LEAST)), where);
     }
 }
 

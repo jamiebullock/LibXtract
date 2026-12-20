@@ -3,9 +3,9 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes a power spectrum, the log energies that the mel filterbank of
-each of three records passes of it, and a theorem for every list of those
-values that Lean checks.
+"""Writes a power spectrum, the log energies that the filterbank of each
+record passes of it, and a theorem for every list of those values that Lean
+checks.
 
 usage: lean_filterbank.py
 
@@ -13,39 +13,39 @@ The spectrum goes to ../series, the values to ../values/lean_filterbank.json
 and the theorems to spec/XtractSpec/Records/Filterbank.lean. The spectrum is
 stored in decimal, and the log energies are those of the doubles nearest its
 values, which is what the library is given: the theorems state each
-double as a fraction. A record gives the six numbers that
-xtract_init_mel_filterbank builds the filterbank from, and the test has the
-library build it. A theorem says of each expected value of a record that it
-is within half a unit in its last place of the value of the feature's
-definition at its place. This
-script only proposes the values; run `lake build` in spec to have them
-checked.
+double as a fraction. A record gives the numbers that the builder of its
+filterbank, xtract_init_mel_filterbank or xtract_init_gammatone_filterbank,
+builds the filterbank from, and the test has the library build it. A theorem
+says of each expected value of a record that it is within half a unit in its
+last place of the value of the feature's definition at its place. This script
+only proposes the values; run `lake build` in spec to have them checked.
 
-mel_spectrogram and mfcc have a record at each series of positive values
-that lean_series.py writes, taken as the bins of a transform of twice their
-count at 44100 Hz through the default filterbank: the record that varies
+log_filterbank_energies and mfcc have a record at each series of positive
+values that lean_series.py writes, taken as the bins of a transform of twice
+their count at 44100 Hz through the default mel filterbank: the record that varies
 nothing, one at 4096 bins, one of a constant and one at each level. The
 record at a level takes the integers either side of each log energy of the
 series that it is a level of, and adds those either side of the logarithm of
 the level, by the law of the level that `Filterbank.lean` proves. Two of the
 series also have a record through 40 filters. The values of these records go
-to ../values/lean_mel_spectrogram.json and their theorems to
-spec/XtractSpec/Records/MelSpectrogram.lean.
+to ../values/lean_mel_filterbank.json and their theorems to
+spec/XtractSpec/Records/MelFilterbank.lean.
 
-gammatone_spectrogram and gfcc have the same records through the default
+log_filterbank_energies and gfcc have the same records through the default
 gammatone filterbank, and one of a transform of 2 points, the least count:
 every filter passes its one bin. Their values go to
-../values/lean_gammatone_spectrogram.json and their theorems to
-spec/XtractSpec/Records/GammatoneSpectrogram.lean.
+../values/lean_gammatone_filterbank.json and their theorems to
+spec/XtractSpec/Records/GammatoneFilterbank.lean.
 
-filterbank_energies has a record beside each record of mel_spectrogram and
-of gammatone_spectrogram that states no threshold, through the same
+filterbank_energies has a record beside each record of
+log_filterbank_energies that states no threshold, through the same
 filterbank, with its values and its theorem in the same files, and one of
 a transform of 2 points through the default mel filterbank, the least count,
 whose one bin no filter passes. Its theorem is about the integers either
-side of each energy, which the theorems of the log energies start from. The record at a level gives the level in the place
-of its expected values, and its theorem follows from that of the record that
-varies nothing by the law of the level.
+side of each energy, which the theorems of the log energies start from. The
+record at a level gives the level in the place of its expected values, and
+its theorem follows from that of the record that varies nothing by the law
+of the level.
 
 spectral_subband_centroids has a record at each spectrum of lean_series.py,
 amplitudes then the frequencies of the bins of a transform at 44100 Hz,
@@ -92,14 +92,15 @@ Two records have the default settings for a transform of 64 points at
 passes no bin and takes the floor, 2 to the power -52 of the largest
 energy. The third has six filters from 0 Hz to 8000 Hz at 16000 Hz, where
 the first filter starts at bin 0, and the fourth two filters, the fewest the
-builder takes, from 300 Hz to 8000 Hz at 16000 Hz. For mel_spectrogram and mfcc the record of
+builder takes, from 300 Hz to 8000 Hz at 16000 Hz. For
+log_filterbank_energies through a mel filterbank and for mfcc the record of
 equal gain states a count of bins below the typical one, and two spectra of
 the same transform state a threshold. The first has one power above 0, 1 at
 bin 20, which two filters pass, so that the other eleven take the floor. The
 second is the first at 2 to the power -1020, the least power of two at which
 each of the two energies is a normal double: its record is the record of a
-level of the first. For gammatone_spectrogram and gfcc the record of 13
-filters at 44100 Hz states a count below the typical one, and the first
+level of the first. For log_filterbank_energies through a gammatone
+filterbank and for gfcc the record of 13 filters at 44100 Hz states a count below the typical one, and the first
 spectrum states a threshold: every filter passes its power, five of them
 less than the floor. So does that spectrum at 2 to the power -950, the least
 power of two at which each of the thirteen energies is a normal double. For
@@ -245,45 +246,48 @@ SERIES = {
         0,
     ),
 }
-# The name of each record: its series, and the transform size, sample rate,
-# style, lowest and highest frequency and count of filters of its filterbank
+# What the name of a record of filterbank_energies and of
+# log_filterbank_energies starts with, for each filterbank: the two features
+# have records of the same filterbanks and series, whose names end alike
+MEL_NAME = "filterbank_energies_of_mel_filters"
+GAMMATONE_NAME = "filterbank_energies_of_gammatone_filters"
+MEL_LOG_NAME = f"log_{MEL_NAME}"
+GAMMATONE_LOG_NAME = f"log_{GAMMATONE_NAME}"
+# The name of each record of log_filterbank_energies through a mel
+# filterbank: its series, and the transform size, sample rate, style, lowest
+# and highest frequency and count of filters of its filterbank
 RECORDS = {
-    "mel_spectrogram_of_equal_gain_at_44100_hz": (POWERS, 64, 44100, 0, 20, 20000, 13),
-    "mel_spectrogram_of_equal_area_at_44100_hz": (POWERS, 64, 44100, 1, 20, 20000, 13),
-    "mel_spectrogram_of_six_filters_at_16000_hz": (POWERS, 64, 16000, 1, 0, 8000, 6),
-    "mel_spectrogram_of_two_filters_from_300_hz_at_16000_hz": (POWERS, 64, 16000, 0, 300, 8000, 2),
+    f"{MEL_LOG_NAME}_of_equal_gain_at_44100_hz": (POWERS, 64, 44100, 0, 20, 20000, 13),
+    f"{MEL_LOG_NAME}_of_equal_area_at_44100_hz": (POWERS, 64, 44100, 1, 20, 20000, 13),
+    f"{MEL_LOG_NAME}_of_six_filters_at_16000_hz": (POWERS, 64, 16000, 1, 0, 8000, 6),
+    f"{MEL_LOG_NAME}_of_two_filters_from_300_hz_at_16000_hz": (POWERS, 64, 16000, 0, 300, 8000, 2),
 }
-# The name of each record of gammatone_spectrogram: its series, and the
-# transform size, sample rate, lowest and highest frequency and count of
-# filters of its filterbank
+# The name of each record of log_filterbank_energies through a gammatone
+# filterbank: its series, and the transform size, sample rate, lowest and
+# highest frequency and count of filters of its filterbank
 GAMMATONES = {
-    "gammatone_spectrogram_at_44100_hz": (POWERS, 64, 44100, 20, 20000, 13),
-    "gammatone_spectrogram_of_six_filters_at_16000_hz": (POWERS, 64, 16000, 0, 8000, 6),
-    "gammatone_spectrogram_of_two_filters_from_300_hz_at_16000_hz": (POWERS, 64, 16000, 300, 8000, 2),
+    f"{GAMMATONE_LOG_NAME}_at_44100_hz": (POWERS, 64, 44100, 20, 20000, 13),
+    f"{GAMMATONE_LOG_NAME}_of_six_filters_at_16000_hz": (POWERS, 64, 16000, 0, 8000, 6),
+    f"{GAMMATONE_LOG_NAME}_of_two_filters_from_300_hz_at_16000_hz": (POWERS, 64, 16000, 300, 8000, 2),
 }
-# The records of gfcc, as those of gammatone_spectrogram
+# The records of gfcc, as those of GAMMATONES
 GAMMATONE_CEPSTRA = {
     "gfcc_at_44100_hz": (POWERS, 64, 44100, 20, 20000, 13),
     "gfcc_of_six_filters_at_16000_hz": (POWERS, 64, 16000, 0, 8000, 6),
     "gfcc_of_two_filters_from_300_hz_at_16000_hz": (POWERS, 64, 16000, 300, 8000, 2),
 }
-# The records of mfcc, as those of mel_spectrogram
+# The records of mfcc, as those of RECORDS
 CEPSTRA = {
     "mfcc_of_equal_gain_at_44100_hz": (POWERS, 64, 44100, 0, 20, 20000, 13),
     "mfcc_of_six_filters_at_16000_hz": (POWERS, 64, 16000, 1, 0, 8000, 6),
     "mfcc_of_two_filters_from_300_hz_at_16000_hz": (POWERS, 64, 16000, 0, 300, 8000, 2),
 }
-# What the name of a record of filterbank_energies starts with, for each
-# filterbank: a record has the filterbank and the series of a record of
-# mel_spectrogram or of gammatone_spectrogram, and the rest of its name
-MEL_NAME = "filterbank_energies_of_mel_filters"
-GAMMATONE_NAME = "filterbank_energies_of_gammatone_filters"
 # What a record in RECORDS, CEPSTRA, GAMMATONES, GAMMATONE_CEPSTRA, SUBBANDS or
 # ENTROPIES varies from the record of its feature that varies nothing
 VARIES = {
-    "mel_spectrogram_of_equal_gain_at_44100_hz": "count_small",
+    f"{MEL_LOG_NAME}_of_equal_gain_at_44100_hz": "count_small",
     "mfcc_of_equal_gain_at_44100_hz": "count_small",
-    "gammatone_spectrogram_at_44100_hz": "count_small",
+    f"{GAMMATONE_LOG_NAME}_at_44100_hz": "count_small",
     "gfcc_at_44100_hz": "count_small",
     "spectral_subband_centroids_of_equal_gain_at_44100_hz": "count_small",
     "mmbses_of_equal_gain_at_44100_hz": "count_small",
@@ -291,8 +295,8 @@ VARIES = {
 # The style, the lowest and the highest frequency and the count of filters
 # that xtract_init_mel_filterbank takes by default
 DEFAULT = (0, 20, 20000, 13)
-# The series of lean_series.py that mel_spectrogram and mfcc have a record
-# at with the default filterbank, as the bins of a transform of twice their
+# The series of lean_series.py that log_filterbank_energies and mfcc have a
+# record at with the default mel filterbank, as the bins of a transform of twice their
 # count at this sample rate, and what each record varies
 SIZED_RATE = 44100
 # What the name of a table of cosines of these records starts with
@@ -307,7 +311,7 @@ LEVELS = {
 }
 # The lowest and the highest frequency and the count of filters that
 # xtract_init_gammatone_filterbank takes by default, the series of
-# lean_series.py that gammatone_spectrogram and gfcc have a record at with
+# lean_series.py that log_filterbank_energies and gfcc have a record at with
 # that filterbank, as GRID has them, and what the name of a table of cosines
 # of those records starts with
 GAMMATONE_DEFAULT = (20, 20000, 13)
@@ -328,19 +332,19 @@ CENTROID_LEVELS = {
     SPECTRUM_UP: (SPECTRUM, Fraction(2**SCALE), "amplitudes_times", "level_up"),
     SPECTRUM_DOWN: (SPECTRUM, Fraction(1, 2**SCALE), "amplitudes_over", "level_down"),
 }
-# The series of lean_series.py that mel_spectrogram and mfcc have a record
-# at with a filterbank of this style, lowest and highest frequency and count
+# The series of lean_series.py that log_filterbank_energies and mfcc have a
+# record at with a mel filterbank of this style, lowest and highest frequency and count
 # of filters, which the name of each record ends with
 SIZED = (POSITIVE, LARGE)
 SIZED_FILTERS = (0, 20, 20000, 40)
 SIZED_NAME = "through_40_filters"
-# The records of spectral_subband_centroids, as those of mel_spectrogram
+# The records of spectral_subband_centroids, as those of RECORDS
 SUBBANDS = {
     "spectral_subband_centroids_of_equal_gain_at_44100_hz": (BINS_AT_44100, 64, 44100, 0, 20, 20000, 13),
     "spectral_subband_centroids_of_six_filters_at_16000_hz": (BINS_AT_16000, 64, 16000, 1, 0, 8000, 6),
     "spectral_subband_centroids_of_two_filters_from_300_hz_at_16000_hz": (BINS_AT_16000, 64, 16000, 0, 300, 8000, 2),
 }
-# The records of mmbses, as those of mel_spectrogram
+# The records of mmbses, as those of RECORDS
 ENTROPIES = {
     "mmbses_of_equal_gain_at_44100_hz": (COMPLEX, 64, 44100, 0, 20, 20000, 13),
     "mmbses_of_six_filters_at_16000_hz": (COMPLEX, 64, 16000, 1, 0, 8000, 6),
@@ -594,14 +598,14 @@ def mel_energies(out, written, series, xs, size, rate, style, low, high, count):
 
     def log_energy(n):
         return (
-            f"Fixed ((melSpectrogram {filterbank}\n"
+            f"Fixed ((logEnergies (melFilterbank {filterbank})\n"
             f"      ({series}.map (↑) : List ℝ)).getD {n} 0)\n    (log_{name}.getD {n} (0, 0))"
         )
 
     for n in range(count):
         out.blocks.append(
             f"theorem log_{name}_{n} :\n    {log_energy(n)} :=\n"
-            f"  melSpectrogram_fixed_at (bounds := {name}) rfl {name}_fixed {DECIDE} {DECIDE}\n"
+            f"  melLogEnergies_fixed_at (bounds := {name}) rfl {name}_fixed {DECIDE} {DECIDE}\n"
         )
     out.blocks.append(every(f"log_{name}", count, log_energy))
     written[key] = name, logs
@@ -1068,14 +1072,14 @@ def gammatone_parts(out, written, series, xs, size, rate, low, high, count):
 
     def log_energy(n):
         return (
-            f"Fixed ((gammatoneSpectrogram {filterbank}\n"
+            f"Fixed ((logEnergies (gammatoneFilterbank {filterbank})\n"
             f"      ({series}.map (↑) : List ℝ)).getD {n} 0)\n    (log_{name}.getD {n} (0, 0))"
         )
 
     for n in range(count):
         out.blocks.append(
             f"theorem log_{name}_{n} :\n    {log_energy(n)} :=\n"
-            f"  gammatoneSpectrogram_fixed_at (bounds := {name}) rfl {name}_fixed {DECIDE} {DECIDE}\n"
+            f"  gammatoneLogEnergies_fixed_at (bounds := {name}) rfl {name}_fixed {DECIDE} {DECIDE}\n"
         )
     out.blocks.append(every(f"log_{name}", count, log_energy))
     bounds = [rational(log) for log in logs]
@@ -1152,7 +1156,7 @@ def mel_level_parts(out, written, xs, of, of_xs, level, size, rate, style, low, 
     return energies, shift, moved, bounds, library
 
 
-def mel_spectrogram_level_record(out, written, series, xs, of, of_xs, level, rewriting, *filterbank):
+def mel_log_energies_level_record(out, written, series, xs, of, of_xs, level, rewriting, *filterbank):
     """Adds the record of the log energies of a series that is the series
     `of` times a level, through the mel filterbank, by the law of the
     level."""
@@ -1168,15 +1172,16 @@ def mel_spectrogram_level_record(out, written, series, xs, of, of_xs, level, rew
         f"from the exact values, through {MEL}"
     )
     theorem = (
-        f"EachWithin (melSpectrogram {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}\n"
+        f"EachWithin (logEnergies (melFilterbank {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count})\n"
         f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} := by\n"
         f"  rw [{rewriting}]\n"
-        f"  exact melSpectrogram_within_at_level (bounds := {energies}) (ls := log_{energies})\n"
+        f"  exact melLogEnergies_within_at_level (bounds := {energies}) (ls := log_{energies})\n"
         f"    (shift := ({shift[0]}, {shift[1]})) rfl\n    {energies}_fixed rfl\n"
         f"    log_{energies}_fixed\n    {DECIDE}"
     )
     arguments = arguments_of(size, rate, style, low, high, count)
-    out.add("mel_spectrogram", series, theorem, expected, True, arguments, roundings, reason, False)
+    name = f"{MEL_LOG_NAME}_{series}"
+    out.add("log_filterbank_energies", series, theorem, expected, True, arguments, roundings, reason, False, name)
 
 
 def mfcc_level_record(out, written, series, xs, of, of_xs, level, rewriting, *filterbank, tables="mfcc"):
@@ -1211,7 +1216,7 @@ def mfcc_level_record(out, written, series, xs, of, of_xs, level, rewriting, *fi
     out.add("mfcc", series, theorem, expected, True, arguments, roundings, reason, False)
 
 
-def mel_spectrogram_record(out, written, name, series, xs, size, rate, style, low, high, count):
+def mel_log_energies_record(out, written, name, series, xs, size, rate, style, low, high, count):
     """Adds the record of the log energies of the series through the mel
     filterbank."""
     rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
@@ -1223,12 +1228,13 @@ def mel_spectrogram_record(out, written, name, series, xs, size, rate, style, lo
         f"from the exact values, through {MEL}"
     )
     theorem = (
-        f"EachWithin (melSpectrogram {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count}\n"
+        f"EachWithin (logEnergies (melFilterbank {size} {cast(rate)} {style} {cast(low)} {cast(high)} {count})\n"
         f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
-        f"  melSpectrogram_within (ls := log_{energies}) rfl\n    log_{energies}_fixed\n    {DECIDE}"
+        f"  melLogEnergies_within (ls := log_{energies}) rfl\n    log_{energies}_fixed\n    {DECIDE}"
     )
     arguments = arguments_of(size, rate, style, low, high, count)
-    out.add("mel_spectrogram", series, theorem, expected, True, arguments, roundings, reason, False, name)
+    name = name or f"{MEL_LOG_NAME}_{series}"
+    out.add("log_filterbank_energies", series, theorem, expected, True, arguments, roundings, reason, False, name)
 
 
 def mfcc_record(out, written, name, series, xs, size, rate, style, low, high, count, tables="mfcc"):
@@ -1256,7 +1262,7 @@ def mfcc_record(out, written, name, series, xs, size, rate, style, low, high, co
     out.add("mfcc", series, theorem, expected, True, arguments, roundings, reason, False, name)
 
 
-def gammatone_spectrogram_record(out, written, name, series, xs, size, rate, low, high, count):
+def gammatone_log_energies_record(out, written, name, series, xs, size, rate, low, high, count):
     """Adds the record of the log energies of the series through the
     gammatone filterbank."""
     rate, low, high = Fraction(rate), Fraction(low), Fraction(high)
@@ -1268,12 +1274,13 @@ def gammatone_spectrogram_record(out, written, name, series, xs, size, rate, low
         f"from the exact values, through {GAMMATONE}"
     )
     theorem = (
-        f"EachWithin (gammatoneSpectrogram {size} {cast(rate)} {cast(low)} {cast(high)} {count}\n"
+        f"EachWithin (logEnergies (gammatoneFilterbank {size} {cast(rate)} {cast(low)} {cast(high)} {count})\n"
         f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
-        f"  gammatoneSpectrogram_within (ls := log_{energies}) rfl\n    log_{energies}_fixed\n    {DECIDE}"
+        f"  gammatoneLogEnergies_within (ls := log_{energies}) rfl\n    log_{energies}_fixed\n    {DECIDE}"
     )
     arguments = gammatone_arguments(size, rate, low, high, count)
-    out.add("gammatone_spectrogram", series, theorem, expected, True, arguments, roundings, reason, False, name)
+    name = name or f"{GAMMATONE_LOG_NAME}_{series}"
+    out.add("log_filterbank_energies", series, theorem, expected, True, arguments, roundings, reason, False, name)
 
 
 def gfcc_record(out, written, name, series, xs, size, rate, low, high, count, tables="mfcc"):
@@ -1383,7 +1390,7 @@ def gammatone_level_parts(out, written, xs, of, of_xs, level, size, rate, low, h
     return energies, shift, moved, bounds, library
 
 
-def gammatone_spectrogram_level_record(out, written, series, xs, of, of_xs, level, rewriting, *filterbank):
+def gammatone_log_energies_level_record(out, written, series, xs, of, of_xs, level, rewriting, *filterbank):
     """Adds the record of the log energies of a series that is the series
     `of` times a level, through the gammatone filterbank, by the law of the
     level."""
@@ -1399,15 +1406,16 @@ def gammatone_spectrogram_level_record(out, written, series, xs, of, of_xs, leve
         f"from the exact values, through {GAMMATONE}"
     )
     theorem = (
-        f"EachWithin (gammatoneSpectrogram {size} {cast(rate)} {cast(low)} {cast(high)} {count}\n"
+        f"EachWithin (logEnergies (gammatoneFilterbank {size} {cast(rate)} {cast(low)} {cast(high)} {count})\n"
         f"      ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} := by\n"
         f"  rw [{rewriting}]\n"
-        f"  exact gammatoneSpectrogram_within_at_level (bounds := {energies}) (ls := log_{energies})\n"
+        f"  exact gammatoneLogEnergies_within_at_level (bounds := {energies}) (ls := log_{energies})\n"
         f"    (shift := ({shift[0]}, {shift[1]})) rfl\n    {energies}_fixed rfl\n"
         f"    log_{energies}_fixed\n    {DECIDE}"
     )
     arguments = gammatone_arguments(size, rate, low, high, count)
-    out.add("gammatone_spectrogram", series, theorem, expected, True, arguments, roundings, reason, False)
+    name = f"{GAMMATONE_LOG_NAME}_{series}"
+    out.add("log_filterbank_energies", series, theorem, expected, True, arguments, roundings, reason, False, name)
 
 
 def gfcc_level_record(out, written, series, xs, of, of_xs, level, rewriting, *filterbank, tables="mfcc"):
@@ -1597,8 +1605,8 @@ def main():
 
     for name, (series, *filterbank) in RECORDS.items():
         with out.varying(VARIES.get(name)):
-            mel_spectrogram_record(out, written, name, series, stored[series], *filterbank)
-            energies_name = name.replace("mel_spectrogram", MEL_NAME)
+            mel_log_energies_record(out, written, name, series, stored[series], *filterbank)
+            energies_name = name.replace(MEL_LOG_NAME, MEL_NAME)
             mel_energies_record(out, written, energies_name, series, stored[series], *filterbank)
 
     for name, (series, *filterbank) in CEPSTRA.items():
@@ -1617,9 +1625,9 @@ def main():
     assert len(passing) == 2
     assert min(passing) * LEAST_LEVEL >= Fraction(1, 2**1022) > min(passing) * LEAST_LEVEL / 2
     with out.varying("threshold"):
-        mel_spectrogram_record(out, written, None, ONE_POWER, stored[ONE_POWER], *filterbank)
+        mel_log_energies_record(out, written, None, ONE_POWER, stored[ONE_POWER], *filterbank)
         mfcc_record(out, written, None, ONE_POWER, stored[ONE_POWER], *filterbank)
-        mel_spectrogram_level_record(out, written, LEAST_POWER, *least, *filterbank)
+        mel_log_energies_level_record(out, written, LEAST_POWER, *least, *filterbank)
         mfcc_level_record(out, written, LEAST_POWER, *least, *filterbank)
 
     sized = Certificates()
@@ -1628,7 +1636,7 @@ def main():
         xs = sized.shared(series, *SHARED[series])
         filterbank = (2 * len(xs), SIZED_RATE, *DEFAULT)
         with sized.varying(varies):
-            mel_spectrogram_record(sized, sized_written, None, series, xs, *filterbank)
+            mel_log_energies_record(sized, sized_written, None, series, xs, *filterbank)
             mel_energies_record(sized, sized_written, None, series, xs, *filterbank)
             mfcc_record(sized, sized_written, None, series, xs, *filterbank, tables=SIZED_TABLES)
     # No mel filter passes the one bin of a transform of 2 points, at 0 Hz
@@ -1639,7 +1647,7 @@ def main():
         xs, of_xs = sized.shared(series, *SHARED[series]), sized.shared(of, *SHARED[of])
         filterbank = (2 * len(xs), SIZED_RATE, *DEFAULT)
         with sized.varying(varies):
-            mel_spectrogram_level_record(sized, sized_written, series, xs, of, of_xs, level, rewriting, *filterbank)
+            mel_log_energies_level_record(sized, sized_written, series, xs, of, of_xs, level, rewriting, *filterbank)
             mel_energies_record(sized, sized_written, None, series, xs, *filterbank, of=(of, of_xs, level))
             mfcc_level_record(
                 sized, sized_written, series, xs, of, of_xs, level, rewriting, *filterbank, tables=SIZED_TABLES
@@ -1647,14 +1655,14 @@ def main():
     for series in SIZED:
         xs = sized.shared(series, *SHARED[series])
         filterbank = (2 * len(xs), SIZED_RATE, *SIZED_FILTERS)
-        mel_spectrogram_record(sized, sized_written, f"mel_spectrogram_{series}_{SIZED_NAME}", series, xs, *filterbank)
+        mel_log_energies_record(sized, sized_written, f"{MEL_LOG_NAME}_{series}_{SIZED_NAME}", series, xs, *filterbank)
         mel_energies_record(sized, sized_written, f"{MEL_NAME}_{series}_{SIZED_NAME}", series, xs, *filterbank)
         mfcc_record(
             sized, sized_written, f"mfcc_{series}_{SIZED_NAME}", series, xs, *filterbank, tables=SIZED_TABLES
         )
     sized.store(
-        "mel_spectrogram",
-        "MelSpectrogram",
+        "mel_filterbank",
+        "MelFilterbank",
         ["Filterbank"],
         "the energies, the log energies and the cepstral coefficients of the mel filterbank at each count of bins "
         "and at each level",
@@ -1767,8 +1775,8 @@ def main():
 
     for name, (series, *filterbank) in GAMMATONES.items():
         with out.varying(VARIES.get(name)):
-            gammatone_spectrogram_record(out, written, name, series, stored[series], *filterbank)
-            energies_name = name.replace("gammatone_spectrogram", GAMMATONE_NAME)
+            gammatone_log_energies_record(out, written, name, series, stored[series], *filterbank)
+            energies_name = name.replace(GAMMATONE_LOG_NAME, GAMMATONE_NAME)
             gammatone_energies_record(out, written, energies_name, series, stored[series], *filterbank)
 
     for name, (series, *filterbank) in GAMMATONE_CEPSTRA.items():
@@ -1794,9 +1802,9 @@ def main():
     assert sum(2**52 * gain < max(passing) for gain in passing) == 5
     assert min(passing) * LEAST_GAMMATONE_LEVEL >= Fraction(1, 2**1022) > min(passing) * LEAST_GAMMATONE_LEVEL / 2
     with out.varying("threshold"):
-        gammatone_spectrogram_record(out, written, None, ONE_POWER, stored[ONE_POWER], *filterbank)
+        gammatone_log_energies_record(out, written, None, ONE_POWER, stored[ONE_POWER], *filterbank)
         gfcc_record(out, written, None, ONE_POWER, stored[ONE_POWER], *filterbank)
-        gammatone_spectrogram_level_record(out, written, LEAST_GAMMATONE_POWER, *least, *filterbank)
+        gammatone_log_energies_level_record(out, written, LEAST_GAMMATONE_POWER, *least, *filterbank)
         gfcc_level_record(out, written, LEAST_GAMMATONE_POWER, *least, *filterbank)
 
     sized = Certificates()
@@ -1805,14 +1813,14 @@ def main():
         xs = sized.shared(series, *SHARED[series])
         filterbank = (2 * len(xs), SIZED_RATE, *GAMMATONE_DEFAULT)
         with sized.varying(varies):
-            gammatone_spectrogram_record(sized, sized_written, None, series, xs, *filterbank)
+            gammatone_log_energies_record(sized, sized_written, None, series, xs, *filterbank)
             gammatone_energies_record(sized, sized_written, None, series, xs, *filterbank)
             gfcc_record(sized, sized_written, None, series, xs, *filterbank, tables=GAMMATONE_TABLES)
     for series, (of, level, rewriting, varies) in LEVELS.items():
         xs, of_xs = sized.shared(series, *SHARED[series]), sized.shared(of, *SHARED[of])
         filterbank = (2 * len(xs), SIZED_RATE, *GAMMATONE_DEFAULT)
         with sized.varying(varies):
-            gammatone_spectrogram_level_record(
+            gammatone_log_energies_level_record(
                 sized, sized_written, series, xs, of, of_xs, level, rewriting, *filterbank
             )
             gammatone_energies_record(sized, sized_written, None, series, xs, *filterbank, of=(of, of_xs, level))
@@ -1820,8 +1828,8 @@ def main():
                 sized, sized_written, series, xs, of, of_xs, level, rewriting, *filterbank, tables=GAMMATONE_TABLES
             )
     sized.store(
-        "gammatone_spectrogram",
-        "GammatoneSpectrogram",
+        "gammatone_filterbank",
+        "GammatoneFilterbank",
         ["Filterbank"],
         "the energies, the log energies and the cepstral coefficients of the gammatone filterbank at each count of "
         "bins and at each level",

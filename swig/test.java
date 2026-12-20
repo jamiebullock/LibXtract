@@ -79,7 +79,7 @@ public class test {
 
         SWIGTYPE_p_xtract_filterbank_ filterbank = xtract.xtract_init_filterbank(8, 1, gains.cast());
         doubleArray energy = new doubleArray(1);
-        xtract.xtract_mel_spectrogram(null, coefficients.cast(), 4,
+        xtract.xtract_log_filterbank_energies(null, coefficients.cast(), 4,
                 xtract.filterbank_to_voidp(filterbank), energy.cast());
         xtract.xtract_free_filterbank(filterbank);
 
