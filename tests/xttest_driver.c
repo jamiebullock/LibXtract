@@ -101,8 +101,18 @@ static int is_usable(int rv)
     return rv != XTRACT_ARGUMENT_ERROR && rv != XTRACT_BAD_STATE;
 }
 
-static int prepare(xttest_call *call, int feature, const xttest_source *source, const xttest_data *given_data,
-                   const xtract_provider_t *as);
+/* What came of making a call from a series: the call, or nothing. A longer
+ * series can give the call only where a builder built no object from the
+ * shorter one */
+typedef enum driver_outcome_
+{
+    DRIVER_NOTHING,
+    DRIVER_NO_OBJECT,
+    DRIVER_MADE
+} driver_outcome;
+
+static driver_outcome prepare(xttest_call *call, int feature, const xttest_source *source, const xttest_data *given_data,
+                              const xtract_provider_t *as);
 
 /* argv is an array of doubles or an array of ptrdiff_t */
 static void set_value(const xtract_argument_descriptor_t *argument, double *doubles, ptrdiff_t *ints, int i, double value)
@@ -168,18 +178,19 @@ static double property_of(const xttest_data *data, xtract_property_t property)
 /* The quantity a provider gives: a part of the result of its feature, with
  * the properties of the data the feature was given unless a setting of the
  * feature is one of them */
-static int provide(const xtract_provider_t *provider, const xttest_source *source, xttest_data *out)
+static driver_outcome provide(const xtract_provider_t *provider, const xttest_source *source, xttest_data *out)
 {
     const xtract_function_descriptor_t *d = xtract_descriptor(provider->feature);
     xttest_call call;
+    const driver_outcome made = prepare(&call, provider->feature, source, NULL, provider);
     int i, first = 0, count;
 
-    if (!prepare(&call, provider->feature, source, NULL, provider))
-        return 0;
+    if (made != DRIVER_MADE)
+        return made;
     if (!is_usable(xttest_call_run(&call, source->ctx)))
     {
         xttest_call_free(&call);
-        return 0;
+        return DRIVER_NOTHING;
     }
     count = call.result_length;
     if (provider->part == XTRACT_PART_FIRST_HALF)
@@ -197,7 +208,7 @@ static int provide(const xtract_provider_t *provider, const xttest_source *sourc
     if (first < 0 || count < 1)
     {
         xttest_call_free(&call);
-        return 0;
+        return DRIVER_NOTHING;
     }
 
     *out = call.data;
@@ -205,7 +216,7 @@ static int provide(const xtract_provider_t *provider, const xttest_source *sourc
     if (out->values == NULL)
     {
         xttest_call_free(&call);
-        return 0;
+        return DRIVER_NOTHING;
     }
     memcpy(out->values, call.result + first, (size_t)count * sizeof(double));
     for (i = count; i < 2 * count + XTTEST_DRIVER_SLACK; i++)
@@ -218,31 +229,31 @@ static int provide(const xtract_provider_t *provider, const xttest_source *sourc
     }
     xttest_call_free(&call);
 
-    return 1;
+    return DRIVER_MADE;
 }
 
 /* The value of one argument, or of one parameter of a builder. of is the
  * data that the result the feature is being called for is to be of, or
  * NULL when the caller chose the data: a result argument of the caller's
  * choice of data is then a result of that data too */
-static int value_of(const xtract_argument_descriptor_t *argument, const xttest_data *data, const xttest_data *of,
-                    const xttest_source *source, double *value)
+static driver_outcome value_of(const xtract_argument_descriptor_t *argument, const xttest_data *data,
+                               const xttest_data *of, const xttest_source *source, double *value)
 {
     const xttest_data *subject = NULL;
 
     xttest_call call;
     xttest_data whole;
     double result = 0.0;
-    int usable;
+    driver_outcome made;
 
     switch (argument->kind)
     {
     case XTRACT_ARGUMENT_SETTING:
         *value = argument->default_value;
-        return 1;
+        return DRIVER_MADE;
     case XTRACT_ARGUMENT_PROPERTY:
         *value = property_of(data, argument->data_property);
-        return 1;
+        return DRIVER_MADE;
     case XTRACT_ARGUMENT_RESULT:
         if (argument->subject == XTRACT_SUBJECT_INPUT)
             subject = data;
@@ -250,26 +261,28 @@ static int value_of(const xtract_argument_descriptor_t *argument, const xttest_d
             subject = of;
         if (subject != NULL)
         {
-            if (!prepare(&call, argument->accepts->providers[0].feature, source, subject, NULL))
-                return 0;
+            made = prepare(&call, argument->accepts->providers[0].feature, source, subject, NULL);
+            if (made != DRIVER_MADE)
+                return made;
             call.result[0] = 0.0;
-            usable = is_usable(xttest_call_run(&call, source->ctx));
+            if (!is_usable(xttest_call_run(&call, source->ctx)))
+                made = DRIVER_NOTHING;
             result = call.result[0];
             xttest_call_free(&call);
         }
         else
         {
-            usable = provide(&argument->accepts->providers[0], source, &whole);
-            if (usable)
+            made = provide(&argument->accepts->providers[0], source, &whole);
+            if (made == DRIVER_MADE)
             {
                 result = whole.values[0];
                 free(whole.values);
             }
         }
         *value = result;
-        return usable;
+        return made;
     default:
-        return 0;
+        return DRIVER_NOTHING;
     }
 }
 
@@ -327,18 +340,20 @@ static int data_from_the_caller(const xtract_function_descriptor_t *d, const xtt
 /* The data of a feature: what its first quantity gives, twice over for a
  * feature that takes two successive frames, or a series of the caller's.
  * given, when it is not NULL, is the quantity to use in place of the first */
-static int data_for(const xtract_function_descriptor_t *d, const xttest_source *source, const xtract_quantity_t *given,
-                    xttest_data *data)
+static driver_outcome data_for(const xtract_function_descriptor_t *d, const xttest_source *source,
+                               const xtract_quantity_t *given, xttest_data *data)
 {
     const xtract_quantity_t *quantity = given;
+    driver_outcome made;
     int i;
 
     if (quantity == NULL && d->data.accept_count > 0)
         quantity = d->data.accepts[0];
     if (quantity == NULL)
-        return data_from_the_caller(d, source, data);
-    if (!provide(&quantity->providers[0], source, data))
-        return 0;
+        return data_from_the_caller(d, source, data) ? DRIVER_MADE : DRIVER_NOTHING;
+    made = provide(&quantity->providers[0], source, data);
+    if (made != DRIVER_MADE)
+        return made;
     if (d->data.frames == 2)
     {
         /* The frame before is the same frame at half the level */
@@ -347,15 +362,16 @@ static int data_for(const xtract_function_descriptor_t *d, const xttest_source *
         data->n *= 2;
     }
 
-    return 1;
+    return DRIVER_MADE;
 }
 
-static int prepare(xttest_call *call, int feature, const xttest_source *source, const xttest_data *given_data,
-                   const xtract_provider_t *as)
+static driver_outcome prepare(xttest_call *call, int feature, const xttest_source *source, const xttest_data *given_data,
+                              const xtract_provider_t *as)
 {
     const xtract_function_descriptor_t *d = xtract_descriptor(feature);
+    driver_outcome made = DRIVER_MADE;
     double value;
-    int i, ok = 1;
+    int i;
 
     memset(call, 0, sizeof(*call));
     call->feature = feature;
@@ -364,79 +380,87 @@ static int prepare(xttest_call *call, int feature, const xttest_source *source, 
         call->data = *given_data;
         call->data.values = (double *)malloc((size_t)(given_data->n + XTTEST_DRIVER_SLACK) * sizeof(double));
         if (call->data.values == NULL)
-            return 0;
+            return DRIVER_NOTHING;
         memcpy(call->data.values, given_data->values, (size_t)given_data->n * sizeof(double));
         for (i = 0; i < XTTEST_DRIVER_SLACK; i++)
             call->data.values[given_data->n + i] = 0.0;
     }
-    else if (!data_for(d, source, as != NULL ? as->given : NULL, &call->data))
-        return 0;
+    else
+    {
+        made = data_for(d, source, as != NULL ? as->given : NULL, &call->data);
+        if (made != DRIVER_MADE)
+            return made;
+    }
 
     if (d->argc > 0 && d->argv[0].kind == XTRACT_ARGUMENT_OBJECT)
     {
         call->builder = d->argv[0].builder;
-        ok = call->builder->argc <= XTTEST_DRIVER_PARAMETERS;
-        for (i = 0; ok && i < call->builder->argc; i++)
-            ok = value_of(&call->builder->argv[i], &call->data, given_data, source, &call->parameters[i]);
-        if (ok)
+        if (call->builder->argc > XTTEST_DRIVER_PARAMETERS)
+            made = DRIVER_NOTHING;
+        for (i = 0; made == DRIVER_MADE && i < call->builder->argc; i++)
+            made = value_of(&call->builder->argv[i], &call->data, given_data, source, &call->parameters[i]);
+        if (made == DRIVER_MADE)
+        {
             call->object = build_object(call->builder, call->parameters);
-        ok = ok && call->object != NULL;
+            if (call->object == NULL)
+                made = DRIVER_NO_OBJECT;
+        }
         call->argv = call->object;
     }
     else if (d->argc > 0)
     {
-        for (i = 0; ok && i < d->argc; i++)
+        for (i = 0; made == DRIVER_MADE && i < d->argc; i++)
         {
-            ok = value_of(&d->argv[i], &call->data, given_data, source, &value);
+            made = value_of(&d->argv[i], &call->data, given_data, source, &value);
             set_value(&d->argv[i], call->doubles, call->ints, i, value);
         }
         call->argv = d->argv[0].type == XTRACT_INT ? (const void *)call->ints : (const void *)call->doubles;
     }
 
-    if (ok)
+    if (made == DRIVER_MADE)
     {
         const ptrdiff_t result_length = xtract_result_length(feature, call->data.n, call->argv);
 
-        ok = result_length >= 1 && result_length <= INT_MAX;
+        if (result_length < 1 || result_length > INT_MAX)
+            made = DRIVER_NOTHING;
         call->result_length = (int)result_length;
     }
-    if (ok)
+    if (made == DRIVER_MADE)
     {
         call->result = (double *)calloc((size_t)(call->result_length + XTTEST_DRIVER_SLACK), sizeof(double));
-        ok = call->result != NULL;
+        if (call->result == NULL)
+            made = DRIVER_NOTHING;
     }
-    if (!ok)
+    if (made != DRIVER_MADE)
         xttest_call_free(call);
 
-    return ok;
+    return made;
 }
 
 int xttest_call_prepare(xttest_call *call, int feature, const xttest_source *source)
 {
-    return prepare(call, feature, source, NULL, NULL);
+    return prepare(call, feature, source, NULL, NULL) == DRIVER_MADE;
 }
 
 int xttest_call_prepare_given(xttest_call *call, int feature, const xttest_source *source, const xttest_data *data)
 {
-    return prepare(call, feature, source, data, NULL);
+    return prepare(call, feature, source, data, NULL) == DRIVER_MADE;
 }
 
 int xttest_call_reach(xttest_call *call, int feature, xtract_context *ctx, double scale)
 {
+    driver_outcome made = DRIVER_NO_OBJECT;
     xttest_source source;
 
     source.ctx = ctx;
     source.scale = scale;
     source.rotation = 0;
-    /* A feature may need more data than the shortest series has: a
-     * constant-Q kernel needs a transform long enough for its lowest band */
-    for (source.base = XTTEST_DRIVER_SHORTEST; source.base <= XTTEST_DRIVER_LIMIT; source.base *= 2)
-    {
-        if (xttest_call_prepare(call, feature, &source))
-            return 1;
-    }
+    /* A constant-Q kernel needs a transform long enough for its lowest
+     * band, and its builder builds nothing for a shorter one */
+    for (source.base = XTTEST_DRIVER_SHORTEST; made == DRIVER_NO_OBJECT && source.base <= XTTEST_DRIVER_LIMIT; source.base *= 2)
+        made = prepare(call, feature, &source, NULL, NULL);
 
-    return 0;
+    return made == DRIVER_MADE;
 }
 
 int xttest_call_run(const xttest_call *call, xtract_context *ctx)

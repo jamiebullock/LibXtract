@@ -73,9 +73,10 @@ int xttest_call_prepare(xttest_call *call, int feature, const xttest_source *sou
 int xttest_call_prepare_given(xttest_call *call, int feature, const xttest_source *source, const xttest_data *data);
 
 /* The same from a series of XTTEST_DRIVER_SHORTEST elements at a level of
- * scale, doubled until the call can be made from it, so the series can be
- * longer than the shortest the feature accepts. Returns 0 when no series up
- * to XTTEST_DRIVER_LIMIT elements will do */
+ * scale, doubled while a builder builds no object from it, so the series
+ * can be longer than the shortest the feature accepts. Returns 0 when the
+ * call cannot be made from a series that an object is built from, or when
+ * none is built from a series of up to XTTEST_DRIVER_LIMIT elements */
 int xttest_call_reach(xttest_call *call, int feature, xtract_context *ctx, double scale);
 
 /* Makes the call and returns what the feature returns */
