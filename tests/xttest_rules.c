@@ -701,14 +701,14 @@ UTEST(rules, every_rule_a_descriptor_states_reads_in_the_notation_with_the_value
 {
     xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
     xttest_call call;
-    int f, i;
+    int f, b, i;
 
     ASSERT_TRUE(ctx != NULL);
-    for (f = 0; f < XTRACT_FEATURES; f++)
+    for (f = 0, b = 0; f < XTRACT_FEATURES; xttest_next_call(&f, &b))
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(f);
 
-        ASSERT_TRUE_MSG(xttest_call_reach(&call, f, ctx, 1.0), d->name);
+        ASSERT_TRUE_MSG(xttest_call_reach(&call, f, b, ctx, 1.0), d->name);
         ASSERT_TRUE_MSG(rule_agrees(d, &call), d->name);
 
         /* Each argument at its least, one and two above, its greatest, and for a
@@ -830,10 +830,10 @@ UTEST(rules, a_feature_refuses_exactly_the_arguments_its_relation_refuses)
 {
     xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
     xttest_call call;
-    int f, related = 0, refused = 0;
+    int f, b, related = 0, refused = 0;
 
     ASSERT_TRUE(ctx != NULL);
-    for (f = 0; f < XTRACT_FEATURES; f++)
+    for (f = 0, b = 0; f < XTRACT_FEATURES; xttest_next_call(&f, &b))
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(f);
         double values[XTRACT_MAXARGS][4];
@@ -844,7 +844,7 @@ UTEST(rules, a_feature_refuses_exactly_the_arguments_its_relation_refuses)
         if (d->relation == NULL)
             continue;
         related++;
-        ASSERT_TRUE_MSG(xttest_call_reach(&call, f, ctx, 1.0), d->name);
+        ASSERT_TRUE_MSG(xttest_call_reach(&call, f, b, ctx, 1.0), d->name);
         ASSERT_EQ_MSG(xtract_arguments_are_accepted(f, call.argv), 1, d->name);
         ASSERT_EQ_MSG(xtract_arguments_are_accepted(f, NULL), 0, d->name);
         for (i = 0; i < d->argc; i++)
@@ -905,17 +905,17 @@ UTEST(rules, an_argument_outside_its_range_is_refused_with_the_result_the_return
     const double untouched = -12345.5;
     xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
     xttest_call call;
-    int f, refused = 0;
+    int f, b, refused = 0;
 
     ASSERT_TRUE(ctx != NULL);
-    for (f = 0; f < XTRACT_FEATURES; f++)
+    for (f = 0, b = 0; f < XTRACT_FEATURES; xttest_next_call(&f, &b))
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(f);
         int i;
 
         if (d->argc == 0 || d->argv[0].kind == XTRACT_ARGUMENT_OBJECT)
             continue;
-        ASSERT_TRUE_MSG(xttest_call_reach(&call, f, ctx, 1.0), d->name);
+        ASSERT_TRUE_MSG(xttest_call_reach(&call, f, b, ctx, 1.0), d->name);
         for (i = 0; i < d->argc; i++)
         {
             const double value = d->argv[i].type == XTRACT_INT ? (double)call.ints[i] : call.doubles[i];
@@ -964,10 +964,10 @@ UTEST(rules, a_builder_builds_exactly_where_its_relation_holds)
     const xtract_builder_descriptor_t *seen[XTRACT_FEATURES];
     xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
     xttest_call call;
-    int f, k, count = 0;
+    int f, b, k, count = 0;
 
     ASSERT_TRUE(ctx != NULL);
-    for (f = 0; f < XTRACT_FEATURES; f++)
+    for (f = 0, b = 0; f < XTRACT_FEATURES; xttest_next_call(&f, &b))
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(f);
         const xtract_builder_descriptor_t *builder;
@@ -976,15 +976,15 @@ UTEST(rules, a_builder_builds_exactly_where_its_relation_holds)
         int at[XTTEST_DRIVER_PARAMETERS] = {0};
         int i, is_new = 1, refused = 0, built = 0;
 
-        if (d->argc == 0 || d->argv[0].kind != XTRACT_ARGUMENT_OBJECT || d->argv[0].builder->relation == NULL)
+        if (d->argc == 0 || d->argv[0].kind != XTRACT_ARGUMENT_OBJECT || d->argv[0].builders[b]->relation == NULL)
             continue;
-        builder = d->argv[0].builder;
+        builder = d->argv[0].builders[b];
         for (k = 0; k < count; k++)
             is_new = is_new && seen[k] != builder;
         if (!is_new)
             continue;
         seen[count++] = builder;
-        ASSERT_TRUE_MSG(xttest_call_reach(&call, f, ctx, 1.0), builder->name);
+        ASSERT_TRUE_MSG(xttest_call_reach(&call, f, b, ctx, 1.0), builder->name);
         for (i = 0; i < builder->argc; i++)
         {
             const xtract_argument_descriptor_t *parameter = &builder->argv[i];
@@ -1029,8 +1029,8 @@ UTEST(rules, a_filterbank_needs_its_highest_frequency_above_its_lowest)
      * 100 Hz */
     double mfcc[6] = {64.0, 44100.0, XTRACT_EQUAL_GAIN, 100.0, 100.0, 13.0};
     double gfcc[5] = {64.0, 44100.0, 100.0, 100.0, 13.0};
-    const xtract_builder_descriptor_t *mel = xtract_descriptor(XTRACT_MFCC)->argv[0].builder;
-    const xtract_builder_descriptor_t *gammatone = xtract_descriptor(XTRACT_GFCC)->argv[0].builder;
+    const xtract_builder_descriptor_t *mel = xtract_descriptor(XTRACT_MFCC)->argv[0].builders[0];
+    const xtract_builder_descriptor_t *gammatone = xtract_descriptor(XTRACT_GFCC)->argv[0].builders[0];
     long long holds;
     void *object;
 
@@ -1060,16 +1060,16 @@ UTEST(rules, a_feature_with_no_result_for_a_series_of_zeros_sets_the_result_the_
     const double untouched = -12345.5;
     xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
     xttest_call call;
-    int f, n, no_result = 0;
+    int f, b, n, no_result = 0;
 
     ASSERT_TRUE(ctx != NULL);
-    for (f = 0; f < XTRACT_FEATURES; f++)
+    for (f = 0, b = 0; f < XTRACT_FEATURES; xttest_next_call(&f, &b))
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(f);
         const int is_spectral = !d->is_scalar && d->result.vector.format == XTRACT_SPECTRAL;
         int written;
 
-        if (!xttest_call_reach(&call, f, ctx, 0.0))
+        if (!xttest_call_reach(&call, f, b, ctx, 0.0))
             continue;
         written = d->is_scalar ? 1 : call.result_length;
         for (n = 0; n < call.result_length + XTTEST_DRIVER_SLACK; n++)

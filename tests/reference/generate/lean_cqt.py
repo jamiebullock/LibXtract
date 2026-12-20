@@ -337,12 +337,15 @@ def main():
         )
         arguments = {
             "kernel": {
-                "transform_size": SIZE,
-                "sample_rate": float(RATE),
-                "fmin": float(LOWEST),
-                "bins_per_octave": 1,
-                "n_bins": COUNT,
-                "threshold": float(threshold),
+                "built_by": "init_cqt",
+                "parameters": {
+                    "transform_size": SIZE,
+                    "sample_rate": float(RATE),
+                    "fmin": float(LOWEST),
+                    "bins_per_octave": 1,
+                    "n_bins": COUNT,
+                    "threshold": float(threshold),
+                },
             }
         }
         out.add("cqt", SPECTRUM, theorem, expected, True, arguments, roundings, reason, False, name)

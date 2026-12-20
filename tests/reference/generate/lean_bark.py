@@ -123,7 +123,7 @@ def record(out, series, xs, size, rate):
         [sum(band, Fraction(0)) for band in bands],
         roundings,
         reason,
-        {"band_limits": {"transform_size": size, "sample_rate": float(rate)}},
+        {"band_limits": {"built_by": "init_bark", "parameters": {"transform_size": size, "sample_rate": float(rate)}}},
     )
     return limits, halves
 

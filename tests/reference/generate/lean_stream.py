@@ -70,7 +70,7 @@ def last(out, series, stream, capacity, **form):
         results,
         0,
         "each element of the result is a value given or 0",
-        {"state": {"capacity": capacity}},
+        {"state": {"built_by": "last_n_state_new", "parameters": {"capacity": capacity}}},
         **form,
     )
 
@@ -94,7 +94,7 @@ def main():
                 f"last_n_{POSITIVE}",
                 level,
                 1,
-                {"state": {"capacity": CAPACITY}},
+                {"state": {"built_by": "last_n_state_new", "parameters": {"capacity": CAPACITY}}},
             )
     with out.varying("count_least"):
         last(out, ONE_VALUE, out.shared(ONE_VALUE, *SHARED[ONE_VALUE]), 1)

@@ -213,12 +213,12 @@ UTEST(context, every_feature_gives_back_all_the_scratch_it_takes)
     xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
     xttest_call call;
     double *all;
-    int f;
+    int f, b;
 
     ASSERT_TRUE(ctx != NULL);
-    for (f = 0; f < XTRACT_FEATURES; f++)
+    for (f = 0, b = 0; f < XTRACT_FEATURES; xttest_next_call(&f, &b))
     {
-        ASSERT_TRUE_MSG(xttest_call_reach(&call, f, ctx, 1.0), xtract_descriptor(f)->name);
+        ASSERT_TRUE_MSG(xttest_call_reach(&call, f, b, ctx, 1.0), xtract_descriptor(f)->name);
         xttest_call_run(&call, ctx);
         all = xtract_scratch_take(ctx, 1, capacity);
         ASSERT_TRUE_MSG(all != NULL, xtract_descriptor(f)->name);

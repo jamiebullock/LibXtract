@@ -156,6 +156,10 @@ def roundings_of(xs, cosines, exact, expected):
     return roundings, reason
 
 
+def with_table(length):
+    return {"table": {"built_by": "init_dct", "parameters": {"length": length}}}
+
+
 def main():
     out = Certificates()
     for series, (prefix, cycle, repeats) in SERIES.items():
@@ -176,7 +180,7 @@ def main():
             f"EachWithin (dct ({series}.map (↑) : List ℝ))\n    {pairs(expected, errors)} :=\n"
             f"  dct_within (count := {count}) rfl\n    {proof}\n    {DECIDE}"
         )
-        objects = [{"table": {"length": count}}] + ([None] if series == EIGHT else [])
+        objects = [with_table(count)] + ([None] if series == EIGHT else [])
         for arguments in objects:
             name = f"dct_{series}" if arguments else f"dct_without_a_table_{series}"
             with out.varying("count_small"):
@@ -201,7 +205,7 @@ def main():
                 stated,
                 roundings,
                 reason,
-                {"table": {"length": count}},
+                with_table(count),
                 None,
                 False,
                 series == POSITIVE_256,
@@ -212,7 +216,7 @@ def main():
         out.shared(series, *SHARED[series])
         with out.varying(varies):
             out.level(
-                "dct", series, dct(series), "dct_level", f"dct_{POSITIVE_256}", level, arguments={"table": {"length": 256}}
+                "dct", series, dct(series), "dct_level", f"dct_{POSITIVE_256}", level, arguments=with_table(256)
             )
     # The first coefficient of a constant series is the count times its value, and each other one is 0
     xs = out.shared(CONSTANT_256, *SHARED[CONSTANT_256])
@@ -229,7 +233,7 @@ def main():
             values,
             roundings,
             reason,
-            {"table": {"length": count}},
+            with_table(count),
         )
 
     out.store("dct", "Dct", ["Dct"], "the cosine transform")

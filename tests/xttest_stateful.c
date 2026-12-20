@@ -123,17 +123,17 @@ UTEST(helper, features_from_subframes_takes_every_feature_whose_result_fits_in_a
 {
     static const double untouched = 1234567.25;
     xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
-    int feature, i, taken = 0;
+    int feature, builder, i, taken = 0;
 
     ASSERT_TRUE(ctx != NULL);
-    for (feature = 0; feature < XTRACT_FEATURES; feature++)
+    for (feature = 0, builder = 0; feature < XTRACT_FEATURES; xttest_next_call(&feature, &builder))
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(feature);
         xttest_call call;
         double *frames, *result;
         int n;
 
-        ASSERT_TRUE_MSG(xttest_call_reach(&call, feature, ctx, 1.0), d->name);
+        ASSERT_TRUE_MSG(xttest_call_reach(&call, feature, builder, ctx, 1.0), d->name);
         n = call.data.n;
         if (n < 1)
         {
@@ -159,7 +159,7 @@ UTEST(helper, features_from_subframes_takes_every_feature_whose_result_fits_in_a
              * result is what the call gives, apart from a feature that
              * keeps the state of a stream, which the subframes move on */
             ASSERT_EQ_MSG(subframes_call(ctx, frames, 2 * n, feature, call.argv, result), XTRACT_SUCCESS, d->name);
-            if (d->argc == 0 || d->argv[0].kind != XTRACT_ARGUMENT_OBJECT || !d->argv[0].builder->is_per_stream)
+            if (call.builder == NULL || !call.builder->is_per_stream)
             {
                 ASSERT_EQ_MSG(xttest_call_run(&call, ctx), XTRACT_SUCCESS, d->name);
                 for (i = 0; i < call.result_length; i++)

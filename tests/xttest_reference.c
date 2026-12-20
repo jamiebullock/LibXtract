@@ -78,6 +78,43 @@ static int call_length(const xttest_reference_record *record)
     return series_length(record->series);
 }
 
+/* The builder of the record's object: the one of its argument's list that
+ * the record names. NULL when the record gives no object, or names a
+ * builder that the argument does not list */
+static const xtract_builder_descriptor_t *builder_of(const xttest_reference_record *record)
+{
+    const xtract_function_descriptor_t *descriptor = xtract_descriptor(record->feature);
+    int b;
+
+    for (b = 0; record->builder != NULL && b < descriptor->argv[0].builder_count; b++)
+    {
+        if (strcmp(descriptor->argv[0].builders[b]->name, record->builder) == 0)
+            return descriptor->argv[0].builders[b];
+    }
+    return NULL;
+}
+
+/* Whether the record is one of those of its feature for the builder at that
+ * place in the list of its object: it names that builder, or gives no
+ * object. Every record of a feature that takes no object is one for its
+ * builder 0 */
+static int is_built_by(const xttest_reference_record *record, const int builder)
+{
+    return record->builder == NULL || builder_of(record) == xtract_descriptor(record->feature)->argv[0].builders[builder];
+}
+
+/* For a message: the feature, and the builder at that place in the list of
+ * its object where it takes one */
+static void name_call(char *text, const size_t size, const int feature, const int builder)
+{
+    const xtract_function_descriptor_t *descriptor = xtract_descriptor(feature);
+
+    if (descriptor->argc > 0 && descriptor->argv[0].kind == XTRACT_ARGUMENT_OBJECT)
+        snprintf(text, size, "%s with an object from %s", descriptor->name, descriptor->argv[0].builders[builder]->name);
+    else
+        snprintf(text, size, "%s", descriptor->name);
+}
+
 /* Calls the feature on the data, once for each value when it reads one
  * value a call, and gives the status of the last call or of the first that
  * did not succeed */
@@ -120,13 +157,13 @@ void xttest_reference_check(const xttest_reference_source *source, int *utest_re
     {
         const xttest_reference_record *record = &source->records[r];
         const xtract_function_descriptor_t *descriptor = xtract_descriptor(record->feature);
-        const xtract_builder_descriptor_t *builder = record->parameters != NULL ? descriptor->argv[0].builder : NULL;
+        const xtract_builder_descriptor_t *builder = builder_of(record);
         const int n = call_length(record);
         const int expected_count = expected_length(record);
         double *data = record->series != NULL ? series_values(record->series) : NULL;
         double *expected = expected_values(record);
         void *object = builder != NULL ? builder->build(record->parameters) : NULL;
-        const void *argv = builder != NULL ? object : record->arguments;
+        const void *argv = record->builder != NULL ? object : record->arguments;
         double largest = 0.0;
         char call[192], element[320];
         ptrdiff_t length;
@@ -135,8 +172,8 @@ void xttest_reference_check(const xttest_reference_source *source, int *utest_re
         snprintf(call, sizeof call, "%s, record %d: %s of %s", source->id, r, descriptor->name, record->series != NULL ? record->series->name : "its arguments");
         EXPECT_TRUE_MSG(record->series == NULL || data != NULL, call);
         EXPECT_TRUE_MSG(expected != NULL, call);
-        EXPECT_TRUE_MSG(builder == NULL || object != NULL, call);
-        length = builder == NULL || object != NULL ? xtract_result_length(record->feature, n, argv) : -1;
+        EXPECT_TRUE_MSG(record->builder == NULL || object != NULL, call);
+        length = record->builder == NULL || object != NULL ? xtract_result_length(record->feature, n, argv) : -1;
         EXPECT_EQ_MSG(length, expected_count, call);
         if ((record->series == NULL || data != NULL) && expected != NULL && length == expected_count)
         {
@@ -455,10 +492,9 @@ static int settings_off_default(const xttest_reference_record *record, int *whic
  * record's arguments */
 static int is_least_count(const xttest_reference_record *record, const int n)
 {
-    const xtract_function_descriptor_t *descriptor = xtract_descriptor(record->feature);
-    const xtract_builder_descriptor_t *builder = record->parameters != NULL ? descriptor->argv[0].builder : NULL;
+    const xtract_builder_descriptor_t *builder = builder_of(record);
     void *object = builder != NULL ? builder->build(record->parameters) : NULL;
-    const void *argv = builder != NULL ? object : record->arguments;
+    const void *argv = record->builder != NULL ? object : record->arguments;
     int m, is_least = xtract_length_is_accepted(record->feature, n, argv);
 
     for (m = 0; m < n && is_least; m++)
@@ -599,8 +635,9 @@ static int varies_as_stated(const xttest_reference_record *record, const xttest_
     }
 }
 
-/* The record of the feature that states it varies nothing, or NULL */
-static const xttest_reference_record *base_record(const int feature)
+/* The record of the record's feature that states it varies nothing, with
+ * its object from the same builder where both records name one, or NULL */
+static const xttest_reference_record *base_record(const xttest_reference_record *record)
 {
     int s, r;
 
@@ -610,8 +647,12 @@ static const xttest_reference_record *base_record(const int feature)
 
         for (r = 0; r < source->record_count; r++)
         {
-            if (source->records[r].feature == feature && source->records[r].varies == XTTEST_VARIES_NOTHING)
-                return &source->records[r];
+            const xttest_reference_record *base = &source->records[r];
+
+            if (base->feature != record->feature || base->varies != XTTEST_VARIES_NOTHING)
+                continue;
+            if (record->builder == NULL || base->builder == NULL || strcmp(record->builder, base->builder) == 0)
+                return base;
         }
     }
     return NULL;
@@ -803,23 +844,25 @@ UTEST(reference, a_certified_feature_that_takes_data_has_its_coverage_or_an_exce
     }
 }
 
-UTEST(reference, no_feature_has_two_records_that_vary_nothing)
+UTEST(reference, no_feature_has_two_records_that_vary_nothing_for_one_builder)
 {
-    int count[XTRACT_FEATURES] = {0};
-    char where[96];
-    int s, r, f;
+    char name[128], where[192];
+    int s, r, f, b;
 
-    for (s = 0; s < xttest_reference_source_count; s++)
+    for (f = 0, b = 0; f < XTRACT_FEATURES; xttest_next_call(&f, &b))
     {
-        const xttest_reference_source *source = xttest_reference_sources[s];
+        int count = 0;
 
-        for (r = 0; r < source->record_count; r++)
-            count[source->records[r].feature] += source->records[r].varies == XTTEST_VARIES_NOTHING;
-    }
-    for (f = 0; f < XTRACT_FEATURES; f++)
-    {
-        snprintf(where, sizeof where, "%s has %d records that vary nothing", xtract_descriptor(f)->name, count[f]);
-        EXPECT_TRUE_MSG(count[f] <= 1, where);
+        for (s = 0; s < xttest_reference_source_count; s++)
+        {
+            const xttest_reference_source *source = xttest_reference_sources[s];
+
+            for (r = 0; r < source->record_count; r++)
+                count += source->records[r].feature == f && source->records[r].varies == XTTEST_VARIES_NOTHING && is_built_by(&source->records[r], b);
+        }
+        name_call(name, sizeof name, f, b);
+        snprintf(where, sizeof where, "%s has %d records that vary nothing", name, count);
+        EXPECT_TRUE_MSG(count <= 1, where);
     }
 }
 
@@ -840,17 +883,17 @@ UTEST(reference, every_record_varies_what_it_states)
                 continue;
             snprintf(where, sizeof where, "%s, record %d: %s states %s", source->id, r, xtract_descriptor(record->feature)->name, variation_names[record->varies]);
             EXPECT_TRUE_MSG(coverage[record->feature].required != 0, where);
-            EXPECT_TRUE_MSG(varies_as_stated(record, &coverage[record->feature], base_record(record->feature)), where);
+            EXPECT_TRUE_MSG(varies_as_stated(record, &coverage[record->feature], base_record(record)), where);
         }
     }
 }
 
-UTEST(reference, the_records_of_a_certified_feature_state_every_variation_its_coverage_requires)
+UTEST(reference, the_records_of_a_certified_feature_state_every_variation_its_coverage_requires_for_each_builder)
 {
-    char where[128];
-    int f, s, r, v;
+    char name[128], where[192];
+    int f, b, s, r, v;
 
-    for (f = 0; f < XTRACT_FEATURES; f++)
+    for (f = 0, b = 0; f < XTRACT_FEATURES; xttest_next_call(&f, &b))
     {
         unsigned stated = 0;
 
@@ -860,13 +903,14 @@ UTEST(reference, the_records_of_a_certified_feature_state_every_variation_its_co
 
             for (r = 0; r < source->record_count; r++)
             {
-                if (source->records[r].feature == f)
+                if (source->records[r].feature == f && is_built_by(&source->records[r], b))
                     stated |= 1u << source->records[r].varies;
             }
         }
+        name_call(name, sizeof name, f, b);
         for (v = 0; v < XTTEST_VARIATIONS; v++)
         {
-            snprintf(where, sizeof where, "%s has no record that states %s", xtract_descriptor(f)->name, variation_names[v]);
+            snprintf(where, sizeof where, "%s has no record that states %s", name, variation_names[v]);
             EXPECT_TRUE_MSG(!(coverage[f].required & (1u << v)) || (stated & (1u << v)), where);
         }
     }
@@ -954,9 +998,9 @@ UTEST(reference, the_records_of_a_certified_feature_vary_every_setting)
 
 #define XTTEST_BUILDER_PARAMETERS 8
 
-/* Whether a record of the feature builds its object with the parameter at
- * the value */
-static int has_record_built_at(const int feature, const int parameter, const double value)
+/* Whether a record of the feature builds its object with that builder and
+ * the parameter at the value */
+static int has_record_built_at(const int feature, const xtract_builder_descriptor_t *builder, const int parameter, const double value)
 {
     int s, r;
 
@@ -968,17 +1012,19 @@ static int has_record_built_at(const int feature, const int parameter, const dou
         {
             const xttest_reference_record *record = &source->records[r];
 
-            if (record->feature == feature && record->parameters != NULL && record->parameters[parameter] == value)
+            if (record->feature == feature && builder_of(record) == builder && record->parameters[parameter] == value)
                 return 1;
         }
     }
     return 0;
 }
 
-/* Whether a record of the feature builds its object with the parameter at a
- * value that is neither its least, its greatest nor its default */
-static int has_record_built_off_its_ends(const int feature, const int parameter, const xtract_argument_descriptor_t *descriptor)
+/* Whether a record of the feature builds its object with that builder and
+ * the parameter at a value that is neither its least, its greatest nor its
+ * default */
+static int has_record_built_off_its_ends(const int feature, const xtract_builder_descriptor_t *builder, const int parameter)
 {
+    const xtract_argument_descriptor_t *descriptor = &builder->argv[parameter];
     int s, r;
 
     for (s = 0; s < xttest_reference_source_count; s++)
@@ -990,7 +1036,7 @@ static int has_record_built_off_its_ends(const int feature, const int parameter,
             const xttest_reference_record *record = &source->records[r];
             double value;
 
-            if (record->feature != feature || record->parameters == NULL)
+            if (record->feature != feature || builder_of(record) != builder)
                 continue;
             value = record->parameters[parameter];
             if (value != descriptor->min && value != descriptor->max && value != descriptor->default_value)
@@ -1019,7 +1065,7 @@ static int builds_at(const int feature, const xtract_builder_descriptor_t *build
             const xttest_reference_record *record = &source->records[r];
             void *object;
 
-            if (record->feature != feature || record->parameters == NULL)
+            if (record->feature != feature || builder_of(record) != builder)
                 continue;
             memcpy(parameters, record->parameters, (size_t)builder->argc * sizeof *parameters);
             parameters[parameter] = value;
@@ -1040,7 +1086,7 @@ UTEST(reference, a_builder_builds_at_a_value_only_where_some_record_allows_it)
     for (i = 0; i < descriptor->argc; i++)
     {
         if (descriptor->argv[i].kind == XTRACT_ARGUMENT_OBJECT)
-            builder = descriptor->argv[i].builder;
+            builder = descriptor->argv[i].builders[0];
     }
     ASSERT_TRUE(builder != NULL);
     for (i = 0; i < builder->argc; i++)
@@ -1057,21 +1103,19 @@ UTEST(reference, a_builder_builds_at_a_value_only_where_some_record_allows_it)
     EXPECT_FALSE(builds_at(XTRACT_MFCC, builder, freq_max, 0.0));
 }
 
-UTEST(reference, the_records_of_a_certified_feature_vary_every_setting_of_its_object)
+UTEST(reference, the_records_of_a_certified_feature_vary_every_setting_of_each_builder_of_its_object)
 {
     char where[200];
-    int f, i, p, k;
+    int f, b, p, k;
 
-    for (f = 0; f < XTRACT_FEATURES; f++)
+    for (f = 0, b = 0; f < XTRACT_FEATURES; xttest_next_call(&f, &b))
     {
         const xtract_function_descriptor_t *descriptor = xtract_descriptor(f);
 
-        for (i = 0; coverage[f].required != 0 && i < descriptor->argc; i++)
+        if (coverage[f].required != 0 && descriptor->argc > 0 && descriptor->argv[0].kind == XTRACT_ARGUMENT_OBJECT)
         {
-            const xtract_builder_descriptor_t *builder = descriptor->argv[i].builder;
+            const xtract_builder_descriptor_t *builder = descriptor->argv[0].builders[b];
 
-            if (descriptor->argv[i].kind != XTRACT_ARGUMENT_OBJECT || builder == NULL)
-                continue;
             ASSERT_LE(builder->argc, XTTEST_BUILDER_PARAMETERS);
             for (p = 0; p < builder->argc; p++)
             {
@@ -1083,16 +1127,16 @@ UTEST(reference, the_records_of_a_certified_feature_vary_every_setting_of_its_ob
                 for (k = 0; k < named; k++)
                 {
                     snprintf(where, sizeof where, "%s has no record whose %s has %s at %s", descriptor->name, builder->name, parameter->name, parameter->values[k] != NULL ? parameter->values[k] : "");
-                    EXPECT_TRUE_MSG(parameter->values[k] == NULL || has_record_built_at(f, p, parameter->min + k), where);
+                    EXPECT_TRUE_MSG(parameter->values[k] == NULL || has_record_built_at(f, builder, p, parameter->min + k), where);
                 }
                 if (named > 0)
                     continue;
                 snprintf(where, sizeof where, "%s has no record whose %s has %s at its least", descriptor->name, builder->name, parameter->name);
-                EXPECT_TRUE_MSG(is_beyond_any_record(parameter->min) || has_record_built_at(f, p, parameter->min) || !builds_at(f, builder, p, parameter->min), where);
+                EXPECT_TRUE_MSG(is_beyond_any_record(parameter->min) || has_record_built_at(f, builder, p, parameter->min) || !builds_at(f, builder, p, parameter->min), where);
                 snprintf(where, sizeof where, "%s has no record whose %s has %s at its greatest", descriptor->name, builder->name, parameter->name);
-                EXPECT_TRUE_MSG(is_beyond_any_record(parameter->max) || has_record_built_at(f, p, parameter->max) || !builds_at(f, builder, p, parameter->max), where);
+                EXPECT_TRUE_MSG(is_beyond_any_record(parameter->max) || has_record_built_at(f, builder, p, parameter->max) || !builds_at(f, builder, p, parameter->max), where);
                 snprintf(where, sizeof where, "%s has no record whose %s has %s at another value off its default", descriptor->name, builder->name, parameter->name);
-                EXPECT_TRUE_MSG(has_record_built_off_its_ends(f, p, parameter), where);
+                EXPECT_TRUE_MSG(has_record_built_off_its_ends(f, builder, p), where);
             }
         }
     }

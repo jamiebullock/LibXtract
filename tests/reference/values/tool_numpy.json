@@ -62828,8 +62828,11 @@
       "data": "ones_1024",
       "arguments": {
         "window": {
-          "length": 1024,
-          "type": 2
+          "built_by": "init_window",
+          "parameters": {
+            "length": 1024,
+            "type": 2
+          }
         }
       },
       "expected": [
@@ -63869,8 +63872,11 @@
       "data": "ones_1024",
       "arguments": {
         "window": {
-          "length": 1024,
-          "type": 1
+          "built_by": "init_window",
+          "parameters": {
+            "length": 1024,
+            "type": 1
+          }
         }
       },
       "expected": [
@@ -64910,8 +64916,11 @@
       "data": "ones_1024",
       "arguments": {
         "window": {
-          "length": 1024,
-          "type": 6
+          "built_by": "init_window",
+          "parameters": {
+            "length": 1024,
+            "type": 6
+          }
         }
       },
       "expected": [
@@ -65951,8 +65960,11 @@
       "data": "ones_1024",
       "arguments": {
         "window": {
-          "length": 1024,
-          "type": 3
+          "built_by": "init_window",
+          "parameters": {
+            "length": 1024,
+            "type": 3
+          }
         }
       },
       "expected": [
@@ -66992,8 +67004,11 @@
       "data": "ones_1024",
       "arguments": {
         "window": {
-          "length": 1024,
-          "type": 7
+          "built_by": "init_window",
+          "parameters": {
+            "length": 1024,
+            "type": 7
+          }
         }
       },
       "expected": [

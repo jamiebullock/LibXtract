@@ -458,7 +458,8 @@ UTEST(descriptors, appended_features_are_fully_described)
 
     ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->argc, 1);
     ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->argv[0].type, XTRACT_FILTERBANK);
-    ASSERT_STREQ(xtract_descriptor(XTRACT_MMBSES)->argv[0].builder->name, "init_mfcc");
+    ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->argv[0].builder_count, 1);
+    ASSERT_STREQ(xtract_descriptor(XTRACT_MMBSES)->argv[0].builders[0]->name, "init_mfcc");
     ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->data.format, XTRACT_SPECTRAL_COMPLEX);
     ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->result.vector.format, XTRACT_MEL_COEFFS);
     ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->result.vector.unit, XTRACT_UNIT_NONE);
@@ -466,7 +467,8 @@ UTEST(descriptors, appended_features_are_fully_described)
 
     ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->argc, 1);
     ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->argv[0].type, XTRACT_FILTERBANK);
-    ASSERT_STREQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->argv[0].builder->name, "init_mfcc");
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->argv[0].builder_count, 1);
+    ASSERT_STREQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->argv[0].builders[0]->name, "init_mfcc");
     ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->data.format, XTRACT_SPECTRAL);
     ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->data.unit, XTRACT_UNIT_ANY);
     ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->result.vector.format, XTRACT_MEL_COEFFS);
@@ -921,7 +923,8 @@ UTEST(descriptors, appended_features_are_fully_described)
 
     ASSERT_EQ(xtract_descriptor(XTRACT_CQT)->argc, 1);
     ASSERT_EQ(xtract_descriptor(XTRACT_CQT)->argv[0].type, XTRACT_CQT_KERNEL);
-    ASSERT_STREQ(xtract_descriptor(XTRACT_CQT)->argv[0].builder->name, "init_cqt");
+    ASSERT_EQ(xtract_descriptor(XTRACT_CQT)->argv[0].builder_count, 1);
+    ASSERT_STREQ(xtract_descriptor(XTRACT_CQT)->argv[0].builders[0]->name, "init_cqt");
     ASSERT_EQ(xtract_descriptor(XTRACT_CQT)->data.format, XTRACT_SPECTRAL_COMPLEX);
     ASSERT_EQ(xtract_descriptor(XTRACT_CQT)->data.unit, XTRACT_UNIT_ANY);
     ASSERT_EQ(xtract_descriptor(XTRACT_CQT)->is_scalar, XTRACT_FALSE);
@@ -1080,7 +1083,7 @@ enum
 
 UTEST(descriptors, an_argument_is_described_according_to_its_kind)
 {
-    int f, i, j;
+    int f, i, j, b;
 
     for (f = 0; f < XTRACT_FEATURES; f++)
     {
@@ -1119,11 +1122,19 @@ UTEST(descriptors, an_argument_is_described_according_to_its_kind)
                 ASSERT_NE_MSG(a->data_property, XTRACT_PROPERTY_NONE, d->name);
                 break;
             case XTRACT_ARGUMENT_OBJECT:
-                ASSERT_TRUE_MSG(a->builder != NULL, d->name);
-                ASSERT_EQ_MSG(a->type, a->builder->type, d->name);
-                ASSERT_TRUE_MSG(a->builder->argc > 0 && a->builder->build != NULL && a->builder->release != NULL, d->name);
-                for (j = 0; j < a->builder->argc; j++)
-                    ASSERT_TRUE_MSG(a->builder->argv[j].kind == XTRACT_ARGUMENT_PROPERTY || a->builder->argv[j].kind == XTRACT_ARGUMENT_SETTING, d->name);
+                ASSERT_TRUE_MSG(a->builder_count >= 1 && a->builders != NULL, d->name);
+                for (b = 0; b < a->builder_count; b++)
+                {
+                    const xtract_builder_descriptor_t *builder = a->builders[b];
+
+                    ASSERT_TRUE_MSG(builder != NULL, d->name);
+                    for (j = 0; j < b; j++)
+                        ASSERT_TRUE_MSG(a->builders[j] != builder, d->name);
+                    ASSERT_EQ_MSG(a->type, builder->type, d->name);
+                    ASSERT_TRUE_MSG(builder->argc > 0 && builder->build != NULL && builder->release != NULL, d->name);
+                    for (j = 0; j < builder->argc; j++)
+                        ASSERT_TRUE_MSG(builder->argv[j].kind == XTRACT_ARGUMENT_PROPERTY || builder->argv[j].kind == XTRACT_ARGUMENT_SETTING, d->name);
+                }
                 break;
             case XTRACT_ARGUMENT_SETTING:
                 ASSERT_TRUE_MSG(a->default_value >= a->min && a->default_value <= a->max, d->name);
@@ -1142,7 +1153,7 @@ UTEST(descriptors, an_argument_is_described_according_to_its_kind)
             if (a->kind != XTRACT_ARGUMENT_PROPERTY)
                 ASSERT_EQ_MSG(a->data_property, XTRACT_PROPERTY_NONE, d->name);
             if (a->kind != XTRACT_ARGUMENT_OBJECT)
-                ASSERT_TRUE_MSG(a->builder == NULL && a->is_optional == XTRACT_FALSE, d->name);
+                ASSERT_TRUE_MSG(a->builder_count == 0 && a->builders == NULL && a->is_optional == XTRACT_FALSE, d->name);
             if (a->kind != XTRACT_ARGUMENT_SETTING)
                 ASSERT_TRUE_MSG(a->values == NULL && a->value_count == 0, d->name);
         }
@@ -1154,8 +1165,8 @@ UTEST(descriptors, a_named_value_of_a_setting_is_the_value_of_its_enumerator)
     const xtract_argument_descriptor_t *filter = &xtract_descriptor(XTRACT_LNORM)->argv[1];
     const xtract_argument_descriptor_t *scale = &xtract_descriptor(XTRACT_SUBBANDS)->argv[2];
     const xtract_argument_descriptor_t *feature = &xtract_descriptor(XTRACT_SUBBANDS)->argv[0];
-    const xtract_builder_descriptor_t *window = xtract_descriptor(XTRACT_WINDOWED)->argv[0].builder;
-    const xtract_builder_descriptor_t *mel = xtract_descriptor(XTRACT_MFCC)->argv[0].builder;
+    const xtract_builder_descriptor_t *window = xtract_descriptor(XTRACT_WINDOWED)->argv[0].builders[0];
+    const xtract_builder_descriptor_t *mel = xtract_descriptor(XTRACT_MFCC)->argv[0].builders[0];
 
     ASSERT_EQ(filter->value_count, 3);
     ASSERT_STREQ(filter->values[XTRACT_NO_LNORM_FILTER], "none");
@@ -1267,7 +1278,7 @@ UTEST(descriptors, a_quantity_named_after_a_feature_comes_first_from_that_featur
 
 UTEST(descriptors, a_builder_gives_what_its_function_gives)
 {
-    const xtract_builder_descriptor_t *builder = xtract_descriptor(XTRACT_WINDOWED)->argv[0].builder;
+    const xtract_builder_descriptor_t *builder = xtract_descriptor(XTRACT_WINDOWED)->argv[0].builders[0];
     const double parameters[2] = {8.0, XTRACT_BLACKMAN};
     xtract_window *built = (xtract_window *)builder->build(parameters);
     xtract_window *made = xtract_init_window(8, XTRACT_BLACKMAN);
@@ -1293,7 +1304,7 @@ UTEST(descriptors, a_builder_refuses_values_its_function_cannot_take)
 
     for (b = 0; b < sizeof(built_for) / sizeof(built_for[0]); b++)
     {
-        const xtract_builder_descriptor_t *builder = xtract_descriptor(built_for[b])->argv[0].builder;
+        const xtract_builder_descriptor_t *builder = xtract_descriptor(built_for[b])->argv[0].builders[0];
 
         ASSERT_TRUE_MSG(builder->argc <= MOST_PARAMETERS, builder->name);
         ASSERT_TRUE_MSG(builder->build(NULL) == NULL, builder->name);
@@ -1310,14 +1321,14 @@ UTEST(descriptors, a_builder_refuses_values_its_function_cannot_take)
 
 UTEST(descriptors, a_state_belongs_to_one_stream_and_any_other_object_is_shared)
 {
-    int f;
+    int f, b;
 
     for (f = 0; f < XTRACT_FEATURES; f++)
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(f);
 
-        if (d->argc == 1 && d->argv[0].kind == XTRACT_ARGUMENT_OBJECT)
-            ASSERT_EQ_MSG(d->argv[0].builder->is_per_stream == XTRACT_TRUE, f == XTRACT_LAST_N, d->name);
+        for (b = 0; d->argc == 1 && b < d->argv[0].builder_count; b++)
+            ASSERT_EQ_MSG(d->argv[0].builders[b]->is_per_stream == XTRACT_TRUE, f == XTRACT_LAST_N, d->name);
     }
 }
 
@@ -1328,7 +1339,8 @@ UTEST(descriptors, dct_takes_a_table_or_none)
     ASSERT_EQ(d->argc, 1);
     ASSERT_EQ(d->argv[0].kind, XTRACT_ARGUMENT_OBJECT);
     ASSERT_EQ(d->argv[0].is_optional, XTRACT_TRUE);
-    ASSERT_STREQ(d->argv[0].builder->name, "init_dct");
+    ASSERT_EQ(d->argv[0].builder_count, 1);
+    ASSERT_STREQ(d->argv[0].builders[0]->name, "init_dct");
     ASSERT_EQ(xtract_descriptor(XTRACT_WINDOWED)->argv[0].is_optional, XTRACT_FALSE);
 }
 
@@ -1977,16 +1989,16 @@ UTEST(descriptors, every_feature_conforms_to_its_descriptor)
     };
     xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
     xttest_call call;
-    int f, i, n;
+    int f, b, i, n;
 
     ASSERT_TRUE(ctx != NULL);
 
-    for (f = 0; f < XTRACT_FEATURES; f++)
+    for (f = 0, b = 0; f < XTRACT_FEATURES; xttest_next_call(&f, &b))
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(f);
         int N, smallest = -1;
 
-        ASSERT_TRUE_MSG(xttest_call_reach(&call, f, ctx, 1.0), d->name);
+        ASSERT_TRUE_MSG(xttest_call_reach(&call, f, b, ctx, 1.0), d->name);
         N = call.data.n;
         ASSERT_TRUE_MSG(xtract_length_is_accepted(f, N, call.argv), d->name);
         ASSERT_EQ_MSG(xttest_call_run(&call, ctx), XTRACT_SUCCESS, d->name);
@@ -2064,11 +2076,11 @@ UTEST(descriptors, every_builder_refuses_a_parameter_its_descriptor_rules_out)
     const xtract_builder_descriptor_t *seen[XTRACT_FEATURES];
     xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
     xttest_call call;
-    int f, i, k, count = 0;
+    int f, b, i, k, count = 0;
 
     ASSERT_TRUE(ctx != NULL);
 
-    for (f = 0; f < XTRACT_FEATURES; f++)
+    for (f = 0, b = 0; f < XTRACT_FEATURES; xttest_next_call(&f, &b))
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(f);
         const xtract_builder_descriptor_t *builder;
@@ -2076,7 +2088,7 @@ UTEST(descriptors, every_builder_refuses_a_parameter_its_descriptor_rules_out)
 
         if (d->argc == 0 || d->argv[0].kind != XTRACT_ARGUMENT_OBJECT)
             continue;
-        builder = d->argv[0].builder;
+        builder = d->argv[0].builders[b];
         for (k = 0; k < count; k++)
             is_new = is_new && seen[k] != builder;
         if (!is_new)
@@ -2086,7 +2098,7 @@ UTEST(descriptors, every_builder_refuses_a_parameter_its_descriptor_rules_out)
         /* The driver's parameters build an object, and the parameters with
          * one value changed to a value outside what the descriptor allows
          * build none */
-        ASSERT_TRUE_MSG(xttest_call_reach(&call, f, ctx, 1.0), builder->name);
+        ASSERT_TRUE_MSG(xttest_call_reach(&call, f, b, ctx, 1.0), builder->name);
         ASSERT_TRUE_MSG(call.object != NULL, builder->name);
         ASSERT_TRUE_MSG(builder->build(NULL) == NULL, builder->name);
         for (i = 0; i < builder->argc; i++)
@@ -2209,11 +2221,11 @@ UTEST(descriptors, a_result_scales_with_its_input_by_the_power_its_unit_states)
     static const double scale = 4.0;
     xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
     xttest_call call[2];
-    int f, i, pass, checked = 0;
+    int f, b, i, pass, checked = 0;
 
     ASSERT_TRUE(ctx != NULL);
 
-    for (f = 0; f < XTRACT_FEATURES; f++)
+    for (f = 0, b = 0; f < XTRACT_FEATURES; xttest_next_call(&f, &b))
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(f);
         const int power = conf_power(d->is_scalar ? d->result.scalar.unit : d->result.vector.unit);
@@ -2233,7 +2245,7 @@ UTEST(descriptors, a_result_scales_with_its_input_by_the_power_its_unit_states)
          * The data of the second is then the data of the first at some
          * multiple of its level: 4 for a series, 16 for a covariance */
         for (pass = 0; pass < 2; pass++)
-            ASSERT_TRUE_MSG(xttest_call_reach(&call[pass], f, ctx, pass == 0 ? 1.0 : scale), d->name);
+            ASSERT_TRUE_MSG(xttest_call_reach(&call[pass], f, b, ctx, pass == 0 ? 1.0 : scale), d->name);
         ratio = call[0].data.n > 0 ? conf_ratio(d->data.format, &call[0].data, &call[1].data) : scale;
         ASSERT_TRUE_MSG(ratio > 1.0, d->name);
 
@@ -2266,11 +2278,11 @@ enum
 
 /* A call from the driver's series at a level of scale, with each setting in
  * the unit of the data scaled with it */
-static int conf_reach_at(xttest_call *call, int f, xtract_context *ctx, const xttest_call *at_one, double scale)
+static int conf_reach_at(xttest_call *call, int f, int b, xtract_context *ctx, const xttest_call *at_one, double scale)
 {
     const xtract_function_descriptor_t *d = xtract_descriptor(f);
 
-    if (!xttest_call_reach(call, f, ctx, scale))
+    if (!xttest_call_reach(call, f, b, ctx, scale))
         return 0;
     if (at_one != NULL)
         conf_scale_settings(d, call, at_one->data.n > 0 ? conf_ratio(d->data.format, &at_one->data, &call->data) : scale);
@@ -2302,11 +2314,11 @@ UTEST(descriptors, a_result_follows_the_level_of_its_input_by_the_law_its_featur
     static const double levels[CONF_LEVELS] = {1.0, 4.0, 16.0, 0x1p-500, 0x1p500};
     xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
     xttest_call call[CONF_LEVELS];
-    int f, i, j, followed = 0;
+    int f, b, i, j, followed = 0;
 
     ASSERT_TRUE(ctx != NULL);
 
-    for (f = 0; f < XTRACT_FEATURES; f++)
+    for (f = 0, b = 0; f < XTRACT_FEATURES; xttest_next_call(&f, &b))
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(f);
         const xttest_level law = xttest_property_table[f].level;
@@ -2317,7 +2329,7 @@ UTEST(descriptors, a_result_follows_the_level_of_its_input_by_the_law_its_featur
 
         for (j = 0; j < CONF_LEVELS; j++)
         {
-            ASSERT_TRUE_MSG(conf_reach_at(&call[j], f, ctx, j == 0 ? NULL : &call[0], levels[j]), d->name);
+            ASSERT_TRUE_MSG(conf_reach_at(&call[j], f, b, ctx, j == 0 ? NULL : &call[0], levels[j]), d->name);
             ASSERT_EQ_MSG(xttest_call_run(&call[j], ctx), XTRACT_SUCCESS, d->name);
             ASSERT_EQ_MSG(call[j].result_length, call[0].result_length, d->name);
         }

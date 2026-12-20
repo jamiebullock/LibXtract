@@ -126,7 +126,7 @@ def main():
     for kind, name in WINDOWS:
         beta = f", {KAISER_BETA!r}" if name == "kaiser" else ""
         out.add("windowed", stored.ONES, window(name, length), f"np.{name}({length}{beta})",
-                arguments={"window": {"length": length, "type": kind}})
+                arguments={"window": {"built_by": "init_window", "parameters": {"length": length, "type": kind}}})
     out.write()
 
 

@@ -12,11 +12,14 @@
       "data": "positive_1024_seed_1",
       "arguments": {
         "filterbank": {
-          "transform_size": 2048,
-          "sample_rate": 44100.0,
-          "freq_min": 20.0,
-          "freq_max": 20000.0,
-          "n_filters": 13
+          "built_by": "init_gfcc",
+          "parameters": {
+            "transform_size": 2048,
+            "sample_rate": 44100.0,
+            "freq_min": 20.0,
+            "freq_max": 20000.0,
+            "n_filters": 13
+          }
         }
       },
       "varies": "nothing",
@@ -46,11 +49,14 @@
       "data": "positive_1024_seed_1",
       "arguments": {
         "filterbank": {
-          "transform_size": 2048,
-          "sample_rate": 44100.0,
-          "freq_min": 20.0,
-          "freq_max": 20000.0,
-          "n_filters": 13
+          "built_by": "init_gfcc",
+          "parameters": {
+            "transform_size": 2048,
+            "sample_rate": 44100.0,
+            "freq_min": 20.0,
+            "freq_max": 20000.0,
+            "n_filters": 13
+          }
         }
       },
       "varies": "nothing",
@@ -80,11 +86,14 @@
       "data": "positive_4096_seed_3",
       "arguments": {
         "filterbank": {
-          "transform_size": 8192,
-          "sample_rate": 44100.0,
-          "freq_min": 20.0,
-          "freq_max": 20000.0,
-          "n_filters": 13
+          "built_by": "init_gfcc",
+          "parameters": {
+            "transform_size": 8192,
+            "sample_rate": 44100.0,
+            "freq_min": 20.0,
+            "freq_max": 20000.0,
+            "n_filters": 13
+          }
         }
       },
       "varies": "count_large",
@@ -114,11 +123,14 @@
       "data": "positive_4096_seed_3",
       "arguments": {
         "filterbank": {
-          "transform_size": 8192,
-          "sample_rate": 44100.0,
-          "freq_min": 20.0,
-          "freq_max": 20000.0,
-          "n_filters": 13
+          "built_by": "init_gfcc",
+          "parameters": {
+            "transform_size": 8192,
+            "sample_rate": 44100.0,
+            "freq_min": 20.0,
+            "freq_max": 20000.0,
+            "n_filters": 13
+          }
         }
       },
       "varies": "count_large",
@@ -148,11 +160,14 @@
       "data": "constant_1024",
       "arguments": {
         "filterbank": {
-          "transform_size": 2048,
-          "sample_rate": 44100.0,
-          "freq_min": 20.0,
-          "freq_max": 20000.0,
-          "n_filters": 13
+          "built_by": "init_gfcc",
+          "parameters": {
+            "transform_size": 2048,
+            "sample_rate": 44100.0,
+            "freq_min": 20.0,
+            "freq_max": 20000.0,
+            "n_filters": 13
+          }
         }
       },
       "varies": "constant",
@@ -182,11 +197,14 @@
       "data": "constant_1024",
       "arguments": {
         "filterbank": {
-          "transform_size": 2048,
-          "sample_rate": 44100.0,
-          "freq_min": 20.0,
-          "freq_max": 20000.0,
-          "n_filters": 13
+          "built_by": "init_gfcc",
+          "parameters": {
+            "transform_size": 2048,
+            "sample_rate": 44100.0,
+            "freq_min": 20.0,
+            "freq_max": 20000.0,
+            "n_filters": 13
+          }
         }
       },
       "varies": "constant",
@@ -216,11 +234,14 @@
       "data": "one_value",
       "arguments": {
         "filterbank": {
-          "transform_size": 2,
-          "sample_rate": 44100.0,
-          "freq_min": 20.0,
-          "freq_max": 20000.0,
-          "n_filters": 13
+          "built_by": "init_gfcc",
+          "parameters": {
+            "transform_size": 2,
+            "sample_rate": 44100.0,
+            "freq_min": 20.0,
+            "freq_max": 20000.0,
+            "n_filters": 13
+          }
         }
       },
       "varies": "count_least",
@@ -250,11 +271,14 @@
       "data": "one_value",
       "arguments": {
         "filterbank": {
-          "transform_size": 2,
-          "sample_rate": 44100.0,
-          "freq_min": 20.0,
-          "freq_max": 20000.0,
-          "n_filters": 13
+          "built_by": "init_gfcc",
+          "parameters": {
+            "transform_size": 2,
+            "sample_rate": 44100.0,
+            "freq_min": 20.0,
+            "freq_max": 20000.0,
+            "n_filters": 13
+          }
         }
       },
       "varies": "count_least",
@@ -284,11 +308,14 @@
       "data": "positive_1024_seed_1_times_65536",
       "arguments": {
         "filterbank": {
-          "transform_size": 2048,
-          "sample_rate": 44100.0,
-          "freq_min": 20.0,
-          "freq_max": 20000.0,
-          "n_filters": 13
+          "built_by": "init_gfcc",
+          "parameters": {
+            "transform_size": 2048,
+            "sample_rate": 44100.0,
+            "freq_min": 20.0,
+            "freq_max": 20000.0,
+            "n_filters": 13
+          }
         }
       },
       "varies": "level_up",
@@ -318,11 +345,14 @@
       "data": "positive_1024_seed_1_times_65536",
       "arguments": {
         "filterbank": {
-          "transform_size": 2048,
-          "sample_rate": 44100.0,
-          "freq_min": 20.0,
-          "freq_max": 20000.0,
-          "n_filters": 13
+          "built_by": "init_gfcc",
+          "parameters": {
+            "transform_size": 2048,
+            "sample_rate": 44100.0,
+            "freq_min": 20.0,
+            "freq_max": 20000.0,
+            "n_filters": 13
+          }
         }
       },
       "varies": "level_up",
@@ -352,11 +382,14 @@
       "data": "positive_1024_seed_1_over_65536",
       "arguments": {
         "filterbank": {
-          "transform_size": 2048,
-          "sample_rate": 44100.0,
-          "freq_min": 20.0,
-          "freq_max": 20000.0,
-          "n_filters": 13
+          "built_by": "init_gfcc",
+          "parameters": {
+            "transform_size": 2048,
+            "sample_rate": 44100.0,
+            "freq_min": 20.0,
+            "freq_max": 20000.0,
+            "n_filters": 13
+          }
         }
       },
       "varies": "level_down",
@@ -386,11 +419,14 @@
       "data": "positive_1024_seed_1_over_65536",
       "arguments": {
         "filterbank": {
-          "transform_size": 2048,
-          "sample_rate": 44100.0,
-          "freq_min": 20.0,
-          "freq_max": 20000.0,
-          "n_filters": 13
+          "built_by": "init_gfcc",
+          "parameters": {
+            "transform_size": 2048,
+            "sample_rate": 44100.0,
+            "freq_min": 20.0,
+            "freq_max": 20000.0,
+            "n_filters": 13
+          }
         }
       },
       "varies": "level_down",

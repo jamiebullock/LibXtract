@@ -12,8 +12,11 @@
       "data": "positive_1024_seed_1",
       "arguments": {
         "band_limits": {
-          "transform_size": 2048,
-          "sample_rate": 44100.0
+          "built_by": "init_bark",
+          "parameters": {
+            "transform_size": 2048,
+            "sample_rate": 44100.0
+          }
         }
       },
       "varies": "nothing",
@@ -56,8 +59,11 @@
       "data": "positive_4096_seed_3",
       "arguments": {
         "band_limits": {
-          "transform_size": 8192,
-          "sample_rate": 44100.0
+          "built_by": "init_bark",
+          "parameters": {
+            "transform_size": 8192,
+            "sample_rate": 44100.0
+          }
         }
       },
       "varies": "count_large",
@@ -100,8 +106,11 @@
       "data": "constant_1024",
       "arguments": {
         "band_limits": {
-          "transform_size": 2048,
-          "sample_rate": 44100.0
+          "built_by": "init_bark",
+          "parameters": {
+            "transform_size": 2048,
+            "sample_rate": 44100.0
+          }
         }
       },
       "varies": "constant",
@@ -144,8 +153,11 @@
       "data": "positive_1024_seed_1_times_65536",
       "arguments": {
         "band_limits": {
-          "transform_size": 2048,
-          "sample_rate": 44100.0
+          "built_by": "init_bark",
+          "parameters": {
+            "transform_size": 2048,
+            "sample_rate": 44100.0
+          }
         }
       },
       "varies": "level_up",
@@ -188,8 +200,11 @@
       "data": "positive_1024_seed_1_over_65536",
       "arguments": {
         "band_limits": {
-          "transform_size": 2048,
-          "sample_rate": 44100.0
+          "built_by": "init_bark",
+          "parameters": {
+            "transform_size": 2048,
+            "sample_rate": 44100.0
+          }
         }
       },
       "varies": "level_down",
@@ -232,8 +247,11 @@
       "data": "one_value",
       "arguments": {
         "band_limits": {
-          "transform_size": 2,
-          "sample_rate": 44100.0
+          "built_by": "init_bark",
+          "parameters": {
+            "transform_size": 2,
+            "sample_rate": 44100.0
+          }
         }
       },
       "varies": "count_least",
@@ -276,8 +294,11 @@
       "data": "thirty_two_bins_at_44100_hz",
       "arguments": {
         "band_limits": {
-          "transform_size": 64,
-          "sample_rate": 44100.0
+          "built_by": "init_bark",
+          "parameters": {
+            "transform_size": 64,
+            "sample_rate": 44100.0
+          }
         }
       },
       "varies": "count_small",
@@ -320,8 +341,11 @@
       "data": "thirty_two_bins_at_12800_hz",
       "arguments": {
         "band_limits": {
-          "transform_size": 64,
-          "sample_rate": 12800.0
+          "built_by": "init_bark",
+          "parameters": {
+            "transform_size": 64,
+            "sample_rate": 12800.0
+          }
         }
       },
       "varies": "threshold",
@@ -364,8 +388,11 @@
       "data": "bins_cycle_of_256_at_44100_hz",
       "arguments": {
         "band_limits": {
-          "transform_size": 512,
-          "sample_rate": 44100.0
+          "built_by": "init_bark",
+          "parameters": {
+            "transform_size": 512,
+            "sample_rate": 44100.0
+          }
         }
       },
       "varies": "count_small",

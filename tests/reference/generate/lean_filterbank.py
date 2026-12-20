@@ -799,12 +799,15 @@ def library_log_energies(xs, rows):
 def arguments_of(size, rate, style, low, high, count):
     return {
         "filterbank": {
-            "transform_size": size,
-            "sample_rate": float(rate),
-            "style": style,
-            "freq_min": float(low),
-            "freq_max": float(high),
-            "n_filters": count,
+            "built_by": "init_mfcc",
+            "parameters": {
+                "transform_size": size,
+                "sample_rate": float(rate),
+                "style": style,
+                "freq_min": float(low),
+                "freq_max": float(high),
+                "n_filters": count,
+            },
         }
     }
 
@@ -1049,11 +1052,14 @@ def fixed_cepstral_parts(logs, library, table, cosines, count):
 def gammatone_arguments(size, rate, low, high, count):
     return {
         "filterbank": {
-            "transform_size": size,
-            "sample_rate": float(rate),
-            "freq_min": float(low),
-            "freq_max": float(high),
-            "n_filters": count,
+            "built_by": "init_gfcc",
+            "parameters": {
+                "transform_size": size,
+                "sample_rate": float(rate),
+                "freq_min": float(low),
+                "freq_max": float(high),
+                "n_filters": count,
+            },
         }
     }
 

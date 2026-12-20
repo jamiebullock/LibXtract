@@ -111,8 +111,8 @@ typedef enum driver_outcome_
     DRIVER_MADE
 } driver_outcome;
 
-static driver_outcome prepare(xttest_call *call, int feature, const xttest_source *source, const xttest_data *given_data,
-                              const xtract_provider_t *as);
+static driver_outcome prepare(xttest_call *call, int feature, int builder, const xttest_source *source,
+                              const xttest_data *given_data, const xtract_provider_t *as);
 
 /* argv is an array of doubles or an array of ptrdiff_t */
 static void set_value(const xtract_argument_descriptor_t *argument, double *doubles, ptrdiff_t *ints, int i, double value)
@@ -182,7 +182,7 @@ static driver_outcome provide(const xtract_provider_t *provider, const xttest_so
 {
     const xtract_function_descriptor_t *d = xtract_descriptor(provider->feature);
     xttest_call call;
-    const driver_outcome made = prepare(&call, provider->feature, source, NULL, provider);
+    const driver_outcome made = prepare(&call, provider->feature, 0, source, NULL, provider);
     int i, first = 0, count;
 
     if (made != DRIVER_MADE)
@@ -261,7 +261,7 @@ static driver_outcome value_of(const xtract_argument_descriptor_t *argument, con
             subject = of;
         if (subject != NULL)
         {
-            made = prepare(&call, argument->accepts->providers[0].feature, source, subject, NULL);
+            made = prepare(&call, argument->accepts->providers[0].feature, 0, source, subject, NULL);
             if (made != DRIVER_MADE)
                 return made;
             call.result[0] = 0.0;
@@ -365,8 +365,8 @@ static driver_outcome data_for(const xtract_function_descriptor_t *d, const xtte
     return DRIVER_MADE;
 }
 
-static driver_outcome prepare(xttest_call *call, int feature, const xttest_source *source, const xttest_data *given_data,
-                              const xtract_provider_t *as)
+static driver_outcome prepare(xttest_call *call, int feature, int builder, const xttest_source *source,
+                              const xttest_data *given_data, const xtract_provider_t *as)
 {
     const xtract_function_descriptor_t *d = xtract_descriptor(feature);
     driver_outcome made = DRIVER_MADE;
@@ -394,8 +394,11 @@ static driver_outcome prepare(xttest_call *call, int feature, const xttest_sourc
 
     if (d->argc > 0 && d->argv[0].kind == XTRACT_ARGUMENT_OBJECT)
     {
-        call->builder = d->argv[0].builder;
-        if (call->builder->argc > XTTEST_DRIVER_PARAMETERS)
+        if (builder < 0 || builder >= d->argv[0].builder_count)
+            made = DRIVER_NOTHING;
+        else
+            call->builder = d->argv[0].builders[builder];
+        if (made == DRIVER_MADE && call->builder->argc > XTTEST_DRIVER_PARAMETERS)
             made = DRIVER_NOTHING;
         for (i = 0; made == DRIVER_MADE && i < call->builder->argc; i++)
             made = value_of(&call->builder->argv[i], &call->data, given_data, source, &call->parameters[i]);
@@ -437,17 +440,32 @@ static driver_outcome prepare(xttest_call *call, int feature, const xttest_sourc
     return made;
 }
 
-int xttest_call_prepare(xttest_call *call, int feature, const xttest_source *source)
+int xttest_builder_count(int feature)
 {
-    return prepare(call, feature, source, NULL, NULL) == DRIVER_MADE;
+    const xtract_function_descriptor_t *d = xtract_descriptor(feature);
+
+    return d->argc > 0 && d->argv[0].kind == XTRACT_ARGUMENT_OBJECT ? d->argv[0].builder_count : 1;
 }
 
-int xttest_call_prepare_given(xttest_call *call, int feature, const xttest_source *source, const xttest_data *data)
+void xttest_next_call(int *feature, int *builder)
 {
-    return prepare(call, feature, source, data, NULL) == DRIVER_MADE;
+    if (++*builder < xttest_builder_count(*feature))
+        return;
+    *builder = 0;
+    ++*feature;
 }
 
-int xttest_call_reach(xttest_call *call, int feature, xtract_context *ctx, double scale)
+int xttest_call_prepare(xttest_call *call, int feature, int builder, const xttest_source *source)
+{
+    return prepare(call, feature, builder, source, NULL, NULL) == DRIVER_MADE;
+}
+
+int xttest_call_prepare_given(xttest_call *call, int feature, int builder, const xttest_source *source, const xttest_data *data)
+{
+    return prepare(call, feature, builder, source, data, NULL) == DRIVER_MADE;
+}
+
+int xttest_call_reach(xttest_call *call, int feature, int builder, xtract_context *ctx, double scale)
 {
     driver_outcome made = DRIVER_NO_OBJECT;
     xttest_source source;
@@ -458,7 +476,7 @@ int xttest_call_reach(xttest_call *call, int feature, xtract_context *ctx, doubl
     /* A constant-Q kernel needs a transform long enough for its lowest
      * band, and its builder builds nothing for a shorter one */
     for (source.base = XTTEST_DRIVER_SHORTEST; made == DRIVER_NO_OBJECT && source.base <= XTTEST_DRIVER_LIMIT; source.base *= 2)
-        made = prepare(call, feature, &source, NULL, NULL);
+        made = prepare(call, feature, builder, &source, NULL, NULL);
 
     return made == DRIVER_MADE;
 }
@@ -487,10 +505,10 @@ UTEST(driver, every_feature_runs_with_nothing_but_its_descriptor_to_go_on)
 {
     static const double untouched[2] = {1234567.25, -7654321.75};
     xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
-    int feature, i, pass;
+    int feature, builder, i, pass;
 
     ASSERT_TRUE(ctx != NULL);
-    for (feature = 0; feature < XTRACT_FEATURES; feature++)
+    for (feature = 0, builder = 0; feature < XTRACT_FEATURES; xttest_next_call(&feature, &builder))
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(feature);
         xttest_call call[2];
@@ -501,7 +519,7 @@ UTEST(driver, every_feature_runs_with_nothing_but_its_descriptor_to_go_on)
          * the feature writes loses at least one of them */
         for (pass = 0; pass < 2; pass++)
         {
-            ASSERT_TRUE_MSG(xttest_call_reach(&call[pass], feature, ctx, 1.0), d->name);
+            ASSERT_TRUE_MSG(xttest_call_reach(&call[pass], feature, builder, ctx, 1.0), d->name);
             for (i = 0; i < call[pass].result_length + XTTEST_DRIVER_SLACK; i++)
                 call[pass].result[i] = untouched[pass];
             ASSERT_EQ_MSG(xttest_call_run(&call[pass], ctx), XTRACT_SUCCESS, d->name);

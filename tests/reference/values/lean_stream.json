@@ -12,7 +12,10 @@
       "data": "positive_1024_seed_1",
       "arguments": {
         "state": {
-          "capacity": 100
+          "built_by": "last_n_state_new",
+          "parameters": {
+            "capacity": 100
+          }
         }
       },
       "varies": "nothing",
@@ -129,7 +132,10 @@
       "data": "signed_1024_seed_2",
       "arguments": {
         "state": {
-          "capacity": 100
+          "built_by": "last_n_state_new",
+          "parameters": {
+            "capacity": 100
+          }
         }
       },
       "varies": "sign",
@@ -246,7 +252,10 @@
       "data": "constant_1024",
       "arguments": {
         "state": {
-          "capacity": 100
+          "built_by": "last_n_state_new",
+          "parameters": {
+            "capacity": 100
+          }
         }
       },
       "varies": "constant",
@@ -267,7 +276,10 @@
       "data": "positive_4096_seed_3",
       "arguments": {
         "state": {
-          "capacity": 100
+          "built_by": "last_n_state_new",
+          "parameters": {
+            "capacity": 100
+          }
         }
       },
       "varies": "count_large",
@@ -384,7 +396,10 @@
       "data": "positive_1024_seed_1_times_65536",
       "arguments": {
         "state": {
-          "capacity": 100
+          "built_by": "last_n_state_new",
+          "parameters": {
+            "capacity": 100
+          }
         }
       },
       "varies": "level_up",
@@ -402,7 +417,10 @@
       "data": "positive_1024_seed_1_over_65536",
       "arguments": {
         "state": {
-          "capacity": 100
+          "built_by": "last_n_state_new",
+          "parameters": {
+            "capacity": 100
+          }
         }
       },
       "varies": "level_down",
@@ -420,7 +438,10 @@
       "data": "one_value",
       "arguments": {
         "state": {
-          "capacity": 1
+          "built_by": "last_n_state_new",
+          "parameters": {
+            "capacity": 1
+          }
         }
       },
       "varies": "count_least",
@@ -438,7 +459,10 @@
       "data": "stream_of_3_values",
       "arguments": {
         "state": {
-          "capacity": 5
+          "built_by": "last_n_state_new",
+          "parameters": {
+            "capacity": 5
+          }
         }
       },
       "varies": "count_small",
@@ -460,7 +484,10 @@
       "data": "stream_of_11_values",
       "arguments": {
         "state": {
-          "capacity": 4
+          "built_by": "last_n_state_new",
+          "parameters": {
+            "capacity": 4
+          }
         }
       },
       "varies": "count_small",
@@ -481,7 +508,10 @@
       "data": "stream_of_2_values",
       "arguments": {
         "state": {
-          "capacity": 1
+          "built_by": "last_n_state_new",
+          "parameters": {
+            "capacity": 1
+          }
         }
       },
       "varies": "count_small",
