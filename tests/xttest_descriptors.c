@@ -470,7 +470,7 @@ UTEST(descriptors, appended_features_are_fully_described)
     ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->argv[0].builder_count, 1);
     ASSERT_STREQ(xtract_descriptor(XTRACT_MMBSES)->argv[0].builders[0]->name, "init_mel_filterbank");
     ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->data.format, XTRACT_SPECTRAL_COMPLEX);
-    ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->result.vector.format, XTRACT_MEL_COEFFS);
+    ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->result.vector.format, XTRACT_FILTERBANK_COEFFS);
     ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->result.vector.unit, XTRACT_UNIT_NONE);
     ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->sources[0].year, 2006);
 
@@ -480,7 +480,7 @@ UTEST(descriptors, appended_features_are_fully_described)
     ASSERT_STREQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->argv[0].builders[0]->name, "init_mel_filterbank");
     ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->data.format, XTRACT_SPECTRAL);
     ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->data.unit, XTRACT_UNIT_ANY);
-    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->result.vector.format, XTRACT_MEL_COEFFS);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->result.vector.format, XTRACT_FILTERBANK_COEFFS);
     ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->result.vector.unit, XTRACT_HERTZ);
 
     for (f = XTRACT_MOVING_SUM; f <= XTRACT_MOVING_MIN; f++)

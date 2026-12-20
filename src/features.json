@@ -809,7 +809,7 @@
         {"name": "filterbank", "kind": "object", "built_by": ["init_mel_filterbank", "init_gammatone_filterbank"]}
       ],
       "invariance": {"level": "log"},
-      "result": {"kind": "vector", "format": "mel_coeffs", "unit": "none", "length": "filter_count(filterbank)"}
+      "result": {"kind": "vector", "format": "filterbank_coeffs", "unit": "none", "length": "filter_count(filterbank)"}
     },
     {
       "name": "dct",
@@ -896,7 +896,7 @@
         {"name": "filterbank", "kind": "object", "built_by": ["init_mel_filterbank", "init_gammatone_filterbank"]}
       ],
       "invariance": {"level": "log"},
-      "result": {"kind": "vector", "format": "mel_coeffs", "unit": "none", "length": "filter_count(filterbank)"}
+      "result": {"kind": "vector", "format": "filterbank_coeffs", "unit": "none", "length": "filter_count(filterbank)"}
     },
     {
       "name": "windowed",
@@ -950,7 +950,7 @@
         {"name": "filterbank", "kind": "object", "built_by": ["init_mel_filterbank"]}
       ],
       "invariance": {"level": "log"},
-      "result": {"kind": "vector", "format": "mel_coeffs", "unit": "none", "length": "filter_count(filterbank)"}
+      "result": {"kind": "vector", "format": "filterbank_coeffs", "unit": "none", "length": "filter_count(filterbank)"}
     },
     {
       "name": "spectral_subband_centroids",
@@ -963,7 +963,7 @@
       "arguments": [
         {"name": "filterbank", "kind": "object", "built_by": ["init_mel_filterbank"]}
       ],
-      "result": {"kind": "vector", "format": "mel_coeffs", "unit": "hertz", "length": "filter_count(filterbank)"}
+      "result": {"kind": "vector", "format": "filterbank_coeffs", "unit": "hertz", "length": "filter_count(filterbank)"}
     },
     {
       "name": "moving_sum",
@@ -1838,7 +1838,7 @@
       "arguments": [
         {"name": "filterbank", "kind": "object", "built_by": ["init_mel_filterbank", "init_gammatone_filterbank"]}
       ],
-      "result": {"kind": "vector", "format": "mel_coeffs", "unit": "any", "length": "filter_count(filterbank)"}
+      "result": {"kind": "vector", "format": "filterbank_coeffs", "unit": "any", "length": "filter_count(filterbank)"}
     }
   ]
 }
