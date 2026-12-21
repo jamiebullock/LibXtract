@@ -525,7 +525,7 @@
       ],
       "tolerance": {
         "relative": 6.67e-16,
-        "reason": "6 roundings, each within 2^-53 relatively: each call of log and of log1p is taken as within two units in the last place of its value, which is 4 roundings (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 1.44 units for log1p and 0.577 for log, and no library promises a bound); where the product by the factor overflows, the calls of log for the factor and for the value, whose logarithms are above 0, and their sum, which the logarithm of one more than the product is above by less than 1e-300; where it does not, the product, which moves the logarithm by less than one rounding, and the call of log1p; and the expected value"
+        "reason": "6 roundings, each within 2^-53 relatively: each call of log and of log1p is taken as within two units in the last place of its value, which is 4 roundings (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for log and 0.899 for log1p in GNU libc, 0.508 and 0.667 in Apple's library and 0.577 and 1.44 in Microsoft's, and no library promises a bound); where the product by the factor overflows, the calls of log for the factor and for the value, whose logarithms are above 0, and their sum, which the logarithm of one more than the product is above by less than 1e-300; where it does not, the product, which moves the logarithm by less than one rounding, and the call of log1p; and the expected value"
       },
       "call": "theorem XtractSpec.Records.log_factor_of_1e200_three_large_values"
     }

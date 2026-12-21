@@ -39,9 +39,9 @@ The tolerance carries the library's expressions from the exact values: each
 angle by the rounding of M_PI and of its three operations, each call of cos
 as within two units in the last place of the cosine of its rounded angle (an
 assumption: the largest known errors of cos in table 3 of Gladman,
-Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit,
-and no library promises a bound), then the products and the sum in the
-library's order.
+Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit
+for GNU libc, Apple's library and Microsoft's, and no library promises a
+bound), then the products and the sum in the library's order.
 """
 
 import functools
@@ -151,7 +151,8 @@ def roundings_of(xs, cosines, exact, expected):
         "carried from the exact values, each angle moved by the rounding of M_PI and of its three "
         "operations, and each call of cos taken as within two units in the last place of the cosine of its "
         "rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, "
-        "Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound)"
+        "Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and "
+        "Microsoft's, and no library promises a bound)"
     )
     return roundings, reason
 

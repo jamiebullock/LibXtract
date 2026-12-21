@@ -120,11 +120,12 @@ each second moment that the library forms is a normal double.
 The tolerance carries the library's expressions from the exact values: each
 call of log and of exp is taken as within two units in the last place of its
 value (an assumption: the largest known errors in table 3 of Gladman,
-Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for
-log and 1.50 for exp, and no library promises a bound). The script asserts
-that every comparison the library makes, of a bin's frequency with a point
-of a filter, of the largest energy with the others and of a log energy with
-the floor, is decided by the bounds.
+Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for
+log and 0.511 for exp in GNU libc, 0.508 and 0.521 in Apple's library and
+0.577 and 1.50 in Microsoft's, and no library promises a bound). The script
+asserts that every comparison the library makes, of a bin's frequency with a
+point of a filter, of the largest energy with the others and of a log energy
+with the floor, is decided by the bounds.
 """
 
 import functools
@@ -364,12 +365,13 @@ PAPER = "table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-031411
 TRANSFORM = (
     "the cosine transform with the table of the filterbank, each angle moved by the rounding of M_PI and of its "
     "three operations and each call of cos taken as within two units in the last place of the cosine of its rounded "
-    f"angle (the largest known errors of cos in {PAPER} are below one unit), then the products and the sums in the "
-    "library's order"
+    f"angle (the largest known errors of cos in {PAPER} are below one unit for GNU libc, Apple's library and "
+    "Microsoft's), then the products and the sums in the library's order"
 )
 CALLS = (
     "each call of log and of exp taken as within two units in the last place of its value (an assumption: the "
-    f"largest known errors in {PAPER}, are 0.577 units for log and 1.50 for exp, and no library promises a bound)"
+    f"largest known errors in {PAPER}, are 0.520 units for log and 0.511 for exp in GNU libc, 0.508 and 0.521 in "
+    "Apple's library and 0.577 and 1.50 in Microsoft's, and no library promises a bound)"
 )
 GAMMATONE = (
     "the centres of the filterbank on the ERB-rate scale, the bandwidths, the gains, the sums, the logarithms and the "
@@ -1489,9 +1491,7 @@ def centroid_tolerance(library, expected):
     reason = (
         f"at most {roundings} times the rounding of the largest centroid: the library's expressions carried "
         "from the exact values, through the points of the filterbank on the mel scale, the gains, the products, "
-        "the sums and the quotient, each call of log and of exp taken as within two units in the last place of "
-        f"its value (an assumption: the largest known errors in {PAPER}, are 0.577 units for log and 1.50 for "
-        "exp, and no library promises a bound), and every comparison of a bin's frequency with a point decided "
+        f"the sums and the quotient, {CALLS}, and every comparison of a bin's frequency with a point decided "
         "by the bounds; a filter that passes no bin gives 0 exactly"
     )
     return roundings, reason, False
@@ -1602,9 +1602,7 @@ def entropy_reason(roundings):
         f"at most {roundings} times the rounding of the largest entropy: the library's expressions carried "
         "from the exact values, through the points of the filterbank on the mel scale, the gains, the products, "
         "the sums and the quotients by the count of the bins, the square roots, the correlation and one less "
-        "its square, the logarithms, the floor and the constant, each call of log and of exp taken as within two "
-        f"units in the last place of its value (an assumption: the largest known errors in {PAPER}, are 0.577 "
-        "units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's "
+        f"its square, the logarithms, the floor and the constant, {CALLS}, and every comparison of a bin's "
         "frequency with a point, of one less the square of a correlation with its threshold, of two log "
         "determinants and of a log determinant with the floor decided by the bounds"
     )

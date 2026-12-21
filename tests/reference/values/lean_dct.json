@@ -31,7 +31,7 @@
       ],
       "tolerance": {
         "relative": 7.44e-15,
-        "reason": "67 roundings, each within 2^-53 relatively: at most 66 times the rounding of the largest coefficient: the library's expressions carried from the exact values, each angle moved by the rounding of M_PI and of its three operations, and each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+        "reason": "67 roundings, each within 2^-53 relatively: at most 66 times the rounding of the largest coefficient: the library's expressions carried from the exact values, each angle moved by the rounding of M_PI and of its three operations, and each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises a bound); and the expected value"
       },
       "call": "theorem XtractSpec.Records.dct_eight_quarters_for_the_cosine_transform"
     },
@@ -51,7 +51,7 @@
       ],
       "tolerance": {
         "relative": 7.44e-15,
-        "reason": "67 roundings, each within 2^-53 relatively: at most 66 times the rounding of the largest coefficient: the library's expressions carried from the exact values, each angle moved by the rounding of M_PI and of its three operations, and each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+        "reason": "67 roundings, each within 2^-53 relatively: at most 66 times the rounding of the largest coefficient: the library's expressions carried from the exact values, each angle moved by the rounding of M_PI and of its three operations, and each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises a bound); and the expected value"
       },
       "call": "theorem XtractSpec.Records.dct_without_a_table_eight_quarters_for_the_cosine_transform"
     },
@@ -87,7 +87,7 @@
       ],
       "tolerance": {
         "relative": 1.81e-14,
-        "reason": "163 roundings, each within 2^-53 relatively: at most 162 times the rounding of the largest coefficient: the library's expressions carried from the exact values, each angle moved by the rounding of M_PI and of its three operations, and each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+        "reason": "163 roundings, each within 2^-53 relatively: at most 162 times the rounding of the largest coefficient: the library's expressions carried from the exact values, each angle moved by the rounding of M_PI and of its three operations, and each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises a bound); and the expected value"
       },
       "call": "theorem XtractSpec.Records.dct_sixteen_hundredths_for_the_cosine_transform"
     },
@@ -363,7 +363,7 @@
       ],
       "tolerance": {
         "relative": 1.74e-13,
-        "reason": "1562 roundings, each within 2^-53 relatively: at most 1561 times the rounding of the largest coefficient: the library's expressions carried from the exact values, each angle moved by the rounding of M_PI and of its three operations, and each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+        "reason": "1562 roundings, each within 2^-53 relatively: at most 1561 times the rounding of the largest coefficient: the library's expressions carried from the exact values, each angle moved by the rounding of M_PI and of its three operations, and each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises a bound); and the expected value"
       },
       "call": "theorem XtractSpec.Records.dct_positive_256_seed_8"
     },
@@ -639,7 +639,7 @@
       ],
       "tolerance": {
         "relative": 9.95e-13,
-        "reason": "8956 roundings, each within 2^-53 relatively: at most 8955 times the rounding of the largest coefficient: the library's expressions carried from the exact values, each angle moved by the rounding of M_PI and of its three operations, and each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+        "reason": "8956 roundings, each within 2^-53 relatively: at most 8955 times the rounding of the largest coefficient: the library's expressions carried from the exact values, each angle moved by the rounding of M_PI and of its three operations, and each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises a bound); and the expected value"
       },
       "call": "theorem XtractSpec.Records.dct_signed_256_seed_9"
     },
@@ -660,7 +660,7 @@
       ],
       "tolerance": {
         "relative": 1.12e-16,
-        "reason": "1 roundings, each within 2^-53 relatively: at most 1 times the rounding of the largest coefficient: the library's expressions carried from the exact values, each angle moved by the rounding of M_PI and of its three operations, and each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); the expected value is exact"
+        "reason": "1 roundings, each within 2^-53 relatively: at most 1 times the rounding of the largest coefficient: the library's expressions carried from the exact values, each angle moved by the rounding of M_PI and of its three operations, and each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises a bound); the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.dct_one_value"
     },
@@ -1704,7 +1704,7 @@
       ],
       "tolerance": {
         "relative": 7.19e-13,
-        "reason": "6468 roundings, each within 2^-53 relatively: at most 6467 times the rounding of the largest coefficient: the library's expressions carried from the exact values, each angle moved by the rounding of M_PI and of its three operations, and each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+        "reason": "6468 roundings, each within 2^-53 relatively: at most 6467 times the rounding of the largest coefficient: the library's expressions carried from the exact values, each angle moved by the rounding of M_PI and of its three operations, and each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises a bound); and the expected value"
       },
       "call": "theorem XtractSpec.Records.dct_positive_1024_seed_1"
     },
@@ -1725,7 +1725,7 @@
       },
       "tolerance": {
         "relative": 1.74e-13,
-        "reason": "1562 roundings, each within 2^-53 relatively: at most 1561 times the rounding of the largest coefficient: the library's expressions carried from the exact values, each angle moved by the rounding of M_PI and of its three operations, and each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+        "reason": "1562 roundings, each within 2^-53 relatively: at most 1561 times the rounding of the largest coefficient: the library's expressions carried from the exact values, each angle moved by the rounding of M_PI and of its three operations, and each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises a bound); and the expected value"
       },
       "call": "theorem XtractSpec.Records.dct_positive_256_seed_8_times_65536"
     },
@@ -1746,7 +1746,7 @@
       },
       "tolerance": {
         "relative": 1.74e-13,
-        "reason": "1562 roundings, each within 2^-53 relatively: at most 1561 times the rounding of the largest coefficient: the library's expressions carried from the exact values, each angle moved by the rounding of M_PI and of its three operations, and each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); and the expected value"
+        "reason": "1562 roundings, each within 2^-53 relatively: at most 1561 times the rounding of the largest coefficient: the library's expressions carried from the exact values, each angle moved by the rounding of M_PI and of its three operations, and each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises a bound); and the expected value"
       },
       "call": "theorem XtractSpec.Records.dct_positive_256_seed_8_over_65536"
     },
@@ -2022,7 +2022,7 @@
       ],
       "tolerance": {
         "relative": 1.79e-13,
-        "reason": "1606 roundings, each within 2^-53 relatively: at most 1606 times the rounding of the largest coefficient: the library's expressions carried from the exact values, each angle moved by the rounding of M_PI and of its three operations, and each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library promises a bound); the expected value is exact"
+        "reason": "1606 roundings, each within 2^-53 relatively: at most 1606 times the rounding of the largest coefficient: the library's expressions carried from the exact values, each angle moved by the rounding of M_PI and of its three operations, and each call of cos taken as within two units in the last place of the cosine of its rounded angle (an assumption: the largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises a bound); the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.dct_constant_256"
     }
