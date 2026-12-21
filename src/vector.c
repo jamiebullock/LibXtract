@@ -329,30 +329,6 @@ static int log_filterbank_energies(const double *data, const xtract_filterbank *
     return XTRACT_SUCCESS;
 }
 
-static int cepstral_coefficients(xtract_context *ctx, const double *data, const ptrdiff_t N, const xtract_filterbank *f, double *result)
-{
-    double *temp;
-    int rv;
-
-    if (N < 1 || f == NULL)
-        return XTRACT_ARGUMENT_ERROR;
-    if (N != xtract_filterbank_bins(f))
-        return XTRACT_BAD_STATE;
-
-    temp = xtract_scratch_take(ctx, N > f->n_filters ? N : f->n_filters, (size_t)f->n_filters);
-    if (temp == NULL)
-        return XTRACT_BAD_STATE;
-
-    rv = log_filterbank_energies(data, f, temp);
-    if (rv == XTRACT_SUCCESS)
-        rv = xtract_dct(ctx, temp, f->n_filters, f->dct_table, result);
-    else
-        memset(result, 0, (size_t)f->n_filters * sizeof(double));
-    xtract_scratch_return(ctx, temp, (size_t)f->n_filters);
-
-    return rv;
-}
-
 int xtract_filterbank_energies(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     const xtract_filterbank *f = (const xtract_filterbank *)argv;
@@ -379,14 +355,29 @@ int xtract_log_filterbank_energies(xtract_context *ctx, const double *data, cons
     return log_filterbank_energies(data, f, result);
 }
 
-int xtract_mfcc(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
+int xtract_filterbank_cepstrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    return cepstral_coefficients(ctx, data, N, (const xtract_filterbank *)argv, result);
-}
+    const xtract_filterbank *f = (const xtract_filterbank *)argv;
+    double *temp;
+    int rv;
 
-int xtract_gfcc(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
-{
-    return cepstral_coefficients(ctx, data, N, (const xtract_filterbank *)argv, result);
+    if (N < 1 || f == NULL)
+        return XTRACT_ARGUMENT_ERROR;
+    if (N != xtract_filterbank_bins(f))
+        return XTRACT_BAD_STATE;
+
+    temp = xtract_scratch_take(ctx, N > f->n_filters ? N : f->n_filters, (size_t)f->n_filters);
+    if (temp == NULL)
+        return XTRACT_BAD_STATE;
+
+    rv = log_filterbank_energies(data, f, temp);
+    if (rv == XTRACT_SUCCESS)
+        rv = xtract_dct(ctx, temp, f->n_filters, f->dct_table, result);
+    else
+        memset(result, 0, (size_t)f->n_filters * sizeof(double));
+    xtract_scratch_return(ctx, temp, (size_t)f->n_filters);
+
+    return rv;
 }
 
 /* The log of the determinant of a 2x2 covariance of count coefficients, as

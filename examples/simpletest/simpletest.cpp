@@ -186,7 +186,7 @@ int main(void)
         xtract[XTRACT_HARMONIC_SPECTRUM](NULL, spectrum, BLOCKSIZE, argd, harmonics);
 
         /* compute the MFCCs from the power spectrum taken above */
-        xtract_mfcc(ctx, power_spectrum, BLOCKSIZE >> 1, mel_filters, mfccs);
+        xtract_filterbank_cepstrum(ctx, power_spectrum, BLOCKSIZE >> 1, mel_filters, mfccs);
 
         /* Spectral flux of the log magnitudes (Boeck, Krebs and Schedl 2012):
          * the log of this block's magnitudes, then the sum of the rises from

@@ -60,10 +60,9 @@ enum
 {
     FZ_SPECTRUM,
     FZ_AUTOCORRELATION_FFT,
-    FZ_MFCC,
+    FZ_FILTERBANK_CEPSTRUM,
     FZ_FILTERBANK_ENERGIES,
     FZ_LOG_FILTERBANK_ENERGIES,
-    FZ_GFCC,
     FZ_MMBSES,
     FZ_SPECTRAL_SUBBAND_CENTROIDS,
     FZ_DCT,
@@ -135,10 +134,9 @@ static int input_length(int feature, int n, int any_length)
 {
     switch (feature)
     {
-    case FZ_MFCC:
+    case FZ_FILTERBANK_CEPSTRUM:
     case FZ_FILTERBANK_ENERGIES:
     case FZ_LOG_FILTERBANK_ENERGIES:
-    case FZ_GFCC:
         return any_length ? n : VEC_N / 2;
     case FZ_MMBSES:
     case FZ_SPECTRAL_SUBBAND_CENTROIDS:
@@ -281,8 +279,8 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
     case FZ_CQT:
         xtract_cqt(ctx, input, VEC_N, maybe_null(null_argv, cqt), result);
         break;
-    case FZ_MFCC:
-        xtract_mfcc(ctx, input, in_len, maybe_null(null_argv, mel), result);
+    case FZ_FILTERBANK_CEPSTRUM:
+        xtract_filterbank_cepstrum(ctx, input, in_len, maybe_null(null_argv, either_filterbank), result);
         break;
     case FZ_FILTERBANK_ENERGIES:
         xtract_filterbank_energies(ctx, input, in_len, maybe_null(null_argv, either_filterbank), result);
@@ -295,9 +293,6 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
         break;
     case FZ_SPECTRAL_SUBBAND_CENTROIDS:
         xtract_spectral_subband_centroids(ctx, input, in_len, maybe_null(null_argv, mel), result);
-        break;
-    case FZ_GFCC:
-        xtract_gfcc(ctx, input, in_len, maybe_null(null_argv, gammatone), result);
         break;
     case FZ_BARK_COEFFICIENTS:
         xtract_bark_coefficients(ctx, input, VEC_N, maybe_null(null_argv, bark_limits), result);

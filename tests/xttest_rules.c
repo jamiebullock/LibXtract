@@ -1027,30 +1027,30 @@ UTEST(rules, a_filterbank_needs_its_highest_frequency_above_its_lowest)
 {
     /* The parameters of init_mel_filterbank, then those of
      * init_gammatone_filterbank, from 100 Hz to 100 Hz */
-    double mfcc[6] = {64.0, 44100.0, XTRACT_EQUAL_GAIN, 100.0, 100.0, 13.0};
-    double gfcc[5] = {64.0, 44100.0, 100.0, 100.0, 13.0};
-    const xtract_builder_descriptor_t *mel = xtract_descriptor(XTRACT_MFCC)->argv[0].builders[0];
-    const xtract_builder_descriptor_t *gammatone = xtract_descriptor(XTRACT_GFCC)->argv[0].builders[0];
+    double mel_parameters[6] = {64.0, 44100.0, XTRACT_EQUAL_GAIN, 100.0, 100.0, 13.0};
+    double gammatone_parameters[5] = {64.0, 44100.0, 100.0, 100.0, 13.0};
+    const xtract_builder_descriptor_t *mel = xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->argv[0].builders[0];
+    const xtract_builder_descriptor_t *gammatone = xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->argv[0].builders[1];
     long long holds;
     void *object;
 
-    ASSERT_TRUE(rule_evaluate_builder(mel, mfcc, &holds));
+    ASSERT_TRUE(rule_evaluate_builder(mel, mel_parameters, &holds));
     ASSERT_EQ(holds, 0);
-    ASSERT_TRUE(mel->build(mfcc) == NULL);
-    ASSERT_TRUE(rule_evaluate_builder(gammatone, gfcc, &holds));
+    ASSERT_TRUE(mel->build(mel_parameters) == NULL);
+    ASSERT_TRUE(rule_evaluate_builder(gammatone, gammatone_parameters, &holds));
     ASSERT_EQ(holds, 0);
-    ASSERT_TRUE(gammatone->build(gfcc) == NULL);
+    ASSERT_TRUE(gammatone->build(gammatone_parameters) == NULL);
 
-    mfcc[4] = nextafter(100.0, 200.0);
-    gfcc[3] = nextafter(100.0, 200.0);
-    ASSERT_TRUE(rule_evaluate_builder(mel, mfcc, &holds));
+    mel_parameters[4] = nextafter(100.0, 200.0);
+    gammatone_parameters[3] = nextafter(100.0, 200.0);
+    ASSERT_TRUE(rule_evaluate_builder(mel, mel_parameters, &holds));
     ASSERT_EQ(holds, 1);
-    object = mel->build(mfcc);
+    object = mel->build(mel_parameters);
     ASSERT_TRUE(object != NULL);
     mel->release(object);
-    ASSERT_TRUE(rule_evaluate_builder(gammatone, gfcc, &holds));
+    ASSERT_TRUE(rule_evaluate_builder(gammatone, gammatone_parameters, &holds));
     ASSERT_EQ(holds, 1);
-    object = gammatone->build(gfcc);
+    object = gammatone->build(gammatone_parameters);
     ASSERT_TRUE(object != NULL);
     gammatone->release(object);
 }

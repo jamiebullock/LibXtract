@@ -1879,8 +1879,8 @@ static int held_spectra(double *complex_spectrum, double *with_nyquist)
 
 UTEST(spectrum_with_nyquist, its_power_bins_below_the_nyquist_bin_give_a_filterbank_what_the_spectrum_without_it_gives)
 {
-    static const int features[6] = {XTRACT_MFCC, XTRACT_LOG_FILTERBANK_ENERGIES, XTRACT_FILTERBANK_ENERGIES,
-                                    XTRACT_GFCC, XTRACT_LOG_FILTERBANK_ENERGIES, XTRACT_FILTERBANK_ENERGIES};
+    static const int features[6] = {XTRACT_FILTERBANK_CEPSTRUM, XTRACT_LOG_FILTERBANK_ENERGIES, XTRACT_FILTERBANK_ENERGIES,
+                                    XTRACT_FILTERBANK_CEPSTRUM, XTRACT_LOG_FILTERBANK_ENERGIES, XTRACT_FILTERBANK_ENERGIES};
     const double q = HELD_SR / HELD_N;
     double complex_spectrum[HELD_N], with_nyquist[HELD_N + 2];
     double powers[HELD_N], longer_powers[HELD_N + 2];
@@ -3701,14 +3701,14 @@ UTEST(vector, spectrum_magnitude_unit_cosine_canonical_magnitude_0_5)
 
 /* ===== xtract_log_filterbank_energies ===== */
 
-UTEST(vector, mfcc_is_the_dct_of_the_log_energies_of_a_mel_filterbank)
+UTEST(vector, filterbank_cepstrum_is_the_dct_of_the_log_energies_of_a_mel_filterbank)
 {
     /* Generate a simple spectrum: single peak at bin 10 */
     const int N = 128;
     const int n_filters = 13;
     double data[128];
     double mel_result[13] = {0};
-    double mfcc_result[13] = {0};
+    double mel_cepstrum[13] = {0};
     xtract_filterbank *mel_filters = xtract_init_mel_filterbank(2 * N, 22050.0, XTRACT_EQUAL_GAIN, 20, 8000, n_filters);
     double max_energy;
     double dct_of_mel[13] = {0};
@@ -3735,23 +3735,21 @@ UTEST(vector, mfcc_is_the_dct_of_the_log_energies_of_a_mel_filterbank)
 
     xtract_dct(NULL, mel_result, n_filters, NULL, dct_of_mel);
 
-    xtract_mfcc(xttest_context(), data, N, mel_filters, mfcc_result);
+    xtract_filterbank_cepstrum(xttest_context(), data, N, mel_filters, mel_cepstrum);
 
     for (i = 0; i < n_filters; i++)
-        CHECK_NEAR(mfcc_result[i], dct_of_mel[i], 1e-10);
+        CHECK_NEAR(mel_cepstrum[i], dct_of_mel[i], 1e-10);
 
     xtract_free_filterbank(mel_filters);
 }
 
-/* ===== xtract_gfcc ===== */
-
-UTEST(vector, gfcc_is_the_dct_of_the_log_energies_of_a_gammatone_filterbank)
+UTEST(vector, filterbank_cepstrum_is_the_dct_of_the_log_energies_of_a_gammatone_filterbank)
 {
     const int N = 128;
     const int n_filters = 13;
     double data[128];
     double gt_result[13] = {0};
-    double gfcc_result[13] = {0};
+    double gammatone_cepstrum[13] = {0};
     xtract_filterbank *gt_filters = xtract_init_gammatone_filterbank(2 * N, 22050.0, 20, 8000, n_filters);
     double max_energy;
     double dct_of_gt[13] = {0};
@@ -3778,10 +3776,10 @@ UTEST(vector, gfcc_is_the_dct_of_the_log_energies_of_a_gammatone_filterbank)
 
     xtract_dct(NULL, gt_result, n_filters, NULL, dct_of_gt);
 
-    xtract_gfcc(xttest_context(), data, N, gt_filters, gfcc_result);
+    xtract_filterbank_cepstrum(xttest_context(), data, N, gt_filters, gammatone_cepstrum);
 
     for (i = 0; i < n_filters; i++)
-        CHECK_NEAR(gfcc_result[i], dct_of_gt[i], 1e-10);
+        CHECK_NEAR(gammatone_cepstrum[i], dct_of_gt[i], 1e-10);
 
     xtract_free_filterbank(gt_filters);
 }
@@ -4074,7 +4072,7 @@ UTEST(vector, mmbses_three_bins_exercise_full_covariance_path)
     CHECK_REL(result[0], expected, EPSILON);
 }
 
-UTEST(vector, mfcc_and_gfcc_are_the_dct_of_the_log_energy_each_filter_passes)
+UTEST(vector, filterbank_cepstrum_is_the_dct_of_the_log_energy_each_filter_passes)
 {
     /* The energies are accumulated here from the gains and the input, and
      * every filter passes energy so the log floor is never in play. The
@@ -4087,7 +4085,7 @@ UTEST(vector, mfcc_and_gfcc_are_the_dct_of_the_log_energy_each_filter_passes)
     };
     double data[BINS];
     static double gains[FILTERS][BINS];
-    double log_energies[FILTERS], expected[FILTERS], mfcc[FILTERS], gfcc[FILTERS];
+    double log_energies[FILTERS], expected[FILTERS], cepstrum[FILTERS];
     double expected_c0 = 0.0;
     xtract_filterbank *filterbank;
     int i, k;
@@ -4115,16 +4113,12 @@ UTEST(vector, mfcc_and_gfcc_are_the_dct_of_the_log_energy_each_filter_passes)
 
     filterbank = xtract_init_filterbank(2 * BINS, FILTERS, gains[0]);
     ASSERT_TRUE(filterbank != NULL);
-    ASSERT_EQ(xtract_mfcc(xttest_context(), data, BINS, filterbank, mfcc), XTRACT_SUCCESS);
-    ASSERT_EQ(xtract_gfcc(xttest_context(), data, BINS, filterbank, gfcc), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_filterbank_cepstrum(xttest_context(), data, BINS, filterbank, cepstrum), XTRACT_SUCCESS);
     xtract_free_filterbank(filterbank);
 
     for (k = 0; k < FILTERS; k++)
-    {
-        CHECK_NEAR(mfcc[k], expected[k], 1e-12);
-        ASSERT_EQ(gfcc[k], mfcc[k]);
-    }
-    CHECK_REL(mfcc[0], expected_c0, 1e-9);
+        CHECK_NEAR(cepstrum[k], expected[k], 1e-12);
+    CHECK_REL(cepstrum[0], expected_c0, 1e-9);
 }
 
 /* ===== Argument contract ===== */
@@ -4389,23 +4383,21 @@ UTEST(vector, filterbank_features_reject_a_short_input_and_a_missing_filterbank)
 
     ASSERT_TRUE(f != NULL);
     ASSERT_EQ(xtract_log_filterbank_energies(NULL, data, 0, f, result), XTRACT_ARGUMENT_ERROR);
-    ASSERT_EQ(xtract_mfcc(xttest_context(), data, 0, f, result), XTRACT_ARGUMENT_ERROR);
-    ASSERT_EQ(xtract_gfcc(xttest_context(), data, 0, f, result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(xtract_filterbank_cepstrum(xttest_context(), data, 0, f, result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(xtract_mmbses(NULL, data, 1, f, result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(xtract_mmbses(NULL, data, 3, f, result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(xtract_spectral_subband_centroids(NULL, data, 0, f, result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(xtract_spectral_subband_centroids(NULL, data, 3, f, result), XTRACT_ARGUMENT_ERROR);
 
     ASSERT_EQ(xtract_log_filterbank_energies(NULL, data, 2, NULL, result), XTRACT_ARGUMENT_ERROR);
-    ASSERT_EQ(xtract_mfcc(xttest_context(), data, 2, NULL, result), XTRACT_ARGUMENT_ERROR);
-    ASSERT_EQ(xtract_gfcc(xttest_context(), data, 2, NULL, result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(xtract_filterbank_cepstrum(xttest_context(), data, 2, NULL, result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(xtract_mmbses(NULL, data, 4, NULL, result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(xtract_spectral_subband_centroids(NULL, data, 4, NULL, result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result[0], -1.0);
 
     ASSERT_EQ(xtract_log_filterbank_energies(NULL, data, 2, f, result), XTRACT_SUCCESS);
     CHECK_REL(result[0], log(2.0), EPSILON);
-    ASSERT_EQ(xtract_mfcc(xttest_context(), data, 2, f, result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_filterbank_cepstrum(xttest_context(), data, 2, f, result), XTRACT_SUCCESS);
     /* The real parts alone leave the covariance of the band of rank 1 */
     ASSERT_EQ(xtract_mmbses(NULL, data, 4, f, result), XTRACT_NO_RESULT);
     xtract_free_filterbank(f);
@@ -4429,10 +4421,7 @@ UTEST(vector, filterbank_features_have_no_result_and_a_zeroed_output_when_no_fil
         ASSERT_EQ(xtract_log_filterbank_energies(NULL, inputs[i], 2, f, result), XTRACT_NO_RESULT);
         ASSERT_TRUE(result[0] == 0.0 && result[1] == 0.0);
         result[0] = result[1] = -1.0;
-        ASSERT_EQ(xtract_mfcc(xttest_context(), inputs[i], 2, f, result), XTRACT_NO_RESULT);
-        ASSERT_TRUE(result[0] == 0.0 && result[1] == 0.0);
-        result[0] = result[1] = -1.0;
-        ASSERT_EQ(xtract_gfcc(xttest_context(), inputs[i], 2, f, result), XTRACT_NO_RESULT);
+        ASSERT_EQ(xtract_filterbank_cepstrum(xttest_context(), inputs[i], 2, f, result), XTRACT_NO_RESULT);
         ASSERT_TRUE(result[0] == 0.0 && result[1] == 0.0);
     }
     xtract_free_filterbank(f);
@@ -4454,8 +4443,7 @@ UTEST(vector, filterbank_features_are_in_a_bad_state_with_a_filterbank_built_for
     for (i = 0; i < 3; i++)
     {
         ASSERT_EQ(xtract_log_filterbank_energies(NULL, data, coefficients[i], f, result), XTRACT_BAD_STATE);
-        ASSERT_EQ(xtract_mfcc(xttest_context(), data, coefficients[i], f, result), XTRACT_BAD_STATE);
-        ASSERT_EQ(xtract_gfcc(xttest_context(), data, coefficients[i], f, result), XTRACT_BAD_STATE);
+        ASSERT_EQ(xtract_filterbank_cepstrum(xttest_context(), data, coefficients[i], f, result), XTRACT_BAD_STATE);
     }
     ASSERT_EQ(xtract_mmbses(NULL, data, 2, f, result), XTRACT_BAD_STATE);
     ASSERT_EQ(xtract_mmbses(NULL, data, 6, f, result), XTRACT_BAD_STATE);
@@ -4464,8 +4452,7 @@ UTEST(vector, filterbank_features_are_in_a_bad_state_with_a_filterbank_built_for
     ASSERT_EQ(result[0], -1.0);
 
     ASSERT_EQ(xtract_log_filterbank_energies(NULL, data, 2, f, result), XTRACT_SUCCESS);
-    ASSERT_EQ(xtract_mfcc(xttest_context(), data, 2, f, result), XTRACT_SUCCESS);
-    ASSERT_EQ(xtract_gfcc(xttest_context(), data, 2, f, result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_filterbank_cepstrum(xttest_context(), data, 2, f, result), XTRACT_SUCCESS);
     ASSERT_EQ(xtract_mmbses(NULL, data, 4, f, result), XTRACT_SUCCESS);
     ASSERT_EQ(xtract_spectral_subband_centroids(NULL, data, 4, f, result), XTRACT_SUCCESS);
     xtract_free_filterbank(f);
@@ -6277,24 +6264,23 @@ static int call_cepstrum(xtract_context *ctx, double *result, const int gammaton
 
     for (n = 0; n < SCRATCH_BINS; n++)
         data[n] = 1.0 + 0.5 * sin(0.3 * n);
-    rv = gammatone ? xtract_gfcc(ctx, data, SCRATCH_BINS, filterbank, result)
-                   : xtract_mfcc(ctx, data, SCRATCH_BINS, filterbank, result);
+    rv = xtract_filterbank_cepstrum(ctx, data, SCRATCH_BINS, filterbank, result);
     xtract_free_filterbank(filterbank);
 
     return rv;
 }
 
-static int call_mfcc(xtract_context *ctx, double *result)
+static int call_mel_cepstrum(xtract_context *ctx, double *result)
 {
     return call_cepstrum(ctx, result, 0);
 }
 
-static int call_gfcc(xtract_context *ctx, double *result)
+static int call_gammatone_cepstrum(xtract_context *ctx, double *result)
 {
     return call_cepstrum(ctx, result, 1);
 }
 
-static const struct scratch_case SCRATCH_CASES[] = {{call_moving_max, SCRATCH_N}, {call_moving_min, SCRATCH_N}, {call_spectral_contrast, SCRATCH_N}, {call_mfcc, SCRATCH_BINS}, {call_gfcc, SCRATCH_BINS}};
+static const struct scratch_case SCRATCH_CASES[] = {{call_moving_max, SCRATCH_N}, {call_moving_min, SCRATCH_N}, {call_spectral_contrast, SCRATCH_N}, {call_mel_cepstrum, SCRATCH_BINS}, {call_gammatone_cepstrum, SCRATCH_BINS}};
 
 enum
 {
@@ -6398,15 +6384,12 @@ UTEST(vector, cepstral_coefficients_of_more_filters_than_bins_need_a_context_for
     filterbank = xtract_init_filterbank(2 * FEW_BINS, MORE_FILTERS, gains[0]);
     ASSERT_TRUE(filterbank != NULL);
 
-    ASSERT_EQ(xtract_mfcc(for_the_bins, data, FEW_BINS, filterbank, result), XTRACT_BAD_STATE);
-    ASSERT_EQ(xtract_mfcc(one_filter_short, data, FEW_BINS, filterbank, result), XTRACT_BAD_STATE);
-    ASSERT_EQ(xtract_gfcc(for_the_bins, data, FEW_BINS, filterbank, result), XTRACT_BAD_STATE);
-    ASSERT_EQ(xtract_gfcc(one_filter_short, data, FEW_BINS, filterbank, result), XTRACT_BAD_STATE);
+    ASSERT_EQ(xtract_filterbank_cepstrum(for_the_bins, data, FEW_BINS, filterbank, result), XTRACT_BAD_STATE);
+    ASSERT_EQ(xtract_filterbank_cepstrum(one_filter_short, data, FEW_BINS, filterbank, result), XTRACT_BAD_STATE);
     for (filter = 0; filter < MORE_FILTERS; filter++)
         ASSERT_EQ(result[filter], -1.0);
-    ASSERT_EQ(xtract_mfcc(for_the_filters, data, FEW_BINS, filterbank, result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_filterbank_cepstrum(for_the_filters, data, FEW_BINS, filterbank, result), XTRACT_SUCCESS);
     ASSERT_TRUE(result[0] != -1.0);
-    ASSERT_EQ(xtract_gfcc(for_the_filters, data, FEW_BINS, filterbank, result), XTRACT_SUCCESS);
 
     xtract_free_filterbank(filterbank);
     xtract_context_delete(for_the_bins);

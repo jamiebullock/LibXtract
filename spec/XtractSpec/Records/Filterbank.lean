@@ -1167,7 +1167,7 @@ theorem filterbank_energies_of_mel_filters_of_two_filters_from_300_hz_at_16000_h
     energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed
     (by decide +kernel)
 
-def mfcc_fixed_cosines_of_52 : List FixedBounds :=
+def cepstrum_fixed_cosines_of_52 : List FixedBounds :=
   [(1427247692705959881058285969449495136382746624, 1427247692705959881058285969449495136382746624),
     (1416841450085178781600024585800507777153757308, 1416841450085178781600024585800507777153761289),
     (1385774468673064106376335976024501117509194090, 1385774468673064106376335976024501117509209956),
@@ -1222,12 +1222,12 @@ def mfcc_fixed_cosines_of_52 : List FixedBounds :=
     (1416841450085178781600024585800507777129577359, 1416841450085178781600024585800507777177893514)]
 
 set_option maxHeartbeats 0 in
-theorem mfcc_fixed_cosines_of_52_hold :
-    fixedCosines 52 = mfcc_fixed_cosines_of_52 :=
+theorem cepstrum_fixed_cosines_of_52_hold :
+    fixedCosines 52 = cepstrum_fixed_cosines_of_52 :=
   by decide +kernel
 
-theorem mfcc_of_equal_gain_at_44100_hz :
-    EachWithin (mfcc 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem filterbank_cepstrum_of_mel_filters_of_equal_gain_at_44100_hz :
+    EachWithin (cepstrum (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
     [((-5416108201354653 / 281474976710656 : ℚ), (1 / 562949953421312 : ℚ)),
     ((-5599647095597053 / 140737488355328 : ℚ), (1 / 281474976710656 : ℚ)),
@@ -1242,13 +1242,13 @@ theorem mfcc_of_equal_gain_at_44100_hz :
     ((-2924409444167301 / 281474976710656 : ℚ), (1 / 1125899906842624 : ℚ)),
     ((-8170593323908187 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((-5137469735373659 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ))] :=
-  mfcc_within (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl
+  melCepstrum_within (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl
     energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed rfl
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed
-    (fixedCosines_of_eq mfcc_fixed_cosines_of_52_hold)
+    (fixedCosines_of_eq cepstrum_fixed_cosines_of_52_hold)
     (by decide +kernel)
 
-def mfcc_fixed_cosines_of_24 : List FixedBounds :=
+def cepstrum_fixed_cosines_of_24 : List FixedBounds :=
   [(1427247692705959881058285969449495136382746624, 1427247692705959881058285969449495136382746624),
     (1378615406896170518532122405922049359945331212, 1378615406896170518532122405922049359945349895),
     (1236032759376087315158243551732635595457186764, 1236032759376087315158243551732635595457260222),
@@ -1275,12 +1275,12 @@ def mfcc_fixed_cosines_of_24 : List FixedBounds :=
     (1378615406896170518532122405922049359932195230, 1378615406896170518532122405922049359958383329)]
 
 set_option maxHeartbeats 0 in
-theorem mfcc_fixed_cosines_of_24_hold :
-    fixedCosines 24 = mfcc_fixed_cosines_of_24 :=
+theorem cepstrum_fixed_cosines_of_24_hold :
+    fixedCosines 24 = cepstrum_fixed_cosines_of_24 :=
   by decide +kernel
 
-theorem mfcc_of_six_filters_at_16000_hz :
-    EachWithin (mfcc 64 ((16000 : ℚ) : ℝ) 1 ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6
+theorem filterbank_cepstrum_of_mel_filters_of_six_filters_at_16000_hz :
+    EachWithin (cepstrum (melFilterbank 64 ((16000 : ℚ) : ℝ) 1 ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
     [((7790420033983051 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((4921723549437055 / 9007199254740992 : ℚ), (1 / 18014398509481984 : ℚ)),
@@ -1288,13 +1288,13 @@ theorem mfcc_of_six_filters_at_16000_hz :
     ((161084923404551 / 562949953421312 : ℚ), (1 / 36028797018963968 : ℚ)),
     ((5078557742979215 / 72057594037927936 : ℚ), (1 / 144115188075855872 : ℚ)),
     ((4723881812866407 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ))] :=
-  mfcc_within (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz) (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz) rfl
+  melCepstrum_within (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz) (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz) rfl
     energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed rfl
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed
-    (fixedCosines_of_eq mfcc_fixed_cosines_of_24_hold)
+    (fixedCosines_of_eq cepstrum_fixed_cosines_of_24_hold)
     (by decide +kernel)
 
-def mfcc_fixed_cosines_of_8 : List FixedBounds :=
+def cepstrum_fixed_cosines_of_8 : List FixedBounds :=
   [(1427247692705959881058285969449495136382746624, 1427247692705959881058285969449495136382746624),
     (1009216521945237994791381332037992686769559421, 1009216521945237994791381332037992686769727743),
     (-236932, 335982),
@@ -1305,19 +1305,19 @@ def mfcc_fixed_cosines_of_8 : List FixedBounds :=
     (1009216521945237994791381332037992686766549329, 1009216521945237994791381332037992686772457679)]
 
 set_option maxHeartbeats 0 in
-theorem mfcc_fixed_cosines_of_8_hold :
-    fixedCosines 8 = mfcc_fixed_cosines_of_8 :=
+theorem cepstrum_fixed_cosines_of_8_hold :
+    fixedCosines 8 = cepstrum_fixed_cosines_of_8 :=
   by decide +kernel
 
-theorem mfcc_of_two_filters_from_300_hz_at_16000_hz :
-    EachWithin (mfcc 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2
+theorem filterbank_cepstrum_of_mel_filters_of_two_filters_from_300_hz_at_16000_hz :
+    EachWithin (cepstrum (melFilterbank 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
     [((6526359564387237 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((-589273597366987 / 1125899906842624 : ℚ), (1 / 18014398509481984 : ℚ))] :=
-  mfcc_within (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz) (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz) rfl
+  melCepstrum_within (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz) (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz) rfl
     energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed rfl
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed
-    (fixedCosines_of_eq mfcc_fixed_cosines_of_8_hold)
+    (fixedCosines_of_eq cepstrum_fixed_cosines_of_8_hold)
     (by decide +kernel)
 
 theorem thirty_two_powers_with_one_at_2_to_the_minus_1020_eq :
@@ -1585,8 +1585,8 @@ theorem log_filterbank_energies_of_mel_filters_thirty_two_powers_with_one_above_
     log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed
     (by decide +kernel)
 
-theorem mfcc_thirty_two_powers_with_one_above_0 :
-    EachWithin (mfcc 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem filterbank_cepstrum_of_mel_filters_thirty_two_powers_with_one_above_0 :
+    EachWithin (cepstrum (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ))
     [((-3563098947829903 / 8796093022208 : ℚ), (1 / 35184372088832 : ℚ)),
     ((-4884003119874193 / 70368744177664 : ℚ), (1 / 140737488355328 : ℚ)),
@@ -1601,10 +1601,10 @@ theorem mfcc_thirty_two_powers_with_one_above_0 :
     ((-2696685682841123 / 140737488355328 : ℚ), (1 / 562949953421312 : ℚ)),
     ((269054360625017 / 17592186044416 : ℚ), (1 / 1125899906842624 : ℚ)),
     ((-4754646940221159 / 562949953421312 : ℚ), (1 / 1125899906842624 : ℚ))] :=
-  mfcc_within (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) (ls := log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl
+  melCepstrum_within (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) (ls := log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl
     energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed rfl
     log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed
-    (fixedCosines_of_eq mfcc_fixed_cosines_of_52_hold)
+    (fixedCosines_of_eq cepstrum_fixed_cosines_of_52_hold)
     (by decide +kernel)
 
 theorem log_filterbank_energies_of_mel_filters_thirty_two_powers_with_one_at_2_to_the_minus_1020 :
@@ -1630,8 +1630,8 @@ theorem log_filterbank_energies_of_mel_filters_thirty_two_powers_with_one_at_2_t
     log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed
     (by decide +kernel)
 
-theorem mfcc_thirty_two_powers_with_one_at_2_to_the_minus_1020 :
-    EachWithin (mfcc 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem filterbank_cepstrum_of_mel_filters_thirty_two_powers_with_one_at_2_to_the_minus_1020 :
+    EachWithin (cepstrum (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_at_2_to_the_minus_1020.map (↑) : List ℝ))
     [((-1318892931342323 / 137438953472 : ℚ), (1 / 1099511627776 : ℚ)),
     ((-4884003119874193 / 70368744177664 : ℚ), (1 / 140737488355328 : ℚ)),
@@ -1647,11 +1647,11 @@ theorem mfcc_thirty_two_powers_with_one_at_2_to_the_minus_1020 :
     ((269054360625017 / 17592186044416 : ℚ), (1 / 1125899906842624 : ℚ)),
     ((-4754646940221159 / 562949953421312 : ℚ), (1 / 1125899906842624 : ℚ))] := by
   rw [thirty_two_powers_with_one_at_2_to_the_minus_1020_eq, map_cast_times]
-  exact mfcc_within_at_level (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) (ls := log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz)
+  exact melCepstrum_within_at_level (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) (ls := log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz)
     (shift := (-1009078568443019777889074783167709494744401989607, -1009078568443019777889074783167709494744401989601)) rfl
     energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed rfl
     log_energies_of_thirty_two_powers_with_one_above_0_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed
-    (fixedCosines_of_eq mfcc_fixed_cosines_of_52_hold)
+    (fixedCosines_of_eq cepstrum_fixed_cosines_of_52_hold)
     (by decide +kernel)
 
 /-- The integers either side of the centroid, at the scale of `Fixed.lean`, of what each of 13
@@ -3525,8 +3525,8 @@ theorem filterbank_energies_of_gammatone_filters_of_two_filters_from_300_hz_at_1
     energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_fixed
     (by decide +kernel)
 
-theorem gfcc_at_44100_hz :
-    EachWithin (gfcc 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem filterbank_cepstrum_of_gammatone_filters_at_44100_hz :
+    EachWithin (cepstrum (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
     [((-7964038235898835 / 281474976710656 : ℚ), (1 / 562949953421312 : ℚ)),
     ((-8538947122949081 / 281474976710656 : ℚ), (1 / 562949953421312 : ℚ)),
@@ -3541,14 +3541,14 @@ theorem gfcc_at_44100_hz :
     ((-4371423197053111 / 2251799813685248 : ℚ), (1 / 9007199254740992 : ℚ)),
     ((-2525559204168447 / 562949953421312 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((-7503188302859611 / 9007199254740992 : ℚ), (1 / 18014398509481984 : ℚ))] :=
-  gfcc_within (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl
+  gammatoneCepstrum_within (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl
     energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed rfl
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed
-    (fixedCosines_of_eq mfcc_fixed_cosines_of_52_hold)
+    (fixedCosines_of_eq cepstrum_fixed_cosines_of_52_hold)
     (by decide +kernel)
 
-theorem gfcc_of_six_filters_at_16000_hz :
-    EachWithin (gfcc 64 ((16000 : ℚ) : ℝ) ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6
+theorem filterbank_cepstrum_of_gammatone_filters_of_six_filters_at_16000_hz :
+    EachWithin (cepstrum (gammatoneFilterbank 64 ((16000 : ℚ) : ℝ) ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
     [((3103595846876121 / 562949953421312 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((-7175846192918881 / 4503599627370496 : ℚ), (1 / 9007199254740992 : ℚ)),
@@ -3556,21 +3556,21 @@ theorem gfcc_of_six_filters_at_16000_hz :
     ((-63741239689853 / 281474976710656 : ℚ), (1 / 72057594037927936 : ℚ)),
     ((-3355264650986867 / 2251799813685248 : ℚ), (1 / 9007199254740992 : ℚ)),
     ((-3174693299271685 / 9007199254740992 : ℚ), (1 / 36028797018963968 : ℚ))] :=
-  gfcc_within (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz) (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz) rfl
+  gammatoneCepstrum_within (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz) (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz) rfl
     energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_fixed rfl
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_fixed
-    (fixedCosines_of_eq mfcc_fixed_cosines_of_24_hold)
+    (fixedCosines_of_eq cepstrum_fixed_cosines_of_24_hold)
     (by decide +kernel)
 
-theorem gfcc_of_two_filters_from_300_hz_at_16000_hz :
-    EachWithin (gfcc 64 ((16000 : ℚ) : ℝ) ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2
+theorem filterbank_cepstrum_of_gammatone_filters_of_two_filters_from_300_hz_at_16000_hz :
+    EachWithin (cepstrum (gammatoneFilterbank 64 ((16000 : ℚ) : ℝ) ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2)
       (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
     [((3791388406990037 / 18014398509481984 : ℚ), (1 / 72057594037927936 : ℚ)),
     ((-6260896076259117 / 4503599627370496 : ℚ), (1 / 9007199254740992 : ℚ))] :=
-  gfcc_within (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz) (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz) rfl
+  gammatoneCepstrum_within (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz) (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz) rfl
     energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_fixed rfl
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_fixed
-    (fixedCosines_of_eq mfcc_fixed_cosines_of_8_hold)
+    (fixedCosines_of_eq cepstrum_fixed_cosines_of_8_hold)
     (by decide +kernel)
 
 theorem thirty_two_powers_with_one_at_2_to_the_minus_950_eq :
@@ -3838,8 +3838,8 @@ theorem log_filterbank_energies_of_gammatone_filters_thirty_two_powers_with_one_
     log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed
     (by decide +kernel)
 
-theorem gfcc_thirty_two_powers_with_one_above_0 :
-    EachWithin (gfcc 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem filterbank_cepstrum_of_gammatone_filters_thirty_two_powers_with_one_above_0 :
+    EachWithin (cepstrum (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_above_0.map (↑) : List ℝ))
     [((-5881405479282325 / 17592186044416 : ℚ), (1 / 35184372088832 : ℚ)),
     ((-7075954154592693 / 70368744177664 : ℚ), (1 / 140737488355328 : ℚ)),
@@ -3854,10 +3854,10 @@ theorem gfcc_thirty_two_powers_with_one_above_0 :
     ((-4017912397339555 / 562949953421312 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((5163372526656589 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((-5510176477781235 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ))] :=
-  gfcc_within (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) (ls := log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl
+  gammatoneCepstrum_within (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) (ls := log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl
     energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed rfl
     log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed
-    (fixedCosines_of_eq mfcc_fixed_cosines_of_52_hold)
+    (fixedCosines_of_eq cepstrum_fixed_cosines_of_52_hold)
     (by decide +kernel)
 
 theorem log_filterbank_energies_of_gammatone_filters_thirty_two_powers_with_one_at_2_to_the_minus_950 :
@@ -3883,8 +3883,8 @@ theorem log_filterbank_energies_of_gammatone_filters_thirty_two_powers_with_one_
     log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed
     (by decide +kernel)
 
-theorem gfcc_thirty_two_powers_with_one_at_2_to_the_minus_950 :
-    EachWithin (gfcc 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem filterbank_cepstrum_of_gammatone_filters_thirty_two_powers_with_one_at_2_to_the_minus_950 :
+    EachWithin (cepstrum (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (thirty_two_powers_with_one_at_2_to_the_minus_950.map (↑) : List ℝ))
     [((-305619113892497 / 34359738368 : ℚ), (1 / 1099511627776 : ℚ)),
     ((-7075954154592693 / 70368744177664 : ℚ), (1 / 140737488355328 : ℚ)),
@@ -3900,11 +3900,11 @@ theorem gfcc_thirty_two_powers_with_one_at_2_to_the_minus_950 :
     ((5163372526656589 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((-5510176477781235 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ))] := by
   rw [thirty_two_powers_with_one_at_2_to_the_minus_950_eq, map_cast_times]
-  exact gfcc_within_at_level (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) (ls := log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz)
+  exact gammatoneCepstrum_within_at_level (bounds := energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) (ls := log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz)
     (shift := (-939828078451832146073157886283651000007041068751, -939828078451832146073157886283651000007041068746)) rfl
     energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed rfl
     log_energies_of_thirty_two_powers_with_one_above_0_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed
-    (fixedCosines_of_eq mfcc_fixed_cosines_of_52_hold)
+    (fixedCosines_of_eq cepstrum_fixed_cosines_of_52_hold)
     (by decide +kernel)
 
 end XtractSpec.Records

@@ -269,8 +269,8 @@ typedef struct xttest_coverage_
  * do not separate it from 0. A constant autocorrelation has a prediction
  * error of 0 after one order and no result, and the coefficients of a
  * predictor have no level. No filter of a mel filterbank passes the one bin
- * of a transform of 2 points, so the log energies through one have no
- * result at the least count */
+ * of a transform of 2 points, so the log energies and the cepstrum through
+ * one have no result at the least count */
 static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_MEAN] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_VARIANCE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
@@ -318,7 +318,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_PEAK_SPECTRUM] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_SPECTRUM] = {.typical = 256, .large = 1024, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_AUTOCORRELATION_FFT] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
-    [XTRACT_MFCC] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
+    [XTRACT_FILTERBANK_CEPSTRUM] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD), .no_least_count_from = "init_mel_filterbank"},
     [XTRACT_DCT] = {.typical = 256, .large = 1024, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_HARMONIC_SPECTRUM] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_LPC] = {.typical = 32, .large = 128, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(THRESHOLD)},
@@ -326,7 +326,6 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_SUBBANDS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_FILTERBANK_ENERGIES] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT)},
     [XTRACT_LOG_FILTERBANK_ENERGIES] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD), .no_least_count_from = "init_mel_filterbank"},
-    [XTRACT_GFCC] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_WINDOWED] = {.typical = 256, .large = 1024, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_SMOOTHED] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_PEAK] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT) | VARIES(THRESHOLD)},
@@ -1088,7 +1087,7 @@ static int builds_at(const int feature, const xtract_builder_descriptor_t *build
 
 UTEST(reference, a_builder_builds_at_a_value_only_where_some_record_allows_it)
 {
-    const xtract_function_descriptor_t *descriptor = xtract_descriptor(XTRACT_MFCC);
+    const xtract_function_descriptor_t *descriptor = xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM);
     const xtract_builder_descriptor_t *builder = NULL;
     int i, freq_max = -1, n_filters = -1;
 
@@ -1107,9 +1106,9 @@ UTEST(reference, a_builder_builds_at_a_value_only_where_some_record_allows_it)
     }
     ASSERT_GE(freq_max, 0);
     ASSERT_GE(n_filters, 0);
-    EXPECT_TRUE(builds_at(XTRACT_MFCC, builder, n_filters, 2.0));
-    EXPECT_FALSE(builds_at(XTRACT_MFCC, builder, n_filters, 1.0));
-    EXPECT_FALSE(builds_at(XTRACT_MFCC, builder, freq_max, 0.0));
+    EXPECT_TRUE(builds_at(XTRACT_FILTERBANK_CEPSTRUM, builder, n_filters, 2.0));
+    EXPECT_FALSE(builds_at(XTRACT_FILTERBANK_CEPSTRUM, builder, n_filters, 1.0));
+    EXPECT_FALSE(builds_at(XTRACT_FILTERBANK_CEPSTRUM, builder, freq_max, 0.0));
 }
 
 UTEST(reference, the_records_of_a_certified_feature_vary_every_setting_of_each_builder_of_its_object)

@@ -28,10 +28,10 @@ The definition of `log_filterbank_energies`: the logarithm of each of those
 energies, each energy taken as at least 2 to the power -52 of the largest. The
 library gives no result for a spectrum whose largest energy is not above 0.
 
-The definition of `mfcc`: the cosine transform of those log energies through
-the mel filterbank, and 0 for each where no energy is above 0, where the
-library gives no result. The
-transform of values that are each between two rationals is in `Dct.lean`.
+The definition of `filterbank_cepstrum`: the cosine transform of those log
+energies, and 0 for each where no energy is above 0, where the library gives
+no result. The transform of values that are each between two rationals is in
+`Dct.lean`.
 
 The definition of `spectral_subband_centroids`: for each filter, the sum of
 each frequency of a spectrum of amplitudes then frequencies times the gain and
@@ -52,8 +52,7 @@ ERB-rate scale `ln(1 + 4.37 f / 1000)` from the lowest to the highest
 frequency. Centre `i` of `s + 1` is 1000 / 4.37 times one less than the `s`-th root of
 `a ^ (s - i) * b ^ i`, for `a` and `b` one more than 4.37 / 1000 times the
 lowest and the highest frequency, and a certificate places it as it does a
-point of the mel scale. A gain is never 0. The definition of `gfcc` is that of
-`mfcc` on the gammatone filterbank.
+point of the mel scale. A gain is never 0.
 
 The filters are triangles on points equally spaced on the mel scale. A point
 is 700 times one less than the exponential of a mel over 1127, and a mel is
@@ -640,11 +639,6 @@ noncomputable def cepstrum (gains : List (List ℝ)) (ps : List ℝ) : List ℝ 
   if 0 < (energies gains ps).foldr max 0 then dct (logEnergies gains ps)
   else List.replicate gains.length 0
 
-/-- The cepstral coefficients of a power spectrum that the mel filterbank gives. -/
-noncomputable def mfcc (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count : ℕ)
-    (ps : List ℝ) : List ℝ :=
-  cepstrum (melFilterbank size rate style low high count) ps
-
 /-- The largest of a list of numbers is above 0 when the lower bound of the largest of their
 bounds is. -/
 theorem largest_pos {vs : List ℝ} {es : List (ℚ × ℚ)} (he : List.Forall₂ Between vs es)
@@ -688,7 +682,7 @@ theorem cepstrum_within_of_logs {gains : List (List ℝ)} {ps : List ℝ} {es : 
 /-- The cepstral coefficients of a power spectrum that the mel filterbank gives are within the
 expected values when the integers either side of the cosine transform of its log energies
 are. -/
-theorem mfcc_within {size style count : ℕ} {rate low high : ℝ} {ps : List ℝ}
+theorem melCepstrum_within {size style count : ℕ} {rate low high : ℝ} {ps : List ℝ}
     {bounds ls table : List FixedBounds} {expected : List (ℚ × ℚ)}
     (length : bounds.length = count)
     (h : ∀ n < count, Fixed (melEnergy size rate style low high count n ps) (bounds.getD n (0, 0)))
@@ -700,7 +694,7 @@ theorem mfcc_within {size style count : ℕ} {rate low high : ℝ} {ps : List �
       (List.range (4 * count)) table)
     (hd : 0 < ((bounds.map FixedBounds.toRat).foldr Bounds.max (Bounds.exactly 0)).1 ∧
       BoundsWithin ((List.range count).map fun k => (dctFixedOf ls table k).toRat) expected) :
-    EachWithin (mfcc size rate style low high count ps) expected :=
+    EachWithin (cepstrum (melFilterbank size rate style low high count) ps) expected :=
   cepstrum_within_of_logs (between_melEnergies length h)
     (forall₂_of_getD 0 (0, 0)
       ((melLogEnergies_length size rate style low high count ps).trans logs.symm) (by rwa [logs]))
@@ -1212,10 +1206,6 @@ noncomputable def gammatoneFilterbank (size : ℕ) (rate low high : ℝ) (count 
     List (List ℝ) :=
   gammatones (gammatoneCentre low high (count - 1)) size rate count
 
-/-- The cepstral coefficients of a power spectrum that the gammatone filterbank gives. -/
-noncomputable def gfcc (size : ℕ) (rate low high : ℝ) (count : ℕ) (ps : List ℝ) : List ℝ :=
-  cepstrum (gammatoneFilterbank size rate low high count) ps
-
 /-- A centre on the ERB-rate scale is a root of a product of powers of rationals. -/
 theorem gammatoneCentre_eq_root {low high : ℝ} (hlow : 0 ≤ low) (hhigh : 0 ≤ high) {steps i : ℕ}
     (hs : 0 < steps) (hi : i ≤ steps) :
@@ -1460,7 +1450,7 @@ theorem gammatoneLogEnergies_within {size count : ℕ} {rate low high : ℝ} {ps
 /-- The cepstral coefficients of a power spectrum that the gammatone filterbank gives are within
 the expected values when the cosine transform of the integers either side of each log energy
 is. -/
-theorem gfcc_within {size count : ℕ} {rate low high : ℝ} {ps : List ℝ}
+theorem gammatoneCepstrum_within {size count : ℕ} {rate low high : ℝ} {ps : List ℝ}
     {bounds ls table : List FixedBounds} {expected : List (ℚ × ℚ)}
     (length : bounds.length = count)
     (h : ∀ n < count,
@@ -1473,7 +1463,7 @@ theorem gfcc_within {size count : ℕ} {rate low high : ℝ} {ps : List ℝ}
       (List.range (4 * count)) table)
     (hd : 0 < ((bounds.map FixedBounds.toRat).foldr Bounds.max (Bounds.exactly 0)).1 ∧
       BoundsWithin ((List.range count).map fun k => (dctFixedOf ls table k).toRat) expected) :
-    EachWithin (gfcc size rate low high count ps) expected :=
+    EachWithin (cepstrum (gammatoneFilterbank size rate low high count) ps) expected :=
   cepstrum_within_of_logs (between_gammatoneEnergies length h)
     (forall₂_of_getD 0 (0, 0)
       ((gammatoneLogEnergies_length size rate low high count ps).trans logs.symm) (by rwa [logs]))
@@ -1483,8 +1473,8 @@ theorem gfcc_within {size count : ℕ} {rate low high : ℝ} {ps : List ℝ}
 ## Invariance
 
 The laws that `invariance` states for `filterbank_energies`,
-`log_filterbank_energies`, `mfcc`, `gfcc`, `spectral_subband_centroids` and
-`mmbses` in `src/features.json`: the data
+`log_filterbank_energies`, `filterbank_cepstrum`,
+`spectral_subband_centroids` and `mmbses` in `src/features.json`: the data
 times a level times every energy by it; a level above 0 times the floor by it
 too, which adds the logarithm of the level to each log energy, and to each
 cepstral coefficient the logarithm times that coefficient of the cosine
@@ -1567,16 +1557,6 @@ theorem cepstrum_level (gains : List (List ℝ)) (ps : List ℝ) {level : ℝ} (
   unfold cepstrum
   simp only [scaled, result, ↓reduceIte]
   rw [logEnergies_level gains ps h result, dct_shift, count]
-
-/-- `level`: log. -/
-theorem mfcc_level (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count : ℕ) (ps : List ℝ)
-    {level : ℝ} (h : 0 < level)
-    (result : 0 < (energies (melFilterbank size rate style low high count) ps).foldr max 0) :
-    mfcc size rate style low high count (ps.map (level * ·)) =
-      List.zipWith (· + ·) (mfcc size rate style low high count ps)
-        ((dct (List.replicate (melFilterbank size rate style low high count).length 1)).map
-          (Real.log level * ·)) :=
-  cepstrum_level _ _ h result
 
 theorem binSum_scale (g : List ℝ) (bs : List (ℝ × ℝ)) (level : ℝ) (f : ℝ → ℝ → ℝ → ℝ)
     (linear : ∀ w a x, f w (level * a) x = level * f w a x) :
@@ -1684,16 +1664,6 @@ theorem mmbses_level (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (c
         (mmbses size rate style low high count xs) (melFilterbank size rate style low high count) :=
   bandEntropies_level _ _ h result
 
-/-- `level`: log. -/
-theorem gfcc_level (size : ℕ) (rate low high : ℝ) (count : ℕ) (ps : List ℝ) {level : ℝ}
-    (h : 0 < level)
-    (result : 0 < (energies (gammatoneFilterbank size rate low high count) ps).foldr max 0) :
-    gfcc size rate low high count (ps.map (level * ·)) =
-      List.zipWith (· + ·) (gfcc size rate low high count ps)
-        ((dct (List.replicate (gammatoneFilterbank size rate low high count).length 1)).map
-          (Real.log level * ·)) :=
-  cepstrum_level _ _ h result
-
 /-!
 ## Records at a level
 
@@ -1781,7 +1751,7 @@ theorem melLogEnergies_within_at_level {size style count : ℕ} {rate low high :
       ((melLogEnergies_length size rate style low high count ps).trans logs.symm) (by rwa [logs]))
     hd
 
-theorem mfcc_within_at_level {size style count : ℕ} {rate low high : ℝ} {ps : List ℝ}
+theorem melCepstrum_within_at_level {size style count : ℕ} {rate low high : ℝ} {ps : List ℝ}
     {bounds ls table : List FixedBounds} {level : ℚ} {shift : FixedBounds}
     {expected : List (ℚ × ℚ)} (length : bounds.length = count)
     (h : ∀ n < count, Fixed (melEnergy size rate style low high count n ps) (bounds.getD n (0, 0)))
@@ -1795,7 +1765,8 @@ theorem mfcc_within_at_level {size style count : ℕ} {rate low high : ℝ} {ps 
       0 < ((bounds.map FixedBounds.toRat).foldr Bounds.max (Bounds.exactly 0)).1 ∧
       BoundsWithin ((List.range count).map fun k =>
         (dctFixedOf (ls.map (FixedBounds.add shift)) table k).toRat) expected) :
-    EachWithin (mfcc size rate style low high count (ps.map ((level : ℝ) * ·))) expected :=
+    EachWithin (cepstrum (melFilterbank size rate style low high count) (ps.map ((level : ℝ) * ·)))
+      expected :=
   cepstrum_within_at_level (between_melEnergies length h)
     (forall₂_of_getD 0 (0, 0)
       ((melLogEnergies_length size rate style low high count ps).trans logs.symm) (by rwa [logs]))
@@ -1820,7 +1791,7 @@ theorem gammatoneLogEnergies_within_at_level {size count : ℕ} {rate low high :
       (by rwa [logs]))
     hd
 
-theorem gfcc_within_at_level {size count : ℕ} {rate low high : ℝ} {ps : List ℝ}
+theorem gammatoneCepstrum_within_at_level {size count : ℕ} {rate low high : ℝ} {ps : List ℝ}
     {bounds ls table : List FixedBounds} {level : ℚ} {shift : FixedBounds}
     {expected : List (ℚ × ℚ)} (length : bounds.length = count)
     (h : ∀ n < count,
@@ -1835,7 +1806,8 @@ theorem gfcc_within_at_level {size count : ℕ} {rate low high : ℝ} {ps : List
       0 < ((bounds.map FixedBounds.toRat).foldr Bounds.max (Bounds.exactly 0)).1 ∧
       BoundsWithin ((List.range count).map fun k =>
         (dctFixedOf (ls.map (FixedBounds.add shift)) table k).toRat) expected) :
-    EachWithin (gfcc size rate low high count (ps.map ((level : ℝ) * ·))) expected :=
+    EachWithin (cepstrum (gammatoneFilterbank size rate low high count) (ps.map ((level : ℝ) * ·)))
+      expected :=
   cepstrum_within_at_level (between_gammatoneEnergies length h)
     (forall₂_of_getD 0 (0, 0)
       ((gammatoneLogEnergies_length size rate low high count ps).trans logs.symm)

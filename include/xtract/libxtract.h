@@ -460,7 +460,7 @@ extern "C"
      */
     extern int (*xtract[XTRACT_FEATURES])(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief The filterbank that xtract_filterbank_energies(), xtract_mfcc() and the other filterbank features apply, built by xtract_init_mel_filterbank(), xtract_init_gammatone_filterbank() or xtract_init_filterbank() and freed by xtract_free_filterbank() */
+    /** \brief The filterbank that xtract_filterbank_energies(), xtract_filterbank_cepstrum() and the other filterbank features apply, built by xtract_init_mel_filterbank(), xtract_init_gammatone_filterbank() or xtract_init_filterbank() and freed by xtract_free_filterbank() */
     typedef struct xtract_filterbank_ xtract_filterbank;
 
     /** \brief Build a mel filterbank

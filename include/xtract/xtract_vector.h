@@ -112,15 +112,23 @@ extern "C"
      */
     int xtract_autocorrelation_fft(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the mel frequency cepstral coefficients of a power spectrum (Davis and Mermelstein 1980): the cosine transform of the natural log of the energy each filter of a mel filterbank passes
+    /** \brief Extract the cepstrum of a power spectrum through a filterbank: the cosine transform of the natural log of the energy each filter passes
+     *
+     * Through a mel filterbank the coefficients are the mel frequency
+     * cepstral coefficients (MFCC) of Davis and Mermelstein (1980). Through a
+     * gammatone filterbank they are the gammatone cepstral coefficients
+     * (GFCC) of Valero and Alias (2012), the scheme of the mel coefficients
+     * with gammatone filters, without the scale factor of their transform.
+     * The coefficients of Shao, Srinivasan and Wang (2007), which share the
+     * name, take a cube root in place of the log.
      *
      * \param *ctx: a pointer to a context created for at least the larger of N and the filterbank's n_filters elements
      * \param *data: a pointer to the first element in an array of spectral coefficients, the first half of the array pointed to by *result from xtract_power_spectrum(), so that element k is bin k as the filterbank expects. Of a power spectrum that holds the Nyquist bin, pass the coefficients of the bins below it: the filterbank has a gain for bins 0 to N - 1. Davis and Mermelstein, and Rabiner and Juang, define the mel cepstrum on the power spectrum
      * \param N: the number of coefficients, at least 1 and equal to half the N the filterbank was built for
-     * \param *argv: a pointer to an xtract_filterbank from xtract_init_mel_filterbank() or xtract_init_filterbank(), built for the size of the transform that produced the spectrum
-     * \param *result: a pointer to an array of n_filters doubles containing the coefficients c[0] to c[n_filters - 1]: c[i] is the sum over the filters m from 1 of the log energy of filter m times cos(pi i (m - 1/2) / n_filters), with no scale factor. c[0] is the sum of the log energies; Davis and Mermelstein's coefficients are c[1] onward. An energy below DBL_EPSILON times the largest energy of the filters counts as that. The array is zeroed with no result when no filter has an energy above 0
+     * \param *argv: a pointer to an xtract_filterbank from xtract_init_mel_filterbank(), xtract_init_gammatone_filterbank() or xtract_init_filterbank(), built for the size of the transform that produced the spectrum
+     * \param *result: a pointer to an array of n_filters doubles containing the coefficients c[0] to c[n_filters - 1]: c[i] is the sum over the filters m from 1 of the log energy of filter m, as xtract_log_filterbank_energies() gives it, times cos(pi i (m - 1/2) / n_filters), with no scale factor. c[0] is the sum of the log energies; Davis and Mermelstein's coefficients are c[1] onward. The array is zeroed with no result when no filter has an energy above 0
      */
-    int xtract_mfcc(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_filterbank_cepstrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the energy each filter of a filterbank passes
      *
@@ -132,7 +140,7 @@ extern "C"
      */
     int xtract_filterbank_energies(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the natural log of the energy each filter of a filterbank passes, the step of xtract_mfcc() and xtract_gfcc() before the cosine transform
+    /** \brief Extract the natural log of the energy each filter of a filterbank passes, the step of xtract_filterbank_cepstrum() before the cosine transform
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of spectral coefficients, the first half of the array pointed to by *result from xtract_power_spectrum(), so that element k is bin k as the filterbank expects. Of a power spectrum that holds the Nyquist bin, pass the coefficients of the bins below it: the filterbank has a gain for bins 0 to N - 1
@@ -141,23 +149,6 @@ extern "C"
      * \param *result: a pointer to an array of n_filters doubles containing the natural log of the energy of each filter, as xtract_filterbank_energies() gives it. An energy below DBL_EPSILON times the largest energy of the filters counts as that. The array is zeroed with no result when no filter has an energy above 0
      */
     int xtract_log_filterbank_energies(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
-
-    /** \brief Extract Gammatone Frequency Cepstral Coefficients
-     *
-     * The coefficients are the gammatone cepstral coefficients of Valero and
-     * Alias (2012): the scheme of xtract_mfcc() with gammatone filters, the
-     * DCT-II with no scale factor of the log of each filter's energy, the
-     * first coefficient included. The coefficients of Shao, Srinivasan and
-     * Wang (2007), which share the name, take a cube root in place of the
-     * log.
-     *
-     * \param *ctx: a pointer to a context created for at least the larger of N and the filterbank's n_filters elements
-     * \param *data: a pointer to the first element in an array of spectral coefficients, the first half of the array pointed to by *result from xtract_power_spectrum(), so that element k is bin k as the filterbank expects. Of a power spectrum that holds the Nyquist bin, pass the coefficients of the bins below it: the filterbank has a gain for bins 0 to N - 1
-     * \param N: the number of coefficients, at least 1 and equal to half the N the filterbank was built for
-     * \param *argv: a pointer to an xtract_filterbank from xtract_init_gammatone_filterbank() or xtract_init_filterbank(), built for the size of the transform that produced the spectrum
-     * \param *result: a pointer to an array of n_filters doubles containing the resultant GFCC: the DCT of the log of the energy each filter passes. An energy below DBL_EPSILON times the largest energy of the filters counts as that. The array is zeroed with no result when no filter has an energy above 0
-     */
-    int xtract_gfcc(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract Mel based Multi-Band Spectral Entropy Signature coefficients
      *
