@@ -26,7 +26,7 @@ set(UNITS none any any_squared any_cubed hertz hertz_squared per_hertz
 set(RELATIVE_UNITS none any any_squared any_cubed)
 set(FORMATS spectral spectral_magnitudes spectral_peaks spectral_peaks_magnitudes spectral_peaks_frequencies
             spectral_harmonics spectral_harmonics_magnitudes spectral_harmonics_frequencies autocorrelation_coeffs
-            arbitrary_series audio_samples mel_coeffs lpc_coeffs lpcc_coeffs bark_coeffs subframes no_data
+            arbitrary_series audio_samples filterbank_coeffs lpc_coeffs lpcc_coeffs bark_coeffs subframes no_data
             spectral_complex chroma_coeffs channels square_matrix grid central_moment_coeffs
             normalised_moment_coeffs single_value)
 set(VALUE_TYPES float int)

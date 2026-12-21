@@ -2242,7 +2242,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .relation = NULL,
         .is_scalar = XTRACT_FALSE,
         .is_delta = XTRACT_FALSE,
-        .result = {.vector = {XTRACT_MEL_COEFFS, XTRACT_UNIT_NONE, "filter_count(filterbank)"}},
+        .result = {.vector = {XTRACT_FILTERBANK_COEFFS, XTRACT_UNIT_NONE, "filter_count(filterbank)"}},
     },
     [XTRACT_DCT] = {
         .id = XTRACT_DCT,
@@ -2344,7 +2344,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .relation = NULL,
         .is_scalar = XTRACT_FALSE,
         .is_delta = XTRACT_FALSE,
-        .result = {.vector = {XTRACT_MEL_COEFFS, XTRACT_UNIT_NONE, "filter_count(filterbank)"}},
+        .result = {.vector = {XTRACT_FILTERBANK_COEFFS, XTRACT_UNIT_NONE, "filter_count(filterbank)"}},
     },
     [XTRACT_WINDOWED] = {
         .id = XTRACT_WINDOWED,
@@ -2412,7 +2412,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .relation = NULL,
         .is_scalar = XTRACT_FALSE,
         .is_delta = XTRACT_FALSE,
-        .result = {.vector = {XTRACT_MEL_COEFFS, XTRACT_UNIT_NONE, "filter_count(filterbank)"}},
+        .result = {.vector = {XTRACT_FILTERBANK_COEFFS, XTRACT_UNIT_NONE, "filter_count(filterbank)"}},
     },
     [XTRACT_SPECTRAL_SUBBAND_CENTROIDS] = {
         .id = XTRACT_SPECTRAL_SUBBAND_CENTROIDS,
@@ -2429,7 +2429,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .relation = NULL,
         .is_scalar = XTRACT_FALSE,
         .is_delta = XTRACT_FALSE,
-        .result = {.vector = {XTRACT_MEL_COEFFS, XTRACT_HERTZ, "filter_count(filterbank)"}},
+        .result = {.vector = {XTRACT_FILTERBANK_COEFFS, XTRACT_HERTZ, "filter_count(filterbank)"}},
     },
     [XTRACT_MOVING_SUM] = {
         .id = XTRACT_MOVING_SUM,
@@ -3534,7 +3534,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .relation = NULL,
         .is_scalar = XTRACT_FALSE,
         .is_delta = XTRACT_FALSE,
-        .result = {.vector = {XTRACT_MEL_COEFFS, XTRACT_UNIT_ANY, "filter_count(filterbank)"}},
+        .result = {.vector = {XTRACT_FILTERBANK_COEFFS, XTRACT_UNIT_ANY, "filter_count(filterbank)"}},
     },
 };
 

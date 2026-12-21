@@ -194,7 +194,8 @@ extern "C"
         XTRACT_AUTOCORRELATION_COEFFS,
         XTRACT_ARBITRARY_SERIES,
         XTRACT_AUDIO_SAMPLES,
-        XTRACT_MEL_COEFFS,
+        /* One value for each filter of a filterbank */
+        XTRACT_FILTERBANK_COEFFS,
         XTRACT_LPC_COEFFS,
         XTRACT_LPCC_COEFFS,
         XTRACT_BARK_COEFFS,
