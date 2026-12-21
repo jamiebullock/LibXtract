@@ -103,7 +103,7 @@ static double triangle(double lower, double centre, double upper, double hz)
     return (upper - hz) / (upper - centre);
 }
 
-UTEST(init, mfcc_gains_sample_each_triangle_at_the_bin_frequencies)
+UTEST(init, mel_filterbank_gains_sample_each_triangle_at_the_bin_frequencies)
 {
     /* The filterbank is a set of unit-height triangles on the linear
      * frequency scale; filter n has that triangle's value at every bin
@@ -125,7 +125,7 @@ UTEST(init, mfcc_gains_sample_each_triangle_at_the_bin_frequencies)
     }
 }
 
-UTEST(init, mfcc_peaks_fall_between_the_bins_that_bracket_each_centre)
+UTEST(init, mel_filterbank_peaks_fall_between_the_bins_that_bracket_each_centre)
 {
     xtract_filterbank *filterbank = xtract_init_mel_filterbank(FB_N, FB_SR, XTRACT_EQUAL_GAIN, FB_MIN, FB_MAX, FB_BANDS);
     static double tables[FB_BANDS][FB_M];
@@ -152,7 +152,7 @@ UTEST(init, mfcc_peaks_fall_between_the_bins_that_bracket_each_centre)
     }
 }
 
-UTEST(init, mfcc_equal_area_gives_every_filter_the_same_area)
+UTEST(init, mel_filterbank_equal_area_gives_every_filter_the_same_area)
 {
     /* Under XTRACT_EQUAL_AREA filter n is the unit triangle scaled by the
      * ratio of the first filter's base to its own, point n to point n + 2
@@ -177,7 +177,7 @@ UTEST(init, mfcc_equal_area_gives_every_filter_the_same_area)
     }
 }
 
-UTEST(init, mfcc_last_filter_passes_nothing_at_the_highest_frequency)
+UTEST(init, mel_filterbank_last_filter_passes_nothing_at_the_highest_frequency)
 {
     /* The highest frequency is a bin frequency each time. The last filter
      * ends there, and the mel scale and its inverse give that frequency
@@ -198,13 +198,13 @@ UTEST(init, mfcc_last_filter_passes_nothing_at_the_highest_frequency)
     }
 }
 
-UTEST(init, mfcc_needs_at_least_two_filters)
+UTEST(init, mel_filterbank_needs_at_least_two_filters)
 {
     ASSERT_FALSE(builds(xtract_init_mel_filterbank(FB_N, FB_SR, XTRACT_EQUAL_GAIN, FB_MIN, FB_MAX, 1)));
     ASSERT_TRUE(builds(xtract_init_mel_filterbank(FB_N, FB_SR, XTRACT_EQUAL_GAIN, FB_MIN, FB_MAX, 2)));
 }
 
-UTEST(init, mfcc_rejects_a_style_outside_the_enumeration)
+UTEST(init, mel_filterbank_rejects_a_style_outside_the_enumeration)
 {
     ASSERT_FALSE(builds(xtract_init_mel_filterbank(FB_N, FB_SR, XTRACT_EQUAL_GAIN - 1, FB_MIN, FB_MAX, FB_BANDS)));
     ASSERT_FALSE(builds(xtract_init_mel_filterbank(FB_N, FB_SR, XTRACT_EQUAL_AREA + 1, FB_MIN, FB_MAX, FB_BANDS)));
@@ -228,7 +228,7 @@ static double erb_bandwidth(double hz)
     return 24.7 * (4.37 * hz / 1000.0 + 1.0);
 }
 
-UTEST(init, gfcc_gains_match_the_fourth_order_gammatone_formula)
+UTEST(init, gammatone_filterbank_gains_match_the_fourth_order_gammatone_formula)
 {
     xtract_filterbank *filterbank = xtract_init_gammatone_filterbank(FB_N, FB_SR, FB_MIN, FB_MAX, FB_BANDS);
     static double tables[FB_BANDS][FB_M];
@@ -266,7 +266,7 @@ UTEST(init, gfcc_gains_match_the_fourth_order_gammatone_formula)
     }
 }
 
-UTEST(init, gfcc_filters_pass_one_erb_of_power)
+UTEST(init, gammatone_filterbank_filters_pass_one_erb_of_power)
 {
     xtract_filterbank *filterbank = xtract_init_gammatone_filterbank(FB_N, FB_SR, FB_MIN, FB_MAX, FB_BANDS);
     static double tables[FB_BANDS][FB_M];
@@ -291,7 +291,7 @@ UTEST(init, gfcc_filters_pass_one_erb_of_power)
     }
 }
 
-UTEST(init, gfcc_centres_span_min_to_max_and_peak_at_the_nearest_bin)
+UTEST(init, gammatone_filterbank_centres_span_min_to_max_and_peak_at_the_nearest_bin)
 {
     xtract_filterbank *filterbank = xtract_init_gammatone_filterbank(FB_N, FB_SR, FB_MIN, FB_MAX, FB_BANDS);
     static double tables[FB_BANDS][FB_M];
@@ -320,7 +320,7 @@ UTEST(init, gfcc_centres_span_min_to_max_and_peak_at_the_nearest_bin)
     }
 }
 
-UTEST(init, gfcc_gains_are_at_most_1_and_every_bin_passes_a_filter)
+UTEST(init, gammatone_filterbank_gains_are_at_most_1_and_every_bin_passes_a_filter)
 {
     xtract_filterbank *filterbank = xtract_init_gammatone_filterbank(FB_N, FB_SR, FB_MIN, FB_MAX, FB_BANDS);
     static double tables[FB_BANDS][FB_M];
@@ -344,7 +344,7 @@ UTEST(init, gfcc_gains_are_at_most_1_and_every_bin_passes_a_filter)
     }
 }
 
-UTEST(init, gfcc_needs_at_least_two_filters)
+UTEST(init, gammatone_filterbank_needs_at_least_two_filters)
 {
     ASSERT_FALSE(builds(xtract_init_gammatone_filterbank(FB_N, FB_SR, FB_MIN, FB_MAX, 1)));
     ASSERT_TRUE(builds(xtract_init_gammatone_filterbank(FB_N, FB_SR, FB_MIN, FB_MAX, 2)));
@@ -359,7 +359,7 @@ static double gammatone_gain(double hz, double centre, double erb)
     return pow(1.0 + ratio * ratio, -4.0);
 }
 
-UTEST(init, gfcc_gains_follow_the_formula_up_to_a_highest_frequency_of_dbl_max)
+UTEST(init, gammatone_filterbank_gains_follow_the_formula_up_to_a_highest_frequency_of_dbl_max)
 {
     xtract_filterbank *filterbank = xtract_init_gammatone_filterbank(FB_N, FB_SR, FB_MIN, DBL_MAX, FB_BANDS);
     const int bin = (int)floor(FB_MIN / FB_SR * FB_N + 0.5);
@@ -381,7 +381,7 @@ UTEST(init, gfcc_gains_follow_the_formula_up_to_a_highest_frequency_of_dbl_max)
     CHECK_NEAR(log_gains[FB_BANDS - 1], log(gammatone_gain(hz, DBL_MAX, 24.7 * (4.37 * (DBL_MAX / 1000.0) + 1.0))), 1e-9);
 }
 
-UTEST(init, mfcc_and_gfcc_need_a_transform_size_that_is_even_and_at_least_2)
+UTEST(init, mel_and_gammatone_filterbanks_need_a_transform_size_that_is_even_and_at_least_2)
 {
     ASSERT_FALSE(builds(xtract_init_mel_filterbank(0, FB_SR, XTRACT_EQUAL_GAIN, FB_MIN, FB_MAX, FB_BANDS)));
     ASSERT_FALSE(builds(xtract_init_mel_filterbank(-FB_N, FB_SR, XTRACT_EQUAL_GAIN, FB_MIN, FB_MAX, FB_BANDS)));
@@ -394,7 +394,7 @@ UTEST(init, mfcc_and_gfcc_need_a_transform_size_that_is_even_and_at_least_2)
     ASSERT_TRUE(builds(xtract_init_gammatone_filterbank(2, FB_SR, FB_MIN, FB_MAX, FB_BANDS)));
 }
 
-UTEST(init, mfcc_and_gfcc_need_a_sample_rate_that_is_finite_and_above_0)
+UTEST(init, mel_and_gammatone_filterbanks_need_a_sample_rate_that_is_finite_and_above_0)
 {
     const double rejected[] = {0.0, -FB_SR, NAN, INFINITY};
     int i;
@@ -406,7 +406,7 @@ UTEST(init, mfcc_and_gfcc_need_a_sample_rate_that_is_finite_and_above_0)
     }
 }
 
-UTEST(init, mfcc_and_gfcc_need_a_finite_frequency_range_that_starts_at_0_or_above_and_rises)
+UTEST(init, mel_and_gammatone_filterbanks_need_a_finite_frequency_range_that_starts_at_0_or_above_and_rises)
 {
     const double rejected_min[] = {-1.0, NAN, INFINITY};
     const double rejected_max[] = {FB_MIN, FB_MIN - 1.0, NAN, INFINITY};
@@ -426,7 +426,7 @@ UTEST(init, mfcc_and_gfcc_need_a_finite_frequency_range_that_starts_at_0_or_abov
     ASSERT_TRUE(builds(xtract_init_gammatone_filterbank(FB_N, FB_SR, 0.0, FB_MAX, FB_BANDS)));
 }
 
-UTEST(init, mfcc_and_gfcc_filterbanks_serve_the_bins_of_the_transform_size_they_were_built_for)
+UTEST(init, mel_and_gammatone_filterbanks_serve_the_bins_of_the_transform_size_they_were_built_for)
 {
     static double spectrum[FB_M + 1];
     double result[FB_BANDS];

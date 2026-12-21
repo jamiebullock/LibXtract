@@ -112,7 +112,7 @@ static xtract_filterbank *filterbank_alloc(const ptrdiff_t N, const ptrdiff_t n_
     return filterbank;
 }
 
-/* A filterbank with the cosine table that xtract_mfcc() and xtract_gfcc() pass
+/* A filterbank with the cosine table that xtract_filterbank_cepstrum() passes
  * to xtract_dct(). The table has n_filters * n_filters elements, so a
  * filterbank built from a caller's gains, which may have any number of
  * filters, has none. */

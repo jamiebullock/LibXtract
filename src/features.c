@@ -70,14 +70,13 @@ int (*xtract[])(xtract_context *, const double *, const ptrdiff_t, const void *,
         xtract_peak_spectrum,
         xtract_spectrum,
         xtract_autocorrelation_fft,
-        xtract_mfcc,
+        xtract_filterbank_cepstrum,
         xtract_dct,
         xtract_harmonic_spectrum,
         xtract_lpc,
         xtract_lpcc,
         xtract_subbands,
         xtract_log_filterbank_energies,
-        xtract_gfcc,
         xtract_windowed,
         xtract_smoothed,
         xtract_peak,
@@ -348,11 +347,10 @@ static const xtract_builder_descriptor_t builder_last_n_state_new = {
 };
 
 static const xtract_builder_descriptor_t *const built_by_init_bark[] = {&builder_init_bark};
-static const xtract_builder_descriptor_t *const built_by_init_mel_filterbank[] = {&builder_init_mel_filterbank};
-static const xtract_builder_descriptor_t *const built_by_init_dct[] = {&builder_init_dct};
 static const xtract_builder_descriptor_t *const built_by_init_mel_filterbank_or_init_gammatone_filterbank[] = {&builder_init_mel_filterbank, &builder_init_gammatone_filterbank};
-static const xtract_builder_descriptor_t *const built_by_init_gammatone_filterbank[] = {&builder_init_gammatone_filterbank};
+static const xtract_builder_descriptor_t *const built_by_init_dct[] = {&builder_init_dct};
 static const xtract_builder_descriptor_t *const built_by_init_window[] = {&builder_init_window};
+static const xtract_builder_descriptor_t *const built_by_init_mel_filterbank[] = {&builder_init_mel_filterbank};
 static const xtract_builder_descriptor_t *const built_by_init_cqt[] = {&builder_init_cqt};
 static const xtract_builder_descriptor_t *const built_by_last_n_state_new[] = {&builder_last_n_state_new};
 
@@ -580,13 +578,12 @@ static const xtract_quantity_t *const accepted_flux[] = {&quantity_magnitude_bin
 static const xtract_quantity_t *const accepted_difference_vector[] = {&quantity_bins};
 static const xtract_quantity_t *const accepted_bark_coefficients[] = {&quantity_power_bins};
 static const xtract_quantity_t *const accepted_peak_spectrum[] = {&quantity_bins};
-static const xtract_quantity_t *const accepted_mfcc[] = {&quantity_power_bins};
+static const xtract_quantity_t *const accepted_filterbank_cepstrum[] = {&quantity_power_bins};
 static const xtract_quantity_t *const accepted_harmonic_spectrum[] = {&quantity_magnitude_spectrum};
 static const xtract_quantity_t *const accepted_lpc[] = {&quantity_autocorrelation};
 static const xtract_quantity_t *const accepted_lpcc[] = {&quantity_lpc_coefficients};
 static const xtract_quantity_t *const accepted_subbands[] = {&quantity_bins};
 static const xtract_quantity_t *const accepted_log_filterbank_energies[] = {&quantity_power_bins};
-static const xtract_quantity_t *const accepted_gfcc[] = {&quantity_power_bins};
 static const xtract_quantity_t *const accepted_peak[] = {&quantity_last_n};
 static const xtract_quantity_t *const accepted_mmbses[] = {&quantity_spectrum};
 static const xtract_quantity_t *const accepted_spectral_subband_centroids[] = {&quantity_magnitude_spectrum, &quantity_power_spectrum};
@@ -901,16 +898,20 @@ static const xtract_argument_descriptor_t arguments_peak_spectrum[] = {
     {.name = "threshold", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_PERCENT, .min = 0, .max = 100, .default_value = 10},
 };
 
-static const char *const authors_mfcc_0[] = {"Davis", "Mermelstein"};
-static const char *const authors_mfcc_1[] = {"Rabiner", "Juang"};
-static const char *const authors_mfcc_2[] = {"Young", "Evermann", "Gales", "Hain", "Kershaw", "Liu", "Moore", "Odell", "Ollason", "Povey", "Valtchev", "Woodland"};
-static const xtract_source_t sources_mfcc[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_mfcc_0, 1980, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "equation 1", "doi:10.1109/TASSP.1980.1163420"},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_mfcc_1, 1993, "Fundamentals of speech recognition", "PTR Prentice Hall", "section 4.5.6, equation 4.90", NULL},
-    {XTRACT_SOURCE_FORMULATION, 12, authors_mfcc_2, 2009, "The HTK book, for HTK version 3.4", "Cambridge University Engineering Department", "section 5.6, equation 5.14, without its scale factor", NULL},
+static const char *const authors_filterbank_cepstrum_0[] = {"Bridle", "Brown"};
+static const char *const authors_filterbank_cepstrum_1[] = {"Davis", "Mermelstein"};
+static const char *const authors_filterbank_cepstrum_2[] = {"Rabiner", "Juang"};
+static const char *const authors_filterbank_cepstrum_3[] = {"Young", "Evermann", "Gales", "Hain", "Kershaw", "Liu", "Moore", "Odell", "Ollason", "Povey", "Valtchev", "Woodland"};
+static const char *const authors_filterbank_cepstrum_4[] = {"Valero", "Alias"};
+static const xtract_source_t sources_filterbank_cepstrum[] = {
+    {XTRACT_SOURCE_ORIGIN, 2, authors_filterbank_cepstrum_0, 1974, "An experimental automatic word recognition system", "JSRU Report No. 1003, Joint Speech Research Unit, Ruislip, England, as cited in Mermelstein (1976), \"Distance measures for speech recognition, psychological and instrumental\", Haskins Laboratories Status Report on Speech Research SR-47, page 99", NULL, NULL},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_filterbank_cepstrum_1, 1980, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "equation 1", "doi:10.1109/TASSP.1980.1163420"},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_filterbank_cepstrum_2, 1993, "Fundamentals of speech recognition", "PTR Prentice Hall", "section 4.5.6, equation 4.90", NULL},
+    {XTRACT_SOURCE_FORMULATION, 12, authors_filterbank_cepstrum_3, 2009, "The HTK book, for HTK version 3.4", "Cambridge University Engineering Department", "section 5.6, equation 5.14, without its scale factor", NULL},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_filterbank_cepstrum_4, 2012, "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification", "IEEE Transactions on Multimedia 14(6)", "section II-D, equation 5, with its half step on the index of the band and without its scale factor", "doi:10.1109/TMM.2012.2199972"},
 };
-static const xtract_argument_descriptor_t arguments_mfcc[] = {
-    {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_init_mel_filterbank},
+static const xtract_argument_descriptor_t arguments_filterbank_cepstrum[] = {
+    {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 2, .builders = built_by_init_mel_filterbank_or_init_gammatone_filterbank},
 };
 
 static const char *const authors_dct_0[] = {"Ahmed", "Natarajan", "Rao"};
@@ -961,14 +962,6 @@ static const xtract_source_t sources_log_filterbank_energies[] = {
 };
 static const xtract_argument_descriptor_t arguments_log_filterbank_energies[] = {
     {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 2, .builders = built_by_init_mel_filterbank_or_init_gammatone_filterbank},
-};
-
-static const char *const authors_gfcc_0[] = {"Valero", "Alias"};
-static const xtract_source_t sources_gfcc[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_gfcc_0, 2012, "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification", "IEEE Transactions on Multimedia 14(6)", "section II-D, equation 5, without its scale factor", "doi:10.1109/TMM.2012.2199972"},
-};
-static const xtract_argument_descriptor_t arguments_gfcc[] = {
-    {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_init_gammatone_filterbank},
 };
 
 static const xtract_argument_descriptor_t arguments_windowed[] = {
@@ -2234,18 +2227,18 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .is_delta = XTRACT_FALSE,
         .result = {.vector = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_ANY_SQUARED, "N"}},
     },
-    [XTRACT_MFCC] = {
-        .id = XTRACT_MFCC,
-        .name = "mfcc",
-        .title = "Mel-Frequency Cepstral Coefficients",
-        .description = "Extract MFCC from a spectrum",
-        .source_count = 3,
-        .sources = sources_mfcc,
+    [XTRACT_FILTERBANK_CEPSTRUM] = {
+        .id = XTRACT_FILTERBANK_CEPSTRUM,
+        .name = "filterbank_cepstrum",
+        .title = "Filterbank Cepstrum",
+        .description = "Extract the cepstrum of a power spectrum through a filterbank, the MFCC of a mel filterbank and the GFCC of a gammatone filterbank",
+        .source_count = 5,
+        .sources = sources_filterbank_cepstrum,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_SPECTRAL_MAGNITUDES, XTRACT_UNIT_ANY, 1, accepted_mfcc, 1, "N >= 1 && 2 * N == filterbank_size(filterbank)"},
+        .data = {XTRACT_SPECTRAL_MAGNITUDES, XTRACT_UNIT_ANY, 1, accepted_filterbank_cepstrum, 1, "N >= 1 && 2 * N == filterbank_size(filterbank)"},
         .argc = 1,
-        .argv = arguments_mfcc,
+        .argv = arguments_filterbank_cepstrum,
         .relation = NULL,
         .is_scalar = XTRACT_FALSE,
         .is_delta = XTRACT_FALSE,
@@ -2348,23 +2341,6 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .data = {XTRACT_SPECTRAL_MAGNITUDES, XTRACT_UNIT_ANY, 1, accepted_log_filterbank_energies, 1, "N >= 1 && 2 * N == filterbank_size(filterbank)"},
         .argc = 1,
         .argv = arguments_log_filterbank_energies,
-        .relation = NULL,
-        .is_scalar = XTRACT_FALSE,
-        .is_delta = XTRACT_FALSE,
-        .result = {.vector = {XTRACT_MEL_COEFFS, XTRACT_UNIT_NONE, "filter_count(filterbank)"}},
-    },
-    [XTRACT_GFCC] = {
-        .id = XTRACT_GFCC,
-        .name = "gfcc",
-        .title = "Gammatone Frequency Cepstral Coefficients",
-        .description = "Extract GFCC from a spectrum",
-        .source_count = 1,
-        .sources = sources_gfcc,
-        .validation_level = 3,
-        .tags = 0,
-        .data = {XTRACT_SPECTRAL_MAGNITUDES, XTRACT_UNIT_ANY, 1, accepted_gfcc, 1, "N >= 1 && 2 * N == filterbank_size(filterbank)"},
-        .argc = 1,
-        .argv = arguments_gfcc,
         .relation = NULL,
         .is_scalar = XTRACT_FALSE,
         .is_delta = XTRACT_FALSE,
@@ -3674,7 +3650,7 @@ int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *
         return (n >= 2LL && xtract_rule_is_power_of_two(n)) != 0;
     case XTRACT_AUTOCORRELATION_FFT:
         return (n >= 2LL && xtract_rule_is_power_of_two(n)) != 0;
-    case XTRACT_MFCC:
+    case XTRACT_FILTERBANK_CEPSTRUM:
         return argv != NULL && (n >= 1LL && 2LL * n == xtract_rule_filterbank_size(argv)) != 0;
     case XTRACT_DCT:
         return (n >= 1LL) != 0;
@@ -3687,8 +3663,6 @@ int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *
     case XTRACT_SUBBANDS:
         return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[1], 1, XTRACT_MAX_LENGTH) && xtract_rule_is_in(((const ptrdiff_t *)argv)[3], 0, XTRACT_MAX_LENGTH) && xtract_rule_is_in(((const ptrdiff_t *)argv)[2], 0, 1) && ((long long)((const ptrdiff_t *)argv)[1] >= 1LL && (long long)((const ptrdiff_t *)argv)[3] >= 0LL && (long long)((const ptrdiff_t *)argv)[3] < n && (((long long)((const ptrdiff_t *)argv)[2] == XTRACT_LINEAR_SUBBANDS && n - (long long)((const ptrdiff_t *)argv)[3] >= (long long)((const ptrdiff_t *)argv)[1]) || ((long long)((const ptrdiff_t *)argv)[2] == XTRACT_OCTAVE_SUBBANDS && (long long)((const ptrdiff_t *)argv)[3] >= 1LL))) != 0;
     case XTRACT_LOG_FILTERBANK_ENERGIES:
-        return argv != NULL && (n >= 1LL && 2LL * n == xtract_rule_filterbank_size(argv)) != 0;
-    case XTRACT_GFCC:
         return argv != NULL && (n >= 1LL && 2LL * n == xtract_rule_filterbank_size(argv)) != 0;
     case XTRACT_WINDOWED:
         return argv != NULL && (n == xtract_rule_window_length(argv)) != 0;
@@ -3911,7 +3885,7 @@ ptrdiff_t xtract_result_length(const int feature, const ptrdiff_t N, const void 
     case XTRACT_AUTOCORRELATION_FFT:
         length = n;
         break;
-    case XTRACT_MFCC:
+    case XTRACT_FILTERBANK_CEPSTRUM:
         if (argv == NULL || !(xtract_arguments_are_accepted(feature, argv)))
             return -1;
         length = xtract_rule_filter_count(argv);
@@ -3936,11 +3910,6 @@ ptrdiff_t xtract_result_length(const int feature, const ptrdiff_t N, const void 
         length = (long long)((const ptrdiff_t *)argv)[1];
         break;
     case XTRACT_LOG_FILTERBANK_ENERGIES:
-        if (argv == NULL || !(xtract_arguments_are_accepted(feature, argv)))
-            return -1;
-        length = xtract_rule_filter_count(argv);
-        break;
-    case XTRACT_GFCC:
         if (argv == NULL || !(xtract_arguments_are_accepted(feature, argv)))
             return -1;
         length = xtract_rule_filter_count(argv);

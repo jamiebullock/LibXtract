@@ -20,7 +20,7 @@ The library has more than 100 features:
 - **Several series:** the covariance and correlation matrices of a set of series, their average correlation and the variances of their principal components, and for two series the Pearson correlation coefficient, the cross-correlation with the lag of its peak and the coherence at each frequency
 - **Grids:** the moments of a grid of values up to the third order, about its origin and about its centroid, their normalised form and the seven Hu moments, and the co-occurrence matrix of its levels with its contrast, correlation, angular second moment and inverse difference moment, and its local binary patterns
 - **Envelope:** attack time, decay time, decay rate, temporal centroid
-- **Audio:** loudness, sharpness, Bark bands, filterbank energies, MFCCs, gammatone cepstral coefficients, linear prediction coefficients, chroma, the constant-Q transform
+- **Audio:** loudness, sharpness, Bark bands, filterbank energies, the cepstrum of a filterbank (MFCCs with a mel filterbank, GFCCs with a gammatone filterbank), linear prediction coefficients, chroma, the constant-Q transform
 
 The [API reference](https://www.jamiebullock.com/LibXtract/) lists every function with its arguments.
 

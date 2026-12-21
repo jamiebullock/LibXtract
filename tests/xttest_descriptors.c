@@ -338,7 +338,7 @@ UTEST(descriptors, an_argument_has_the_unit_of_the_value_it_takes)
     static const int hertz[] = {XTRACT_SPECTRAL_SKEWNESS, XTRACT_SPECTRAL_KURTOSIS};
     /* A flatness from 0 to 1, a filterbank or a kernel. */
     static const int no_unit[] = {
-        XTRACT_FLATNESS_DB, XTRACT_MFCC, XTRACT_FILTERBANK_ENERGIES, XTRACT_LOG_FILTERBANK_ENERGIES, XTRACT_GFCC,
+        XTRACT_FLATNESS_DB, XTRACT_FILTERBANK_CEPSTRUM, XTRACT_FILTERBANK_ENERGIES, XTRACT_LOG_FILTERBANK_ENERGIES,
         XTRACT_MMBSES, XTRACT_SPECTRAL_SUBBAND_CENTROIDS, XTRACT_CQT};
     size_t i;
 
@@ -1175,7 +1175,7 @@ UTEST(descriptors, a_named_value_of_a_setting_is_the_value_of_its_enumerator)
     const xtract_argument_descriptor_t *scale = &xtract_descriptor(XTRACT_SUBBANDS)->argv[2];
     const xtract_argument_descriptor_t *feature = &xtract_descriptor(XTRACT_SUBBANDS)->argv[0];
     const xtract_builder_descriptor_t *window = xtract_descriptor(XTRACT_WINDOWED)->argv[0].builders[0];
-    const xtract_builder_descriptor_t *mel = xtract_descriptor(XTRACT_MFCC)->argv[0].builders[0];
+    const xtract_builder_descriptor_t *mel = xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->argv[0].builders[0];
 
     ASSERT_EQ(filter->value_count, 3);
     ASSERT_STREQ(filter->values[XTRACT_NO_LNORM_FILTER], "none");
@@ -1306,25 +1306,31 @@ UTEST(descriptors, a_builder_gives_what_its_function_gives)
 
 UTEST(descriptors, a_builder_refuses_values_its_function_cannot_take)
 {
-    static const int built_for[] = {XTRACT_MFCC, XTRACT_GFCC, XTRACT_BARK_COEFFICIENTS, XTRACT_WINDOWED, XTRACT_DCT, XTRACT_CQT, XTRACT_LAST_N};
+    static const int built_for[] = {XTRACT_FILTERBANK_CEPSTRUM, XTRACT_BARK_COEFFICIENTS, XTRACT_WINDOWED, XTRACT_DCT, XTRACT_CQT, XTRACT_LAST_N};
     double parameters[MOST_PARAMETERS];
-    size_t b;
-    int i;
+    size_t f;
+    int b, i;
 
-    for (b = 0; b < sizeof(built_for) / sizeof(built_for[0]); b++)
+    ASSERT_EQ(xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->argv[0].builder_count, 2);
+    for (f = 0; f < sizeof(built_for) / sizeof(built_for[0]); f++)
     {
-        const xtract_builder_descriptor_t *builder = xtract_descriptor(built_for[b])->argv[0].builders[0];
+        const xtract_argument_descriptor_t *object = &xtract_descriptor(built_for[f])->argv[0];
 
-        ASSERT_TRUE_MSG(builder->argc <= MOST_PARAMETERS, builder->name);
-        ASSERT_TRUE_MSG(builder->build(NULL) == NULL, builder->name);
-        for (i = 0; i < builder->argc; i++)
-            parameters[i] = NAN;
-        ASSERT_TRUE_MSG(builder->build(parameters) == NULL, builder->name);
-        for (i = 0; i < builder->argc; i++)
-            parameters[i] = builder->argv[i].type == XTRACT_INT ? 8.5 : 44100.0;
-        if (builder->argv[0].type == XTRACT_INT)
+        for (b = 0; b < object->builder_count; b++)
+        {
+            const xtract_builder_descriptor_t *builder = object->builders[b];
+
+            ASSERT_TRUE_MSG(builder->argc <= MOST_PARAMETERS, builder->name);
+            ASSERT_TRUE_MSG(builder->build(NULL) == NULL, builder->name);
+            for (i = 0; i < builder->argc; i++)
+                parameters[i] = NAN;
             ASSERT_TRUE_MSG(builder->build(parameters) == NULL, builder->name);
-        builder->release(NULL);
+            for (i = 0; i < builder->argc; i++)
+                parameters[i] = builder->argv[i].type == XTRACT_INT ? 8.5 : 44100.0;
+            if (builder->argv[0].type == XTRACT_INT)
+                ASSERT_TRUE_MSG(builder->build(parameters) == NULL, builder->name);
+            builder->release(NULL);
+        }
     }
 }
 
@@ -1344,7 +1350,7 @@ UTEST(descriptors, a_builder_has_a_title_and_a_description)
             ASSERT_TRUE_MSG(builder->description != NULL && builder->description[0] != 0, builder->name);
         }
     }
-    ASSERT_STREQ(xtract_descriptor(XTRACT_MFCC)->argv[0].builders[0]->title, "Mel Filterbank");
+    ASSERT_STREQ(xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->argv[0].builders[0]->title, "Mel Filterbank");
 }
 
 UTEST(descriptors, a_work_that_defines_an_object_is_a_source_of_its_builder)
@@ -1363,8 +1369,9 @@ UTEST(descriptors, a_work_that_defines_an_object_is_a_source_of_its_builder)
     ASSERT_STREQ(mel->sources[0].locator, "figure 1");
     ASSERT_STREQ(mel->sources[3].authors[0], "Ganchev");
     ASSERT_EQ(xtract_descriptor(XTRACT_LOG_FILTERBANK_ENERGIES)->source_count, 4);
-    ASSERT_STREQ(xtract_descriptor(XTRACT_MFCC)->sources[0].authors[0], "Davis");
-    ASSERT_STREQ(xtract_descriptor(XTRACT_MFCC)->sources[0].locator, "equation 1");
+    ASSERT_STREQ(xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->sources[0].authors[0], "Bridle");
+    ASSERT_STREQ(xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->sources[1].authors[0], "Davis");
+    ASSERT_STREQ(xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->sources[1].locator, "equation 1");
 
     ASSERT_EQ(limits->source_count, 2);
     ASSERT_EQ(limits->sources[0].year, 1961);
@@ -1379,12 +1386,12 @@ UTEST(descriptors, an_object_with_no_definition_of_its_own_has_no_source)
     ASSERT_EQ(xtract_descriptor(XTRACT_LAST_N)->argv[0].builders[0]->source_count, 0);
 }
 
-UTEST(descriptors, the_energies_and_the_log_energies_are_stated_for_the_mel_and_the_gammatone_filterbank)
+UTEST(descriptors, the_energies_the_log_energies_and_the_cepstrum_are_stated_for_the_mel_and_the_gammatone_filterbank)
 {
-    static const int features[2] = {XTRACT_FILTERBANK_ENERGIES, XTRACT_LOG_FILTERBANK_ENERGIES};
+    static const int features[3] = {XTRACT_FILTERBANK_ENERGIES, XTRACT_LOG_FILTERBANK_ENERGIES, XTRACT_FILTERBANK_CEPSTRUM};
     int i;
 
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < 3; i++)
     {
         const xtract_argument_descriptor_t *filterbank = &xtract_descriptor(features[i])->argv[0];
 
@@ -1455,7 +1462,7 @@ UTEST(descriptors, a_part_of_a_spectrum_is_a_quantity_of_its_own)
 {
     const xtract_quantity_t *bins = xtract_descriptor(XTRACT_PEAK_SPECTRUM)->data.accepts[0];
     const xtract_quantity_t *magnitudes = xtract_descriptor(XTRACT_MODIFIED_KULLBACK_LEIBLER)->data.accepts[0];
-    const xtract_quantity_t *powers = xtract_descriptor(XTRACT_MFCC)->data.accepts[0];
+    const xtract_quantity_t *powers = xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->data.accepts[0];
     int p;
 
     /* The first half of any of the three spectra with frequencies */
@@ -1475,8 +1482,8 @@ UTEST(descriptors, a_part_of_a_spectrum_is_a_quantity_of_its_own)
     ASSERT_STREQ(powers->name, "power_bins");
     ASSERT_EQ(powers->provider_count, 1);
     ASSERT_EQ(powers->providers[0].feature, XTRACT_POWER_SPECTRUM);
-    ASSERT_TRUE(xtract_descriptor(XTRACT_MFCC)->data.accepts[0] == powers);
-    ASSERT_EQ(xtract_descriptor(XTRACT_MFCC)->data.accept_count, 1);
+    ASSERT_TRUE(xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->data.accepts[0] == powers);
+    ASSERT_EQ(xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->data.accept_count, 1);
     ASSERT_TRUE(xtract_descriptor(XTRACT_SPECTRAL_ENTROPY)->data.accepts[0] == powers);
     ASSERT_TRUE(xtract_descriptor(XTRACT_FLATNESS)->data.accepts[0] == powers);
     ASSERT_TRUE(xtract_descriptor(XTRACT_BARK_COEFFICIENTS)->data.accepts[0] == powers);
@@ -1947,17 +1954,17 @@ UTEST(descriptors, the_rule_for_n_accepts_what_the_feature_takes_where_its_argum
     const ptrdiff_t segment_4 = 4;
     xtract_last_n_state *four = xtract_last_n_state_new(4);
     xtract_filterbank *smallest = xtract_init_filterbank(2, 1, (const double[]){1.0});
-    const int filtered[6] = {XTRACT_MFCC, XTRACT_FILTERBANK_ENERGIES, XTRACT_LOG_FILTERBANK_ENERGIES, XTRACT_GFCC, XTRACT_MMBSES, XTRACT_SPECTRAL_SUBBAND_CENTROIDS};
+    const int filtered[5] = {XTRACT_FILTERBANK_CEPSTRUM, XTRACT_FILTERBANK_ENERGIES, XTRACT_LOG_FILTERBANK_ENERGIES, XTRACT_MMBSES, XTRACT_SPECTRAL_SUBBAND_CENTROIDS};
     int N, f;
 
     ASSERT_TRUE(four != NULL);
     ASSERT_TRUE(smallest != NULL);
     for (N = 1; N <= 4; N++)
     {
-        for (f = 0; f < 6; f++)
+        for (f = 0; f < 5; f++)
             ASSERT_EQ(xtract_length_is_accepted(filtered[f], N, smallest), takes(filtered[f], N, smallest));
     }
-    ASSERT_EQ(xtract_length_is_accepted(XTRACT_MFCC, 1, smallest), 1);
+    ASSERT_EQ(xtract_length_is_accepted(XTRACT_FILTERBANK_CEPSTRUM, 1, smallest), 1);
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_MMBSES, 2, smallest), 1);
     xtract_free_filterbank(smallest);
     for (N = 1; N <= 16; N++)
@@ -2002,10 +2009,10 @@ UTEST(descriptors, a_result_has_the_length_the_descriptor_states)
     ASSERT_EQ(xtract_result_length(XTRACT_SPECTRAL_CONTRAST, 64, contrast), 7);
 
     /* The number of filters is the filterbank's, and the length must be the one it was built for */
-    ASSERT_STREQ(xtract_descriptor(XTRACT_MFCC)->result.vector.length, "filter_count(filterbank)");
-    ASSERT_EQ(xtract_result_length(XTRACT_MFCC, 32, filterbank), 13);
-    ASSERT_EQ(xtract_result_length(XTRACT_MFCC, 16, filterbank), -1);
-    ASSERT_EQ(xtract_result_length(XTRACT_MFCC, 32, NULL), -1);
+    ASSERT_STREQ(xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->result.vector.length, "filter_count(filterbank)");
+    ASSERT_EQ(xtract_result_length(XTRACT_FILTERBANK_CEPSTRUM, 32, filterbank), 13);
+    ASSERT_EQ(xtract_result_length(XTRACT_FILTERBANK_CEPSTRUM, 16, filterbank), -1);
+    ASSERT_EQ(xtract_result_length(XTRACT_FILTERBANK_CEPSTRUM, 32, NULL), -1);
 
     /* A result length that reads an argument needs argv, though the rule
      * for N does not */

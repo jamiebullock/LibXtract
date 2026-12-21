@@ -395,8 +395,8 @@ theorem mel_fixed_cosines_of_52_hold :
     fixedCosines 52 = mel_fixed_cosines_of_52 :=
   by decide +kernel
 
-theorem mfcc_positive_1024_seed_1 :
-    EachWithin (mfcc 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem filterbank_cepstrum_of_mel_filters_positive_1024_seed_1 :
+    EachWithin (cepstrum (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ))
     [((2462090162472497 / 35184372088832 : ℚ), (1 / 140737488355328 : ℚ)),
     ((-1165808944414131 / 140737488355328 : ℚ), (1 / 1125899906842624 : ℚ)),
@@ -411,7 +411,7 @@ theorem mfcc_positive_1024_seed_1 :
     ((-1204204208722233 / 18014398509481984 : ℚ), (1 / 144115188075855872 : ℚ)),
     ((-4506308131674509 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ)),
     ((-5345078154084943 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ))] :=
-  mfcc_within (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) (ls := log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl
+  melCepstrum_within (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) (ls := log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl
     energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed rfl
     log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed
     (fixedCosines_of_eq mel_fixed_cosines_of_52_hold)
@@ -714,8 +714,8 @@ theorem filterbank_energies_of_mel_filters_positive_4096_seed_3 :
     (by decide +kernel)
 
 set_option maxRecDepth 32768 in
-theorem mfcc_positive_4096_seed_3 :
-    EachWithin (mfcc 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem filterbank_cepstrum_of_mel_filters_positive_4096_seed_3 :
+    EachWithin (cepstrum (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ))
     [((3099640541565615 / 35184372088832 : ℚ), (1 / 140737488355328 : ℚ)),
     ((-4603617076287865 / 562949953421312 : ℚ), (1 / 1125899906842624 : ℚ)),
@@ -730,7 +730,7 @@ theorem mfcc_positive_4096_seed_3 :
     ((747093939290279 / 4503599627370496 : ℚ), (1 / 72057594037927936 : ℚ)),
     ((5822039690164297 / 72057594037927936 : ℚ), (1 / 144115188075855872 : ℚ)),
     ((-402191112218063 / 2305843009213693952 : ℚ), (1 / 73786976294838206464 : ℚ))] :=
-  mfcc_within (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) (ls := log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl
+  melCepstrum_within (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) (ls := log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl
     energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed rfl
     log_energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed
     (fixedCosines_of_eq mel_fixed_cosines_of_52_hold)
@@ -1017,8 +1017,8 @@ theorem filterbank_energies_of_mel_filters_constant_1024 :
     energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed
     (by decide +kernel)
 
-theorem mfcc_constant_1024 :
-    EachWithin (mfcc 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem filterbank_cepstrum_of_mel_filters_constant_1024 :
+    EachWithin (cepstrum (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ))
     [((273447016144167 / 4398046511104 : ℚ), (1 / 281474976710656 : ℚ)),
     ((-4613494834984419 / 562949953421312 : ℚ), (1 / 1125899906842624 : ℚ)),
@@ -1033,7 +1033,7 @@ theorem mfcc_constant_1024 :
     ((234856320352357 / 144115188075855872 : ℚ), (1 / 9223372036854775808 : ℚ)),
     ((-8427530032820951 / 288230376151711744 : ℚ), (1 / 576460752303423488 : ℚ)),
     ((3385688737783469 / 4611686018427387904 : ℚ), (1 / 18446744073709551616 : ℚ))] :=
-  mfcc_within (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) (ls := log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl
+  melCepstrum_within (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) (ls := log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl
     energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed rfl
     log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed
     (fixedCosines_of_eq mel_fixed_cosines_of_52_hold)
@@ -1217,8 +1217,8 @@ theorem filterbank_energies_of_mel_filters_positive_1024_seed_1_times_65536 :
   eachWithin_scaled (by rw [positive_1024_seed_1_times_65536, map_cast_times, energies_level])
     (by norm_num) filterbank_energies_of_mel_filters_positive_1024_seed_1
 
-theorem mfcc_positive_1024_seed_1_times_65536 :
-    EachWithin (mfcc 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem filterbank_cepstrum_of_mel_filters_positive_1024_seed_1_times_65536 :
+    EachWithin (cepstrum (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1_times_65536.map (↑) : List ℝ))
     [((7534783411606851 / 35184372088832 : ℚ), (1 / 70368744177664 : ℚ)),
     ((-1165808944414131 / 140737488355328 : ℚ), (1 / 1125899906842624 : ℚ)),
@@ -1234,7 +1234,7 @@ theorem mfcc_positive_1024_seed_1_times_65536 :
     ((-4506308131674509 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ)),
     ((-5345078154084943 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ))] := by
   rw [positive_1024_seed_1_times_65536, map_cast_times]
-  exact mfcc_within_at_level (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) (ls := log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz)
+  exact melCepstrum_within_at_level (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) (ls := log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz)
     (shift := (15828683426557172986495290716356227368539639051, 15828683426557172986495290716356227368539639053)) rfl
     energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed rfl
     log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed
@@ -1271,8 +1271,8 @@ theorem filterbank_energies_of_mel_filters_positive_1024_seed_1_over_65536 :
   eachWithin_scaled (by rw [positive_1024_seed_1_over_65536, map_cast_over, energies_level])
     (by norm_num) filterbank_energies_of_mel_filters_positive_1024_seed_1
 
-theorem mfcc_positive_1024_seed_1_over_65536 :
-    EachWithin (mfcc 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem filterbank_cepstrum_of_mel_filters_positive_1024_seed_1_over_65536 :
+    EachWithin (cepstrum (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1_over_65536.map (↑) : List ℝ))
     [((-2610603086661857 / 35184372088832 : ℚ), (1 / 140737488355328 : ℚ)),
     ((-1165808944414131 / 140737488355328 : ℚ), (1 / 1125899906842624 : ℚ)),
@@ -1288,7 +1288,7 @@ theorem mfcc_positive_1024_seed_1_over_65536 :
     ((-4506308131674509 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ)),
     ((-5345078154084943 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ))] := by
   rw [positive_1024_seed_1_over_65536, map_cast_over]
-  exact mfcc_within_at_level (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) (ls := log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz)
+  exact melCepstrum_within_at_level (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) (ls := log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz)
     (shift := (-15828683426557172986495290716356227368539639053, -15828683426557172986495290716356227368539639051)) rfl
     energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed rfl
     log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed
@@ -2307,8 +2307,8 @@ theorem mel_fixed_cosines_of_160_hold :
     fixedCosines 160 = mel_fixed_cosines_of_160 :=
   by decide +kernel
 
-theorem mfcc_positive_1024_seed_1_through_40_filters :
-    EachWithin (mfcc 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+theorem filterbank_cepstrum_of_mel_filters_positive_1024_seed_1_through_40_filters :
+    EachWithin (cepstrum (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_1024_seed_1.map (↑) : List ℝ))
     [((3022729602466517 / 17592186044416 : ℚ), (1 / 70368744177664 : ℚ)),
     ((-3777862576999299 / 140737488355328 : ℚ), (1 / 562949953421312 : ℚ)),
@@ -2350,7 +2350,7 @@ theorem mfcc_positive_1024_seed_1_through_40_filters :
     ((-5040006060129675 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ)),
     ((-8591243090150181 / 9007199254740992 : ℚ), (1 / 18014398509481984 : ℚ)),
     ((-4192849458308863 / 4503599627370496 : ℚ), (1 / 18014398509481984 : ℚ))] :=
-  mfcc_within (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) (ls := log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl
+  melCepstrum_within (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) (ls := log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl
     energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed rfl
     log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed
     (fixedCosines_of_eq mel_fixed_cosines_of_160_hold)
@@ -3193,8 +3193,8 @@ theorem filterbank_energies_of_mel_filters_positive_4096_seed_3_through_40_filte
     (by decide +kernel)
 
 set_option maxRecDepth 32768 in
-theorem mfcc_positive_4096_seed_3_through_40_filters :
-    EachWithin (mfcc 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40
+theorem filterbank_cepstrum_of_mel_filters_positive_4096_seed_3_through_40_filters :
+    EachWithin (cepstrum (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
       (positive_4096_seed_3.map (↑) : List ℝ))
     [((8013642582393347 / 35184372088832 : ℚ), (1 / 70368744177664 : ℚ)),
     ((-929349533485003 / 35184372088832 : ℚ), (1 / 562949953421312 : ℚ)),
@@ -3236,7 +3236,7 @@ theorem mfcc_positive_4096_seed_3_through_40_filters :
     ((4587564183827325 / 36028797018963968 : ℚ), (1 / 72057594037927936 : ℚ)),
     ((5311286412910649 / 36028797018963968 : ℚ), (1 / 72057594037927936 : ℚ)),
     ((6947869978011797 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ))] :=
-  mfcc_within (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) (ls := log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl
+  melCepstrum_within (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) (ls := log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl
     energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed rfl
     log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed
     (fixedCosines_of_eq mel_fixed_cosines_of_160_hold)
