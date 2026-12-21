@@ -225,7 +225,7 @@ extern "C"
      */
     int xtract_asdf(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract Bark band coefficients: the sum of the spectral coefficients in each Bark band, which is the energy of the band when the coefficients are the power of each bin (Peeters 2004, section 2.4.3)
+    /** \brief Extract Bark band coefficients: the sum of the spectral coefficients in each Bark band, which is the energy of the band when the coefficients are the power of each bin (Johnston 1988, section IV-A-1)
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles representing the power of each bin of a spectrum (e.g. the first half of the array pointed to by *result from xtract_power_spectrum()), element k being bin k as the band limits expect. Given magnitudes, each coefficient is the sum of the magnitudes in its band
      * \param N: the number of coefficients, at least 1: half the size of the transform the band limits were made for, or one more when the spectrum holds the Nyquist bin, which the last band then takes

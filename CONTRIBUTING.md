@@ -111,7 +111,9 @@ enumeration:
 - `definition`, which every feature has, is the mathematical definition the
   feature computes, in LaTeX, the body of a displayed formula. The
   documentation page of feature definitions (`doc/definitions.dox`) shows it
-  with the sources and the validation level.
+  with the sources and the validation level. Where the feature takes an
+  object, the definition states what the feature does with the object given,
+  and the builder's record defines the object.
 - `sources` lists the published works that define the feature, the work
   that introduced the measure first with the `role` `origin`, then any work
   whose formulation the feature computes with the role `formulation`. Each
@@ -180,7 +182,13 @@ feature: its `name` and its `default`, the feature that usually provides it.
 
 `builders` has a record for each function that builds an object: its `name`,
 the `type` of the object and its `parameters`, which are properties and
-settings. A builder also needs the pair of functions in `src/builders.c`
+settings. Its `title` and `description` are for a person to read. Where the
+object has a formula, `definition` gives it and `sources` lists the works
+that define the object, in the form a feature's have, and the page of
+feature definitions shows both. A work that defines an object and what a
+feature does with it is a source of both, with the `locator` of each part.
+`tags` lists what the object assumes about the data it is applied to. A
+builder also needs the pair of functions in `src/builders.c`
 that call it with an array of values and free what it returns. Its
 `relation` is the rule its parameters must meet beside their ranges, as a
 feature's is for its arguments, and the test
