@@ -17,7 +17,7 @@ import XtractSpec.Records.Series.positive_1024_seed_1_over_65536
 # Certified values of the energies, the log energies and the cepstral coefficients of the gammatone filterbank at each count of bins and at each level
 
 Written by `tests/reference/generate/lean_filterbank.py` with the records of
-`tests/reference/values/lean_gammatone_spectrogram.json`. A series that other
+`tests/reference/values/lean_gammatone_filterbank.json`. A series that other
 modules take too is in a module of its name in `Series`. A list named for a
 theorem is the expected values of that theorem with their bounds, which the
 theorem of a record at a level of its record states times a factor. A list of
@@ -195,85 +195,85 @@ def log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz
     (8905038010618404852590122593086619643921175525, 8905038010618404852590122593086619643921206855)]
 
 theorem log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_0 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 0 0)
     (log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 0 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_1 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 1 0)
     (log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 1 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_2 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 2 0)
     (log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 2 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_3 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 3 0)
     (log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 3 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_4 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 4 0)
     (log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 4 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_5 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 5 0)
     (log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 5 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_6 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 6 0)
     (log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 6 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_7 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 7 0)
     (log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 7 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_8 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 8 0)
     (log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 8 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_9 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 9 0)
     (log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 9 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_10 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 10 0)
     (log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 10 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_11 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 11 0)
     (log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 11 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_12 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD 12 0)
     (log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 12 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed :
-    ∀ n < 13, Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    ∀ n < 13, Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ)).getD n 0)
     (log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD n (0, 0)) :=
   below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ below_zero
@@ -291,8 +291,8 @@ theorem log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_2
     log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_11)
     log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_12
 
-theorem gammatone_spectrogram_positive_1024_seed_1 :
-    EachWithin (gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem log_filterbank_energies_of_gammatone_filters_positive_1024_seed_1 :
+    EachWithin (logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1.map (↑) : List ℝ))
     [((8480370927920839 / 4503599627370496 : ℚ), (1 / 9007199254740992 : ℚ)),
     ((591252735583579 / 281474976710656 : ℚ), (1 / 4503599627370496 : ℚ)),
@@ -307,7 +307,7 @@ theorem gammatone_spectrogram_positive_1024_seed_1 :
     ((390587726429153 / 70368744177664 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((1665452664513225 / 281474976710656 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((7024836346083953 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ))] :=
-  gammatoneSpectrogram_within (ls := log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl
+  gammatoneLogEnergies_within (ls := log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl
     log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed
     (by decide +kernel)
 
@@ -573,85 +573,85 @@ def log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz
     (10796382163489452846134224564436632025630719445, 10796382163489452846134224564436632025630753863)]
 
 theorem log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_0 :
-    Fixed ((gammatoneSpectrogram 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 0 0)
     (log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz.getD 0 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_1 :
-    Fixed ((gammatoneSpectrogram 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 1 0)
     (log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz.getD 1 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_2 :
-    Fixed ((gammatoneSpectrogram 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 2 0)
     (log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz.getD 2 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_3 :
-    Fixed ((gammatoneSpectrogram 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 3 0)
     (log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz.getD 3 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_4 :
-    Fixed ((gammatoneSpectrogram 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 4 0)
     (log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz.getD 4 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_5 :
-    Fixed ((gammatoneSpectrogram 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 5 0)
     (log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz.getD 5 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_6 :
-    Fixed ((gammatoneSpectrogram 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 6 0)
     (log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz.getD 6 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_7 :
-    Fixed ((gammatoneSpectrogram 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 7 0)
     (log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz.getD 7 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_8 :
-    Fixed ((gammatoneSpectrogram 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 8 0)
     (log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz.getD 8 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_9 :
-    Fixed ((gammatoneSpectrogram 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 9 0)
     (log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz.getD 9 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_10 :
-    Fixed ((gammatoneSpectrogram 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 10 0)
     (log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz.getD 10 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_11 :
-    Fixed ((gammatoneSpectrogram 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 11 0)
     (log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz.getD 11 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_12 :
-    Fixed ((gammatoneSpectrogram 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD 12 0)
     (log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz.getD 12 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed :
-    ∀ n < 13, Fixed ((gammatoneSpectrogram 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    ∀ n < 13, Fixed ((logEnergies (gammatoneFilterbank 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ)).getD n 0)
     (log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz.getD n (0, 0)) :=
   below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ below_zero
@@ -670,8 +670,8 @@ theorem log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_2
     log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_12
 
 set_option maxRecDepth 32768 in
-theorem gammatone_spectrogram_positive_4096_seed_3 :
-    EachWithin (gammatoneSpectrogram 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem log_filterbank_energies_of_gammatone_filters_positive_4096_seed_3 :
+    EachWithin (logEnergies (gammatoneFilterbank 8192 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_4096_seed_3.map (↑) : List ℝ))
     [((888382439709749 / 281474976710656 : ℚ), (1 / 4503599627370496 : ℚ)),
     ((3961811822207631 / 1125899906842624 : ℚ), (1 / 4503599627370496 : ℚ)),
@@ -686,7 +686,7 @@ theorem gammatone_spectrogram_positive_4096_seed_3 :
     ((7718292328924937 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((4078603426043887 / 562949953421312 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((2129210951650569 / 281474976710656 : ℚ), (1 / 2251799813685248 : ℚ))] :=
-  gammatoneSpectrogram_within (ls := log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl
+  gammatoneLogEnergies_within (ls := log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz) rfl
     log_energies_of_positive_4096_seed_3_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_8192_points_and_44100_hz_fixed
     (by decide +kernel)
 
@@ -879,85 +879,85 @@ def log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_200
     (8003912692310559035550158117997232123635491320, 8003912692310559035550158117997232123635524691)]
 
 theorem log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_0 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 0 0)
     (log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 0 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_1 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 1 0)
     (log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 1 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_2 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 2 0)
     (log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 2 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_3 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 3 0)
     (log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 3 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_4 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 4 0)
     (log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 4 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_5 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 5 0)
     (log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 5 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_6 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 6 0)
     (log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 6 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_7 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 7 0)
     (log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 7 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_8 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 8 0)
     (log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 8 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_9 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 9 0)
     (log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 9 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_10 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 10 0)
     (log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 10 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_11 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 11 0)
     (log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 11 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_12 :
-    Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD 12 0)
     (log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD 12 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed :
-    ∀ n < 13, Fixed ((gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    ∀ n < 13, Fixed ((logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ)).getD n 0)
     (log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz.getD n (0, 0)) :=
   below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ below_zero
@@ -975,8 +975,8 @@ theorem log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to
     log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_11)
     log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_12
 
-theorem gammatone_spectrogram_constant_1024 :
-    EachWithin (gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem log_filterbank_energies_of_gammatone_filters_constant_1024 :
+    EachWithin (logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (constant_1024.map (↑) : List ℝ))
     [((5706660283750233 / 4503599627370496 : ℚ), (1 / 9007199254740992 : ℚ)),
     ((7217831425544553 / 4503599627370496 : ℚ), (1 / 9007199254740992 : ℚ)),
@@ -991,7 +991,7 @@ theorem gammatone_spectrogram_constant_1024 :
     ((5514733294683409 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((2963691087400219 / 562949953421312 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((6313973811766053 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ))] :=
-  gammatoneSpectrogram_within (ls := log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl
+  gammatoneLogEnergies_within (ls := log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) rfl
     log_energies_of_constant_1024_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed
     (by decide +kernel)
 
@@ -1182,85 +1182,85 @@ def log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_h
     (-24825520727218287794269177679093054142126436713, -24825520727218287794269177679093054142054799212)]
 
 theorem log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_0 :
-    Fixed ((gammatoneSpectrogram 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (one_value.map (↑) : List ℝ)).getD 0 0)
     (log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz.getD 0 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_1 :
-    Fixed ((gammatoneSpectrogram 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (one_value.map (↑) : List ℝ)).getD 1 0)
     (log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz.getD 1 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_2 :
-    Fixed ((gammatoneSpectrogram 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (one_value.map (↑) : List ℝ)).getD 2 0)
     (log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz.getD 2 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_3 :
-    Fixed ((gammatoneSpectrogram 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (one_value.map (↑) : List ℝ)).getD 3 0)
     (log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz.getD 3 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_4 :
-    Fixed ((gammatoneSpectrogram 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (one_value.map (↑) : List ℝ)).getD 4 0)
     (log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz.getD 4 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_5 :
-    Fixed ((gammatoneSpectrogram 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (one_value.map (↑) : List ℝ)).getD 5 0)
     (log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz.getD 5 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_6 :
-    Fixed ((gammatoneSpectrogram 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (one_value.map (↑) : List ℝ)).getD 6 0)
     (log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz.getD 6 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_7 :
-    Fixed ((gammatoneSpectrogram 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (one_value.map (↑) : List ℝ)).getD 7 0)
     (log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz.getD 7 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_8 :
-    Fixed ((gammatoneSpectrogram 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (one_value.map (↑) : List ℝ)).getD 8 0)
     (log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz.getD 8 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_9 :
-    Fixed ((gammatoneSpectrogram 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (one_value.map (↑) : List ℝ)).getD 9 0)
     (log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz.getD 9 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_10 :
-    Fixed ((gammatoneSpectrogram 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (one_value.map (↑) : List ℝ)).getD 10 0)
     (log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz.getD 10 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_11 :
-    Fixed ((gammatoneSpectrogram 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (one_value.map (↑) : List ℝ)).getD 11 0)
     (log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz.getD 11 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_12 :
-    Fixed ((gammatoneSpectrogram 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    Fixed ((logEnergies (gammatoneFilterbank 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (one_value.map (↑) : List ℝ)).getD 12 0)
     (log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz.getD 12 (0, 0)) :=
-  gammatoneSpectrogram_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
+  gammatoneLogEnergies_fixed_at (bounds := energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed (by decide +kernel) (by decide +kernel)
 
 theorem log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed :
-    ∀ n < 13, Fixed ((gammatoneSpectrogram 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+    ∀ n < 13, Fixed ((logEnergies (gammatoneFilterbank 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (one_value.map (↑) : List ℝ)).getD n 0)
     (log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz.getD n (0, 0)) :=
   below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ below_zero
@@ -1278,8 +1278,8 @@ theorem log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_200
     log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_11)
     log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_12
 
-theorem gammatone_spectrogram_one_value :
-    EachWithin (gammatoneSpectrogram 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem log_filterbank_energies_of_gammatone_filters_one_value :
+    EachWithin (logEnergies (gammatoneFilterbank 2 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (one_value.map (↑) : List ℝ))
     [((-6702996522407143 / 4503599627370496 : ℚ), (1 / 9007199254740992 : ℚ)),
     ((-5444544791408633 / 562949953421312 : ℚ), (1 / 1125899906842624 : ℚ)),
@@ -1294,7 +1294,7 @@ theorem gammatone_spectrogram_one_value :
     ((-152133868740899 / 8796093022208 : ℚ), (1 / 562949953421312 : ℚ)),
     ((-2442338345761197 / 140737488355328 : ℚ), (1 / 562949953421312 : ℚ)),
     ((-2447985344182051 / 140737488355328 : ℚ), (1 / 562949953421312 : ℚ))] :=
-  gammatoneSpectrogram_within (ls := log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl
+  gammatoneLogEnergies_within (ls := log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz) rfl
     log_energies_of_one_value_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2_points_and_44100_hz_fixed
     (by decide +kernel)
 
@@ -1340,8 +1340,8 @@ theorem gfcc_one_value :
     (fixedCosines_of_eq gammatone_fixed_cosines_of_52_hold)
     (by decide +kernel)
 
-theorem gammatone_spectrogram_positive_1024_seed_1_times_65536 :
-    EachWithin (gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem log_filterbank_energies_of_gammatone_filters_positive_1024_seed_1_times_65536 :
+    EachWithin (logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1_times_65536.map (↑) : List ℝ))
     [((912920141769433 / 70368744177664 : ℚ), (1 / 1125899906842624 : ℚ)),
     ((7425820239332517 / 562949953421312 : ℚ), (1 / 1125899906842624 : ℚ)),
@@ -1357,7 +1357,7 @@ theorem gammatone_spectrogram_positive_1024_seed_1_times_65536 :
     ((4787110048595905 / 281474976710656 : ℚ), (1 / 562949953421312 : ℚ)),
     ((1219466617650917 / 70368744177664 : ℚ), (1 / 562949953421312 : ℚ))] := by
   rw [positive_1024_seed_1_times_65536, map_cast_times]
-  exact gammatoneSpectrogram_within_at_level (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) (ls := log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz)
+  exact gammatoneLogEnergies_within_at_level (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) (ls := log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz)
     (shift := (15828683426557172986495290716356227368539639051, 15828683426557172986495290716356227368539639053)) rfl
     energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed rfl
     log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed
@@ -1394,8 +1394,8 @@ theorem gfcc_positive_1024_seed_1_times_65536 :
     (fixedCosines_of_eq gammatone_fixed_cosines_of_52_hold)
     (by decide +kernel)
 
-theorem gammatone_spectrogram_positive_1024_seed_1_over_65536 :
-    EachWithin (gammatoneSpectrogram 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem log_filterbank_energies_of_gammatone_filters_positive_1024_seed_1_over_65536 :
+    EachWithin (logEnergies (gammatoneFilterbank 2048 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
       (positive_1024_seed_1_over_65536.map (↑) : List ℝ))
     [((-2591634201087627 / 281474976710656 : ℚ), (1 / 1125899906842624 : ℚ)),
     ((-5060809296998201 / 562949953421312 : ℚ), (1 / 1125899906842624 : ℚ)),
@@ -1411,7 +1411,7 @@ theorem gammatone_spectrogram_positive_1024_seed_1_over_65536 :
     ((-2912409439138909 / 562949953421312 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((-5461793190246765 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ))] := by
   rw [positive_1024_seed_1_over_65536, map_cast_over]
-  exact gammatoneSpectrogram_within_at_level (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) (ls := log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz)
+  exact gammatoneLogEnergies_within_at_level (bounds := energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz) (ls := log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz)
     (shift := (-15828683426557172986495290716356227368539639053, -15828683426557172986495290716356227368539639051)) rfl
     energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed rfl
     log_energies_of_positive_1024_seed_1_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_2048_points_and_44100_hz_fixed

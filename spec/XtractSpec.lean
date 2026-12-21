@@ -83,7 +83,7 @@ import XtractSpec.Records.Flatness
 import XtractSpec.Records.Fourier
 import XtractSpec.Records.Fractal
 import XtractSpec.Records.FractalLarge
-import XtractSpec.Records.GammatoneSpectrogram
+import XtractSpec.Records.GammatoneFilterbank
 import XtractSpec.Records.Grid
 import XtractSpec.Records.HarmonicProduct
 import XtractSpec.Records.Harmonicity
@@ -97,7 +97,7 @@ import XtractSpec.Records.LogSpectrumLarge
 import XtractSpec.Records.Logarithm
 import XtractSpec.Records.Loudness
 import XtractSpec.Records.McLeod
-import XtractSpec.Records.MelSpectrogram
+import XtractSpec.Records.MelFilterbank
 import XtractSpec.Records.Mmbses
 import XtractSpec.Records.Moving
 import XtractSpec.Records.MovingLarge
