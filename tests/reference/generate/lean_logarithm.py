@@ -36,14 +36,15 @@ than 1e-300.
 
 The library takes its logarithms from the mathematics library, which the C
 standard gives no accuracy for. A call is taken as within two units in the
-last place of the function's value at its argument, which is above every
-largest known error of `log1p` and of `log` in Gladman, Innocente, Mather,
-Ozaki and Zimmermann, "Accuracy of Mathematical Functions in Single, Double,
-Double Extended, and Quadruple Precision" (hal-03141101, table 3): for
-`log1p` 0.899 units for GNU libc, 0.667 for Apple's library and 1.44 for
-Microsoft's, and for `log` below 0.6 units for the three. Those are the
-largest errors a search found and no library promises a bound, so the figure
-is an assumption that the tests on the three platforms check.
+last place of the function's value at its argument, which is above the
+largest known errors of `log1p` and of `log` on the platforms the tests run
+on in Gladman, Innocente, Mather, Ozaki and Zimmermann, "Accuracy of
+Mathematical Functions in Single, Double, Double Extended, and Quadruple
+Precision" (hal-03141101, table 3): for `log1p` 0.899 units for GNU libc,
+0.667 for Apple's library and 1.44 for Microsoft's, and for `log` below 0.6
+units for the three. Those are the largest errors a search found and no
+library promises a bound, so the figure is an assumption that the tests on
+the three platforms check.
 """
 
 import math
@@ -170,8 +171,9 @@ def main():
             roundings = 5
             reason = (
                 "each call of log and of log1p is taken as within two units in the last place of its value, "
-                f"which is 4 roundings (an assumption: the largest known errors in {PAPER}, are 1.44 units for "
-                "log1p and 0.577 for log, and no library promises a bound); where the product by the factor "
+                f"which is 4 roundings (an assumption: the largest known errors in {PAPER}, are 0.520 units for "
+                "log and 0.899 for log1p in GNU libc, 0.508 and 0.667 in Apple's library and 0.577 and 1.44 in "
+                "Microsoft's, and no library promises a bound); where the product by the factor "
                 "overflows, the calls of log for the factor and for the value, whose logarithms are above 0, "
                 "and their sum, which the logarithm of one more than the product is above by less than 1e-300; "
                 "where it does not, the product, which moves the logarithm by less than one rounding, and the "

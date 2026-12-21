@@ -54,13 +54,13 @@ the exact ones. The tool stops where a bound leaves a comparison undecided:
 of the NSDF with the floor, with zero and between lags, and of a height
 with 1/100 and with 4/5 of the highest. Each call of `cos`, `sin` and
 `atan` that makes the tables is taken as within two units in the last place
-of its value, which is above every largest known error of the three in
-Gladman, Innocente, Mather, Ozaki and Zimmermann, "Accuracy of Mathematical
-Functions in Single, Double, Double Extended, and Quadruple Precision"
-(hal-03141101, table 3): below one unit for GNU libc, Apple's library and
-Microsoft's. Those are the largest errors a search found and no library
-promises a bound, so the figure is an assumption that the tests on the
-three platforms check.
+of its value, which is above the largest known errors of the three on the
+platforms the tests run on in Gladman, Innocente, Mather, Ozaki and
+Zimmermann, "Accuracy of Mathematical Functions in Single, Double, Double
+Extended, and Quadruple Precision" (hal-03141101, table 3): below one unit
+for GNU libc, Apple's library and Microsoft's. Those are the largest errors
+a search found and no library promises a bound, so the figure is an
+assumption that the tests on the three platforms check.
 """
 
 import math
@@ -325,8 +325,8 @@ def main():
                 f"comparison of the NSDF and of the heights decided by those bounds on the side the definition "
                 f"takes; each call of cos, sin and atan that makes the tables is taken as within two units in the "
                 f"last place of its value (an assumption: the largest known errors of the three in table 3 of "
-                f"Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library "
-                f"promises a bound)"
+                f"Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, "
+                f"Apple's library and Microsoft's, and no library promises a bound)"
             )
             varied = "threshold" if series == THRESHOLD and feature in thresholded else varies[series]
             with out.varying(varied):

@@ -49,13 +49,13 @@ product from its exact value: each constant, quotient, product and sum is
 carried with its bound. The library takes a cosine from the mathematics
 library, which the C standard gives no accuracy for. A call is taken as
 within two units in the last place of the cosine of its argument, which is
-above every largest known error of `cos` in Gladman, Innocente, Mather,
-Ozaki and Zimmermann, "Accuracy of Mathematical Functions in Single, Double,
-Double Extended, and Quadruple Precision" (hal-03141101, table 3): 0.516
-units for GNU libc, 0.948 for Apple's library and 0.897 for Microsoft's.
-Those are the largest errors a search found and no library promises a
-bound, so the figure is an assumption that the tests on the three platforms
-check.
+above the largest known errors of `cos` on the platforms the tests run on in
+Gladman, Innocente, Mather, Ozaki and Zimmermann, "Accuracy of Mathematical
+Functions in Single, Double, Double Extended, and Quadruple Precision"
+(hal-03141101, table 3): 0.516 units for GNU libc, 0.948 for Apple's library
+and 0.897 for Microsoft's. Those are the largest errors a search found and
+no library promises a bound, so the figure is an assumption that the tests
+on the three platforms check.
 """
 
 import json
@@ -418,7 +418,8 @@ COSINES = (
     "the library's expressions carried from the exact values, with each call of cos taken as "
     "within two units in the last place of the cosine of its rounded angle (an assumption: the "
     "largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, "
-    "hal-03141101, are below one unit, and no library promises a bound)"
+    "hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises "
+    "a bound)"
 )
 NO_COSINE = "the library's expressions carried from the exact values"
 

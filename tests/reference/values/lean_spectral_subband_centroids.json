@@ -41,7 +41,7 @@
       ],
       "tolerance": {
         "relative": 1.32e-13,
-        "reason": "1180 roundings, each within 2^-53 relatively: at most 1179 times the rounding of the largest centroid: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotient, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point decided by the bounds; a filter that passes no bin gives 0 exactly; and the expected value"
+        "reason": "1180 roundings, each within 2^-53 relatively: at most 1179 times the rounding of the largest centroid: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotient, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for log and 0.511 for exp in GNU libc, 0.508 and 0.521 in Apple's library and 0.577 and 1.50 in Microsoft's, and no library promises a bound), and every comparison of a bin's frequency with a point decided by the bounds; a filter that passes no bin gives 0 exactly; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_subband_centroids_spectrum_512_bins_seed_4"
     },
@@ -79,7 +79,7 @@
       ],
       "tolerance": {
         "relative": 1.67e-13,
-        "reason": "1501 roundings, each within 2^-53 relatively: at most 1500 times the rounding of the largest centroid: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotient, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point decided by the bounds; a filter that passes no bin gives 0 exactly; and the expected value"
+        "reason": "1501 roundings, each within 2^-53 relatively: at most 1500 times the rounding of the largest centroid: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotient, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for log and 0.511 for exp in GNU libc, 0.508 and 0.521 in Apple's library and 0.577 and 1.50 in Microsoft's, and no library promises a bound), and every comparison of a bin's frequency with a point decided by the bounds; a filter that passes no bin gives 0 exactly; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_subband_centroids_spectrum_2048_bins_seed_5"
     },
@@ -117,7 +117,7 @@
       ],
       "tolerance": {
         "relative": 1.29e-13,
-        "reason": "1161 roundings, each within 2^-53 relatively: at most 1160 times the rounding of the largest centroid: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotient, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point decided by the bounds; a filter that passes no bin gives 0 exactly; and the expected value"
+        "reason": "1161 roundings, each within 2^-53 relatively: at most 1160 times the rounding of the largest centroid: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotient, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for log and 0.511 for exp in GNU libc, 0.508 and 0.521 in Apple's library and 0.577 and 1.50 in Microsoft's, and no library promises a bound), and every comparison of a bin's frequency with a point decided by the bounds; a filter that passes no bin gives 0 exactly; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_subband_centroids_flat_spectrum_512_bins"
     },
@@ -193,7 +193,7 @@
       ],
       "tolerance": {
         "relative": 1.32e-13,
-        "reason": "1180 roundings, each within 2^-53 relatively: at most 1179 times the rounding of the largest centroid: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotient, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point decided by the bounds; a filter that passes no bin gives 0 exactly; and the expected value"
+        "reason": "1180 roundings, each within 2^-53 relatively: at most 1179 times the rounding of the largest centroid: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotient, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for log and 0.511 for exp in GNU libc, 0.508 and 0.521 in Apple's library and 0.577 and 1.50 in Microsoft's, and no library promises a bound), and every comparison of a bin's frequency with a point decided by the bounds; a filter that passes no bin gives 0 exactly; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_subband_centroids_spectrum_512_bins_seed_4_times_65536"
     },
@@ -231,7 +231,7 @@
       ],
       "tolerance": {
         "relative": 1.32e-13,
-        "reason": "1180 roundings, each within 2^-53 relatively: at most 1179 times the rounding of the largest centroid: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotient, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point decided by the bounds; a filter that passes no bin gives 0 exactly; and the expected value"
+        "reason": "1180 roundings, each within 2^-53 relatively: at most 1179 times the rounding of the largest centroid: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotient, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for log and 0.511 for exp in GNU libc, 0.508 and 0.521 in Apple's library and 0.577 and 1.50 in Microsoft's, and no library promises a bound), and every comparison of a bin's frequency with a point decided by the bounds; a filter that passes no bin gives 0 exactly; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_subband_centroids_spectrum_512_bins_seed_4_over_65536"
     }

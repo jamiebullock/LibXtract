@@ -45,13 +45,13 @@ library's loop does, and asserts that the two counts agree.
 The library takes the logarithm of the count of the values from the
 mathematics library, which the C standard gives no accuracy for. A call is
 taken as within two units in the last place of the logarithm of its
-argument, which is above every largest known error of `log` in Gladman,
-Innocente, Mather, Ozaki and Zimmermann, "Accuracy of Mathematical Functions
-in Single, Double, Double Extended, and Quadruple Precision" (hal-03141101,
-table 3): 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for
-Microsoft's. Those are the largest errors a search found and no library
-promises a bound, so the figure is an assumption that the tests on the three
-platforms check.
+argument, which is above the largest known errors of `log` on the platforms
+the tests run on in Gladman, Innocente, Mather, Ozaki and Zimmermann,
+"Accuracy of Mathematical Functions in Single, Double, Double Extended, and
+Quadruple Precision" (hal-03141101, table 3): 0.520 units for GNU libc,
+0.508 for Apple's library and 0.577 for Microsoft's. Those are the largest
+errors a search found and no library promises a bound, so the figure is an
+assumption that the tests on the three platforms check.
 """
 
 from decimal import Decimal, localcontext

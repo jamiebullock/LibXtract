@@ -54,14 +54,14 @@ flatness is 0.37. The second is 0, which the feature takes as 2e-42.
 The library takes each logarithm and exponential from the mathematics
 library, which the C standard gives no accuracy for. A call is taken as
 within two units in the last place of the function's value at its argument,
-which is above every largest known error of `log10`, `log` and `exp` in
-Gladman, Innocente, Mather, Ozaki and Zimmermann, "Accuracy of Mathematical
-Functions in Single, Double, Double Extended, and Quadruple Precision"
-(hal-03141101, table 3): for `log10` 1.62 units for GNU libc, 0.514 for
-Apple's library and 0.633 for Microsoft's, for `log` 0.577 at most, and for
-`exp` 0.511, 0.521 and 1.50. Those are the largest errors a search found and
-no library promises a bound, so the figure is an assumption that the tests
-on the three platforms check.
+which is above the largest known errors of `log10`, `log` and `exp` on the
+platforms the tests run on in Gladman, Innocente, Mather, Ozaki and
+Zimmermann, "Accuracy of Mathematical Functions in Single, Double, Double
+Extended, and Quadruple Precision" (hal-03141101, table 3): for `log10` 1.62
+units for GNU libc, 0.514 for Apple's library and 0.633 for Microsoft's, for
+`log` 0.577 at most, and for `exp` 0.511, 0.521 and 1.50. Those are the
+largest errors a search found and no library promises a bound, so the figure
+is an assumption that the tests on the three platforms check.
 """
 
 import math
@@ -160,8 +160,9 @@ def tolerance_of(xs, magnitude):
     moved = math.ceil((n + 4) * magnitude)
     return moved + 4 + n + 1, (
         f"each call of log and of exp is taken as within two units in the last place of its value, which is "
-        f"4 roundings (an assumption: the largest known errors in {PAPER}, are 0.577 units for log and 1.50 "
-        f"for exp, and no library promises a bound); the {n} logarithms, their {n - 1} additions and the "
+        f"4 roundings (an assumption: the largest known errors in {PAPER}, are 0.520 units for log and 0.511 "
+        "for exp in GNU libc, 0.508 and 0.521 in Apple's library and 0.577 and 1.50 in Microsoft's, and no "
+        f"library promises a bound); the {n} logarithms, their {n - 1} additions and the "
         f"division by the count move the mean logarithm by at most {n + 4} roundings of the mean magnitude "
         f"of a logarithm, which is below {math.ceil(magnitude * 100) / 100}, and the exponential by as large "
         f"a part of its value, {moved} roundings; the call of exp; the {n - 1} additions of the coefficients "

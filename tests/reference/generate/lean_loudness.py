@@ -95,7 +95,8 @@ POW = (
     "library promises a bound)"
 )
 EXP = (
-    "a call of exp likewise (the largest known errors of exp in the same table are 0.511 units, 0.521 and 1.50)"
+    "a call of exp likewise (the largest known errors of exp in the same table are 0.511 units, 0.521 and 1.50 "
+    "for the same three libraries)"
 )
 # The band from which the weight is an exponential, and the places of the two
 # decimals that Loudness.lean has each exponential between

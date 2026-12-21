@@ -60,13 +60,14 @@ library's own operations, with the tables of the transform of a context
 made for the longest series here, as the test makes it, and the script
 asserts that the values the tool computes are within that bound of the
 exact ones. Each call of `cos`, `sin` and `atan` that makes the tables is
-taken as within two units in the last place of its value, which is above
-every largest known error of the three in Gladman, Innocente, Mather, Ozaki
-and Zimmermann, "Accuracy of Mathematical Functions in Single, Double,
-Double Extended, and Quadruple Precision" (hal-03141101, table 3): below one
-unit for GNU libc, Apple's library and Microsoft's. Those are the largest
-errors a search found and no library promises a bound, so the figure is an
-assumption that the tests on the three platforms check.
+taken as within two units in the last place of its value, which is above the
+largest known errors of the three on the platforms the tests run on in
+Gladman, Innocente, Mather, Ozaki and Zimmermann, "Accuracy of Mathematical
+Functions in Single, Double, Double Extended, and Quadruple Precision"
+(hal-03141101, table 3): below one unit for GNU libc, Apple's library and
+Microsoft's. Those are the largest errors a search found and no library
+promises a bound, so the figure is an assumption that the tests on the three
+platforms check.
 """
 
 import math
@@ -381,8 +382,8 @@ REASON = (
     "Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made "
     "for {longest} values; each call of cos, sin and atan that makes the tables or the window is taken as within "
     "two units in the last place of its value (an assumption: the largest known errors of the three in table 3 "
-    "of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit, and no library "
-    "promises a bound)"
+    "of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, "
+    "Apple's library and Microsoft's, and no library promises a bound)"
 )
 
 
