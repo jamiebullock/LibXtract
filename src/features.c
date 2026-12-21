@@ -881,9 +881,11 @@ static const char *const authors_amdf_0[] = {"Ross", "Shaffer", "Cohen", "Freudb
 static const xtract_source_t sources_amdf[] = {
     {XTRACT_SOURCE_ORIGIN, 5, authors_amdf_0, 1974, "Average magnitude difference function pitch extractor", "IEEE Transactions on Acoustics, Speech, and Signal Processing 22(5)", "equation 5", "doi:10.1109/TASSP.1974.1162598"},
 };
-static const char *const authors_bark_coefficients_0[] = {"Peeters"};
+static const char *const authors_bark_coefficients_0[] = {"Schroeder", "Atal", "Hall"};
+static const char *const authors_bark_coefficients_1[] = {"Johnston"};
 static const xtract_source_t sources_bark_coefficients[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_bark_coefficients_0, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 2.4.3", NULL},
+    {XTRACT_SOURCE_ORIGIN, 3, authors_bark_coefficients_0, 1979, "Optimizing digital speech coders by exploiting masking properties of the human ear", "Journal of the Acoustical Society of America 66(6)", "section III, equation 2, page 1648", "doi:10.1121/1.383662"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_bark_coefficients_1, 1988, "Transform coding of audio signals using perceptual noise criteria", "IEEE Journal on Selected Areas in Communications 6(2)", "section IV-A-1, page 317", "doi:10.1109/49.608"},
 };
 static const xtract_argument_descriptor_t arguments_bark_coefficients[] = {
     {.name = "band_limits", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_INTARRAY, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_init_bark},
@@ -2160,7 +2162,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "bark_coefficients",
         .title = "Bark Coefficients",
         .description = "Extract the energy of each Bark band from a power spectrum",
-        .source_count = 1,
+        .source_count = 2,
         .sources = sources_bark_coefficients,
         .validation_level = 3,
         .tags = 0,

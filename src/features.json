@@ -749,7 +749,7 @@
       "title": "Bark Coefficients",
       "description": "Extract the energy of each Bark band from a power spectrum",
       "definition": "B_b = \\sum_{k=l_b}^{\\min(l_{b+1}, N)-1} x_k, \\; b = 0, \\dots, 24, \\quad B_{25} = \\sum_{k=l_{25}}^{N-1} x_k, \\quad x_k \\text{ the power of bin } k, \\quad l_b \\text{ the band limits given in argv}, \\text{ an empty sum } 0",
-      "sources": [{"role": "origin", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "section 2.4.3"}],
+      "sources": [{"role": "origin", "authors": ["Schroeder", "Atal", "Hall"], "year": 1979, "title": "Optimizing digital speech coders by exploiting masking properties of the human ear", "venue": "Journal of the Acoustical Society of America 66(6)", "locator": "section III, equation 2, page 1648", "permalink": "doi:10.1121/1.383662"}, {"role": "formulation", "authors": ["Johnston"], "year": 1988, "title": "Transform coding of audio signals using perceptual noise criteria", "venue": "IEEE Journal on Selected Areas in Communications 6(2)", "locator": "section IV-A-1, page 317", "permalink": "doi:10.1109/49.608"}],
       "validation_level": 3,
       "input": {"format": "spectral_magnitudes", "unit": "any", "accepts": ["power_bins"]},
       "arguments": [

@@ -1368,8 +1368,9 @@ UTEST(descriptors, a_work_that_defines_an_object_is_a_source_of_its_builder)
 
     ASSERT_EQ(limits->source_count, 2);
     ASSERT_EQ(limits->sources[0].year, 1961);
-    ASSERT_EQ(xtract_descriptor(XTRACT_BARK_COEFFICIENTS)->source_count, 1);
-    ASSERT_STREQ(xtract_descriptor(XTRACT_BARK_COEFFICIENTS)->sources[0].authors[0], "Peeters");
+    ASSERT_EQ(xtract_descriptor(XTRACT_BARK_COEFFICIENTS)->source_count, 2);
+    ASSERT_STREQ(xtract_descriptor(XTRACT_BARK_COEFFICIENTS)->sources[0].authors[0], "Schroeder");
+    ASSERT_STREQ(xtract_descriptor(XTRACT_BARK_COEFFICIENTS)->sources[1].authors[0], "Johnston");
 }
 
 UTEST(descriptors, an_object_with_no_definition_of_its_own_has_no_source)
