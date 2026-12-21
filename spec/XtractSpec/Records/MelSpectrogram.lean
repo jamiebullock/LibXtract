@@ -9,18 +9,21 @@ import XtractSpec.Turns
 import XtractSpec.Records.Series.positive_1024_seed_1
 import XtractSpec.Records.Series.positive_4096_seed_3
 import XtractSpec.Records.Series.constant_1024
+import XtractSpec.Records.Series.one_value
 import XtractSpec.Records.Series.positive_1024_seed_1_times_65536
 import XtractSpec.Records.Series.positive_1024_seed_1_over_65536
 
 /-!
-# Certified values of the log energies and the cepstral coefficients of the mel filterbank at each count of bins and at each level
+# Certified values of the energies, the log energies and the cepstral coefficients of the mel filterbank at each count of bins and at each level
 
 Written by `tests/reference/generate/lean_filterbank.py` with the records of
 `tests/reference/values/lean_mel_spectrogram.json`. A series that other
-modules take too is in a module of its name in `Series`. A list of the cosines
-or of the sines of the parts of a turn is the one that `Turns.lean` defines
-for its count, by the theorem that follows it. Each theorem is about the
-expected value of one record.
+modules take too is in a module of its name in `Series`. A list named for a
+theorem is the expected values of that theorem with their bounds, which the
+theorem of a record at a level of its record states times a factor. A list of
+the cosines or of the sines of the parts of a turn is the one that
+`Turns.lean` defines for its count, by the theorem that follows it. Each
+theorem is about the expected value of one record.
 -/
 
 namespace XtractSpec.Records
@@ -308,6 +311,29 @@ theorem mel_spectrogram_positive_1024_seed_1 :
     ((965647706501213 / 140737488355328 : ℚ), (1 / 2251799813685248 : ℚ))] :=
   melSpectrogram_within (ls := log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl
     log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed
+    (by decide +kernel)
+
+def filterbank_energies_of_mel_filters_positive_1024_seed_1_expected : List (ℚ × ℚ) :=
+  [((7554717990706623 / 140737488355328 : ℚ), (1 / 281474976710656 : ℚ)),
+    ((5359154489186931 / 70368744177664 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((2571027522332493 / 35184372088832 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((6937701447215429 / 70368744177664 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((8671781481976045 / 70368744177664 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((6379834898093395 / 35184372088832 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((1806900383530325 / 8796093022208 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((4965915416051665 / 17592186044416 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((3053949154281785 / 8796093022208 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((4021378811646853 / 8796093022208 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((1276930980604593 / 2199023255552 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((6438227846627357 / 8796093022208 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((4198573480875155 / 4398046511104 : ℚ), (1 / 17592186044416 : ℚ))]
+
+theorem filterbank_energies_of_mel_filters_positive_1024_seed_1 :
+    EachWithin (energies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
+      (positive_1024_seed_1.map (↑) : List ℝ))
+    filterbank_energies_of_mel_filters_positive_1024_seed_1_expected :=
+  melEnergies_within (bounds := energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl
+    energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed
     (by decide +kernel)
 
 def mel_fixed_cosines_of_52 : List FixedBounds :=
@@ -667,6 +693,27 @@ theorem mel_spectrogram_positive_4096_seed_3 :
     (by decide +kernel)
 
 set_option maxRecDepth 32768 in
+theorem filterbank_energies_of_mel_filters_positive_4096_seed_3 :
+    EachWithin (energies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
+      (positive_4096_seed_3.map (↑) : List ℝ))
+    [((7727417918442547 / 35184372088832 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((8761857048635073 / 35184372088832 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((6135326313441831 / 17592186044416 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((919728208529141 / 2199023255552 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((4783928317052815 / 8796093022208 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((3079875410065153 / 4398046511104 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((7401937768956019 / 8796093022208 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((4991331625933823 / 4398046511104 : ℚ), (1 / 8796093022208 : ℚ)),
+    ((6289974379424713 / 4398046511104 : ℚ), (1 / 8796093022208 : ℚ)),
+    ((3900136814052709 / 2199023255552 : ℚ), (1 / 8796093022208 : ℚ)),
+    ((4977140561132891 / 2199023255552 : ℚ), (1 / 4398046511104 : ℚ)),
+    ((814051503496401 / 274877906944 : ℚ), (1 / 4398046511104 : ℚ)),
+    ((8112349440007525 / 2199023255552 : ℚ), (1 / 4398046511104 : ℚ))] :=
+  melEnergies_within (bounds := energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl
+    energies_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed
+    (by decide +kernel)
+
+set_option maxRecDepth 32768 in
 theorem mfcc_positive_4096_seed_3 :
     EachWithin (mfcc 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
       (positive_4096_seed_3.map (↑) : List ℝ))
@@ -950,6 +997,26 @@ theorem mel_spectrogram_constant_1024 :
     log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed
     (by decide +kernel)
 
+theorem filterbank_energies_of_mel_filters_constant_1024 :
+    EachWithin (energies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
+      (constant_1024.map (↑) : List ℝ))
+    [((7979302594146873 / 281474976710656 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((5058923505049801 / 140737488355328 : ℚ), (1 / 281474976710656 : ℚ)),
+    ((1609850778033357 / 35184372088832 : ℚ), (1 / 281474976710656 : ℚ)),
+    ((8183332690086575 / 140737488355328 : ℚ), (1 / 281474976710656 : ℚ)),
+    ((20314441454275 / 274877906944 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((3305347811984149 / 35184372088832 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((8403585839203655 / 70368744177664 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((1335167104527839 / 8796093022208 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((1697236182243651 / 8796093022208 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((8629441400207617 / 35184372088832 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((1371137942071911 / 4398046511104 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((1742889366341811 / 4398046511104 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((1107717834030733 / 2199023255552 : ℚ), (1 / 35184372088832 : ℚ))] :=
+  melEnergies_within (bounds := energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl
+    energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed
+    (by decide +kernel)
+
 theorem mfcc_constant_1024 :
     EachWithin (mfcc 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
       (constant_1024.map (↑) : List ℝ))
@@ -970,6 +1037,154 @@ theorem mfcc_constant_1024 :
     energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed rfl
     log_energies_of_constant_1024_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed
     (fixedCosines_of_eq mel_fixed_cosines_of_52_hold)
+    (by decide +kernel)
+
+/-- The integers either side of the energy, at the scale of `Fixed.lean`, that each of 13 mel
+filters of style 0 from 20 Hz to 20000 Hz passes of `one_value`, for a transform
+of 2 points at 44100 Hz. -/
+def energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz : List FixedBounds :=
+  [(0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0),
+    (0, 0)]
+
+theorem energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_0 :
+    Fixed (melEnergy 2 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 0
+      (one_value.map (↑) : List ℝ))
+    (energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz.getD 0 (0, 0)) :=
+  fixed_eq (melEnergy_fixed (first := 1) (last := 1) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_1 :
+    Fixed (melEnergy 2 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 1
+      (one_value.map (↑) : List ℝ))
+    (energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz.getD 1 (0, 0)) :=
+  fixed_eq (melEnergy_fixed (first := 1) (last := 1) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_2 :
+    Fixed (melEnergy 2 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 2
+      (one_value.map (↑) : List ℝ))
+    (energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz.getD 2 (0, 0)) :=
+  fixed_eq (melEnergy_fixed (first := 1) (last := 1) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_3 :
+    Fixed (melEnergy 2 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 3
+      (one_value.map (↑) : List ℝ))
+    (energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz.getD 3 (0, 0)) :=
+  fixed_eq (melEnergy_fixed (first := 1) (last := 1) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_4 :
+    Fixed (melEnergy 2 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 4
+      (one_value.map (↑) : List ℝ))
+    (energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz.getD 4 (0, 0)) :=
+  fixed_eq (melEnergy_fixed (first := 1) (last := 1) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_5 :
+    Fixed (melEnergy 2 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 5
+      (one_value.map (↑) : List ℝ))
+    (energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz.getD 5 (0, 0)) :=
+  fixed_eq (melEnergy_fixed (first := 1) (last := 1) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_6 :
+    Fixed (melEnergy 2 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 6
+      (one_value.map (↑) : List ℝ))
+    (energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz.getD 6 (0, 0)) :=
+  fixed_eq (melEnergy_fixed (first := 1) (last := 1) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_7 :
+    Fixed (melEnergy 2 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 7
+      (one_value.map (↑) : List ℝ))
+    (energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz.getD 7 (0, 0)) :=
+  fixed_eq (melEnergy_fixed (first := 1) (last := 1) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_8 :
+    Fixed (melEnergy 2 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 8
+      (one_value.map (↑) : List ℝ))
+    (energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz.getD 8 (0, 0)) :=
+  fixed_eq (melEnergy_fixed (first := 1) (last := 1) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_9 :
+    Fixed (melEnergy 2 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 9
+      (one_value.map (↑) : List ℝ))
+    (energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz.getD 9 (0, 0)) :=
+  fixed_eq (melEnergy_fixed (first := 1) (last := 1) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_10 :
+    Fixed (melEnergy 2 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 10
+      (one_value.map (↑) : List ℝ))
+    (energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz.getD 10 (0, 0)) :=
+  fixed_eq (melEnergy_fixed (first := 1) (last := 1) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_11 :
+    Fixed (melEnergy 2 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 11
+      (one_value.map (↑) : List ℝ))
+    (energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz.getD 11 (0, 0)) :=
+  fixed_eq (melEnergy_fixed (first := 1) (last := 1) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_12 :
+    Fixed (melEnergy 2 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 12
+      (one_value.map (↑) : List ℝ))
+    (energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz.getD 12 (0, 0)) :=
+  fixed_eq (melEnergy_fixed (first := 1) (last := 1) points_of_13_mel_filters_from_20_hz_to_20000_hz (by decide +kernel))
+    (by decide +kernel)
+
+theorem energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_fixed :
+    ∀ n < 13, Fixed (melEnergy 2 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13 n
+      (one_value.map (↑) : List ℝ))
+    (energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz.getD n (0, 0)) :=
+  below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ (below_succ below_zero
+    energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_0)
+    energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_1)
+    energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_2)
+    energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_3)
+    energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_4)
+    energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_5)
+    energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_6)
+    energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_7)
+    energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_8)
+    energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_9)
+    energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_10)
+    energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_11)
+    energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_12
+
+theorem filterbank_energies_of_mel_filters_one_value :
+    EachWithin (energies (melFilterbank 2 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
+      (one_value.map (↑) : List ℝ))
+    [((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ)),
+    ((0 : ℚ), (0 : ℚ))] :=
+  melEnergies_within (bounds := energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz) rfl
+    energies_of_one_value_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2_points_and_44100_hz_fixed
     (by decide +kernel)
 
 theorem mel_spectrogram_positive_1024_seed_1_times_65536 :
@@ -994,6 +1209,13 @@ theorem mel_spectrogram_positive_1024_seed_1_times_65536 :
     energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed rfl
     log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed
     (by decide +kernel)
+
+theorem filterbank_energies_of_mel_filters_positive_1024_seed_1_times_65536 :
+    EachWithin (energies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
+      (positive_1024_seed_1_times_65536.map (↑) : List ℝ))
+    (scaled (2 ^ 16) filterbank_energies_of_mel_filters_positive_1024_seed_1_expected) :=
+  eachWithin_scaled (by rw [positive_1024_seed_1_times_65536, map_cast_times, energies_level])
+    (by norm_num) filterbank_energies_of_mel_filters_positive_1024_seed_1
 
 theorem mfcc_positive_1024_seed_1_times_65536 :
     EachWithin (mfcc 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
@@ -1041,6 +1263,13 @@ theorem mel_spectrogram_positive_1024_seed_1_over_65536 :
     energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed rfl
     log_energies_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed
     (by decide +kernel)
+
+theorem filterbank_energies_of_mel_filters_positive_1024_seed_1_over_65536 :
+    EachWithin (energies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
+      (positive_1024_seed_1_over_65536.map (↑) : List ℝ))
+    (scaled (1 / 2 ^ 16) filterbank_energies_of_mel_filters_positive_1024_seed_1_expected) :=
+  eachWithin_scaled (by rw [positive_1024_seed_1_over_65536, map_cast_over, energies_level])
+    (by norm_num) filterbank_energies_of_mel_filters_positive_1024_seed_1
 
 theorem mfcc_positive_1024_seed_1_over_65536 :
     EachWithin (mfcc 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
@@ -1862,6 +2091,53 @@ theorem mel_spectrogram_positive_1024_seed_1_through_40_filters :
     ((828937867666687 / 140737488355328 : ℚ), (1 / 2251799813685248 : ℚ))] :=
   melSpectrogram_within (ls := log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl
     log_energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed
+    (by decide +kernel)
+
+theorem filterbank_energies_of_mel_filters_positive_1024_seed_1_through_40_filters :
+    EachWithin (energies (melFilterbank 2048 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
+      (positive_1024_seed_1.map (↑) : List ℝ))
+    [((4883490181232627 / 281474976710656 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((7881532744922133 / 562949953421312 : ℚ), (1 / 1125899906842624 : ℚ)),
+    ((5650685325038503 / 281474976710656 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((5144004607276589 / 281474976710656 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((6638651360904787 / 281474976710656 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((8183938934868581 / 281474976710656 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((1933763664387567 / 70368744177664 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((7651242799946835 / 281474976710656 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((1475319681484957 / 70368744177664 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((490991859069917 / 17592186044416 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((6652512311237959 / 281474976710656 : ℚ), (1 / 562949953421312 : ℚ)),
+    ((2858435194289611 / 70368744177664 : ℚ), (1 / 281474976710656 : ℚ)),
+    ((5039908834296397 / 140737488355328 : ℚ), (1 / 281474976710656 : ℚ)),
+    ((6394255973717235 / 140737488355328 : ℚ), (1 / 281474976710656 : ℚ)),
+    ((1134158429069957 / 35184372088832 : ℚ), (1 / 281474976710656 : ℚ)),
+    ((7249027810841235 / 140737488355328 : ℚ), (1 / 281474976710656 : ℚ)),
+    ((2072729848175501 / 35184372088832 : ℚ), (1 / 281474976710656 : ℚ)),
+    ((1151722937911239 / 17592186044416 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((637916941962123 / 8796093022208 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((4948224197955893 / 70368744177664 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((4600118282964139 / 70368744177664 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((5331600495739143 / 70368744177664 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((6088957444084369 / 70368744177664 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((3840630820144257 / 35184372088832 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((4020895779523805 / 35184372088832 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((3940673728328731 / 35184372088832 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((535368024798729 / 4398046511104 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((4415459522275811 / 35184372088832 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((5818359602940729 / 35184372088832 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((2930382267439067 / 17592186044416 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((5688278637865551 / 35184372088832 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((3628685057833069 / 17592186044416 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((7399383226263291 / 35184372088832 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((7691202343874625 / 35184372088832 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((4150409735627421 / 17592186044416 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((4821334819662351 / 17592186044416 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((2679161513372179 / 8796093022208 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((22502070801211 / 68719476736 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((5999323276595247 / 17592186044416 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((3178820359495283 / 8796093022208 : ℚ), (1 / 35184372088832 : ℚ))] :=
+  melEnergies_within (bounds := energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz) rfl
+    energies_of_positive_1024_seed_1_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_2048_points_and_44100_hz_fixed
     (by decide +kernel)
 
 def mel_fixed_cosines_of_160 : List FixedBounds :=
@@ -2866,6 +3142,54 @@ theorem mel_spectrogram_positive_4096_seed_3_through_40_filters :
     ((1023360840922009 / 140737488355328 : ℚ), (1 / 2251799813685248 : ℚ))] :=
   melSpectrogram_within (ls := log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl
     log_energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed
+    (by decide +kernel)
+
+set_option maxRecDepth 32768 in
+theorem filterbank_energies_of_mel_filters_positive_4096_seed_3_through_40_filters :
+    EachWithin (energies (melFilterbank 8192 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 40)
+      (positive_4096_seed_3.map (↑) : List ℝ))
+    [((1286374029894915 / 17592186044416 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((4110470972948407 / 70368744177664 : ℚ), (1 / 281474976710656 : ℚ)),
+    ((5673970308987757 / 70368744177664 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((46103679848663 / 549755813888 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((2660180397811453 / 35184372088832 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((5916607663608019 / 70368744177664 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((1532740748556639 / 17592186044416 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((4052785428183707 / 35184372088832 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((4583304870959297 / 35184372088832 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((4024951059711957 / 35184372088832 : ℚ), (1 / 140737488355328 : ℚ)),
+    ((2637384602840739 / 17592186044416 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((613960725248553 / 4398046511104 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((5287466660148599 / 35184372088832 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((1407795234254275 / 8796093022208 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((7140089309437287 / 35184372088832 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((7534183988348905 / 35184372088832 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((8378349757959505 / 35184372088832 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((507466386785723 / 2199023255552 : ℚ), (1 / 70368744177664 : ℚ)),
+    ((4533799480890679 / 17592186044416 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((5229283088675501 / 17592186044416 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((4956841500084997 / 17592186044416 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((5421374057608263 / 17592186044416 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((3148228642572005 / 8796093022208 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((7212580629619209 / 17592186044416 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((8553964821510183 / 17592186044416 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((1023500553512133 / 2199023255552 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((4480236154116771 / 8796093022208 : ℚ), (1 / 35184372088832 : ℚ)),
+    ((4527140716610059 / 8796093022208 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((2483412845180207 / 4398046511104 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((5756214974145941 / 8796093022208 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((1610361766748159 / 2199023255552 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((6375699425102089 / 8796093022208 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((7156782197259505 / 8796093022208 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((7888555943008397 / 8796093022208 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((8946727218004495 / 8796093022208 : ℚ), (1 / 17592186044416 : ℚ)),
+    ((4732051481636059 / 4398046511104 : ℚ), (1 / 8796093022208 : ℚ)),
+    ((626939967015853 / 549755813888 : ℚ), (1 / 8796093022208 : ℚ)),
+    ((2769618668880461 / 2199023255552 : ℚ), (1 / 8796093022208 : ℚ)),
+    ((5853462849975185 / 4398046511104 : ℚ), (1 / 8796093022208 : ℚ)),
+    ((6326969087790251 / 4398046511104 : ℚ), (1 / 8796093022208 : ℚ))] :=
+  melEnergies_within (bounds := energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz) rfl
+    energies_of_positive_4096_seed_3_through_40_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_8192_points_and_44100_hz_fixed
     (by decide +kernel)
 
 set_option maxRecDepth 32768 in

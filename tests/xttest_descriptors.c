@@ -338,7 +338,7 @@ UTEST(descriptors, an_argument_has_the_unit_of_the_value_it_takes)
     static const int hertz[] = {XTRACT_SPECTRAL_SKEWNESS, XTRACT_SPECTRAL_KURTOSIS};
     /* A flatness from 0 to 1, a filterbank or a kernel. */
     static const int no_unit[] = {
-        XTRACT_FLATNESS_DB, XTRACT_MFCC, XTRACT_MEL_SPECTROGRAM, XTRACT_GFCC,
+        XTRACT_FLATNESS_DB, XTRACT_MFCC, XTRACT_FILTERBANK_ENERGIES, XTRACT_MEL_SPECTROGRAM, XTRACT_GFCC,
         XTRACT_GAMMATONE_SPECTROGRAM, XTRACT_MMBSES, XTRACT_SPECTRAL_SUBBAND_CENTROIDS, XTRACT_CQT};
     size_t i;
 
@@ -349,6 +349,7 @@ UTEST(descriptors, an_argument_has_the_unit_of_the_value_it_takes)
     for (i = 0; i < sizeof(no_unit) / sizeof(no_unit[0]); i++)
         ASSERT_EQ_MSG(xtract_descriptor(no_unit[i])->argv[0].unit, XTRACT_UNIT_NONE, xtract_descriptor(no_unit[i])->name);
 
+    ASSERT_EQ(xtract_descriptor(XTRACT_FILTERBANK_ENERGIES)->result.vector.unit, XTRACT_UNIT_ANY);
     /* The log of a band energy is a natural logarithm. */
     ASSERT_EQ(xtract_descriptor(XTRACT_MEL_SPECTROGRAM)->result.vector.unit, XTRACT_UNIT_NONE);
     ASSERT_EQ(xtract_descriptor(XTRACT_GAMMATONE_SPECTROGRAM)->result.vector.unit, XTRACT_UNIT_NONE);
@@ -1379,6 +1380,17 @@ UTEST(descriptors, an_object_with_no_definition_of_its_own_has_no_source)
     ASSERT_EQ(xtract_descriptor(XTRACT_LAST_N)->argv[0].builders[0]->source_count, 0);
 }
 
+UTEST(descriptors, the_filterbank_energies_are_stated_for_the_mel_and_the_gammatone_filterbank)
+{
+    const xtract_argument_descriptor_t *filterbank = &xtract_descriptor(XTRACT_FILTERBANK_ENERGIES)->argv[0];
+
+    ASSERT_EQ(filterbank->type, XTRACT_FILTERBANK);
+    ASSERT_EQ(filterbank->builder_count, 2);
+    ASSERT_STREQ(filterbank->builders[0]->name, "init_mel_filterbank");
+    ASSERT_STREQ(filterbank->builders[1]->name, "init_gammatone_filterbank");
+    ASSERT_EQ(xtract_descriptor(XTRACT_FILTERBANK_ENERGIES)->tags, 0u);
+}
+
 UTEST(descriptors, a_state_belongs_to_one_stream_and_any_other_object_is_shared)
 {
     int f, b;
@@ -1930,14 +1942,14 @@ UTEST(descriptors, the_rule_for_n_accepts_what_the_feature_takes_where_its_argum
     const ptrdiff_t segment_4 = 4;
     xtract_last_n_state *four = xtract_last_n_state_new(4);
     xtract_filterbank *smallest = xtract_init_filterbank(2, 1, (const double[]){1.0});
-    const int filtered[6] = {XTRACT_MFCC, XTRACT_MEL_SPECTROGRAM, XTRACT_GFCC, XTRACT_GAMMATONE_SPECTROGRAM, XTRACT_MMBSES, XTRACT_SPECTRAL_SUBBAND_CENTROIDS};
+    const int filtered[7] = {XTRACT_MFCC, XTRACT_FILTERBANK_ENERGIES, XTRACT_MEL_SPECTROGRAM, XTRACT_GFCC, XTRACT_GAMMATONE_SPECTROGRAM, XTRACT_MMBSES, XTRACT_SPECTRAL_SUBBAND_CENTROIDS};
     int N, f;
 
     ASSERT_TRUE(four != NULL);
     ASSERT_TRUE(smallest != NULL);
     for (N = 1; N <= 4; N++)
     {
-        for (f = 0; f < 6; f++)
+        for (f = 0; f < 7; f++)
             ASSERT_EQ(xtract_length_is_accepted(filtered[f], N, smallest), takes(filtered[f], N, smallest));
     }
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_MFCC, 1, smallest), 1);

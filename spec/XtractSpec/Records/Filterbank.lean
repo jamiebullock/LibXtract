@@ -616,6 +616,26 @@ theorem mel_spectrogram_of_equal_gain_at_44100_hz :
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed
     (by decide +kernel)
 
+theorem filterbank_energies_of_mel_filters_of_equal_gain_at_44100_hz :
+    EachWithin (energies (melFilterbank 64 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
+      (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
+    [((0 : ℚ), (0 : ℚ)),
+    ((4866816657817685 / 4503599627370496 : ℚ), (1 / 9007199254740992 : ℚ)),
+    ((6123430963095099 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ)),
+    ((4125050056972441 / 2251799813685248 : ℚ), (1 / 9007199254740992 : ℚ)),
+    ((1173664444057105 / 562949953421312 : ℚ), (1 / 4503599627370496 : ℚ)),
+    ((8875150382132601 / 4503599627370496 : ℚ), (1 / 9007199254740992 : ℚ)),
+    ((6273990619537015 / 4503599627370496 : ℚ), (1 / 9007199254740992 : ℚ)),
+    ((1380671234982529 / 281474976710656 : ℚ), (1 / 2251799813685248 : ℚ)),
+    ((4326396123691231 / 1125899906842624 : ℚ), (1 / 4503599627370496 : ℚ)),
+    ((5519291088122379 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
+    ((4252046585616047 / 562949953421312 : ℚ), (1 / 2251799813685248 : ℚ)),
+    ((5227612102903443 / 562949953421312 : ℚ), (1 / 1125899906842624 : ℚ)),
+    ((5607316349849923 / 562949953421312 : ℚ), (1 / 1125899906842624 : ℚ))] :=
+  melEnergies_within (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz) rfl
+    energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_64_points_and_44100_hz_fixed
+    (by decide +kernel)
+
 /-- The integers either side of the energy, at the scale of `Fixed.lean`, that each of 13 mel
 filters of style 1 from 20 Hz to 20000 Hz passes of `thirty_two_powers_for_the_mel_filterbank`, for a transform
 of 64 points at 44100 Hz. -/
@@ -877,6 +897,26 @@ theorem mel_spectrogram_of_equal_area_at_44100_hz :
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed
     (by decide +kernel)
 
+theorem filterbank_energies_of_mel_filters_of_equal_area_at_44100_hz :
+    EachWithin (energies (melFilterbank 64 ((44100 : ℚ) : ℝ) 1 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
+      (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
+    [((0 : ℚ), (0 : ℚ)),
+    ((7657492211144817 / 9007199254740992 : ℚ), (1 / 18014398509481984 : ℚ)),
+    ((3789814824776797 / 2251799813685248 : ℚ), (1 / 9007199254740992 : ℚ)),
+    ((1004231810122945 / 1125899906842624 : ℚ), (1 / 18014398509481984 : ℚ)),
+    ((7193003297884037 / 9007199254740992 : ℚ), (1 / 18014398509481984 : ℚ)),
+    ((668611189287539 / 1125899906842624 : ℚ), (1 / 18014398509481984 : ℚ)),
+    ((92959413639165 / 281474976710656 : ℚ), (1 / 36028797018963968 : ℚ)),
+    ((8239888417409923 / 9007199254740992 : ℚ), (1 / 18014398509481984 : ℚ)),
+    ((634773720146263 / 1125899906842624 : ℚ), (1 / 18014398509481984 : ℚ)),
+    ((2548282258725765 / 4503599627370496 : ℚ), (1 / 18014398509481984 : ℚ)),
+    ((1544449909165485 / 2251799813685248 : ℚ), (1 / 18014398509481984 : ℚ)),
+    ((5975176546475315 / 9007199254740992 : ℚ), (1 / 18014398509481984 : ℚ)),
+    ((1260532467898297 / 2251799813685248 : ℚ), (1 / 18014398509481984 : ℚ))] :=
+  melEnergies_within (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz) rfl
+    energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_1_at_64_points_and_44100_hz_fixed
+    (by decide +kernel)
+
 /-- Two rationals either side of the root that each point of 6 mel filters from 0 Hz
 to 8000 Hz is 700 times one less than. -/
 private def roots_of_6_mel_filters_from_0_hz_to_8000_hz : List (ℚ × ℚ) :=
@@ -1029,6 +1069,19 @@ theorem mel_spectrogram_of_six_filters_at_16000_hz :
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed
     (by decide +kernel)
 
+theorem filterbank_energies_of_mel_filters_of_six_filters_at_16000_hz :
+    EachWithin (energies (melFilterbank 64 ((16000 : ℚ) : ℝ) 1 ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6)
+      (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
+    [((5375998404785549 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
+    ((3482824052687595 / 1125899906842624 : ℚ), (1 / 4503599627370496 : ℚ)),
+    ((6742417185204429 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ)),
+    ((370676620748241 / 140737488355328 : ℚ), (1 / 4503599627370496 : ℚ)),
+    ((6972058555993215 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ)),
+    ((6316006915945571 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ))] :=
+  melEnergies_within (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz) rfl
+    energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_mel_filters_from_0_hz_to_8000_hz_of_style_1_at_64_points_and_16000_hz_fixed
+    (by decide +kernel)
+
 /-- Two rationals either side of the root that each point of 2 mel filters from 300 Hz
 to 8000 Hz is 700 times one less than. -/
 private def roots_of_2_mel_filters_from_300_hz_to_8000_hz : List (ℚ × ℚ) :=
@@ -1103,6 +1156,15 @@ theorem mel_spectrogram_of_two_filters_from_300_hz_at_16000_hz :
     ((7359718277732013 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ))] :=
   melSpectrogram_within (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz) rfl
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed
+    (by decide +kernel)
+
+theorem filterbank_energies_of_mel_filters_of_two_filters_from_300_hz_at_16000_hz :
+    EachWithin (energies (melFilterbank 64 ((16000 : ℚ) : ℝ) 0 ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2)
+      (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
+    [((3527144152592461 / 281474976710656 : ℚ), (1 / 1125899906842624 : ℚ)),
+    ((3696966306173647 / 140737488355328 : ℚ), (1 / 562949953421312 : ℚ))] :=
+  melEnergies_within (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz) rfl
+    energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_mel_filters_from_300_hz_to_8000_hz_of_style_0_at_64_points_and_16000_hz_fixed
     (by decide +kernel)
 
 def mfcc_fixed_cosines_of_52 : List FixedBounds :=
@@ -3197,6 +3259,26 @@ theorem gammatone_spectrogram_at_44100_hz :
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed
     (by decide +kernel)
 
+theorem filterbank_energies_of_gammatone_filters_at_44100_hz :
+    EachWithin (energies (gammatoneFilterbank 64 ((44100 : ℚ) : ℝ) ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13)
+      (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
+    [((365993952926993 / 2251799813685248 : ℚ), (1 / 72057594037927936 : ℚ)),
+    ((1675116764409839 / 36893488147419103232 : ℚ), (1 / 295147905179352825856 : ℚ)),
+    ((346915448209739 / 147573952589676412928 : ℚ), (1 / 4722366482869645213696 : ℚ)),
+    ((5489281125874153 / 1152921504606846976 : ℚ), (1 / 2305843009213693952 : ℚ)),
+    ((8634776060800445 / 144115188075855872 : ℚ), (1 / 288230376151711744 : ℚ)),
+    ((2377209620664857 / 1125899906842624 : ℚ), (1 / 4503599627370496 : ℚ)),
+    ((8307287247231109 / 4503599627370496 : ℚ), (1 / 9007199254740992 : ℚ)),
+    ((5271674647705847 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ)),
+    ((6758833243109205 / 4503599627370496 : ℚ), (1 / 9007199254740992 : ℚ)),
+    ((1735348875187069 / 2251799813685248 : ℚ), (1 / 18014398509481984 : ℚ)),
+    ((4628198249823133 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ)),
+    ((1487072611368363 / 281474976710656 : ℚ), (1 / 2251799813685248 : ℚ)),
+    ((255973198885267 / 35184372088832 : ℚ), (1 / 2251799813685248 : ℚ))] :=
+  gammatoneEnergies_within (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz) rfl
+    energies_of_thirty_two_powers_for_the_mel_filterbank_through_13_gammatone_filters_from_20_hz_to_20000_hz_at_64_points_and_44100_hz_fixed
+    (by decide +kernel)
+
 /-- Two rationals either side of the root that each centre of 6 gammatone filters from
 0 Hz to 8000 Hz is 100000 / 437 times one less than. -/
 private def roots_of_6_gammatone_filters_from_0_hz_to_8000_hz : List (ℚ × ℚ) :=
@@ -3347,6 +3429,19 @@ theorem gammatone_spectrogram_of_six_filters_at_16000_hz :
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_fixed
     (by decide +kernel)
 
+theorem filterbank_energies_of_gammatone_filters_of_six_filters_at_16000_hz :
+    EachWithin (energies (gammatoneFilterbank 64 ((16000 : ℚ) : ℝ) ((0 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 6)
+      (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
+    [((31665936239777 / 35184372088832 : ℚ), (1 / 18014398509481984 : ℚ)),
+    ((3651011681227939 / 1125899906842624 : ℚ), (1 / 4503599627370496 : ℚ)),
+    ((540257253318247 / 281474976710656 : ℚ), (1 / 9007199254740992 : ℚ)),
+    ((100258093275975 / 35184372088832 : ℚ), (1 / 4503599627370496 : ℚ)),
+    ((2944884424629799 / 562949953421312 : ℚ), (1 / 2251799813685248 : ℚ)),
+    ((6685764420672339 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ))] :=
+  gammatoneEnergies_within (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz) rfl
+    energies_of_thirty_two_powers_for_the_mel_filterbank_through_6_gammatone_filters_from_0_hz_to_8000_hz_at_64_points_and_16000_hz_fixed
+    (by decide +kernel)
+
 /-- Two rationals either side of the root that each centre of 2 gammatone filters from
 300 Hz to 8000 Hz is 100000 / 437 times one less than. -/
 private def roots_of_2_gammatone_filters_from_300_hz_to_8000_hz : List (ℚ × ℚ) :=
@@ -3419,6 +3514,15 @@ theorem gammatone_spectrogram_of_two_filters_from_300_hz_at_16000_hz :
     ((612630702837603 / 562949953421312 : ℚ), (1 / 9007199254740992 : ℚ))] :=
   gammatoneSpectrogram_within (ls := log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz) rfl
     log_energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_fixed
+    (by decide +kernel)
+
+theorem filterbank_energies_of_gammatone_filters_of_two_filters_from_300_hz_at_16000_hz :
+    EachWithin (energies (gammatoneFilterbank 64 ((16000 : ℚ) : ℝ) ((300 : ℚ) : ℝ) ((8000 : ℚ) : ℝ) 2)
+      (thirty_two_powers_for_the_mel_filterbank.map (↑) : List ℝ))
+    [((7488623120195089 / 18014398509481984 : ℚ), (1 / 36028797018963968 : ℚ)),
+    ((6685764420672339 / 2251799813685248 : ℚ), (1 / 4503599627370496 : ℚ))] :=
+  gammatoneEnergies_within (bounds := energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz) rfl
+    energies_of_thirty_two_powers_for_the_mel_filterbank_through_2_gammatone_filters_from_300_hz_to_8000_hz_at_64_points_and_16000_hz_fixed
     (by decide +kernel)
 
 theorem gfcc_at_44100_hz :

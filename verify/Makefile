@@ -63,7 +63,8 @@ VERIFY_MAX_N ?= 32
 VERIFY_SMALL_N ?= 8
 SMALL_PROOFS = verify_hps verify_mcleod_f0 verify_wavelet_f0 verify_sharpness \
 	verify_tristimulus_1 verify_tristimulus_2 verify_tristimulus_3 \
-	verify_mel_spectrogram verify_mfcc verify_gammatone_spectrogram verify_gfcc \
+	verify_filterbank_energies verify_mel_spectrogram verify_mfcc \
+	verify_gammatone_spectrogram verify_gfcc \
 	verify_mmbses verify_spectral_subband_centroids \
 	verify_moving_max verify_moving_min verify_permutation_entropy \
 	verify_lempel_ziv_complexity verify_sample_entropy verify_approximate_entropy \

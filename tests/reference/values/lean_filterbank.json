@@ -46,6 +46,44 @@
       "call": "theorem XtractSpec.Records.mel_spectrogram_of_equal_gain_at_44100_hz"
     },
     {
+      "feature": "filterbank_energies",
+      "data": "thirty_two_powers_for_the_mel_filterbank",
+      "arguments": {
+        "filterbank": {
+          "built_by": "init_mel_filterbank",
+          "parameters": {
+            "transform_size": 64,
+            "sample_rate": 44100.0,
+            "style": 0,
+            "freq_min": 20.0,
+            "freq_max": 20000.0,
+            "n_filters": 13
+          }
+        }
+      },
+      "varies": "count_small",
+      "expected": [
+        0.0,
+        1.0806503820276891,
+        2.7193496179723105,
+        1.831890220392847,
+        2.084846862361731,
+        1.970679260250874,
+        1.393105768418449,
+        4.9051295824488115,
+        3.842611672136825,
+        4.902115236513519,
+        7.553152033807548,
+        9.286104512724057,
+        9.960594748736758
+      ],
+      "tolerance": {
+        "relative": 6.98e-14,
+        "reason": "628 roundings, each within 2^-53 relatively: at most 627 times the rounding of the largest energy: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains and the sums, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point decided by the bounds; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.filterbank_energies_of_mel_filters_of_equal_gain_at_44100_hz"
+    },
+    {
       "feature": "mel_spectrogram",
       "data": "thirty_two_powers_for_the_mel_filterbank",
       "arguments": {
@@ -83,6 +121,43 @@
       "call": "theorem XtractSpec.Records.mel_spectrogram_of_equal_area_at_44100_hz"
     },
     {
+      "feature": "filterbank_energies",
+      "data": "thirty_two_powers_for_the_mel_filterbank",
+      "arguments": {
+        "filterbank": {
+          "built_by": "init_mel_filterbank",
+          "parameters": {
+            "transform_size": 64,
+            "sample_rate": 44100.0,
+            "style": 1,
+            "freq_min": 20.0,
+            "freq_max": 20000.0,
+            "n_filters": 13
+          }
+        }
+      },
+      "expected": [
+        0.0,
+        0.8501524163700777,
+        1.6830158710131813,
+        0.8919370221275935,
+        0.7985837877515541,
+        0.5938460294952277,
+        0.33025818040913535,
+        0.9148113841350639,
+        0.5637923196266774,
+        0.5658323273762289,
+        0.6858735398143012,
+        0.6633778578097121,
+        0.5597888676593041
+      ],
+      "tolerance": {
+        "relative": 3.86e-14,
+        "reason": "347 roundings, each within 2^-53 relatively: at most 346 times the rounding of the largest energy: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains and the sums, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point decided by the bounds; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.filterbank_energies_of_mel_filters_of_equal_area_at_44100_hz"
+    },
+    {
       "feature": "mel_spectrogram",
       "data": "thirty_two_powers_for_the_mel_filterbank",
       "arguments": {
@@ -113,6 +188,36 @@
       "call": "theorem XtractSpec.Records.mel_spectrogram_of_six_filters_at_16000_hz"
     },
     {
+      "feature": "filterbank_energies",
+      "data": "thirty_two_powers_for_the_mel_filterbank",
+      "arguments": {
+        "filterbank": {
+          "built_by": "init_mel_filterbank",
+          "parameters": {
+            "transform_size": 64,
+            "sample_rate": 16000.0,
+            "style": 1,
+            "freq_min": 0.0,
+            "freq_max": 8000.0,
+            "n_filters": 6
+          }
+        }
+      },
+      "expected": [
+        4.774845767472823,
+        3.093369163209654,
+        2.994234720256918,
+        2.6338158018876427,
+        3.0962159751593954,
+        2.8048705207097995
+      ],
+      "tolerance": {
+        "relative": 3e-14,
+        "reason": "270 roundings, each within 2^-53 relatively: at most 269 times the rounding of the largest energy: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains and the sums, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point decided by the bounds; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.filterbank_energies_of_mel_filters_of_six_filters_at_16000_hz"
+    },
+    {
       "feature": "mel_spectrogram",
       "data": "thirty_two_powers_for_the_mel_filterbank",
       "arguments": {
@@ -137,6 +242,32 @@
         "reason": "52 roundings, each within 2^-53 relatively: at most 51 times the rounding of the largest log energy: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the sums, the logarithms and the floor, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point, of two energies and of a log energy with the floor decided by the bounds; and the expected value"
       },
       "call": "theorem XtractSpec.Records.mel_spectrogram_of_two_filters_from_300_hz_at_16000_hz"
+    },
+    {
+      "feature": "filterbank_energies",
+      "data": "thirty_two_powers_for_the_mel_filterbank",
+      "arguments": {
+        "filterbank": {
+          "built_by": "init_mel_filterbank",
+          "parameters": {
+            "transform_size": 64,
+            "sample_rate": 16000.0,
+            "style": 0,
+            "freq_min": 300.0,
+            "freq_max": 8000.0,
+            "n_filters": 2
+          }
+        }
+      },
+      "expected": [
+        12.530933278016438,
+        26.268525532015353
+      ],
+      "tolerance": {
+        "relative": 8.33e-15,
+        "reason": "75 roundings, each within 2^-53 relatively: at most 74 times the rounding of the largest energy: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains and the sums, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of a bin's frequency with a point decided by the bounds; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.filterbank_energies_of_mel_filters_of_two_filters_from_300_hz_at_16000_hz"
     },
     {
       "feature": "mfcc",
@@ -762,6 +893,43 @@
       "call": "theorem XtractSpec.Records.gammatone_spectrogram_at_44100_hz"
     },
     {
+      "feature": "filterbank_energies",
+      "data": "thirty_two_powers_for_the_mel_filterbank",
+      "arguments": {
+        "filterbank": {
+          "built_by": "init_gammatone_filterbank",
+          "parameters": {
+            "transform_size": 64,
+            "sample_rate": 44100.0,
+            "freq_min": 20.0,
+            "freq_max": 20000.0,
+            "n_filters": 13
+          }
+        }
+      },
+      "varies": "count_small",
+      "expected": [
+        0.16253396536524933,
+        4.540413087850091e-05,
+        2.3507905163611345e-06,
+        0.004761192417645146,
+        0.05991579496989228,
+        2.111386284178047,
+        1.8445883148101825,
+        0.2926367286107871,
+        1.5007624572203515,
+        0.7706497107960204,
+        2.055332903793398,
+        5.2831432077779645,
+        7.275195880688074
+      ],
+      "tolerance": {
+        "relative": 7.39e-14,
+        "reason": "665 roundings, each within 2^-53 relatively: at most 664 times the rounding of the largest energy: the library's expressions carried from the exact values, through the centres of the filterbank on the ERB-rate scale, the bandwidths, the gains and the sums, with the constants 4.37, 24.7 and 1.019 as the doubles nearest them, and each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.filterbank_energies_of_gammatone_filters_at_44100_hz"
+    },
+    {
       "feature": "gammatone_spectrogram",
       "data": "thirty_two_powers_for_the_mel_filterbank",
       "arguments": {
@@ -791,6 +959,35 @@
       "call": "theorem XtractSpec.Records.gammatone_spectrogram_of_six_filters_at_16000_hz"
     },
     {
+      "feature": "filterbank_energies",
+      "data": "thirty_two_powers_for_the_mel_filterbank",
+      "arguments": {
+        "filterbank": {
+          "built_by": "init_gammatone_filterbank",
+          "parameters": {
+            "transform_size": 64,
+            "sample_rate": 16000.0,
+            "freq_min": 0.0,
+            "freq_max": 8000.0,
+            "n_filters": 6
+          }
+        }
+      },
+      "expected": [
+        0.900000038648642,
+        3.2427497853397282,
+        1.9193793339349234,
+        2.8495063951361033,
+        5.231165588934415,
+        2.9690758388200407
+      ],
+      "tolerance": {
+        "relative": 6.66e-14,
+        "reason": "599 roundings, each within 2^-53 relatively: at most 598 times the rounding of the largest energy: the library's expressions carried from the exact values, through the centres of the filterbank on the ERB-rate scale, the bandwidths, the gains and the sums, with the constants 4.37, 24.7 and 1.019 as the doubles nearest them, and each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.filterbank_energies_of_gammatone_filters_of_six_filters_at_16000_hz"
+    },
+    {
       "feature": "gammatone_spectrogram",
       "data": "thirty_two_powers_for_the_mel_filterbank",
       "arguments": {
@@ -814,6 +1011,31 @@
         "reason": "1189 roundings, each within 2^-53 relatively: at most 1188 times the rounding of the largest log energy: the library's expressions carried from the exact values, through the centres of the filterbank on the ERB-rate scale, the bandwidths, the gains, the sums, the logarithms and the floor, with the constants 4.37, 24.7 and 1.019 as the doubles nearest them, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound), and every comparison of two energies and of a log energy with the floor decided by the bounds; and the expected value"
       },
       "call": "theorem XtractSpec.Records.gammatone_spectrogram_of_two_filters_from_300_hz_at_16000_hz"
+    },
+    {
+      "feature": "filterbank_energies",
+      "data": "thirty_two_powers_for_the_mel_filterbank",
+      "arguments": {
+        "filterbank": {
+          "built_by": "init_gammatone_filterbank",
+          "parameters": {
+            "transform_size": 64,
+            "sample_rate": 16000.0,
+            "freq_min": 300.0,
+            "freq_max": 8000.0,
+            "n_filters": 2
+          }
+        }
+      },
+      "expected": [
+        0.41570209053904345,
+        2.9690758388200407
+      ],
+      "tolerance": {
+        "relative": 1.44e-13,
+        "reason": "1290 roundings, each within 2^-53 relatively: at most 1289 times the rounding of the largest energy: the library's expressions carried from the exact values, through the centres of the filterbank on the ERB-rate scale, the bandwidths, the gains and the sums, with the constants 4.37, 24.7 and 1.019 as the doubles nearest them, and each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.577 units for log and 1.50 for exp, and no library promises a bound); and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.filterbank_energies_of_gammatone_filters_of_two_filters_from_300_hz_at_16000_hz"
     },
     {
       "feature": "gfcc",

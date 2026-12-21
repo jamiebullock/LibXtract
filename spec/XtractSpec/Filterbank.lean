@@ -15,14 +15,19 @@ import XtractSpec.SpectralMoments
 /-!
 # The mel and the gammatone filterbank and the features on them
 
-The definition in `src/features.json` of `mel_spectrogram`: the logarithm of
-the energy that each filter of a filterbank passes of a power spectrum, each
-energy taken as at least 2 to the power -52 of the largest, with the
-filterbank as `xtract_init_mel_filterbank()` builds it for a transform size, a
-sample rate, a style, the lowest and the highest frequency and the count of the
-filters. A record gives those six numbers, and the theorems here are about the
-filterbank and the logarithms together. The library gives no result for a
-spectrum whose largest energy is not above 0.
+The definition in `src/features.json` of `filterbank_energies`: the energy
+that each filter of a filterbank passes of a power spectrum, the sum of its
+gain at each bin times the power of the bin, with the filterbank as
+`xtract_init_mel_filterbank()` builds it for a transform size, a sample rate,
+a style, the lowest and the highest frequency and the count of the filters, or
+as `xtract_init_gammatone_filterbank()` builds it. A record gives the numbers
+that its filterbank is built for, and the theorems here are about the
+filterbank and the energies together.
+
+The definition of `mel_spectrogram`: the logarithm of each of those energies
+through the mel filterbank, each energy taken as at least 2 to the power -52
+of the largest. The library gives no result for a spectrum whose largest
+energy is not above 0.
 
 The definition of `mfcc`: the cosine transform of those log energies, and 0
 for each where no energy is above 0, where the library gives no result. The
@@ -129,6 +134,14 @@ end Ordered
 /-- The logarithm of each energy, taken as at least 2 to the power -52 of the largest. -/
 noncomputable def logEnergies (gains : List (List ℝ)) (ps : List ℝ) : List ℝ :=
   (energies gains ps).map fun e => Real.log (max e ((energies gains ps).foldr max 0 / 2 ^ 52))
+
+/-- The log energies are the logarithms of the energies where each energy is at least 2 to the
+power -52 of the largest. -/
+theorem logEnergies_of_above_floor (gains : List (List ℝ)) (ps : List ℝ)
+    (h : ∀ e ∈ energies gains ps, (energies gains ps).foldr max 0 / 2 ^ 52 ≤ e) :
+    logEnergies gains ps = (energies gains ps).map Real.log := by
+  unfold logEnergies
+  exact List.map_congr_left fun e he => by rw [max_eq_left (h e he)]
 
 /-! ## The mel filterbank -/
 
@@ -526,6 +539,15 @@ theorem between_melEnergies {size style count : ℕ} {rate low high : ℝ} {ps :
   refine forall₂_map_range (FixedBounds.toRat (0, 0)) (by simpa using length) fun n hn => ?_
   rw [List.getD_map]
   exact h n hn
+
+/-- The energies of a power spectrum that the mel filterbank passes are within the expected
+values when the integers either side of each are. -/
+theorem melEnergies_within {size style count : ℕ} {rate low high : ℝ} {ps : List ℝ}
+    {bounds : List FixedBounds} {expected : List (ℚ × ℚ)} (length : bounds.length = count)
+    (h : ∀ n < count, Fixed (melEnergy size rate style low high count n ps) (bounds.getD n (0, 0)))
+    (hd : BoundsWithin (bounds.map FixedBounds.toRat) expected) :
+    EachWithin (energies (melFilterbank size rate style low high count) ps) expected :=
+  eachWithin_of_between (between_melEnergies length h) hd
 
 /-- The lower bound of energy `n` taken as at least the floor is above 0, and the integers
 either side of the bounds of its logarithm are between two integers. -/
@@ -1408,6 +1430,15 @@ theorem between_gammatoneEnergies {size count : ℕ} {rate low high : ℝ} {ps :
   rw [List.getD_map]
   exact h n hn
 
+/-- The energies of a power spectrum that the gammatone filterbank passes are within the
+expected values when the integers either side of each are. -/
+theorem gammatoneEnergies_within {size count : ℕ} {rate low high : ℝ} {ps : List ℝ}
+    {bounds : List FixedBounds} {expected : List (ℚ × ℚ)} (length : bounds.length = count)
+    (h : ∀ n < count, Fixed (gammatoneEnergy size rate low high count n ps) (bounds.getD n (0, 0)))
+    (hd : BoundsWithin (bounds.map FixedBounds.toRat) expected) :
+    EachWithin (energies (gammatoneFilterbank size rate low high count) ps) expected :=
+  eachWithin_of_between (between_gammatoneEnergies length h) hd
+
 theorem gammatoneSpectrogram_length (size : ℕ) (rate low high : ℝ) (count : ℕ) (ps : List ℝ) :
     (gammatoneSpectrogram size rate low high count ps).length = count := by
   simp [gammatoneSpectrogram, logEnergies, energies, gammatoneFilterbank, gammatones]
@@ -1461,20 +1492,22 @@ theorem gfcc_within {size count : ℕ} {rate low high : ℝ} {ps : List ℝ}
 /-!
 ## Invariance
 
-The laws that `invariance` states for `mel_spectrogram`,
-`gammatone_spectrogram`, `mfcc`, `gfcc`, `spectral_subband_centroids` and
-`mmbses` in `src/features.json`: the data times a level above 0 times every
-energy and the floor by it, which adds the logarithm of the level to each log
-energy, and to each cepstral coefficient the logarithm times that coefficient
-of the cosine transform of ones; the amplitudes of a spectrum times a level
+The laws that `invariance` states for `filterbank_energies`,
+`mel_spectrogram`, `gammatone_spectrogram`, `mfcc`, `gfcc`,
+`spectral_subband_centroids` and `mmbses` in `src/features.json`: the data
+times a level times every energy by it; a level above 0 times the floor by it
+too, which adds the logarithm of the level to each log energy, and to each
+cepstral coefficient the logarithm times that coefficient of the cosine
+transform of ones; the amplitudes of a spectrum times a level
 other than 0 times both sums of a centroid by it, and leave the centroid; a
 complex spectrum times a level other than 0 times every determinant and the
 floor by the fourth power of the level, which adds twice the logarithm of its
 magnitude to the entropy of each filter that passes a bin. They hold for any
-gains, and all but the centroids for data that has a result.
+gains, and all but the energies and the centroids for data that has a result.
 -/
 
-theorem energies_scale (gains : List (List ℝ)) (ps : List ℝ) (level : ℝ) :
+/-- `level`: unit. -/
+theorem energies_level (gains : List (List ℝ)) (ps : List ℝ) (level : ℝ) :
     energies gains (ps.map (level * ·)) = (energies gains ps).map (level * ·) := by
   have row : ∀ (g ps : List ℝ),
       (List.zipWith (· * ·) g (ps.map (level * ·))).sum = level * (List.zipWith (· * ·) g ps).sum := by
@@ -1497,7 +1530,7 @@ theorem logEnergies_level (gains : List (List ℝ)) (ps : List ℝ) {level : ℝ
     (result : 0 < (energies gains ps).foldr max 0) :
     logEnergies gains (ps.map (level * ·)) = (logEnergies gains ps).map (Real.log level + ·) := by
   unfold logEnergies
-  rw [energies_scale, foldr_max_scale _ h.le, List.map_map, List.map_map]
+  rw [energies_level, foldr_max_scale _ h.le, List.map_map, List.map_map]
   apply List.map_congr_left
   intro e _
   have floor : 0 < (energies gains ps).foldr max 0 / 2 ^ 52 := by positivity
@@ -1545,7 +1578,7 @@ theorem cepstrum_level (gains : List (List ℝ)) (ps : List ℝ) {level : ℝ} (
       List.zipWith (· + ·) (cepstrum gains ps)
         ((dct (List.replicate gains.length 1)).map (Real.log level * ·)) := by
   have scaled : 0 < (energies gains (ps.map (level * ·))).foldr max 0 := by
-    rw [energies_scale, foldr_max_scale _ h.le]
+    rw [energies_level, foldr_max_scale _ h.le]
     positivity
   have count : (logEnergies gains ps).length = gains.length := by
     simp [logEnergies, energies]
@@ -1711,7 +1744,7 @@ theorem fixed_logLevel {level : ℚ} {l : FixedBounds} (hd : LevelCertificate le
 theorem largest_pos_level (gains : List (List ℝ)) (ps : List ℝ) {level : ℝ} (h : 0 < level)
     (result : 0 < (energies gains ps).foldr max 0) :
     0 < (energies gains (ps.map (level * ·))).foldr max 0 := by
-  rw [energies_scale, foldr_max_scale _ h.le]
+  rw [energies_level, foldr_max_scale _ h.le]
   exact mul_pos h result
 
 /-- Each log energy of a power spectrum times a level is between the sums of the integers

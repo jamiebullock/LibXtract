@@ -275,12 +275,11 @@ int xtract_autocorrelation_fft(xtract_context *ctx, const double *data, const pt
     return XTRACT_SUCCESS;
 }
 
-/* The log of the sum each filter passes of data, which has an element for
- * each bin the filterbank has a gain for. */
-static int log_filterbank_energies(const double *data, const xtract_filterbank *f, double *result)
+/* The sum each filter passes of data, which has an element for each bin the
+ * filterbank has a gain for. */
+static void filterbank_energies(const double *data, const xtract_filterbank *f, double *result)
 {
     const ptrdiff_t bins = xtract_filterbank_bins(f);
-    double largest = 0.0, log_lowest;
     ptrdiff_t n, filter;
 
     for (filter = 0; filter < f->n_filters; filter++)
@@ -293,6 +292,19 @@ static int log_filterbank_energies(const double *data, const xtract_filterbank *
             if (gains[n] != 0)
                 result[filter] += data[n] * gains[n];
         }
+    }
+}
+
+/* The log of the sum each filter passes of data, which has an element for
+ * each bin the filterbank has a gain for. */
+static int log_filterbank_energies(const double *data, const xtract_filterbank *f, double *result)
+{
+    double largest = 0.0, log_lowest;
+    ptrdiff_t filter;
+
+    filterbank_energies(data, f, result);
+    for (filter = 0; filter < f->n_filters; filter++)
+    {
         if (result[filter] > largest)
             largest = result[filter];
     }
@@ -349,6 +361,20 @@ static int cepstral_coefficients(xtract_context *ctx, const double *data, const 
     xtract_scratch_return(ctx, temp, (size_t)f->n_filters);
 
     return rv;
+}
+
+int xtract_filterbank_energies(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
+{
+    const xtract_filterbank *f = (const xtract_filterbank *)argv;
+
+    if (N < 1 || f == NULL)
+        return XTRACT_ARGUMENT_ERROR;
+    if (N != xtract_filterbank_bins(f))
+        return XTRACT_BAD_STATE;
+
+    filterbank_energies(data, f, result);
+
+    return XTRACT_SUCCESS;
 }
 
 int xtract_mel_spectrogram(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)

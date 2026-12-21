@@ -148,6 +148,7 @@ int (*xtract[])(xtract_context *, const double *, const ptrdiff_t, const void *,
         xtract_normalised_cross_correlation,
         xtract_nyquist_coefficient,
         xtract_spectrum_with_nyquist,
+        xtract_filterbank_energies,
 };
 
 static const char *const values_0[] = {"equal_gain", "equal_area"};
@@ -354,6 +355,7 @@ static const xtract_builder_descriptor_t *const built_by_init_gammatone_filterba
 static const xtract_builder_descriptor_t *const built_by_init_window[] = {&builder_init_window};
 static const xtract_builder_descriptor_t *const built_by_init_cqt[] = {&builder_init_cqt};
 static const xtract_builder_descriptor_t *const built_by_last_n_state_new[] = {&builder_last_n_state_new};
+static const xtract_builder_descriptor_t *const built_by_init_mel_filterbank_or_init_gammatone_filterbank[] = {&builder_init_mel_filterbank, &builder_init_gammatone_filterbank};
 
 static const xtract_provider_t providers_power_bins[] = {
     {XTRACT_POWER_SPECTRUM, XTRACT_PART_FIRST_HALF, NULL},
@@ -614,6 +616,7 @@ static const xtract_quantity_t *const accepted_log_spectrum[] = {&quantity_spect
 static const xtract_quantity_t *const accepted_phase_spectrum[] = {&quantity_spectrum, &quantity_spectrum_with_nyquist};
 static const xtract_quantity_t *const accepted_log[] = {&quantity_magnitude_bins_from_one};
 static const xtract_quantity_t *const accepted_spectrum_with_nyquist[] = {&quantity_spectrum};
+static const xtract_quantity_t *const accepted_filterbank_energies[] = {&quantity_power_bins};
 
 static const xtract_argument_descriptor_t arguments_standard_deviation[] = {
     {.name = "variance", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY_SQUARED, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_variance},
@@ -1338,6 +1341,20 @@ static const xtract_argument_descriptor_t arguments_log[] = {
 
 static const xtract_argument_descriptor_t arguments_spectrum_with_nyquist[] = {
     {.name = "nyquist_coefficient", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_nyquist_coefficient, .subject = XTRACT_SUBJECT_SOURCE},
+};
+
+static const char *const authors_filterbank_energies_0[] = {"Davis", "Mermelstein"};
+static const char *const authors_filterbank_energies_1[] = {"Rabiner", "Juang"};
+static const char *const authors_filterbank_energies_2[] = {"Young", "Evermann", "Gales", "Hain", "Kershaw", "Liu", "Moore", "Odell", "Ollason", "Povey", "Valtchev", "Woodland"};
+static const char *const authors_filterbank_energies_3[] = {"Valero", "Alias"};
+static const xtract_source_t sources_filterbank_energies[] = {
+    {XTRACT_SOURCE_ORIGIN, 2, authors_filterbank_energies_0, 1980, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "page 359, the energy output of each filter", "doi:10.1109/TASSP.1980.1163420"},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_filterbank_energies_1, 1993, "Fundamentals of speech recognition", "PTR Prentice Hall", "section 4.5.6, the output power of each filter", NULL},
+    {XTRACT_SOURCE_FORMULATION, 12, authors_filterbank_energies_2, 2009, "The HTK book, for HTK version 3.4", "Cambridge University Engineering Department", "section 5.4", NULL},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_filterbank_energies_3, 2012, "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification", "IEEE Transactions on Multimedia 14(6)", "section II-D, the energy of each band", "doi:10.1109/TMM.2012.2199972"},
+};
+static const xtract_argument_descriptor_t arguments_filterbank_energies[] = {
+    {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 2, .builders = built_by_init_mel_filterbank_or_init_gammatone_filterbank},
 };
 
 const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
@@ -3551,6 +3568,23 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .is_delta = XTRACT_FALSE,
         .result = {.vector = {XTRACT_SPECTRAL_COMPLEX, XTRACT_UNIT_ANY, "N + 2"}},
     },
+    [XTRACT_FILTERBANK_ENERGIES] = {
+        .id = XTRACT_FILTERBANK_ENERGIES,
+        .name = "filterbank_energies",
+        .title = "Filterbank Energies",
+        .description = "Extract the energy each filter of a filterbank passes from a power spectrum",
+        .source_count = 4,
+        .sources = sources_filterbank_energies,
+        .validation_level = 3,
+        .tags = 0,
+        .data = {XTRACT_SPECTRAL_MAGNITUDES, XTRACT_UNIT_ANY, 1, accepted_filterbank_energies, 1, "N >= 1 && 2 * N == filterbank_size(filterbank)"},
+        .argc = 1,
+        .argv = arguments_filterbank_energies,
+        .relation = NULL,
+        .is_scalar = XTRACT_FALSE,
+        .is_delta = XTRACT_FALSE,
+        .result = {.vector = {XTRACT_MEL_COEFFS, XTRACT_UNIT_ANY, "filter_count(filterbank)"}},
+    },
 };
 
 int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *argv)
@@ -3821,6 +3855,8 @@ int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *
         return (n >= 2LL && n % 2LL == 0LL) != 0;
     case XTRACT_SPECTRUM_WITH_NYQUIST:
         return (n >= 2LL && n % 2LL == 0LL) != 0;
+    case XTRACT_FILTERBANK_ENERGIES:
+        return argv != NULL && (n >= 1LL && 2LL * n == xtract_rule_filterbank_size(argv)) != 0;
     default:
         return 0;
     }
@@ -4076,6 +4112,11 @@ ptrdiff_t xtract_result_length(const int feature, const ptrdiff_t N, const void 
         break;
     case XTRACT_SPECTRUM_WITH_NYQUIST:
         length = n + 2LL;
+        break;
+    case XTRACT_FILTERBANK_ENERGIES:
+        if (argv == NULL || !(xtract_arguments_are_accepted(feature, argv)))
+            return -1;
+        length = xtract_rule_filter_count(argv);
         break;
     default:
         length = 1;

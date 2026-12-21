@@ -61,6 +61,7 @@ enum
     FZ_SPECTRUM,
     FZ_AUTOCORRELATION_FFT,
     FZ_MFCC,
+    FZ_FILTERBANK_ENERGIES,
     FZ_MEL_SPECTROGRAM,
     FZ_GFCC,
     FZ_GAMMATONE_SPECTROGRAM,
@@ -136,6 +137,7 @@ static int input_length(int feature, int n, int any_length)
     switch (feature)
     {
     case FZ_MFCC:
+    case FZ_FILTERBANK_ENERGIES:
     case FZ_MEL_SPECTROGRAM:
     case FZ_GFCC:
     case FZ_GAMMATONE_SPECTROGRAM:
@@ -281,6 +283,9 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
         break;
     case FZ_MFCC:
         xtract_mfcc(ctx, input, in_len, maybe_null(null_argv, mel), result);
+        break;
+    case FZ_FILTERBANK_ENERGIES:
+        xtract_filterbank_energies(ctx, input, in_len, maybe_null(null_argv, mel), result);
         break;
     case FZ_MEL_SPECTROGRAM:
         xtract_mel_spectrogram(ctx, input, in_len, maybe_null(null_argv, mel), result);
