@@ -155,17 +155,17 @@ if(XTRACT_MUTATION_PLUGIN)
     set(XTRACT_MUTATION_WORKERS 4 CACHE STRING "Mutants the runner tests in parallel")
     # The runner starts with an environment of three variables: the instrumented
     # library reads the environment on every call of a mutated function, so the
-    # tests slow down with the number of variables in it. The sanitizer ends a
-    # test run whose resident memory reaches 2048 MB, more than three times what
-    # the tests use, so a mutant that allocates without bound fails its own run
-    # before the machine runs short of memory. A mutant is tested only to the
-    # first test that fails, since no later test can change whether it is
-    # killed; the run without a mutant takes every test, and the timeout is for
-    # that run. Every mutant that survives must be in the list of equivalent
-    # mutants, and a run over every line of the library, or of some of its
-    # files, must find every entry, or every entry of those files. The runner's
-    # own score threshold is 100 unless it is given one, which would fail every
-    # run with an equivalent mutant
+    # tests slow down with the number of variables in it. The sanitizer on Linux
+    # reads the resident memory of a test run periodically and ends a run it
+    # finds above 2048 MB, more than three times what the tests use, so a mutant
+    # that allocates without bound fails. Each run has the limit to itself. A
+    # mutant is tested only to the first test that fails, since no later test
+    # can change whether it is killed; the run without a mutant takes every
+    # test, and the timeout is for that run. Every mutant that survives must be
+    # in the list of equivalent mutants, and a run over every line of the
+    # library, or of some of its files, must find every entry, or every entry of
+    # those files. The runner's own score threshold is 100 unless it is given
+    # one, which would fail every run with an equivalent mutant
     if(XTRACT_MUTATION_DIFF_REF)
         set(XTRACT_MUTATION_COMPLETE OFF)
     else()
