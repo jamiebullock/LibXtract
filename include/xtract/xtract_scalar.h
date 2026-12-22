@@ -264,7 +264,7 @@ extern "C"
      */
     int xtract_tonality(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the noisiness of a peak spectrum as Peeters (2004, section 7.1.2) defines it: the part of the sum of its peaks that is not in its harmonics. The harmonic number of a peak is the whole number nearest to its frequency divided by the fundamental. A peak is a harmonic when its harmonic number is at least 1 and that quotient is within a threshold of it, and of several such peaks with one harmonic number only the largest is
+    /** \brief Extract the noisiness of a peak spectrum, the noisiness of Serra and Bonada (1998, section 4.1) in the form of Peeters (2004, section 7.1.2): the part of the sum of its peaks that is not in its harmonics. The harmonic number of a peak is the whole number nearest to its frequency divided by the fundamental. A peak is a harmonic when its harmonic number is at least 1 and that quotient is within a threshold of it, and of several such peaks with one harmonic number only the largest is
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles representing the peak spectrum of the power spectrum of an audio vector (e.g. *result from xtract_peak_spectrum() given the first half of the array pointed to by *result from xtract_power_spectrum()). It is expected that the first half of the array pointed to by *data will contain amplitudes for each peak considered, and the second half will contain the respective frequencies. A frequency below 0 marks an element that holds no peak. No frequency may be NaN, and the frequency of a peak may not be lower than that of a peak before it
@@ -284,7 +284,7 @@ extern "C"
      */
     int xtract_rms_amplitude(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the inharmonicity of a peak spectrum: twice the sum over the peaks of the distance of each from its multiple of the fundamental, weighted by its squared coefficient, divided by the fundamental and the sum of the squared coefficients (Peeters 2004, section 7.1.3)
+    /** \brief Extract the inharmonicity of a peak spectrum: twice the sum over the peaks of the distance of each from its multiple of the fundamental, weighted by its squared coefficient, divided by the fundamental and the sum of the squared coefficients (Peeters 2004, section 7.1.3). Serra and Bonada (1998, section 4.1) introduce it as the harmonic distortion, with each distance weighted by the coefficient and no division by the fundamental
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles representing a magnitude peak spectrum of size N/2, and a frequency spectrum of size N/2 (This is the output format of xtract_peak_spectrum()). An element whose frequency is below 0 holds no peak
@@ -294,7 +294,7 @@ extern "C"
      */
     int xtract_spectral_inharmonicity(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the spectral crest of a spectrum: its largest coefficient divided by the mean of its coefficients (Peeters 2004, section 9.1)
+    /** \brief Extract the spectral crest of a spectrum: its largest coefficient divided by the mean of its coefficients (Herre, Allamanche and Hellmuth 2001, section 2.2; Peeters 2004, section 9.1)
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to NULL
@@ -304,7 +304,7 @@ extern "C"
      */
     int xtract_crest(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the odd to even harmonic ratio of the harmonics of a sound (Peeters 2004, section 7.1.5)
+    /** \brief Extract the odd to even harmonic ratio of the harmonics of a sound (Martin and Kim 1998, table 1; Peeters 2004, section 7.1.5)
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles of which the first half holds the powers of the harmonics of a sound and the second half their frequencies (e.g. *result from xtract_harmonic_spectrum() of the result of xtract_power_spectrum()). An element whose frequency is below 0 is empty and is passed over, and the elements that are not empty are the harmonics in order of harmonic number, the fundamental first
@@ -324,7 +324,7 @@ extern "C"
      */
     int xtract_sharpness(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the spectral slope of a spectrum: the slope of the least-squares line through its coefficients over their frequencies, divided by the sum of the coefficients (Peeters 2004, section 6.1.5)
+    /** \brief Extract the spectral slope of a spectrum: the slope of the least-squares line through its coefficients over their frequencies, divided by the sum of the coefficients (Peeters 2004, section 6.1.5). Serra and Bonada (1998, section 4.1) define the spectral tilt as the slope of a weighted least-squares line through the harmonics
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles representing the spectrum of an audio vector: N/2 coefficients and then their N/2 frequencies (e.g. the array pointed to by *result from xtract_magnitude_spectrum(), xtract_peak_spectrum() or xtract_harmonic_spectrum()). An element whose frequency is below 0 is empty and is passed over, so the result of xtract_peak_spectrum() or xtract_harmonic_spectrum() can be given as it is. An element of 0 at 0 Hz is a bin and counts

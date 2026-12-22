@@ -119,6 +119,33 @@ UTEST(descriptors, a_feature_the_library_defines_has_no_source)
     ASSERT_EQ(hu->sources[0].year, 1962);
 }
 
+UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
+{
+    static const struct
+    {
+        int feature;
+        const char *introduced_by;
+        int year;
+    } measures[5] = {
+        {XTRACT_CREST, "Herre", 2001},
+        {XTRACT_NOISINESS, "Serra", 1998},
+        {XTRACT_SPECTRAL_INHARMONICITY, "Serra", 1998},
+        {XTRACT_SPECTRAL_SLOPE, "Serra", 1998},
+        {XTRACT_ODD_EVEN_RATIO, "Martin", 1998},
+    };
+    int i;
+
+    for (i = 0; i < 5; i++)
+    {
+        const xtract_function_descriptor_t *d = xtract_descriptor(measures[i].feature);
+        ASSERT_EQ_MSG(d->source_count, 2, d->name);
+        ASSERT_STREQ_MSG(d->sources[0].authors[0], measures[i].introduced_by, d->name);
+        ASSERT_EQ_MSG(d->sources[0].year, measures[i].year, d->name);
+        ASSERT_STREQ_MSG(d->sources[1].authors[0], "Peeters", d->name);
+        ASSERT_EQ_MSG(d->sources[1].year, 2004, d->name);
+    }
+}
+
 UTEST(descriptors, scalar_vector_classification)
 {
     /* mean reduces to a single value; spectrum produces a vector. */
