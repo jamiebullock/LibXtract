@@ -150,19 +150,19 @@ extern "C"
      */
     int xtract_log_filterbank_energies(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract Mel based Multi-Band Spectral Entropy Signature coefficients
+    /** \brief Extract the entropy of the complex bins each filter of a filterbank passes
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a complex spectrum, the *result of xtract_spectrum() itself, which has no Nyquist bin, so that element k is bin k as the filterbank expects: the first N/2 elements are the real parts of the bins from DC upward and the next N/2 their imaginary parts
      * \param N: the number of array elements to be considered (the whole complex spectrum; N/2 frequency bins are processed), at least 2 and even, and equal to the N the filterbank was built for
      * \param *argv: a pointer to an xtract_filterbank from xtract_init_mel_filterbank() or xtract_init_filterbank(), built for the size of the transform that produced the spectrum
-     * \param *result: a pointer to an array of n_filters elements containing the resultant MEL-MBSES. A determinant below DBL_EPSILON times the largest determinant of the bands counts as that, as does a band of a single bin or of bins on one line through 0, whose determinant is 0. A band that no bin passes is 0. The array is zeroed with no result when no band has a determinant above 0
+     * \param *result: a pointer to an array of n_filters elements containing the entropy of each band. A determinant below DBL_EPSILON times the largest determinant of the bands counts as that, as does a band of a single bin or of bins on one line through 0, whose determinant is 0. A band that no bin passes is 0. The array is zeroed with no result when no band has a determinant above 0
      *
-     * Each filter band's complex coefficients are modelled as a zero-mean bivariate (real, imaginary) Gaussian, as Camarena-Ibarrola and Chavez (2006) define the spectral entropy of a band, and the band's value is that distribution's differential entropy, H = ln(2*pi*e) + (1/2)ln(det of the 2x2 covariance). The covariance is taken over the bins the filter passes, each coefficient multiplied by the filter's gain at its bin, and divided by their number. Rincon et al. (2013) apply it to the bands of a mel filterbank
+     * Each filter band's complex coefficients are modelled as a zero-mean bivariate (real, imaginary) Gaussian, as Camarena-Ibarrola and Chavez (2006) define the spectral entropy of a band, and the band's value is that distribution's differential entropy, H = ln(2*pi*e) + (1/2)ln(det of the 2x2 covariance). The covariance is taken over the bins the filter passes, each coefficient multiplied by the filter's gain at its bin, and divided by their number. Rincon et al. (2013) apply it to the bands of a mel filterbank and name the result MEL-MBSES
      */
-    int xtract_mmbses(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+    int xtract_filterbank_entropies(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract centroids of the spectral mel subbands
+    /** \brief Extract the centroid of the band each filter of a filterbank passes
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles representing the spectrum of an audio vector: N/2 amplitudes followed by N/2 frequencies, the array pointed to by *result from xtract_magnitude_spectrum() given the *result of xtract_spectrum() itself, so that element k is bin k as the filterbank expects

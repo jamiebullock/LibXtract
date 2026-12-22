@@ -939,9 +939,9 @@
       "result": {"kind": "scalar", "unit": "any"}
     },
     {
-      "name": "mmbses",
-      "title": "Mel Multi-Band Spectral Entropy Signature",
-      "description": "Extract mel band spectral entropies from a complex spectrum",
+      "name": "filterbank_entropies",
+      "title": "Filterbank Entropies",
+      "description": "Extract the differential entropy of a Gaussian fitted to the bins each filter of a filterbank passes from a complex spectrum",
       "definition": "H_b = \\ln(2 \\pi e) + \\tfrac{1}{2} \\ln \\max\\left(D_b, \\; \\epsilon \\max_{c : K_c \\ne \\emptyset} D_c\\right), \\quad D_b = s_{xx,b} s_{yy,b} - s_{xy,b}^2, \\quad s_{xx,b} = \\frac{1}{|K_b|} \\sum_{k \\in K_b} (w_{bk} \\operatorname{Re} X_k)^2, \\; s_{yy,b} = \\frac{1}{|K_b|} \\sum_{k \\in K_b} (w_{bk} \\operatorname{Im} X_k)^2, \\; s_{xy,b} = \\frac{1}{|K_b|} \\sum_{k \\in K_b} w_{bk}^2 \\operatorname{Re} X_k \\operatorname{Im} X_k, \\quad K_b = \\{k : w_{bk} \\ne 0\\}, \\quad w_{bk} \\text{ the gain of filter } b \\text{ at bin } k \\text{ of the filterbank given in argv}, \\quad \\epsilon = 2^{-52}, \\quad H_b = 0 \\text{ when } K_b \\text{ is empty}; \\text{ no result when no } D_c > 0",
       "sources": [{"role": "origin", "authors": ["Camarena-Ibarrola", "Chavez"], "year": 2006, "title": "On musical performances identification, entropy and string matching", "venue": "MICAI 2006: Advances in Artificial Intelligence, Lecture Notes in Artificial Intelligence 4293", "locator": "section 1.1, equation 2, page 954", "permalink": "doi:10.1007/11925231_91"}, {"role": "formulation", "authors": ["Rincon", "Beltran", "Tentori", "Favela", "Chavez"], "year": 2013, "title": "A context-aware baby monitor for the automatic selective archiving of the language of infants", "venue": "Mexican International Conference on Computer Science (ENC 2013)", "locator": "section V.C, equation 5", "permalink": "doi:10.1109/ENC.2013.15"}],
       "validation_level": 3,
@@ -955,7 +955,7 @@
     {
       "name": "spectral_subband_centroids",
       "title": "Spectral Subband Centroids",
-      "description": "Extract the centroid of each mel band from a spectrum",
+      "description": "Extract the centroid of the band each filter of a filterbank passes from a spectrum",
       "definition": "C_m = \\frac{\\sum_{k=0}^{M-1} f_k H_m(k) a_k}{\\sum_{k=0}^{M-1} H_m(k) a_k}, \\text{ or } 0 \\text{ when the denominator is } 0, \\quad m = 1, \\dots, F, \\quad H_m \\text{ the gains of filter } m \\text{ of the filterbank given in argv}, \\quad M = N/2, \\; a_k = x_k, \\; f_k = x_{M+k}",
       "sources": [{"role": "origin", "authors": ["Paliwal"], "year": 1997, "title": "Spectral subband centroids as features for speech recognition", "venue": "Proceedings of the IEEE Workshop on Automatic Speech Recognition and Understanding", "locator": "equation 1", "permalink": "doi:10.1109/ASRU.1997.658996"}],
       "validation_level": 3,

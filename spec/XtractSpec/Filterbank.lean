@@ -38,7 +38,7 @@ each frequency of a spectrum of amplitudes then frequencies times the gain and
 the amplitude, over the sum of the gain times the amplitude, and 0 where that
 sum is 0.
 
-The definition of `mmbses`: for each filter, the logarithm of 2πe and half the
+The definition of `filterbank_entropies`: for each filter, the logarithm of 2πe and half the
 logarithm of the determinant of the covariance of the real and the imaginary
 parts of the bins that it passes of a complex spectrum, each times the gain,
 taken as at least 2 to the power -52 of the largest; 0 for a filter that
@@ -864,7 +864,7 @@ noncomputable def bandEntropies (gains : List (List ℝ)) (xs : List ℝ) : List
   else List.replicate gains.length 0
 
 /-- The band entropies of a complex spectrum that the mel filterbank gives. -/
-noncomputable def mmbses (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count : ℕ)
+noncomputable def filterbankEntropies (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count : ℕ)
     (xs : List ℝ) : List ℝ :=
   bandEntropies (melFilterbank size rate style low high count) xs
 
@@ -1110,14 +1110,14 @@ theorem largestDeterminant_pos {size style count : ℕ} {rate low high : ℝ} {x
 /-- Each band entropy of a complex spectrum that the mel filterbank gives is between the bounds
 that the count of the bins and the integers either side of the log determinant of its filter
 give, where the largest determinant is above 0. -/
-theorem between_mmbses {size style count : ℕ} {rate low high : ℝ} {xs : List ℝ} {cs : List ℕ}
+theorem between_filterbankEntropies {size style count : ℕ} {rate low high : ℝ} {xs : List ℝ} {cs : List ℕ}
     {ls : List FixedBounds} (counts : cs.length = count)
     (h : ∀ n < count, melPassed size rate style low high count n = cs.getD n 0)
     (logs : ls.length = count)
     (hl : ∀ n < count,
       Fixed (melLogDeterminant size rate style low high count n xs) (ls.getD n (0, 0)))
     (above : 0 < largestDeterminant (melFilterbank size rate style low high count) xs) :
-    List.Forall₂ Between (mmbses size rate style low high count xs) (bandEntropiesOf cs ls) := by
+    List.Forall₂ Between (filterbankEntropies size rate style low high count xs) (bandEntropiesOf cs ls) := by
   have constant : Between (Real.log (2 * Real.pi * Real.exp 1))
       (Bounds.add logTwoPiBounds (Bounds.exactly 1)) := by
     rw [log_two_pi_e]
@@ -1128,7 +1128,7 @@ theorem between_mmbses {size style count : ℕ} {rate low high : ℝ} {xs : List
     have := between_exactly (1 / 2)
     push_cast at this
     exact this
-  unfold mmbses bandEntropies
+  unfold filterbankEntropies bandEntropies
   simp only [above, ↓reduceIte]
   unfold melFilterbank
   rw [triangles_eq_map, List.map_map]
@@ -1151,7 +1151,7 @@ theorem between_mmbses {size style count : ℕ} {rate low high : ℝ} {xs : List
 expected values when the bounds that the count of the bins and the integers either side of
 the log determinant of each filter give are, and the lower bound of the largest determinant
 is above 0. -/
-theorem mmbses_within {size style count : ℕ} {rate low high : ℝ} {xs : List ℝ} {cs : List ℕ}
+theorem filterbankEntropies_within {size style count : ℕ} {rate low high : ℝ} {xs : List ℝ} {cs : List ℕ}
     {ds ls : List FixedBounds} {expected : List (ℚ × ℚ)} (counts : cs.length = count)
     (determinants : ds.length = count)
     (h : ∀ n < count, melPassed size rate style low high count n = cs.getD n 0 ∧
@@ -1161,9 +1161,9 @@ theorem mmbses_within {size style count : ℕ} {rate low high : ℝ} {xs : List 
       Fixed (melLogDeterminant size rate style low high count n xs) (ls.getD n (0, 0)))
     (hd : 0 < ((ds.map FixedBounds.toRat).foldr Bounds.max (Bounds.exactly 0)).1 ∧
       BoundsWithin (bandEntropiesOf cs ls) expected) :
-    EachWithin (mmbses size rate style low high count xs) expected :=
+    EachWithin (filterbankEntropies size rate style low high count xs) expected :=
   eachWithin_of_between
-    (between_mmbses counts (fun n hn => (h n hn).1) logs hl
+    (between_filterbankEntropies counts (fun n hn => (h n hn).1) logs hl
       (largestDeterminant_pos determinants (fun n hn => (h n hn).2) hd.1))
     hd.2
 
@@ -1474,7 +1474,7 @@ theorem gammatoneCepstrum_within {size count : ℕ} {rate low high : ℝ} {ps : 
 
 The laws that `invariance` states for `filterbank_energies`,
 `log_filterbank_energies`, `filterbank_cepstrum`,
-`spectral_subband_centroids` and `mmbses` in `src/features.json`: the data
+`spectral_subband_centroids` and `filterbank_entropies` in `src/features.json`: the data
 times a level times every energy by it; a level above 0 times the floor by it
 too, which adds the logarithm of the level to each log energy, and to each
 cepstral coefficient the logarithm times that coefficient of the cosine
@@ -1656,12 +1656,12 @@ theorem bandEntropies_level (gains : List (List ℝ)) (xs : List ℝ) {level : �
     ring
 
 /-- `level`: log. -/
-theorem mmbses_level (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count : ℕ) (xs : List ℝ)
+theorem filterbankEntropies_level (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count : ℕ) (xs : List ℝ)
     {level : ℝ} (h : level ≠ 0)
     (result : 0 < largestDeterminant (melFilterbank size rate style low high count) xs) :
-    mmbses size rate style low high count (xs.map (level * ·)) =
+    filterbankEntropies size rate style low high count (xs.map (level * ·)) =
       List.zipWith (fun e g => if passed g = 0 then e else e + 2 * Real.log |level|)
-        (mmbses size rate style low high count xs) (melFilterbank size rate style low high count) :=
+        (filterbankEntropies size rate style low high count xs) (melFilterbank size rate style low high count) :=
   bandEntropies_level _ _ h result
 
 /-!
@@ -1876,7 +1876,7 @@ def bandEntropiesAtLevel (cs : List ℕ) (ls : List FixedBounds) (shift : FixedB
 /-- The band entropies of a complex spectrum times a level are within the expected values when
 the bounds that the spectrum and the integers either side of the logarithm of the level give
 are. -/
-theorem mmbses_within_at_level {size style count : ℕ} {rate low high : ℝ} {xs : List ℝ}
+theorem filterbankEntropies_within_at_level {size style count : ℕ} {rate low high : ℝ} {xs : List ℝ}
     {cs : List ℕ} {ds ls : List FixedBounds} {level : ℚ} {shift : FixedBounds}
     {expected : List (ℚ × ℚ)} (counts : cs.length = count) (determinants : ds.length = count)
     (h : ∀ n < count, melPassed size rate style low high count n = cs.getD n 0 ∧
@@ -1887,7 +1887,7 @@ theorem mmbses_within_at_level {size style count : ℕ} {rate low high : ℝ} {x
     (hd : LevelCertificate level shift ∧
       0 < ((ds.map FixedBounds.toRat).foldr Bounds.max (Bounds.exactly 0)).1 ∧
       BoundsWithin (bandEntropiesAtLevel cs ls shift) expected) :
-    EachWithin (mmbses size rate style low high count (xs.map ((level : ℝ) * ·))) expected := by
+    EachWithin (filterbankEntropies size rate style low high count (xs.map ((level : ℝ) * ·))) expected := by
   have positive : (0 : ℝ) < level := by exact_mod_cast hd.1.1
   have above := largestDeterminant_pos determinants (fun n hn => (h n hn).2) hd.2.1
   have shifted := fixed_logLevel hd.1
@@ -1900,9 +1900,9 @@ theorem mmbses_within_at_level {size style count : ℕ} {rate low high : ℝ} {x
     unfold melFilterbank
     rw [triangles_eq_map]
     exact forall₂_map_range 0 counts fun n hn => (h n hn).1
-  rw [mmbses_level _ _ _ _ _ _ _ positive.ne' above, abs_of_pos positive]
+  rw [filterbankEntropies_level _ _ _ _ _ _ _ positive.ne' above, abs_of_pos positive]
   refine eachWithin_of_between ?_ hd.2.2
-  refine forall₂_zipWith_of_each (between_mmbses counts (fun n hn => (h n hn).1) logs hl above) passing ?_
+  refine forall₂_zipWith_of_each (between_filterbankEntropies counts (fun n hn => (h n hn).1) logs hl above) passing ?_
   intro e b g c he hc
   subst hc
   by_cases none : passed g = 0

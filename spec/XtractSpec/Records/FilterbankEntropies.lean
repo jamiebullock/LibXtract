@@ -15,9 +15,9 @@ import XtractSpec.Records.Series.positive_1024_seed_1_over_65536
 # Certified values of the band entropies of the mel filterbank at each count of bins and at each level
 
 Written by `tests/reference/generate/lean_filterbank.py` with the records of
-`tests/reference/values/lean_mmbses.json`. A series that other modules take
-too is in a module of its name in `Series`. Each theorem is about the expected
-value of one record.
+`tests/reference/values/lean_filterbank_entropies.json`. A series that other
+modules take too is in a module of its name in `Series`. Each theorem is about
+the expected value of one record.
 -/
 
 namespace XtractSpec.Records
@@ -333,8 +333,8 @@ theorem log_determinants_of_positive_1024_seed_1_through_13_mel_filters_from_20_
     log_determinants_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz_11)
     log_determinants_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz_12
 
-theorem mmbses_positive_1024_seed_1 :
-    EachWithin (mmbses 1024 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem filterbank_entropies_positive_1024_seed_1 :
+    EachWithin (filterbankEntropies 1024 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
       (positive_1024_seed_1.map (↑) : List ℝ))
     [((5083552730628127 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((167451929322645 / 35184372088832 : ℚ), (1 / 2251799813685248 : ℚ)),
@@ -349,7 +349,7 @@ theorem mmbses_positive_1024_seed_1 :
     ((5605692669776223 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((5459223765172301 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((5481275187557705 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ))] :=
-  mmbses_within (cs := passed_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz) (ds := determinants_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz)
+  filterbankEntropies_within (cs := passed_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz) (ds := determinants_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz)
     (ls := log_determinants_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz) rfl rfl
     determinants_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz_fixed rfl
     log_determinants_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz_fixed
@@ -656,8 +656,8 @@ theorem log_determinants_of_positive_4096_seed_3_through_13_mel_filters_from_20_
     log_determinants_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_4096_points_and_44100_hz_12
 
 set_option maxRecDepth 32768 in
-theorem mmbses_positive_4096_seed_3 :
-    EachWithin (mmbses 4096 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem filterbank_entropies_positive_4096_seed_3 :
+    EachWithin (filterbankEntropies 4096 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
       (positive_4096_seed_3.map (↑) : List ℝ))
     [((2563460153015691 / 562949953421312 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((2692938553006655 / 562949953421312 : ℚ), (1 / 2251799813685248 : ℚ)),
@@ -672,7 +672,7 @@ theorem mmbses_positive_4096_seed_3 :
     ((1369513897757957 / 281474976710656 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((2752486805717233 / 562949953421312 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((5463594297939985 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ))] :=
-  mmbses_within (cs := passed_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_4096_points_and_44100_hz) (ds := determinants_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_4096_points_and_44100_hz)
+  filterbankEntropies_within (cs := passed_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_4096_points_and_44100_hz) (ds := determinants_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_4096_points_and_44100_hz)
     (ls := log_determinants_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_4096_points_and_44100_hz) rfl rfl
     determinants_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_4096_points_and_44100_hz_fixed rfl
     log_determinants_of_positive_4096_seed_3_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_4096_points_and_44100_hz_fixed
@@ -965,8 +965,8 @@ theorem log_determinants_of_signed_1024_seed_2_through_13_mel_filters_from_20_hz
     log_determinants_of_signed_1024_seed_2_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz_11)
     log_determinants_of_signed_1024_seed_2_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz_12
 
-theorem mmbses_signed_1024_seed_2 :
-    EachWithin (mmbses 1024 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem filterbank_entropies_signed_1024_seed_2 :
+    EachWithin (filterbankEntropies 1024 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
       (signed_1024_seed_2.map (↑) : List ℝ))
     [((6023961803228101 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((2504221609234497 / 562949953421312 : ℚ), (1 / 2251799813685248 : ℚ)),
@@ -981,14 +981,14 @@ theorem mmbses_signed_1024_seed_2 :
     ((5830756126727701 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((5713581426479247 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ)),
     ((5828611258906671 / 1125899906842624 : ℚ), (1 / 2251799813685248 : ℚ))] :=
-  mmbses_within (cs := passed_of_signed_1024_seed_2_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz) (ds := determinants_of_signed_1024_seed_2_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz)
+  filterbankEntropies_within (cs := passed_of_signed_1024_seed_2_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz) (ds := determinants_of_signed_1024_seed_2_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz)
     (ls := log_determinants_of_signed_1024_seed_2_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz) rfl rfl
     determinants_of_signed_1024_seed_2_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz_fixed rfl
     log_determinants_of_signed_1024_seed_2_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz_fixed
     (by decide +kernel)
 
-theorem mmbses_positive_1024_seed_1_times_65536 :
-    EachWithin (mmbses 1024 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem filterbank_entropies_positive_1024_seed_1_times_65536 :
+    EachWithin (filterbankEntropies 1024 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
       (positive_1024_seed_1_times_65536.map (↑) : List ℝ))
     [((7514202950822391 / 281474976710656 : ℚ), (1 / 562949953421312 : ℚ)),
     ((7582930202746519 / 281474976710656 : ℚ), (1 / 562949953421312 : ℚ)),
@@ -1004,14 +1004,14 @@ theorem mmbses_positive_1024_seed_1_times_65536 :
     ((3804060354729217 / 140737488355328 : ℚ), (1 / 562949953421312 : ℚ)),
     ((7613633565054785 / 281474976710656 : ℚ), (1 / 562949953421312 : ℚ))] := by
   rw [positive_1024_seed_1_times_65536, map_cast_times]
-  exact mmbses_within_at_level (cs := passed_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz) (ds := determinants_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz)
+  exact filterbankEntropies_within_at_level (cs := passed_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz) (ds := determinants_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz)
     (ls := log_determinants_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz) (shift := (15828683426557172986495290716356227368539639051, 15828683426557172986495290716356227368539639053)) rfl rfl
     determinants_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz_fixed rfl
     log_determinants_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz_fixed
     (by decide +kernel)
 
-theorem mmbses_positive_1024_seed_1_over_65536 :
-    EachWithin (mmbses 1024 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
+theorem filterbank_entropies_positive_1024_seed_1_over_65536 :
+    EachWithin (filterbankEntropies 1024 ((44100 : ℚ) : ℝ) 0 ((20 : ℚ) : ℝ) ((20000 : ℚ) : ℝ) 13
       (positive_1024_seed_1_over_65536.map (↑) : List ℝ))
     [((-4972426585508327 / 281474976710656 : ℚ), (1 / 562949953421312 : ℚ)),
     ((-4903699333584199 / 281474976710656 : ℚ), (1 / 562949953421312 : ℚ)),
@@ -1027,7 +1027,7 @@ theorem mmbses_positive_1024_seed_1_over_65536 :
     ((-1219627206718071 / 70368744177664 : ℚ), (1 / 562949953421312 : ℚ)),
     ((-4872995971275933 / 281474976710656 : ℚ), (1 / 562949953421312 : ℚ))] := by
   rw [positive_1024_seed_1_over_65536, map_cast_over]
-  exact mmbses_within_at_level (cs := passed_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz) (ds := determinants_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz)
+  exact filterbankEntropies_within_at_level (cs := passed_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz) (ds := determinants_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz)
     (ls := log_determinants_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz) (shift := (-15828683426557172986495290716356227368539639053, -15828683426557172986495290716356227368539639051)) rfl rfl
     determinants_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz_fixed rfl
     log_determinants_of_positive_1024_seed_1_through_13_mel_filters_from_20_hz_to_20000_hz_of_style_0_at_1024_points_and_44100_hz_fixed

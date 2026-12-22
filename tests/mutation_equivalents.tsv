@@ -218,7 +218,7 @@ src/vector.c	cxx_gt_to_ge	35	xtract_filterbank_cepstrum	1	temp = xtract_scratch_
 src/vector.c	cxx_gt_to_ge	29	log_covariance_determinant	1	if (!(one_minus_rho_squared > 4.0 * (count + 2) * DBL_EPSILON))	differs only for a value exactly at the rounding threshold, which has no meaning of its own
 src/vector.c	cxx_gt_to_ge	34	xtract_lpcc	1	if (cep_length < 1 || cep_length > XTRACT_MAX_LENGTH)	a length of XTRACT_MAX_LENGTH needs a result of that many doubles, the boundary value needs an allocation of that many doubles, which fails, so the call fails either way
 src/vector.c	cxx_lt_to_le	14	spacing_towards	1	if ((towards < freqs[n] && n > 0) || n + 1 == M)	a frequency equal to the element's is at distance 0 and accepted on either side
-src/vector.c	cxx_gt_to_ge	33	xtract_mmbses	1	if (count > 0 && result[filter] > largest)	at equality both forms assign or keep the same value
+src/vector.c	cxx_gt_to_ge	33	xtract_filterbank_entropies	1	if (count > 0 && result[filter] > largest)	at equality both forms assign or keep the same value
 src/vector.c	cxx_lt_to_le	49	moving_extremum	1	if (largest ? data[back] > data[n] : data[back] < data[n])	a tie keeps another index of the same value
 src/vector.c	cxx_gt_to_ge	26	moving_extremum	1	if (largest ? data[back] > data[n] : data[back] < data[n])	a tie keeps another index of the same value
 src/vector.c	cxx_gt_to_ge	83	xtract_spectral_contrast	1	if (!xtract_whole_length(((const double *)argv)[0], &bands) || bands < 1 || bands > XTRACT_MAX_LENGTH ||	a band count of XTRACT_MAX_LENGTH needs a result of more doubles than that, the boundary value needs an allocation of that many doubles, which fails, so the call fails either way
@@ -239,7 +239,7 @@ src/vector.c	cxx_lt_to_le	14	xtract_spectral_contrast	1	if (averaged < 1)	an ave
 src/vector.c	cxx_lt_to_le	50	measure_element	1	*frequency += p * spacing_towards(freqs, n, M, p < 0.0 ? freqs[n - 1] : freqs[n + 1]);	an offset of 0 moves the frequency by 0 either way
 src/vector.c	cxx_gt_to_ge	11	xtract_quantise	1	if (level > top)	at equality the clamp assigns the value already there
 src/vector.c	cxx_gt_to_ge	58	xtract_subbands	1	if (!is_subband_feature(args[0]) || nbands < 1 || nbands > XTRACT_MAX_LENGTH || start < 0 || start >= N)	a band count of XTRACT_MAX_LENGTH needs a result of that many doubles, the boundary value needs an allocation of that many doubles, which fails, so the call fails either way
-src/vector.c	cxx_lt_to_le	56	xtract_mmbses	1	result[filter] = gaussian_term + 0.5 * (result[filter] < lowest ? lowest : result[filter]);	at equality both forms assign or keep the same value
+src/vector.c	cxx_lt_to_le	56	xtract_filterbank_entropies	1	result[filter] = gaussian_term + 0.5 * (result[filter] < lowest ? lowest : result[filter]);	at equality both forms assign or keep the same value
 src/vector.c	cxx_add_assign_to_sub_assign	10	xtract_cqt	1	sum_imag += imag[j] * kernel->real[e] - real[j] * kernel->imag[e];	the accumulator starts at 0 and only adds, so it holds the exact negation of the total, and the total is read in a way blind to its sign
 src/vector.c	cxx_add_assign_to_sub_assign	10	xtract_cqt	1	sum_real += real[j] * kernel->real[e] + imag[j] * kernel->imag[e];	the accumulator starts at 0 and only adds, so it holds the exact negation of the total, and the total is read in a way blind to its sign
 src/vector.c	cxx_assign_const	16	xtract_harmonic_spectrum	1	peak = nearest = -1;	the first harmonic number met is 1, which resets it to -1 before any read

@@ -63,7 +63,7 @@ enum
     FZ_FILTERBANK_CEPSTRUM,
     FZ_FILTERBANK_ENERGIES,
     FZ_LOG_FILTERBANK_ENERGIES,
-    FZ_MMBSES,
+    FZ_FILTERBANK_ENTROPIES,
     FZ_SPECTRAL_SUBBAND_CENTROIDS,
     FZ_DCT,
     FZ_AUTOCORRELATION,
@@ -138,7 +138,7 @@ static int input_length(int feature, int n, int any_length)
     case FZ_FILTERBANK_ENERGIES:
     case FZ_LOG_FILTERBANK_ENERGIES:
         return any_length ? n : VEC_N / 2;
-    case FZ_MMBSES:
+    case FZ_FILTERBANK_ENTROPIES:
     case FZ_SPECTRAL_SUBBAND_CENTROIDS:
         return any_length ? n : VEC_N;
     case FZ_DCT:
@@ -288,8 +288,8 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
     case FZ_LOG_FILTERBANK_ENERGIES:
         xtract_log_filterbank_energies(ctx, input, in_len, maybe_null(null_argv, either_filterbank), result);
         break;
-    case FZ_MMBSES:
-        xtract_mmbses(ctx, input, in_len, maybe_null(null_argv, mel), result);
+    case FZ_FILTERBANK_ENTROPIES:
+        xtract_filterbank_entropies(ctx, input, in_len, maybe_null(null_argv, mel), result);
         break;
     case FZ_SPECTRAL_SUBBAND_CENTROIDS:
         xtract_spectral_subband_centroids(ctx, input, in_len, maybe_null(null_argv, mel), result);

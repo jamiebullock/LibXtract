@@ -152,7 +152,7 @@ UTEST(descriptors, scalar_vector_classification)
     ASSERT_EQ(xtract_descriptor(XTRACT_MEAN)->is_scalar, XTRACT_TRUE);
     ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRUM)->is_scalar, XTRACT_FALSE);
     ASSERT_EQ(xtract_descriptor(XTRACT_PEAK)->is_scalar, XTRACT_TRUE);
-    ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->is_scalar, XTRACT_FALSE);
+    ASSERT_EQ(xtract_descriptor(XTRACT_FILTERBANK_ENTROPIES)->is_scalar, XTRACT_FALSE);
     ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->is_scalar, XTRACT_FALSE);
     ASSERT_EQ(xtract_descriptor(XTRACT_MOVING_SUM)->is_scalar, XTRACT_FALSE);
     ASSERT_EQ(xtract_descriptor(XTRACT_MOVING_STANDARD_DEVIATION)->is_scalar, XTRACT_FALSE);
@@ -366,7 +366,7 @@ UTEST(descriptors, an_argument_has_the_unit_of_the_value_it_takes)
     /* A flatness from 0 to 1, a filterbank or a kernel. */
     static const int no_unit[] = {
         XTRACT_FLATNESS_DB, XTRACT_FILTERBANK_CEPSTRUM, XTRACT_FILTERBANK_ENERGIES, XTRACT_LOG_FILTERBANK_ENERGIES,
-        XTRACT_MMBSES, XTRACT_SPECTRAL_SUBBAND_CENTROIDS, XTRACT_CQT};
+        XTRACT_FILTERBANK_ENTROPIES, XTRACT_SPECTRAL_SUBBAND_CENTROIDS, XTRACT_CQT};
     size_t i;
 
     for (i = 0; i < sizeof(unit_of_the_data) / sizeof(unit_of_the_data[0]); i++)
@@ -492,14 +492,14 @@ UTEST(descriptors, appended_features_are_fully_described)
     ASSERT_EQ(xtract_descriptor(XTRACT_PEAK)->is_delta, XTRACT_FALSE);
     ASSERT_TRUE(xtract_descriptor(XTRACT_PEAK)->name[0] != 0);
 
-    ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->argc, 1);
-    ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->argv[0].type, XTRACT_FILTERBANK);
-    ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->argv[0].builder_count, 1);
-    ASSERT_STREQ(xtract_descriptor(XTRACT_MMBSES)->argv[0].builders[0]->name, "init_mel_filterbank");
-    ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->data.format, XTRACT_SPECTRAL_COMPLEX);
-    ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->result.vector.format, XTRACT_FILTERBANK_COEFFS);
-    ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->result.vector.unit, XTRACT_UNIT_NONE);
-    ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->sources[0].year, 2006);
+    ASSERT_EQ(xtract_descriptor(XTRACT_FILTERBANK_ENTROPIES)->argc, 1);
+    ASSERT_EQ(xtract_descriptor(XTRACT_FILTERBANK_ENTROPIES)->argv[0].type, XTRACT_FILTERBANK);
+    ASSERT_EQ(xtract_descriptor(XTRACT_FILTERBANK_ENTROPIES)->argv[0].builder_count, 1);
+    ASSERT_STREQ(xtract_descriptor(XTRACT_FILTERBANK_ENTROPIES)->argv[0].builders[0]->name, "init_mel_filterbank");
+    ASSERT_EQ(xtract_descriptor(XTRACT_FILTERBANK_ENTROPIES)->data.format, XTRACT_SPECTRAL_COMPLEX);
+    ASSERT_EQ(xtract_descriptor(XTRACT_FILTERBANK_ENTROPIES)->result.vector.format, XTRACT_FILTERBANK_COEFFS);
+    ASSERT_EQ(xtract_descriptor(XTRACT_FILTERBANK_ENTROPIES)->result.vector.unit, XTRACT_UNIT_NONE);
+    ASSERT_EQ(xtract_descriptor(XTRACT_FILTERBANK_ENTROPIES)->sources[0].year, 2006);
 
     ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->argc, 1);
     ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SUBBAND_CENTROIDS)->argv[0].type, XTRACT_FILTERBANK);
@@ -1045,7 +1045,7 @@ UTEST(dispatch, slots_map_to_the_expected_function)
     CHECK_REL(result, 20.0, EPSILON);
 
     ASSERT_TRUE(xtract[XTRACT_PEAK] == xtract_peak);
-    ASSERT_TRUE(xtract[XTRACT_MMBSES] == xtract_mmbses);
+    ASSERT_TRUE(xtract[XTRACT_FILTERBANK_ENTROPIES] == xtract_filterbank_entropies);
     ASSERT_TRUE(xtract[XTRACT_SPECTRAL_SUBBAND_CENTROIDS] == xtract_spectral_subband_centroids);
     ASSERT_TRUE(xtract[XTRACT_MOVING_SUM] == xtract_moving_sum);
     ASSERT_TRUE(xtract[XTRACT_MOVING_AVERAGE] == xtract_moving_average);
@@ -1532,8 +1532,8 @@ UTEST(descriptors, each_spectrum_is_the_quantity_of_its_own_name)
     ASSERT_EQ(complex_spectrum->provider_count, 1);
     ASSERT_EQ(complex_spectrum->providers[0].feature, XTRACT_SPECTRUM);
     ASSERT_EQ(complex_spectrum->format, XTRACT_SPECTRAL_COMPLEX);
-    ASSERT_TRUE(xtract_descriptor(XTRACT_MMBSES)->data.accepts[0] == complex_spectrum);
-    ASSERT_EQ(xtract_descriptor(XTRACT_MMBSES)->data.accept_count, 1);
+    ASSERT_TRUE(xtract_descriptor(XTRACT_FILTERBANK_ENTROPIES)->data.accepts[0] == complex_spectrum);
+    ASSERT_EQ(xtract_descriptor(XTRACT_FILTERBANK_ENTROPIES)->data.accept_count, 1);
     ASSERT_EQ(xtract_descriptor(XTRACT_CQT)->data.accept_count, 1);
     ASSERT_TRUE(xtract_descriptor(XTRACT_SPECTRUM_WITH_NYQUIST)->data.accepts[0] == complex_spectrum);
     ASSERT_STREQ(with_nyquist->name, "spectrum_with_nyquist");
@@ -1981,7 +1981,7 @@ UTEST(descriptors, the_rule_for_n_accepts_what_the_feature_takes_where_its_argum
     const ptrdiff_t segment_4 = 4;
     xtract_last_n_state *four = xtract_last_n_state_new(4);
     xtract_filterbank *smallest = xtract_init_filterbank(2, 1, (const double[]){1.0});
-    const int filtered[5] = {XTRACT_FILTERBANK_CEPSTRUM, XTRACT_FILTERBANK_ENERGIES, XTRACT_LOG_FILTERBANK_ENERGIES, XTRACT_MMBSES, XTRACT_SPECTRAL_SUBBAND_CENTROIDS};
+    const int filtered[5] = {XTRACT_FILTERBANK_CEPSTRUM, XTRACT_FILTERBANK_ENERGIES, XTRACT_LOG_FILTERBANK_ENERGIES, XTRACT_FILTERBANK_ENTROPIES, XTRACT_SPECTRAL_SUBBAND_CENTROIDS};
     int N, f;
 
     ASSERT_TRUE(four != NULL);
@@ -1992,7 +1992,7 @@ UTEST(descriptors, the_rule_for_n_accepts_what_the_feature_takes_where_its_argum
             ASSERT_EQ(xtract_length_is_accepted(filtered[f], N, smallest), takes(filtered[f], N, smallest));
     }
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_FILTERBANK_CEPSTRUM, 1, smallest), 1);
-    ASSERT_EQ(xtract_length_is_accepted(XTRACT_MMBSES, 2, smallest), 1);
+    ASSERT_EQ(xtract_length_is_accepted(XTRACT_FILTERBANK_ENTROPIES, 2, smallest), 1);
     xtract_free_filterbank(smallest);
     for (N = 1; N <= 16; N++)
     {

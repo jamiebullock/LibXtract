@@ -3,12 +3,12 @@
     "name": "Theorems about the definitions of the band entropies of the mel filterbank at each count of bins and at each level, checked by Lean",
     "version": "Lean 4.36.0, Mathlib v4.36.0",
     "licence": "Zlib, as the library",
-    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Mmbses.lean; written by tests/reference/generate/lean_filterbank.py and checked by Lean's kernel",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/FilterbankEntropies.lean; written by tests/reference/generate/lean_filterbank.py and checked by Lean's kernel",
     "level": 3
   },
   "records": [
     {
-      "feature": "mmbses",
+      "feature": "filterbank_entropies",
       "data": "positive_1024_seed_1",
       "arguments": {
         "filterbank": {
@@ -43,10 +43,10 @@
         "relative": 1.17e-13,
         "reason": "1052 roundings, each within 2^-53 relatively: at most 1051 times the rounding of the largest entropy: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotients by the count of the bins, the square roots, the correlation and one less its square, the logarithms, the floor and the constant, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for log and 0.511 for exp in GNU libc, 0.508 and 0.521 in Apple's library and 0.577 and 1.50 in Microsoft's, and no library promises a bound), and every comparison of a bin's frequency with a point, of one less the square of a correlation with its threshold, of two log determinants and of a log determinant with the floor decided by the bounds; and the expected value"
       },
-      "call": "theorem XtractSpec.Records.mmbses_positive_1024_seed_1"
+      "call": "theorem XtractSpec.Records.filterbank_entropies_positive_1024_seed_1"
     },
     {
-      "feature": "mmbses",
+      "feature": "filterbank_entropies",
       "data": "positive_4096_seed_3",
       "arguments": {
         "filterbank": {
@@ -81,10 +81,10 @@
         "relative": 1.51e-13,
         "reason": "1360 roundings, each within 2^-53 relatively: at most 1359 times the rounding of the largest entropy: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotients by the count of the bins, the square roots, the correlation and one less its square, the logarithms, the floor and the constant, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for log and 0.511 for exp in GNU libc, 0.508 and 0.521 in Apple's library and 0.577 and 1.50 in Microsoft's, and no library promises a bound), and every comparison of a bin's frequency with a point, of one less the square of a correlation with its threshold, of two log determinants and of a log determinant with the floor decided by the bounds; and the expected value"
       },
-      "call": "theorem XtractSpec.Records.mmbses_positive_4096_seed_3"
+      "call": "theorem XtractSpec.Records.filterbank_entropies_positive_4096_seed_3"
     },
     {
-      "feature": "mmbses",
+      "feature": "filterbank_entropies",
       "data": "signed_1024_seed_2",
       "arguments": {
         "filterbank": {
@@ -119,10 +119,10 @@
         "relative": 4.6e-14,
         "reason": "414 roundings, each within 2^-53 relatively: at most 413 times the rounding of the largest entropy: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotients by the count of the bins, the square roots, the correlation and one less its square, the logarithms, the floor and the constant, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for log and 0.511 for exp in GNU libc, 0.508 and 0.521 in Apple's library and 0.577 and 1.50 in Microsoft's, and no library promises a bound), and every comparison of a bin's frequency with a point, of one less the square of a correlation with its threshold, of two log determinants and of a log determinant with the floor decided by the bounds; and the expected value"
       },
-      "call": "theorem XtractSpec.Records.mmbses_signed_1024_seed_2"
+      "call": "theorem XtractSpec.Records.filterbank_entropies_signed_1024_seed_2"
     },
     {
-      "feature": "mmbses",
+      "feature": "filterbank_entropies",
       "data": "positive_1024_seed_1_times_65536",
       "arguments": {
         "filterbank": {
@@ -157,10 +157,10 @@
         "relative": 2.24e-14,
         "reason": "201 roundings, each within 2^-53 relatively: at most 200 times the rounding of the largest entropy: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotients by the count of the bins, the square roots, the correlation and one less its square, the logarithms, the floor and the constant, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for log and 0.511 for exp in GNU libc, 0.508 and 0.521 in Apple's library and 0.577 and 1.50 in Microsoft's, and no library promises a bound), and every comparison of a bin's frequency with a point, of one less the square of a correlation with its threshold, of two log determinants and of a log determinant with the floor decided by the bounds; and the expected value"
       },
-      "call": "theorem XtractSpec.Records.mmbses_positive_1024_seed_1_times_65536"
+      "call": "theorem XtractSpec.Records.filterbank_entropies_positive_1024_seed_1_times_65536"
     },
     {
-      "feature": "mmbses",
+      "feature": "filterbank_entropies",
       "data": "positive_1024_seed_1_over_65536",
       "arguments": {
         "filterbank": {
@@ -195,7 +195,7 @@
         "relative": 3.39e-14,
         "reason": "305 roundings, each within 2^-53 relatively: at most 304 times the rounding of the largest entropy: the library's expressions carried from the exact values, through the points of the filterbank on the mel scale, the gains, the products, the sums and the quotients by the count of the bins, the square roots, the correlation and one less its square, the logarithms, the floor and the constant, each call of log and of exp taken as within two units in the last place of its value (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are 0.520 units for log and 0.511 for exp in GNU libc, 0.508 and 0.521 in Apple's library and 0.577 and 1.50 in Microsoft's, and no library promises a bound), and every comparison of a bin's frequency with a point, of one less the square of a correlation with its threshold, of two log determinants and of a log determinant with the floor decided by the bounds; and the expected value"
       },
-      "call": "theorem XtractSpec.Records.mmbses_positive_1024_seed_1_over_65536"
+      "call": "theorem XtractSpec.Records.filterbank_entropies_positive_1024_seed_1_over_65536"
     }
   ]
 }

@@ -80,7 +80,7 @@ int (*xtract[])(xtract_context *, const double *, const ptrdiff_t, const void *,
         xtract_windowed,
         xtract_smoothed,
         xtract_peak,
-        xtract_mmbses,
+        xtract_filterbank_entropies,
         xtract_spectral_subband_centroids,
         xtract_moving_sum,
         xtract_moving_average,
@@ -585,7 +585,7 @@ static const xtract_quantity_t *const accepted_lpcc[] = {&quantity_lpc_coefficie
 static const xtract_quantity_t *const accepted_subbands[] = {&quantity_bins};
 static const xtract_quantity_t *const accepted_log_filterbank_energies[] = {&quantity_power_bins};
 static const xtract_quantity_t *const accepted_peak[] = {&quantity_last_n};
-static const xtract_quantity_t *const accepted_mmbses[] = {&quantity_spectrum};
+static const xtract_quantity_t *const accepted_filterbank_entropies[] = {&quantity_spectrum};
 static const xtract_quantity_t *const accepted_spectral_subband_centroids[] = {&quantity_magnitude_spectrum, &quantity_power_spectrum};
 static const xtract_quantity_t *const accepted_spectral_entropy[] = {&quantity_power_bins};
 static const xtract_quantity_t *const accepted_kullback_leibler_divergence[] = {&quantity_bins};
@@ -992,13 +992,13 @@ static const xtract_argument_descriptor_t arguments_peak[] = {
     {.name = "threshold", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .default_value = 0},
 };
 
-static const char *const authors_mmbses_0[] = {"Camarena-Ibarrola", "Chavez"};
-static const char *const authors_mmbses_1[] = {"Rincon", "Beltran", "Tentori", "Favela", "Chavez"};
-static const xtract_source_t sources_mmbses[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_mmbses_0, 2006, "On musical performances identification, entropy and string matching", "MICAI 2006: Advances in Artificial Intelligence, Lecture Notes in Artificial Intelligence 4293", "section 1.1, equation 2, page 954", "doi:10.1007/11925231_91"},
-    {XTRACT_SOURCE_FORMULATION, 5, authors_mmbses_1, 2013, "A context-aware baby monitor for the automatic selective archiving of the language of infants", "Mexican International Conference on Computer Science (ENC 2013)", "section V.C, equation 5", "doi:10.1109/ENC.2013.15"},
+static const char *const authors_filterbank_entropies_0[] = {"Camarena-Ibarrola", "Chavez"};
+static const char *const authors_filterbank_entropies_1[] = {"Rincon", "Beltran", "Tentori", "Favela", "Chavez"};
+static const xtract_source_t sources_filterbank_entropies[] = {
+    {XTRACT_SOURCE_ORIGIN, 2, authors_filterbank_entropies_0, 2006, "On musical performances identification, entropy and string matching", "MICAI 2006: Advances in Artificial Intelligence, Lecture Notes in Artificial Intelligence 4293", "section 1.1, equation 2, page 954", "doi:10.1007/11925231_91"},
+    {XTRACT_SOURCE_FORMULATION, 5, authors_filterbank_entropies_1, 2013, "A context-aware baby monitor for the automatic selective archiving of the language of infants", "Mexican International Conference on Computer Science (ENC 2013)", "section V.C, equation 5", "doi:10.1109/ENC.2013.15"},
 };
-static const xtract_argument_descriptor_t arguments_mmbses[] = {
+static const xtract_argument_descriptor_t arguments_filterbank_entropies[] = {
     {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_init_mel_filterbank},
 };
 
@@ -2407,18 +2407,18 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .is_delta = XTRACT_FALSE,
         .result = {.scalar = {XTRACT_UNBOUNDED_MIN, XTRACT_UNBOUNDED_MAX, XTRACT_UNIT_ANY}},
     },
-    [XTRACT_MMBSES] = {
-        .id = XTRACT_MMBSES,
-        .name = "mmbses",
-        .title = "Mel Multi-Band Spectral Entropy Signature",
-        .description = "Extract mel band spectral entropies from a complex spectrum",
+    [XTRACT_FILTERBANK_ENTROPIES] = {
+        .id = XTRACT_FILTERBANK_ENTROPIES,
+        .name = "filterbank_entropies",
+        .title = "Filterbank Entropies",
+        .description = "Extract the differential entropy of a Gaussian fitted to the bins each filter of a filterbank passes from a complex spectrum",
         .source_count = 2,
-        .sources = sources_mmbses,
+        .sources = sources_filterbank_entropies,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_SPECTRAL_COMPLEX, XTRACT_UNIT_ANY, 1, accepted_mmbses, 1, "N >= 2 && N % 2 == 0 && N == filterbank_size(filterbank)"},
+        .data = {XTRACT_SPECTRAL_COMPLEX, XTRACT_UNIT_ANY, 1, accepted_filterbank_entropies, 1, "N >= 2 && N % 2 == 0 && N == filterbank_size(filterbank)"},
         .argc = 1,
-        .argv = arguments_mmbses,
+        .argv = arguments_filterbank_entropies,
         .relation = NULL,
         .is_scalar = XTRACT_FALSE,
         .is_delta = XTRACT_FALSE,
@@ -2428,7 +2428,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .id = XTRACT_SPECTRAL_SUBBAND_CENTROIDS,
         .name = "spectral_subband_centroids",
         .title = "Spectral Subband Centroids",
-        .description = "Extract the centroid of each mel band from a spectrum",
+        .description = "Extract the centroid of the band each filter of a filterbank passes from a spectrum",
         .source_count = 1,
         .sources = sources_spectral_subband_centroids,
         .validation_level = 3,
@@ -3680,7 +3680,7 @@ int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *
         return (n >= 1LL) != 0;
     case XTRACT_PEAK:
         return (n >= 1LL) != 0;
-    case XTRACT_MMBSES:
+    case XTRACT_FILTERBANK_ENTROPIES:
         return argv != NULL && (n >= 2LL && n % 2LL == 0LL && n == xtract_rule_filterbank_size(argv)) != 0;
     case XTRACT_SPECTRAL_SUBBAND_CENTROIDS:
         return argv != NULL && (n >= 2LL && n % 2LL == 0LL && n == xtract_rule_filterbank_size(argv)) != 0;
@@ -3930,7 +3930,7 @@ ptrdiff_t xtract_result_length(const int feature, const ptrdiff_t N, const void 
     case XTRACT_SMOOTHED:
         length = n;
         break;
-    case XTRACT_MMBSES:
+    case XTRACT_FILTERBANK_ENTROPIES:
         if (argv == NULL || !(xtract_arguments_are_accepted(feature, argv)))
             return -1;
         length = xtract_rule_filter_count(argv);

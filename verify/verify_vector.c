@@ -77,7 +77,7 @@ static xtract_filterbank *nondet_filterbank(void)
 FILTERBANK_HARNESS(filterbank_energies)
 FILTERBANK_HARNESS(log_filterbank_energies)
 FILTERBANK_HARNESS(filterbank_cepstrum)
-FILTERBANK_HARNESS(mmbses)
+FILTERBANK_HARNESS(filterbank_entropies)
 FILTERBANK_HARNESS(spectral_subband_centroids)
 
 void verify_spectrum(void)
