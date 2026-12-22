@@ -760,35 +760,43 @@ static const xtract_argument_descriptor_t arguments_tonality[] = {
     {.name = "flatness_db", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_DECIBELS, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_flatness_db},
 };
 
-static const char *const authors_crest_0[] = {"Peeters"};
+static const char *const authors_crest_0[] = {"Herre", "Allamanche", "Hellmuth"};
+static const char *const authors_crest_1[] = {"Peeters"};
 static const xtract_source_t sources_crest[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_crest_0, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 9.1", NULL},
+    {XTRACT_SOURCE_ORIGIN, 3, authors_crest_0, 2001, "Robust matching of audio signals using spectral flatness features", "Proceedings of the IEEE Workshop on Applications of Signal Processing to Audio and Acoustics 2001", "section 2.2, page 128", "doi:10.1109/ASPAA.2001.969559"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_crest_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 9.1", NULL},
 };
 static const xtract_argument_descriptor_t arguments_crest[] = {
     {.name = "maximum", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_highest_value},
     {.name = "mean", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_mean},
 };
 
-static const char *const authors_noisiness_0[] = {"Peeters"};
+static const char *const authors_noisiness_0[] = {"Serra", "Bonada"};
+static const char *const authors_noisiness_1[] = {"Peeters"};
 static const xtract_source_t sources_noisiness[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_noisiness_0, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 7.1.2", NULL},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_noisiness_0, 1998, "Sound transformations based on the SMS high level attributes", "International Conference on Digital Audio Effects (DAFx), Barcelona", "section 4.1, the noisiness", "hdl:10230/34571"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_noisiness_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 7.1.2", NULL},
 };
 static const xtract_argument_descriptor_t arguments_noisiness[] = {
     {.name = "fundamental", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_fundamental, .subject = XTRACT_SUBJECT_SOURCE},
     {.name = "threshold", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .default_value = 0.10000000000000001},
 };
 
-static const char *const authors_spectral_inharmonicity_0[] = {"Peeters"};
+static const char *const authors_spectral_inharmonicity_0[] = {"Serra", "Bonada"};
+static const char *const authors_spectral_inharmonicity_1[] = {"Peeters"};
 static const xtract_source_t sources_spectral_inharmonicity[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_spectral_inharmonicity_0, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 7.1.3", NULL},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_spectral_inharmonicity_0, 1998, "Sound transformations based on the SMS high level attributes", "International Conference on Digital Audio Effects (DAFx), Barcelona", "section 4.1, the harmonic distortion", "hdl:10230/34571"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_spectral_inharmonicity_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 7.1.3", NULL},
 };
 static const xtract_argument_descriptor_t arguments_spectral_inharmonicity[] = {
     {.name = "fundamental", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_fundamental, .subject = XTRACT_SUBJECT_SOURCE},
 };
 
-static const char *const authors_odd_even_ratio_0[] = {"Peeters"};
+static const char *const authors_odd_even_ratio_0[] = {"Martin", "Kim"};
+static const char *const authors_odd_even_ratio_1[] = {"Peeters"};
 static const xtract_source_t sources_odd_even_ratio[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_odd_even_ratio_0, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 7.1.5", NULL},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_odd_even_ratio_0, 1998, "Musical instrument identification: a pattern-recognition approach", "136th meeting of the Acoustical Society of America, paper 2pMU9", "table 1, page 6", NULL},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_odd_even_ratio_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 7.1.5", NULL},
 };
 static const char *const authors_sharpness_0[] = {"von Bismarck"};
 static const char *const authors_sharpness_1[] = {"Peeters"};
@@ -796,9 +804,11 @@ static const xtract_source_t sources_sharpness[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_sharpness_0, 1974, "Sharpness as an attribute of the timbre of steady sounds", "Acustica 30(3)", "equation 1", NULL},
     {XTRACT_SOURCE_FORMULATION, 1, authors_sharpness_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 8.1.3", NULL},
 };
-static const char *const authors_spectral_slope_0[] = {"Peeters"};
+static const char *const authors_spectral_slope_0[] = {"Serra", "Bonada"};
+static const char *const authors_spectral_slope_1[] = {"Peeters"};
 static const xtract_source_t sources_spectral_slope[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_spectral_slope_0, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 6.1.5", NULL},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_spectral_slope_0, 1998, "Sound transformations based on the SMS high level attributes", "International Conference on Digital Audio Effects (DAFx), Barcelona", "section 4.1, the spectral tilt", "hdl:10230/34571"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_spectral_slope_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 6.1.5", NULL},
 };
 static const xtract_argument_descriptor_t arguments_lowest_value[] = {
     {.name = "threshold", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .default_value = -1.7976931348623157e+308},
@@ -1739,7 +1749,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "crest",
         .title = "Spectral Crest Measure",
         .description = "Extract the spectral crest measure of a spectrum",
-        .source_count = 1,
+        .source_count = 2,
         .sources = sources_crest,
         .validation_level = 3,
         .tags = 0,
@@ -1756,7 +1766,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "noisiness",
         .title = "Noisiness",
         .description = "Extract the noisiness of a peak spectrum",
-        .source_count = 1,
+        .source_count = 2,
         .sources = sources_noisiness,
         .validation_level = 3,
         .tags = 0,
@@ -1790,7 +1800,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "spectral_inharmonicity",
         .title = "Inharmonicity",
         .description = "Extract the inharmonicity of a spectrum",
-        .source_count = 1,
+        .source_count = 2,
         .sources = sources_spectral_inharmonicity,
         .validation_level = 3,
         .tags = 0,
@@ -1807,7 +1817,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "odd_even_ratio",
         .title = "Odd/even Harmonic Ratio",
         .description = "Extract the odd-to-even harmonic ratio of a spectrum",
-        .source_count = 1,
+        .source_count = 2,
         .sources = sources_odd_even_ratio,
         .validation_level = 3,
         .tags = 0,
@@ -1841,7 +1851,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "spectral_slope",
         .title = "Spectral Slope",
         .description = "Extract the spectral slope of a spectrum",
-        .source_count = 1,
+        .source_count = 2,
         .sources = sources_spectral_slope,
         .validation_level = 3,
         .tags = 0,

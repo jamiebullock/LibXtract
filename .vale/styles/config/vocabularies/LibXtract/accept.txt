@@ -1,8 +1,10 @@
+Allamanche
 Allman
 Atal
 Baer
 Bertin
 Bitwuzla
+Bonada
 Brossier
 Cao
 Chavez
@@ -23,6 +25,8 @@ Gouyon
 Hainsworth
 Hanauer
 Haralick
+Hellmuth
+Herre
 Herrera
 Higuchi
 Hu
