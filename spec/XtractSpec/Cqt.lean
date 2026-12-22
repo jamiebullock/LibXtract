@@ -485,10 +485,11 @@ theorem cqt_within {size count : ℕ} {rate lowest θ : ℚ} {qs : List ℚ} {ba
 /-!
 ## Invariance
 
-The law that `invariance` states for `cqt` in `src/features.json`, `level`
+The laws that `invariance` states for `cqt` in `src/features.json`. `level`,
 by default: the data times a level above 0 times each term of the sum of a
 band by it, and so its magnitude, and leaves the kernel, which decides the
-coefficients left out, and the centre frequencies.
+coefficients left out, and the centre frequencies. `sign`: the negated data
+negates the sum of a band and leaves its magnitude.
 -/
 
 theorem keptSum_scale (ps : List (ℝ × ℝ)) (kernel : List (ℝ × ℝ)) (level : ℝ)
@@ -530,5 +531,29 @@ theorem cqt_level (size : ℕ) (rate lowest : ℝ) (perOctave count : ℕ) (θ :
   apply List.map_congr_left
   intro b _
   exact cqtBand_scale _ θ xs h
+
+theorem cqtBand_neg (kernel : List (ℝ × ℝ)) (θ : ℝ) (xs : List ℝ) :
+    cqtBand kernel θ (xs.map (-·)) = cqtBand kernel θ xs := by
+  have negated : (fun x : ℝ => -x) = fun x => -1 * x := by
+    funext x
+    ring
+  unfold cqtBand
+  rw [negated, bins_map,
+    keptSum_scale _ _ (-1) (fun z => magnitude z < θ * (kernel.map magnitude).foldr max 0)
+      (fun x z => x.1 * z.1 + x.2 * z.2) (fun _ _ => by ring),
+    keptSum_scale _ _ (-1) (fun z => magnitude z < θ * (kernel.map magnitude).foldr max 0)
+      (fun x z => x.2 * z.1 - x.1 * z.2) (fun _ _ => by ring)]
+  unfold magnitude
+  simp only [neg_one_mul, neg_sq]
+
+/-- `sign`: unchanged. -/
+theorem cqt_neg (size : ℕ) (rate lowest : ℝ) (perOctave count : ℕ) (θ : ℝ) (xs : List ℝ) :
+    cqt size rate lowest perOctave count θ (xs.map (-·)) =
+      cqt size rate lowest perOctave count θ xs := by
+  unfold cqt
+  congr 1
+  apply List.map_congr_left
+  intro b _
+  exact cqtBand_neg _ θ xs
 
 end XtractSpec

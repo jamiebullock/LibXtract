@@ -200,7 +200,7 @@ theorem spectrumWithNyquist_level (xs : List ℝ) (c level : ℝ) :
       (spectrumWithNyquist xs c).map (level * ·) :=
   spectrumWithNyquist_map _ (mul_zero level) xs c
 
-/-- The result for the spectrum and the coefficient of the negated values is negated. -/
+/-- `sign`: negated, for the spectrum and the coefficient of the negated values. -/
 theorem spectrumWithNyquist_neg (xs : List ℝ) (c : ℝ) :
     spectrumWithNyquist (xs.map (-·)) (-c) = (spectrumWithNyquist xs c).map (-·) :=
   spectrumWithNyquist_map _ neg_zero xs c

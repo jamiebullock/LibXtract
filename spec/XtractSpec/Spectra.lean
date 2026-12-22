@@ -361,4 +361,70 @@ theorem magnitudeSpectrum_level (xs : List ℝ) (spacing : ℝ) {level : ℝ} (h
   rw [show (level * bin.1) ^ 2 + (level * bin.2) ^ 2 = level ^ 2 * (bin.1 ^ 2 + bin.2 ^ 2) by ring,
     Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq h.le]
 
+/-!
+## The sign law
+
+The opposite of a bin has the power of the bin, and so its magnitude and its log coefficient.
+Its phase is half a turn from that of the bin, π more or π less as keeps it above -π and at
+most π, and a bin of 0 stays at 0. No effect of `invariance` is a half turn, so `phase_spectrum`
+states no `sign` law, and `phaseSpectrum_neg` with `phase_neg` proves what the negated data
+gives.
+-/
+
+/-- `sign`: unchanged. -/
+theorem powerSpectrum_neg (xs : List ℝ) (spacing : ℝ) :
+    powerSpectrum (xs.map (-·)) spacing = powerSpectrum xs spacing := by
+  unfold powerSpectrum
+  rw [bins_map, List.length_map, List.map_map]
+  congr 1
+  apply List.map_congr_left
+  intro bin _
+  simp only [Function.comp_apply, Prod.map_fst, Prod.map_snd, neg_sq]
+
+/-- `sign`: unchanged. -/
+theorem magnitudeSpectrum_neg (xs : List ℝ) (spacing : ℝ) :
+    magnitudeSpectrum (xs.map (-·)) spacing = magnitudeSpectrum xs spacing := by
+  unfold magnitudeSpectrum
+  rw [bins_map, List.length_map, List.map_map]
+  congr 1
+  apply List.map_congr_left
+  intro bin _
+  simp only [Function.comp_apply, Prod.map_fst, Prod.map_snd, neg_sq]
+
+/-- `sign`: unchanged. -/
+theorem logSpectrum_neg (xs : List ℝ) (spacing : ℝ) :
+    logSpectrum (xs.map (-·)) spacing = logSpectrum xs spacing := by
+  unfold logSpectrum
+  rw [bins_map, List.length_map, List.map_map]
+  congr 1
+  apply List.map_congr_left
+  intro bin _
+  simp only [Function.comp_apply, Prod.map_fst, Prod.map_snd, neg_sq]
+
+/-- The phase of the opposite of a bin that is not 0 is the phase of the bin and half a turn,
+as angles. -/
+theorem phase_neg {re im : ℝ} (h : re ≠ 0 ∨ im ≠ 0) :
+    ((phase (-re) (-im) : ℝ) : Real.Angle) = (phase re im : ℝ) + (Real.pi : Real.Angle) := by
+  have opposite : (⟨-re, -im⟩ : ℂ) = -⟨re, im⟩ := by
+    apply Complex.ext <;> simp
+  have nonzero : (⟨re, im⟩ : ℂ) ≠ 0 := by
+    intro zero
+    have real := congrArg Complex.re zero
+    have imaginary := congrArg Complex.im zero
+    simp only [Complex.zero_re, Complex.zero_im] at real imaginary
+    rcases h with h | h
+    · exact h real
+    · exact h imaginary
+  rw [phase, phase, opposite, Complex.arg_neg_coe_angle nonzero]
+
+/-- The phase spectrum of the negated values has the phase of the opposite of each bin, and the
+frequencies as they were. -/
+theorem phaseSpectrum_neg (xs : List ℝ) (spacing : ℝ) :
+    phaseSpectrum (xs.map (-·)) spacing =
+      ((bins xs).map fun bin => phase (-bin.1) (-bin.2)) ++
+        binFrequencies (xs.length / 2) spacing := by
+  unfold phaseSpectrum
+  rw [bins_map, List.length_map, List.map_map]
+  rfl
+
 end XtractSpec

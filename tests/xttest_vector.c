@@ -3690,6 +3690,27 @@ UTEST(vector, magnitude_power_log_and_phase_spectra_of_one_complex_spectrum_agre
     xtract_context_delete(ctx);
 }
 
+UTEST(vector, phase_spectrum_of_a_negated_spectrum_is_half_a_turn_away_at_each_bin_that_is_not_0)
+{
+    /* A bin in each quadrant, one on each half axis and one of 0 */
+    const double data[18] = {0.6, -1.5, -0.8, 0.25, 0.0, 0.0, -2.5, 0.0, 1.25, 0.45, 0.5, -1.2, -1.75, 1.1, -0.3, 0.0, 0.0, 0.0};
+    const double q = 0.375;
+    double negated[18], before[18], after[18];
+    int m;
+
+    for (m = 0; m < 18; m++)
+        negated[m] = -data[m];
+    ASSERT_EQ(xtract_phase_spectrum(NULL, data, 18, &q, before), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_phase_spectrum(NULL, negated, 18, &q, after), XTRACT_SUCCESS);
+    for (m = 0; m < 9; m++)
+    {
+        const int is_zero = data[m] == 0.0 && data[9 + m] == 0.0;
+
+        CHECK_NEAR(fabs(after[m] - before[m]), is_zero ? 0.0 : M_PI, 1e-12);
+        ASSERT_EQ(after[9 + m], before[9 + m]);
+    }
+}
+
 UTEST(vector, spectrum_magnitude_unit_cosine_canonical_magnitude_0_5)
 {
     const int N = 64;
