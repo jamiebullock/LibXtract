@@ -40,7 +40,7 @@ const xttest_properties xttest_property_table[XTRACT_FEATURES] = {
     [XTRACT_DCT] = {.level = XTTEST_LEVEL_UNIT, .sign = {XTTEST_NEGATED}},
     [XTRACT_LOG_FILTERBANK_ENERGIES] = {.level = XTTEST_LEVEL_LOG},
     [XTRACT_SMOOTHED] = {.level = XTTEST_LEVEL_UNIT, .offset = {XTTEST_FOLLOWS}, .sign = {XTTEST_NEGATED}, .reversal = {XTTEST_REVERSED}},
-    [XTRACT_MMBSES] = {.level = XTTEST_LEVEL_LOG},
+    [XTRACT_FILTERBANK_ENTROPIES] = {.level = XTTEST_LEVEL_LOG},
     [XTRACT_MOVING_SUM] = {.level = XTTEST_LEVEL_UNIT, .sign = {XTTEST_NEGATED}, .reversal = {XTTEST_REVERSED}},
     [XTRACT_MOVING_AVERAGE] = {.level = XTTEST_LEVEL_UNIT, .offset = {XTTEST_FOLLOWS}, .sign = {XTTEST_NEGATED}, .reversal = {XTTEST_REVERSED}},
     [XTRACT_MOVING_VARIANCE] = {.level = XTTEST_LEVEL_UNIT, .offset = {XTTEST_UNCHANGED}, .sign = {XTTEST_UNCHANGED}, .reversal = {XTTEST_REVERSED}},

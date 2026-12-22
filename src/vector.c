@@ -416,7 +416,7 @@ static int filter_passes_a_bin(const xtract_filterbank *f, const ptrdiff_t filte
     return 0;
 }
 
-int xtract_mmbses(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
+int xtract_filterbank_entropies(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     /* data is a complex spectrum as xtract_spectrum() gives it: the first
      * M = N/2 elements are the real parts of the bins, the next M their
