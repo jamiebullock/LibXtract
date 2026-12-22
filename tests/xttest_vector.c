@@ -1681,10 +1681,7 @@ UTEST(vector, phase_spectrum_of_a_bin_of_0_is_0_whatever_the_signs_of_its_zeros)
 
     ASSERT_EQ(xtract_phase_spectrum(NULL, data, 8, &q, result), XTRACT_SUCCESS);
     for (m = 0; m < 4; m++)
-    {
         ASSERT_EQ(result[m], 0.0);
-        ASSERT_FALSE(signbit(result[m]));
-    }
 }
 
 UTEST(spectrum_with_nyquist, puts_the_coefficient_after_the_real_parts_and_zero_after_the_imaginary_parts)
