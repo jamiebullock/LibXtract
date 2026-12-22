@@ -153,16 +153,19 @@ endif()
 if(XTRACT_MUTATION_PLUGIN)
     set(XTRACT_MULL_RUNNER mull-runner-18 CACHE STRING "Mull runner executable")
     set(XTRACT_MUTATION_WORKERS 4 CACHE STRING "Mutants the runner tests in parallel")
-    # The runner starts with PATH as its whole environment: the instrumented
-    # library reads the environment on every call of a mutated function, so
-    # the tests slow down with the number of variables in it. A mutant is
-    # tested only to the first test that fails, since no later test can change
-    # whether it is killed; the run without a mutant takes every test, and the
-    # timeout is for that run. Every mutant that survives must be in the list
-    # of equivalent mutants, and a run over every line of the library, or of
-    # some of its files, must find every entry, or every entry of those files.
-    # The runner's own score threshold is 100 unless it is given one, which
-    # would fail every run with an equivalent mutant
+    # The runner starts with an environment of three variables: the instrumented
+    # library reads the environment on every call of a mutated function, so the
+    # tests slow down with the number of variables in it. The sanitizer ends a
+    # test run whose resident memory reaches 2048 MB, more than three times what
+    # the tests use, so a mutant that allocates without bound fails its own run
+    # before the machine runs short of memory. A mutant is tested only to the
+    # first test that fails, since no later test can change whether it is
+    # killed; the run without a mutant takes every test, and the timeout is for
+    # that run. Every mutant that survives must be in the list of equivalent
+    # mutants, and a run over every line of the library, or of some of its
+    # files, must find every entry, or every entry of those files. The runner's
+    # own score threshold is 100 unless it is given one, which would fail every
+    # run with an equivalent mutant
     if(XTRACT_MUTATION_DIFF_REF)
         set(XTRACT_MUTATION_COMPLETE OFF)
     else()
@@ -170,7 +173,8 @@ if(XTRACT_MUTATION_PLUGIN)
     endif()
     add_custom_target(mutation
         COMMAND ${CMAKE_COMMAND} -E rm -f ${PROJECT_BINARY_DIR}/reports/mutation.json
-        COMMAND env -i PATH=$ENV{PATH} MULL_CONFIG=${XTRACT_MULL_CONFIG} ${XTRACT_MULL_RUNNER}
+        COMMAND env -i PATH=$ENV{PATH} MULL_CONFIG=${XTRACT_MULL_CONFIG}
+            ASAN_OPTIONS=hard_rss_limit_mb=2048 ${XTRACT_MULL_RUNNER}
             --reporters IDE --reporters Elements
             --report-dir ${PROJECT_BINARY_DIR}/reports --report-name mutation
             --workers ${XTRACT_MUTATION_WORKERS} --timeout 120000
