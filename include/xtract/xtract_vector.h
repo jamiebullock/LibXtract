@@ -86,7 +86,7 @@ extern "C"
      * \param *data: a pointer to the first element in an array of N doubles representing a complex spectrum, as the *result of xtract_spectrum() or of xtract_spectrum_with_nyquist() gives it
      * \param N: the number of elements of the complex spectrum, at least 2 and even
      * \param *argv: a pointer to a double representing the bin spacing in Hz, the sample rate divided by the size of the transform the spectrum is of, finite and above 0
-     * \param *result: a pointer to an array of N doubles: the phases of the N/2 bins in radians, from -pi to pi, then the frequency of each, bin m at m times the bin spacing
+     * \param *result: a pointer to an array of N doubles: the phases of the N/2 bins in radians, from -pi to pi and 0 for a bin whose two parts are each 0.0 or -0.0, then the frequency of each, bin m at m times the bin spacing
      */
     int xtract_phase_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 

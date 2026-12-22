@@ -1672,6 +1672,18 @@ UTEST(vector, phase_spectrum_reads_0_at_a_cosine_bin_and_minus_a_quarter_turn_at
     }
 }
 
+UTEST(vector, phase_spectrum_of_a_bin_of_0_is_0_whatever_the_signs_of_its_zeros)
+{
+    const double data[8] = {0.0, 0.0, -0.0, -0.0, 0.0, -0.0, 0.0, -0.0};
+    const double q = 1.0;
+    double result[8];
+    int m;
+
+    ASSERT_EQ(xtract_phase_spectrum(NULL, data, 8, &q, result), XTRACT_SUCCESS);
+    for (m = 0; m < 4; m++)
+        ASSERT_EQ(result[m], 0.0);
+}
+
 UTEST(spectrum_with_nyquist, puts_the_coefficient_after_the_real_parts_and_zero_after_the_imaginary_parts)
 {
     static const double expected[8] = {1.0, 2.0, 3.0, -7.5, 4.0, 5.0, 6.0, 0.0};

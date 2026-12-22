@@ -193,7 +193,11 @@ int xtract_phase_spectrum(xtract_context *ctx, const double *data, const ptrdiff
 
     for (n = 0; n < M; n++)
     {
-        result[n] = atan2(data[M + n], data[n]);
+        const double real = data[n];
+        const double imag = data[M + n];
+
+        /* atan2() gives pi or -pi for a real part of -0.0 with an imaginary part of 0 */
+        result[n] = real == 0.0 && imag == 0.0 ? 0.0 : atan2(imag, real);
         result[M + n] = n * q;
     }
 
