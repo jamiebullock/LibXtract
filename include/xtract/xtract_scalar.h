@@ -209,7 +209,7 @@ extern "C"
      */
     int xtract_zcr(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the spectral rolloff of a power spectrum: the frequency below which a given percentage of its energy lies (Scheirer and Slaney 1997), with the rolloff bin counted in the sum (Peeters 2004, section 6.1.7)
+    /** \brief Extract the spectral rolloff of a power spectrum: the frequency below which a given percentage of its energy lies, which is the median frequency of Stulen and De Luca (1980, column 4) at 50 percent and the rolloff point of Scheirer and Slaney (1997, section 2) at 95, with the rolloff bin counted in the sum (Peeters 2004, section 6.1.7)
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles representing the power coefficients from the spectrum of an audio vector (e.g. the first half of the array pointed to by *result from xtract_power_spectrum())
