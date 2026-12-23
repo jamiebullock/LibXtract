@@ -608,7 +608,7 @@ xtract_filterbank_cepstrum()
 Stated for the filterbank that xtract_init_mel_filterbank() builds (\ref object_init_mel_filterbank) or xtract_init_gammatone_filterbank() builds (\ref object_init_gammatone_filterbank).
 
 Sources:
-- Origin: Bridle and Brown (1974). "An experimental automatic word recognition system". JSRU Report No. 1003, Joint Speech Research Unit, Ruislip, England, as cited in Mermelstein (1976), "Distance measures for speech recognition, psychological and instrumental", Haskins Laboratories Status Report on Speech Research SR-47, page 99
+- Origin: Bridle and Brown (1974). "An experimental automatic word-recognition system: interim report". JSRU Report No. 1003, Joint Speech Research Unit, Ruislip, Middlesex, section 2.2 and appendix II, the spectrum-shape coefficients of the log amplitudes of 19 channels
 - Formulation: Davis and Mermelstein (1980). "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences". IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4), equation 1. <a href="https://doi.org/10.1109/TASSP.1980.1163420">doi:10.1109/TASSP.1980.1163420</a>
 - Formulation: Rabiner and Juang (1993). "Fundamentals of speech recognition". PTR Prentice Hall, section 4.5.6, equation 4.90
 - Formulation: Young, Evermann, Gales, Hain, Kershaw, Liu, Moore, Odell, Ollason, Povey, Valtchev and Woodland (2009). "The HTK book, for HTK version 3.4". Cambridge University Engineering Department, section 5.6, equation 5.14, without its scale factor
