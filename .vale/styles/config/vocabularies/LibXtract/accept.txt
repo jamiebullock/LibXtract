@@ -41,7 +41,6 @@ Kokkinakis
 Krimphoff
 Larson
 librosa
-Luca
 Maddox
 mahotas
 Maenpaa
@@ -79,7 +78,6 @@ Shao
 Slaney
 Sondhi
 Srinivasan
-Stulen
 Suan
 Tae
 Takuya

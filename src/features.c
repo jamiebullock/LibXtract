@@ -717,11 +717,11 @@ static const char *const authors_zcr_0[] = {"Gouyon", "Pachet", "Delerue"};
 static const xtract_source_t sources_zcr[] = {
     {XTRACT_SOURCE_ORIGIN, 3, authors_zcr_0, 2000, "On the use of zero-crossing rate for an application of classification of percussive sounds", "Proceedings of the COST G-6 Conference on Digital Audio Effects (DAFX-00)", "section 2.2.1", "https://dafx.de/paper-archive/details/PMPmCG4vt7Eeuvn0803ULA"},
 };
-static const char *const authors_rolloff_0[] = {"Stulen", "De Luca"};
+static const char *const authors_rolloff_0[] = {"Grey", "Gordon"};
 static const char *const authors_rolloff_1[] = {"Scheirer", "Slaney"};
 static const char *const authors_rolloff_2[] = {"Peeters"};
 static const xtract_source_t sources_rolloff[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_rolloff_0, 1980, "Monitoring myoelectric signals", "US Patent 4,213,467", "column 4, the median frequency", NULL},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_rolloff_0, 1978, "Perceptual effects of spectral modifications on musical timbres", "Journal of the Acoustical Society of America 63(5)", "section IV, page 1497, the median", "doi:10.1121/1.381843"},
     {XTRACT_SOURCE_FORMULATION, 2, authors_rolloff_1, 1997, "Construction and evaluation of a robust multifeature speech/music discriminator", "Proceedings of ICASSP 1997, volume 2", "section 2", "doi:10.1109/ICASSP.1997.596192"},
     {XTRACT_SOURCE_FORMULATION, 1, authors_rolloff_2, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 6.1.7", NULL},
 };

@@ -137,7 +137,7 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         {XTRACT_ODD_EVEN_RATIO, 2, "Martin", 1998, "Peeters", 2004},
         {XTRACT_DECAY_RATE, 3, "Martin", 1998, "Peeters", 2004},
         {XTRACT_ATTACK_TIME, 3, "Luce", 1963, "Krimphoff", 1994},
-        {XTRACT_ROLLOFF, 3, "Stulen", 1980, "Scheirer", 1997},
+        {XTRACT_ROLLOFF, 3, "Grey", 1978, "Scheirer", 1997},
         {XTRACT_FLUX, 3, "Masri", 1996, "Scheirer", 1997},
     };
     int i;
