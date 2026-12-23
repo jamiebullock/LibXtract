@@ -176,13 +176,15 @@ def _system():
 
 def _processor():
     if platform.system() == "Darwin":
-        return _command("sysctl", "-n", "machdep.cpu.brand_string")
-    if platform.system() == "Linux":
+        name = _command("sysctl", "-n", "machdep.cpu.brand_string")
+    elif platform.system() == "Linux":
         with open("/proc/cpuinfo", encoding="utf-8") as file:
-            for line in file:
-                if line.startswith("model name"):
-                    return line.partition(":")[2].strip()
-    return platform.processor()
+            name = next((line.partition(":")[2].strip() for line in file if line.startswith("model name")), "")
+    else:
+        name = platform.processor()
+    if not name:
+        raise SystemExit("this system does not name its processor, which a file of values states")
+    return name
 
 
 def numpy_libraries():
