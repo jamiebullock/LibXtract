@@ -868,11 +868,13 @@ static const xtract_argument_descriptor_t arguments_flux[] = {
     {.name = "filter", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 2, .value_count = 3, .values = values_2, .default_value = 0, .is_whole = XTRACT_TRUE},
 };
 
-static const char *const authors_attack_time_0[] = {"Krimphoff", "McAdams", "Winsberg"};
-static const char *const authors_attack_time_1[] = {"Peeters"};
+static const char *const authors_attack_time_0[] = {"Luce"};
+static const char *const authors_attack_time_1[] = {"Krimphoff", "McAdams", "Winsberg"};
+static const char *const authors_attack_time_2[] = {"Peeters"};
 static const xtract_source_t sources_attack_time[] = {
-    {XTRACT_SOURCE_ORIGIN, 3, authors_attack_time_0, 1994, "Caracterisation du timbre des sons complexes. II. Analyses acoustiques et quantification psychophysique", "Journal de Physique IV 4(C5)", "section 3.2, equation 3", "doi:10.1051/jp4:19945134"},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_attack_time_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 3.1.2.1", NULL},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_attack_time_0, 1963, "Physical correlates of nonpercussive musical instrument tones", "PhD thesis, Massachusetts Institute of Technology", "section 8.1, page 90, and table 8.1.1, page 91", NULL},
+    {XTRACT_SOURCE_FORMULATION, 3, authors_attack_time_1, 1994, "Caracterisation du timbre des sons complexes. II. Analyses acoustiques et quantification psychophysique", "Journal de Physique IV 4(C5)", "section 3.2, equation 3", "doi:10.1051/jp4:19945134"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_attack_time_2, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 3.1.2.1", NULL},
 };
 static const xtract_argument_descriptor_t arguments_attack_time[] = {
     {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
@@ -1147,11 +1149,13 @@ static const char *const authors_signal_confidence_0[] = {"McLeod", "Wyvill"};
 static const xtract_source_t sources_signal_confidence[] = {
     {XTRACT_SOURCE_ORIGIN, 2, authors_signal_confidence_0, 2005, "A smarter way to find pitch", "Proceedings of the International Computer Music Conference, Barcelona", "section 7", NULL},
 };
-static const char *const authors_decay_rate_0[] = {"Peeters"};
-static const char *const authors_decay_rate_1[] = {"Peeters", "Giordano", "Susini", "Misdariis", "McAdams"};
+static const char *const authors_decay_rate_0[] = {"Martin", "Kim"};
+static const char *const authors_decay_rate_1[] = {"Peeters"};
+static const char *const authors_decay_rate_2[] = {"Peeters", "Giordano", "Susini", "Misdariis", "McAdams"};
 static const xtract_source_t sources_decay_rate[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_decay_rate_0, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 3.1.3.1", NULL},
-    {XTRACT_SOURCE_FORMULATION, 5, authors_decay_rate_1, 2011, "The Timbre Toolbox: extracting audio descriptors from musical signals", "Journal of the Acoustical Society of America 130(5)", "equation 5", "doi:10.1121/1.3642604"},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_decay_rate_0, 1998, "Musical instrument identification: a pattern-recognition approach", "136th meeting of the Acoustical Society of America, paper 2pMU9", "table 1, page 6", NULL},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_decay_rate_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 3.1.3.1", NULL},
+    {XTRACT_SOURCE_FORMULATION, 5, authors_decay_rate_2, 2011, "The Timbre Toolbox: extracting audio descriptors from musical signals", "Journal of the Acoustical Society of America 130(5)", "equation 5", "doi:10.1121/1.3642604"},
 };
 static const xtract_argument_descriptor_t arguments_decay_rate[] = {
     {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
@@ -2072,7 +2076,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "attack_time",
         .title = "Attack Time",
         .description = "Extract the attack time of an envelope",
-        .source_count = 2,
+        .source_count = 3,
         .sources = sources_attack_time,
         .validation_level = 3,
         .tags = 0,
@@ -2854,7 +2858,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "decay_rate",
         .title = "Decay Rate",
         .description = "Extract the exponential decay rate of an envelope",
-        .source_count = 2,
+        .source_count = 3,
         .sources = sources_decay_rate,
         .validation_level = 3,
         .tags = 0,
