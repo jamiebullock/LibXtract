@@ -297,8 +297,9 @@ The script that wrote a file of values is in
 read only what it wrote. A script that runs another implementation writes
 its whole file in one run and states the environment of that run, so every
 value in the file comes from the environment the file states. Run in
-another environment, it may write other last digits, each within the
-tolerance of its record. `lean_series.py` there writes the series that the
+another environment, it can write other last digits, and a value that moves
+by more than the tolerance of its record needs an explanation before the
+file is committed. `lean_series.py` there writes the series that the
 records of several files of values share, each with a module of its name in
 `spec/XtractSpec/Records/Series`: the values of a seeded series come from a
 recurrence that the script states, and its name gives its length and its
