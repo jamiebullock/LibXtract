@@ -124,25 +124,32 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
     static const struct
     {
         int feature;
+        int source_count;
         const char *introduced_by;
-        int year;
-    } measures[5] = {
-        {XTRACT_CREST, "Herre", 2001},
-        {XTRACT_NOISINESS, "Serra", 1998},
-        {XTRACT_SPECTRAL_INHARMONICITY, "Serra", 1998},
-        {XTRACT_SPECTRAL_SLOPE, "Serra", 1998},
-        {XTRACT_ODD_EVEN_RATIO, "Martin", 1998},
+        int introduced;
+        const char *formulated_by;
+        int formulated;
+    } measures[7] = {
+        {XTRACT_CREST, 2, "Herre", 2001, "Peeters", 2004},
+        {XTRACT_NOISINESS, 2, "Serra", 1998, "Peeters", 2004},
+        {XTRACT_SPECTRAL_INHARMONICITY, 2, "Serra", 1998, "Peeters", 2004},
+        {XTRACT_SPECTRAL_SLOPE, 2, "Serra", 1998, "Peeters", 2004},
+        {XTRACT_ODD_EVEN_RATIO, 2, "Martin", 1998, "Peeters", 2004},
+        {XTRACT_DECAY_RATE, 3, "Martin", 1998, "Peeters", 2004},
+        {XTRACT_ATTACK_TIME, 3, "Luce", 1963, "Krimphoff", 1994},
     };
     int i;
 
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < 7; i++)
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(measures[i].feature);
-        ASSERT_EQ_MSG(d->source_count, 2, d->name);
+        ASSERT_EQ_MSG(d->source_count, measures[i].source_count, d->name);
+        ASSERT_EQ_MSG(d->sources[0].role, XTRACT_SOURCE_ORIGIN, d->name);
+        ASSERT_EQ_MSG(d->sources[1].role, XTRACT_SOURCE_FORMULATION, d->name);
         ASSERT_STREQ_MSG(d->sources[0].authors[0], measures[i].introduced_by, d->name);
-        ASSERT_EQ_MSG(d->sources[0].year, measures[i].year, d->name);
-        ASSERT_STREQ_MSG(d->sources[1].authors[0], "Peeters", d->name);
-        ASSERT_EQ_MSG(d->sources[1].year, 2004, d->name);
+        ASSERT_EQ_MSG(d->sources[0].year, measures[i].introduced, d->name);
+        ASSERT_STREQ_MSG(d->sources[1].authors[0], measures[i].formulated_by, d->name);
+        ASSERT_EQ_MSG(d->sources[1].year, measures[i].formulated, d->name);
     }
 }
 

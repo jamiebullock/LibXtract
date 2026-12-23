@@ -620,7 +620,7 @@ extern "C"
      */
     int xtract_signal_confidence(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the decay rate of an envelope: the least-squares slope of the natural log of its elements against time, over the elements from its maximum onwards that exceed the threshold fraction of the maximum. The slope is -alpha for an envelope decaying as exp(-alpha t), the model of Peeters (2004), and an energy envelope decays twice as fast as its amplitude envelope
+    /** \brief Extract the decay rate of an envelope: the least-squares slope of the natural log of its elements against time, over the elements from its maximum onwards that exceed the threshold fraction of the maximum. Martin and Kim (1998, table 1) introduce the slope of the amplitude decay as a feature. The slope is -alpha for an envelope decaying as exp(-alpha t), the model of Peeters (2004, section 3.1.3.1), and an energy envelope decays twice as fast as its amplitude envelope
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles representing an amplitude envelope or any segment with a single peak

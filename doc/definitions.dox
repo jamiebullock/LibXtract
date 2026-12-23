@@ -498,7 +498,8 @@ xtract_attack_time()
 \f[ T_a = \frac{n_2 - n_1}{f_s}, \quad n_1 = \min\{n : x_n \ge s\,x_{\max}\}, \quad n_2 = \min\{n \ge n_1 : x_n \ge e\,x_{\max}\}, \quad x_{\max} = \max_n x_n, \quad f_s, s, e \text{ the sample rate and fractions given in argv}; \text{ no result when } x_{\max} \le 0 \f]
 
 Sources:
-- Origin: Krimphoff, McAdams and Winsberg (1994). "Caracterisation du timbre des sons complexes. II. Analyses acoustiques et quantification psychophysique". Journal de Physique IV 4(C5), section 3.2, equation 3. <a href="https://doi.org/10.1051/jp4:19945134">doi:10.1051/jp4:19945134</a>
+- Origin: Luce (1963). "Physical correlates of nonpercussive musical instrument tones". PhD thesis, Massachusetts Institute of Technology, section 8.1, page 90, and table 8.1.1, page 91
+- Formulation: Krimphoff, McAdams and Winsberg (1994). "Caracterisation du timbre des sons complexes. II. Analyses acoustiques et quantification psychophysique". Journal de Physique IV 4(C5), section 3.2, equation 3. <a href="https://doi.org/10.1051/jp4:19945134">doi:10.1051/jp4:19945134</a>
 - Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 3.1.2.1
 
 Validation level 3, certified.
@@ -1018,7 +1019,8 @@ xtract_decay_rate()
 \f[ D = \frac{\sum_{n \in S} (t_n - \bar t)(\ln x_n - \overline{\ln x})}{\sum_{n \in S} (t_n - \bar t)^2}, \quad t_n = \frac{n}{f_s}, \quad S = \{n \ge p : x_n > c\,x_{\max}\}, \quad p = \min\{n : x_n = x_{\max}\}, \quad \bar t, \overline{\ln x} \text{ the means over } S; \text{ no result when } x_{\max} \le 0 \text{ or } |S| < 2 \f]
 
 Sources:
-- Origin: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 3.1.3.1
+- Origin: Martin and Kim (1998). "Musical instrument identification: a pattern-recognition approach". 136th meeting of the Acoustical Society of America, paper 2pMU9, table 1, page 6
+- Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 3.1.3.1
 - Formulation: Peeters, Giordano, Susini, Misdariis and McAdams (2011). "The Timbre Toolbox: extracting audio descriptors from musical signals". Journal of the Acoustical Society of America 130(5), equation 5. <a href="https://doi.org/10.1121/1.3642604">doi:10.1121/1.3642604</a>
 
 Validation level 3, certified.
