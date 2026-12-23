@@ -36,6 +36,7 @@ Jansson
 Joanes
 Juang
 Jutta
+Kalman
 Kaspar
 Kokkinakis
 Krimphoff

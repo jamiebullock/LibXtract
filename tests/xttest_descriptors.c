@@ -129,7 +129,7 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         int introduced;
         const char *formulated_by;
         int formulated;
-    } measures[12] = {
+    } measures[14] = {
         {XTRACT_CREST, 2, "Herre", 2001, "Peeters", 2004},
         {XTRACT_NOISINESS, 2, "Serra", 1998, "Peeters", 2004},
         {XTRACT_SPECTRAL_INHARMONICITY, 2, "Serra", 1998, "Peeters", 2004},
@@ -142,10 +142,12 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         {XTRACT_SPECTRAL_CENTROID, 3, "Gabor", 1946, "Grey", 1978},
         {XTRACT_SPECTRAL_VARIANCE, 3, "Gabor", 1946, "Forrest", 1988},
         {XTRACT_SPECTRAL_STANDARD_DEVIATION, 3, "Gabor", 1946, "Forrest", 1988},
+        {XTRACT_SPECTRAL_SKEWNESS, 4, "Adams", 1984, "Kalman", 1985},
+        {XTRACT_SPECTRAL_KURTOSIS, 2, "Kalman", 1985, "Forrest", 1988},
     };
     int i;
 
-    for (i = 0; i < 12; i++)
+    for (i = 0; i < 14; i++)
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(measures[i].feature);
         ASSERT_EQ_MSG(d->source_count, measures[i].source_count, d->name);
