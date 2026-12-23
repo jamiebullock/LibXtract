@@ -2,6 +2,7 @@
   "source": {
     "name": "scikit-image",
     "version": "scikit-image 0.26.0, numpy 2.5.5, under Python 3.12.16",
+    "environment": "macOS 27.2.1 (build 26B131) on Apple M4 (arm64); numpy built against accelerate for BLAS and LAPACK",
     "url": "https://scikit-image.org",
     "licence": "BSD-3-Clause",
     "how": "each expected value is the result of the call its record gives, on the stored series and arguments of the record; written by tests/reference/generate/tool_scikit_image.py",

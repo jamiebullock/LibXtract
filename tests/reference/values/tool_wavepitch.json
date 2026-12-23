@@ -2,6 +2,7 @@
   "source": {
     "name": "wavePitch.m, Larson and Maddox 2005, appendix A",
     "version": "the code printed on pages 11 and 12, transcribed with its comments left out and its argument-default line, which does not parse as printed, written as separate statements (SHA-256 cc33ff108edce896783ebd03222a5e038b7b23070f6a4ae368dd871ff479e379), run under MATLAB 26.2.0.3476561 (R2026b) Update 3, under Python 3.12.16",
+    "environment": "macOS 27.2.1 (build 26B131) on Apple M4 (arm64); MATLAB's BLAS is Apple Accelerate BLAS (ILP64) and its LAPACK is NAG Performance Components (NPC) Release 1.4.1, supporting Linear Algebra PACKage (LAPACK 3.9.1)",
     "url": "https://courses.physics.illinois.edu/phys406/sp2017/NSF_REU_Reports/2005_reu/Real-Time_Time-Domain_Pitch_Tracking_Using_Wavelets.pdf",
     "licence": "none stated; copyright 2005 Ross Maddox and Eric Larson; not in this repository",
     "how": "each expected value is the result of the call its record gives, on the stored series and arguments of the record; written by tests/reference/generate/tool_wavepitch.py",

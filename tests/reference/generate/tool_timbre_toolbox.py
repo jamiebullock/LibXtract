@@ -76,7 +76,7 @@ def main():
         out = tools.Values("tool_timbre_toolbox", "Timbre Toolbox",
                            f"TimbreToolbox-R2021a at commit {commit}, run under MATLAB {session.text('version')}",
                            "https://github.com/MPCL-McGill/TimbreToolbox-R2021a", "none stated",
-                           "tool_timbre_toolbox.py")
+                           "tool_timbre_toolbox.py", tool_matlab.libraries(session))
         record(out, session)
         out.write()
 
