@@ -1398,7 +1398,7 @@ UTEST(descriptors, a_work_that_defines_an_object_is_a_source_of_its_builder)
     ASSERT_EQ(xtract_descriptor(XTRACT_LOG_FILTERBANK_ENERGIES)->source_count, 4);
     ASSERT_STREQ(xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->sources[0].authors[0], "Bridle");
     ASSERT_STREQ(xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->sources[1].authors[0], "Davis");
-    ASSERT_STREQ(xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->sources[1].locator, "equation 1");
+    ASSERT_STREQ(xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->sources[1].locator, "equation 1, extended to the coefficient i = 0");
 
     ASSERT_EQ(limits->source_count, 2);
     ASSERT_EQ(limits->sources[0].year, 1961);
