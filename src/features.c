@@ -725,9 +725,11 @@ static const xtract_source_t sources_smoothness[] = {
     {XTRACT_SOURCE_ORIGIN, 3, authors_smoothness_0, 1994, "Caracterisation du timbre des sons complexes. II. Analyses acoustiques et quantification psychophysique", "Journal de Physique IV 4(C5)", "equation 4", "doi:10.1051/jp4:19945134"},
     {XTRACT_SOURCE_FORMULATION, 1, authors_smoothness_1, 1999, "Perspectives on the contribution of timbre to musical structure", "Computer Music Journal 23(3)", "equation 7", "doi:10.1162/014892699559797"},
 };
-static const char *const authors_zcr_0[] = {"Gouyon", "Pachet", "Delerue"};
+static const char *const authors_zcr_0[] = {"Chang", "Pihl", "Essigmann"};
+static const char *const authors_zcr_1[] = {"Gouyon", "Pachet", "Delerue"};
 static const xtract_source_t sources_zcr[] = {
-    {XTRACT_SOURCE_ORIGIN, 3, authors_zcr_0, 2000, "On the use of zero-crossing rate for an application of classification of percussive sounds", "Proceedings of the COST G-6 Conference on Digital Audio Effects (DAFX-00)", "section 2.2.1", "https://dafx.de/paper-archive/details/PMPmCG4vt7Eeuvn0803ULA"},
+    {XTRACT_SOURCE_ORIGIN, 3, authors_zcr_0, 1951, "Representations of speech sounds and some of their statistical properties", "Proceedings of the IRE 39(2)", "page 149", "doi:10.1109/JRPROC.1951.231091"},
+    {XTRACT_SOURCE_FORMULATION, 3, authors_zcr_1, 2000, "On the use of zero-crossing rate for an application of classification of percussive sounds", "Proceedings of the COST G-6 Conference on Digital Audio Effects (DAFX-00)", "section 2.2.1", "https://dafx.de/paper-archive/details/PMPmCG4vt7Eeuvn0803ULA"},
 };
 static const char *const authors_rolloff_0[] = {"Grey", "Gordon"};
 static const char *const authors_rolloff_1[] = {"Scheirer", "Slaney"};
@@ -1346,9 +1348,11 @@ static const xtract_argument_descriptor_t arguments_phase_spectrum[] = {
     {.name = "bin_spacing", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_BIN_SPACING},
 };
 
-static const char *const authors_log_0[] = {"Boeck", "Krebs", "Schedl"};
+static const char *const authors_log_0[] = {"Delboeuf"};
+static const char *const authors_log_1[] = {"Boeck", "Krebs", "Schedl"};
 static const xtract_source_t sources_log[] = {
-    {XTRACT_SOURCE_ORIGIN, 3, authors_log_0, 2012, "Evaluating the online capabilities of onset detection methods", "Proceedings of the 13th International Society for Music Information Retrieval Conference", "equation 1", "doi:10.5281/zenodo.1416036"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_log_0, 1873, "Etude psychophysique. Recherches theoriques et experimentales sur la mesure des sensations et specialement des sensations de lumiere et de fatigue", "Memoires couronnes et autres memoires publies par l'Academie royale de Belgique, collection in-8, volume 23", "page 35, equation B", "doi:10.3406/marb.1873.2218"},
+    {XTRACT_SOURCE_FORMULATION, 3, authors_log_1, 2012, "Evaluating the online capabilities of onset detection methods", "Proceedings of the 13th International Society for Music Information Retrieval Conference", "equation 1", "doi:10.5281/zenodo.1416036"},
 };
 static const xtract_argument_descriptor_t arguments_log[] = {
     {.name = "lambda", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 1},
@@ -1667,7 +1671,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "zcr",
         .title = "Zero Crossing Rate",
         .description = "Extract the zero crossing rate of a vector",
-        .source_count = 1,
+        .source_count = 2,
         .sources = sources_zcr,
         .validation_level = 3,
         .tags = 0,
@@ -3486,7 +3490,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "log",
         .title = "Logarithm",
         .description = "Extract the logarithm of each element of an input vector, compressed by a factor",
-        .source_count = 1,
+        .source_count = 2,
         .sources = sources_log,
         .validation_level = 3,
         .tags = 0,

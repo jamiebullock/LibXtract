@@ -90,7 +90,7 @@ extern "C"
      */
     int xtract_phase_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the natural logarithm of each element of a vector, compressed by a factor: ln(1 + lambda * x) (Boeck, Krebs and Schedl 2012, equation 1)
+    /** \brief Extract the natural logarithm of each element of a vector, compressed by a factor: ln(1 + lambda * x) (Delboeuf 1873, page 35, equation B; Boeck, Krebs and Schedl 2012, equation 1)
      *
      * Taken of the magnitudes of a spectrum from bin 1, it gives the logarithmic spectral flux of Boeck, Krebs and Schedl (2012, equation 7) as the sum of the rises from one frame to the next: xtract_flux() of the two results with order 1 and XTRACT_POSITIVE_SLOPE
      *

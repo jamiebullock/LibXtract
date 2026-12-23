@@ -10,11 +10,13 @@ Cao
 Chavez
 Cuadra
 Degener
+Delboeuf
 Delerue
 Dinstein
 Dobb's
 Dougall
 Durrieu
+Essigmann
 Fakotakis
 Fastl
 Fevotte
@@ -63,6 +65,7 @@ Paliwal
 Peeters
 Petrosian
 Pietikainen
+Pihl
 Pincus
 Puckette
 Rabiner
