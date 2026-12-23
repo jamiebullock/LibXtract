@@ -230,7 +230,8 @@ xtract_rolloff()
 \f[ f_r = \Delta f \, k^*, \quad k^* = \min\left(\left\{k \in \{0, \dots, N - 1\} : \sum_{j=0}^{k} P_j \ge \frac{p}{100} \sum_{j=0}^{N-1} P_j\right\} \cup \{N - 1\}\right) \f]
 
 Sources:
-- Origin: Scheirer and Slaney (1997). "Construction and evaluation of a robust multifeature speech/music discriminator". Proceedings of ICASSP 1997, volume 2, section 2. <a href="https://doi.org/10.1109/ICASSP.1997.596192">doi:10.1109/ICASSP.1997.596192</a>
+- Origin: Stulen and De Luca (1980). "Monitoring myoelectric signals". US Patent 4,213,467, column 4, the median frequency
+- Formulation: Scheirer and Slaney (1997). "Construction and evaluation of a robust multifeature speech/music discriminator". Proceedings of ICASSP 1997, volume 2, section 2. <a href="https://doi.org/10.1109/ICASSP.1997.596192">doi:10.1109/ICASSP.1997.596192</a>
 - Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 6.1.7
 
 Validation level 3, certified.
@@ -486,7 +487,8 @@ xtract_flux()
 \f[ \left(\sum_{k \in K} |X_n(k) - X_{n-1}(k)|^p\right)^{1/p}, \quad K = \text{every } k \text{, the rising } k \text{, or the falling } k \text{, as the filter selects}, \quad p = \text{the order given when it is above 0, else } 2; \text{ no result when } K \text{ is empty} \f]
 
 Sources:
-- Origin: Scheirer and Slaney (1997). "Construction and evaluation of a robust multifeature speech/music discriminator". Proceedings of ICASSP 1997, volume 2, section 2, spectral flux. <a href="https://doi.org/10.1109/ICASSP.1997.596192">doi:10.1109/ICASSP.1997.596192</a>
+- Origin: Masri (1996). "Computer modelling of sound for transformation and synthesis of musical signals". PhD thesis, University of Bristol, section 5.2.3.1, the numerator of equation 5.10, page 139
+- Formulation: Scheirer and Slaney (1997). "Construction and evaluation of a robust multifeature speech/music discriminator". Proceedings of ICASSP 1997, volume 2, section 2, spectral flux. <a href="https://doi.org/10.1109/ICASSP.1997.596192">doi:10.1109/ICASSP.1997.596192</a>
 - Formulation: Boeck, Krebs and Schedl (2012). "Evaluating the online capabilities of onset detection methods". Proceedings of the 13th International Society for Music Information Retrieval Conference, equation 3. <a href="https://doi.org/10.5281/zenodo.1416036">doi:10.5281/zenodo.1416036</a>
 
 Validation level 3, certified.

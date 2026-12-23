@@ -24,7 +24,7 @@ extern "C"
      * @{
      */
 
-    /** \brief Extract the spectral flux of two successive frames: the L-p norm of their difference. With order 1 and XTRACT_POSITIVE_SLOPE it is the spectral flux of Boeck, Krebs and Schedl (2012, equation 3), and of the results of xtract_log() their logarithmic spectral flux (equation 7)
+    /** \brief Extract the spectral flux of two successive frames: the L-p norm of their difference. Over every bin, it is with order 1 the numerator of the spectral dissimilarity of Masri (1996, equation 5.10) and with order 2 the spectral flux of Scheirer and Slaney (1997, section 2). With order 1 and XTRACT_POSITIVE_SLOPE it is the spectral flux of Boeck, Krebs and Schedl (2012, equation 3), and of the results of xtract_log() their logarithmic spectral flux (equation 7)
      *
      * \param *ctx: a pointer to a context created for at least N elements
      * \param *data: a pointer to the first element in an array of doubles comprising two successive spectral frames: the current frame in the first N/2 elements, the previous frame in the second N/2 elements. Boeck, Krebs and Schedl sum over the bins from bin 1, so each frame is the magnitudes of a spectrum from bin 1 (e.g. the first half of the array pointed to by *result from xtract_magnitude_spectrum() without its first element), or the result of xtract_log() of them

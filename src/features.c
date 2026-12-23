@@ -717,11 +717,13 @@ static const char *const authors_zcr_0[] = {"Gouyon", "Pachet", "Delerue"};
 static const xtract_source_t sources_zcr[] = {
     {XTRACT_SOURCE_ORIGIN, 3, authors_zcr_0, 2000, "On the use of zero-crossing rate for an application of classification of percussive sounds", "Proceedings of the COST G-6 Conference on Digital Audio Effects (DAFX-00)", "section 2.2.1", "https://dafx.de/paper-archive/details/PMPmCG4vt7Eeuvn0803ULA"},
 };
-static const char *const authors_rolloff_0[] = {"Scheirer", "Slaney"};
-static const char *const authors_rolloff_1[] = {"Peeters"};
+static const char *const authors_rolloff_0[] = {"Stulen", "De Luca"};
+static const char *const authors_rolloff_1[] = {"Scheirer", "Slaney"};
+static const char *const authors_rolloff_2[] = {"Peeters"};
 static const xtract_source_t sources_rolloff[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_rolloff_0, 1997, "Construction and evaluation of a robust multifeature speech/music discriminator", "Proceedings of ICASSP 1997, volume 2", "section 2", "doi:10.1109/ICASSP.1997.596192"},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_rolloff_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 6.1.7", NULL},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_rolloff_0, 1980, "Monitoring myoelectric signals", "US Patent 4,213,467", "column 4, the median frequency", NULL},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_rolloff_1, 1997, "Construction and evaluation of a robust multifeature speech/music discriminator", "Proceedings of ICASSP 1997, volume 2", "section 2", "doi:10.1109/ICASSP.1997.596192"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_rolloff_2, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 6.1.7", NULL},
 };
 static const xtract_argument_descriptor_t arguments_rolloff[] = {
     {.name = "bin_spacing", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_BIN_SPACING},
@@ -857,11 +859,13 @@ static const xtract_argument_descriptor_t arguments_lnorm[] = {
     {.name = "filter", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 2, .value_count = 3, .values = values_2, .default_value = 0, .is_whole = XTRACT_TRUE},
 };
 
-static const char *const authors_flux_0[] = {"Scheirer", "Slaney"};
-static const char *const authors_flux_1[] = {"Boeck", "Krebs", "Schedl"};
+static const char *const authors_flux_0[] = {"Masri"};
+static const char *const authors_flux_1[] = {"Scheirer", "Slaney"};
+static const char *const authors_flux_2[] = {"Boeck", "Krebs", "Schedl"};
 static const xtract_source_t sources_flux[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_flux_0, 1997, "Construction and evaluation of a robust multifeature speech/music discriminator", "Proceedings of ICASSP 1997, volume 2", "section 2, spectral flux", "doi:10.1109/ICASSP.1997.596192"},
-    {XTRACT_SOURCE_FORMULATION, 3, authors_flux_1, 2012, "Evaluating the online capabilities of onset detection methods", "Proceedings of the 13th International Society for Music Information Retrieval Conference", "equation 3", "doi:10.5281/zenodo.1416036"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_flux_0, 1996, "Computer modelling of sound for transformation and synthesis of musical signals", "PhD thesis, University of Bristol", "section 5.2.3.1, the numerator of equation 5.10, page 139", NULL},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_flux_1, 1997, "Construction and evaluation of a robust multifeature speech/music discriminator", "Proceedings of ICASSP 1997, volume 2", "section 2, spectral flux", "doi:10.1109/ICASSP.1997.596192"},
+    {XTRACT_SOURCE_FORMULATION, 3, authors_flux_2, 2012, "Evaluating the online capabilities of onset detection methods", "Proceedings of the 13th International Society for Music Information Retrieval Conference", "equation 3", "doi:10.5281/zenodo.1416036"},
 };
 static const xtract_argument_descriptor_t arguments_flux[] = {
     {.name = "order", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .default_value = 2},
@@ -1668,7 +1672,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "rolloff",
         .title = "Spectral Rolloff",
         .description = "Extract the rolloff point of a spectrum",
-        .source_count = 2,
+        .source_count = 3,
         .sources = sources_rolloff,
         .validation_level = 3,
         .tags = 0,
@@ -2059,7 +2063,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "flux",
         .title = "Spectral Flux",
         .description = "Extract the spectral flux of a spectrum",
-        .source_count = 2,
+        .source_count = 3,
         .sources = sources_flux,
         .validation_level = 3,
         .tags = 0,
