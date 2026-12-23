@@ -225,7 +225,8 @@ xtract_zcr()
 \f[ \frac{1}{N} \left|\{k \ge 1 : \operatorname{sgn} x_{n_k} \ne \operatorname{sgn} x_{n_{k-1}}\}\right|, \quad n_0 < n_1 < \dots \text{ the indices of the } x_n \text{ that are neither 0 nor NaN} \f]
 
 Sources:
-- Origin: Gouyon, Pachet and Delerue (2000). "On the use of zero-crossing rate for an application of classification of percussive sounds". Proceedings of the COST G-6 Conference on Digital Audio Effects (DAFX-00), section 2.2.1. <a href="https://dafx.de/paper-archive/details/PMPmCG4vt7Eeuvn0803ULA">https://dafx.de/paper-archive/details/PMPmCG4vt7Eeuvn0803ULA</a>
+- Origin: Chang, Pihl and Essigmann (1951). "Representations of speech sounds and some of their statistical properties". Proceedings of the IRE 39(2), page 149. <a href="https://doi.org/10.1109/JRPROC.1951.231091">doi:10.1109/JRPROC.1951.231091</a>
+- Formulation: Gouyon, Pachet and Delerue (2000). "On the use of zero-crossing rate for an application of classification of percussive sounds". Proceedings of the COST G-6 Conference on Digital Audio Effects (DAFX-00), section 2.2.1. <a href="https://dafx.de/paper-archive/details/PMPmCG4vt7Eeuvn0803ULA">https://dafx.de/paper-archive/details/PMPmCG4vt7Eeuvn0803ULA</a>
 
 Validation level 3, certified.
 
@@ -1419,7 +1420,8 @@ xtract_log()
 \f[ y_k = \ln(1 + \lambda x_k) \f]
 
 Sources:
-- Origin: Boeck, Krebs and Schedl (2012). "Evaluating the online capabilities of onset detection methods". Proceedings of the 13th International Society for Music Information Retrieval Conference, equation 1. <a href="https://doi.org/10.5281/zenodo.1416036">doi:10.5281/zenodo.1416036</a>
+- Origin: Delboeuf (1873). "Etude psychophysique. Recherches theoriques et experimentales sur la mesure des sensations et specialement des sensations de lumiere et de fatigue". Memoires couronnes et autres memoires publies par l'Academie royale de Belgique, collection in-8, volume 23, page 35, equation B. <a href="https://doi.org/10.3406/marb.1873.2218">doi:10.3406/marb.1873.2218</a>
+- Formulation: Boeck, Krebs and Schedl (2012). "Evaluating the online capabilities of onset detection methods". Proceedings of the 13th International Society for Music Information Retrieval Conference, equation 1. <a href="https://doi.org/10.5281/zenodo.1416036">doi:10.5281/zenodo.1416036</a>
 
 Validation level 3, certified.
 
