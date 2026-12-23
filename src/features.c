@@ -657,19 +657,25 @@ static const xtract_argument_descriptor_t arguments_spectral_standard_deviation[
     {.name = "variance", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ_SQUARED, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_variance},
 };
 
-static const char *const authors_spectral_skewness_0[] = {"Forrest", "Weismer", "Milenkovic", "Dougall"};
-static const char *const authors_spectral_skewness_1[] = {"Peeters"};
+static const char *const authors_spectral_skewness_0[] = {"Adams", "Aldrich", "Arora", "Rochester"};
+static const char *const authors_spectral_skewness_1[] = {"Kalman", "Johnston", "Zuech", "Kassam", "Poots"};
+static const char *const authors_spectral_skewness_2[] = {"Forrest", "Weismer", "Milenkovic", "Dougall"};
+static const char *const authors_spectral_skewness_3[] = {"Peeters"};
 static const xtract_source_t sources_spectral_skewness[] = {
-    {XTRACT_SOURCE_ORIGIN, 4, authors_spectral_skewness_0, 1988, "Statistical analysis of word-initial voiceless obstruents: preliminary data", "Journal of the Acoustical Society of America 84(1)", "page 118", NULL},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_spectral_skewness_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "sections 2.5.1 and 6.1.3", NULL},
+    {XTRACT_SOURCE_ORIGIN, 4, authors_spectral_skewness_0, 1984, "Multivariate analysis of diaphragm EMG power spectral moments", "Computers and Biomedical Research 17", "equation 1, page 165", "doi:10.1016/0010-4809(84)90029-6"},
+    {XTRACT_SOURCE_FORMULATION, 5, authors_spectral_skewness_1, 1985, "In vitro comparison of alternative methods for quantifying the severity of Doppler spectral broadening for the diagnosis of carotid arterial occlusive disease", "Ultrasound in Medicine and Biology 11(3)", "section 2.2, page 437, and the appendix, page 440", "doi:10.1016/0301-5629(85)90154-1"},
+    {XTRACT_SOURCE_FORMULATION, 4, authors_spectral_skewness_2, 1988, "Statistical analysis of word-initial voiceless obstruents: preliminary data", "Journal of the Acoustical Society of America 84(1)", "page 118", NULL},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_spectral_skewness_3, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "sections 2.5.1 and 6.1.3", NULL},
 };
 static const xtract_argument_descriptor_t arguments_spectral_skewness[] = {
     {.name = "standard_deviation", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_standard_deviation, .subject = XTRACT_SUBJECT_INPUT},
 };
 
-static const char *const authors_spectral_kurtosis_0[] = {"Forrest", "Weismer", "Milenkovic", "Dougall"};
+static const char *const authors_spectral_kurtosis_0[] = {"Kalman", "Johnston", "Zuech", "Kassam", "Poots"};
+static const char *const authors_spectral_kurtosis_1[] = {"Forrest", "Weismer", "Milenkovic", "Dougall"};
 static const xtract_source_t sources_spectral_kurtosis[] = {
-    {XTRACT_SOURCE_ORIGIN, 4, authors_spectral_kurtosis_0, 1988, "Statistical analysis of word-initial voiceless obstruents: preliminary data", "Journal of the Acoustical Society of America 84(1)", "page 118", NULL},
+    {XTRACT_SOURCE_ORIGIN, 5, authors_spectral_kurtosis_0, 1985, "In vitro comparison of alternative methods for quantifying the severity of Doppler spectral broadening for the diagnosis of carotid arterial occlusive disease", "Ultrasound in Medicine and Biology 11(3)", "section 2.2, page 437, and the appendix, page 440", "doi:10.1016/0301-5629(85)90154-1"},
+    {XTRACT_SOURCE_FORMULATION, 4, authors_spectral_kurtosis_1, 1988, "Statistical analysis of word-initial voiceless obstruents: preliminary data", "Journal of the Acoustical Society of America 84(1)", "page 118", NULL},
 };
 static const xtract_argument_descriptor_t arguments_spectral_kurtosis[] = {
     {.name = "standard_deviation", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_standard_deviation, .subject = XTRACT_SUBJECT_INPUT},
@@ -1508,7 +1514,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "spectral_skewness",
         .title = "Spectral Skewness",
         .description = "Extract the skewness of an input spectrum",
-        .source_count = 2,
+        .source_count = 4,
         .sources = sources_spectral_skewness,
         .validation_level = 3,
         .tags = 0,
@@ -1525,7 +1531,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "spectral_kurtosis",
         .title = "Spectral Kurtosis",
         .description = "Extract the kurtosis of an input spectrum",
-        .source_count = 1,
+        .source_count = 2,
         .sources = sources_spectral_kurtosis,
         .validation_level = 3,
         .tags = 0,
