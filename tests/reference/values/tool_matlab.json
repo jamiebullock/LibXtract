@@ -2,6 +2,7 @@
   "source": {
     "name": "MATLAB",
     "version": "MATLAB 26.2.0.3476561 (R2026b) Update 3, Signal Processing Toolbox 26.2, Statistics and Machine Learning Toolbox 26.2, Audio Toolbox 26.2, MATLAB Engine for Python 26.2.5, under Python 3.12.16",
+    "environment": "macOS 27.2.1 (build 26B131) on Apple M4 (arm64); MATLAB's BLAS is Apple Accelerate BLAS (ILP64) and its LAPACK is NAG Performance Components (NPC) Release 1.4.1, supporting Linear Algebra PACKage (LAPACK 3.9.1)",
     "url": "https://www.mathworks.com/products/matlab.html",
     "licence": "proprietary, MathWorks Software License Agreement",
     "how": "each expected value is the result of the call its record gives, on the stored series and arguments of the record; written by tests/reference/generate/tool_matlab.py",

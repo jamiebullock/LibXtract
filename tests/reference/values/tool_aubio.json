@@ -2,6 +2,7 @@
   "source": {
     "name": "aubio",
     "version": "aubio 0.5.0a0 at commit ad5cf975aed08cc4562dd008cf9f83b12b82ffb8, numpy 2.5.5, under Python 3.12.16",
+    "environment": "macOS 27.2.1 (build 26B131) on Apple M4 (arm64); numpy built against accelerate for BLAS and LAPACK",
     "url": "https://aubio.org",
     "licence": "GPL-3.0-or-later",
     "how": "each expected value is the result of the call its record gives, on the stored series and arguments of the record; written by tests/reference/generate/tool_aubio.py",

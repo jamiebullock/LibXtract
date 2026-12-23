@@ -43,7 +43,8 @@ def main():
         f"the code printed on pages 11 and 12, transcribed with its comments left out and its argument-default line, "
         f"which does not parse as printed, written as separate statements (SHA-256 {digest}), run under MATLAB "
         f"{session.text('version')}",
-        PAPER, "none stated; copyright 2005 Ross Maddox and Eric Larson; not in this repository", "tool_wavepitch.py")
+        PAPER, "none stated; copyright 2005 Ross Maddox and Eric Larson; not in this repository", "tool_wavepitch.py",
+        tool_matlab.libraries(session))
     call = f"wavePitch(x.', {stored.SAMPLE_RATE:g}, 0)"
     for (kind, period) in stored.tones():
         for length in stored.PITCH_LENGTHS:

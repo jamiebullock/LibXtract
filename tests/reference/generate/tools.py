@@ -20,6 +20,7 @@ from decimal import Decimal, localcontext
 from fractions import Fraction
 import pathlib
 import platform
+import subprocess
 
 import numpy as np
 
@@ -163,15 +164,50 @@ def write_periodic(name, period, length):
         file.write(json.dumps(document, indent=2) + "\n")
 
 
+def _command(*words):
+    return subprocess.run(words, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def _system():
+    if platform.system() == "Darwin":
+        return f"macOS {platform.mac_ver()[0]} (build {_command('sw_vers', '-buildVersion')})"
+    return platform.platform()
+
+
+def _processor():
+    if platform.system() == "Darwin":
+        return _command("sysctl", "-n", "machdep.cpu.brand_string")
+    if platform.system() == "Linux":
+        with open("/proc/cpuinfo", encoding="utf-8") as file:
+            for line in file:
+                if line.startswith("model name"):
+                    return line.partition(":")[2].strip()
+    return platform.processor()
+
+
+def numpy_libraries():
+    """The linear algebra libraries numpy was built against, which compute
+    its dot products and its decompositions."""
+    found = np.show_config(mode="dicts")["Build Dependencies"]
+    names = [found[kind]["name"] if found[kind]["version"] == "unknown" else f"{found[kind]['name']} {found[kind]['version']}"
+             for kind in ("blas", "lapack")]
+    if names[0] == names[1]:
+        return f"numpy built against {names[0]} for BLAS and LAPACK"
+    return f"numpy built against {names[0]} for BLAS and {names[1]} for LAPACK"
+
+
 class Values:
     """The records of one implementation, written to
-    tests/reference/values/<name>.json."""
+    tests/reference/values/<name>.json, with the environment of the run that
+    computed them: the last digits of a value depend on the processor and on
+    the linear algebra libraries."""
 
-    def __init__(self, name, title, version, url, licence, script):
+    def __init__(self, name, title, version, url, licence, script, libraries=None):
         self.name = name
         self.source = {
             "name": title,
             "version": f"{version}, under Python {platform.python_version()}",
+            "environment": f"{_system()} on {_processor()} ({platform.machine()}); {libraries or numpy_libraries()}",
             "url": url,
             "licence": licence,
             "how": f"each expected value is the result of the call its record gives, on the stored series and "

@@ -2,6 +2,7 @@
   "source": {
     "name": "hctsa",
     "version": "hctsa at commit 9865de5b7afe23d87c795b6c04e4d55f136d5877, run under MATLAB 26.2.0.3476561 (R2026b) Update 3, under Python 3.12.16",
+    "environment": "macOS 27.2.1 (build 26B131) on Apple M4 (arm64); MATLAB's BLAS is Apple Accelerate BLAS (ILP64) and its LAPACK is NAG Performance Components (NPC) Release 1.4.1, supporting Linear Algebra PACKage (LAPACK 3.9.1)",
     "url": "https://github.com/benfulcher/hctsa",
     "licence": "GPL-3.0 for the operations, CC BY-NC-SA 4.0 for the rest of hctsa",
     "how": "each expected value is the result of the call its record gives, on the stored series and arguments of the record; written by tests/reference/generate/tool_hctsa.py",

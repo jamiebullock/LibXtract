@@ -99,6 +99,13 @@ def versions(session):
             f"{version('matlabengine')}")
 
 
+def libraries(session):
+    def of(kind):
+        return " ".join(session.text(f"version('-{kind}')").split())
+
+    return f"MATLAB's BLAS is {of('blas')} and its LAPACK is {of('lapack')}"
+
+
 def time_domain(out, session, name):
     x = tools.series(name)
     session.put(x)
@@ -195,7 +202,7 @@ def spectral(out, session, name):
 def main():
     session = Matlab()
     out = tools.Values("tool_matlab", "MATLAB", versions(session), "https://www.mathworks.com/products/matlab.html",
-                       "proprietary, MathWorks Software License Agreement", "tool_matlab.py")
+                       "proprietary, MathWorks Software License Agreement", "tool_matlab.py", libraries(session))
     for name in stored.SYNTHETIC:
         time_domain(out, session, name)
         spectral(out, session, name)

@@ -53,7 +53,8 @@ def main():
             raise SystemExit(f"MATLAB runs {file}, outside {checkout}")
     out = tools.Values("tool_hctsa", "hctsa", f"hctsa at commit {commit}, run under MATLAB {session.text('version')}",
                        "https://github.com/benfulcher/hctsa",
-                       "GPL-3.0 for the operations, CC BY-NC-SA 4.0 for the rest of hctsa", "tool_hctsa.py")
+                       "GPL-3.0 for the operations, CC BY-NC-SA 4.0 for the rest of hctsa", "tool_hctsa.py",
+                       tool_matlab.libraries(session))
     for name, x in complexity.synthetic():
         session.put(x)
 

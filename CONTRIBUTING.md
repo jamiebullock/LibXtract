@@ -233,7 +233,11 @@ and commit the result.
   has one, the `licence` of the values, `how` they were obtained, and the
   validation `level` they support: 1 for an independent implementation, 2
   for a value derived from the definition or certified published data, 3 for
-  a value certified by a machine-checked proof.
+  a value certified by a machine-checked proof. A source of level 1 also
+  gives the `environment` of the run that computed its values: the operating
+  system, the processor and the linear algebra libraries. The last digits
+  of an implementation's value depend on all three, so each value is the
+  implementation's in that environment.
 - A record is one call of a `feature`. `data` names a series in
   `tests/reference/series` and is left out for a feature that takes no data.
   A series file gives the values of its `prefix`, then a `cycle` of values
@@ -290,7 +294,11 @@ The tests fail when a record is missing.
 
 The script that wrote a file of values is in
 `tests/reference/generate`. It is run by hand, and the build and the tests
-read only what it wrote. `lean_series.py` there writes the series that the
+read only what it wrote. A script that runs another implementation writes
+its whole file in one run and states the environment of that run, so every
+value in the file comes from the environment the file states. Run in
+another environment, it may write other last digits, each within the
+tolerance of its record. `lean_series.py` there writes the series that the
 records of several files of values share, each with a module of its name in
 `spec/XtractSpec/Records/Series`: the values of a seeded series come from a
 recurrence that the script states, and its name gives its length and its
