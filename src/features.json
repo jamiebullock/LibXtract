@@ -949,7 +949,7 @@
       "arguments": [
         {"name": "filterbank", "kind": "object", "built_by": ["init_mel_filterbank"]}
       ],
-      "invariance": {"level": "log"},
+      "invariance": {"level": "log", "sign": "unchanged"},
       "result": {"kind": "vector", "format": "filterbank_coeffs", "unit": "none", "length": "filter_count(filterbank)"}
     },
     {
@@ -1458,6 +1458,7 @@
       "arguments": [
         {"name": "kernel", "kind": "object", "built_by": ["init_cqt"]}
       ],
+      "invariance": {"sign": "unchanged"},
       "result": {"kind": "vector", "format": "spectral", "unit": "any", "length": "2 * band_count(kernel)"}
     },
     {
@@ -1721,6 +1722,7 @@
       "arguments": [
         {"name": "bin_spacing", "kind": "property", "property": "bin_spacing", "unit": "hertz", "min": 0}
       ],
+      "invariance": {"sign": "unchanged"},
       "result": {"kind": "vector", "format": "spectral", "unit": "any", "length": "N"}
     },
     {
@@ -1740,6 +1742,7 @@
       "arguments": [
         {"name": "bin_spacing", "kind": "property", "property": "bin_spacing", "unit": "hertz", "min": 0}
       ],
+      "invariance": {"sign": "unchanged"},
       "result": {"kind": "vector", "format": "spectral", "unit": "any_squared", "length": "N"}
     },
     {
@@ -1758,7 +1761,7 @@
       "arguments": [
         {"name": "bin_spacing", "kind": "property", "property": "bin_spacing", "unit": "hertz", "min": 0}
       ],
-      "invariance": {"level": "unstated"},
+      "invariance": {"level": "unstated", "sign": "unchanged"},
       "result": {"kind": "vector", "format": "spectral", "unit": "none", "length": "N"}
     },
     {
@@ -1825,6 +1828,7 @@
       "arguments": [
         {"name": "nyquist_coefficient", "kind": "result", "accepts": "nyquist_coefficient", "of": "source", "unit": "any"}
       ],
+      "invariance": {"sign": "negated"},
       "result": {"kind": "vector", "format": "spectral_complex", "unit": "any", "length": "N + 2"}
     },
     {

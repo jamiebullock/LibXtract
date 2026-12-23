@@ -271,6 +271,19 @@ static int meets(xttest_condition when, const xttest_call *call)
     }
 }
 
+static int takes_a_result_of_the_source(const xtract_function_descriptor_t *d)
+{
+    int i;
+
+    for (i = 0; i < d->argc; i++)
+    {
+        if (d->argv[i].kind == XTRACT_ARGUMENT_RESULT && d->argv[i].subject == XTRACT_SUBJECT_SOURCE)
+            return 1;
+    }
+
+    return 0;
+}
+
 /* Element i of the result that the effect gives from the result before the
  * change */
 static double expected_after(xttest_effect effect, const xttest_call *before, int i, double offset, int stride)
@@ -307,7 +320,7 @@ UTEST(invariance, a_result_changes_with_its_data_as_its_feature_states)
 {
     xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
     xttest_source source;
-    int f, b, c, i, checked = 0, conditional = 0;
+    int f, b, c, i, checked = 0, conditional = 0, from_the_source = 0;
 
     ASSERT_TRUE(ctx != NULL);
     source.ctx = ctx;
@@ -330,7 +343,21 @@ UTEST(invariance, a_result_changes_with_its_data_as_its_feature_states)
                 continue;
             ASSERT_TRUE_MSG(reach_from(&before, f, b, &source), d->name);
             ASSERT_TRUE_MSG(changed_data((change)c, d, &before.data, &data, &offset, &stride), d->name);
-            ASSERT_TRUE_MSG(xttest_call_prepare_given(&after, f, b, &source, &data), d->name);
+            if (c == CHANGE_SIGN && takes_a_result_of_the_source(d))
+            {
+                /* The argument is of the negated source, and the negated data
+                 * must be the data that source gives */
+                xttest_source negated = source;
+
+                negated.scale = -1.0;
+                ASSERT_TRUE_MSG(xttest_call_prepare(&after, f, b, &negated), d->name);
+                ASSERT_EQ_MSG(after.data.n, data.n, d->name);
+                for (i = 0; i < data.n; i++)
+                    ASSERT_EQ_MSG(after.data.values[i], data.values[i], d->name);
+                from_the_source++;
+            }
+            else
+                ASSERT_TRUE_MSG(xttest_call_prepare_given(&after, f, b, &source, &data), d->name);
             free(data.values);
             ASSERT_TRUE_MSG(meets(law.when, &before) && meets(law.when, &after), d->name);
             ASSERT_EQ_MSG(xttest_call_run(&before, ctx), XTRACT_SUCCESS, d->name);
@@ -348,6 +375,7 @@ UTEST(invariance, a_result_changes_with_its_data_as_its_feature_states)
     }
     ASSERT_GT(checked, 100);
     ASSERT_GT(conditional, 4);
+    ASSERT_GT(from_the_source, 0);
 
     xtract_context_delete(ctx);
 }

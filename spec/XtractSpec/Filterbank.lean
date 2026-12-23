@@ -1482,8 +1482,10 @@ transform of ones; the amplitudes of a spectrum times a level
 other than 0 times both sums of a centroid by it, and leave the centroid; a
 complex spectrum times a level other than 0 times every determinant and the
 floor by the fourth power of the level, which adds twice the logarithm of its
-magnitude to the entropy of each filter that passes a bin. They hold for any
-gains, and all but the energies and the centroids for data that has a result.
+magnitude to the entropy of each filter that passes a bin; and the negated
+complex spectrum has every determinant of the spectrum, and so its entropies.
+They hold for any gains, and the laws of the level of the log energies, the
+cepstrum and the entropies for data that has a result.
 -/
 
 /-- `level`: unit. -/
@@ -1655,6 +1657,23 @@ theorem bandEntropies_level (gains : List (List ℝ)) (xs : List ℝ) {level : �
     push_cast
     ring
 
+theorem determinant_neg (g : List ℝ) (ps : List (ℝ × ℝ)) :
+    determinant g (ps.map (Prod.map (-·) (-·))) = determinant g ps := by
+  have negated : (fun x : ℝ => -x) = fun x => -1 * x := by
+    funext x
+    ring
+  rw [negated, determinant_scale]
+  norm_num
+
+/-- `sign`: unchanged. -/
+theorem bandEntropies_neg (gains : List (List ℝ)) (xs : List ℝ) :
+    bandEntropies gains (xs.map (-·)) = bandEntropies gains xs := by
+  have each : ∀ g, determinant g (bins (xs.map (-·))) = determinant g (bins xs) := by
+    intro g
+    rw [bins_map, determinant_neg]
+  unfold bandEntropies largestDeterminant
+  simp only [each]
+
 /-- `level`: log. -/
 theorem filterbankEntropies_level (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count : ℕ) (xs : List ℝ)
     {level : ℝ} (h : level ≠ 0)
@@ -1663,6 +1682,13 @@ theorem filterbankEntropies_level (size : ℕ) (rate : ℝ) (style : ℕ) (low h
       List.zipWith (fun e g => if passed g = 0 then e else e + 2 * Real.log |level|)
         (filterbankEntropies size rate style low high count xs) (melFilterbank size rate style low high count) :=
   bandEntropies_level _ _ h result
+
+/-- `sign`: unchanged. -/
+theorem filterbankEntropies_neg (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count : ℕ)
+    (xs : List ℝ) :
+    filterbankEntropies size rate style low high count (xs.map (-·)) =
+      filterbankEntropies size rate style low high count xs :=
+  bandEntropies_neg _ _
 
 /-!
 ## Records at a level

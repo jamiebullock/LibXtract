@@ -166,7 +166,10 @@ enumeration:
   is a law of the definition: it holds for finite data that the feature gives
   a result for, at every setting the feature accepts, with each argument that
   is a result or a property of the data taken of the changed data, and for
-  `level` each setting in the unit of the data grown with it. The library
+  `level` each setting in the unit of the data grown with it. An argument
+  that is a result of the source is taken of the source of the changed data:
+  the source negated for `sign`, the source at the level for `level`, and
+  the source as it was for `order`. The library
   follows a law to rounding, and a result that counts or compares can differ
   where rounding moves a value across the comparison. A law that holds only
   under a condition is written `{"effect": "unchanged", "when":
