@@ -617,20 +617,20 @@ static const xtract_argument_descriptor_t arguments_standard_deviation[] = {
     {.name = "variance", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY_SQUARED, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_variance},
 };
 
-static const char *const authors_skewness_0[] = {"Pearson"};
+static const char *const authors_skewness_0[] = {"Thiele"};
 static const char *const authors_skewness_1[] = {"Joanes", "Gill"};
 static const xtract_source_t sources_skewness[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_skewness_0, 1895, "Contributions to the mathematical theory of evolution. II. Skew variation in homogeneous material", "Philosophical Transactions of the Royal Society of London, Series A 186", "page 348, beta 1", "doi:10.1098/rsta.1895.0010"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_skewness_0, 1889, "Forelaesninger over almindelig Iagttagelseslaere: Sandsynlighedsregning og mindste Kvadraters Methode", "C. A. Reitzel, Copenhagen", "pages 21 and 22, the third half-invariant, standardised", "https://archive.org/details/forlaesingerove00thiegoog"},
     {XTRACT_SOURCE_FORMULATION, 2, authors_skewness_1, 1998, "Comparing measures of sample skewness and kurtosis", "Journal of the Royal Statistical Society: Series D (The Statistician) 47(1)", "section 2, page 184, b1", "doi:10.1111/1467-9884.00122"},
 };
 static const xtract_argument_descriptor_t arguments_skewness[] = {
     {.name = "standard_deviation", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_standard_deviation, .subject = XTRACT_SUBJECT_INPUT},
 };
 
-static const char *const authors_kurtosis_0[] = {"Pearson"};
+static const char *const authors_kurtosis_0[] = {"Thiele"};
 static const char *const authors_kurtosis_1[] = {"Joanes", "Gill"};
 static const xtract_source_t sources_kurtosis[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_kurtosis_0, 1905, "Das Fehlergesetz und seine Verallgemeinerungen durch Fechner und Pearson. A rejoinder", "Biometrika 4(1-2)", "pages 173 and 174, beta 2", "doi:10.1093/biomet/4.1-2.169"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_kurtosis_0, 1889, "Forelaesninger over almindelig Iagttagelseslaere: Sandsynlighedsregning og mindste Kvadraters Methode", "C. A. Reitzel, Copenhagen", "pages 21 and 22, the fourth half-invariant, standardised", "https://archive.org/details/forlaesingerove00thiegoog"},
     {XTRACT_SOURCE_FORMULATION, 2, authors_kurtosis_1, 1998, "Comparing measures of sample skewness and kurtosis", "Journal of the Royal Statistical Society: Series D (The Statistician) 47(1)", "section 2, page 185, b2", "doi:10.1111/1467-9884.00122"},
 };
 static const xtract_argument_descriptor_t arguments_kurtosis[] = {
@@ -1082,9 +1082,11 @@ static const char *const authors_hjorth_complexity_0[] = {"Hjorth"};
 static const xtract_source_t sources_hjorth_complexity[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_hjorth_complexity_0, 1970, "EEG analysis based on time domain properties", "Electroencephalography and Clinical Neurophysiology 29(3)", "table I and p. 308", "doi:10.1016/0013-4694(70)90143-4"},
 };
-static const char *const authors_time_reversal_asymmetry_0[] = {"Ramsey", "Rothman"};
+static const char *const authors_time_reversal_asymmetry_0[] = {"Pomeau"};
+static const char *const authors_time_reversal_asymmetry_1[] = {"Ramsey", "Rothman"};
 static const xtract_source_t sources_time_reversal_asymmetry[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_time_reversal_asymmetry_0, 1996, "Time irreversibility and business cycle asymmetry", "Journal of Money, Credit and Banking 28(1)", "equation 5, and equations 8 and 9 for the estimator", "doi:10.2307/2077963"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_time_reversal_asymmetry_0, 1982, "Symetrie des fluctuations dans le renversement du temps", "Journal de Physique 43(6)", "section 5, page 865", "doi:10.1051/jphys:01982004306085900"},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_time_reversal_asymmetry_1, 1996, "Time irreversibility and business cycle asymmetry", "Journal of Money, Credit and Banking 28(1)", "equation 5, and equations 8 and 9 for the estimator", "doi:10.2307/2077963"},
 };
 static const xtract_argument_descriptor_t arguments_time_reversal_asymmetry[] = {
     {.name = "lag", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .default_value = 1, .is_whole = XTRACT_TRUE},
@@ -2693,7 +2695,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "time_reversal_asymmetry",
         .title = "Time Reversal Asymmetry",
         .description = "Extract the time reversal asymmetry statistic of an input vector",
-        .source_count = 1,
+        .source_count = 2,
         .sources = sources_time_reversal_asymmetry,
         .validation_level = 3,
         .tags = 0,
