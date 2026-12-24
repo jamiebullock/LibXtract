@@ -129,7 +129,7 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         int introduced;
         const char *formulated_by;
         int formulated;
-    } measures[24] = {
+    } measures[25] = {
         {XTRACT_CREST, 2, "Herre", 2001, "Peeters", 2004},
         {XTRACT_NOISINESS, 2, "Serra", 1998, "Peeters", 2004},
         {XTRACT_SPECTRAL_INHARMONICITY, 2, "Serra", 1998, "Peeters", 2004},
@@ -154,10 +154,11 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         {XTRACT_GRID_CENTRAL_MOMENTS, 2, "Sheppard", 1899, "Pearson", 1905},
         {XTRACT_HU_MOMENTS, 2, "Hu", 1961, "Hu", 1962},
         {XTRACT_COOCCURRENCE_MATRIX, 2, "Rosenfeld", 1969, "Haralick", 1971},
+        {XTRACT_LOCAL_BINARY_PATTERNS, 2, "Ojala", 1994, "Ojala", 2000},
     };
     int i;
 
-    for (i = 0; i < 24; i++)
+    for (i = 0; i < 25; i++)
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(measures[i].feature);
         ASSERT_EQ_MSG(d->source_count, measures[i].source_count, d->name);
@@ -949,7 +950,7 @@ UTEST(descriptors, appended_features_are_fully_described)
     CHECK_REL(xtract_descriptor(XTRACT_INVERSE_DIFFERENCE_MOMENT)->result.scalar.max, 1.0, EPSILON);
 
     ASSERT_STREQ(xtract_descriptor(XTRACT_LOCAL_BINARY_PATTERNS)->name, "local_binary_patterns");
-    ASSERT_EQ(xtract_descriptor(XTRACT_LOCAL_BINARY_PATTERNS)->sources[0].year, 2002);
+    ASSERT_EQ(xtract_descriptor(XTRACT_LOCAL_BINARY_PATTERNS)->sources[0].year, 1994);
     ASSERT_EQ(xtract_descriptor(XTRACT_LOCAL_BINARY_PATTERNS)->argc, 1);
     ASSERT_EQ(xtract_descriptor(XTRACT_LOCAL_BINARY_PATTERNS)->argv[0].type, XTRACT_INT);
     CHECK_REL(xtract_descriptor(XTRACT_LOCAL_BINARY_PATTERNS)->argv[0].min, 1.0, EPSILON);

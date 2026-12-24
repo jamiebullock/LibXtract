@@ -120,7 +120,7 @@ extern "C"
      */
     int xtract_inverse_difference_moment(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the histogram of the rotation-invariant uniform local binary patterns of a grid: how its elements compare with the eight around them (Ojala 2002)
+    /** \brief Extract the histogram of the rotation-invariant uniform local binary patterns of a grid: how its elements compare with the eight around them (Ojala 2000)
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles comprising the rows of a grid, one after another: the element in column x of row y at index y * width + x
