@@ -1258,7 +1258,7 @@ xtract_normalised_moments()
 \f[ \nu_{pq} = \frac{\mu_{pq}}{\mu_{00}^{1 + (p+q)/2}}, \quad (p, q) \in \{(2,0), (1,1), (0,2), (3,0), (2,1), (1,2), (0,3)\}; \text{ no result when } \mu_{00} \le 0 \f]
 
 Sources:
-- Origin: Hu (1962). "Visual pattern recognition by moment invariants". IRE Transactions on Information Theory 8(2), equation 31. <a href="https://doi.org/10.1109/TIT.1962.1057692">doi:10.1109/TIT.1962.1057692</a>
+- Origin: Hu (1961). "Pattern recognition by moment invariants". Proceedings of the IRE 49(9), equation 6, page 1428. <a href="https://www.worldradiohistory.com/Archive-IRE/60s/IRE-Proceedings-1961-09.pdf">https://www.worldradiohistory.com/Archive-IRE/60s/IRE-Proceedings-1961-09.pdf</a>
 
 Validation level 3, certified.
 
@@ -1269,7 +1269,8 @@ xtract_hu_moments()
 \f[ \phi_1 = \nu_{20} + \nu_{02}, \; \phi_2 = (\nu_{20} - \nu_{02})^2 + 4 \nu_{11}^2, \; \phi_3 = (\nu_{30} - 3\nu_{12})^2 + (3\nu_{21} - \nu_{03})^2, \; \phi_4 = (\nu_{30} + \nu_{12})^2 + (\nu_{21} + \nu_{03})^2, \; \phi_5 = (\nu_{30} - 3\nu_{12})(\nu_{30} + \nu_{12})[(\nu_{30} + \nu_{12})^2 - 3(\nu_{21} + \nu_{03})^2] + (3\nu_{21} - \nu_{03})(\nu_{21} + \nu_{03})[3(\nu_{30} + \nu_{12})^2 - (\nu_{21} + \nu_{03})^2], \; \phi_6 = (\nu_{20} - \nu_{02})[(\nu_{30} + \nu_{12})^2 - (\nu_{21} + \nu_{03})^2] + 4\nu_{11}(\nu_{30} + \nu_{12})(\nu_{21} + \nu_{03}), \; \phi_7 = (3\nu_{21} - \nu_{03})(\nu_{30} + \nu_{12})[(\nu_{30} + \nu_{12})^2 - 3(\nu_{21} + \nu_{03})^2] - (\nu_{30} - 3\nu_{12})(\nu_{21} + \nu_{03})[3(\nu_{30} + \nu_{12})^2 - (\nu_{21} + \nu_{03})^2] \f]
 
 Sources:
-- Origin: Hu (1962). "Visual pattern recognition by moment invariants". IRE Transactions on Information Theory 8(2), equations 61 and 62. <a href="https://doi.org/10.1109/TIT.1962.1057692">doi:10.1109/TIT.1962.1057692</a>
+- Origin: Hu (1961). "Pattern recognition by moment invariants". Proceedings of the IRE 49(9), equations 9 and 11, page 1428, the first six. <a href="https://www.worldradiohistory.com/Archive-IRE/60s/IRE-Proceedings-1961-09.pdf">https://www.worldradiohistory.com/Archive-IRE/60s/IRE-Proceedings-1961-09.pdf</a>
+- Formulation: Hu (1962). "Visual pattern recognition by moment invariants". IRE Transactions on Information Theory 8(2), equations 61 and 62. <a href="https://doi.org/10.1109/TIT.1962.1057692">doi:10.1109/TIT.1962.1057692</a>
 
 Validation level 3, certified.
 
@@ -1300,7 +1301,8 @@ xtract_cooccurrence_matrix()
 \f[ P_{ij} = \frac{\#\{(y,x) : g_{y,x} = i, \, g_{y+\Delta r, x+\Delta c} = j\} + s \, \#\{(y,x) : g_{y,x} = j, \, g_{y+\Delta r, x+\Delta c} = i\}}{(1 + s)(W - |\Delta c|)(H - |\Delta r|)}, \quad s \in \{0, 1\}, \; i, j = 0, \dots, L-1; \text{ no result when } |\Delta c| \ge W \text{ or } |\Delta r| \ge H \f]
 
 Sources:
-- Origin: Haralick (1971). "On a texture-context feature extraction algorithm for remotely sensed imagery". 1971 IEEE Conference on Decision and Control, page 651 and figure 3. <a href="https://doi.org/10.1109/CDC.1971.271084">doi:10.1109/CDC.1971.271084</a>
+- Origin: Rosenfeld, Huang and Schneider (1969). "An application of cluster detection to text and picture processing". IEEE Transactions on Information Theory 15(6), section III-E, page 679. <a href="https://doi.org/10.1109/TIT.1969.1054378">doi:10.1109/TIT.1969.1054378</a>
+- Formulation: Haralick (1971). "On a texture-context feature extraction algorithm for remotely sensed imagery". 1971 IEEE Conference on Decision and Control, page 651 and figure 3. <a href="https://doi.org/10.1109/CDC.1971.271084">doi:10.1109/CDC.1971.271084</a>
 
 Validation level 3, certified.
 

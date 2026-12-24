@@ -113,10 +113,10 @@ UTEST(descriptors, a_feature_the_library_defines_has_no_source)
 
     ASSERT_EQ(mean->source_count, 0);
     ASSERT_TRUE(mean->sources == NULL);
-    ASSERT_EQ(hu->source_count, 1);
+    ASSERT_EQ(hu->source_count, 2);
     ASSERT_EQ(hu->sources[0].role, XTRACT_SOURCE_ORIGIN);
     ASSERT_STREQ(hu->sources[0].authors[0], "Hu");
-    ASSERT_EQ(hu->sources[0].year, 1962);
+    ASSERT_EQ(hu->sources[0].year, 1961);
 }
 
 UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
@@ -129,7 +129,7 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         int introduced;
         const char *formulated_by;
         int formulated;
-    } measures[22] = {
+    } measures[24] = {
         {XTRACT_CREST, 2, "Herre", 2001, "Peeters", 2004},
         {XTRACT_NOISINESS, 2, "Serra", 1998, "Peeters", 2004},
         {XTRACT_SPECTRAL_INHARMONICITY, 2, "Serra", 1998, "Peeters", 2004},
@@ -152,10 +152,12 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         {XTRACT_EWMA_AVERAGE, 2, "Brown", 1956, "Finch", 2009},
         {XTRACT_EWMA_VARIANCE, 2, "Brown", 1956, "Finch", 2009},
         {XTRACT_GRID_CENTRAL_MOMENTS, 2, "Sheppard", 1899, "Pearson", 1905},
+        {XTRACT_HU_MOMENTS, 2, "Hu", 1961, "Hu", 1962},
+        {XTRACT_COOCCURRENCE_MATRIX, 2, "Rosenfeld", 1969, "Haralick", 1971},
     };
     int i;
 
-    for (i = 0; i < 22; i++)
+    for (i = 0; i < 24; i++)
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(measures[i].feature);
         ASSERT_EQ_MSG(d->source_count, measures[i].source_count, d->name);
@@ -181,7 +183,7 @@ UTEST(descriptors, a_measure_computed_by_the_formula_of_its_origin_names_one_wor
         {XTRACT_TONALITY, "Johnston", 1988},
         {XTRACT_LPCC, "Atal", 1974},
         {XTRACT_GRID_MOMENTS, "Pearson", 1905},
-        {XTRACT_COOCCURRENCE_MATRIX, "Haralick", 1971},
+        {XTRACT_NORMALISED_MOMENTS, "Hu", 1961},
         {XTRACT_COOCCURRENCE_CONTRAST, "Haralick", 1971},
         {XTRACT_COOCCURRENCE_CORRELATION, "Haralick", 1971},
         {XTRACT_ANGULAR_SECOND_MOMENT, "Haralick", 1971},
@@ -868,7 +870,7 @@ UTEST(descriptors, appended_features_are_fully_described)
     ASSERT_EQ(xtract_descriptor(XTRACT_NORMALISED_MOMENTS)->result.vector.unit, XTRACT_UNIT_NONE);
 
     ASSERT_STREQ(xtract_descriptor(XTRACT_HU_MOMENTS)->name, "hu_moments");
-    ASSERT_EQ(xtract_descriptor(XTRACT_HU_MOMENTS)->sources[0].year, 1962);
+    ASSERT_EQ(xtract_descriptor(XTRACT_HU_MOMENTS)->sources[0].year, 1961);
     ASSERT_EQ(xtract_descriptor(XTRACT_HU_MOMENTS)->argc, 0);
     ASSERT_EQ(xtract_descriptor(XTRACT_HU_MOMENTS)->data.format, XTRACT_NORMALISED_MOMENT_COEFFS);
     ASSERT_EQ(xtract_descriptor(XTRACT_HU_MOMENTS)->data.unit, XTRACT_UNIT_NONE);
@@ -904,7 +906,7 @@ UTEST(descriptors, appended_features_are_fully_described)
     ASSERT_EQ(xtract_descriptor(XTRACT_HISTOGRAM)->result.vector.unit, XTRACT_UNIT_NONE);
 
     ASSERT_STREQ(xtract_descriptor(XTRACT_COOCCURRENCE_MATRIX)->name, "cooccurrence_matrix");
-    ASSERT_EQ(xtract_descriptor(XTRACT_COOCCURRENCE_MATRIX)->sources[0].year, 1971);
+    ASSERT_EQ(xtract_descriptor(XTRACT_COOCCURRENCE_MATRIX)->sources[0].year, 1969);
     ASSERT_EQ(xtract_descriptor(XTRACT_COOCCURRENCE_MATRIX)->argc, 5);
     ASSERT_EQ(xtract_descriptor(XTRACT_COOCCURRENCE_MATRIX)->argv[0].type, XTRACT_INT);
     CHECK_REL(xtract_descriptor(XTRACT_COOCCURRENCE_MATRIX)->argv[0].min, 1.0, EPSILON);

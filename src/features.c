@@ -1272,11 +1272,13 @@ static const xtract_argument_descriptor_t arguments_grid_central_moments[] = {
 
 static const char *const authors_normalised_moments_0[] = {"Hu"};
 static const xtract_source_t sources_normalised_moments[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_normalised_moments_0, 1962, "Visual pattern recognition by moment invariants", "IRE Transactions on Information Theory 8(2)", "equation 31", "doi:10.1109/TIT.1962.1057692"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_normalised_moments_0, 1961, "Pattern recognition by moment invariants", "Proceedings of the IRE 49(9)", "equation 6, page 1428", "https://www.worldradiohistory.com/Archive-IRE/60s/IRE-Proceedings-1961-09.pdf"},
 };
 static const char *const authors_hu_moments_0[] = {"Hu"};
+static const char *const authors_hu_moments_1[] = {"Hu"};
 static const xtract_source_t sources_hu_moments[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_hu_moments_0, 1962, "Visual pattern recognition by moment invariants", "IRE Transactions on Information Theory 8(2)", "equations 61 and 62", "doi:10.1109/TIT.1962.1057692"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_hu_moments_0, 1961, "Pattern recognition by moment invariants", "Proceedings of the IRE 49(9)", "equations 9 and 11, page 1428, the first six", "https://www.worldradiohistory.com/Archive-IRE/60s/IRE-Proceedings-1961-09.pdf"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_hu_moments_1, 1962, "Visual pattern recognition by moment invariants", "IRE Transactions on Information Theory 8(2)", "equations 61 and 62", "doi:10.1109/TIT.1962.1057692"},
 };
 static const xtract_argument_descriptor_t arguments_quantise[] = {
     {.name = "lower", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_lowest_value, .subject = XTRACT_SUBJECT_INPUT},
@@ -1288,9 +1290,11 @@ static const xtract_argument_descriptor_t arguments_histogram[] = {
     {.name = "levels", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_LEVELS},
 };
 
-static const char *const authors_cooccurrence_matrix_0[] = {"Haralick"};
+static const char *const authors_cooccurrence_matrix_0[] = {"Rosenfeld", "Huang", "Schneider"};
+static const char *const authors_cooccurrence_matrix_1[] = {"Haralick"};
 static const xtract_source_t sources_cooccurrence_matrix[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_cooccurrence_matrix_0, 1971, "On a texture-context feature extraction algorithm for remotely sensed imagery", "1971 IEEE Conference on Decision and Control", "page 651 and figure 3", "doi:10.1109/CDC.1971.271084"},
+    {XTRACT_SOURCE_ORIGIN, 3, authors_cooccurrence_matrix_0, 1969, "An application of cluster detection to text and picture processing", "IEEE Transactions on Information Theory 15(6)", "section III-E, page 679", "doi:10.1109/TIT.1969.1054378"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_cooccurrence_matrix_1, 1971, "On a texture-context feature extraction algorithm for remotely sensed imagery", "1971 IEEE Conference on Decision and Control", "page 651 and figure 3", "doi:10.1109/CDC.1971.271084"},
 };
 static const xtract_argument_descriptor_t arguments_cooccurrence_matrix[] = {
     {.name = "width", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_WIDTH},
@@ -3248,7 +3252,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "hu_moments",
         .title = "Hu Moments",
         .description = "Extract the seven Hu moments of a grid from its normalised moments",
-        .source_count = 1,
+        .source_count = 2,
         .sources = sources_hu_moments,
         .validation_level = 3,
         .tags = 0,
@@ -3299,7 +3303,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "cooccurrence_matrix",
         .title = "Co-occurrence Matrix",
         .description = "Extract the co-occurrence matrix of the levels of a grid at an offset",
-        .source_count = 1,
+        .source_count = 2,
         .sources = sources_cooccurrence_matrix,
         .validation_level = 3,
         .tags = 0,
