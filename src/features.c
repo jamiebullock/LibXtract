@@ -1320,9 +1320,11 @@ static const char *const authors_inverse_difference_moment_0[] = {"Haralick"};
 static const xtract_source_t sources_inverse_difference_moment[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_inverse_difference_moment_0, 1971, "On a texture-context feature extraction algorithm for remotely sensed imagery", "1971 IEEE Conference on Decision and Control", "page 652, the angular second moment inverse difference", "doi:10.1109/CDC.1971.271084"},
 };
-static const char *const authors_local_binary_patterns_0[] = {"Ojala", "Pietikainen", "Maenpaa"};
+static const char *const authors_local_binary_patterns_0[] = {"Ojala", "Pietikainen", "Harwood"};
+static const char *const authors_local_binary_patterns_1[] = {"Ojala", "Pietikainen", "Maenpaa"};
 static const xtract_source_t sources_local_binary_patterns[] = {
-    {XTRACT_SOURCE_ORIGIN, 3, authors_local_binary_patterns_0, 2002, "Multiresolution gray-scale and rotation invariant texture classification with local binary patterns", "IEEE Transactions on Pattern Analysis and Machine Intelligence 24(7)", "equations 6, 9 and 10, P = 8, R = 1", "doi:10.1109/TPAMI.2002.1017623"},
+    {XTRACT_SOURCE_ORIGIN, 3, authors_local_binary_patterns_0, 1994, "Performance evaluation of texture measures with classification based on Kullback discrimination of distributions", "Proceedings of the 12th International Conference on Pattern Recognition 1", "pages 582 and 583, figure 1", "doi:10.1109/ICPR.1994.576366"},
+    {XTRACT_SOURCE_FORMULATION, 3, authors_local_binary_patterns_1, 2000, "Gray scale and rotation invariant texture classification with local binary patterns", "European Conference on Computer Vision 2000, Lecture Notes in Computer Science 1842", "equations 6 and 9, pages 407 to 409", "doi:10.1007/3-540-45054-8_27"},
 };
 static const xtract_argument_descriptor_t arguments_local_binary_patterns[] = {
     {.name = "width", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_WIDTH},
@@ -3388,7 +3390,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "local_binary_patterns",
         .title = "Local Binary Patterns",
         .description = "Extract the histogram of the rotation-invariant uniform local binary patterns of a grid",
-        .source_count = 1,
+        .source_count = 2,
         .sources = sources_local_binary_patterns,
         .validation_level = 3,
         .tags = 0,
