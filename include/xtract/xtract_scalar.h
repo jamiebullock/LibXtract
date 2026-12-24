@@ -157,7 +157,7 @@ extern "C"
      */
     int xtract_irregularity_j(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Calculate the first tristimulus of the harmonics of a sound: the first harmonic's the share of the sum of the coefficients of all the harmonics. Peeters (2004, section 7.1.6) formulates it on the coefficients; Pollard and Jansson (1982) define the tristimulus on the loudness of groups of partials
+    /** \brief Calculate the first tristimulus of the harmonics of a sound: the first harmonic's share of the sum of the coefficients of all the harmonics. Jensen (1999, section 7.2.3) formulates it on the coefficients; Pollard and Jansson (1982) define the tristimulus on the loudness of groups of partials
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles of which the first half holds the coefficients of the harmonics of a sound and the second half their frequencies (e.g. *result from xtract_harmonic_spectrum()). An element whose frequency is below 0 is empty and is passed over, and the elements that are not empty are the harmonics in order of harmonic number, the fundamental first
@@ -167,7 +167,7 @@ extern "C"
      */
     int xtract_tristimulus_1(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Calculate the second tristimulus of the harmonics of a sound: the second, third and fourth harmonics' the share of the sum of the coefficients of all the harmonics. Peeters (2004, section 7.1.6) formulates it on the coefficients; Pollard and Jansson (1982) define the tristimulus on the loudness of groups of partials
+    /** \brief Calculate the second tristimulus of the harmonics of a sound: the second, third and fourth harmonics' share of the sum of the coefficients of all the harmonics. Jensen (1999, section 7.2.3) formulates it on the coefficients; Pollard and Jansson (1982) define the tristimulus on the loudness of groups of partials
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles of which the first half holds the coefficients of the harmonics of a sound and the second half their frequencies (e.g. *result from xtract_harmonic_spectrum()). An element whose frequency is below 0 is empty and is passed over, and the elements that are not empty are the harmonics in order of harmonic number, the fundamental first
@@ -177,7 +177,7 @@ extern "C"
      */
     int xtract_tristimulus_2(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Calculate the third tristimulus of the harmonics of a sound: the fifth and higher harmonics' the share of the sum of the coefficients of all the harmonics. Peeters (2004, section 7.1.6) formulates it on the coefficients; Pollard and Jansson (1982) define the tristimulus on the loudness of groups of partials
+    /** \brief Calculate the third tristimulus of the harmonics of a sound: the fifth and higher harmonics' share of the sum of the coefficients of all the harmonics. Jensen (1999, section 7.2.3) formulates it on the coefficients; Pollard and Jansson (1982) define the tristimulus on the loudness of groups of partials
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles of which the first half holds the coefficients of the harmonics of a sound and the second half their frequencies (e.g. *result from xtract_harmonic_spectrum()). An element whose frequency is below 0 is empty and is passed over, and the elements that are not empty are the harmonics in order of harmonic number, the fundamental first
@@ -530,7 +530,7 @@ extern "C"
      */
     int xtract_spectral_entropy(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the Petrosian fractal dimension of an input vector, from the number of sign changes in its first difference, where a difference of 0 counts as positive (Petrosian's binary sequence (c))
+    /** \brief Extract the Petrosian fractal dimension of an input vector, from the number of sign changes in its first difference, where a difference of 0 counts as positive (Katz 1988, page 150, equation 6; Petrosian 1995, page 214, binary sequence (c))
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles

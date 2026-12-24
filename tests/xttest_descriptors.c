@@ -129,7 +129,7 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         int introduced;
         const char *formulated_by;
         int formulated;
-    } measures[25] = {
+    } measures[29] = {
         {XTRACT_CREST, 2, "Herre", 2001, "Peeters", 2004},
         {XTRACT_NOISINESS, 2, "Serra", 1998, "Peeters", 2004},
         {XTRACT_SPECTRAL_INHARMONICITY, 2, "Serra", 1998, "Peeters", 2004},
@@ -155,10 +155,14 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         {XTRACT_HU_MOMENTS, 2, "Hu", 1961, "Hu", 1962},
         {XTRACT_COOCCURRENCE_MATRIX, 2, "Rosenfeld", 1969, "Haralick", 1971},
         {XTRACT_LOCAL_BINARY_PATTERNS, 2, "Ojala", 1994, "Ojala", 2000},
+        {XTRACT_TRISTIMULUS_1, 2, "Pollard", 1982, "Jensen", 1999},
+        {XTRACT_TRISTIMULUS_2, 2, "Pollard", 1982, "Jensen", 1999},
+        {XTRACT_TRISTIMULUS_3, 2, "Pollard", 1982, "Jensen", 1999},
+        {XTRACT_PETROSIAN_FRACTAL_DIMENSION, 2, "Katz", 1988, "Petrosian", 1995},
     };
     int i;
 
-    for (i = 0; i < 25; i++)
+    for (i = 0; i < 29; i++)
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(measures[i].feature);
         ASSERT_EQ_MSG(d->source_count, measures[i].source_count, d->name);
@@ -178,7 +182,7 @@ UTEST(descriptors, a_measure_computed_by_the_formula_of_its_origin_names_one_wor
         int feature;
         const char *introduced_by;
         int introduced;
-    } measures[10] = {
+    } measures[11] = {
         {XTRACT_FLATNESS, "Makhoul", 1972},
         {XTRACT_FLATNESS_DB, "Makhoul", 1972},
         {XTRACT_TONALITY, "Johnston", 1988},
@@ -189,10 +193,11 @@ UTEST(descriptors, a_measure_computed_by_the_formula_of_its_origin_names_one_wor
         {XTRACT_COOCCURRENCE_CORRELATION, "Haralick", 1971},
         {XTRACT_ANGULAR_SECOND_MOMENT, "Haralick", 1971},
         {XTRACT_INVERSE_DIFFERENCE_MOMENT, "Haralick", 1971},
+        {XTRACT_APPROXIMATE_ENTROPY, "Pincus", 1991},
     };
     int i;
 
-    for (i = 0; i < 10; i++)
+    for (i = 0; i < 11; i++)
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(measures[i].feature);
         ASSERT_EQ_MSG(d->source_count, 1, d->name);
