@@ -552,8 +552,8 @@ UTEST(vector, lpcc_shorter_than_the_order_stops_at_the_requested_length)
 
 UTEST(vector, lpc_and_lpcc_give_the_same_result_whatever_the_result_array_held)
 {
-    /* The Levinson-Durbin recursion and the cepstral recursion of Rabiner
-     * and Juang, worked in exact fractions */
+    /* The Levinson-Durbin recursion and the cepstral recursion of Atal,
+     * worked in exact fractions */
     const double autocorrelation[4] = {1.0, 0.5, 0.2, 0.1};
     const double lpc[6] = {-1.0 / 2, 1.0 / 15, -1.0 / 28, -15.0 / 28, 3.0 / 35, -1.0 / 28};
     const double coefficients[4] = {1.0, 0.5, -0.25, 0.125};

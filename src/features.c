@@ -951,17 +951,15 @@ static const xtract_argument_descriptor_t arguments_harmonic_spectrum[] = {
     {.name = "threshold", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .default_value = 0.10000000000000001},
 };
 
-static const char *const authors_lpc_0[] = {"Atal", "Hanauer"};
-static const char *const authors_lpc_1[] = {"Makhoul"};
+static const char *const authors_lpc_0[] = {"Yule"};
+static const char *const authors_lpc_1[] = {"Levinson"};
 static const xtract_source_t sources_lpc[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_lpc_0, 1971, "Speech analysis and synthesis by linear prediction of the speech wave", "Journal of the Acoustical Society of America 50(2B)", "appendix E, equations E8 to E10, with the opposite sign", "doi:10.1121/1.1912679"},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_lpc_1, 1975, "Linear prediction: a tutorial review", "Proceedings of the IEEE 63(4)", "equations 12 and 38a to 38e", "doi:10.1109/PROC.1975.9792"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_lpc_0, 1927, "On a method of investigating periodicities in disturbed series, with special reference to Wolfer's sunspot numbers", "Philosophical Transactions of the Royal Society of London, Series A 226", "equation 33, page 282, for two coefficients, with the opposite sign", "doi:10.1098/rsta.1927.0007"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_lpc_1, 1946, "The Wiener RMS (root mean square) error criterion in filter design and prediction", "Journal of Mathematics and Physics 25", "equations 17 and 18, page 268, in the reverse order and with the opposite sign", "doi:10.1002/sapm1946251261"},
 };
 static const char *const authors_lpcc_0[] = {"Atal"};
-static const char *const authors_lpcc_1[] = {"Rabiner", "Juang"};
 static const xtract_source_t sources_lpcc[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_lpcc_0, 1974, "Effectiveness of linear prediction characteristics of the speech wave for automatic speaker identification and verification", "Journal of the Acoustical Society of America 55(6)", "equation 15, in the opposite sign", "doi:10.1121/1.1914702"},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_lpcc_1, 1993, "Fundamentals of speech recognition", "PTR Prentice Hall", "equation 4.19, p. 163, and equation 3.83c, p. 115", NULL},
 };
 static const xtract_argument_descriptor_t arguments_lpcc[] = {
     {.name = "order", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .default_value = 12, .is_whole = XTRACT_TRUE},
@@ -1242,10 +1240,10 @@ static const char *const authors_principal_variances_0[] = {"Pearson"};
 static const xtract_source_t sources_principal_variances[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_principal_variances_0, 1901, "On lines and planes of closest fit to systems of points in space", "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science 2(11)", "equation x, page 562", "doi:10.1080/14786440109462720"},
 };
-static const char *const authors_coherence_0[] = {"Welch"};
+static const char *const authors_coherence_0[] = {"Wiener"};
 static const char *const authors_coherence_1[] = {"Carter", "Knapp", "Nuttall"};
 static const xtract_source_t sources_coherence[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_coherence_0, 1967, "The use of fast Fourier transform for the estimation of power spectra: a method based on time averaging over short, modified periodograms", "IEEE Transactions on Audio and Electroacoustics 15(2)", "page 70, and page 73 for cross spectra", "doi:10.1109/TAU.1967.1161901"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_coherence_0, 1930, "Generalized harmonic analysis", "Acta Mathematica 55", "section 9, equation 9.57, page 194, of which the coherence is the squared modulus", "doi:10.1007/BF02546511"},
     {XTRACT_SOURCE_FORMULATION, 3, authors_coherence_1, 1973, "Estimation of the magnitude-squared coherence function via overlapped fast Fourier transform processing", "IEEE Transactions on Audio and Electroacoustics 21(4)", "equations 11 and 12", "doi:10.1109/TAU.1973.1162496"},
 };
 static const xtract_argument_descriptor_t arguments_coherence[] = {
@@ -2328,7 +2326,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "lpcc",
         .title = "Linear predictive coding cepstral coefficients",
         .description = "Extract LPC cepstrum from LPC coefficients",
-        .source_count = 2,
+        .source_count = 1,
         .sources = sources_lpcc,
         .validation_level = 3,
         .tags = 0,
