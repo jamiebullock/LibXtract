@@ -156,7 +156,7 @@ static const xtract_named_value_t values_0[] = {
 static const char *const authors_init_window_type_gauss_0[] = {"Gabor"};
 static const char *const authors_init_window_type_gauss_1[] = {"Harris"};
 static const xtract_source_t sources_init_window_type_gauss[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_gauss_0, 1946, "Theory of communication. Part 1: The analysis of information", "Journal of the Institution of Electrical Engineers - Part III 93(26)", "part 3, page 446, the transmission of the window", "doi:10.1049/ji-3-2.1946.0074"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_gauss_0, 1946, "Theory of communication. Part 3: Frequency compression and expansion", "Journal of the Institution of Electrical Engineers - Part III 93(26)", "page 446, the transmission of the window", "doi:10.1049/ji-3-2.1946.0076"},
     {XTRACT_SOURCE_FORMULATION, 1, authors_init_window_type_gauss_1, 1978, "On the use of windows for harmonic analysis with the discrete Fourier transform", "Proceedings of the IEEE 66(1)", "equation 44a, with an alpha of 2.5", "doi:10.1109/PROC.1978.10837"},
 };
 static const char *const authors_init_window_type_hamming_0[] = {"Harris"};
@@ -167,21 +167,21 @@ static const char *const authors_init_window_type_hann_0[] = {"Harris"};
 static const xtract_source_t sources_init_window_type_hann[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_hann_0, 1978, "On the use of windows for harmonic analysis with the discrete Fourier transform", "Proceedings of the IEEE 66(1)", "equation 28a", "doi:10.1109/PROC.1978.10837"},
 };
-static const char *const authors_init_window_type_bartlett_0[] = {"Harris"};
+static const char *const authors_init_window_type_bartlett_0[] = {"Bartlett"};
 static const xtract_source_t sources_init_window_type_bartlett[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_bartlett_0, 1978, "On the use of windows for harmonic analysis with the discrete Fourier transform", "Proceedings of the IEEE 66(1)", "equation 23a", "doi:10.1109/PROC.1978.10837"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_bartlett_0, 1948, "Smoothing Periodograms from Time-Series with Continuous Spectra", "Nature 161(4096)", "equation 5, the weight 1 - |s|/n", "doi:10.1038/161686a0"},
 };
-static const char *const authors_init_window_type_triangular_0[] = {"Harris"};
+static const char *const authors_init_window_type_triangular_0[] = {"Bartlett"};
 static const xtract_source_t sources_init_window_type_triangular[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_triangular_0, 1978, "On the use of windows for harmonic analysis with the discrete Fourier transform", "Proceedings of the IEEE 66(1)", "equation 23a, for a triangle whose base is one interval longer than the window", "doi:10.1109/PROC.1978.10837"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_triangular_0, 1948, "Smoothing Periodograms from Time-Series with Continuous Spectra", "Nature 161(4096)", "equation 5, the weight 1 - |s|/n, for a triangle whose base is one interval longer than the window", "doi:10.1038/161686a0"},
 };
 static const char *const authors_init_window_type_bartlett_hann_0[] = {"Ha", "Pearce"};
 static const xtract_source_t sources_init_window_type_bartlett_hann[] = {
     {XTRACT_SOURCE_ORIGIN, 2, authors_init_window_type_bartlett_hann_0, 1989, "A new window and comparison to standard windows", "IEEE Transactions on Acoustics, Speech, and Signal Processing 37(2)", "equation 6", "doi:10.1109/29.21693"},
 };
-static const char *const authors_init_window_type_blackman_0[] = {"Harris"};
+static const char *const authors_init_window_type_blackman_0[] = {"Blackman", "Tukey"};
 static const xtract_source_t sources_init_window_type_blackman[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_blackman_0, 1978, "On the use of windows for harmonic analysis with the discrete Fourier transform", "Proceedings of the IEEE 66(1)", "equation 32", "doi:10.1109/PROC.1978.10837"},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_init_window_type_blackman_0, 1958, "The Measurement of Power Spectra from the Point of View of Communications Engineering - Part II", "The Bell System Technical Journal 37(2)", "section B.5, page 502, the fourth pair", "doi:10.1002/j.1538-7305.1958.tb01530.x"},
 };
 static const char *const authors_init_window_type_kaiser_0[] = {"Harris"};
 static const xtract_source_t sources_init_window_type_kaiser[] = {

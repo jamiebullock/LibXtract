@@ -1517,7 +1517,7 @@ xtract_init_window()
 \f[ w_n, \quad n = 0, \ldots, N-1, \text{ the values of a window of } N \text{ values; with } M = N-1, \text{ Hann } \tfrac{1}{2}(1 - \cos\tfrac{2\pi n}{M}), \text{ Hamming } 0.54 - 0.46\cos\tfrac{2\pi n}{M}, \text{ Blackman } 0.42 - 0.5\cos\tfrac{2\pi n}{M} + 0.08\cos\tfrac{4\pi n}{M}, \text{ Blackman-Harris } 0.35875 - 0.48829\cos\tfrac{2\pi n}{M} + 0.14128\cos\tfrac{4\pi n}{M} - 0.01168\cos\tfrac{6\pi n}{M}, \text{ Bartlett } 1 - \left|\tfrac{2n}{M} - 1\right|, \text{ triangular } \tfrac{2}{N}\left(\tfrac{N}{2} - \left|n - \tfrac{M}{2}\right|\right), \text{ Bartlett-Hann } 0.62 - 0.48\left|\tfrac{n}{M} - \tfrac{1}{2}\right| - 0.38\cos\tfrac{2\pi n}{M}, \text{ Gauss } \exp\left(-\tfrac{1}{2}\left(\tfrac{n - M/2}{0.4 M/2}\right)^2\right), \text{ Kaiser } \frac{I_0\left(3\pi\sqrt{1 - (2n/M - 1)^2}\right)}{I_0(3\pi)} \f]
 
 Sources of the type gauss:
-- Origin: Gabor (1946). "Theory of communication. Part 1: The analysis of information". Journal of the Institution of Electrical Engineers - Part III 93(26), part 3, page 446, the transmission of the window. <a href="https://doi.org/10.1049/ji-3-2.1946.0074">doi:10.1049/ji-3-2.1946.0074</a>
+- Origin: Gabor (1946). "Theory of communication. Part 3: Frequency compression and expansion". Journal of the Institution of Electrical Engineers - Part III 93(26), page 446, the transmission of the window. <a href="https://doi.org/10.1049/ji-3-2.1946.0076">doi:10.1049/ji-3-2.1946.0076</a>
 - Formulation: Harris (1978). "On the use of windows for harmonic analysis with the discrete Fourier transform". Proceedings of the IEEE 66(1), equation 44a, with an alpha of 2.5. <a href="https://doi.org/10.1109/PROC.1978.10837">doi:10.1109/PROC.1978.10837</a>
 
 Sources of the type hamming:
@@ -1527,16 +1527,16 @@ Sources of the type hann:
 - Origin: Harris (1978). "On the use of windows for harmonic analysis with the discrete Fourier transform". Proceedings of the IEEE 66(1), equation 28a. <a href="https://doi.org/10.1109/PROC.1978.10837">doi:10.1109/PROC.1978.10837</a>
 
 Sources of the type bartlett:
-- Origin: Harris (1978). "On the use of windows for harmonic analysis with the discrete Fourier transform". Proceedings of the IEEE 66(1), equation 23a. <a href="https://doi.org/10.1109/PROC.1978.10837">doi:10.1109/PROC.1978.10837</a>
+- Origin: Bartlett (1948). "Smoothing Periodograms from Time-Series with Continuous Spectra". Nature 161(4096), equation 5, the weight 1 - |s|/n. <a href="https://doi.org/10.1038/161686a0">doi:10.1038/161686a0</a>
 
 Sources of the type triangular:
-- Origin: Harris (1978). "On the use of windows for harmonic analysis with the discrete Fourier transform". Proceedings of the IEEE 66(1), equation 23a, for a triangle whose base is one interval longer than the window. <a href="https://doi.org/10.1109/PROC.1978.10837">doi:10.1109/PROC.1978.10837</a>
+- Origin: Bartlett (1948). "Smoothing Periodograms from Time-Series with Continuous Spectra". Nature 161(4096), equation 5, the weight 1 - |s|/n, for a triangle whose base is one interval longer than the window. <a href="https://doi.org/10.1038/161686a0">doi:10.1038/161686a0</a>
 
 Sources of the type bartlett hann:
 - Origin: Ha and Pearce (1989). "A new window and comparison to standard windows". IEEE Transactions on Acoustics, Speech, and Signal Processing 37(2), equation 6. <a href="https://doi.org/10.1109/29.21693">doi:10.1109/29.21693</a>
 
 Sources of the type blackman:
-- Origin: Harris (1978). "On the use of windows for harmonic analysis with the discrete Fourier transform". Proceedings of the IEEE 66(1), equation 32. <a href="https://doi.org/10.1109/PROC.1978.10837">doi:10.1109/PROC.1978.10837</a>
+- Origin: Blackman and Tukey (1958). "The Measurement of Power Spectra from the Point of View of Communications Engineering - Part II". The Bell System Technical Journal 37(2), section B.5, page 502, the fourth pair. <a href="https://doi.org/10.1002/j.1538-7305.1958.tb01530.x">doi:10.1002/j.1538-7305.1958.tb01530.x</a>
 
 Sources of the type kaiser:
 - Origin: Harris (1978). "On the use of windows for harmonic analysis with the discrete Fourier transform". Proceedings of the IEEE 66(1), equation 46a, with an alpha of 3. <a href="https://doi.org/10.1109/PROC.1978.10837">doi:10.1109/PROC.1978.10837</a>

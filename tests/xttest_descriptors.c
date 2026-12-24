@@ -1505,8 +1505,11 @@ UTEST(descriptors, each_type_of_window_has_sources_of_its_own)
 
     ASSERT_EQ(types[XTRACT_GAUSS].source_count, 2);
     ASSERT_STREQ(types[XTRACT_GAUSS].sources[0].authors[0], "Gabor");
-    ASSERT_EQ(types[XTRACT_GAUSS].sources[0].year, 1946);
+    ASSERT_STREQ(types[XTRACT_GAUSS].sources[0].permalink, "doi:10.1049/ji-3-2.1946.0076");
     ASSERT_STREQ(types[XTRACT_GAUSS].sources[1].authors[0], "Harris");
+    ASSERT_STREQ(types[XTRACT_BARTLETT].sources[0].authors[0], "Bartlett");
+    ASSERT_STREQ(types[XTRACT_TRIANGULAR].sources[0].authors[0], "Bartlett");
+    ASSERT_STREQ(types[XTRACT_BLACKMAN].sources[0].authors[0], "Blackman");
     ASSERT_EQ(types[XTRACT_BARTLETT_HANN].source_count, 1);
     ASSERT_STREQ(types[XTRACT_BARTLETT_HANN].sources[0].authors[0], "Ha");
     ASSERT_EQ(types[XTRACT_BLACKMAN_HARRIS].source_count, 1);
