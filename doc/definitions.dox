@@ -1235,7 +1235,7 @@ xtract_grid_moments()
 \f[ m_{pq} = \sum_{y=0}^{H-1} \sum_{x=0}^{W-1} x^p y^q \, g_{yW+x}, \quad (p, q) \in \{(0,0), (1,0), (0,1), (2,0), (1,1), (0,2), (3,0), (2,1), (1,2), (0,3)\}, \quad W \text{ the width given in argv}, \; H = N/W \f]
 
 Sources:
-- Origin: Hu (1962). "Visual pattern recognition by moment invariants". IRE Transactions on Information Theory 8(2), equation 1. <a href="https://doi.org/10.1109/TIT.1962.1057692">doi:10.1109/TIT.1962.1057692</a>
+- Origin: Pearson (1905). "Mathematical contributions to the theory of evolution. XIV. On the general theory of skew correlation and non-linear regression". Drapers' Company Research Memoirs, Biometric Series II, Dulau and Co., London, footnote on page 32, the sum over any axes. <a href="https://archive.org/details/cu31924003092917">https://archive.org/details/cu31924003092917</a>
 
 Validation level 3, certified.
 
@@ -1246,7 +1246,8 @@ xtract_grid_central_moments()
 \f[ \mu_{pq} = \sum_{y=0}^{H-1} \sum_{x=0}^{W-1} (x - \bar{x})^p (y - \bar{y})^q \, g_{yW+x}, \quad \bar{x} = m_{10}/m_{00}, \; \bar{y} = m_{01}/m_{00}, \quad (p, q) \in \{(0,0), (2,0), (1,1), (0,2), (3,0), (2,1), (1,2), (0,3)\}; \text{ no result when } m_{00} = 0 \f]
 
 Sources:
-- Origin: Hu (1962). "Visual pattern recognition by moment invariants". IRE Transactions on Information Theory 8(2), equations 8 and 9. <a href="https://doi.org/10.1109/TIT.1962.1057692">doi:10.1109/TIT.1962.1057692</a>
+- Origin: Sheppard (1899). "On the application of the theory of error to cases of normal distribution and normal correlation". Philosophical Transactions of the Royal Society of London, Series A 192, section 20, page 126. <a href="https://doi.org/10.1098/rsta.1899.0003">doi:10.1098/rsta.1899.0003</a>
+- Formulation: Pearson (1905). "Mathematical contributions to the theory of evolution. XIV. On the general theory of skew correlation and non-linear regression". Drapers' Company Research Memoirs, Biometric Series II, Dulau and Co., London, equation xlii, page 23. <a href="https://archive.org/details/cu31924003092917">https://archive.org/details/cu31924003092917</a>
 
 Validation level 3, certified.
 
@@ -1299,7 +1300,7 @@ xtract_cooccurrence_matrix()
 \f[ P_{ij} = \frac{\#\{(y,x) : g_{y,x} = i, \, g_{y+\Delta r, x+\Delta c} = j\} + s \, \#\{(y,x) : g_{y,x} = j, \, g_{y+\Delta r, x+\Delta c} = i\}}{(1 + s)(W - |\Delta c|)(H - |\Delta r|)}, \quad s \in \{0, 1\}, \; i, j = 0, \dots, L-1; \text{ no result when } |\Delta c| \ge W \text{ or } |\Delta r| \ge H \f]
 
 Sources:
-- Origin: Haralick, Shanmugam and Dinstein (1973). "Textural features for image classification". IEEE Transactions on Systems, Man, and Cybernetics SMC-3(6), equation 1 and figure 3. <a href="https://doi.org/10.1109/TSMC.1973.4309314">doi:10.1109/TSMC.1973.4309314</a>
+- Origin: Haralick (1971). "On a texture-context feature extraction algorithm for remotely sensed imagery". 1971 IEEE Conference on Decision and Control, page 651 and figure 3. <a href="https://doi.org/10.1109/CDC.1971.271084">doi:10.1109/CDC.1971.271084</a>
 
 Validation level 3, certified.
 
@@ -1310,7 +1311,7 @@ xtract_cooccurrence_contrast()
 \f[ \sum_{i,j} (i - j)^2 p_{ij}, \quad p_{ij} = \frac{P_{ij}}{\sum_{k,l} P_{kl}}; \text{ no result when } \sum_{k,l} P_{kl} \le 0 \f]
 
 Sources:
-- Origin: Haralick, Shanmugam and Dinstein (1973). "Textural features for image classification". IEEE Transactions on Systems, Man, and Cybernetics SMC-3(6), appendix I, feature 2. <a href="https://doi.org/10.1109/TSMC.1973.4309314">doi:10.1109/TSMC.1973.4309314</a>
+- Origin: Haralick (1971). "On a texture-context feature extraction algorithm for remotely sensed imagery". 1971 IEEE Conference on Decision and Control, page 652, the angular second moment difference. <a href="https://doi.org/10.1109/CDC.1971.271084">doi:10.1109/CDC.1971.271084</a>
 
 Validation level 3, certified.
 
@@ -1321,7 +1322,7 @@ xtract_cooccurrence_correlation()
 \f[ \frac{\sum_{i,j} (i - \mu_i)(j - \mu_j) p_{ij}}{\sigma_i \sigma_j}, \quad \mu_i = \sum_{i,j} i \, p_{ij}, \; \sigma_i^2 = \sum_{i,j} (i - \mu_i)^2 p_{ij}, \text{ and likewise for } j, \quad p_{ij} = \frac{P_{ij}}{\sum_{k,l} P_{kl}}; \text{ no result when } \sum_{k,l} P_{kl} \le 0, \; \sigma_i^2 \le 0 \text{ or } \sigma_j^2 \le 0 \f]
 
 Sources:
-- Origin: Haralick, Shanmugam and Dinstein (1973). "Textural features for image classification". IEEE Transactions on Systems, Man, and Cybernetics SMC-3(6), appendix I, feature 3. <a href="https://doi.org/10.1109/TSMC.1973.4309314">doi:10.1109/TSMC.1973.4309314</a>
+- Origin: Haralick (1971). "On a texture-context feature extraction algorithm for remotely sensed imagery". 1971 IEEE Conference on Decision and Control, page 652, the correlation between neighboring grey tones. <a href="https://doi.org/10.1109/CDC.1971.271084">doi:10.1109/CDC.1971.271084</a>
 
 Validation level 3, certified.
 
@@ -1332,7 +1333,7 @@ xtract_angular_second_moment()
 \f[ \sum_{i,j} p_{ij}^2, \quad p_{ij} = \frac{P_{ij}}{\sum_{k,l} P_{kl}}; \text{ no result when } \sum_{k,l} P_{kl} \le 0 \f]
 
 Sources:
-- Origin: Haralick, Shanmugam and Dinstein (1973). "Textural features for image classification". IEEE Transactions on Systems, Man, and Cybernetics SMC-3(6), appendix I, feature 1. <a href="https://doi.org/10.1109/TSMC.1973.4309314">doi:10.1109/TSMC.1973.4309314</a>
+- Origin: Haralick (1971). "On a texture-context feature extraction algorithm for remotely sensed imagery". 1971 IEEE Conference on Decision and Control, page 652, the angular second moment. <a href="https://doi.org/10.1109/CDC.1971.271084">doi:10.1109/CDC.1971.271084</a>
 
 Validation level 3, certified.
 
@@ -1343,7 +1344,7 @@ xtract_inverse_difference_moment()
 \f[ \sum_{i,j} \frac{p_{ij}}{1 + (i - j)^2}, \quad p_{ij} = \frac{P_{ij}}{\sum_{k,l} P_{kl}}; \text{ no result when } \sum_{k,l} P_{kl} \le 0 \f]
 
 Sources:
-- Origin: Haralick, Shanmugam and Dinstein (1973). "Textural features for image classification". IEEE Transactions on Systems, Man, and Cybernetics SMC-3(6), appendix I, feature 5. <a href="https://doi.org/10.1109/TSMC.1973.4309314">doi:10.1109/TSMC.1973.4309314</a>
+- Origin: Haralick (1971). "On a texture-context feature extraction algorithm for remotely sensed imagery". 1971 IEEE Conference on Decision and Control, page 652, the angular second moment inverse difference. <a href="https://doi.org/10.1109/CDC.1971.271084">doi:10.1109/CDC.1971.271084</a>
 
 Validation level 3, certified.
 

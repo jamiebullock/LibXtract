@@ -1252,17 +1252,19 @@ static const xtract_argument_descriptor_t arguments_coherence[] = {
     {.name = "segment_length", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .default_value = 256, .is_whole = XTRACT_TRUE},
 };
 
-static const char *const authors_grid_moments_0[] = {"Hu"};
+static const char *const authors_grid_moments_0[] = {"Pearson"};
 static const xtract_source_t sources_grid_moments[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_grid_moments_0, 1962, "Visual pattern recognition by moment invariants", "IRE Transactions on Information Theory 8(2)", "equation 1", "doi:10.1109/TIT.1962.1057692"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_grid_moments_0, 1905, "Mathematical contributions to the theory of evolution. XIV. On the general theory of skew correlation and non-linear regression", "Drapers' Company Research Memoirs, Biometric Series II, Dulau and Co., London", "footnote on page 32, the sum over any axes", "https://archive.org/details/cu31924003092917"},
 };
 static const xtract_argument_descriptor_t arguments_grid_moments[] = {
     {.name = "width", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_WIDTH},
 };
 
-static const char *const authors_grid_central_moments_0[] = {"Hu"};
+static const char *const authors_grid_central_moments_0[] = {"Sheppard"};
+static const char *const authors_grid_central_moments_1[] = {"Pearson"};
 static const xtract_source_t sources_grid_central_moments[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_grid_central_moments_0, 1962, "Visual pattern recognition by moment invariants", "IRE Transactions on Information Theory 8(2)", "equations 8 and 9", "doi:10.1109/TIT.1962.1057692"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_grid_central_moments_0, 1899, "On the application of the theory of error to cases of normal distribution and normal correlation", "Philosophical Transactions of the Royal Society of London, Series A 192", "section 20, page 126", "doi:10.1098/rsta.1899.0003"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_grid_central_moments_1, 1905, "Mathematical contributions to the theory of evolution. XIV. On the general theory of skew correlation and non-linear regression", "Drapers' Company Research Memoirs, Biometric Series II, Dulau and Co., London", "equation xlii, page 23", "https://archive.org/details/cu31924003092917"},
 };
 static const xtract_argument_descriptor_t arguments_grid_central_moments[] = {
     {.name = "width", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_WIDTH},
@@ -1286,9 +1288,9 @@ static const xtract_argument_descriptor_t arguments_histogram[] = {
     {.name = "levels", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_LEVELS},
 };
 
-static const char *const authors_cooccurrence_matrix_0[] = {"Haralick", "Shanmugam", "Dinstein"};
+static const char *const authors_cooccurrence_matrix_0[] = {"Haralick"};
 static const xtract_source_t sources_cooccurrence_matrix[] = {
-    {XTRACT_SOURCE_ORIGIN, 3, authors_cooccurrence_matrix_0, 1973, "Textural features for image classification", "IEEE Transactions on Systems, Man, and Cybernetics SMC-3(6)", "equation 1 and figure 3", "doi:10.1109/TSMC.1973.4309314"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_cooccurrence_matrix_0, 1971, "On a texture-context feature extraction algorithm for remotely sensed imagery", "1971 IEEE Conference on Decision and Control", "page 651 and figure 3", "doi:10.1109/CDC.1971.271084"},
 };
 static const xtract_argument_descriptor_t arguments_cooccurrence_matrix[] = {
     {.name = "width", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_WIDTH},
@@ -1298,21 +1300,21 @@ static const xtract_argument_descriptor_t arguments_cooccurrence_matrix[] = {
     {.name = "symmetric", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .value_count = 2, .values = values_5, .default_value = 1, .is_whole = XTRACT_TRUE},
 };
 
-static const char *const authors_cooccurrence_contrast_0[] = {"Haralick", "Shanmugam", "Dinstein"};
+static const char *const authors_cooccurrence_contrast_0[] = {"Haralick"};
 static const xtract_source_t sources_cooccurrence_contrast[] = {
-    {XTRACT_SOURCE_ORIGIN, 3, authors_cooccurrence_contrast_0, 1973, "Textural features for image classification", "IEEE Transactions on Systems, Man, and Cybernetics SMC-3(6)", "appendix I, feature 2", "doi:10.1109/TSMC.1973.4309314"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_cooccurrence_contrast_0, 1971, "On a texture-context feature extraction algorithm for remotely sensed imagery", "1971 IEEE Conference on Decision and Control", "page 652, the angular second moment difference", "doi:10.1109/CDC.1971.271084"},
 };
-static const char *const authors_cooccurrence_correlation_0[] = {"Haralick", "Shanmugam", "Dinstein"};
+static const char *const authors_cooccurrence_correlation_0[] = {"Haralick"};
 static const xtract_source_t sources_cooccurrence_correlation[] = {
-    {XTRACT_SOURCE_ORIGIN, 3, authors_cooccurrence_correlation_0, 1973, "Textural features for image classification", "IEEE Transactions on Systems, Man, and Cybernetics SMC-3(6)", "appendix I, feature 3", "doi:10.1109/TSMC.1973.4309314"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_cooccurrence_correlation_0, 1971, "On a texture-context feature extraction algorithm for remotely sensed imagery", "1971 IEEE Conference on Decision and Control", "page 652, the correlation between neighboring grey tones", "doi:10.1109/CDC.1971.271084"},
 };
-static const char *const authors_angular_second_moment_0[] = {"Haralick", "Shanmugam", "Dinstein"};
+static const char *const authors_angular_second_moment_0[] = {"Haralick"};
 static const xtract_source_t sources_angular_second_moment[] = {
-    {XTRACT_SOURCE_ORIGIN, 3, authors_angular_second_moment_0, 1973, "Textural features for image classification", "IEEE Transactions on Systems, Man, and Cybernetics SMC-3(6)", "appendix I, feature 1", "doi:10.1109/TSMC.1973.4309314"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_angular_second_moment_0, 1971, "On a texture-context feature extraction algorithm for remotely sensed imagery", "1971 IEEE Conference on Decision and Control", "page 652, the angular second moment", "doi:10.1109/CDC.1971.271084"},
 };
-static const char *const authors_inverse_difference_moment_0[] = {"Haralick", "Shanmugam", "Dinstein"};
+static const char *const authors_inverse_difference_moment_0[] = {"Haralick"};
 static const xtract_source_t sources_inverse_difference_moment[] = {
-    {XTRACT_SOURCE_ORIGIN, 3, authors_inverse_difference_moment_0, 1973, "Textural features for image classification", "IEEE Transactions on Systems, Man, and Cybernetics SMC-3(6)", "appendix I, feature 5", "doi:10.1109/TSMC.1973.4309314"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_inverse_difference_moment_0, 1971, "On a texture-context feature extraction algorithm for remotely sensed imagery", "1971 IEEE Conference on Decision and Control", "page 652, the angular second moment inverse difference", "doi:10.1109/CDC.1971.271084"},
 };
 static const char *const authors_local_binary_patterns_0[] = {"Ojala", "Pietikainen", "Maenpaa"};
 static const xtract_source_t sources_local_binary_patterns[] = {
@@ -3212,7 +3214,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "grid_central_moments",
         .title = "Grid Central Moments",
         .description = "Extract the central moments of a grid up to the third order",
-        .source_count = 1,
+        .source_count = 2,
         .sources = sources_grid_central_moments,
         .validation_level = 3,
         .tags = 0,

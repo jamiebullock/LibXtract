@@ -64,19 +64,19 @@ extern "C"
      */
     int xtract_hu_moments(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the co-occurrence matrix of the levels of a grid: how often each pair of levels occurs a given step apart (Haralick 1973)
+    /** \brief Extract the co-occurrence matrix of the levels of a grid: how often each pair of levels occurs a given step apart (Haralick 1971)
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles comprising the rows of a grid, one after another, each element a whole number from 0 to one less than the number of levels, as xtract_quantise() gives them
      * \param N: the number of elements in the grid, at least 1 and a multiple of the width
-     * \param *argv: a pointer to an array of five ptrdiff_t: the width of the grid, from 1 to N; the number of levels, from 1 to XTRACT_MAX_SIDE; the column offset and the row offset of the second element of a pair from the first, each from -XTRACT_MAX_LENGTH to XTRACT_MAX_LENGTH; and 1 to count every pair in both orders, which makes the matrix symmetric as Haralick et al. (1973) define it, or 0 to count it once
+     * \param *argv: a pointer to an array of five ptrdiff_t: the width of the grid, from 1 to N; the number of levels, from 1 to XTRACT_MAX_SIDE; the column offset and the row offset of the second element of a pair from the first, each from -XTRACT_MAX_LENGTH to XTRACT_MAX_LENGTH; and 1 to count every pair in both orders, which makes the matrix symmetric as Haralick (1971) defines it, or 0 to count it once
      * \param *result: a pointer to an array of doubles holding a square matrix with one row and one column per level: at index i * levels + j the fraction of the pairs in which the first element is at level i and the second, at the offset from it, is at level j. When every pair is counted in both orders, each pair also counts with its two levels swapped, at index j * levels + i. The matrix sums to 1. It is zeroed with no result when the offset is too large for the grid to hold a pair, and not written when an element is not a whole number or is outside the levels, which is an argument error
      *
      * \note xtract_spectral_entropy() with this matrix as its *data gives the entropy of the pairs, from 0 for pairs all at one pair of levels to 1 for pairs spread evenly over every pair
      */
     int xtract_cooccurrence_matrix(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the contrast of a co-occurrence matrix: the mean square difference between the two levels of a pair (Haralick 1973)
+    /** \brief Extract the contrast of a co-occurrence matrix: the mean square difference between the two levels of a pair (Haralick 1971)
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles comprising the levels * levels values of a co-occurrence matrix as xtract_cooccurrence_matrix() gives it, or the sum of several such matrices: no value below 0. The values are divided by their sum
@@ -86,7 +86,7 @@ extern "C"
      */
     int xtract_cooccurrence_contrast(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the correlation of a co-occurrence matrix: the Pearson correlation coefficient of the level of the first element of a pair with the level of the second (Haralick 1973)
+    /** \brief Extract the correlation of a co-occurrence matrix: the Pearson correlation coefficient of the level of the first element of a pair with the level of the second (Haralick 1971)
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles comprising the levels * levels values of a co-occurrence matrix as xtract_cooccurrence_matrix() gives it, or the sum of several such matrices: no value below 0. The values are divided by their sum
@@ -96,7 +96,7 @@ extern "C"
      */
     int xtract_cooccurrence_correlation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the angular second moment of a co-occurrence matrix: the sum of the squares of its values (Haralick 1973)
+    /** \brief Extract the angular second moment of a co-occurrence matrix: the sum of the squares of its values (Haralick 1971)
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles comprising the levels * levels values of a co-occurrence matrix as xtract_cooccurrence_matrix() gives it, or the sum of several such matrices: no value below 0. The values are divided by their sum
@@ -108,7 +108,7 @@ extern "C"
      */
     int xtract_angular_second_moment(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the inverse difference moment of a co-occurrence matrix: the mean over the pairs of 1 / (1 + the square of the difference between the two levels) (Haralick 1973)
+    /** \brief Extract the inverse difference moment of a co-occurrence matrix: the mean over the pairs of 1 / (1 + the square of the difference between the two levels) (Haralick 1971)
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles comprising the levels * levels values of a co-occurrence matrix as xtract_cooccurrence_matrix() gives it, or the sum of several such matrices: no value below 0. The values are divided by their sum
