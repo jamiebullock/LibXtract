@@ -744,33 +744,27 @@ static const xtract_argument_descriptor_t arguments_rolloff[] = {
     {.name = "threshold", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_PERCENT, .min = 0, .max = 100, .default_value = 95},
 };
 
-static const char *const authors_loudness_0[] = {"Moore", "Glasberg", "Baer"};
+static const char *const authors_loudness_0[] = {"Zwicker"};
 static const char *const authors_loudness_1[] = {"Peeters"};
 static const xtract_source_t sources_loudness[] = {
-    {XTRACT_SOURCE_ORIGIN, 3, authors_loudness_0, 1997, "A model for the prediction of thresholds, loudness, and partial loudness", "Journal of the Audio Engineering Society 45(4)", NULL, "https://www.aes.org/e-lib/browse.cfm\?elib=10272"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_loudness_0, 1958, "Ueber psychologische und methodische Grundlagen der Lautheit", "Acustica 8, Akustische Beihefte 1", "section 2.3, equations 3 and 12, pages 248 and 249", NULL},
     {XTRACT_SOURCE_FORMULATION, 1, authors_loudness_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 8.1.1", NULL},
 };
-static const char *const authors_flatness_0[] = {"Gray", "Markel"};
-static const char *const authors_flatness_1[] = {"Peeters"};
+static const char *const authors_flatness_0[] = {"Makhoul", "Wolf"};
 static const xtract_source_t sources_flatness[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_flatness_0, 1974, "A spectral-flatness measure for studying the autocorrelation method of linear prediction of speech analysis", "IEEE Transactions on Acoustics, Speech, and Signal Processing 22(3)", "equation 6", "doi:10.1109/TASSP.1974.1162572"},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_flatness_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 9.1", NULL},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_flatness_0, 1972, "Linear prediction and the spectral analysis of speech", "BBN Report No. 2304, Bolt Beranek and Newman", "equation 5-43, page 115", NULL},
 };
-static const char *const authors_flatness_db_0[] = {"Johnston"};
-static const char *const authors_flatness_db_1[] = {"Peeters"};
+static const char *const authors_flatness_db_0[] = {"Makhoul", "Wolf"};
 static const xtract_source_t sources_flatness_db[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_flatness_db_0, 1988, "Transform coding of audio signals using perceptual noise criteria", "IEEE Journal on Selected Areas in Communications 6(2)", "page 318", "doi:10.1109/49.608"},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_flatness_db_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 9.1", NULL},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_flatness_db_0, 1972, "Linear prediction and the spectral analysis of speech", "BBN Report No. 2304, Bolt Beranek and Newman", "equation 5-60, page 126", NULL},
 };
 static const xtract_argument_descriptor_t arguments_flatness_db[] = {
     {.name = "flatness", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .accepts = &quantity_flatness},
 };
 
 static const char *const authors_tonality_0[] = {"Johnston"};
-static const char *const authors_tonality_1[] = {"Peeters"};
 static const xtract_source_t sources_tonality[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_tonality_0, 1988, "Transform coding of audio signals using perceptual noise criteria", "IEEE Journal on Selected Areas in Communications 6(2)", "page 318", "doi:10.1109/49.608"},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_tonality_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 9.1", NULL},
 };
 static const xtract_argument_descriptor_t arguments_tonality[] = {
     {.name = "flatness_db", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_DECIBELS, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_flatness_db},
@@ -1218,7 +1212,7 @@ static const xtract_argument_descriptor_t arguments_spectral_contrast[] = {
 
 static const char *const authors_chroma_0[] = {"Fujishima"};
 static const xtract_source_t sources_chroma[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_chroma_0, 1999, "Realtime chord recognition of musical sound: a system using Common Lisp Music", "Proceedings of the International Computer Music Conference 1999", "section 2.2", NULL},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_chroma_0, 1999, "Realtime chord recognition of musical sound: a system using Common Lisp Music", "Proceedings of the International Computer Music Conference 1999", "section 2.2, without the scaling to a maximum of 1", NULL},
 };
 static const xtract_argument_descriptor_t arguments_chroma[] = {
     {.name = "tuning", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 440},
@@ -1722,7 +1716,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "flatness",
         .title = "Spectral Flatness",
         .description = "Extract the spectral flatness of a spectrum",
-        .source_count = 2,
+        .source_count = 1,
         .sources = sources_flatness,
         .validation_level = 3,
         .tags = 0,
@@ -1739,7 +1733,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "flatness_db",
         .title = "Log Spectral Flatness",
         .description = "Extract the log spectral flatness of a spectrum",
-        .source_count = 2,
+        .source_count = 1,
         .sources = sources_flatness_db,
         .validation_level = 3,
         .tags = 0,
@@ -1756,7 +1750,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "tonality",
         .title = "Tonality",
         .description = "Extract the tonality of a spectrum",
-        .source_count = 2,
+        .source_count = 1,
         .sources = sources_tonality,
         .validation_level = 3,
         .tags = 0,

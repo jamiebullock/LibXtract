@@ -219,7 +219,7 @@ extern "C"
      */
     int xtract_rolloff(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the total loudness of a spectrum from its Bark band energies E(z): the sum over the bands of E(z)^0.23, the simplified form of Peeters (2004, section 8.1.1) of the loudness model of Moore, Glasberg and Baer (1997). The result is on a relative scale; it is not a loudness in sones
+    /** \brief Extract the total loudness of a spectrum from its Bark band energies E(z): the sum over the bands of E(z)^0.23, which is the loudness model of Zwicker (1958, section 2.3) with the specific loudness in the simple form of Peeters (2004, section 8.1.1). The result is on a relative scale; it is not a loudness in sones
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles representing the energies of the Bark bands of a spectrum (e.g. *result from xtract_bark_coefficients() given the first half of the array pointed to by *result from xtract_power_spectrum(); given magnitudes, xtract_bark_coefficients() gives sums of magnitudes, which are not energies)
@@ -232,9 +232,9 @@ extern "C"
      */
     int xtract_loudness(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the spectral flatness measure of a power spectrum: the ratio of the geometric mean of its coefficients to their arithmetic mean (Gray and Markel 1974, equation 6; Peeters 2004, section 9.1)
+    /** \brief Extract the spectral flatness measure of a power spectrum: the ratio of the geometric mean of its coefficients to their arithmetic mean (Makhoul and Wolf 1972, equation 5-43)
      *
-     * \note Peeters (2004) computes the measure over a small number of frequency bands. The power coefficients of one band give the flatness of that band.
+     * \note Peeters (2004, section 9.1) computes the measure over a small number of frequency bands. The power coefficients of one band give the flatness of that band.
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles representing the power coefficients from the spectrum of an audio vector (e.g. the first half of the array pointed to by *result from xtract_power_spectrum())
@@ -244,7 +244,7 @@ extern "C"
      */
     int xtract_flatness(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the spectral flatness measure in decibels, 10 log10 of the flatness (Johnston 1988; Peeters 2004, section 9.1)
+    /** \brief Extract the spectral flatness measure in decibels, 10 log10 of the flatness (Makhoul and Wolf 1972, equation 5-60)
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to NULL.
@@ -254,7 +254,7 @@ extern "C"
      */
     int xtract_flatness_db(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the tonality coefficient of a spectrum from its flatness in decibels SFM_dB: min(SFM_dB / -60, 1), 1 for a tonal spectrum and 0 for a flat one (Johnston 1988; Peeters 2004, section 9.1)
+    /** \brief Extract the tonality coefficient of a spectrum from its flatness in decibels SFM_dB: min(SFM_dB / -60, 1), 1 for a tonal spectrum and 0 for a flat one (Johnston 1988, page 318)
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to NULL.

@@ -250,7 +250,7 @@ xtract_loudness()
 \f[ N' = \sum_{z : E_z > 0} E_z^{0.23} \f]
 
 Sources:
-- Origin: Moore, Glasberg and Baer (1997). "A model for the prediction of thresholds, loudness, and partial loudness". Journal of the Audio Engineering Society 45(4). <a href="https://www.aes.org/e-lib/browse.cfm?elib=10272">https://www.aes.org/e-lib/browse.cfm?elib=10272</a>
+- Origin: Zwicker (1958). "Ueber psychologische und methodische Grundlagen der Lautheit". Acustica 8, Akustische Beihefte 1, section 2.3, equations 3 and 12, pages 248 and 249
 - Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 8.1.1
 
 Validation level 3, certified.
@@ -262,8 +262,7 @@ xtract_flatness()
 \f[ \mathrm{SFM} = \frac{\left(\prod_{k=0}^{N-1} P_k\right)^{1/N}}{\frac{1}{N} \sum_{k=0}^{N-1} P_k}, \quad 0 \text{ when some } P_k \le 0; \text{ no result when no } P_k > 0 \f]
 
 Sources:
-- Origin: Gray and Markel (1974). "A spectral-flatness measure for studying the autocorrelation method of linear prediction of speech analysis". IEEE Transactions on Acoustics, Speech, and Signal Processing 22(3), equation 6. <a href="https://doi.org/10.1109/TASSP.1974.1162572">doi:10.1109/TASSP.1974.1162572</a>
-- Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 9.1
+- Origin: Makhoul and Wolf (1972). "Linear prediction and the spectral analysis of speech". BBN Report No. 2304, Bolt Beranek and Newman, equation 5-43, page 115
 
 Validation level 3, certified.
 
@@ -274,8 +273,7 @@ xtract_flatness_db()
 \f[ \mathrm{SFM}_{\mathrm{dB}} = 10 \log_{10} \mathrm{SFM}, \text{ with } \mathrm{SFM} = 0 \text{ taken as } 2 \times 10^{-42} \f]
 
 Sources:
-- Origin: Johnston (1988). "Transform coding of audio signals using perceptual noise criteria". IEEE Journal on Selected Areas in Communications 6(2), page 318. <a href="https://doi.org/10.1109/49.608">doi:10.1109/49.608</a>
-- Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 9.1
+- Origin: Makhoul and Wolf (1972). "Linear prediction and the spectral analysis of speech". BBN Report No. 2304, Bolt Beranek and Newman, equation 5-60, page 126
 
 Validation level 3, certified.
 
@@ -287,7 +285,6 @@ xtract_tonality()
 
 Sources:
 - Origin: Johnston (1988). "Transform coding of audio signals using perceptual noise criteria". IEEE Journal on Selected Areas in Communications 6(2), page 318. <a href="https://doi.org/10.1109/49.608">doi:10.1109/49.608</a>
-- Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 9.1
 
 Validation level 3, certified.
 
@@ -1149,7 +1146,7 @@ xtract_chroma()
 \f[ C_p = \frac{c_p}{\max_q c_q}, \quad c_p = \sum_{k : m_k = p} P_k, \quad m_k = \left(\left\lfloor 12 \log_2 \frac{f_k}{f_{A4}} + \tfrac{1}{2} \right\rfloor - 3\right) \bmod 12, \text{ over the bins with } 0 < f_k < \infty, \; f_k \ge f_{\min} \text{ and, when } f_{\max} > 0, \; f_k \le f_{\max}, \quad p = 0, \dots, 11, \quad P_k = x_k, \; f_k = x_{M+k}, \; M = N/2, \quad f_{A4}, f_{\min}, f_{\max} \text{ the tuning, the lowest and the highest given in argv}; \text{ no result when } \max_q c_q \le 0 \f]
 
 Sources:
-- Origin: Fujishima (1999). "Realtime chord recognition of musical sound: a system using Common Lisp Music". Proceedings of the International Computer Music Conference 1999, section 2.2
+- Origin: Fujishima (1999). "Realtime chord recognition of musical sound: a system using Common Lisp Music". Proceedings of the International Computer Music Conference 1999, section 2.2, without the scaling to a maximum of 1
 
 Validation level 3, certified.
 

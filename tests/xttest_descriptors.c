@@ -129,7 +129,7 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         int introduced;
         const char *formulated_by;
         int formulated;
-    } measures[16] = {
+    } measures[17] = {
         {XTRACT_CREST, 2, "Herre", 2001, "Peeters", 2004},
         {XTRACT_NOISINESS, 2, "Serra", 1998, "Peeters", 2004},
         {XTRACT_SPECTRAL_INHARMONICITY, 2, "Serra", 1998, "Peeters", 2004},
@@ -146,10 +146,11 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         {XTRACT_SPECTRAL_KURTOSIS, 2, "Kalman", 1985, "Forrest", 1988},
         {XTRACT_ZCR, 2, "Chang", 1951, "Gouyon", 2000},
         {XTRACT_LOG, 2, "Delboeuf", 1873, "Boeck", 2012},
+        {XTRACT_LOUDNESS, 2, "Zwicker", 1958, "Peeters", 2004},
     };
     int i;
 
-    for (i = 0; i < 16; i++)
+    for (i = 0; i < 17; i++)
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(measures[i].feature);
         ASSERT_EQ_MSG(d->source_count, measures[i].source_count, d->name);
@@ -159,6 +160,30 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         ASSERT_EQ_MSG(d->sources[0].year, measures[i].introduced, d->name);
         ASSERT_STREQ_MSG(d->sources[1].authors[0], measures[i].formulated_by, d->name);
         ASSERT_EQ_MSG(d->sources[1].year, measures[i].formulated, d->name);
+    }
+}
+
+UTEST(descriptors, a_measure_computed_by_the_formula_of_its_origin_names_one_work)
+{
+    static const struct
+    {
+        int feature;
+        const char *introduced_by;
+        int introduced;
+    } measures[3] = {
+        {XTRACT_FLATNESS, "Makhoul", 1972},
+        {XTRACT_FLATNESS_DB, "Makhoul", 1972},
+        {XTRACT_TONALITY, "Johnston", 1988},
+    };
+    int i;
+
+    for (i = 0; i < 3; i++)
+    {
+        const xtract_function_descriptor_t *d = xtract_descriptor(measures[i].feature);
+        ASSERT_EQ_MSG(d->source_count, 1, d->name);
+        ASSERT_EQ_MSG(d->sources[0].role, XTRACT_SOURCE_ORIGIN, d->name);
+        ASSERT_STREQ_MSG(d->sources[0].authors[0], measures[i].introduced_by, d->name);
+        ASSERT_EQ_MSG(d->sources[0].year, measures[i].introduced, d->name);
     }
 }
 
