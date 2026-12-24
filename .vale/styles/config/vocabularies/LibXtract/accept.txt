@@ -67,6 +67,7 @@ Petrosian
 Pietikainen
 Pihl
 Pincus
+Pomeau
 Puckette
 Rabiner
 Richman
@@ -85,6 +86,7 @@ Srinivasan
 Suan
 Tae
 Takuya
+Thiele
 Valero
 Weismer
 Winsberg

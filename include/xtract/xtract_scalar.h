@@ -508,7 +508,7 @@ extern "C"
      */
     int xtract_hjorth_complexity(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the time reversal asymmetry statistic of an input vector: the sample bicovariance of Ramsey and Rothman (1996), the mean over every pair of values a lag apart of the square of the later value times the earlier, less the later value times the square of the earlier
+    /** \brief Extract the time reversal asymmetry statistic of an input vector: the measure of Pomeau (1982, section 5) with the sign and the estimator of Ramsey and Rothman (1996, equations 5, 8 and 9), the mean over every pair of values a lag apart of the square of the later value times the earlier, less the later value times the square of the earlier
      *
      * Ramsey and Rothman state the statistic for a series of mean 0. The series is used as given, so an offset changes the result.
      *
