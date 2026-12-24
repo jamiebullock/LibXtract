@@ -1046,19 +1046,21 @@ static const xtract_argument_descriptor_t arguments_moving_min[] = {
     {.name = "window", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .default_value = 5, .is_whole = XTRACT_TRUE},
 };
 
-static const char *const authors_ewma_average_0[] = {"Roberts"};
+static const char *const authors_ewma_average_0[] = {"Brown"};
 static const char *const authors_ewma_average_1[] = {"Finch"};
 static const xtract_source_t sources_ewma_average[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_ewma_average_0, 1959, "Control chart tests based on geometric moving averages", "Technometrics 1(3)", "equation 1, page 240", "doi:10.1080/00401706.1959.10489860"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_ewma_average_0, 1956, "Exponential smoothing for predicting demand", "Arthur D. Little, Inc.", "equation 1, page 3", "https://www.industrydocuments.ucsf.edu/docs/jzlc0130"},
     {XTRACT_SOURCE_FORMULATION, 1, authors_ewma_average_1, 2009, "Incremental calculation of weighted mean and variance", "Technical note, University of Cambridge Computing Service", "section 9, equations 122 and 128", "https://fanf2.user.srcf.net/hermes/doc/antiforgery/stats.pdf"},
 };
 static const xtract_argument_descriptor_t arguments_ewma_average[] = {
     {.name = "weight", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .default_value = 0.10000000000000001},
 };
 
-static const char *const authors_ewma_variance_0[] = {"Finch"};
+static const char *const authors_ewma_variance_0[] = {"Brown"};
+static const char *const authors_ewma_variance_1[] = {"Finch"};
 static const xtract_source_t sources_ewma_variance[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_ewma_variance_0, 2009, "Incremental calculation of weighted mean and variance", "Technical note, University of Cambridge Computing Service", "section 9, equation 143", "https://fanf2.user.srcf.net/hermes/doc/antiforgery/stats.pdf"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_ewma_variance_0, 1956, "Exponential smoothing for predicting demand", "Arthur D. Little, Inc.", "note on page 6, the smoothed squares less the square of the smoothed mean", "https://www.industrydocuments.ucsf.edu/docs/jzlc0130"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_ewma_variance_1, 2009, "Incremental calculation of weighted mean and variance", "Technical note, University of Cambridge Computing Service", "section 9, equation 143", "https://fanf2.user.srcf.net/hermes/doc/antiforgery/stats.pdf"},
 };
 static const xtract_argument_descriptor_t arguments_ewma_variance[] = {
     {.name = "weight", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .default_value = 0.10000000000000001},
@@ -2581,7 +2583,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "ewma_variance",
         .title = "Exponentially Weighted Moving Variance",
         .description = "Extract the exponentially weighted moving variance of a series",
-        .source_count = 1,
+        .source_count = 2,
         .sources = sources_ewma_variance,
         .validation_level = 3,
         .tags = 0,
