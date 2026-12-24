@@ -129,7 +129,7 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         int introduced;
         const char *formulated_by;
         int formulated;
-    } measures[17] = {
+    } measures[19] = {
         {XTRACT_CREST, 2, "Herre", 2001, "Peeters", 2004},
         {XTRACT_NOISINESS, 2, "Serra", 1998, "Peeters", 2004},
         {XTRACT_SPECTRAL_INHARMONICITY, 2, "Serra", 1998, "Peeters", 2004},
@@ -147,10 +147,12 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         {XTRACT_ZCR, 2, "Chang", 1951, "Gouyon", 2000},
         {XTRACT_LOG, 2, "Delboeuf", 1873, "Boeck", 2012},
         {XTRACT_LOUDNESS, 2, "Zwicker", 1958, "Peeters", 2004},
+        {XTRACT_LPC, 2, "Yule", 1927, "Levinson", 1946},
+        {XTRACT_COHERENCE, 2, "Wiener", 1930, "Carter", 1973},
     };
     int i;
 
-    for (i = 0; i < 17; i++)
+    for (i = 0; i < 19; i++)
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(measures[i].feature);
         ASSERT_EQ_MSG(d->source_count, measures[i].source_count, d->name);
@@ -170,14 +172,15 @@ UTEST(descriptors, a_measure_computed_by_the_formula_of_its_origin_names_one_wor
         int feature;
         const char *introduced_by;
         int introduced;
-    } measures[3] = {
+    } measures[4] = {
         {XTRACT_FLATNESS, "Makhoul", 1972},
         {XTRACT_FLATNESS_DB, "Makhoul", 1972},
         {XTRACT_TONALITY, "Johnston", 1988},
+        {XTRACT_LPCC, "Atal", 1974},
     };
     int i;
 
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < 4; i++)
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(measures[i].feature);
         ASSERT_EQ_MSG(d->source_count, 1, d->name);
