@@ -816,7 +816,7 @@ static int rule_setting_values(const xtract_argument_descriptor_t *argument, dou
     for (c = 0; c < 4; c++)
     {
         int is_new = candidates[c] >= argument->min && candidates[c] <= argument->max && candidates[c] <= INT_MAX &&
-                     (argument->values == NULL || argument->values[(int)(candidates[c] - argument->min)] != NULL);
+                     (argument->values == NULL || argument->values[(int)(candidates[c] - argument->min)].name != NULL);
 
         for (k = 0; k < count; k++)
             is_new = is_new && values[k] != candidates[c];

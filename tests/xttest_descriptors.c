@@ -94,6 +94,22 @@ static void expect_sources(const int count, const xtract_source_t *sources, cons
     }
 }
 
+static void expect_sources_of_values(const int argc, const xtract_argument_descriptor_t *argv, int *utest_result)
+{
+    int i, k;
+
+    for (i = 0; i < argc; i++)
+    {
+        for (k = 0; k < argv[i].value_count; k++)
+        {
+            const xtract_named_value_t *value = &argv[i].values[k];
+
+            expect_sources(value->source_count, value->sources, argv[i].name, utest_result);
+            ASSERT_TRUE_MSG(value->name != NULL || value->source_count == 0, argv[i].name);
+        }
+    }
+}
+
 UTEST(descriptors, a_source_names_its_authors_and_the_first_source_is_the_origin)
 {
     int f, b;
@@ -101,8 +117,14 @@ UTEST(descriptors, a_source_names_its_authors_and_the_first_source_is_the_origin
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(f);
         expect_sources(d->source_count, d->sources, d->name, utest_result);
+        expect_sources_of_values(d->argc, d->argv, utest_result);
         for (b = 0; d->argc == 1 && b < d->argv[0].builder_count; b++)
-            expect_sources(d->argv[0].builders[b]->source_count, d->argv[0].builders[b]->sources, d->argv[0].builders[b]->name, utest_result);
+        {
+            const xtract_builder_descriptor_t *builder = d->argv[0].builders[b];
+
+            expect_sources(builder->source_count, builder->sources, builder->name, utest_result);
+            expect_sources_of_values(builder->argc, builder->argv, utest_result);
+        }
     }
 }
 
@@ -1242,7 +1264,7 @@ UTEST(descriptors, an_argument_is_described_according_to_its_kind)
                     ASSERT_EQ_MSG(a->is_whole, XTRACT_TRUE, d->name);
                 if (a->value_count > 0)
                 {
-                    ASSERT_TRUE_MSG(a->values != NULL && a->values[(int)a->default_value] != NULL, d->name);
+                    ASSERT_TRUE_MSG(a->values != NULL && a->values[(int)a->default_value].name != NULL, d->name);
                     ASSERT_EQ_MSG(a->min, 0.0, d->name);
                     ASSERT_EQ_MSG(a->max, a->value_count - 1.0, d->name);
                 }
@@ -1269,31 +1291,31 @@ UTEST(descriptors, a_named_value_of_a_setting_is_the_value_of_its_enumerator)
     const xtract_builder_descriptor_t *mel = xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->argv[0].builders[0];
 
     ASSERT_EQ(filter->value_count, 3);
-    ASSERT_STREQ(filter->values[XTRACT_NO_LNORM_FILTER], "none");
-    ASSERT_STREQ(filter->values[XTRACT_POSITIVE_SLOPE], "positive_slope");
-    ASSERT_STREQ(filter->values[XTRACT_NEGATIVE_SLOPE], "negative_slope");
+    ASSERT_STREQ(filter->values[XTRACT_NO_LNORM_FILTER].name, "none");
+    ASSERT_STREQ(filter->values[XTRACT_POSITIVE_SLOPE].name, "positive_slope");
+    ASSERT_STREQ(filter->values[XTRACT_NEGATIVE_SLOPE].name, "negative_slope");
     ASSERT_TRUE(xtract_descriptor(XTRACT_FLUX)->argv[1].values == filter->values);
 
     ASSERT_EQ(scale->value_count, 2);
-    ASSERT_STREQ(scale->values[XTRACT_OCTAVE_SUBBANDS], "octave");
-    ASSERT_STREQ(scale->values[XTRACT_LINEAR_SUBBANDS], "linear");
+    ASSERT_STREQ(scale->values[XTRACT_OCTAVE_SUBBANDS].name, "octave");
+    ASSERT_STREQ(scale->values[XTRACT_LINEAR_SUBBANDS].name, "linear");
 
     ASSERT_EQ(feature->value_count, XTRACT_FEATURES);
     ASSERT_EQ(feature->max, XTRACT_FEATURES - 1.0);
-    ASSERT_STREQ(feature->values[XTRACT_SUM], "sum");
-    ASSERT_TRUE(feature->values[XTRACT_LAST_N] == NULL);
+    ASSERT_STREQ(feature->values[XTRACT_SUM].name, "sum");
+    ASSERT_TRUE(feature->values[XTRACT_LAST_N].name == NULL);
 
     ASSERT_STREQ(window->argv[1].name, "type");
     ASSERT_EQ(window->argv[1].value_count, 9);
-    ASSERT_STREQ(window->argv[1].values[XTRACT_GAUSS], "gauss");
-    ASSERT_STREQ(window->argv[1].values[XTRACT_HANN], "hann");
-    ASSERT_STREQ(window->argv[1].values[XTRACT_BARTLETT_HANN], "bartlett_hann");
-    ASSERT_STREQ(window->argv[1].values[XTRACT_KAISER], "kaiser");
-    ASSERT_STREQ(window->argv[1].values[XTRACT_BLACKMAN_HARRIS], "blackman_harris");
+    ASSERT_STREQ(window->argv[1].values[XTRACT_GAUSS].name, "gauss");
+    ASSERT_STREQ(window->argv[1].values[XTRACT_HANN].name, "hann");
+    ASSERT_STREQ(window->argv[1].values[XTRACT_BARTLETT_HANN].name, "bartlett_hann");
+    ASSERT_STREQ(window->argv[1].values[XTRACT_KAISER].name, "kaiser");
+    ASSERT_STREQ(window->argv[1].values[XTRACT_BLACKMAN_HARRIS].name, "blackman_harris");
 
     ASSERT_STREQ(mel->argv[2].name, "style");
-    ASSERT_STREQ(mel->argv[2].values[XTRACT_EQUAL_GAIN], "equal_gain");
-    ASSERT_STREQ(mel->argv[2].values[XTRACT_EQUAL_AREA], "equal_area");
+    ASSERT_STREQ(mel->argv[2].values[XTRACT_EQUAL_GAIN].name, "equal_gain");
+    ASSERT_STREQ(mel->argv[2].values[XTRACT_EQUAL_AREA].name, "equal_area");
 }
 
 UTEST(descriptors, subbands_takes_the_features_its_descriptor_names_and_no_other)
@@ -1308,10 +1330,10 @@ UTEST(descriptors, subbands_takes_the_features_its_descriptor_names_and_no_other
     {
         const int rv = (argv[0] = f, xtract_subbands(NULL, data, 8, argv, result));
 
-        named += feature->values[f] != NULL;
-        if (feature->values[f] != NULL)
+        named += feature->values[f].name != NULL;
+        if (feature->values[f].name != NULL)
         {
-            ASSERT_STREQ_MSG(feature->values[f], xtract_descriptor(f)->name, xtract_descriptor(f)->name);
+            ASSERT_STREQ_MSG(feature->values[f].name, xtract_descriptor(f)->name, xtract_descriptor(f)->name);
             ASSERT_NE_MSG(rv, XTRACT_ARGUMENT_ERROR, xtract_descriptor(f)->name);
         }
         else
@@ -1446,14 +1468,13 @@ UTEST(descriptors, a_builder_has_a_title_and_a_description)
 
 UTEST(descriptors, a_work_that_defines_an_object_is_a_source_of_its_builder)
 {
-    const xtract_builder_descriptor_t *window = xtract_descriptor(XTRACT_WINDOWED)->argv[0].builders[0];
     const xtract_builder_descriptor_t *mel = xtract_descriptor(XTRACT_LOG_FILTERBANK_ENERGIES)->argv[0].builders[0];
     const xtract_builder_descriptor_t *limits = xtract_descriptor(XTRACT_BARK_COEFFICIENTS)->argv[0].builders[0];
+    const xtract_builder_descriptor_t *kernel = xtract_descriptor(XTRACT_CQT)->argv[0].builders[0];
 
-    ASSERT_EQ(window->source_count, 2);
-    ASSERT_STREQ(window->sources[0].authors[0], "Harris");
-    ASSERT_STREQ(window->sources[1].authors[0], "Ha");
-    ASSERT_EQ(xtract_descriptor(XTRACT_WINDOWED)->source_count, 0);
+    ASSERT_EQ(kernel->source_count, 1);
+    ASSERT_STREQ(kernel->sources[0].authors[1], "Puckette");
+    ASSERT_EQ(kernel->sources[0].year, 1992);
 
     ASSERT_EQ(mel->source_count, 4);
     ASSERT_STREQ(mel->sources[0].authors[0], "Davis");
@@ -1469,6 +1490,35 @@ UTEST(descriptors, a_work_that_defines_an_object_is_a_source_of_its_builder)
     ASSERT_EQ(xtract_descriptor(XTRACT_BARK_COEFFICIENTS)->source_count, 2);
     ASSERT_STREQ(xtract_descriptor(XTRACT_BARK_COEFFICIENTS)->sources[0].authors[0], "Schroeder");
     ASSERT_STREQ(xtract_descriptor(XTRACT_BARK_COEFFICIENTS)->sources[1].authors[0], "Johnston");
+}
+
+UTEST(descriptors, each_type_of_window_has_sources_of_its_own)
+{
+    const xtract_builder_descriptor_t *window = xtract_descriptor(XTRACT_WINDOWED)->argv[0].builders[0];
+    const xtract_named_value_t *types = window->argv[1].values;
+    int k;
+
+    ASSERT_EQ(window->source_count, 0);
+    ASSERT_EQ(xtract_descriptor(XTRACT_WINDOWED)->source_count, 0);
+    for (k = 0; k < window->argv[1].value_count; k++)
+        ASSERT_GE_MSG(types[k].source_count, 1, types[k].name);
+
+    ASSERT_EQ(types[XTRACT_GAUSS].source_count, 2);
+    ASSERT_STREQ(types[XTRACT_GAUSS].sources[0].authors[0], "Gabor");
+    ASSERT_EQ(types[XTRACT_GAUSS].sources[0].year, 1946);
+    ASSERT_STREQ(types[XTRACT_GAUSS].sources[1].authors[0], "Harris");
+    ASSERT_EQ(types[XTRACT_BARTLETT_HANN].source_count, 1);
+    ASSERT_STREQ(types[XTRACT_BARTLETT_HANN].sources[0].authors[0], "Ha");
+    ASSERT_EQ(types[XTRACT_BLACKMAN_HARRIS].source_count, 1);
+    ASSERT_STREQ(types[XTRACT_BLACKMAN_HARRIS].sources[0].authors[0], "Harris");
+}
+
+UTEST(descriptors, a_value_that_no_published_work_defines_has_no_source)
+{
+    const xtract_named_value_t *none = &xtract_descriptor(XTRACT_LNORM)->argv[1].values[XTRACT_NO_LNORM_FILTER];
+
+    ASSERT_EQ(none->source_count, 0);
+    ASSERT_TRUE(none->sources == NULL);
 }
 
 UTEST(descriptors, an_object_with_no_definition_of_its_own_has_no_source)
@@ -2142,7 +2192,7 @@ static int conf_refuses(int rv)
  * values have names and this one has none */
 static int conf_is_taken(const xtract_argument_descriptor_t *argument, double value)
 {
-    return argument->values == NULL || argument->values[(int)(value - argument->min)] != NULL;
+    return argument->values == NULL || argument->values[(int)(value - argument->min)].name != NULL;
 }
 
 static int conf_takes_values(const xtract_function_descriptor_t *d)
@@ -2331,7 +2381,7 @@ UTEST(descriptors, every_builder_refuses_a_parameter_its_descriptor_rules_out)
             }
             for (k = 0; parameter->values != NULL && k <= (int)(parameter->max - parameter->min); k++)
             {
-                if (parameter->values[k] != NULL)
+                if (parameter->values[k].name != NULL)
                     continue;
                 call.parameters[i] = parameter->min + k;
                 ASSERT_TRUE_MSG(conf_builder_refuses(builder, call.parameters), parameter->name);

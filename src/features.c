@@ -149,17 +149,78 @@ int (*xtract[])(xtract_context *, const double *, const ptrdiff_t, const void *,
         xtract_filterbank_energies,
 };
 
-static const char *const values_0[] = {"equal_gain", "equal_area"};
-static const char *const values_1[] = {"gauss", "hamming", "hann", "bartlett", "triangular", "bartlett_hann", "blackman", "kaiser", "blackman_harris"};
-static const char *const values_2[] = {"none", "positive_slope", "negative_slope"};
-static const char *const values_3[XTRACT_FEATURES] = {
-    [XTRACT_MEAN] = "mean",
-    [XTRACT_RMS_AMPLITUDE] = "rms_amplitude",
-    [XTRACT_HIGHEST_VALUE] = "highest_value",
-    [XTRACT_SUM] = "sum",
+static const xtract_named_value_t values_0[] = {
+    {"equal_gain", 0, NULL},
+    {"equal_area", 0, NULL},
 };
-static const char *const values_4[] = {"octave", "linear"};
-static const char *const values_5[] = {"off", "on"};
+static const char *const authors_init_window_type_gauss_0[] = {"Gabor"};
+static const char *const authors_init_window_type_gauss_1[] = {"Harris"};
+static const xtract_source_t sources_init_window_type_gauss[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_gauss_0, 1946, "Theory of communication. Part 1: The analysis of information", "Journal of the Institution of Electrical Engineers - Part III 93(26)", "part 3, page 446, the transmission of the window", "doi:10.1049/ji-3-2.1946.0074"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_init_window_type_gauss_1, 1978, "On the use of windows for harmonic analysis with the discrete Fourier transform", "Proceedings of the IEEE 66(1)", "equation 44a, with an alpha of 2.5", "doi:10.1109/PROC.1978.10837"},
+};
+static const char *const authors_init_window_type_hamming_0[] = {"Harris"};
+static const xtract_source_t sources_init_window_type_hamming[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_hamming_0, 1978, "On the use of windows for harmonic analysis with the discrete Fourier transform", "Proceedings of the IEEE 66(1)", "equation 30b", "doi:10.1109/PROC.1978.10837"},
+};
+static const char *const authors_init_window_type_hann_0[] = {"Harris"};
+static const xtract_source_t sources_init_window_type_hann[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_hann_0, 1978, "On the use of windows for harmonic analysis with the discrete Fourier transform", "Proceedings of the IEEE 66(1)", "equation 28a", "doi:10.1109/PROC.1978.10837"},
+};
+static const char *const authors_init_window_type_bartlett_0[] = {"Harris"};
+static const xtract_source_t sources_init_window_type_bartlett[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_bartlett_0, 1978, "On the use of windows for harmonic analysis with the discrete Fourier transform", "Proceedings of the IEEE 66(1)", "equation 23a", "doi:10.1109/PROC.1978.10837"},
+};
+static const char *const authors_init_window_type_triangular_0[] = {"Harris"};
+static const xtract_source_t sources_init_window_type_triangular[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_triangular_0, 1978, "On the use of windows for harmonic analysis with the discrete Fourier transform", "Proceedings of the IEEE 66(1)", "equation 23a, for a triangle whose base is one interval longer than the window", "doi:10.1109/PROC.1978.10837"},
+};
+static const char *const authors_init_window_type_bartlett_hann_0[] = {"Ha", "Pearce"};
+static const xtract_source_t sources_init_window_type_bartlett_hann[] = {
+    {XTRACT_SOURCE_ORIGIN, 2, authors_init_window_type_bartlett_hann_0, 1989, "A new window and comparison to standard windows", "IEEE Transactions on Acoustics, Speech, and Signal Processing 37(2)", "equation 6", "doi:10.1109/29.21693"},
+};
+static const char *const authors_init_window_type_blackman_0[] = {"Harris"};
+static const xtract_source_t sources_init_window_type_blackman[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_blackman_0, 1978, "On the use of windows for harmonic analysis with the discrete Fourier transform", "Proceedings of the IEEE 66(1)", "equation 32", "doi:10.1109/PROC.1978.10837"},
+};
+static const char *const authors_init_window_type_kaiser_0[] = {"Harris"};
+static const xtract_source_t sources_init_window_type_kaiser[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_kaiser_0, 1978, "On the use of windows for harmonic analysis with the discrete Fourier transform", "Proceedings of the IEEE 66(1)", "equation 46a, with an alpha of 3", "doi:10.1109/PROC.1978.10837"},
+};
+static const char *const authors_init_window_type_blackman_harris_0[] = {"Harris"};
+static const xtract_source_t sources_init_window_type_blackman_harris[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_blackman_harris_0, 1978, "On the use of windows for harmonic analysis with the discrete Fourier transform", "Proceedings of the IEEE 66(1)", "equation 33 and the coefficients of the 4-term window of -92 dB on page 65", "doi:10.1109/PROC.1978.10837"},
+};
+static const xtract_named_value_t values_1[] = {
+    {"gauss", 2, sources_init_window_type_gauss},
+    {"hamming", 1, sources_init_window_type_hamming},
+    {"hann", 1, sources_init_window_type_hann},
+    {"bartlett", 1, sources_init_window_type_bartlett},
+    {"triangular", 1, sources_init_window_type_triangular},
+    {"bartlett_hann", 1, sources_init_window_type_bartlett_hann},
+    {"blackman", 1, sources_init_window_type_blackman},
+    {"kaiser", 1, sources_init_window_type_kaiser},
+    {"blackman_harris", 1, sources_init_window_type_blackman_harris},
+};
+static const xtract_named_value_t values_2[] = {
+    {"none", 0, NULL},
+    {"positive_slope", 0, NULL},
+    {"negative_slope", 0, NULL},
+};
+static const xtract_named_value_t values_3[XTRACT_FEATURES] = {
+    [XTRACT_MEAN] = {"mean", 0, NULL},
+    [XTRACT_RMS_AMPLITUDE] = {"rms_amplitude", 0, NULL},
+    [XTRACT_HIGHEST_VALUE] = {"highest_value", 0, NULL},
+    [XTRACT_SUM] = {"sum", 0, NULL},
+};
+static const xtract_named_value_t values_4[] = {
+    {"octave", 0, NULL},
+    {"linear", 0, NULL},
+};
+static const xtract_named_value_t values_5[] = {
+    {"off", 0, NULL},
+    {"on", 0, NULL},
+};
 
 static const char *const authors_init_mel_filterbank_0[] = {"Davis", "Mermelstein"};
 static const char *const authors_init_mel_filterbank_1[] = {"Rabiner", "Juang"};
@@ -252,12 +313,6 @@ static const xtract_builder_descriptor_t builder_init_bark = {
     .release = xtract_release_init_bark,
 };
 
-static const char *const authors_init_window_0[] = {"Harris"};
-static const char *const authors_init_window_1[] = {"Ha", "Pearce"};
-static const xtract_source_t sources_init_window[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_0, 1978, "On the use of windows for harmonic analysis with the discrete Fourier transform", "Proceedings of the IEEE 66(1)", "equations 23a, 28a, 30b, 32, 33, 44a and 46a, the coefficients of the 4-term window of -92 dB on page 65, and table I", "doi:10.1109/PROC.1978.10837"},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_init_window_1, 1989, "A new window and comparison to standard windows", "IEEE Transactions on Acoustics, Speech, and Signal Processing 37(2)", "equation 6, the Bartlett-Hann window", "doi:10.1109/29.21693"},
-};
 static const xtract_argument_descriptor_t parameters_init_window[] = {
     {.name = "length", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_LENGTH},
     {.name = "type", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 8, .value_count = 9, .values = values_1, .default_value = 2, .is_whole = XTRACT_TRUE},
@@ -266,8 +321,8 @@ static const xtract_builder_descriptor_t builder_init_window = {
     .name = "init_window",
     .title = "Window",
     .description = "Build a window of one of nine types",
-    .source_count = 2,
-    .sources = sources_init_window,
+    .source_count = 0,
+    .sources = NULL,
     .tags = 0,
     .type = XTRACT_WINDOW,
     .is_per_stream = XTRACT_FALSE,
@@ -297,11 +352,9 @@ static const xtract_builder_descriptor_t builder_init_dct = {
     .release = xtract_release_init_dct,
 };
 
-static const char *const authors_init_cqt_0[] = {"Brown"};
-static const char *const authors_init_cqt_1[] = {"Brown", "Puckette"};
+static const char *const authors_init_cqt_0[] = {"Brown", "Puckette"};
 static const xtract_source_t sources_init_cqt[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_init_cqt_0, 1991, "Calculation of a constant Q spectral transform", "Journal of the Acoustical Society of America 89(1)", "section II, equations 1 to 3 and the window", "doi:10.1121/1.400476"},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_init_cqt_1, 1992, "An efficient algorithm for the calculation of a constant Q transform", "Journal of the Acoustical Society of America 92(5)", "equations 2, 4, 6 and 7, the window and the cut-off of small values, pages 2698-2700", "doi:10.1121/1.404385"},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_init_cqt_0, 1992, "An efficient algorithm for the calculation of a constant Q transform", "Journal of the Acoustical Society of America 92(5)", "equations 2, 4, 6 and 7, the window and the cut-off of small values, pages 2698-2700", "doi:10.1121/1.404385"},
 };
 static const xtract_argument_descriptor_t parameters_init_cqt[] = {
     {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
@@ -315,7 +368,7 @@ static const xtract_builder_descriptor_t builder_init_cqt = {
     .name = "init_cqt",
     .title = "Constant-Q Kernel",
     .description = "Build the spectral kernel of a constant-Q transform",
-    .source_count = 2,
+    .source_count = 1,
     .sources = sources_init_cqt,
     .tags = 0,
     .type = XTRACT_CQT_KERNEL,

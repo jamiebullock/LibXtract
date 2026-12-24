@@ -291,6 +291,14 @@ extern "C"
         const char *permalink;      /**< a persistent identifier with its scheme, e.g. "doi:10.1121/1.426277", "hdl:1721.1/33941" or an https URL, or NULL where the work has none */
     } xtract_source_t;
 
+    /** \brief A value of a setting that has a name */
+    typedef struct xtract_named_value_
+    {
+        const char *name;               /**< the name of the value, e.g. "equal_area", or NULL for a value in the range that is not one the setting takes */
+        int source_count;               /**< the number of entries of sources, or 0 for a value that has no source of its own */
+        const xtract_source_t *sources; /**< the published works that define what the value selects, its origin first, or NULL when source_count is 0 */
+    } xtract_named_value_t;
+
     struct xtract_quantity_;
 
     /** \brief A feature whose result is a quantity, and what makes it so */
@@ -319,7 +327,7 @@ extern "C"
         const char *name;                               /**< the name of the function without the xtract_ prefix, e.g. "init_mel_filterbank" */
         const char *title;                              /**< a name for the object to show to a person, e.g. "Mel Filterbank" */
         const char *description;                        /**< what the function does, in a sentence */
-        int source_count;                               /**< the number of entries of sources, or 0 for an object that has no definition of its own */
+        int source_count;                               /**< the number of entries of sources, or 0 for an object that has no definition of its own, or that has a source for each value of a setting */
         const xtract_source_t *sources;                 /**< the published works that define the object, its origin first, or NULL when source_count is 0 */
         unsigned int tags;                              /**< the sum of its tags, as given in the enumeration xtract_tags_ */
         xtract_type_t type;                             /**< the type of the object */
@@ -356,10 +364,10 @@ extern "C"
         const xtract_builder_descriptor_t *const *builders; /**< the functions that build the objects the feature's definition is stated for, the usual one first. The function takes any object of the type, and the validation level holds for the objects these build */
         xtract_bool_t is_optional;                          /**< argv may be NULL in place of the object */
 
-        double default_value;      /**< the value to use when the caller has none of its own */
-        xtract_bool_t is_whole;    /**< only whole numbers are values */
-        int value_count;           /**< the number of values that have names, or 0 */
-        const char *const *values; /**< the name of each value from min to max, with NULL for a value in that range that the feature does not take; or NULL when no value has a name */
+        double default_value;               /**< the value to use when the caller has none of its own */
+        xtract_bool_t is_whole;             /**< only whole numbers are values */
+        int value_count;                    /**< the number of entries of values, or 0 when no value has a name */
+        const xtract_named_value_t *values; /**< one record for each value from min to max, or NULL when value_count is 0 */
     } xtract_argument_descriptor_t;
 
     /** \brief What the library records about one feature, as xtract_descriptor() gives it */
@@ -524,7 +532,7 @@ extern "C"
 
     /** \brief Make a window of a given type and return a pointer to it
      *
-     * Every window is symmetric: element n of N is the window's value at n / (N - 1) of its length. The windows follow Harris (1978), and the Bartlett-Hann window Ha and Pearce (1989). The Gauss window has an alpha of 2.5, a standard deviation of 0.4 of half its length, and the Kaiser window an alpha of 3, as Harris defines the alpha of each
+     * Every window is symmetric: element n of N is the window's value at n / (N - 1) of its length. The page \ref definitions gives the formula and the sources of each type. The Gauss window has an alpha of 2.5, a standard deviation of 0.4 of half its length, and the Kaiser window an alpha of 3, as Harris (1978) defines the alpha of each
      *
      * \param N: the size of the window, from 2 to XTRACT_MAX_LENGTH
      * \param type: the type of the window as given in the enumeration xtract_window_types_
