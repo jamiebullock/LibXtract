@@ -702,22 +702,22 @@ static const xtract_source_t sources_irregularity_j[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_irregularity_j_0, 1999, "Timbre models of musical sounds", "PhD thesis, University of Copenhagen", "equation 7.16", NULL},
 };
 static const char *const authors_tristimulus_1_0[] = {"Pollard", "Jansson"};
-static const char *const authors_tristimulus_1_1[] = {"Peeters"};
+static const char *const authors_tristimulus_1_1[] = {"Jensen"};
 static const xtract_source_t sources_tristimulus_1[] = {
     {XTRACT_SOURCE_ORIGIN, 2, authors_tristimulus_1_0, 1982, "A tristimulus method for the specification of musical timbre", "Acustica 51(3)", "equations 4 to 6", NULL},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_tristimulus_1_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 7.1.6", NULL},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_tristimulus_1_1, 1999, "Timbre models of musical sounds", "PhD thesis, University of Copenhagen", "equations 7.10 to 7.12", NULL},
 };
 static const char *const authors_tristimulus_2_0[] = {"Pollard", "Jansson"};
-static const char *const authors_tristimulus_2_1[] = {"Peeters"};
+static const char *const authors_tristimulus_2_1[] = {"Jensen"};
 static const xtract_source_t sources_tristimulus_2[] = {
     {XTRACT_SOURCE_ORIGIN, 2, authors_tristimulus_2_0, 1982, "A tristimulus method for the specification of musical timbre", "Acustica 51(3)", "equations 4 to 6", NULL},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_tristimulus_2_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 7.1.6", NULL},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_tristimulus_2_1, 1999, "Timbre models of musical sounds", "PhD thesis, University of Copenhagen", "equations 7.10 to 7.12", NULL},
 };
 static const char *const authors_tristimulus_3_0[] = {"Pollard", "Jansson"};
-static const char *const authors_tristimulus_3_1[] = {"Peeters"};
+static const char *const authors_tristimulus_3_1[] = {"Jensen"};
 static const xtract_source_t sources_tristimulus_3[] = {
     {XTRACT_SOURCE_ORIGIN, 2, authors_tristimulus_3_0, 1982, "A tristimulus method for the specification of musical timbre", "Acustica 51(3)", "equations 4 to 6", NULL},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_tristimulus_3_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 7.1.6", NULL},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_tristimulus_3_1, 1999, "Timbre models of musical sounds", "PhD thesis, University of Copenhagen", "equations 7.10 to 7.12", NULL},
 };
 static const char *const authors_smoothness_0[] = {"Krimphoff", "McAdams", "Winsberg"};
 static const char *const authors_smoothness_1[] = {"McAdams"};
@@ -1096,9 +1096,11 @@ static const xtract_source_t sources_spectral_entropy[] = {
     {XTRACT_SOURCE_ORIGIN, 2, authors_spectral_entropy_0, 1979, "A spectral entropy method for distinguishing regular and irregular motion of Hamiltonian systems", "Journal of Physics A: Mathematical and General 12(11)", "equations 2.7 and 2.8", "doi:10.1088/0305-4470/12/11/017"},
     {XTRACT_SOURCE_FORMULATION, 8, authors_spectral_entropy_1, 1991, "Quantification of EEG irregularity by use of the entropy of the power spectrum", "Electroencephalography and Clinical Neurophysiology 79(3)", "equations 1 and 2, and page 206 for the division by the largest entropy", "doi:10.1016/0013-4694(91)90138-T"},
 };
-static const char *const authors_petrosian_fractal_dimension_0[] = {"Petrosian"};
+static const char *const authors_petrosian_fractal_dimension_0[] = {"Katz"};
+static const char *const authors_petrosian_fractal_dimension_1[] = {"Petrosian"};
 static const xtract_source_t sources_petrosian_fractal_dimension[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_petrosian_fractal_dimension_0, 1995, "Kolmogorov complexity of finite sequences and recognition of different preictal EEG patterns", "Proceedings of the Eighth IEEE Symposium on Computer-Based Medical Systems", "p. 214, binary sequence (c)", "doi:10.1109/CBMS.1995.465426"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_petrosian_fractal_dimension_0, 1988, "Fractals and the analysis of waveforms", "Computers in Biology and Medicine 18(3)", "page 150, equation 6", "doi:10.1016/0010-4825(88)90041-8"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_petrosian_fractal_dimension_1, 1995, "Kolmogorov complexity of finite sequences and recognition of different preictal EEG patterns", "Proceedings of the Eighth IEEE Symposium on Computer-Based Medical Systems", "p. 214, binary sequence (c)", "doi:10.1109/CBMS.1995.465426"},
 };
 static const char *const authors_katz_fractal_dimension_0[] = {"Katz"};
 static const xtract_source_t sources_katz_fractal_dimension[] = {
@@ -1143,10 +1145,8 @@ static const xtract_argument_descriptor_t arguments_sample_entropy[] = {
 };
 
 static const char *const authors_approximate_entropy_0[] = {"Pincus"};
-static const char *const authors_approximate_entropy_1[] = {"Richman", "Moorman"};
 static const xtract_source_t sources_approximate_entropy[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_approximate_entropy_0, 1991, "Approximate entropy as a measure of system complexity", "Proceedings of the National Academy of Sciences of the USA 88(6)", "equations 1, 2, 6 and 10", "doi:10.1073/pnas.88.6.2297"},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_approximate_entropy_1, 2000, "Physiological time-series analysis using approximate entropy and sample entropy", "American Journal of Physiology - Heart and Circulatory Physiology 278(6)", "p. H2040", "doi:10.1152/ajpheart.2000.278.6.H2039"},
 };
 static const xtract_argument_descriptor_t arguments_approximate_entropy[] = {
     {.name = "template_length", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .default_value = 2, .is_whole = XTRACT_TRUE},
@@ -2727,7 +2727,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "petrosian_fractal_dimension",
         .title = "Petrosian Fractal Dimension",
         .description = "Extract the Petrosian fractal dimension of an input vector",
-        .source_count = 1,
+        .source_count = 2,
         .sources = sources_petrosian_fractal_dimension,
         .validation_level = 3,
         .tags = 0,
@@ -2829,7 +2829,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "approximate_entropy",
         .title = "Approximate Entropy",
         .description = "Extract the approximate entropy of an input vector",
-        .source_count = 2,
+        .source_count = 1,
         .sources = sources_approximate_entropy,
         .validation_level = 3,
         .tags = 0,

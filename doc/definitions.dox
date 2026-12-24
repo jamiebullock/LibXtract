@@ -178,7 +178,7 @@ xtract_tristimulus_1()
 
 Sources:
 - Origin: Pollard and Jansson (1982). "A tristimulus method for the specification of musical timbre". Acustica 51(3), equations 4 to 6
-- Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 7.1.6
+- Formulation: Jensen (1999). "Timbre models of musical sounds". PhD thesis, University of Copenhagen, equations 7.10 to 7.12
 
 Validation level 3, certified.
 
@@ -190,7 +190,7 @@ xtract_tristimulus_2()
 
 Sources:
 - Origin: Pollard and Jansson (1982). "A tristimulus method for the specification of musical timbre". Acustica 51(3), equations 4 to 6
-- Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 7.1.6
+- Formulation: Jensen (1999). "Timbre models of musical sounds". PhD thesis, University of Copenhagen, equations 7.10 to 7.12
 
 Validation level 3, certified.
 
@@ -202,7 +202,7 @@ xtract_tristimulus_3()
 
 Sources:
 - Origin: Pollard and Jansson (1982). "A tristimulus method for the specification of musical timbre". Acustica 51(3), equations 4 to 6
-- Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 7.1.6
+- Formulation: Jensen (1999). "Timbre models of musical sounds". PhD thesis, University of Copenhagen, equations 7.10 to 7.12
 
 Validation level 3, certified.
 
@@ -923,7 +923,8 @@ xtract_petrosian_fractal_dimension()
 \f[ D = \frac{\log N}{\log N + \log \frac{N}{N + 0.4 N_\delta}}, \quad N_\delta = \#\{1 \le n \le N-2 : b_n \ne b_{n-1}\}, \quad b_n = [x_{n+1} - x_n < 0] \f]
 
 Sources:
-- Origin: Petrosian (1995). "Kolmogorov complexity of finite sequences and recognition of different preictal EEG patterns". Proceedings of the Eighth IEEE Symposium on Computer-Based Medical Systems, p. 214, binary sequence (c). <a href="https://doi.org/10.1109/CBMS.1995.465426">doi:10.1109/CBMS.1995.465426</a>
+- Origin: Katz (1988). "Fractals and the analysis of waveforms". Computers in Biology and Medicine 18(3), page 150, equation 6. <a href="https://doi.org/10.1016/0010-4825(88)90041-8">doi:10.1016/0010-4825(88)90041-8</a>
+- Formulation: Petrosian (1995). "Kolmogorov complexity of finite sequences and recognition of different preictal EEG patterns". Proceedings of the Eighth IEEE Symposium on Computer-Based Medical Systems, p. 214, binary sequence (c). <a href="https://doi.org/10.1109/CBMS.1995.465426">doi:10.1109/CBMS.1995.465426</a>
 
 Validation level 3, certified.
 
@@ -992,7 +993,6 @@ xtract_approximate_entropy()
 
 Sources:
 - Origin: Pincus (1991). "Approximate entropy as a measure of system complexity". Proceedings of the National Academy of Sciences of the USA 88(6), equations 1, 2, 6 and 10. <a href="https://doi.org/10.1073/pnas.88.6.2297">doi:10.1073/pnas.88.6.2297</a>
-- Formulation: Richman and Moorman (2000). "Physiological time-series analysis using approximate entropy and sample entropy". American Journal of Physiology - Heart and Circulatory Physiology 278(6), p. H2040. <a href="https://doi.org/10.1152/ajpheart.2000.278.6.H2039">doi:10.1152/ajpheart.2000.278.6.H2039</a>
 
 Validation level 3, certified.
 
