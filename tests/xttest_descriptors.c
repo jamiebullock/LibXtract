@@ -1469,6 +1469,7 @@ UTEST(descriptors, a_builder_has_a_title_and_a_description)
 UTEST(descriptors, a_work_that_defines_an_object_is_a_source_of_its_builder)
 {
     const xtract_builder_descriptor_t *mel = xtract_descriptor(XTRACT_LOG_FILTERBANK_ENERGIES)->argv[0].builders[0];
+    const xtract_builder_descriptor_t *gammatone = xtract_descriptor(XTRACT_LOG_FILTERBANK_ENERGIES)->argv[0].builders[1];
     const xtract_builder_descriptor_t *limits = xtract_descriptor(XTRACT_BARK_COEFFICIENTS)->argv[0].builders[0];
     const xtract_builder_descriptor_t *kernel = xtract_descriptor(XTRACT_CQT)->argv[0].builders[0];
 
@@ -1476,10 +1477,14 @@ UTEST(descriptors, a_work_that_defines_an_object_is_a_source_of_its_builder)
     ASSERT_STREQ(kernel->sources[0].authors[1], "Puckette");
     ASSERT_EQ(kernel->sources[0].year, 1992);
 
-    ASSERT_EQ(mel->source_count, 4);
+    ASSERT_EQ(mel->source_count, 3);
     ASSERT_STREQ(mel->sources[0].authors[0], "Davis");
     ASSERT_STREQ(mel->sources[0].locator, "figure 1");
-    ASSERT_STREQ(mel->sources[3].authors[0], "Ganchev");
+    ASSERT_EQ(gammatone->source_count, 3);
+    ASSERT_STREQ(gammatone->sources[0].authors[0], "Patterson");
+    ASSERT_EQ(gammatone->sources[0].year, 1987);
+    ASSERT_STREQ(gammatone->sources[1].authors[0], "Holdsworth");
+    ASSERT_STREQ(gammatone->sources[2].authors[0], "Glasberg");
     ASSERT_EQ(xtract_descriptor(XTRACT_LOG_FILTERBANK_ENERGIES)->source_count, 4);
     ASSERT_STREQ(xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->sources[0].authors[0], "Bridle");
     ASSERT_STREQ(xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->sources[1].authors[0], "Davis");
@@ -1523,6 +1528,17 @@ UTEST(descriptors, each_type_of_window_has_sources_of_its_own)
     ASSERT_STREQ(types[XTRACT_BARTLETT_HANN].sources[0].authors[0], "Ha");
     ASSERT_EQ(types[XTRACT_BLACKMAN_HARRIS].source_count, 1);
     ASSERT_STREQ(types[XTRACT_BLACKMAN_HARRIS].sources[0].authors[0], "Harris");
+}
+
+UTEST(descriptors, the_equal_area_style_has_sources_and_the_equal_gain_style_has_none)
+{
+    const xtract_builder_descriptor_t *mel = xtract_descriptor(XTRACT_LOG_FILTERBANK_ENERGIES)->argv[0].builders[0];
+    const xtract_named_value_t *styles = mel->argv[2].values;
+
+    ASSERT_EQ(styles[XTRACT_EQUAL_GAIN].source_count, 0);
+    ASSERT_EQ(styles[XTRACT_EQUAL_AREA].source_count, 2);
+    ASSERT_STREQ(styles[XTRACT_EQUAL_AREA].sources[0].authors[0], "Slaney");
+    ASSERT_STREQ(styles[XTRACT_EQUAL_AREA].sources[1].authors[0], "Ganchev");
 }
 
 UTEST(descriptors, a_value_that_no_published_work_defines_has_no_source)

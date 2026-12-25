@@ -149,9 +149,15 @@ int (*xtract[])(xtract_context *, const double *, const ptrdiff_t, const void *,
         xtract_filterbank_energies,
 };
 
+static const char *const authors_init_mel_filterbank_style_equal_area_0[] = {"Slaney"};
+static const char *const authors_init_mel_filterbank_style_equal_area_1[] = {"Ganchev", "Fakotakis", "Kokkinakis"};
+static const xtract_source_t sources_init_mel_filterbank_style_equal_area[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_init_mel_filterbank_style_equal_area_0, 1998, "Auditory Toolbox: A MATLAB Toolbox for Auditory Modeling Work, Version 2", "Interval Research Corporation Technical Report 1998-010", "page 29, the figure of the filters, whose heights fall as their widths grow", "https://engineering.purdue.edu/~malcolm/interval/1998-010/AuditoryToolboxTechReport.pdf"},
+    {XTRACT_SOURCE_FORMULATION, 3, authors_init_mel_filterbank_style_equal_area_1, 2005, "Comparative evaluation of various MFCC implementations on the speaker verification task", NULL, "section 2.3, equations 17 and 18", NULL},
+};
 static const xtract_named_value_t values_0[] = {
     {"equal_gain", 0, NULL},
-    {"equal_area", 0, NULL},
+    {"equal_area", 2, sources_init_mel_filterbank_style_equal_area},
 };
 static const char *const authors_init_window_type_gauss_0[] = {"Gabor"};
 static const char *const authors_init_window_type_gauss_1[] = {"Harris"};
@@ -227,12 +233,10 @@ static const xtract_named_value_t values_5[] = {
 static const char *const authors_init_mel_filterbank_0[] = {"Davis", "Mermelstein"};
 static const char *const authors_init_mel_filterbank_1[] = {"Rabiner", "Juang"};
 static const char *const authors_init_mel_filterbank_2[] = {"Young", "Evermann", "Gales", "Hain", "Kershaw", "Liu", "Moore", "Odell", "Ollason", "Povey", "Valtchev", "Woodland"};
-static const char *const authors_init_mel_filterbank_3[] = {"Ganchev", "Fakotakis", "Kokkinakis"};
 static const xtract_source_t sources_init_mel_filterbank[] = {
     {XTRACT_SOURCE_ORIGIN, 2, authors_init_mel_filterbank_0, 1980, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "figure 1", "doi:10.1109/TASSP.1980.1163420"},
     {XTRACT_SOURCE_FORMULATION, 2, authors_init_mel_filterbank_1, 1993, "Fundamentals of speech recognition", "PTR Prentice Hall", "section 4.5.6, figure 4.31", NULL},
     {XTRACT_SOURCE_FORMULATION, 12, authors_init_mel_filterbank_2, 2009, "The HTK book, for HTK version 3.4", "Cambridge University Engineering Department", "section 5.4, equation 5.13", NULL},
-    {XTRACT_SOURCE_FORMULATION, 3, authors_init_mel_filterbank_3, 2005, "Comparative evaluation of various MFCC implementations on the speaker verification task", NULL, "section 2.3, equations 17 and 18", NULL},
 };
 static const xtract_argument_descriptor_t parameters_init_mel_filterbank[] = {
     {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
@@ -246,7 +250,7 @@ static const xtract_builder_descriptor_t builder_init_mel_filterbank = {
     .name = "init_mel_filterbank",
     .title = "Mel Filterbank",
     .description = "Build a filterbank of triangular filters equally spaced on the mel scale",
-    .source_count = 4,
+    .source_count = 3,
     .sources = sources_init_mel_filterbank,
     .tags = XTRACT_TAG_SOUND,
     .type = XTRACT_FILTERBANK,
@@ -258,13 +262,13 @@ static const xtract_builder_descriptor_t builder_init_mel_filterbank = {
     .release = xtract_release_init_mel_filterbank,
 };
 
-static const char *const authors_init_gammatone_filterbank_0[] = {"Patterson", "Robinson", "Holdsworth", "McKeown", "Zhang", "Allerhand"};
-static const char *const authors_init_gammatone_filterbank_1[] = {"Glasberg", "Moore"};
-static const char *const authors_init_gammatone_filterbank_2[] = {"Valero", "Alias"};
+static const char *const authors_init_gammatone_filterbank_0[] = {"Patterson", "Nimmo-Smith", "Holdsworth", "Rice"};
+static const char *const authors_init_gammatone_filterbank_1[] = {"Holdsworth", "Nimmo-Smith", "Patterson", "Rice"};
+static const char *const authors_init_gammatone_filterbank_2[] = {"Glasberg", "Moore"};
 static const xtract_source_t sources_init_gammatone_filterbank[] = {
-    {XTRACT_SOURCE_ORIGIN, 6, authors_init_gammatone_filterbank_0, 1992, "Complex sounds and auditory images", "Auditory Physiology and Perception, Proceedings of the 9th International Symposium on Hearing, Pergamon", "equations 1 and 2", "doi:10.1016/B978-0-08-041847-6.50054-X"},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_init_gammatone_filterbank_1, 1990, "Derivation of auditory filter shapes from notched-noise data", "Hearing Research 47(1-2)", "equations 3 and 4", "doi:10.1016/0378-5955(90)90170-T"},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_init_gammatone_filterbank_2, 2012, "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification", "IEEE Transactions on Multimedia 14(6)", "section II-C, equations 3 and 4", "doi:10.1109/TMM.2012.2199972"},
+    {XTRACT_SOURCE_ORIGIN, 4, authors_init_gammatone_filterbank_0, 1987, "An Efficient Auditory Filterbank Based on the Gammatone Function", "Annex B of the SVOS Final Report, MRC Applied Psychology Unit and Cambridge Electronic Design", "equation 1, at order 4", "https://www.pdn.cam.ac.uk/system/files/documents/SVOSAnnexB1988.pdf"},
+    {XTRACT_SOURCE_FORMULATION, 4, authors_init_gammatone_filterbank_1, 1988, "Implementing a GammaTone Filter Bank", "Annex C of the SVOS Final Report, Cambridge Electronic Design and MRC Applied Psychology Unit", "equation 3, the response at order 4, and table 1", "https://www.pdn.cam.ac.uk/system/files/documents/SVOSAnnexC1988.pdf"},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_init_gammatone_filterbank_2, 1990, "Derivation of auditory filter shapes from notched-noise data", "Hearing Research 47(1-2)", "equations 3 and 4", "doi:10.1016/0378-5955(90)90170-T"},
 };
 static const xtract_argument_descriptor_t parameters_init_gammatone_filterbank[] = {
     {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},

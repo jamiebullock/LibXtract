@@ -70,7 +70,7 @@ static double triangle_response(const double hz, const double *shape)
 
 /* shape: centre frequency and ERB in Hz. The power response of a
  * fourth-order gammatone filter near its centre, whose bandwidth parameter
- * is 1.019 ERB (Patterson et al. 1992) */
+ * is 1.019 ERB (Holdsworth et al. 1988, equation 3 and table 1) */
 static double gammatone_response(const double hz, const double *shape)
 {
     const double ratio = (hz - shape[0]) / (1.019 * shape[1]);
