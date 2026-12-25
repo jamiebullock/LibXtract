@@ -159,13 +159,15 @@ static const xtract_source_t sources_init_window_type_gauss[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_gauss_0, 1946, "Theory of communication. Part 3: Frequency compression and expansion", "Journal of the Institution of Electrical Engineers - Part III 93(26)", "page 446, the transmission of the window", "doi:10.1049/ji-3-2.1946.0076"},
     {XTRACT_SOURCE_FORMULATION, 1, authors_init_window_type_gauss_1, 1978, "On the use of windows for harmonic analysis with the discrete Fourier transform", "Proceedings of the IEEE 66(1)", "equation 44a, with an alpha of 2.5", "doi:10.1109/PROC.1978.10837"},
 };
-static const char *const authors_init_window_type_hamming_0[] = {"Harris"};
+static const char *const authors_init_window_type_hamming_0[] = {"Tukey"};
+static const char *const authors_init_window_type_hamming_1[] = {"Blackman", "Tukey"};
 static const xtract_source_t sources_init_window_type_hamming[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_hamming_0, 1978, "On the use of windows for harmonic analysis with the discrete Fourier transform", "Proceedings of the IEEE 66(1)", "equation 30b", "doi:10.1109/PROC.1978.10837"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_hamming_0, 1950, "The Sampling Theory of Power Spectrum Estimates", "Symposium on Applications of Autocorrelation Analysis to Physical Problems, Woods Hole, Massachusetts, 13-14 June 1949, Office of Naval Research", "equation 3, page 55, the weights 0.23, 0.54 and 0.23 that apply the window to a spectrum", "https://books.google.com/books\?id=-3O4AAAAIAAJ"},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_init_window_type_hamming_1, 1958, "The Measurement of Power Spectra from the Point of View of Communications Engineering - Part II", "The Bell System Technical Journal 37(2)", "section B.5, page 502, the third pair", "doi:10.1002/j.1538-7305.1958.tb01530.x"},
 };
-static const char *const authors_init_window_type_hann_0[] = {"Harris"};
+static const char *const authors_init_window_type_hann_0[] = {"Blackman", "Tukey"};
 static const xtract_source_t sources_init_window_type_hann[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_hann_0, 1978, "On the use of windows for harmonic analysis with the discrete Fourier transform", "Proceedings of the IEEE 66(1)", "equation 28a", "doi:10.1109/PROC.1978.10837"},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_init_window_type_hann_0, 1958, "The Measurement of Power Spectra from the Point of View of Communications Engineering - Part II", "The Bell System Technical Journal 37(2)", "section B.5, page 502, the second pair", "doi:10.1002/j.1538-7305.1958.tb01530.x"},
 };
 static const char *const authors_init_window_type_bartlett_0[] = {"Bartlett"};
 static const xtract_source_t sources_init_window_type_bartlett[] = {
@@ -183,9 +185,9 @@ static const char *const authors_init_window_type_blackman_0[] = {"Blackman", "T
 static const xtract_source_t sources_init_window_type_blackman[] = {
     {XTRACT_SOURCE_ORIGIN, 2, authors_init_window_type_blackman_0, 1958, "The Measurement of Power Spectra from the Point of View of Communications Engineering - Part II", "The Bell System Technical Journal 37(2)", "section B.5, page 502, the fourth pair", "doi:10.1002/j.1538-7305.1958.tb01530.x"},
 };
-static const char *const authors_init_window_type_kaiser_0[] = {"Harris"};
+static const char *const authors_init_window_type_kaiser_0[] = {"Kaiser"};
 static const xtract_source_t sources_init_window_type_kaiser[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_kaiser_0, 1978, "On the use of windows for harmonic analysis with the discrete Fourier transform", "Proceedings of the IEEE 66(1)", "equation 46a, with an alpha of 3", "doi:10.1109/PROC.1978.10837"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_kaiser_0, 1963, "Design methods for sampled-data filters", "Proceedings First Allerton Conference on Circuit and System Theory, pages 221-236, as cited in Kaiser (1966), \"Digital Filters\", in Kuo and Kaiser, System Analysis by Digital Computer, equation 7.18, with a parameter of 3 pi", NULL, NULL},
 };
 static const char *const authors_init_window_type_blackman_harris_0[] = {"Harris"};
 static const xtract_source_t sources_init_window_type_blackman_harris[] = {
@@ -193,7 +195,7 @@ static const xtract_source_t sources_init_window_type_blackman_harris[] = {
 };
 static const xtract_named_value_t values_1[] = {
     {"gauss", 2, sources_init_window_type_gauss},
-    {"hamming", 1, sources_init_window_type_hamming},
+    {"hamming", 2, sources_init_window_type_hamming},
     {"hann", 1, sources_init_window_type_hann},
     {"bartlett", 1, sources_init_window_type_bartlett},
     {"triangular", 1, sources_init_window_type_triangular},

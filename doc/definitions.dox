@@ -1521,10 +1521,11 @@ Sources of the type gauss:
 - Formulation: Harris (1978). "On the use of windows for harmonic analysis with the discrete Fourier transform". Proceedings of the IEEE 66(1), equation 44a, with an alpha of 2.5. <a href="https://doi.org/10.1109/PROC.1978.10837">doi:10.1109/PROC.1978.10837</a>
 
 Sources of the type hamming:
-- Origin: Harris (1978). "On the use of windows for harmonic analysis with the discrete Fourier transform". Proceedings of the IEEE 66(1), equation 30b. <a href="https://doi.org/10.1109/PROC.1978.10837">doi:10.1109/PROC.1978.10837</a>
+- Origin: Tukey (1950). "The Sampling Theory of Power Spectrum Estimates". Symposium on Applications of Autocorrelation Analysis to Physical Problems, Woods Hole, Massachusetts, 13-14 June 1949, Office of Naval Research, equation 3, page 55, the weights 0.23, 0.54 and 0.23 that apply the window to a spectrum. <a href="https://books.google.com/books?id=-3O4AAAAIAAJ">https://books.google.com/books?id=-3O4AAAAIAAJ</a>
+- Formulation: Blackman and Tukey (1958). "The Measurement of Power Spectra from the Point of View of Communications Engineering - Part II". The Bell System Technical Journal 37(2), section B.5, page 502, the third pair. <a href="https://doi.org/10.1002/j.1538-7305.1958.tb01530.x">doi:10.1002/j.1538-7305.1958.tb01530.x</a>
 
 Sources of the type hann:
-- Origin: Harris (1978). "On the use of windows for harmonic analysis with the discrete Fourier transform". Proceedings of the IEEE 66(1), equation 28a. <a href="https://doi.org/10.1109/PROC.1978.10837">doi:10.1109/PROC.1978.10837</a>
+- Origin: Blackman and Tukey (1958). "The Measurement of Power Spectra from the Point of View of Communications Engineering - Part II". The Bell System Technical Journal 37(2), section B.5, page 502, the second pair. <a href="https://doi.org/10.1002/j.1538-7305.1958.tb01530.x">doi:10.1002/j.1538-7305.1958.tb01530.x</a>
 
 Sources of the type bartlett:
 - Origin: Bartlett (1948). "Smoothing Periodograms from Time-Series with Continuous Spectra". Nature 161(4096), equation 5, the weight 1 - |s|/n. <a href="https://doi.org/10.1038/161686a0">doi:10.1038/161686a0</a>
@@ -1539,7 +1540,7 @@ Sources of the type blackman:
 - Origin: Blackman and Tukey (1958). "The Measurement of Power Spectra from the Point of View of Communications Engineering - Part II". The Bell System Technical Journal 37(2), section B.5, page 502, the fourth pair. <a href="https://doi.org/10.1002/j.1538-7305.1958.tb01530.x">doi:10.1002/j.1538-7305.1958.tb01530.x</a>
 
 Sources of the type kaiser:
-- Origin: Harris (1978). "On the use of windows for harmonic analysis with the discrete Fourier transform". Proceedings of the IEEE 66(1), equation 46a, with an alpha of 3. <a href="https://doi.org/10.1109/PROC.1978.10837">doi:10.1109/PROC.1978.10837</a>
+- Origin: Kaiser (1963). "Design methods for sampled-data filters". Proceedings First Allerton Conference on Circuit and System Theory, pages 221-236, as cited in Kaiser (1966), "Digital Filters", in Kuo and Kaiser, System Analysis by Digital Computer, equation 7.18, with a parameter of 3 pi
 
 Sources of the type blackman harris:
 - Origin: Harris (1978). "On the use of windows for harmonic analysis with the discrete Fourier transform". Proceedings of the IEEE 66(1), equation 33 and the coefficients of the 4-term window of -92 dB on page 65. <a href="https://doi.org/10.1109/PROC.1978.10837">doi:10.1109/PROC.1978.10837</a>

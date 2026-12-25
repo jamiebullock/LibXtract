@@ -1510,6 +1510,15 @@ UTEST(descriptors, each_type_of_window_has_sources_of_its_own)
     ASSERT_STREQ(types[XTRACT_BARTLETT].sources[0].authors[0], "Bartlett");
     ASSERT_STREQ(types[XTRACT_TRIANGULAR].sources[0].authors[0], "Bartlett");
     ASSERT_STREQ(types[XTRACT_BLACKMAN].sources[0].authors[0], "Blackman");
+    ASSERT_EQ(types[XTRACT_HAMMING].source_count, 2);
+    ASSERT_STREQ(types[XTRACT_HAMMING].sources[0].authors[0], "Tukey");
+    ASSERT_EQ(types[XTRACT_HAMMING].sources[0].year, 1950);
+    ASSERT_STREQ(types[XTRACT_HAMMING].sources[1].authors[0], "Blackman");
+    ASSERT_EQ(types[XTRACT_HANN].source_count, 1);
+    ASSERT_STREQ(types[XTRACT_HANN].sources[0].authors[0], "Blackman");
+    ASSERT_EQ(types[XTRACT_KAISER].source_count, 1);
+    ASSERT_STREQ(types[XTRACT_KAISER].sources[0].authors[0], "Kaiser");
+    ASSERT_EQ(types[XTRACT_KAISER].sources[0].year, 1963);
     ASSERT_EQ(types[XTRACT_BARTLETT_HANN].source_count, 1);
     ASSERT_STREQ(types[XTRACT_BARTLETT_HANN].sources[0].authors[0], "Ha");
     ASSERT_EQ(types[XTRACT_BLACKMAN_HARRIS].source_count, 1);
