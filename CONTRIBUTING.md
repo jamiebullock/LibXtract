@@ -142,7 +142,9 @@ enumeration:
     feature. The function takes any object of the type, and the validation
     level holds for the objects these build;
   - a `setting` has a `default`. It can list the names of its `values`, and
-    `sets` names a property of the result that its value becomes.
+    `sets` names a property of the result that its value becomes. A value
+    that published works define is an object with its `name` and its
+    `sources`, in the form a feature's have.
 - `relation` is the rule the arguments must meet beside the range of each,
   such as `highest == 0.0 || highest > lowest`, and is left out when they
   need meet nothing more. A range includes both its ends, so an argument

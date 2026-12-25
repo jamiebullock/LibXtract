@@ -975,8 +975,8 @@ UTEST(reference, the_records_of_a_certified_feature_vary_every_setting)
                 continue;
             for (k = 0; k < named; k++)
             {
-                snprintf(where, sizeof where, "%s has no record with %s at %s", descriptor->name, argument->name, argument->values[k] != NULL ? argument->values[k] : "");
-                EXPECT_TRUE_MSG(argument->values[k] == NULL || has_record_at(f, i, argument->min + k), where);
+                snprintf(where, sizeof where, "%s has no record with %s at %s", descriptor->name, argument->name, argument->values[k].name != NULL ? argument->values[k].name : "");
+                EXPECT_TRUE_MSG(argument->values[k].name == NULL || has_record_at(f, i, argument->min + k), where);
             }
             if (named > 0)
                 continue;
@@ -1134,8 +1134,8 @@ UTEST(reference, the_records_of_a_certified_feature_vary_every_setting_of_each_b
                     continue;
                 for (k = 0; k < named; k++)
                 {
-                    snprintf(where, sizeof where, "%s has no record whose %s has %s at %s", descriptor->name, builder->name, parameter->name, parameter->values[k] != NULL ? parameter->values[k] : "");
-                    EXPECT_TRUE_MSG(parameter->values[k] == NULL || has_record_built_at(f, builder, p, parameter->min + k), where);
+                    snprintf(where, sizeof where, "%s has no record whose %s has %s at %s", descriptor->name, builder->name, parameter->name, parameter->values[k].name != NULL ? parameter->values[k].name : "");
+                    EXPECT_TRUE_MSG(parameter->values[k].name == NULL || has_record_built_at(f, builder, p, parameter->min + k), where);
                 }
                 if (named > 0)
                     continue;

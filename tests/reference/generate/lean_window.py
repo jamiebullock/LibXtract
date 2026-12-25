@@ -432,7 +432,8 @@ def main():
     out = Certificates()
     features = json.loads((ROOT / "src" / "features.json").read_text(encoding="utf-8"))
     builder = next(builder for builder in features["builders"] if builder["name"] == "init_window")
-    numbers = next(parameter["values"] for parameter in builder["parameters"] if parameter["name"] == "type")
+    values = next(parameter["values"] for parameter in builder["parameters"] if parameter["name"] == "type")
+    numbers = [value["name"] for value in values]
 
     def record(kind, series, xs, named=False):
         """The record of the series times the window of the type: by the
