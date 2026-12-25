@@ -214,7 +214,7 @@ UTEST(descriptors, a_measure_computed_by_the_formula_of_its_origin_names_one_wor
         int feature;
         const char *introduced_by;
         int introduced;
-    } measures[17] = {
+    } measures[18] = {
         {XTRACT_FLATNESS, "Makhoul", 1972},
         {XTRACT_FLATNESS_DB, "Makhoul", 1972},
         {XTRACT_TONALITY, "Johnston", 1988},
@@ -231,11 +231,12 @@ UTEST(descriptors, a_measure_computed_by_the_formula_of_its_origin_names_one_wor
         {XTRACT_NORMALISED_CROSS_CORRELATION, "Hooker", 1901},
         {XTRACT_CROSS_CORRELATION_LAG, "Hooker", 1901},
         {XTRACT_POWER_SPECTRUM, "Schuster", 1900},
+        {XTRACT_ASDF, "Jacovitti", 1993},
         {XTRACT_COVARIANCE_MATRIX, "Wishart", 1928},
     };
     int i;
 
-    for (i = 0; i < 17; i++)
+    for (i = 0; i < 18; i++)
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(measures[i].feature);
         ASSERT_EQ_MSG(d->source_count, 1, d->name);
@@ -1066,8 +1067,12 @@ UTEST(descriptors, appended_features_are_fully_described)
     ASSERT_EQ(xtract_descriptor(XTRACT_CQT)->is_delta, XTRACT_FALSE);
     ASSERT_EQ(xtract_descriptor(XTRACT_CQT)->result.vector.format, XTRACT_SPECTRAL);
     ASSERT_EQ(xtract_descriptor(XTRACT_CQT)->result.vector.unit, XTRACT_UNIT_ANY);
-    ASSERT_EQ(xtract_descriptor(XTRACT_CQT)->sources[0].year, 1991);
-    ASSERT_EQ(xtract_descriptor(XTRACT_CQT)->sources[1].year, 1992);
+    ASSERT_EQ(xtract_descriptor(XTRACT_CQT)->source_count, 3);
+    ASSERT_STREQ(xtract_descriptor(XTRACT_CQT)->sources[0].authors[0], "Gambardella");
+    ASSERT_EQ(xtract_descriptor(XTRACT_CQT)->sources[0].year, 1967);
+    ASSERT_EQ(xtract_descriptor(XTRACT_CQT)->sources[1].role, XTRACT_SOURCE_FORMULATION);
+    ASSERT_EQ(xtract_descriptor(XTRACT_CQT)->sources[1].year, 1991);
+    ASSERT_EQ(xtract_descriptor(XTRACT_CQT)->sources[2].year, 1992);
 
     ASSERT_EQ(xtract_descriptor(XTRACT_WAVELET_F0)->argc, 1);
     ASSERT_EQ(xtract_descriptor(XTRACT_WAVELET_F0)->argv[0].type, XTRACT_FLOAT);
@@ -1490,9 +1495,11 @@ UTEST(descriptors, a_work_that_defines_an_object_is_a_source_of_its_builder)
     ASSERT_STREQ(kernel->sources[0].authors[1], "Puckette");
     ASSERT_EQ(kernel->sources[0].year, 1992);
 
-    ASSERT_EQ(mel->source_count, 3);
+    ASSERT_EQ(mel->source_count, 4);
     ASSERT_STREQ(mel->sources[0].authors[0], "Davis");
     ASSERT_STREQ(mel->sources[0].locator, "figure 1");
+    ASSERT_STREQ(mel->sources[1].authors[0], "Makhoul");
+    ASSERT_EQ(mel->sources[1].year, 1976);
     ASSERT_EQ(gammatone->source_count, 3);
     ASSERT_STREQ(gammatone->sources[0].authors[0], "Patterson");
     ASSERT_EQ(gammatone->sources[0].year, 1987);
