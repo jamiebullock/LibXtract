@@ -151,20 +151,21 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         int introduced;
         const char *formulated_by;
         int formulated;
-    } measures[41] = {
+    } measures[42] = {
         {XTRACT_CREST, 2, "Herre", 2001, "Peeters", 2004},
         {XTRACT_NOISINESS, 2, "Serra", 1998, "Peeters", 2004},
         {XTRACT_SPECTRAL_INHARMONICITY, 2, "Serra", 1998, "Peeters", 2004},
         {XTRACT_SPECTRAL_SLOPE, 2, "Serra", 1998, "Peeters", 2004},
         {XTRACT_ODD_EVEN_RATIO, 2, "Martin", 1998, "Peeters", 2004},
-        {XTRACT_DECAY_RATE, 3, "Martin", 1998, "Peeters", 2004},
+        {XTRACT_DECAY_RATE, 2, "Martin", 1998, "Peeters", 2004},
+        {XTRACT_TEMPORAL_CENTROID, 2, "Gabor", 1946, "Ricard", 2004},
         {XTRACT_ATTACK_TIME, 3, "Luce", 1963, "Krimphoff", 1994},
-        {XTRACT_ROLLOFF, 3, "Grey", 1978, "Scheirer", 1997},
+        {XTRACT_ROLLOFF, 2, "Grey", 1978, "Scheirer", 1997},
         {XTRACT_FLUX, 3, "Masri", 1996, "Scheirer", 1997},
-        {XTRACT_SPECTRAL_CENTROID, 3, "Gabor", 1946, "Grey", 1978},
-        {XTRACT_SPECTRAL_VARIANCE, 3, "Gabor", 1946, "Forrest", 1988},
-        {XTRACT_SPECTRAL_STANDARD_DEVIATION, 3, "Gabor", 1946, "Forrest", 1988},
-        {XTRACT_SPECTRAL_SKEWNESS, 4, "Adams", 1984, "Kalman", 1985},
+        {XTRACT_SPECTRAL_CENTROID, 2, "Gabor", 1946, "Grey", 1978},
+        {XTRACT_SPECTRAL_VARIANCE, 2, "Gabor", 1946, "Kalman", 1985},
+        {XTRACT_SPECTRAL_STANDARD_DEVIATION, 2, "Gabor", 1946, "Kalman", 1985},
+        {XTRACT_SPECTRAL_SKEWNESS, 3, "Adams", 1984, "Kalman", 1985},
         {XTRACT_SPECTRAL_KURTOSIS, 2, "Kalman", 1985, "Forrest", 1988},
         {XTRACT_ZCR, 2, "Chang", 1951, "Gouyon", 2000},
         {XTRACT_LOG, 2, "Delboeuf", 1873, "Boeck", 2012},
@@ -196,7 +197,7 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
     };
     int i;
 
-    for (i = 0; i < 41; i++)
+    for (i = 0; i < 42; i++)
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(measures[i].feature);
         ASSERT_EQ_MSG(d->source_count, measures[i].source_count, d->name);
@@ -216,7 +217,7 @@ UTEST(descriptors, a_measure_computed_by_the_formula_of_its_origin_names_one_wor
         int feature;
         const char *introduced_by;
         int introduced;
-    } measures[16] = {
+    } measures[17] = {
         {XTRACT_FLATNESS, "Makhoul", 1972},
         {XTRACT_FLATNESS_DB, "Makhoul", 1972},
         {XTRACT_TONALITY, "Johnston", 1988},
@@ -233,10 +234,11 @@ UTEST(descriptors, a_measure_computed_by_the_formula_of_its_origin_names_one_wor
         {XTRACT_POWER_SPECTRUM, "Schuster", 1900},
         {XTRACT_ASDF, "Jacovitti", 1993},
         {XTRACT_COVARIANCE_MATRIX, "Wishart", 1928},
+        {XTRACT_PEAK_ASYMMETRY, "Ricard", 2004},
     };
     int i;
 
-    for (i = 0; i < 16; i++)
+    for (i = 0; i < 17; i++)
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(measures[i].feature);
         ASSERT_EQ_MSG(d->source_count, 1, d->name);
@@ -1772,7 +1774,8 @@ UTEST(descriptors, coefficients_with_their_frequencies_come_from_five_features)
 
 UTEST(descriptors, the_spectral_moments_take_a_magnitude_or_a_power_spectrum)
 {
-    static const int takers[] = {XTRACT_SPECTRAL_VARIANCE, XTRACT_SPECTRAL_SKEWNESS, XTRACT_SPECTRAL_CENTROID};
+    static const int takers[] = {XTRACT_SPECTRAL_VARIANCE, XTRACT_SPECTRAL_SKEWNESS, XTRACT_SPECTRAL_KURTOSIS,
+                                 XTRACT_SPECTRAL_CENTROID};
     size_t t;
 
     for (t = 0; t < sizeof(takers) / sizeof(takers[0]); t++)
@@ -1783,14 +1786,6 @@ UTEST(descriptors, the_spectral_moments_take_a_magnitude_or_a_power_spectrum)
         ASSERT_STREQ_MSG(d->data.accepts[0]->name, "magnitude_spectrum", d->name);
         ASSERT_STREQ_MSG(d->data.accepts[1]->name, "power_spectrum", d->name);
     }
-}
-
-UTEST(descriptors, the_spectral_kurtosis_takes_a_power_spectrum)
-{
-    const xtract_function_descriptor_t *d = xtract_descriptor(XTRACT_SPECTRAL_KURTOSIS);
-
-    ASSERT_EQ(d->data.accept_count, 1);
-    ASSERT_STREQ(d->data.accepts[0]->name, "power_spectrum");
 }
 
 UTEST(descriptors, the_tristimulus_takes_a_harmonic_spectrum_as_it_is_given)

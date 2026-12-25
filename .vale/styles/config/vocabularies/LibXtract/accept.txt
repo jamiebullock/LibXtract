@@ -71,6 +71,7 @@ Pincus
 Pomeau
 Puckette
 Rabiner
+Ricard
 Richman
 Rincon
 Saito

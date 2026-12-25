@@ -117,10 +117,10 @@ extern "C"
     /** \brief Extract the kurtosis of an input spectrum
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing the spectrum of an audio vector: N/2 powers, each at least 0, followed by their N/2 frequencies, as the array pointed to by *result from xtract_power_spectrum() holds them
+     * \param *data: a pointer to the first element in an array of doubles representing the spectrum of an audio vector: N/2 coefficients, each at least 0, followed by their N/2 frequencies, as the array pointed to by *result from xtract_magnitude_spectrum(), xtract_power_spectrum(), xtract_peak_spectrum() or xtract_harmonic_spectrum() holds them. The moments of a magnitude spectrum are weighted by its magnitudes, and those of a power spectrum by its powers
      * \param N: the size of the array pointed to by *data, at least 2 and even
      * \param *argv: a pointer to a double representing the spectral standard deviation of the input spectrum, as xtract_spectral_standard_deviation() gives it, at least 0
-     * \param *result: the excess kurtosis of the spectrum pointed to by *data: the power-weighted mean of the fourth powers of the deviations of the frequencies from the centroid of the spectrum, which is their power-weighted mean, divided by the fourth power of the spectral standard deviation given, less 3, which makes the value for a normal distribution 0; or 0 with no result when the standard deviation is 0 or the powers sum to 0
+     * \param *result: the excess kurtosis of the spectrum pointed to by *data: the coefficient-weighted mean of the fourth powers of the deviations of the frequencies from the centroid of the spectrum, which is their coefficient-weighted mean, divided by the fourth power of the spectral standard deviation given, less 3, which makes the value for a normal distribution 0; or 0 with no result when the standard deviation is 0 or the coefficients sum to 0
      */
     int xtract_spectral_kurtosis(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
@@ -209,7 +209,7 @@ extern "C"
      */
     int xtract_zcr(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the spectral rolloff of a power spectrum: the frequency below which a given percentage of its energy lies, which is the median of Grey and Gordon (1978, section IV) at 50 percent and the rolloff point of Scheirer and Slaney (1997, section 2) at 95, with the rolloff bin counted in the sum (Peeters 2004, section 6.1.7)
+    /** \brief Extract the spectral rolloff of a power spectrum: the frequency below which a given percentage of its energy lies, which is the median of Grey and Gordon (1978, section IV) at 50 percent and the rolloff point of Scheirer and Slaney (1997, section 2) at 95, with the rolloff bin counted in the sum
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles representing the power coefficients from the spectrum of an audio vector (e.g. the first half of the array pointed to by *result from xtract_power_spectrum())
@@ -620,7 +620,7 @@ extern "C"
      */
     int xtract_signal_confidence(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the decay rate of an envelope: the least-squares slope of the natural log of its elements against time, over the elements from its maximum onwards that exceed the threshold fraction of the maximum. Martin and Kim (1998, table 1) introduce the slope of the amplitude decay as a feature. The slope is -alpha for an envelope decaying as exp(-alpha t), the model of Peeters (2004, section 3.1.3.1), and an energy envelope decays twice as fast as its amplitude envelope
+    /** \brief Extract the decay rate of an envelope: the least-squares slope of the natural log of its elements against time, over the elements from its maximum onwards that exceed the threshold fraction of the maximum. Martin and Kim (1998, table 1) introduce the slope of the amplitude decay as a feature. The slope is -alpha for an envelope decaying as exp(-alpha t), the model of Peeters (2004, section 3.1.3.1), whose fit has no threshold, and an energy envelope decays twice as fast as its amplitude envelope
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles representing an amplitude envelope or any segment with a single peak
@@ -630,7 +630,7 @@ extern "C"
      */
     int xtract_decay_rate(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the temporal centroid of an envelope: the position of its centre of gravity, with each element weighting its own position, as a fraction of the length: the centroid in seconds of Peeters (2004) divided by the duration, (N - 1) divided by the sample rate
+    /** \brief Extract the temporal centroid of an envelope: the position of its centre of gravity, with each element weighting its own position, as a fraction of the length. For an energy envelope the centre of gravity is the mean epoch of Gabor (1946, equation 1.12), whose weight is the power of the signal, and for an amplitude envelope the weight is the amplitude. Its ratio to the length is that of Ricard (2004, page 65), with N - 1 for the length
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles representing an amplitude envelope or any non-negative series
@@ -660,7 +660,7 @@ extern "C"
      */
     int xtract_min_position(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the peak asymmetry of an envelope: the energy from its maximum to the end over the energy from the start to its maximum, the maximum counting in both, so that a shape symmetric about its peak gives 1
+    /** \brief Extract the peak asymmetry of an envelope: the energy from its maximum to the end over the energy from the start to its maximum, the maximum counting in both, so that a shape symmetric about its peak gives 1. Ricard (2004, page 68) gives the ratio of the energy after the maximum to the energy before it, of the pitch curve of a sound
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles representing an amplitude envelope or any segment with a single peak
