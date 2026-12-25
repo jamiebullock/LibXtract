@@ -565,7 +565,8 @@ xtract_asdf()
 
 \f[ S_\tau = \frac{1}{N} \sum_{n=0}^{N-1-\tau} (x_n - x_{n+\tau})^2, \quad \tau = 0, \ldots, N-1 \f]
 
-Defined by the library: this definition is the reference.
+Sources:
+- Origin: Jacovitti and Scarano (1993). "Discrete time techniques for time delay estimation". IEEE Transactions on Signal Processing 41(2), equation 3, page 526, between two signals. <a href="https://doi.org/10.1109/78.193195">doi:10.1109/78.193195</a>
 
 Validation level 3, certified.
 
@@ -1175,7 +1176,8 @@ xtract_cqt()
 Stated for the kernel that xtract_init_cqt() builds (\ref object_init_cqt).
 
 Sources:
-- Origin: Brown (1991). "Calculation of a constant Q spectral transform". Journal of the Acoustical Society of America 89(1), section II, equation 5. <a href="https://doi.org/10.1121/1.400476">doi:10.1121/1.400476</a>
+- Origin: Gambardella (1967). "Some properties of the cepstrum". Quarterly Progress Report 87, Research Laboratory of Electronics, Massachusetts Institute of Technology, section X-B.4, pages 139 and 140, in continuous time. <a href="https://hdl.handle.net/1721.1/55666">hdl:1721.1/55666</a>
+- Formulation: Brown (1991). "Calculation of a constant Q spectral transform". Journal of the Acoustical Society of America 89(1), section II, equation 5. <a href="https://doi.org/10.1121/1.400476">doi:10.1121/1.400476</a>
 - Formulation: Brown and Puckette (1992). "An efficient algorithm for the calculation of a constant Q transform". Journal of the Acoustical Society of America 92(5), equation 5. <a href="https://doi.org/10.1121/1.404385">doi:10.1121/1.404385</a>
 
 Validation level 3, certified.
@@ -1505,8 +1507,9 @@ xtract_init_mel_filterbank()
 
 Sources:
 - Origin: Davis and Mermelstein (1980). "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences". IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4), figure 1. <a href="https://doi.org/10.1109/TASSP.1980.1163420">doi:10.1109/TASSP.1980.1163420</a>
+- Formulation: Makhoul and Cosell (1976). "LPCW: An LPC vocoder with linear predictive spectral warping". Proceedings of ICASSP 1976, volume 1, equation 3, page 467, the mel scale, printed as 2595 times the logarithm to base 10. <a href="https://doi.org/10.1109/ICASSP.1976.1170013">doi:10.1109/ICASSP.1976.1170013</a>
 - Formulation: Rabiner and Juang (1993). "Fundamentals of speech recognition". PTR Prentice Hall, section 4.5.6, figure 4.31
-- Formulation: Young, Evermann, Gales, Hain, Kershaw, Liu, Moore, Odell, Ollason, Povey, Valtchev and Woodland (2009). "The HTK book, for HTK version 3.4". Cambridge University Engineering Department, section 5.4, equation 5.13
+- Formulation: Young, Evermann, Gales, Hain, Kershaw, Liu, Moore, Odell, Ollason, Povey, Valtchev and Woodland (2009). "The HTK book, for HTK version 3.4". Cambridge University Engineering Department, section 5.4, the lowest and highest frequencies as the edges of the first and last filters
 
 Sources of the style equal area:
 - Origin: Slaney (1998). "Auditory Toolbox: A MATLAB Toolbox for Auditory Modeling Work, Version 2". Interval Research Corporation Technical Report 1998-010, page 29, the figure of the filters, whose heights fall as their widths grow. <a href="https://engineering.purdue.edu/~malcolm/interval/1998-010/AuditoryToolboxTechReport.pdf">https://engineering.purdue.edu/~malcolm/interval/1998-010/AuditoryToolboxTechReport.pdf</a>

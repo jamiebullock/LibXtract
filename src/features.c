@@ -231,12 +231,14 @@ static const xtract_named_value_t values_5[] = {
 };
 
 static const char *const authors_init_mel_filterbank_0[] = {"Davis", "Mermelstein"};
-static const char *const authors_init_mel_filterbank_1[] = {"Rabiner", "Juang"};
-static const char *const authors_init_mel_filterbank_2[] = {"Young", "Evermann", "Gales", "Hain", "Kershaw", "Liu", "Moore", "Odell", "Ollason", "Povey", "Valtchev", "Woodland"};
+static const char *const authors_init_mel_filterbank_1[] = {"Makhoul", "Cosell"};
+static const char *const authors_init_mel_filterbank_2[] = {"Rabiner", "Juang"};
+static const char *const authors_init_mel_filterbank_3[] = {"Young", "Evermann", "Gales", "Hain", "Kershaw", "Liu", "Moore", "Odell", "Ollason", "Povey", "Valtchev", "Woodland"};
 static const xtract_source_t sources_init_mel_filterbank[] = {
     {XTRACT_SOURCE_ORIGIN, 2, authors_init_mel_filterbank_0, 1980, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "figure 1", "doi:10.1109/TASSP.1980.1163420"},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_init_mel_filterbank_1, 1993, "Fundamentals of speech recognition", "PTR Prentice Hall", "section 4.5.6, figure 4.31", NULL},
-    {XTRACT_SOURCE_FORMULATION, 12, authors_init_mel_filterbank_2, 2009, "The HTK book, for HTK version 3.4", "Cambridge University Engineering Department", "section 5.4, equation 5.13", NULL},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_init_mel_filterbank_1, 1976, "LPCW: An LPC vocoder with linear predictive spectral warping", "Proceedings of ICASSP 1976, volume 1", "equation 3, page 467, the mel scale, printed as 2595 times the logarithm to base 10", "doi:10.1109/ICASSP.1976.1170013"},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_init_mel_filterbank_2, 1993, "Fundamentals of speech recognition", "PTR Prentice Hall", "section 4.5.6, figure 4.31", NULL},
+    {XTRACT_SOURCE_FORMULATION, 12, authors_init_mel_filterbank_3, 2009, "The HTK book, for HTK version 3.4", "Cambridge University Engineering Department", "section 5.4, the lowest and highest frequencies as the edges of the first and last filters", NULL},
 };
 static const xtract_argument_descriptor_t parameters_init_mel_filterbank[] = {
     {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
@@ -250,7 +252,7 @@ static const xtract_builder_descriptor_t builder_init_mel_filterbank = {
     .name = "init_mel_filterbank",
     .title = "Mel Filterbank",
     .description = "Build a filterbank of triangular filters equally spaced on the mel scale",
-    .source_count = 3,
+    .source_count = 4,
     .sources = sources_init_mel_filterbank,
     .tags = XTRACT_TAG_SOUND,
     .type = XTRACT_FILTERBANK,
@@ -988,6 +990,10 @@ static const char *const authors_amdf_0[] = {"Ross", "Shaffer", "Cohen", "Freudb
 static const xtract_source_t sources_amdf[] = {
     {XTRACT_SOURCE_ORIGIN, 5, authors_amdf_0, 1974, "Average magnitude difference function pitch extractor", "IEEE Transactions on Acoustics, Speech, and Signal Processing 22(5)", "equation 5", "doi:10.1109/TASSP.1974.1162598"},
 };
+static const char *const authors_asdf_0[] = {"Jacovitti", "Scarano"};
+static const xtract_source_t sources_asdf[] = {
+    {XTRACT_SOURCE_ORIGIN, 2, authors_asdf_0, 1993, "Discrete time techniques for time delay estimation", "IEEE Transactions on Signal Processing 41(2)", "equation 3, page 526, between two signals", "doi:10.1109/78.193195"},
+};
 static const char *const authors_bark_coefficients_0[] = {"Schroeder", "Atal", "Hall"};
 static const char *const authors_bark_coefficients_1[] = {"Johnston"};
 static const xtract_source_t sources_bark_coefficients[] = {
@@ -1329,11 +1335,13 @@ static const xtract_argument_descriptor_t arguments_chroma[] = {
     {.name = "highest", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 0},
 };
 
-static const char *const authors_cqt_0[] = {"Brown"};
-static const char *const authors_cqt_1[] = {"Brown", "Puckette"};
+static const char *const authors_cqt_0[] = {"Gambardella"};
+static const char *const authors_cqt_1[] = {"Brown"};
+static const char *const authors_cqt_2[] = {"Brown", "Puckette"};
 static const xtract_source_t sources_cqt[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_cqt_0, 1991, "Calculation of a constant Q spectral transform", "Journal of the Acoustical Society of America 89(1)", "section II, equation 5", "doi:10.1121/1.400476"},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_cqt_1, 1992, "An efficient algorithm for the calculation of a constant Q transform", "Journal of the Acoustical Society of America 92(5)", "equation 5", "doi:10.1121/1.404385"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_cqt_0, 1967, "Some properties of the cepstrum", "Quarterly Progress Report 87, Research Laboratory of Electronics, Massachusetts Institute of Technology", "section X-B.4, pages 139 and 140, in continuous time", "hdl:1721.1/55666"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_cqt_1, 1991, "Calculation of a constant Q spectral transform", "Journal of the Acoustical Society of America 89(1)", "section II, equation 5", "doi:10.1121/1.400476"},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_cqt_2, 1992, "An efficient algorithm for the calculation of a constant Q transform", "Journal of the Acoustical Society of America 92(5)", "equation 5", "doi:10.1121/1.404385"},
 };
 static const xtract_argument_descriptor_t arguments_cqt[] = {
     {.name = "kernel", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_CQT_KERNEL, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_init_cqt},
@@ -2310,8 +2318,8 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "asdf",
         .title = "Average Squared Difference Function",
         .description = "Extract the ASDF of a signal",
-        .source_count = 0,
-        .sources = NULL,
+        .source_count = 1,
+        .sources = sources_asdf,
         .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_AUDIO_SAMPLES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 1"},
@@ -3211,7 +3219,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "cqt",
         .title = "Constant-Q Transform",
         .description = "Extract the constant-Q spectrum of a complex spectrum",
-        .source_count = 2,
+        .source_count = 3,
         .sources = sources_cqt,
         .validation_level = 3,
         .tags = 0,

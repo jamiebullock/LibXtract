@@ -474,7 +474,7 @@ extern "C"
 
     /** \brief Build a mel filterbank
      *
-     * The filterbank has n_filters triangular filters on n_filters + 2 points equally spaced on the mel scale 1127 ln(1 + f / 700) from freq_min to freq_max: filter n rises from point n to its peak at point n + 1 and falls to point n + 2 (Rabiner and Juang 1993, section 4.5.6; the HTK Book, section 5.4). Each filter has a gain for each of the N / 2 bins of an N-point transform from DC upward, bin k being at frequency k * sr / N.
+     * The filterbank has n_filters triangular filters on n_filters + 2 points equally spaced on the mel scale 1127 ln(1 + f / 700) (Makhoul and Cosell 1976, equation 3) from freq_min to freq_max: filter n rises from point n to its peak at point n + 1 and falls to point n + 2 (Rabiner and Juang 1993, section 4.5.6; the HTK Book, section 5.4). Each filter has a gain for each of the N / 2 bins of an N-point transform from DC upward, bin k being at frequency k * sr / N.
      *
      * \param N: the size of the transform the filters will be applied to, from 2 to XTRACT_MAX_LENGTH and even
      * \param sr: the sample rate in Hz, finite and above 0
