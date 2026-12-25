@@ -35,7 +35,8 @@ xtract_variance()
 
 \f[ s^2 = \frac{1}{N-1} \sum_{n=0}^{N-1} (x_n - \bar{x})^2, \quad \bar{x} = \frac{1}{N} \sum_{n=0}^{N-1} x_n \f]
 
-Defined by the library: this definition is the reference.
+Sources:
+- Origin: Gauss (1823). "Theoria combinationis observationum erroribus minimis obnoxiae". Commentationes societatis regiae scientiarum Gottingensis recentiores 5, reprinted in Werke 4, Koenigliche Gesellschaft der Wissenschaften, Goettingen (1873), pars posterior, article 38, page 49 of Werke 4. <a href="https://archive.org/details/bub_gb_0orB040cRWcC">https://archive.org/details/bub\_gb\_0orB040cRWcC</a>
 
 Validation level 3, certified.
 
@@ -45,7 +46,8 @@ xtract_standard_deviation()
 
 \f[ s = \sqrt{v}, \quad v \ge 0 \text{ the variance given in argv} \f]
 
-Defined by the library: this definition is the reference.
+Sources:
+- Origin: Gauss (1823). "Theoria combinationis observationum erroribus minimis obnoxiae". Commentationes societatis regiae scientiarum Gottingensis recentiores 5, reprinted in Werke 4, Koenigliche Gesellschaft der Wissenschaften, Goettingen (1873), pars prior, article 7, page 7 of Werke 4, the mean error. <a href="https://archive.org/details/bub_gb_0orB040cRWcC">https://archive.org/details/bub\_gb\_0orB040cRWcC</a>
 
 Validation level 3, certified.
 
@@ -55,7 +57,9 @@ xtract_average_deviation()
 
 \f[ \frac{1}{N} \sum_{n=0}^{N-1} |x_n - \bar{x}|, \quad \bar{x} = \frac{1}{N} \sum_{n=0}^{N-1} x_n \f]
 
-Defined by the library: this definition is the reference.
+Sources:
+- Origin: Laplace (1812). "Theorie analytique des probabilites". Courcier, Paris, article 19, pages 309 to 312, the sum of the errors all taken positively. <a href="https://archive.org/details/theorieanalytiqu0000mlec">https://archive.org/details/theorieanalytiqu0000mlec</a>
+- Formulation: Press, Teukolsky, Vetterling and Flannery (1992). "Numerical Recipes in C: The Art of Scientific Computing". Cambridge University Press, equation 14.1.4, page 611
 
 Validation level 3, certified.
 
@@ -470,7 +474,9 @@ xtract_midicent()
 
 \f[ m = \mathrm{round}\left(6900 + 1200 \log_2 \frac{f}{440}\right), \text{ halves away from 0}, \quad f \text{ the frequency given in argv}; \text{ no result when } f = 0 \text{ or } m \notin [0, 12700] \f]
 
-Defined by the library: this definition is the reference.
+Sources:
+- Origin: Ellis (1885). "On the musical scales of various nations". Journal of the Society of Arts 33(1688), page 487, the cent. <a href="https://soundandscience.net/wp-content/uploads/2023/03/435_Ellis1885_MusicalScales_pdf.pdf">https://soundandscience.net/wp-content/uploads/2023/03/435\_Ellis1885\_MusicalScales\_pdf.pdf</a>
+- Formulation: MIDI Manufacturers Association (2004). "MIDI tuning messages". frequency data format, pages 1 and 2, 440 Hz at key number 45H. <a href="https://midi.org/midi-tuning-updated-specification">https://midi.org/midi-tuning-updated-specification</a>
 
 Validation level 3, certified.
 
@@ -536,7 +542,9 @@ xtract_autocorrelation()
 
 \f[ r_\tau = \frac{1}{N} \sum_{n=0}^{N-1-\tau} x_n x_{n+\tau}, \quad \tau = 0, \ldots, N-1 \f]
 
-Defined by the library: this definition is the reference.
+Sources:
+- Origin: Taylor (1922). "Diffusion by continuous movements". Proceedings of the London Mathematical Society s2-20(1), equation 12, page 205. <a href="https://doi.org/10.1112/plms/s2-20.1.196">doi:10.1112/plms/s2-20.1.196</a>
+- Formulation: Wiener (1930). "Generalized harmonic analysis". Acta Mathematica 55, equation 3.07, page 133. <a href="https://doi.org/10.1007/BF02546511">doi:10.1007/BF02546511</a>
 
 Validation level 3, certified.
 
@@ -602,7 +610,9 @@ xtract_autocorrelation_fft()
 
 \f[ r_\tau = \frac{1}{N} \sum_{n=0}^{N-1-\tau} x_n x_{n+\tau}, \quad \tau = 0, \ldots, N-1 \f]
 
-Defined by the library: this definition is the reference.
+Sources:
+- Origin: Taylor (1922). "Diffusion by continuous movements". Proceedings of the London Mathematical Society s2-20(1), equation 12, page 205. <a href="https://doi.org/10.1112/plms/s2-20.1.196">doi:10.1112/plms/s2-20.1.196</a>
+- Formulation: Wiener (1930). "Generalized harmonic analysis". Acta Mathematica 55, equation 3.07, page 133. <a href="https://doi.org/10.1007/BF02546511">doi:10.1007/BF02546511</a>
 
 Validation level 3, certified.
 
@@ -856,7 +866,8 @@ xtract_median_absolute_deviation()
 
 \f[ \mathrm{MAD} = \mathrm{med}_n |x_n - c|, \quad c \text{ the median given in argv}, \quad \mathrm{med} \text{ the median of xtract\_median, without a scale factor} \f]
 
-Defined by the library: this definition is the reference.
+Sources:
+- Origin: Gauss (1816). "Bestimmung der Genauigkeit der Beobachtungen". Zeitschrift fuer Astronomie 1, reprinted in Werke 4, Koenigliche Gesellschaft der Wissenschaften, Goettingen (1873), article 7, page 116 of Werke 4, the median of the errors taken absolutely. <a href="https://archive.org/details/bub_gb_0orB040cRWcC">https://archive.org/details/bub\_gb\_0orB040cRWcC</a>
 
 Validation level 3, certified.
 
@@ -1080,7 +1091,9 @@ xtract_cross_correlation()
 
 \f[ r_k = \frac{1}{M} \sum_{n=\max(0,-k)}^{\min(M-1,\,M-1-k)} x_{n+k} \, y_n, \quad k = -(M-1), \dots, M-1, \quad M = N/2, \; x_n = d_n, \; y_n = d_{M+n} \f]
 
-Defined by the library: this definition is the reference.
+Sources:
+- Origin: Hooker (1901). "Correlation of the marriage-rate with trade". Journal of the Royal Statistical Society 64(3), pages 487 and 488. <a href="https://www.jstor.org/stable/2979868">https://www.jstor.org/stable/2979868</a>
+- Formulation: Wiener (1930). "Generalized harmonic analysis". Acta Mathematica 55, equation 9.03, page 183. <a href="https://doi.org/10.1007/BF02546511">doi:10.1007/BF02546511</a>
 
 Validation level 3, certified.
 
@@ -1090,7 +1103,8 @@ xtract_cross_correlation_lag()
 
 \f[ \hat{k} = \arg\max_{k} \rho_k, \quad \rho_k \text{ the normalised cross-correlation}, \text{ the least } |k| \text{ on a tie and the negative of } \pm k; \text{ no result when } \rho \text{ has none} \f]
 
-Defined by the library: this definition is the reference.
+Sources:
+- Origin: Hooker (1901). "Correlation of the marriage-rate with trade". Journal of the Royal Statistical Society 64(3), pages 487 and 488, the lag at the maximum coefficient. <a href="https://www.jstor.org/stable/2979868">https://www.jstor.org/stable/2979868</a>
 
 Validation level 3, certified.
 
@@ -1182,7 +1196,8 @@ xtract_covariance_matrix()
 
 \f[ S_{ij} = \frac{1}{M-1} \sum_{n=0}^{M-1} (x^{(i)}_n - \bar{x}^{(i)})(x^{(j)}_n - \bar{x}^{(j)}), \quad i, j = 0, \dots, C-1, \quad M = N/C, \quad x^{(i)}_n = d_{iM+n}, \quad C \text{ the number of series given in argv} \f]
 
-Defined by the library: this definition is the reference.
+Sources:
+- Origin: Wishart (1928). "The generalised product moment distribution in samples from a normal multivariate population". Biometrika 20A(1/2), equation 9, page 38, with a divisor of N. <a href="https://doi.org/10.2307/2331939">doi:10.2307/2331939</a>
 
 Validation level 3, certified.
 
@@ -1192,7 +1207,9 @@ xtract_correlation_matrix()
 
 \f[ R_{ij} = \frac{S_{ij}}{\sqrt{S_{ii}} \sqrt{S_{jj}}} \text{ limited to } [-1, 1] \text{ for } i \ne j, \; R_{ii} = 1, \quad S_{ij} = S_{ji} = d_{iC+j} \text{ for } i \le j \text{ (the upper triangle)}, \quad C = \sqrt{N}; \text{ no result when some } S_{ii} \le 0 \f]
 
-Defined by the library: this definition is the reference.
+Sources:
+- Origin: Edgeworth (1892). "Correlated averages". The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science 34(207), pages 195 and 201. <a href="https://doi.org/10.1080/14786449208620307">doi:10.1080/14786449208620307</a>
+- Formulation: Pearson (1896). "Mathematical contributions to the theory of evolution. III. Regression, heredity, and panmixia". Philosophical Transactions of the Royal Society of London, Series A 187, page 302, the determinant R. <a href="https://doi.org/10.1098/rsta.1896.0007">doi:10.1098/rsta.1896.0007</a>
 
 Validation level 3, certified.
 
@@ -1391,7 +1408,8 @@ xtract_power_spectrum()
 
 \f[ r_m = a_m^2 + b_m^2, \quad r_{M+m} = m \Delta f, \quad a_m = x_m, \; b_m = x_{M+m}, \quad m = 0, \ldots, M-1, \quad M = N/2, \quad \Delta f \text{ the bin spacing given in argv} \f]
 
-Defined by the library: this definition is the reference.
+Sources:
+- Origin: Schuster (1900). "The periodogram of magnetic declination as obtained from the records of the Greenwich Observatory during the years 1871-1895". Memoirs Presented to the Cambridge Philosophical Society on the Occasion of the Jubilee of Sir George Gabriel Stokes, Cambridge University Press, equations 1 and 2, page 108. <a href="https://archive.org/details/transactions-of-the-cambridge-philosophical-society-vol-18">https://archive.org/details/transactions-of-the-cambridge-philosophical-society-vol-18</a>
 
 Validation level 3, certified.
 
@@ -1433,7 +1451,8 @@ xtract_normalised_cross_correlation()
 
 \f[ \rho_k = \frac{\sum_{n=\max(0,-k)}^{\min(M-1,\,M-1-k)} (x_{n+k} - \bar{x})(y_n - \bar{y})}{\sqrt{\sum_{n=0}^{M-1} (x_n - \bar{x})^2} \sqrt{\sum_{n=0}^{M-1} (y_n - \bar{y})^2}} \text{ limited to } [-1, 1], \quad k = -(M-1), \dots, M-1, \quad M = N/2, \; x_n = d_n, \; y_n = d_{M+n}; \text{ no result when either series is constant} \f]
 
-Defined by the library: this definition is the reference.
+Sources:
+- Origin: Hooker (1901). "Correlation of the marriage-rate with trade". Journal of the Royal Statistical Society 64(3), pages 487 and 488. <a href="https://www.jstor.org/stable/2979868">https://www.jstor.org/stable/2979868</a>
 
 Validation level 3, certified.
 
