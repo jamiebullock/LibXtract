@@ -1270,7 +1270,7 @@ static const xtract_argument_descriptor_t arguments_decay_rate[] = {
 static const char *const authors_temporal_centroid_0[] = {"Gabor"};
 static const char *const authors_temporal_centroid_1[] = {"Ricard"};
 static const xtract_source_t sources_temporal_centroid[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_temporal_centroid_0, 1946, "Theory of communication. Part 1: The analysis of information", "Journal of the Institution of Electrical Engineers - Part III 93(26)", "equation 1.12, page 433, the mean epoch", "doi:10.1049/ji-3-2.1946.0074"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_temporal_centroid_0, 1946, "Theory of communication. Part 1: The analysis of information", "Journal of the Institution of Electrical Engineers - Part III 93(26)", "equation 1.12, page 433, the mean epoch, weighted by the power of the signal", "doi:10.1049/ji-3-2.1946.0074"},
     {XTRACT_SOURCE_FORMULATION, 1, authors_temporal_centroid_1, 2004, "Towards computational morphological description of sound", "Diploma of Advanced Studies, Universitat Pompeu Fabra", "page 65, the temporal centroid to total length ratio, there divided by N and with the sum of n printed for the sum of A(n)", NULL},
 };
 static const char *const authors_peak_asymmetry_0[] = {"Ricard"};

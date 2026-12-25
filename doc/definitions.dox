@@ -1046,7 +1046,7 @@ xtract_temporal_centroid()
 \f[ TC = \frac{\sum_{n=0}^{N-1} n\,x_n}{(N-1)\sum_{n=0}^{N-1} x_n}; \text{ no result when } \sum_{n=0}^{N-1} x_n \le 0 \f]
 
 Sources:
-- Origin: Gabor (1946). "Theory of communication. Part 1: The analysis of information". Journal of the Institution of Electrical Engineers - Part III 93(26), equation 1.12, page 433, the mean epoch. <a href="https://doi.org/10.1049/ji-3-2.1946.0074">doi:10.1049/ji-3-2.1946.0074</a>
+- Origin: Gabor (1946). "Theory of communication. Part 1: The analysis of information". Journal of the Institution of Electrical Engineers - Part III 93(26), equation 1.12, page 433, the mean epoch, weighted by the power of the signal. <a href="https://doi.org/10.1049/ji-3-2.1946.0074">doi:10.1049/ji-3-2.1946.0074</a>
 - Formulation: Ricard (2004). "Towards computational morphological description of sound". Diploma of Advanced Studies, Universitat Pompeu Fabra, page 65, the temporal centroid to total length ratio, there divided by N and with the sum of n printed for the sum of A(n)
 
 Validation level 3, certified.

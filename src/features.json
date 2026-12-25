@@ -1333,7 +1333,7 @@
       "title": "Temporal Centroid",
       "description": "Extract the temporal centroid of an envelope",
       "definition": "TC = \\frac{\\sum_{n=0}^{N-1} n\\,x_n}{(N-1)\\sum_{n=0}^{N-1} x_n}; \\text{ no result when } \\sum_{n=0}^{N-1} x_n \\le 0",
-      "sources": [{"role": "origin", "authors": ["Gabor"], "year": 1946, "title": "Theory of communication. Part 1: The analysis of information", "venue": "Journal of the Institution of Electrical Engineers - Part III 93(26)", "locator": "equation 1.12, page 433, the mean epoch", "permalink": "doi:10.1049/ji-3-2.1946.0074"}, {"role": "formulation", "authors": ["Ricard"], "year": 2004, "title": "Towards computational morphological description of sound", "venue": "Diploma of Advanced Studies, Universitat Pompeu Fabra", "locator": "page 65, the temporal centroid to total length ratio, there divided by N and with the sum of n printed for the sum of A(n)"}],
+      "sources": [{"role": "origin", "authors": ["Gabor"], "year": 1946, "title": "Theory of communication. Part 1: The analysis of information", "venue": "Journal of the Institution of Electrical Engineers - Part III 93(26)", "locator": "equation 1.12, page 433, the mean epoch, weighted by the power of the signal", "permalink": "doi:10.1049/ji-3-2.1946.0074"}, {"role": "formulation", "authors": ["Ricard"], "year": 2004, "title": "Towards computational morphological description of sound", "venue": "Diploma of Advanced Studies, Universitat Pompeu Fabra", "locator": "page 65, the temporal centroid to total length ratio, there divided by N and with the sum of n printed for the sum of A(n)"}],
       "validation_level": 3,
       "input": {"format": "arbitrary_series", "unit": "any", "length": "N >= 2"},
       "arguments": [],

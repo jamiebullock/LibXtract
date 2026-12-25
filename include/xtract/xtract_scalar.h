@@ -630,7 +630,7 @@ extern "C"
      */
     int xtract_decay_rate(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the temporal centroid of an envelope: the position of its centre of gravity, with each element weighting its own position, as a fraction of the length. The centre of gravity is the mean epoch of Gabor (1946, equation 1.12), and its ratio to the length is that of Ricard (2004, page 65), with N - 1 for the length
+    /** \brief Extract the temporal centroid of an envelope: the position of its centre of gravity, with each element weighting its own position, as a fraction of the length. For an energy envelope the centre of gravity is the mean epoch of Gabor (1946, equation 1.12), whose weight is the power of the signal, and for an amplitude envelope the weight is the amplitude. Its ratio to the length is that of Ricard (2004, page 65), with N - 1 for the length
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles representing an amplitude envelope or any non-negative series
