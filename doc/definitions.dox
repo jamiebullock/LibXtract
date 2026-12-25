@@ -1094,8 +1094,8 @@ xtract_cross_correlation()
 \f[ r_k = \frac{1}{M} \sum_{n=\max(0,-k)}^{\min(M-1,\,M-1-k)} x_{n+k} \, y_n, \quad k = -(M-1), \dots, M-1, \quad M = N/2, \; x_n = d_n, \; y_n = d_{M+n} \f]
 
 Sources:
-- Origin: Hooker (1901). "Correlation of the marriage-rate with trade". Journal of the Royal Statistical Society 64(3), pages 487 and 488. <a href="https://www.jstor.org/stable/2979868">https://www.jstor.org/stable/2979868</a>
-- Formulation: Wiener (1930). "Generalized harmonic analysis". Acta Mathematica 55, equation 9.03, page 183. <a href="https://doi.org/10.1007/BF02546511">doi:10.1007/BF02546511</a>
+- Origin: Hooker (1901). "Correlation of the marriage-rate with trade". Journal of the Royal Statistical Society 64(3), pages 486 to 488, as a correlation coefficient of deviations from a nine-year moving average. <a href="https://www.jstor.org/stable/2979868">https://www.jstor.org/stable/2979868</a>
+- Formulation: Wiener (1930). "Generalized harmonic analysis". Acta Mathematica 55, equation 9.03, page 183, over a finite record as in equation 3.07, page 133. <a href="https://doi.org/10.1007/BF02546511">doi:10.1007/BF02546511</a>
 
 Validation level 3, certified.
 
@@ -1455,7 +1455,8 @@ xtract_normalised_cross_correlation()
 \f[ \rho_k = \frac{\sum_{n=\max(0,-k)}^{\min(M-1,\,M-1-k)} (x_{n+k} - \bar{x})(y_n - \bar{y})}{\sqrt{\sum_{n=0}^{M-1} (x_n - \bar{x})^2} \sqrt{\sum_{n=0}^{M-1} (y_n - \bar{y})^2}} \text{ limited to } [-1, 1], \quad k = -(M-1), \dots, M-1, \quad M = N/2, \; x_n = d_n, \; y_n = d_{M+n}; \text{ no result when either series is constant} \f]
 
 Sources:
-- Origin: Hooker (1901). "Correlation of the marriage-rate with trade". Journal of the Royal Statistical Society 64(3), pages 487 and 488. <a href="https://www.jstor.org/stable/2979868">https://www.jstor.org/stable/2979868</a>
+- Origin: Hooker (1901). "Correlation of the marriage-rate with trade". Journal of the Royal Statistical Society 64(3), pages 486 to 488, of deviations from a nine-year moving average. <a href="https://www.jstor.org/stable/2979868">https://www.jstor.org/stable/2979868</a>
+- Formulation: Jenkins and Watts (1968). "Spectral Analysis and Its Applications". Holden-Day, equations 9.3.5 and 9.3.14, pages 383 and 384, with the opposite sign of the lag
 
 Validation level 3, certified.
 
