@@ -618,7 +618,7 @@ static const xtract_quantity_t quantity_nyquist_coefficient = {"nyquist_coeffici
 
 static const xtract_quantity_t *const accepted_spectral_variance[] = {&quantity_magnitude_spectrum, &quantity_power_spectrum};
 static const xtract_quantity_t *const accepted_spectral_skewness[] = {&quantity_magnitude_spectrum, &quantity_power_spectrum};
-static const xtract_quantity_t *const accepted_spectral_kurtosis[] = {&quantity_power_spectrum};
+static const xtract_quantity_t *const accepted_spectral_kurtosis[] = {&quantity_magnitude_spectrum, &quantity_power_spectrum};
 static const xtract_quantity_t *const accepted_spectral_centroid[] = {&quantity_magnitude_spectrum, &quantity_power_spectrum};
 static const xtract_quantity_t *const accepted_irregularity_j[] = {&quantity_peak_spectrum, &quantity_harmonic_spectrum, &quantity_magnitude_spectrum};
 static const xtract_quantity_t *const accepted_tristimulus_1[] = {&quantity_harmonic_spectrum};
@@ -713,20 +713,16 @@ static const xtract_argument_descriptor_t arguments_kurtosis[] = {
 };
 
 static const char *const authors_spectral_variance_0[] = {"Gabor"};
-static const char *const authors_spectral_variance_1[] = {"Forrest", "Weismer", "Milenkovic", "Dougall"};
-static const char *const authors_spectral_variance_2[] = {"Peeters"};
+static const char *const authors_spectral_variance_1[] = {"Kalman", "Johnston", "Zuech", "Kassam", "Poots"};
 static const xtract_source_t sources_spectral_variance[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_spectral_variance_0, 1946, "Theory of communication. Part 1: The analysis of information", "Journal of the Institution of Electrical Engineers - Part III 93(26)", "equation 1.22, page 434", "doi:10.1049/ji-3-2.1946.0074"},
-    {XTRACT_SOURCE_FORMULATION, 4, authors_spectral_variance_1, 1988, "Statistical analysis of word-initial voiceless obstruents: preliminary data", "Journal of the Acoustical Society of America 84(1)", "page 117", NULL},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_spectral_variance_2, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "sections 2.5.1 and 6.1.2", NULL},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_spectral_variance_0, 1946, "Theory of communication. Part 1: The analysis of information", "Journal of the Institution of Electrical Engineers - Part III 93(26)", "equation 1.22, page 434, its square divided by 2 pi", "doi:10.1049/ji-3-2.1946.0074"},
+    {XTRACT_SOURCE_FORMULATION, 5, authors_spectral_variance_1, 1985, "In vitro comparison of alternative methods for quantifying the severity of Doppler spectral broadening for the diagnosis of carotid arterial occlusive disease", "Ultrasound in Medicine and Biology 11(3)", "the appendix, page 440", "doi:10.1016/0301-5629(85)90154-1"},
 };
 static const char *const authors_spectral_standard_deviation_0[] = {"Gabor"};
-static const char *const authors_spectral_standard_deviation_1[] = {"Forrest", "Weismer", "Milenkovic", "Dougall"};
-static const char *const authors_spectral_standard_deviation_2[] = {"Peeters"};
+static const char *const authors_spectral_standard_deviation_1[] = {"Kalman", "Johnston", "Zuech", "Kassam", "Poots"};
 static const xtract_source_t sources_spectral_standard_deviation[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_spectral_standard_deviation_0, 1946, "Theory of communication. Part 1: The analysis of information", "Journal of the Institution of Electrical Engineers - Part III 93(26)", "equation 1.22, page 434", "doi:10.1049/ji-3-2.1946.0074"},
-    {XTRACT_SOURCE_FORMULATION, 4, authors_spectral_standard_deviation_1, 1988, "Statistical analysis of word-initial voiceless obstruents: preliminary data", "Journal of the Acoustical Society of America 84(1)", "page 117", NULL},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_spectral_standard_deviation_2, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 6.1.2", NULL},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_spectral_standard_deviation_0, 1946, "Theory of communication. Part 1: The analysis of information", "Journal of the Institution of Electrical Engineers - Part III 93(26)", "equation 1.22, page 434, divided by the square root of 2 pi", "doi:10.1049/ji-3-2.1946.0074"},
+    {XTRACT_SOURCE_FORMULATION, 5, authors_spectral_standard_deviation_1, 1985, "In vitro comparison of alternative methods for quantifying the severity of Doppler spectral broadening for the diagnosis of carotid arterial occlusive disease", "Ultrasound in Medicine and Biology 11(3)", "the appendix, page 440", "doi:10.1016/0301-5629(85)90154-1"},
 };
 static const xtract_argument_descriptor_t arguments_spectral_standard_deviation[] = {
     {.name = "variance", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ_SQUARED, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_variance},
@@ -735,12 +731,10 @@ static const xtract_argument_descriptor_t arguments_spectral_standard_deviation[
 static const char *const authors_spectral_skewness_0[] = {"Adams", "Aldrich", "Arora", "Rochester"};
 static const char *const authors_spectral_skewness_1[] = {"Kalman", "Johnston", "Zuech", "Kassam", "Poots"};
 static const char *const authors_spectral_skewness_2[] = {"Forrest", "Weismer", "Milenkovic", "Dougall"};
-static const char *const authors_spectral_skewness_3[] = {"Peeters"};
 static const xtract_source_t sources_spectral_skewness[] = {
     {XTRACT_SOURCE_ORIGIN, 4, authors_spectral_skewness_0, 1984, "Multivariate analysis of diaphragm EMG power spectral moments", "Computers and Biomedical Research 17", "equation 1, page 165", "doi:10.1016/0010-4809(84)90029-6"},
     {XTRACT_SOURCE_FORMULATION, 5, authors_spectral_skewness_1, 1985, "In vitro comparison of alternative methods for quantifying the severity of Doppler spectral broadening for the diagnosis of carotid arterial occlusive disease", "Ultrasound in Medicine and Biology 11(3)", "section 2.2, page 437, and the appendix, page 440", "doi:10.1016/0301-5629(85)90154-1"},
     {XTRACT_SOURCE_FORMULATION, 4, authors_spectral_skewness_2, 1988, "Statistical analysis of word-initial voiceless obstruents: preliminary data", "Journal of the Acoustical Society of America 84(1)", "page 118", NULL},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_spectral_skewness_3, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "sections 2.5.1 and 6.1.3", NULL},
 };
 static const xtract_argument_descriptor_t arguments_spectral_skewness[] = {
     {.name = "standard_deviation", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_standard_deviation, .subject = XTRACT_SUBJECT_INPUT},
@@ -758,11 +752,9 @@ static const xtract_argument_descriptor_t arguments_spectral_kurtosis[] = {
 
 static const char *const authors_spectral_centroid_0[] = {"Gabor"};
 static const char *const authors_spectral_centroid_1[] = {"Grey", "Gordon"};
-static const char *const authors_spectral_centroid_2[] = {"Peeters"};
 static const xtract_source_t sources_spectral_centroid[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_spectral_centroid_0, 1946, "Theory of communication. Part 1: The analysis of information", "Journal of the Institution of Electrical Engineers - Part III 93(26)", "equation 1.13, page 433", "doi:10.1049/ji-3-2.1946.0074"},
     {XTRACT_SOURCE_FORMULATION, 2, authors_spectral_centroid_1, 1978, "Perceptual effects of spectral modifications on musical timbres", "Journal of the Acoustical Society of America 63(5)", "section IV, pages 1497-1498", "doi:10.1121/1.381843"},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_spectral_centroid_2, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "sections 2.5.1 and 6.1.1", NULL},
 };
 static const char *const authors_irregularity_k_0[] = {"Krimphoff", "McAdams", "Winsberg"};
 static const xtract_source_t sources_irregularity_k[] = {
@@ -808,11 +800,9 @@ static const xtract_source_t sources_zcr[] = {
 };
 static const char *const authors_rolloff_0[] = {"Grey", "Gordon"};
 static const char *const authors_rolloff_1[] = {"Scheirer", "Slaney"};
-static const char *const authors_rolloff_2[] = {"Peeters"};
 static const xtract_source_t sources_rolloff[] = {
     {XTRACT_SOURCE_ORIGIN, 2, authors_rolloff_0, 1978, "Perceptual effects of spectral modifications on musical timbres", "Journal of the Acoustical Society of America 63(5)", "section IV, page 1497, the median", "doi:10.1121/1.381843"},
     {XTRACT_SOURCE_FORMULATION, 2, authors_rolloff_1, 1997, "Construction and evaluation of a robust multifeature speech/music discriminator", "Proceedings of ICASSP 1997, volume 2", "section 2", "doi:10.1109/ICASSP.1997.596192"},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_rolloff_2, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 6.1.7", NULL},
 };
 static const xtract_argument_descriptor_t arguments_rolloff[] = {
     {.name = "bin_spacing", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_BIN_SPACING},
@@ -965,9 +955,9 @@ static const char *const authors_attack_time_0[] = {"Luce"};
 static const char *const authors_attack_time_1[] = {"Krimphoff", "McAdams", "Winsberg"};
 static const char *const authors_attack_time_2[] = {"Peeters"};
 static const xtract_source_t sources_attack_time[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_attack_time_0, 1963, "Physical correlates of nonpercussive musical instrument tones", "PhD thesis, Massachusetts Institute of Technology", "section 8.1, page 90, and table 8.1.1, page 91", NULL},
-    {XTRACT_SOURCE_FORMULATION, 3, authors_attack_time_1, 1994, "Caracterisation du timbre des sons complexes. II. Analyses acoustiques et quantification psychophysique", "Journal de Physique IV 4(C5)", "section 3.2, equation 3", "doi:10.1051/jp4:19945134"},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_attack_time_2, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 3.1.2.1", NULL},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_attack_time_0, 1963, "Physical correlates of nonpercussive musical instrument tones", "PhD thesis, Massachusetts Institute of Technology", "section 8.1, page 90, and table 8.1.1, page 91, to 90% of the amplitude of the steady state", NULL},
+    {XTRACT_SOURCE_FORMULATION, 3, authors_attack_time_1, 1994, "Caracterisation du timbre des sons complexes. II. Analyses acoustiques et quantification psychophysique", "Journal de Physique IV 4(C5)", "section 3.2, the time in the logarithm of equation 3", "doi:10.1051/jp4:19945134"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_attack_time_2, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 3.1.2.1, the fixed threshold method", NULL},
 };
 static const xtract_argument_descriptor_t arguments_attack_time[] = {
     {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
@@ -1268,22 +1258,20 @@ static const xtract_source_t sources_signal_confidence[] = {
 };
 static const char *const authors_decay_rate_0[] = {"Martin", "Kim"};
 static const char *const authors_decay_rate_1[] = {"Peeters"};
-static const char *const authors_decay_rate_2[] = {"Peeters", "Giordano", "Susini", "Misdariis", "McAdams"};
 static const xtract_source_t sources_decay_rate[] = {
     {XTRACT_SOURCE_ORIGIN, 2, authors_decay_rate_0, 1998, "Musical instrument identification: a pattern-recognition approach", "136th meeting of the Acoustical Society of America, paper 2pMU9", "table 1, page 6", NULL},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_decay_rate_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 3.1.3.1", NULL},
-    {XTRACT_SOURCE_FORMULATION, 5, authors_decay_rate_2, 2011, "The Timbre Toolbox: extracting audio descriptors from musical signals", "Journal of the Acoustical Society of America 130(5)", "equation 5", "doi:10.1121/1.3642604"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_decay_rate_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 3.1.3.1, where the slope is -alpha and the fit has no threshold", NULL},
 };
 static const xtract_argument_descriptor_t arguments_decay_rate[] = {
     {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
     {.name = "threshold", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 0.99999999999999989, .default_value = 0.40000000000000002},
 };
 
-static const char *const authors_temporal_centroid_0[] = {"Peeters", "McAdams", "Herrera"};
-static const char *const authors_temporal_centroid_1[] = {"Peeters"};
+static const char *const authors_temporal_centroid_0[] = {"Gabor"};
+static const char *const authors_temporal_centroid_1[] = {"Ricard"};
 static const xtract_source_t sources_temporal_centroid[] = {
-    {XTRACT_SOURCE_ORIGIN, 3, authors_temporal_centroid_0, 2000, "Instrument sound description in the context of MPEG-7", "Proceedings of the International Computer Music Conference 2000", "page 3, table", "https://hal.science/hal-01161319"},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_temporal_centroid_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 3.2.1", NULL},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_temporal_centroid_0, 1946, "Theory of communication. Part 1: The analysis of information", "Journal of the Institution of Electrical Engineers - Part III 93(26)", "equation 1.12, page 433, the mean epoch", "doi:10.1049/ji-3-2.1946.0074"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_temporal_centroid_1, 2004, "Towards computational morphological description of sound", "Diploma of Advanced Studies, Universitat Pompeu Fabra", "page 65, the temporal centroid to total length ratio, there divided by N and with the sum of n printed for the sum of A(n)", NULL},
 };
 static const char *const authors_cross_correlation_0[] = {"Hooker"};
 static const char *const authors_cross_correlation_1[] = {"Wiener"};
@@ -1625,7 +1613,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "spectral_variance",
         .title = "Spectral Variance",
         .description = "Extract the variance of an input spectrum",
-        .source_count = 3,
+        .source_count = 2,
         .sources = sources_spectral_variance,
         .validation_level = 3,
         .tags = 0,
@@ -1642,7 +1630,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "spectral_standard_deviation",
         .title = "Spectral Standard Deviation",
         .description = "Extract the standard deviation of an input spectrum",
-        .source_count = 3,
+        .source_count = 2,
         .sources = sources_spectral_standard_deviation,
         .validation_level = 3,
         .tags = 0,
@@ -1659,7 +1647,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "spectral_skewness",
         .title = "Spectral Skewness",
         .description = "Extract the skewness of an input spectrum",
-        .source_count = 4,
+        .source_count = 3,
         .sources = sources_spectral_skewness,
         .validation_level = 3,
         .tags = 0,
@@ -1680,7 +1668,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .sources = sources_spectral_kurtosis,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, 1, accepted_spectral_kurtosis, 1, "N >= 2 && N % 2 == 0"},
+        .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, 2, accepted_spectral_kurtosis, 1, "N >= 2 && N % 2 == 0"},
         .argc = 1,
         .argv = arguments_spectral_kurtosis,
         .relation = NULL,
@@ -1693,7 +1681,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "spectral_centroid",
         .title = "Spectral Centroid",
         .description = "Extract the spectral centroid of a spectrum",
-        .source_count = 3,
+        .source_count = 2,
         .sources = sources_spectral_centroid,
         .validation_level = 3,
         .tags = 0,
@@ -1829,7 +1817,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "rolloff",
         .title = "Spectral Rolloff",
         .description = "Extract the rolloff point of a spectrum",
-        .source_count = 3,
+        .source_count = 2,
         .sources = sources_rolloff,
         .validation_level = 3,
         .tags = 0,
@@ -3019,7 +3007,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "decay_rate",
         .title = "Decay Rate",
         .description = "Extract the exponential decay rate of an envelope",
-        .source_count = 3,
+        .source_count = 2,
         .sources = sources_decay_rate,
         .validation_level = 3,
         .tags = 0,
