@@ -1292,8 +1292,10 @@ static const xtract_source_t sources_cross_correlation[] = {
     {XTRACT_SOURCE_FORMULATION, 1, authors_cross_correlation_1, 1930, "Generalized harmonic analysis", "Acta Mathematica 55", "equation 9.03, page 183, over a finite record as in equation 3.07, page 133", "doi:10.1007/BF02546511"},
 };
 static const char *const authors_cross_correlation_lag_0[] = {"Hooker"};
+static const char *const authors_cross_correlation_lag_1[] = {"Jacovitti", "Scarano"};
 static const xtract_source_t sources_cross_correlation_lag[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_cross_correlation_lag_0, 1901, "Correlation of the marriage-rate with trade", "Journal of the Royal Statistical Society 64(3)", "pages 487 and 488, the lag at the maximum coefficient", "https://www.jstor.org/stable/2979868"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_cross_correlation_lag_0, 1901, "Correlation of the marriage-rate with trade", "Journal of the Royal Statistical Society 64(3)", "pages 486 to 488, the lag at the maximum of the curve of coefficients, read between the lags computed, of deviations from a nine-year moving average", "https://www.jstor.org/stable/2979868"},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_cross_correlation_lag_1, 1993, "Discrete time techniques for time delay estimation", "IEEE Transactions on Signal Processing 41(2)", "equations 2 and 8, page 526, with the opposite sign of the lag", "doi:10.1109/78.193195"},
 };
 static const char *const authors_kullback_leibler_divergence_0[] = {"Kullback", "Leibler"};
 static const xtract_source_t sources_kullback_leibler_divergence[] = {
@@ -3119,7 +3121,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "cross_correlation_lag",
         .title = "Cross-correlation Lag",
         .description = "Extract the lag at which two series are most correlated",
-        .source_count = 1,
+        .source_count = 2,
         .sources = sources_cross_correlation_lag,
         .validation_level = 3,
         .tags = 0,

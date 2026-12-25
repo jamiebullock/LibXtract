@@ -308,8 +308,8 @@ def correlations(out, series, xs, named=False):
 
 def lag_of_the_largest(out, series, xs):
     """Adds the record of the lag of the largest correlation of the two
-    frames of the series, and returns the lag and whether another lag has a
-    correlation as large."""
+    frames of the series, and returns the whole lag that the search finds
+    and whether another lag has a correlation as large."""
     first, second = frames(xs)
     half = len(first)
     products = lagged_products(first, second)
@@ -320,35 +320,54 @@ def lag_of_the_largest(out, series, xs):
             if products[index] > products[best]:
                 best = index
     lag = best - (half - 1)
+    carried = lagged_sums_as_the_library([Carried(x) for x in first], [Carried(x) for x in second])
     others = [value for index, value in enumerate(products) if index != best]
     tied = products[best] in others
     if tied:
         # As large at the opposite lag, and every sum is exact, so the library's quotients are equal too
         assert lag < 0 and products[half - 1 - lag] == products[best]
-        carried = lagged_sums_as_the_library([Carried(x) for x in first], [Carried(x) for x in second])
         assert all(value.bound == 0 for value in carried)
+        found = (
+            "the correlation is as large at the opposite lag, and each sum of the library's is exact, so its "
+            "two quotients are equal and it keeps the lag below zero as the definition does"
+        )
     else:
         # Larger than at any other lag by far more than the rounding of the library's sums
         assert all(products[best] - value > Fraction(1, 1000) * products[best] for value in others)
-    theorem = (
-        f"crossCorrelationLag {data(series)} = {cast(lag)} :=\n"
-        f"  crossCorrelationLag_eq_of_rat {best} {' '.join([DECIDE] * 5)}"
-    )
-    out.add(
+        found = (
+            "the sum of the products at the whole lag is above the sum at any other by more than a thousandth "
+            "of itself, which is far more than the rounding of the library's sums"
+        )
+    value, roundings = Fraction(lag), 0
+    if 0 < best < len(products) - 1:
+        # The divisor that every quotient shares leaves the vertex where it is, so each is
+        # taken here as its sum over the largest, rounded once by the library's division
+        below, middle, above = (
+            Carried(
+                carried[index].exact / products[best],
+                (carried[index].bound + ROUNDING * (abs(carried[index].exact) + carried[index].bound)) / products[best],
+            )
+            for index in (best - 1, best, best + 1)
+        )
+        below, above = below - middle, above - middle
+        moved = Carried(lag) + Fraction(1, 2) * (below - above) / (below + above)
+        value = moved.exact
+        roundings = math.ceil(moved.bound / (ROUNDING * abs(value)))
+        found += (
+            "; the rounding of the three quotients and of each operation on the way to the vertex of their "
+            f"parabola, carried through them from the exact values, moves the lag by at most {roundings} times "
+            "its rounding"
+        )
+    else:
+        found += "; the lag is the lowest, which has no neighbour below it and is a whole number"
+    out.rational(
         "cross_correlation_lag",
         series,
-        theorem,
-        float(lag),
-        True,
-        None,
-        0,
-        "the lag is a whole number; the correlation is as large at the opposite lag, and each sum of the "
-        "library's is exact, so its two quotients are equal and it keeps the lag below zero as the "
-        "definition does"
-        if tied
-        else "the lag is a whole number; the sum of the products at that lag is above the sum at any other "
-        "by more than a thousandth of itself, which is far more than the rounding of the library's sums",
-        True,
+        f"crossCorrelationLag {data(series)}",
+        f"crossCorrelationLag_eq_of_rat {best} {' '.join([DECIDE] * 4)}",
+        value,
+        roundings,
+        found,
     )
     return lag, tied
 
@@ -356,24 +375,19 @@ def lag_of_the_largest(out, series, xs):
 def lag_at_a_level(out, series, level):
     """Adds the record of the lag of the largest correlation at a series
     that is the first of 256 values times `level`, a power of two: by the
-    level law of the feature it is the lag of that series."""
+    level law of the feature it is the lag of that series, and the library
+    scales every difference by a power of two, so it rounds as it does
+    there."""
     rewrite = "map_cast_times" if level > 1 else "map_cast_over"
-    base = next(record for record in out.records if record["call"].endswith(f".cross_correlation_lag_{POSITIVE_256}"))
-    (lag,) = base["expected"]
-    out.add(
-        "cross_correlation_lag",
-        series,
-        f"crossCorrelationLag {data(series)} = {cast(lag)} :=\n"
-        f"  by rw [{series}, {rewrite}, crossCorrelationLag_level _ (by norm_num)]; "
-        f"exact cross_correlation_lag_{POSITIVE_256}",
-        lag,
-        True,
-        None,
-        0,
-        base["tolerance"]["reason"].removeprefix("no rounding: ").removesuffix("; the expected value is exact")
-        + f", and the sums of `{POSITIVE_256}` times a power of two are those sums times its square",
-        True,
+    base = f"cross_correlation_lag_{POSITIVE_256}"
+    of = next(record for record in out.records if record["call"].endswith(f".{base}"))
+    (lag,) = of["expected"]
+    name = f"cross_correlation_lag_{series}"
+    out.blocks.append(
+        f"theorem {name} :\n    |crossCorrelationLag {data(series)} - {cast(lag)}| ≤ {cast(half_unit(lag))} :=\n"
+        f"  by rw [{series}, {rewrite}, crossCorrelationLag_level _ (by norm_num)]; exact {base}\n"
     )
+    out.record("cross_correlation_lag", series, name, of["expected"], True, None, of["tolerance"])
 
 
 def main():

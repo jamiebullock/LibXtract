@@ -207,7 +207,7 @@ UTEST(cross_correlation_lag, of_a_series_whose_offsets_from_its_first_element_ov
     double result = -99.0;
 
     ASSERT_EQ(xtract_cross_correlation_lag(xttest_context(), data, 8, NULL, &result), XTRACT_SUCCESS);
-    ASSERT_EQ(result, -1.0);
+    CHECK_REL(result, -29.0 / 28.0, EPSILON);
 }
 
 UTEST(cross_correlation, both_reject_an_odd_or_short_input)
@@ -230,14 +230,49 @@ UTEST(cross_correlation, both_reject_an_odd_or_short_input)
 
 UTEST(cross_correlation_lag, sign_follows_which_series_is_delayed)
 {
-    double first_delayed[] = {0.0, 0.0, 0.0, 1.0, 2.0, 1.0, 0.0, 0.0, 0.0, 1.0, 2.0, 1.0, 0.0, 0.0, 0.0, 0.0};
-    double second_delayed[] = {0.0, 1.0, 2.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 2.0, 1.0, 0.0, 0.0};
+    double first_delayed[] = {0.0, 0.0, 0.0, -1.0, 2.0, -1.0, 0.0, 0.0, 0.0, -1.0, 2.0, -1.0, 0.0, 0.0, 0.0, 0.0};
+    double second_delayed[] = {0.0, -1.0, 2.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0, 2.0, -1.0, 0.0, 0.0};
     double result = -1.0;
 
     ASSERT_EQ(xtract_cross_correlation_lag(xttest_context(), first_delayed, 16, NULL, &result), XTRACT_SUCCESS);
     ASSERT_EQ(result, 2.0);
     ASSERT_EQ(xtract_cross_correlation_lag(xttest_context(), second_delayed, 16, NULL, &result), XTRACT_SUCCESS);
     ASSERT_EQ(result, -2.0);
+}
+
+UTEST(cross_correlation_lag, of_a_delay_between_elements_is_a_fraction)
+{
+    /* The sums of the products at lags 0 to 3, or 0 to -3, are -3, 2, 2 and -3 */
+    double first_delayed[] = {0.0, 0.0, -1.0, 1.0, 1.0, -1.0, 0.0, 0.0, 0.0, -1.0, 2.0, -1.0, 0.0, 0.0, 0.0, 0.0};
+    double second_delayed[] = {0.0, -1.0, 2.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0, 1.0, 1.0, -1.0, 0.0, 0.0};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_cross_correlation_lag(xttest_context(), first_delayed, 16, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 1.5, EPSILON);
+    ASSERT_EQ(xtract_cross_correlation_lag(xttest_context(), second_delayed, 16, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, -1.5, EPSILON);
+}
+
+UTEST(cross_correlation_lag, at_either_end_is_whole)
+{
+    double lowest[] = {0.0, 1.0, 1.0, 0.0};
+    double highest[] = {0.0, 0.0, 1.0, 1.0, 0.0, 0.0};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_cross_correlation_lag(xttest_context(), lowest, 4, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, -1.0);
+    ASSERT_EQ(xtract_cross_correlation_lag(xttest_context(), highest, 6, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 2.0);
+}
+
+UTEST(cross_correlation_lag, amid_three_equal_coefficients_is_whole)
+{
+    /* The sums of the products at lags -1, 0 and 1 are all 4, the largest */
+    double data[] = {-2.0, -2.0, 2.0, 2.0, -2.0, 1.0, -1.0, 2.0};
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_cross_correlation_lag(xttest_context(), data, 8, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
 }
 
 UTEST(cross_correlation_lag, nearest_zero_wins_a_tie)
@@ -247,7 +282,7 @@ UTEST(cross_correlation_lag, nearest_zero_wins_a_tie)
     double result = -1.0;
 
     ASSERT_EQ(xtract_cross_correlation_lag(xttest_context(), data, 16, NULL, &result), XTRACT_SUCCESS);
-    ASSERT_EQ(result, 1.0);
+    CHECK_REL(result, 57.0 / 52.0, EPSILON);
 }
 
 UTEST(cross_correlation_lag, negative_lag_wins_a_tie_at_equal_distance)
@@ -257,7 +292,7 @@ UTEST(cross_correlation_lag, negative_lag_wins_a_tie_at_equal_distance)
     double result = 0.0;
 
     ASSERT_EQ(xtract_cross_correlation_lag(xttest_context(), data, 12, NULL, &result), XTRACT_SUCCESS);
-    ASSERT_EQ(result, -1.0);
+    CHECK_REL(result, -21.0 / 20.0, EPSILON);
 }
 
 UTEST(cross_correlation_lag, no_result_for_a_constant_series)

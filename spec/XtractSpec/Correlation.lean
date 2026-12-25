@@ -4,6 +4,7 @@
  - SPDX-License-Identifier: Zlib
  -/
 import XtractSpec.Certificate
+import XtractSpec.Peaks
 import XtractSpec.Statistics
 import XtractSpec.Subframes
 
@@ -21,8 +22,11 @@ Lean's division by zero is zero, so the correlation is zero here when either
 frame is constant, where the library gives no result, and so is the
 correlation at every lag. The lag of the largest correlation is found by the
 search that the definition's rule for equal correlations describes, outward
-from a lag of zero. A sign times a square root orders as the sign times the
-square does, so the search over the rationals finds the same lag. The frames of a list
+from a lag of zero, and moved to the vertex of the parabola through that
+correlation and the ones either side of it. Every correlation is a rational
+over the same two square roots, which leave the order of the correlations and
+the vertex of the parabola as they are, so the lag is a rational that the
+sums of the products give. The frames of a list
 of odd length leave its last value out, and the library refuses such a list
 and one of fewer than four values.
 -/
@@ -177,6 +181,15 @@ the lower of two as near, by a search outward from the middle. -/
 def bestIndex (values : List α) (middle : ℕ) : ℕ :=
   (List.range' 1 middle).foldl (lagStep values middle) middle
 
+/-- The place of the index `best` from the middle of the values, moved to the vertex of the
+parabola through the value there and the values either side of it when it has both. A parabola
+through three equal values has a `vertexOffset` of zero. -/
+def vertexPlace (values : List α) (middle best : ℕ) : α :=
+  (best : α) - (middle : α) +
+    if 0 < best ∧ best + 1 < values.length then
+      vertexOffset (values.getD (best - 1) 0) (values.getD best 0) (values.getD (best + 1) 0)
+    else 0
+
 end Ordered
 
 /-- The correlation of two lists at each lag from one less than their length below zero to as
@@ -194,11 +207,12 @@ noncomputable def laggedCorrelations (first second : List ℝ) : List ℝ :=
 noncomputable def normalisedCrossCorrelation (xs : List ℝ) : List ℝ :=
   laggedCorrelations (xs.take (xs.length / 2)) (xs.drop (xs.length / 2))
 
-/-- The lag at which the correlation of the two frames is largest: the least in magnitude of
-those equally large, and the one below zero of two that differ in sign. -/
+/-- The lag at which the correlation of the two frames is largest, the least in magnitude of
+those equally large and the one below zero of two that differ in sign, moved to the vertex of
+the parabola through that correlation and the ones either side of it. -/
 noncomputable def crossCorrelationLag (xs : List ℝ) : ℝ :=
-  ((bestIndex (normalisedCrossCorrelation xs) (xs.length / 2 - 1) : ℕ) : ℝ) -
-    ((xs.length / 2 - 1 : ℕ) : ℝ)
+  vertexPlace (normalisedCrossCorrelation xs) (xs.length / 2 - 1)
+    (bestIndex (normalisedCrossCorrelation xs) (xs.length / 2 - 1))
 
 /-- The sum of the products of the differences of two lists from their means at the lag of the
 index given, counted from the lowest lag. -/
@@ -249,101 +263,86 @@ theorem normalisedCrossCorrelation_within {qs : List ℚ} {expected : List (ℚ 
   rw [List.length_map, ← List.map_take, ← List.map_drop]
   exact laggedCorrelations_eq_of_rat hu hv hone
 
-/-- A sign times a square root, as a function of the sign times the square. -/
-noncomputable def signedRoot (q : ℚ) : ℝ :=
-  (if 0 ≤ q then 1 else -1) * Real.sqrt |(q : ℝ)|
-
-theorem signedRoot_strictMono : StrictMono signedRoot := by
+/-- The rationals times a number above zero, in the order of the rationals. -/
+theorem scaledCast_strictMono {c : ℝ} (hc : 0 < c) : StrictMono fun q : ℚ => c * (q : ℝ) := by
   intro a b hab
-  unfold signedRoot
-  have ha := Real.sqrt_nonneg |(a : ℝ)|
-  have hb := Real.sqrt_nonneg |(b : ℝ)|
   have real : (a : ℝ) < (b : ℝ) := by exact_mod_cast hab
-  by_cases h₁ : 0 ≤ a
-  · have h₂ : 0 ≤ b := h₁.trans hab.le
-    have a0 : (0 : ℝ) ≤ a := by exact_mod_cast h₁
-    simp only [h₁, h₂, ↓reduceIte, one_mul]
-    rw [abs_of_nonneg a0, abs_of_nonneg (a0.trans real.le)]
-    exact Real.sqrt_lt_sqrt a0 real
-  · have a0 : (a : ℝ) < 0 := by exact_mod_cast not_le.mp h₁
-    by_cases h₂ : 0 ≤ b
-    · simp only [h₁, h₂, ↓reduceIte, one_mul]
-      have positive : 0 < Real.sqrt |(a : ℝ)| := Real.sqrt_pos.mpr (abs_pos.mpr a0.ne)
-      linarith
-    · have b0 : (b : ℝ) < 0 := by exact_mod_cast not_le.mp h₂
-      simp only [h₁, h₂, ↓reduceIte]
-      rw [abs_of_neg a0, abs_of_neg b0]
-      have := Real.sqrt_lt_sqrt (by linarith : (0 : ℝ) ≤ -b) (by linarith : -(b : ℝ) < -a)
-      linarith
+  exact mul_lt_mul_of_pos_left real hc
 
-theorem signedRoot_zero : signedRoot 0 = 0 := by
-  simp [signedRoot]
+theorem getD_scaledCast (values : List ℚ) (c : ℝ) (index : ℕ) :
+    (values.map fun q : ℚ => c * (q : ℝ)).getD index 0 = c * ((values.getD index 0 : ℚ) : ℝ) := by
+  simpa using
+    List.getD_map (f := fun q : ℚ => c * (q : ℝ)) (l := values) (n := index) (d := 0)
 
-/-- A sign of `1` or `-1` times the square root of a rational that is not below zero is the
-signed root of the sign times the rational. -/
-theorem signedRoot_mul {s v : ℚ} (hs : s = 1 ∨ s = -1) (hv : 0 ≤ v) :
-    (s : ℝ) * Real.sqrt (v : ℝ) = signedRoot (s * v) := by
-  have v0 : (0 : ℝ) ≤ v := by exact_mod_cast hv
-  unfold signedRoot
-  rcases hs with h | h <;> subst h
-  · simp [hv, abs_of_nonneg v0]
-  · by_cases zero : v = 0
-    · subst zero
-      simp
-    · have positive : 0 < v := lt_of_le_of_ne hv (Ne.symm zero)
-      have negative : ¬(0 ≤ -1 * v) := by linarith
-      simp only [negative, ↓reduceIte]
-      push_cast
-      rw [show |(-1 : ℝ) * (v : ℝ)| = (v : ℝ) by rw [abs_mul, abs_neg, abs_one, one_mul, abs_of_nonneg v0]]
-
-theorem lagStep_map (values : List ℚ) (middle best distance : ℕ) :
-    lagStep (values.map signedRoot) middle best distance = lagStep values middle best distance := by
-  have element : ∀ index : ℕ, (values.map signedRoot).getD index 0 = signedRoot (values.getD index 0) := by
-    intro index
-    simpa [signedRoot_zero] using
-      List.getD_map (f := signedRoot) (l := values) (n := index) (d := 0)
-  unfold lagStep
-  simp only [element, signedRoot_strictMono.lt_iff_lt]
-
-theorem bestIndex_map (values : List ℚ) (middle : ℕ) :
-    bestIndex (values.map signedRoot) middle = bestIndex values middle := by
+theorem bestIndex_scaledCast (values : List ℚ) {c : ℝ} (hc : 0 < c) (middle : ℕ) :
+    bestIndex (values.map fun q : ℚ => c * (q : ℝ)) middle = bestIndex values middle := by
+  have order : ∀ a b : ℚ, c * (a : ℝ) < c * (b : ℝ) ↔ a < b :=
+    fun a b => (scaledCast_strictMono hc).lt_iff_lt
   unfold bestIndex
   congr 1
   funext best distance
-  exact lagStep_map values middle best distance
+  unfold lagStep
+  simp only [getD_scaledCast, order]
 
-/-- The lag is the index that the search over the signs times the squares of the correlations
-gives, less the index of a lag of zero. -/
+theorem vertexPlace_scaledCast (values : List ℚ) {c : ℝ} (hc : 0 < c) (middle best : ℕ) :
+    vertexPlace (values.map fun q : ℚ => c * (q : ℝ)) middle best =
+      ((vertexPlace values middle best : ℚ) : ℝ) := by
+  unfold vertexPlace
+  simp only [getD_scaledCast, List.length_map, vertexOffset_scale _ _ _ hc, vertexOffset_cast]
+  split_ifs <;> push_cast <;> rfl
+
+/-- The correlations at every lag are the sums of the products times one number above zero. -/
+theorem laggedCorrelations_eq_scaled {first second : List ℚ} (hu : 0 < squaredDeviations first)
+    (hv : 0 < squaredDeviations second)
+    (hone : ∀ index ∈ List.range (2 * first.length - 1),
+      laggedDeviationProducts first second index ^ 2 ≤
+        squaredDeviations first * squaredDeviations second) :
+    laggedCorrelations (first.map (↑) : List ℝ) (second.map (↑)) =
+      ((List.range (2 * first.length - 1)).map (laggedDeviationProducts first second)).map
+        fun q : ℚ => (Real.sqrt ((squaredDeviations first : ℚ) : ℝ) *
+          Real.sqrt ((squaredDeviations second : ℚ) : ℝ))⁻¹ * (q : ℝ) := by
+  have u0 : (0 : ℝ) < ((squaredDeviations first : ℚ) : ℝ) := by exact_mod_cast hu
+  have v0 : (0 : ℝ) < ((squaredDeviations second : ℚ) : ℝ) := by exact_mod_cast hv
+  have roots := mul_pos (Real.sqrt_pos.mpr u0) (Real.sqrt_pos.mpr v0)
+  unfold laggedCorrelations
+  rw [List.length_map, List.map_map]
+  apply List.map_congr_left
+  intro index hindex
+  rw [deviations_cast, deviations_cast, laggedProducts_cast, squaredDeviations_cast,
+    squaredDeviations_cast]
+  have square : ((laggedDeviationProducts first second index : ℚ) : ℝ) ^ 2 ≤
+      ((squaredDeviations first : ℚ) : ℝ) * ((squaredDeviations second : ℚ) : ℝ) := by
+    exact_mod_cast hone index hindex
+  have within := Real.abs_le_sqrt square
+  rw [Real.sqrt_mul u0.le] at within
+  obtain ⟨low, high⟩ := abs_le.mp within
+  have atMostOne := (div_le_one roots).mpr high
+  have atLeast := (le_div_iff₀ roots).mpr ((neg_one_mul _).trans_le low)
+  change max (-1) (min 1 (((laggedDeviationProducts first second index : ℚ) : ℝ) / _)) = _
+  rw [min_eq_right atMostOne, max_eq_right atLeast, div_eq_inv_mul]
+  rfl
+
+/-- The lag is the place that the sums of the products give, whose largest is at the index
+`best`. -/
 theorem crossCorrelationLag_eq_of_rat {qs : List ℚ} (best : ℕ)
     (hu : 0 < squaredDeviations (qs.take (qs.length / 2)))
     (hv : 0 < squaredDeviations (qs.drop (qs.length / 2)))
     (hone : ∀ index ∈ List.range (2 * (qs.take (qs.length / 2)).length - 1),
       laggedDeviationProducts (qs.take (qs.length / 2)) (qs.drop (qs.length / 2)) index ^ 2 ≤
         squaredDeviations (qs.take (qs.length / 2)) * squaredDeviations (qs.drop (qs.length / 2)))
-    (hbest : bestIndex ((laggedCorrelationSquares (qs.take (qs.length / 2))
-      (qs.drop (qs.length / 2))).map fun (p : ℚ × ℚ) => p.1 * p.2) (qs.length / 2 - 1) = best)
-    {lag : ℚ} (hlag : (((best : ℤ) - ((qs.length / 2 - 1 : ℕ) : ℤ) : ℤ) : ℚ) = lag) :
-    crossCorrelationLag (qs.map (↑) : List ℝ) = (lag : ℝ) := by
-  have roots : (laggedCorrelationSquares (qs.take (qs.length / 2)) (qs.drop (qs.length / 2))).map
-      (fun (p : ℚ × ℚ) => (p.1 : ℝ) * Real.sqrt (p.2 : ℝ)) =
-      ((laggedCorrelationSquares (qs.take (qs.length / 2)) (qs.drop (qs.length / 2))).map
-        fun (p : ℚ × ℚ) => p.1 * p.2).map signedRoot := by
-    rw [List.map_map]
-    apply List.map_congr_left
-    intro p hp
-    unfold laggedCorrelationSquares at hp
-    obtain ⟨index, _, rfl⟩ := List.mem_map.mp hp
-    simp only [Function.comp_apply]
-    apply signedRoot_mul
-    · split_ifs
-      · exact Or.inl rfl
-      · exact Or.inr rfl
-    · exact div_nonneg (sq_nonneg _) (mul_pos hu hv).le
+    (hbest : bestIndex ((List.range (2 * (qs.take (qs.length / 2)).length - 1)).map
+      (laggedDeviationProducts (qs.take (qs.length / 2)) (qs.drop (qs.length / 2))))
+      (qs.length / 2 - 1) = best) :
+    crossCorrelationLag (qs.map (↑) : List ℝ) =
+      ((vertexPlace ((List.range (2 * (qs.take (qs.length / 2)).length - 1)).map
+        (laggedDeviationProducts (qs.take (qs.length / 2)) (qs.drop (qs.length / 2))))
+        (qs.length / 2 - 1) best : ℚ) : ℝ) := by
+  have u0 : (0 : ℝ) < (squaredDeviations (qs.take (qs.length / 2)) : ℚ) := by exact_mod_cast hu
+  have v0 : (0 : ℝ) < (squaredDeviations (qs.drop (qs.length / 2)) : ℚ) := by exact_mod_cast hv
+  have scale := inv_pos.mpr (mul_pos (Real.sqrt_pos.mpr u0) (Real.sqrt_pos.mpr v0))
   unfold crossCorrelationLag normalisedCrossCorrelation
-  rw [List.length_map, ← List.map_take, ← List.map_drop, laggedCorrelations_eq_of_rat hu hv hone,
-    roots, bestIndex_map, hbest, ← hlag]
-  push_cast
-  rfl
+  rw [List.length_map, ← List.map_take, ← List.map_drop, laggedCorrelations_eq_scaled hu hv hone,
+    bestIndex_scaledCast _ scale, vertexPlace_scaledCast _ scale, hbest]
 
 /-!
 ## Invariance

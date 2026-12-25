@@ -27727,7 +27727,7 @@ static const double expected_lean_correlation_9[255] = {
     -0.017761316178772531, 0.055743735935374961, -0.025772734584309887, 0.0039051004620908221, 0.027680690637771701, -0.036854236308654045, -0.041334326991169734, -0.010504827694820239,
     -0.025846866535680271, -0.0093828006260982585, -0.017925780435542708, -1.298414100911286e-05, 0.011930863361220036, 0.0076430358437339632, 0.0043363383482056279};
 
-static const double expected_lean_correlation_10[1] = {28.0};
+static const double expected_lean_correlation_10[1] = {27.818335948748292};
 static const double expected_lean_correlation_11[255] = {
     0.0048341655176892895, -0.014173705070222118, 0.010031537795891478, 0.0016314085928166998, -0.0048053766332406206, 0.015705899387437175, -0.015197780061878144, 0.0026756355610654879,
     -0.014659747748781402, 0.0055321638223349888, -0.0079942910764138325, 0.0086707249592654131, 0.010548577509764802, -0.01506932728866181, 0.0078907123941495266, 0.045357402307010498,
@@ -27762,9 +27762,9 @@ static const double expected_lean_correlation_11[255] = {
     0.022274749960487169, -0.02314066463837218, 0.012632662784249035, -0.01738288466098303, -0.015460370521021878, -0.050917806994240408, 0.010937218686494121, 0.023583856951799705,
     -0.0018320122064462315, -0.022291664064333267, -0.013633348836020531, 0.01868746128134284, 0.019176294380841615, 0.0061899140715875427, -0.012160744675595581};
 
-static const double expected_lean_correlation_12[1] = {17.0};
-static const double expected_lean_correlation_14[1] = {28.0};
-static const double expected_lean_correlation_16[1] = {28.0};
+static const double expected_lean_correlation_12[1] = {17.024933635137067};
+static const double expected_lean_correlation_14[1] = {27.818335948748292};
+static const double expected_lean_correlation_16[1] = {27.818335948748292};
 static const double expected_lean_correlation_17[3] = {0.5, -1.0, 0.5};
 static const double expected_lean_correlation_18[1] = {-1.0};
 static const double expected_lean_correlation_19[7] = {-0.39036002917941326, 0.0, 0.39036002917941326, 0.63433504741654656, -0.34156502553198659, -0.43915503282683993, 0.14638501094227999};
@@ -27775,10 +27775,10 @@ static const double expected_lean_correlation_20[39] = {
     -0.37677511252392476, 0.023911301176076889, 0.15801186261677172, -0.41728265734574499, 0.29070237224392709, -0.127103262065525, -0.15148458051278169, 0.40099755189359954,
     -0.20051201586993161, 0.058507220319536972, 0.0085728502278570422, -0.13907215257669528, 0.1412633598550124, -0.092507342922064917, 0.02477851614121147};
 
-static const double expected_lean_correlation_21[1] = {-2.0};
-static const double expected_lean_correlation_22[1] = {3.0};
+static const double expected_lean_correlation_21[1] = {-1.95};
+static const double expected_lean_correlation_22[1] = {2.9988914622355138};
 static const double expected_lean_correlation_23[7] = {-0.39036002917941326, 0.0, 0.39036002917941326, 0.63433504741654656, -0.34156502553198659, -0.43915503282683993, 0.14638501094227999};
-static const double expected_lean_correlation_24[1] = {0.0};
+static const double expected_lean_correlation_24[1] = {-0.29999999999999999};
 
 static const xttest_reference_record records_lean_correlation[25] = {
     {.feature = XTRACT_PEARSON_CORRELATION, .series = &series_positive_1024_seed_1, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_correlation_0, .prefix_count = 1}, .tolerance = 2.1499999999999999e-13},
@@ -27791,21 +27791,21 @@ static const xttest_reference_record records_lean_correlation[25] = {
     {.feature = XTRACT_PEARSON_CORRELATION, .series = &series_two_frames_of_2, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_correlation_7, .prefix_count = 1}, .tolerance = 4.4500000000000003e-16},
     {.feature = XTRACT_PEARSON_CORRELATION, .series = &series_two_frames_of_4_with_the_first_at_the_least_normal_level, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_correlation_8, .prefix_count = 1}, .tolerance = 5.5599999999999996e-16},
     {.feature = XTRACT_NORMALISED_CROSS_CORRELATION, .series = &series_positive_256_seed_8, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_correlation_9, .prefix_count = 255}, .tolerance = 2.5499999999999999e-14},
-    {.feature = XTRACT_CROSS_CORRELATION_LAG, .series = &series_positive_256_seed_8, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_correlation_10, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_CROSS_CORRELATION_LAG, .series = &series_positive_256_seed_8, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_correlation_10, .prefix_count = 1}, .tolerance = 1.0000000000000001e-15},
     {.feature = XTRACT_NORMALISED_CROSS_CORRELATION, .series = &series_signed_256_seed_9, .arguments = NULL, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_correlation_11, .prefix_count = 255}, .tolerance = 2.6699999999999999e-14},
-    {.feature = XTRACT_CROSS_CORRELATION_LAG, .series = &series_signed_256_seed_9, .arguments = NULL, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_correlation_12, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_CROSS_CORRELATION_LAG, .series = &series_signed_256_seed_9, .arguments = NULL, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_correlation_12, .prefix_count = 1}, .tolerance = 5.5599999999999996e-16},
     {.feature = XTRACT_NORMALISED_CROSS_CORRELATION, .series = &series_positive_256_seed_8_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .base = &records_lean_correlation[9], .times = 1.0, .tolerance = 2.5499999999999999e-14},
-    {.feature = XTRACT_CROSS_CORRELATION_LAG, .series = &series_positive_256_seed_8_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_correlation_14, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_CROSS_CORRELATION_LAG, .series = &series_positive_256_seed_8_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_correlation_14, .prefix_count = 1}, .tolerance = 1.0000000000000001e-15},
     {.feature = XTRACT_NORMALISED_CROSS_CORRELATION, .series = &series_positive_256_seed_8_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .base = &records_lean_correlation[9], .times = 1.0, .tolerance = 2.5499999999999999e-14},
-    {.feature = XTRACT_CROSS_CORRELATION_LAG, .series = &series_positive_256_seed_8_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_correlation_16, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_CROSS_CORRELATION_LAG, .series = &series_positive_256_seed_8_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_correlation_16, .prefix_count = 1}, .tolerance = 1.0000000000000001e-15},
     {.feature = XTRACT_NORMALISED_CROSS_CORRELATION, .series = &series_two_frames_of_2, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_correlation_17, .prefix_count = 3}, .tolerance = 4.4500000000000003e-16},
     {.feature = XTRACT_CROSS_CORRELATION_LAG, .series = &series_two_frames_of_2, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_correlation_18, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_NORMALISED_CROSS_CORRELATION, .series = &series_two_frames_of_4_with_whole_means, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_correlation_19, .prefix_count = 7}, .tolerance = 5.5599999999999996e-16},
     {.feature = XTRACT_NORMALISED_CROSS_CORRELATION, .series = &series_two_frames_of_20_for_correlation, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_correlation_20, .prefix_count = 39}, .tolerance = 5.78e-15},
-    {.feature = XTRACT_CROSS_CORRELATION_LAG, .series = &series_two_frames_of_8_with_equal_lags, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_correlation_21, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_CROSS_CORRELATION_LAG, .series = &series_two_frames_of_52_three_apart, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_correlation_22, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_CROSS_CORRELATION_LAG, .series = &series_two_frames_of_8_with_equal_lags, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_correlation_21, .prefix_count = 1}, .tolerance = 3.34e-16},
+    {.feature = XTRACT_CROSS_CORRELATION_LAG, .series = &series_two_frames_of_52_three_apart, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_correlation_22, .prefix_count = 1}, .tolerance = 8.8900000000000005e-16},
     {.feature = XTRACT_NORMALISED_CROSS_CORRELATION, .series = &series_two_frames_of_4_with_the_first_at_the_least_normal_level, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_correlation_23, .prefix_count = 7}, .tolerance = 5.5599999999999996e-16},
-    {.feature = XTRACT_CROSS_CORRELATION_LAG, .series = &series_two_frames_of_4_with_the_first_at_the_least_normal_level, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_correlation_24, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_CROSS_CORRELATION_LAG, .series = &series_two_frames_of_4_with_the_first_at_the_least_normal_level, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_correlation_24, .prefix_count = 1}, .tolerance = 1.5599999999999999e-15},
 };
 
 static const xttest_reference_source source_lean_correlation = {.id = "lean_correlation", .name = "Theorems about the definitions of the correlation of two frames, checked by Lean", .level = 3, .record_count = 25, .records = records_lean_correlation};
