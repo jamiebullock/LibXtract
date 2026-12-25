@@ -868,6 +868,7 @@ xtract_median_absolute_deviation()
 
 Sources:
 - Origin: Gauss (1816). "Bestimmung der Genauigkeit der Beobachtungen". Zeitschrift fuer Astronomie 1, reprinted in Werke 4, Koenigliche Gesellschaft der Wissenschaften, Goettingen (1873), article 7, page 116 of Werke 4, the median of the errors taken absolutely. <a href="https://archive.org/details/bub_gb_0orB040cRWcC">https://archive.org/details/bub\_gb\_0orB040cRWcC</a>
+- Formulation: Hampel (1974). "The influence curve and its role in robust estimation". Journal of the American Statistical Association 69(346), section 5.2, page 388. <a href="https://doi.org/10.1080/01621459.1974.10482962">doi:10.1080/01621459.1974.10482962</a>
 
 Validation level 3, certified.
 

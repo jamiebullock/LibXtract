@@ -1158,8 +1158,10 @@ static const xtract_argument_descriptor_t arguments_ewma_variance[] = {
 };
 
 static const char *const authors_median_absolute_deviation_0[] = {"Gauss"};
+static const char *const authors_median_absolute_deviation_1[] = {"Hampel"};
 static const xtract_source_t sources_median_absolute_deviation[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_median_absolute_deviation_0, 1816, "Bestimmung der Genauigkeit der Beobachtungen", "Zeitschrift fuer Astronomie 1, reprinted in Werke 4, Koenigliche Gesellschaft der Wissenschaften, Goettingen (1873)", "article 7, page 116 of Werke 4, the median of the errors taken absolutely", "https://archive.org/details/bub_gb_0orB040cRWcC"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_median_absolute_deviation_1, 1974, "The influence curve and its role in robust estimation", "Journal of the American Statistical Association 69(346)", "section 5.2, page 388", "doi:10.1080/01621459.1974.10482962"},
 };
 static const xtract_argument_descriptor_t arguments_median_absolute_deviation[] = {
     {.name = "median", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_median, .subject = XTRACT_SUBJECT_INPUT},
@@ -2750,7 +2752,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "median_absolute_deviation",
         .title = "Median Absolute Deviation",
         .description = "Extract the median absolute deviation of an input vector",
-        .source_count = 1,
+        .source_count = 2,
         .sources = sources_median_absolute_deviation,
         .validation_level = 3,
         .tags = 0,

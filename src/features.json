@@ -1113,7 +1113,7 @@
       "title": "Median Absolute Deviation",
       "description": "Extract the median absolute deviation of an input vector",
       "definition": "\\mathrm{MAD} = \\mathrm{med}_n |x_n - c|, \\quad c \\text{ the median given in argv}, \\quad \\mathrm{med} \\text{ the median of xtract\\_median, without a scale factor}",
-      "sources": [{"role": "origin", "authors": ["Gauss"], "year": 1816, "title": "Bestimmung der Genauigkeit der Beobachtungen", "venue": "Zeitschrift fuer Astronomie 1, reprinted in Werke 4, Koenigliche Gesellschaft der Wissenschaften, Goettingen (1873)", "locator": "article 7, page 116 of Werke 4, the median of the errors taken absolutely", "permalink": "https://archive.org/details/bub_gb_0orB040cRWcC"}],
+      "sources": [{"role": "origin", "authors": ["Gauss"], "year": 1816, "title": "Bestimmung der Genauigkeit der Beobachtungen", "venue": "Zeitschrift fuer Astronomie 1, reprinted in Werke 4, Koenigliche Gesellschaft der Wissenschaften, Goettingen (1873)", "locator": "article 7, page 116 of Werke 4, the median of the errors taken absolutely", "permalink": "https://archive.org/details/bub_gb_0orB040cRWcC"}, {"role": "formulation", "authors": ["Hampel"], "year": 1974, "title": "The influence curve and its role in robust estimation", "venue": "Journal of the American Statistical Association 69(346)", "locator": "section 5.2, page 388", "permalink": "doi:10.1080/01621459.1974.10482962"}],
       "validation_level": 3,
       "input": {"format": "arbitrary_series", "unit": "any"},
       "argument_type": "float",
