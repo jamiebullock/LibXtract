@@ -1273,6 +1273,10 @@ static const xtract_source_t sources_temporal_centroid[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_temporal_centroid_0, 1946, "Theory of communication. Part 1: The analysis of information", "Journal of the Institution of Electrical Engineers - Part III 93(26)", "equation 1.12, page 433, the mean epoch", "doi:10.1049/ji-3-2.1946.0074"},
     {XTRACT_SOURCE_FORMULATION, 1, authors_temporal_centroid_1, 2004, "Towards computational morphological description of sound", "Diploma of Advanced Studies, Universitat Pompeu Fabra", "page 65, the temporal centroid to total length ratio, there divided by N and with the sum of n printed for the sum of A(n)", NULL},
 };
+static const char *const authors_peak_asymmetry_0[] = {"Ricard"};
+static const xtract_source_t sources_peak_asymmetry[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_peak_asymmetry_0, 2004, "Towards computational morphological description of sound", "Diploma of Advanced Studies, Universitat Pompeu Fabra", "page 68, of a pitch curve, in words; here the energy is the sum of the squares and the maximum counts in both", NULL},
+};
 static const char *const authors_cross_correlation_0[] = {"Hooker"};
 static const char *const authors_cross_correlation_1[] = {"Wiener"};
 static const xtract_source_t sources_cross_correlation[] = {
@@ -3075,8 +3079,8 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "peak_asymmetry",
         .title = "Peak Asymmetry",
         .description = "Extract the peak asymmetry of an envelope",
-        .source_count = 0,
-        .sources = NULL,
+        .source_count = 1,
+        .sources = sources_peak_asymmetry,
         .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 1"},

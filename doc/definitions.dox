@@ -1077,7 +1077,8 @@ xtract_peak_asymmetry()
 
 \f[ A = \frac{\sum_{n=p}^{N-1} x_n^2}{\sum_{n=0}^{p} x_n^2}, \quad p = \min\{n : x_n = \max_{0 \le m < N} x_m\}; \text{ no result when } \sum_{n=0}^{p} x_n^2 = 0 \f]
 
-Defined by the library: this definition is the reference.
+Sources:
+- Origin: Ricard (2004). "Towards computational morphological description of sound". Diploma of Advanced Studies, Universitat Pompeu Fabra, page 68, of a pitch curve, in words,  here the energy is the sum of the squares and the maximum counts in both
 
 Validation level 3, certified.
 

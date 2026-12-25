@@ -1364,6 +1364,7 @@
       "title": "Peak Asymmetry",
       "description": "Extract the peak asymmetry of an envelope",
       "definition": "A = \\frac{\\sum_{n=p}^{N-1} x_n^2}{\\sum_{n=0}^{p} x_n^2}, \\quad p = \\min\\{n : x_n = \\max_{0 \\le m < N} x_m\\}; \\text{ no result when } \\sum_{n=0}^{p} x_n^2 = 0",
+      "sources": [{"role": "origin", "authors": ["Ricard"], "year": 2004, "title": "Towards computational morphological description of sound", "venue": "Diploma of Advanced Studies, Universitat Pompeu Fabra", "locator": "page 68, of a pitch curve, in words; here the energy is the sum of the squares and the maximum counts in both"}],
       "validation_level": 3,
       "input": {"format": "arbitrary_series", "unit": "any"},
       "arguments": [],

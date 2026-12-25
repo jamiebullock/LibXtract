@@ -217,7 +217,7 @@ UTEST(descriptors, a_measure_computed_by_the_formula_of_its_origin_names_one_wor
         int feature;
         const char *introduced_by;
         int introduced;
-    } measures[16] = {
+    } measures[17] = {
         {XTRACT_FLATNESS, "Makhoul", 1972},
         {XTRACT_FLATNESS_DB, "Makhoul", 1972},
         {XTRACT_TONALITY, "Johnston", 1988},
@@ -234,10 +234,11 @@ UTEST(descriptors, a_measure_computed_by_the_formula_of_its_origin_names_one_wor
         {XTRACT_POWER_SPECTRUM, "Schuster", 1900},
         {XTRACT_ASDF, "Jacovitti", 1993},
         {XTRACT_COVARIANCE_MATRIX, "Wishart", 1928},
+        {XTRACT_PEAK_ASYMMETRY, "Ricard", 2004},
     };
     int i;
 
-    for (i = 0; i < 16; i++)
+    for (i = 0; i < 17; i++)
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(measures[i].feature);
         ASSERT_EQ_MSG(d->source_count, 1, d->name);
