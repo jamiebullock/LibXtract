@@ -46,13 +46,13 @@ extern "C"
      */
     int xtract_normalised_cross_correlation(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the lag at which two series are most correlated: the lag of the largest correlation coefficient from xtract_normalised_cross_correlation(), taking the one nearest zero on a tie and the negative one before the positive
+    /** \brief Extract the lag at which two series are most correlated: the lag of the largest correlation coefficient from xtract_normalised_cross_correlation(), taking the one nearest zero on a tie and the negative one before the positive, moved to the vertex of the parabola through that coefficient and the ones either side of it
      *
      * \param *ctx: a pointer to a context created for at least N elements
      * \param *data: a pointer to the first element in an array of doubles comprising two series of equal length: the first series in the first N/2 elements, the second in the second N/2 elements
      * \param N: the total number of elements in the array pointed to by *data (twice the series length), at least 4 and even
      * \param *argv: not used
-     * \param *result: the lag in elements, from -(N/2 - 1) to N/2 - 1, positive when the first series is delayed relative to the second, or 0 with no result when either series is constant. Swapping the two series negates the lag except where the tie rule chooses between two lags of equal correlation
+     * \param *result: the lag in elements, from -(N/2 - 1) to N/2 - 1 and in general not a whole number, positive when the first series is delayed relative to the second, or 0 with no result when either series is constant. Swapping the two series negates the lag except where the tie rule chooses between two lags of equal correlation
      */
     int xtract_cross_correlation_lag(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 

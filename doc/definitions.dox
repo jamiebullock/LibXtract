@@ -1103,10 +1103,11 @@ Validation level 3, certified.
 
 xtract_cross_correlation_lag()
 
-\f[ \hat{k} = \arg\max_{k} \rho_k, \quad \rho_k \text{ the normalised cross-correlation}, \text{ the least } |k| \text{ on a tie and the negative of } \pm k; \text{ no result when } \rho \text{ has none} \f]
+\f[ \hat{k} = m + \delta, \quad m = \arg\max_{k} \rho_k, \quad \rho_k \text{ the normalised cross-correlation at the lags } |k| < M = N/2, \text{ the least } |m| \text{ on a tie and the negative of } \pm m; \quad \delta = \frac{1}{2} \frac{\rho_{m-1} - \rho_{m+1}}{\rho_{m-1} - 2 \rho_m + \rho_{m+1}}, \quad \delta = 0 \text{ when } |m| = M - 1 \text{ or } \rho_{m-1} = \rho_m = \rho_{m+1}; \text{ no result when } \rho \text{ has none} \f]
 
 Sources:
-- Origin: Hooker (1901). "Correlation of the marriage-rate with trade". Journal of the Royal Statistical Society 64(3), pages 487 and 488, the lag at the maximum coefficient. <a href="https://www.jstor.org/stable/2979868">https://www.jstor.org/stable/2979868</a>
+- Origin: Hooker (1901). "Correlation of the marriage-rate with trade". Journal of the Royal Statistical Society 64(3), pages 486 to 488, the lag at the maximum of the curve of coefficients, read between the lags computed, of deviations from a nine-year moving average. <a href="https://www.jstor.org/stable/2979868">https://www.jstor.org/stable/2979868</a>
+- Formulation: Jacovitti and Scarano (1993). "Discrete time techniques for time delay estimation". IEEE Transactions on Signal Processing 41(2), equations 2 and 8, page 526, with the opposite sign of the lag. <a href="https://doi.org/10.1109/78.193195">doi:10.1109/78.193195</a>
 
 Validation level 3, certified.
 

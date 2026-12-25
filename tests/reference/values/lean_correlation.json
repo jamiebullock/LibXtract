@@ -396,11 +396,11 @@
       "data": "positive_256_seed_8",
       "varies": "nothing",
       "expected": [
-        28.0
+        27.81833594874829
       ],
       "tolerance": {
-        "relative": 0.0,
-        "reason": "no rounding: the lag is a whole number; the sum of the products at that lag is above the sum at any other by more than a thousandth of itself, which is far more than the rounding of the library's sums; the expected value is exact"
+        "relative": 1e-15,
+        "reason": "9 roundings, each within 2^-53 relatively: the sum of the products at the whole lag is above the sum at any other by more than a thousandth of itself, which is far more than the rounding of the library's sums; the rounding of the three quotients and of each operation on the way to the vertex of their parabola, carried through them from the exact values, moves the lag by at most 8 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.cross_correlation_lag_positive_256_seed_8"
     },
@@ -676,11 +676,11 @@
       "data": "signed_256_seed_9",
       "varies": "sign",
       "expected": [
-        17.0
+        17.024933635137067
       ],
       "tolerance": {
-        "relative": 0.0,
-        "reason": "no rounding: the lag is a whole number; the sum of the products at that lag is above the sum at any other by more than a thousandth of itself, which is far more than the rounding of the library's sums; the expected value is exact"
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: the sum of the products at the whole lag is above the sum at any other by more than a thousandth of itself, which is far more than the rounding of the library's sums; the rounding of the three quotients and of each operation on the way to the vertex of their parabola, carried through them from the exact values, moves the lag by at most 4 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.cross_correlation_lag_signed_256_seed_9"
     },
@@ -702,11 +702,11 @@
       "data": "positive_256_seed_8_times_65536",
       "varies": "level_up",
       "expected": [
-        28.0
+        27.81833594874829
       ],
       "tolerance": {
-        "relative": 0.0,
-        "reason": "no rounding: the lag is a whole number; the sum of the products at that lag is above the sum at any other by more than a thousandth of itself, which is far more than the rounding of the library's sums, and the sums of `positive_256_seed_8` times a power of two are those sums times its square; the expected value is exact"
+        "relative": 1e-15,
+        "reason": "9 roundings, each within 2^-53 relatively: the sum of the products at the whole lag is above the sum at any other by more than a thousandth of itself, which is far more than the rounding of the library's sums; the rounding of the three quotients and of each operation on the way to the vertex of their parabola, carried through them from the exact values, moves the lag by at most 8 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.cross_correlation_lag_positive_256_seed_8_times_65536"
     },
@@ -728,11 +728,11 @@
       "data": "positive_256_seed_8_over_65536",
       "varies": "level_down",
       "expected": [
-        28.0
+        27.81833594874829
       ],
       "tolerance": {
-        "relative": 0.0,
-        "reason": "no rounding: the lag is a whole number; the sum of the products at that lag is above the sum at any other by more than a thousandth of itself, which is far more than the rounding of the library's sums, and the sums of `positive_256_seed_8` times a power of two are those sums times its square; the expected value is exact"
+        "relative": 1e-15,
+        "reason": "9 roundings, each within 2^-53 relatively: the sum of the products at the whole lag is above the sum at any other by more than a thousandth of itself, which is far more than the rounding of the library's sums; the rounding of the three quotients and of each operation on the way to the vertex of their parabola, carried through them from the exact values, moves the lag by at most 8 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.cross_correlation_lag_positive_256_seed_8_over_65536"
     },
@@ -760,7 +760,7 @@
       ],
       "tolerance": {
         "relative": 0.0,
-        "reason": "no rounding: the lag is a whole number; the correlation is as large at the opposite lag, and each sum of the library's is exact, so its two quotients are equal and it keeps the lag below zero as the definition does; the expected value is exact"
+        "reason": "no rounding: the correlation is as large at the opposite lag, and each sum of the library's is exact, so its two quotients are equal and it keeps the lag below zero as the definition does; the lag is the lowest, which has no neighbour below it and is a whole number; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.cross_correlation_lag_two_frames_of_2"
     },
@@ -839,11 +839,11 @@
       "data": "two_frames_of_8_with_equal_lags",
       "varies": "count_small",
       "expected": [
-        -2.0
+        -1.95
       ],
       "tolerance": {
-        "relative": 0.0,
-        "reason": "no rounding: the lag is a whole number; the correlation is as large at the opposite lag, and each sum of the library's is exact, so its two quotients are equal and it keeps the lag below zero as the definition does; the expected value is exact"
+        "relative": 3.34e-16,
+        "reason": "3 roundings, each within 2^-53 relatively: the correlation is as large at the opposite lag, and each sum of the library's is exact, so its two quotients are equal and it keeps the lag below zero as the definition does; the rounding of the three quotients and of each operation on the way to the vertex of their parabola, carried through them from the exact values, moves the lag by at most 2 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.cross_correlation_lag_two_frames_of_8_with_equal_lags"
     },
@@ -852,11 +852,11 @@
       "data": "two_frames_of_52_three_apart",
       "varies": "count_small",
       "expected": [
-        3.0
+        2.998891462235514
       ],
       "tolerance": {
-        "relative": 0.0,
-        "reason": "no rounding: the lag is a whole number; the sum of the products at that lag is above the sum at any other by more than a thousandth of itself, which is far more than the rounding of the library's sums; the expected value is exact"
+        "relative": 8.89e-16,
+        "reason": "8 roundings, each within 2^-53 relatively: the sum of the products at the whole lag is above the sum at any other by more than a thousandth of itself, which is far more than the rounding of the library's sums; the rounding of the three quotients and of each operation on the way to the vertex of their parabola, carried through them from the exact values, moves the lag by at most 7 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.cross_correlation_lag_two_frames_of_52_three_apart"
     },
@@ -884,11 +884,11 @@
       "data": "two_frames_of_4_with_the_first_at_the_least_normal_level",
       "varies": "threshold",
       "expected": [
-        0.0
+        -0.3
       ],
       "tolerance": {
-        "relative": 0.0,
-        "reason": "no rounding: the lag is a whole number; the sum of the products at that lag is above the sum at any other by more than a thousandth of itself, which is far more than the rounding of the library's sums; the expected value is exact"
+        "relative": 1.56e-15,
+        "reason": "14 roundings, each within 2^-53 relatively: the sum of the products at the whole lag is above the sum at any other by more than a thousandth of itself, which is far more than the rounding of the library's sums; the rounding of the three quotients and of each operation on the way to the vertex of their parabola, carried through them from the exact values, moves the lag by at most 13 times its rounding; and the expected value"
       },
       "call": "theorem XtractSpec.Records.cross_correlation_lag_two_frames_of_4_with_the_first_at_the_least_normal_level"
     }

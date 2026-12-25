@@ -378,8 +378,8 @@ theorem normalised_cross_correlation_positive_256_seed_8 :
   normalisedCrossCorrelation_within (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 theorem cross_correlation_lag_positive_256_seed_8 :
-    crossCorrelationLag (positive_256_seed_8.map (↑) : List ℝ) = ((28 : ℚ) : ℝ) :=
-  crossCorrelationLag_eq_of_rat 155 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    |crossCorrelationLag (positive_256_seed_8.map (↑) : List ℝ) - ((3915082731651565 / 140737488355328 : ℚ) : ℝ)| ≤ ((1 / 562949953421312 : ℚ) : ℝ) :=
+  within_of_rat (crossCorrelationLag_eq_of_rat 155 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)) (by decide +kernel)
 
 theorem normalised_cross_correlation_signed_256_seed_9 :
     EachWithin (normalisedCrossCorrelation (signed_256_seed_9.map (↑) : List ℝ))
@@ -641,8 +641,8 @@ theorem normalised_cross_correlation_signed_256_seed_9 :
   normalisedCrossCorrelation_within (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 theorem cross_correlation_lag_signed_256_seed_9 :
-    crossCorrelationLag (signed_256_seed_9.map (↑) : List ℝ) = ((17 : ℚ) : ℝ) :=
-  crossCorrelationLag_eq_of_rat 144 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    |crossCorrelationLag (signed_256_seed_9.map (↑) : List ℝ) - ((2396046399225335 / 140737488355328 : ℚ) : ℝ)| ≤ ((1 / 562949953421312 : ℚ) : ℝ) :=
+  within_of_rat (crossCorrelationLag_eq_of_rat 144 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)) (by decide +kernel)
 
 theorem normalised_cross_correlation_positive_256_seed_8_times_65536 :
     EachWithin (normalisedCrossCorrelation (positive_256_seed_8_times_65536.map (↑) : List ℝ))
@@ -650,7 +650,7 @@ theorem normalised_cross_correlation_positive_256_seed_8_times_65536 :
   by rw [positive_256_seed_8_times_65536, map_cast_times, normalisedCrossCorrelation_level _ (by norm_num)]; exact normalised_cross_correlation_positive_256_seed_8
 
 theorem cross_correlation_lag_positive_256_seed_8_times_65536 :
-    crossCorrelationLag (positive_256_seed_8_times_65536.map (↑) : List ℝ) = ((28 : ℚ) : ℝ) :=
+    |crossCorrelationLag (positive_256_seed_8_times_65536.map (↑) : List ℝ) - ((3915082731651565 / 140737488355328 : ℚ) : ℝ)| ≤ ((1 / 562949953421312 : ℚ) : ℝ) :=
   by rw [positive_256_seed_8_times_65536, map_cast_times, crossCorrelationLag_level _ (by norm_num)]; exact cross_correlation_lag_positive_256_seed_8
 
 theorem normalised_cross_correlation_positive_256_seed_8_over_65536 :
@@ -659,7 +659,7 @@ theorem normalised_cross_correlation_positive_256_seed_8_over_65536 :
   by rw [positive_256_seed_8_over_65536, map_cast_over, normalisedCrossCorrelation_level _ (by norm_num)]; exact normalised_cross_correlation_positive_256_seed_8
 
 theorem cross_correlation_lag_positive_256_seed_8_over_65536 :
-    crossCorrelationLag (positive_256_seed_8_over_65536.map (↑) : List ℝ) = ((28 : ℚ) : ℝ) :=
+    |crossCorrelationLag (positive_256_seed_8_over_65536.map (↑) : List ℝ) - ((3915082731651565 / 140737488355328 : ℚ) : ℝ)| ≤ ((1 / 562949953421312 : ℚ) : ℝ) :=
   by rw [positive_256_seed_8_over_65536, map_cast_over, crossCorrelationLag_level _ (by norm_num)]; exact cross_correlation_lag_positive_256_seed_8
 
 theorem normalised_cross_correlation_two_frames_of_2 :
@@ -671,7 +671,7 @@ theorem normalised_cross_correlation_two_frames_of_2 :
 
 theorem cross_correlation_lag_two_frames_of_2 :
     crossCorrelationLag (two_frames_of_2.map (↑) : List ℝ) = ((-1 : ℚ) : ℝ) :=
-  crossCorrelationLag_eq_of_rat 0 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  eq_of_rat (crossCorrelationLag_eq_of_rat 0 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)) (by decide +kernel)
 
 theorem normalised_cross_correlation_two_frames_of_4_with_whole_means :
     EachWithin (normalisedCrossCorrelation (two_frames_of_4_with_whole_means.map (↑) : List ℝ))
@@ -728,12 +728,12 @@ theorem normalised_cross_correlation_two_frames_of_20_for_correlation :
   normalisedCrossCorrelation_within (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 theorem cross_correlation_lag_two_frames_of_8_with_equal_lags :
-    crossCorrelationLag (two_frames_of_8_with_equal_lags.map (↑) : List ℝ) = ((-2 : ℚ) : ℝ) :=
-  crossCorrelationLag_eq_of_rat 5 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    |crossCorrelationLag (two_frames_of_8_with_equal_lags.map (↑) : List ℝ) - ((-8782019273372467 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 9007199254740992 : ℚ) : ℝ) :=
+  within_of_rat (crossCorrelationLag_eq_of_rat 5 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)) (by decide +kernel)
 
 theorem cross_correlation_lag_two_frames_of_52_three_apart :
-    crossCorrelationLag (two_frames_of_52_three_apart.map (↑) : List ℝ) = ((3 : ℚ) : ℝ) :=
-  crossCorrelationLag_eq_of_rat 54 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    |crossCorrelationLag (two_frames_of_52_three_apart.map (↑) : List ℝ) - ((6752903235924211 / 2251799813685248 : ℚ) : ℝ)| ≤ ((1 / 4503599627370496 : ℚ) : ℝ) :=
+  within_of_rat (crossCorrelationLag_eq_of_rat 54 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)) (by decide +kernel)
 
 theorem normalised_cross_correlation_two_frames_of_4_with_the_first_at_the_least_normal_level :
     EachWithin (normalisedCrossCorrelation (two_frames_of_4_with_the_first_at_the_least_normal_level.map (↑) : List ℝ))
@@ -747,7 +747,7 @@ theorem normalised_cross_correlation_two_frames_of_4_with_the_first_at_the_least
   normalisedCrossCorrelation_within (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 theorem cross_correlation_lag_two_frames_of_4_with_the_first_at_the_least_normal_level :
-    crossCorrelationLag (two_frames_of_4_with_the_first_at_the_least_normal_level.map (↑) : List ℝ) = ((0 : ℚ) : ℝ) :=
-  crossCorrelationLag_eq_of_rat 3 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    |crossCorrelationLag (two_frames_of_4_with_the_first_at_the_least_normal_level.map (↑) : List ℝ) - ((-5404319552844595 / 18014398509481984 : ℚ) : ℝ)| ≤ ((1 / 36028797018963968 : ℚ) : ℝ) :=
+  within_of_rat (crossCorrelationLag_eq_of_rat 3 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)) (by decide +kernel)
 
 end XtractSpec.Records

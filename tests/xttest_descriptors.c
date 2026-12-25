@@ -151,7 +151,7 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         int introduced;
         const char *formulated_by;
         int formulated;
-    } measures[40] = {
+    } measures[41] = {
         {XTRACT_CREST, 2, "Herre", 2001, "Peeters", 2004},
         {XTRACT_NOISINESS, 2, "Serra", 1998, "Peeters", 2004},
         {XTRACT_SPECTRAL_INHARMONICITY, 2, "Serra", 1998, "Peeters", 2004},
@@ -190,12 +190,13 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         {XTRACT_AUTOCORRELATION_FFT, 2, "Taylor", 1922, "Wiener", 1930},
         {XTRACT_CROSS_CORRELATION, 2, "Hooker", 1901, "Wiener", 1930},
         {XTRACT_NORMALISED_CROSS_CORRELATION, 2, "Hooker", 1901, "Jenkins", 1968},
+        {XTRACT_CROSS_CORRELATION_LAG, 2, "Hooker", 1901, "Jacovitti", 1993},
         {XTRACT_CORRELATION_MATRIX, 2, "Edgeworth", 1892, "Pearson", 1896},
         {XTRACT_MIDICENT, 2, "Ellis", 1885, "MIDI Manufacturers Association", 2004},
     };
     int i;
 
-    for (i = 0; i < 40; i++)
+    for (i = 0; i < 41; i++)
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(measures[i].feature);
         ASSERT_EQ_MSG(d->source_count, measures[i].source_count, d->name);
@@ -215,7 +216,7 @@ UTEST(descriptors, a_measure_computed_by_the_formula_of_its_origin_names_one_wor
         int feature;
         const char *introduced_by;
         int introduced;
-    } measures[17] = {
+    } measures[16] = {
         {XTRACT_FLATNESS, "Makhoul", 1972},
         {XTRACT_FLATNESS_DB, "Makhoul", 1972},
         {XTRACT_TONALITY, "Johnston", 1988},
@@ -229,14 +230,13 @@ UTEST(descriptors, a_measure_computed_by_the_formula_of_its_origin_names_one_wor
         {XTRACT_APPROXIMATE_ENTROPY, "Pincus", 1991},
         {XTRACT_VARIANCE, "Gauss", 1823},
         {XTRACT_STANDARD_DEVIATION, "Gauss", 1823},
-        {XTRACT_CROSS_CORRELATION_LAG, "Hooker", 1901},
         {XTRACT_POWER_SPECTRUM, "Schuster", 1900},
         {XTRACT_ASDF, "Jacovitti", 1993},
         {XTRACT_COVARIANCE_MATRIX, "Wishart", 1928},
     };
     int i;
 
-    for (i = 0; i < 17; i++)
+    for (i = 0; i < 16; i++)
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(measures[i].feature);
         ASSERT_EQ_MSG(d->source_count, 1, d->name);

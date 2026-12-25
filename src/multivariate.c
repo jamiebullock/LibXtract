@@ -183,6 +183,7 @@ int xtract_normalised_cross_correlation(xtract_context *ctx, const double *data,
 int xtract_cross_correlation_lag(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     double *correlation;
+    double below, above, denominator;
     ptrdiff_t M, distance, best;
     int rv;
 
@@ -215,6 +216,19 @@ int xtract_cross_correlation_lag(xtract_context *ctx, const double *data, const 
     }
 
     *result = best - (M - 1);
+
+    /* The vertex of the parabola through the largest coefficient and its
+     * neighbours. Neither difference is above 0, so their difference is no
+     * larger than their sum after rounding as well, and the offset is within
+     * half an element */
+    if (best > 0 && best < N - 2)
+    {
+        below = correlation[best - 1] - correlation[best];
+        above = correlation[best + 1] - correlation[best];
+        denominator = below + above;
+        if (denominator != 0.0)
+            *result += 0.5 * (below - above) / denominator;
+    }
 
     xtract_scratch_return(ctx, correlation, (size_t)(N - 1));
 
