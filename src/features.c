@@ -1288,8 +1288,8 @@ static const xtract_source_t sources_temporal_centroid[] = {
 static const char *const authors_cross_correlation_0[] = {"Hooker"};
 static const char *const authors_cross_correlation_1[] = {"Wiener"};
 static const xtract_source_t sources_cross_correlation[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_cross_correlation_0, 1901, "Correlation of the marriage-rate with trade", "Journal of the Royal Statistical Society 64(3)", "pages 487 and 488", "https://www.jstor.org/stable/2979868"},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_cross_correlation_1, 1930, "Generalized harmonic analysis", "Acta Mathematica 55", "equation 9.03, page 183", "doi:10.1007/BF02546511"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_cross_correlation_0, 1901, "Correlation of the marriage-rate with trade", "Journal of the Royal Statistical Society 64(3)", "pages 486 to 488, as a correlation coefficient of deviations from a nine-year moving average", "https://www.jstor.org/stable/2979868"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_cross_correlation_1, 1930, "Generalized harmonic analysis", "Acta Mathematica 55", "equation 9.03, page 183, over a finite record as in equation 3.07, page 133", "doi:10.1007/BF02546511"},
 };
 static const char *const authors_cross_correlation_lag_0[] = {"Hooker"};
 static const xtract_source_t sources_cross_correlation_lag[] = {
@@ -1492,8 +1492,10 @@ static const xtract_argument_descriptor_t arguments_log[] = {
 };
 
 static const char *const authors_normalised_cross_correlation_0[] = {"Hooker"};
+static const char *const authors_normalised_cross_correlation_1[] = {"Jenkins", "Watts"};
 static const xtract_source_t sources_normalised_cross_correlation[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_normalised_cross_correlation_0, 1901, "Correlation of the marriage-rate with trade", "Journal of the Royal Statistical Society 64(3)", "pages 487 and 488", "https://www.jstor.org/stable/2979868"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_normalised_cross_correlation_0, 1901, "Correlation of the marriage-rate with trade", "Journal of the Royal Statistical Society 64(3)", "pages 486 to 488, of deviations from a nine-year moving average", "https://www.jstor.org/stable/2979868"},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_normalised_cross_correlation_1, 1968, "Spectral Analysis and Its Applications", "Holden-Day", "equations 9.3.5 and 9.3.14, pages 383 and 384, with the opposite sign of the lag", NULL},
 };
 static const xtract_argument_descriptor_t arguments_spectrum_with_nyquist[] = {
     {.name = "nyquist_coefficient", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_nyquist_coefficient, .subject = XTRACT_SUBJECT_SOURCE},
@@ -3644,7 +3646,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "normalised_cross_correlation",
         .title = "Normalised Cross-Correlation",
         .description = "Extract the correlation coefficient of two series at every lag",
-        .source_count = 1,
+        .source_count = 2,
         .sources = sources_normalised_cross_correlation,
         .validation_level = 3,
         .tags = 0,
