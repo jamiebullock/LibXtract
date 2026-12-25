@@ -672,10 +672,24 @@ static const xtract_quantity_t *const accepted_log[] = {&quantity_magnitude_bins
 static const xtract_quantity_t *const accepted_spectrum_with_nyquist[] = {&quantity_spectrum};
 static const xtract_quantity_t *const accepted_filterbank_energies[] = {&quantity_power_bins};
 
+static const char *const authors_variance_0[] = {"Gauss"};
+static const xtract_source_t sources_variance[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_variance_0, 1823, "Theoria combinationis observationum erroribus minimis obnoxiae", "Commentationes societatis regiae scientiarum Gottingensis recentiores 5, reprinted in Werke 4, Koenigliche Gesellschaft der Wissenschaften, Goettingen (1873)", "pars posterior, article 38, page 49 of Werke 4", "https://archive.org/details/bub_gb_0orB040cRWcC"},
+};
+static const char *const authors_standard_deviation_0[] = {"Gauss"};
+static const xtract_source_t sources_standard_deviation[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_standard_deviation_0, 1823, "Theoria combinationis observationum erroribus minimis obnoxiae", "Commentationes societatis regiae scientiarum Gottingensis recentiores 5, reprinted in Werke 4, Koenigliche Gesellschaft der Wissenschaften, Goettingen (1873)", "pars prior, article 7, page 7 of Werke 4, the mean error", "https://archive.org/details/bub_gb_0orB040cRWcC"},
+};
 static const xtract_argument_descriptor_t arguments_standard_deviation[] = {
     {.name = "variance", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY_SQUARED, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_variance},
 };
 
+static const char *const authors_average_deviation_0[] = {"Laplace"};
+static const char *const authors_average_deviation_1[] = {"Press", "Teukolsky", "Vetterling", "Flannery"};
+static const xtract_source_t sources_average_deviation[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_average_deviation_0, 1812, "Theorie analytique des probabilites", "Courcier, Paris", "article 19, pages 309 to 312, the sum of the errors all taken positively", "https://archive.org/details/theorieanalytiqu0000mlec"},
+    {XTRACT_SOURCE_FORMULATION, 4, authors_average_deviation_1, 1992, "Numerical Recipes in C: The Art of Scientific Computing", "Cambridge University Press", "equation 14.1.4, page 611", NULL},
+};
 static const char *const authors_skewness_0[] = {"Thiele"};
 static const char *const authors_skewness_1[] = {"Joanes", "Gill"};
 static const xtract_source_t sources_skewness[] = {
@@ -917,6 +931,12 @@ static const xtract_argument_descriptor_t arguments_mcleod_f0[] = {
     {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
 };
 
+static const char *const authors_midicent_0[] = {"Ellis"};
+static const char *const authors_midicent_1[] = {"MIDI Manufacturers Association"};
+static const xtract_source_t sources_midicent[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_midicent_0, 1885, "On the musical scales of various nations", "Journal of the Society of Arts 33(1688)", "page 487, the cent", "https://soundandscience.net/wp-content/uploads/2023/03/435_Ellis1885_MusicalScales_pdf.pdf"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_midicent_1, 2004, "MIDI tuning messages", NULL, "frequency data format, pages 1 and 2, 440 Hz at key number 45H", "https://midi.org/midi-tuning-updated-specification"},
+};
 static const xtract_argument_descriptor_t arguments_midicent[] = {
     {.name = "frequency", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_fundamental},
 };
@@ -958,6 +978,12 @@ static const xtract_argument_descriptor_t arguments_decay_time[] = {
     {.name = "threshold", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .default_value = 0.40000000000000002},
 };
 
+static const char *const authors_autocorrelation_0[] = {"Taylor"};
+static const char *const authors_autocorrelation_1[] = {"Wiener"};
+static const xtract_source_t sources_autocorrelation[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_autocorrelation_0, 1922, "Diffusion by continuous movements", "Proceedings of the London Mathematical Society s2-20(1)", "equation 12, page 205", "doi:10.1112/plms/s2-20.1.196"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_autocorrelation_1, 1930, "Generalized harmonic analysis", "Acta Mathematica 55", "equation 3.07, page 133", "doi:10.1007/BF02546511"},
+};
 static const char *const authors_amdf_0[] = {"Ross", "Shaffer", "Cohen", "Freudberg", "Manley"};
 static const xtract_source_t sources_amdf[] = {
     {XTRACT_SOURCE_ORIGIN, 5, authors_amdf_0, 1974, "Average magnitude difference function pitch extractor", "IEEE Transactions on Acoustics, Speech, and Signal Processing 22(5)", "equation 5", "doi:10.1109/TASSP.1974.1162598"},
@@ -981,6 +1007,12 @@ static const xtract_argument_descriptor_t arguments_peak_spectrum[] = {
     {.name = "threshold", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_PERCENT, .min = 0, .max = 100, .default_value = 10},
 };
 
+static const char *const authors_autocorrelation_fft_0[] = {"Taylor"};
+static const char *const authors_autocorrelation_fft_1[] = {"Wiener"};
+static const xtract_source_t sources_autocorrelation_fft[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_autocorrelation_fft_0, 1922, "Diffusion by continuous movements", "Proceedings of the London Mathematical Society s2-20(1)", "equation 12, page 205", "doi:10.1112/plms/s2-20.1.196"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_autocorrelation_fft_1, 1930, "Generalized harmonic analysis", "Acta Mathematica 55", "equation 3.07, page 133", "doi:10.1007/BF02546511"},
+};
 static const char *const authors_filterbank_cepstrum_0[] = {"Bridle", "Brown"};
 static const char *const authors_filterbank_cepstrum_1[] = {"Davis", "Mermelstein"};
 static const char *const authors_filterbank_cepstrum_2[] = {"Rabiner", "Juang"};
@@ -1125,6 +1157,12 @@ static const xtract_argument_descriptor_t arguments_ewma_variance[] = {
     {.name = "weight", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .default_value = 0.10000000000000001},
 };
 
+static const char *const authors_median_absolute_deviation_0[] = {"Gauss"};
+static const char *const authors_median_absolute_deviation_1[] = {"Hampel"};
+static const xtract_source_t sources_median_absolute_deviation[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_median_absolute_deviation_0, 1816, "Bestimmung der Genauigkeit der Beobachtungen", "Zeitschrift fuer Astronomie 1, reprinted in Werke 4, Koenigliche Gesellschaft der Wissenschaften, Goettingen (1873)", "article 7, page 116 of Werke 4, the median of the errors taken absolutely", "https://archive.org/details/bub_gb_0orB040cRWcC"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_median_absolute_deviation_1, 1974, "The influence curve and its role in robust estimation", "Journal of the American Statistical Association 69(346)", "section 5.2, page 388", "doi:10.1080/01621459.1974.10482962"},
+};
 static const xtract_argument_descriptor_t arguments_median_absolute_deviation[] = {
     {.name = "median", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_median, .subject = XTRACT_SUBJECT_INPUT},
 };
@@ -1241,6 +1279,16 @@ static const xtract_source_t sources_temporal_centroid[] = {
     {XTRACT_SOURCE_ORIGIN, 3, authors_temporal_centroid_0, 2000, "Instrument sound description in the context of MPEG-7", "Proceedings of the International Computer Music Conference 2000", "page 3, table", "https://hal.science/hal-01161319"},
     {XTRACT_SOURCE_FORMULATION, 1, authors_temporal_centroid_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 3.2.1", NULL},
 };
+static const char *const authors_cross_correlation_0[] = {"Hooker"};
+static const char *const authors_cross_correlation_1[] = {"Wiener"};
+static const xtract_source_t sources_cross_correlation[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_cross_correlation_0, 1901, "Correlation of the marriage-rate with trade", "Journal of the Royal Statistical Society 64(3)", "pages 487 and 488", "https://www.jstor.org/stable/2979868"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_cross_correlation_1, 1930, "Generalized harmonic analysis", "Acta Mathematica 55", "equation 9.03, page 183", "doi:10.1007/BF02546511"},
+};
+static const char *const authors_cross_correlation_lag_0[] = {"Hooker"};
+static const xtract_source_t sources_cross_correlation_lag[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_cross_correlation_lag_0, 1901, "Correlation of the marriage-rate with trade", "Journal of the Royal Statistical Society 64(3)", "pages 487 and 488, the lag at the maximum coefficient", "https://www.jstor.org/stable/2979868"},
+};
 static const char *const authors_kullback_leibler_divergence_0[] = {"Kullback", "Leibler"};
 static const xtract_source_t sources_kullback_leibler_divergence[] = {
     {XTRACT_SOURCE_ORIGIN, 2, authors_kullback_leibler_divergence_0, 1951, "On information and sufficiency", "The Annals of Mathematical Statistics 22(1)", "equation 2.4", "doi:10.1214/aoms/1177729694"},
@@ -1295,10 +1343,20 @@ static const char *const authors_pearson_correlation_0[] = {"Pearson"};
 static const xtract_source_t sources_pearson_correlation[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_pearson_correlation_0, 1896, "Mathematical contributions to the theory of evolution. III. Regression, heredity, and panmixia", "Philosophical Transactions of the Royal Society of London, Series A 187", "page 265", "doi:10.1098/rsta.1896.0007"},
 };
+static const char *const authors_covariance_matrix_0[] = {"Wishart"};
+static const xtract_source_t sources_covariance_matrix[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_covariance_matrix_0, 1928, "The generalised product moment distribution in samples from a normal multivariate population", "Biometrika 20A(1/2)", "equation 9, page 38, with a divisor of N", "doi:10.2307/2331939"},
+};
 static const xtract_argument_descriptor_t arguments_covariance_matrix[] = {
     {.name = "series", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_SERIES},
 };
 
+static const char *const authors_correlation_matrix_0[] = {"Edgeworth"};
+static const char *const authors_correlation_matrix_1[] = {"Pearson"};
+static const xtract_source_t sources_correlation_matrix[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_correlation_matrix_0, 1892, "Correlated averages", "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science 34(207)", "pages 195 and 201", "doi:10.1080/14786449208620307"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_correlation_matrix_1, 1896, "Mathematical contributions to the theory of evolution. III. Regression, heredity, and panmixia", "Philosophical Transactions of the Royal Society of London, Series A 187", "page 302, the determinant R", "doi:10.1098/rsta.1896.0007"},
+};
 static const char *const authors_principal_variances_0[] = {"Pearson"};
 static const xtract_source_t sources_principal_variances[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_principal_variances_0, 1901, "On lines and planes of closest fit to systems of points in space", "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science 2(11)", "equation x, page 562", "doi:10.1080/14786440109462720"},
@@ -1399,6 +1457,10 @@ static const xtract_argument_descriptor_t arguments_magnitude_spectrum[] = {
     {.name = "bin_spacing", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_BIN_SPACING},
 };
 
+static const char *const authors_power_spectrum_0[] = {"Schuster"};
+static const xtract_source_t sources_power_spectrum[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_power_spectrum_0, 1900, "The periodogram of magnetic declination as obtained from the records of the Greenwich Observatory during the years 1871-1895", "Memoirs Presented to the Cambridge Philosophical Society on the Occasion of the Jubilee of Sir George Gabriel Stokes, Cambridge University Press", "equations 1 and 2, page 108", "https://archive.org/details/transactions-of-the-cambridge-philosophical-society-vol-18"},
+};
 static const xtract_argument_descriptor_t arguments_power_spectrum[] = {
     {.name = "bin_spacing", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_BIN_SPACING},
 };
@@ -1421,6 +1483,10 @@ static const xtract_argument_descriptor_t arguments_log[] = {
     {.name = "lambda", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 1},
 };
 
+static const char *const authors_normalised_cross_correlation_0[] = {"Hooker"};
+static const xtract_source_t sources_normalised_cross_correlation[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_normalised_cross_correlation_0, 1901, "Correlation of the marriage-rate with trade", "Journal of the Royal Statistical Society 64(3)", "pages 487 and 488", "https://www.jstor.org/stable/2979868"},
+};
 static const xtract_argument_descriptor_t arguments_spectrum_with_nyquist[] = {
     {.name = "nyquist_coefficient", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_nyquist_coefficient, .subject = XTRACT_SUBJECT_SOURCE},
 };
@@ -1462,8 +1528,8 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "variance",
         .title = "Variance",
         .description = "Extract the variance of an input vector",
-        .source_count = 0,
-        .sources = NULL,
+        .source_count = 1,
+        .sources = sources_variance,
         .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 2"},
@@ -1479,8 +1545,8 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "standard_deviation",
         .title = "Standard Deviation",
         .description = "Extract the standard deviation of an input vector",
-        .source_count = 0,
-        .sources = NULL,
+        .source_count = 1,
+        .sources = sources_standard_deviation,
         .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_NO_DATA, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 0"},
@@ -1496,8 +1562,8 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "average_deviation",
         .title = "Average Deviation",
         .description = "Extract the average deviation of an input vector",
-        .source_count = 0,
-        .sources = NULL,
+        .source_count = 2,
+        .sources = sources_average_deviation,
         .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 1"},
@@ -2108,8 +2174,8 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "midicent",
         .title = "Frequency to MIDI Cent conversion",
         .description = "Convert frequency in Hertz to Pitch in MIDI cents",
-        .source_count = 0,
-        .sources = NULL,
+        .source_count = 2,
+        .sources = sources_midicent,
         .validation_level = 3,
         .tags = XTRACT_TAG_SOUND,
         .data = {XTRACT_NO_DATA, XTRACT_UNIT_NONE, 0, NULL, 1, "N >= 0"},
@@ -2210,8 +2276,8 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "autocorrelation",
         .title = "Autocorrelation",
         .description = "Extract the autocorrelation of a signal",
-        .source_count = 0,
-        .sources = NULL,
+        .source_count = 2,
+        .sources = sources_autocorrelation,
         .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_AUDIO_SAMPLES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 1"},
@@ -2312,8 +2378,8 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "autocorrelation_fft",
         .title = "Autocorrelation (FFT method)",
         .description = "Extract the autocorrelation of a signal (fft method)",
-        .source_count = 0,
-        .sources = NULL,
+        .source_count = 2,
+        .sources = sources_autocorrelation_fft,
         .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_AUDIO_SAMPLES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 2 && is_power_of_two(N)"},
@@ -2686,8 +2752,8 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "median_absolute_deviation",
         .title = "Median Absolute Deviation",
         .description = "Extract the median absolute deviation of an input vector",
-        .source_count = 0,
-        .sources = NULL,
+        .source_count = 2,
+        .sources = sources_median_absolute_deviation,
         .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 1"},
@@ -3026,8 +3092,8 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "cross_correlation",
         .title = "Cross-correlation",
         .description = "Extract the cross-correlation of two series at every lag",
-        .source_count = 0,
-        .sources = NULL,
+        .source_count = 2,
+        .sources = sources_cross_correlation,
         .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_SUBFRAMES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 2 && N % 2 == 0"},
@@ -3043,8 +3109,8 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "cross_correlation_lag",
         .title = "Cross-correlation Lag",
         .description = "Extract the lag at which two series are most correlated",
-        .source_count = 0,
-        .sources = NULL,
+        .source_count = 1,
+        .sources = sources_cross_correlation_lag,
         .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_SUBFRAMES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 4 && N % 2 == 0"},
@@ -3179,8 +3245,8 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "covariance_matrix",
         .title = "Covariance Matrix",
         .description = "Extract the covariance matrix of a set of series",
-        .source_count = 0,
-        .sources = NULL,
+        .source_count = 1,
+        .sources = sources_covariance_matrix,
         .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_CHANNELS, XTRACT_UNIT_ANY, 0, NULL, 1, "series >= 1 && N >= 2 * series && N % series == 0"},
@@ -3196,8 +3262,8 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "correlation_matrix",
         .title = "Correlation Matrix",
         .description = "Extract the correlation matrix of a set of series from their covariance matrix",
-        .source_count = 0,
-        .sources = NULL,
+        .source_count = 2,
+        .sources = sources_correlation_matrix,
         .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_SQUARE_MATRIX, XTRACT_UNIT_ANY, 1, accepted_correlation_matrix, 1, "N >= 1 && is_square(N)"},
@@ -3502,8 +3568,8 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "power_spectrum",
         .title = "Power Spectrum",
         .description = "Extract the power spectrum from a complex spectrum",
-        .source_count = 0,
-        .sources = NULL,
+        .source_count = 1,
+        .sources = sources_power_spectrum,
         .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_SPECTRAL_COMPLEX, XTRACT_UNIT_ANY, 2, accepted_power_spectrum, 1, "N >= 2 && N % 2 == 0"},
@@ -3570,8 +3636,8 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "normalised_cross_correlation",
         .title = "Normalised Cross-Correlation",
         .description = "Extract the correlation coefficient of two series at every lag",
-        .source_count = 0,
-        .sources = NULL,
+        .source_count = 1,
+        .sources = sources_normalised_cross_correlation,
         .validation_level = 3,
         .tags = 0,
         .data = {XTRACT_SUBFRAMES, XTRACT_UNIT_ANY, 0, NULL, 1, "N >= 4 && N % 2 == 0"},

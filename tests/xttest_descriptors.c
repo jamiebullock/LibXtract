@@ -151,7 +151,7 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         int introduced;
         const char *formulated_by;
         int formulated;
-    } measures[32] = {
+    } measures[39] = {
         {XTRACT_CREST, 2, "Herre", 2001, "Peeters", 2004},
         {XTRACT_NOISINESS, 2, "Serra", 1998, "Peeters", 2004},
         {XTRACT_SPECTRAL_INHARMONICITY, 2, "Serra", 1998, "Peeters", 2004},
@@ -184,10 +184,17 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         {XTRACT_SKEWNESS, 2, "Thiele", 1889, "Joanes", 1998},
         {XTRACT_KURTOSIS, 2, "Thiele", 1889, "Joanes", 1998},
         {XTRACT_TIME_REVERSAL_ASYMMETRY, 2, "Pomeau", 1982, "Ramsey", 1996},
+        {XTRACT_AVERAGE_DEVIATION, 2, "Laplace", 1812, "Press", 1992},
+        {XTRACT_MEDIAN_ABSOLUTE_DEVIATION, 2, "Gauss", 1816, "Hampel", 1974},
+        {XTRACT_AUTOCORRELATION, 2, "Taylor", 1922, "Wiener", 1930},
+        {XTRACT_AUTOCORRELATION_FFT, 2, "Taylor", 1922, "Wiener", 1930},
+        {XTRACT_CROSS_CORRELATION, 2, "Hooker", 1901, "Wiener", 1930},
+        {XTRACT_CORRELATION_MATRIX, 2, "Edgeworth", 1892, "Pearson", 1896},
+        {XTRACT_MIDICENT, 2, "Ellis", 1885, "MIDI Manufacturers Association", 2004},
     };
     int i;
 
-    for (i = 0; i < 32; i++)
+    for (i = 0; i < 39; i++)
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(measures[i].feature);
         ASSERT_EQ_MSG(d->source_count, measures[i].source_count, d->name);
@@ -207,7 +214,7 @@ UTEST(descriptors, a_measure_computed_by_the_formula_of_its_origin_names_one_wor
         int feature;
         const char *introduced_by;
         int introduced;
-    } measures[11] = {
+    } measures[17] = {
         {XTRACT_FLATNESS, "Makhoul", 1972},
         {XTRACT_FLATNESS_DB, "Makhoul", 1972},
         {XTRACT_TONALITY, "Johnston", 1988},
@@ -219,10 +226,16 @@ UTEST(descriptors, a_measure_computed_by_the_formula_of_its_origin_names_one_wor
         {XTRACT_ANGULAR_SECOND_MOMENT, "Haralick", 1971},
         {XTRACT_INVERSE_DIFFERENCE_MOMENT, "Haralick", 1971},
         {XTRACT_APPROXIMATE_ENTROPY, "Pincus", 1991},
+        {XTRACT_VARIANCE, "Gauss", 1823},
+        {XTRACT_STANDARD_DEVIATION, "Gauss", 1823},
+        {XTRACT_NORMALISED_CROSS_CORRELATION, "Hooker", 1901},
+        {XTRACT_CROSS_CORRELATION_LAG, "Hooker", 1901},
+        {XTRACT_POWER_SPECTRUM, "Schuster", 1900},
+        {XTRACT_COVARIANCE_MATRIX, "Wishart", 1928},
     };
     int i;
 
-    for (i = 0; i < 11; i++)
+    for (i = 0; i < 17; i++)
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(measures[i].feature);
         ASSERT_EQ_MSG(d->source_count, 1, d->name);
