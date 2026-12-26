@@ -151,7 +151,7 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         int introduced;
         const char *formulated_by;
         int formulated;
-    } measures[42] = {
+    } measures[46] = {
         {XTRACT_CREST, 2, "Herre", 2001, "Peeters", 2004},
         {XTRACT_NOISINESS, 2, "Serra", 1998, "Peeters", 2004},
         {XTRACT_SPECTRAL_INHARMONICITY, 2, "Serra", 1998, "Peeters", 2004},
@@ -194,10 +194,14 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         {XTRACT_CROSS_CORRELATION_LAG, 2, "Hooker", 1901, "Jacovitti", 1993},
         {XTRACT_CORRELATION_MATRIX, 2, "Edgeworth", 1892, "Pearson", 1896},
         {XTRACT_MIDICENT, 2, "Ellis", 1885, "MIDI Manufacturers Association", 2004},
+        {XTRACT_FILTERBANK_ENERGIES, 2, "Davis", 1980, "Young", 2009},
+        {XTRACT_LOG_FILTERBANK_ENERGIES, 2, "Davis", 1980, "Ganchev", 2005},
+        {XTRACT_FILTERBANK_CEPSTRUM, 3, "Bridle", 1974, "Davis", 1980},
+        {XTRACT_FILTERBANK_ENTROPIES, 2, "Camarena-Ibarrola", 2006, "Rincon", 2013},
     };
     int i;
 
-    for (i = 0; i < 42; i++)
+    for (i = 0; i < 46; i++)
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(measures[i].feature);
         ASSERT_EQ_MSG(d->source_count, measures[i].source_count, d->name);
@@ -1499,7 +1503,7 @@ UTEST(descriptors, a_work_that_defines_an_object_is_a_source_of_its_builder)
 
     ASSERT_EQ(mel->source_count, 4);
     ASSERT_STREQ(mel->sources[0].authors[0], "Davis");
-    ASSERT_STREQ(mel->sources[0].locator, "figure 1");
+    ASSERT_STREQ(mel->sources[0].locator, "figure 1, there spaced linearly below 1000 Hz and logarithmically above it");
     ASSERT_STREQ(mel->sources[1].authors[0], "Makhoul");
     ASSERT_EQ(mel->sources[1].year, 1976);
     ASSERT_EQ(gammatone->source_count, 3);
@@ -1507,10 +1511,7 @@ UTEST(descriptors, a_work_that_defines_an_object_is_a_source_of_its_builder)
     ASSERT_EQ(gammatone->sources[0].year, 1987);
     ASSERT_STREQ(gammatone->sources[1].authors[0], "Holdsworth");
     ASSERT_STREQ(gammatone->sources[2].authors[0], "Glasberg");
-    ASSERT_EQ(xtract_descriptor(XTRACT_LOG_FILTERBANK_ENERGIES)->source_count, 4);
-    ASSERT_STREQ(xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->sources[0].authors[0], "Bridle");
-    ASSERT_STREQ(xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->sources[1].authors[0], "Davis");
-    ASSERT_STREQ(xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->sources[1].locator, "equation 1, extended to the coefficient i = 0");
+    ASSERT_STREQ(xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->sources[2].authors[0], "Valero");
 
     ASSERT_EQ(limits->source_count, 2);
     ASSERT_EQ(limits->sources[0].year, 1961);

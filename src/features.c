@@ -153,7 +153,7 @@ static const char *const authors_init_mel_filterbank_style_equal_area_0[] = {"Sl
 static const char *const authors_init_mel_filterbank_style_equal_area_1[] = {"Ganchev", "Fakotakis", "Kokkinakis"};
 static const xtract_source_t sources_init_mel_filterbank_style_equal_area[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_init_mel_filterbank_style_equal_area_0, 1998, "Auditory Toolbox: A MATLAB Toolbox for Auditory Modeling Work, Version 2", "Interval Research Corporation Technical Report 1998-010", "page 29, the figure of the filters, whose heights fall as their widths grow", "https://engineering.purdue.edu/~malcolm/interval/1998-010/AuditoryToolboxTechReport.pdf"},
-    {XTRACT_SOURCE_FORMULATION, 3, authors_init_mel_filterbank_style_equal_area_1, 2005, "Comparative evaluation of various MFCC implementations on the speaker verification task", NULL, "section 2.3, equations 17 and 18", NULL},
+    {XTRACT_SOURCE_FORMULATION, 3, authors_init_mel_filterbank_style_equal_area_1, 2005, "Comparative evaluation of various MFCC implementations on the speaker verification task", "Proceedings of SPECOM 2005, volume 1, pages 191-194", "section 2.3, equations 17 and 18, here scaled to a peak gain of 1 for the first filter", NULL},
 };
 static const xtract_named_value_t values_0[] = {
     {"equal_gain", 0, NULL},
@@ -235,9 +235,9 @@ static const char *const authors_init_mel_filterbank_1[] = {"Makhoul", "Cosell"}
 static const char *const authors_init_mel_filterbank_2[] = {"Rabiner", "Juang"};
 static const char *const authors_init_mel_filterbank_3[] = {"Young", "Evermann", "Gales", "Hain", "Kershaw", "Liu", "Moore", "Odell", "Ollason", "Povey", "Valtchev", "Woodland"};
 static const xtract_source_t sources_init_mel_filterbank[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_init_mel_filterbank_0, 1980, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "figure 1", "doi:10.1109/TASSP.1980.1163420"},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_init_mel_filterbank_0, 1980, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "figure 1, there spaced linearly below 1000 Hz and logarithmically above it", "doi:10.1109/TASSP.1980.1163420"},
     {XTRACT_SOURCE_FORMULATION, 2, authors_init_mel_filterbank_1, 1976, "LPCW: An LPC vocoder with linear predictive spectral warping", "Proceedings of ICASSP 1976, volume 1", "equation 3, page 467, the mel scale, printed as 2595 times the logarithm to base 10", "doi:10.1109/ICASSP.1976.1170013"},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_init_mel_filterbank_2, 1993, "Fundamentals of speech recognition", "PTR Prentice Hall", "section 4.5.6, figure 4.31", NULL},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_init_mel_filterbank_2, 1993, "Fundamentals of speech recognition", "PTR Prentice Hall", "section 4.5.6, page 189 and figure 4.31, a spacing and a width that are each a constant interval in mels", NULL},
     {XTRACT_SOURCE_FORMULATION, 12, authors_init_mel_filterbank_3, 2009, "The HTK book, for HTK version 3.4", "Cambridge University Engineering Department", "section 5.4, the lowest and highest frequencies as the edges of the first and last filters", NULL},
 };
 static const xtract_argument_descriptor_t parameters_init_mel_filterbank[] = {
@@ -268,9 +268,9 @@ static const char *const authors_init_gammatone_filterbank_0[] = {"Patterson", "
 static const char *const authors_init_gammatone_filterbank_1[] = {"Holdsworth", "Nimmo-Smith", "Patterson", "Rice"};
 static const char *const authors_init_gammatone_filterbank_2[] = {"Glasberg", "Moore"};
 static const xtract_source_t sources_init_gammatone_filterbank[] = {
-    {XTRACT_SOURCE_ORIGIN, 4, authors_init_gammatone_filterbank_0, 1987, "An Efficient Auditory Filterbank Based on the Gammatone Function", "Annex B of the SVOS Final Report, MRC Applied Psychology Unit and Cambridge Electronic Design", "equation 1, at order 4", "https://www.pdn.cam.ac.uk/system/files/documents/SVOSAnnexB1988.pdf"},
-    {XTRACT_SOURCE_FORMULATION, 4, authors_init_gammatone_filterbank_1, 1988, "Implementing a GammaTone Filter Bank", "Annex C of the SVOS Final Report, Cambridge Electronic Design and MRC Applied Psychology Unit", "equation 3, the response at order 4, and table 1", "https://www.pdn.cam.ac.uk/system/files/documents/SVOSAnnexC1988.pdf"},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_init_gammatone_filterbank_2, 1990, "Derivation of auditory filter shapes from notched-noise data", "Hearing Research 47(1-2)", "equations 3 and 4", "doi:10.1016/0378-5955(90)90170-T"},
+    {XTRACT_SOURCE_ORIGIN, 4, authors_init_gammatone_filterbank_0, 1987, "An Efficient Auditory Filterbank Based on the Gammatone Function", "Annex B of the SVOS Final Report, MRC Applied Psychology Unit and Cambridge Electronic Design", "equation 1, at order 4, there with the ERB itself as the bandwidth parameter", "https://www.pdn.cam.ac.uk/system/files/documents/SVOSAnnexB1988.pdf"},
+    {XTRACT_SOURCE_FORMULATION, 4, authors_init_gammatone_filterbank_1, 1988, "Implementing a GammaTone Filter Bank", "Annex C of the SVOS Final Report, Cambridge Electronic Design and MRC Applied Psychology Unit", "equation 3, the response at order 4, here the square of its modulus, and table 1, the bandwidth parameter of 1.019 ERB", "https://www.pdn.cam.ac.uk/system/files/documents/SVOSAnnexC1988.pdf"},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_init_gammatone_filterbank_2, 1990, "Derivation of auditory filter shapes from notched-noise data", "Hearing Research 47(1-2)", "equations 3 and 4, the ERB and the scale on which the centres are equally spaced", "doi:10.1016/0378-5955(90)90170-T"},
 };
 static const xtract_argument_descriptor_t parameters_init_gammatone_filterbank[] = {
     {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
@@ -299,7 +299,7 @@ static const char *const authors_init_bark_0[] = {"Zwicker"};
 static const char *const authors_init_bark_1[] = {"Smith", "Abel"};
 static const xtract_source_t sources_init_bark[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_init_bark_0, 1961, "Subdivision of the audible frequency range into critical bands (Frequenzgruppen)", "Journal of the Acoustical Society of America 33(2)", "table I", "doi:10.1121/1.1908630"},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_init_bark_1, 1999, "Bark and ERB bilinear transforms", "IEEE Transactions on Speech and Audio Processing 7(6)", "section II, page 699", "doi:10.1109/89.799695"},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_init_bark_1, 1999, "Bark and ERB bilinear transforms", "IEEE Transactions on Speech and Audio Processing 7(6)", "section II, page 699, the lowest edge at 0 Hz and the added edge at 20500 Hz", "doi:10.1109/89.799695"},
 };
 static const xtract_argument_descriptor_t parameters_init_bark[] = {
     {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
@@ -362,7 +362,7 @@ static const xtract_builder_descriptor_t builder_init_dct = {
 
 static const char *const authors_init_cqt_0[] = {"Brown", "Puckette"};
 static const xtract_source_t sources_init_cqt[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_init_cqt_0, 1992, "An efficient algorithm for the calculation of a constant Q transform", "Journal of the Acoustical Society of America 92(5)", "equations 2, 4, 6 and 7, the window and the cut-off of small values, pages 2698-2700", "doi:10.1121/1.404385"},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_init_cqt_0, 1992, "An efficient algorithm for the calculation of a constant Q transform", "Journal of the Acoustical Society of America 92(5)", "equations 2, 4, 6 and 7, the window and the cut-off of small values, pages 2698-2700, there with the phase counted from the middle of the transform, which leaves the magnitudes as they are, and with a value for the cut-off, here a fraction of the largest coefficient of the band", "doi:10.1121/1.404385"},
 };
 static const xtract_argument_descriptor_t parameters_init_cqt[] = {
     {.name = "transform_size", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_TRANSFORM_SIZE},
@@ -1011,15 +1011,11 @@ static const xtract_source_t sources_autocorrelation_fft[] = {
 };
 static const char *const authors_filterbank_cepstrum_0[] = {"Bridle", "Brown"};
 static const char *const authors_filterbank_cepstrum_1[] = {"Davis", "Mermelstein"};
-static const char *const authors_filterbank_cepstrum_2[] = {"Rabiner", "Juang"};
-static const char *const authors_filterbank_cepstrum_3[] = {"Young", "Evermann", "Gales", "Hain", "Kershaw", "Liu", "Moore", "Odell", "Ollason", "Povey", "Valtchev", "Woodland"};
-static const char *const authors_filterbank_cepstrum_4[] = {"Valero", "Alias"};
+static const char *const authors_filterbank_cepstrum_2[] = {"Valero", "Alias"};
 static const xtract_source_t sources_filterbank_cepstrum[] = {
     {XTRACT_SOURCE_ORIGIN, 2, authors_filterbank_cepstrum_0, 1974, "An experimental automatic word-recognition system: interim report", "JSRU Report No. 1003, Joint Speech Research Unit, Ruislip, Middlesex", "section 2.2 and appendix II, the spectrum-shape coefficients of the log amplitudes of 19 channels", NULL},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_filterbank_cepstrum_1, 1980, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "equation 1, extended to the coefficient i = 0", "doi:10.1109/TASSP.1980.1163420"},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_filterbank_cepstrum_2, 1993, "Fundamentals of speech recognition", "PTR Prentice Hall", "section 4.5.6, equation 4.90, extended to the coefficient n = 0", NULL},
-    {XTRACT_SOURCE_FORMULATION, 12, authors_filterbank_cepstrum_3, 2009, "The HTK book, for HTK version 3.4", "Cambridge University Engineering Department", "section 5.6, equation 5.14, without its scale factor", NULL},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_filterbank_cepstrum_4, 2012, "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification", "IEEE Transactions on Multimedia 14(6)", "section II-D, equation 5, with its half step on the index of the band, without its scale factor and extended to the coefficient m = 0", "doi:10.1109/TMM.2012.2199972"},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_filterbank_cepstrum_1, 1980, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "equation 1, the transform of the log energies of a mel filterbank, there from the coefficient i = 1", "doi:10.1109/TASSP.1980.1163420"},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_filterbank_cepstrum_2, 2012, "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification", "IEEE Transactions on Multimedia 14(6)", "section II-D, equation 5, the transform of the log energies of a gammatone filterbank, there with a scale factor and with the half step on the index of the coefficient", "doi:10.1109/TMM.2012.2199972"},
 };
 static const xtract_argument_descriptor_t arguments_filterbank_cepstrum[] = {
     {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 2, .builders = built_by_init_mel_filterbank_or_init_gammatone_filterbank},
@@ -1060,14 +1056,10 @@ static const xtract_argument_descriptor_t arguments_subbands[] = {
 };
 
 static const char *const authors_log_filterbank_energies_0[] = {"Davis", "Mermelstein"};
-static const char *const authors_log_filterbank_energies_1[] = {"Rabiner", "Juang"};
-static const char *const authors_log_filterbank_energies_2[] = {"Young", "Evermann", "Gales", "Hain", "Kershaw", "Liu", "Moore", "Odell", "Ollason", "Povey", "Valtchev", "Woodland"};
-static const char *const authors_log_filterbank_energies_3[] = {"Valero", "Alias"};
+static const char *const authors_log_filterbank_energies_1[] = {"Ganchev", "Fakotakis", "Kokkinakis"};
 static const xtract_source_t sources_log_filterbank_energies[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_log_filterbank_energies_0, 1980, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "page 359, the log-energy output of each filter", "doi:10.1109/TASSP.1980.1163420"},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_log_filterbank_energies_1, 1993, "Fundamentals of speech recognition", "PTR Prentice Hall", "section 4.5.6, the logarithm of the output power of each filter in equation 4.90", NULL},
-    {XTRACT_SOURCE_FORMULATION, 12, authors_log_filterbank_energies_2, 2009, "The HTK book, for HTK version 3.4", "Cambridge University Engineering Department", "section 5.4", NULL},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_log_filterbank_energies_3, 2012, "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification", "IEEE Transactions on Multimedia 14(6)", "section II-D, the logarithm of the energy of each band in equation 5", "doi:10.1109/TMM.2012.2199972"},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_log_filterbank_energies_0, 1980, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "page 359, the log-energy output of each filter, without the base of the logarithm", "doi:10.1109/TASSP.1980.1163420"},
+    {XTRACT_SOURCE_FORMULATION, 3, authors_log_filterbank_energies_1, 2005, "Comparative evaluation of various MFCC implementations on the speaker verification task", "Proceedings of SPECOM 2005, volume 1, pages 191-194", "section 2.2, equation 15, the natural logarithm, there of the sum of the magnitudes", NULL},
 };
 static const xtract_argument_descriptor_t arguments_log_filterbank_energies[] = {
     {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 2, .builders = built_by_init_mel_filterbank_or_init_gammatone_filterbank},
@@ -1095,7 +1087,7 @@ static const char *const authors_filterbank_entropies_0[] = {"Camarena-Ibarrola"
 static const char *const authors_filterbank_entropies_1[] = {"Rincon", "Beltran", "Tentori", "Favela", "Chavez"};
 static const xtract_source_t sources_filterbank_entropies[] = {
     {XTRACT_SOURCE_ORIGIN, 2, authors_filterbank_entropies_0, 2006, "On musical performances identification, entropy and string matching", "MICAI 2006: Advances in Artificial Intelligence, Lecture Notes in Artificial Intelligence 4293", "section 1.1, equation 2, page 954", "doi:10.1007/11925231_91"},
-    {XTRACT_SOURCE_FORMULATION, 5, authors_filterbank_entropies_1, 2013, "A context-aware baby monitor for the automatic selective archiving of the language of infants", "Mexican International Conference on Computer Science (ENC 2013)", "section V.C, equation 5", "doi:10.1109/ENC.2013.15"},
+    {XTRACT_SOURCE_FORMULATION, 5, authors_filterbank_entropies_1, 2013, "A context-aware baby monitor for the automatic selective archiving of the language of infants", "Mexican International Conference on Computer Science (ENC 2013)", "section V.C, equation 5, the same entropy through a mel filterbank", "doi:10.1109/ENC.2013.15"},
 };
 static const xtract_argument_descriptor_t arguments_filterbank_entropies[] = {
     {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_init_mel_filterbank},
@@ -1496,14 +1488,10 @@ static const xtract_argument_descriptor_t arguments_spectrum_with_nyquist[] = {
 };
 
 static const char *const authors_filterbank_energies_0[] = {"Davis", "Mermelstein"};
-static const char *const authors_filterbank_energies_1[] = {"Rabiner", "Juang"};
-static const char *const authors_filterbank_energies_2[] = {"Young", "Evermann", "Gales", "Hain", "Kershaw", "Liu", "Moore", "Odell", "Ollason", "Povey", "Valtchev", "Woodland"};
-static const char *const authors_filterbank_energies_3[] = {"Valero", "Alias"};
+static const char *const authors_filterbank_energies_1[] = {"Young", "Evermann", "Gales", "Hain", "Kershaw", "Liu", "Moore", "Odell", "Ollason", "Povey", "Valtchev", "Woodland"};
 static const xtract_source_t sources_filterbank_energies[] = {
     {XTRACT_SOURCE_ORIGIN, 2, authors_filterbank_energies_0, 1980, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "page 359, the energy output of each filter", "doi:10.1109/TASSP.1980.1163420"},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_filterbank_energies_1, 1993, "Fundamentals of speech recognition", "PTR Prentice Hall", "section 4.5.6, the output power of each filter", NULL},
-    {XTRACT_SOURCE_FORMULATION, 12, authors_filterbank_energies_2, 2009, "The HTK book, for HTK version 3.4", "Cambridge University Engineering Department", "section 5.4", NULL},
-    {XTRACT_SOURCE_FORMULATION, 2, authors_filterbank_energies_3, 2012, "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification", "IEEE Transactions on Multimedia 14(6)", "section II-D, the energy of each band", "doi:10.1109/TMM.2012.2199972"},
+    {XTRACT_SOURCE_FORMULATION, 12, authors_filterbank_energies_1, 2009, "The HTK book, for HTK version 3.4", "Cambridge University Engineering Department", "section 5.4, the weighted sum of each channel, of the power when USEPOWER is set", NULL},
 };
 static const xtract_argument_descriptor_t arguments_filterbank_energies[] = {
     {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 2, .builders = built_by_init_mel_filterbank_or_init_gammatone_filterbank},
@@ -2399,7 +2387,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "filterbank_cepstrum",
         .title = "Filterbank Cepstrum",
         .description = "Extract the cepstrum of a power spectrum through a filterbank, the MFCC of a mel filterbank and the GFCC of a gammatone filterbank",
-        .source_count = 5,
+        .source_count = 3,
         .sources = sources_filterbank_cepstrum,
         .validation_level = 3,
         .tags = 0,
@@ -2501,7 +2489,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "log_filterbank_energies",
         .title = "Log Filterbank Energies",
         .description = "Extract the natural log of the energy each filter of a filterbank passes from a power spectrum",
-        .source_count = 4,
+        .source_count = 2,
         .sources = sources_log_filterbank_energies,
         .validation_level = 3,
         .tags = 0,
@@ -3691,7 +3679,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "filterbank_energies",
         .title = "Filterbank Energies",
         .description = "Extract the energy each filter of a filterbank passes from a power spectrum",
-        .source_count = 4,
+        .source_count = 2,
         .sources = sources_filterbank_energies,
         .validation_level = 3,
         .tags = 0,
