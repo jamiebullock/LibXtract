@@ -3909,7 +3909,7 @@ UTEST(scalar, spectral_inharmonicity_finds_a_harmonic_number_above_the_largest_i
      * result = 2 * 0.25 / 1 */
     double fund = 1.0;
     double result = -1.0;
-    double data[] = {1.0, 0.0, 3000000000.25, 0.0};
+    double data[] = {0.0, 1.0, 0.0, 3000000000.25};
 
     ASSERT_EQ(xtract_spectral_inharmonicity(NULL, data, 4, &fund, &result), XTRACT_SUCCESS);
     ASSERT_EQ(result, 0.5);
@@ -3945,14 +3945,14 @@ UTEST(scalar, spectral_inharmonicity_leaves_out_a_peak_below_half_the_fundamenta
     double fund = 200.0;
     double result = -1.0;
     double below_and_on[] = {1.0, 1.0, 40.0, 200.0};
-    double below_only[] = {1.0, 0.0, 40.0, 0.0};
+    double below_only[] = {0.0, 1.0, 0.0, 40.0};
 
     ASSERT_EQ(xtract_spectral_inharmonicity(NULL, below_and_on, 4, &fund, &result), XTRACT_SUCCESS);
     ASSERT_EQ(result, 0.0);
     result = -1.0;
     ASSERT_EQ(xtract_spectral_inharmonicity(NULL, below_only, 4, &fund, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
-    below_only[2] = nextafter(100.0, 0.0);
+    below_only[3] = nextafter(100.0, 0.0);
     result = -1.0;
     ASSERT_EQ(xtract_spectral_inharmonicity(NULL, below_only, 4, &fund, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
@@ -3960,16 +3960,16 @@ UTEST(scalar, spectral_inharmonicity_leaves_out_a_peak_below_half_the_fundamenta
 
 UTEST(scalar, spectral_inharmonicity_counts_a_peak_at_half_the_fundamental_and_no_empty_element)
 {
-    /* Both peaks have coefficient 1 and the one at 200 Hz is on its multiple,
+    /* Both peaks have coefficient 1 and the one at 400 Hz is on its multiple,
      * so the result is 2 d / (200 * 2) for the distance d of the other peak
      * from its multiple when that peak counts, and 0 when it is left out.
      * A peak at half the fundamental is harmonic 1, d = 100 Hz. An element
      * with a frequency below 0 is empty whatever its coefficient */
     double fund = 200.0;
     double result = -1.0;
-    double at_half[] = {1.0, 1.0, 100.0, 200.0};
-    double empty[] = {1.0, 1.0, XTRACT_EMPTY_FREQUENCY, 200.0};
-    double far_below[] = {1.0, 1.0, -350.0, 200.0};
+    double at_half[] = {1.0, 1.0, 100.0, 400.0};
+    double empty[] = {1.0, 1.0, XTRACT_EMPTY_FREQUENCY, 400.0};
+    double far_below[] = {1.0, 1.0, -350.0, 400.0};
 
     ASSERT_EQ(xtract_spectral_inharmonicity(NULL, at_half, 4, &fund, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 0.5, EPSILON);
@@ -3977,6 +3977,82 @@ UTEST(scalar, spectral_inharmonicity_counts_a_peak_at_half_the_fundamental_and_n
     ASSERT_EQ(result, 0.0);
     ASSERT_EQ(xtract_spectral_inharmonicity(NULL, far_below, 4, &fund, &result), XTRACT_SUCCESS);
     ASSERT_EQ(result, 0.0);
+}
+
+UTEST(scalar, spectral_inharmonicity_takes_the_largest_peak_of_a_harmonic)
+{
+    /* The peak at 100 Hz is on harmonic 1 and those at 190 and 205 Hz are 10
+     * and 5 Hz from harmonic 2. With the squared coefficient s of the one
+     * that counts, at a distance d, the result is 2 d s / (100 (1 + s)) */
+    double fund = 100.0;
+    double result = -1.0;
+    double larger_and_nearer_last[] = {1.0, 1.0, 2.0, 100.0, 190.0, 205.0};
+    double larger_and_further_first[] = {1.0, 2.0, 1.0, 100.0, 190.0, 205.0};
+    double larger_and_further_last[] = {1.0, 1.0, 2.0, 100.0, 195.0, 210.0};
+
+    ASSERT_EQ(xtract_spectral_inharmonicity(NULL, larger_and_nearer_last, 6, &fund, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 0.08, EPSILON);
+    ASSERT_EQ(xtract_spectral_inharmonicity(NULL, larger_and_further_first, 6, &fund, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 0.16, EPSILON);
+    ASSERT_EQ(xtract_spectral_inharmonicity(NULL, larger_and_further_last, 6, &fund, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 0.16, EPSILON);
+}
+
+UTEST(scalar, spectral_inharmonicity_takes_the_nearest_of_the_equally_large_peaks_of_a_harmonic)
+{
+    /* The peak at 100 Hz is on harmonic 1 and the others are nearest to
+     * harmonic 2. The largest of those have a squared coefficient of 4, so
+     * the result is 2 d 4 / (100 * 5) for the least of their distances d */
+    double fund = 100.0;
+    double result = -1.0;
+    double nearer_last[] = {1.0, 2.0, 2.0, 100.0, 190.0, 205.0};
+    double nearer_first[] = {1.0, 2.0, 2.0, 100.0, 195.0, 210.0};
+    double a_smaller_peak_nearest[] = {1.0, 2.0, 2.0, 1.0, 100.0, 190.0, 195.0, 201.0};
+
+    ASSERT_EQ(xtract_spectral_inharmonicity(NULL, nearer_last, 6, &fund, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 0.08, EPSILON);
+    ASSERT_EQ(xtract_spectral_inharmonicity(NULL, nearer_first, 6, &fund, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 0.08, EPSILON);
+    ASSERT_EQ(xtract_spectral_inharmonicity(NULL, a_smaller_peak_nearest, 8, &fund, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 0.08, EPSILON);
+}
+
+UTEST(scalar, spectral_inharmonicity_gives_a_peak_half_way_between_two_harmonics_to_the_upper_one)
+{
+    /* 250 Hz is half way between harmonics 2 and 3 of 100 Hz and 350 Hz half
+     * way between 3 and 4. Each belongs to the upper harmonic, whose larger
+     * peak is on it, so every peak that counts is on a harmonic */
+    double fund = 100.0;
+    double result = -1.0;
+    double below_an_odd_harmonic[] = {1.0, 2.0, 3.0, 200.0, 250.0, 300.0};
+    double below_an_even_harmonic[] = {1.0, 2.0, 3.0, 300.0, 350.0, 400.0};
+
+    ASSERT_EQ(xtract_spectral_inharmonicity(NULL, below_an_odd_harmonic, 6, &fund, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
+    result = -1.0;
+    ASSERT_EQ(xtract_spectral_inharmonicity(NULL, below_an_even_harmonic, 6, &fund, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
+}
+
+UTEST(scalar, spectral_inharmonicity_rejects_a_frequency_that_falls_or_is_nan)
+{
+    double fund = 100.0;
+    double result = -1.0;
+    double falling[] = {1.0, 1.0, 205.0, 100.0};
+    double not_a_number[] = {1.0, 1.0, 100.0, NAN};
+    double equal[] = {1.0, 2.0, 205.0, 205.0};
+    double falling_past_an_empty_element[] = {1.0, 1.0, 1.0, 205.0, XTRACT_EMPTY_FREQUENCY, 100.0};
+
+    ASSERT_EQ(xtract_spectral_inharmonicity(NULL, falling, 4, &fund, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+    result = -1.0;
+    ASSERT_EQ(xtract_spectral_inharmonicity(NULL, not_a_number, 4, &fund, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+    result = -1.0;
+    ASSERT_EQ(xtract_spectral_inharmonicity(NULL, falling_past_an_empty_element, 6, &fund, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+    ASSERT_EQ(xtract_spectral_inharmonicity(NULL, equal, 4, &fund, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 0.1, EPSILON);
 }
 
 UTEST(scalar, spectral_inharmonicity_is_unchanged_by_a_peak_with_a_coefficient_of_0)

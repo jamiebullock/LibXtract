@@ -24,6 +24,11 @@ double stub_sqrt(double x)
     return stub_any_sqrt ? nondet_double() : sqrt(x);
 }
 
+double remainder(double x, double y)
+{
+    return nondet_double();
+}
+
 double atan2(double y, double x)
 {
     return nondet_double();

@@ -463,15 +463,14 @@
       "name": "spectral_inharmonicity",
       "title": "Inharmonicity",
       "description": "Extract the inharmonicity of a spectrum",
-      "definition": "\\frac{2}{f_0} \\frac{\\sum_k |f_k - h_k f_0| \\, a_k^2}{\\sum_k a_k^2}, \\quad h_k = \\mathrm{round}(f_k / f_0) \\text{ (the higher of two whole numbers equally near)}, \\text{ over the peaks with } h_k \\ge 1; \\text{ no result when } f_0 = 0 \\text{ or } \\sum_k a_k^2 = 0",
-      "sources": [{"role": "origin", "authors": ["Serra", "Bonada"], "year": 1998, "title": "Sound transformations based on the SMS high level attributes", "venue": "International Conference on Digital Audio Effects (DAFx), Barcelona", "locator": "section 4.1, the harmonic distortion", "permalink": "hdl:10230/34571"}, {"role": "formulation", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "section 7.1.3"}],
+      "definition": "\\frac{2}{f_0} \\frac{\\sum_{k \\in H} |f_k - h_k f_0| \\, a_k^2}{\\sum_{k \\in H} a_k^2}, \\quad h_k = \\mathrm{round}(f_k / f_0) \\text{ (the higher of two whole numbers equally near)}, \\quad H = \\text{for each } h \\ge 1 \\text{, the peak } k \\text{ with } h_k = h \\text{ that has the largest } a_k^2 \\text{ (the nearest to } h f_0 \\text{ of those equally large)}; \\text{ no result when } f_0 = 0 \\text{ or } \\sum_{k \\in H} a_k^2 = 0",
+      "sources": [{"role": "origin", "authors": ["Serra", "Bonada"], "year": 1998, "title": "Sound transformations based on the SMS high level attributes", "venue": "International Conference on Digital Audio Effects (DAFx), Barcelona", "locator": "section 4.1, the harmonic distortion, there weighted by the amplitudes and not divided by the fundamental", "permalink": "hdl:10230/34571"}, {"role": "formulation", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "section 7.1.3"}],
       "validation_level": 3,
       "input": {"format": "spectral_peaks", "unit": "any", "accepts": ["peak_spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [
         {"name": "fundamental", "kind": "result", "accepts": "fundamental", "of": "source", "unit": "hertz", "min": 0}
       ],
-      "invariance": {"order": "unchanged"},
       "result": {"kind": "scalar", "unit": "none", "min": 0, "max": 1}
     },
     {

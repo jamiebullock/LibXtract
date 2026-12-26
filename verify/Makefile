@@ -16,8 +16,8 @@
 # buffer with arbitrary values, so the transform-based proofs cover the
 # library's handling of any transform output and say nothing about the
 # transform.
-# math_stub.c does the same for pow, whose CBMC model needs a floating-point
-# remainder the SMT backend cannot encode, and for cbrt, atan2, frexp and
+# math_stub.c does the same for remainder, which the SMT backend cannot
+# encode, for pow, whose CBMC model needs it, and for cbrt, atan2, frexp and
 # ldexp, which CBMC has no model of: each returns any value, and frexp writes
 # any exponent that a finite value has.
 # The library's sort is proved once, in verify_sort.c, which compiles it under

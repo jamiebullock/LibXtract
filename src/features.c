@@ -858,7 +858,7 @@ static const xtract_argument_descriptor_t arguments_noisiness[] = {
 static const char *const authors_spectral_inharmonicity_0[] = {"Serra", "Bonada"};
 static const char *const authors_spectral_inharmonicity_1[] = {"Peeters"};
 static const xtract_source_t sources_spectral_inharmonicity[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_spectral_inharmonicity_0, 1998, "Sound transformations based on the SMS high level attributes", "International Conference on Digital Audio Effects (DAFx), Barcelona", "section 4.1, the harmonic distortion", "hdl:10230/34571"},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_spectral_inharmonicity_0, 1998, "Sound transformations based on the SMS high level attributes", "International Conference on Digital Audio Effects (DAFx), Barcelona", "section 4.1, the harmonic distortion, there weighted by the amplitudes and not divided by the fundamental", "hdl:10230/34571"},
     {XTRACT_SOURCE_FORMULATION, 1, authors_spectral_inharmonicity_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 7.1.3", NULL},
 };
 static const xtract_argument_descriptor_t arguments_spectral_inharmonicity[] = {
