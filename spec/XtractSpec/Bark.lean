@@ -16,13 +16,13 @@ about the limits and the sums together.
 
 The coefficients are stated over any field: over ℝ they are the
 specification, and over ℚ they compute, which gives their values at a
-spectrum of doubles exactly. A limit is the floor of a real number, which the
+spectrum of doubles exactly. A limit is the ceiling of a real number, which the
 kernel does not compute. A certificate gives each limit, and a comparison of
-rationals places the edge of its band in bins between the limit less a half
-and the limit and a half.
+rationals places the edge of its band in bins above the limit less one and at
+or below the limit.
 
 A theorem about a record is about the exact limits. The library takes each
-limit from a quotient, a product and a sum of doubles, each rounded, and the
+limit from a product and a quotient of doubles, each rounded, and the
 generator of the records asserts that no rounding of them can move a stored
 record's limit to another whole number.
 -/
@@ -34,16 +34,16 @@ def barkEdges : List ℚ :=
   [0, 100, 200, 300, 400, 510, 630, 770, 920, 1080, 1270, 1480, 1720, 2000, 2320, 2700, 3150,
     3700, 4400, 5300, 6400, 7700, 9500, 12000, 15500, 20500]
 
-section Floor
+section Ceiling
 
 variable {α : Type*} [Field α] [LinearOrder α] [FloorRing α]
 
-/-- The bin at which each band starts on the grid of a transform of `size` points: the bin
-nearest the edge of the band, and the higher of two that are as near. -/
+/-- The bin at which each band starts on the grid of a transform of `size` points: the first
+bin whose frequency is at or above the lower edge of the band. -/
 def barkLimits (size : ℕ) (sampleRate : α) : List ℕ :=
-  barkEdges.map fun (edge : ℚ) => ⌊(edge : α) / sampleRate * size + 1 / 2⌋₊
+  barkEdges.map fun (edge : ℚ) => ⌈(edge : α) * size / sampleRate⌉₊
 
-end Floor
+end Ceiling
 
 section Field
 
@@ -73,8 +73,7 @@ theorem barkLimits_length (size : ℕ) (sampleRate : ℝ) :
 /-- The first band starts at bin 0. -/
 theorem barkLimits_head (size : ℕ) (sampleRate : ℝ) :
     (barkLimits size sampleRate).head? = some 0 := by
-  have half : (2 : ℝ)⁻¹ < 1 := by norm_num
-  simp [barkLimits, barkEdges, half]
+  simp [barkLimits, barkEdges]
 
 /-- At a sample rate above 0 no band starts below the one before it, which is what
 `bark_coefficients` requires of its limits. -/
@@ -85,19 +84,18 @@ theorem barkLimits_pairwise (size : ℕ) {sampleRate : ℝ} (h : 0 < sampleRate)
   have edges : barkEdges.Pairwise (· ≤ ·) := by decide +kernel
   refine edges.imp ?_
   intro a b hab
-  apply Nat.floor_le_floor
+  apply Nat.ceil_le_ceil
   have cast : (a : ℝ) ≤ (b : ℝ) := by exact_mod_cast hab
   gcongr
 
 /-! ## Evaluation over ℚ -/
 
-/-- Each limit and the edge at its place: the limit is at most the edge in bins and a half,
-which is less than the limit and one. -/
+/-- Each limit and the edge at its place: the edge in bins is at most the limit, which is less
+than the edge in bins and one. -/
 def AreBarkLimits (size : ℕ) (sampleRate : ℚ) (limits : List ℕ) : Prop :=
   limits.length = barkEdges.length ∧
     ∀ pair ∈ barkEdges.zip limits,
-      (pair.2 : ℚ) ≤ pair.1 / sampleRate * size + 1 / 2 ∧
-        pair.1 / sampleRate * size + 1 / 2 < pair.2 + 1
+      pair.1 * size / sampleRate ≤ (pair.2 : ℚ) ∧ (pair.2 : ℚ) < pair.1 * size / sampleRate + 1
 
 instance (size : ℕ) (sampleRate : ℚ) (limits : List ℕ) :
     Decidable (AreBarkLimits size sampleRate limits) := by
@@ -116,19 +114,21 @@ theorem barkLimits_eq_of_rat {size : ℕ} {sampleRate : ℚ} {limits : List ℕ}
     have member : (barkEdges[i], limits[i]) ∈ barkEdges.zip limits := by
       rw [List.mem_iff_getElem]
       exact ⟨i, by simpa [h.1] using hi, by simp⟩
-    obtain ⟨lower, upper⟩ := h.2 _ member
-    simp only at lower upper
-    have nonneg : (0 : ℚ) ≤ barkEdges[i] / sampleRate * size + 1 / 2 :=
-      le_trans (Nat.cast_nonneg _) lower
+    obtain ⟨upper, lower⟩ := h.2 _ member
+    simp only at upper lower
     simp only [barkLimits, List.getElem_map]
-    have value : (barkEdges[i] : ℝ) / (sampleRate : ℝ) * (size : ℝ) + 1 / 2 =
-        ((barkEdges[i] / sampleRate * size + 1 / 2 : ℚ) : ℝ) := by
+    have value : (barkEdges[i] : ℝ) * (size : ℝ) / (sampleRate : ℝ) =
+        ((barkEdges[i] * size / sampleRate : ℚ) : ℝ) := by
       push_cast
       rfl
-    rw [value, Nat.floor_eq_iff (by exact_mod_cast nonneg)]
-    constructor
-    · exact_mod_cast lower
-    · exact_mod_cast upper
+    rw [value]
+    apply le_antisymm
+    · exact Nat.ceil_le.mpr (by exact_mod_cast upper)
+    · have least : (limits[i] : ℝ) < ((barkEdges[i] * size / sampleRate : ℚ) : ℝ) + 1 := by
+        exact_mod_cast lower
+      have below : (limits[i] : ℝ) < (⌈((barkEdges[i] * size / sampleRate : ℚ) : ℝ)⌉₊ : ℝ) + 1 :=
+        lt_of_lt_of_le least (by gcongr; exact Nat.le_ceil _)
+      exact Nat.lt_succ_iff.mp (by exact_mod_cast below)
 
 theorem barkCoefficients_cast (limits : List ℕ) (xs : List ℚ) :
     barkCoefficients limits (xs.map (↑) : List ℝ) = (barkCoefficients limits xs).map (↑) := by

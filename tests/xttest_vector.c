@@ -2898,18 +2898,14 @@ UTEST(vector, lpc_5th_order_matches_a_textbook_levinson_durbin_recursion)
 
 /* ===== xtract_init_bark ===== */
 
-UTEST(vector, init_bark_band_limits_are_rounded)
+UTEST(vector, init_bark_starts_each_band_at_the_first_bin_at_or_above_its_edge)
 {
-    /* Band edge frequencies are converted to bin indices by rounding to the
-     * nearest bin (round-half-up), not truncation. These expected limits are
-     * pinned for two representative sr/N pairs so the conversion can't silently
-     * regress to truncation, which would shift energy between adjacent bands. */
     static const ptrdiff_t expected_1024_44100[XTRACT_BARK_BANDS] = {
-        0, 2, 5, 7, 9, 12, 15, 18, 21, 25, 29, 34, 40, 46, 54,
-        63, 73, 86, 102, 123, 149, 179, 221, 279, 360, 476};
+        0, 3, 5, 7, 10, 12, 15, 18, 22, 26, 30, 35, 40, 47, 54,
+        63, 74, 86, 103, 124, 149, 179, 221, 279, 360, 477};
     static const ptrdiff_t expected_2048_48000[XTRACT_BARK_BANDS] = {
-        0, 4, 9, 13, 17, 22, 27, 33, 39, 46, 54, 63, 73, 85, 99,
-        115, 134, 158, 188, 226, 273, 329, 405, 512, 661, 875};
+        0, 5, 9, 13, 18, 22, 27, 33, 40, 47, 55, 64, 74, 86, 99,
+        116, 135, 158, 188, 227, 274, 329, 406, 512, 662, 875};
     ptrdiff_t band_limits[XTRACT_BARK_BANDS];
     int i;
 
@@ -2920,6 +2916,22 @@ UTEST(vector, init_bark_band_limits_are_rounded)
     xtract_init_bark(2048, 48000.0, band_limits);
     for (i = 0; i < XTRACT_BARK_BANDS; i++)
         ASSERT_EQ(band_limits[i], expected_2048_48000[i]);
+}
+
+UTEST(vector, init_bark_starts_a_band_whose_edge_lies_on_a_bin_at_that_bin)
+{
+    ptrdiff_t band_limits[XTRACT_BARK_BANDS];
+
+    ASSERT_EQ(xtract_init_bark(3000, 30000.0, band_limits), XTRACT_SUCCESS);
+    ASSERT_EQ(band_limits[1], 10);
+    ASSERT_EQ(band_limits[5], 51);
+    ASSERT_EQ(band_limits[XTRACT_BARK_BANDS - 1], 2050);
+    ASSERT_EQ(xtract_init_bark(3000, 7000.0, band_limits), XTRACT_SUCCESS);
+    ASSERT_EQ(band_limits[6], 270);
+    ASSERT_EQ(band_limits[7], 330);
+    ASSERT_EQ(xtract_init_bark(480000, 48000.0, band_limits), XTRACT_SUCCESS);
+    ASSERT_EQ(band_limits[1], 1000);
+    ASSERT_EQ(band_limits[XTRACT_BARK_BANDS - 1], 205000);
 }
 
 UTEST(vector, init_bark_rejects_a_transform_size_below_2)
@@ -2981,16 +2993,16 @@ UTEST(vector, init_bark_accepts_the_largest_length)
 /* A 1024-point block at 44.1 kHz carries a DC offset and five cosines placed
  * on exact bins, so the magnitude spectrum is zero except at bin 0 and those
  * bins, where it holds the offset and half of each amplitude. The bins
- * are chosen against the band limits pinned above: 2 and 5 sit exactly on the
- * lower edge of bands 1 and 2, 10 lies inside band 4, 400 inside band 24 and
- * 500 in the last band, which runs to the end of the spectrum. */
+ * are chosen against the band limits pinned above: 2 is the last bin of band 0,
+ * 5 the first of band 2, 11 lies inside band 4, 400 inside band 24 and 500 in
+ * the last band, which runs to the end of the spectrum. */
 #define BARK_N 1024
 #define BARK_M (BARK_N / 2)
 static const double BARK_SR = 44100.0;
 static const double BARK_DC = 0.3;
-static const int BARK_BIN[5] = {2, 5, 10, 400, 500};
+static const int BARK_BIN[5] = {2, 5, 11, 400, 500};
 static const double BARK_AMP[5] = {0.2, 0.4, 0.6, 0.8, 1.0};
-static const int BARK_BAND[5] = {1, 2, 4, 24, 25};
+static const int BARK_BAND[5] = {0, 2, 4, 24, 25};
 
 UTEST(vector, bark_coefficients_sum_the_bins_of_a_spectrum)
 {
@@ -3011,7 +3023,7 @@ UTEST(vector, bark_coefficients_sum_the_bins_of_a_spectrum)
     }
     expected[0] = BARK_DC;
     for (i = 0; i < 5; i++)
-        expected[BARK_BAND[i]] = BARK_AMP[i] / 2.0;
+        expected[BARK_BAND[i]] += BARK_AMP[i] / 2.0;
 
     argv[0] = BARK_SR / BARK_N;
     argv[1] = XTRACT_MAGNITUDE_SPECTRUM;
