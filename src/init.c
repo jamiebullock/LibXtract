@@ -27,14 +27,16 @@ int xtract_init_bark(const ptrdiff_t N, const double sr, ptrdiff_t *band_limits)
 
     /* The highest band comes first, so a limit above XTRACT_MAX_LENGTH is
      * found before anything is written. The comparison is made in doubles, as
-     * the relation of the descriptor of xtract_init_bark() states it */
+     * the relation of the descriptor of xtract_init_bark() states it. The
+     * product comes before the quotient so that an edge that lies on a bin
+     * gives that bin exactly */
     while (bands--)
     {
-        const double limit = floor(edges[bands] / sr * (double)N + 0.5);
+        const double edge_in_bins = edges[bands] * (double)N / sr;
 
-        if (!(limit <= (double)XTRACT_MAX_LENGTH))
+        if (!(edge_in_bins <= (double)XTRACT_MAX_LENGTH))
             return XTRACT_ARGUMENT_ERROR;
-        band_limits[bands] = (ptrdiff_t)limit;
+        band_limits[bands] = (ptrdiff_t)ceil(edge_in_bins);
     }
 
     return XTRACT_SUCCESS;

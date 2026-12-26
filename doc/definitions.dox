@@ -1521,7 +1521,7 @@ Sources:
 
 xtract_init_bark()
 
-\f[ l_b = \left\lfloor \frac{e_b T}{f_s} + \tfrac{1}{2} \right\rfloor, \quad b = 0, \dots, 25, \text{ the bin at which band } b \text{ starts on a transform of } T \text{ points at the sample rate } f_s, \quad e_b \text{ the edges } 0, 100, 200, 300, 400, 510, 630, 770, 920, 1080, 1270, 1480, 1720, 2000, 2320, 2700, 3150, 3700, 4400, 5300, 6400, 7700, 9500, 12000, 15500, 20500 \text{ Hz} \f]
+\f[ l_b = \left\lceil \frac{e_b T}{f_s} \right\rceil, \quad b = 0, \dots, 25, \text{ the first bin at or above the lower edge of band } b \text{ on a transform of } T \text{ points at the sample rate } f_s, \quad e_b \text{ the edges } 0, 100, 200, 300, 400, 510, 630, 770, 920, 1080, 1270, 1480, 1720, 2000, 2320, 2700, 3150, 3700, 4400, 5300, 6400, 7700, 9500, 12000, 15500, 20500 \text{ Hz} \f]
 
 Sources:
 - Origin: Zwicker (1961). "Subdivision of the audible frequency range into critical bands (Frequenzgruppen)". Journal of the Acoustical Society of America 33(2), table I. <a href="https://doi.org/10.1121/1.1908630">doi:10.1121/1.1908630</a>
