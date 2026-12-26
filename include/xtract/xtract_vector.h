@@ -118,7 +118,9 @@ extern "C"
      * cepstral coefficients (MFCC) of Davis and Mermelstein (1980). Through a
      * gammatone filterbank they are the gammatone cepstral coefficients
      * (GFCC) of Valero and Alias (2012), the scheme of the mel coefficients
-     * with gammatone filters, without the scale factor of their transform.
+     * with gammatone filters. Their transform has a scale factor, and the half
+     * step on the index of the coefficient where this one has it on the index
+     * of the filter.
      * The coefficients of Shao, Srinivasan and Wang (2007), which share the
      * name, take a cube root in place of the log.
      *
