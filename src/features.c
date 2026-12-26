@@ -316,7 +316,7 @@ static const xtract_builder_descriptor_t builder_init_bark = {
     .is_per_stream = XTRACT_FALSE,
     .argc = 2,
     .argv = parameters_init_bark,
-    .relation = "sample_rate > 0.0 && floor(20500.0 / sample_rate * real(transform_size) + 0.5) <= real(XTRACT_MAX_LENGTH)",
+    .relation = "sample_rate > 0.0 && 20500.0 * real(transform_size) / sample_rate <= real(XTRACT_MAX_LENGTH)",
     .build = xtract_build_init_bark,
     .release = xtract_release_init_bark,
 };

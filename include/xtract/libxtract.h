@@ -518,7 +518,7 @@ extern "C"
      *
      * There are XTRACT_BARK_BANDS bands. Their edges are the Bark band edges from 0 Hz to 15500 Hz as Smith and Abel (1999) give them, with the edge at 20500 Hz that they add above the 24 critical bands of Zwicker (1961), whose first band starts at 20 Hz. The last two bands run from 15500 Hz to 20500 Hz and from 20500 Hz to the Nyquist frequency
      *
-     * A pointer to an array of XTRACT_BARK_BANDS ptrdiff_t must be passed in, and is populated with the bin number at which each band starts, on the bin grid of an N-point transform with DC at bin 0. The spectrum these limits are applied to by xtract_bark_coefficients() therefore has N / 2 elements, element k being bin k
+     * A pointer to an array of XTRACT_BARK_BANDS ptrdiff_t must be passed in, and is populated with the first bin whose frequency is at or above the lower edge of each band, on the bin grid of an N-point transform with DC at bin 0. The spectrum these limits are applied to by xtract_bark_coefficients() therefore has N / 2 elements, element k being bin k
      *
      * \param N: the size of the transform the band limits will be applied to, from 2 to XTRACT_MAX_LENGTH
      * \param sr: the sample rate in Hz, finite and above 0

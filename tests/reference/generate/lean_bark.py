@@ -24,16 +24,16 @@ The feature has a record at each series of positive values that
 lean_series.py writes, taken as the bins of a transform of twice their count
 at 44100 Hz: the record that varies nothing, one at 4096 bins, one of a
 constant, one at each level, and one of a single bin, where every band but
-one is empty. The spectra of this script are short. The first has the 32
-bins of a transform of 64 points at 44100 Hz, where the first four bands
-start at bin 0 and three of them are empty. The second has the same count at
-12800 Hz, where the edges of nine bands are half way between two bins and
-the last six bands start past the last bin: it states the threshold of a
-limit. The third has the 256 bins of a transform of 512 points at 44100 Hz.
+the first is empty. The spectra of this script are short. The first has the
+32 bins of a transform of 64 points at 44100 Hz, where six bands start at bin
+1 and five of them are empty. The second has the same count at 12800 Hz,
+where the edges of six bands above the first lie on a bin and the last six
+bands start past the last bin: it states the threshold of a limit. The third
+has the 256 bins of a transform of 512 points at 44100 Hz.
 
-A limit is the floor of a quotient, a product and a sum that the library
-rounds. Each is carried with its bound, and the script asserts that the
-bound leaves the floor as it is.
+A limit is the ceiling of a product and a quotient that the library rounds.
+Each is carried with its bound, and the script asserts that the bound leaves
+the ceiling as it is.
 """
 
 import math
@@ -48,7 +48,7 @@ EDGES = [0, 100, 200, 300, 400, 510, 630, 770, 920, 1080, 1270, 1480, 1720, 2000
 EDGES += [3700, 4400, 5300, 6400, 7700, 9500, 12000, 15500, 20500]
 
 SHORT = "thirty_two_bins_at_44100_hz"
-HALVES = "thirty_two_bins_at_12800_hz"
+ON_BINS = "thirty_two_bins_at_12800_hz"
 LONG = "bins_cycle_of_256_at_44100_hz"
 # A spectrum is a prefix, then a cycle taken a number of times
 SERIES = {
@@ -59,7 +59,7 @@ SERIES = {
         [],
         0,
     ),
-    HALVES: (
+    ON_BINS: (
         ["1.4", "0.2", "2.7", "0.9", "0.35", "1.8", "0.6", "3.2", "0.15", "1.1", "0.75", "2.3", "0.5", "1.6", "0.05"]
         + ["2.9", "0.85", "1.3", "0.4", "2", "0.65", "1.7", "0.25", "3.4", "0.95", "1.2", "0.55", "2.5", "0.1"]
         + ["1.9", "0.7", "0.45"],
@@ -69,8 +69,8 @@ SERIES = {
     LONG: ([], ["0.4", "0.9", "0.05", "0.3", "0.7", "0.2", "0.6", "0.1"], 32),
 }
 # The transform size and the sample rate that the band limits are built for
-BUILT_FOR = {SHORT: (64, "44100"), HALVES: (64, "12800"), LONG: (512, "44100")}
-VARIES = {SHORT: "count_small", HALVES: "threshold", LONG: "count_small"}
+BUILT_FOR = {SHORT: (64, "44100"), ON_BINS: (64, "12800"), LONG: (512, "44100")}
+VARIES = {SHORT: "count_small", ON_BINS: "threshold", LONG: "count_small"}
 # What a record at a series of lean_series.py varies, with the band limits
 # of a transform of twice its count at this sample rate
 RATE = "44100"
@@ -85,28 +85,28 @@ VARIATIONS = {
 
 
 def limits_for(size, rate):
-    """The bin at which each band starts, and the count of the edges that
-    are half way between two bins."""
+    """The bin at which each band starts, and the count of the edges above 0
+    that lie on a bin."""
     limits = []
-    halves = 0
+    on_bins = 0
     for edge in EDGES:
-        library = Carried(edge) / Carried(rate) * size + Fraction(1, 2)
-        limit = math.floor(library.exact)
-        assert limit <= library.exact - library.bound and library.exact + library.bound < limit + 1
-        halves += library.exact == limit
+        library = Carried(edge) * size / Carried(rate)
+        limit = math.ceil(library.exact)
+        assert limit - 1 < library.exact - library.bound and library.exact + library.bound <= limit
+        on_bins += edge > 0 and library.exact == limit
         limits.append(limit)
-    return limits, halves
+    return limits, on_bins
 
 
 def record(out, series, xs, size, rate):
     """Adds the record of the bins with the band limits of the transform
     size and the sample rate, and returns the limits and the count of the
-    edges that are half way between two bins."""
+    edges above 0 that lie on a bin."""
     rate = Fraction(float(rate))
     assert len(xs) == size // 2
     # The bound on a sum holds for terms of one sign
     assert all(x > 0 for x in xs)
-    limits, halves = limits_for(size, rate)
+    limits, on_bins = limits_for(size, rate)
     ends = limits[1:] + [len(xs)]
     bands = [xs[first:last] for first, last in zip(limits, ends)]
     widest = max(len(band) for band in bands)
@@ -125,7 +125,7 @@ def record(out, series, xs, size, rate):
         reason,
         {"band_limits": {"built_by": "init_bark", "parameters": {"transform_size": size, "sample_rate": float(rate)}}},
     )
-    return limits, halves
+    return limits, on_bins
 
 
 def main():
@@ -135,14 +135,14 @@ def main():
         xs = out.shared(series, *SHARED[series])
         with out.varying(varies):
             limits, _ = record(out, series, xs, 2 * len(xs), RATE)
-        # One band alone has the single bin
-        assert (sum(limit == 0 for limit in limits) == 23) == (series == ONE_VALUE)
+        # The first band alone has the single bin
+        assert (limits[1] >= len(xs)) == (series == ONE_VALUE)
     for series, (prefix, cycle, repeats) in SERIES.items():
         xs = out.series(series, prefix, cycle, repeats)
         with out.varying(VARIES[series]):
-            limits, halves = record(out, series, xs, *BUILT_FOR[series])
-        assert (halves == 9 and sum(limit >= len(xs) for limit in limits) == 6) == (series == HALVES)
-        assert (limits[:4] == [0, 0, 0, 0]) == (series == SHORT)
+            limits, on_bins = record(out, series, xs, *BUILT_FOR[series])
+        assert (on_bins == 6 and sum(limit >= len(xs) for limit in limits) == 6) == (series == ON_BINS)
+        assert (limits[:8] == [0, 1, 1, 1, 1, 1, 1, 2]) == (series == SHORT)
 
     out.store("bark", "Bark", ["Bark"], "the Bark coefficients of a spectrum")
 
