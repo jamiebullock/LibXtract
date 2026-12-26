@@ -294,7 +294,7 @@ extern "C"
      */
     int xtract_spectral_inharmonicity(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the spectral crest of a spectrum: its largest coefficient divided by the mean of its coefficients (Herre, Allamanche and Hellmuth 2001, section 2.2; Peeters 2004, section 9.1)
+    /** \brief Extract the spectral crest of a spectrum: its largest coefficient divided by the mean of its coefficients (Herre, Allamanche and Hellmuth 2001, section 2.2, where the coefficients are those of the power spectrum of a frequency band)
      *
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to NULL
