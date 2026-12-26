@@ -16,9 +16,11 @@ is what the library is given: the theorems state each double as a fraction.
 This script only proposes the values; run `lake build` in spec to have them
 checked.
 
-The features take at most 26 energies, one for each band, which is their
-typical count. Each has a record at each list of 26 of lean_series.py: the
-record that varies nothing, one of both signs, and one of a constant. The
+The features take at most 26 energies, one for each band that
+`bark_coefficients` gives, which is their typical count, and count the first
+24, the bands of the Bark scale. Each has a record at each list of 26 of
+lean_series.py: the record that varies nothing, one of both signs, and one of
+a constant. The
 sharpness is that of the first list at any level, and has a record at that
 list times a power of two up and down. Each has a record at the series of
 one value, the least count.
@@ -102,6 +104,8 @@ EXP = (
 # decimals that Loudness.lean has each exponential between
 WEIGHTED_FROM = 15
 EXPONENTIAL_PLACES = 25
+# The bands of the Bark scale, which are those the features count
+COUNTED = 24
 
 
 def power_of(energy):
@@ -178,15 +182,16 @@ def lean_pairs(bounds):
 
 def records(out, series, xs, features):
     """Adds the records of the features at the list."""
-    count = len(xs)
-    assert 1 <= count <= 26
-    terms = [power_of(x) if x > 0 else None for x in xs]
+    assert 1 <= len(xs) <= 26
+    count = min(len(xs), COUNTED)
+    among = f" among the first {COUNTED}" if len(xs) > COUNTED else ""
+    terms = [power_of(x) if x > 0 else None for x in xs[:count]]
     above = [term for term in terms if term]
     bounds = [pair for _, _, pair in above]
     value = sum((power for power, _, _ in above), Fraction(0))
-    # The library takes the bands from the last
+    # The library takes the bands from the first
     loudness = weighted = None
-    for band in range(count, 0, -1):
+    for band in range(1, count + 1):
         if terms[band - 1] is None:
             continue
         power, logarithm, _ = terms[band - 1]
@@ -214,7 +219,7 @@ def records(out, series, xs, features):
         )
         reason = (
             f"at most {roundings} times the rounding of the loudness: the library's expressions carried from the "
-            f"{len(above)} energies above 0, through the call of pow for each and {additions}, "
+            f"{len(above)} energies above 0{among}, through the call of pow for each and {additions}, "
             f"in the library's order; {exponent}; {POW}"
         )
         out.add("loudness", series, theorem, expected, True, None, roundings, reason, False)
@@ -234,7 +239,7 @@ def records(out, series, xs, features):
             f"|sharpness ({series}.map (↑) : List ℝ) - {cast(expected)}| ≤ {cast(bound)} :=\n"
             f"  sharpness_within\n"
             f"    (powers := [{lean_pairs(powers)}])\n"
-            f"    {DECIDE} {DECIDE} {DECIDE} {DECIDE}"
+            f"    {DECIDE} {DECIDE} {DECIDE}"
         )
         weights = (
             "the weight of each band from 15, which is the product of 0.171 and the number of the band, the call of "
@@ -249,7 +254,7 @@ def records(out, series, xs, features):
         )
         reason = (
             f"at most {roundings} times the rounding of the sharpness: the library's expressions carried from the "
-            f"{len(above)} energies above 0, through the call of pow for each, {weights}the products of the number "
+            f"{len(above)} energies above 0{among}, through the call of pow for each, {weights}the products of the number "
             f"of a band, its weight and its power, the two sums, in the library's order, the product by 0.11 and "
             f"the quotient; {exponent}, and {constants}; {POW}{'; ' + EXP if weighted_bands else ''}"
         )

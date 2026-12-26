@@ -3049,7 +3049,37 @@ UTEST(scalar, loudness_of_uniform_bark_coefficients)
         data[i] = 1.0;
 
     ASSERT_EQ(xtract_loudness(NULL, data, XTRACT_BARK_BANDS, NULL, &result), XTRACT_SUCCESS);
-    CHECK_REL(result, (double)XTRACT_BARK_BANDS, 1e-6);
+    CHECK_REL(result, 24.0, 1e-6);
+}
+
+UTEST(scalar, loudness_sums_no_coefficient_after_the_first_n)
+{
+    double data[] = {1.0, 1.0, 1.0};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_loudness(NULL, data, 2, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 2.0);
+}
+
+UTEST(scalar, loudness_sums_no_band_after_the_24th)
+{
+    double data[XTRACT_BARK_BANDS] = {0};
+    double result = 0.0;
+
+    data[23] = 1.0;
+    ASSERT_EQ(xtract_loudness(NULL, data, XTRACT_BARK_BANDS, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 1.0);
+
+    data[24] = 3.0;
+    data[25] = 5.0;
+    ASSERT_EQ(xtract_loudness(NULL, data, XTRACT_BARK_BANDS, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 1.0);
+    ASSERT_EQ(xtract_loudness(NULL, data, 25, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 1.0);
+
+    data[23] = 0.0;
+    ASSERT_EQ(xtract_loudness(NULL, data, XTRACT_BARK_BANDS, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
 }
 
 UTEST(scalar, loudness_rejects_more_than_bark_bands_or_none_and_skips_non_positive_coefficients)
@@ -3069,7 +3099,7 @@ UTEST(scalar, loudness_rejects_more_than_bark_bands_or_none_and_skips_non_positi
 
     data[0] = -1.0;
     ASSERT_EQ(xtract_loudness(NULL, data, XTRACT_BARK_BANDS, NULL, &result), XTRACT_SUCCESS);
-    CHECK_REL(result, XTRACT_BARK_BANDS - 1.0, 1e-6);
+    CHECK_REL(result, 23.0, 1e-6);
     ASSERT_EQ(xtract_loudness(NULL, data + 1, 1, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 1.0, 1e-6);
 }
@@ -3125,6 +3155,40 @@ UTEST(scalar, sharpness_energy_in_single_low_band_gives_0_11_z)
 
     ASSERT_EQ(xtract_sharpness(NULL, data, XTRACT_BARK_BANDS, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 0.55, 1e-10);
+}
+
+UTEST(scalar, sharpness_counts_no_coefficient_after_the_first_n)
+{
+    double data[] = {1.0, 0.0, 1.0};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_sharpness(NULL, data, 2, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 0.11, 1e-12);
+}
+
+UTEST(scalar, sharpness_counts_no_band_after_the_24th)
+{
+    double data[XTRACT_BARK_BANDS] = {0};
+    double result = 0.0, of_24_bands = 0.0;
+
+    data[23] = 1.0;
+    ASSERT_EQ(xtract_sharpness(NULL, data, XTRACT_BARK_BANDS, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 0.11 * 24.0 * 0.066 * exp(0.171 * 24.0), 1e-12);
+
+    data[3] = 2.0;
+    ASSERT_EQ(xtract_sharpness(NULL, data, 24, NULL, &of_24_bands), XTRACT_SUCCESS);
+    data[24] = 3.0;
+    data[25] = 5.0;
+    ASSERT_EQ(xtract_sharpness(NULL, data, XTRACT_BARK_BANDS, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, of_24_bands);
+    ASSERT_EQ(xtract_sharpness(NULL, data, 25, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, of_24_bands);
+
+    data[3] = 0.0;
+    data[23] = 0.0;
+    result = 999.0;
+    ASSERT_EQ(xtract_sharpness(NULL, data, XTRACT_BARK_BANDS, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
 }
 
 UTEST(scalar, sharpness_is_invariant_to_overall_loudness_scaling)
