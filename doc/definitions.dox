@@ -324,10 +324,10 @@ Validation level 3, certified.
 
 xtract_spectral_inharmonicity()
 
-\f[ \frac{2}{f_0} \frac{\sum_k |f_k - h_k f_0| \, a_k^2}{\sum_k a_k^2}, \quad h_k = \mathrm{round}(f_k / f_0) \text{ (the higher of two whole numbers equally near)}, \text{ over the peaks with } h_k \ge 1; \text{ no result when } f_0 = 0 \text{ or } \sum_k a_k^2 = 0 \f]
+\f[ \frac{2}{f_0} \frac{\sum_{k \in H} |f_k - h_k f_0| \, a_k^2}{\sum_{k \in H} a_k^2}, \quad h_k = \mathrm{round}(f_k / f_0) \text{ (the higher of two whole numbers equally near)}, \quad H = \text{for each } h \ge 1 \text{, the peak } k \text{ with } h_k = h \text{ that has the largest } a_k^2 \text{ (the nearest to } h f_0 \text{ of those equally large)}; \text{ no result when } f_0 = 0 \text{ or } \sum_{k \in H} a_k^2 = 0 \f]
 
 Sources:
-- Origin: Serra and Bonada (1998). "Sound transformations based on the SMS high level attributes". International Conference on Digital Audio Effects (DAFx), Barcelona, section 4.1, the harmonic distortion. <a href="https://hdl.handle.net/10230/34571">hdl:10230/34571</a>
+- Origin: Serra and Bonada (1998). "Sound transformations based on the SMS high level attributes". International Conference on Digital Audio Effects (DAFx), Barcelona, section 4.1, the harmonic distortion, there weighted by the amplitudes and not divided by the fundamental. <a href="https://hdl.handle.net/10230/34571">hdl:10230/34571</a>
 - Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 7.1.3
 
 Validation level 3, certified.

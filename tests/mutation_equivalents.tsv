@@ -190,6 +190,8 @@ src/scalar.c	cxx_assign_const	12	wavelet_extrema	1	can_record = 1;	read only for
 src/scalar.c	cxx_assign_const	22	xtract_wavelet_f0	1	previous_has_extrema = 1;	read only for its truth, and 42 is true
 src/scalar.c	cxx_assign_const	26	xtract_noisiness	1	others = partials = kept = kept_harmonic = 0.0;	the first harmonic met differs from the kept harmonic number 0, so kept is assigned before it is read
 src/scalar.c	cxx_assign_const	42	xtract_noisiness	1	others = partials = kept = kept_harmonic = 0.0;	a first harmonic numbered 42 takes the second branch against a kept 0, which keeps it as the first branch does, since the peaks of a power spectrum are at least 0
+src/scalar.c	cxx_assign_const	15	xtract_spectral_inharmonicity	1	kept_multiple = kept_distance = kept_magnitude = 0.0;	a first peak nearest to the multiple 42 takes the second branch against a kept magnitude of 0, which keeps it as the first branch does, since a peak that counts has a magnitude above 0
+src/scalar.c	cxx_assign_const	31	xtract_spectral_inharmonicity	1	kept_multiple = kept_distance = kept_magnitude = 0.0;	the kept magnitude starts at 0, so the first term added is 0 at any kept distance, and the distance is assigned with the first peak that counts
 src/scalar.c	cxx_assign_const	6	ordinal_pattern	1	code = 0;	every pattern keeps a code of its own, and permutation entropy reads only which codes are equal
 src/scalar.c	cxx_assign_const	7	mcleod_highest_key_maximum	1	found = 1;	read only for its truth, and 42 is true
 src/scalar.c	cxx_assign_const	8	ordinal_pattern	1	weight = 1;	every pattern keeps a code of its own, and permutation entropy reads only which codes are equal

@@ -876,44 +876,76 @@ int xtract_rms_amplitude(xtract_context *ctx, const double *data, const ptrdiff_
 
 int xtract_spectral_inharmonicity(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    ptrdiff_t n = N >> 1;
-    double num = 0.0, den = 0.0, fund;
+    const ptrdiff_t M = N >> 1;
+    double num = 0.0, den = 0.0, fund, frequency, distance, multiple, magnitude;
+    double kept_multiple, kept_distance, kept_magnitude;
     const double *freqs, *amps;
+    ptrdiff_t n;
+
+    *result = 0.0;
 
     if (N < 2 || (N & 1) || argv == NULL)
-    {
-        *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
-    }
 
     fund = *(double *)argv;
     amps = data;
-    freqs = data + n;
+    freqs = data + M;
 
     if (!isfinite(fund) || fund < 0.0)
-    {
-        *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
-    }
-    if (fund == 0.0)
+
+    frequency = 0.0;
+    for (n = 0; n < M; n++)
     {
-        *result = 0.0;
-        return XTRACT_NO_RESULT;
+        if (!xtract_is_empty_frequency(freqs[n]))
+        {
+            if (!(freqs[n] >= frequency))
+                return XTRACT_ARGUMENT_ERROR;
+            frequency = freqs[n];
+        }
     }
 
-    while (n--)
+    if (fund == 0.0)
+        return XTRACT_NO_RESULT;
+
+    /* The frequencies do not descend, so the peaks nearest to one multiple
+     * of the fundamental follow one another. The largest of them so far is
+     * kept, at the least distance of those that are as large. No peak that
+     * counts is nearest to the multiple 0. */
+    kept_multiple = kept_distance = kept_magnitude = 0.0;
+
+    for (n = 0; n < M; n++)
     {
         if (amps[n] == 0.0 || freqs[n] < 0.5 * fund)
             continue;
-        num += fabs(remainder(freqs[n], fund)) * XTRACT_SQ(amps[n]);
-        den += XTRACT_SQ(amps[n]);
+
+        distance = remainder(freqs[n], fund);
+        /* A peak half way between two multiples belongs to the upper one */
+        multiple = distance == 0.5 * fund ? freqs[n] + distance : freqs[n] - distance;
+        magnitude = fabs(amps[n]);
+
+        if (multiple != kept_multiple)
+        {
+            num += kept_distance * XTRACT_SQ(kept_magnitude);
+            den += XTRACT_SQ(kept_magnitude);
+            kept_multiple = multiple;
+            kept_distance = fabs(distance);
+            kept_magnitude = magnitude;
+        }
+        else if (magnitude > kept_magnitude)
+        {
+            kept_distance = fabs(distance);
+            kept_magnitude = magnitude;
+        }
+        else if (magnitude == kept_magnitude)
+            kept_distance = fmin(kept_distance, fabs(distance));
     }
 
+    num += kept_distance * XTRACT_SQ(kept_magnitude);
+    den += XTRACT_SQ(kept_magnitude);
+
     if (den == 0)
-    {
-        *result = 0;
         return XTRACT_NO_RESULT;
-    }
 
     *result = (2 * num) / (fund * den);
 

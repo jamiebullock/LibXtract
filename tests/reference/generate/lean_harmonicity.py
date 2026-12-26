@@ -23,7 +23,8 @@ Each feature has a record at each spectrum that lean_series.py writes, whose
 every bin is a peak: the record that varies nothing, at 512 bins, one at
 2048 bins, one at each level, one at a flat spectrum and one at a single
 bin. Those at 512 and 2048 bins take a fundamental of 440, which the first
-bins are below half of, and the noisiness takes the default threshold.
+bins are below half of and which gives each harmonic several peaks, and the
+noisiness takes the default threshold.
 
 The first set of this script has eight elements against a fundamental of
 100 Hz: a peak below half the fundamental, one with an amplitude of zero, an
@@ -41,7 +42,8 @@ the threshold of a partial: a peak at half a fundamental of 100 Hz, which is
 a partial, and one at the double next below it, which is not. The fifth
 states the threshold of a harmonic: at a threshold of 0.25, two peaks that
 are 0.25 of the fundamental from one harmonic, and one that is 0.3 of it
-from another.
+from another. The sixth has two peaks that are equally large at one harmonic
+of a fundamental of 100 Hz, of which the inharmonicity takes the nearer.
 """
 
 import math
@@ -57,7 +59,8 @@ LONG = "stretched_partials_of_110_hz"
 PAIRED = "peaks_two_to_a_harmonic"
 HALF = "peaks_either_side_of_half_the_fundamental"
 LIMIT = "peaks_at_the_threshold_of_a_harmonic"
-FUNDAMENTALS = {SHORT: 100.0, LONG: 110.0, PAIRED: 100.0, HALF: 100.0, LIMIT: 100.0}
+EQUAL = "peaks_equally_large_at_a_harmonic"
+FUNDAMENTALS = {SHORT: 100.0, LONG: 110.0, PAIRED: 100.0, HALF: 100.0, LIMIT: 100.0, EQUAL: 100.0}
 # A series is a prefix, then a cycle taken a number of times
 SERIES = {
     SHORT: (
@@ -78,6 +81,7 @@ SERIES = {
     ),
     HALF: (["1", "2", "1"] + [repr(math.nextafter(50.0, 0.0)), "50", "210"], [], 0),
     LIMIT: (["1", "2", "4", "1"] + ["100", "175", "225", "330"], [], 0),
+    EQUAL: (["1", "2", "2", "1"] + ["100", "190", "205", "300"], [], 0),
 }
 DEFAULT_THRESHOLD = 0.1
 # The fundamental of the spectra of lean_series.py at 512 and 2048 bins and
@@ -99,23 +103,34 @@ def data(series):
 
 def inharmonicity(out, series, xs, fundamental):
     """Adds the record of the inharmonicity of the peaks. Returns the
-    partials, each an amplitude, a frequency and a harmonic number, and
-    whether the library's sums are exact."""
+    partials, each an amplitude, a frequency and a harmonic number, the
+    partial that each harmonic takes, and whether the library's sums are
+    exact."""
     peaks = len(xs) // 2
     fundamental = Fraction(fundamental)
+    # The library is given frequencies that do not fall
+    sounding = [f for f in xs[peaks:] if f >= 0]
+    assert sounding == sorted(sounding)
     partials = []
     for a, f in zip(xs[:peaks], xs[peaks:]):
         number = math.floor(f / fundamental + Fraction(1, 2))
         # The library passes over a frequency below half the fundamental, and
-        # rounds the quotient of any other before it takes the floor
+        # finds the harmonic of any other from a remainder, which is exact
         assert (float(f) < 0.5 * float(fundamental)) == (number < 1)
         if number < 1:
             continue
-        assert math.floor(float(f) / float(fundamental) + 0.5) == number
         partials.append((a, f, number))
-    count = len(partials)
-    distances = sum(abs(f - number * fundamental) * a**2 for a, f, number in partials)
-    squares = sum(a**2 for a, f, number in partials)
+    taken = {}
+    for a, f, number in partials:
+        if a == 0:
+            continue
+        distance = abs(f - number * fundamental)
+        if number not in taken or (a**2, -distance) > (taken[number][0] ** 2, -taken[number][3]):
+            taken[number] = (a, f, number, distance)
+    harmonics = [(a, f, number) for a, f, number, distance in taken.values()]
+    count = len(harmonics)
+    distances = sum(distance * a**2 for a, f, number, distance in taken.values())
+    squares = sum(a**2 for a, f, number in harmonics)
     value = 2 * distances / (fundamental * squares)
     # Multiples of 1/4 against a whole fundamental, whose sum is below 2^53 sixteenths
     exact = (
@@ -130,17 +145,12 @@ def inharmonicity(out, series, xs, fundamental):
             "fundamental is a whole number, so each product, each difference and each addition before it is exact"
         )
     else:
-        # A rounded product of a harmonic number and the fundamental is
-        # wrong by a part of the product, which the distance is far below
-        factor = sum(number * fundamental * a**2 for a, f, number in partials) / distances
-        roundings = math.ceil(factor) + 2 * count + 4
+        roundings = 2 * count + 4
         reason = (
-            "the product of a harmonic number and the fundamental in every term, whose rounding is a part of "
-            f"that product, and those products weighted as the terms are sum to {rounded_up(factor)} times the "
-            "sum of the terms; the difference, the square of the amplitude and their product, in every term, "
-            "and the P - 1 additions of the terms of the P partials, in any order; the square of every "
-            "amplitude and the P - 1 additions of the squares, in any order; the product of the fundamental "
-            "and that sum; the division"
+            "the distance of a partial from its harmonic is a remainder, which is exact; the square of the "
+            "amplitude and its product with the distance, in every term, and the H - 1 additions of the terms "
+            "of the H harmonics, in any order; the H - 1 additions of the squares, in any order; the product "
+            "of the fundamental and that sum; the division"
         )
     out.rational(
         "spectral_inharmonicity",
@@ -152,7 +162,7 @@ def inharmonicity(out, series, xs, fundamental):
         reason,
         {"fundamental": float(fundamental)},
     )
-    return partials, exact
+    return partials, harmonics, exact
 
 
 def noisiness(out, series, xs, fundamental, threshold, name=None):
@@ -212,14 +222,15 @@ def main():
         xs = out.shared(series, *SHARED[series])
         bins = len(xs) // 2
         with out.varying(varies):
-            partials, exact = inharmonicity(out, series, xs, FUNDAMENTAL)
+            partials, taken, exact = inharmonicity(out, series, xs, FUNDAMENTAL)
             at_a_harmonic, harmonics, value, sums_exactly = noisiness(out, series, xs, FUNDAMENTAL, DEFAULT_THRESHOLD)
         # The first bins are below half the fundamental, and a harmonic has several peaks
         assert 0 < bins - len(partials) < bins // 64 and not exact and at_a_harmonic > harmonics == 50
+        assert len(taken) == len({number for a, f, number in partials}) < len(partials) // 2
         assert 0 < value < 1 and sums_exactly == (series == FLAT_SPECTRUM)
     with out.varying("count_least"):
         xs = out.shared(ONE_BIN, *SHARED[ONE_BIN])
-        partials, exact = inharmonicity(out, ONE_BIN, xs, OF_ONE_BIN)
+        partials, taken, exact = inharmonicity(out, ONE_BIN, xs, OF_ONE_BIN)
         # The bin is a quarter of the fundamental above the first harmonic, and is not at it
         assert len(partials) == 1 and exact and xs[1] == Fraction(5, 4) * Fraction(OF_ONE_BIN)
         of_one_bin = noisiness(out, ONE_BIN, xs, OF_ONE_BIN, DEFAULT_THRESHOLD)
@@ -228,20 +239,28 @@ def main():
     doubles = {series: out.series(series, *of) for series, of in SERIES.items()}
     with out.varying("count_small"):
         xs = doubles[SHORT]
-        partials, exact = inharmonicity(out, SHORT, xs, FUNDAMENTALS[SHORT])
+        partials, taken, exact = inharmonicity(out, SHORT, xs, FUNDAMENTALS[SHORT])
         # An empty element and a peak below half the fundamental are not
         # partials, and a frequency is half way between two harmonics
         assert any(x < 0 for x in xs) and len(partials) == len(xs) // 2 - 2 and exact
         assert any(2 * f / Fraction(FUNDAMENTALS[SHORT]) % 2 == 1 for a, f, number in partials)
+        # The peak half way goes to the upper harmonic, which takes a larger peak
+        assert [(f, number) for a, f, number in taken] == [(100, 1), (210, 2), (290, 3), (410, 4)]
         xs = doubles[LONG]
-        partials, exact = inharmonicity(out, LONG, xs, FUNDAMENTALS[LONG])
-        assert len(partials) == len(xs) // 2 and not exact
+        partials, taken, exact = inharmonicity(out, LONG, xs, FUNDAMENTALS[LONG])
+        assert len(partials) == len(xs) // 2 == len(taken) and not exact
         at_a_harmonic, harmonics, _, sums_exactly = noisiness(out, LONG, xs, FUNDAMENTALS[LONG], DEFAULT_THRESHOLD)
         assert 0 < at_a_harmonic < len(xs) // 2 and not sums_exactly
+        partials, taken, exact = inharmonicity(out, PAIRED, doubles[PAIRED], FUNDAMENTALS[PAIRED])
+        # A harmonic takes the larger of its peaks, which is the first of two and the last of three
+        assert [(f, number) for a, f, number in taken] == [(100, 1), (190, 2), (310, 3)] and exact
+        partials, taken, exact = inharmonicity(out, EQUAL, doubles[EQUAL], FUNDAMENTALS[EQUAL])
+        # The second harmonic has two peaks that are equally large, and takes the nearer, which is the higher
+        assert taken == [(1, 100, 1), (2, 205, 2), (1, 300, 3)] and exact
     with out.varying("threshold"):
         xs = doubles[HALF]
         fundamental = Fraction(FUNDAMENTALS[HALF])
-        partials, exact = inharmonicity(out, HALF, xs, fundamental)
+        partials, taken, exact = inharmonicity(out, HALF, xs, fundamental)
         # The peak at half the fundamental is a partial of the first harmonic, and the one below it is not
         assert [(f, number) for a, f, number in partials] == [(fundamental / 2, 1), (xs[5], 2)] and exact
         assert Fraction(math.nextafter(float(fundamental / 2), 0.0)) == xs[3]

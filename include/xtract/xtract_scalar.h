@@ -284,10 +284,10 @@ extern "C"
      */
     int xtract_rms_amplitude(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
-    /** \brief Extract the inharmonicity of a peak spectrum: twice the sum over the peaks of the distance of each from its multiple of the fundamental, weighted by its squared coefficient, divided by the fundamental and the sum of the squared coefficients (Peeters 2004, section 7.1.3). Serra and Bonada (1998, section 4.1) introduce it as the harmonic distortion, with each distance weighted by the coefficient and no division by the fundamental
+    /** \brief Extract the inharmonicity of a peak spectrum: twice the sum over the harmonics of the distance of each from its multiple of the fundamental, weighted by its squared coefficient, divided by the fundamental and the sum of the squared coefficients (Peeters 2004, section 7.1.3). The harmonic number of a peak is the whole number nearest to its frequency divided by the fundamental, and of several peaks with one harmonic number only the largest is a harmonic, or the nearest to the multiple of those that are equally large. Serra and Bonada (1998, section 4.1) introduce it as the harmonic distortion, with each distance weighted by the coefficient and no division by the fundamental
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing a magnitude peak spectrum of size N/2, and a frequency spectrum of size N/2 (This is the output format of xtract_peak_spectrum()). An element whose frequency is below 0 holds no peak
+     * \param *data: a pointer to the first element in an array of doubles representing a magnitude peak spectrum of size N/2, and a frequency spectrum of size N/2 (This is the output format of xtract_peak_spectrum()). An element whose frequency is below 0 holds no peak. No frequency may be NaN, and the frequency of a peak may not be lower than that of a peak before it
      * \param N: the number of elements to be considered, at least 2 and even
      * \param *argv: a pointer to a double representing the fundamental frequency of the input vector, finite and at least 0; 0 gives no result
      * \param *result: the inharmonicity of N values from the array pointed to by *data. A peak whose frequency is below half the fundamental, and so has harmonic number 0, is left out. 0 with no result when no other peak has a coefficient other than 0
