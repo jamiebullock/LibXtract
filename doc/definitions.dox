@@ -246,11 +246,11 @@ Validation level 3, certified.
 
 xtract_loudness()
 
-\f[ N' = \sum_{z : E_z > 0} E_z^{0.23} \f]
+\f[ N' = \sum_{z \le 24 : E_z > 0} E_z^{0.23}, \quad E_z = x_{z-1}, \; z = 1, \dots, N \f]
 
 Sources:
-- Origin: Zwicker (1958). "Ueber psychologische und methodische Grundlagen der Lautheit". Acustica 8, Akustische Beihefte 1, section 2.3, equations 3 and 12, pages 248 and 249
-- Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 8.1.1
+- Origin: Zwicker (1958). "Ueber psychologische und methodische Grundlagen der Lautheit". Acustica 8, Akustische Beihefte 1, section 2.3, equations 3 and 12, pages 248 and 249, the sum from 0 to 24 Bark of a specific loudness that nears a power of the excitation, of exponent 1/4, only at high levels
+- Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 8.1.1, over the 24 bands of section 2.4.3
 
 Validation level 3, certified.
 
@@ -349,11 +349,11 @@ Validation level 3, certified.
 
 xtract_sharpness()
 
-\f[ S = 0.11 \frac{\sum_{z : E_z > 0} z \, g(z) \, E_z^{0.23}}{\sum_{z : E_z > 0} E_z^{0.23}}, \quad g(z) = \begin{cases} 1 & z < 15 \\ 0.066 \, e^{0.171 z} & z \ge 15 \end{cases}; \text{ no result when no } E_z > 0 \f]
+\f[ S = 0.11 \frac{\sum_{z \le 24 : E_z > 0} z \, g(z) \, E_z^{0.23}}{\sum_{z \le 24 : E_z > 0} E_z^{0.23}}, \quad g(z) = \begin{cases} 1 & z < 15 \\ 0.066 \, e^{0.171 z} & z \ge 15 \end{cases}, \quad E_z = x_{z-1}, \; z = 1, \dots, N; \text{ no result when no } E_z > 0 \text{ with } z \le 24 \f]
 
 Sources:
-- Origin: von Bismarck (1974). "Sharpness as an attribute of the timbre of steady sounds". Acustica 30(3), equation 1
-- Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 8.1.3
+- Origin: von Bismarck (1974). "Sharpness as an attribute of the timbre of steady sounds". Acustica 30(3), equation 1, page 170, the integral from 0 to 24 Bark, with the weight g given as a curve in figure 6 and no factor z
+- Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 8.1.3, over the 24 bands of section 2.4.3
 
 Validation level 3, certified.
 

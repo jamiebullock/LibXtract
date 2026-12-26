@@ -9,12 +9,14 @@ import XtractSpec.Exponential
 # The loudness and the sharpness of the Bark bands of a spectrum
 
 The definitions in `src/features.json` of `loudness` and `sharpness`. The
-data is the energies of the Bark bands of a spectrum. The loudness of a band
-is its energy to the power of 0.23, and zero for an energy of zero or below.
-The loudness is the sum over the bands. The sharpness is 0.11 times the sum
-over the bands of the number of the band, numbered from 1, its weight and
-its loudness, over the loudness: the weight is one below band 15, and from
-there 0.066 times the exponential of 0.171 times the number of the band.
+data is the energies of the Bark bands of a spectrum. The Bark scale has 24
+bands, and an energy after the 24th adds nothing to either feature. The
+loudness of a band is its energy to the power of 0.23, and zero for an energy
+of zero or below. The loudness is the sum over the bands. The sharpness is
+0.11 times the sum over the bands of the number of the band, numbered from 1,
+its weight and its loudness, over the loudness: the weight is one below band
+15, and from there 0.066 times the exponential of 0.171 times the number of
+the band.
 
 A power of 0.23 has no rational value to compute. A theorem about a record
 compares powers: an energy to the power of 0.23 is between two rationals of
@@ -23,7 +25,7 @@ powers. Those are rationals, which the kernel compares. The loudness is then
 between the sums of those rationals, which the kernel compares with the
 expected value.
 
-The exponential in the weight of each band from 15 to 26 is between two
+The exponential in the weight of each band from 15 to 24 is between two
 rationals 25 decimal places apart: the kernel compares them with the two
 rationals of LeanCert's Taylor enclosure of the exponential, which it
 computes over the rationals. With those and the rationals of each power the
@@ -32,14 +34,14 @@ with the expected value.
 
 A definition is the feature's only where the feature gives a result. The
 library refuses a list of no energies and one of more than
-`XTRACT_BARK_BANDS`, and gives no sharpness when no energy is above zero,
-where the definition here is a division by zero.
+`XTRACT_BARK_BANDS`, and gives no sharpness when none of the first 24
+energies is above zero, where the definition here is a division by zero.
 -/
 
 namespace XtractSpec
 
 /-- The sum of the energies above zero, each to the power of 0.23. -/
-noncomputable def loudness (xs : List ℝ) : ℝ :=
+noncomputable def bandsLoudness (xs : List ℝ) : ℝ :=
   ((xs.filter fun x => decide (0 < x)).map fun x => x ^ ((23 : ℝ) / 100)).sum
 
 /-! ## A power of 0.23 between two rationals -/
@@ -98,13 +100,13 @@ theorem powers_between {qs : List ℚ} {bounds : List (ℚ × ℚ)} (h : PowersB
 
 /-! ## The loudness within a bound of an expected value -/
 
-/-- The loudness is within a bound of an expected value when the energies above zero have
-powers between rationals whose sums the expected value less the bound and the expected value
-and the bound have between them. -/
-theorem loudness_within {xs : List ℚ} {bounds : List (ℚ × ℚ)} {d ε : ℚ}
+/-- The loudness of the bands is within a bound of an expected value when the energies above
+zero have powers between rationals whose sums the expected value less the bound and the
+expected value and the bound have between them. -/
+theorem bandsLoudness_within {xs : List ℚ} {bounds : List (ℚ × ℚ)} {d ε : ℚ}
     (powers : PowersBetween (xs.filter fun x => decide (0 < x)) bounds)
     (hd : d - ε ≤ (Bounds.sum bounds).1 ∧ (Bounds.sum bounds).2 ≤ d + ε) :
-    |loudness (xs.map (↑) : List ℝ) - (d : ℝ)| ≤ (ε : ℝ) := by
+    |bandsLoudness (xs.map (↑) : List ℝ) - (d : ℝ)| ≤ (ε : ℝ) := by
   have above : (xs.map (↑) : List ℝ).filter (fun x => decide (0 < x)) =
       (xs.filter fun x => decide (0 < x)).map (↑) := by
     rw [List.filter_map]
@@ -112,9 +114,9 @@ theorem loudness_within {xs : List ℚ} {bounds : List (ℚ × ℚ)} {d ε : ℚ
     apply List.filter_congr
     intro x _
     simp
-  have value : loudness (xs.map (↑) : List ℝ) =
+  have value : bandsLoudness (xs.map (↑) : List ℝ) =
       ((xs.filter fun x => decide (0 < x)).map fun q : ℚ => (q : ℝ) ^ ((23 : ℝ) / 100)).sum := by
-    unfold loudness
+    unfold bandsLoudness
     rw [above, List.map_map]
     rfl
   rw [value]
@@ -138,14 +140,15 @@ noncomputable def bandWeight (z : ℕ) : ℝ :=
 
 /-- 0.11 times the sum over the bands of the number of the band, its weight and its loudness,
 over the sum of the loudness of the bands. -/
-noncomputable def sharpness (xs : List ℝ) : ℝ :=
+noncomputable def bandsSharpness (xs : List ℝ) : ℝ :=
   11 / 100 *
       (List.zipWith (· * ·) ((List.range xs.length).map fun k => bandWeight (k + 1))
         (xs.map specificLoudness)).sum /
-    loudness xs
+    bandsLoudness xs
 
-theorem loudness_eq_sum (xs : List ℝ) : loudness xs = (xs.map specificLoudness).sum := by
-  unfold loudness
+theorem bandsLoudness_eq_sum (xs : List ℝ) :
+    bandsLoudness xs = (xs.map specificLoudness).sum := by
+  unfold bandsLoudness
   induction xs with
   | nil => simp
   | cons x rest ih =>
@@ -165,9 +168,8 @@ theorem specificLoudness_scale (x : ℝ) {level : ℝ} (h : 0 < level) :
   · have scaled : ¬0 < level * x := fun e => hx ((mul_pos_iff_of_pos_left h).mp e)
     simp only [scaled, hx, ↓reduceIte, mul_zero]
 
-/-- `level`: unit. -/
-theorem sharpness_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
-    sharpness (xs.map (level * ·)) = sharpness xs := by
+theorem bandsSharpness_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    bandsSharpness (xs.map (level * ·)) = bandsSharpness xs := by
   have loudnesses : (xs.map (level * ·)).map specificLoudness =
       (xs.map specificLoudness).map (level ^ ((23 : ℝ) / 100) * ·) := by
     rw [List.map_map, List.map_map]
@@ -187,8 +189,9 @@ theorem sharpness_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
         simp only [List.map_cons, List.zipWith_cons_cons, List.sum_cons, ih]
         ring
   have positive : 0 < level ^ ((23 : ℝ) / 100) := Real.rpow_pos_of_pos h _
-  unfold sharpness
-  rw [loudness_eq_sum, loudness_eq_sum, List.length_map, loudnesses, weighted, List.sum_map_mul_left,
+  unfold bandsSharpness
+  rw [bandsLoudness_eq_sum, bandsLoudness_eq_sum, List.length_map, loudnesses, weighted,
+    List.sum_map_mul_left,
     List.map_id', mul_left_comm, mul_div_mul_left _ _ positive.ne']
 
 /-- The loudness of a band with a rational energy is the power of the energy, or of zero for
@@ -205,7 +208,7 @@ theorem specificLoudness_cast (q : ℚ) :
 
 /-! ### The weights between two rationals -/
 
-/-- Two rationals 25 decimal places apart for each band from 15 to 26, which have the
+/-- Two rationals 25 decimal places apart for each band from 15 to 24, which have the
 exponential of 0.171 times the number of the band between them. -/
 def weightExponentials : List (ℚ × ℚ) :=
   [(130006583696706374072243339 / 10000000000000000000000000,
@@ -227,18 +230,14 @@ def weightExponentials : List (ℚ × ℚ) :=
     (510599279128618603719317278 / 10000000000000000000000000,
       510599279128618603719317279 / 10000000000000000000000000),
     (605821321143260756247189585 / 10000000000000000000000000,
-      605821321143260756247189586 / 10000000000000000000000000),
-    (718801393096590429543483298 / 10000000000000000000000000,
-      718801393096590429543483299 / 10000000000000000000000000),
-    (852851203293023441266263797 / 10000000000000000000000000,
-      852851203293023441266263798 / 10000000000000000000000000)]
+      605821321143260756247189586 / 10000000000000000000000000)]
 
-private theorem weightExponentials_enclose : ∀ i < 12,
+private theorem weightExponentials_enclose : ∀ i < 10,
     (weightExponentials.getD i (0, 0)).1 ≤ (expBounds (171 / 1000 * ((i + 15 : ℕ) : ℚ))).1 ∧
       (expBounds (171 / 1000 * ((i + 15 : ℕ) : ℚ))).2 ≤ (weightExponentials.getD i (0, 0)).2 := by
   decide +kernel
 
-theorem exponential_of_band {z : ℕ} (least : 15 ≤ z) (most : z ≤ 26) :
+theorem exponential_of_band {z : ℕ} (least : 15 ≤ z) (most : z ≤ 24) :
     Between (Real.exp (171 / 1000 * (z : ℝ))) (weightExponentials.getD (z - 15) (0, 0)) := by
   have fits := weightExponentials_enclose (z - 15) (by omega)
   have enclosure := between_exp_rat (171 / 1000 * ((z - 15 + 15 : ℕ) : ℚ))
@@ -267,7 +266,7 @@ private theorem weight_of_band {z : ℕ} {bounds : ℚ × ℚ}
   rw [← mul_assoc]
   exact product
 
-theorem bandWeight_between {z : ℕ} (most : z ≤ 26) :
+theorem bandWeight_between {z : ℕ} (most : z ≤ 24) :
     Between (bandWeight z) (bandWeightBounds z) := by
   unfold bandWeight sharpnessWeight bandWeightBounds
   by_cases below : z < 15
@@ -278,7 +277,7 @@ theorem bandWeight_between {z : ℕ} (most : z ≤ 26) :
 
 /-- The number of each of the first `count` bands times its weight is between the two
 rationals of the band. -/
-theorem bandWeights_between {count : ℕ} (most : count ≤ 26) :
+theorem bandWeights_between {count : ℕ} (most : count ≤ 24) :
     List.Forall₂ Between ((List.range count).map fun k => bandWeight (k + 1))
       ((List.range count).map fun k => bandWeightBounds (k + 1)) := by
   rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
@@ -309,16 +308,16 @@ def sharpnessBounds (count : ℕ) (powers : List (ℚ × ℚ)) : ℚ × ℚ :=
           powers)))
     (Bounds.sum powers)
 
-/-- The sharpness is within a bound of an expected value when the energies, with zero in the
-place of one below zero, have powers between rationals that give the sharpness two rationals
-that the expected value less the bound and the expected value and the bound have between
-them. -/
-theorem sharpness_within {xs : List ℚ} {powers : List (ℚ × ℚ)} {d ε : ℚ}
-    (most : xs.length ≤ 26) (between : PowersBetween (xs.map fun q => max q 0) powers)
+/-- The sharpness of the bands is within a bound of an expected value when the energies, with
+zero in the place of one below zero, have powers between rationals that give the sharpness two
+rationals that the expected value less the bound and the expected value and the bound have
+between them. -/
+theorem bandsSharpness_within {xs : List ℚ} {powers : List (ℚ × ℚ)} {d ε : ℚ}
+    (most : xs.length ≤ 24) (between : PowersBetween (xs.map fun q => max q 0) powers)
     (positive : 0 < (Bounds.sum powers).1)
     (hd : d - ε ≤ (sharpnessBounds xs.length powers).1 ∧
       (sharpnessBounds xs.length powers).2 ≤ d + ε) :
-    |sharpness (xs.map (↑) : List ℝ) - (d : ℝ)| ≤ (ε : ℝ) := by
+    |bandsSharpness (xs.map (↑) : List ℝ) - (d : ℝ)| ≤ (ε : ℝ) := by
   have bands : List.Forall₂ Between ((xs.map (↑) : List ℝ).map specificLoudness) powers := by
     have each := powers_between between
     rw [List.map_map] at each
@@ -332,11 +331,50 @@ theorem sharpness_within {xs : List ℚ} {powers : List (ℚ × ℚ)} {d ε : �
   have weighted := between_products (bandWeights_between most) bands
   have value := between_div
     (between_mul (between_exactly (11 / 100)) (between_sum weighted)) (between_sum bands) positive
-  unfold sharpness
-  rw [loudness_eq_sum, List.length_map]
+  unfold bandsSharpness
+  rw [bandsLoudness_eq_sum, List.length_map]
   refine within_of_bounds ?_ hd
   have eleven : (((11 / 100 : ℚ) : ℚ) : ℝ) = 11 / 100 := by norm_num
   rw [eleven] at value
   exact value
+
+/-! ## The bands of the Bark scale -/
+
+/-- The loudness of the first 24 bands, which are those of the Bark scale. -/
+noncomputable def loudness (xs : List ℝ) : ℝ :=
+  bandsLoudness (xs.take 24)
+
+/-- The sharpness of the first 24 bands, which are those of the Bark scale. -/
+noncomputable def sharpness (xs : List ℝ) : ℝ :=
+  bandsSharpness (xs.take 24)
+
+/-- `level`: unit. -/
+theorem sharpness_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
+    sharpness (xs.map (level * ·)) = sharpness xs := by
+  unfold sharpness
+  rw [← List.map_take]
+  exact bandsSharpness_level _ h
+
+/-- The loudness is within a bound of an expected value when the first 24 energies give the
+loudness of the bands that bound. -/
+theorem loudness_within {xs : List ℚ} {bounds : List (ℚ × ℚ)} {d ε : ℚ}
+    (powers : PowersBetween ((xs.take 24).filter fun x => decide (0 < x)) bounds)
+    (hd : d - ε ≤ (Bounds.sum bounds).1 ∧ (Bounds.sum bounds).2 ≤ d + ε) :
+    |loudness (xs.map (↑) : List ℝ) - (d : ℝ)| ≤ (ε : ℝ) := by
+  unfold loudness
+  rw [← List.map_take]
+  exact bandsLoudness_within powers hd
+
+/-- The sharpness is within a bound of an expected value when the first 24 energies give the
+sharpness of the bands that bound. -/
+theorem sharpness_within {xs : List ℚ} {powers : List (ℚ × ℚ)} {d ε : ℚ}
+    (between : PowersBetween ((xs.take 24).map fun q => max q 0) powers)
+    (positive : 0 < (Bounds.sum powers).1)
+    (hd : d - ε ≤ (sharpnessBounds (xs.take 24).length powers).1 ∧
+      (sharpnessBounds (xs.take 24).length powers).2 ≤ d + ε) :
+    |sharpness (xs.map (↑) : List ℝ) - (d : ℝ)| ≤ (ε : ℝ) := by
+  unfold sharpness
+  rw [← List.map_take]
+  exact bandsSharpness_within (List.length_take_le 24 xs) between positive hd
 
 end XtractSpec

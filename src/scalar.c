@@ -637,14 +637,14 @@ int xtract_rolloff(xtract_context *ctx, const double *data, const ptrdiff_t N, c
 
 int xtract_loudness(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    ptrdiff_t n = N;
+    ptrdiff_t n;
 
     *result = 0.0;
 
     if (N < 1 || N > XTRACT_BARK_BANDS)
         return XTRACT_ARGUMENT_ERROR;
 
-    while (n--)
+    for (n = 0; n < N && n < XTRACT_CRITICAL_BANDS; n++)
     {
         if (data[n] > 0.0)
             *result += pow(data[n], 0.23);
@@ -954,7 +954,7 @@ int xtract_odd_even_ratio(xtract_context *ctx, const double *data, const ptrdiff
 
 int xtract_sharpness(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    ptrdiff_t n = N, z;
+    ptrdiff_t n, z;
     double sl, g; /* specific loudness and its weighting */
     double temp, total_loudness;
 
@@ -967,7 +967,7 @@ int xtract_sharpness(xtract_context *ctx, const double *data, const ptrdiff_t N,
         return XTRACT_ARGUMENT_ERROR;
     }
 
-    while (n--)
+    for (n = 0; n < N && n < XTRACT_CRITICAL_BANDS; n++)
     {
         /* Bark bands are numbered from z = 1 (von Bismarck 1974,
          * Peeters 2004) */

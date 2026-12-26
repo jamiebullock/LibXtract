@@ -812,8 +812,8 @@ static const xtract_argument_descriptor_t arguments_rolloff[] = {
 static const char *const authors_loudness_0[] = {"Zwicker"};
 static const char *const authors_loudness_1[] = {"Peeters"};
 static const xtract_source_t sources_loudness[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_loudness_0, 1958, "Ueber psychologische und methodische Grundlagen der Lautheit", "Acustica 8, Akustische Beihefte 1", "section 2.3, equations 3 and 12, pages 248 and 249", NULL},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_loudness_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 8.1.1", NULL},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_loudness_0, 1958, "Ueber psychologische und methodische Grundlagen der Lautheit", "Acustica 8, Akustische Beihefte 1", "section 2.3, equations 3 and 12, pages 248 and 249, the sum from 0 to 24 Bark of a specific loudness that nears a power of the excitation, of exponent 1/4, only at high levels", NULL},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_loudness_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 8.1.1, over the 24 bands of section 2.4.3", NULL},
 };
 static const char *const authors_flatness_0[] = {"Makhoul", "Wolf"};
 static const xtract_source_t sources_flatness[] = {
@@ -876,8 +876,8 @@ static const xtract_source_t sources_odd_even_ratio[] = {
 static const char *const authors_sharpness_0[] = {"von Bismarck"};
 static const char *const authors_sharpness_1[] = {"Peeters"};
 static const xtract_source_t sources_sharpness[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_sharpness_0, 1974, "Sharpness as an attribute of the timbre of steady sounds", "Acustica 30(3)", "equation 1", NULL},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_sharpness_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 8.1.3", NULL},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_sharpness_0, 1974, "Sharpness as an attribute of the timbre of steady sounds", "Acustica 30(3)", "equation 1, page 170, the integral from 0 to 24 Bark, with the weight g given as a curve in figure 6 and no factor z", NULL},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_sharpness_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 8.1.3, over the 24 bands of section 2.4.3", NULL},
 };
 static const char *const authors_spectral_slope_0[] = {"Serra", "Bonada"};
 static const char *const authors_spectral_slope_1[] = {"Peeters"};

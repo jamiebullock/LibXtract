@@ -28,6 +28,10 @@
 #define XTRACT_SR_DEFAULT 44100.0
 #define XTRACT_FUNDAMENTAL_DEFAULT 440.0
 
+/* The critical bands of the Bark scale, which ends at 15500 Hz.
+ * XTRACT_BARK_BANDS counts two more bands, above that */
+#define XTRACT_CRITICAL_BANDS 24
+
 /* Clipping thresholds for the xtract_f0 time-domain tracker, as fractions of
  * the block's peak amplitude. Centre clipping is meant to remove formant
  * structure while retaining the periodicity (Sondhi 1968, section V, with a
