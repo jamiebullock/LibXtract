@@ -363,7 +363,7 @@ xtract_spectral_slope()
 \f[ \frac{1}{\sum_k a_k} \frac{\sum_k (f_k - \bar{f})(a_k - \bar{a})}{\sum_k (f_k - \bar{f})^2}, \text{ over the } k \text{ with } f_k \ge 0; \text{ no result when } \sum_k a_k = 0 \text{ or } \sum_k (f_k - \bar{f})^2 = 0 \f]
 
 Sources:
-- Origin: Serra and Bonada (1998). "Sound transformations based on the SMS high level attributes". International Conference on Digital Audio Effects (DAFx), Barcelona, section 4.1, the spectral tilt, there the slope of a regression weighted by the amplitudes. <a href="https://hdl.handle.net/10230/34571">hdl:10230/34571</a>
+- Origin: Serra and Bonada (1998). "Sound transformations based on the SMS high level attributes". International Conference on Digital Audio Effects (DAFx), Barcelona, section 4.1, the spectral tilt, there the slope of a regression over the harmonics, weighted by the inverse squares of factors in proportion to their amplitudes. <a href="https://hdl.handle.net/10230/34571">hdl:10230/34571</a>
 - Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 6.1.5
 
 Validation level 3, certified.

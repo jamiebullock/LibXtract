@@ -880,7 +880,7 @@ static const xtract_source_t sources_sharpness[] = {
 static const char *const authors_spectral_slope_0[] = {"Serra", "Bonada"};
 static const char *const authors_spectral_slope_1[] = {"Peeters"};
 static const xtract_source_t sources_spectral_slope[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_spectral_slope_0, 1998, "Sound transformations based on the SMS high level attributes", "International Conference on Digital Audio Effects (DAFx), Barcelona", "section 4.1, the spectral tilt, there the slope of a regression weighted by the amplitudes", "hdl:10230/34571"},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_spectral_slope_0, 1998, "Sound transformations based on the SMS high level attributes", "International Conference on Digital Audio Effects (DAFx), Barcelona", "section 4.1, the spectral tilt, there the slope of a regression over the harmonics, weighted by the inverse squares of factors in proportion to their amplitudes", "hdl:10230/34571"},
     {XTRACT_SOURCE_FORMULATION, 1, authors_spectral_slope_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 6.1.5", NULL},
 };
 static const xtract_argument_descriptor_t arguments_lowest_value[] = {
