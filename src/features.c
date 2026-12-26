@@ -836,10 +836,8 @@ static const xtract_argument_descriptor_t arguments_tonality[] = {
 };
 
 static const char *const authors_crest_0[] = {"Herre", "Allamanche", "Hellmuth"};
-static const char *const authors_crest_1[] = {"Peeters"};
 static const xtract_source_t sources_crest[] = {
-    {XTRACT_SOURCE_ORIGIN, 3, authors_crest_0, 2001, "Robust matching of audio signals using spectral flatness features", "Proceedings of the IEEE Workshop on Applications of Signal Processing to Audio and Acoustics 2001", "section 2.2, page 128", "doi:10.1109/ASPAA.2001.969559"},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_crest_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 9.1", NULL},
+    {XTRACT_SOURCE_ORIGIN, 3, authors_crest_0, 2001, "Robust matching of audio signals using spectral flatness features", "Proceedings of the IEEE Workshop on Applications of Signal Processing to Audio and Acoustics 2001", "section 2.2, page 128, there of the power spectrum of a frequency band", "doi:10.1109/ASPAA.2001.969559"},
 };
 static const xtract_argument_descriptor_t arguments_crest[] = {
     {.name = "maximum", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_highest_value},
@@ -882,7 +880,7 @@ static const xtract_source_t sources_sharpness[] = {
 static const char *const authors_spectral_slope_0[] = {"Serra", "Bonada"};
 static const char *const authors_spectral_slope_1[] = {"Peeters"};
 static const xtract_source_t sources_spectral_slope[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_spectral_slope_0, 1998, "Sound transformations based on the SMS high level attributes", "International Conference on Digital Audio Effects (DAFx), Barcelona", "section 4.1, the spectral tilt", "hdl:10230/34571"},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_spectral_slope_0, 1998, "Sound transformations based on the SMS high level attributes", "International Conference on Digital Audio Effects (DAFx), Barcelona", "section 4.1, the spectral tilt, there the slope of a regression weighted by the amplitudes", "hdl:10230/34571"},
     {XTRACT_SOURCE_FORMULATION, 1, authors_spectral_slope_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 6.1.5", NULL},
 };
 static const xtract_argument_descriptor_t arguments_lowest_value[] = {
@@ -1894,7 +1892,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "crest",
         .title = "Spectral Crest Measure",
         .description = "Extract the spectral crest measure of a spectrum",
-        .source_count = 2,
+        .source_count = 1,
         .sources = sources_crest,
         .validation_level = 3,
         .tags = 0,

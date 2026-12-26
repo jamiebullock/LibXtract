@@ -294,8 +294,7 @@ xtract_crest()
 \f[ C = \frac{\max_k x_k}{\frac{1}{N} \sum_{k=0}^{N-1} x_k}, \quad \text{the maximum and the mean given in argv}; \text{ no result when the mean is } 0 \f]
 
 Sources:
-- Origin: Herre, Allamanche and Hellmuth (2001). "Robust matching of audio signals using spectral flatness features". Proceedings of the IEEE Workshop on Applications of Signal Processing to Audio and Acoustics 2001, section 2.2, page 128. <a href="https://doi.org/10.1109/ASPAA.2001.969559">doi:10.1109/ASPAA.2001.969559</a>
-- Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 9.1
+- Origin: Herre, Allamanche and Hellmuth (2001). "Robust matching of audio signals using spectral flatness features". Proceedings of the IEEE Workshop on Applications of Signal Processing to Audio and Acoustics 2001, section 2.2, page 128, there of the power spectrum of a frequency band. <a href="https://doi.org/10.1109/ASPAA.2001.969559">doi:10.1109/ASPAA.2001.969559</a>
 
 Validation level 3, certified.
 
@@ -364,7 +363,7 @@ xtract_spectral_slope()
 \f[ \frac{1}{\sum_k a_k} \frac{\sum_k (f_k - \bar{f})(a_k - \bar{a})}{\sum_k (f_k - \bar{f})^2}, \text{ over the } k \text{ with } f_k \ge 0; \text{ no result when } \sum_k a_k = 0 \text{ or } \sum_k (f_k - \bar{f})^2 = 0 \f]
 
 Sources:
-- Origin: Serra and Bonada (1998). "Sound transformations based on the SMS high level attributes". International Conference on Digital Audio Effects (DAFx), Barcelona, section 4.1, the spectral tilt. <a href="https://hdl.handle.net/10230/34571">hdl:10230/34571</a>
+- Origin: Serra and Bonada (1998). "Sound transformations based on the SMS high level attributes". International Conference on Digital Audio Effects (DAFx), Barcelona, section 4.1, the spectral tilt, there the slope of a regression weighted by the amplitudes. <a href="https://hdl.handle.net/10230/34571">hdl:10230/34571</a>
 - Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 6.1.5
 
 Validation level 3, certified.
