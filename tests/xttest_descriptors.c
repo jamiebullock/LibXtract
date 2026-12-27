@@ -151,8 +151,7 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         int introduced;
         const char *formulated_by;
         int formulated;
-    } measures[45] = {
-        {XTRACT_NOISINESS, 2, "Serra", 1998, "Peeters", 2004},
+    } measures[44] = {
         {XTRACT_SPECTRAL_INHARMONICITY, 2, "Serra", 1998, "Peeters", 2004},
         {XTRACT_SPECTRAL_SLOPE, 2, "Serra", 1998, "Peeters", 2004},
         {XTRACT_ODD_EVEN_RATIO, 2, "Martin", 1998, "Peeters", 2004},
@@ -200,7 +199,7 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
     };
     int i;
 
-    for (i = 0; i < 45; i++)
+    for (i = 0; i < 44; i++)
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(measures[i].feature);
         ASSERT_EQ_MSG(d->source_count, measures[i].source_count, d->name);
@@ -220,7 +219,7 @@ UTEST(descriptors, a_measure_computed_by_the_formula_of_its_origin_names_one_wor
         int feature;
         const char *introduced_by;
         int introduced;
-    } measures[18] = {
+    } measures[19] = {
         {XTRACT_CREST, "Herre", 2001},
         {XTRACT_FLATNESS, "Makhoul", 1972},
         {XTRACT_FLATNESS_DB, "Makhoul", 1972},
@@ -239,10 +238,11 @@ UTEST(descriptors, a_measure_computed_by_the_formula_of_its_origin_names_one_wor
         {XTRACT_ASDF, "Jacovitti", 1993},
         {XTRACT_COVARIANCE_MATRIX, "Wishart", 1928},
         {XTRACT_PEAK_ASYMMETRY, "Ricard", 2004},
+        {XTRACT_NOISINESS, "Kasuya", 1986},
     };
     int i;
 
-    for (i = 0; i < 18; i++)
+    for (i = 0; i < 19; i++)
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(measures[i].feature);
         ASSERT_EQ_MSG(d->source_count, 1, d->name);
@@ -574,17 +574,25 @@ UTEST(descriptors, harmonic_spectrum_takes_a_spectrum_and_gives_one)
     ASSERT_EQ(xtract_descriptor(XTRACT_HARMONIC_SPECTRUM)->result.vector.unit, XTRACT_UNIT_ANY);
 }
 
-UTEST(descriptors, noisiness_takes_a_peak_spectrum_a_fundamental_and_a_threshold)
+UTEST(descriptors, noisiness_takes_a_power_spectrum_a_fundamental_a_threshold_and_a_half_width)
 {
-    ASSERT_EQ(xtract_descriptor(XTRACT_NOISINESS)->data.format, XTRACT_SPECTRAL_PEAKS);
+    ASSERT_EQ(xtract_descriptor(XTRACT_NOISINESS)->data.format, XTRACT_SPECTRAL);
     ASSERT_EQ(xtract_descriptor(XTRACT_NOISINESS)->data.unit, XTRACT_UNIT_ANY);
-    ASSERT_EQ(xtract_descriptor(XTRACT_NOISINESS)->argc, 2);
+    ASSERT_EQ(xtract_descriptor(XTRACT_NOISINESS)->data.accept_count, 1);
+    ASSERT_EQ(xtract_descriptor(XTRACT_NOISINESS)->data.accepts[0]->providers[0].feature, XTRACT_POWER_SPECTRUM);
+    ASSERT_EQ(xtract_descriptor(XTRACT_NOISINESS)->argc, 3);
     ASSERT_EQ(xtract_descriptor(XTRACT_NOISINESS)->argv[0].min, 0.0);
     ASSERT_EQ(xtract_descriptor(XTRACT_NOISINESS)->argv[0].unit, XTRACT_HERTZ);
     ASSERT_EQ(xtract_descriptor(XTRACT_NOISINESS)->argv[0].accepts->providers[0].feature, XTRACT_FAILSAFE_F0);
     ASSERT_EQ(xtract_descriptor(XTRACT_NOISINESS)->argv[1].min, 0.0);
     ASSERT_EQ(xtract_descriptor(XTRACT_NOISINESS)->argv[1].max, 1.0);
     ASSERT_EQ(xtract_descriptor(XTRACT_NOISINESS)->argv[1].unit, XTRACT_UNIT_NONE);
+    ASSERT_EQ(xtract_descriptor(XTRACT_NOISINESS)->argv[2].min, 0.0);
+    ASSERT_EQ(xtract_descriptor(XTRACT_NOISINESS)->argv[2].max, (double)XTRACT_MAX_LENGTH);
+    ASSERT_EQ(xtract_descriptor(XTRACT_NOISINESS)->argv[2].default_value, 2.0);
+    ASSERT_EQ(xtract_descriptor(XTRACT_NOISINESS)->argv[2].is_whole, XTRACT_TRUE);
+    ASSERT_EQ(xtract_descriptor(XTRACT_NOISINESS)->argv[2].unit, XTRACT_BINS);
+    ASSERT_EQ(xtract_descriptor(XTRACT_NOISINESS)->result.scalar.max, XTRACT_UNBOUNDED_MAX);
 }
 
 UTEST(descriptors, appended_features_are_fully_described)
@@ -1819,17 +1827,12 @@ UTEST(descriptors, smoothness_takes_a_peak_spectrum_or_a_harmonic_spectrum_as_it
 UTEST(descriptors, the_energy_features_are_given_quantities_of_a_power_spectrum)
 {
     const xtract_quantity_t *power_harmonics = xtract_descriptor(XTRACT_ODD_EVEN_RATIO)->data.accepts[0];
-    const xtract_quantity_t *power_peaks = xtract_descriptor(XTRACT_NOISINESS)->data.accepts[0];
     const xtract_quantity_t *bark_coefficients = xtract_descriptor(XTRACT_LOUDNESS)->data.accepts[0];
 
     ASSERT_STREQ(power_harmonics->name, "power_harmonics");
     ASSERT_EQ(power_harmonics->providers[0].feature, XTRACT_HARMONIC_SPECTRUM);
     ASSERT_EQ(power_harmonics->providers[0].part, XTRACT_PART_WHOLE);
     ASSERT_EQ(power_harmonics->providers[0].given->providers[0].feature, XTRACT_POWER_SPECTRUM);
-
-    ASSERT_STREQ(power_peaks->name, "power_peaks");
-    ASSERT_EQ(power_peaks->providers[0].feature, XTRACT_PEAK_SPECTRUM);
-    ASSERT_STREQ(power_peaks->providers[0].given->name, "power_bins");
 
     ASSERT_STREQ(bark_coefficients->name, "bark_coefficients");
     ASSERT_EQ(bark_coefficients->provider_count, 1);

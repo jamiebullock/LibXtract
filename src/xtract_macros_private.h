@@ -81,6 +81,17 @@ static inline int xtract_whole_length(const double value, ptrdiff_t *whole)
     return 1;
 }
 
+/* The spacing of the elements on the side of element n that a frequency
+ * of `towards` lies on, or 0 when element n has no neighbour */
+static inline double xtract_spacing_towards(const double *freqs, const ptrdiff_t n, const ptrdiff_t M, const double towards)
+{
+    if (M < 2)
+        return 0.0;
+    if ((towards < freqs[n] && n > 0) || n + 1 == M)
+        return freqs[n] - freqs[n - 1];
+    return freqs[n + 1] - freqs[n];
+}
+
 /* Whether count spans of span elements fit in room elements, tested without
  * forming the product, which can overflow */
 static inline int xtract_spans_fit(ptrdiff_t room, const ptrdiff_t span, size_t count)

@@ -8,7 +8,6 @@
     {"name": "lpc_coefficients", "default": "lpc", "format": "lpc_coeffs"},
     {"name": "magnitude_bins_from_one", "default": "magnitude_spectrum", "format": "spectral_magnitudes"},
     {"name": "log_bins_from_one", "default": "log", "format": "arbitrary_series"},
-    {"name": "power_peaks", "default": "peak_spectrum", "format": "spectral"},
     {"name": "power_harmonics", "default": "harmonic_spectrum", "format": "spectral"}
   ],
   "builders": [
@@ -436,17 +435,18 @@
     {
       "name": "noisiness",
       "title": "Noisiness",
-      "description": "Extract the noisiness of a peak spectrum",
-      "definition": "\\frac{\\sum_{k \\notin H} P_k}{\\sum_k P_k} \\text{ over the peaks with } f_k \\ge 0, \\quad H = \\text{for each } h \\ge 1 \\text{, the largest peak } k \\text{ with } \\mathrm{round}(f_k / f_0) = h \\text{ and } |f_k / f_0 - h| \\le t; \\text{ no result when } f_0 = 0 \\text{ or } \\sum_k P_k = 0",
-      "sources": [{"role": "origin", "authors": ["Serra", "Bonada"], "year": 1998, "title": "Sound transformations based on the SMS high level attributes", "venue": "International Conference on Digital Audio Effects (DAFx), Barcelona", "locator": "section 4.1, the noisiness", "permalink": "hdl:10230/34571"}, {"role": "formulation", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "section 7.1.2"}],
+      "description": "Extract the noisiness of a power spectrum",
+      "definition": "\\frac{\\sum_{n=0}^{M-1} \\hat w_n}{\\sum_{n=0}^{M-1} p_n}, \\quad p_n = x_n, \\; f_n = x_{M+n}, \\; M = N/2, \\quad f_0, t, w \\text{ the fundamental, threshold and half-width given in argv}; \\; h_n = \\operatorname{round}(f_n / f_0) \\text{ (the higher of two whole numbers equally near)}; \\text{ for a harmonic } h \\ge 1 \\text{ that is the } h_n \\text{ of an element, } n_h \\text{ is the element with } h_n = h \\text{ nearest to } h f_0 \\text{ (the lower on a tie)}, \\text{ and } h \\text{ lies among the elements when } |f_{n_h} - h f_0| \\text{ is at most half the distance from } f_{n_h} \\text{ to the next element on the side of } h f_0 \\text{ (to its only neighbour for the first or the last element, and a distance of 0 for a single element)}; \\text{ the peak } k_h \\text{ of a harmonic that lies among the elements is the } n \\text{ with } h_n = h \\text{ and } |h - f_n / f_0| \\le t \\text{ that has the largest } p_n \\text{ (the lowest on a tie)}, \\text{ or } n_h \\text{ when there is no such } n, \\text{ and its peak region is the elements } n \\text{ with } |n - k_h| \\le w; \\text{ a dip is a maximal run of consecutive elements in no peak region, and } \\hat w_n = p_n \\text{ in a dip}; \\text{ in a maximal run of consecutive elements in peak regions, } \\hat w_n \\text{ is the mean of the two means of } p \\text{ over the dips on either side of the run}, \\text{ or the mean of } p \\text{ over the one dip beside a run that reaches an end of the spectrum}; \\text{ no result when } f_0 = 0, \\text{ when } \\sum_n p_n = 0, \\text{ or when every element is in a peak region}",
+      "sources": [{"role": "origin", "authors": ["Kasuya", "Ogawa", "Mashima", "Ebihara"], "year": 1986, "title": "Normalized noise energy as an acoustic measure to evaluate pathologic voice", "venue": "Journal of the Acoustical Society of America 80(5)", "locator": "equations 3 and 7 to 12, there in decibels over the frames of a vowel and a band of frequencies, with peak regions of the bandwidth of a Hamming window, and with a frame left out when two successive dips are missing", "permalink": "doi:10.1121/1.394384"}],
       "validation_level": 3,
-      "input": {"format": "spectral_peaks", "unit": "any", "accepts": ["power_peaks"], "length": "N >= 2 && N % 2 == 0"},
+      "input": {"format": "spectral", "unit": "any", "accepts": ["power_spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [
         {"name": "fundamental", "kind": "result", "accepts": "fundamental", "of": "source", "unit": "hertz", "min": 0},
-        {"name": "threshold", "kind": "setting", "unit": "none", "min": 0, "max": 1, "default": 0.1}
+        {"name": "threshold", "kind": "setting", "unit": "none", "min": 0, "max": 1, "default": 0.1},
+        {"name": "half_width", "kind": "setting", "unit": "bins", "min": 0, "default": 2, "whole": true}
       ],
-      "result": {"kind": "scalar", "unit": "none", "min": 0, "max": 1}
+      "result": {"kind": "scalar", "unit": "none", "min": 0}
     },
     {
       "name": "rms_amplitude",
@@ -781,7 +781,7 @@
       "definition": "T = \\frac{t}{100} \\max(0, \\max_{1 \\le n < N} a_n); \\text{ for } 1 \\le n \\le N-2 \\text{ with } a_n \\ge T, \\; a_n > a_{n-1}, \\; a_n > a_{n+1}: \\; p = \\frac{1}{2} \\frac{a_{n-1} - a_{n+1}}{a_{n-1} - 2 a_n + a_{n+1}}, \\; r_n = a_n - \\frac{1}{4}(a_{n-1} - a_{n+1}) p, \\; r_{N+n} = \\Delta f (n + p); \\text{ every other } r_n = 0, \\; r_{N+n} = -1, \\quad \\Delta f, t \\text{ the bin spacing and threshold given in argv}",
       "sources": [{"role": "origin", "authors": ["Smith", "Serra"], "year": 1987, "title": "PARSHL: an analysis/synthesis program for non-harmonic sounds based on a sinusoidal representation", "venue": "Proceedings of the International Computer Music Conference 1987", "locator": "section V, page 293", "permalink": "hdl:2027/spo.bbp2372.1987.042"}],
       "validation_level": 3,
-      "provides": ["coefficients_and_frequencies", {"quantity": "power_peaks", "given": "power_bins"}],
+      "provides": ["coefficients_and_frequencies"],
       "input": {"format": "spectral_magnitudes", "unit": "any", "accepts": ["bins"]},
       "argument_type": "float",
       "arguments": [

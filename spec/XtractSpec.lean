@@ -42,6 +42,7 @@ import XtractSpec.McLeod
 import XtractSpec.Median
 import XtractSpec.Moving
 import XtractSpec.Multivariate
+import XtractSpec.Noisiness
 import XtractSpec.Norms
 import XtractSpec.Nyquist
 import XtractSpec.Packed
@@ -102,6 +103,7 @@ import XtractSpec.Records.FilterbankEntropies
 import XtractSpec.Records.Moving
 import XtractSpec.Records.MovingLarge
 import XtractSpec.Records.Multivariate
+import XtractSpec.Records.Noisiness
 import XtractSpec.Records.Norms
 import XtractSpec.Records.Nyquist
 import XtractSpec.Records.Patterns

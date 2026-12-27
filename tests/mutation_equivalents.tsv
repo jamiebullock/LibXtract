@@ -163,7 +163,6 @@ src/scalar.c	cxx_lt_to_le	12	mcleod_next_key_maximum	1	while (tau < lags && !(ns
 src/scalar.c	cxx_lt_to_le	19	xtract_f0	1	else if (input[n] < -threshold_peak)	a value at the clipping level gives +0 either way
 src/scalar.c	cxx_lt_to_ge	39	ordinal_pattern	1	for (j = i; j > 0 && values[ranks[j]] < values[ranks[j - 1]]; j--)	sorts the ranks in reverse, which still gives each ordinal pattern a code of its own; the entropy depends only on how the windows split into patterns
 src/scalar.c	cxx_mul_to_div	29	xtract_higuchi_fractal_dimension	1	mean_length += curve_length * (N - 1) / ((double)segments * k * k);	the factor is the same at every scale, so it moves the intercept of the regression and leaves the slope, the dimension, the same up to rounding
-src/scalar.c	cxx_gt_to_ge	18	xtract_noisiness	1	else if (amps[n] > kept)	an equal amplitude adds the same value to the others
 src/scalar.c	cxx_le_to_lt	15	level_no_lower_than	1	if (amplitude <= 0.0)	an amplitude of 0 gives log10(0), minus infinity, which is then floored to the lowest level
 src/scalar.c	cxx_sub_to_add	27	xtract_attack_time	1	for (start = 0; start < N - 1 && data[start] < args[1] * peak; start++)	bounds the scan for the model checker: a fraction of a positive maximum is at most the maximum, so the scan stops by the maximum
 src/scalar.c	cxx_gt_to_ge	10	xtract_katz_fractal_dimension	1	if (step > diameter)	at equality both forms assign or keep the same value
@@ -188,8 +187,6 @@ src/scalar.c	cxx_add_assign_to_sub_assign	6	ordinal_pattern	1	code += smaller * 
 src/scalar.c	cxx_assign_const	11	xtract_flatness	1	has_empty = 1;	read only for its truth, and 42 is true
 src/scalar.c	cxx_assign_const	12	wavelet_extrema	1	can_record = 1;	read only for its truth, and 42 is true
 src/scalar.c	cxx_assign_const	22	xtract_wavelet_f0	1	previous_has_extrema = 1;	read only for its truth, and 42 is true
-src/scalar.c	cxx_assign_const	26	xtract_noisiness	1	others = partials = kept = kept_harmonic = 0.0;	the first harmonic met differs from the kept harmonic number 0, so kept is assigned before it is read
-src/scalar.c	cxx_assign_const	42	xtract_noisiness	1	others = partials = kept = kept_harmonic = 0.0;	a first harmonic numbered 42 takes the second branch against a kept 0, which keeps it as the first branch does, since the peaks of a power spectrum are at least 0
 src/scalar.c	cxx_assign_const	15	xtract_spectral_inharmonicity	1	kept_multiple = kept_distance = kept_magnitude = 0.0;	a first peak nearest to the multiple 42 takes the second branch against a kept magnitude of 0, which keeps it as the first branch does, since a peak that counts has a magnitude above 0
 src/scalar.c	cxx_assign_const	31	xtract_spectral_inharmonicity	1	kept_multiple = kept_distance = kept_magnitude = 0.0;	the kept magnitude starts at 0, so the first term added is 0 at any kept distance, and the distance is assigned with the first peak that counts
 src/scalar.c	cxx_assign_const	6	ordinal_pattern	1	code = 0;	every pattern keeps a code of its own, and permutation entropy reads only which codes are equal
@@ -210,6 +207,11 @@ src/centroid.c	cxx_init_const	8	xtract_scaled_moment_sums	1	double largest = 1.0
 src/scalar.c	cxx_assign_const	8	population_variance_of_difference	1	for (n = 1; n < count; n++)	takes the first part of the mean from the differences after the 42nd, or leaves it at the first difference; the second part of the mean is the mean of the deviations from the first part, whatever double that is, so the variance differs only by rounding
 src/scalar.c	cxx_add_assign_to_sub_assign	9	population_variance_of_difference	1	offsets += difference_of_order(data, n, order, unit) - first;	moves the first part of the mean to the other side of the first difference; the second part of the mean is the mean of the deviations from the first part, whatever double that is, so the variance differs only by rounding
 src/scalar.c	cxx_add_to_sub	14	population_variance_of_difference	1	mean = first + offsets / count;	moves the first part of the mean to the other side of the first difference; the second part of the mean is the mean of the deviations from the first part, whatever double that is, so the variance differs only by rounding
+src/scalar.c	cxx_assign_const	16	add_dip	1	sum->has_below = 1;	read only for its truth, and 42 is true
+src/scalar.c	cxx_gt_to_ge	31	add_peak_region	1	const ptrdiff_t from = chosen > width ? chosen - width : 0;	a peak as many elements from the start as the half-width has a region that starts at element 0 on either branch
+src/scalar.c	cxx_assign_const	16	xtract_noisiness	1	peak = nearest = -1;	the first harmonic number met is at least 1 and the number being gathered starts at 0, which resets it to -1 before any read
+src/scalar.c	cxx_assign_const	6	xtract_noisiness	1	peak = nearest = -1;	the first harmonic number met is at least 1 and the number being gathered starts at 0, which resets it to -1 before any read
+src/scalar.c	cxx_assign_const	18	xtract_noisiness	1	nearest_distance = 0.0;	read only once the index it goes with is at least 0, and that index is set together with it
 src/sort.c	cxx_gt_to_ge	23	xtract_sort_ascending	1	for (n = count - 1; n > 0; n--)	the extra pass at n = 0 swaps element 0 with itself
 src/sort.c	cxx_le_to_lt	19	sift_down	1	if (values[child] <= moved)	differs only for equal values, whose order cannot change the sorted array
 src/sort.c	cxx_lt_to_le	36	larger_child	1	return right < end && values[left] < values[right] ? right : left;	differs only for equal values, whose order cannot change the sorted array
@@ -219,7 +221,6 @@ src/vector.c	cxx_gt_to_ge	11	log_covariance_determinant	1	if (!(sxx > 0.0 && syy
 src/vector.c	cxx_gt_to_ge	35	xtract_filterbank_cepstrum	1	temp = xtract_scratch_take(ctx, N > f->n_filters ? N : f->n_filters, (size_t)f->n_filters);	at equality both forms assign or keep the same value
 src/vector.c	cxx_gt_to_ge	29	log_covariance_determinant	1	if (!(one_minus_rho_squared > 4.0 * (count + 2) * DBL_EPSILON))	differs only for a value exactly at the rounding threshold, which has no meaning of its own
 src/vector.c	cxx_gt_to_ge	34	xtract_lpcc	1	if (cep_length < 1 || cep_length > XTRACT_MAX_LENGTH)	a length of XTRACT_MAX_LENGTH needs a result of that many doubles, the boundary value needs an allocation of that many doubles, which fails, so the call fails either way
-src/vector.c	cxx_lt_to_le	14	spacing_towards	1	if ((towards < freqs[n] && n > 0) || n + 1 == M)	a frequency equal to the element's is at distance 0 and accepted on either side
 src/vector.c	cxx_gt_to_ge	33	xtract_filterbank_entropies	1	if (count > 0 && result[filter] > largest)	at equality both forms assign or keep the same value
 src/vector.c	cxx_lt_to_le	49	moving_extremum	1	if (largest ? data[back] > data[n] : data[back] < data[n])	a tie keeps another index of the same value
 src/vector.c	cxx_gt_to_ge	26	moving_extremum	1	if (largest ? data[back] > data[n] : data[back] < data[n])	a tie keeps another index of the same value
@@ -238,7 +239,7 @@ src/vector.c	cxx_lt_to_le	14	xtract_amdf	1	temp = (temp < 0 ? -temp : temp);	the
 src/vector.c	cxx_gt_to_ge	24	log_covariance_determinant	1	if (!(sxx > 0.0 && syy > 0.0))	a variance of 0 gives a correlation of NaN and a result of minus infinity either way
 src/vector.c	cxx_ge_to_gt	11	xtract_subbands	1	if (lower >= N || bw > N - lower)	a lower edge of N leaves no room for a band of width above 0, which is refused either way
 src/vector.c	cxx_lt_to_le	14	xtract_spectral_contrast	1	if (averaged < 1)	an average count of 1 is set to 1
-src/vector.c	cxx_lt_to_le	50	measure_element	1	*frequency += p * spacing_towards(freqs, n, M, p < 0.0 ? freqs[n - 1] : freqs[n + 1]);	an offset of 0 moves the frequency by 0 either way
+src/vector.c	cxx_lt_to_le	57	measure_element	1	*frequency += p * xtract_spacing_towards(freqs, n, M, p < 0.0 ? freqs[n - 1] : freqs[n + 1]);	an offset of 0 moves the frequency by 0 either way
 src/vector.c	cxx_gt_to_ge	11	xtract_quantise	1	if (level > top)	at equality the clamp assigns the value already there
 src/vector.c	cxx_gt_to_ge	58	xtract_subbands	1	if (!is_subband_feature(args[0]) || nbands < 1 || nbands > XTRACT_MAX_LENGTH || start < 0 || start >= N)	a band count of XTRACT_MAX_LENGTH needs a result of that many doubles, the boundary value needs an allocation of that many doubles, which fails, so the call fails either way
 src/vector.c	cxx_lt_to_le	56	xtract_filterbank_entropies	1	result[filter] = gaussian_term + 0.5 * (result[filter] < lowest ? lowest : result[filter]);	at equality both forms assign or keep the same value
@@ -254,3 +255,4 @@ src/vector.c	cxx_init_const	5	xtract_spectrum	1	int centred = 1;	read only for i
 src/window.c	cxx_mul_to_div	32	bessel_i0	1	for (k = 1; term > DBL_EPSILON * sum; k++)	changes only how many converged terms of the series are added, which moves the window by rounding
 src/window.c	cxx_gt_to_ge	18	bessel_i0	1	for (k = 1; term > DBL_EPSILON * sum; k++)	changes only how many converged terms of the series are added, which moves the window by rounding
 src/xtract_macros_private.h	cxx_ge_to_gt	13	xtract_whole_length	1	if (!(value >= (double)PTRDIFF_MIN && value < -(double)PTRDIFF_MIN) || value != (double)(ptrdiff_t)value)	PTRDIFF_MIN is refused as a length by every builder either way
+src/xtract_macros_private.h	cxx_lt_to_le	14	xtract_spacing_towards	1	if ((towards < freqs[n] && n > 0) || n + 1 == M)	a frequency equal to the element's is at distance 0 and accepted on either side

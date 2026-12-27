@@ -1,0 +1,269 @@
+{
+  "source": {
+    "name": "Theorems about the definitions of the noisiness of a spectrum, checked by Lean",
+    "version": "Lean 4.36.0, Mathlib v4.36.0",
+    "licence": "Zlib, as the library",
+    "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Noisiness.lean; written by tests/reference/generate/lean_noisiness.py and checked by Lean's kernel",
+    "level": 3
+  },
+  "records": [
+    {
+      "feature": "noisiness",
+      "data": "spectrum_512_bins_seed_4",
+      "arguments": {
+        "fundamental": 440.0,
+        "threshold": 0.1,
+        "half_width": 2
+      },
+      "varies": "nothing",
+      "expected": [
+        1.0088386461440768
+      ],
+      "tolerance": {
+        "relative": 3.25e-14,
+        "reason": "292 roundings, each within 2^-53 relatively: no two values that the library compares are within eight roundings of each other, so it places every peak as the definition does; the rounding of each of its additions, products and divisions, carried through its expressions from the exact values, moves the result by at most 291 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.noisiness_spectrum_512_bins_seed_4"
+    },
+    {
+      "feature": "noisiness",
+      "data": "spectrum_2048_bins_seed_5",
+      "arguments": {
+        "fundamental": 440.0,
+        "threshold": 0.1,
+        "half_width": 2
+      },
+      "varies": "count_large",
+      "expected": [
+        0.9885299297945365
+      ],
+      "tolerance": {
+        "relative": 1.2e-13,
+        "reason": "1080 roundings, each within 2^-53 relatively: no two values that the library compares are within eight roundings of each other, so it places every peak as the definition does; the rounding of each of its additions, products and divisions, carried through its expressions from the exact values, moves the result by at most 1079 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.noisiness_spectrum_2048_bins_seed_5"
+    },
+    {
+      "feature": "noisiness",
+      "data": "spectrum_512_bins_seed_4_times_65536",
+      "arguments": {
+        "fundamental": 440.0,
+        "threshold": 0.1,
+        "half_width": 2
+      },
+      "varies": "level_up",
+      "expected": [
+        1.0088386461440768
+      ],
+      "tolerance": {
+        "relative": 3.25e-14,
+        "reason": "292 roundings, each within 2^-53 relatively: no two values that the library compares are within eight roundings of each other, so it places every peak as the definition does; the rounding of each of its additions, products and divisions, carried through its expressions from the exact values, moves the result by at most 291 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.noisiness_spectrum_512_bins_seed_4_times_65536"
+    },
+    {
+      "feature": "noisiness",
+      "data": "spectrum_512_bins_seed_4_over_65536",
+      "arguments": {
+        "fundamental": 440.0,
+        "threshold": 0.1,
+        "half_width": 2
+      },
+      "varies": "level_down",
+      "expected": [
+        1.0088386461440768
+      ],
+      "tolerance": {
+        "relative": 3.25e-14,
+        "reason": "292 roundings, each within 2^-53 relatively: no two values that the library compares are within eight roundings of each other, so it places every peak as the definition does; the rounding of each of its additions, products and divisions, carried through its expressions from the exact values, moves the result by at most 291 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.noisiness_spectrum_512_bins_seed_4_over_65536"
+    },
+    {
+      "feature": "noisiness",
+      "data": "flat_spectrum_512_bins",
+      "arguments": {
+        "fundamental": 440.0,
+        "threshold": 0.1,
+        "half_width": 2
+      },
+      "varies": "constant",
+      "expected": [
+        1.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: no two values that the library compares are within eight roundings of each other, so it places every peak as the definition does; the exact result of each of its operations is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.noisiness_flat_spectrum_512_bins"
+    },
+    {
+      "feature": "noisiness",
+      "data": "spectrum_of_one_bin",
+      "arguments": {
+        "fundamental": 80.0,
+        "threshold": 0.1,
+        "half_width": 2
+      },
+      "varies": "count_least",
+      "expected": [
+        1.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: every value that the library compares is the exact one, and the exact result of each of its operations is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.noisiness_spectrum_of_one_bin"
+    },
+    {
+      "feature": "noisiness",
+      "data": "sixteen_powers_10_apart",
+      "arguments": {
+        "fundamental": 70.0,
+        "threshold": 0.1,
+        "half_width": 2
+      },
+      "varies": "count_small",
+      "expected": [
+        1.1538461538461537
+      ],
+      "tolerance": {
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: no two values that the library compares are within eight roundings of each other, so it places every peak as the definition does; the rounding of each of its additions, products and divisions, carried through its expressions from the exact values, moves the result by at most 4 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.noisiness_sixteen_powers_10_apart"
+    },
+    {
+      "feature": "noisiness",
+      "data": "sixteen_powers_10_apart",
+      "arguments": {
+        "fundamental": 50.0,
+        "threshold": 0.1,
+        "half_width": 0
+      },
+      "varies": "setting",
+      "setting": "half_width",
+      "expected": [
+        0.23413461538461539
+      ],
+      "tolerance": {
+        "relative": 5.56e-16,
+        "reason": "5 roundings, each within 2^-53 relatively: no two values that the library compares are within eight roundings of each other, so it places every peak as the definition does; the rounding of each of its additions, products and divisions, carried through its expressions from the exact values, moves the result by at most 4 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.noisiness_sixteen_powers_10_apart_at_a_half_width_of_0"
+    },
+    {
+      "feature": "noisiness",
+      "data": "sixteen_powers_10_apart",
+      "arguments": {
+        "fundamental": 50.0,
+        "threshold": 0.1,
+        "half_width": 1
+      },
+      "varies": "setting",
+      "setting": "half_width",
+      "expected": [
+        0.25721153846153844
+      ],
+      "tolerance": {
+        "relative": 3.34e-16,
+        "reason": "3 roundings, each within 2^-53 relatively: no two values that the library compares are within eight roundings of each other, so it places every peak as the definition does; the rounding of each of its additions, products and divisions, carried through its expressions from the exact values, moves the result by at most 2 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.noisiness_sixteen_powers_10_apart_at_a_half_width_of_1"
+    },
+    {
+      "feature": "noisiness",
+      "data": "sixteen_powers_10_apart",
+      "arguments": {
+        "fundamental": 50.0,
+        "threshold": 0.1,
+        "half_width": 3
+      },
+      "varies": "setting",
+      "setting": "half_width",
+      "expected": [
+        0.07692307692307693
+      ],
+      "tolerance": {
+        "relative": 3.34e-16,
+        "reason": "3 roundings, each within 2^-53 relatively: no two values that the library compares are within eight roundings of each other, so it places every peak as the definition does; the rounding of each of its additions, products and divisions, carried through its expressions from the exact values, moves the result by at most 2 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.noisiness_sixteen_powers_10_apart_at_a_half_width_of_3"
+    },
+    {
+      "feature": "noisiness",
+      "data": "twenty_powers_in_decimal",
+      "arguments": {
+        "fundamental": 0.337,
+        "threshold": 0.25,
+        "half_width": 2
+      },
+      "varies": "setting",
+      "setting": "threshold",
+      "expected": [
+        1.2317415730337078
+      ],
+      "tolerance": {
+        "relative": 2.23e-15,
+        "reason": "20 roundings, each within 2^-53 relatively: no two values that the library compares are within eight roundings of each other, so it places every peak as the definition does; the rounding of each of its additions, products and divisions, carried through its expressions from the exact values, moves the result by at most 19 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.noisiness_twenty_powers_in_decimal"
+    },
+    {
+      "feature": "noisiness",
+      "data": "twenty_powers_in_decimal",
+      "arguments": {
+        "fundamental": 0.337,
+        "threshold": 0.0,
+        "half_width": 2
+      },
+      "varies": "setting",
+      "setting": "threshold",
+      "expected": [
+        1.214185393258427
+      ],
+      "tolerance": {
+        "relative": 2.23e-15,
+        "reason": "20 roundings, each within 2^-53 relatively: no two values that the library compares are within eight roundings of each other, so it places every peak as the definition does; the rounding of each of its additions, products and divisions, carried through its expressions from the exact values, moves the result by at most 19 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.noisiness_twenty_powers_in_decimal_at_a_threshold_of_0"
+    },
+    {
+      "feature": "noisiness",
+      "data": "twenty_powers_in_decimal",
+      "arguments": {
+        "fundamental": 0.337,
+        "threshold": 1.0,
+        "half_width": 2
+      },
+      "varies": "setting",
+      "setting": "threshold",
+      "expected": [
+        0.8993445692883895
+      ],
+      "tolerance": {
+        "relative": 2.23e-15,
+        "reason": "20 roundings, each within 2^-53 relatively: no two values that the library compares are within eight roundings of each other, so it places every peak as the definition does; the rounding of each of its additions, products and divisions, carried through its expressions from the exact values, moves the result by at most 19 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.noisiness_twenty_powers_in_decimal_at_a_threshold_of_1"
+    },
+    {
+      "feature": "noisiness",
+      "data": "eight_powers_at_the_limits_of_a_harmonic",
+      "arguments": {
+        "fundamental": 200.0,
+        "threshold": 0.25,
+        "half_width": 0
+      },
+      "varies": "threshold",
+      "expected": [
+        0.7916666666666666
+      ],
+      "tolerance": {
+        "relative": 3.34e-16,
+        "reason": "3 roundings, each within 2^-53 relatively: every value that the library compares is the exact one, and the rounding of each of its additions, products and divisions, carried through its expressions from the exact values, moves the result by at most 2 times its rounding; and the expected value"
+      },
+      "call": "theorem XtractSpec.Records.noisiness_eight_powers_at_the_limits_of_a_harmonic"
+    }
+  ]
+}

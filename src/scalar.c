@@ -771,79 +771,141 @@ int xtract_crest(xtract_context *ctx, const double *data, const ptrdiff_t N, con
     return XTRACT_SUCCESS;
 }
 
+/* The noise of a spectrum summed as far as its last dip. The peak regions
+ * that no dip has followed yet span the elements from run_from up to
+ * run_end, and `below` is the mean power of the dip below them when
+ * has_below. */
+typedef struct noise_sum_
+{
+    double noise, below;
+    ptrdiff_t run_from, run_end;
+    int has_below;
+} noise_sum;
+
+/* Adds the noise in the dip that spans the elements from the last peak
+ * region up to `to`, and in the peak regions below that dip, each element
+ * of which counts the mean of the means of the dips on either side of it */
+static void add_dip(noise_sum *sum, const double *powers, const ptrdiff_t to)
+{
+    const ptrdiff_t count = to - sum->run_end, regions = sum->run_end - sum->run_from;
+    double dip = 0.0, mean;
+    ptrdiff_t n;
+
+    for (n = sum->run_end; n < to; n++)
+        dip += powers[n];
+
+    mean = dip / count;
+    sum->noise += dip + regions * (sum->has_below ? (sum->below + mean) / 2.0 : mean);
+    sum->below = mean;
+    sum->has_below = 1;
+}
+
+/* Adds the peak region of a harmonic that lies among the elements: the
+ * elements within `width` of its peak, which is the largest element found
+ * for it within the threshold, or with none the element nearest to its
+ * frequency. The peaks ascend, so a region either joins the regions before
+ * it or leaves a dip between. */
+static void add_peak_region(noise_sum *sum, const double *data, const ptrdiff_t M, const ptrdiff_t width, const ptrdiff_t peak, const ptrdiff_t nearest, const double nearest_distance, const double harmonic_frequency)
+{
+    const ptrdiff_t chosen = peak >= 0 ? peak : nearest;
+    const ptrdiff_t from = chosen > width ? chosen - width : 0;
+
+    if (nearest_distance > xtract_spacing_towards(data + M, nearest, M, harmonic_frequency) / 2.0)
+        return;
+
+    if (from > sum->run_end)
+    {
+        add_dip(sum, data, from);
+        sum->run_from = from;
+    }
+    sum->run_end = width < M - chosen ? chosen + width + 1 : M;
+}
+
 int xtract_noisiness(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     const ptrdiff_t M = N >> 1;
-    const double *amps, *freqs;
-    double f0, threshold, frequency, ratio, harmonic, kept_harmonic, kept, others, partials;
-    ptrdiff_t n;
+    const double *powers, *freqs;
+    double f0, threshold, total, ratio, harmonic, current, distance, nearest_distance;
+    ptrdiff_t n, width, peak, nearest;
+    noise_sum sum = {0.0, 0.0, 0, 0, 0};
 
     *result = 0.0;
 
     if (N < 2 || (N & 1) || argv == NULL)
         return XTRACT_ARGUMENT_ERROR;
 
-    amps = data;
+    powers = data;
     freqs = data + M;
     f0 = *(const double *)argv;
     threshold = *((const double *)argv + 1);
 
-    if (!isfinite(f0) || f0 < 0.0 || !(threshold >= 0.0 && threshold <= 1.0))
+    if (!isfinite(f0) || f0 < 0.0 || !(threshold >= 0.0 && threshold <= 1.0) ||
+        !xtract_whole_length(*((const double *)argv + 2), &width) || width < 0 || width > XTRACT_MAX_LENGTH)
         return XTRACT_ARGUMENT_ERROR;
 
-    frequency = 0.0;
-    for (n = 0; n < M; n++)
+    if (!(freqs[0] >= 0.0) || !isfinite(freqs[M - 1]))
+        return XTRACT_ARGUMENT_ERROR;
+    for (n = 1; n < M; n++)
     {
-        if (!xtract_is_empty_frequency(freqs[n]))
-        {
-            if (!(freqs[n] >= frequency))
-                return XTRACT_ARGUMENT_ERROR;
-            frequency = freqs[n];
-        }
+        if (!(freqs[n] > freqs[n - 1]))
+            return XTRACT_ARGUMENT_ERROR;
     }
 
     if (f0 == 0.0)
         return XTRACT_NO_RESULT;
 
-    /* The frequencies do not descend, so the peaks nearest to one harmonic
-     * number follow one another, and `kept` is the largest of them so far.
-     * The peaks that are not harmonics are summed as they are met: taking
-     * the harmonics from the sum of the peaks would lose a small remainder. */
-    others = partials = kept = kept_harmonic = 0.0;
+    total = 0.0;
+    for (n = 0; n < M; n++)
+        total += powers[n];
+
+    if (total == 0.0)
+        return XTRACT_NO_RESULT;
+
+    /* The frequencies ascend, so the elements nearest to one harmonic
+     * number follow one another. `current` is the number being gathered,
+     * `peak` its largest element within the threshold and `nearest` the
+     * element closest to the harmonic's own frequency. */
+    current = 0.0;
+    peak = nearest = -1;
+    nearest_distance = 0.0;
 
     for (n = 0; n < M; n++)
     {
-        if (xtract_is_empty_frequency(freqs[n]))
-            continue;
-
-        partials += amps[n];
-
         ratio = freqs[n] / f0;
         harmonic = round(ratio);
-        if (!(harmonic >= 1.0 && fabs(harmonic - ratio) <= threshold))
-        {
-            others += amps[n];
+        if (harmonic < 1.0)
             continue;
+
+        if (harmonic != current)
+        {
+            if (current >= 1.0)
+                add_peak_region(&sum, data, M, width, peak, nearest, nearest_distance, current * f0);
+            current = harmonic;
+            peak = nearest = -1;
         }
 
-        if (harmonic != kept_harmonic)
+        if (fabs(harmonic - ratio) <= threshold && (peak < 0 || powers[n] > powers[peak]))
+            peak = n;
+
+        distance = fabs(freqs[n] - harmonic * f0);
+        if (nearest < 0 || distance < nearest_distance)
         {
-            kept = amps[n];
-            kept_harmonic = harmonic;
+            nearest = n;
+            nearest_distance = distance;
         }
-        else if (amps[n] > kept)
-        {
-            others += kept;
-            kept = amps[n];
-        }
-        else
-            others += amps[n];
     }
 
-    if (partials == 0.0)
+    if (current >= 1.0)
+        add_peak_region(&sum, data, M, width, peak, nearest, nearest_distance, current * f0);
+
+    if (sum.run_end < M)
+        add_dip(&sum, powers, M);
+    else if (sum.has_below)
+        sum.noise += (sum.run_end - sum.run_from) * sum.below;
+    else
         return XTRACT_NO_RESULT;
 
-    *result = others / partials;
+    *result = sum.noise / total;
 
     return XTRACT_SUCCESS;
 }

@@ -1,6 +1,6 @@
 {
   "source": {
-    "name": "Theorems about the definitions of the features that measure partials against a fundamental, checked by Lean",
+    "name": "Theorems about the definitions of the inharmonicity of spectral peaks, checked by Lean",
     "version": "Lean 4.36.0, Mathlib v4.36.0",
     "licence": "Zlib, as the library",
     "how": "each expected value is proved to be the value of the feature's definition at the doubles nearest the stored values, or within half a unit in its last place of it, by the theorem its record names in spec/XtractSpec/Records/Harmonicity.lean; written by tests/reference/generate/lean_harmonicity.py and checked by Lean's kernel",
@@ -24,23 +24,6 @@
       "call": "theorem XtractSpec.Records.spectral_inharmonicity_spectrum_512_bins_seed_4"
     },
     {
-      "feature": "noisiness",
-      "data": "spectrum_512_bins_seed_4",
-      "arguments": {
-        "fundamental": 440.0,
-        "threshold": 0.1
-      },
-      "varies": "nothing",
-      "expected": [
-        0.8722578427296857
-      ],
-      "tolerance": {
-        "relative": 1.14e-13,
-        "reason": "1024 roundings, each within 2^-53 relatively: the library places every peak as the definition does; at most P - 1 additions of the coefficients that are not kept, and the P - 1 additions of the coefficients of the P peaks, each of one sign, in any order; the division; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.noisiness_spectrum_512_bins_seed_4"
-    },
-    {
       "feature": "spectral_inharmonicity",
       "data": "spectrum_2048_bins_seed_5",
       "arguments": {
@@ -55,23 +38,6 @@
         "reason": "105 roundings, each within 2^-53 relatively: the distance of a partial from its harmonic is a remainder, which is exact; the square of the amplitude and its product with the distance, in every term, and the H - 1 additions of the terms of the H harmonics, in any order; the H - 1 additions of the squares, in any order; the product of the fundamental and that sum; the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_inharmonicity_spectrum_2048_bins_seed_5"
-    },
-    {
-      "feature": "noisiness",
-      "data": "spectrum_2048_bins_seed_5",
-      "arguments": {
-        "fundamental": 440.0,
-        "threshold": 0.1
-      },
-      "varies": "count_large",
-      "expected": [
-        0.956173197511587
-      ],
-      "tolerance": {
-        "relative": 4.55e-13,
-        "reason": "4096 roundings, each within 2^-53 relatively: the library places every peak as the definition does; at most P - 1 additions of the coefficients that are not kept, and the P - 1 additions of the coefficients of the P peaks, each of one sign, in any order; the division; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.noisiness_spectrum_2048_bins_seed_5"
     },
     {
       "feature": "spectral_inharmonicity",
@@ -90,23 +56,6 @@
       "call": "theorem XtractSpec.Records.spectral_inharmonicity_spectrum_512_bins_seed_4_times_65536"
     },
     {
-      "feature": "noisiness",
-      "data": "spectrum_512_bins_seed_4_times_65536",
-      "arguments": {
-        "fundamental": 440.0,
-        "threshold": 0.1
-      },
-      "varies": "level_up",
-      "expected": [
-        0.8722578427296857
-      ],
-      "tolerance": {
-        "relative": 1.14e-13,
-        "reason": "1024 roundings, each within 2^-53 relatively: the library places every peak as the definition does; at most P - 1 additions of the coefficients that are not kept, and the P - 1 additions of the coefficients of the P peaks, each of one sign, in any order; the division; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.noisiness_spectrum_512_bins_seed_4_times_65536"
-    },
-    {
       "feature": "spectral_inharmonicity",
       "data": "spectrum_512_bins_seed_4_over_65536",
       "arguments": {
@@ -121,23 +70,6 @@
         "reason": "105 roundings, each within 2^-53 relatively: the distance of a partial from its harmonic is a remainder, which is exact; the square of the amplitude and its product with the distance, in every term, and the H - 1 additions of the terms of the H harmonics, in any order; the H - 1 additions of the squares, in any order; the product of the fundamental and that sum; the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_inharmonicity_spectrum_512_bins_seed_4_over_65536"
-    },
-    {
-      "feature": "noisiness",
-      "data": "spectrum_512_bins_seed_4_over_65536",
-      "arguments": {
-        "fundamental": 440.0,
-        "threshold": 0.1
-      },
-      "varies": "level_down",
-      "expected": [
-        0.8722578427296857
-      ],
-      "tolerance": {
-        "relative": 1.14e-13,
-        "reason": "1024 roundings, each within 2^-53 relatively: the library places every peak as the definition does; at most P - 1 additions of the coefficients that are not kept, and the P - 1 additions of the coefficients of the P peaks, each of one sign, in any order; the division; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.noisiness_spectrum_512_bins_seed_4_over_65536"
     },
     {
       "feature": "spectral_inharmonicity",
@@ -156,23 +88,6 @@
       "call": "theorem XtractSpec.Records.spectral_inharmonicity_flat_spectrum_512_bins"
     },
     {
-      "feature": "noisiness",
-      "data": "flat_spectrum_512_bins",
-      "arguments": {
-        "fundamental": 440.0,
-        "threshold": 0.1
-      },
-      "varies": "constant",
-      "expected": [
-        0.90234375
-      ],
-      "tolerance": {
-        "relative": 1.12e-16,
-        "reason": "1 roundings, each within 2^-53 relatively: the division; every coefficient is a multiple of 1/4, so each addition is exact, and the library places every peak as the definition does; the expected value is exact"
-      },
-      "call": "theorem XtractSpec.Records.noisiness_flat_spectrum_512_bins"
-    },
-    {
       "feature": "spectral_inharmonicity",
       "data": "spectrum_of_one_bin",
       "arguments": {
@@ -187,23 +102,6 @@
         "reason": "1 roundings, each within 2^-53 relatively: the division; the amplitude and the frequency of every partial is a multiple of 1/4 and the fundamental is a whole number, so each product, each difference and each addition before it is exact; the expected value is exact"
       },
       "call": "theorem XtractSpec.Records.spectral_inharmonicity_spectrum_of_one_bin"
-    },
-    {
-      "feature": "noisiness",
-      "data": "spectrum_of_one_bin",
-      "arguments": {
-        "fundamental": 80.0,
-        "threshold": 0.1
-      },
-      "varies": "count_least",
-      "expected": [
-        1.0
-      ],
-      "tolerance": {
-        "relative": 1.12e-16,
-        "reason": "1 roundings, each within 2^-53 relatively: the division; every coefficient is a multiple of 1/4, so each addition is exact, and the library places every peak as the definition does; the expected value is exact"
-      },
-      "call": "theorem XtractSpec.Records.noisiness_spectrum_of_one_bin"
     },
     {
       "feature": "spectral_inharmonicity",
@@ -236,23 +134,6 @@
         "reason": "205 roundings, each within 2^-53 relatively: the distance of a partial from its harmonic is a remainder, which is exact; the square of the amplitude and its product with the distance, in every term, and the H - 1 additions of the terms of the H harmonics, in any order; the H - 1 additions of the squares, in any order; the product of the fundamental and that sum; the division; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_inharmonicity_stretched_partials_of_110_hz"
-    },
-    {
-      "feature": "noisiness",
-      "data": "stretched_partials_of_110_hz",
-      "arguments": {
-        "fundamental": 110.0,
-        "threshold": 0.1
-      },
-      "varies": "count_small",
-      "expected": [
-        0.47524790677933404
-      ],
-      "tolerance": {
-        "relative": 2.23e-14,
-        "reason": "200 roundings, each within 2^-53 relatively: the library places every peak as the definition does; at most P - 1 additions of the coefficients that are not kept, and the P - 1 additions of the coefficients of the P peaks, each of one sign, in any order; the division; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.noisiness_stretched_partials_of_110_hz"
     },
     {
       "feature": "spectral_inharmonicity",
@@ -301,77 +182,6 @@
         "reason": "2 roundings, each within 2^-53 relatively: the division; the amplitude and the frequency of every partial is a multiple of 1/4 and the fundamental is a whole number, so each product, each difference and each addition before it is exact; and the expected value"
       },
       "call": "theorem XtractSpec.Records.spectral_inharmonicity_peaks_either_side_of_half_the_fundamental"
-    },
-    {
-      "feature": "noisiness",
-      "data": "peaks_at_the_threshold_of_a_harmonic",
-      "arguments": {
-        "fundamental": 100.0,
-        "threshold": 0.25
-      },
-      "varies": "threshold",
-      "expected": [
-        0.375
-      ],
-      "tolerance": {
-        "relative": 1.12e-16,
-        "reason": "1 roundings, each within 2^-53 relatively: the division; every coefficient is a multiple of 1/4, so each addition is exact, and the library places every peak as the definition does; the expected value is exact"
-      },
-      "call": "theorem XtractSpec.Records.noisiness_peaks_at_the_threshold_of_a_harmonic"
-    },
-    {
-      "feature": "noisiness",
-      "data": "peaks_two_to_a_harmonic",
-      "arguments": {
-        "fundamental": 100.0,
-        "threshold": 0.15
-      },
-      "varies": "setting",
-      "setting": "threshold",
-      "expected": [
-        0.2972972972972973
-      ],
-      "tolerance": {
-        "relative": 2.23e-16,
-        "reason": "2 roundings, each within 2^-53 relatively: the division; every coefficient is a multiple of 1/4, so each addition is exact, and the library places every peak as the definition does; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.noisiness_peaks_two_to_a_harmonic"
-    },
-    {
-      "feature": "noisiness",
-      "data": "peaks_two_to_a_harmonic",
-      "arguments": {
-        "fundamental": 100.0,
-        "threshold": 0.0
-      },
-      "varies": "setting",
-      "setting": "threshold",
-      "expected": [
-        0.9459459459459459
-      ],
-      "tolerance": {
-        "relative": 2.23e-16,
-        "reason": "2 roundings, each within 2^-53 relatively: the division; every coefficient is a multiple of 1/4, so each addition is exact, and the library places every peak as the definition does; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.noisiness_peaks_two_to_a_harmonic_at_a_threshold_of_0"
-    },
-    {
-      "feature": "noisiness",
-      "data": "peaks_about_100_hz",
-      "arguments": {
-        "fundamental": 100.0,
-        "threshold": 1.0
-      },
-      "varies": "setting",
-      "setting": "threshold",
-      "expected": [
-        0.2857142857142857
-      ],
-      "tolerance": {
-        "relative": 2.23e-16,
-        "reason": "2 roundings, each within 2^-53 relatively: the division; every coefficient is a multiple of 1/4, so each addition is exact, and the library places every peak as the definition does; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.noisiness_peaks_about_100_hz"
     }
   ]
 }
