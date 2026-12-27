@@ -415,11 +415,6 @@ static const xtract_builder_descriptor_t *const built_by_init_mel_filterbank[] =
 static const xtract_builder_descriptor_t *const built_by_init_cqt[] = {&builder_init_cqt};
 static const xtract_builder_descriptor_t *const built_by_last_n_state_new[] = {&builder_last_n_state_new};
 
-static const xtract_provider_t providers_power_bins[] = {
-    {XTRACT_POWER_SPECTRUM, XTRACT_PART_FIRST_HALF, NULL},
-};
-static const xtract_quantity_t quantity_power_bins = {"power_bins", XTRACT_FALSE, XTRACT_SPECTRAL_MAGNITUDES, 1, providers_power_bins};
-
 static const xtract_provider_t providers_power_spectrum[] = {
     {XTRACT_POWER_SPECTRUM, XTRACT_PART_WHOLE, NULL},
 };
@@ -470,6 +465,11 @@ static const xtract_provider_t providers_harmonic_spectrum[] = {
 };
 static const xtract_quantity_t quantity_harmonic_spectrum = {"harmonic_spectrum", XTRACT_FALSE, XTRACT_SPECTRAL, 1, providers_harmonic_spectrum};
 
+static const xtract_provider_t providers_power_bins[] = {
+    {XTRACT_POWER_SPECTRUM, XTRACT_PART_FIRST_HALF, NULL},
+};
+static const xtract_quantity_t quantity_power_bins = {"power_bins", XTRACT_FALSE, XTRACT_SPECTRAL_MAGNITUDES, 1, providers_power_bins};
+
 static const xtract_provider_t providers_bark_coefficients[] = {
     {XTRACT_BARK_COEFFICIENTS, XTRACT_PART_WHOLE, NULL},
 };
@@ -494,11 +494,6 @@ static const xtract_provider_t providers_mean[] = {
     {XTRACT_MEAN, XTRACT_PART_WHOLE, NULL},
 };
 static const xtract_quantity_t quantity_mean = {"mean", XTRACT_TRUE, XTRACT_ARBITRARY_SERIES, 1, providers_mean};
-
-static const xtract_provider_t providers_power_peaks[] = {
-    {XTRACT_PEAK_SPECTRUM, XTRACT_PART_WHOLE, &quantity_power_bins},
-};
-static const xtract_quantity_t quantity_power_peaks = {"power_peaks", XTRACT_FALSE, XTRACT_SPECTRAL, 1, providers_power_peaks};
 
 static const xtract_provider_t providers_fundamental[] = {
     {XTRACT_FAILSAFE_F0, XTRACT_PART_WHOLE, NULL},
@@ -628,7 +623,7 @@ static const xtract_quantity_t *const accepted_smoothness[] = {&quantity_peak_sp
 static const xtract_quantity_t *const accepted_rolloff[] = {&quantity_power_bins};
 static const xtract_quantity_t *const accepted_loudness[] = {&quantity_bark_coefficients};
 static const xtract_quantity_t *const accepted_flatness[] = {&quantity_power_bins};
-static const xtract_quantity_t *const accepted_noisiness[] = {&quantity_power_peaks};
+static const xtract_quantity_t *const accepted_noisiness[] = {&quantity_power_spectrum};
 static const xtract_quantity_t *const accepted_spectral_inharmonicity[] = {&quantity_peak_spectrum};
 static const xtract_quantity_t *const accepted_odd_even_ratio[] = {&quantity_power_harmonics};
 static const xtract_quantity_t *const accepted_sharpness[] = {&quantity_bark_coefficients};
@@ -844,15 +839,14 @@ static const xtract_argument_descriptor_t arguments_crest[] = {
     {.name = "mean", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_mean},
 };
 
-static const char *const authors_noisiness_0[] = {"Serra", "Bonada"};
-static const char *const authors_noisiness_1[] = {"Peeters"};
+static const char *const authors_noisiness_0[] = {"Kasuya", "Ogawa", "Mashima", "Ebihara"};
 static const xtract_source_t sources_noisiness[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_noisiness_0, 1998, "Sound transformations based on the SMS high level attributes", "International Conference on Digital Audio Effects (DAFx), Barcelona", "section 4.1, the noisiness", "hdl:10230/34571"},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_noisiness_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 7.1.2", NULL},
+    {XTRACT_SOURCE_ORIGIN, 4, authors_noisiness_0, 1986, "Normalized noise energy as an acoustic measure to evaluate pathologic voice", "Journal of the Acoustical Society of America 80(5)", "equations 3 and 7 to 12, there in decibels over the frames of a vowel and a band of frequencies, with peak regions of the bandwidth of a Hamming window, and with a frame left out when two successive dips are missing", "doi:10.1121/1.394384"},
 };
 static const xtract_argument_descriptor_t arguments_noisiness[] = {
     {.name = "fundamental", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_fundamental, .subject = XTRACT_SUBJECT_SOURCE},
     {.name = "threshold", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .default_value = 0.10000000000000001},
+    {.name = "half_width", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_BINS, .min = 0, .max = (double)XTRACT_MAX_LENGTH, .default_value = 2, .is_whole = XTRACT_TRUE},
 };
 
 static const char *const authors_spectral_inharmonicity_0[] = {"Serra", "Bonada"};
@@ -1908,18 +1902,18 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .id = XTRACT_NOISINESS,
         .name = "noisiness",
         .title = "Noisiness",
-        .description = "Extract the noisiness of a peak spectrum",
-        .source_count = 2,
+        .description = "Extract the noisiness of a power spectrum",
+        .source_count = 1,
         .sources = sources_noisiness,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_SPECTRAL_PEAKS, XTRACT_UNIT_ANY, 1, accepted_noisiness, 1, "N >= 2 && N % 2 == 0"},
-        .argc = 2,
+        .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, 1, accepted_noisiness, 1, "N >= 2 && N % 2 == 0"},
+        .argc = 3,
         .argv = arguments_noisiness,
         .relation = NULL,
         .is_scalar = XTRACT_TRUE,
         .is_delta = XTRACT_FALSE,
-        .result = {.scalar = {0, 1, XTRACT_UNIT_NONE}},
+        .result = {.scalar = {0, XTRACT_UNBOUNDED_MAX, XTRACT_UNIT_NONE}},
     },
     [XTRACT_RMS_AMPLITUDE] = {
         .id = XTRACT_RMS_AMPLITUDE,

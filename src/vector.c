@@ -732,17 +732,6 @@ static int is_local_maximum(const double *amps, const ptrdiff_t n, const ptrdiff
     return n >= 1 && n + 1 < M && amps[n] > amps[n - 1] && amps[n] > amps[n + 1];
 }
 
-/* The spacing of the elements on the side of element n that a frequency
- * of `towards` lies on, or 0 when element n has no neighbour */
-static double spacing_towards(const double *freqs, const ptrdiff_t n, const ptrdiff_t M, const double towards)
-{
-    if (M < 2)
-        return 0.0;
-    if ((towards < freqs[n] && n > 0) || n + 1 == M)
-        return freqs[n] - freqs[n - 1];
-    return freqs[n + 1] - freqs[n];
-}
-
 /* The amplitude and frequency element n stands for: those of the parabola
  * through it and its neighbours when it is a local maximum, as
  * xtract_peak_spectrum() gives a peak, and its own otherwise */
@@ -760,7 +749,7 @@ static void measure_element(const double *data, const ptrdiff_t M, const ptrdiff
     below = amps[n - 1];
     above = amps[n + 1];
     p = parabola_offset(below, *amplitude, above);
-    *frequency += p * spacing_towards(freqs, n, M, p < 0.0 ? freqs[n - 1] : freqs[n + 1]);
+    *frequency += p * xtract_spacing_towards(freqs, n, M, p < 0.0 ? freqs[n - 1] : freqs[n + 1]);
     *amplitude -= .25 * (below - above) * p;
 }
 
@@ -772,7 +761,7 @@ static int write_harmonic(const double *data, const ptrdiff_t M, const ptrdiff_t
     const ptrdiff_t chosen = peak >= 0 ? peak : nearest;
     double amplitude, frequency;
 
-    if (nearest_distance > spacing_towards(data + M, nearest, M, harmonic_frequency) / 2.0)
+    if (nearest_distance > xtract_spacing_towards(data + M, nearest, M, harmonic_frequency) / 2.0)
         return 0;
 
     measure_element(data, M, chosen, &amplitude, &frequency);

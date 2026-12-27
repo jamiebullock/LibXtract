@@ -70,7 +70,6 @@ SCALAR_HARNESS(flatness, nondet_length())
 SCALAR_HARNESS(flatness_db, nondet_length())
 SCALAR_HARNESS(tonality, nondet_length())
 SCALAR_HARNESS(crest, nondet_length())
-SCALAR_HARNESS(noisiness, nondet_length())
 SCALAR_HARNESS(rms_amplitude, nondet_length())
 SCALAR_HARNESS(spectral_inharmonicity, nondet_length())
 SCALAR_HARNESS(odd_even_ratio, nondet_length())
@@ -86,6 +85,21 @@ SCALAR_HARNESS(mcleod_f0, nondet_small_length())
 SCALAR_HARNESS(wavelet_f0, nondet_small_length())
 SCALAR_HARNESS(midicent, nondet_length())
 SCALAR_HARNESS(peak, nondet_length())
+
+void verify_noisiness(void)
+{
+    const ptrdiff_t N = nondet_length();
+    double *data = nondet_doubles(N);
+    double *argv = nondet_doubles(XTRACT_MAXARGS);
+    double result;
+
+    /* CBMC's conversion check refuses a double of exactly PTRDIFF_MIN, which
+     * ptrdiff_t holds */
+    __CPROVER_assume(argv[2] != (double)PTRDIFF_MIN);
+    (void)xtract_noisiness(NULL, data, N, nondet_argv(argv), &result);
+    free(data);
+    free(argv);
+}
 
 void verify_failsafe_f0(void)
 {

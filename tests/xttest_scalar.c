@@ -2161,198 +2161,330 @@ UTEST(scalar, tonality_half)
     CHECK_REL(result, 0.5, EPSILON);
 }
 
-UTEST(scalar, noisiness_of_harmonic_peaks_is_zero)
+/* Sixteen elements 10 Hz apart from 0 Hz, each with a power of 1 */
+static void noisiness_spectrum(double *data)
 {
-    /* f0 = 100 with a threshold of 0.1: every peak is a harmonic. */
-    double data[] = {1.0, 0.5, 0.25,
-                     100.0, 205.0, 300.0};
-    double argv[] = {100.0, 0.1};
-    double result = 99.0;
+    int n;
 
-    ASSERT_EQ(xtract_noisiness(NULL, data, 6, argv, &result), XTRACT_SUCCESS);
-    ASSERT_EQ(result, 0.0);
-}
-
-UTEST(scalar, noisiness_is_the_part_of_the_sum_of_the_peaks_that_is_not_in_harmonics)
-{
-    /* f0 = 100 with a threshold of 0.1: the peaks at 100 and 305 Hz are
-     * harmonics and the ones at 150 and 260 Hz are not.
-     * (1.5 + 0.5) / (1.0 + 1.5 + 0.5 + 1.0) = 0.5 */
-    double data[] = {1.0, 1.5, 0.5, 1.0,
-                     100.0, 150.0, 260.0, 305.0};
-    double argv[] = {100.0, 0.1};
-    double result = 0.0;
-
-    ASSERT_EQ(xtract_noisiness(NULL, data, 8, argv, &result), XTRACT_SUCCESS);
-    CHECK_REL(result, 0.5, EPSILON);
-}
-
-UTEST(scalar, noisiness_keeps_a_peak_that_is_lost_beside_the_sum_of_the_peaks)
-{
-    /* The peak at 150 Hz is not a harmonic and is 2^-54 of the one at
-     * 100 Hz, below the spacing of the doubles at 1. */
-    double data[] = {1.0, 0.0,
-                     100.0, 150.0};
-    double argv[] = {100.0, 0.1};
-    double result = 0.0;
-
-    data[1] = ldexp(1.0, -54);
-
-    ASSERT_EQ(xtract_noisiness(NULL, data, 4, argv, &result), XTRACT_SUCCESS);
-    CHECK_REL(result, ldexp(1.0, -54), 1e-12);
-}
-
-UTEST(scalar, noisiness_keeps_a_peak_exactly_at_the_threshold_as_a_harmonic)
-{
-    /* 125 Hz is 0.25 of the fundamental above harmonic 1. */
-    double data[] = {1.0, 3.0,
-                     125.0, 250.0};
-    double argv[] = {100.0, 0.25};
-    double result = 0.0;
-
-    ASSERT_EQ(xtract_noisiness(NULL, data, 4, argv, &result), XTRACT_SUCCESS);
-    CHECK_REL(result, 0.75, EPSILON);
-}
-
-UTEST(scalar, noisiness_counts_only_the_largest_of_the_peaks_nearest_to_one_harmonic_number)
-{
-    /* 95 and 105 Hz are both within the threshold of harmonic 1. The
-     * larger is the harmonic and the other is not, whichever comes first,
-     * and of two that are equal one is. */
-    const double sizes[3][2] = {{1.0, 3.0}, {3.0, 1.0}, {2.0, 2.0}};
-    const double expected[3] = {0.2, 0.2, 0.4};
-    double data[] = {0.0, 0.0, 1.0,
-                     95.0, 105.0, 200.0};
-    double argv[] = {100.0, 0.1};
-    double result;
-    int i;
-
-    for (i = 0; i < 3; i++)
+    for (n = 0; n < 16; n++)
     {
-        data[0] = sizes[i][0];
-        data[1] = sizes[i][1];
-        result = 0.0;
-
-        ASSERT_EQ(xtract_noisiness(NULL, data, 6, argv, &result), XTRACT_SUCCESS);
-        CHECK_REL(result, expected[i], EPSILON);
+        data[n] = 1.0;
+        data[16 + n] = 10.0 * n;
     }
 }
 
-UTEST(scalar, noisiness_does_not_count_a_peak_nearest_to_harmonic_number_0_as_a_harmonic)
+UTEST(scalar, noisiness_counts_the_dips_and_the_mean_of_the_dips_on_either_side_of_each_peak_region)
 {
-    /* 20 Hz is 0.2 of the fundamental, within the threshold of 0. */
-    double data[] = {1.0, 1.0,
-                     20.0, 100.0};
-    double argv[] = {100.0, 0.3};
+    /* f0 = 50: the harmonics have their peaks at elements 5, 10 and 15, and
+     * with a half-width of 1 the dips are elements 0 to 3, 7 and 8, and 12
+     * and 13, with means of 1, 3 and 6. The first peak region counts 2 in
+     * each of its three elements, the second 4.5, and the last, which
+     * reaches the end of the spectrum, 6 in each of its two.
+     * (4 + 6 + 12 + 6 + 13.5 + 12) / 208 */
+    double data[32] = {1.0, 1.0, 1.0, 1.0, 3.0, 100.0, 3.0, 2.0, 4.0, 4.0, 50.0, 4.0, 5.0, 7.0, 2.0, 20.0};
+    double argv[] = {50.0, 0.1, 1.0};
     double result = 0.0;
+    int n;
 
-    ASSERT_EQ(xtract_noisiness(NULL, data, 4, argv, &result), XTRACT_SUCCESS);
-    CHECK_REL(result, 0.5, EPSILON);
+    for (n = 0; n < 16; n++)
+        data[16 + n] = 10.0 * n;
+
+    ASSERT_EQ(xtract_noisiness(NULL, data, 32, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 53.5 / 208.0, EPSILON);
 }
 
-UTEST(scalar, noisiness_passes_over_elements_that_hold_no_peak)
+UTEST(scalar, noisiness_takes_the_largest_element_within_the_threshold_as_the_peak_of_a_harmonic)
 {
-    /* The peaks of the test above in the layout of xtract_peak_spectrum(),
-     * with an amplitude left in an element that has no frequency. Any
-     * frequency below 0 marks such an element. */
-    const double empty = XTRACT_EMPTY_FREQUENCY;
-    double data[] = {0.0, 1.0, 9.0, 1.5, 0.0, 0.5, 1.0, 0.0,
-                     empty, 100.0, empty, 150.0, -0.5, 260.0, 305.0, -DBL_MAX};
-    double argv[] = {100.0, 0.1};
+    /* f0 = 100 with a threshold of 0.25: elements 8 to 12 are within it,
+     * element 12 is the largest of them, and the larger element 13 is
+     * beyond it. The dips either side of element 12 have means of 16/12
+     * and 22/3. At a threshold of 0 only element 10 is within it, and the
+     * dips have means of 1 and 32/5. */
+    double data[32];
+    double argv[] = {100.0, 0.25, 0.0};
     double result = 0.0;
 
+    noisiness_spectrum(data);
+    data[10] = 5.0;
+    data[12] = 9.0;
+    data[13] = 20.0;
+
+    ASSERT_EQ(xtract_noisiness(NULL, data, 32, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, (38.0 + 13.0 / 3.0) / 47.0, EPSILON);
+
+    argv[1] = 0.0;
+    ASSERT_EQ(xtract_noisiness(NULL, data, 32, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 45.7 / 47.0, EPSILON);
+}
+
+UTEST(scalar, noisiness_takes_an_element_exactly_at_the_threshold)
+{
+    /* 75 Hz is 0.25 of the fundamental below harmonic 1, with frequencies
+     * 25 Hz apart */
+    double data[] = {1.0, 1.0, 3.0, 9.0, 5.0, 1.0, 1.0, 1.0,
+                     0.0, 25.0, 50.0, 75.0, 100.0, 125.0, 150.0, 175.0};
+    double argv[] = {100.0, 0.25, 0.0};
+    double result = 0.0;
+
+    /* The peak of harmonic 1 is element 3, and harmonic 2 is a whole
+     * spacing beyond the last element. The dips have means of 5/3 and 2. */
     ASSERT_EQ(xtract_noisiness(NULL, data, 16, argv, &result), XTRACT_SUCCESS);
-    CHECK_REL(result, 0.5, EPSILON);
+    CHECK_REL(result, (5.0 + 8.0 + (5.0 / 3.0 + 2.0) / 2.0) / 22.0, EPSILON);
 }
 
-UTEST(scalar, noisiness_counts_a_peak_at_0_hz_with_the_peaks_that_are_not_harmonics)
+UTEST(scalar, noisiness_takes_the_lowest_of_the_elements_equally_large_within_the_threshold)
 {
-    double data[] = {1.0, 3.0,
-                     0.0, 100.0};
-    double argv[] = {100.0, 0.1};
+    double data[32];
+    double argv[] = {100.0, 0.25, 0.0};
     double result = 0.0;
 
-    ASSERT_EQ(xtract_noisiness(NULL, data, 4, argv, &result), XTRACT_SUCCESS);
-    CHECK_REL(result, 0.25, EPSILON);
+    noisiness_spectrum(data);
+    data[9] = 9.0;
+    data[11] = 9.0;
+    data[12] = 3.0;
+
+    /* The peak is element 9: the dips have means of 1 and (1 + 9 + 3 + 3) / 6 */
+    ASSERT_EQ(xtract_noisiness(NULL, data, 32, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, (9.0 + 16.0 + (1.0 + 16.0 / 6.0) / 2.0) / 34.0, EPSILON);
 }
 
-UTEST(scalar, noisiness_of_no_peaks_or_a_fundamental_of_0_gives_no_result)
+UTEST(scalar, noisiness_takes_the_element_nearest_a_harmonic_that_has_none_within_the_threshold)
 {
-    double empty[] = {0.0, 0.0, XTRACT_EMPTY_FREQUENCY, XTRACT_EMPTY_FREQUENCY};
-    double silent[] = {0.0, 0.0, 100.0, 200.0};
-    double peaks[] = {1.0, 1.0, 100.0, 150.0};
-    double argv[] = {100.0, 0.1};
-    double result = 99.0;
+    /* f0 = 105 with a threshold of 0: no element is at 105 Hz, and elements
+     * 10 and 11 are equally near it. The peak is the lower: the dips have
+     * means of 1 and 7/5. */
+    double data[32];
+    double argv[] = {105.0, 0.0, 0.0};
+    double result = 0.0;
 
-    ASSERT_EQ(xtract_noisiness(NULL, empty, 4, argv, &result), XTRACT_NO_RESULT);
-    ASSERT_EQ(result, 0.0);
+    noisiness_spectrum(data);
+    data[10] = 7.0;
+    data[11] = 3.0;
 
+    ASSERT_EQ(xtract_noisiness(NULL, data, 32, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 18.2 / 24.0, EPSILON);
+
+    /* f0 = 106: element 11 is the nearer, and the dips have means of 17/11
+     * and 1 */
+    argv[0] = 106.0;
+    ASSERT_EQ(xtract_noisiness(NULL, data, 32, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, (21.0 + (17.0 / 11.0 + 1.0) / 2.0) / 24.0, EPSILON);
+}
+
+UTEST(scalar, noisiness_gives_peak_regions_that_join_the_dips_on_either_side_of_them_all)
+{
+    /* f0 = 40 with a half-width of 2: the regions about elements 4, 8 and
+     * 12 join from element 2 to element 14, between a dip with a mean of 3
+     * and one with a mean of 8. Harmonic 4, at 160 Hz, is a whole spacing
+     * beyond the last element and has no region. */
+    double data[32];
+    double argv[] = {40.0, 0.1, 2.0};
+    double result = 0.0;
+
+    noisiness_spectrum(data);
+    data[0] = 2.0;
+    data[1] = 4.0;
+    data[15] = 8.0;
+
+    ASSERT_EQ(xtract_noisiness(NULL, data, 32, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, (6.0 + 8.0 + 13.0 * 5.5) / 27.0, EPSILON);
+
+    /* With a half-width of 1 the regions are apart, and the dips have
+     * means of 7/3, 5, 1 and 4.5 */
+    argv[2] = 1.0;
+    data[6] = 5.0;
+    ASSERT_EQ(xtract_noisiness(NULL, data, 32, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, (7.0 + 5.0 + 1.0 + 9.0 + 11.0 + 9.0 + 8.25) / 31.0, EPSILON);
+}
+
+UTEST(scalar, noisiness_gives_a_peak_region_at_an_end_of_the_spectrum_the_one_dip_beside_it)
+{
+    /* The frequencies start at 90 Hz, 10 Hz apart, and f0 = 100 with a
+     * threshold of 0.25: element 0 is the largest within the threshold of
+     * harmonic 1, and element 1 the nearest to it. The region of elements 0
+     * and 1 counts the mean of the dip above it, 2, and the region about
+     * element 11, at 200 Hz, the mean of 2 and 5. */
+    double data[] = {9.0, 4.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 1.0, 30.0, 1.0, 5.0,
+                     90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 170.0, 180.0, 190.0, 200.0, 210.0, 220.0};
+    double argv[] = {100.0, 0.25, 1.0};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_noisiness(NULL, data, 28, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, (16.0 + 5.0 + 2.0 * 2.0 + 3.0 * 3.5) / 66.0, EPSILON);
+
+    /* f0 = 30 with a half-width of 1: every region from element 2 joins,
+     * and the run takes the one dip below it */
+    {
+        double joined[32];
+
+        noisiness_spectrum(joined);
+        joined[0] = 2.0;
+        joined[1] = 4.0;
+        argv[0] = 30.0;
+        argv[1] = 0.1;
+        ASSERT_EQ(xtract_noisiness(NULL, joined, 32, argv, &result), XTRACT_SUCCESS);
+        CHECK_REL(result, (6.0 + 14.0 * 3.0) / 20.0, EPSILON);
+    }
+}
+
+UTEST(scalar, noisiness_gives_a_harmonic_beyond_the_elements_no_peak_region)
+{
+    /* Harmonic 3 of 52 Hz is 6 Hz above the last element, more than half
+     * the spacing, and elements 12 to 15 are a dip. Harmonic 3 of 51.6 Hz
+     * is 4.8 Hz above it, and its peak is the last element. */
+    double data[32];
+    double argv[] = {52.0, 0.1, 0.0};
+    double result = 0.0;
+
+    noisiness_spectrum(data);
+    data[5] = 40.0;
+    data[10] = 20.0;
+    data[15] = 10.0;
+
+    ASSERT_EQ(xtract_noisiness(NULL, data, 32, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, (5.0 + 4.0 + 14.0 + 1.0 + (1.0 + 2.8) / 2.0) / 83.0, EPSILON);
+
+    argv[0] = 51.6;
+    ASSERT_EQ(xtract_noisiness(NULL, data, 32, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, (5.0 + 4.0 + 4.0 + 1.0 + 1.0 + 1.0) / 83.0, EPSILON);
+}
+
+UTEST(scalar, noisiness_is_one_when_no_harmonic_lies_among_the_elements)
+{
+    double data[32];
+    double argv[] = {1000.0, 0.1, 2.0};
+    double result = 0.0;
+
+    noisiness_spectrum(data);
+    data[7] = 0.1;
+
+    ASSERT_EQ(xtract_noisiness(NULL, data, 32, argv, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 1.0);
+
+    /* 157 Hz is the harmonic number of the elements from 80 Hz and is 7 Hz
+     * above the last */
+    argv[0] = 157.0;
+    result = 0.0;
+    ASSERT_EQ(xtract_noisiness(NULL, data, 32, argv, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 1.0);
+}
+
+UTEST(scalar, noisiness_is_above_one_when_the_peak_regions_hold_less_than_the_dips_beside_them)
+{
+    double data[32];
+    double argv[] = {50.0, 0.1, 0.0};
+    double result = 0.0;
+
+    noisiness_spectrum(data);
+    data[5] = data[10] = data[15] = 0.0;
+
+    ASSERT_EQ(xtract_noisiness(NULL, data, 32, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 16.0 / 13.0, EPSILON);
+}
+
+UTEST(scalar, noisiness_of_a_spectrum_of_one_element_is_one_unless_the_element_is_a_harmonic)
+{
+    double data[] = {3.0, 100.0};
+    double argv[] = {80.0, 0.5, 0.0};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_noisiness(NULL, data, 2, argv, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 1.0);
+
+    argv[0] = 50.0;
     result = 99.0;
-    ASSERT_EQ(xtract_noisiness(NULL, silent, 4, argv, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_noisiness(NULL, data, 2, argv, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
+}
+
+UTEST(scalar, noisiness_gives_no_result_at_a_fundamental_of_0_a_silent_spectrum_or_no_dip)
+{
+    double data[32];
+    double silent[32] = {0};
+    double argv[] = {50.0, 0.1, 2.0};
+    double result = 99.0;
+    int n;
+
+    noisiness_spectrum(data);
+    for (n = 0; n < 16; n++)
+        silent[16 + n] = 10.0 * n;
+
+    ASSERT_EQ(xtract_noisiness(NULL, silent, 32, argv, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+
+    /* The regions about elements 5, 10 and 15 reach every element */
+    result = 99.0;
+    argv[2] = 5.0;
+    ASSERT_EQ(xtract_noisiness(NULL, data, 32, argv, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+
+    /* A half-width of 4 leaves element 0 */
+    argv[2] = 4.0;
+    ASSERT_EQ(xtract_noisiness(NULL, data, 32, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 1.0, EPSILON);
 
     result = 99.0;
     argv[0] = 0.0;
-    ASSERT_EQ(xtract_noisiness(NULL, peaks, 4, argv, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_noisiness(NULL, data, 32, argv, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
 }
 
 UTEST(scalar, noisiness_rejects_an_odd_or_short_input_and_out_of_range_arguments)
 {
+    static const double refused[][3] = {
+        {-100.0, 0.1, 2.0},
+        {INFINITY, 0.1, 2.0},
+        {NAN, 0.1, 2.0},
+        {100.0, 1.5, 2.0},
+        {100.0, -0.1, 2.0},
+        {100.0, NAN, 2.0},
+        {100.0, 0.1, -1.0},
+        {100.0, 0.1, 1.5},
+        {100.0, 0.1, NAN},
+        {100.0, 0.1, INFINITY},
+        {100.0, 0.1, 2.0 * (double)XTRACT_MAX_LENGTH},
+    };
     double data[] = {1.0, 1.0, 100.0, 200.0};
-    double argv[] = {100.0, 0.1};
+    double argv[] = {100.0, 0.1, 2.0};
     double result = 99.0;
+    size_t i;
 
     ASSERT_EQ(xtract_noisiness(NULL, data, 3, argv, &result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result, 0.0);
     result = 99.0;
     ASSERT_EQ(xtract_noisiness(NULL, data, 0, argv, &result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result, 0.0);
-    result = 99.0;
-    argv[0] = -100.0;
-    ASSERT_EQ(xtract_noisiness(NULL, data, 4, argv, &result), XTRACT_ARGUMENT_ERROR);
-    ASSERT_EQ(result, 0.0);
-    result = 99.0;
-    argv[0] = INFINITY;
-    ASSERT_EQ(xtract_noisiness(NULL, data, 4, argv, &result), XTRACT_ARGUMENT_ERROR);
-    ASSERT_EQ(result, 0.0);
-    result = 99.0;
-    argv[0] = NAN;
-    ASSERT_EQ(xtract_noisiness(NULL, data, 4, argv, &result), XTRACT_ARGUMENT_ERROR);
-    ASSERT_EQ(result, 0.0);
-    result = 99.0;
-    argv[0] = 100.0;
-    argv[1] = 1.5;
-    ASSERT_EQ(xtract_noisiness(NULL, data, 4, argv, &result), XTRACT_ARGUMENT_ERROR);
-    ASSERT_EQ(result, 0.0);
-    result = 99.0;
-    argv[1] = -0.1;
-    ASSERT_EQ(xtract_noisiness(NULL, data, 4, argv, &result), XTRACT_ARGUMENT_ERROR);
-    ASSERT_EQ(result, 0.0);
-    result = 99.0;
-    argv[1] = NAN;
-    ASSERT_EQ(xtract_noisiness(NULL, data, 4, argv, &result), XTRACT_ARGUMENT_ERROR);
-    ASSERT_EQ(result, 0.0);
-    result = 99.0;
+
+    for (i = 0; i < sizeof(refused) / sizeof(refused[0]); i++)
+    {
+        result = 99.0;
+        ASSERT_EQ(xtract_noisiness(NULL, data, 4, refused[i], &result), XTRACT_ARGUMENT_ERROR);
+        ASSERT_EQ(result, 0.0);
+    }
+
+    argv[2] = (double)XTRACT_MAX_LENGTH;
+    ASSERT_EQ(xtract_noisiness(NULL, data, 4, argv, &result), XTRACT_NO_RESULT);
 }
 
-UTEST(scalar, noisiness_rejects_a_frequency_that_is_nan_or_lower_than_one_before_it)
+UTEST(scalar, noisiness_rejects_frequencies_that_do_not_ascend_from_0_or_above)
 {
     double descending[] = {1.0, 1.0, 1.0, 100.0, 300.0, 200.0};
-    double across_an_empty_element[] = {1.0, 0.0, 1.0, 300.0, XTRACT_EMPTY_FREQUENCY, 200.0};
+    double repeated[] = {1.0, 1.0, 1.0, 100.0, 200.0, 200.0};
+    double below_zero[] = {1.0, 1.0, 1.0, -1.0, 100.0, 200.0};
     double not_a_number[] = {1.0, 1.0, 1.0, 100.0, NAN, 200.0};
-    double argv[] = {100.0, 0.1};
-    double result = 99.0;
+    double starting_at_nan[] = {1.0, 1.0, 1.0, NAN, 100.0, 200.0};
+    double unbounded[] = {1.0, 1.0, 1.0, 100.0, 200.0, INFINITY};
+    double *refused[] = {descending, repeated, below_zero, not_a_number, starting_at_nan, unbounded};
+    double argv[] = {100.0, 0.1, 0.0};
+    double result;
+    size_t i;
 
-    ASSERT_EQ(xtract_noisiness(NULL, descending, 6, argv, &result), XTRACT_ARGUMENT_ERROR);
-    ASSERT_EQ(result, 0.0);
-    result = 99.0;
-    ASSERT_EQ(xtract_noisiness(NULL, across_an_empty_element, 6, argv, &result), XTRACT_ARGUMENT_ERROR);
-    ASSERT_EQ(result, 0.0);
-    result = 99.0;
-    ASSERT_EQ(xtract_noisiness(NULL, not_a_number, 6, argv, &result), XTRACT_ARGUMENT_ERROR);
-    ASSERT_EQ(result, 0.0);
-    result = 99.0;
+    for (i = 0; i < sizeof(refused) / sizeof(refused[0]); i++)
+    {
+        result = 99.0;
+        ASSERT_EQ(xtract_noisiness(NULL, refused[i], 6, argv, &result), XTRACT_ARGUMENT_ERROR);
+        ASSERT_EQ(result, 0.0);
+    }
 }
 
 /* An element counts as no lower than this many decibels below the largest. */

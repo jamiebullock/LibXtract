@@ -232,15 +232,17 @@ theorem liesAmong_cast (frequencies : List ℚ) (fundamental : ℚ) (h : ℤ) :
   simp only [nearestElement_cast, getD_cast, towards, spacingTowards_cast]
   exact_mod_cast Iff.rfl
 
+theorem getLastD_cast (xs : List ℚ) :
+    (xs.map (↑) : List ℝ).getLastD 0 = ((xs.getLastD 0 : ℚ) : ℝ) := by
+  cases h : xs.getLast? with
+  | none => simp [List.getLastD_eq_getLast?, h]
+  | some q => simp [List.getLastD_eq_getLast?, h]
+
 theorem harmonicsTaken_cast (frequencies : List ℚ) (fundamental : ℚ) :
     harmonicsTaken (frequencies.map (↑) : List ℝ) (fundamental : ℝ) =
       harmonicsTaken frequencies fundamental := by
-  have last : (frequencies.map (↑) : List ℝ).getLastD 0 = ((frequencies.getLastD 0 : ℚ) : ℝ) := by
-    cases h : frequencies.getLast? with
-    | none => simp [List.getLastD_eq_getLast?, h]
-    | some q => simp [List.getLastD_eq_getLast?, h]
   unfold harmonicsTaken
-  simp only [last, harmonicNumber_cast, liesAmong_cast]
+  simp only [getLastD_cast, harmonicNumber_cast, liesAmong_cast]
 
 theorem harmonicSpectrumOf_cast (amplitudes frequencies : List ℚ)
     (fundamental threshold : ℚ) :
@@ -294,6 +296,8 @@ structure Element (α : Type*) where
   last : Bool
   /-- Whether it is a local maximum. -/
   maximum : Bool
+  /-- Its coefficient. -/
+  coefficient : α
   /-- The amplitude that it stands for. -/
   amplitude : α
   /-- The frequency that it stands for. -/
@@ -312,6 +316,7 @@ def elementAt (amplitudes frequencies : List α) (fundamental : α) (n : ℕ) : 
   above := frequencies.getD (n + 1) 0 - frequencies.getD n 0
   last := decide (n + 1 = frequencies.length)
   maximum := decide (IsLocalMaximum amplitudes n)
+  coefficient := amplitudes.getD n 0
   amplitude := elementAmplitude amplitudes n
   stands := elementFrequency amplitudes frequencies n
 
@@ -466,6 +471,7 @@ def elementOfRun (fundamental : α) (n : ℕ) (run : List (α × α)) : Element 
   last := decide (run.length = 2)
   maximum := decide (1 ≤ n ∧ run.length = 3 ∧ (run.getD 0 0).1 < (run.getD 1 0).1 ∧
     (run.getD 2 0).1 < (run.getD 1 0).1)
+  coefficient := (run.getD 1 0).1
   amplitude :=
     if 1 ≤ n ∧ run.length = 3 ∧ (run.getD 0 0).1 < (run.getD 1 0).1 ∧
         (run.getD 2 0).1 < (run.getD 1 0).1 then
@@ -536,12 +542,29 @@ theorem elementAt_eq_ofRun (amplitudes frequencies : List α) (fundamental : α)
       true_and, decide_eq_decide, and_true, Nat.min_def]
     split_ifs <;> omega
 
+/-- The elements of a spectrum by one walk of it. -/
+def elementsWalked (xs : List α) (fundamental : α) : List (Element α) :=
+  triplesFrom (elementOfRun fundamental) 0 (xs.drop (xs.length / 2)).length
+    ((0 : α × α) :: (xs.take (xs.length / 2)).zip (xs.drop (xs.length / 2)))
+
+/-- The walk gives the elements that the definitions that take an index give. -/
+theorem elementAt_eq_walked (xs : List α) (fundamental : α) (even : xs.length % 2 = 0) :
+    (List.range (xs.drop (xs.length / 2)).length).map
+        (elementAt (xs.take (xs.length / 2)) (xs.drop (xs.length / 2)) fundamental) =
+      elementsWalked xs fundamental := by
+  have lengths : (xs.take (xs.length / 2)).length = (xs.drop (xs.length / 2)).length := by
+    simp only [List.length_take, List.length_drop]
+    omega
+  unfold elementsWalked
+  rw [← map_range_eq_triplesFrom]
+  apply List.map_congr_left
+  intro n _
+  rw [Nat.zero_add, elementAt_eq_ofRun _ _ _ lengths]
+
 /-- The harmonic spectrum by one walk of the spectrum for its elements. -/
 def harmonicSpectrumWalked (xs : List α) (fundamental threshold : α) : List α :=
-  harmonicSpectrumIn
-    (triplesFrom (elementOfRun fundamental) 0 (xs.drop (xs.length / 2)).length
-      ((0 : α × α) :: (xs.take (xs.length / 2)).zip (xs.drop (xs.length / 2))))
-    fundamental threshold (harmonicNumber fundamental ((xs.drop (xs.length / 2)).getLastD 0))
+  harmonicSpectrumIn (elementsWalked xs fundamental) fundamental threshold
+    (harmonicNumber fundamental ((xs.drop (xs.length / 2)).getLastD 0))
 
 theorem harmonicSpectrum_eq_walked (xs : List α) (fundamental threshold : α)
     (even : xs.length % 2 = 0) :
@@ -550,11 +573,7 @@ theorem harmonicSpectrum_eq_walked (xs : List α) (fundamental threshold : α)
     simp only [List.length_take, List.length_drop]
     omega
   unfold harmonicSpectrum harmonicSpectrumWalked
-  rw [harmonicSpectrumOf_eq_in _ _ _ _ lengths, ← map_range_eq_triplesFrom]
-  congr 1
-  apply List.map_congr_left
-  intro n _
-  rw [Nat.zero_add, elementAt_eq_ofRun _ _ _ lengths]
+  rw [harmonicSpectrumOf_eq_in _ _ _ _ lengths, elementAt_eq_walked _ _ even]
 
 end Elements
 
@@ -631,23 +650,30 @@ theorem harmonicSpectrumOf_scale (amplitudes frequencies : List ℝ) (fundamenta
     intro n _
     simp only [elementFrequency_scale _ _ h]
 
+theorem amplitudesTimes_half (level : ℝ) (xs : List ℝ) :
+    (amplitudesTimes level xs).length / 2 = xs.length / 2 := by
+  simp only [amplitudesTimes, List.length_append, List.length_map, List.length_take,
+    List.length_drop]
+  omega
+
+theorem amplitudesTimes_take (level : ℝ) (xs : List ℝ) :
+    (amplitudesTimes level xs).take (xs.length / 2) =
+      (xs.take (xs.length / 2)).map (level * ·) := by
+  unfold amplitudesTimes
+  exact List.take_left' (by simp; omega)
+
+theorem amplitudesTimes_drop (level : ℝ) (xs : List ℝ) :
+    (amplitudesTimes level xs).drop (xs.length / 2) = xs.drop (xs.length / 2) := by
+  unfold amplitudesTimes
+  exact List.drop_left' (by simp; omega)
+
 /-- `level`: unit. -/
 theorem harmonicSpectrum_level (xs : List ℝ) (fundamental threshold : ℝ) {level : ℝ}
     (h : 0 < level) :
     harmonicSpectrum (amplitudesTimes level xs) fundamental threshold =
       amplitudesTimes level (harmonicSpectrum xs fundamental threshold) := by
-  have half : (amplitudesTimes level xs).length / 2 = xs.length / 2 := by
-    simp only [amplitudesTimes, List.length_append, List.length_map, List.length_take,
-      List.length_drop]
-    omega
-  have taken : (amplitudesTimes level xs).take (xs.length / 2) =
-      (xs.take (xs.length / 2)).map (level * ·) := by
-    unfold amplitudesTimes
-    exact List.take_left' (by simp; omega)
-  have dropped : (amplitudesTimes level xs).drop (xs.length / 2) = xs.drop (xs.length / 2) := by
-    unfold amplitudesTimes
-    exact List.drop_left' (by simp; omega)
   unfold harmonicSpectrum
-  rw [half, taken, dropped, harmonicSpectrumOf_scale _ _ _ _ h]
+  rw [amplitudesTimes_half, amplitudesTimes_take, amplitudesTimes_drop,
+    harmonicSpectrumOf_scale _ _ _ _ h]
 
 end XtractSpec
