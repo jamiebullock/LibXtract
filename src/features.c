@@ -883,9 +883,11 @@ static const xtract_argument_descriptor_t arguments_lowest_value[] = {
 
 static const char *const authors_hps_0[] = {"Schroeder"};
 static const char *const authors_hps_1[] = {"de la Cuadra", "Master", "Sapp"};
+static const char *const authors_hps_2[] = {"Smith", "Serra"};
 static const xtract_source_t sources_hps[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_hps_0, 1968, "Period histogram and product spectrum: new methods for fundamental-frequency measurement", "Journal of the Acoustical Society of America 43(4)", "equation 1", "doi:10.1121/1.1910902"},
-    {XTRACT_SOURCE_FORMULATION, 3, authors_hps_1, 2001, "Efficient pitch detection techniques for interactive music", "Proceedings of the International Computer Music Conference 2001", "section 2.1, equations 1 and 2 and the octave rule", NULL},
+    {XTRACT_SOURCE_FORMULATION, 3, authors_hps_1, 2001, "Efficient pitch detection techniques for interactive music", "Proceedings of the International Computer Music Conference 2001", "section 2.1, equations 1 and 2 and the octave rule, taken here on the largest peak of the magnitude spectrum below the chosen bin, with approximately 1/2 as between 0.4 and 0.6 and the threshold 0.2 given there as an example", NULL},
+    {XTRACT_SOURCE_FORMULATION, 2, authors_hps_2, 1987, "PARSHL: an analysis/synthesis program for non-harmonic sounds based on a sinusoidal representation", "Proceedings of the International Computer Music Conference 1987", "section V, page 293, the parabola through the levels of a peak and of the bins either side of it, the levels in decibels by step 2, page 291", "hdl:2027/spo.bbp2372.1987.042"},
 };
 static const xtract_argument_descriptor_t arguments_hps[] = {
     {.name = "harmonics", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = 16, .default_value = 3, .is_whole = XTRACT_TRUE},
@@ -2073,7 +2075,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "hps",
         .title = "Harmonic Product Spectrum",
         .description = "Extract the harmonic product spectrum of a spectrum",
-        .source_count = 2,
+        .source_count = 3,
         .sources = sources_hps,
         .validation_level = 3,
         .tags = 0,

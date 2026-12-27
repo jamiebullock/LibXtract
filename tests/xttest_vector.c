@@ -2253,7 +2253,7 @@ UTEST(scalar, hps_keeps_the_chosen_bin_when_the_peak_below_is_weak)
     double result = 0.0;
 
     hps_octave_spectrum(data, 128);
-    data[10] = 0.09;
+    data[10] = 0.19;
     ASSERT_EQ(xtract_hps(NULL, data, 128, &harmonics, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 200.0, 1e-12);
 }
@@ -2269,8 +2269,8 @@ UTEST(scalar, hps_octave_rule_limits)
         double magnitudes[3];
         double expected;
     } cases[] = {
-        {{20, 10, -1}, {0.5, 0.05, 0.0}, 200.0}, /* exactly a tenth of the chosen bin */
-        {{20, 10, -1}, {0.5, 0.1, 0.0}, 100.0},  /* a fifth of the chosen bin */
+        {{20, 10, -1}, {0.5, 0.1, 0.0}, 200.0},  /* exactly a fifth of the chosen bin */
+        {{20, 10, -1}, {0.5, 0.15, 0.0}, 100.0}, /* three tenths of the chosen bin */
         {{10, 8, -1}, {1e-3, 0.9, 0.0}, 200.0},  /* a peak at exactly 0.4 of 200 Hz */
         {{10, 12, -1}, {1e-3, 0.9, 0.0}, 200.0}, /* a peak at exactly 0.6 of 200 Hz */
         {{5, -1, -1}, {0.9, 0.0, 0.0}, 200.0},   /* two equal peaks: the first, at 50 Hz */
