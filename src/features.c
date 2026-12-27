@@ -152,7 +152,7 @@ int (*xtract[])(xtract_context *, const double *, const ptrdiff_t, const void *,
 static const char *const authors_init_mel_filterbank_style_equal_area_0[] = {"Slaney"};
 static const char *const authors_init_mel_filterbank_style_equal_area_1[] = {"Ganchev", "Fakotakis", "Kokkinakis"};
 static const xtract_source_t sources_init_mel_filterbank_style_equal_area[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_init_mel_filterbank_style_equal_area_0, 1998, "Auditory Toolbox: A MATLAB Toolbox for Auditory Modeling Work, Version 2", "Interval Research Corporation Technical Report 1998-010", "page 29, the figure of the filters, whose heights fall as their widths grow", "https://engineering.purdue.edu/~malcolm/interval/1998-010/AuditoryToolboxTechReport.pdf"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_init_mel_filterbank_style_equal_area_0, 1998, "Auditory Toolbox: A MATLAB Toolbox for Auditory Modeling Work, Version 2", "Interval Research Corporation Technical Report 1998-010", "page 29, the figure of the filters", "https://engineering.purdue.edu/~malcolm/interval/1998-010/AuditoryToolboxTechReport.pdf"},
     {XTRACT_SOURCE_FORMULATION, 3, authors_init_mel_filterbank_style_equal_area_1, 2005, "Comparative evaluation of various MFCC implementations on the speaker verification task", "Proceedings of SPECOM 2005, volume 1, pages 191-194", "section 2.3, equations 17 and 18, here scaled to a peak gain of 1 for the first filter", NULL},
 };
 static const xtract_named_value_t values_0[] = {
@@ -168,7 +168,7 @@ static const xtract_source_t sources_init_window_type_gauss[] = {
 static const char *const authors_init_window_type_hamming_0[] = {"Tukey"};
 static const char *const authors_init_window_type_hamming_1[] = {"Blackman", "Tukey"};
 static const xtract_source_t sources_init_window_type_hamming[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_hamming_0, 1950, "The Sampling Theory of Power Spectrum Estimates", "Symposium on Applications of Autocorrelation Analysis to Physical Problems, Woods Hole, Massachusetts, 13-14 June 1949, Office of Naval Research", "equation 3, page 55, the weights 0.23, 0.54 and 0.23 that apply the window to a spectrum", "https://books.google.com/books\?id=-3O4AAAAIAAJ"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_hamming_0, 1950, "The Sampling Theory of Power Spectrum Estimates", "Symposium on Applications of Autocorrelation Analysis to Physical Problems, Woods Hole, Massachusetts, 13-14 June 1949, Office of Naval Research", "equation 3, page 55, the weights 0.23, 0.54 and 0.23", "https://books.google.com/books\?id=-3O4AAAAIAAJ"},
     {XTRACT_SOURCE_FORMULATION, 2, authors_init_window_type_hamming_1, 1958, "The Measurement of Power Spectra from the Point of View of Communications Engineering - Part II", "The Bell System Technical Journal 37(2)", "section B.5, page 502, the third pair", "doi:10.1002/j.1538-7305.1958.tb01530.x"},
 };
 static const char *const authors_init_window_type_hann_0[] = {"Blackman", "Tukey"};
@@ -235,7 +235,7 @@ static const char *const authors_init_mel_filterbank_1[] = {"Makhoul", "Cosell"}
 static const char *const authors_init_mel_filterbank_2[] = {"Rabiner", "Juang"};
 static const char *const authors_init_mel_filterbank_3[] = {"Young", "Evermann", "Gales", "Hain", "Kershaw", "Liu", "Moore", "Odell", "Ollason", "Povey", "Valtchev", "Woodland"};
 static const xtract_source_t sources_init_mel_filterbank[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_init_mel_filterbank_0, 1980, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "figure 1, there spaced linearly below 1000 Hz and logarithmically above it", "doi:10.1109/TASSP.1980.1163420"},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_init_mel_filterbank_0, 1980, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "figure 1", "doi:10.1109/TASSP.1980.1163420"},
     {XTRACT_SOURCE_FORMULATION, 2, authors_init_mel_filterbank_1, 1976, "LPCW: An LPC vocoder with linear predictive spectral warping", "Proceedings of ICASSP 1976, volume 1", "equation 3, page 467, the mel scale, printed as 2595 times the logarithm to base 10", "doi:10.1109/ICASSP.1976.1170013"},
     {XTRACT_SOURCE_FORMULATION, 2, authors_init_mel_filterbank_2, 1993, "Fundamentals of speech recognition", "PTR Prentice Hall", "section 4.5.6, page 189 and figure 4.31, a spacing and a width that are each a constant interval in mels", NULL},
     {XTRACT_SOURCE_FORMULATION, 12, authors_init_mel_filterbank_3, 2009, "The HTK book, for HTK version 3.4", "Cambridge University Engineering Department", "section 5.4, the lowest and highest frequencies as the edges of the first and last filters", NULL},
@@ -268,7 +268,7 @@ static const char *const authors_init_gammatone_filterbank_0[] = {"Patterson", "
 static const char *const authors_init_gammatone_filterbank_1[] = {"Holdsworth", "Nimmo-Smith", "Patterson", "Rice"};
 static const char *const authors_init_gammatone_filterbank_2[] = {"Glasberg", "Moore"};
 static const xtract_source_t sources_init_gammatone_filterbank[] = {
-    {XTRACT_SOURCE_ORIGIN, 4, authors_init_gammatone_filterbank_0, 1987, "An Efficient Auditory Filterbank Based on the Gammatone Function", "Annex B of the SVOS Final Report, MRC Applied Psychology Unit and Cambridge Electronic Design", "equation 1, at order 4, there with the ERB itself as the bandwidth parameter", "https://www.pdn.cam.ac.uk/system/files/documents/SVOSAnnexB1988.pdf"},
+    {XTRACT_SOURCE_ORIGIN, 4, authors_init_gammatone_filterbank_0, 1987, "An Efficient Auditory Filterbank Based on the Gammatone Function", "Annex B of the SVOS Final Report, MRC Applied Psychology Unit and Cambridge Electronic Design", "equation 1", "https://www.pdn.cam.ac.uk/system/files/documents/SVOSAnnexB1988.pdf"},
     {XTRACT_SOURCE_FORMULATION, 4, authors_init_gammatone_filterbank_1, 1988, "Implementing a GammaTone Filter Bank", "Annex C of the SVOS Final Report, Cambridge Electronic Design and MRC Applied Psychology Unit", "equation 3, the response at order 4, here the square of its modulus, and table 1, the bandwidth parameter of 1.019 ERB", "https://www.pdn.cam.ac.uk/system/files/documents/SVOSAnnexC1988.pdf"},
     {XTRACT_SOURCE_FORMULATION, 2, authors_init_gammatone_filterbank_2, 1990, "Derivation of auditory filter shapes from notched-noise data", "Hearing Research 47(1-2)", "equations 3 and 4, the ERB and the scale on which the centres are equally spaced", "doi:10.1016/0378-5955(90)90170-T"},
 };
@@ -710,13 +710,13 @@ static const xtract_argument_descriptor_t arguments_kurtosis[] = {
 static const char *const authors_spectral_variance_0[] = {"Gabor"};
 static const char *const authors_spectral_variance_1[] = {"Kalman", "Johnston", "Zuech", "Kassam", "Poots"};
 static const xtract_source_t sources_spectral_variance[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_spectral_variance_0, 1946, "Theory of communication. Part 1: The analysis of information", "Journal of the Institution of Electrical Engineers - Part III 93(26)", "equation 1.22, page 434, its square divided by 2 pi", "doi:10.1049/ji-3-2.1946.0074"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_spectral_variance_0, 1946, "Theory of communication. Part 1: The analysis of information", "Journal of the Institution of Electrical Engineers - Part III 93(26)", "equation 1.22, page 434", "doi:10.1049/ji-3-2.1946.0074"},
     {XTRACT_SOURCE_FORMULATION, 5, authors_spectral_variance_1, 1985, "In vitro comparison of alternative methods for quantifying the severity of Doppler spectral broadening for the diagnosis of carotid arterial occlusive disease", "Ultrasound in Medicine and Biology 11(3)", "the appendix, page 440", "doi:10.1016/0301-5629(85)90154-1"},
 };
 static const char *const authors_spectral_standard_deviation_0[] = {"Gabor"};
 static const char *const authors_spectral_standard_deviation_1[] = {"Kalman", "Johnston", "Zuech", "Kassam", "Poots"};
 static const xtract_source_t sources_spectral_standard_deviation[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_spectral_standard_deviation_0, 1946, "Theory of communication. Part 1: The analysis of information", "Journal of the Institution of Electrical Engineers - Part III 93(26)", "equation 1.22, page 434, divided by the square root of 2 pi", "doi:10.1049/ji-3-2.1946.0074"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_spectral_standard_deviation_0, 1946, "Theory of communication. Part 1: The analysis of information", "Journal of the Institution of Electrical Engineers - Part III 93(26)", "equation 1.22, page 434", "doi:10.1049/ji-3-2.1946.0074"},
     {XTRACT_SOURCE_FORMULATION, 5, authors_spectral_standard_deviation_1, 1985, "In vitro comparison of alternative methods for quantifying the severity of Doppler spectral broadening for the diagnosis of carotid arterial occlusive disease", "Ultrasound in Medicine and Biology 11(3)", "the appendix, page 440", "doi:10.1016/0301-5629(85)90154-1"},
 };
 static const xtract_argument_descriptor_t arguments_spectral_standard_deviation[] = {
@@ -784,13 +784,13 @@ static const xtract_source_t sources_tristimulus_3[] = {
 static const char *const authors_smoothness_0[] = {"Krimphoff", "McAdams", "Winsberg"};
 static const char *const authors_smoothness_1[] = {"McAdams"};
 static const xtract_source_t sources_smoothness[] = {
-    {XTRACT_SOURCE_ORIGIN, 3, authors_smoothness_0, 1994, "Caracterisation du timbre des sons complexes. II. Analyses acoustiques et quantification psychophysique", "Journal de Physique IV 4(C5)", "equation 4, there the base-10 logarithm of the sum", "doi:10.1051/jp4:19945134"},
+    {XTRACT_SOURCE_ORIGIN, 3, authors_smoothness_0, 1994, "Caracterisation du timbre des sons complexes. II. Analyses acoustiques et quantification psychophysique", "Journal de Physique IV 4(C5)", "equation 4", "doi:10.1051/jp4:19945134"},
     {XTRACT_SOURCE_FORMULATION, 1, authors_smoothness_1, 1999, "Perspectives on the contribution of timbre to musical structure", "Computer Music Journal 23(3)", "equation 7, printed there with a sum from the first partial to the last, taken here over the partials with one on either side as in the origin's equation 4", "doi:10.1162/014892699559797"},
 };
 static const char *const authors_zcr_0[] = {"Chang", "Pihl", "Essigmann"};
 static const char *const authors_zcr_1[] = {"Gouyon", "Pachet", "Delerue"};
 static const xtract_source_t sources_zcr[] = {
-    {XTRACT_SOURCE_ORIGIN, 3, authors_zcr_0, 1951, "Representations of speech sounds and some of their statistical properties", "Proceedings of the IRE 39(2)", "page 149, there the average number of zero crossings a second", "doi:10.1109/JRPROC.1951.231091"},
+    {XTRACT_SOURCE_ORIGIN, 3, authors_zcr_0, 1951, "Representations of speech sounds and some of their statistical properties", "Proceedings of the IRE 39(2)", "page 149", "doi:10.1109/JRPROC.1951.231091"},
     {XTRACT_SOURCE_FORMULATION, 3, authors_zcr_1, 2000, "On the use of zero-crossing rate for an application of classification of percussive sounds", "Proceedings of the COST G-6 Conference on Digital Audio Effects (DAFX-00)", "section 2.2.1, there after a DC offset is subtracted and a noise gate applied, and with a crossing counted at the first sample that is not 0 of a signal that begins at 0", "https://dafx.de/paper-archive/details/PMPmCG4vt7Eeuvn0803ULA"},
 };
 static const char *const authors_rolloff_0[] = {"Grey", "Gordon"};
@@ -807,7 +807,7 @@ static const xtract_argument_descriptor_t arguments_rolloff[] = {
 static const char *const authors_loudness_0[] = {"Zwicker"};
 static const char *const authors_loudness_1[] = {"Peeters"};
 static const xtract_source_t sources_loudness[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_loudness_0, 1958, "Ueber psychologische und methodische Grundlagen der Lautheit", "Acustica 8, Akustische Beihefte 1", "section 2.3, equations 3 and 12, pages 248 and 249, the sum from 0 to 24 Bark of a specific loudness that nears a power of the excitation, of exponent 1/4, only at high levels", NULL},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_loudness_0, 1958, "Ueber psychologische und methodische Grundlagen der Lautheit", "Acustica 8, Akustische Beihefte 1", "section 2.3, equations 3 and 12, pages 248 and 249", NULL},
     {XTRACT_SOURCE_FORMULATION, 1, authors_loudness_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 8.1.1, over the 24 bands of section 2.4.3", NULL},
 };
 static const char *const authors_flatness_0[] = {"Makhoul", "Wolf"};
@@ -852,7 +852,7 @@ static const xtract_argument_descriptor_t arguments_noisiness[] = {
 static const char *const authors_spectral_inharmonicity_0[] = {"Serra", "Bonada"};
 static const char *const authors_spectral_inharmonicity_1[] = {"Peeters"};
 static const xtract_source_t sources_spectral_inharmonicity[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_spectral_inharmonicity_0, 1998, "Sound transformations based on the SMS high level attributes", "International Conference on Digital Audio Effects (DAFx), Barcelona", "section 4.1, the harmonic distortion, there weighted by the amplitudes and not divided by the fundamental", "hdl:10230/34571"},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_spectral_inharmonicity_0, 1998, "Sound transformations based on the SMS high level attributes", "International Conference on Digital Audio Effects (DAFx), Barcelona", "section 4.1, the harmonic distortion", "hdl:10230/34571"},
     {XTRACT_SOURCE_FORMULATION, 1, authors_spectral_inharmonicity_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 7.1.3", NULL},
 };
 static const xtract_argument_descriptor_t arguments_spectral_inharmonicity[] = {
@@ -868,13 +868,13 @@ static const xtract_source_t sources_odd_even_ratio[] = {
 static const char *const authors_sharpness_0[] = {"von Bismarck"};
 static const char *const authors_sharpness_1[] = {"Peeters"};
 static const xtract_source_t sources_sharpness[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_sharpness_0, 1974, "Sharpness as an attribute of the timbre of steady sounds", "Acustica 30(3)", "equation 1, page 170, the integral from 0 to 24 Bark, with the weight g given as a curve in figure 6 and no factor z", NULL},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_sharpness_0, 1974, "Sharpness as an attribute of the timbre of steady sounds", "Acustica 30(3)", "equation 1, page 170", NULL},
     {XTRACT_SOURCE_FORMULATION, 1, authors_sharpness_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 8.1.3, over the 24 bands of section 2.4.3", NULL},
 };
 static const char *const authors_spectral_slope_0[] = {"Serra", "Bonada"};
 static const char *const authors_spectral_slope_1[] = {"Peeters"};
 static const xtract_source_t sources_spectral_slope[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_spectral_slope_0, 1998, "Sound transformations based on the SMS high level attributes", "International Conference on Digital Audio Effects (DAFx), Barcelona", "section 4.1, the spectral tilt, there the slope of a regression over the harmonics, weighted by the inverse squares of factors in proportion to their amplitudes", "hdl:10230/34571"},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_spectral_slope_0, 1998, "Sound transformations based on the SMS high level attributes", "International Conference on Digital Audio Effects (DAFx), Barcelona", "section 4.1, the spectral tilt", "hdl:10230/34571"},
     {XTRACT_SOURCE_FORMULATION, 1, authors_spectral_slope_1, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 6.1.5", NULL},
 };
 static const xtract_argument_descriptor_t arguments_lowest_value[] = {
@@ -949,7 +949,7 @@ static const char *const authors_attack_time_0[] = {"Luce"};
 static const char *const authors_attack_time_1[] = {"Krimphoff", "McAdams", "Winsberg"};
 static const char *const authors_attack_time_2[] = {"Peeters"};
 static const xtract_source_t sources_attack_time[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_attack_time_0, 1963, "Physical correlates of nonpercussive musical instrument tones", "PhD thesis, Massachusetts Institute of Technology", "section 8.1, page 90, and table 8.1.1, page 91, to 90% of the amplitude of the steady state", NULL},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_attack_time_0, 1963, "Physical correlates of nonpercussive musical instrument tones", "PhD thesis, Massachusetts Institute of Technology", "section 8.1, page 90, and table 8.1.1, page 91", NULL},
     {XTRACT_SOURCE_FORMULATION, 3, authors_attack_time_1, 1994, "Caracterisation du timbre des sons complexes. II. Analyses acoustiques et quantification psychophysique", "Journal de Physique IV 4(C5)", "section 3.2, the time in the logarithm of equation 3", "doi:10.1051/jp4:19945134"},
     {XTRACT_SOURCE_FORMULATION, 1, authors_attack_time_2, 2004, "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "Technical report, IRCAM", "section 3.1.2.1, the fixed threshold method", NULL},
 };
@@ -1007,7 +1007,7 @@ static const char *const authors_filterbank_cepstrum_0[] = {"Bridle", "Brown"};
 static const char *const authors_filterbank_cepstrum_1[] = {"Davis", "Mermelstein"};
 static const char *const authors_filterbank_cepstrum_2[] = {"Valero", "Alias"};
 static const xtract_source_t sources_filterbank_cepstrum[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_filterbank_cepstrum_0, 1974, "An experimental automatic word-recognition system: interim report", "JSRU Report No. 1003, Joint Speech Research Unit, Ruislip, Middlesex", "section 2.2 and appendix II, the spectrum-shape coefficients of the log amplitudes of 19 channels", NULL},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_filterbank_cepstrum_0, 1974, "An experimental automatic word-recognition system: interim report", "JSRU Report No. 1003, Joint Speech Research Unit, Ruislip, Middlesex", "section 2.2 and appendix II, the spectrum-shape coefficients", NULL},
     {XTRACT_SOURCE_FORMULATION, 2, authors_filterbank_cepstrum_1, 1980, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "equation 1, the transform of the log energies of a mel filterbank, there from the coefficient i = 1", "doi:10.1109/TASSP.1980.1163420"},
     {XTRACT_SOURCE_FORMULATION, 2, authors_filterbank_cepstrum_2, 2012, "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification", "IEEE Transactions on Multimedia 14(6)", "section II-D, equation 5, the transform of the log energies of a gammatone filterbank, there with a scale factor and with the half step on the index of the coefficient", "doi:10.1109/TMM.2012.2199972"},
 };
@@ -1031,7 +1031,7 @@ static const xtract_argument_descriptor_t arguments_harmonic_spectrum[] = {
 static const char *const authors_lpc_0[] = {"Yule"};
 static const char *const authors_lpc_1[] = {"Levinson"};
 static const xtract_source_t sources_lpc[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_lpc_0, 1927, "On a method of investigating periodicities in disturbed series, with special reference to Wolfer's sunspot numbers", "Philosophical Transactions of the Royal Society of London, Series A 226", "equation 33, page 282, for two coefficients, with the opposite sign", "doi:10.1098/rsta.1927.0007"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_lpc_0, 1927, "On a method of investigating periodicities in disturbed series, with special reference to Wolfer's sunspot numbers", "Philosophical Transactions of the Royal Society of London, Series A 226", "equation 33, page 282", "doi:10.1098/rsta.1927.0007"},
     {XTRACT_SOURCE_FORMULATION, 1, authors_lpc_1, 1946, "The Wiener RMS (root mean square) error criterion in filter design and prediction", "Journal of Mathematics and Physics 25", "equations 17 and 18, page 268, in the reverse order and with the opposite sign", "doi:10.1002/sapm1946251261"},
 };
 static const char *const authors_lpcc_0[] = {"Atal"};
@@ -1052,7 +1052,7 @@ static const xtract_argument_descriptor_t arguments_subbands[] = {
 static const char *const authors_log_filterbank_energies_0[] = {"Davis", "Mermelstein"};
 static const char *const authors_log_filterbank_energies_1[] = {"Ganchev", "Fakotakis", "Kokkinakis"};
 static const xtract_source_t sources_log_filterbank_energies[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_log_filterbank_energies_0, 1980, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "page 359, the log-energy output of each filter, without the base of the logarithm", "doi:10.1109/TASSP.1980.1163420"},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_log_filterbank_energies_0, 1980, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences", "IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4)", "page 359, the log-energy output of each filter", "doi:10.1109/TASSP.1980.1163420"},
     {XTRACT_SOURCE_FORMULATION, 3, authors_log_filterbank_energies_1, 2005, "Comparative evaluation of various MFCC implementations on the speaker verification task", "Proceedings of SPECOM 2005, volume 1, pages 191-194", "section 2.2, equation 15, the natural logarithm, there of the sum of the magnitudes", NULL},
 };
 static const xtract_argument_descriptor_t arguments_log_filterbank_energies[] = {
@@ -1122,7 +1122,7 @@ static const xtract_argument_descriptor_t arguments_moving_min[] = {
 static const char *const authors_ewma_average_0[] = {"Brown"};
 static const char *const authors_ewma_average_1[] = {"Finch"};
 static const xtract_source_t sources_ewma_average[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_ewma_average_0, 1956, "Exponential smoothing for predicting demand", "Arthur D. Little, Inc.", "equation 1, page 3", "https://www.industrydocuments.ucsf.edu/docs/jzlc0130"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_ewma_average_0, 1956, "Exponential smoothing for predicting demand", "Arthur D. Little, Inc.", "equations 1 and 2, page 3", "https://www.industrydocuments.ucsf.edu/docs/jzlc0130"},
     {XTRACT_SOURCE_FORMULATION, 1, authors_ewma_average_1, 2009, "Incremental calculation of weighted mean and variance", "Technical note, University of Cambridge Computing Service", "section 9, equations 122 and 128", "https://fanf2.user.srcf.net/hermes/doc/antiforgery/stats.pdf"},
 };
 static const xtract_argument_descriptor_t arguments_ewma_average[] = {
@@ -1256,7 +1256,7 @@ static const xtract_argument_descriptor_t arguments_decay_rate[] = {
 static const char *const authors_temporal_centroid_0[] = {"Gabor"};
 static const char *const authors_temporal_centroid_1[] = {"Ricard"};
 static const xtract_source_t sources_temporal_centroid[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_temporal_centroid_0, 1946, "Theory of communication. Part 1: The analysis of information", "Journal of the Institution of Electrical Engineers - Part III 93(26)", "equation 1.12, page 433, the mean epoch, weighted by the power of the signal", "doi:10.1049/ji-3-2.1946.0074"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_temporal_centroid_0, 1946, "Theory of communication. Part 1: The analysis of information", "Journal of the Institution of Electrical Engineers - Part III 93(26)", "equation 1.12, page 433, the mean epoch", "doi:10.1049/ji-3-2.1946.0074"},
     {XTRACT_SOURCE_FORMULATION, 1, authors_temporal_centroid_1, 2004, "Towards computational morphological description of sound", "Diploma of Advanced Studies, Universitat Pompeu Fabra", "page 65, the temporal centroid to total length ratio, there divided by N and with the sum of n printed for the sum of A(n)", NULL},
 };
 static const char *const authors_peak_asymmetry_0[] = {"Ricard"};
@@ -1266,13 +1266,13 @@ static const xtract_source_t sources_peak_asymmetry[] = {
 static const char *const authors_cross_correlation_0[] = {"Hooker"};
 static const char *const authors_cross_correlation_1[] = {"Wiener"};
 static const xtract_source_t sources_cross_correlation[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_cross_correlation_0, 1901, "Correlation of the marriage-rate with trade", "Journal of the Royal Statistical Society 64(3)", "pages 486 to 488, as a correlation coefficient of deviations from a nine-year moving average", "https://www.jstor.org/stable/2979868"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_cross_correlation_0, 1901, "Correlation of the marriage-rate with trade", "Journal of the Royal Statistical Society 64(3)", "pages 486 to 488, the correlation coefficient", "https://www.jstor.org/stable/2979868"},
     {XTRACT_SOURCE_FORMULATION, 1, authors_cross_correlation_1, 1930, "Generalized harmonic analysis", "Acta Mathematica 55", "equation 9.03, page 183, over a finite record as in equation 3.07, page 133", "doi:10.1007/BF02546511"},
 };
 static const char *const authors_cross_correlation_lag_0[] = {"Hooker"};
 static const char *const authors_cross_correlation_lag_1[] = {"Jacovitti", "Scarano"};
 static const xtract_source_t sources_cross_correlation_lag[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_cross_correlation_lag_0, 1901, "Correlation of the marriage-rate with trade", "Journal of the Royal Statistical Society 64(3)", "pages 486 to 488, the lag at the maximum of the curve of coefficients, read between the lags computed, of deviations from a nine-year moving average", "https://www.jstor.org/stable/2979868"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_cross_correlation_lag_0, 1901, "Correlation of the marriage-rate with trade", "Journal of the Royal Statistical Society 64(3)", "pages 486 to 488, the lag at the maximum of the curve of coefficients", "https://www.jstor.org/stable/2979868"},
     {XTRACT_SOURCE_FORMULATION, 2, authors_cross_correlation_lag_1, 1993, "Discrete time techniques for time delay estimation", "IEEE Transactions on Signal Processing 41(2)", "equations 2 and 8, page 526, with the opposite sign of the lag", "doi:10.1109/78.193195"},
 };
 static const char *const authors_kullback_leibler_divergence_0[] = {"Kullback", "Leibler"};
@@ -1319,7 +1319,7 @@ static const char *const authors_cqt_0[] = {"Gambardella"};
 static const char *const authors_cqt_1[] = {"Brown"};
 static const char *const authors_cqt_2[] = {"Brown", "Puckette"};
 static const xtract_source_t sources_cqt[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_cqt_0, 1967, "Some properties of the cepstrum", "Quarterly Progress Report 87, Research Laboratory of Electronics, Massachusetts Institute of Technology", "section X-B.4, pages 139 and 140, in continuous time", "hdl:1721.1/55666"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_cqt_0, 1967, "Some properties of the cepstrum", "Quarterly Progress Report 87, Research Laboratory of Electronics, Massachusetts Institute of Technology", "section X-B.4, pages 139 and 140", "hdl:1721.1/55666"},
     {XTRACT_SOURCE_FORMULATION, 1, authors_cqt_1, 1991, "Calculation of a constant Q spectral transform", "Journal of the Acoustical Society of America 89(1)", "section II, equation 5", "doi:10.1121/1.400476"},
     {XTRACT_SOURCE_FORMULATION, 2, authors_cqt_2, 1992, "An efficient algorithm for the calculation of a constant Q transform", "Journal of the Acoustical Society of America 92(5)", "equation 5", "doi:10.1121/1.404385"},
 };
@@ -1352,7 +1352,7 @@ static const xtract_source_t sources_principal_variances[] = {
 static const char *const authors_coherence_0[] = {"Wiener"};
 static const char *const authors_coherence_1[] = {"Carter", "Knapp", "Nuttall"};
 static const xtract_source_t sources_coherence[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_coherence_0, 1930, "Generalized harmonic analysis", "Acta Mathematica 55", "section 9, equation 9.57, page 194, of which the coherence is the squared modulus", "doi:10.1007/BF02546511"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_coherence_0, 1930, "Generalized harmonic analysis", "Acta Mathematica 55", "section 9, equation 9.57, page 194", "doi:10.1007/BF02546511"},
     {XTRACT_SOURCE_FORMULATION, 3, authors_coherence_1, 1973, "Estimation of the magnitude-squared coherence function via overlapped fast Fourier transform processing", "IEEE Transactions on Audio and Electroacoustics 21(4)", "equations 11 and 12", "doi:10.1109/TAU.1973.1162496"},
 };
 static const xtract_argument_descriptor_t arguments_coherence[] = {
@@ -1474,7 +1474,7 @@ static const xtract_argument_descriptor_t arguments_log[] = {
 static const char *const authors_normalised_cross_correlation_0[] = {"Hooker"};
 static const char *const authors_normalised_cross_correlation_1[] = {"Jenkins", "Watts"};
 static const xtract_source_t sources_normalised_cross_correlation[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_normalised_cross_correlation_0, 1901, "Correlation of the marriage-rate with trade", "Journal of the Royal Statistical Society 64(3)", "pages 486 to 488, of deviations from a nine-year moving average", "https://www.jstor.org/stable/2979868"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_normalised_cross_correlation_0, 1901, "Correlation of the marriage-rate with trade", "Journal of the Royal Statistical Society 64(3)", "pages 486 to 488", "https://www.jstor.org/stable/2979868"},
     {XTRACT_SOURCE_FORMULATION, 2, authors_normalised_cross_correlation_1, 1968, "Spectral Analysis and Its Applications", "Holden-Day", "equations 9.3.5 and 9.3.14, pages 383 and 384, with the opposite sign of the lag", NULL},
 };
 static const xtract_argument_descriptor_t arguments_spectrum_with_nyquist[] = {
