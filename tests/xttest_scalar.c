@@ -2271,6 +2271,52 @@ UTEST(scalar, noisiness_takes_the_element_nearest_a_harmonic_that_has_none_withi
     CHECK_REL(result, (21.0 + (17.0 / 11.0 + 1.0) / 2.0) / 24.0, EPSILON);
 }
 
+UTEST(scalar, noisiness_takes_the_first_element_as_the_peak_of_a_harmonic)
+{
+    /* f0 = 100 with a threshold of 0.25: elements 0 to 3 are within it,
+     * element 0 is the largest of them and element 1 is the nearest to the
+     * harmonic. The one dip has a mean of 11/5. */
+    const double data[] = {9.0, 5.0, 3.0, 1.0, 1.0, 1.0,
+                           75.0, 100.0, 110.0, 120.0, 130.0, 140.0};
+    const double argv[] = {100.0, 0.25, 0.0};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_noisiness(NULL, data, 12, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, (11.0 + 11.0 / 5.0) / 20.0, EPSILON);
+}
+
+UTEST(scalar, noisiness_takes_the_first_element_as_the_nearest_to_a_harmonic)
+{
+    /* f0 = 100 with a threshold of 0: no element is at 100 Hz, and element
+     * 0 is 2 Hz from it, within half its spacing of 12 Hz. The one dip has
+     * a mean of 1. */
+    const double data[] = {4.0, 1.0, 1.0, 1.0, 1.0,
+                           98.0, 110.0, 120.0, 130.0, 140.0};
+    const double argv[] = {100.0, 0.0, 0.0};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_noisiness(NULL, data, 10, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 5.0 / 8.0, EPSILON);
+}
+
+UTEST(scalar, noisiness_measures_the_spacing_on_the_side_of_the_harmonic)
+{
+    /* The element at 95 Hz is nearest to the first harmonic, 100 Hz. Its
+     * spacing below is 5 Hz and above is 105 or 45 Hz, and 100 Hz lies
+     * above it, so the distance of 5 Hz is within half the spacing. With
+     * an element at the second harmonic the two regions join above a dip
+     * with a mean of 1; without, the dips have means of 1 and 3. */
+    const double two_harmonics[6] = {1.0, 6.0, 3.0, 90.0, 95.0, 200.0};
+    const double one_harmonic[6] = {1.0, 6.0, 3.0, 90.0, 95.0, 140.0};
+    const double argv[] = {100.0, 0.1, 0.0};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_noisiness(NULL, two_harmonics, 6, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 3.0 / 10.0, EPSILON);
+    ASSERT_EQ(xtract_noisiness(NULL, one_harmonic, 6, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 6.0 / 10.0, EPSILON);
+}
+
 UTEST(scalar, noisiness_gives_peak_regions_that_join_the_dips_on_either_side_of_them_all)
 {
     /* f0 = 40 with a half-width of 2: the regions about elements 4, 8 and
