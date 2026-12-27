@@ -1383,7 +1383,7 @@ int xtract_hps(xtract_context *ctx, const double *data, const ptrdiff_t N, const
     }
 
     /* The largest peak below the chosen coefficient, near half its frequency
-     * and above a tenth of its magnitude, is the fundamental of which the
+     * and above a fifth of its magnitude, is the fundamental of which the
      * chosen coefficient is the second harmonic (de la Cuadra, Master and
      * Sapp 2001, section 2.1). A peak is the last coefficient of a run of
      * equal values above the coefficients either side of the run, a run
@@ -1399,7 +1399,7 @@ int xtract_hps(xtract_context *ctx, const double *data, const ptrdiff_t N, const
             lower_peak = i;
     }
 
-    if (lower_peak > peak_index * 0.4 && lower_peak < peak_index * 0.6 && data[lower_peak] > 0.1 * data[peak_index])
+    if (lower_peak > peak_index * 0.4 && lower_peak < peak_index * 0.6 && data[lower_peak] > 0.2 * data[peak_index])
         peak_index = lower_peak;
 
     /* Parabolic interpolation over the log magnitude of the chosen

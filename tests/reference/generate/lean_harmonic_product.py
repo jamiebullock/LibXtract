@@ -148,10 +148,10 @@ def fundamental_bin(magnitudes, harmonics):
     if not peaks:
         return chosen, chosen, counted
     lower = max(peaks, key=lambda i: (magnitudes[i], -i))
-    # The library compares with rounded products of 0.4, 0.6 and 0.1
+    # The library compares with rounded products of 0.4, 0.6 and 0.2
     assert all(abs(lower - share * chosen) > Fraction(1, 1000) for share in (Fraction(2, 5), Fraction(3, 5)))
-    assert abs(magnitudes[lower] - magnitudes[chosen] / 10) > Fraction(1, 1000) * magnitudes[chosen]
-    near = Fraction(2, 5) * chosen < lower < Fraction(3, 5) * chosen and magnitudes[lower] > magnitudes[chosen] / 10
+    assert abs(magnitudes[lower] - magnitudes[chosen] / 5) > Fraction(1, 1000) * magnitudes[chosen]
+    near = Fraction(2, 5) * chosen < lower < Fraction(3, 5) * chosen and magnitudes[lower] > magnitudes[chosen] / 5
     return chosen, (lower if near else chosen), counted
 
 

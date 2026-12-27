@@ -19,7 +19,7 @@ of the spectrum, and the bin chosen is the first candidate whose magnitudes
 at its harmonics have the largest sum of logarithms. A magnitude below 2 to
 the power -52 of the largest counts as that. The largest peak below the
 chosen bin is the fundamental in its place when it is between 0.4 and 0.6 of
-the chosen bin and has more than a tenth of its magnitude. The frequency is
+the chosen bin and has more than a fifth of its magnitude. The frequency is
 that of the fundamental bin, moved to the vertex of the parabola through the
 logarithms of its magnitude and those of its neighbours, by half a bin at
 most.
@@ -158,12 +158,12 @@ def largestPeakBelow (magnitudes : List α) (chosen : ℕ) : Option ℕ :=
     (((List.range (chosen - 1)).map (· + 1)).filter fun i => decide (IsRunPeak magnitudes i))
 
 /-- The fundamental bin: the largest peak below the chosen bin when it is between 0.4 and 0.6
-of the chosen bin and has more than a tenth of its magnitude, and the chosen bin otherwise. -/
+of the chosen bin and has more than a fifth of its magnitude, and the chosen bin otherwise. -/
 def fundamentalBin (magnitudes : List α) (chosen : ℕ) : ℕ :=
   match largestPeakBelow magnitudes chosen with
   | some j =>
     if 2 / 5 * (chosen : α) < j ∧ (j : α) < 3 / 5 * chosen ∧
-        1 / 10 * magnitudes.getD chosen 0 < magnitudes.getD j 0 then j
+        1 / 5 * magnitudes.getD chosen 0 < magnitudes.getD j 0 then j
     else chosen
   | none => chosen
 
@@ -253,13 +253,13 @@ theorem fundamentalBin_cast (magnitudes : List ℚ) (chosen : ℕ) :
       rw [← Rat.cast_lt (K := ℝ)]
       push_cast
       rfl
-    have tenth : ∀ x y : ℚ,
-        ((1 : ℝ) / 10 * (x : ℝ) < (y : ℝ)) ↔ ((1 : ℚ) / 10 * x < y) := by
+    have fifth : ∀ x y : ℚ,
+        ((1 : ℝ) / 5 * (x : ℝ) < (y : ℝ)) ↔ ((1 : ℚ) / 5 * x < y) := by
       intro x y
       rw [← Rat.cast_lt (K := ℝ)]
       push_cast
       rfl
-    simp only [getD_cast, lower, upper, tenth]
+    simp only [getD_cast, lower, upper, fifth]
 
 theorem isMoved_cast (magnitudes : List ℚ) (k : ℕ) :
     IsMoved (magnitudes.map (↑) : List ℝ) k ↔ IsMoved magnitudes k := by
@@ -540,7 +540,7 @@ theorem fundamentalBin_scale (magnitudes : List ℝ) {level : ℝ} (h : 0 < leve
   cases largestPeakBelow magnitudes chosen with
   | none => rfl
   | some j =>
-    simp only [getD_scale, mul_left_comm (1 / 10 : ℝ) level, mul_lt_mul_iff_of_pos_left h]
+    simp only [getD_scale, mul_left_comm (1 / 5 : ℝ) level, mul_lt_mul_iff_of_pos_left h]
 
 theorem isMoved_scale (magnitudes : List ℝ) {level : ℝ} (h : 0 < level) (k : ℕ) :
     IsMoved (magnitudes.map (level * ·)) k ↔ IsMoved magnitudes k := by
