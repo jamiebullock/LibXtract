@@ -965,10 +965,10 @@ static const xtract_argument_descriptor_t arguments_decay_time[] = {
 };
 
 static const char *const authors_autocorrelation_0[] = {"Taylor"};
-static const char *const authors_autocorrelation_1[] = {"Wiener"};
+static const char *const authors_autocorrelation_1[] = {"Bartlett"};
 static const xtract_source_t sources_autocorrelation[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_autocorrelation_0, 1922, "Diffusion by continuous movements", "Proceedings of the London Mathematical Society s2-20(1)", "equation 12, page 205", "doi:10.1112/plms/s2-20.1.196"},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_autocorrelation_1, 1930, "Generalized harmonic analysis", "Acta Mathematica 55", "equation 3.07, page 133", "doi:10.1007/BF02546511"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_autocorrelation_1, 1948, "Smoothing Periodograms from Time-Series with Continuous Spectra", "Nature 161(4096)", "equation 2, page 686", "doi:10.1038/161686a0"},
 };
 static const char *const authors_amdf_0[] = {"Ross", "Shaffer", "Cohen", "Freudberg", "Manley"};
 static const xtract_source_t sources_amdf[] = {
@@ -998,10 +998,10 @@ static const xtract_argument_descriptor_t arguments_peak_spectrum[] = {
 };
 
 static const char *const authors_autocorrelation_fft_0[] = {"Taylor"};
-static const char *const authors_autocorrelation_fft_1[] = {"Wiener"};
+static const char *const authors_autocorrelation_fft_1[] = {"Bartlett"};
 static const xtract_source_t sources_autocorrelation_fft[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_autocorrelation_fft_0, 1922, "Diffusion by continuous movements", "Proceedings of the London Mathematical Society s2-20(1)", "equation 12, page 205", "doi:10.1112/plms/s2-20.1.196"},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_autocorrelation_fft_1, 1930, "Generalized harmonic analysis", "Acta Mathematica 55", "equation 3.07, page 133", "doi:10.1007/BF02546511"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_autocorrelation_fft_1, 1948, "Smoothing Periodograms from Time-Series with Continuous Spectra", "Nature 161(4096)", "equation 2, page 686", "doi:10.1038/161686a0"},
 };
 static const char *const authors_filterbank_cepstrum_0[] = {"Bridle", "Brown"};
 static const char *const authors_filterbank_cepstrum_1[] = {"Davis", "Mermelstein"};
@@ -1343,7 +1343,7 @@ static const char *const authors_correlation_matrix_0[] = {"Edgeworth"};
 static const char *const authors_correlation_matrix_1[] = {"Pearson"};
 static const xtract_source_t sources_correlation_matrix[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_correlation_matrix_0, 1892, "Correlated averages", "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science 34(207)", "pages 195 and 201", "doi:10.1080/14786449208620307"},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_correlation_matrix_1, 1896, "Mathematical contributions to the theory of evolution. III. Regression, heredity, and panmixia", "Philosophical Transactions of the Royal Society of London, Series A 187", "page 302, the determinant R", "doi:10.1098/rsta.1896.0007"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_correlation_matrix_1, 1896, "Mathematical contributions to the theory of evolution. III. Regression, heredity, and panmixia", "Philosophical Transactions of the Royal Society of London, Series A 187", "equation epsilon, page 301, and the determinant R, page 302", "doi:10.1098/rsta.1896.0007"},
 };
 static const char *const authors_principal_variances_0[] = {"Pearson"};
 static const xtract_source_t sources_principal_variances[] = {
