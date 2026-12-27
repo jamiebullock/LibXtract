@@ -213,8 +213,8 @@ xtract_smoothness()
 \f[ S = \sum_{k=1}^{K-2} \left| L_k - \frac{L_{k-1} + L_k + L_{k+1}}{3} \right|, \quad L_k = \max\left(20 \log_{10} a_{n_k}, \; 20 \log_{10}(\epsilon \max_j a_{n_j})\right), \quad \epsilon = 2^{-52}, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad a_n = x_n, \; f_n = x_{M+n}, \; M = N/2; \text{ no result when } K < 3 \text{ or } \max_j a_{n_j} \le 0 \f]
 
 Sources:
-- Origin: Krimphoff, McAdams and Winsberg (1994). "Caracterisation du timbre des sons complexes. II. Analyses acoustiques et quantification psychophysique". Journal de Physique IV 4(C5), equation 4. <a href="https://doi.org/10.1051/jp4:19945134">doi:10.1051/jp4:19945134</a>
-- Formulation: McAdams (1999). "Perspectives on the contribution of timbre to musical structure". Computer Music Journal 23(3), equation 7. <a href="https://doi.org/10.1162/014892699559797">doi:10.1162/014892699559797</a>
+- Origin: Krimphoff, McAdams and Winsberg (1994). "Caracterisation du timbre des sons complexes. II. Analyses acoustiques et quantification psychophysique". Journal de Physique IV 4(C5), equation 4, there the base-10 logarithm of the sum. <a href="https://doi.org/10.1051/jp4:19945134">doi:10.1051/jp4:19945134</a>
+- Formulation: McAdams (1999). "Perspectives on the contribution of timbre to musical structure". Computer Music Journal 23(3), equation 7, printed there with a sum from the first partial to the last, taken here over the partials with one on either side as in the origin's equation 4. <a href="https://doi.org/10.1162/014892699559797">doi:10.1162/014892699559797</a>
 
 Validation level 3, certified.
 
@@ -225,8 +225,8 @@ xtract_zcr()
 \f[ \frac{1}{N} \left|\{k \ge 1 : \operatorname{sgn} x_{n_k} \ne \operatorname{sgn} x_{n_{k-1}}\}\right|, \quad n_0 < n_1 < \dots \text{ the indices of the } x_n \text{ that are neither 0 nor NaN} \f]
 
 Sources:
-- Origin: Chang, Pihl and Essigmann (1951). "Representations of speech sounds and some of their statistical properties". Proceedings of the IRE 39(2), page 149. <a href="https://doi.org/10.1109/JRPROC.1951.231091">doi:10.1109/JRPROC.1951.231091</a>
-- Formulation: Gouyon, Pachet and Delerue (2000). "On the use of zero-crossing rate for an application of classification of percussive sounds". Proceedings of the COST G-6 Conference on Digital Audio Effects (DAFX-00), section 2.2.1. <a href="https://dafx.de/paper-archive/details/PMPmCG4vt7Eeuvn0803ULA">https://dafx.de/paper-archive/details/PMPmCG4vt7Eeuvn0803ULA</a>
+- Origin: Chang, Pihl and Essigmann (1951). "Representations of speech sounds and some of their statistical properties". Proceedings of the IRE 39(2), page 149, there the average number of zero crossings a second. <a href="https://doi.org/10.1109/JRPROC.1951.231091">doi:10.1109/JRPROC.1951.231091</a>
+- Formulation: Gouyon, Pachet and Delerue (2000). "On the use of zero-crossing rate for an application of classification of percussive sounds". Proceedings of the COST G-6 Conference on Digital Audio Effects (DAFX-00), section 2.2.1, there after a DC offset is subtracted and a noise gate applied, and with a crossing counted at the first sample that is not 0 of a signal that begins at 0. <a href="https://dafx.de/paper-archive/details/PMPmCG4vt7Eeuvn0803ULA">https://dafx.de/paper-archive/details/PMPmCG4vt7Eeuvn0803ULA</a>
 
 Validation level 3, certified.
 

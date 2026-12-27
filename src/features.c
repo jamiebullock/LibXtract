@@ -784,14 +784,14 @@ static const xtract_source_t sources_tristimulus_3[] = {
 static const char *const authors_smoothness_0[] = {"Krimphoff", "McAdams", "Winsberg"};
 static const char *const authors_smoothness_1[] = {"McAdams"};
 static const xtract_source_t sources_smoothness[] = {
-    {XTRACT_SOURCE_ORIGIN, 3, authors_smoothness_0, 1994, "Caracterisation du timbre des sons complexes. II. Analyses acoustiques et quantification psychophysique", "Journal de Physique IV 4(C5)", "equation 4", "doi:10.1051/jp4:19945134"},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_smoothness_1, 1999, "Perspectives on the contribution of timbre to musical structure", "Computer Music Journal 23(3)", "equation 7", "doi:10.1162/014892699559797"},
+    {XTRACT_SOURCE_ORIGIN, 3, authors_smoothness_0, 1994, "Caracterisation du timbre des sons complexes. II. Analyses acoustiques et quantification psychophysique", "Journal de Physique IV 4(C5)", "equation 4, there the base-10 logarithm of the sum", "doi:10.1051/jp4:19945134"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_smoothness_1, 1999, "Perspectives on the contribution of timbre to musical structure", "Computer Music Journal 23(3)", "equation 7, printed there with a sum from the first partial to the last, taken here over the partials with one on either side as in the origin's equation 4", "doi:10.1162/014892699559797"},
 };
 static const char *const authors_zcr_0[] = {"Chang", "Pihl", "Essigmann"};
 static const char *const authors_zcr_1[] = {"Gouyon", "Pachet", "Delerue"};
 static const xtract_source_t sources_zcr[] = {
-    {XTRACT_SOURCE_ORIGIN, 3, authors_zcr_0, 1951, "Representations of speech sounds and some of their statistical properties", "Proceedings of the IRE 39(2)", "page 149", "doi:10.1109/JRPROC.1951.231091"},
-    {XTRACT_SOURCE_FORMULATION, 3, authors_zcr_1, 2000, "On the use of zero-crossing rate for an application of classification of percussive sounds", "Proceedings of the COST G-6 Conference on Digital Audio Effects (DAFX-00)", "section 2.2.1", "https://dafx.de/paper-archive/details/PMPmCG4vt7Eeuvn0803ULA"},
+    {XTRACT_SOURCE_ORIGIN, 3, authors_zcr_0, 1951, "Representations of speech sounds and some of their statistical properties", "Proceedings of the IRE 39(2)", "page 149, there the average number of zero crossings a second", "doi:10.1109/JRPROC.1951.231091"},
+    {XTRACT_SOURCE_FORMULATION, 3, authors_zcr_1, 2000, "On the use of zero-crossing rate for an application of classification of percussive sounds", "Proceedings of the COST G-6 Conference on Digital Audio Effects (DAFX-00)", "section 2.2.1, there after a DC offset is subtracted and a noise gate applied, and with a crossing counted at the first sample that is not 0 of a signal that begins at 0", "https://dafx.de/paper-archive/details/PMPmCG4vt7Eeuvn0803ULA"},
 };
 static const char *const authors_rolloff_0[] = {"Grey", "Gordon"};
 static const char *const authors_rolloff_1[] = {"Scheirer", "Slaney"};
