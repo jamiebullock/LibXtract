@@ -94,7 +94,7 @@ xtract_spectral_variance()
 \f[ \sigma^2 = \frac{\sum_{k=0}^{M-1} (f_k - \mu)^2 a_k}{\sum_{k=0}^{M-1} a_k}, \quad \mu = \frac{\sum_{k=0}^{M-1} f_k a_k}{\sum_{k=0}^{M-1} a_k}, \quad M = N/2, \; a_k = x_k, \; f_k = x_{M+k}; \text{ no result when } \sum_k a_k = 0 \f]
 
 Sources:
-- Origin: Gabor (1946). "Theory of communication. Part 1: The analysis of information". Journal of the Institution of Electrical Engineers - Part III 93(26), equation 1.22, page 434, its square divided by 2 pi. <a href="https://doi.org/10.1049/ji-3-2.1946.0074">doi:10.1049/ji-3-2.1946.0074</a>
+- Origin: Gabor (1946). "Theory of communication. Part 1: The analysis of information". Journal of the Institution of Electrical Engineers - Part III 93(26), equation 1.22, page 434. <a href="https://doi.org/10.1049/ji-3-2.1946.0074">doi:10.1049/ji-3-2.1946.0074</a>
 - Formulation: Kalman, Johnston, Zuech, Kassam and Poots (1985). "In vitro comparison of alternative methods for quantifying the severity of Doppler spectral broadening for the diagnosis of carotid arterial occlusive disease". Ultrasound in Medicine and Biology 11(3), the appendix, page 440. <a href="https://doi.org/10.1016/0301-5629(85)90154-1">doi:10.1016/0301-5629(85)90154-1</a>
 
 Validation level 3, certified.
@@ -106,7 +106,7 @@ xtract_spectral_standard_deviation()
 \f[ \sigma = \sqrt{v}, \quad v \ge 0 \text{ the spectral variance given in argv} \f]
 
 Sources:
-- Origin: Gabor (1946). "Theory of communication. Part 1: The analysis of information". Journal of the Institution of Electrical Engineers - Part III 93(26), equation 1.22, page 434, divided by the square root of 2 pi. <a href="https://doi.org/10.1049/ji-3-2.1946.0074">doi:10.1049/ji-3-2.1946.0074</a>
+- Origin: Gabor (1946). "Theory of communication. Part 1: The analysis of information". Journal of the Institution of Electrical Engineers - Part III 93(26), equation 1.22, page 434. <a href="https://doi.org/10.1049/ji-3-2.1946.0074">doi:10.1049/ji-3-2.1946.0074</a>
 - Formulation: Kalman, Johnston, Zuech, Kassam and Poots (1985). "In vitro comparison of alternative methods for quantifying the severity of Doppler spectral broadening for the diagnosis of carotid arterial occlusive disease". Ultrasound in Medicine and Biology 11(3), the appendix, page 440. <a href="https://doi.org/10.1016/0301-5629(85)90154-1">doi:10.1016/0301-5629(85)90154-1</a>
 
 Validation level 3, certified.
@@ -213,7 +213,7 @@ xtract_smoothness()
 \f[ S = \sum_{k=1}^{K-2} \left| L_k - \frac{L_{k-1} + L_k + L_{k+1}}{3} \right|, \quad L_k = \max\left(20 \log_{10} a_{n_k}, \; 20 \log_{10}(\epsilon \max_j a_{n_j})\right), \quad \epsilon = 2^{-52}, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad a_n = x_n, \; f_n = x_{M+n}, \; M = N/2; \text{ no result when } K < 3 \text{ or } \max_j a_{n_j} \le 0 \f]
 
 Sources:
-- Origin: Krimphoff, McAdams and Winsberg (1994). "Caracterisation du timbre des sons complexes. II. Analyses acoustiques et quantification psychophysique". Journal de Physique IV 4(C5), equation 4, there the base-10 logarithm of the sum. <a href="https://doi.org/10.1051/jp4:19945134">doi:10.1051/jp4:19945134</a>
+- Origin: Krimphoff, McAdams and Winsberg (1994). "Caracterisation du timbre des sons complexes. II. Analyses acoustiques et quantification psychophysique". Journal de Physique IV 4(C5), equation 4. <a href="https://doi.org/10.1051/jp4:19945134">doi:10.1051/jp4:19945134</a>
 - Formulation: McAdams (1999). "Perspectives on the contribution of timbre to musical structure". Computer Music Journal 23(3), equation 7, printed there with a sum from the first partial to the last, taken here over the partials with one on either side as in the origin's equation 4. <a href="https://doi.org/10.1162/014892699559797">doi:10.1162/014892699559797</a>
 
 Validation level 3, certified.
@@ -225,7 +225,7 @@ xtract_zcr()
 \f[ \frac{1}{N} \left|\{k \ge 1 : \operatorname{sgn} x_{n_k} \ne \operatorname{sgn} x_{n_{k-1}}\}\right|, \quad n_0 < n_1 < \dots \text{ the indices of the } x_n \text{ that are neither 0 nor NaN} \f]
 
 Sources:
-- Origin: Chang, Pihl and Essigmann (1951). "Representations of speech sounds and some of their statistical properties". Proceedings of the IRE 39(2), page 149, there the average number of zero crossings a second. <a href="https://doi.org/10.1109/JRPROC.1951.231091">doi:10.1109/JRPROC.1951.231091</a>
+- Origin: Chang, Pihl and Essigmann (1951). "Representations of speech sounds and some of their statistical properties". Proceedings of the IRE 39(2), page 149. <a href="https://doi.org/10.1109/JRPROC.1951.231091">doi:10.1109/JRPROC.1951.231091</a>
 - Formulation: Gouyon, Pachet and Delerue (2000). "On the use of zero-crossing rate for an application of classification of percussive sounds". Proceedings of the COST G-6 Conference on Digital Audio Effects (DAFX-00), section 2.2.1, there after a DC offset is subtracted and a noise gate applied, and with a crossing counted at the first sample that is not 0 of a signal that begins at 0. <a href="https://dafx.de/paper-archive/details/PMPmCG4vt7Eeuvn0803ULA">https://dafx.de/paper-archive/details/PMPmCG4vt7Eeuvn0803ULA</a>
 
 Validation level 3, certified.
@@ -249,7 +249,7 @@ xtract_loudness()
 \f[ N' = \sum_{z \le 24 : E_z > 0} E_z^{0.23}, \quad E_z = x_{z-1}, \; z = 1, \dots, N \f]
 
 Sources:
-- Origin: Zwicker (1958). "Ueber psychologische und methodische Grundlagen der Lautheit". Acustica 8, Akustische Beihefte 1, section 2.3, equations 3 and 12, pages 248 and 249, the sum from 0 to 24 Bark of a specific loudness that nears a power of the excitation, of exponent 1/4, only at high levels
+- Origin: Zwicker (1958). "Ueber psychologische und methodische Grundlagen der Lautheit". Acustica 8, Akustische Beihefte 1, section 2.3, equations 3 and 12, pages 248 and 249
 - Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 8.1.1, over the 24 bands of section 2.4.3
 
 Validation level 3, certified.
@@ -326,7 +326,7 @@ xtract_spectral_inharmonicity()
 \f[ \frac{2}{f_0} \frac{\sum_{k \in H} |f_k - h_k f_0| \, a_k^2}{\sum_{k \in H} a_k^2}, \quad h_k = \mathrm{round}(f_k / f_0) \text{ (the higher of two whole numbers equally near)}, \quad H = \text{for each } h \ge 1 \text{, the peak } k \text{ with } h_k = h \text{ that has the largest } a_k^2 \text{ (the nearest to } h f_0 \text{ of those equally large)}; \text{ no result when } f_0 = 0 \text{ or } \sum_{k \in H} a_k^2 = 0 \f]
 
 Sources:
-- Origin: Serra and Bonada (1998). "Sound transformations based on the SMS high level attributes". International Conference on Digital Audio Effects (DAFx), Barcelona, section 4.1, the harmonic distortion, there weighted by the amplitudes and not divided by the fundamental. <a href="https://hdl.handle.net/10230/34571">hdl:10230/34571</a>
+- Origin: Serra and Bonada (1998). "Sound transformations based on the SMS high level attributes". International Conference on Digital Audio Effects (DAFx), Barcelona, section 4.1, the harmonic distortion. <a href="https://hdl.handle.net/10230/34571">hdl:10230/34571</a>
 - Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 7.1.3
 
 Validation level 3, certified.
@@ -350,7 +350,7 @@ xtract_sharpness()
 \f[ S = 0.11 \frac{\sum_{z \le 24 : E_z > 0} z \, g(z) \, E_z^{0.23}}{\sum_{z \le 24 : E_z > 0} E_z^{0.23}}, \quad g(z) = \begin{cases} 1 & z < 15 \\ 0.066 \, e^{0.171 z} & z \ge 15 \end{cases}, \quad E_z = x_{z-1}, \; z = 1, \dots, N; \text{ no result when no } E_z > 0 \text{ with } z \le 24 \f]
 
 Sources:
-- Origin: von Bismarck (1974). "Sharpness as an attribute of the timbre of steady sounds". Acustica 30(3), equation 1, page 170, the integral from 0 to 24 Bark, with the weight g given as a curve in figure 6 and no factor z
+- Origin: von Bismarck (1974). "Sharpness as an attribute of the timbre of steady sounds". Acustica 30(3), equation 1, page 170
 - Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 8.1.3, over the 24 bands of section 2.4.3
 
 Validation level 3, certified.
@@ -362,7 +362,7 @@ xtract_spectral_slope()
 \f[ \frac{1}{\sum_k a_k} \frac{\sum_k (f_k - \bar{f})(a_k - \bar{a})}{\sum_k (f_k - \bar{f})^2}, \text{ over the } k \text{ with } f_k \ge 0; \text{ no result when } \sum_k a_k = 0 \text{ or } \sum_k (f_k - \bar{f})^2 = 0 \f]
 
 Sources:
-- Origin: Serra and Bonada (1998). "Sound transformations based on the SMS high level attributes". International Conference on Digital Audio Effects (DAFx), Barcelona, section 4.1, the spectral tilt, there the slope of a regression over the harmonics, weighted by the inverse squares of factors in proportion to their amplitudes. <a href="https://hdl.handle.net/10230/34571">hdl:10230/34571</a>
+- Origin: Serra and Bonada (1998). "Sound transformations based on the SMS high level attributes". International Conference on Digital Audio Effects (DAFx), Barcelona, section 4.1, the spectral tilt. <a href="https://hdl.handle.net/10230/34571">hdl:10230/34571</a>
 - Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 6.1.5
 
 Validation level 3, certified.
@@ -504,7 +504,7 @@ xtract_attack_time()
 \f[ T_a = \frac{n_2 - n_1}{f_s}, \quad n_1 = \min\{n : x_n \ge s\,x_{\max}\}, \quad n_2 = \min\{n \ge n_1 : x_n \ge e\,x_{\max}\}, \quad x_{\max} = \max_n x_n, \quad f_s, s, e \text{ the sample rate and fractions given in argv}; \text{ no result when } x_{\max} \le 0 \f]
 
 Sources:
-- Origin: Luce (1963). "Physical correlates of nonpercussive musical instrument tones". PhD thesis, Massachusetts Institute of Technology, section 8.1, page 90, and table 8.1.1, page 91, to 90\% of the amplitude of the steady state
+- Origin: Luce (1963). "Physical correlates of nonpercussive musical instrument tones". PhD thesis, Massachusetts Institute of Technology, section 8.1, page 90, and table 8.1.1, page 91
 - Formulation: Krimphoff, McAdams and Winsberg (1994). "Caracterisation du timbre des sons complexes. II. Analyses acoustiques et quantification psychophysique". Journal de Physique IV 4(C5), section 3.2, the time in the logarithm of equation 3. <a href="https://doi.org/10.1051/jp4:19945134">doi:10.1051/jp4:19945134</a>
 - Formulation: Peeters (2004). "A large set of audio features for sound description (similarity and classification) in the CUIDADO project". Technical report, IRCAM, section 3.1.2.1, the fixed threshold method
 
@@ -620,7 +620,7 @@ xtract_filterbank_cepstrum()
 Stated for the filterbank that xtract_init_mel_filterbank() builds (\ref object_init_mel_filterbank) or xtract_init_gammatone_filterbank() builds (\ref object_init_gammatone_filterbank).
 
 Sources:
-- Origin: Bridle and Brown (1974). "An experimental automatic word-recognition system: interim report". JSRU Report No. 1003, Joint Speech Research Unit, Ruislip, Middlesex, section 2.2 and appendix II, the spectrum-shape coefficients of the log amplitudes of 19 channels
+- Origin: Bridle and Brown (1974). "An experimental automatic word-recognition system: interim report". JSRU Report No. 1003, Joint Speech Research Unit, Ruislip, Middlesex, section 2.2 and appendix II, the spectrum-shape coefficients
 - Formulation: Davis and Mermelstein (1980). "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences". IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4), equation 1, the transform of the log energies of a mel filterbank, there from the coefficient i = 1. <a href="https://doi.org/10.1109/TASSP.1980.1163420">doi:10.1109/TASSP.1980.1163420</a>
 - Formulation: Valero and Alias (2012). "Gammatone cepstral coefficients: biologically inspired features for non-speech audio classification". IEEE Transactions on Multimedia 14(6), section II-D, equation 5, the transform of the log energies of a gammatone filterbank, there with a scale factor and with the half step on the index of the coefficient. <a href="https://doi.org/10.1109/TMM.2012.2199972">doi:10.1109/TMM.2012.2199972</a>
 
@@ -656,7 +656,7 @@ xtract_lpc()
 \f[ E_0 = r_0, \quad k_i = -\frac{r_i + \sum_{j=1}^{i-1} a_j^{(i-1)} r_{i-j}}{E_{i-1}}, \quad a_i^{(i)} = k_i, \quad a_j^{(i)} = a_j^{(i-1)} + k_i a_{i-j}^{(i-1)}, \quad E_i = (1 - k_i^2) E_{i-1}, \quad i = 1, \dots, p, \quad A(z) = 1 + \sum_{j=1}^{p} a_j^{(p)} z^{-j}; \text{ no result when some } E_{i-1} \le 0 \f]
 
 Sources:
-- Origin: Yule (1927). "On a method of investigating periodicities in disturbed series, with special reference to Wolfer's sunspot numbers". Philosophical Transactions of the Royal Society of London, Series A 226, equation 33, page 282, for two coefficients, with the opposite sign. <a href="https://doi.org/10.1098/rsta.1927.0007">doi:10.1098/rsta.1927.0007</a>
+- Origin: Yule (1927). "On a method of investigating periodicities in disturbed series, with special reference to Wolfer's sunspot numbers". Philosophical Transactions of the Royal Society of London, Series A 226, equation 33, page 282. <a href="https://doi.org/10.1098/rsta.1927.0007">doi:10.1098/rsta.1927.0007</a>
 - Formulation: Levinson (1946). "The Wiener RMS (root mean square) error criterion in filter design and prediction". Journal of Mathematics and Physics 25, equations 17 and 18, page 268, in the reverse order and with the opposite sign. <a href="https://doi.org/10.1002/sapm1946251261">doi:10.1002/sapm1946251261</a>
 
 Validation level 3, certified.
@@ -691,7 +691,7 @@ xtract_log_filterbank_energies()
 Stated for the filterbank that xtract_init_mel_filterbank() builds (\ref object_init_mel_filterbank) or xtract_init_gammatone_filterbank() builds (\ref object_init_gammatone_filterbank).
 
 Sources:
-- Origin: Davis and Mermelstein (1980). "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences". IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4), page 359, the log-energy output of each filter, without the base of the logarithm. <a href="https://doi.org/10.1109/TASSP.1980.1163420">doi:10.1109/TASSP.1980.1163420</a>
+- Origin: Davis and Mermelstein (1980). "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences". IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4), page 359, the log-energy output of each filter. <a href="https://doi.org/10.1109/TASSP.1980.1163420">doi:10.1109/TASSP.1980.1163420</a>
 - Formulation: Ganchev, Fakotakis and Kokkinakis (2005). "Comparative evaluation of various MFCC implementations on the speaker verification task". Proceedings of SPECOM 2005, volume 1, pages 191-194, section 2.2, equation 15, the natural logarithm, there of the sum of the magnitudes
 
 Validation level 3, certified.
@@ -824,7 +824,7 @@ xtract_ewma_average()
 \f[ y_0 = x_0, \quad y_n = y_{n-1} + \alpha (x_n - y_{n-1}), \quad n = 1, \ldots, N-1, \quad 0 \le \alpha \le 1 \text{ the factor given in argv} \f]
 
 Sources:
-- Origin: Brown (1956). "Exponential smoothing for predicting demand". Arthur D. Little, Inc., equation 1, page 3. <a href="https://www.industrydocuments.ucsf.edu/docs/jzlc0130">https://www.industrydocuments.ucsf.edu/docs/jzlc0130</a>
+- Origin: Brown (1956). "Exponential smoothing for predicting demand". Arthur D. Little, Inc., equations 1 and 2, page 3. <a href="https://www.industrydocuments.ucsf.edu/docs/jzlc0130">https://www.industrydocuments.ucsf.edu/docs/jzlc0130</a>
 - Formulation: Finch (2009). "Incremental calculation of weighted mean and variance". Technical note, University of Cambridge Computing Service, section 9, equations 122 and 128. <a href="https://fanf2.user.srcf.net/hermes/doc/antiforgery/stats.pdf">https://fanf2.user.srcf.net/hermes/doc/antiforgery/stats.pdf</a>
 
 Validation level 3, certified.
@@ -1041,7 +1041,7 @@ xtract_temporal_centroid()
 \f[ TC = \frac{\sum_{n=0}^{N-1} n\,x_n}{(N-1)\sum_{n=0}^{N-1} x_n}; \text{ no result when } \sum_{n=0}^{N-1} x_n \le 0 \f]
 
 Sources:
-- Origin: Gabor (1946). "Theory of communication. Part 1: The analysis of information". Journal of the Institution of Electrical Engineers - Part III 93(26), equation 1.12, page 433, the mean epoch, weighted by the power of the signal. <a href="https://doi.org/10.1049/ji-3-2.1946.0074">doi:10.1049/ji-3-2.1946.0074</a>
+- Origin: Gabor (1946). "Theory of communication. Part 1: The analysis of information". Journal of the Institution of Electrical Engineers - Part III 93(26), equation 1.12, page 433, the mean epoch. <a href="https://doi.org/10.1049/ji-3-2.1946.0074">doi:10.1049/ji-3-2.1946.0074</a>
 - Formulation: Ricard (2004). "Towards computational morphological description of sound". Diploma of Advanced Studies, Universitat Pompeu Fabra, page 65, the temporal centroid to total length ratio, there divided by N and with the sum of n printed for the sum of A(n)
 
 Validation level 3, certified.
@@ -1084,7 +1084,7 @@ xtract_cross_correlation()
 \f[ r_k = \frac{1}{M} \sum_{n=\max(0,-k)}^{\min(M-1,\,M-1-k)} x_{n+k} \, y_n, \quad k = -(M-1), \dots, M-1, \quad M = N/2, \; x_n = d_n, \; y_n = d_{M+n} \f]
 
 Sources:
-- Origin: Hooker (1901). "Correlation of the marriage-rate with trade". Journal of the Royal Statistical Society 64(3), pages 486 to 488, as a correlation coefficient of deviations from a nine-year moving average. <a href="https://www.jstor.org/stable/2979868">https://www.jstor.org/stable/2979868</a>
+- Origin: Hooker (1901). "Correlation of the marriage-rate with trade". Journal of the Royal Statistical Society 64(3), pages 486 to 488, the correlation coefficient. <a href="https://www.jstor.org/stable/2979868">https://www.jstor.org/stable/2979868</a>
 - Formulation: Wiener (1930). "Generalized harmonic analysis". Acta Mathematica 55, equation 9.03, page 183, over a finite record as in equation 3.07, page 133. <a href="https://doi.org/10.1007/BF02546511">doi:10.1007/BF02546511</a>
 
 Validation level 3, certified.
@@ -1096,7 +1096,7 @@ xtract_cross_correlation_lag()
 \f[ \hat{k} = m + \delta, \quad m = \arg\max_{k} \rho_k, \quad \rho_k \text{ the normalised cross-correlation at the lags } |k| < M = N/2, \text{ the least } |m| \text{ on a tie and the negative of } \pm m; \quad \delta = \frac{1}{2} \frac{\rho_{m-1} - \rho_{m+1}}{\rho_{m-1} - 2 \rho_m + \rho_{m+1}}, \quad \delta = 0 \text{ when } |m| = M - 1 \text{ or } \rho_{m-1} = \rho_m = \rho_{m+1}; \text{ no result when } \rho \text{ has none} \f]
 
 Sources:
-- Origin: Hooker (1901). "Correlation of the marriage-rate with trade". Journal of the Royal Statistical Society 64(3), pages 486 to 488, the lag at the maximum of the curve of coefficients, read between the lags computed, of deviations from a nine-year moving average. <a href="https://www.jstor.org/stable/2979868">https://www.jstor.org/stable/2979868</a>
+- Origin: Hooker (1901). "Correlation of the marriage-rate with trade". Journal of the Royal Statistical Society 64(3), pages 486 to 488, the lag at the maximum of the curve of coefficients. <a href="https://www.jstor.org/stable/2979868">https://www.jstor.org/stable/2979868</a>
 - Formulation: Jacovitti and Scarano (1993). "Discrete time techniques for time delay estimation". IEEE Transactions on Signal Processing 41(2), equations 2 and 8, page 526, with the opposite sign of the lag. <a href="https://doi.org/10.1109/78.193195">doi:10.1109/78.193195</a>
 
 Validation level 3, certified.
@@ -1167,7 +1167,7 @@ xtract_cqt()
 Stated for the kernel that xtract_init_cqt() builds (\ref object_init_cqt).
 
 Sources:
-- Origin: Gambardella (1967). "Some properties of the cepstrum". Quarterly Progress Report 87, Research Laboratory of Electronics, Massachusetts Institute of Technology, section X-B.4, pages 139 and 140, in continuous time. <a href="https://hdl.handle.net/1721.1/55666">hdl:1721.1/55666</a>
+- Origin: Gambardella (1967). "Some properties of the cepstrum". Quarterly Progress Report 87, Research Laboratory of Electronics, Massachusetts Institute of Technology, section X-B.4, pages 139 and 140. <a href="https://hdl.handle.net/1721.1/55666">hdl:1721.1/55666</a>
 - Formulation: Brown (1991). "Calculation of a constant Q spectral transform". Journal of the Acoustical Society of America 89(1), section II, equation 5. <a href="https://doi.org/10.1121/1.400476">doi:10.1121/1.400476</a>
 - Formulation: Brown and Puckette (1992). "An efficient algorithm for the calculation of a constant Q transform". Journal of the Acoustical Society of America 92(5), equation 5. <a href="https://doi.org/10.1121/1.404385">doi:10.1121/1.404385</a>
 
@@ -1235,7 +1235,7 @@ xtract_coherence()
 \f[ \gamma^2_k = \min\left(1, \frac{|\sum_s X_s(k) Y_s(k)^*|^2}{\sum_s |X_s(k)|^2 \sum_s |Y_s(k)|^2}\right), \text{ or } 0 \text{ when either sum of squares is } 0, \quad X_s(k) = \sum_{n=0}^{L-1} w_n (x_{sL/2+n} - \bar{x}_s) e^{-2\pi i k n/L}, \quad w_n = \tfrac{1}{2} - \tfrac{1}{2}\cos\tfrac{2\pi n}{L}, \quad s = 0, \dots, \lfloor 2(M-L)/L \rfloor, \quad k = 0, \dots, L/2-1, \quad M = N/2, \; x_n = d_n, \; y_n = d_{M+n}, \quad Y_s \text{ the same of } y, \quad L \text{ the segment length given in argv}; \text{ no result when every } \gamma^2_k \text{ is 0 for that reason} \f]
 
 Sources:
-- Origin: Wiener (1930). "Generalized harmonic analysis". Acta Mathematica 55, section 9, equation 9.57, page 194, of which the coherence is the squared modulus. <a href="https://doi.org/10.1007/BF02546511">doi:10.1007/BF02546511</a>
+- Origin: Wiener (1930). "Generalized harmonic analysis". Acta Mathematica 55, section 9, equation 9.57, page 194. <a href="https://doi.org/10.1007/BF02546511">doi:10.1007/BF02546511</a>
 - Formulation: Carter, Knapp and Nuttall (1973). "Estimation of the magnitude-squared coherence function via overlapped fast Fourier transform processing". IEEE Transactions on Audio and Electroacoustics 21(4), equations 11 and 12. <a href="https://doi.org/10.1109/TAU.1973.1162496">doi:10.1109/TAU.1973.1162496</a>
 
 Validation level 3, certified.
@@ -1446,7 +1446,7 @@ xtract_normalised_cross_correlation()
 \f[ \rho_k = \frac{\sum_{n=\max(0,-k)}^{\min(M-1,\,M-1-k)} (x_{n+k} - \bar{x})(y_n - \bar{y})}{\sqrt{\sum_{n=0}^{M-1} (x_n - \bar{x})^2} \sqrt{\sum_{n=0}^{M-1} (y_n - \bar{y})^2}} \text{ limited to } [-1, 1], \quad k = -(M-1), \dots, M-1, \quad M = N/2, \; x_n = d_n, \; y_n = d_{M+n}; \text{ no result when either series is constant} \f]
 
 Sources:
-- Origin: Hooker (1901). "Correlation of the marriage-rate with trade". Journal of the Royal Statistical Society 64(3), pages 486 to 488, of deviations from a nine-year moving average. <a href="https://www.jstor.org/stable/2979868">https://www.jstor.org/stable/2979868</a>
+- Origin: Hooker (1901). "Correlation of the marriage-rate with trade". Journal of the Royal Statistical Society 64(3), pages 486 to 488. <a href="https://www.jstor.org/stable/2979868">https://www.jstor.org/stable/2979868</a>
 - Formulation: Jenkins and Watts (1968). "Spectral Analysis and Its Applications". Holden-Day, equations 9.3.5 and 9.3.14, pages 383 and 384, with the opposite sign of the lag
 
 Validation level 3, certified.
@@ -1496,13 +1496,13 @@ xtract_init_mel_filterbank()
 \f[ H_m(k) = h_m \max\left(0, \min\left(\frac{k f_s / T - p_{m-1}}{p_m - p_{m-1}}, \frac{p_{m+1} - k f_s / T}{p_{m+1} - p_m}\right)\right), \quad m = 1, \dots, F, \; k = 0, \dots, T/2 - 1, \text{ the gain of filter } m \text{ of } F \text{ at bin } k \text{ of a transform of } T \text{ points at the sample rate } f_s, \quad p_i = 700\left(e^{\mu_i / 1127} - 1\right), \; \mu_i = \mu(f_{\min}) + \frac{i}{F + 1}\left(\mu(f_{\max}) - \mu(f_{\min})\right), \; \mu(f) = 1127 \ln\left(1 + \frac{f}{700}\right), \; i = 0, \dots, F + 1, \quad h_m = 1 \text{ for equal gain and } \frac{p_2 - p_0}{p_{m+1} - p_{m-1}} \text{ for equal area} \f]
 
 Sources:
-- Origin: Davis and Mermelstein (1980). "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences". IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4), figure 1, there spaced linearly below 1000 Hz and logarithmically above it. <a href="https://doi.org/10.1109/TASSP.1980.1163420">doi:10.1109/TASSP.1980.1163420</a>
+- Origin: Davis and Mermelstein (1980). "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences". IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4), figure 1. <a href="https://doi.org/10.1109/TASSP.1980.1163420">doi:10.1109/TASSP.1980.1163420</a>
 - Formulation: Makhoul and Cosell (1976). "LPCW: An LPC vocoder with linear predictive spectral warping". Proceedings of ICASSP 1976, volume 1, equation 3, page 467, the mel scale, printed as 2595 times the logarithm to base 10. <a href="https://doi.org/10.1109/ICASSP.1976.1170013">doi:10.1109/ICASSP.1976.1170013</a>
 - Formulation: Rabiner and Juang (1993). "Fundamentals of speech recognition". PTR Prentice Hall, section 4.5.6, page 189 and figure 4.31, a spacing and a width that are each a constant interval in mels
 - Formulation: Young, Evermann, Gales, Hain, Kershaw, Liu, Moore, Odell, Ollason, Povey, Valtchev and Woodland (2009). "The HTK book, for HTK version 3.4". Cambridge University Engineering Department, section 5.4, the lowest and highest frequencies as the edges of the first and last filters
 
 Sources of the style equal area:
-- Origin: Slaney (1998). "Auditory Toolbox: A MATLAB Toolbox for Auditory Modeling Work, Version 2". Interval Research Corporation Technical Report 1998-010, page 29, the figure of the filters, whose heights fall as their widths grow. <a href="https://engineering.purdue.edu/~malcolm/interval/1998-010/AuditoryToolboxTechReport.pdf">https://engineering.purdue.edu/~malcolm/interval/1998-010/AuditoryToolboxTechReport.pdf</a>
+- Origin: Slaney (1998). "Auditory Toolbox: A MATLAB Toolbox for Auditory Modeling Work, Version 2". Interval Research Corporation Technical Report 1998-010, page 29, the figure of the filters. <a href="https://engineering.purdue.edu/~malcolm/interval/1998-010/AuditoryToolboxTechReport.pdf">https://engineering.purdue.edu/~malcolm/interval/1998-010/AuditoryToolboxTechReport.pdf</a>
 - Formulation: Ganchev, Fakotakis and Kokkinakis (2005). "Comparative evaluation of various MFCC implementations on the speaker verification task". Proceedings of SPECOM 2005, volume 1, pages 191-194, section 2.3, equations 17 and 18, here scaled to a peak gain of 1 for the first filter
 
 \subsection object_init_gammatone_filterbank Gammatone Filterbank
@@ -1512,7 +1512,7 @@ xtract_init_gammatone_filterbank()
 \f[ H_m(k) = \left(1 + \left(\frac{k f_s / T - c_m}{1.019 \, B(c_m)}\right)^2\right)^{-4}, \quad m = 1, \dots, F, \; k = 0, \dots, T/2 - 1, \text{ the gain of filter } m \text{ of } F \text{ at bin } k \text{ of a transform of } T \text{ points at the sample rate } f_s, \quad B(f) = 24.7\left(\frac{4.37 f}{1000} + 1\right), \quad c_m \text{ equally spaced on } \ln\left(1 + \frac{4.37 f}{1000}\right) \text{ from } c_1 = f_{\min} \text{ to } c_F = f_{\max} \f]
 
 Sources:
-- Origin: Patterson, Nimmo-Smith, Holdsworth and Rice (1987). "An Efficient Auditory Filterbank Based on the Gammatone Function". Annex B of the SVOS Final Report, MRC Applied Psychology Unit and Cambridge Electronic Design, equation 1, at order 4, there with the ERB itself as the bandwidth parameter. <a href="https://www.pdn.cam.ac.uk/system/files/documents/SVOSAnnexB1988.pdf">https://www.pdn.cam.ac.uk/system/files/documents/SVOSAnnexB1988.pdf</a>
+- Origin: Patterson, Nimmo-Smith, Holdsworth and Rice (1987). "An Efficient Auditory Filterbank Based on the Gammatone Function". Annex B of the SVOS Final Report, MRC Applied Psychology Unit and Cambridge Electronic Design, equation 1. <a href="https://www.pdn.cam.ac.uk/system/files/documents/SVOSAnnexB1988.pdf">https://www.pdn.cam.ac.uk/system/files/documents/SVOSAnnexB1988.pdf</a>
 - Formulation: Holdsworth, Nimmo-Smith, Patterson and Rice (1988). "Implementing a GammaTone Filter Bank". Annex C of the SVOS Final Report, Cambridge Electronic Design and MRC Applied Psychology Unit, equation 3, the response at order 4, here the square of its modulus, and table 1, the bandwidth parameter of 1.019 ERB. <a href="https://www.pdn.cam.ac.uk/system/files/documents/SVOSAnnexC1988.pdf">https://www.pdn.cam.ac.uk/system/files/documents/SVOSAnnexC1988.pdf</a>
 - Formulation: Glasberg and Moore (1990). "Derivation of auditory filter shapes from notched-noise data". Hearing Research 47(1-2), equations 3 and 4, the ERB and the scale on which the centres are equally spaced. <a href="https://doi.org/10.1016/0378-5955(90)90170-T">doi:10.1016/0378-5955(90)90170-T</a>
 
@@ -1537,7 +1537,7 @@ Sources of the type gauss:
 - Formulation: Harris (1978). "On the use of windows for harmonic analysis with the discrete Fourier transform". Proceedings of the IEEE 66(1), equation 44a, with an alpha of 2.5. <a href="https://doi.org/10.1109/PROC.1978.10837">doi:10.1109/PROC.1978.10837</a>
 
 Sources of the type hamming:
-- Origin: Tukey (1950). "The Sampling Theory of Power Spectrum Estimates". Symposium on Applications of Autocorrelation Analysis to Physical Problems, Woods Hole, Massachusetts, 13-14 June 1949, Office of Naval Research, equation 3, page 55, the weights 0.23, 0.54 and 0.23 that apply the window to a spectrum. <a href="https://books.google.com/books?id=-3O4AAAAIAAJ">https://books.google.com/books?id=-3O4AAAAIAAJ</a>
+- Origin: Tukey (1950). "The Sampling Theory of Power Spectrum Estimates". Symposium on Applications of Autocorrelation Analysis to Physical Problems, Woods Hole, Massachusetts, 13-14 June 1949, Office of Naval Research, equation 3, page 55, the weights 0.23, 0.54 and 0.23. <a href="https://books.google.com/books?id=-3O4AAAAIAAJ">https://books.google.com/books?id=-3O4AAAAIAAJ</a>
 - Formulation: Blackman and Tukey (1958). "The Measurement of Power Spectra from the Point of View of Communications Engineering - Part II". The Bell System Technical Journal 37(2), section B.5, page 502, the third pair. <a href="https://doi.org/10.1002/j.1538-7305.1958.tb01530.x">doi:10.1002/j.1538-7305.1958.tb01530.x</a>
 
 Sources of the type hann:

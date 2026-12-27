@@ -1512,7 +1512,7 @@ UTEST(descriptors, a_work_that_defines_an_object_is_a_source_of_its_builder)
 
     ASSERT_EQ(mel->source_count, 4);
     ASSERT_STREQ(mel->sources[0].authors[0], "Davis");
-    ASSERT_STREQ(mel->sources[0].locator, "figure 1, there spaced linearly below 1000 Hz and logarithmically above it");
+    ASSERT_STREQ(mel->sources[0].locator, "figure 1");
     ASSERT_STREQ(mel->sources[1].authors[0], "Makhoul");
     ASSERT_EQ(mel->sources[1].year, 1976);
     ASSERT_EQ(gammatone->source_count, 3);
