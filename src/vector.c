@@ -671,32 +671,6 @@ static double parabola_offset(const double below, const double middle, const dou
     return .5 * (half_below - half_above) / (half_below - middle + half_above);
 }
 
-/* The log of a coefficient as a share of the largest coefficient of its
- * spectrum, where a share counts as no less than DBL_EPSILON, below which
- * a coefficient is lost beside the largest. Coefficients that count as the
- * same share have the same log exactly. With no coefficient above 0 the
- * division gives a NaN or minus infinity, which counts as DBL_EPSILON. */
-static double log_of_counted_share(const double coefficient, const double largest)
-{
-    const double share = coefficient / largest;
-
-    return log(share > DBL_EPSILON ? share : DBL_EPSILON);
-}
-
-/* Where the parabola through the logs of three neighbouring coefficients
- * has its vertex, in elements from the middle one, which is the largest.
- * Each neighbour's log is at most the middle one's, so the vertex is
- * within half an element. Three equal logs have no vertex. */
-static double log_parabola_offset(const double below, const double middle, const double above, const double largest)
-{
-    const double log_middle = log_of_counted_share(middle, largest);
-    const double log_below = log_of_counted_share(below, largest) - log_middle;
-    const double log_above = log_of_counted_share(above, largest) - log_middle;
-    const double denominator = log_below + log_above;
-
-    return denominator != 0.0 ? .5 * (log_below - log_above) / denominator : 0.0;
-}
-
 int xtract_peak_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     double threshold, max, largest, y, y2, y3, q;
@@ -729,7 +703,7 @@ int xtract_peak_spectrum(xtract_context *ctx, const double *data, const ptrdiff_
             y = data[n - 1];
             y2 = data[n];
             y3 = data[n + 1];
-            result[N + n] = q * (n + log_parabola_offset(y, y2, y3, largest));
+            result[N + n] = q * (n + xtract_log_parabola_offset(y, y2, y3, largest));
             result[n] = y2 - .25 * (y - y3) * parabola_offset(y, y2, y3);
         }
         else
@@ -781,7 +755,7 @@ static double element_frequency(const double *data, const ptrdiff_t M, const ptr
     if (!is_local_maximum(amps, n, M))
         return freqs[n];
 
-    p = log_parabola_offset(amps[n - 1], amps[n], amps[n + 1], largest);
+    p = xtract_log_parabola_offset(amps[n - 1], amps[n], amps[n + 1], largest);
 
     return freqs[n] + p * xtract_spacing_towards(freqs, n, M, p < 0.0 ? freqs[n - 1] : freqs[n + 1]);
 }

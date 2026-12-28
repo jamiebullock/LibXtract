@@ -1300,7 +1300,7 @@ int xtract_hps(xtract_context *ctx, const double *data, const ptrdiff_t N, const
     const ptrdiff_t first = 1;
     const double *freqs;
     ptrdiff_t R, i, peak_index, lower_peak, run_start;
-    double harmonics, q, score, peak, largest, log_lowest, below, above, denominator, delta;
+    double harmonics, q, score, peak, largest, log_lowest, below, above;
 
     if (N < 4 || (N & 1) || argv == NULL)
     {
@@ -1414,22 +1414,7 @@ int xtract_hps(xtract_context *ctx, const double *data, const ptrdiff_t N, const
         below = data[peak_index - 1];
         above = data[peak_index + 1];
         if (data[peak_index] >= below && data[peak_index] >= above)
-        {
-            /* The log of each neighbour is at most that of the chosen
-             * coefficient, unless both are raised to the floor above it, so
-             * the two differences share a sign. Their difference is then no
-             * larger than their sum after rounding as well, and the offset
-             * is within half a bin */
-            score = log(data[peak_index]);
-            below = log_no_lower_than(log_lowest, below) - score;
-            above = log_no_lower_than(log_lowest, above) - score;
-            denominator = below + above;
-            if (denominator != 0.0)
-            {
-                delta = 0.5 * (below - above) / denominator;
-                *result += delta * q;
-            }
-        }
+            *result += xtract_log_parabola_offset(below, data[peak_index], above, largest) * q;
     }
 
     return XTRACT_SUCCESS;

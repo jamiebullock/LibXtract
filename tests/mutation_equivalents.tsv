@@ -229,7 +229,7 @@ src/vector.c	cxx_ge_to_gt	16	xtract_quantise	1	else if (value >= upper)	a value 
 src/vector.c	cxx_gt_to_ge	19	xtract_log_spectrum	1	result[n] = power > lowest ? 1.0 + log(power) / span : 0.0;	a power at the lowest level gives 1 + log(lowest) / -log(lowest), which is 0
 src/vector.c	cxx_gt_to_ge	15	xtract_chroma	1	if (result[n] > largest)	at equality both forms assign or keep the same value
 src/vector.c	cxx_gt_to_ge	13	xtract_peak_spectrum	1	if (data[n] > max)	at equality both forms assign or keep the same value
-src/vector.c	cxx_gt_to_ge	18	log_of_counted_share	1	return log(share > DBL_EPSILON ? share : DBL_EPSILON);	a share equal to DBL_EPSILON counts as DBL_EPSILON either way
+src/xtract_macros_private.h	cxx_gt_to_ge	18	xtract_log_of_counted_share	1	return log(share > DBL_EPSILON ? share : DBL_EPSILON);	a share equal to DBL_EPSILON counts as DBL_EPSILON either way
 src/vector.c	cxx_gt_to_ge	19	xtract_peak_spectrum	1	largest = data[0] > max ? data[0] : max;	at equality both forms give the same value
 src/vector.c	cxx_gt_to_ge	13	xtract_harmonic_spectrum	1	if (amps[n] > largest)	at equality both forms assign or keep the same value
 src/vector.c	cxx_gt_to_ge	41	log_filterbank_energies	1	const double logarithm = result[filter] > 0.0 ? log(result[filter]) : log_lowest;	a value of 0 gives log(0), minus infinity, which is then floored to the lowest level
