@@ -144,8 +144,8 @@ static carried &operator*=(carried &a, const carried &b)
 
 /* A call of the mathematics library is taken as within two units in the last
  * place of the function's value at the call's argument, which is at most 4 U
- * times that value. The functions called have a slope of at most 1, so the
- * argument's bound moves the value by at most as much. */
+ * times that value. `moved` is the most the argument's bound moves the
+ * value. */
 static carried call(double value, double moved)
 {
     if (!std::isfinite(value) || (value != 0 && std::fabs(value) < 0x1p-900))
@@ -153,6 +153,8 @@ static carried call(double value, double moved)
     return carried(value, up(up(up(moved + up(4 * U * up(std::fabs(value) + moved))) * (1 + 16 * U))));
 }
 
+/* The cosine, the sine and the arctangent have a slope of at most 1, so the
+ * argument's bound moves the value by at most as much */
 static carried cos(const carried &x)
 {
     return call(std::cos(x.value), x.bound);
@@ -166,6 +168,15 @@ static carried sin(const carried &x)
 static carried atan(const carried &x)
 {
     return call(std::atan(x.value), x.bound);
+}
+
+/* The logarithm's slope is at most 1 over the least the argument can be */
+static carried log(const carried &x)
+{
+    const double least = down(x.value - x.bound);
+    if (!(least > 0))
+        fail("a logarithm of a number whose bound reaches 0");
+    return call(std::log(x.value), up(x.bound / least));
 }
 
 /* The square root is correctly rounded, and the argument's bound moves it by
@@ -706,6 +717,37 @@ static std::vector<carried> signal_confidence(tables &t, const std::vector<carri
     return {mcleod_peak_height(nsdf, peak)};
 }
 
+/* xtract_log_no_lower_than() of src/xtract_macros_private.h: the log of a
+ * coefficient, or the lowest log where that is larger. The bounds decide
+ * which, or the coefficient is 0. */
+static carried log_no_lower_than(const carried &log_lowest, const carried &coefficient)
+{
+    const double most = up(coefficient.value + coefficient.bound);
+
+    if (down(coefficient.value - coefficient.bound) > 0)
+    {
+        const carried logarithm = log(coefficient);
+        return order(logarithm, log_lowest) > 0 ? logarithm : log_lowest;
+    }
+    if (most > 0 && !(order(log(carried(most)), log_lowest) < 0 && std::log(coefficient.value) <= log_lowest.value))
+        fail("a coefficient's bound reaches 0 and the lowest log");
+    return log_lowest;
+}
+
+/* log_parabola_offset() of src/vector.c */
+static carried log_parabola_offset(const carried &below, const carried &middle, const carried &above,
+                                   const carried &log_lowest)
+{
+    const carried log_middle = log_no_lower_than(log_lowest, middle);
+    const carried log_below = log_no_lower_than(log_lowest, below) - log_middle;
+    const carried log_above = log_no_lower_than(log_lowest, above) - log_middle;
+    const carried denominator = log_below + log_above;
+
+    if (is_zero(denominator))
+        fail("the logs of three coefficients are equal");
+    return 0.5 * (log_below - log_above) / denominator;
+}
+
 /* xtract_failsafe_f0() of src/scalar.c where xtract_f0() gives no result:
  * the magnitudes of the spectrum, xtract_peak_spectrum() of src/vector.c on
  * them, and xtract_lowest_value() of src/scalar.c of the frequencies of the
@@ -717,7 +759,7 @@ static std::vector<carried> failsafe_f0(tables &t, const std::vector<carried> &d
     const std::vector<carried> bins = spectrum(t, data);
     const carried q = carried(sample_rate) / carried(N);
     std::vector<carried> magnitudes((size_t)M), frequencies((size_t)M);
-    carried max = 0.0, threshold, lowest;
+    carried max = 0.0, threshold, largest, log_lowest, lowest;
     int n;
 
     for (n = 0; n < M; n++)
@@ -726,16 +768,17 @@ static std::vector<carried> failsafe_f0(tables &t, const std::vector<carried> &d
     for (n = 1; n < M; n++)
         max = greater(max, magnitudes[n]);
     threshold = 10.0 * (one_hundredth * max);
+    largest = greater(magnitudes[0], max);
+    if (!(order(largest, 0.0) > 0))
+        fail("failsafe_f0 has no magnitude above 0");
+    log_lowest = log(largest) + log(carried(DBL_EPSILON));
 
     for (n = 0; n < M; n++)
     {
         if (n >= 1 && n + 1 < M && order(magnitudes[n], threshold) >= 0 &&
             order(magnitudes[n], magnitudes[n - 1]) > 0 && order(magnitudes[n], magnitudes[n + 1]) > 0)
-        {
-            const carried half_below = 0.5 * magnitudes[n - 1], half_above = 0.5 * magnitudes[n + 1];
-            const carried p = 0.5 * (half_below - half_above) / (half_below - magnitudes[n] + half_above);
-            frequencies[n] = q * (carried(n) + p);
-        }
+            frequencies[n] =
+                q * (carried(n) + log_parabola_offset(magnitudes[n - 1], magnitudes[n], magnitudes[n + 1], log_lowest));
         else
             frequencies[n] = -1.0;
     }

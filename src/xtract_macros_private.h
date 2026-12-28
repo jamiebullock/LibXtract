@@ -92,6 +92,16 @@ static inline double xtract_spacing_towards(const double *freqs, const ptrdiff_t
     return freqs[n + 1] - freqs[n];
 }
 
+/* The log of a coefficient, or log_lowest when that is larger, so that an
+ * empty bin counts by a finite amount. The floor is kept as a log because
+ * DBL_EPSILON times a subnormal coefficient rounds to 0 */
+static inline double xtract_log_no_lower_than(const double log_lowest, const double coefficient)
+{
+    const double logarithm = coefficient > 0.0 ? log(coefficient) : log_lowest;
+
+    return logarithm > log_lowest ? logarithm : log_lowest;
+}
+
 /* Whether count spans of span elements fit in room elements, tested without
  * forming the product, which can overflow */
 static inline int xtract_spans_fit(ptrdiff_t room, const ptrdiff_t span, size_t count)

@@ -698,19 +698,48 @@ UTEST(vector, harmonic_spectrum_takes_a_local_maximum_below_the_harmonic_towards
 
 UTEST(vector, harmonic_spectrum_measures_the_frequency_of_a_local_maximum_in_the_spacing_of_its_own_elements)
 {
-    /* Bins at 0, 10, 20, 40 and 80 Hz. The local maximum at 40 Hz leans
-     * towards 80 Hz, 40 Hz away, by a quarter of that spacing. */
-    double data[10] = {0.0, 0.0, 0.1, 1.0, 0.7, 0.0, 10.0, 20.0, 40.0, 80.0};
+    /* Bins at 0, 10, 20, 40 and 80 Hz. The logs of the neighbours of the
+     * local maximum at 40 Hz are ln 4 and ln 2 below its own, so it leans
+     * towards 80 Hz, 40 Hz away, by a sixth of that spacing. */
+    double data[10] = {0.0, 0.0, 0.25, 1.0, 0.5, 0.0, 10.0, 20.0, 40.0, 80.0};
     double result[10];
     double argv[2] = {40.0, 0.5};
-    const double p = .5 * (0.1 - 0.7) / (0.1 - 2.0 + 0.7);
 
     ASSERT_EQ(xtract_harmonic_spectrum(NULL, data, 10, argv, result), XTRACT_SUCCESS);
 
-    CHECK_REL(result[5 + 3], 50.0, EPSILON);
-    CHECK_REL(result[3], 1.0 - .25 * (0.1 - 0.7) * p, EPSILON);
-    ASSERT_EQ(result[4], 0.7);
+    CHECK_REL(result[5 + 3], 40.0 + 40.0 / 6.0, EPSILON);
+    CHECK_REL(result[3], 161.0 / 160.0, EPSILON);
+    ASSERT_EQ(result[4], 0.5);
     ASSERT_EQ(result[5 + 4], 80.0);
+}
+
+UTEST(vector, harmonic_spectrum_measures_a_local_maximum_that_leans_down_in_the_spacing_below_it)
+{
+    /* Bins at 0, 10, 20, 40 and 80 Hz. The local maximum at 40 Hz leans
+     * towards 20 Hz, 20 Hz away, by a sixth of that spacing. */
+    double data[10] = {0.0, 0.0, 0.5, 1.0, 0.25, 0.0, 10.0, 20.0, 40.0, 80.0};
+    double result[10];
+    double argv[2] = {40.0, 0.5};
+
+    ASSERT_EQ(xtract_harmonic_spectrum(NULL, data, 10, argv, result), XTRACT_SUCCESS);
+
+    CHECK_REL(result[5 + 3], 40.0 - 20.0 / 6.0, EPSILON);
+    CHECK_REL(result[3], 161.0 / 160.0, EPSILON);
+}
+
+UTEST(vector, harmonic_spectrum_counts_a_coefficient_as_no_less_than_dbl_epsilon_of_the_largest_coefficient)
+{
+    /* The empty element below the local maximum at 110 Hz counts as
+     * DBL_EPSILON of the largest coefficient, 1. The first frequency, 100,
+     * is above every coefficient and is not one of them. */
+    const double data[8] = {0.0, 1.0, 0.5, 0.0, 100.0, 110.0, 120.0, 130.0};
+    const double argv[2] = {110.0, 0.2};
+    const double log_below = log(DBL_EPSILON), log_above = log(0.5);
+    double result[8];
+
+    ASSERT_EQ(xtract_harmonic_spectrum(NULL, data, 8, argv, result), XTRACT_SUCCESS);
+
+    CHECK_REL(result[4 + 1], 110.0 + 10.0 * .5 * (log_below - log_above) / (log_below + log_above), EPSILON);
 }
 
 UTEST(vector, harmonic_spectrum_prefers_a_local_maximum_to_a_larger_element_that_is_not_one)
@@ -767,7 +796,9 @@ UTEST(vector, harmonic_spectrum_ranks_local_maxima_by_the_amplitude_of_their_pea
 {
     /* Bins 3 and 5 are local maxima within 0.5 of harmonic 1. Bin 3 holds
      * the larger coefficient, 1. The peak at bin 5 lies between bins 5 and
-     * 6 and its amplitude is 0.99 + 0.25 * 0.98 * 0.49 = 1.11005. */
+     * 6 and its amplitude is 0.99 + 0.25 * 0.98 * 0.49 = 1.11005. The empty
+     * bin 4 counts as DBL_EPSILON of the largest coefficient. */
+    const double log_below = log(DBL_EPSILON) - log(0.99), log_above = log(0.98) - log(0.99);
     double amps[HS_M] = {0.0};
     double data[HS_N], result[HS_N];
     double argv[2] = {40.0, 0.5};
@@ -783,7 +814,7 @@ UTEST(vector, harmonic_spectrum_ranks_local_maxima_by_the_amplitude_of_their_pea
     ASSERT_EQ(result[3], 0.0);
     ASSERT_EQ(result[HS_M + 3], XTRACT_EMPTY_FREQUENCY);
     CHECK_REL(result[5], 1.11005, EPSILON);
-    CHECK_REL(result[HS_M + 5], 54.9, EPSILON);
+    CHECK_REL(result[HS_M + 5], 50.0 + 10.0 * .5 * (log_below - log_above) / (log_below + log_above), EPSILON);
 }
 
 UTEST(vector, harmonic_spectrum_gives_no_element_to_a_local_maximum_of_a_harmonic_beyond_the_elements)
@@ -811,15 +842,15 @@ UTEST(vector, harmonic_spectrum_gives_no_element_to_a_local_maximum_of_a_harmoni
 UTEST(vector, harmonic_spectrum_measures_a_local_maximum_of_coefficients_near_the_largest_double)
 {
     /* Twice the middle coefficient is beyond DBL_MAX. The peak is a sixth
-     * of a bin above 10 Hz with an amplitude of 49/48 of 1e308. */
-    double data[8] = {0.0, 1e308, 5e307, 0.0, 0.0, 10.0, 20.0, 30.0};
-    double result[8];
-    double argv[2] = {10.0, 0.2};
+     * of a bin above 20 Hz with an amplitude of 161/160 of 1e308. */
+    double data[10] = {0.0, 2.5e307, 1e308, 5e307, 0.0, 0.0, 10.0, 20.0, 30.0, 40.0};
+    double result[10];
+    double argv[2] = {20.0, 0.2};
 
-    ASSERT_EQ(xtract_harmonic_spectrum(NULL, data, 8, argv, result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_harmonic_spectrum(NULL, data, 10, argv, result), XTRACT_SUCCESS);
 
-    CHECK_REL(result[4 + 1], 10.0 + 10.0 / 6.0, EPSILON);
-    CHECK_REL(result[1], 1e308 * (49.0 / 48.0), EPSILON);
+    CHECK_REL(result[5 + 2], 20.0 + 10.0 / 6.0, EPSILON);
+    CHECK_REL(result[2], 1e308 * (161.0 / 160.0), EPSILON);
 }
 
 UTEST(vector, harmonic_spectrum_passes_over_a_local_maximum_outside_the_threshold)
@@ -2024,8 +2055,10 @@ UTEST(spectrum_with_nyquist, its_magnitudes_give_the_peak_spectrum_a_peak_at_the
         ASSERT_EQ(longer_peaks[n], 0.0);
         ASSERT_EQ(longer_peaks[TOP_M + 1 + n], XTRACT_EMPTY_FREQUENCY);
     }
+    /* The neighbours of the peak hold the rounding of the transform, which
+     * is above DBL_EPSILON of the peak, so their logs differ */
     CHECK_NEAR(longer_peaks[TOP_M - 1], 0.5, 1e-12);
-    CHECK_NEAR(longer_peaks[TOP_M + 1 + TOP_M - 1], (TOP_M - 1) * argv[0], 1e-9);
+    CHECK_NEAR(longer_peaks[TOP_M + 1 + TOP_M - 1], (TOP_M - 1) * argv[0], 0.05 * argv[0]);
 }
 
 UTEST(spectrum_with_nyquist, its_nyquist_bin_counts_in_the_largest_coefficient_of_the_peak_spectrum_and_is_no_peak)
@@ -2043,7 +2076,7 @@ UTEST(spectrum_with_nyquist, its_nyquist_bin_counts_in_the_largest_coefficient_o
     ASSERT_EQ(xtract_peak_spectrum(NULL, with, TOP_M + 1, argv, longer_peaks), XTRACT_SUCCESS);
 
     CHECK_NEAR(peaks[5], 0.1, 1e-12);
-    CHECK_NEAR(peaks[TOP_M + 5], 5 * argv[0], 1e-9);
+    CHECK_NEAR(peaks[TOP_M + 5], 5 * argv[0], 0.05 * argv[0]);
     for (n = 0; n <= TOP_M; n++)
     {
         ASSERT_EQ(longer_peaks[n], 0.0);
@@ -3441,16 +3474,18 @@ UTEST(scalar, flatness_of_sparse_constant_data_is_0)
 
 UTEST(vector, peak_spectrum_measures_a_peak_of_coefficients_near_the_largest_double)
 {
-    /* Twice the middle coefficient is beyond DBL_MAX. The peak is a sixth
-     * of a bin above bin 1 with an amplitude of 49/48 of 1e308. */
-    double data[4] = {0.0, 1e308, 5e307, 0.0};
-    double result[8];
+    /* Twice the middle coefficient is beyond DBL_MAX. The logs of its
+     * neighbours are ln 4 and ln 2 below its own, so the peak is a sixth of
+     * a bin above bin 2, and the parabola through the three coefficients
+     * has a height of 161/160 of 1e308. */
+    double data[5] = {0.0, 2.5e307, 1e308, 5e307, 0.0};
+    double result[10];
     double argv[2] = {10.0, 0.0};
 
-    ASSERT_EQ(xtract_peak_spectrum(NULL, data, 4, argv, result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_peak_spectrum(NULL, data, 5, argv, result), XTRACT_SUCCESS);
 
-    CHECK_REL(result[4 + 1], 10.0 + 10.0 / 6.0, EPSILON);
-    CHECK_REL(result[1], 1e308 * (49.0 / 48.0), EPSILON);
+    CHECK_REL(result[5 + 2], 20.0 + 10.0 / 6.0, EPSILON);
+    CHECK_REL(result[2], 1e308 * (161.0 / 160.0), EPSILON);
 }
 
 UTEST(vector, peak_spectrum_small_peaks_below_threshold_excluded)
@@ -3467,14 +3502,13 @@ UTEST(vector, peak_spectrum_small_peaks_below_threshold_excluded)
     CHECK_NEAR(result[5], 0.0, EPSILON);
 }
 
-UTEST(vector, peak_spectrum_interpolates_each_parabolic_peak_to_its_vertex)
+UTEST(vector, peak_spectrum_gives_each_peak_the_height_of_the_parabola_through_its_coefficients)
 {
     /* Three points of a parabola y = h - k (x - d)^2 sampled at x = -1, 0, 1
-     * around a bin interpolate exactly to offset d and height h. Element n is
-     * bin n at frequency n q, the layout xtract_spectrum produces. Everything
-     * that is not a peak must come back as an empty element. */
+     * around a bin interpolate exactly to height h. Element n is bin n at
+     * frequency n q, the layout xtract_spectrum produces. Everything that
+     * is not a peak must come back as an empty element. */
     const int N = 16;
-    const double q = 100.0;
     double data[16] = {0};
     double result[32];
     double argv[] = {100.0, 0.0};
@@ -3495,9 +3529,7 @@ UTEST(vector, peak_spectrum_interpolates_each_parabolic_peak_to_its_vertex)
     ASSERT_EQ(xtract_peak_spectrum(NULL, data, N, argv, result), XTRACT_SUCCESS);
 
     CHECK_REL(result[5], h1, 1e-12);
-    CHECK_REL(result[N + 5], q * (5 + d1), 1e-12);
     CHECK_REL(result[10], h2, 1e-12);
-    CHECK_REL(result[N + 10], q * (10 + d2), 1e-12);
     for (n = 0; n < N; n++)
     {
         if (n == 5 || n == 10)
@@ -3505,6 +3537,72 @@ UTEST(vector, peak_spectrum_interpolates_each_parabolic_peak_to_its_vertex)
         ASSERT_EQ(result[n], 0.0);
         ASSERT_EQ(result[N + n], XTRACT_EMPTY_FREQUENCY);
     }
+}
+
+UTEST(vector, peak_spectrum_places_each_peak_at_the_vertex_of_the_parabola_through_the_logs_of_its_coefficients)
+{
+    /* Three coefficients whose logs are points of a parabola
+     * h - k (x - d)^2 sampled at x = -1, 0, 1 around a bin give the bin
+     * plus d */
+    const int N = 16;
+    const double q = 100.0;
+    double data[16] = {0};
+    double result[32];
+    double argv[] = {100.0, 0.0};
+    const double d1 = 0.3, h1 = 0.7, k1 = 0.5;
+    const double d2 = -0.4, h2 = -2.0, k2 = 0.25;
+
+    data[4] = exp(h1 - k1 * (-1.0 - d1) * (-1.0 - d1));
+    data[5] = exp(h1 - k1 * d1 * d1);
+    data[6] = exp(h1 - k1 * (1.0 - d1) * (1.0 - d1));
+    data[9] = exp(h2 - k2 * (-1.0 - d2) * (-1.0 - d2));
+    data[10] = exp(h2 - k2 * d2 * d2);
+    data[11] = exp(h2 - k2 * (1.0 - d2) * (1.0 - d2));
+
+    ASSERT_EQ(xtract_peak_spectrum(NULL, data, N, argv, result), XTRACT_SUCCESS);
+
+    CHECK_REL(result[N + 5], q * (5 + d1), 1e-12);
+    CHECK_REL(result[N + 10], q * (10 + d2), 1e-12);
+}
+
+UTEST(vector, peak_spectrum_counts_a_neighbour_as_no_less_than_dbl_epsilon_of_the_largest_coefficient)
+{
+    /* An empty neighbour and one of 1e-20 of the peak count alike. With a
+     * coefficient of 4 at bin 0 the least that counts is four times
+     * higher, and the peak is nearer its bin. */
+    const double empty[5] = {0.0, 0.0, 1.0, 0.5, 0.0};
+    const double small[5] = {0.0, 1e-20, 1.0, 0.5, 0.0};
+    const double larger_first[5] = {4.0, 0.0, 1.0, 0.5, 0.0};
+    const double argv[2] = {10.0, 0.0};
+    const double log_below = log(DBL_EPSILON), log_above = log(0.5);
+    const double offset = .5 * (log_below - log_above) / (log_below + log_above);
+    const double offset_under_4 = .5 * (log_below + log(4.0) - log_above) / (log_below + log(4.0) + log_above);
+    double result[10];
+
+    ASSERT_EQ(xtract_peak_spectrum(NULL, empty, 5, argv, result), XTRACT_SUCCESS);
+    CHECK_REL(result[5 + 2], 10.0 * (2 + offset), EPSILON);
+    ASSERT_EQ(xtract_peak_spectrum(NULL, small, 5, argv, result), XTRACT_SUCCESS);
+    CHECK_REL(result[5 + 2], 10.0 * (2 + offset), EPSILON);
+    ASSERT_EQ(xtract_peak_spectrum(NULL, larger_first, 5, argv, result), XTRACT_SUCCESS);
+    CHECK_REL(result[5 + 2], 10.0 * (2 + offset_under_4), EPSILON);
+}
+
+UTEST(vector, peak_spectrum_leaves_a_peak_on_its_bin_when_its_coefficients_count_alike)
+{
+    /* The peak of 1e-20 at bin 2 and its neighbours are below DBL_EPSILON
+     * of the coefficient at bin 0. No coefficient of the second spectrum is
+     * above 0, and its peak is the 0 at bin 2. */
+    const double beside_a_large_one[5] = {1.0, 0.0, 1e-20, 5e-21, 0.0};
+    const double none_above_zero[5] = {-1.0, -3.0, 0.0, -2.0, -1.0};
+    const double argv[2] = {10.0, 0.0};
+    double result[10];
+
+    ASSERT_EQ(xtract_peak_spectrum(NULL, beside_a_large_one, 5, argv, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[5 + 2], 20.0);
+    ASSERT_GT(result[2], 1e-20);
+    ASSERT_EQ(xtract_peak_spectrum(NULL, none_above_zero, 5, argv, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[5 + 2], 20.0);
+    CHECK_REL(result[2], 0.025, EPSILON);
 }
 
 UTEST(vector, peak_spectrum_reports_only_strict_interior_local_maxima)

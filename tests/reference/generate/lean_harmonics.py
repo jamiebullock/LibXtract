@@ -17,8 +17,11 @@ as a prefix and a cycle that follows it a number of times, and the results
 are those of the doubles nearest its values, which is what the library is
 given: the theorems state each double as a fraction. A theorem says of each
 expected value of a record that it is the value of the feature's definition
-at its place, or within half a unit in its last place of it. This script only
-proposes the values; run `lake build` in spec to have them checked.
+at its place, or within half a unit in its last place of it. The elements
+that the harmonics take and their amplitudes are fractions. The frequency
+that a local maximum stands for has logarithms, and the script repeats the
+arithmetic by which the kernel places it between two fractions. This script
+only proposes the values; run `lake build` in spec to have them checked.
 
 The feature has a record at each spectrum that lean_series.py writes: the
 record that varies nothing, at 512 bins, one at 2048 bins, one at each
@@ -27,7 +30,8 @@ one at a single bin. Those at 512 and 2048 bins take a fundamental of 440,
 which gives each harmonic several bins, and the default threshold.
 
 The first spectrum of this script has eight elements 100 apart and a
-fundamental of 200, on which the library's arithmetic is exact. Every other
+fundamental of 200, on which the library's comparisons and its arithmetic of
+the amplitudes are exact. Every other
 element is half way between two harmonics. Its first harmonic takes a local
 maximum, its second the element nearest it, and its third an element of no
 amplitude. Its fourth does not lie among the elements. The second spectrum
@@ -40,12 +44,42 @@ has seven elements and states each limit of a harmonic: at a threshold of
 0.5, its first harmonic takes a local maximum that is 0.5 of the fundamental
 from it, and its last has two elements equally near, of which the lower is
 half the distance to the next from it.
+
+A tolerance is the most that the library's own operations can move a result:
+the amplitude of a local maximum by the rounding of each operation, and its
+frequency by the logarithms, their differences, the quotient, its product
+with the distance to the next element and the sum with the frequency of the
+element, each carried with its bound. The library takes the logarithm from
+the mathematics library, which the C standard gives no accuracy for. A call
+is taken as within two units in the last place of the logarithm of its
+argument, which is above the largest known errors of `log` on the platforms
+the tests run on in Gladman, Innocente, Mather, Ozaki and Zimmermann,
+"Accuracy of Mathematical Functions in Single, Double, Double Extended, and
+Quadruple Precision" (hal-03141101, table 3): 0.520 units for GNU libc,
+0.508 for Apple's library and 0.577 for Microsoft's. Those are the largest
+errors a search found and no library promises a bound, so the figure is an
+assumption that the tests on the three platforms check.
 """
 
 import math
 from fractions import Fraction
 
-from certificates import EMPTY_FREQUENCY, ROUNDING, UNLIMITED, Carried, Certificates, cast
+from certificates import (
+    DECIDE,
+    EMPTY_FREQUENCY,
+    LEAST_SHARE,
+    ROUNDING,
+    UNLIMITED,
+    Bounds,
+    Carried,
+    Certificates,
+    cast,
+    lean,
+    log_offset_as_the_library,
+    log_offset_bounds_of,
+    stated,
+    stated_between,
+)
 from lean_series import FLAT_SPECTRUM, LARGE_SPECTRUM, ONE_BIN, SPECTRUM, SPECTRUM_DOWN, SPECTRUM_UP
 from lean_series import SERIES as SHARED
 
@@ -79,14 +113,23 @@ VARIATIONS = {
 }
 
 
+LOG = (
+    "a call of log is taken as within two units in the last place of the logarithm, which is 4 roundings (an "
+    "assumption: the largest known errors of log in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, "
+    "hal-03141101, are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's, and no "
+    "library promises a bound)"
+)
+
+
 def nearest_whole(ratio):
     """The whole number nearest the ratio, the higher of two equally near."""
     return math.floor(Fraction(ratio) + Fraction(1, 2))
 
 
 class Spectrum:
-    """The choices and the values of the harmonic spectrum, by the library's
-    operations in its order on numbers of the type of the amplitudes."""
+    """The choices and the amplitudes of the harmonic spectrum, by the
+    library's operations in its order on numbers of the type of the
+    amplitudes."""
 
     def __init__(self, amplitudes, frequencies, half, quarter, maxima=None):
         """`maxima` gives the indices of the local maxima for numbers that
@@ -117,14 +160,6 @@ class Spectrum:
         if not self.is_maximum(n):
             return a[n]
         return a[n] - self.quarter * (a[n - 1] - a[n + 1]) * self.offset(n)
-
-    def frequency(self, n, negative):
-        """The frequency the element stands for, where `negative` says
-        whether the offset of its vertex is below zero."""
-        f = self.frequencies
-        if not self.is_maximum(n):
-            return f[n]
-        return f[n] + self.offset(n) * (f[n] - f[n - 1] if negative else f[n + 1] - f[n])
 
     def chosen(self, fundamental, threshold):
         """The element that each harmonic takes, and every pair of values
@@ -165,12 +200,25 @@ def data(series):
     return f"({series}.map (↑) : List ℝ)"
 
 
+def towards_bounds(offset, below, above):
+    """`towardsBounds` of spec/XtractSpec/Harmonics.lean: two fractions
+    that an offset times the distance on its side is between, where the
+    offset is between the two given."""
+    if offset[1] < 0:
+        return Bounds.mul(offset, Bounds.exactly(below))
+    if offset[0] >= 0:
+        return Bounds.mul(offset, Bounds.exactly(above))
+    lower = Bounds.mul((offset[0], Fraction(0)), Bounds.exactly(below))
+    upper = Bounds.mul((Fraction(0), offset[1]), Bounds.exactly(above))
+    return (min(lower[0], upper[0]), max(lower[1], upper[1]))
+
+
 def harmonics(out, series, xs, fundamental, threshold, name=None):
     """Adds the record of the harmonic spectrum of the spectrum. Returns the
     harmonic number of the last element, the elements that the harmonics
     take, those of them that are local maxima, the count of the times that
-    two local maxima are compared, and whether the library's arithmetic is
-    exact."""
+    two local maxima are compared, and whether the library's comparisons
+    and its arithmetic of the amplitudes are exact."""
     half = len(xs) // 2
     fundamental, threshold = Fraction(fundamental), Fraction(threshold)
     in_fractions = Spectrum(xs[:half], xs[half:], Fraction(1, 2), Fraction(1, 4))
@@ -196,21 +244,38 @@ def harmonics(out, series, xs, fundamental, threshold, name=None):
         Fraction(1, 4),
         in_fractions.maxima,
     )
+    a, f = xs[:half], xs[half:]
+    largest = max([Fraction(0)] + a)
+    lowest = LEAST_SHARE * largest
     amplitudes = [Fraction(0)] * half
-    frequencies = [EMPTY_FREQUENCY] * half
-    bounds = [Fraction(0)]
+    frequencies = [Bounds.exactly(EMPTY_FREQUENCY)] * half
+    of_amplitudes, of_frequencies = [Fraction(0)], [Fraction(0)]
     for n in elements:
-        negative = in_fractions.is_maximum(n) and in_fractions.offset(n) < 0
-        amplitude = in_fractions.amplitude(n)
-        amplitudes[n] = amplitude
-        frequencies[n] = in_fractions.frequency(n, negative)
-        if in_fractions.is_maximum(n):
-            values = (carried.amplitude(n), carried.frequency(n, negative))
-            assert (values[0].exact, values[1].exact) == (amplitude, frequencies[n])
-            bounds += [value.bound for value in values]
+        amplitudes[n] = in_fractions.amplitude(n)
+        frequencies[n] = Bounds.exactly(f[n])
+        if not in_fractions.is_maximum(n):
+            continue
+        value = carried.amplitude(n)
+        assert value.exact == amplitudes[n]
+        of_amplitudes.append(value.bound)
+        # The two fractions of the kernel, as `Element.standsBounds` of Harmonics.lean has them
+        offset = log_offset_bounds_of(max(a[n - 1], lowest), max(a[n], lowest), max(a[n + 1], lowest))
+        frequencies[n] = Bounds.add(Bounds.exactly(f[n]), towards_bounds(offset, f[n] - f[n - 1], f[n + 1] - f[n]))
+        library = log_offset_as_the_library(a[n - 1], a[n], a[n + 1], largest)
+        # The library takes the side of the vertex by the sign of its offset, which is 0 or clear of 0
+        if offset == Bounds.exactly(0):
+            assert library.exact == 0 and library.bound == 0
+        else:
+            assert offset[0] * offset[1] > 0 and abs(library.exact) > library.bound
+        spacing = Carried(f[n]) - Carried(f[n - 1]) if library.exact < 0 else Carried(f[n + 1]) - Carried(f[n])
+        value = Carried(f[n]) + library * spacing
+        middle = sum(frequencies[n]) / 2
+        assert abs(value.exact - middle) < Fraction(1, 10**20) * middle
+        of_frequencies.append(value.bound + Fraction(1, 10**20) * middle)
     maxima = [n for n in elements if in_fractions.is_maximum(n)]
-    largest = max(abs(value) for value in amplitudes + frequencies)
-    roundings = math.ceil(max(bounds) / (ROUNDING * largest))
+    expected = [a + b for a, b in zip(stated(amplitudes), stated_between(frequencies))]
+    greatest = max(abs(value) for value in expected[0])
+    roundings = math.ceil(max(of_amplitudes + of_frequencies) / (ROUNDING * greatest))
     if compares_exactly:
         chooses = "every value that the library compares is the exact one, and "
     else:
@@ -225,23 +290,24 @@ def harmonics(out, series, xs, fundamental, threshold, name=None):
     else:
         moved = (
             "the rounding of each of its operations on a local maximum, carried through its expressions from the "
-            f"exact values, moves a result by at most {roundings} times the rounding of the largest result"
+            f"exact values, moves a result by at most {roundings} times the rounding of the largest result; {LOG}"
         )
-    shared = series in SHARED
-    out.vector(
+    out.each(
         "harmonic_spectrum",
         series,
         f"harmonicSpectrum {data(series)} {cast(fundamental)} {cast(threshold)}",
-        # The definition takes each element by its index, which the walk of a long spectrum does not
-        "harmonicSpectrum_cast_walked _ _ _ (by decide +kernel)" if shared else "harmonicSpectrum_cast _ _ _",
-        amplitudes + frequencies,
+        f"eachWithin_of_between\n    (harmonicSpectrum_between _ _ _ {DECIDE} (largest := ({lean(largest)} : ℚ)) "
+        f"{DECIDE} {DECIDE})\n    {DECIDE}",
+        expected,
         roundings,
         chooses + moved,
         {"fundamental": float(fundamental), "threshold": float(threshold)},
         name,
+        False,
+        False,
         limit=UNLIMITED if half > 512 else "",
     )
-    return numbers[-1], elements, maxima, in_fractions.contests, compares_exactly and roundings == 0
+    return numbers[-1], elements, maxima, in_fractions.contests, compares_exactly and max(of_amplitudes) == 0
 
 
 def main():

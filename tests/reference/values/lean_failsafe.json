@@ -15,11 +15,11 @@
       },
       "varies": "nothing",
       "expected": [
-        641.0990527102714
+        624.6431596298386
       ],
       "tolerance": {
-        "relative": 2.89e-14,
-        "reason": "260 roundings, each within 2^-53 relatively: at most 259 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the spectrum, the magnitudes, the comparisons that find the peaks and the vertex of each, after the comparisons of f0, which finds no period, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises a bound); and the expected value"
+        "relative": 6.37e-14,
+        "reason": "573 roundings, each within 2^-53 relatively: at most 572 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the spectrum, the magnitudes, the comparisons that find the peaks and the vertex of each through the logarithms, after the comparisons of f0, which finds no period, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises a bound); each call of log in a vertex is taken as within two units in the last place of the logarithm as well (an assumption: the largest known errors of log in the same table are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's); and the expected value"
       },
       "call": "theorem XtractSpec.Records.failsafe_f0_wave_256_plus_2"
     },
@@ -31,11 +31,11 @@
       },
       "varies": "sign",
       "expected": [
-        168.10045900300815
+        165.07625362166817
       ],
       "tolerance": {
-        "relative": 3.56e-15,
-        "reason": "32 roundings, each within 2^-53 relatively: at most 31 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the spectrum, the magnitudes, the comparisons that find the peaks and the vertex of each, after the comparisons of f0, which finds no period, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises a bound); and the expected value"
+        "relative": 1.57e-14,
+        "reason": "141 roundings, each within 2^-53 relatively: at most 140 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the spectrum, the magnitudes, the comparisons that find the peaks and the vertex of each through the logarithms, after the comparisons of f0, which finds no period, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises a bound); each call of log in a vertex is taken as within two units in the last place of the logarithm as well (an assumption: the largest known errors of log in the same table are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's); and the expected value"
       },
       "call": "theorem XtractSpec.Records.failsafe_f0_wave_256"
     },
@@ -47,11 +47,11 @@
       },
       "varies": "count_small",
       "expected": [
-        245.00456469120894
+        241.40646758893539
       ],
       "tolerance": {
-        "relative": 2.11e-15,
-        "reason": "19 roundings, each within 2^-53 relatively: at most 18 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the spectrum, the magnitudes, the comparisons that find the peaks and the vertex of each, after the comparisons of f0, which finds no period, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises a bound); and the expected value"
+        "relative": 7.78e-15,
+        "reason": "70 roundings, each within 2^-53 relatively: at most 69 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the spectrum, the magnitudes, the comparisons that find the peaks and the vertex of each through the logarithms, after the comparisons of f0, which finds no period, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises a bound); each call of log in a vertex is taken as within two units in the last place of the logarithm as well (an assumption: the largest known errors of log in the same table are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's); and the expected value"
       },
       "call": "theorem XtractSpec.Records.failsafe_f0_thirty_two_hundredths_of_period_24_6"
     },
@@ -79,11 +79,11 @@
       },
       "varies": "count_large",
       "expected": [
-        41.98850056438415
+        41.205189175341495
       ],
       "tolerance": {
-        "relative": 4.89e-15,
-        "reason": "44 roundings, each within 2^-53 relatively: at most 43 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the spectrum, the magnitudes, the comparisons that find the peaks and the vertex of each, after the comparisons of f0, which finds no period, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises a bound); and the expected value"
+        "relative": 2.17e-14,
+        "reason": "195 roundings, each within 2^-53 relatively: at most 194 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the spectrum, the magnitudes, the comparisons that find the peaks and the vertex of each through the logarithms, after the comparisons of f0, which finds no period, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises a bound); each call of log in a vertex is taken as within two units in the last place of the logarithm as well (an assumption: the largest known errors of log in the same table are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's); and the expected value"
       },
       "call": "theorem XtractSpec.Records.failsafe_f0_wave_1024"
     },
@@ -95,11 +95,11 @@
       },
       "varies": "level_up",
       "expected": [
-        641.0990527102714
+        624.6431596298386
       ],
       "tolerance": {
-        "relative": 2.89e-14,
-        "reason": "260 roundings, each within 2^-53 relatively: at most 259 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the spectrum, the magnitudes, the comparisons that find the peaks and the vertex of each, after the comparisons of f0, which finds no period, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises a bound); and the expected value"
+        "relative": 6.46e-14,
+        "reason": "581 roundings, each within 2^-53 relatively: at most 580 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the spectrum, the magnitudes, the comparisons that find the peaks and the vertex of each through the logarithms, after the comparisons of f0, which finds no period, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises a bound); each call of log in a vertex is taken as within two units in the last place of the logarithm as well (an assumption: the largest known errors of log in the same table are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's); and the expected value"
       },
       "call": "theorem XtractSpec.Records.failsafe_f0_wave_256_plus_2_times_65536"
     },
@@ -111,11 +111,11 @@
       },
       "varies": "level_down",
       "expected": [
-        641.0990527102714
+        624.6431596298386
       ],
       "tolerance": {
-        "relative": 2.89e-14,
-        "reason": "260 roundings, each within 2^-53 relatively: at most 259 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the spectrum, the magnitudes, the comparisons that find the peaks and the vertex of each, after the comparisons of f0, which finds no period, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises a bound); and the expected value"
+        "relative": 6.58e-14,
+        "reason": "592 roundings, each within 2^-53 relatively: at most 591 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the spectrum, the magnitudes, the comparisons that find the peaks and the vertex of each through the logarithms, after the comparisons of f0, which finds no period, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises a bound); each call of log in a vertex is taken as within two units in the last place of the logarithm as well (an assumption: the largest known errors of log in the same table are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's); and the expected value"
       },
       "call": "theorem XtractSpec.Records.failsafe_f0_wave_256_plus_2_over_65536"
     },
@@ -127,11 +127,11 @@
       },
       "varies": "threshold",
       "expected": [
-        15019.0387546357
+        14984.329488553496
       ],
       "tolerance": {
-        "relative": 2.45e-15,
-        "reason": "22 roundings, each within 2^-53 relatively: at most 21 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the spectrum, the magnitudes, the comparisons that find the peaks and the vertex of each, after the comparisons of f0, which finds no period, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises a bound); and the expected value"
+        "relative": 6.22e-15,
+        "reason": "56 roundings, each within 2^-53 relatively: at most 55 times the rounding of the largest value: the most that the library's operations can move a value, which tests/reference/generate/transform_bound.cpp carries through them, the spectrum, the magnitudes, the comparisons that find the peaks and the vertex of each through the logarithms, after the comparisons of f0, which finds no period, by Ooura's file compiled on a type that carries each value with a bound, with the tables of a context made for 1024 values; each call of cos, sin and atan that makes the tables or the window is taken as within two units in the last place of its value (an assumption: the largest known errors of the three in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises a bound); each call of log in a vertex is taken as within two units in the last place of the logarithm as well (an assumption: the largest known errors of log in the same table are 0.520 units for GNU libc, 0.508 for Apple's library and 0.577 for Microsoft's); and the expected value"
       },
       "call": "theorem XtractSpec.Records.failsafe_f0_thirty_two_hundredths_with_a_peak_at_a_tenth_of_the_largest"
     }
