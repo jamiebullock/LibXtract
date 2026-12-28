@@ -36,7 +36,7 @@ xtract_variance()
 \f[ s^2 = \frac{1}{N-1} \sum_{n=0}^{N-1} (x_n - \bar{x})^2, \quad \bar{x} = \frac{1}{N} \sum_{n=0}^{N-1} x_n \f]
 
 Sources:
-- Origin: Gauss (1823). "Theoria combinationis observationum erroribus minimis obnoxiae". Commentationes societatis regiae scientiarum Gottingensis recentiores 5, reprinted in Werke 4, Koenigliche Gesellschaft der Wissenschaften, Goettingen (1873), pars posterior, article 38, page 49 of Werke 4. <a href="https://archive.org/details/bub_gb_0orB040cRWcC">https://archive.org/details/bub\_gb\_0orB040cRWcC</a>
+- Origin: Gauss (1823). "Theoria combinationis observationum erroribus minimis obnoxiae". Commentationes societatis regiae scientiarum Gottingensis recentiores 5, reprinted in Werke 4, Koenigliche Gesellschaft der Wissenschaften, Goettingen (1873), pars posterior, article 38, page 49 of Werke 4, there with the number of unknowns in place of 1. <a href="https://archive.org/details/bub_gb_0orB040cRWcC">https://archive.org/details/bub\_gb\_0orB040cRWcC</a>
 
 Validation level 3, certified.
 
@@ -447,7 +447,7 @@ xtract_wavelet_f0()
 \f[ f_0 = \frac{f_s}{2^{l-1} \bar{d}_{l-1}}, \quad l = \text{the first level from 2 at which } |\bar{d}_{l-1} - 2 \bar{d}_l| \le \delta_l, \quad a_l(n) = \frac{a_{l-1}(2n) + a_{l-1}(2n+1)}{2}, \; a_0 = x, \quad \delta_l = \max\left(\left\lfloor \frac{f_s}{3000 \cdot 2^l} \right\rfloor, 1\right), \quad \bar{d}_l = \text{the mean of the distances between extrema of } a_l \text{ within } \delta_l \text{ of their mode}, \; l = 1, \dots, 5; \text{ no result when there is no such level} \f]
 
 Sources:
-- Origin: Larson and Maddox (2005). "Real-time time-domain pitch tracking using wavelets". Report, NSF Research Experiences for Undergraduates, Department of Physics, University of Illinois at Urbana-Champaign, section II, equations 2 and 3, table I and appendix A. <a href="https://courses.physics.illinois.edu/phys406/sp2017/NSF_REU_Reports/2005_reu/Real-Time_Time-Domain_Pitch_Tracking_Using_Wavelets.pdf">https://courses.physics.illinois.edu/phys406/sp2017/NSF\_REU\_Reports/2005\_reu/Real-Time\_Time-Domain\_Pitch\_Tracking\_Using\_Wavelets.pdf</a>
+- Origin: Larson and Maddox (2005). "Real-time time-domain pitch tracking using wavelets". Report, NSF Research Experiences for Undergraduates, Department of Physics, University of Illinois at Urbana-Champaign, section II, equations 2 and 3, table I and appendix A, without the period found in the window before. <a href="https://courses.physics.illinois.edu/phys406/sp2017/NSF_REU_Reports/2005_reu/Real-Time_Time-Domain_Pitch_Tracking_Using_Wavelets.pdf">https://courses.physics.illinois.edu/phys406/sp2017/NSF\_REU\_Reports/2005\_reu/Real-Time\_Time-Domain\_Pitch\_Tracking\_Using\_Wavelets.pdf</a>
 
 Validation level 1, compared.
 
@@ -458,7 +458,7 @@ xtract_mcleod_f0()
 \f[ f_0 = \frac{f_s}{\tau^* + \delta}, \quad \delta = \frac{n_{\tau^*-1} - n_{\tau^*+1}}{2 d_{\tau^*}}, \quad \delta = 0 \text{ when } d_{\tau^*} = 0, \quad \tau^* = \text{the first key maximum with } h(\tau^*) \ge 0.8 \max_{\text{key}} h, \quad h(\tau) = \min\left(n_\tau - \frac{(n_{\tau-1} - n_{\tau+1})^2}{8 d_\tau}, 1\right), \quad d_\tau = n_{\tau-1} - 2 n_\tau + n_{\tau+1}, \quad h(\tau) = n_\tau \text{ when } d_\tau = 0, \quad n_\tau = \frac{2 r_\tau}{m_\tau} \text{ when } m_\tau > 0 \text{ and } |r_\tau| > 4 N \epsilon \sum_{j=0}^{N-1} x_j^2, \text{ and } 0 \text{ otherwise}, \quad r_\tau = \sum_{j=0}^{N-1-\tau} x_j x_{j+\tau}, \quad m_\tau = \sum_{j=0}^{N-1-\tau} (x_j^2 + x_{j+\tau}^2), \quad \epsilon = 2^{-52}; \text{ with } L = \min(\lfloor N/2 \rfloor + 1, N - 1), \text{ a run is the lags } s, \dots, e \text{ with } 1 \le s \le e \le L - 1, \; n_\tau > 0 \text{ at each}, \; n_{s-1} \le 0, \text{ and } e = L - 1 \text{ or } n_{e+1} \le 0; \text{ the key maximum of a run is its first lag at which } n_\tau \text{ is largest}, \text{ and a run has none when that lag is } L - 1 \text{ and } n_L > n_{L-1}; \text{ no result when there is no key maximum or when } \max_{\text{key}} h < 0.01 \f]
 
 Sources:
-- Origin: McLeod and Wyvill (2005). "A smarter way to find pitch". Proceedings of the International Computer Music Conference, Barcelona, sections 5 and 6
+- Origin: McLeod and Wyvill (2005). "A smarter way to find pitch". Proceedings of the International Computer Music Conference, Barcelona, equations 2, 6 and 9 and sections 5 and 6
 
 Validation level 3, certified.
 
@@ -668,7 +668,7 @@ xtract_lpcc()
 \f[ c_n = -a_n - \frac{1}{n} \sum_{k=\max(1, n-p)}^{n-1} k \, c_k \, a_{n-k}, \quad n = 1, \dots, Q, \quad a_n = 0 \text{ for } n > p \f]
 
 Sources:
-- Origin: Atal (1974). "Effectiveness of linear prediction characteristics of the speech wave for automatic speaker identification and verification". Journal of the Acoustical Society of America 55(6), equation 15, in the opposite sign. <a href="https://doi.org/10.1121/1.1914702">doi:10.1121/1.1914702</a>
+- Origin: Atal (1974). "Effectiveness of linear prediction characteristics of the speech wave for automatic speaker identification and verification". Journal of the Acoustical Society of America 55(6), equation 15, with predictor coefficients of the opposite sign. <a href="https://doi.org/10.1121/1.1914702">doi:10.1121/1.1914702</a>
 
 Validation level 3, certified.
 
@@ -753,7 +753,7 @@ xtract_spectral_subband_centroids()
 Stated for the filterbank that xtract_init_mel_filterbank() builds (\ref object_init_mel_filterbank).
 
 Sources:
-- Origin: Paliwal (1997). "Spectral subband centroids as features for speech recognition". Proceedings of the IEEE Workshop on Automatic Speech Recognition and Understanding, equation 1. <a href="https://doi.org/10.1109/ASRU.1997.658996">doi:10.1109/ASRU.1997.658996</a>
+- Origin: Paliwal (1997). "Spectral subband centroids as features for speech recognition". Proceedings of the IEEE Workshop on Automatic Speech Recognition and Understanding, equation 1, there of the power spectrum raised to a power. <a href="https://doi.org/10.1109/ASRU.1997.658996">doi:10.1109/ASRU.1997.658996</a>
 
 Validation level 3, certified.
 
@@ -1007,7 +1007,7 @@ xtract_periodicity()
 \f[ P = \max_{\tau \text{ a key maximum}} h(\tau), \quad h(\tau) = \min\left(n_\tau - \frac{(n_{\tau-1} - n_{\tau+1})^2}{8 d_\tau}, 1\right), \quad d_\tau = n_{\tau-1} - 2 n_\tau + n_{\tau+1}, \quad h(\tau) = n_\tau \text{ when } d_\tau = 0, \quad n_\tau = \frac{2 r_\tau}{m_\tau} \text{ when } m_\tau > 0 \text{ and } |r_\tau| > 4 N \epsilon \sum_{j=0}^{N-1} x_j^2, \text{ and } 0 \text{ otherwise}, \quad r_\tau = \sum_{j=0}^{N-1-\tau} x_j x_{j+\tau}, \quad m_\tau = \sum_{j=0}^{N-1-\tau} (x_j^2 + x_{j+\tau}^2), \quad \epsilon = 2^{-52}; \text{ with } L = \min(\lfloor N/2 \rfloor + 1, N - 1), \text{ a run is the lags } s, \dots, e \text{ with } 1 \le s \le e \le L - 1, \; n_\tau > 0 \text{ at each}, \; n_{s-1} \le 0, \text{ and } e = L - 1 \text{ or } n_{e+1} \le 0; \text{ the key maximum of a run is its first lag at which } n_\tau \text{ is largest}, \text{ and a run has none when that lag is } L - 1 \text{ and } n_L > n_{L-1}; \text{ no result when there is no key maximum} \f]
 
 Sources:
-- Origin: McLeod and Wyvill (2005). "A smarter way to find pitch". Proceedings of the International Computer Music Conference, Barcelona, section 5
+- Origin: McLeod and Wyvill (2005). "A smarter way to find pitch". Proceedings of the International Computer Music Conference, Barcelona, equations 2, 6 and 9 and section 5
 
 Validation level 3, certified.
 
@@ -1018,7 +1018,7 @@ xtract_signal_confidence()
 \f[ c = h(\tau^*), \quad \tau^* = \text{the first key maximum with } h(\tau^*) \ge 0.8 \max_{\text{key}} h, \quad h(\tau) = \min\left(n_\tau - \frac{(n_{\tau-1} - n_{\tau+1})^2}{8 d_\tau}, 1\right), \quad d_\tau = n_{\tau-1} - 2 n_\tau + n_{\tau+1}, \quad h(\tau) = n_\tau \text{ when } d_\tau = 0, \quad n_\tau = \frac{2 r_\tau}{m_\tau} \text{ when } m_\tau > 0 \text{ and } |r_\tau| > 4 N \epsilon \sum_{j=0}^{N-1} x_j^2, \text{ and } 0 \text{ otherwise}, \quad r_\tau = \sum_{j=0}^{N-1-\tau} x_j x_{j+\tau}, \quad m_\tau = \sum_{j=0}^{N-1-\tau} (x_j^2 + x_{j+\tau}^2), \quad \epsilon = 2^{-52}; \text{ with } L = \min(\lfloor N/2 \rfloor + 1, N - 1), \text{ a run is the lags } s, \dots, e \text{ with } 1 \le s \le e \le L - 1, \; n_\tau > 0 \text{ at each}, \; n_{s-1} \le 0, \text{ and } e = L - 1 \text{ or } n_{e+1} \le 0; \text{ the key maximum of a run is its first lag at which } n_\tau \text{ is largest}, \text{ and a run has none when that lag is } L - 1 \text{ and } n_L > n_{L-1}; \text{ no result when there is no key maximum or when } \max_{\text{key}} h < 0.01 \f]
 
 Sources:
-- Origin: McLeod and Wyvill (2005). "A smarter way to find pitch". Proceedings of the International Computer Music Conference, Barcelona, section 7
+- Origin: McLeod and Wyvill (2005). "A smarter way to find pitch". Proceedings of the International Computer Music Conference, Barcelona, equations 2, 6 and 9 and sections 5 and 7
 
 Validation level 3, certified.
 

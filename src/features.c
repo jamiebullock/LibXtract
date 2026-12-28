@@ -671,7 +671,7 @@ static const xtract_quantity_t *const accepted_filterbank_energies[] = {&quantit
 
 static const char *const authors_variance_0[] = {"Gauss"};
 static const xtract_source_t sources_variance[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_variance_0, 1823, "Theoria combinationis observationum erroribus minimis obnoxiae", "Commentationes societatis regiae scientiarum Gottingensis recentiores 5, reprinted in Werke 4, Koenigliche Gesellschaft der Wissenschaften, Goettingen (1873)", "pars posterior, article 38, page 49 of Werke 4", "https://archive.org/details/bub_gb_0orB040cRWcC"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_variance_0, 1823, "Theoria combinationis observationum erroribus minimis obnoxiae", "Commentationes societatis regiae scientiarum Gottingensis recentiores 5, reprinted in Werke 4, Koenigliche Gesellschaft der Wissenschaften, Goettingen (1873)", "pars posterior, article 38, page 49 of Werke 4, there with the number of unknowns in place of 1", "https://archive.org/details/bub_gb_0orB040cRWcC"},
 };
 static const char *const authors_standard_deviation_0[] = {"Gauss"};
 static const xtract_source_t sources_standard_deviation[] = {
@@ -903,7 +903,7 @@ static const xtract_argument_descriptor_t arguments_failsafe_f0[] = {
 
 static const char *const authors_wavelet_f0_0[] = {"Larson", "Maddox"};
 static const xtract_source_t sources_wavelet_f0[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_wavelet_f0_0, 2005, "Real-time time-domain pitch tracking using wavelets", "Report, NSF Research Experiences for Undergraduates, Department of Physics, University of Illinois at Urbana-Champaign", "section II, equations 2 and 3, table I and appendix A", "https://courses.physics.illinois.edu/phys406/sp2017/NSF_REU_Reports/2005_reu/Real-Time_Time-Domain_Pitch_Tracking_Using_Wavelets.pdf"},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_wavelet_f0_0, 2005, "Real-time time-domain pitch tracking using wavelets", "Report, NSF Research Experiences for Undergraduates, Department of Physics, University of Illinois at Urbana-Champaign", "section II, equations 2 and 3, table I and appendix A, without the period found in the window before", "https://courses.physics.illinois.edu/phys406/sp2017/NSF_REU_Reports/2005_reu/Real-Time_Time-Domain_Pitch_Tracking_Using_Wavelets.pdf"},
 };
 static const xtract_argument_descriptor_t arguments_wavelet_f0[] = {
     {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
@@ -911,7 +911,7 @@ static const xtract_argument_descriptor_t arguments_wavelet_f0[] = {
 
 static const char *const authors_mcleod_f0_0[] = {"McLeod", "Wyvill"};
 static const xtract_source_t sources_mcleod_f0[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_mcleod_f0_0, 2005, "A smarter way to find pitch", "Proceedings of the International Computer Music Conference, Barcelona", "sections 5 and 6", NULL},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_mcleod_f0_0, 2005, "A smarter way to find pitch", "Proceedings of the International Computer Music Conference, Barcelona", "equations 2, 6 and 9 and sections 5 and 6", NULL},
 };
 static const xtract_argument_descriptor_t arguments_mcleod_f0[] = {
     {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
@@ -1036,7 +1036,7 @@ static const xtract_source_t sources_lpc[] = {
 };
 static const char *const authors_lpcc_0[] = {"Atal"};
 static const xtract_source_t sources_lpcc[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_lpcc_0, 1974, "Effectiveness of linear prediction characteristics of the speech wave for automatic speaker identification and verification", "Journal of the Acoustical Society of America 55(6)", "equation 15, in the opposite sign", "doi:10.1121/1.1914702"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_lpcc_0, 1974, "Effectiveness of linear prediction characteristics of the speech wave for automatic speaker identification and verification", "Journal of the Acoustical Society of America 55(6)", "equation 15, with predictor coefficients of the opposite sign", "doi:10.1121/1.1914702"},
 };
 static const xtract_argument_descriptor_t arguments_lpcc[] = {
     {.name = "order", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .default_value = 12, .is_whole = XTRACT_TRUE},
@@ -1089,7 +1089,7 @@ static const xtract_argument_descriptor_t arguments_filterbank_entropies[] = {
 
 static const char *const authors_spectral_subband_centroids_0[] = {"Paliwal"};
 static const xtract_source_t sources_spectral_subband_centroids[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_spectral_subband_centroids_0, 1997, "Spectral subband centroids as features for speech recognition", "Proceedings of the IEEE Workshop on Automatic Speech Recognition and Understanding", "equation 1", "doi:10.1109/ASRU.1997.658996"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_spectral_subband_centroids_0, 1997, "Spectral subband centroids as features for speech recognition", "Proceedings of the IEEE Workshop on Automatic Speech Recognition and Understanding", "equation 1, there of the power spectrum raised to a power", "doi:10.1109/ASRU.1997.658996"},
 };
 static const xtract_argument_descriptor_t arguments_spectral_subband_centroids[] = {
     {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 1, .builders = built_by_init_mel_filterbank},
@@ -1236,11 +1236,11 @@ static const xtract_argument_descriptor_t arguments_approximate_entropy[] = {
 
 static const char *const authors_periodicity_0[] = {"McLeod", "Wyvill"};
 static const xtract_source_t sources_periodicity[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_periodicity_0, 2005, "A smarter way to find pitch", "Proceedings of the International Computer Music Conference, Barcelona", "section 5", NULL},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_periodicity_0, 2005, "A smarter way to find pitch", "Proceedings of the International Computer Music Conference, Barcelona", "equations 2, 6 and 9 and section 5", NULL},
 };
 static const char *const authors_signal_confidence_0[] = {"McLeod", "Wyvill"};
 static const xtract_source_t sources_signal_confidence[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_signal_confidence_0, 2005, "A smarter way to find pitch", "Proceedings of the International Computer Music Conference, Barcelona", "section 7", NULL},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_signal_confidence_0, 2005, "A smarter way to find pitch", "Proceedings of the International Computer Music Conference, Barcelona", "equations 2, 6 and 9 and sections 5 and 7", NULL},
 };
 static const char *const authors_decay_rate_0[] = {"Martin", "Kim"};
 static const char *const authors_decay_rate_1[] = {"Peeters"};
