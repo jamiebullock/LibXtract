@@ -140,7 +140,7 @@ public class test {
 
         if (applied != xtract_return_codes_.XTRACT_SUCCESS.swigValue()
                 || shorter != xtract_return_codes_.XTRACT_BAD_STATE.swigValue()
-                || !(Math.abs(windowed.getitem(1) - 0.75) <= 1e-12)) {
+                || !(Math.abs(windowed.getitem(1) - 0.5) <= 1e-12)) {
             System.exit(1);
         }
 

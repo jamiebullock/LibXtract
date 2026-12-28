@@ -532,7 +532,7 @@ extern "C"
 
     /** \brief Make a window of a given type and return a pointer to it
      *
-     * Every window is symmetric: element n of N is the window's value at n / (N - 1) of its length. The page \ref definitions gives the formula and the sources of each type. The Gauss window has an alpha of 2.5, a standard deviation of 0.4 of half its length, and the Kaiser window an alpha of 3, as Harris (1978) defines the alpha of each
+     * Every window is periodic: element n of N is the window's value at n / N of its length, and the N values are one period of it. The page \ref definitions gives the formula and the sources of each type. The Gauss window has an alpha of 2.5, a standard deviation of 0.4 of half its length, and the Kaiser window an alpha of 3, as Harris (1978) defines the alpha of each
      *
      * \param N: the size of the window, from 2 to XTRACT_MAX_LENGTH
      * \param type: the type of the window as given in the enumeration xtract_window_types_
@@ -550,7 +550,7 @@ extern "C"
     /** \brief Get the values of a window
      *
      * \param *window: a pointer to a window as allocated by xtract_init_window()
-     * \return a pointer to the N values of the window, element n being its value at n / (N - 1) of its length, valid until the window is freed
+     * \return a pointer to the N values of the window, element n being its value at n / N of its length, valid until the window is freed
      */
     const double *xtract_window_values(const xtract_window *window);
 

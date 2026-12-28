@@ -53,12 +53,12 @@ def entropy_tolerance(values, result):
 
 def window(name, length):
     if name == "gaussian":
-        return signal.windows.gaussian(length, std=0.4 * (length - 1) / 2, sym=True), \
-            f"scipy.signal.windows.gaussian({length}, std=0.4 * ({length} - 1) / 2, sym=True)"
+        return signal.windows.gaussian(length, std=0.4 * length / 2, sym=False), \
+            f"scipy.signal.windows.gaussian({length}, std=0.4 * {length} / 2, sym=False)"
     if name == "kaiser":
-        return signal.windows.kaiser(length, beta=3 * np.pi, sym=True), \
-            f"scipy.signal.windows.kaiser({length}, beta=3 * np.pi, sym=True)"
-    return getattr(signal.windows, name)(length, sym=True), f"scipy.signal.windows.{name}({length}, sym=True)"
+        return signal.windows.kaiser(length, beta=3 * np.pi, sym=False), \
+            f"scipy.signal.windows.kaiser({length}, beta=3 * np.pi, sym=False)"
+    return getattr(signal.windows, name)(length, sym=False), f"scipy.signal.windows.{name}({length}, sym=False)"
 
 
 def coherence(x, length):
@@ -113,11 +113,13 @@ def main():
                                        "digits", OFFSET_CAUSE),
                 arguments={"segment_length": length})
 
-    length = len(tools.series(stored.ONES))
     for kind, name in WINDOWS:
+        # SciPy's periodic triangle is the library's at an odd count: at an even one its base is an interval longer
+        ones = stored.ONES_OF_ODD_COUNT if name == "triang" else stored.ONES
+        length = len(tools.series(ones))
         values, call = window(name, length)
         built = {"built_by": "init_window", "parameters": {"length": length, "type": kind}}
-        out.add("windowed", stored.ONES, values, call, arguments={"window": built})
+        out.add("windowed", ones, values, call, arguments={"window": built})
     out.write()
 
 

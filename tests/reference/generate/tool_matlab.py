@@ -32,16 +32,17 @@ import series as stored
 import tools
 from tools import EXACT
 
-# (window type, the MATLAB call with n the length)
+# (window type, the MATLAB code with n the length and m one more). One period of a window that MATLAB builds
+# only to read the same from either end is that window of one value more without its last value
 WINDOWS = [
-    (0, "gausswin({n}, 2.5)"),
-    (1, "hamming({n})"),
-    (2, "hann({n})"),
-    (3, "bartlett({n})"),
-    (5, "barthannwin({n})"),
-    (6, "blackman({n})"),
-    (7, "kaiser({n}, 3 * pi)"),
-    (8, "blackmanharris({n})"),
+    (0, "w = gausswin({m}, 2.5); w(1:{n})"),
+    (1, "hamming({n}, 'periodic')"),
+    (2, "hann({n}, 'periodic')"),
+    (3, "w = bartlett({m}); w(1:{n})"),
+    (5, "w = barthannwin({m}); w(1:{n})"),
+    (6, "blackman({n}, 'periodic')"),
+    (7, "w = kaiser({m}, 3 * pi); w(1:{n})"),
+    (8, "blackmanharris({n}, 'periodic')"),
 ]
 MOVING = [("moving_sum", "movsum"), ("moving_average", "movmean"), ("moving_variance", "movvar"),
           ("moving_standard_deviation", "movstd"), ("moving_max", "movmax"), ("moving_min", "movmin")]
@@ -221,7 +222,7 @@ def main():
                     COHERENCE, COHERENCE_REASON, arguments={"segment_length": segment})
     length = len(tools.series(stored.ONES))
     for kind, call in WINDOWS:
-        code = call.format(n=length)
+        code = call.format(n=length, m=length + 1)
         built = {"built_by": "init_window", "parameters": {"length": length, "type": kind}}
         out.add("windowed", stored.ONES, session.value(code), code, arguments={"window": built})
     out.write()

@@ -15,10 +15,10 @@ is what the library is given: the theorems state each double as a fraction.
 A record gives the length and the type of the window, and the test has the
 library build the window from them. A theorem says of each expected value of
 a record that it is the value of the feature's definition at its place, or
-within half a unit in its last place of it. This script only proposes the
+within half a unit in its count place of it. This script only proposes the
 values; run `lake build` in spec to have them checked.
 
-The first series of this script has seven values, and a record for each of
+The first series of this script has six values, and a record for each of
 the seven types whose window is rational at that length: its angles are
 multiples of a sixth of a turn. It has a record of the Gauss and of the
 Kaiser window too, whose values are not rational. A value of the Gauss
@@ -34,7 +34,7 @@ and the triangular window, which have no cosine.
 The series of lean_series.py have 2, 256 and 1024 values. The Bartlett and
 the triangular window of 256 values are rational too. A window with cosines
 at those lengths is placed by the kernel from the integers that Turns.lean
-has either side of each power of the root of unity of the length less 1,
+has either side of each power of the root of unity of the length,
 whose real part is a cosine, and the script repeats that arithmetic and
 asserts that it places every expected value. Where a cosine is rational, at
 a multiple of a sixth or of a quarter of a turn, the kernel and the script
@@ -42,13 +42,13 @@ take its value: the product of a double and a rational can be midway between
 two doubles. The Hann window, the type that xtract_init_window() takes by
 default, has a record of each variation that the coverage requires, and
 each other type one of 256 values. The window of two values, the shortest
-that the library builds, is the Hamming one, since the Hann one is 0.
+that the library builds, is the Hamming one.
 
 A tolerance is the most that the library's own operations can move a
 product from its exact value: each constant, quotient, product and sum is
 carried with its bound. The library takes a cosine from the mathematics
 library, which the C standard gives no accuracy for. A call is taken as
-within two units in the last place of the cosine of its argument, which is
+within two units in the count place of the cosine of its argument, which is
 above the largest known errors of `cos` on the platforms the tests run on in
 Gladman, Innocente, Mather, Ozaki and Zimmermann, "Accuracy of Mathematical
 Functions in Single, Double, Double Extended, and Quadruple Precision"
@@ -97,15 +97,15 @@ from lean_series import (
 )
 from lean_series import SERIES as SHARED
 
-SEVEN = "seven_values_of_both_signs"
+SIX = "six_values_of_both_signs_for_a_window"
 TEN = "ten_values_of_both_signs"
 SERIES = {
-    SEVEN: ["0.8", "-1.3", "2.5", "0.45", "-0.7", "1.9", "-2.2"],
+    SIX: ["0.8", "-1.3", "2.5", "0.45", "-0.7", "1.9"],
     TEN: ["1.7", "-0.4", "0.95", "2.3", "-1.6", "0.2", "-2.8", "1.1", "0.65", "-0.9"],
 }
 # The types that each series has a record for
 TYPES = {
-    SEVEN: ["hamming", "hann", "bartlett", "triangular", "bartlett_hann", "blackman", "blackman_harris"],
+    SIX: ["hamming", "hann", "bartlett", "triangular", "bartlett_hann", "blackman", "blackman_harris"],
     TEN: ["bartlett", "triangular"],
 }
 WITH_COSINES = {"hamming", "hann", "bartlett_hann", "blackman", "blackman_harris"}
@@ -136,83 +136,80 @@ QUARTERS = [Fraction(1), Fraction(0), Fraction(-1), Fraction(0)]
 # Above pi, for a bound on an angle
 PI_ABOVE = Fraction(355, 113)
 
-def rational_cosine(j, last):
-    """The cosine of part j of a turn of `last` where it is rational, at a
+def rational_cosine(j, count):
+    """The cosine of part j of a turn of `count` where it is rational, at a
     multiple of a sixth or of a quarter of the turn, or None."""
-    if 6 * j % last == 0:
-        return SIXTHS[6 * j // last % 6]
-    if 4 * j % last == 0:
-        return QUARTERS[4 * j // last % 4]
+    if 6 * j % count == 0:
+        return SIXTHS[6 * j // count % 6]
+    if 4 * j % count == 0:
+        return QUARTERS[4 * j // count % 4]
     return None
 
 
-def turn(multiple, n, last):
-    """The cosine of `multiple` times the angle of value n of a window whose
-    last value is at `last`: exact where it is rational, and to 70 digits
-    otherwise."""
-    rational = rational_cosine(multiple * n, last)
-    return exact_cosines(last)[multiple * n % last] if rational is None else rational
+def turn(multiple, n, count):
+    """The cosine of `multiple` times the angle of value n of a window of
+    `count` values: exact where it is rational, and to 70 digits otherwise."""
+    rational = rational_cosine(multiple * n, count)
+    return exact_cosines(count)[multiple * n % count] if rational is None else rational
 
 
-def cosine(multiple, n, last):
-    """The library's cos(multiple * 2 * M_PI * n / last). The angle is moved
+def cosine(multiple, n, count):
+    """The library's cos(multiple * 2 * M_PI * n / count). The angle is moved
     by the rounding of M_PI, of its product by a multiple that is not a
     power of two, of the product by n and of the quotient, and the cosine by
     no more than its angle."""
-    exact = turn(multiple, n, last)
+    exact = turn(multiple, n, count)
     roundings = 3 if multiple in (1, 2) else 4
-    moved = multiple * 2 * PI_ABOVE * n / last * ((1 + ROUNDING) ** roundings - 1)
+    moved = multiple * 2 * PI_ABOVE * n / count * ((1 + ROUNDING) ** roundings - 1)
     return Carried(exact, coarser(moved + TWO_UNITS * (abs(exact) + moved)))
 
 
 def library_window(kind, n, count):
     """Value n of the window as the library's expressions give it."""
-    last = count - 1
-    half = Fraction(last, 2)
+    half = Fraction(count, 2)
     if kind == "hamming":
-        return constant("0.54") - constant("0.46") * cosine(1, n, last)
+        return constant("0.54") - constant("0.46") * cosine(1, n, count)
     if kind == "hann":
-        return Carried(Fraction(1, 2)) * (1 - cosine(1, n, last))
+        return Carried(Fraction(1, 2)) * (1 - cosine(1, n, count))
     if kind == "bartlett":
-        return Carried(2) / last * (half - abs(n - half))
+        return Carried(2) / count * (half - abs(n - half))
     if kind == "triangular":
-        return Carried(2) / count * (Fraction(count, 2) - abs(n - half))
+        return Carried(2) / (count + 1) * (Fraction(count + 1, 2) - abs(n - half))
     if kind == "bartlett_hann":
-        ramp = abs(Carried(n) / last - Fraction(1, 2))
-        return constant("0.62") - constant("0.48") * ramp - constant("0.38") * cosine(1, n, last)
+        ramp = abs(Carried(n) / count - Fraction(1, 2))
+        return constant("0.62") - constant("0.48") * ramp - constant("0.38") * cosine(1, n, count)
     if kind == "blackman":
-        return constant("0.42") - Carried(Fraction(1, 2)) * cosine(1, n, last) + constant("0.08") * cosine(2, n, last)
+        return constant("0.42") - Carried(Fraction(1, 2)) * cosine(1, n, count) + constant("0.08") * cosine(2, n, count)
     assert kind == "blackman_harris"
     return (
         constant("0.35875")
-        - constant("0.48829") * cosine(1, n, last)
-        + constant("0.14128") * cosine(2, n, last)
-        - constant("0.01168") * cosine(3, n, last)
+        - constant("0.48829") * cosine(1, n, count)
+        + constant("0.14128") * cosine(2, n, count)
+        - constant("0.01168") * cosine(3, n, count)
     )
 
 
 def defined_window(kind, n, count):
     """Value n of the window as the feature's definition gives it."""
-    last = count - 1
     if kind == "hamming":
-        return Fraction("0.54") - Fraction("0.46") * turn(1, n, last)
+        return Fraction("0.54") - Fraction("0.46") * turn(1, n, count)
     if kind == "hann":
-        return (1 - turn(1, n, last)) / 2
+        return (1 - turn(1, n, count)) / 2
     if kind == "bartlett":
-        return 1 - abs(Fraction(2 * n, last) - 1)
+        return 1 - abs(Fraction(2 * n, count) - 1)
     if kind == "triangular":
-        return Fraction(2, count) * (Fraction(count, 2) - abs(n - Fraction(last, 2)))
+        return Fraction(2, count + 1) * (Fraction(count + 1, 2) - abs(n - Fraction(count, 2)))
     if kind == "bartlett_hann":
-        ramp = abs(Fraction(n, last) - Fraction(1, 2))
-        return Fraction("0.62") - Fraction("0.48") * ramp - Fraction("0.38") * turn(1, n, last)
+        ramp = abs(Fraction(n, count) - Fraction(1, 2))
+        return Fraction("0.62") - Fraction("0.48") * ramp - Fraction("0.38") * turn(1, n, count)
     if kind == "blackman":
-        return Fraction("0.42") - turn(1, n, last) / 2 + Fraction("0.08") * turn(2, n, last)
+        return Fraction("0.42") - turn(1, n, count) / 2 + Fraction("0.08") * turn(2, n, count)
     assert kind == "blackman_harris"
     return (
         Fraction("0.35875")
-        - Fraction("0.48829") * turn(1, n, last)
-        + Fraction("0.14128") * turn(2, n, last)
-        - Fraction("0.01168") * turn(3, n, last)
+        - Fraction("0.48829") * turn(1, n, count)
+        + Fraction("0.14128") * turn(2, n, count)
+        - Fraction("0.01168") * turn(3, n, count)
     )
 
 
@@ -220,14 +217,13 @@ def window_bounds(kind, n, count, powers):
     """The two rationals that the kernel has either side of value n of a
     window with cosines: `windowBoundsAt` of spec/XtractSpec/Window.lean, by
     the same arithmetic, from the bounds `powers` of each power of the root
-    of unity of the count less 1."""
-    last = count - 1
+    of unity of the count."""
     exactly = Bounds.exactly
     scale = 2**FIXED_BITS
 
     def part(multiple):
         # `windowCosineBounds`: the value of a rational cosine, and the real part of a power of the bounds otherwise
-        rational = rational_cosine(multiple * n, last)
+        rational = rational_cosine(multiple * n, count)
         if rational is not None:
             return exactly(rational)
         z = powers[n]
@@ -240,7 +236,7 @@ def window_bounds(kind, n, count, powers):
     if kind == "hann":
         return Bounds.mul(exactly(Fraction(1, 2)), Bounds.sub(exactly(Fraction(1)), part(1)))
     if kind == "bartlett_hann":
-        ramp = Fraction(31, 50) - Fraction(12, 25) * abs(Fraction(n, last) - Fraction(1, 2))
+        ramp = Fraction(31, 50) - Fraction(12, 25) * abs(Fraction(n, count) - Fraction(1, 2))
         return Bounds.sub(exactly(ramp), Bounds.mul(exactly(Fraction(19, 50)), part(1)))
     if kind == "blackman":
         return Bounds.add(
@@ -266,9 +262,9 @@ BESSEL_DEGREE = 40
 GAUSS_PLACES = 30
 
 
-def gauss_exponent(last, n):
+def gauss_exponent(count, n):
     """`gaussExponent` of spec/XtractSpec/Window.lean."""
-    return Fraction(-1, 2) * ((n - Fraction(last, 2)) / (Fraction(2, 5) * last / 2)) ** 2
+    return Fraction(-1, 2) * ((n - Fraction(count, 2)) / (Fraction(2, 5) * count / 2)) ** 2
 
 
 def decimal_exp(q):
@@ -284,7 +280,7 @@ def gauss_table(count):
     unit = Fraction(1, 10**GAUSS_PLACES)
     table = []
     for n in range(count):
-        value = decimal_exp(gauss_exponent(count - 1, n))
+        value = decimal_exp(gauss_exponent(count, n))
         low = Fraction(math.floor(value / unit)) * unit - unit
         table.append((low, low + 3 * unit))
     return table
@@ -300,9 +296,9 @@ def bessel_tail(t, terms):
     return t**terms / Fraction(math.factorial(terms)) ** 2 / (1 - t / Fraction(terms + 1) ** 2)
 
 
-def kaiser_ratio(last, n):
+def kaiser_ratio(count, n):
     """`kaiserRatio` of spec/XtractSpec/Window.lean."""
-    return 1 - (Fraction(2 * n, last) - 1) ** 2
+    return 1 - (Fraction(2 * n, count) - 1) ** 2
 
 
 def kaiser_bessel(r):
@@ -314,8 +310,7 @@ def kaiser_bessel(r):
 
 def kaiser_bounds(count):
     """`kaiserBounds` of spec/XtractSpec/Window.lean."""
-    last = count - 1
-    return [Bounds.div(kaiser_bessel(kaiser_ratio(last, n)), kaiser_bessel(Fraction(1))) for n in range(count)]
+    return [Bounds.div(kaiser_bessel(kaiser_ratio(count, n)), kaiser_bessel(Fraction(1))) for n in range(count)]
 
 
 def decimal_bessel(t):
@@ -336,7 +331,7 @@ def defined_kaiser(n, count):
     pi = decimal_pi()
     with localcontext() as context:
         context.prec = 80
-        r = kaiser_ratio(count - 1, n)
+        r = kaiser_ratio(count, n)
         nine_quarters = 9 * pi * pi / 4
         top = decimal_bessel(nine_quarters * Decimal(r.numerator) / Decimal(r.denominator))
         return top / decimal_bessel(nine_quarters)
@@ -344,7 +339,7 @@ def defined_kaiser(n, count):
 
 def libm_call(value):
     """A carried value that a call of the mathematics library returns, taken
-    as within two units in the last place of the exact function of its
+    as within two units in the count place of the exact function of its
     rounded argument, and as exact where its arguments are and its exact
     value is a double, as pow(-1, 2) is."""
     if value.bound == 0 and Fraction(float(value.exact)) == value.exact:
@@ -354,16 +349,16 @@ def libm_call(value):
 
 def library_gauss(n, count):
     """Value n of the Gauss window as the library's expressions give it:
-    exp(-0.5 * pow((n - M / 2) / (0.4 * M / 2), 2))."""
-    last = Carried(count - 1)
-    ratio = (Carried(n) - last / 2) / (constant("0.4") * last / 2)
+    exp(-0.5 * pow((n - N / 2) / (0.4 * N / 2), 2))."""
+    length = Carried(count)
+    ratio = (Carried(n) - length / 2) / (constant("0.4") * length / 2)
     return exponential_of(Carried(Fraction(-1, 2)) * libm_call(ratio * ratio))
 
 
 def library_bessel(x, as_doubles):
     """The library's bessel_i0 of a carried value: the terms it adds, until
     one is at most DBL_EPSILON times the sum, which `as_doubles` gives the
-    count of. The terms after, and the last term itself, which a library
+    count of. The terms after, and the count term itself, which a library
     that rounds otherwise may leave out, are added to the bound."""
     quarter_square = (x * x / 4).trimmed()
     term = Carried(1)
@@ -393,14 +388,13 @@ def bessel_terms(x):
 
 def library_kaiser(n, count):
     """Value n of the Kaiser window as the library's expressions give it:
-    bessel_i0(alpha * sqrt(1 - pow(2 n / M - 1, 2))) / bessel_i0(alpha), with
+    bessel_i0(alpha * sqrt(1 - pow(2 n / N - 1, 2))) / bessel_i0(alpha), with
     alpha 3 times the double PI."""
-    last = count - 1
     alpha = Carried(3) * constant("3.1415926535897931")
-    step = Carried(2 * n) / last - 1
+    step = Carried(2 * n) / count - 1
     argument = alpha * square_root_of(1 - libm_call(step * step))
     double_alpha = 3 * 3.1415926535897931
-    double_argument = double_alpha * math.sqrt(1.0 - math.pow(2.0 * n / last - 1, 2))
+    double_argument = double_alpha * math.sqrt(1.0 - math.pow(2.0 * n / count - 1, 2))
     top = library_bessel(argument, bessel_terms(double_argument))
     bottom = library_bessel(alpha, bessel_terms(double_alpha))
     return top / bottom
@@ -408,7 +402,7 @@ def library_kaiser(n, count):
 
 TRANSCENDENTAL = (
     "the library's expressions carried from the exact values, with each call of exp and pow taken as "
-    "within two units in the last place of its value and exact where that value is a double (an "
+    "within two units in the count place of its value and exact where that value is a double (an "
     "assumption: no library promises a bound), the "
     "terms of the Bessel series that the library leaves out, and the distance of the exact values of "
     "those expressions from the definition's"
@@ -416,7 +410,7 @@ TRANSCENDENTAL = (
 
 COSINES = (
     "the library's expressions carried from the exact values, with each call of cos taken as "
-    "within two units in the last place of the cosine of its rounded angle (an assumption: the "
+    "within two units in the count place of the cosine of its rounded angle (an assumption: the "
     "largest known errors of cos in table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, "
     "hal-03141101, are below one unit for GNU libc, Apple's library and Microsoft's, and no library promises "
     "a bound)"
@@ -452,15 +446,15 @@ def main():
         call = f"windowed (window {number} {count}) ({series}.map (↑) : List ℝ)"
         arguments = with_window(count, number)
         name = f"windowed_{kind}_{series}"
-        if kind in WITH_COSINES and count != 7:
+        if kind in WITH_COSINES and count != 6:
             # The values to 70 digits are within 10 to the power -60 of the exact ones
-            powers = fixed_turns(count - 1, count)
+            powers = fixed_turns(count, count)
             bounds = [Bounds.mul(Bounds.exactly(x), window_bounds(kind, n, count, powers)) for n, x in enumerate(xs)]
             out.each(
                 "windowed",
                 series,
                 call,
-                f"windowed_within (last := {count - 1}) (by decide) (by norm_num) {DECIDE}",
+                f"windowed_within (count := {count}) (by decide) (by norm_num) {DECIDE}",
                 stated_bounds(products, bounds),
                 roundings,
                 reason,
@@ -472,7 +466,7 @@ def main():
             )
             return
         lemma = (
-            "windowed_of_rat (window_seven_cast (by decide)) _"
+            "windowed_of_rat (window_six_cast (by decide)) _"
             if kind in WITH_COSINES
             else "windowed_of_rat (window_cast_of_no_cosine (by decide) _) _"
         )
@@ -486,7 +480,7 @@ def main():
         name = f"windowed_{kind}_{series}"
         if kind == "gauss":
             window = gauss_table(count)
-            defined = [decimal_exp(gauss_exponent(count - 1, n)) for n in range(count)]
+            defined = [decimal_exp(gauss_exponent(count, n)) for n in range(count)]
             library = [library_gauss(n, count) for n in range(count)]
             rows = ",\n    ".join(f"(({lean(low)} : ℚ), ({lean(high)} : ℚ))" for low, high in window)
             out.blocks.append(f"def {name}_window : List (ℚ × ℚ) :=\n  [{rows}]\n")
@@ -524,11 +518,11 @@ def main():
 
     for series, values in SERIES.items():
         xs = out.series(series, values, [], 0)
-        if series == SEVEN:
+        if series == SIX:
             for kind in ("gauss", "kaiser"):
                 transcendental(kind, series, xs)
         for kind in TYPES[series]:
-            assert kind not in WITH_COSINES or len(xs) == 7
+            assert kind not in WITH_COSINES or len(xs) == 6
             # A record of another type than the builder's default varies the type with the count
             with out.varying("count_small" if kind == "hann" else None):
                 record(kind, series, xs)

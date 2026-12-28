@@ -4,8 +4,6 @@
  * SPDX-License-Identifier: Zlib
  */
 
-/* window.c: defines window generation functions (formulae courtesy of Wikipedia (http://en.wikipedia.org/wiki/Window_function) */
-
 #include <float.h>
 #include <math.h>
 
@@ -18,15 +16,14 @@
 void gauss(double *window, const ptrdiff_t N, const double sd)
 {
     ptrdiff_t n;
-    const double M = N - 1;
     double num,
         den,
         exponent;
 
     for (n = 0; n < N; n++)
     {
-        num = n - M / 2.0;
-        den = sd * M / 2.0;
+        num = n - N / 2.0;
+        den = sd * N / 2.0;
 
         exponent = -0.5 * pow(num / den, 2);
 
@@ -37,61 +34,56 @@ void gauss(double *window, const ptrdiff_t N, const double sd)
 void hamming(double *window, const ptrdiff_t N)
 {
     ptrdiff_t n;
-    const double M = N - 1;
 
     for (n = 0; n < N; n++)
-        window[n] = 0.54 - 0.46 * cos(2.0 * M_PI * (double)n / M);
+        window[n] = 0.54 - 0.46 * cos(2.0 * M_PI * (double)n / N);
 }
 
 void hann(double *window, const ptrdiff_t N)
 {
     ptrdiff_t n;
-    const double M = N - 1;
 
     for (n = 0; n < N; n++)
-        window[n] = 0.5 * (1.0 - cos(2.0 * M_PI * (double)n / M));
+        window[n] = 0.5 * (1.0 - cos(2.0 * M_PI * (double)n / N));
 }
 
 void bartlett(double *window, const ptrdiff_t N)
 {
     ptrdiff_t n;
-    const double M = N - 1;
 
     for (n = 0; n < N; n++)
-        window[n] = 2.0 / M * (M / 2.0 - fabs(n - M / 2.0));
+        window[n] = 2.0 / N * (N / 2.0 - fabs(n - N / 2.0));
 }
 
 void triangular(double *window, const ptrdiff_t N)
 {
     ptrdiff_t n;
-    const double M = N - 1;
+    const double base = N + 1;
 
     for (n = 0; n < N; n++)
-        window[n] = 2.0 / N * (N / 2.0 - fabs(n - M / 2.0));
+        window[n] = 2.0 / base * (base / 2.0 - fabs(n - N / 2.0));
 }
 
 void bartlett_hann(double *window, const ptrdiff_t N)
 {
     ptrdiff_t n;
-    const double M = N - 1;
 
     for (n = 0; n < N; n++)
-        window[n] = 0.62 - 0.48 * fabs(n / M - 0.5) - 0.38 * cos(2.0 * M_PI * (double)n / M);
+        window[n] = 0.62 - 0.48 * fabs((double)n / N - 0.5) - 0.38 * cos(2.0 * M_PI * (double)n / N);
 }
 
 void blackman(double *window, const ptrdiff_t N)
 {
     ptrdiff_t n;
-    const double M = N - 1,
-                 a0 = 0.42,
+    const double a0 = 0.42,
                  a1 = 0.5,
                  a2 = 0.08;
     double term1, term2;
 
     for (n = 0; n < N; n++)
     {
-        term1 = a1 * cos(2.0 * M_PI * (double)n / M);
-        term2 = a2 * cos(4.0 * M_PI * (double)n / M);
+        term1 = a1 * cos(2.0 * M_PI * (double)n / N);
+        term2 = a2 * cos(4.0 * M_PI * (double)n / N);
 
         window[n] = a0 - term1 + term2;
     }
@@ -118,12 +110,11 @@ static double bessel_i0(const double x)
 void kaiser(double *window, const ptrdiff_t N, const double alpha)
 {
     ptrdiff_t n;
-    const double M = N - 1;
     double num;
 
     for (n = 0; n < N; n++)
     {
-        num = bessel_i0(alpha * sqrt(1.0 - pow((2.0 * n / M - 1), 2)));
+        num = bessel_i0(alpha * sqrt(1.0 - pow((2.0 * n / N - 1), 2)));
         window[n] = num / bessel_i0(alpha);
     }
 }
@@ -131,8 +122,7 @@ void kaiser(double *window, const ptrdiff_t N, const double alpha)
 void blackman_harris(double *window, const ptrdiff_t N)
 {
     ptrdiff_t n;
-    const double M = N - 1,
-                 a0 = 0.35875,
+    const double a0 = 0.35875,
                  a1 = 0.48829,
                  a2 = 0.14128,
                  a3 = 0.01168;
@@ -140,9 +130,9 @@ void blackman_harris(double *window, const ptrdiff_t N)
 
     for (n = 0; n < N; n++)
     {
-        term1 = a1 * cos(2.0 * M_PI * n / M);
-        term2 = a2 * cos(4.0 * M_PI * n / M);
-        term3 = a3 * cos(6.0 * M_PI * n / M);
+        term1 = a1 * cos(2.0 * M_PI * n / N);
+        term2 = a2 * cos(4.0 * M_PI * n / N);
+        term3 = a3 * cos(6.0 * M_PI * n / N);
 
         window[n] = a0 - term1 + term2 - term3;
     }

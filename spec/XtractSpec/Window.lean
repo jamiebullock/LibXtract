@@ -19,7 +19,7 @@ library gives them: 0 Gauss, 1 Hamming, 2 Hann, 3 Bartlett, 4 triangular,
 
 The Bartlett and the triangular window are rational at every length. The
 five windows with cosines are rational where the cosines are, and a window of
-seven values has its angles at multiples of a sixth of a turn, whose cosines
+six values has its angles at multiples of a sixth of a turn, whose cosines
 are 1, 1/2, -1/2 and -1. At any other count `windowed_within` takes two
 rationals either side of each cosine from the powers of a root of unity over
 the integers of `Fixed.lean`. A value of the Gauss window is the exponential of
@@ -30,7 +30,7 @@ takes the terms of its series before `besselDegree` at the two bounds of π,
 and a geometric bound on the terms after.
 
 A definition is the library's only where the library builds a window, which
-is from a length of 2: a window of one value divides by zero here.
+is from a length of 2.
 -/
 
 namespace XtractSpec
@@ -50,16 +50,16 @@ section Ordered
 variable {α : Type*} [Field α] [LinearOrder α]
 
 /-- The window of the library's type number, of `count` values, with `cosine m n` for the
-cosine of `m` times the angle `2 π n / (count - 1)`. Types 0 and 7, the Gauss and the Kaiser
+cosine of `m` times the angle `2 π n / count`. Types 0 and 7, the Gauss and the Kaiser
 window, are not a sum of cosines and have no value here. -/
 def windowWith (cosine : ℕ → ℕ → α) (type count : ℕ) : List α :=
   (List.range count).map fun n =>
     match type with
     | 1 => 27 / 50 - 23 / 50 * cosine 1 n
     | 2 => 1 / 2 * (1 - cosine 1 n)
-    | 3 => 1 - |2 * (n : α) / ((count : α) - 1) - 1|
-    | 4 => 2 / (count : α) * ((count : α) / 2 - |(n : α) - ((count : α) - 1) / 2|)
-    | 5 => 31 / 50 - 12 / 25 * |(n : α) / ((count : α) - 1) - 1 / 2| - 19 / 50 * cosine 1 n
+    | 3 => 1 - |2 * (n : α) / (count : α) - 1|
+    | 4 => 2 / ((count : α) + 1) * (((count : α) + 1) / 2 - |(n : α) - (count : α) / 2|)
+    | 5 => 31 / 50 - 12 / 25 * |(n : α) / (count : α) - 1 / 2| - 19 / 50 * cosine 1 n
     | 6 => 21 / 50 - 1 / 2 * cosine 1 n + 2 / 25 * cosine 2 n
     | 8 => 287 / 800 - 48829 / 100000 * cosine 1 n + 883 / 6250 * cosine 2 n
         - 73 / 6250 * cosine 3 n
@@ -69,7 +69,7 @@ end Ordered
 
 /-- The cosine of `m` times the angle of value `n` of a window of `count` values. -/
 noncomputable def windowCosine (count m n : ℕ) : ℝ :=
-  Real.cos (m * (2 * Real.pi * n / ((count : ℝ) - 1)))
+  Real.cos (m * (2 * Real.pi * n / (count : ℝ)))
 
 /-- The modified Bessel function of the first kind and order 0, by its power series. -/
 noncomputable def besselI0 (x : ℝ) : ℝ :=
@@ -79,9 +79,9 @@ noncomputable def besselI0 (x : ℝ) : ℝ :=
 noncomputable def window (type count : ℕ) : List ℝ :=
   match type with
   | 0 => (List.range count).map fun n =>
-      Real.exp (-(1 / 2) * (((n : ℝ) - ((count : ℝ) - 1) / 2) / (2 / 5 * ((count : ℝ) - 1) / 2)) ^ 2)
+      Real.exp (-(1 / 2) * (((n : ℝ) - (count : ℝ) / 2) / (2 / 5 * (count : ℝ) / 2)) ^ 2)
   | 7 => (List.range count).map fun n =>
-      besselI0 (3 * Real.pi * Real.sqrt (1 - (2 * (n : ℝ) / ((count : ℝ) - 1) - 1) ^ 2)) /
+      besselI0 (3 * Real.pi * Real.sqrt (1 - (2 * (n : ℝ) / (count : ℝ) - 1) ^ 2)) /
         besselI0 (3 * Real.pi)
   | type => windowWith (windowCosine count) type count
 
@@ -150,8 +150,8 @@ theorem cos_nat_mul_pi_div_three (k : ℕ) :
     rw [this, Real.cos_two_pi_sub, Real.cos_pi_div_three]
     norm_num
 
-/-- In a window of seven values the angle is a multiple of a sixth of a turn. -/
-theorem windowCosine_seven (m n : ℕ) : windowCosine 7 m n = (sixthCosine (m * n) : ℝ) := by
+/-- In a window of six values the angle is a multiple of a sixth of a turn. -/
+theorem windowCosine_six (m n : ℕ) : windowCosine 6 m n = (sixthCosine (m * n) : ℝ) := by
   rw [← cos_nat_mul_pi_div_three]
   unfold windowCosine
   congr 1
@@ -167,13 +167,13 @@ theorem windowWith_cast (cosine : ℕ → ℕ → ℚ) (type count : ℕ) :
   simp only [Function.comp_apply]
   split <;> push_cast <;> rfl
 
-/-- A window of seven values of a type that is a sum of cosines has rational values. -/
-theorem window_seven_cast {type : ℕ} (h : type ≠ 0 ∧ type ≠ 7) :
-    window type 7 = (windowWith (fun m n => sixthCosine (m * n)) type 7).map (↑) := by
+/-- A window of six values of a type that is a sum of cosines has rational values. -/
+theorem window_six_cast {type : ℕ} (h : type ≠ 0 ∧ type ≠ 7) :
+    window type 6 = (windowWith (fun m n => sixthCosine (m * n)) type 6).map (↑) := by
   rw [← windowWith_cast]
-  have cosines : windowCosine 7 = fun m n => (sixthCosine (m * n) : ℝ) := by
+  have cosines : windowCosine 6 = fun m n => (sixthCosine (m * n) : ℝ) := by
     funext m n
-    exact windowCosine_seven m n
+    exact windowCosine_six m n
   unfold window
   split
   · exact absurd rfl h.1
@@ -200,7 +200,7 @@ theorem windowed_of_rat {window : List ℝ} {rational : List ℚ} (h : window = 
 ## Evaluation over bounds
 
 The five windows with cosines at any count. The cosine of `m` times the angle of value `n` of a
-window of `last + 1` values is the real part of `e^{-2πi/last}` to the power `m n`, and the
+window of `count` values is the real part of `e^{-2πi/count}` to the power `m n`, and the
 kernel has the bounds of each power `n` as the one before times the bounds of the root. Where
 `m n` is a multiple of a sixth or of a quarter of the turn the cosine is rational, and the bounds
 are that value: a product of a double and a rational can be midway between two doubles, where
@@ -211,21 +211,21 @@ theorem between_of_eq {x : ℝ} (q : ℚ) (h : x = (q : ℝ)) : Between x (Bound
   h ▸ between_exactly q
 
 /-- The bounds of the cosine of `m` times the angle of value `n`, for `m` of 1, 2 or 3 and `z`
-the bounds of the root of unity of `last` to the power `n`: the value of the cosine where it is
+the bounds of the root of unity of `count` to the power `n`: the value of the cosine where it is
 rational, and the real part of `z` to the power `m` otherwise. -/
-def windowCosineBounds (last : ℕ) (z : ComplexFixed) (m n : ℕ) : ℚ × ℚ :=
-  if 6 * (m * n) % last = 0 then Bounds.exactly (sixthCosine (6 * (m * n) / last))
-  else if 4 * (m * n) % last = 0 then Bounds.exactly (quarterCosine (4 * (m * n) / last))
+def windowCosineBounds (count : ℕ) (z : ComplexFixed) (m n : ℕ) : ℚ × ℚ :=
+  if 6 * (m * n) % count = 0 then Bounds.exactly (sixthCosine (6 * (m * n) / count))
+  else if 4 * (m * n) % count = 0 then Bounds.exactly (quarterCosine (4 * (m * n) / count))
   else match m with
     | 1 => z.1.toRat
     | 2 => (ComplexFixed.mul z z).1.toRat
     | _ => (ComplexFixed.mul (ComplexFixed.mul z z) z).1.toRat
 
-theorem between_cosine {last : ℕ} (hlast : 0 < last) {z : ComplexFixed} {m n : ℕ}
-    (hm : m = 1 ∨ m = 2 ∨ m = 3) (hz : InFixed (turnRoot last ^ n) z) :
-    Between (windowCosine (last + 1) m n) (windowCosineBounds last z m n) := by
-  have hl : (last : ℝ) ≠ 0 := by exact_mod_cast hlast.ne'
-  have angle : windowCosine (last + 1) m n = Real.cos (2 * Real.pi * ((m * n : ℕ) : ℝ) / last) := by
+theorem between_cosine {count : ℕ} (hcount : 0 < count) {z : ComplexFixed} {m n : ℕ}
+    (hm : m = 1 ∨ m = 2 ∨ m = 3) (hz : InFixed (turnRoot count ^ n) z) :
+    Between (windowCosine count m n) (windowCosineBounds count z m n) := by
+  have hl : (count : ℝ) ≠ 0 := by exact_mod_cast hcount.ne'
+  have angle : windowCosine count m n = Real.cos (2 * Real.pi * ((m * n : ℕ) : ℝ) / count) := by
     unfold windowCosine
     congr 1
     push_cast
@@ -234,16 +234,16 @@ theorem between_cosine {last : ℕ} (hlast : 0 < last) {z : ComplexFixed} {m n :
   unfold windowCosineBounds
   split_ifs with sixth quarter
   · obtain ⟨k, hk⟩ := Nat.dvd_of_mod_eq_zero sixth
-    have cast : (6 : ℝ) * ((m * n : ℕ) : ℝ) = last * k := by exact_mod_cast hk
-    rw [hk, Nat.mul_div_cancel_left _ hlast]
+    have cast : (6 : ℝ) * ((m * n : ℕ) : ℝ) = count * k := by exact_mod_cast hk
+    rw [hk, Nat.mul_div_cancel_left _ hcount]
     refine between_of_eq _ ?_
     rw [← cos_nat_mul_pi_div_three]
     congr 1
     rw [div_eq_iff hl]
     linear_combination (Real.pi / 3) * cast
   · obtain ⟨k, hk⟩ := Nat.dvd_of_mod_eq_zero quarter
-    have cast : (4 : ℝ) * ((m * n : ℕ) : ℝ) = last * k := by exact_mod_cast hk
-    rw [hk, Nat.mul_div_cancel_left _ hlast]
+    have cast : (4 : ℝ) * ((m * n : ℕ) : ℝ) = count * k := by exact_mod_cast hk
+    rw [hk, Nat.mul_div_cancel_left _ hcount]
     refine between_of_eq _ ?_
     rw [← cos_nat_mul_pi_div_two]
     congr 1
@@ -258,28 +258,28 @@ theorem between_cosine {last : ℕ} (hlast : 0 < last) {z : ComplexFixed} {m n :
     · rw [show 3 * n = n + n + n by ring, pow_add, pow_add]
       exact (inFixed_mul (inFixed_mul hz hz) hz).1
 
-/-- The bounds of value `n` of the window of the library's type number, of `last + 1` values,
-with `z` the bounds of the root of unity of `last` to the power `n`. The types 1, 2, 5, 6 and 8
+/-- The bounds of value `n` of the window of the library's type number, of `count` values,
+with `z` the bounds of the root of unity of `count` to the power `n`. The types 1, 2, 5, 6 and 8
 have bounds here. -/
-def windowBoundsAt (type last n : ℕ) (z : ComplexFixed) : ℚ × ℚ :=
+def windowBoundsAt (type count n : ℕ) (z : ComplexFixed) : ℚ × ℚ :=
   match type with
   | 1 => Bounds.sub (Bounds.exactly (27 / 50))
-      (Bounds.mul (Bounds.exactly (23 / 50)) (windowCosineBounds last z 1 n))
+      (Bounds.mul (Bounds.exactly (23 / 50)) (windowCosineBounds count z 1 n))
   | 2 => Bounds.mul (Bounds.exactly (1 / 2))
-      (Bounds.sub (Bounds.exactly 1) (windowCosineBounds last z 1 n))
+      (Bounds.sub (Bounds.exactly 1) (windowCosineBounds count z 1 n))
   | 5 => Bounds.sub
-      (Bounds.exactly (31 / 50 - 12 / 25 * |(n : ℚ) / (((last + 1 : ℕ) : ℚ) - 1) - 1 / 2|))
-      (Bounds.mul (Bounds.exactly (19 / 50)) (windowCosineBounds last z 1 n))
+      (Bounds.exactly (31 / 50 - 12 / 25 * |(n : ℚ) / (count : ℚ) - 1 / 2|))
+      (Bounds.mul (Bounds.exactly (19 / 50)) (windowCosineBounds count z 1 n))
   | 6 => Bounds.add
       (Bounds.sub (Bounds.exactly (21 / 50))
-        (Bounds.mul (Bounds.exactly (1 / 2)) (windowCosineBounds last z 1 n)))
-      (Bounds.mul (Bounds.exactly (2 / 25)) (windowCosineBounds last z 2 n))
+        (Bounds.mul (Bounds.exactly (1 / 2)) (windowCosineBounds count z 1 n)))
+      (Bounds.mul (Bounds.exactly (2 / 25)) (windowCosineBounds count z 2 n))
   | 8 => Bounds.sub
       (Bounds.add
         (Bounds.sub (Bounds.exactly (287 / 800))
-          (Bounds.mul (Bounds.exactly (48829 / 100000)) (windowCosineBounds last z 1 n)))
-        (Bounds.mul (Bounds.exactly (883 / 6250)) (windowCosineBounds last z 2 n)))
-      (Bounds.mul (Bounds.exactly (73 / 6250)) (windowCosineBounds last z 3 n))
+          (Bounds.mul (Bounds.exactly (48829 / 100000)) (windowCosineBounds count z 1 n)))
+        (Bounds.mul (Bounds.exactly (883 / 6250)) (windowCosineBounds count z 2 n)))
+      (Bounds.mul (Bounds.exactly (73 / 6250)) (windowCosineBounds count z 3 n))
   | _ => (0, 0)
 
 /-- The bounds that `bounds` gives for each of `count` places from `n`, with `z` the bounds of
@@ -302,27 +302,27 @@ theorem between_alongPowers {ω : ℂ} {step : ComplexFixed} (hstep : InFixed ω
     rw [List.range'_succ, List.map_cons, alongPowers]
     exact .cons (h n z hz) (ih (n + 1) _ (by rw [pow_succ]; exact inFixed_mul hz hstep))
 
-/-- The bounds of each value of the window of the library's type number, of `last + 1` values. -/
-def windowBounds (type last : ℕ) : List (ℚ × ℚ) :=
-  alongPowers (windowBoundsAt type last) (fixedOneTurn last) (last + 1) 0 ComplexFixed.one
+/-- The bounds of each value of the window of the library's type number, of `count` values. -/
+def windowBounds (type count : ℕ) : List (ℚ × ℚ) :=
+  alongPowers (windowBoundsAt type count) (fixedOneTurn count) count 0 ComplexFixed.one
 
-/-- A window with cosines of `last + 1` values is between its bounds. -/
-theorem between_window {type last : ℕ} (htype : type ∈ [1, 2, 5, 6, 8]) (hlast : 0 < last) :
-    List.Forall₂ Between (window type (last + 1)) (windowBounds type last) := by
+/-- A window with cosines of `count` values is between its bounds. -/
+theorem between_window {type count : ℕ} (htype : type ∈ [1, 2, 5, 6, 8]) (hcount : 0 < count) :
+    List.Forall₂ Between (window type count) (windowBounds type count) := by
   have cosine : ∀ {m n : ℕ} {z : ComplexFixed}, m = 1 ∨ m = 2 ∨ m = 3 →
-      InFixed (turnRoot last ^ n) z → Between (windowCosine (last + 1) m n) (windowCosineBounds last z m n) :=
-    fun hm hz => between_cosine hlast hm hz
-  have start : InFixed (turnRoot last ^ 0) ComplexFixed.one := by rw [pow_zero]; exact inFixed_one
+      InFixed (turnRoot count ^ n) z → Between (windowCosine count m n) (windowCosineBounds count z m n) :=
+    fun hm hz => between_cosine hcount hm hz
+  have start : InFixed (turnRoot count ^ 0) ComplexFixed.one := by rw [pow_zero]; exact inFixed_one
   simp only [List.mem_cons, List.not_mem_nil, or_false] at htype
   rcases htype with rfl | rfl | rfl | rfl | rfl
   all_goals
     simp only [window, windowWith, windowBounds, List.range_eq_range']
-    refine between_alongPowers (inFixed_turnRoot last) (fun n z hz => ?_) _ 0 _ start
+    refine between_alongPowers (inFixed_turnRoot count) (fun n z hz => ?_) _ 0 _ start
   · exact between_sub (between_of_eq _ (by norm_num))
       (between_mul (between_of_eq _ (by norm_num)) (cosine (.inl rfl) hz))
   · exact between_mul (between_of_eq _ (by norm_num))
       (between_sub (between_of_eq _ (by norm_num)) (cosine (.inl rfl) hz))
-  · exact between_sub (between_of_eq _ (by push_cast; ring_nf))
+  · exact between_sub (between_of_eq _ (by push_cast; rfl))
       (between_mul (between_of_eq _ (by norm_num)) (cosine (.inl rfl) hz))
   · exact between_add
       (between_sub (between_of_eq _ (by norm_num))
@@ -346,19 +346,19 @@ theorem between_zipWith_exactly {ws : List ℝ} {bs : List (ℚ × ℚ)} (h : Li
     | nil => simp
     | cons q qs => exact .cons (between_mul (between_exactly q) hab) (ih qs)
 
-/-- The bounds of each rational times the value at its place of the window of `last + 1`
+/-- The bounds of each rational times the value at its place of the window of `count`
 values. -/
-def windowedBoundsOf (type last : ℕ) (qs : List ℚ) : List (ℚ × ℚ) :=
-  List.zipWith (fun q b => Bounds.mul (Bounds.exactly q) b) qs (windowBounds type last)
+def windowedBoundsOf (type count : ℕ) (qs : List ℚ) : List (ℚ × ℚ) :=
+  List.zipWith (fun q b => Bounds.mul (Bounds.exactly q) b) qs (windowBounds type count)
 
 /-- The data times a window with cosines is within the expected values when its bounds are. -/
-theorem windowed_within {qs : List ℚ} {type last : ℕ} {expected : List (ℚ × ℚ)}
-    (htype : type ∈ [1, 2, 5, 6, 8]) (hlast : 0 < last)
-    (hd : BoundsWithin (windowedBoundsOf type last qs) expected) :
-    EachWithin (windowed (window type (last + 1)) (qs.map (↑) : List ℝ)) expected := by
+theorem windowed_within {qs : List ℚ} {type count : ℕ} {expected : List (ℚ × ℚ)}
+    (htype : type ∈ [1, 2, 5, 6, 8]) (hcount : 0 < count)
+    (hd : BoundsWithin (windowedBoundsOf type count qs) expected) :
+    EachWithin (windowed (window type count) (qs.map (↑) : List ℝ)) expected := by
   refine eachWithin_of_between ?_ hd
   rw [windowed, List.zipWith_map_left]
-  exact between_zipWith_exactly (between_window htype hlast) qs
+  exact between_zipWith_exactly (between_window htype hcount) qs
 
 /-! ## The Gauss and the Kaiser window -/
 
@@ -521,29 +521,29 @@ theorem between_kaiserBessel {r : ℚ} (h0 : 0 ≤ r) (h1 : r ≤ 1) :
 
 /-! ## The two windows -/
 
-/-- `1 - (2 n / last - 1) ^ 2`, the square of the root in the argument of value `n` of a Kaiser window. -/
-def kaiserRatio (last n : ℕ) : ℚ := 1 - (2 * (n : ℚ) / last - 1) ^ 2
+/-- `1 - (2 n / count - 1) ^ 2`, the square of the root in the argument of value `n` of a Kaiser window. -/
+def kaiserRatio (count n : ℕ) : ℚ := 1 - (2 * (n : ℚ) / count - 1) ^ 2
 
-theorem kaiserRatio_between {last n : ℕ} (hlast : 0 < last) (hn : n ≤ last) :
-    0 ≤ kaiserRatio last n ∧ kaiserRatio last n ≤ 1 := by
+theorem kaiserRatio_between {count n : ℕ} (hcount : 0 < count) (hn : n ≤ count) :
+    0 ≤ kaiserRatio count n ∧ kaiserRatio count n ≤ 1 := by
   unfold kaiserRatio
-  have hl : (0 : ℚ) < last := by exact_mod_cast hlast
-  have hn' : (n : ℚ) ≤ last := by exact_mod_cast hn
+  have hl : (0 : ℚ) < count := by exact_mod_cast hcount
+  have hn' : (n : ℚ) ≤ count := by exact_mod_cast hn
   have h0 : (0 : ℚ) ≤ n := by positivity
-  have hu1 : 2 * (n : ℚ) / last - 1 ≤ 1 := by
+  have hu1 : 2 * (n : ℚ) / count - 1 ≤ 1 := by
     rw [sub_le_iff_le_add, div_le_iff₀ hl]; linarith
-  have hu0 : -1 ≤ 2 * (n : ℚ) / last - 1 := by
-    have : 0 ≤ 2 * (n : ℚ) / last := by positivity
+  have hu0 : -1 ≤ 2 * (n : ℚ) / count - 1 := by
+    have : 0 ≤ 2 * (n : ℚ) / count := by positivity
     linarith
-  constructor <;> nlinarith [sq_nonneg (2 * (n : ℚ) / last - 1)]
+  constructor <;> nlinarith [sq_nonneg (2 * (n : ℚ) / count - 1)]
 
-/-- Bounds of each value of the Kaiser window of `last + 1` values. -/
-def kaiserBounds (last : ℕ) : List (ℚ × ℚ) :=
-  (List.range (last + 1)).map fun n => Bounds.div (kaiserBessel (kaiserRatio last n)) (kaiserBessel 1)
+/-- Bounds of each value of the Kaiser window of `count` values. -/
+def kaiserBounds (count : ℕ) : List (ℚ × ℚ) :=
+  (List.range count).map fun n => Bounds.div (kaiserBessel (kaiserRatio count n)) (kaiserBessel 1)
 
-theorem window_kaiser (last : ℕ) :
-    window 7 (last + 1) = (List.range (last + 1)).map fun n =>
-      besselI0 (3 * Real.pi * Real.sqrt (kaiserRatio last n)) / besselI0 (3 * Real.pi * Real.sqrt (1 : ℚ)) := by
+theorem window_kaiser (count : ℕ) :
+    window 7 count = (List.range count).map fun n =>
+      besselI0 (3 * Real.pi * Real.sqrt (kaiserRatio count n)) / besselI0 (3 * Real.pi * Real.sqrt (1 : ℚ)) := by
   simp only [window, List.bind_eq_flatMap, List.pure_def, ← List.map_eq_flatMap, List.map_map]
   congr 1
   funext n
@@ -551,30 +551,30 @@ theorem window_kaiser (last : ℕ) :
   push_cast
   simp
 
-theorem between_window_kaiser {last : ℕ} (hlast : 0 < last) (positive : 0 < (kaiserBessel 1).1) :
-    List.Forall₂ Between (window 7 (last + 1)) (kaiserBounds last) := by
+theorem between_window_kaiser {count : ℕ} (hcount : 0 < count) (positive : 0 < (kaiserBessel 1).1) :
+    List.Forall₂ Between (window 7 count) (kaiserBounds count) := by
   rw [window_kaiser, kaiserBounds, List.forall₂_map_left_iff, List.forall₂_map_right_iff]
   refine List.forall₂_same.mpr fun n hn => ?_
-  have hn' : n ≤ last := Nat.lt_succ_iff.mp (List.mem_range.mp hn)
-  obtain ⟨h0, h1⟩ := kaiserRatio_between hlast hn'
+  have hn' : n ≤ count := (List.mem_range.mp hn).le
+  obtain ⟨h0, h1⟩ := kaiserRatio_between hcount hn'
   exact between_div (between_kaiserBessel h0 h1) (between_kaiserBessel (by norm_num) le_rfl) positive
 
-/-- The exponent of value `n` of the Gauss window of `last + 1` values. -/
-def gaussExponent (last n : ℕ) : ℚ := -(1 / 2) * (((n : ℚ) - last / 2) / (2 / 5 * last / 2)) ^ 2
+/-- The exponent of value `n` of the Gauss window of `count` values. -/
+def gaussExponent (count n : ℕ) : ℚ := -(1 / 2) * (((n : ℚ) - count / 2) / (2 / 5 * count / 2)) ^ 2
 
-/-- A value of the Gauss window of `last + 1` values is between the two rationals at its place
+/-- A value of the Gauss window of `count` values is between the two rationals at its place
 of a table that holds the bounds of its exponential. -/
-theorem between_window_gauss {last : ℕ} {table : List (ℚ × ℚ)}
-    (h : List.Forall₂ (fun n b => b.1 ≤ (expBounds (gaussExponent last n)).1 ∧
-      (expBounds (gaussExponent last n)).2 ≤ b.2) (List.range (last + 1)) table) :
-    List.Forall₂ Between (window 0 (last + 1)) table := by
+theorem between_window_gauss {count : ℕ} {table : List (ℚ × ℚ)}
+    (h : List.Forall₂ (fun n b => b.1 ≤ (expBounds (gaussExponent count n)).1 ∧
+      (expBounds (gaussExponent count n)).2 ≤ b.2) (List.range count) table) :
+    List.Forall₂ Between (window 0 count) table := by
   simp only [window, List.bind_eq_flatMap, List.pure_def, ← List.map_eq_flatMap, List.map_map,
     List.forall₂_map_left_iff]
   refine h.imp fun n b hb => ?_
-  have hexp := between_exp_rat (gaussExponent last n)
-  have value : Real.exp ((gaussExponent last n : ℚ) : ℝ) = Real.exp
-      (-(1 / 2) * (((n : ℝ) - (((last + 1 : ℕ) : ℝ) - 1) / 2) / (2 / 5 * (((last + 1 : ℕ) : ℝ) - 1) / 2)) ^ 2) := by
-    simp only [gaussExponent]; push_cast; ring_nf
+  have hexp := between_exp_rat (gaussExponent count n)
+  have value : Real.exp ((gaussExponent count n : ℚ) : ℝ) = Real.exp
+      (-(1 / 2) * (((n : ℝ) - (count : ℝ) / 2) / (2 / 5 * (count : ℝ) / 2)) ^ 2) := by
+    simp only [gaussExponent]; push_cast; rfl
   simp only [Function.comp_apply]
   rw [← value]
   exact ⟨le_trans (by exact_mod_cast hb.1) hexp.1, le_trans hexp.2 (by exact_mod_cast hb.2)⟩
@@ -591,15 +591,18 @@ theorem windowed_within_of {window : List ℝ} {bounds : List (ℚ × ℚ)} {qs 
 /-!
 ## Symmetry
 
-A window of seven values of each type that is a sum of cosines reads the same
-from either end.
+A window of six values of each type that is a sum of cosines reads the same
+from either end after its first value: the six are one period of the window.
 -/
 
-theorem window_seven_reverse {type : ℕ} (h : type ∈ [1, 2, 3, 4, 5, 6, 8]) :
-    (window type 7).reverse = window type 7 := by
+theorem tail_map_cast (qs : List ℚ) : (qs.map ((↑) : ℚ → ℝ)).tail = qs.tail.map (↑) := by
+  cases qs <;> rfl
+
+theorem window_six_tail_reverse {type : ℕ} (h : type ∈ [1, 2, 3, 4, 5, 6, 8]) :
+    (window type 6).tail.reverse = (window type 6).tail := by
   have types : type ≠ 0 ∧ type ≠ 7 := by
     constructor <;> rintro rfl <;> simp at h
-  rw [window_seven_cast types, ← List.map_reverse]
+  rw [window_six_cast types, tail_map_cast, ← List.map_reverse]
   congr 1
   simp only [List.mem_cons, List.not_mem_nil, or_false] at h
   rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
