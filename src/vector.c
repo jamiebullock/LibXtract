@@ -671,27 +671,27 @@ static double parabola_offset(const double below, const double middle, const dou
     return .5 * (half_below - half_above) / (half_below - middle + half_above);
 }
 
-/* The log of DBL_EPSILON of the largest coefficient of a spectrum, below
- * which a coefficient is lost beside it. With no coefficient above 0 every
- * coefficient counts as the floor, whatever the floor is. */
-static double log_of_lowest_counted(const double largest)
+/* The log of a coefficient as a share of the largest coefficient of its
+ * spectrum, where a share counts as no less than DBL_EPSILON, below which
+ * a coefficient is lost beside the largest. Coefficients that count as the
+ * same share have the same log exactly. With no coefficient above 0 the
+ * division gives a NaN or minus infinity, which counts as DBL_EPSILON. */
+static double log_of_counted_share(const double coefficient, const double largest)
 {
-    if (!(largest > 0.0))
-        return 0.0;
+    const double share = coefficient / largest;
 
-    return log(largest) + log(DBL_EPSILON);
+    return log(share > DBL_EPSILON ? share : DBL_EPSILON);
 }
 
 /* Where the parabola through the logs of three neighbouring coefficients
  * has its vertex, in elements from the middle one, which is the largest.
- * No log is below log_lowest, so each neighbour's is at most the middle
- * one's and the vertex is within half an element. Three equal logs have
- * no vertex. */
-static double log_parabola_offset(const double below, const double middle, const double above, const double log_lowest)
+ * Each neighbour's log is at most the middle one's, so the vertex is
+ * within half an element. Three equal logs have no vertex. */
+static double log_parabola_offset(const double below, const double middle, const double above, const double largest)
 {
-    const double log_middle = xtract_log_no_lower_than(log_lowest, middle);
-    const double log_below = xtract_log_no_lower_than(log_lowest, below) - log_middle;
-    const double log_above = xtract_log_no_lower_than(log_lowest, above) - log_middle;
+    const double log_middle = log_of_counted_share(middle, largest);
+    const double log_below = log_of_counted_share(below, largest) - log_middle;
+    const double log_above = log_of_counted_share(above, largest) - log_middle;
     const double denominator = log_below + log_above;
 
     return denominator != 0.0 ? .5 * (log_below - log_above) / denominator : 0.0;
@@ -699,7 +699,7 @@ static double log_parabola_offset(const double below, const double middle, const
 
 int xtract_peak_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    double threshold, max, log_lowest, y, y2, y3, q;
+    double threshold, max, largest, y, y2, y3, q;
     ptrdiff_t n;
 
     if (N < 1 || argv == NULL)
@@ -720,7 +720,7 @@ int xtract_peak_spectrum(xtract_context *ctx, const double *data, const ptrdiff_
     }
 
     threshold *= .01 * max;
-    log_lowest = log_of_lowest_counted(data[0] > max ? data[0] : max);
+    largest = data[0] > max ? data[0] : max;
 
     for (n = 0; n < N; n++)
     {
@@ -729,7 +729,7 @@ int xtract_peak_spectrum(xtract_context *ctx, const double *data, const ptrdiff_
             y = data[n - 1];
             y2 = data[n];
             y3 = data[n + 1];
-            result[N + n] = q * (n + log_parabola_offset(y, y2, y3, log_lowest));
+            result[N + n] = q * (n + log_parabola_offset(y, y2, y3, largest));
             result[n] = y2 - .25 * (y - y3) * parabola_offset(y, y2, y3);
         }
         else
@@ -773,7 +773,7 @@ static double element_amplitude(const double *amps, const ptrdiff_t M, const ptr
  * moved by the vertex offset that xtract_peak_spectrum() gives a peak,
  * times the spacing of the elements on the side of the vertex, and its own
  * otherwise */
-static double element_frequency(const double *data, const ptrdiff_t M, const ptrdiff_t n, const double log_lowest)
+static double element_frequency(const double *data, const ptrdiff_t M, const ptrdiff_t n, const double largest)
 {
     const double *amps = data, *freqs = data + M;
     double p;
@@ -781,7 +781,7 @@ static double element_frequency(const double *data, const ptrdiff_t M, const ptr
     if (!is_local_maximum(amps, n, M))
         return freqs[n];
 
-    p = log_parabola_offset(amps[n - 1], amps[n], amps[n + 1], log_lowest);
+    p = log_parabola_offset(amps[n - 1], amps[n], amps[n + 1], largest);
 
     return freqs[n] + p * xtract_spacing_towards(freqs, n, M, p < 0.0 ? freqs[n - 1] : freqs[n + 1]);
 }
@@ -789,7 +789,7 @@ static double element_frequency(const double *data, const ptrdiff_t M, const ptr
 /* Gives a harmonic whose frequency lies among the elements its element:
  * the local maximum found for it, or the element nearest to its frequency.
  * Returns whether one was written. */
-static int write_harmonic(const double *data, const ptrdiff_t M, const ptrdiff_t peak, const ptrdiff_t nearest, const double nearest_distance, const double harmonic_frequency, const double log_lowest, double *result)
+static int write_harmonic(const double *data, const ptrdiff_t M, const ptrdiff_t peak, const ptrdiff_t nearest, const double nearest_distance, const double harmonic_frequency, const double largest, double *result)
 {
     const ptrdiff_t chosen = peak >= 0 ? peak : nearest;
 
@@ -797,7 +797,7 @@ static int write_harmonic(const double *data, const ptrdiff_t M, const ptrdiff_t
         return 0;
 
     result[chosen] = element_amplitude(data, M, chosen);
-    result[M + chosen] = element_frequency(data, M, chosen, log_lowest);
+    result[M + chosen] = element_frequency(data, M, chosen, largest);
 
     return 1;
 }
@@ -807,7 +807,7 @@ int xtract_harmonic_spectrum(xtract_context *ctx, const double *data, const ptrd
     const ptrdiff_t M = N >> 1;
     const double *freqs, *amps;
     double f0, threshold, ratio, harmonic, current, distance, nearest_distance;
-    double amplitude, peak_amplitude, largest, log_lowest;
+    double amplitude, peak_amplitude, largest;
     ptrdiff_t n, peak, nearest, written;
 
     if (N < 2 || (N & 1) || argv == NULL)
@@ -840,7 +840,6 @@ int xtract_harmonic_spectrum(xtract_context *ctx, const double *data, const ptrd
         if (amps[n] > largest)
             largest = amps[n];
     }
-    log_lowest = log_of_lowest_counted(largest);
 
     /* The frequencies ascend, so the elements nearest to one harmonic
      * number follow one another. `current` is the number being gathered,
@@ -863,7 +862,7 @@ int xtract_harmonic_spectrum(xtract_context *ctx, const double *data, const ptrd
             /* Every harmonic below the highest needs an element of its own */
             if (harmonic != current + 1.0)
                 break;
-            if (current >= 1.0 && !write_harmonic(data, M, peak, nearest, nearest_distance, current * f0, log_lowest, result))
+            if (current >= 1.0 && !write_harmonic(data, M, peak, nearest, nearest_distance, current * f0, largest, result))
                 break;
 
             written = current >= 1.0;
@@ -889,7 +888,7 @@ int xtract_harmonic_spectrum(xtract_context *ctx, const double *data, const ptrd
         }
     }
 
-    if (n == M && current >= 1.0 && write_harmonic(data, M, peak, nearest, nearest_distance, current * f0, log_lowest, result))
+    if (n == M && current >= 1.0 && write_harmonic(data, M, peak, nearest, nearest_distance, current * f0, largest, result))
         written = 1;
 
     if (n < M || !written)

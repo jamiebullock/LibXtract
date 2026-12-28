@@ -1270,6 +1270,16 @@ int xtract_nonzero_count(xtract_context *ctx, const double *data, const ptrdiff_
     return XTRACT_SUCCESS;
 }
 
+/* The log of a magnitude, or log_lowest when that is larger, so that an
+ * empty bin counts by a finite amount. The floor is kept as a log because
+ * DBL_EPSILON times a subnormal magnitude rounds to 0 */
+static double log_no_lower_than(const double log_lowest, const double magnitude)
+{
+    const double logarithm = magnitude > 0.0 ? log(magnitude) : log_lowest;
+
+    return logarithm > log_lowest ? logarithm : log_lowest;
+}
+
 /* Sum of log magnitudes over the first R harmonics of coefficient i */
 static double hps_score(const double *data, const ptrdiff_t i, const ptrdiff_t R, const double log_lowest)
 {
@@ -1277,7 +1287,7 @@ static double hps_score(const double *data, const ptrdiff_t i, const ptrdiff_t R
     ptrdiff_t r, harmonic;
 
     for (r = 1, harmonic = i; r <= R; ++r, harmonic += i)
-        score += xtract_log_no_lower_than(log_lowest, data[harmonic]);
+        score += log_no_lower_than(log_lowest, data[harmonic]);
 
     return score;
 }
@@ -1411,8 +1421,8 @@ int xtract_hps(xtract_context *ctx, const double *data, const ptrdiff_t N, const
              * larger than their sum after rounding as well, and the offset
              * is within half a bin */
             score = log(data[peak_index]);
-            below = xtract_log_no_lower_than(log_lowest, below) - score;
-            above = xtract_log_no_lower_than(log_lowest, above) - score;
+            below = log_no_lower_than(log_lowest, below) - score;
+            above = log_no_lower_than(log_lowest, above) - score;
             denominator = below + above;
             if (denominator != 0.0)
             {

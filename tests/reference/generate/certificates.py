@@ -679,18 +679,19 @@ def log_offset_as_the_library(below, middle, above, largest):
     """The offset of the vertex of the parabola through the logarithms of
     three coefficients by the library's operations in its order, those of
     `log_parabola_offset()` of src/vector.c, where `largest` is the larger
-    of 0 and the largest coefficient of the spectrum. The library compares
-    rounded logarithms, so each coefficient above 0 is asserted clear of the
-    least that counts. Outer coefficients that count as one value have one
-    logarithm, a difference of 0 and an offset of 0."""
+    of 0 and the largest coefficient of the spectrum. The library takes the
+    logarithm of each coefficient as a share of the largest, a share of no
+    less than 2^-52, so outer coefficients that count as one value have one
+    logarithm, a difference of 0 and an offset of 0. A share that the
+    division rounds onto 2^-52 is within the division's bound of it."""
     lowest = LEAST_SHARE * largest
     if max(below, lowest) == max(above, lowest):
         return Carried(0)
-    log_lowest = logarithm_of(Carried(largest)) + logarithm_of(Carried(LEAST_SHARE))
 
     def counted(coefficient):
-        assert coefficient <= 0 or abs(coefficient - lowest) > lowest / 1000
-        return logarithm_of(Carried(coefficient)) if coefficient > lowest else log_lowest
+        if coefficient <= lowest:
+            return logarithm_of(Carried(LEAST_SHARE))
+        return logarithm_of(Carried(coefficient) / Carried(largest))
 
     log_middle = counted(middle)
     log_below = counted(below) - log_middle

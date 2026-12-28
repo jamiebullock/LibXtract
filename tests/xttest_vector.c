@@ -3605,6 +3605,24 @@ UTEST(vector, peak_spectrum_leaves_a_peak_on_its_bin_when_its_coefficients_count
     CHECK_REL(result[2], 0.025, EPSILON);
 }
 
+UTEST(vector, peak_spectrum_leaves_a_peak_of_dbl_epsilon_of_the_largest_coefficient_on_its_bin)
+{
+    /* The peak at bin 2 is DBL_EPSILON times the coefficient at bin 0, and
+     * the coefficient below it is the next double down. */
+    const double argv[2] = {1.0, 0.0};
+    double data[5] = {0.0, 0.0, 0.0, 0.0, 0.0}, result[10];
+    int k;
+
+    for (k = 0; k < 2048; k++)
+    {
+        data[0] = ldexp(1.0 + k / 2048.0, 100);
+        data[2] = data[0] * DBL_EPSILON;
+        data[1] = nextafter(data[2], 0.0);
+        ASSERT_EQ(xtract_peak_spectrum(NULL, data, 5, argv, result), XTRACT_SUCCESS);
+        ASSERT_EQ(result[5 + 2], 2.0);
+    }
+}
+
 UTEST(vector, peak_spectrum_reports_only_strict_interior_local_maxima)
 {
     /* A plateau of two equal values, a rising edge into the last bin, and a

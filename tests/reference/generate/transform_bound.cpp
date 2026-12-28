@@ -717,30 +717,40 @@ static std::vector<carried> signal_confidence(tables &t, const std::vector<carri
     return {mcleod_peak_height(nsdf, peak)};
 }
 
-/* xtract_log_no_lower_than() of src/xtract_macros_private.h: the log of a
- * coefficient, or the lowest log where that is larger. The bounds decide
- * which, or the coefficient is 0. */
-static carried log_no_lower_than(const carried &log_lowest, const carried &coefficient)
+/* log_of_counted_share() of src/vector.c: the log of a coefficient as a
+ * share of the largest, a share of no less than DBL_EPSILON. A share whose
+ * bound reaches DBL_EPSILON is within that bound of the share counted. */
+static carried log_of_counted_share(const carried &coefficient, const carried &largest)
 {
-    const double most = up(coefficient.value + coefficient.bound);
+    const carried share = coefficient / largest;
 
-    if (down(coefficient.value - coefficient.bound) > 0)
-    {
-        const carried logarithm = log(coefficient);
-        return order(logarithm, log_lowest) > 0 ? logarithm : log_lowest;
-    }
-    if (most > 0 && !(order(log(carried(most)), log_lowest) < 0 && std::log(coefficient.value) <= log_lowest.value))
-        fail("a coefficient's bound reaches 0 and the lowest log");
-    return log_lowest;
+    if (up(share.value + share.bound) <= DBL_EPSILON)
+        return log(carried(DBL_EPSILON));
+    return log(carried(share.value > DBL_EPSILON ? share.value : DBL_EPSILON, share.bound));
 }
 
-/* log_parabola_offset() of src/vector.c */
-static carried log_parabola_offset(const carried &below, const carried &middle, const carried &above,
-                                   const carried &log_lowest)
+/* Whether a coefficient's share of the largest is above DBL_EPSILON by
+ * more than its bound */
+static bool is_counted_as_its_share(const carried &coefficient, const carried &largest)
 {
-    const carried log_middle = log_no_lower_than(log_lowest, middle);
-    const carried log_below = log_no_lower_than(log_lowest, below) - log_middle;
-    const carried log_above = log_no_lower_than(log_lowest, above) - log_middle;
+    const carried share = coefficient / largest;
+
+    return down(share.value - share.bound) > DBL_EPSILON;
+}
+
+/* log_parabola_offset() of src/vector.c. The largest coefficient divides
+ * all three, so where each counts as its share the bound of the largest
+ * moves the three logs alike and their differences by nothing, and the
+ * largest is taken as the double it is. */
+static carried log_parabola_offset(const carried &below, const carried &middle, const carried &above,
+                                   const carried &largest)
+{
+    const bool as_shares = is_counted_as_its_share(below, largest) && is_counted_as_its_share(middle, largest) &&
+                           is_counted_as_its_share(above, largest);
+    const carried divisor = as_shares ? carried(largest.value) : largest;
+    const carried log_middle = log_of_counted_share(middle, divisor);
+    const carried log_below = log_of_counted_share(below, divisor) - log_middle;
+    const carried log_above = log_of_counted_share(above, divisor) - log_middle;
     const carried denominator = log_below + log_above;
 
     if (is_zero(denominator))
@@ -759,7 +769,7 @@ static std::vector<carried> failsafe_f0(tables &t, const std::vector<carried> &d
     const std::vector<carried> bins = spectrum(t, data);
     const carried q = carried(sample_rate) / carried(N);
     std::vector<carried> magnitudes((size_t)M), frequencies((size_t)M);
-    carried max = 0.0, threshold, largest, log_lowest, lowest;
+    carried max = 0.0, threshold, largest, lowest;
     int n;
 
     for (n = 0; n < M; n++)
@@ -771,14 +781,13 @@ static std::vector<carried> failsafe_f0(tables &t, const std::vector<carried> &d
     largest = greater(magnitudes[0], max);
     if (!(order(largest, 0.0) > 0))
         fail("failsafe_f0 has no magnitude above 0");
-    log_lowest = log(largest) + log(carried(DBL_EPSILON));
 
     for (n = 0; n < M; n++)
     {
         if (n >= 1 && n + 1 < M && order(magnitudes[n], threshold) >= 0 &&
             order(magnitudes[n], magnitudes[n - 1]) > 0 && order(magnitudes[n], magnitudes[n + 1]) > 0)
             frequencies[n] =
-                q * (carried(n) + log_parabola_offset(magnitudes[n - 1], magnitudes[n], magnitudes[n + 1], log_lowest));
+                q * (carried(n) + log_parabola_offset(magnitudes[n - 1], magnitudes[n], magnitudes[n + 1], largest));
         else
             frequencies[n] = -1.0;
     }
