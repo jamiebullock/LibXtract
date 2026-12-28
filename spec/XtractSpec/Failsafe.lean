@@ -3,6 +3,8 @@
  - SPDX-FileCopyrightText: 2026 Jamie Bullock
  - SPDX-License-Identifier: Zlib
  -/
+import XtractSpec.Interval
+import XtractSpec.LogarithmBounds
 import XtractSpec.Peaks
 import XtractSpec.Pitch
 import XtractSpec.Split
@@ -16,7 +18,9 @@ of the magnitudes of the spectrum. A bin `k` is a peak when it has a bin on
 either side, its magnitude is above the magnitudes of both and is at least
 1/10 of the largest magnitude after bin 0; its frequency is the sample rate
 over the count of the values, times `k` and the offset of the vertex of the
-parabola through the three magnitudes. The definition is zero where neither
+parabola through the logarithms of the three magnitudes, where a magnitude
+below 2 to the power -52 of the largest counts as that. The definition is
+zero where neither
 gives a result, where the library gives no result. Where `f0` has no result,
 the library refuses a count of values that is not a power of two of at least
 2, and the definition here takes the spectrum of any count: it is the
@@ -26,9 +30,10 @@ A theorem about a record of the spectral path places the real and the
 imaginary part of each bin by the split of `Split.lean`, each magnitude
 between two rationals whose squares are on either side of the bounds of its
 square, and decides each comparison that makes a bin a peak or not by those
-bounds; the kernel carries the bounds through the vertex of each peak and the
-least of their frequencies. The library compares rounded magnitudes, with
-1/10 of the largest by way of the double nearest 0.01, and the generator of
+bounds; the kernel carries the bounds through the logarithms of the
+magnitudes, the vertex of each peak and the least of their frequencies. The
+library compares rounded magnitudes, with 1/10 of the largest by way of the
+double nearest 0.01, and the generator of
 the reference values asserts that every comparison of a record is decided
 by the bound it carries through the library's operations, on the side the
 definition takes. It asserts the same of the comparisons of `f0`, which
@@ -47,22 +52,21 @@ def magnitudePeaks (magnitudes : List α) : List ℕ :=
   (List.range magnitudes.length).filter fun k =>
     decide (IsPeakAt magnitudes (peakLimit magnitudes 10) k)
 
-/-- The frequency of the vertex of the parabola through the magnitude of bin `k` and of the bins
-either side of it, with the bins `spacing` apart. -/
-def vertexFrequency (magnitudes : List α) (spacing : α) (k : ℕ) : α :=
-  spacing * ((k : α) +
-    vertexOffset (magnitudes.getD (k - 1) 0) (magnitudes.getD k 0) (magnitudes.getD (k + 1) 0))
-
 /-- The least value of `f` at the indices given, or zero for none. -/
 def lowestOf (f : ℕ → α) : List ℕ → α
   | [] => 0
   | k :: rest => rest.foldl (fun lowest j => min lowest (f j)) (f k)
 
-/-- The lowest frequency of a peak of the magnitudes, or zero where there is no peak. -/
-def lowestPeakFrequency (magnitudes : List α) (spacing : α) : α :=
-  lowestOf (vertexFrequency magnitudes spacing) (magnitudePeaks magnitudes)
-
 end Ordered
+
+/-- The frequency of the vertex of the parabola through the logarithms of the magnitude of bin
+`k` and of the bins either side of it, with the bins `spacing` apart. -/
+noncomputable def vertexFrequency (magnitudes : List ℝ) (spacing : ℝ) (k : ℕ) : ℝ :=
+  spacing * ((k : ℝ) + logVertexOffset magnitudes k)
+
+/-- The lowest frequency of a peak of the magnitudes, or zero where there is no peak. -/
+noncomputable def lowestPeakFrequency (magnitudes : List ℝ) (spacing : ℝ) : ℝ :=
+  lowestOf (vertexFrequency magnitudes spacing) (magnitudePeaks magnitudes)
 
 /-- The magnitude of each bin below half the count of the values. -/
 noncomputable def binMagnitudes (xs : List ℝ) : List ℝ :=
@@ -90,15 +94,8 @@ theorem magnitudePeaks_scale (magnitudes : List ℝ) {level : ℝ} (h : 0 < leve
 theorem vertexFrequency_scale (magnitudes : List ℝ) (spacing : ℝ) {level : ℝ} (h : 0 < level)
     (k : ℕ) :
     vertexFrequency (magnitudes.map (level * ·)) spacing k = vertexFrequency magnitudes spacing k := by
-  unfold vertexFrequency vertexOffset
-  simp only [getD_scale]
-  rw [show level * magnitudes.getD (k - 1) 0 - level * magnitudes.getD (k + 1) 0 =
-      level * (magnitudes.getD (k - 1) 0 - magnitudes.getD (k + 1) 0) by ring,
-    show level * magnitudes.getD (k - 1) 0 - 2 * (level * magnitudes.getD k 0) +
-        level * magnitudes.getD (k + 1) 0 =
-      level * (magnitudes.getD (k - 1) 0 - 2 * magnitudes.getD k 0 + magnitudes.getD (k + 1) 0) by
-      ring,
-    mul_div_mul_left _ _ h.ne']
+  unfold vertexFrequency
+  rw [logVertexOffset_scale _ h]
 
 theorem lowestOf_congr {f g : ℕ → ℝ} (same : ∀ k, f k = g k) (ks : List ℕ) :
     lowestOf f ks = lowestOf g ks := by
@@ -265,73 +262,56 @@ theorem magnitudePeaks_eq {magnitudes : List ℝ} {bounds : List (ℚ × ℚ)}
       · exact lt_of_le_of_lt above.2 (lt_of_lt_of_le (by exact_mod_cast h5) here.1)
     simp only [decide_eq_false nopeak, decide_eq_false unsure]
 
-/-- The bounds of the second difference of the magnitudes at bin `k`, which is below zero at a
-peak. -/
-def curvatureBounds (bounds : List (ℚ × ℚ)) (k : ℕ) : ℚ × ℚ :=
-  Bounds.add (Bounds.sub (bounds.getD (k - 1) (0, 0))
-    (Bounds.mul (Bounds.exactly 2) (bounds.getD k (0, 0)))) (bounds.getD (k + 1) (0, 0))
+/-- The bounds of the lowest counted magnitude: 2 to the power -52 of the larger of 0 and the
+largest magnitude. -/
+def lowestCountedBounds (bounds : List (ℚ × ℚ)) : ℚ × ℚ :=
+  Bounds.mul (Bounds.exactly (1 / 2 ^ 52)) (Bounds.max (Bounds.exactly 0) (highestBounds bounds))
+
+/-- The bounds of the counted magnitude of bin `k`. -/
+def countedBounds (bounds : List (ℚ × ℚ)) (k : ℕ) : ℚ × ℚ :=
+  Bounds.max (bounds.getD k (0, 0)) (lowestCountedBounds bounds)
+
+theorem between_countedMagnitude {magnitudes : List ℝ} {bounds : List (ℚ × ℚ)}
+    (h : List.Forall₂ Between magnitudes bounds) (k : ℕ) :
+    Between (countedMagnitude magnitudes k) (countedBounds bounds k) := by
+  have zero : Between (0 : ℝ) (Bounds.exactly 0) := by
+    have exact := between_exactly (0 : ℚ)
+    push_cast at exact
+    exact exact
+  have share : Between (1 / 2 ^ 52 : ℝ) (Bounds.exactly (1 / 2 ^ 52)) := by
+    have exact := between_exactly (1 / 2 ^ 52 : ℚ)
+    push_cast at exact
+    exact exact
+  exact between_max (between_getD h k)
+    (between_mul share (between_max zero (between_highestValue h)))
 
 /-- The bounds of the frequency of the vertex at bin `k`, between which the frequency is where
-the upper bound of the second difference at `k` is below zero. -/
+the bin is surely a peak. -/
 def vertexFrequencyBounds (bounds : List (ℚ × ℚ)) (spacing : ℚ) (k : ℕ) : ℚ × ℚ :=
   Bounds.mul (Bounds.exactly spacing) (Bounds.add (Bounds.exactly k)
-    (Bounds.mul (Bounds.exactly (1 / 2))
-      (Bounds.div (Bounds.sub (bounds.getD (k + 1) (0, 0)) (bounds.getD (k - 1) (0, 0)))
-        (Bounds.neg (curvatureBounds bounds k)))))
-
-/-- At a bin that is surely a peak, the upper bound of the second difference is below zero,
-where each magnitude is between its bounds. -/
-theorem curvature_below_of_surelyPeak {magnitudes : List ℝ} {bounds : List (ℚ × ℚ)}
-    (h : List.Forall₂ Between magnitudes bounds) {k : ℕ} (sure : SurelyPeak bounds k) :
-    (curvatureBounds bounds k).2 < 0 := by
-  obtain ⟨_, _, _, below, above⟩ := sure
-  have here := between_getD h k
-  have ordered : (bounds.getD k (0, 0)).1 ≤ (bounds.getD k (0, 0)).2 := by
-    have real := le_trans here.1 here.2
-    exact_mod_cast real
-  have twice : (Bounds.mul (Bounds.exactly 2) (bounds.getD k (0, 0))).1 =
-      2 * (bounds.getD k (0, 0)).1 := by
-    simp only [Bounds.mul, Bounds.exactly, min_self]
-    exact min_eq_left (by linarith)
-  unfold curvatureBounds
-  simp only [Bounds.add, Bounds.sub] at twice ⊢
-  rw [twice]
-  linarith
+    (logOffsetBounds (countedBounds bounds (k - 1)) (countedBounds bounds k)
+      (countedBounds bounds (k + 1))))
 
 theorem between_vertexFrequency {magnitudes : List ℝ} {bounds : List (ℚ × ℚ)}
     (h : List.Forall₂ Between magnitudes bounds) (spacing : ℚ) {k : ℕ}
-    (down : (curvatureBounds bounds k).2 < 0) :
+    (sure : SurelyPeak bounds k) :
     Between (vertexFrequency magnitudes (spacing : ℝ) k) (vertexFrequencyBounds bounds spacing k) := by
+  obtain ⟨_, _, _, lower, upper⟩ := sure
   have below := between_getD h (k - 1)
   have here := between_getD h k
   have above := between_getD h (k + 1)
-  have two : Between (2 : ℝ) (Bounds.exactly 2) := by
-    have exact := between_exactly (2 : ℚ)
-    push_cast at exact
-    exact exact
-  have half : Between (1 / 2 : ℝ) (Bounds.exactly (1 / 2)) := by
-    have exact := between_exactly (1 / 2 : ℚ)
-    push_cast at exact
-    exact exact
   have lag : Between (k : ℝ) (Bounds.exactly (k : ℚ)) := by
     have exact := between_exactly (k : ℚ)
     push_cast at exact
     exact exact
-  have curvature : Between (magnitudes.getD (k - 1) 0 - 2 * magnitudes.getD k 0 +
-      magnitudes.getD (k + 1) 0) (curvatureBounds bounds k) :=
-    between_add (between_sub below (between_mul two here)) above
-  have positive : 0 < (Bounds.neg (curvatureBounds bounds k)).1 := by
-    show 0 < -(curvatureBounds bounds k).2
-    linarith
-  have quotient := between_div (between_sub above below) (between_neg curvature) positive
-  have flipped : (magnitudes.getD (k - 1) 0 - magnitudes.getD (k + 1) 0) /
-      (magnitudes.getD (k - 1) 0 - 2 * magnitudes.getD k 0 + magnitudes.getD (k + 1) 0) =
-      (magnitudes.getD (k + 1) 0 - magnitudes.getD (k - 1) 0) /
-        -(magnitudes.getD (k - 1) 0 - 2 * magnitudes.getD k 0 + magnitudes.getD (k + 1) 0) := by
-    rw [div_neg, ← neg_div, neg_sub]
-  unfold vertexFrequency vertexOffset vertexFrequencyBounds
-  rw [flipped]
-  exact between_mul (between_exactly spacing) (between_add lag (between_mul half quotient))
+  have within := abs_logVertexOffset_le magnitudes k
+    (le_trans below.2 (le_trans (Rat.cast_le.mpr lower.le) here.1))
+    (le_trans above.2 (le_trans (Rat.cast_le.mpr upper.le) here.1))
+  unfold vertexFrequency vertexFrequencyBounds
+  unfold logVertexOffset at within ⊢
+  exact between_mul (between_exactly spacing) (between_add lag
+    (between_logOffset (between_countedMagnitude h (k - 1)) (between_countedMagnitude h k)
+      (between_countedMagnitude h (k + 1)) within))
 
 theorem between_foldl_min {f : ℕ → ℝ} {g : ℕ → ℚ × ℚ} (ks : List ℕ)
     (h : ∀ k ∈ ks, Between (f k) (g k)) {x : ℝ} {lo hi : ℚ} (hx : Between x (lo, hi)) :
@@ -368,7 +348,7 @@ theorem between_lowestPeakFrequency {magnitudes : List ℝ} {bounds : List (ℚ 
   unfold lowestPeakFrequency lowestPeakBounds
   rw [magnitudePeaks_eq h decided]
   exact between_lowestOf _ fun k hk => between_vertexFrequency h spacing
-    (curvature_below_of_surelyPeak h (of_decide_eq_true (List.mem_filter.mp hk).2))
+    (of_decide_eq_true (List.mem_filter.mp hk).2)
 
 /-! ## The magnitudes of a spectrum of rationals -/
 

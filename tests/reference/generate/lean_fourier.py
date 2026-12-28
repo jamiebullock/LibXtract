@@ -39,7 +39,8 @@ part of bin 0 and 0 elsewhere, by a theorem about every count.
 signs, and 1024 values. The magnitudes of each have local maxima at bins 1
 and 4 and many below 1/10 of the largest after bin 0. Bin 1 of the series
 plus 2 is below bin 0, so its result is the frequency of the vertex at bin
-4, and the result of the others is the one at bin 1. The kernel places the
+4, and the result of the others is the one at bin 1. The vertex is that of
+the parabola through the logarithms of three magnitudes. The kernel places the
 real and the imaginary part of each bin by the split, as for `spectrum`. The
 script asserts that the library's rounded sums of f0 compare as the exact
 ones do, and for a wave it states the clipped values as natural numbers
@@ -59,9 +60,10 @@ The tolerance is the bound that transform_bound.cpp carries through the
 library's own operations, with the tables of the transform of a context
 made for the longest series here, as the test makes it, and the script
 asserts that the values the tool computes are within that bound of the
-exact ones. Each call of `cos`, `sin` and `atan` that makes the tables is
+exact ones. Each call of `cos`, `sin` and `atan` that makes the tables, and
+each of `log` in the vertex of a peak of `failsafe_f0`, is
 taken as within two units in the last place of its value, which is above the
-largest known errors of the three on the platforms the tests run on in
+largest known errors of the four on the platforms the tests run on in
 Gladman, Innocente, Mather, Ozaki and Zimmermann, "Accuracy of Mathematical
 Functions in Single, Double, Double Extended, and Quadruple Precision"
 (hal-03141101, table 3): below one unit for GNU libc, Apple's library and
@@ -76,6 +78,7 @@ from fractions import Fraction
 
 from certificates import (
     DECIDE,
+    LEAST_SHARE,
     ROUNDING,
     UNLIMITED,
     Bounds,
@@ -86,6 +89,7 @@ from certificates import (
     fixed_spectrum_bounds,
     half_unit,
     lean,
+    log_offset_bounds,
     recursion_limit,
     transform_bounds,
 )
@@ -285,8 +289,9 @@ def decimal_of(value):
 
 def failsafe_spectral(xs, sample_rate):
     """The lowest frequency of a peak of the magnitudes of the spectrum to 70
-    digits, after asserting that every comparison of magnitudes is clear of
-    equality."""
+    digits, each from the vertex of the parabola through the logarithms of
+    the counted magnitudes, after asserting that every comparison of
+    magnitudes is clear of equality."""
     n = len(xs)
     m = n // 2
     with localcontext() as context:
@@ -301,13 +306,11 @@ def failsafe_spectral(xs, sample_rate):
             assert abs(magnitudes[k] - magnitudes[k - 1]) > margin and abs(magnitudes[k] - magnitudes[k + 1]) > margin
             if magnitudes[k] >= limit and magnitudes[k] > magnitudes[k - 1] and magnitudes[k] > magnitudes[k + 1]:
                 peaks.append(k)
+        least = decimal_of(LEAST_SHARE) * max(magnitudes)
+        logs = [max(magnitude, least).ln() for magnitude in magnitudes]
         frequencies = [
             decimal_of(Fraction(sample_rate, n))
-            * (
-                k
-                + (magnitudes[k - 1] - magnitudes[k + 1])
-                / (2 * (magnitudes[k - 1] - 2 * magnitudes[k] + magnitudes[k + 1]))
-            )
+            * (k + (logs[k - 1] - logs[k + 1]) / (2 * (logs[k - 1] - 2 * logs[k] + logs[k + 1])))
             for k in peaks
         ]
         local = [k for k in range(1, m - 1) if magnitudes[k] > magnitudes[k - 1] and magnitudes[k] > magnitudes[k + 1]]
@@ -344,9 +347,10 @@ def lowest_of(values):
 
 def failsafe_bounds(xs, sample_rate):
     """The bounds of the magnitudes and of the lowest frequency of a peak
-    that the kernel computes, as `powerBounds`, `limitBounds`, `boundPeaks`
-    and `lowestPeakBounds` of Failsafe.lean have them, after asserting that
-    the bounds decide every peak, as `PeaksDecided` has them."""
+    that the kernel computes, as `powerBounds`, `limitBounds`, `boundPeaks`,
+    `countedBounds` and `lowestPeakBounds` of Failsafe.lean have them, after
+    asserting that the bounds decide every peak, as `PeaksDecided` has
+    them."""
     n = len(xs)
     m = n // 2
     bins = fixed_spectrum_bounds(xs)
@@ -368,10 +372,17 @@ def failsafe_bounds(xs, sample_rate):
         if sure:
             peaks.append(k)
     spacing = Bounds.exactly(Fraction(sample_rate, n))
+    least = Bounds.mul(
+        Bounds.exactly(LEAST_SHARE),
+        Bounds.max(Bounds.exactly(0), (highest([low for low, _ in roots]), highest([high for _, high in roots]))),
+    )
+
+    def counted(k):
+        return Bounds.max(at(k), least)
+
     frequencies = []
     for k in peaks:
-        curvature = Bounds.add(Bounds.sub(at(k - 1), Bounds.mul(Bounds.exactly(2), at(k))), at(k + 1))
-        offset = Bounds.mul(Bounds.exactly(Fraction(1, 2)), Bounds.div(Bounds.sub(at(k + 1), at(k - 1)), Bounds.neg(curvature)))
+        offset = log_offset_bounds(counted(k - 1), counted(k), counted(k + 1))
         frequencies.append(Bounds.mul(spacing, Bounds.add(Bounds.exactly(k), offset)))
     return roots, peaks, (lowest_of([low for low, _ in frequencies]), lowest_of([high for _, high in frequencies]))
 
@@ -384,6 +395,13 @@ REASON = (
     "two units in the last place of its value (an assumption: the largest known errors of the three in table 3 "
     "of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101, are below one unit for GNU libc, "
     "Apple's library and Microsoft's, and no library promises a bound)"
+)
+
+
+LOG = (
+    "each call of log in a vertex is taken as within two units in the last place of the logarithm as well (an "
+    "assumption: the largest known errors of log in the same table are 0.520 units for GNU libc, 0.508 for "
+    "Apple's library and 0.577 for Microsoft's)"
 )
 
 
@@ -550,9 +568,11 @@ def main():
                 REASON.format(
                     roundings=roundings,
                     operations="the spectrum, the magnitudes, the comparisons that find the peaks and the vertex "
-                    "of each, after the comparisons of f0, which finds no period",
+                    "of each through the logarithms, after the comparisons of f0, which finds no period",
                     longest=longest,
-                ),
+                )
+                + "; "
+                + LOG,
                 error == 0,
                 limit=limit,
             )

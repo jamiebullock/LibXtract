@@ -32,6 +32,9 @@ ROUNDING = Fraction(1, 2**53)
 SIGNIFICANT_BITS = 320
 # XTRACT_EMPTY_FREQUENCY, the frequency of an empty element of a spectrum
 EMPTY_FREQUENCY = Fraction(-1)
+# The share of the largest coefficient of a spectrum that a coefficient
+# counts as at least, where a parabola is through logarithms
+LEAST_SHARE = Fraction(1, 2**52)
 DECIDE = "(by decide +kernel)"
 # Two units in the last place of a value, as a fraction of it at most
 TWO_UNITS = 4 * ROUNDING
@@ -620,6 +623,17 @@ class Bounds:
         return Bounds.mul(a, (1 / b[1], 1 / b[0]))
 
     @staticmethod
+    def max(a, b):
+        return (max(a[0], b[0]), max(a[1], b[1]))
+
+    @staticmethod
+    def logarithm(a):
+        """`Bounds.logarithm` of spec/XtractSpec/LogarithmBounds.lean: the
+        two of the logarithm of a number between two fractions above 0."""
+        low, high = fixed_logarithm(a)
+        return (Fraction(low, 2**FIXED_BITS), Fraction(high, 2**FIXED_BITS))
+
+    @staticmethod
     def sum(bounds):
         total = (Fraction(0), Fraction(0))
         for pair in bounds:
@@ -633,6 +647,56 @@ class Bounds:
     @staticmethod
     def lean(pair):
         return f"(({lean(pair[0])} : ℚ), ({lean(pair[1])} : ℚ))"
+
+
+def log_offset_bounds(below, middle, above):
+    """`logOffsetBounds` of spec/XtractSpec/Peaks.lean: two fractions that
+    the vertex of the parabola through the logarithms of three numbers is
+    between, each number between two fractions, where the vertex is within
+    half a place of the middle one."""
+    wide = (Fraction(-1, 2), Fraction(1, 2))
+    if min(below[0], middle[0], above[0]) <= 0:
+        return wide
+    below, middle, above = Bounds.logarithm(below), Bounds.logarithm(middle), Bounds.logarithm(above)
+    second = Bounds.add(Bounds.sub(below, Bounds.mul(Bounds.exactly(2), middle)), above)
+    if second[1] >= 0:
+        return wide
+    return Bounds.mul(
+        Bounds.exactly(Fraction(1, 2)), Bounds.div(Bounds.neg(Bounds.sub(below, above)), Bounds.neg(second))
+    )
+
+
+def log_offset_bounds_of(below, middle, above):
+    """`logOffsetBoundsOf` of spec/XtractSpec/Peaks.lean: the two fractions
+    of the vertex for three fractions, which are zero where the outer two
+    are equal."""
+    if below == above:
+        return Bounds.exactly(0)
+    return log_offset_bounds(Bounds.exactly(below), Bounds.exactly(middle), Bounds.exactly(above))
+
+
+def log_offset_as_the_library(below, middle, above, largest):
+    """The offset of the vertex of the parabola through the logarithms of
+    three coefficients by the library's operations in its order, those of
+    `log_parabola_offset()` of src/vector.c, where `largest` is the larger
+    of 0 and the largest coefficient of the spectrum. The library takes the
+    logarithm of each coefficient as a share of the largest, a share of no
+    less than 2^-52, so outer coefficients that count as one value have one
+    logarithm, a difference of 0 and an offset of 0. A share that the
+    division rounds onto 2^-52 is within the division's bound of it."""
+    lowest = LEAST_SHARE * largest
+    if max(below, lowest) == max(above, lowest):
+        return Carried(0)
+
+    def counted(coefficient):
+        if coefficient <= lowest:
+            return logarithm_of(Carried(LEAST_SHARE))
+        return logarithm_of(Carried(coefficient) / Carried(largest))
+
+    log_middle = counted(middle)
+    log_below = counted(below) - log_middle
+    log_above = counted(above) - log_middle
+    return Fraction(1, 2) * (log_below - log_above) / (log_below + log_above)
 
 
 def pi_bounds():
@@ -935,6 +999,21 @@ def stated(values):
     return expected, [Fraction(0) if Fraction(d) == value else half_unit(d) for d, value in zip(expected, values)]
 
 
+def stated_between(bounds):
+    """The double nearest the middle of each two fractions, and the most it
+    is from a number between them: zero where the two are the double, and
+    otherwise half a unit in its last place, which is asserted to hold the
+    two."""
+    expected, errors = [], []
+    for low, high in bounds:
+        d = float((low + high) / 2)
+        error = Fraction(0) if low == high == Fraction(d) else half_unit(d)
+        assert Fraction(d) - error <= low and high <= Fraction(d) + error
+        expected.append(d)
+        errors.append(error)
+    return expected, errors
+
+
 def stated_roots(squares):
     """The double nearest the square root of each fraction, and the most it
     is from the root: half a unit in its last place, or zero when it is the
@@ -972,6 +1051,7 @@ class Certificates:
         self.setting = None
         self.names_lists = False
         self.states_parts = False
+        self.places_parts = 0
         self.states_bins = False
         self.turns = {}
 
@@ -1312,12 +1392,16 @@ class Certificates:
         are those of a feature at the series. `part` gives
         the values of the definition for a count of expected values after
         those skipped, and `relation` is what a theorem says of them and
-        the expected values: EachWithin or EachSquareWithin. Returns the
+        the expected values: EachWithin or EachSquareWithin, or BoundsWithin
+        where `part` gives two rationals for each value. Returns the
         whole list as the parts appended, the proof of the relation for
         the parts appended, and the count of each part."""
         expected, bounds = stated
         lists, proofs, counts = [], [], []
-        self.states_parts = True
+        if relation == "BoundsWithin":
+            self.places_parts = size
+        else:
+            self.states_parts = True
         for skipped in range(0, len(expected), size):
             index = len(lists)
             count = len(expected[skipped : skipped + size])
@@ -1330,7 +1414,11 @@ class Certificates:
             lists.append(f"{name}_expected_{index}")
             proofs.append(f"{name}_part_{index}")
             counts.append(count)
-        appended = {"EachWithin": "eachWithin_append", "EachSquareWithin": "eachSquareWithin_append"}[relation]
+        appended = {
+            "EachWithin": "eachWithin_append",
+            "EachSquareWithin": "eachSquareWithin_append",
+            "BoundsWithin": "boundsWithin_append",
+        }[relation]
 
         def nested(items, joined):
             return items[0] if len(items) == 1 else joined(items[0], nested(items[1:], joined))
@@ -1487,6 +1575,12 @@ class Certificates:
             text += (
                 "The expected values of a record with more than 1024 of them are in lists of that many, each "
                 "with a theorem of its own, and the theorem of the record is about those lists, one after another. "
+            )
+        if self.places_parts:
+            text += (
+                f"The values of a long record that the kernel places between two rationals are in lists of at most "
+                f"{self.places_parts}, each with a theorem of its own that the rationals of its part are within "
+                "its expected values, and the theorem of the record is about those lists, one after another. "
             )
         if self.turns:
             text += (

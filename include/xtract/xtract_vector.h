@@ -229,10 +229,10 @@ extern "C"
 
     /** \brief Extract the amplitude and frequency of spectral peaks from a magnitude spectrum
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to an array of size N containing N magnitude, power or log coefficients: the first half of the array pointed to by *result from xtract_magnitude_spectrum(), so that coefficient n is bin n and the reported frequencies follow that layout
+     * \param *data: a pointer to an array of size N containing N magnitude or power coefficients: the first half of the array pointed to by *result from xtract_magnitude_spectrum(), so that coefficient n is bin n and the reported frequencies follow that layout
      * \param N: the size of the input array, at least 1 (note: it is assumed that enough memory has been allocated for an output array twice the size)
      * \param *argv: a pointer to an array of doubles, the first representing the bin spacing in Hz, the sample rate divided by the size of the transform the spectrum is of, finite and above 0, the second representing the peak threshold as a percentage of the largest coefficient from bin 1, from 0 to 100
-     * \param *result: a pointer to an array of size N * 2 containing N magnitude, power or log coefficients and N bin frequencies. A peak is an element from bin 1 to N - 2 above both its neighbours and at least the threshold; its amplitude and frequency are those of the vertex of the parabola through it and its neighbours (Smith and Serra 1987). Every other element is empty: its coefficient is 0 and its frequency is XTRACT_EMPTY_FREQUENCY
+     * \param *result: a pointer to an array of size N * 2 containing N magnitude or power coefficients and N bin frequencies. A peak is an element from bin 1 to N - 2 above both its neighbours and at least the threshold. Its frequency is that of the vertex of the parabola through the logarithms of it and its neighbours (Smith and Serra 1987), where a coefficient below DBL_EPSILON times the largest coefficient counts as that, and its amplitude is that of the vertex of the parabola through the three coefficients. A peak that is itself no more than DBL_EPSILON times the largest coefficient has the frequency of its bin. Every other element is empty: its coefficient is 0 and its frequency is XTRACT_EMPTY_FREQUENCY
      *
      */
     int xtract_peak_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
