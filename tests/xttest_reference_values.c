@@ -42989,8 +42989,8 @@ static const double arguments_lean_pitch_8[] = {1000.0};
 static const double expected_lean_pitch_8[1] = {8321.0};
 static const double arguments_lean_pitch_9[] = {8.1750000000000007};
 static const double expected_lean_pitch_9[1] = {0.0};
-static const double arguments_lean_pitch_10[] = {12546.0};
-static const double expected_lean_pitch_10[1] = {12700.0};
+static const double arguments_lean_pitch_10[] = {13284.0};
+static const double expected_lean_pitch_10[1] = {12799.0};
 
 static const xttest_reference_record records_lean_pitch[11] = {
     {.feature = XTRACT_F0, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_pitch_0, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_pitch_0, .prefix_count = 1}, .tolerance = 1.89e-14},

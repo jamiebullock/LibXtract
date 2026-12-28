@@ -466,7 +466,7 @@ Validation level 3, certified.
 
 xtract_midicent()
 
-\f[ m = \mathrm{round}\left(6900 + 1200 \log_2 \frac{f}{440}\right), \text{ halves away from 0}, \quad f \text{ the frequency given in argv}; \text{ no result when } f = 0 \text{ or } m \notin [0, 12700] \f]
+\f[ m = \mathrm{round}\left(6900 + 1200 \log_2 \frac{f}{440}\right), \text{ halves away from 0}, \quad f \text{ the frequency given in argv}; \text{ no result when } f = 0 \text{ or } m \notin [0, 12799] \f]
 
 Sources:
 - Origin: Ellis (1885). "On the musical scales of various nations". Journal of the Society of Arts 33(1688), page 487, the cent. <a href="https://soundandscience.net/wp-content/uploads/2023/03/435_Ellis1885_MusicalScales_pdf.pdf">https://soundandscience.net/wp-content/uploads/2023/03/435\_Ellis1885\_MusicalScales\_pdf.pdf</a>

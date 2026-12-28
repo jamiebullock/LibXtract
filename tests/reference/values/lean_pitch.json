@@ -167,17 +167,17 @@
     {
       "feature": "midicent",
       "arguments": {
-        "frequency": 12546.0
+        "frequency": 13284.0
       },
       "varies": "threshold",
       "expected": [
-        12700.0
+        12799.0
       ],
       "tolerance": {
         "relative": 0.0,
         "reason": "no rounding: the result is a whole number of cents; the sum that the library rounds to it is within 0.4 of it, and logarithms that are right to six digits move that sum by less than 0.1; the expected value is exact"
       },
-      "call": "theorem XtractSpec.Records.midicent_within_half_a_cent_above_12700_cents"
+      "call": "theorem XtractSpec.Records.midicent_within_half_a_cent_above_12799_cents"
     }
   ]
 }

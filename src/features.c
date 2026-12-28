@@ -2170,7 +2170,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .relation = NULL,
         .is_scalar = XTRACT_TRUE,
         .is_delta = XTRACT_FALSE,
-        .result = {.scalar = {0, 12700, XTRACT_MIDI_CENT}},
+        .result = {.scalar = {0, 12799, XTRACT_MIDI_CENT}},
     },
     [XTRACT_LNORM] = {
         .id = XTRACT_LNORM,

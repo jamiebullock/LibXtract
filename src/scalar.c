@@ -2118,7 +2118,7 @@ int xtract_midicent(xtract_context *ctx, const double *data, const ptrdiff_t N, 
 
     note = round(6900.0 + 1200.0 * log(f0 / 440.0) / log(2.0));
 
-    if (!(note >= 0.0 && note <= 12700.0))
+    if (!(note >= 0.0 && note <= 12799.0))
     {
         *result = 0.0;
         return XTRACT_NO_RESULT;
