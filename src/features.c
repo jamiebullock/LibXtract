@@ -1155,11 +1155,11 @@ static const xtract_source_t sources_hjorth_activity[] = {
 };
 static const char *const authors_hjorth_mobility_0[] = {"Hjorth"};
 static const xtract_source_t sources_hjorth_mobility[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_hjorth_mobility_0, 1970, "EEG analysis based on time domain properties", "Electroencephalography and Clinical Neurophysiology 29(3)", "table I and p. 308", "doi:10.1016/0013-4694(70)90143-4"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_hjorth_mobility_0, 1970, "EEG analysis based on time domain properties", "Electroencephalography and Clinical Neurophysiology 29(3)", "table I and page 308", "doi:10.1016/0013-4694(70)90143-4"},
 };
 static const char *const authors_hjorth_complexity_0[] = {"Hjorth"};
 static const xtract_source_t sources_hjorth_complexity[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_hjorth_complexity_0, 1970, "EEG analysis based on time domain properties", "Electroencephalography and Clinical Neurophysiology 29(3)", "table I and p. 308", "doi:10.1016/0013-4694(70)90143-4"},
+    {XTRACT_SOURCE_ORIGIN, 1, authors_hjorth_complexity_0, 1970, "EEG analysis based on time domain properties", "Electroencephalography and Clinical Neurophysiology 29(3)", "table I and page 308", "doi:10.1016/0013-4694(70)90143-4"},
 };
 static const char *const authors_time_reversal_asymmetry_0[] = {"Pomeau"};
 static const char *const authors_time_reversal_asymmetry_1[] = {"Ramsey", "Rothman"};
@@ -1181,7 +1181,7 @@ static const char *const authors_petrosian_fractal_dimension_0[] = {"Katz"};
 static const char *const authors_petrosian_fractal_dimension_1[] = {"Petrosian"};
 static const xtract_source_t sources_petrosian_fractal_dimension[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_petrosian_fractal_dimension_0, 1988, "Fractals and the analysis of waveforms", "Computers in Biology and Medicine 18(3)", "page 150, equation 6", "doi:10.1016/0010-4825(88)90041-8"},
-    {XTRACT_SOURCE_FORMULATION, 1, authors_petrosian_fractal_dimension_1, 1995, "Kolmogorov complexity of finite sequences and recognition of different preictal EEG patterns", "Proceedings of the Eighth IEEE Symposium on Computer-Based Medical Systems", "p. 214, binary sequence (c)", "doi:10.1109/CBMS.1995.465426"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_petrosian_fractal_dimension_1, 1995, "Kolmogorov complexity of finite sequences and recognition of different preictal EEG patterns", "Proceedings of the Eighth IEEE Symposium on Computer-Based Medical Systems", "page 214, binary sequence (c)", "doi:10.1109/CBMS.1995.465426"},
 };
 static const char *const authors_katz_fractal_dimension_0[] = {"Katz"};
 static const xtract_source_t sources_katz_fractal_dimension[] = {
@@ -1218,7 +1218,7 @@ static const xtract_argument_descriptor_t arguments_lempel_ziv_complexity[] = {
 
 static const char *const authors_sample_entropy_0[] = {"Richman", "Moorman"};
 static const xtract_source_t sources_sample_entropy[] = {
-    {XTRACT_SOURCE_ORIGIN, 2, authors_sample_entropy_0, 2000, "Physiological time-series analysis using approximate entropy and sample entropy", "American Journal of Physiology - Heart and Circulatory Physiology 278(6)", "p. H2042", "doi:10.1152/ajpheart.2000.278.6.H2039"},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_sample_entropy_0, 2000, "Physiological time-series analysis using approximate entropy and sample entropy", "American Journal of Physiology - Heart and Circulatory Physiology 278(6)", "page H2042", "doi:10.1152/ajpheart.2000.278.6.H2039"},
 };
 static const xtract_argument_descriptor_t arguments_sample_entropy[] = {
     {.name = "template_length", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .default_value = 2, .is_whole = XTRACT_TRUE},
