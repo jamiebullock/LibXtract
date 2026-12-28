@@ -676,7 +676,10 @@ static double parabola_offset(const double below, const double middle, const dou
  * coefficient counts as the floor, whatever the floor is. */
 static double log_of_lowest_counted(const double largest)
 {
-    return largest > 0.0 ? log(largest) + log(DBL_EPSILON) : 0.0;
+    if (!(largest > 0.0))
+        return 0.0;
+
+    return log(largest) + log(DBL_EPSILON);
 }
 
 /* Where the parabola through the logs of three neighbouring coefficients
