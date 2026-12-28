@@ -39,8 +39,8 @@ the largest magnitude, which the clipping takes to zero.
 The pitch is a whole number of cents, and takes a frequency as its argument
 and no data. The first frequency is 1000 Hz. The second is within half a
 cent below the frequency of 0 cents, the least pitch, and its pitch is 0.
-The third is within half a cent above the frequency of 12700 cents, the
-greatest, and its pitch is 12700.
+The third is within half a cent above the frequency of 12799 cents, the
+greatest, and its pitch is 12799.
 """
 
 import math
@@ -82,10 +82,10 @@ PEAK, CENTRE = Fraction(4, 5), Fraction(3, 10)
 FREQUENCY = {
     "of_1000_hertz": "1000",
     "within_half_a_cent_below_0_cents": "8.175",
-    "within_half_a_cent_above_12700_cents": "12546",
+    "within_half_a_cent_above_12799_cents": "13284",
 }
 # The least and the greatest pitch that the library gives
-LEAST_PITCH, GREATEST_PITCH = 0, 12700
+LEAST_PITCH, GREATEST_PITCH = 0, 12799
 # The power of a frequency over 440 that a cent multiplies by 4
 CENT_POWER = 2400
 
@@ -249,7 +249,7 @@ def main():
         below_least = cents == LEAST_PITCH and ratio**CENT_POWER < pow_of_two(doublings)
         above_greatest = cents == GREATEST_PITCH and ratio**CENT_POWER > pow_of_two(doublings)
         assert (name == "within_half_a_cent_below_0_cents") == below_least
-        assert (name == "within_half_a_cent_above_12700_cents") == above_greatest
+        assert (name == "within_half_a_cent_above_12799_cents") == above_greatest
         # Each power of 2 as doublings on one side of a comparison or the other
         upper, lower = doublings + 1, doublings - 1
         counts = f"(a := {max(-upper, 0)}) (b := {max(upper, 0)}) (c := {max(-lower, 0)}) (d := {max(lower, 0)})"

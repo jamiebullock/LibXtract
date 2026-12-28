@@ -1563,12 +1563,21 @@ UTEST(scalar, midicent_of_a_pitch_just_below_0_cents_is_positive_zero)
     ASSERT_FALSE(signbit(result));
 }
 
-UTEST(scalar, midicent_of_g9_is_the_highest_pitch_12700)
+UTEST(scalar, midicent_of_12799_cents_is_the_highest_pitch)
 {
     double result = 0.0;
-    double freq = 12543.853951415975;
+    double freq = 13282.076078374897;
     ASSERT_EQ(xtract_midicent(NULL, NULL, 0, &freq, &result), XTRACT_SUCCESS);
-    ASSERT_EQ(result, 12700.0);
+    ASSERT_EQ(result, 12799.0);
+}
+
+UTEST(scalar, midicent_of_a_pitch_that_rounds_to_12800_cents_has_no_result)
+{
+    /* 12799.51 cents */
+    double result = 999.0;
+    double freq = 13286.0;
+    ASSERT_EQ(xtract_midicent(NULL, NULL, 0, &freq, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
 }
 
 UTEST(scalar, midicent_zero_frequency_has_no_result)
@@ -1591,7 +1600,7 @@ UTEST(scalar, midicent_negative_or_nan_frequency_is_an_argument_error)
     ASSERT_EQ(result, 0.0);
 }
 
-UTEST(scalar, midicent_pitch_outside_0_to_12700_has_no_result)
+UTEST(scalar, midicent_pitch_outside_0_to_12799_has_no_result)
 {
     double result = 999.0;
     double freq = 1.0e9;

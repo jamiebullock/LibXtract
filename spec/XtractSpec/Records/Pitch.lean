@@ -93,8 +93,8 @@ theorem midicent_within_half_a_cent_below_0_cents :
     midicent ((2301057934609613 / 281474976710656 : ℚ) : ℝ) = ((0 : ℚ) : ℝ) :=
   midicent_eq_of_rat (q := 2400) (a := 13799) (b := 0) (c := 13801) (d := 0) rfl (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-theorem midicent_within_half_a_cent_above_12700_cents :
-    midicent ((12546 : ℚ) : ℝ) = ((12700 : ℚ) : ℝ) :=
-  midicent_eq_of_rat (q := 2400) (a := 0) (b := 11601) (c := 0) (d := 11599) rfl (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem midicent_within_half_a_cent_above_12799_cents :
+    midicent ((13284 : ℚ) : ℝ) = ((12799 : ℚ) : ℝ) :=
+  midicent_eq_of_rat (q := 2400) (a := 0) (b := 11799) (c := 0) (d := 11797) rfl (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 end XtractSpec.Records

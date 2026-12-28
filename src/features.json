@@ -637,7 +637,7 @@
       "name": "midicent",
       "title": "Frequency to MIDI Cent conversion",
       "description": "Convert frequency in Hertz to Pitch in MIDI cents",
-      "definition": "m = \\mathrm{round}\\left(6900 + 1200 \\log_2 \\frac{f}{440}\\right), \\text{ halves away from 0}, \\quad f \\text{ the frequency given in argv}; \\text{ no result when } f = 0 \\text{ or } m \\notin [0, 12700]",
+      "definition": "m = \\mathrm{round}\\left(6900 + 1200 \\log_2 \\frac{f}{440}\\right), \\text{ halves away from 0}, \\quad f \\text{ the frequency given in argv}; \\text{ no result when } f = 0 \\text{ or } m \\notin [0, 12799]",
       "sources": [{"role": "origin", "authors": ["Ellis"], "year": 1885, "title": "On the musical scales of various nations", "venue": "Journal of the Society of Arts 33(1688)", "locator": "page 487, the cent", "permalink": "https://soundandscience.net/wp-content/uploads/2023/03/435_Ellis1885_MusicalScales_pdf.pdf"}, {"role": "formulation", "authors": ["MIDI Manufacturers Association"], "year": 2004, "title": "MIDI tuning messages", "locator": "frequency data format, pages 1 and 2, 440 Hz at key number 45H", "permalink": "https://midi.org/midi-tuning-updated-specification"}],
       "validation_level": 3,
       "tags": ["sound"],
@@ -646,7 +646,7 @@
       "arguments": [
         {"name": "frequency", "kind": "result", "accepts": "fundamental", "unit": "hertz", "min": 0}
       ],
-      "result": {"kind": "scalar", "unit": "midi_cent", "min": 0, "max": 12700}
+      "result": {"kind": "scalar", "unit": "midi_cent", "min": 0, "max": 12799}
     },
     {
       "name": "lnorm",

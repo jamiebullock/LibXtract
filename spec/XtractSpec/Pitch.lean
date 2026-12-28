@@ -34,7 +34,7 @@ A definition is the feature's only where the feature gives a result. `f0` is
 zero here when no lag has a sum below the sum at a lag of 1, where the
 library gives no result. `midicent` is defined here for every frequency: the
 library refuses a frequency below zero, and gives no result at a frequency
-of zero or at a pitch below 0 or above 12700.
+of zero or at a pitch below 0 or above 12799.
 -/
 
 namespace XtractSpec
