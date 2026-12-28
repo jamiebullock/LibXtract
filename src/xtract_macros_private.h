@@ -9,6 +9,7 @@
 #ifndef XTRACT_MACROS_PRIVATE_H
 #define XTRACT_MACROS_PRIVATE_H
 
+#include <float.h>
 #include <math.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -90,6 +91,33 @@ static inline double xtract_spacing_towards(const double *freqs, const ptrdiff_t
     if ((towards < freqs[n] && n > 0) || n + 1 == M)
         return freqs[n] - freqs[n - 1];
     return freqs[n + 1] - freqs[n];
+}
+
+/* The log of a coefficient as a share of the largest coefficient of its
+ * spectrum, where a share counts as no less than DBL_EPSILON, below which
+ * a coefficient is lost beside the largest. Coefficients that count as the
+ * same share have the same log exactly. With no coefficient above 0 the
+ * division gives a NaN or minus infinity, which counts as DBL_EPSILON. */
+static inline double xtract_log_of_counted_share(const double coefficient, const double largest)
+{
+    const double share = coefficient / largest;
+
+    return log(share > DBL_EPSILON ? share : DBL_EPSILON);
+}
+
+/* Where the parabola through the logs of three neighbouring coefficients
+ * has its vertex, in elements from the middle one, which is no smaller
+ * than its neighbours. Each neighbour's log is at most the middle one's,
+ * so the vertex is within half an element. Three equal logs have no
+ * vertex. */
+static inline double xtract_log_parabola_offset(const double below, const double middle, const double above, const double largest)
+{
+    const double log_middle = xtract_log_of_counted_share(middle, largest);
+    const double log_below = xtract_log_of_counted_share(below, largest) - log_middle;
+    const double log_above = xtract_log_of_counted_share(above, largest) - log_middle;
+    const double denominator = log_below + log_above;
+
+    return denominator != 0.0 ? .5 * (log_below - log_above) / denominator : 0.0;
 }
 
 /* Whether count spans of span elements fit in room elements, tested without

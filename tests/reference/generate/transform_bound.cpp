@@ -717,9 +717,10 @@ static std::vector<carried> signal_confidence(tables &t, const std::vector<carri
     return {mcleod_peak_height(nsdf, peak)};
 }
 
-/* log_of_counted_share() of src/vector.c: the log of a coefficient as a
- * share of the largest, a share of no less than DBL_EPSILON. A share whose
- * bound reaches DBL_EPSILON is within that bound of the share counted. */
+/* xtract_log_of_counted_share() of src/xtract_macros_private.h: the log of
+ * a coefficient as a share of the largest, a share of no less than
+ * DBL_EPSILON. A share whose bound reaches DBL_EPSILON is within that bound
+ * of the share counted. */
 static carried log_of_counted_share(const carried &coefficient, const carried &largest)
 {
     const carried share = coefficient / largest;
@@ -738,10 +739,10 @@ static bool is_counted_as_its_share(const carried &coefficient, const carried &l
     return down(share.value - share.bound) > DBL_EPSILON;
 }
 
-/* log_parabola_offset() of src/vector.c. The largest coefficient divides
- * all three, so where each counts as its share the bound of the largest
- * moves the three logs alike and their differences by nothing, and the
- * largest is taken as the double it is. */
+/* xtract_log_parabola_offset() of src/xtract_macros_private.h. The largest
+ * coefficient divides all three, so where each counts as its share the
+ * bound of the largest moves the three logs alike and their differences by
+ * nothing, and the largest is taken as the double it is. */
 static carried log_parabola_offset(const carried &below, const carried &middle, const carried &above,
                                    const carried &largest)
 {

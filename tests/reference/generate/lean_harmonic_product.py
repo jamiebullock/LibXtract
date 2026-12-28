@@ -65,7 +65,18 @@ import math
 from decimal import Decimal
 from fractions import Fraction
 
-from certificates import DECIDE, ROUNDING, UNLIMITED, Bounds, Carried, Certificates, cast, half_unit, lean, logarithm_of
+from certificates import (
+    DECIDE,
+    ROUNDING,
+    UNLIMITED,
+    Bounds,
+    Carried,
+    Certificates,
+    cast,
+    half_unit,
+    lean,
+    log_offset_as_the_library,
+)
 from lean_series import FLAT_SPECTRUM, LARGE_SPECTRUM, SPECTRUM, SPECTRUM_DOWN, SPECTRUM_UP
 from lean_series import SERIES as SHARED
 
@@ -259,9 +270,7 @@ def record(out, series, magnitudes, spacing, harmonics, expected_chosen, expecte
     bound = half_unit(expected)
     assert Fraction(expected) - bound <= low and high <= Fraction(expected) + bound
     # The library's expressions, in its order
-    library_below, score, library_above = (logarithm_of(Carried(value)) for value in three)
-    denominator = library_below - 2 * score + library_above
-    delta = Fraction(1, 2) * (library_below - library_above) / denominator
+    delta = log_offset_as_the_library(*three, max(magnitudes))
     library = Carried(spacing * k) + delta * Carried(spacing)
     assert abs(library.exact - (low + high) / 2) < Fraction(1, 10**20)
     roundings = math.ceil((library.bound + Fraction(1, 10**20)) / (ROUNDING * low))
@@ -274,7 +283,8 @@ def record(out, series, magnitudes, spacing, harmonics, expected_chosen, expecte
     )
     reason = (
         f"at most {roundings} times the rounding of the frequency: the library's expressions carried from the "
-        f"magnitudes of bins {k - 1}, {k} and {k + 1}, through their logarithms, the two differences, the "
+        f"magnitudes of bins {k - 1}, {k} and {k + 1}, through their shares of the largest magnitude, the "
+        f"logarithms of the shares, the two differences, the "
         f"quotient, its product with the bin spacing and the sum with the frequency of bin {k}; the bin is "
         f"the one of the definition, since the sum of logarithms of the chosen bin is clear of the others by "
         f"far more than the rounding; {LOG}"

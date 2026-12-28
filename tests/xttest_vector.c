@@ -3426,6 +3426,26 @@ UTEST(scalar, spectral_kurtosis_result_should_not_scale_with_total_energy)
     CHECK_REL(result1, result2, 1e-6);
 }
 
+UTEST(scalar, hps_leaves_a_fundamental_of_dbl_epsilon_of_the_largest_magnitude_on_its_bin)
+{
+    /* The fundamental at bin 3 is DBL_EPSILON times its second harmonic at
+     * bin 6, and the magnitude below it is the next double down. */
+    const double harmonics = 2.0;
+    double data[24] = {0.0}, result;
+    int k, n;
+
+    for (n = 0; n < 12; n++)
+        data[12 + n] = n * 10.0;
+    for (k = 0; k < 2048; k++)
+    {
+        data[6] = ldexp(1.0 + k / 2048.0, 100);
+        data[3] = data[6] * DBL_EPSILON;
+        data[2] = nextafter(data[3], 0.0);
+        ASSERT_EQ(xtract_hps(NULL, data, 24, &harmonics, &result), XTRACT_SUCCESS);
+        ASSERT_EQ(result, 30.0);
+    }
+}
+
 UTEST(scalar, hps_all_zero_spectrum_yields_no_result_rather_than_nan)
 {
     const int N = 256;

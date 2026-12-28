@@ -678,8 +678,9 @@ def log_offset_bounds_of(below, middle, above):
 def log_offset_as_the_library(below, middle, above, largest):
     """The offset of the vertex of the parabola through the logarithms of
     three coefficients by the library's operations in its order, those of
-    `log_parabola_offset()` of src/vector.c, where `largest` is the larger
-    of 0 and the largest coefficient of the spectrum. The library takes the
+    `xtract_log_parabola_offset()` of src/xtract_macros_private.h, where
+    `largest` is the larger of 0 and the largest coefficient of the
+    spectrum. The library takes the
     logarithm of each coefficient as a share of the largest, a share of no
     less than 2^-52, so outer coefficients that count as one value have one
     logarithm, a difference of 0 and an offset of 0. A share that the
