@@ -16,6 +16,7 @@
 #include "xtract_matrix_private.h"
 #include "xtract_mean_private.h"
 #include "xtract_sort_private.h"
+#include "xtract_window_private.h"
 
 /* The largest eigenvalues settle to rounding error within about ten cyclic
  * Jacobi sweeps. Later sweeps refine the smallest, and take longest for a
@@ -581,7 +582,7 @@ int xtract_coherence(xtract_context *ctx, const double *data, const ptrdiff_t N,
     double *work, *window, *segment, *real_x, *imaginary_x, *real_y, *imaginary_y;
     double *power_x, *power_y, *cross_real, *cross_imaginary;
     double scale_x, scale_y;
-    ptrdiff_t L, bins, hop, read, start, n, k;
+    ptrdiff_t L, bins, hop, read, start, k;
     int any_power = 0;
 
     if ((N & 1) || argv == NULL)
@@ -609,8 +610,7 @@ int xtract_coherence(xtract_context *ctx, const double *data, const ptrdiff_t N,
     cross_real = power_y + bins;
     cross_imaginary = cross_real + bins;
 
-    for (n = 0; n < L; n++)
-        window[n] = 0.5 - 0.5 * cos(2.0 * M_PI * n / L);
+    hann(window, L);
 
     /* The coherence is the same for either series times any factor. Each is
      * taken at the power of two that brings the largest of the elements its

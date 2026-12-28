@@ -32,9 +32,11 @@ KAISER_BETA = 3 * np.pi
 
 
 def window(name, length):
+    """One period of numpy's window: its window of one value more, which
+    reads the same from either end, without the last value."""
     if name == "kaiser":
-        return np.kaiser(length, KAISER_BETA)
-    return getattr(np, name)(length)
+        return np.kaiser(length + 1, KAISER_BETA)[:-1]
+    return getattr(np, name)(length + 1)[:-1]
 
 
 def nyquist_tolerance(x, result):
@@ -125,7 +127,7 @@ def main():
     length = len(tools.series(stored.ONES))
     for kind, name in WINDOWS:
         beta = f", {KAISER_BETA!r}" if name == "kaiser" else ""
-        out.add("windowed", stored.ONES, window(name, length), f"np.{name}({length}{beta})",
+        out.add("windowed", stored.ONES, window(name, length), f"np.{name}({length + 1}{beta})[:-1]",
                 arguments={"window": {"built_by": "init_window", "parameters": {"length": length, "type": kind}}})
     out.write()
 

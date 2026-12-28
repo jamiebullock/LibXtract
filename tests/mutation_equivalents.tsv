@@ -106,7 +106,6 @@ src/multivariate.c	cxx_ge_to_gt	12	xtract_matrix_rows	1	if (!(root >= 1.0 && roo
 src/multivariate.c	cxx_lt_to_le	15	upper_scale	1	for (i = 0; i < rows; i++)	the extra pass has the index at its end, where the inner loop makes no iteration
 src/multivariate.c	cxx_add_to_sub	28	jacobi_rotate	1	tangent = 1.0 / (magnitude + sqrt(magnitude * magnitude + 1.0));	takes the other root of the rotation equation, which also zeroes the pivot; the sweeps converge to the same eigenvalues, which differ only by rounding
 src/multivariate.c	cxx_lt_to_le	15	xtract_principal_variances	1	for (p = 0; p < rows; p++)	the extra pass has the index at its end, where the inner loop makes no iteration
-src/multivariate.c	cxx_lt_to_le	15	xtract_coherence	1	for (n = 0; n < L; n++)	the extra element of the window is written before it is read
 src/multivariate.c	cxx_lt_to_le	22	xtract_correlation_matrix	1	else if (coefficient < -1.0)	at equality the clamp assigns the value already there
 src/multivariate.c	cxx_gt_to_ge	17	xtract_correlation_matrix	1	if (coefficient > 1.0)	at equality the clamp assigns the value already there
 src/multivariate.c	cxx_lt_to_le	15	xtract_principal_variances	2	for (p = 0; p < rows; p++)	the extra pass has the index at its end, where the inner loop makes no iteration

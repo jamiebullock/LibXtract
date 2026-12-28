@@ -32,6 +32,7 @@ OFFSET = "noise_on_an_offset_of_1e7_1024"
 RAMP = "noisy_ramp_1024"
 ENVELOPE = "noisy_envelope_1024"
 ONES = "ones_1024"
+ONES_OF_ODD_COUNT = "ones_1023"
 
 SYNTHETIC = [WHITE, AUTOREGRESSIVE, SINES, HARMONIC, STEP, SPIKE, OFFSET, RAMP, ENVELOPE]
 TWO_PEAKS = "two_peaks_40_by_33"
@@ -292,6 +293,7 @@ def main():
     for name, values in made.items():
         tools.write_series(name, values)
     tools.write_series(ONES, np.ones(N))
+    tools.write_series(ONES_OF_ODD_COUNT, np.ones(N - 1))
     for name in SYNTHETIC:
         values = made[name]
         tools.write_series(spectrum_name(name), spectrum(values))
