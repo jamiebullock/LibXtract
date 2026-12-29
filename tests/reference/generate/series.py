@@ -224,8 +224,8 @@ def power_spectrum(values):
 
 def centred_blocks(values, segment):
     """Each half of a paired series with the mean of each block of half a
-    segment subtracted, so that each segment of the coherence at that
-    length, two such blocks, has a mean within rounding of 0."""
+    segment subtracted, so that each segment of that length, two such
+    blocks, has a mean within rounding of 0."""
     halves = np.array(values, dtype=np.float64).reshape(2, -1, segment // 2)
     return (halves - halves.mean(axis=2, keepdims=True)).ravel()
 

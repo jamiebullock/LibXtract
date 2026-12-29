@@ -8,9 +8,9 @@ series.py writes, to tests/reference/values/tool_matlab.json.
 
 usage: tool_matlab.py
 
-mscohere has no argument that removes the mean of each segment, so it is
-given each paired series with the mean of every block of half a segment
-subtracted, which the library is given too.
+mscohere and pwelch have no argument that removes the mean of each segment,
+so each is given each paired series with the mean of every block of half a
+segment subtracted, which the library is given too.
 
 MATLAB runs through the MATLAB Engine for Python. Each series is put in
 MATLAB's workspace as the column x, and each record's call is the MATLAB
@@ -30,6 +30,7 @@ import numpy as np
 
 import series as stored
 import tools
+from lean_welch import exact_spectrum
 from tools import EXACT
 
 # (window type, the MATLAB code with n the length and m one more). One period of a window that MATLAB builds
@@ -63,6 +64,9 @@ MOVING_CAUSE = ("the noise on an offset of 1e7 has deviations from the mean of e
 FLATNESS_CAUSE = "MATLAB adds eps, 2.2e-16, to each power before taking its logarithm, and some powers are of that order"
 COHERENCE = 1e-14
 COHERENCE_REASON = "measured at most 7.4e-15 on macOS and on Linux: another transform, FFTW, in an order of its own"
+WELCH_EXACT = "the exact Welch spectrum of the stored series, its densities computed in decimal arithmetic to 70 digits"
+WELCH_CAUSE = ("MATLAB leaves in each segment its mean, which is within rounding of 0 and which the window adds up at "
+               "the first two frequencies")
 ENTROPY_CAUSE = ("one bin holds nearly all the power, and MATLAB rounds its share to a double before taking its "
                  "logarithm")
 
@@ -220,6 +224,20 @@ def main():
             out.add("coherence", data, session.value(code),
                     f"{code}, x a series whose blocks of {segment // 2} values each have a mean within rounding of 0",
                     COHERENCE, COHERENCE_REASON, arguments={"segment_length": segment})
+    for name in stored.PAIRED:
+        for segment in stored.CENTRED_SEGMENTS:
+            data = stored.centred_blocks_name(name, segment)
+            x = tools.series(data)
+            session.put(x)
+            half = segment // 2
+            code = (f"[p, f] = pwelch(x, hann({segment}, 'periodic'), {half}, {segment}, 1, 'twosided'); "
+                    f"vertcat(p(1:{half}), f(1:{half}))")
+            result = session.value(code)
+            out.add("welch_spectrum", data, result,
+                    f"{code}, x a series whose blocks of {half} values each have a mean within rounding of 0",
+                    *tools.exact_tolerance("MATLAB", tools.distance(result, exact_spectrum(x, segment)), WELCH_EXACT,
+                                           WELCH_CAUSE),
+                    arguments={"segment_length": segment, "sample_rate": 1.0})
     length = len(tools.series(stored.ONES))
     for kind, call in WINDOWS:
         code = call.format(n=length, m=length + 1)
