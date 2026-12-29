@@ -939,7 +939,8 @@ xtract_katz_fractal_dimension()
 \f[ D = \frac{\log (N-1)}{\log (d / a)}, \quad L = \sum_{n=1}^{N-1} |x_n - x_{n-1}|, \quad a = \frac{L}{N-1}, \quad d = \max_{n} |x_n - x_0|; \text{ no result when } d \le a \f]
 
 Sources:
-- Origin: Katz (1988). "Fractals and the analysis of waveforms". Computers in Biology and Medicine 18(3), equations 2 to 5. <a href="https://doi.org/10.1016/0010-4825(88)90041-8">doi:10.1016/0010-4825(88)90041-8</a>
+- Origin: Katz and George (1985). "Fractals and the analysis of growth paths". Bulletin of Mathematical Biology 47(2), equation 4. <a href="https://doi.org/10.1007/BF02460036">doi:10.1007/BF02460036</a>
+- Formulation: Katz (1988). "Fractals and the analysis of waveforms". Computers in Biology and Medicine 18(3), equations 2 to 5, whose distances are between the points (x, y) of a waveform in the plane. <a href="https://doi.org/10.1016/0010-4825(88)90041-8">doi:10.1016/0010-4825(88)90041-8</a>
 
 Validation level 3, certified.
 

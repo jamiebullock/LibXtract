@@ -1199,9 +1199,11 @@ static const xtract_source_t sources_petrosian_fractal_dimension[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_petrosian_fractal_dimension_0, 1988, "Fractals and the analysis of waveforms", "Computers in Biology and Medicine 18(3)", "page 150, equation 6", "doi:10.1016/0010-4825(88)90041-8"},
     {XTRACT_SOURCE_FORMULATION, 1, authors_petrosian_fractal_dimension_1, 1995, "Kolmogorov complexity of finite sequences and recognition of different preictal EEG patterns", "Proceedings of the Eighth IEEE Symposium on Computer-Based Medical Systems", "page 214, binary sequence (c)", "doi:10.1109/CBMS.1995.465426"},
 };
-static const char *const authors_katz_fractal_dimension_0[] = {"Katz"};
+static const char *const authors_katz_fractal_dimension_0[] = {"Katz", "George"};
+static const char *const authors_katz_fractal_dimension_1[] = {"Katz"};
 static const xtract_source_t sources_katz_fractal_dimension[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_katz_fractal_dimension_0, 1988, "Fractals and the analysis of waveforms", "Computers in Biology and Medicine 18(3)", "equations 2 to 5", "doi:10.1016/0010-4825(88)90041-8"},
+    {XTRACT_SOURCE_ORIGIN, 2, authors_katz_fractal_dimension_0, 1985, "Fractals and the analysis of growth paths", "Bulletin of Mathematical Biology 47(2)", "equation 4", "doi:10.1007/BF02460036"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_katz_fractal_dimension_1, 1988, "Fractals and the analysis of waveforms", "Computers in Biology and Medicine 18(3)", "equations 2 to 5, whose distances are between the points (x, y) of a waveform in the plane", "doi:10.1016/0010-4825(88)90041-8"},
 };
 static const char *const authors_higuchi_fractal_dimension_0[] = {"Higuchi"};
 static const xtract_source_t sources_higuchi_fractal_dimension[] = {
@@ -2894,7 +2896,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .name = "katz_fractal_dimension",
         .title = "Katz Fractal Dimension",
         .description = "Extract the Katz fractal dimension of an input vector",
-        .source_count = 1,
+        .source_count = 2,
         .sources = sources_katz_fractal_dimension,
         .validation_level = 3,
         .tags = 0,
