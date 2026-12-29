@@ -218,9 +218,9 @@ checks the characters, the operators and the names of a rule, and the test
 reads every rule by the notation, checks its types and evaluates it with the
 arguments of a call against `xtract_length_is_accepted()`,
 `xtract_result_length()` and `xtract_arguments_are_accepted()`. The test
-`rules.a_feature_refuses_exactly_the_arguments_its_relation_refuses` calls
-each feature that states a relation with every combination of a few values
-of its settings in their ranges.
+`rules.a_feature_refuses_exactly_the_arguments_its_relation_and_its_rule_for_the_length_refuse`
+calls each feature that states a relation with every combination of a few
+values of its settings in their ranges.
 
 ### Reference values
 

@@ -15,8 +15,8 @@
  * LLVMFuzzerInitialize. The features that need no such setup (DCT,
  * autocorrelation, AMDF, ASDF, LPC, LPCC, the moving-window features,
  * quantise, histogram, the four spectra taken from a complex
- * spectrum, the complex spectrum with the Nyquist bin, the logarithm and
- * smoothing), and windowing, are called with a
+ * spectrum, the complex spectrum with the Nyquist bin, the logarithm,
+ * smoothing and the Welch spectrum), and windowing, are called with a
  * fuzzer-chosen N from 0 up to it, which includes the lengths each of them
  * rejects. A filterbank feature and xtract_last_n() are called at the one N
  * their object serves or, when a bit of the input is set, at a fuzzer-chosen
@@ -62,6 +62,7 @@ enum
     FZ_AUTOCORRELATION_FFT,
     FZ_FILTERBANK_CEPSTRUM,
     FZ_FILTERBANK_ENERGIES,
+    FZ_WELCH_SPECTRUM,
     FZ_LOG_FILTERBANK_ENERGIES,
     FZ_FILTERBANK_ENTROPIES,
     FZ_SPECTRAL_SUBBAND_CENTROIDS,
@@ -166,6 +167,7 @@ static int input_length(int feature, int n, int any_length)
     case FZ_HISTOGRAM:
     case FZ_WINDOWED:
     case FZ_SMOOTHED:
+    case FZ_WELCH_SPECTRUM:
         return n;
     case FZ_LAST_N:
         return 1;
@@ -327,6 +329,14 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
     case FZ_AUTOCORRELATION_FFT:
         xtract_autocorrelation_fft(ctx, input, VEC_N, NULL, result);
         break;
+    case FZ_WELCH_SPECTRUM:
+    {
+        /* argv = the segment length, which is also the result length, and
+         * the sample rate. */
+        double a[2] = {(double)(1 << clamp_int(fz[0], 0, 10)), fz[1]};
+        xtract_welch_spectrum(ctx, input, n, maybe_null(null_argv, a), result);
+        break;
+    }
     case FZ_DCT:
         xtract_dct(ctx, input, n, NULL, result);
         break;

@@ -15,6 +15,7 @@
 #include "xtract_macros_private.h"
 #include "xtract_matrix_private.h"
 #include "xtract_mean_private.h"
+#include "xtract_segments_private.h"
 #include "xtract_sort_private.h"
 #include "xtract_window_private.h"
 
@@ -547,12 +548,29 @@ int xtract_principal_variances(xtract_context *ctx, const double *data, const pt
  * a segment */
 #define COHERENCE_SCRATCH_SEGMENTS 6
 
-/* Bins 0 to L / 2 - 1 of the transform of one segment of L elements, which
- * is overwritten */
-static void segment_bins(xtract_context *ctx, double *segment, const ptrdiff_t L, double *real, double *imaginary)
+ptrdiff_t xtract_segments_read(const ptrdiff_t count, const ptrdiff_t L)
+{
+    const ptrdiff_t hop = L >> 1;
+
+    return ((count - L) & ~(hop - 1)) + L;
+}
+
+double xtract_segments_scale(const double *series, const ptrdiff_t count)
+{
+    return unit_scale(series, count, 0.0, 0.0);
+}
+
+void xtract_segment_bins(xtract_context *ctx, const double *series, const double scale, const double *window, const ptrdiff_t L, double *segment, double *real, double *imaginary)
 {
     const ptrdiff_t bins = L >> 1;
-    ptrdiff_t k;
+    double mean, rest;
+    ptrdiff_t n, k;
+
+    for (n = 0; n < L; n++)
+        segment[n] = scale * series[n];
+    xtract_mean_in_two_parts(segment, L, &mean, &rest);
+    for (n = 0; n < L; n++)
+        segment[n] = ((segment[n] - mean) - rest) * window[n];
 
     xtract_transform(ctx, L, 1, segment);
     real[0] = segment[0];
@@ -562,18 +580,6 @@ static void segment_bins(xtract_context *ctx, double *segment, const ptrdiff_t L
         imaginary[k] = segment[2 * k + 1];
     }
     imaginary[0] = 0.0;
-}
-
-static void windowed_segment(const double *series, const double scale, const double *window, const ptrdiff_t L, double *segment)
-{
-    double mean, rest;
-    ptrdiff_t n;
-
-    for (n = 0; n < L; n++)
-        segment[n] = scale * series[n];
-    xtract_mean_in_two_parts(segment, L, &mean, &rest);
-    for (n = 0; n < L; n++)
-        segment[n] = ((segment[n] - mean) - rest) * window[n];
 }
 
 int xtract_coherence(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
@@ -616,16 +622,14 @@ int xtract_coherence(xtract_context *ctx, const double *data, const ptrdiff_t N,
      * taken at the power of two that brings the largest of the elements its
      * segments read into [0.5, 1), which is exact and keeps every square and
      * sum of its transforms in the range of a double */
-    read = ((M - L) & ~(hop - 1)) + L;
-    scale_x = unit_scale(data, read, 0.0, 0.0);
-    scale_y = unit_scale(data + M, read, 0.0, 0.0);
+    read = xtract_segments_read(M, L);
+    scale_x = xtract_segments_scale(data, read);
+    scale_y = xtract_segments_scale(data + M, read);
 
     for (start = 0; start + L <= M; start += hop)
     {
-        windowed_segment(data + start, scale_x, window, L, segment);
-        segment_bins(ctx, segment, L, real_x, imaginary_x);
-        windowed_segment(data + M + start, scale_y, window, L, segment);
-        segment_bins(ctx, segment, L, real_y, imaginary_y);
+        xtract_segment_bins(ctx, data + start, scale_x, window, L, segment, real_x, imaginary_x);
+        xtract_segment_bins(ctx, data + M + start, scale_y, window, L, segment, real_y, imaginary_y);
 
         for (k = 0; k < bins; k++)
         {

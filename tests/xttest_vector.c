@@ -4543,6 +4543,300 @@ UTEST(spectrum, a_context_created_for_fewer_elements_is_a_bad_state)
     xtract_context_delete(ctx);
 }
 
+/* The density of bin k from the definition, by the sum over every element
+ * of every segment */
+static double welch_from_definition(const double *data, const int N, const int L, const int k)
+{
+    double power = 0.0, window_squares = 0.0;
+    int start, n, segments = 0;
+
+    for (n = 0; n < L; n++)
+        window_squares += pow(0.5 - 0.5 * cos(2.0 * M_PI * n / L), 2.0);
+
+    for (start = 0; start + L <= N; start += L / 2)
+    {
+        double mean = 0.0, real = 0.0, imaginary = 0.0;
+
+        for (n = 0; n < L; n++)
+            mean += data[start + n] / L;
+        for (n = 0; n < L; n++)
+        {
+            const double weighted = (0.5 - 0.5 * cos(2.0 * M_PI * n / L)) * (data[start + n] - mean);
+
+            real += weighted * cos(2.0 * M_PI * k * n / L);
+            imaginary -= weighted * sin(2.0 * M_PI * k * n / L);
+        }
+        power += real * real + imaginary * imaginary;
+        segments++;
+    }
+
+    return power / (segments * window_squares);
+}
+
+UTEST(welch_spectrum, four_half_overlapping_segments_of_four_elements)
+{
+    /* With the Hann weights {0, 1/2, 1, 1/2} every sum is rational, and the
+     * two densities worked in exact arithmetic are 19/8 and 331/96 */
+    const double data[10] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 0.0, 2.0, 6.0, 3.0};
+    const double length_and_rate[2] = {4.0, 8.0};
+    double result[4] = {-1.0, -1.0, -1.0, -1.0};
+    xtract_context *ctx = xtract_context_new(10);
+
+    ASSERT_EQ(xtract_welch_spectrum(ctx, data, 10, length_and_rate, result), XTRACT_SUCCESS);
+    CHECK_REL(result[0], 19.0 / 8.0, EPSILON);
+    CHECK_REL(result[1], 331.0 / 96.0, EPSILON);
+    ASSERT_EQ(result[2], 0.0);
+    ASSERT_EQ(result[3], 2.0);
+    xtract_context_delete(ctx);
+}
+
+UTEST(welch_spectrum, four_half_overlapping_segments_of_eight_elements)
+{
+    const double data[20] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 0.0, 2.0, 6.0, 3.0, 7.0, 1.0, 2.0, 8.0, 5.0, 4.0, 3.0, 6.0, 1.0, 2.0};
+    const double length_and_rate[2] = {8.0, 44100.0};
+    double result[8];
+    xtract_context *ctx = xtract_context_new(20);
+    int k;
+
+    ASSERT_EQ(xtract_welch_spectrum(ctx, data, 20, length_and_rate, result), XTRACT_SUCCESS);
+    for (k = 0; k < 4; k++)
+    {
+        CHECK_REL(result[k], welch_from_definition(data, 20, 8, k), EPSILON);
+        ASSERT_EQ(result[4 + k], k * 44100.0 / 8.0);
+    }
+    xtract_context_delete(ctx);
+}
+
+UTEST(welch_spectrum, one_segment_when_the_series_has_the_segment_length)
+{
+    const double data[8] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 0.0, 2.0};
+    const double length_and_rate[2] = {8.0, 1.0};
+    double result[8];
+    xtract_context *ctx = xtract_context_new(8);
+    int k;
+
+    ASSERT_EQ(xtract_welch_spectrum(ctx, data, 8, length_and_rate, result), XTRACT_SUCCESS);
+    for (k = 0; k < 4; k++)
+        CHECK_REL(result[k], welch_from_definition(data, 8, 8, k), EPSILON);
+    xtract_context_delete(ctx);
+}
+
+/* The expected density of uncorrelated elements of variance 1 is the sum of
+ * the densities of a 1 at each place of a segment among zeros. The mean
+ * that is removed from a segment takes two thirds of it at the first
+ * frequency and a sixth at the second */
+UTEST(welch_spectrum, uncorrelated_elements_of_variance_one_have_an_expected_density_of_one_from_the_third_frequency)
+{
+    const double length_and_rate[2] = {16.0, 1.0};
+    double data[16];
+    double result[16];
+    double expected[8] = {0};
+    xtract_context *ctx = xtract_context_new(16);
+    int place, k;
+
+    for (place = 0; place < 16; place++)
+    {
+        memset(data, 0, sizeof(data));
+        data[place] = 1.0;
+        ASSERT_EQ(xtract_welch_spectrum(ctx, data, 16, length_and_rate, result), XTRACT_SUCCESS);
+        for (k = 0; k < 8; k++)
+            expected[k] += result[k];
+    }
+    CHECK_REL(expected[0], 1.0 / 3.0, EPSILON);
+    CHECK_REL(expected[1], 5.0 / 6.0, EPSILON);
+    for (k = 2; k < 8; k++)
+        CHECK_REL(expected[k], 1.0, EPSILON);
+    xtract_context_delete(ctx);
+}
+
+UTEST(welch_spectrum, a_sinusoid_on_a_frequency_has_a_sixth_of_its_squared_amplitude_times_the_segment_length_there)
+{
+    const double length_and_rate[2] = {64.0, 64.0};
+    double data[160];
+    double result[64];
+    xtract_context *ctx = xtract_context_new(160);
+    int n;
+
+    for (n = 0; n < 160; n++)
+        data[n] = 3.0 * cos(2.0 * M_PI * 5.0 * n / 64.0 + 0.4);
+    ASSERT_EQ(xtract_welch_spectrum(ctx, data, 160, length_and_rate, result), XTRACT_SUCCESS);
+    CHECK_REL(result[5], 9.0 * 64.0 / 6.0, 1e-12);
+    CHECK_REL(result[4], 9.0 * 64.0 / 24.0, 1e-12);
+    CHECK_REL(result[6], 9.0 * 64.0 / 24.0, 1e-12);
+    ASSERT_LT(result[10], 1e-24);
+    xtract_context_delete(ctx);
+}
+
+UTEST(welch_spectrum, elements_after_the_last_whole_segment_are_not_used)
+{
+    const double whole[6] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0};
+    const double longer[7] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 1e300};
+    const double length_and_rate[2] = {4.0, 1.0};
+    double expected[4];
+    double result[4];
+    xtract_context *ctx = xtract_context_new(7);
+
+    ASSERT_EQ(xtract_welch_spectrum(ctx, whole, 6, length_and_rate, expected), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_welch_spectrum(ctx, longer, 7, length_and_rate, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], expected[0]);
+    ASSERT_EQ(result[1], expected[1]);
+    xtract_context_delete(ctx);
+}
+
+UTEST(welch_spectrum, the_last_element_its_segments_read_is_used)
+{
+    const double data[6] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0};
+    const double changed[6] = {1.0, 3.0, 2.0, 5.0, 4.0, 9.0};
+    const double length_and_rate[2] = {4.0, 1.0};
+    double unchanged[4];
+    double result[4];
+    xtract_context *ctx = xtract_context_new(6);
+
+    ASSERT_EQ(xtract_welch_spectrum(ctx, data, 6, length_and_rate, unchanged), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_welch_spectrum(ctx, changed, 6, length_and_rate, result), XTRACT_SUCCESS);
+    CHECK_REL(result[1], welch_from_definition(changed, 6, 4, 1), EPSILON);
+    ASSERT_NE(result[1], unchanged[1]);
+    xtract_context_delete(ctx);
+}
+
+UTEST(welch_spectrum, a_power_of_two_times_the_series_gives_its_square_times_the_densities)
+{
+    const double data[10] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 0.0, 2.0, 6.0, 3.0};
+    const double length_and_rate[2] = {4.0, 1.0};
+    const int exponents[4] = {500, 3, -400, -530};
+    double scaled[10];
+    double expected[4];
+    double result[4];
+    xtract_context *ctx = xtract_context_new(10);
+    int e, n;
+
+    ASSERT_EQ(xtract_welch_spectrum(ctx, data, 10, length_and_rate, expected), XTRACT_SUCCESS);
+    for (e = 0; e < 4; e++)
+    {
+        for (n = 0; n < 10; n++)
+            scaled[n] = ldexp(data[n], exponents[e]);
+        ASSERT_EQ(xtract_welch_spectrum(ctx, scaled, 10, length_and_rate, result), XTRACT_SUCCESS);
+        ASSERT_EQ(result[0], ldexp(expected[0], 2 * exponents[e]));
+        ASSERT_EQ(result[1], ldexp(expected[1], 2 * exponents[e]));
+    }
+    xtract_context_delete(ctx);
+}
+
+/* The squared magnitude of the transform of the segment is 2^1030, and the
+ * density is below 2^1022 */
+UTEST(welch_spectrum, a_density_is_finite_where_the_squared_magnitude_of_a_transform_is_above_the_largest_double)
+{
+    const double length_and_rate[2] = {1024.0, 1.0};
+    double data[1024];
+    double result[1024];
+    xtract_context *ctx = xtract_context_new(1024);
+    int n;
+
+    for (n = 0; n < 1024; n++)
+        data[n] = ldexp(cos(2.0 * M_PI * 16.0 * n / 1024.0), 507);
+    ASSERT_EQ(xtract_welch_spectrum(ctx, data, 1024, length_and_rate, result), XTRACT_SUCCESS);
+    CHECK_REL(result[16], ldexp(1024.0 / 6.0, 1014), 1e-12);
+    xtract_context_delete(ctx);
+}
+
+UTEST(welch_spectrum, zero_at_every_frequency_for_a_constant_series)
+{
+    const double data[10] = {7.5, 7.5, 7.5, 7.5, 7.5, 7.5, 7.5, 7.5, 7.5, 7.5};
+    const double zeros[10] = {0};
+    const double length_and_rate[2] = {4.0, 1.0};
+    double result[4] = {-1.0, -1.0, -1.0, -1.0};
+    xtract_context *ctx = xtract_context_new(10);
+
+    ASSERT_EQ(xtract_welch_spectrum(ctx, data, 10, length_and_rate, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 0.0);
+    ASSERT_EQ(result[1], 0.0);
+    result[0] = result[1] = -1.0;
+    ASSERT_EQ(xtract_welch_spectrum(ctx, zeros, 10, length_and_rate, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 0.0);
+    ASSERT_EQ(result[1], 0.0);
+    xtract_context_delete(ctx);
+}
+
+UTEST(welch_spectrum, of_a_series_with_an_offset_is_that_of_its_deviations)
+{
+    const double data[10] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 0.0, 2.0, 6.0, 3.0};
+    const double length_and_rate[2] = {4.0, 1.0};
+    double offset[10];
+    double expected[4];
+    double result[4];
+    xtract_context *ctx = xtract_context_new(10);
+    int n;
+
+    for (n = 0; n < 10; n++)
+        offset[n] = data[n] + 4096.0;
+    ASSERT_EQ(xtract_welch_spectrum(ctx, data, 10, length_and_rate, expected), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_welch_spectrum(ctx, offset, 10, length_and_rate, result), XTRACT_SUCCESS);
+    CHECK_REL(result[0], expected[0], EPSILON);
+    CHECK_REL(result[1], expected[1], EPSILON);
+    xtract_context_delete(ctx);
+}
+
+UTEST(welch_spectrum, a_segment_of_two_elements_gives_the_square_of_half_their_difference)
+{
+    const double data[2] = {1.0, 4.0};
+    const double length_and_rate[2] = {2.0, 10.0};
+    double result[2] = {-1.0, -1.0};
+    xtract_context *ctx = xtract_context_new(2);
+
+    ASSERT_EQ(xtract_welch_spectrum(ctx, data, 2, length_and_rate, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 2.25);
+    ASSERT_EQ(result[1], 0.0);
+    xtract_context_delete(ctx);
+}
+
+UTEST(welch_spectrum, needs_a_segment_length_that_is_a_power_of_two_and_one_segment)
+{
+    const double data[8] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 0.0, 2.0};
+    const double lengths[7] = {0.0, 1.0, 3.0, 6.0, 4.5, 16.0, -4.0};
+    double length_and_rate[2] = {4.0, 1.0};
+    double result[16];
+    xtract_context *ctx = xtract_context_new(16);
+    int i, n;
+
+    for (n = 0; n < 16; n++)
+        result[n] = -1.0;
+    for (i = 0; i < 7; i++)
+    {
+        length_and_rate[0] = lengths[i];
+        ASSERT_EQ(xtract_welch_spectrum(ctx, data, 8, length_and_rate, result), XTRACT_ARGUMENT_ERROR);
+    }
+    length_and_rate[0] = NAN;
+    ASSERT_EQ(xtract_welch_spectrum(ctx, data, 8, length_and_rate, result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(xtract_welch_spectrum(ctx, data, 8, NULL, result), XTRACT_ARGUMENT_ERROR);
+    for (n = 0; n < 16; n++)
+        ASSERT_EQ(result[n], -1.0);
+    length_and_rate[0] = 8.0;
+    ASSERT_EQ(xtract_welch_spectrum(ctx, data, 8, length_and_rate, result), XTRACT_SUCCESS);
+    length_and_rate[0] = 2.0;
+    ASSERT_EQ(xtract_welch_spectrum(ctx, data, 8, length_and_rate, result), XTRACT_SUCCESS);
+    xtract_context_delete(ctx);
+}
+
+UTEST(welch_spectrum, needs_a_sample_rate_that_is_finite_and_above_zero)
+{
+    const double data[8] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 0.0, 2.0};
+    const double rates[4] = {0.0, -1.0, INFINITY, NAN};
+    double length_and_rate[2] = {4.0, 1.0};
+    double result[4] = {-1.0, -1.0, -1.0, -1.0};
+    xtract_context *ctx = xtract_context_new(8);
+    int i;
+
+    for (i = 0; i < 4; i++)
+    {
+        length_and_rate[1] = rates[i];
+        ASSERT_EQ(xtract_welch_spectrum(ctx, data, 8, length_and_rate, result), XTRACT_ARGUMENT_ERROR);
+        ASSERT_EQ(result[0], -1.0);
+    }
+    length_and_rate[1] = DBL_MIN;
+    ASSERT_EQ(xtract_welch_spectrum(ctx, data, 8, length_and_rate, result), XTRACT_SUCCESS);
+    xtract_context_delete(ctx);
+}
+
 UTEST(autocorrelation_fft, no_context_is_a_bad_state)
 {
     double data[8] = {0};
@@ -6655,6 +6949,16 @@ static int call_spectral_contrast(xtract_context *ctx, double *result)
     return xtract_spectral_contrast(ctx, data, SCRATCH_N, bands_edge_fraction, result);
 }
 
+static int call_welch_spectrum(xtract_context *ctx, double *result)
+{
+    double data[SCRATCH_N];
+    const double length_and_rate[2] = {SCRATCH_N, 44100.0};
+
+    fill_spectrum(data, SCRATCH_N);
+
+    return xtract_welch_spectrum(ctx, data, SCRATCH_N, length_and_rate, result);
+}
+
 static int call_cepstrum(xtract_context *ctx, double *result, const int gammatone)
 {
     double data[SCRATCH_BINS];
@@ -6690,7 +6994,7 @@ static int call_gammatone_cepstrum(xtract_context *ctx, double *result)
     return call_cepstrum(ctx, result, 1);
 }
 
-static const struct scratch_case SCRATCH_CASES[] = {{call_moving_max, SCRATCH_N}, {call_moving_min, SCRATCH_N}, {call_spectral_contrast, SCRATCH_N}, {call_spectral_valleys, SCRATCH_N}, {call_mel_cepstrum, SCRATCH_BINS}, {call_gammatone_cepstrum, SCRATCH_BINS}};
+static const struct scratch_case SCRATCH_CASES[] = {{call_moving_max, SCRATCH_N}, {call_moving_min, SCRATCH_N}, {call_spectral_contrast, SCRATCH_N}, {call_spectral_valleys, SCRATCH_N}, {call_welch_spectrum, SCRATCH_N}, {call_mel_cepstrum, SCRATCH_BINS}, {call_gammatone_cepstrum, SCRATCH_BINS}};
 
 enum
 {

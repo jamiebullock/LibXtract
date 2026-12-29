@@ -151,7 +151,7 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         int introduced;
         const char *formulated_by;
         int formulated;
-    } measures[45] = {
+    } measures[46] = {
         {XTRACT_SPECTRAL_INHARMONICITY, 2, "Serra", 1998, "Peeters", 2004},
         {XTRACT_SPECTRAL_SLOPE, 2, "Serra", 1998, "Peeters", 2004},
         {XTRACT_ODD_EVEN_RATIO, 2, "Martin", 1998, "Peeters", 2004},
@@ -170,6 +170,7 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         {XTRACT_LOUDNESS, 2, "Zwicker", 1958, "Peeters", 2004},
         {XTRACT_LPC, 2, "Yule", 1927, "Levinson", 1946},
         {XTRACT_COHERENCE, 2, "Wiener", 1930, "Carter", 1973},
+        {XTRACT_WELCH_SPECTRUM, 2, "Bartlett", 1948, "Welch", 1967},
         {XTRACT_EWMA_AVERAGE, 2, "Brown", 1956, "Finch", 2009},
         {XTRACT_EWMA_VARIANCE, 2, "Brown", 1956, "Finch", 2009},
         {XTRACT_GRID_CENTRAL_MOMENTS, 2, "Sheppard", 1899, "Pearson", 1905},
@@ -200,7 +201,7 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
     };
     int i;
 
-    for (i = 0; i < 45; i++)
+    for (i = 0; i < 46; i++)
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(measures[i].feature);
         ASSERT_EQ_MSG(d->source_count, measures[i].source_count, d->name);
@@ -896,6 +897,20 @@ UTEST(descriptors, appended_features_are_fully_described)
     ASSERT_EQ(xtract_descriptor(XTRACT_COHERENCE)->result.vector.format, XTRACT_ARBITRARY_SERIES);
     ASSERT_EQ(xtract_descriptor(XTRACT_COHERENCE)->result.vector.unit, XTRACT_UNIT_NONE);
 
+    ASSERT_STREQ(xtract_descriptor(XTRACT_WELCH_SPECTRUM)->name, "welch_spectrum");
+    ASSERT_EQ(xtract_descriptor(XTRACT_WELCH_SPECTRUM)->argc, 2);
+    ASSERT_EQ(xtract_descriptor(XTRACT_WELCH_SPECTRUM)->argv[0].type, XTRACT_FLOAT);
+    ASSERT_EQ(xtract_descriptor(XTRACT_WELCH_SPECTRUM)->argv[0].is_whole, XTRACT_TRUE);
+    CHECK_REL(xtract_descriptor(XTRACT_WELCH_SPECTRUM)->argv[0].min, 2.0, EPSILON);
+    CHECK_REL(xtract_descriptor(XTRACT_WELCH_SPECTRUM)->argv[0].default_value, 256.0, EPSILON);
+    ASSERT_EQ(xtract_descriptor(XTRACT_WELCH_SPECTRUM)->argv[1].kind, XTRACT_ARGUMENT_PROPERTY);
+    ASSERT_EQ(xtract_descriptor(XTRACT_WELCH_SPECTRUM)->argv[1].unit, XTRACT_HERTZ);
+    ASSERT_EQ(xtract_descriptor(XTRACT_WELCH_SPECTRUM)->data.format, XTRACT_AUDIO_SAMPLES);
+    ASSERT_EQ(xtract_descriptor(XTRACT_WELCH_SPECTRUM)->data.unit, XTRACT_UNIT_ANY);
+    ASSERT_EQ(xtract_descriptor(XTRACT_WELCH_SPECTRUM)->is_scalar, XTRACT_FALSE);
+    ASSERT_EQ(xtract_descriptor(XTRACT_WELCH_SPECTRUM)->result.vector.format, XTRACT_SPECTRAL);
+    ASSERT_EQ(xtract_descriptor(XTRACT_WELCH_SPECTRUM)->result.vector.unit, XTRACT_UNIT_ANY_SQUARED);
+
     ASSERT_STREQ(xtract_descriptor(XTRACT_GRID_MOMENTS)->name, "grid_moments");
     ASSERT_EQ(xtract_descriptor(XTRACT_GRID_MOMENTS)->argc, 1);
     ASSERT_EQ(xtract_descriptor(XTRACT_GRID_MOMENTS)->argv[0].type, XTRACT_INT);
@@ -1212,6 +1227,7 @@ UTEST(dispatch, slots_map_to_the_expected_function)
     ASSERT_TRUE(xtract[XTRACT_AVERAGE_CORRELATION] == xtract_average_correlation);
     ASSERT_TRUE(xtract[XTRACT_PRINCIPAL_VARIANCES] == xtract_principal_variances);
     ASSERT_TRUE(xtract[XTRACT_COHERENCE] == xtract_coherence);
+    ASSERT_TRUE(xtract[XTRACT_WELCH_SPECTRUM] == xtract_welch_spectrum);
     ASSERT_TRUE(xtract[XTRACT_GRID_MOMENTS] == xtract_grid_moments);
     ASSERT_TRUE(xtract[XTRACT_GRID_CENTRAL_MOMENTS] == xtract_grid_central_moments);
     ASSERT_TRUE(xtract[XTRACT_NORMALISED_MOMENTS] == xtract_normalised_moments);
@@ -1693,12 +1709,13 @@ UTEST(descriptors, a_part_of_a_spectrum_is_a_quantity_of_its_own)
     const xtract_quantity_t *powers = xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->data.accepts[0];
     int p;
 
-    /* The first half of any of the three spectra with frequencies */
+    /* The first half of any of the four spectra with frequencies */
     ASSERT_STREQ(bins->name, "bins");
-    ASSERT_EQ(bins->provider_count, 3);
+    ASSERT_EQ(bins->provider_count, 4);
     ASSERT_EQ(bins->providers[0].feature, XTRACT_MAGNITUDE_SPECTRUM);
     ASSERT_EQ(bins->providers[1].feature, XTRACT_POWER_SPECTRUM);
     ASSERT_EQ(bins->providers[2].feature, XTRACT_LOG_SPECTRUM);
+    ASSERT_EQ(bins->providers[3].feature, XTRACT_WELCH_SPECTRUM);
     for (p = 0; p < bins->provider_count; p++)
         ASSERT_EQ(bins->providers[p].part, XTRACT_PART_FIRST_HALF);
 
@@ -1708,8 +1725,9 @@ UTEST(descriptors, a_part_of_a_spectrum_is_a_quantity_of_its_own)
     ASSERT_EQ(magnitudes->providers[0].part, XTRACT_PART_FIRST_HALF);
 
     ASSERT_STREQ(powers->name, "power_bins");
-    ASSERT_EQ(powers->provider_count, 1);
+    ASSERT_EQ(powers->provider_count, 2);
     ASSERT_EQ(powers->providers[0].feature, XTRACT_POWER_SPECTRUM);
+    ASSERT_EQ(powers->providers[1].feature, XTRACT_WELCH_SPECTRUM);
     ASSERT_TRUE(xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->data.accepts[0] == powers);
     ASSERT_EQ(xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->data.accept_count, 1);
     ASSERT_TRUE(xtract_descriptor(XTRACT_SPECTRAL_ENTROPY)->data.accepts[0] == powers);
@@ -1796,17 +1814,18 @@ UTEST(descriptors, a_quantity_is_a_scalar_or_an_array_as_its_providers_give)
     }
 }
 
-UTEST(descriptors, coefficients_with_their_frequencies_come_from_five_features)
+UTEST(descriptors, coefficients_with_their_frequencies_come_from_six_features)
 {
     const xtract_quantity_t *quantity = xtract_descriptor(XTRACT_SPECTRAL_SLOPE)->data.accepts[0];
 
     ASSERT_STREQ(quantity->name, "coefficients_and_frequencies");
-    ASSERT_EQ(quantity->provider_count, 5);
+    ASSERT_EQ(quantity->provider_count, 6);
     ASSERT_EQ(quantity->providers[0].feature, XTRACT_MAGNITUDE_SPECTRUM);
     ASSERT_EQ(quantity->providers[1].feature, XTRACT_PEAK_SPECTRUM);
     ASSERT_EQ(quantity->providers[2].feature, XTRACT_HARMONIC_SPECTRUM);
     ASSERT_EQ(quantity->providers[3].feature, XTRACT_POWER_SPECTRUM);
     ASSERT_EQ(quantity->providers[4].feature, XTRACT_LOG_SPECTRUM);
+    ASSERT_EQ(quantity->providers[5].feature, XTRACT_WELCH_SPECTRUM);
 }
 
 UTEST(descriptors, the_spectral_moments_take_a_magnitude_or_a_power_spectrum)
@@ -2113,6 +2132,7 @@ UTEST(descriptors, a_setting_outside_its_range_is_refused_by_every_rule_that_rea
     ptrdiff_t series = PTRDIFF_MAX, grid[5] = {1, PTRDIFF_MAX, 1, 0, 0};
     const ptrdiff_t window = XTRACT_MAX_LENGTH + 1;
     const double bands[3] = {2.5, 200.0, 0.02};
+    const double welch_segment[2] = {2.5, 44100.0};
     const double templates[2] = {0x1p63, 0.2};
     const ptrdiff_t octaves[4] = {XTRACT_SUM, XTRACT_MAX_LENGTH + 1, XTRACT_OCTAVE_SUBBANDS, 1};
     /* With a ptrdiff_t of 64 bits, three times the segment and the square of
@@ -2130,6 +2150,8 @@ UTEST(descriptors, a_setting_outside_its_range_is_refused_by_every_rule_that_rea
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_MOVING_SUM, XTRACT_MAX_LENGTH, &window), 0);
     ASSERT_EQ(xtract_result_length(XTRACT_MOVING_SUM, XTRACT_MAX_LENGTH, &window), -1);
     ASSERT_EQ(xtract_result_length(XTRACT_SPECTRAL_CONTRAST, 64, bands), -1);
+    ASSERT_EQ(xtract_length_is_accepted(XTRACT_WELCH_SPECTRUM, 64, welch_segment), 0);
+    ASSERT_EQ(xtract_result_length(XTRACT_WELCH_SPECTRUM, 64, welch_segment), -1);
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_SAMPLE_ENTROPY, 64, templates), 0);
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_APPROXIMATE_ENTROPY, 64, templates), 0);
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_SUBBANDS, 8, octaves), 0);
@@ -2168,6 +2190,8 @@ UTEST(descriptors, the_rule_for_n_accepts_what_the_feature_takes_where_its_argum
     const ptrdiff_t segment_1 = 1;
     const ptrdiff_t segment_3 = 3;
     const ptrdiff_t segment_4 = 4;
+    const double welch_3[2] = {3.0, 44100.0};
+    const double welch_4[2] = {4.0, 44100.0};
     xtract_last_n_state *four = xtract_last_n_state_new(4);
     xtract_filterbank *smallest = xtract_init_filterbank(2, 1, (const double[]){1.0});
     const int filtered[5] = {XTRACT_FILTERBANK_CEPSTRUM, XTRACT_FILTERBANK_ENERGIES, XTRACT_LOG_FILTERBANK_ENERGIES, XTRACT_FILTERBANK_ENTROPIES, XTRACT_SPECTRAL_SUBBAND_CENTROIDS};
@@ -2191,12 +2215,17 @@ UTEST(descriptors, the_rule_for_n_accepts_what_the_feature_takes_where_its_argum
         ASSERT_EQ(xtract_length_is_accepted(XTRACT_COHERENCE, N, &segment_1), takes(XTRACT_COHERENCE, N, &segment_1));
         ASSERT_EQ(xtract_length_is_accepted(XTRACT_COHERENCE, N, &segment_3), takes(XTRACT_COHERENCE, N, &segment_3));
         ASSERT_EQ(xtract_length_is_accepted(XTRACT_COHERENCE, N, &segment_4), takes(XTRACT_COHERENCE, N, &segment_4));
+        ASSERT_EQ(xtract_length_is_accepted(XTRACT_WELCH_SPECTRUM, N, welch_3), takes(XTRACT_WELCH_SPECTRUM, N, welch_3));
+        ASSERT_EQ(xtract_length_is_accepted(XTRACT_WELCH_SPECTRUM, N, welch_4), takes(XTRACT_WELCH_SPECTRUM, N, welch_4));
         ASSERT_EQ(xtract_length_is_accepted(XTRACT_LAST_N, N, four), takes(XTRACT_LAST_N, N, four));
     }
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_SUBBANDS, 4, four_linear_from_1), 0);
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_SUBBANDS, 5, four_linear_from_1), 1);
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_COHERENCE, 12, &segment_3), 0);
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_COHERENCE, 12, &segment_4), 1);
+    ASSERT_EQ(xtract_length_is_accepted(XTRACT_WELCH_SPECTRUM, 3, welch_4), 0);
+    ASSERT_EQ(xtract_length_is_accepted(XTRACT_WELCH_SPECTRUM, 4, welch_4), 1);
+    ASSERT_EQ(xtract_result_length(XTRACT_WELCH_SPECTRUM, 9, welch_4), 4);
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_LAST_N, 4, four), 1);
     ASSERT_EQ(xtract_length_is_accepted(XTRACT_LAST_N, 8, four), 0);
     xtract_last_n_state_delete(four);

@@ -62,6 +62,7 @@ import XtractSpec.Subframes
 import XtractSpec.Temporal
 import XtractSpec.Trigonometry
 import XtractSpec.Turns
+import XtractSpec.Welch
 import XtractSpec.Window
 import XtractSpec.Records.Bands
 import XtractSpec.Records.Bark
@@ -124,6 +125,8 @@ import XtractSpec.Records.Statistics
 import XtractSpec.Records.Stream
 import XtractSpec.Records.Subframes
 import XtractSpec.Records.Temporal
+import XtractSpec.Records.Welch
+import XtractSpec.Records.WelchLarge
 import XtractSpec.Records.Window
 
 #assert_standard_axioms

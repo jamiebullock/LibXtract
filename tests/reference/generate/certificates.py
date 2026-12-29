@@ -223,16 +223,15 @@ def transform_tool():
     return directory, binary
 
 
-def transform_bounds(feature, data, length, argument=None):
+def transform_bounds(feature, data, length, *arguments):
     """The values that the library gives for a feature built on the
     transform at the doubles `data`, in a context made for `length` values,
-    with the integer `argument` where the feature takes one, each with the
-    most it can be from the exact value of the feature's expression, as
-    fractions: what transform_bound.cpp carries through the library's
-    operations."""
+    with the feature's `arguments` where it takes any, each with the most it
+    can be from the exact value of the feature's expression, as fractions:
+    what transform_bound.cpp carries through the library's operations."""
     _, binary = transform_tool()
     output = subprocess.run(
-        [str(binary), feature, str(length)] + ([] if argument is None else [str(argument)]),
+        [str(binary), feature, str(length)] + [str(argument) for argument in arguments if argument is not None],
         input="".join(f"{float(value).hex()}\n" for value in data),
         capture_output=True,
         text=True,

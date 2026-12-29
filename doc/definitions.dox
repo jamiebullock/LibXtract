@@ -1496,6 +1496,18 @@ Sources:
 
 Validation level 3, certified.
 
+\section definition_welch_spectrum Welch Spectrum
+
+xtract_welch_spectrum()
+
+\f[ r_k = \frac{1}{S \sum_{n=0}^{L-1} w_n^2} \sum_{s=0}^{S-1} |X_s(k)|^2, \quad r_{L/2+k} = k f_s / L, \quad X_s(k) = \sum_{n=0}^{L-1} w_n (x_{sL/2+n} - \bar{x}_s) e^{-2\pi i k n/L}, \quad w_n = \tfrac{1}{2} - \tfrac{1}{2}\cos\tfrac{2\pi n}{L}, \quad S = \lfloor 2(N-L)/L \rfloor + 1, \quad k = 0, \dots, L/2-1, \quad \bar{x}_s \text{ the mean of the } L \text{ elements of segment } s, \quad L \text{ the segment length and } f_s \text{ the sample rate given in argv} \f]
+
+Sources:
+- Origin: Bartlett (1948). "Smoothing Periodograms from Time-Series with Continuous Spectra". Nature 161(4096), page 686. <a href="https://doi.org/10.1038/161686a0">doi:10.1038/161686a0</a>
+- Formulation: Welch (1967). "The use of fast Fourier transform for the estimation of power spectra: A method based on time averaging over short, modified periodograms". IEEE Transactions on Audio and Electroacoustics 15(2), page 70, the method, whose n runs from 0 to L/2. <a href="https://doi.org/10.1109/TAU.1967.1161901">doi:10.1109/TAU.1967.1161901</a>
+
+Validation level 3, certified.
+
 \section built_objects Objects
 
 What each function that builds an object for a feature builds. A feature that takes an object names the functions its definition is stated for, and it takes any object of that type.

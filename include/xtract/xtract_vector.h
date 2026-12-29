@@ -102,6 +102,18 @@ extern "C"
      */
     int xtract_log(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
+    /** \brief Extract the Welch estimate of the power spectral density of a series: the mean of the periodograms of segments that overlap by half
+     *
+     * The estimate averages over segments of L elements that overlap by half, L being the length given in argv. Each segment has its mean removed and is weighted by a Hann window, as xtract_coherence() takes its segments. Elements after the last whole segment are not used. The periodogram of a segment is the squared magnitude of its transform over the sum of the squares of the window (Welch 1967), a density per cycle per sample. A series of uncorrelated elements of variance v has an expected value of v at each k from 2
+     *
+     * \param *ctx: a pointer to a context created for at least N elements
+     * \param *data: a pointer to the first element in an array of doubles representing a series
+     * \param N: the number of elements in the array pointed to by *data, at least L
+     * \param *argv: a pointer to an array of two doubles: the segment length L, a whole number that is a power of two of at least 2; and the sample rate in Hz, finite and above 0
+     * \param *result: a pointer to an array of L doubles: the densities at the L/2 frequencies k * samplerate / L for k from 0 to L/2 - 1, then those frequencies in Hz, the layout xtract_power_spectrum() gives for the spectrum of L elements. Each segment has its mean removed, so the value at k = 0 comes from what the window spreads there from k = 1
+     */
+    int xtract_welch_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+
     /** \brief Extract autocorrelation from time domain signal using FFT based method
      *
      * \param *ctx: a pointer to a context created for at least N elements

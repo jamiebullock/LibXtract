@@ -119,6 +119,8 @@ $(PROOF_DIR)/verify_principal_variances.proved: UNWIND = $(shell expr $(VERIFY_M
 $(PROOF_DIR)/verify_context_of_any_size.proved: UNWIND = 59
 # coherence takes up to twelve elements, the bound its harness sets.
 $(PROOF_DIR)/verify_coherence.proved: UNWIND = 13
+# welch_spectrum takes up to eight elements, the bound its harness sets.
+$(PROOF_DIR)/verify_welch_spectrum.proved: UNWIND = 9
 # cooccurrence_matrix takes six elements in one proof and up to four in the
 # other, the bounds its harnesses set.
 $(PROOF_DIR)/verify_cooccurrence_matrix.proved: UNWIND = 7
