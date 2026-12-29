@@ -55,7 +55,8 @@ VERIFY_MAX_N ?= 32
 # element of a Lempel-Ziv phrase, the tolerance test on every pair of
 # elements that sample and approximate entropy compare, the sign of every
 # lag of the NSDF behind mcleod_f0, periodicity and signal_confidence, the
-# band edge test on every bin frequency in spectral_contrast, the range test
+# band edge test on every bin frequency in spectral_contrast and
+# spectral_valleys, the range test
 # and pitch class of every bin frequency in chroma), and the
 # solver's cost in those values grows too fast for VERIFY_MAX_N to be
 # reachable. covariance_matrix is here for its loops: one over the elements
@@ -68,7 +69,7 @@ SMALL_PROOFS = verify_hps verify_mcleod_f0 verify_wavelet_f0 verify_sharpness \
 	verify_moving_max verify_moving_min verify_permutation_entropy \
 	verify_lempel_ziv_complexity verify_sample_entropy verify_approximate_entropy \
 	verify_periodicity verify_signal_confidence verify_spectral_contrast \
-	verify_chroma verify_covariance_matrix
+	verify_spectral_valleys verify_chroma verify_covariance_matrix
 # The filterbank proofs take a filterbank of up to this many filters, at least
 # 1; the count multiplies the formula, and N is the bound the proofs are about.
 VERIFY_MAX_FILTERS ?= 2

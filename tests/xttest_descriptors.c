@@ -1203,6 +1203,7 @@ UTEST(dispatch, slots_map_to_the_expected_function)
     ASSERT_TRUE(xtract[XTRACT_ITAKURA_SAITO_DIVERGENCE] == xtract_itakura_saito_divergence);
     ASSERT_TRUE(xtract[XTRACT_MODIFIED_KULLBACK_LEIBLER] == xtract_modified_kullback_leibler);
     ASSERT_TRUE(xtract[XTRACT_SPECTRAL_CONTRAST] == xtract_spectral_contrast);
+    ASSERT_TRUE(xtract[XTRACT_SPECTRAL_VALLEYS] == xtract_spectral_valleys);
     ASSERT_TRUE(xtract[XTRACT_CHROMA] == xtract_chroma);
     ASSERT_TRUE(xtract[XTRACT_CQT] == xtract_cqt);
     ASSERT_TRUE(xtract[XTRACT_PEARSON_CORRELATION] == xtract_pearson_correlation);
@@ -1584,6 +1585,27 @@ UTEST(descriptors, a_value_that_no_published_work_defines_has_no_source)
 
     ASSERT_EQ(none->source_count, 0);
     ASSERT_TRUE(none->sources == NULL);
+}
+
+UTEST(descriptors, the_spectral_valleys_take_the_arguments_of_the_spectral_contrast)
+{
+    const xtract_function_descriptor_t *contrast = xtract_descriptor(XTRACT_SPECTRAL_CONTRAST);
+    const xtract_function_descriptor_t *valleys = xtract_descriptor(XTRACT_SPECTRAL_VALLEYS);
+    int k;
+
+    ASSERT_EQ(valleys->argc, contrast->argc);
+    for (k = 0; k < contrast->argc; k++)
+    {
+        ASSERT_STREQ(valleys->argv[k].name, contrast->argv[k].name);
+        ASSERT_EQ(valleys->argv[k].type, contrast->argv[k].type);
+        ASSERT_EQ(valleys->argv[k].unit, contrast->argv[k].unit);
+        ASSERT_EQ(valleys->argv[k].min, contrast->argv[k].min);
+        ASSERT_EQ(valleys->argv[k].max, contrast->argv[k].max);
+        ASSERT_EQ(valleys->argv[k].default_value, contrast->argv[k].default_value);
+    }
+    ASSERT_EQ(valleys->data.format, contrast->data.format);
+    ASSERT_EQ(valleys->result.vector.format, XTRACT_ARBITRARY_SERIES);
+    ASSERT_EQ(valleys->result.vector.unit, XTRACT_UNIT_NONE);
 }
 
 UTEST(descriptors, an_object_with_no_definition_of_its_own_has_no_source)
@@ -2201,6 +2223,7 @@ UTEST(descriptors, a_result_has_the_length_the_descriptor_states)
     ASSERT_EQ(xtract_result_length(XTRACT_PRINCIPAL_VARIANCES, 9, NULL), 3);
     ASSERT_EQ(xtract_result_length(XTRACT_BARK_COEFFICIENTS, 32, NULL), XTRACT_BARK_BANDS);
     ASSERT_EQ(xtract_result_length(XTRACT_SPECTRAL_CONTRAST, 64, contrast), 7);
+    ASSERT_EQ(xtract_result_length(XTRACT_SPECTRAL_VALLEYS, 64, contrast), 7);
 
     /* The number of filters is the filterbank's, and the length must be the one it was built for */
     ASSERT_STREQ(xtract_descriptor(XTRACT_FILTERBANK_CEPSTRUM)->result.vector.length, "filter_count(filterbank)");

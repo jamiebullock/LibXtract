@@ -1244,14 +1244,17 @@ static double mean_of(const double *values, const ptrdiff_t count)
     return sum;
 }
 
-static int contrast_no_result(xtract_context *ctx, double *sorted, const ptrdiff_t M, double *result, const ptrdiff_t bands)
+static int bands_no_result(xtract_context *ctx, double *sorted, const ptrdiff_t M, double *result, const ptrdiff_t bands)
 {
     xtract_scratch_return(ctx, sorted, (size_t)M);
     memset(result, 0, ((size_t)bands + 1) * sizeof(double));
     return XTRACT_NO_RESULT;
 }
 
-int xtract_spectral_contrast(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
+/* The log of the mean of the smallest coefficients of each band, its valley,
+ * or the contrast of each band: the log of the mean of its largest
+ * coefficients less its valley */
+static int band_valleys_or_contrasts(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result, const int valleys)
 {
     ptrdiff_t bands, band, n, M, count, averaged;
     double lowest, fraction, low, high, valley, peak, quotient;
@@ -1287,19 +1290,24 @@ int xtract_spectral_contrast(xtract_context *ctx, const double *data, const ptrd
         }
 
         if (count == 0)
-            return contrast_no_result(ctx, sorted, M, result, bands);
+            return bands_no_result(ctx, sorted, M, result, bands);
 
         xtract_sort_ascending(sorted, count);
         averaged = (ptrdiff_t)(fraction * count + 0.5);
         if (averaged < 1)
             averaged = 1;
         valley = mean_of(sorted, averaged);
-        peak = mean_of(sorted + count - averaged, averaged);
         if (valley <= 0.0)
-            return contrast_no_result(ctx, sorted, M, result, bands);
+            return bands_no_result(ctx, sorted, M, result, bands);
 
-        quotient = peak / valley;
-        result[band] = isfinite(quotient) ? log(quotient) : log(peak) - log(valley);
+        if (valleys)
+            result[band] = log(valley);
+        else
+        {
+            peak = mean_of(sorted + count - averaged, averaged);
+            quotient = peak / valley;
+            result[band] = isfinite(quotient) ? log(quotient) : log(peak) - log(valley);
+        }
         low = high;
         high *= 2.0;
     }
@@ -1307,6 +1315,16 @@ int xtract_spectral_contrast(xtract_context *ctx, const double *data, const ptrd
     xtract_scratch_return(ctx, sorted, (size_t)M);
 
     return XTRACT_SUCCESS;
+}
+
+int xtract_spectral_contrast(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
+{
+    return band_valleys_or_contrasts(ctx, data, N, argv, result, 0);
+}
+
+int xtract_spectral_valleys(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
+{
+    return band_valleys_or_contrasts(ctx, data, N, argv, result, 1);
 }
 
 int xtract_chroma(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)

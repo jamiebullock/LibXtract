@@ -375,10 +375,20 @@ extern "C"
      * \param *ctx: a pointer to a context created for at least N elements
      * \param *data: a pointer to the first element in an array of doubles containing N/2 magnitude/power coefficients followed by N/2 bin frequencies in Hz, e.g. the *result from xtract_magnitude_spectrum()
      * \param N: the size of the array pointed to by *data, at least 2 and even
-     * \param *argv: a pointer to an array of three doubles: the number of octave bands, a whole number from 1 to XTRACT_MAX_LENGTH; the lower edge of the first octave band in Hz, finite and above 0; and the fraction of a band's bins averaged at each end, from 0 to 1, at least one bin being averaged whatever the fraction. Five octave bands from 200 Hz with a fraction of 0.02, the descriptor's defaults, give the six bands of Jiang et al. (2002) at a sample rate of 16 kHz; their valleys, the logs of the means of the smallest coefficients, are not returned
+     * \param *argv: a pointer to an array of three doubles: the number of octave bands, a whole number from 1 to XTRACT_MAX_LENGTH; the lower edge of the first octave band in Hz, finite and above 0; and the fraction of a band's bins averaged at each end, from 0 to 1, at least one bin being averaged whatever the fraction. Five octave bands from 200 Hz with a fraction of 0.02, the descriptor's defaults, give the six bands of Jiang et al. (2002) at a sample rate of 16 kHz; xtract_spectral_valleys() gives their valleys, the logs of the means of the smallest coefficients
      * \param *result: a pointer to an array of argv[0] + 1 doubles: the contrast of the bins below the first edge, then of each octave band from that edge, the last band running to the highest bin frequency. A coefficient that is NaN is left out of its band. The array is zeroed with no result when a band contains no bin or the mean of its smallest coefficients is not positive
      */
     int xtract_spectral_contrast(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+
+    /** \brief Extract the spectral valleys of a spectrum: in each of a set of octave bands, the natural log of the mean of the band's smallest coefficients
+     *
+     * \param *ctx: a pointer to a context created for at least N elements
+     * \param *data: a pointer to the first element in an array of doubles containing N/2 magnitude/power coefficients followed by N/2 bin frequencies in Hz, e.g. the *result from xtract_magnitude_spectrum()
+     * \param N: the size of the array pointed to by *data, at least 2 and even
+     * \param *argv: a pointer to an array of three doubles, as xtract_spectral_contrast() takes them: the number of octave bands, a whole number from 1 to XTRACT_MAX_LENGTH; the lower edge of the first octave band in Hz, finite and above 0; and the fraction of a band's bins averaged, from 0 to 1, at least one bin being averaged whatever the fraction. The contrasts of xtract_spectral_contrast() and these valleys are together the raw spectral contrast feature of Jiang et al. (2002), and the contrast of a band plus its valley is its peak, the log of the mean of its largest coefficients
+     * \param *result: a pointer to an array of argv[0] + 1 doubles: the valley of the bins below the first edge, then of each octave band from that edge, the last band running to the highest bin frequency. A coefficient that is NaN is left out of its band. The array is zeroed with no result when a band contains no bin or the mean of its smallest coefficients is not positive
+     */
+    int xtract_spectral_valleys(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the chroma of a spectrum: the coefficients of the bins nearest each of the twelve pitch classes summed and scaled so that the largest class is 1
      *
