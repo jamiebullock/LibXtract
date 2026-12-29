@@ -18,7 +18,9 @@
 #include "xtract_filterbank_private.h"
 #include "xtract_macros_private.h"
 #include "xtract_mean_private.h"
+#include "xtract_segments_private.h"
 #include "xtract_sort_private.h"
+#include "xtract_window_private.h"
 
 /* rdft leaves DC in fft[0], the Nyquist bin in fft[1] and bin n in the pair
  * from fft[2 * n], with the imaginary part as sum a[j] sin(2 pi j n / N): the
@@ -228,6 +230,68 @@ int xtract_log(xtract_context *ctx, const double *data, const ptrdiff_t N, const
          * result */
         result[n] = isfinite(product) ? log1p(product) : log(lambda) + log(data[n]);
     }
+
+    return XTRACT_SUCCESS;
+}
+
+/* The window and one segment of L doubles each, and the two parts of the L / 2
+ * bins of a segment */
+#define WELCH_SCRATCH_SEGMENTS 3
+
+int xtract_welch_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
+{
+    double *work, *window, *segment, *real, *imaginary;
+    double sample_rate, scale, window_squares = 0.0;
+    ptrdiff_t L, bins, start, n, k, segments = 0;
+    int exponent;
+
+    if (argv == NULL)
+        return XTRACT_ARGUMENT_ERROR;
+
+    sample_rate = ((const double *)argv)[1];
+    if (!xtract_whole_length(((const double *)argv)[0], &L) || L < 2 || !xtract_is_poweroftwo(L) || N < L ||
+        !isfinite(sample_rate) || sample_rate <= 0.0)
+        return XTRACT_ARGUMENT_ERROR;
+
+    bins = L >> 1;
+
+    work = xtract_scratch_take(ctx, N, WELCH_SCRATCH_SEGMENTS * (size_t)L);
+    if (work == NULL)
+        return XTRACT_BAD_STATE;
+    window = work;
+    segment = window + L;
+    real = segment + L;
+    imaginary = real + bins;
+
+    hann(window, L);
+    for (n = 0; n < L; n++)
+        window_squares += XTRACT_SQ(window[n]);
+
+    /* The series is taken at the power of two that brings the largest of the
+     * elements its segments read into [0.5, 1), which is exact and keeps
+     * every square and sum of its transforms in the range of a double. The
+     * densities of the series are those of the series at that scale over the
+     * square of the scale, a power of two again */
+    scale = xtract_segments_scale(data, xtract_segments_read(N, L));
+    (void)frexp(scale, &exponent);
+
+    memset(result, 0, (size_t)bins * sizeof(double));
+    for (start = 0; start + L <= N; start += bins)
+    {
+        xtract_segment_bins(ctx, data + start, scale, window, L, segment, real, imaginary);
+        for (k = 0; k < bins; k++)
+            result[k] += XTRACT_SQ(real[k]) + XTRACT_SQ(imaginary[k]);
+        segments++;
+    }
+
+    /* k / L is exact, L being a power of two, so a frequency is rounded
+     * once, which a sample rate over L below the smallest double needs */
+    for (k = 0; k < bins; k++)
+    {
+        result[k] = ldexp(result[k] / (segments * window_squares), 2 * (1 - exponent));
+        result[bins + k] = (double)k / L * sample_rate;
+    }
+    xtract_scratch_return(ctx, work, WELCH_SCRATCH_SEGMENTS * (size_t)L);
 
     return XTRACT_SUCCESS;
 }

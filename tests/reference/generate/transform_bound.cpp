@@ -11,13 +11,13 @@
  * value, and the lines of each feature around the transform are written
  * again on that type as src/ has them.
  *
- * usage: transform_bound <feature> <length> [argument]
+ * usage: transform_bound <feature> <length> [argument [argument]]
  *
  * The data is read from the standard input, one double a line in
  * hexadecimal, and each value of the result is written with its bound, both
  * in hexadecimal. The length is the one the library's context is made for,
- * which sets the size of the tables of the transform, and the argument is
- * the feature's integer argument where it takes one. Compile with
+ * which sets the size of the tables of the transform, and the arguments are
+ * the feature's own where it takes any. Compile with
  * -ffp-contract=off, so that every operation rounds once, as the bound
  * assumes. A computation that leaves the range in which a rounding is
  * relative to its result, or that divides by a number whose bound reaches 0,
@@ -460,6 +460,60 @@ static std::vector<carried> coherence(tables &t, const std::vector<carried> &dat
     return result;
 }
 
+/* A number times a power of two is exact where the product is 0 or a normal
+ * double. Its bound times the power is exact too, or is below the least
+ * normal double, where ldexp() rounds it by less than the step that up()
+ * adds */
+static carried times_power_of_two(const carried &x, const int power)
+{
+    const double value = std::ldexp(x.value, power);
+    double bound = std::ldexp(x.bound, power);
+
+    if ((value != 0.0 && !(std::fabs(value) >= DBL_MIN)) || !std::isfinite(value) || !std::isfinite(bound))
+        fail("a number times a power of two leaves the normal doubles");
+    if (x.bound != 0.0 && bound < DBL_MIN)
+        bound = up(bound);
+    return carried(value, bound);
+}
+
+/* xtract_welch_spectrum() of src/vector.c */
+static std::vector<carried> welch_spectrum(tables &t, const std::vector<carried> &data, const int L,
+                                           const double sample_rate)
+{
+    const int N = (int)data.size();
+    const int bins = L / 2;
+    std::vector<carried> window((size_t)L), real((size_t)bins), imaginary((size_t)bins), result((size_t)L);
+    carried window_squares, spacing;
+    double scale;
+    int start, exponent, n, k, segments = 0;
+
+    if (L < 2 || (L & (L - 1)) != 0 || N < L)
+        fail("welch_spectrum takes at least one segment of a power of two of at least 2 values");
+    for (n = 0; n < L; n++)
+    {
+        window[n] = 0.5 * (1.0 - cos(2.0 * pi_double * n / L));
+        window_squares += square(window[n]);
+    }
+    scale = unit_scale(data.data(), (N - L) / bins * bins + L);
+    (void)std::frexp(scale, &exponent);
+
+    for (start = 0; start + L <= N; start += bins)
+    {
+        segment_bins(t, data.data() + start, scale, window, L, real.data(), imaginary.data());
+        for (k = 0; k < bins; k++)
+            result[k] += square(real[k]) + square(imaginary[k]);
+        segments++;
+    }
+
+    spacing = carried(sample_rate) / L;
+    for (k = 0; k < bins; k++)
+    {
+        result[k] = times_power_of_two(result[k] / (segments * window_squares), 2 * (1 - exponent));
+        result[bins + k] = k * spacing;
+    }
+    return result;
+}
+
 /* Which of two numbers is the greater, as both the doubles and their exact
  * values order them: two exact numbers by their values, and otherwise two
  * numbers whose bounds keep them apart */
@@ -825,8 +879,8 @@ int main(int argc, char **argv)
     char line[128];
     tables t;
 
-    if (argc != 3 && argc != 4)
-        fail("usage: transform_bound <feature> <length> [argument]");
+    if (argc < 3 || argc > 5)
+        fail("usage: transform_bound <feature> <length> [argument [argument]]");
     while (std::fgets(line, sizeof line, stdin) != NULL)
     {
         char *end;
@@ -843,6 +897,8 @@ int main(int argc, char **argv)
         result = spectrum(t, data);
     else if (std::strcmp(argv[1], "coherence") == 0 && argc == 4)
         result = coherence(t, data, std::atoi(argv[3]));
+    else if (std::strcmp(argv[1], "welch_spectrum") == 0 && argc == 5)
+        result = welch_spectrum(t, data, std::atoi(argv[3]), sample_rate_of(argv[4]));
     else if (std::strcmp(argv[1], "mcleod_f0") == 0 && argc == 4)
         result = mcleod_f0(t, data, std::atoi(argv[2]), sample_rate_of(argv[3]));
     else if (std::strcmp(argv[1], "periodicity") == 0)

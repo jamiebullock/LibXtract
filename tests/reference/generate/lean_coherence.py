@@ -226,16 +226,19 @@ def complex_list(table):
 
 
 class Tables:
-    """The window and the powers of the root of each segment length, each
-    written once, in the module of the first record that takes it."""
+    """The window and the powers of the root of each segment length of a
+    feature, each written once, in the module of the first record that takes
+    it."""
 
-    def __init__(self):
+    def __init__(self, feature="coherence"):
+        self.feature = feature
         self.written = {}
 
     def of(self, out, segment):
         if segment not in self.written:
             window, turns = fixed_window(segment), fixed_turns(segment, segment // 2)
-            name, powers = f"coherence_fixed_window_of_{segment}", f"coherence_fixed_half_turns_of_{segment}"
+            name = f"{self.feature}_fixed_window_of_{segment}"
+            powers = f"{self.feature}_fixed_half_turns_of_{segment}"
             rows = ",\n    ".join(f"(({below} : ℤ), ({above} : ℤ))" for below, above in window)
             out.blocks.append(f"def {name} : List FixedBounds :=\n  [{rows}]\n")
             out.blocks.append(f"{LIMIT}theorem {name}_holds :\n    fixedHann {segment} = {name} :=\n  by decide +kernel\n")

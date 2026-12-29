@@ -375,6 +375,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_AVERAGE_CORRELATION] = {.typical = 1024, .large = 4096, .required = COUNTS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_PRINCIPAL_VARIANCES] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_COHERENCE] = {.typical = 1024, .large = 2048, .required = COUNTS | LEVELS | VARIES(SIGN)},
+    [XTRACT_WELCH_SPECTRUM] = {.typical = 1024, .large = 2048, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_GRID_MOMENTS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_GRID_CENTRAL_MOMENTS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_NORMALISED_MOMENTS] = {.typical = 8, .required = VARIES(NOTHING) | VARIES(SIGN) | VARIES(CONSTANT)},

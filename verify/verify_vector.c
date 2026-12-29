@@ -125,6 +125,42 @@ SPECTRUM_FROM_COMPLEX_HARNESS(phase_spectrum, 0)
         free(result);                                                     \
     }
 
+/* Eight elements hold three segments of four. Each segment length has a call
+ * of its own, so that the length is a constant in the loops it bounds. The
+ * lengths below 2, the one that is not a power of two and the one that is
+ * not a whole number are refused */
+static void welch_spectrum_with_segment(const double L)
+{
+    const ptrdiff_t N = nondet_between(0, 8);
+    double *data = nondet_doubles(N);
+    double *argv = nondet_doubles(2);
+    double *result = nondet_doubles(L == 2.0 || L == 4.0 ? (ptrdiff_t)L : 0);
+
+    argv[0] = L;
+    (void)xtract_welch_spectrum(NULL, data, N, nondet_argv(argv), result);
+    free(data);
+    free(argv);
+    free(result);
+}
+
+void verify_welch_spectrum(void)
+{
+    if (nondet_bool())
+        welch_spectrum_with_segment(2.0);
+    else if (nondet_bool())
+        welch_spectrum_with_segment(4.0);
+    else if (nondet_bool())
+        welch_spectrum_with_segment(3.0);
+    else if (nondet_bool())
+        welch_spectrum_with_segment(2.5);
+    else if (nondet_bool())
+        welch_spectrum_with_segment(1.0);
+    else if (nondet_bool())
+        welch_spectrum_with_segment(0.0);
+    else
+        welch_spectrum_with_segment(-2.0);
+}
+
 VECTOR_HARNESS(autocorrelation, nondet_length(), XTRACT_MAXARGS, N)
 VECTOR_HARNESS(autocorrelation_fft, nondet_length(), XTRACT_MAXARGS, N)
 VECTOR_HARNESS(amdf, nondet_length(), XTRACT_MAXARGS, N)

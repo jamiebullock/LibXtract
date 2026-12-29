@@ -148,6 +148,7 @@ int (*xtract[])(xtract_context *, const double *, const ptrdiff_t, const void *,
         xtract_spectrum_with_nyquist,
         xtract_filterbank_energies,
         xtract_spectral_valleys,
+        xtract_welch_spectrum,
 };
 
 static const char *const authors_init_mel_filterbank_style_equal_area_0[] = {"Slaney"};
@@ -478,8 +479,9 @@ static const xtract_quantity_t quantity_harmonic_spectrum = {"harmonic_spectrum"
 
 static const xtract_provider_t providers_power_bins[] = {
     {XTRACT_POWER_SPECTRUM, XTRACT_PART_FIRST_HALF, NULL},
+    {XTRACT_WELCH_SPECTRUM, XTRACT_PART_FIRST_HALF, NULL},
 };
-static const xtract_quantity_t quantity_power_bins = {"power_bins", XTRACT_FALSE, XTRACT_SPECTRAL_MAGNITUDES, 1, providers_power_bins};
+static const xtract_quantity_t quantity_power_bins = {"power_bins", XTRACT_FALSE, XTRACT_SPECTRAL_MAGNITUDES, 2, providers_power_bins};
 
 static const xtract_provider_t providers_bark_coefficients[] = {
     {XTRACT_BARK_COEFFICIENTS, XTRACT_PART_WHOLE, NULL},
@@ -526,8 +528,9 @@ static const xtract_provider_t providers_coefficients_and_frequencies[] = {
     {XTRACT_HARMONIC_SPECTRUM, XTRACT_PART_WHOLE, NULL},
     {XTRACT_POWER_SPECTRUM, XTRACT_PART_WHOLE, NULL},
     {XTRACT_LOG_SPECTRUM, XTRACT_PART_WHOLE, NULL},
+    {XTRACT_WELCH_SPECTRUM, XTRACT_PART_WHOLE, NULL},
 };
-static const xtract_quantity_t quantity_coefficients_and_frequencies = {"coefficients_and_frequencies", XTRACT_FALSE, XTRACT_SPECTRAL, 5, providers_coefficients_and_frequencies};
+static const xtract_quantity_t quantity_coefficients_and_frequencies = {"coefficients_and_frequencies", XTRACT_FALSE, XTRACT_SPECTRAL, 6, providers_coefficients_and_frequencies};
 
 static const xtract_provider_t providers_difference_vector[] = {
     {XTRACT_DIFFERENCE_VECTOR, XTRACT_PART_WHOLE, NULL},
@@ -543,8 +546,9 @@ static const xtract_provider_t providers_bins[] = {
     {XTRACT_MAGNITUDE_SPECTRUM, XTRACT_PART_FIRST_HALF, NULL},
     {XTRACT_POWER_SPECTRUM, XTRACT_PART_FIRST_HALF, NULL},
     {XTRACT_LOG_SPECTRUM, XTRACT_PART_FIRST_HALF, NULL},
+    {XTRACT_WELCH_SPECTRUM, XTRACT_PART_FIRST_HALF, NULL},
 };
-static const xtract_quantity_t quantity_bins = {"bins", XTRACT_FALSE, XTRACT_SPECTRAL_MAGNITUDES, 3, providers_bins};
+static const xtract_quantity_t quantity_bins = {"bins", XTRACT_FALSE, XTRACT_SPECTRAL_MAGNITUDES, 4, providers_bins};
 
 static const xtract_provider_t providers_autocorrelation[] = {
     {XTRACT_AUTOCORRELATION, XTRACT_PART_WHOLE, NULL},
@@ -1511,6 +1515,17 @@ static const xtract_argument_descriptor_t arguments_spectral_valleys[] = {
     {.name = "bands", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .default_value = 5, .is_whole = XTRACT_TRUE},
     {.name = "lower_edge", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 200},
     {.name = "fraction", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .default_value = 0.02},
+};
+
+static const char *const authors_welch_spectrum_0[] = {"Bartlett"};
+static const char *const authors_welch_spectrum_1[] = {"Welch"};
+static const xtract_source_t sources_welch_spectrum[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_welch_spectrum_0, 1948, "Smoothing Periodograms from Time-Series with Continuous Spectra", "Nature 161(4096)", "page 686", "doi:10.1038/161686a0"},
+    {XTRACT_SOURCE_FORMULATION, 1, authors_welch_spectrum_1, 1967, "The use of fast Fourier transform for the estimation of power spectra: A method based on time averaging over short, modified periodograms", "IEEE Transactions on Audio and Electroacoustics 15(2)", "page 70, the method, whose n runs from 0 to L/2", "doi:10.1109/TAU.1967.1161901"},
+};
+static const xtract_argument_descriptor_t arguments_welch_spectrum[] = {
+    {.name = "segment_length", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .default_value = 256, .is_whole = XTRACT_TRUE},
+    {.name = "sample_rate", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .data_property = XTRACT_PROPERTY_SAMPLE_RATE},
 };
 
 const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
@@ -3724,6 +3739,23 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .is_delta = XTRACT_FALSE,
         .result = {.vector = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_NONE, "bands + 1"}},
     },
+    [XTRACT_WELCH_SPECTRUM] = {
+        .id = XTRACT_WELCH_SPECTRUM,
+        .name = "welch_spectrum",
+        .title = "Welch Spectrum",
+        .description = "Extract the Welch estimate of the power spectral density of a series",
+        .source_count = 2,
+        .sources = sources_welch_spectrum,
+        .validation_level = 3,
+        .tags = 0,
+        .data = {XTRACT_AUDIO_SAMPLES, XTRACT_UNIT_ANY, 0, NULL, 1, "segment_length >= 2 && N >= segment_length && is_power_of_two(segment_length)"},
+        .argc = 2,
+        .argv = arguments_welch_spectrum,
+        .relation = "sample_rate > 0.0",
+        .is_scalar = XTRACT_FALSE,
+        .is_delta = XTRACT_FALSE,
+        .result = {.vector = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY_SQUARED, "segment_length"}},
+    },
 };
 
 int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *argv)
@@ -3994,6 +4026,8 @@ int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *
         return argv != NULL && (n >= 1LL && 2LL * n == xtract_rule_filterbank_size(argv)) != 0;
     case XTRACT_SPECTRAL_VALLEYS:
         return (n >= 2LL && n % 2LL == 0LL) != 0;
+    case XTRACT_WELCH_SPECTRUM:
+        return argv != NULL && xtract_rule_is_whole_in(((const double *)argv)[0], 2, XTRACT_MAX_LENGTH) && ((long long)((const double *)argv)[0] >= 2LL && n >= (long long)((const double *)argv)[0] && xtract_rule_is_power_of_two((long long)((const double *)argv)[0])) != 0;
     default:
         return 0;
     }
@@ -4038,6 +4072,8 @@ int xtract_arguments_are_accepted(const int feature, const void *argv)
     case XTRACT_LOG:
         return argv != NULL && (((const double *)argv)[0] > 0.0) != 0;
     case XTRACT_SPECTRAL_VALLEYS:
+        return argv != NULL && (((const double *)argv)[1] > 0.0) != 0;
+    case XTRACT_WELCH_SPECTRUM:
         return argv != NULL && (((const double *)argv)[1] > 0.0) != 0;
     default:
         return feature >= 0 && feature < XTRACT_FEATURES;
@@ -4251,6 +4287,11 @@ ptrdiff_t xtract_result_length(const int feature, const ptrdiff_t N, const void 
         if (argv == NULL || !(xtract_rule_is_whole_in(((const double *)argv)[0], 1, XTRACT_MAX_LENGTH) && xtract_arguments_are_accepted(feature, argv)))
             return -1;
         length = (long long)((const double *)argv)[0] + 1LL;
+        break;
+    case XTRACT_WELCH_SPECTRUM:
+        if (argv == NULL || !(xtract_rule_is_whole_in(((const double *)argv)[0], 2, XTRACT_MAX_LENGTH) && xtract_arguments_are_accepted(feature, argv)))
+            return -1;
+        length = (long long)((const double *)argv)[0];
         break;
     default:
         length = 1;

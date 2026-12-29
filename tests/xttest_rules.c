@@ -826,7 +826,7 @@ static int rule_setting_values(const xtract_argument_descriptor_t *argument, dou
     return count;
 }
 
-UTEST(rules, a_feature_refuses_exactly_the_arguments_its_relation_refuses)
+UTEST(rules, a_feature_refuses_exactly_the_arguments_its_relation_and_its_rule_for_the_length_refuse)
 {
     xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
     xttest_call call;
@@ -839,7 +839,7 @@ UTEST(rules, a_feature_refuses_exactly_the_arguments_its_relation_refuses)
         double values[XTRACT_MAXARGS][4];
         int counts[XTRACT_MAXARGS];
         int at[XTRACT_MAXARGS] = {0};
-        int i, rv;
+        int i, rv, accepted;
 
         if (d->relation == NULL)
             continue;
@@ -859,7 +859,8 @@ UTEST(rules, a_feature_refuses_exactly_the_arguments_its_relation_refuses)
                     rule_set(d, &call, i, values[i][at[i]]);
             }
             rv = xtract[f](ctx, call.data.values, call.data.n, call.argv, call.result);
-            ASSERT_EQ_MSG(rv == XTRACT_ARGUMENT_ERROR, !xtract_arguments_are_accepted(f, call.argv), d->name);
+            accepted = xtract_arguments_are_accepted(f, call.argv) && xtract_length_is_accepted(f, call.data.n, call.argv);
+            ASSERT_EQ_MSG(rv == XTRACT_ARGUMENT_ERROR, !accepted, d->name);
             refused += rv == XTRACT_ARGUMENT_ERROR;
             for (i = 0; i < d->argc && (counts[i] == 0 || ++at[i] == counts[i]); i++)
                 at[i] = 0;
