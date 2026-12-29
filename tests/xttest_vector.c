@@ -5482,6 +5482,38 @@ UTEST(spectral_contrast, a_mean_of_several_coefficients_near_the_largest_double_
     CHECK_REL(result[1], log(0.3 * DBL_MAX), EPSILON);
 }
 
+UTEST(spectral_contrast, a_sum_of_coefficients_above_the_largest_double_leaves_the_mean_finite)
+{
+    /* The whole of the upper band is averaged at each end: four coefficients
+     * of 0.3 DBL_MAX, whose sum is above DBL_MAX */
+    double data[12] = {2.0, 6.0, 0.3 * DBL_MAX, 0.3 * DBL_MAX, 0.3 * DBL_MAX, 0.3 * DBL_MAX,
+                       100.0, 150.0, 300.0, 400.0, 500.0, 600.0};
+    double argv[] = {1.0, 200.0, 1.0};
+    double result[2] = {-1.0, -1.0};
+
+    ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 12, argv, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 0.0);
+    ASSERT_EQ(result[1], 0.0);
+
+    /* Half of it: the two largest are 0.6 and 0.9 DBL_MAX, with a mean of
+     * 0.75 DBL_MAX, over the two smallest, with a mean of 0.2 DBL_MAX */
+    data[2] = 0.1 * DBL_MAX;
+    data[4] = 0.6 * DBL_MAX;
+    data[5] = 0.9 * DBL_MAX;
+    argv[2] = 0.5;
+    ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 12, argv, result), XTRACT_SUCCESS);
+    CHECK_REL(result[0], log(3.0), EPSILON);
+    CHECK_REL(result[1], log(3.75), EPSILON);
+
+    /* Both halves: the two smallest are 0.6 and 0.7 DBL_MAX, with a mean of
+     * 0.65 DBL_MAX, and the two largest have one of 0.85 DBL_MAX */
+    data[2] = 0.7 * DBL_MAX;
+    data[3] = 0.8 * DBL_MAX;
+    ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 12, argv, result), XTRACT_SUCCESS);
+    CHECK_REL(result[0], log(3.0), EPSILON);
+    CHECK_REL(result[1], log(0.85 / 0.65), EPSILON);
+}
+
 UTEST(spectral_contrast, a_spectrum_of_one_element_has_no_result)
 {
     /* One element lies in only one of the two bands */
