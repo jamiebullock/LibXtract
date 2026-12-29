@@ -20,6 +20,7 @@ import scipy.stats as stats
 import series as stored
 import tools
 from lean_coherence import exact_coherence
+from lean_welch import exact_spectrum
 
 WINDOWS = [
     (0, "gaussian"),
@@ -39,6 +40,9 @@ COHERENCE_REASON = ("measured at most 8.1e-11 on macOS and on Linux: in the bins
                     "another order")
 OFFSET_CAUSE = ("SciPy subtracts the mean of each segment rounded to a double at the magnitude of the values, so every "
                 "deviation carries that rounding, which the window adds up at bin 0")
+WELCH_EXACT = "the exact Welch spectrum of the stored series, its densities computed in decimal arithmetic to 70 digits"
+WELCH_CAUSE = ("SciPy subtracts the mean of each segment rounded to a double at the magnitude of the values, so every "
+               "deviation carries that rounding, which the window adds up at the first two frequencies")
 WEIGHTS = [0.1, 0.5]
 
 
@@ -68,6 +72,15 @@ def coherence(x, length):
     call = (f"scipy.signal.coherence(x[:len(x) // 2], x[len(x) // 2:], window='hann', nperseg={length}, "
             f"noverlap={length // 2}, detrend='constant')[1][:{length // 2}]")
     return result[: length // 2], call
+
+
+def welch(x, length):
+    half = length // 2
+    frequencies, densities = signal.welch(x, fs=1.0, window="hann", nperseg=length, noverlap=half, detrend="constant",
+                                          return_onesided=False, scaling="density")
+    call = (f"f, p = scipy.signal.welch(x, fs=1.0, window='hann', nperseg={length}, noverlap={half}, "
+            f"detrend='constant', return_onesided=False, scaling='density'): p[:{half}], then f[:{half}]")
+    return np.concatenate([densities[:half], frequencies[:half]]), call
 
 
 def main():
@@ -112,6 +125,15 @@ def main():
                                        "the exact coherence of the stored series, computed in decimal arithmetic to 70 "
                                        "digits", OFFSET_CAUSE),
                 arguments={"segment_length": length})
+
+    for name in stored.SYNTHETIC:
+        x = tools.series(name)
+        for length in SEGMENT_LENGTHS:
+            result, call = welch(x, length)
+            out.add("welch_spectrum", name, result, call,
+                    *tools.exact_tolerance("SciPy", tools.distance(result, exact_spectrum(x, length)), WELCH_EXACT,
+                                           WELCH_CAUSE),
+                    arguments={"segment_length": length, "sample_rate": 1.0})
 
     for kind, name in WINDOWS:
         # SciPy's periodic triangle is the library's at an odd count: at an even one its base is an interval longer

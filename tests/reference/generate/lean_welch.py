@@ -144,6 +144,13 @@ def exact_densities(xs, segment):
     return result
 
 
+def exact_spectrum(values, segment):
+    """The Welch spectrum of the doubles at a sample rate of 1: each density
+    to 70 digits, then each frequency."""
+    densities = exact_densities([Fraction(float(value)) for value in values], segment)
+    return densities + [Decimal(k) / Decimal(segment) for k in range(segment // 2)]
+
+
 def fixed_rationals(bounds):
     """`FixedBounds.toRat` of spec/XtractSpec/Fixed.lean."""
     return Fraction(bounds[0], 2**FIXED_BITS), Fraction(bounds[1], 2**FIXED_BITS)
