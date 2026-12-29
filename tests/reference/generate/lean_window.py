@@ -19,7 +19,7 @@ within half a unit in its count place of it. This script only proposes the
 values; run `lake build` in spec to have them checked.
 
 The first series of this script has six values, and a record for each of
-the seven types whose window is rational at that length: its angles are
+the nine types whose window is rational at that length: its angles are
 multiples of a sixth of a turn. It has a record of the Gauss and of the
 Kaiser window too, whose values are not rational. A value of the Gauss
 window is the exponential of a rational, and the theorem takes a table of
@@ -105,10 +105,25 @@ SERIES = {
 }
 # The types that each series has a record for
 TYPES = {
-    SIX: ["hamming", "hann", "bartlett", "triangular", "bartlett_hann", "blackman", "blackman_harris"],
+    SIX: [
+        "hamming",
+        "hann",
+        "bartlett",
+        "triangular",
+        "bartlett_hann",
+        "blackman",
+        "blackman_harris_92",
+        "blackman_harris_67",
+        "blackman_harris_61",
+    ],
     TEN: ["bartlett", "triangular"],
 }
-WITH_COSINES = {"hamming", "hann", "bartlett_hann", "blackman", "blackman_harris"}
+# The coefficients of each Blackman-Harris window of three terms
+THREE_TERMS = {
+    "blackman_harris_67": ("0.42323", "0.49755", "0.07922"),
+    "blackman_harris_61": ("0.44959", "0.49364", "0.05677"),
+}
+WITH_COSINES = {"hamming", "hann", "bartlett_hann", "blackman", "blackman_harris_92", *THREE_TERMS}
 # The type, the series of lean_series.py and what the record varies, if it states it
 GRID = [
     ("hann", POSITIVE_256, "nothing"),
@@ -121,7 +136,9 @@ GRID = [
     ("triangular", POSITIVE_256, None),
     ("bartlett_hann", POSITIVE_256, None),
     ("blackman", POSITIVE_256, None),
-    ("blackman_harris", POSITIVE_256, None),
+    ("blackman_harris_92", POSITIVE_256, None),
+    ("blackman_harris_67", POSITIVE_256, None),
+    ("blackman_harris_61", POSITIVE_256, None),
 ]
 # What a record of the Hann window at the first series times a level varies, and the level
 LEVELS = {
@@ -180,7 +197,10 @@ def library_window(kind, n, count):
         return constant("0.62") - constant("0.48") * ramp - constant("0.38") * cosine(1, n, count)
     if kind == "blackman":
         return constant("0.42") - Carried(Fraction(1, 2)) * cosine(1, n, count) + constant("0.08") * cosine(2, n, count)
-    assert kind == "blackman_harris"
+    if kind in THREE_TERMS:
+        a0, a1, a2 = THREE_TERMS[kind]
+        return constant(a0) - constant(a1) * cosine(1, n, count) + constant(a2) * cosine(2, n, count)
+    assert kind == "blackman_harris_92"
     return (
         constant("0.35875")
         - constant("0.48829") * cosine(1, n, count)
@@ -204,7 +224,10 @@ def defined_window(kind, n, count):
         return Fraction("0.62") - Fraction("0.48") * ramp - Fraction("0.38") * turn(1, n, count)
     if kind == "blackman":
         return Fraction("0.42") - turn(1, n, count) / 2 + Fraction("0.08") * turn(2, n, count)
-    assert kind == "blackman_harris"
+    if kind in THREE_TERMS:
+        a0, a1, a2 = THREE_TERMS[kind]
+        return Fraction(a0) - Fraction(a1) * turn(1, n, count) + Fraction(a2) * turn(2, n, count)
+    assert kind == "blackman_harris_92"
     return (
         Fraction("0.35875")
         - Fraction("0.48829") * turn(1, n, count)
@@ -243,7 +266,13 @@ def window_bounds(kind, n, count, powers):
             Bounds.sub(exactly(Fraction(21, 50)), Bounds.mul(exactly(Fraction(1, 2)), part(1))),
             Bounds.mul(exactly(Fraction(2, 25)), part(2)),
         )
-    assert kind == "blackman_harris"
+    if kind in THREE_TERMS:
+        a0, a1, a2 = THREE_TERMS[kind]
+        return Bounds.add(
+            Bounds.sub(exactly(Fraction(a0)), Bounds.mul(exactly(Fraction(a1)), part(1))),
+            Bounds.mul(exactly(Fraction(a2)), part(2)),
+        )
+    assert kind == "blackman_harris_92"
     return Bounds.sub(
         Bounds.add(
             Bounds.sub(exactly(Fraction(287, 800)), Bounds.mul(exactly(Fraction(48829, 100000)), part(1))),

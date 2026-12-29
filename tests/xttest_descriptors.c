@@ -1339,12 +1339,14 @@ UTEST(descriptors, a_named_value_of_a_setting_is_the_value_of_its_enumerator)
     ASSERT_TRUE(feature->values[XTRACT_LAST_N].name == NULL);
 
     ASSERT_STREQ(window->argv[1].name, "type");
-    ASSERT_EQ(window->argv[1].value_count, 9);
+    ASSERT_EQ(window->argv[1].value_count, 11);
     ASSERT_STREQ(window->argv[1].values[XTRACT_GAUSS].name, "gauss");
     ASSERT_STREQ(window->argv[1].values[XTRACT_HANN].name, "hann");
     ASSERT_STREQ(window->argv[1].values[XTRACT_BARTLETT_HANN].name, "bartlett_hann");
     ASSERT_STREQ(window->argv[1].values[XTRACT_KAISER].name, "kaiser");
-    ASSERT_STREQ(window->argv[1].values[XTRACT_BLACKMAN_HARRIS].name, "blackman_harris");
+    ASSERT_STREQ(window->argv[1].values[XTRACT_BLACKMAN_HARRIS_92].name, "blackman_harris_92");
+    ASSERT_STREQ(window->argv[1].values[XTRACT_BLACKMAN_HARRIS_67].name, "blackman_harris_67");
+    ASSERT_STREQ(window->argv[1].values[XTRACT_BLACKMAN_HARRIS_61].name, "blackman_harris_61");
 
     ASSERT_STREQ(mel->argv[2].name, "style");
     ASSERT_STREQ(mel->argv[2].values[XTRACT_EQUAL_GAIN].name, "equal_gain");
@@ -1558,8 +1560,11 @@ UTEST(descriptors, each_type_of_window_has_sources_of_its_own)
     ASSERT_EQ(types[XTRACT_KAISER].sources[0].year, 1963);
     ASSERT_EQ(types[XTRACT_BARTLETT_HANN].source_count, 1);
     ASSERT_STREQ(types[XTRACT_BARTLETT_HANN].sources[0].authors[0], "Ha");
-    ASSERT_EQ(types[XTRACT_BLACKMAN_HARRIS].source_count, 1);
-    ASSERT_STREQ(types[XTRACT_BLACKMAN_HARRIS].sources[0].authors[0], "Harris");
+    for (k = XTRACT_BLACKMAN_HARRIS_92; k <= XTRACT_BLACKMAN_HARRIS_61; k++)
+    {
+        ASSERT_EQ(types[k].source_count, 1);
+        ASSERT_STREQ(types[k].sources[0].authors[0], "Harris");
+    }
 }
 
 UTEST(descriptors, the_equal_area_style_has_sources_and_the_equal_gain_style_has_none)

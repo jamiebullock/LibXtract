@@ -72,12 +72,9 @@ void bartlett_hann(double *window, const ptrdiff_t N)
         window[n] = 0.62 - 0.48 * fabs((double)n / N - 0.5) - 0.38 * cos(2.0 * M_PI * (double)n / N);
 }
 
-void blackman(double *window, const ptrdiff_t N)
+static void three_cosine_terms(double *window, const ptrdiff_t N, const double a0, const double a1, const double a2)
 {
     ptrdiff_t n;
-    const double a0 = 0.42,
-                 a1 = 0.5,
-                 a2 = 0.08;
     double term1, term2;
 
     for (n = 0; n < N; n++)
@@ -87,6 +84,21 @@ void blackman(double *window, const ptrdiff_t N)
 
         window[n] = a0 - term1 + term2;
     }
+}
+
+void blackman(double *window, const ptrdiff_t N)
+{
+    three_cosine_terms(window, N, 0.42, 0.5, 0.08);
+}
+
+void blackman_harris_67(double *window, const ptrdiff_t N)
+{
+    three_cosine_terms(window, N, 0.42323, 0.49755, 0.07922);
+}
+
+void blackman_harris_61(double *window, const ptrdiff_t N)
+{
+    three_cosine_terms(window, N, 0.44959, 0.49364, 0.05677);
 }
 
 /* The modified Bessel function of the first kind and order 0, from its power
@@ -119,7 +131,7 @@ void kaiser(double *window, const ptrdiff_t N, const double alpha)
     }
 }
 
-void blackman_harris(double *window, const ptrdiff_t N)
+void blackman_harris_92(double *window, const ptrdiff_t N)
 {
     ptrdiff_t n;
     const double a0 = 0.35875,
