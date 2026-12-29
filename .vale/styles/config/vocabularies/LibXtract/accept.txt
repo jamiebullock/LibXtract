@@ -119,6 +119,7 @@ rdft
 [Rr]olloff
 samplerate
 sd
+sidelobes?
 sr
 [Ss]ubbands?
 [Tt]ristimulus

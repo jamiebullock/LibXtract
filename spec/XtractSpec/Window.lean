@@ -15,10 +15,11 @@ times the value of a window at its place, with the window as
 reference values gives those two numbers, and the theorems here are about the
 window and the product together. The types have the numbers that the
 library gives them: 0 Gauss, 1 Hamming, 2 Hann, 3 Bartlett, 4 triangular,
-5 Bartlett-Hann, 6 Blackman, 7 Kaiser and 8 Blackman-Harris.
+5 Bartlett-Hann, 6 Blackman, 7 Kaiser and 8, 9 and 10 the Blackman-Harris windows of
+-92, -67 and -61 dB.
 
 The Bartlett and the triangular window are rational at every length. The
-five windows with cosines are rational where the cosines are, and a window of
+seven windows with cosines are rational where the cosines are, and a window of
 six values has its angles at multiples of a sixth of a turn, whose cosines
 are 1, 1/2, -1/2 and -1. At any other count `windowed_within` takes two
 rationals either side of each cosine from the powers of a root of unity over
@@ -63,6 +64,8 @@ def windowWith (cosine : ℕ → ℕ → α) (type count : ℕ) : List α :=
     | 6 => 21 / 50 - 1 / 2 * cosine 1 n + 2 / 25 * cosine 2 n
     | 8 => 287 / 800 - 48829 / 100000 * cosine 1 n + 883 / 6250 * cosine 2 n
         - 73 / 6250 * cosine 3 n
+    | 9 => 42323 / 100000 - 9951 / 20000 * cosine 1 n + 3961 / 50000 * cosine 2 n
+    | 10 => 44959 / 100000 - 12341 / 25000 * cosine 1 n + 5677 / 100000 * cosine 2 n
     | _ => 0
 
 end Ordered
@@ -199,7 +202,7 @@ theorem windowed_of_rat {window : List ℝ} {rational : List ℚ} (h : window = 
 /-!
 ## Evaluation over bounds
 
-The five windows with cosines at any count. The cosine of `m` times the angle of value `n` of a
+The seven windows with cosines at any count. The cosine of `m` times the angle of value `n` of a
 window of `count` values is the real part of `e^{-2πi/count}` to the power `m n`, and the
 kernel has the bounds of each power `n` as the one before times the bounds of the root. Where
 `m n` is a multiple of a sixth or of a quarter of the turn the cosine is rational, and the bounds
@@ -259,8 +262,8 @@ theorem between_cosine {count : ℕ} (hcount : 0 < count) {z : ComplexFixed} {m 
       exact (inFixed_mul (inFixed_mul hz hz) hz).1
 
 /-- The bounds of value `n` of the window of the library's type number, of `count` values,
-with `z` the bounds of the root of unity of `count` to the power `n`. The types 1, 2, 5, 6 and 8
-have bounds here. -/
+with `z` the bounds of the root of unity of `count` to the power `n`. The types 1, 2, 5, 6, 8, 9
+and 10 have bounds here. -/
 def windowBoundsAt (type count n : ℕ) (z : ComplexFixed) : ℚ × ℚ :=
   match type with
   | 1 => Bounds.sub (Bounds.exactly (27 / 50))
@@ -280,6 +283,14 @@ def windowBoundsAt (type count n : ℕ) (z : ComplexFixed) : ℚ × ℚ :=
           (Bounds.mul (Bounds.exactly (48829 / 100000)) (windowCosineBounds count z 1 n)))
         (Bounds.mul (Bounds.exactly (883 / 6250)) (windowCosineBounds count z 2 n)))
       (Bounds.mul (Bounds.exactly (73 / 6250)) (windowCosineBounds count z 3 n))
+  | 9 => Bounds.add
+      (Bounds.sub (Bounds.exactly (42323 / 100000))
+        (Bounds.mul (Bounds.exactly (9951 / 20000)) (windowCosineBounds count z 1 n)))
+      (Bounds.mul (Bounds.exactly (3961 / 50000)) (windowCosineBounds count z 2 n))
+  | 10 => Bounds.add
+      (Bounds.sub (Bounds.exactly (44959 / 100000))
+        (Bounds.mul (Bounds.exactly (12341 / 25000)) (windowCosineBounds count z 1 n)))
+      (Bounds.mul (Bounds.exactly (5677 / 100000)) (windowCosineBounds count z 2 n))
   | _ => (0, 0)
 
 /-- The bounds that `bounds` gives for each of `count` places from `n`, with `z` the bounds of
@@ -307,14 +318,14 @@ def windowBounds (type count : ℕ) : List (ℚ × ℚ) :=
   alongPowers (windowBoundsAt type count) (fixedOneTurn count) count 0 ComplexFixed.one
 
 /-- A window with cosines of `count` values is between its bounds. -/
-theorem between_window {type count : ℕ} (htype : type ∈ [1, 2, 5, 6, 8]) (hcount : 0 < count) :
+theorem between_window {type count : ℕ} (htype : type ∈ [1, 2, 5, 6, 8, 9, 10]) (hcount : 0 < count) :
     List.Forall₂ Between (window type count) (windowBounds type count) := by
   have cosine : ∀ {m n : ℕ} {z : ComplexFixed}, m = 1 ∨ m = 2 ∨ m = 3 →
       InFixed (turnRoot count ^ n) z → Between (windowCosine count m n) (windowCosineBounds count z m n) :=
     fun hm hz => between_cosine hcount hm hz
   have start : InFixed (turnRoot count ^ 0) ComplexFixed.one := by rw [pow_zero]; exact inFixed_one
   simp only [List.mem_cons, List.not_mem_nil, or_false] at htype
-  rcases htype with rfl | rfl | rfl | rfl | rfl
+  rcases htype with rfl | rfl | rfl | rfl | rfl | rfl | rfl
   all_goals
     simp only [window, windowWith, windowBounds, List.range_eq_range']
     refine between_alongPowers (inFixed_turnRoot count) (fun n z hz => ?_) _ 0 _ start
@@ -334,6 +345,14 @@ theorem between_window {type count : ℕ} (htype : type ∈ [1, 2, 5, 6, 8]) (hc
           (between_mul (between_of_eq _ (by norm_num)) (cosine (.inl rfl) hz)))
         (between_mul (between_of_eq _ (by norm_num)) (cosine (.inr (.inl rfl)) hz)))
       (between_mul (between_of_eq _ (by norm_num)) (cosine (.inr (.inr rfl)) hz))
+  · exact between_add
+      (between_sub (between_of_eq _ (by norm_num))
+        (between_mul (between_of_eq _ (by norm_num)) (cosine (.inl rfl) hz)))
+      (between_mul (between_of_eq _ (by norm_num)) (cosine (.inr (.inl rfl)) hz))
+  · exact between_add
+      (between_sub (between_of_eq _ (by norm_num))
+        (between_mul (between_of_eq _ (by norm_num)) (cosine (.inl rfl) hz)))
+      (between_mul (between_of_eq _ (by norm_num)) (cosine (.inr (.inl rfl)) hz))
 
 theorem between_zipWith_exactly {ws : List ℝ} {bs : List (ℚ × ℚ)} (h : List.Forall₂ Between ws bs)
     (qs : List ℚ) :
@@ -353,7 +372,7 @@ def windowedBoundsOf (type count : ℕ) (qs : List ℚ) : List (ℚ × ℚ) :=
 
 /-- The data times a window with cosines is within the expected values when its bounds are. -/
 theorem windowed_within {qs : List ℚ} {type count : ℕ} {expected : List (ℚ × ℚ)}
-    (htype : type ∈ [1, 2, 5, 6, 8]) (hcount : 0 < count)
+    (htype : type ∈ [1, 2, 5, 6, 8, 9, 10]) (hcount : 0 < count)
     (hd : BoundsWithin (windowedBoundsOf type count qs) expected) :
     EachWithin (windowed (window type count) (qs.map (↑) : List ℝ)) expected := by
   refine eachWithin_of_between ?_ hd
@@ -598,14 +617,14 @@ from either end after its first value: the six are one period of the window.
 theorem tail_map_cast (qs : List ℚ) : (qs.map ((↑) : ℚ → ℝ)).tail = qs.tail.map (↑) := by
   cases qs <;> rfl
 
-theorem window_six_tail_reverse {type : ℕ} (h : type ∈ [1, 2, 3, 4, 5, 6, 8]) :
+theorem window_six_tail_reverse {type : ℕ} (h : type ∈ [1, 2, 3, 4, 5, 6, 8, 9, 10]) :
     (window type 6).tail.reverse = (window type 6).tail := by
   have types : type ≠ 0 ∧ type ≠ 7 := by
     constructor <;> rintro rfl <;> simp at h
   rw [window_six_cast types, tail_map_cast, ← List.map_reverse]
   congr 1
   simp only [List.mem_cons, List.not_mem_nil, or_false] at h
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
 
 /-! ## The level law -/
 

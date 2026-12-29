@@ -167,7 +167,9 @@ extern "C"
         XTRACT_BARTLETT_HANN,
         XTRACT_BLACKMAN,
         XTRACT_KAISER,
-        XTRACT_BLACKMAN_HARRIS
+        XTRACT_BLACKMAN_HARRIS_92,
+        XTRACT_BLACKMAN_HARRIS_67,
+        XTRACT_BLACKMAN_HARRIS_61
     };
 
     /** \brief Enumeration of vector format types*/
@@ -532,7 +534,7 @@ extern "C"
 
     /** \brief Make a window of a given type and return a pointer to it
      *
-     * Every window is periodic: element n of N is the window's value at n / N of its length, and the N values are one period of it. The page \ref definitions gives the formula and the sources of each type. The Gauss window has an alpha of 2.5, a standard deviation of 0.4 of half its length, and the Kaiser window an alpha of 3, as Harris (1978) defines the alpha of each
+     * Every window is periodic: element n of N is the window's value at n / N of its length, and the N values are one period of it. The page \ref definitions gives the formula and the sources of each type. The Gauss window has an alpha of 2.5, a standard deviation of 0.4 of half its length, and the Kaiser window an alpha of 3, as Harris (1978) defines the alpha of each. A Blackman-Harris window is named by the level Harris (1978) gives for its highest sidelobe: 92 dB below the main lobe for the window of four terms, and 67 and 61 dB for the two of three terms. In a window of 256 values or more the highest sidelobes are about 92.0, 70.8 and 62.0 dB below the main lobe
      *
      * \param N: the size of the window, from 2 to XTRACT_MAX_LENGTH
      * \param type: the type of the window as given in the enumeration xtract_window_types_

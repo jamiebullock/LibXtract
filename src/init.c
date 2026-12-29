@@ -291,8 +291,14 @@ xtract_window *xtract_init_window(const ptrdiff_t N, const int type)
     case XTRACT_KAISER:
         kaiser(window, N, 3 * PI);
         break;
-    case XTRACT_BLACKMAN_HARRIS:
-        blackman_harris(window, N);
+    case XTRACT_BLACKMAN_HARRIS_92:
+        blackman_harris_92(window, N);
+        break;
+    case XTRACT_BLACKMAN_HARRIS_67:
+        blackman_harris_67(window, N);
+        break;
+    case XTRACT_BLACKMAN_HARRIS_61:
+        blackman_harris_61(window, N);
         break;
     default:
         xtract_free_window(made);

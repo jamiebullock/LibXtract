@@ -83,10 +83,26 @@ void blackman(double *window, const ptrdiff_t N);
  */
 void kaiser(double *window, const ptrdiff_t N, const double alpha);
 
-/** \brief generate a Blackman-Harris window
+/** \brief generate the four-term Blackman-Harris window of -92 dB
  *
  * \param *window a pointer to an array to contain the window data
  * \param N the number of elements in the array pointed to by *window
  *
  */
-void blackman_harris(double *window, const ptrdiff_t N);
+void blackman_harris_92(double *window, const ptrdiff_t N);
+
+/** \brief generate the three-term Blackman-Harris window of -67 dB
+ *
+ * \param *window a pointer to an array to contain the window data
+ * \param N the number of elements in the array pointed to by *window
+ *
+ */
+void blackman_harris_67(double *window, const ptrdiff_t N);
+
+/** \brief generate the three-term Blackman-Harris window of -61 dB
+ *
+ * \param *window a pointer to an array to contain the window data
+ * \param N the number of elements in the array pointed to by *window
+ *
+ */
+void blackman_harris_61(double *window, const ptrdiff_t N);

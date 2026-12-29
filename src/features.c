@@ -195,9 +195,17 @@ static const char *const authors_init_window_type_kaiser_0[] = {"Kaiser"};
 static const xtract_source_t sources_init_window_type_kaiser[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_kaiser_0, 1963, "Design methods for sampled-data filters", "Proceedings First Allerton Conference on Circuit and System Theory, pages 221-236, as cited in Kaiser (1966), \"Digital Filters\", in Kuo and Kaiser, System Analysis by Digital Computer, equation 7.18, with a parameter of 3 pi", NULL, NULL},
 };
-static const char *const authors_init_window_type_blackman_harris_0[] = {"Harris"};
-static const xtract_source_t sources_init_window_type_blackman_harris[] = {
-    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_blackman_harris_0, 1978, "On the use of windows for harmonic analysis with the discrete Fourier transform", "Proceedings of the IEEE 66(1)", "equation 33 and the coefficients of the 4-term window of -92 dB on page 65", "doi:10.1109/PROC.1978.10837"},
+static const char *const authors_init_window_type_blackman_harris_92_0[] = {"Harris"};
+static const xtract_source_t sources_init_window_type_blackman_harris_92[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_blackman_harris_92_0, 1978, "On the use of windows for harmonic analysis with the discrete Fourier transform", "Proceedings of the IEEE 66(1)", "equation 33 and the coefficients of the 4-term window of -92 dB on page 65", "doi:10.1109/PROC.1978.10837"},
+};
+static const char *const authors_init_window_type_blackman_harris_67_0[] = {"Harris"};
+static const xtract_source_t sources_init_window_type_blackman_harris_67[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_blackman_harris_67_0, 1978, "On the use of windows for harmonic analysis with the discrete Fourier transform", "Proceedings of the IEEE 66(1)", "equation 33 and the coefficients of the 3-term window of -67 dB on page 65", "doi:10.1109/PROC.1978.10837"},
+};
+static const char *const authors_init_window_type_blackman_harris_61_0[] = {"Harris"};
+static const xtract_source_t sources_init_window_type_blackman_harris_61[] = {
+    {XTRACT_SOURCE_ORIGIN, 1, authors_init_window_type_blackman_harris_61_0, 1978, "On the use of windows for harmonic analysis with the discrete Fourier transform", "Proceedings of the IEEE 66(1)", "equation 33 and the coefficients of the 3-term window of -61 dB on page 65", "doi:10.1109/PROC.1978.10837"},
 };
 static const xtract_named_value_t values_1[] = {
     {"gauss", 2, sources_init_window_type_gauss},
@@ -208,7 +216,9 @@ static const xtract_named_value_t values_1[] = {
     {"bartlett_hann", 1, sources_init_window_type_bartlett_hann},
     {"blackman", 1, sources_init_window_type_blackman},
     {"kaiser", 1, sources_init_window_type_kaiser},
-    {"blackman_harris", 1, sources_init_window_type_blackman_harris},
+    {"blackman_harris_92", 1, sources_init_window_type_blackman_harris_92},
+    {"blackman_harris_67", 1, sources_init_window_type_blackman_harris_67},
+    {"blackman_harris_61", 1, sources_init_window_type_blackman_harris_61},
 };
 static const xtract_named_value_t values_2[] = {
     {"none", 0, NULL},
@@ -323,12 +333,12 @@ static const xtract_builder_descriptor_t builder_init_bark = {
 
 static const xtract_argument_descriptor_t parameters_init_window[] = {
     {.name = "length", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 2, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_LENGTH},
-    {.name = "type", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 8, .value_count = 9, .values = values_1, .default_value = 2, .is_whole = XTRACT_TRUE},
+    {.name = "type", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 10, .value_count = 11, .values = values_1, .default_value = 2, .is_whole = XTRACT_TRUE},
 };
 static const xtract_builder_descriptor_t builder_init_window = {
     .name = "init_window",
     .title = "Window",
-    .description = "Build a window of one of nine types",
+    .description = "Build a window of one of eleven types",
     .source_count = 0,
     .sources = NULL,
     .tags = 0,

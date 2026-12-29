@@ -10,6 +10,7 @@
 #include "xttest_approx.h"
 
 #include <math.h>
+#include <string.h>
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
@@ -135,11 +136,11 @@ UTEST(window, blackman)
     xtract_free_window(window);
 }
 
-UTEST(window, blackman_harris)
+UTEST(window, blackman_harris_92)
 {
     /* w[n] = 0.35875 - 0.48829*cos(2*pi*n/N) + 0.14128*cos(4*pi*n/N)
      *        - 0.01168*cos(6*pi*n/N) */
-    xtract_window *window = xtract_init_window(4, XTRACT_BLACKMAN_HARRIS);
+    xtract_window *window = xtract_init_window(4, XTRACT_BLACKMAN_HARRIS_92);
     const double *w;
 
     ASSERT_TRUE(window != NULL);
@@ -152,6 +153,74 @@ UTEST(window, blackman_harris)
     CHECK_REL(w[2], 1.0, EPSILON);
     CHECK_REL(w[3], 0.21747, EPSILON);
     xtract_free_window(window);
+}
+
+UTEST(window, blackman_harris_67)
+{
+    /* w[n] = 0.42323 - 0.49755*cos(2*pi*n/N) + 0.07922*cos(4*pi*n/N) */
+    xtract_window *window = xtract_init_window(4, XTRACT_BLACKMAN_HARRIS_67);
+    const double *w;
+
+    ASSERT_TRUE(window != NULL);
+    w = xtract_window_values(window);
+    CHECK_REL(w[0], 0.0049, EPSILON);  /* 0.42323 - 0.49755 + 0.07922 */
+    CHECK_REL(w[1], 0.34401, EPSILON); /* 0.42323 - 0 - 0.07922 */
+    CHECK_REL(w[2], 1.0, EPSILON);     /* 0.42323 + 0.49755 + 0.07922 */
+    CHECK_REL(w[3], 0.34401, EPSILON);
+    xtract_free_window(window);
+}
+
+UTEST(window, blackman_harris_61)
+{
+    /* w[n] = 0.44959 - 0.49364*cos(2*pi*n/N) + 0.05677*cos(4*pi*n/N) */
+    xtract_window *window = xtract_init_window(4, XTRACT_BLACKMAN_HARRIS_61);
+    const double *w;
+
+    ASSERT_TRUE(window != NULL);
+    w = xtract_window_values(window);
+    CHECK_REL(w[0], 0.01272, EPSILON); /* 0.44959 - 0.49364 + 0.05677 */
+    CHECK_REL(w[1], 0.39282, EPSILON); /* 0.44959 - 0 - 0.05677 */
+    CHECK_REL(w[2], 1.0, EPSILON);     /* 0.44959 + 0.49364 + 0.05677 */
+    CHECK_REL(w[3], 0.39282, EPSILON);
+    xtract_free_window(window);
+}
+
+UTEST(window, the_highest_sidelobe_of_each_blackman_harris_window_of_256_values)
+{
+    enum
+    {
+        N = 256,
+        PADDED = 64 * N,
+        TYPES = 3
+    };
+    static const int types[TYPES] = {XTRACT_BLACKMAN_HARRIS_92, XTRACT_BLACKMAN_HARRIS_67, XTRACT_BLACKMAN_HARRIS_61};
+    static const double decibels_below_the_main_lobe[TYPES] = {92.0, 70.8, 62.0};
+    static double padded[PADDED], spectrum[PADDED];
+    xtract_context *ctx = xtract_context_new(PADDED);
+    int t;
+
+    ASSERT_TRUE(ctx != NULL);
+    for (t = 0; t < TYPES; t++)
+    {
+        xtract_window *window = xtract_init_window(N, types[t]);
+        double highest = 0.0;
+        int k;
+
+        ASSERT_TRUE(window != NULL);
+        memset(padded, 0, sizeof(padded));
+        memcpy(padded, xtract_window_values(window), N * sizeof(double));
+        ASSERT_EQ(xtract_spectrum(ctx, padded, PADDED, NULL, spectrum), XTRACT_SUCCESS);
+        for (k = 0; k < PADDED / 2; k++)
+            spectrum[k] = hypot(spectrum[k], spectrum[PADDED / 2 + k]);
+        for (k = 1; spectrum[k] < spectrum[k - 1]; k++)
+            ;
+        for (; k < PADDED / 2; k++)
+            if (spectrum[k] > highest)
+                highest = spectrum[k];
+        CHECK_NEAR(20.0 * log10(spectrum[0] / highest), decibels_below_the_main_lobe[t], 0.1);
+        xtract_free_window(window);
+    }
+    xtract_context_delete(ctx);
 }
 
 UTEST(window, kaiser)
@@ -197,7 +266,7 @@ UTEST(window, every_window_is_one_period_that_reads_the_same_either_way_from_its
     };
     int type;
 
-    for (type = XTRACT_GAUSS; type <= XTRACT_BLACKMAN_HARRIS; type++)
+    for (type = XTRACT_GAUSS; type <= XTRACT_BLACKMAN_HARRIS_61; type++)
     {
         xtract_window *window = xtract_init_window(N, type);
         const double *w;
@@ -250,14 +319,14 @@ UTEST(window, a_tone_on_a_bin_under_the_hann_window_has_three_coefficients)
 UTEST(window, init_window_rejects_a_type_outside_the_enumeration)
 {
     ASSERT_TRUE(xtract_init_window(4, XTRACT_GAUSS - 1) == NULL);
-    ASSERT_TRUE(xtract_init_window(4, XTRACT_BLACKMAN_HARRIS + 1) == NULL);
+    ASSERT_TRUE(xtract_init_window(4, XTRACT_BLACKMAN_HARRIS_61 + 1) == NULL);
 }
 
 UTEST(window, init_window_rejects_a_size_below_2_for_every_type)
 {
     int type;
 
-    for (type = XTRACT_GAUSS; type <= XTRACT_BLACKMAN_HARRIS; type++)
+    for (type = XTRACT_GAUSS; type <= XTRACT_BLACKMAN_HARRIS_61; type++)
     {
         ASSERT_TRUE(xtract_init_window(1, type) == NULL);
         ASSERT_TRUE(xtract_init_window(0, type) == NULL);
@@ -269,7 +338,7 @@ UTEST(window, init_window_gives_finite_values_at_a_size_of_2_for_every_type)
 {
     int type;
 
-    for (type = XTRACT_GAUSS; type <= XTRACT_BLACKMAN_HARRIS; type++)
+    for (type = XTRACT_GAUSS; type <= XTRACT_BLACKMAN_HARRIS_61; type++)
     {
         xtract_window *window = xtract_init_window(2, type);
 
