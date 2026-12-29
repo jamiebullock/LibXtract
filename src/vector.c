@@ -1232,8 +1232,16 @@ static double mean_of(const double *values, const ptrdiff_t count)
 
     for (n = 0; n < count; n++)
         sum += values[n];
+    if (isfinite(sum))
+        return sum / count;
 
-    return sum / count;
+    /* The sum is above the largest double, and the sum of the values over
+     * the count is not */
+    sum = 0.0;
+    for (n = 0; n < count; n++)
+        sum += values[n] / count;
+
+    return sum;
 }
 
 static int contrast_no_result(xtract_context *ctx, double *sorted, const ptrdiff_t M, double *result, const ptrdiff_t bands)
