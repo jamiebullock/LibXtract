@@ -241,7 +241,7 @@ int xtract_log(xtract_context *ctx, const double *data, const ptrdiff_t N, const
 int xtract_welch_spectrum(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     double *work, *window, *segment, *real, *imaginary;
-    double sample_rate, spacing, scale, window_squares = 0.0;
+    double sample_rate, scale, window_squares = 0.0;
     ptrdiff_t L, bins, start, n, k, segments = 0;
     int exponent;
 
@@ -284,11 +284,12 @@ int xtract_welch_spectrum(xtract_context *ctx, const double *data, const ptrdiff
         segments++;
     }
 
-    spacing = sample_rate / L;
+    /* k / L is exact, L being a power of two, so a frequency is rounded
+     * once, which a sample rate over L below the smallest double needs */
     for (k = 0; k < bins; k++)
     {
         result[k] = ldexp(result[k] / (segments * window_squares), 2 * (1 - exponent));
-        result[bins + k] = k * spacing;
+        result[bins + k] = (double)k / L * sample_rate;
     }
     xtract_scratch_return(ctx, work, WELCH_SCRATCH_SEGMENTS * (size_t)L);
 

@@ -4789,6 +4789,19 @@ UTEST(welch_spectrum, a_segment_of_two_elements_gives_the_square_of_half_their_d
     xtract_context_delete(ctx);
 }
 
+UTEST(welch_spectrum, a_frequency_a_double_holds_is_given_when_the_sample_rate_over_the_segment_length_is_below_the_smallest_double)
+{
+    const double data[8] = {0};
+    const double length_and_rate[2] = {8.0, 0x1p-1072};
+    double result[8];
+    xtract_context *ctx = xtract_context_new(8);
+
+    ASSERT_EQ(xtract_welch_spectrum(ctx, data, 8, length_and_rate, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[4], 0.0);
+    ASSERT_EQ(result[6], 0x1p-1074);
+    xtract_context_delete(ctx);
+}
+
 UTEST(welch_spectrum, needs_a_segment_length_that_is_a_power_of_two_and_one_segment)
 {
     const double data[8] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 0.0, 2.0};
