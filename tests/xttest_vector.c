@@ -5696,6 +5696,130 @@ UTEST(spectral_contrast, rejects_bad_arguments)
     ASSERT_EQ(result[1], -1.0);
 }
 
+/* ===== Spectral valleys ===== */
+
+UTEST(spectral_valleys, log_of_the_mean_of_the_bottom_fraction_of_each_band)
+{
+    /* Half of the three coefficients below 200 Hz is two of them, 1 and 2 */
+    double data[] = {1.0, 4.0, 2.0, 2.0, 8.0, 1.0, 1.0, 1.0,
+                     50.0, 100.0, 150.0, 250.0, 300.0, 500.0, 600.0, 700.0};
+    double argv[] = {2.0, 200.0, 0.5};
+    double result[3] = {-1.0, -1.0, -1.0};
+    ASSERT_EQ(xtract_spectral_valleys(xttest_context(), data, 16, argv, result), XTRACT_SUCCESS);
+    CHECK_REL(result[0], log(1.5), EPSILON);
+    CHECK_REL(result[1], log(2.0), EPSILON);
+    ASSERT_EQ(result[2], 0.0);
+}
+
+UTEST(spectral_valleys, the_contrast_of_a_band_plus_its_valley_is_the_log_of_the_mean_of_its_top_fraction)
+{
+    double data[] = {1.0, 4.0, 2.0, 2.0, 8.0, 1.0, 1.0, 1.0,
+                     50.0, 100.0, 150.0, 250.0, 300.0, 500.0, 600.0, 700.0};
+    double argv[] = {2.0, 200.0, 0.5};
+    double valleys[3], contrasts[3];
+    ASSERT_EQ(xtract_spectral_valleys(xttest_context(), data, 16, argv, valleys), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 16, argv, contrasts), XTRACT_SUCCESS);
+    CHECK_REL(contrasts[0] + valleys[0], log(3.0), EPSILON);
+    CHECK_REL(contrasts[1] + valleys[1], log(8.0), EPSILON);
+    CHECK_NEAR(contrasts[2] + valleys[2], 0.0, EPSILON);
+}
+
+UTEST(spectral_valleys, grow_by_the_log_of_a_common_gain)
+{
+    double data[] = {1.0, 4.0, 2.0, 2.0, 8.0, 1.0, 1.0, 1.0,
+                     50.0, 100.0, 150.0, 250.0, 300.0, 500.0, 600.0, 700.0};
+    double argv[] = {2.0, 200.0, 0.5};
+    double a[3], b[3];
+    int n;
+    ASSERT_EQ(xtract_spectral_valleys(xttest_context(), data, 16, argv, a), XTRACT_SUCCESS);
+    for (n = 0; n < 8; n++)
+        data[n] *= 1e-3;
+    ASSERT_EQ(xtract_spectral_valleys(xttest_context(), data, 16, argv, b), XTRACT_SUCCESS);
+    for (n = 0; n < 3; n++)
+        CHECK_REL(b[n], a[n] + log(1e-3), EPSILON);
+}
+
+UTEST(spectral_valleys, the_valleys_at_the_ends_of_the_range_of_a_double_are_finite)
+{
+    /* The whole of the upper band is averaged: four coefficients of
+     * 0.3 DBL_MAX, whose sum is above DBL_MAX */
+    double data[12] = {0x1p-1074, 0x1p-1074, 0.3 * DBL_MAX, 0.3 * DBL_MAX, 0.3 * DBL_MAX, 0.3 * DBL_MAX,
+                       100.0, 150.0, 300.0, 400.0, 500.0, 600.0};
+    double argv[] = {1.0, 200.0, 1.0};
+    double result[2] = {-1.0, -1.0};
+
+    ASSERT_EQ(xtract_spectral_valleys(xttest_context(), data, 12, argv, result), XTRACT_SUCCESS);
+    CHECK_REL(result[0], -1074.0 * log(2.0), EPSILON);
+    CHECK_REL(result[1], log(0.3) + 1024.0 * log(2.0), EPSILON);
+}
+
+UTEST(spectral_valleys, a_fraction_of_zero_gives_the_log_of_the_smallest_coefficient_of_each_band)
+{
+    double data[] = {3.0, 1.0, 6.0, 2.0, 100.0, 200.0, 300.0, 400.0};
+    double argv[] = {1.0, 250.0, 0.0};
+    double result[2] = {-1.0, -1.0};
+    ASSERT_EQ(xtract_spectral_valleys(xttest_context(), data, 8, argv, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 0.0);
+    CHECK_REL(result[1], log(2.0), EPSILON);
+}
+
+UTEST(spectral_valleys, a_band_with_no_bin_has_no_result_and_zeroes_the_output)
+{
+    double data[] = {1.0, 2.0, 3.0, 4.0, 100.0, 200.0, 300.0, 400.0};
+    double argv[] = {3.0, 1000.0, 0.0};
+    double result[4] = {-1.0, -1.0, -1.0, -1.0};
+    int n;
+    ASSERT_EQ(xtract_spectral_valleys(xttest_context(), data, 8, argv, result), XTRACT_NO_RESULT);
+    for (n = 0; n < 4; n++)
+        ASSERT_EQ(result[n], 0.0);
+}
+
+UTEST(spectral_valleys, a_mean_of_the_smallest_coefficients_that_is_not_positive_has_no_result)
+{
+    double data[] = {0.0, 2.0, 3.0, 4.0, 100.0, 200.0, 300.0, 400.0};
+    double argv[] = {1.0, 250.0, 0.0};
+    double result[2] = {-1.0, -1.0};
+    ASSERT_EQ(xtract_spectral_valleys(xttest_context(), data, 8, argv, result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result[0], 0.0);
+    ASSERT_EQ(result[1], 0.0);
+    data[0] = -1.0;
+    result[0] = result[1] = -1.0;
+    ASSERT_EQ(xtract_spectral_valleys(xttest_context(), data, 8, argv, result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result[0], 0.0);
+}
+
+UTEST(spectral_valleys, a_nan_coefficient_is_left_out_of_its_band)
+{
+    double data[] = {3.0, NAN, 6.0, 2.0, 100.0, 200.0, 300.0, 400.0};
+    double argv[] = {1.0, 250.0, 0.0};
+    double result[2] = {-1.0, -1.0};
+    ASSERT_EQ(xtract_spectral_valleys(xttest_context(), data, 8, argv, result), XTRACT_SUCCESS);
+    CHECK_REL(result[0], log(3.0), EPSILON);
+    CHECK_REL(result[1], log(2.0), EPSILON);
+    data[0] = NAN;
+    ASSERT_EQ(xtract_spectral_valleys(xttest_context(), data, 8, argv, result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result[0], 0.0);
+}
+
+UTEST(spectral_valleys, rejects_the_arguments_that_the_contrast_rejects)
+{
+    double data[] = {1.0, 2.0, 3.0, 4.0, 100.0, 200.0, 300.0, 400.0};
+    double argv[] = {1.0, 250.0, 0.5};
+    double result[2] = {-1.0, -1.0};
+    ASSERT_EQ(xtract_spectral_valleys(xttest_context(), data, 7, argv, result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(xtract_spectral_valleys(xttest_context(), data, 8, NULL, result), XTRACT_ARGUMENT_ERROR);
+    argv[0] = 0.0;
+    ASSERT_EQ(xtract_spectral_valleys(xttest_context(), data, 8, argv, result), XTRACT_ARGUMENT_ERROR);
+    argv[0] = 1.0;
+    argv[1] = 0.0;
+    ASSERT_EQ(xtract_spectral_valleys(xttest_context(), data, 8, argv, result), XTRACT_ARGUMENT_ERROR);
+    argv[1] = 250.0;
+    argv[2] = 1.1;
+    ASSERT_EQ(xtract_spectral_valleys(xttest_context(), data, 8, argv, result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result[0], -1.0);
+    ASSERT_EQ(result[1], -1.0);
+}
+
 /* ===== Chroma ===== */
 
 enum
@@ -6546,6 +6670,16 @@ static int call_cepstrum(xtract_context *ctx, double *result, const int gammaton
     return rv;
 }
 
+static int call_spectral_valleys(xtract_context *ctx, double *result)
+{
+    double data[SCRATCH_N];
+    const double bands_edge_fraction[3] = {2.0, 200.0, 0.2};
+
+    fill_spectrum(data, SCRATCH_N);
+
+    return xtract_spectral_valleys(ctx, data, SCRATCH_N, bands_edge_fraction, result);
+}
+
 static int call_mel_cepstrum(xtract_context *ctx, double *result)
 {
     return call_cepstrum(ctx, result, 0);
@@ -6556,7 +6690,7 @@ static int call_gammatone_cepstrum(xtract_context *ctx, double *result)
     return call_cepstrum(ctx, result, 1);
 }
 
-static const struct scratch_case SCRATCH_CASES[] = {{call_moving_max, SCRATCH_N}, {call_moving_min, SCRATCH_N}, {call_spectral_contrast, SCRATCH_N}, {call_mel_cepstrum, SCRATCH_BINS}, {call_gammatone_cepstrum, SCRATCH_BINS}};
+static const struct scratch_case SCRATCH_CASES[] = {{call_moving_max, SCRATCH_N}, {call_moving_min, SCRATCH_N}, {call_spectral_contrast, SCRATCH_N}, {call_spectral_valleys, SCRATCH_N}, {call_mel_cepstrum, SCRATCH_BINS}, {call_gammatone_cepstrum, SCRATCH_BINS}};
 
 enum
 {

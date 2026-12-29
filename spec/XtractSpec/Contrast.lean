@@ -8,25 +8,29 @@ import XtractSpec.Interval
 import XtractSpec.SpectralMoments
 
 /-!
-# The contrast of a spectrum
+# The contrast and the valleys of a spectrum
 
-The definition in `src/features.json` of `spectral_contrast`. The data is the
+The definitions in `src/features.json` of `spectral_contrast` and of
+`spectral_valleys`. The data is the
 coefficients of the bins of a spectrum, then the frequencies of the same
 bins, which `bins` pairs. A band takes the bins whose frequency lies in it:
 the first band runs from 0 Hz to the edge, each band after it starts where
 the one before ends and is twice as wide, and the last has no upper end. The
 contrast of a band is the logarithm of the mean of its largest coefficients
 over the mean of its smallest, as many of each as a fraction of the count of
-its coefficients gives, and one at least.
+its coefficients gives, and one at least. The valley of a band is the logarithm
+of the mean of its smallest coefficients, as many as the contrast averages.
 
 The ratio of the two means computes over ℚ, so the kernel has the ratio of
 each band of a record's spectrum, in one pass over the coefficients of the
 band from two of them that the theorem names. A theorem about a record has a
 theorem for the logarithm of each ratio, which the kernel places between two
-rationals by the bounds of `LogarithmBounds.lean`.
+rationals by the bounds of `LogarithmBounds.lean`. The mean of the smallest
+coefficients of a band computes over ℚ in the same pass, and a theorem about
+the valleys of a record has a theorem for the logarithm of each mean.
 
-A definition is the feature's only where the feature gives a result. The
-library gives none when a band has no bin, or when the mean of the smallest
+A definition is a feature's only where the feature gives a result. The
+library gives none for either feature when a band has no bin, or when the mean of the smallest
 coefficients of a band is not above zero. It refuses a count of bands below
 1, an edge that is not above zero and a fraction that is not from 0 to 1. `bins` of a
 list of odd length leaves the last value out, and the library refuses such a
@@ -67,11 +71,25 @@ def contrastRatio (fraction : α) (coefficients : List α) : α :=
 def contrastRatios (xs : List α) (bands : ℕ) (edge fraction : α) : List α :=
   (List.range (bands + 1)).map fun j => contrastRatio fraction (bandCoefficients xs bands edge j)
 
+/-- The mean of the smallest coefficients, as many as are averaged. -/
+def valleyMean (fraction : α) (coefficients : List α) : α :=
+  ((coefficients.insertionSort (· ≤ ·)).take
+      (averagedCount fraction coefficients.length)).sum /
+    averagedCount fraction coefficients.length
+
+/-- The mean of the smallest coefficients of each of the `bands + 1` bands, from the lowest. -/
+def valleyMeans (xs : List α) (bands : ℕ) (edge fraction : α) : List α :=
+  (List.range (bands + 1)).map fun j => valleyMean fraction (bandCoefficients xs bands edge j)
+
 end Floor
 
 /-- The logarithm of the ratio of each band. -/
 noncomputable def spectralContrast (xs : List ℝ) (bands : ℕ) (edge fraction : ℝ) : List ℝ :=
   (contrastRatios xs bands edge fraction).map Real.log
+
+/-- The logarithm of the mean of the smallest coefficients of each band. -/
+noncomputable def spectralValleys (xs : List ℝ) (bands : ℕ) (edge fraction : ℝ) : List ℝ :=
+  (valleyMeans xs bands edge fraction).map Real.log
 
 /-! ## Evaluation over ℚ -/
 
@@ -131,6 +149,37 @@ theorem spectralContrast_within {qs : List ℚ} {bands : ℕ} {edge fraction : �
       expected := by
   unfold spectralContrast
   rw [contrastRatios_cast, hr, List.map_map]
+  refine eachWithin_of_between ?_ hd
+  rw [List.forall₂_map_left_iff]
+  exact h
+
+theorem valleyMean_cast (fraction : ℚ) (coefficients : List ℚ) :
+    valleyMean (fraction : ℝ) (coefficients.map (↑) : List ℝ) =
+      ((valleyMean fraction coefficients : ℚ) : ℝ) := by
+  unfold valleyMean
+  rw [insertionSort_cast, List.length_map, averagedCount_cast, ← List.map_take]
+  simp [Rat.cast_list_sum]
+
+theorem valleyMeans_cast (xs : List ℚ) (bands : ℕ) (edge fraction : ℚ) :
+    valleyMeans (xs.map (↑) : List ℝ) bands (edge : ℝ) (fraction : ℝ) =
+      (valleyMeans xs bands edge fraction).map (↑) := by
+  unfold valleyMeans
+  rw [List.map_map]
+  apply List.map_congr_left
+  intro j _
+  simp only [Function.comp_apply, bandCoefficients_cast, valleyMean_cast]
+
+/-- The valley of each band is within its bound when the bounds of the logarithm of each mean
+are. -/
+theorem spectralValleys_within {qs : List ℚ} {bands : ℕ} {edge fraction : ℚ} {means : List ℚ}
+    {bounds expected : List (ℚ × ℚ)} (hr : valleyMeans qs bands edge fraction = means)
+    (h : List.Forall₂ (fun (mean : ℚ) (b : ℚ × ℚ) => Between (Real.log (mean : ℝ)) b)
+      means bounds)
+    (hd : BoundsWithin bounds expected) :
+    EachWithin (spectralValleys (qs.map (↑) : List ℝ) bands (edge : ℝ) (fraction : ℝ))
+      expected := by
+  unfold spectralValleys
+  rw [valleyMeans_cast, hr, List.map_map]
   refine eachWithin_of_between ?_ hd
   rw [List.forall₂_map_left_iff]
   exact h
@@ -292,7 +341,53 @@ theorem contrastRatios_eq_at {xs : List α} {bands : ℕ} {edge fraction : α}
     contrastRatios xs bands edge fraction = contrastRatiosAt xs bands edge fraction marks :=
   List.map_congr_left fun j hj => contrastRatio_eq_at (h j hj)
 
+/-- The mean of the smallest coefficients of a band from the largest of them. -/
+def valleyMeanAt (fraction : α) (coefficients : List α) (mark : α) : α :=
+  smallestSum coefficients (averagedCount fraction coefficients.length) mark /
+    averagedCount fraction coefficients.length
+
+theorem valleyMean_eq_at {fraction : α} {coefficients : List α} {mark : α}
+    (h : PlacedAt coefficients (averagedCount fraction coefficients.length) mark) :
+    valleyMean fraction coefficients = valleyMeanAt fraction coefficients mark := by
+  unfold valleyMean valleyMeanAt
+  rw [sum_take_insertionSort h]
+
+/-- The mean of the smallest coefficients of each of the `bands + 1` bands, from the
+coefficient given for each. -/
+def valleyMeansAt (xs : List α) (bands : ℕ) (edge fraction : α) (marks : List α) : List α :=
+  (List.range (bands + 1)).map fun j =>
+    valleyMeanAt fraction (bandCoefficients xs bands edge j) (marks.getD j 0)
+
+/-- The coefficient given for each band is where the count of the band puts it. -/
+def ValleysPlaced (xs : List α) (bands : ℕ) (edge fraction : α) (marks : List α) : Prop :=
+  ∀ j ∈ List.range (bands + 1),
+    PlacedAt (bandCoefficients xs bands edge j)
+      (averagedCount fraction (bandCoefficients xs bands edge j).length) (marks.getD j 0)
+
+instance (xs : List α) (bands : ℕ) (edge fraction : α) (marks : List α) :
+    Decidable (ValleysPlaced xs bands edge fraction marks) := by
+  unfold ValleysPlaced
+  infer_instance
+
+theorem valleyMeans_eq_at {xs : List α} {bands : ℕ} {edge fraction : α} {marks : List α}
+    (h : ValleysPlaced xs bands edge fraction marks) :
+    valleyMeans xs bands edge fraction = valleyMeansAt xs bands edge fraction marks :=
+  List.map_congr_left fun j hj => valleyMean_eq_at (h j hj)
+
 end InOnePass
+
+/-- The valley of each band is within its bound when the bounds of the logarithm of each mean
+are, with the mean of each band from the coefficient given for it. -/
+theorem spectralValleys_within_at {qs : List ℚ} {bands : ℕ} {edge fraction : ℚ}
+    {marks : List ℚ} {means : List ℚ} {bounds expected : List (ℚ × ℚ)}
+    (hp : ValleysPlaced qs bands edge fraction marks)
+    (hr : valleyMeansAt qs bands edge fraction marks = means)
+    (h : List.Forall₂ (fun (mean : ℚ) (b : ℚ × ℚ) => Between (Real.log (mean : ℝ)) b)
+      means bounds)
+    (hd : BoundsWithin bounds expected) :
+    EachWithin (spectralValleys (qs.map (↑) : List ℝ) bands (edge : ℝ) (fraction : ℝ))
+      expected :=
+  spectralValleys_within ((valleyMeans_eq_at hp).trans hr) h hd
 
 /-- The contrast of each band is within its bound when the bounds of the logarithm of each
 ratio are, with the ratio of each band from the two coefficients given for it. -/
@@ -310,8 +405,8 @@ theorem spectralContrast_within_at {qs : List ℚ} {bands : ℕ} {edge fraction 
 /-!
 ## Invariance
 
-The law that `invariance` states for `spectral_contrast` in `src/features.json`.
-The order is that of the bins, each coefficient with its frequency: a band
+The law that `invariance` states for `spectral_contrast` and for
+`spectral_valleys` in `src/features.json`. The order is that of the bins, each coefficient with its frequency: a band
 takes its bins by their frequencies, and its coefficients are put in order.
 -/
 
@@ -334,11 +429,26 @@ theorem spectralContrast_perm {xs ys : List ℝ} (bands : ℕ) (edge fraction : 
   unfold contrastRatio
   rw [insertionSort_perm band, band.length_eq]
 
+/-- `order`: unchanged. -/
+theorem spectralValleys_perm {xs ys : List ℝ} (bands : ℕ) (edge fraction : ℝ)
+    (h : (bins xs).Perm (bins ys)) :
+    spectralValleys xs bands edge fraction = spectralValleys ys bands edge fraction := by
+  unfold spectralValleys valleyMeans
+  congr 1
+  apply List.map_congr_left
+  intro j _
+  have band : (bandCoefficients xs bands edge j).Perm (bandCoefficients ys bands edge j) :=
+    (h.filter _).map _
+  unfold valleyMean
+  rw [insertionSort_perm band, band.length_eq]
+
 /-!
 ## The level law
 
 The level of the data moves every coefficient of a band, which keeps their order and leaves
-the ratio of the averages.
+the ratio of the averages. It moves the mean of the smallest coefficients with them, which
+adds the logarithm of the level to a valley, for data that has a result: the mean of the
+smallest coefficients of every band is above zero.
 -/
 
 theorem insertionSort_scale (v : List ℝ) {level : ℝ} (h : 0 < level) :
@@ -373,5 +483,24 @@ theorem spectralContrast_level (xs : List ℝ) (bands : ℕ) (edge fraction : �
   apply List.map_congr_left
   intro j _
   rw [bandCoefficients_scale, contrastRatio_scale _ _ h]
+
+theorem valleyMean_scale (fraction : ℝ) (coefficients : List ℝ) {level : ℝ} (h : 0 < level) :
+    valleyMean fraction (coefficients.map (level * ·)) = level * valleyMean fraction coefficients := by
+  unfold valleyMean
+  rw [List.length_map, insertionSort_scale _ h, ← List.map_take, List.sum_map_mul_left,
+    List.map_id', mul_div_assoc]
+
+/-- `level`: log. -/
+theorem spectralValleys_level (xs : List ℝ) (bands : ℕ) (edge fraction : ℝ) {level : ℝ}
+    (h : 0 < level) (result : ∀ mean ∈ valleyMeans xs bands edge fraction, 0 < mean) :
+    spectralValleys (amplitudesTimes level xs) bands edge fraction =
+      (spectralValleys xs bands edge fraction).map (Real.log level + ·) := by
+  unfold spectralValleys valleyMeans at *
+  rw [List.map_map, List.map_map, List.map_map]
+  apply List.map_congr_left
+  intro j hj
+  simp only [Function.comp_apply]
+  rw [bandCoefficients_scale, valleyMean_scale _ _ h,
+    Real.log_mul h.ne' (result _ (List.mem_map_of_mem hj)).ne']
 
 end XtractSpec

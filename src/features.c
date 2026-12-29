@@ -147,6 +147,7 @@ int (*xtract[])(xtract_context *, const double *, const ptrdiff_t, const void *,
         xtract_nyquist_coefficient,
         xtract_spectrum_with_nyquist,
         xtract_filterbank_energies,
+        xtract_spectral_valleys,
 };
 
 static const char *const authors_init_mel_filterbank_style_equal_area_0[] = {"Slaney"};
@@ -678,6 +679,7 @@ static const xtract_quantity_t *const accepted_phase_spectrum[] = {&quantity_spe
 static const xtract_quantity_t *const accepted_log[] = {&quantity_magnitude_bins_from_one};
 static const xtract_quantity_t *const accepted_spectrum_with_nyquist[] = {&quantity_spectrum};
 static const xtract_quantity_t *const accepted_filterbank_energies[] = {&quantity_power_bins};
+static const xtract_quantity_t *const accepted_spectral_valleys[] = {&quantity_magnitude_spectrum};
 
 static const char *const authors_variance_0[] = {"Gauss"};
 static const xtract_source_t sources_variance[] = {
@@ -1499,6 +1501,16 @@ static const xtract_source_t sources_filterbank_energies[] = {
 };
 static const xtract_argument_descriptor_t arguments_filterbank_energies[] = {
     {.name = "filterbank", .kind = XTRACT_ARGUMENT_OBJECT, .type = XTRACT_FILTERBANK, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .builder_count = 2, .builders = built_by_init_mel_filterbank_or_init_gammatone_filterbank},
+};
+
+static const char *const authors_spectral_valleys_0[] = {"Jiang", "Lu", "Zhang", "Tao", "Cai"};
+static const xtract_source_t sources_spectral_valleys[] = {
+    {XTRACT_SOURCE_ORIGIN, 5, authors_spectral_valleys_0, 2002, "Music type classification by spectral contrast feature", "Proceedings of the IEEE International Conference on Multimedia and Expo 2002", "equation 2", "doi:10.1109/ICME.2002.1035731"},
+};
+static const xtract_argument_descriptor_t arguments_spectral_valleys[] = {
+    {.name = "bands", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .default_value = 5, .is_whole = XTRACT_TRUE},
+    {.name = "lower_edge", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 200},
+    {.name = "fraction", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 1, .default_value = 0.02},
 };
 
 const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
@@ -3695,6 +3707,23 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .is_delta = XTRACT_FALSE,
         .result = {.vector = {XTRACT_FILTERBANK_COEFFS, XTRACT_UNIT_ANY, "filter_count(filterbank)"}},
     },
+    [XTRACT_SPECTRAL_VALLEYS] = {
+        .id = XTRACT_SPECTRAL_VALLEYS,
+        .name = "spectral_valleys",
+        .title = "Spectral Valleys",
+        .description = "Extract the spectral valleys of a spectrum",
+        .source_count = 1,
+        .sources = sources_spectral_valleys,
+        .validation_level = 3,
+        .tags = 0,
+        .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, 1, accepted_spectral_valleys, 1, "N >= 2 && N % 2 == 0"},
+        .argc = 3,
+        .argv = arguments_spectral_valleys,
+        .relation = "lower_edge > 0.0",
+        .is_scalar = XTRACT_FALSE,
+        .is_delta = XTRACT_FALSE,
+        .result = {.vector = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_NONE, "bands + 1"}},
+    },
 };
 
 int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *argv)
@@ -3963,6 +3992,8 @@ int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *
         return (n >= 2LL && n % 2LL == 0LL) != 0;
     case XTRACT_FILTERBANK_ENERGIES:
         return argv != NULL && (n >= 1LL && 2LL * n == xtract_rule_filterbank_size(argv)) != 0;
+    case XTRACT_SPECTRAL_VALLEYS:
+        return (n >= 2LL && n % 2LL == 0LL) != 0;
     default:
         return 0;
     }
@@ -4006,6 +4037,8 @@ int xtract_arguments_are_accepted(const int feature, const void *argv)
         return argv != NULL && (((const double *)argv)[0] > 0.0) != 0;
     case XTRACT_LOG:
         return argv != NULL && (((const double *)argv)[0] > 0.0) != 0;
+    case XTRACT_SPECTRAL_VALLEYS:
+        return argv != NULL && (((const double *)argv)[1] > 0.0) != 0;
     default:
         return feature >= 0 && feature < XTRACT_FEATURES;
     }
@@ -4213,6 +4246,11 @@ ptrdiff_t xtract_result_length(const int feature, const ptrdiff_t N, const void 
         if (argv == NULL || !(xtract_arguments_are_accepted(feature, argv)))
             return -1;
         length = xtract_rule_filter_count(argv);
+        break;
+    case XTRACT_SPECTRAL_VALLEYS:
+        if (argv == NULL || !(xtract_rule_is_whole_in(((const double *)argv)[0], 1, XTRACT_MAX_LENGTH) && xtract_arguments_are_accepted(feature, argv)))
+            return -1;
+        length = (long long)((const double *)argv)[0] + 1LL;
         break;
     default:
         length = 1;

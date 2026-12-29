@@ -3,8 +3,9 @@
 # SPDX-FileCopyrightText: 2026 Jamie Bullock
 # SPDX-License-Identifier: Zlib
 
-"""Writes the spectra of the records of `spectral_contrast`, the contrast of
-the bands of each, and a theorem for each that Lean checks.
+"""Writes the spectra of the records of `spectral_contrast` and of
+`spectral_valleys`, the contrast and the valley of the bands of each, and a
+theorem for each that Lean checks.
 
 usage: lean_contrast.py
 
@@ -12,8 +13,8 @@ The spectra of this script go to ../series, the values to
 ../values/lean_contrast.json and the theorems to
 spec/XtractSpec/Records/Contrast.lean. A spectrum is the coefficients of
 its bins and then their frequencies, stored in decimal, and the contrasts
-are those of the doubles nearest its values, which is what the library is
-given: the theorems state each double as a fraction. This script only
+and the valleys are those of the doubles nearest its values, which is what
+the library is given: the theorems state each double as a fraction. This script only
 proposes the values; run `lake build` in spec to have them checked.
 
 The contrast of a band is the logarithm of a rational: the mean of the
@@ -23,7 +24,13 @@ them that the script names and the kernel checks by counting. The script writes 
 theorem for the logarithm of each ratio, which the kernel places between
 two decimals of 25 places, and the kernel compares those with the double
 that the script proposes. A ratio that several records have has one
-theorem.
+theorem. The valley of a band is the logarithm of the mean of its smallest
+coefficients, which the kernel has from the first of the two coefficients,
+with a theorem for the logarithm of each mean.
+
+Every record of the contrasts has a record of the valleys with the same
+spectrum and arguments, and what is said below of one is so of the other,
+except where the contrasts are 0: the valleys are not.
 
 Five records are at spectra of lean_series.py with the default five bands
 from 200 Hz and fraction of 0.02: 512 seeded bins, 2048, 512 equal bins,
@@ -57,8 +64,8 @@ count of the coefficients it averages from a rounded product and sum, and
 the script asserts that the count is the one of the definition.
 
 A tolerance is the most that the library's own operations can move a
-contrast: the sums of the coefficients averaged, the two means, their
-quotient and its logarithm are carried with their bounds. Where the
+contrast or a valley: the sums of the coefficients averaged, the two means,
+their quotient and each logarithm are carried with their bounds. Where the
 coefficients averaged at the two ends of every band are the same, in the
 same order, the library has one mean twice, a quotient of 1 and a logarithm
 of 0, and the tolerance is 0. The library takes the logarithm from the
@@ -268,9 +275,74 @@ def record(out, named, series, xs, arguments=DEFAULTS, suffix=None):
     return members, counts
 
 
+def valleys_record(out, means, series, xs, arguments=DEFAULTS, suffix=None):
+    """Adds the record of the valleys of the spectrum. `means` has the proof
+    and the bounds of the logarithm of each mean that has a theorem."""
+    bands = arguments[0]
+    edge, fraction = Fraction(float(arguments[1])), Fraction(float(arguments[2]))
+    terms, listed, marks, moved = [], [], [], []
+    for j in range(bands + 1):
+        ordered = sorted(band_coefficients(xs, bands, edge, j))
+        averaged = averaged_count(fraction, len(ordered))
+        smallest = ordered[:averaged]
+        mean = sum(smallest, Fraction(0)) / averaged
+        assert mean > 0
+        listed.append(mean)
+        # The largest of the smallest averaged, as `valleyMeanAt` of Contrast.lean takes it
+        marks.append(ordered[averaged - 1])
+        if mean not in means:
+            means[mean] = out.logarithm(f"spectral_valleys_mean_{len(means)}", mean)
+        proof, (low, high) = means[mean]
+        # The library's expressions, in its order
+        valley_sum = Carried(0)
+        for value in smallest:
+            valley_sum = valley_sum + value
+        library = logarithm_of(valley_sum / averaged)
+        with localcontext() as context:
+            context.prec = 60
+            value = (Decimal(mean.numerator) / Decimal(mean.denominator)).ln()
+        expected = float(value)
+        bound = half_unit(expected)
+        assert abs(library.exact - Fraction(value)) < Fraction(1, 10**40)
+        moved.append(library.bound + Fraction(1, 10**40))
+        assert Fraction(expected) - bound <= low and high <= Fraction(expected) + bound
+        terms.append((proof, expected, bound))
+    expected = [d for _, d, _ in terms]
+    bounds = [bound for _, _, bound in terms]
+    largest = max(abs(value) for value in expected)
+    gathered = " ".join(f"(.cons {proof}" for proof, _, _ in terms) + " .nil" + ")" * len(terms)
+    theorem = (
+        f"EachWithin (spectralValleys ({series}.map (↑) : List ℝ) {bands} {cast(edge)} {cast(fraction)})\n"
+        f"    {pairs(expected, bounds)} :=\n"
+        f"  spectralValleys_within_at\n"
+        f"    (marks := [{', '.join(lean(mark) for mark in marks)}])\n"
+        f"    (means := [{', '.join(f'({lean(mean)} : ℚ)' for mean in listed)}])\n"
+        f"    {DECIDE}\n    {DECIDE}\n    {gathered}\n    {DECIDE}"
+    )
+    roundings = math.ceil(max(moved) / (ROUNDING * Fraction(largest)))
+    reason = (
+        f"at most {roundings} times the rounding of the largest valley: the library's expressions carried from "
+        f"the smallest coefficients of each band, through their sum, their mean and its logarithm; {LOG}"
+    )
+    out.add(
+        "spectral_valleys",
+        series,
+        theorem,
+        expected,
+        True,
+        {"bands": float(bands), "lower_edge": float(edge), "fraction": float(fraction)},
+        roundings,
+        reason,
+        False,
+        f"spectral_valleys_{series}_{suffix}" if suffix else None,
+        UNLIMITED + recursion_limit(len(xs)),
+    )
+
+
 def main():
     out = Certificates()
     named = {}
+    means = {}
 
     spectra = {}
 
@@ -289,6 +361,7 @@ def main():
         before = len(named)
         with out.varying(varies):
             of[series] = record(out, named, series, xs)
+            valleys_record(out, means, series, xs)
         members, counts = of[series]
         if varies in ("level_up", "level_down"):
             # The ratios are those of the first spectrum, which have their theorems
@@ -310,6 +383,7 @@ def main():
         xs = values(series)
         with out.varying("setting", setting):
             members, counts = record(out, named, series, xs, arguments, suffix)
+            valleys_record(out, means, series, xs, arguments, suffix)
         half = len(xs) // 2
         edge = Fraction(float(arguments[1]))
         if series == TWELVE:
@@ -330,7 +404,7 @@ def main():
             assert fraction != 1 or counts == sizes
             assert fraction in (0, 1) or (max(counts) == 4 and counts != of[EMPTY_FIRST][1])
 
-    out.store("contrast", "Contrast", ["Contrast", "Interval"], "the contrast of a spectrum")
+    out.store("contrast", "Contrast", ["Contrast", "Interval"], "the contrast and the valleys of a spectrum")
 
 
 if __name__ == "__main__":

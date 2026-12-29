@@ -1485,6 +1485,17 @@ Sources:
 
 Validation level 3, certified.
 
+\section definition_spectral_valleys Spectral Valleys
+
+xtract_spectral_valleys()
+
+\f[ V_j = \ln \left(\frac{1}{a_j} \sum_{i=1}^{a_j} x_{j,(i)}\right), \quad a_j = \max(1, \lfloor \alpha |B_j| + \tfrac{1}{2} \rfloor), \quad B_0 = \{k : 0 \le f_k < e\}, \; B_j = \{k : 2^{j-1} e \le f_k < 2^j e\}, \; B_K = \{k : f_k \ge 2^{K-1} e\}, \quad x_{j,(i)} \text{ the coefficients of } B_j \text{ in ascending order}, \; j = 0, \dots, K; \text{ no result when some } B_j \text{ is empty or has } \sum_{i=1}^{a_j} x_{j,(i)} \le 0 \f]
+
+Sources:
+- Origin: Jiang, Lu, Zhang, Tao and Cai (2002). "Music type classification by spectral contrast feature". Proceedings of the IEEE International Conference on Multimedia and Expo 2002, equation 2. <a href="https://doi.org/10.1109/ICME.2002.1035731">doi:10.1109/ICME.2002.1035731</a>
+
+Validation level 3, certified.
+
 \section built_objects Objects
 
 What each function that builds an object for a feature builds. A feature that takes an object names the functions its definition is stated for, and it takes any object of that type.

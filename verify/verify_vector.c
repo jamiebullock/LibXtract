@@ -214,23 +214,27 @@ void verify_cqt(void)
     free(result);
 }
 
-void verify_spectral_contrast(void)
-{
-    const ptrdiff_t N = nondet_small_length();
-    const ptrdiff_t bands = nondet_small_length();
-    double *data = nondet_doubles(N);
-    double *argv = nondet_doubles(XTRACT_MAXARGS);
-    double *result = nondet_doubles(bands >= 0 ? bands + 1 : 0);
+/* CBMC's conversion check refuses a double of exactly PTRDIFF_MIN, which
+ * ptrdiff_t holds; the bands nearest PTRDIFF_MIN round to it */
+#define BANDS_HARNESS(feature)                                            \
+    void verify_##feature(void)                                           \
+    {                                                                     \
+        const ptrdiff_t N = nondet_small_length();                        \
+        const ptrdiff_t bands = nondet_small_length();                    \
+        double *data = nondet_doubles(N);                                 \
+        double *argv = nondet_doubles(XTRACT_MAXARGS);                    \
+        double *result = nondet_doubles(bands >= 0 ? bands + 1 : 0);      \
+                                                                          \
+        argv[0] = bands;                                                  \
+        __CPROVER_assume(argv[0] != (double)PTRDIFF_MIN);                 \
+        (void)xtract_##feature(NULL, data, N, nondet_argv(argv), result); \
+        free(data);                                                       \
+        free(argv);                                                       \
+        free(result);                                                     \
+    }
 
-    argv[0] = bands;
-    /* CBMC's conversion check refuses a double of exactly PTRDIFF_MIN, which
-     * ptrdiff_t holds; the bands nearest PTRDIFF_MIN round to it */
-    __CPROVER_assume(argv[0] != (double)PTRDIFF_MIN);
-    (void)xtract_spectral_contrast(NULL, data, N, nondet_argv(argv), result);
-    free(data);
-    free(argv);
-    free(result);
-}
+BANDS_HARNESS(spectral_contrast)
+BANDS_HARNESS(spectral_valleys)
 
 void verify_bark_coefficients(void)
 {

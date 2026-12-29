@@ -27617,62 +27617,116 @@ static const xttest_reference_source source_lean_coherence_large = {.id = "lean_
 static const double arguments_lean_contrast_0[] = {5.0, 200.0, 0.02};
 static const double expected_lean_contrast_0[6] = {3.2214531458825011, 1.6176515109714891, 3.0244816868399771, 2.2683204990199495, 5.7214040760060207, 4.844412033034728};
 static const double arguments_lean_contrast_1[] = {5.0, 200.0, 0.02};
-static const double expected_lean_contrast_1[6] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+static const double expected_lean_contrast_1[6] = {-1.1711829815029451, 0.66268797307523675, -0.73396917508020043, -0.051293294387550578, -3.5065578973199818, -2.5538995212749516};
 static const double arguments_lean_contrast_2[] = {5.0, 200.0, 0.02};
-static const double expected_lean_contrast_2[6] = {0.61903920840622351, 0.0, 1.5040773967762739, 1.8870696490323797, 2.3307559699607423, 0.31585294941847719};
+static const double expected_lean_contrast_2[6] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
 static const double arguments_lean_contrast_3[] = {5.0, 200.0, 0.02};
-static const double expected_lean_contrast_3[6] = {0.84729786038720356, 0.99542805243287891, 1.329135947279942, 1.4190841839428816, 0.81574950265227775, 1.7676619176489945};
+static const double expected_lean_contrast_3[6] = {1.0116009116784799, 1.0116009116784799, 1.0116009116784799, 1.0116009116784799, 1.0116009116784799, 1.0116009116784799};
 static const double arguments_lean_contrast_4[] = {5.0, 200.0, 0.02};
-static const double expected_lean_contrast_4[6] = {2.6194791669209336, 6.2116035894018928, 4.5058519847862275, 5.7990926544605257, 5.0923859441149482, 4.529539091180351};
+static const double expected_lean_contrast_4[6] = {0.61903920840622351, 0.0, 1.5040773967762739, 1.8870696490323797, 2.3307559699607423, 0.31585294941847719};
 static const double arguments_lean_contrast_5[] = {5.0, 200.0, 0.02};
-static const double expected_lean_contrast_5[6] = {3.2214531458825011, 1.6176515109714891, 3.0244816868399771, 2.2683204990199495, 5.7214040760060207, 4.844412033034728};
+static const double expected_lean_contrast_5[6] = {-0.35667494393873245, 0.74193734472937733, -0.916290731874155, -0.69314718055994529, -1.0498221244986778, 0.55961578793542266};
 static const double arguments_lean_contrast_6[] = {5.0, 200.0, 0.02};
-static const double expected_lean_contrast_6[6] = {3.2214531458825011, 1.6176515109714891, 3.0244816868399771, 2.2683204990199495, 5.7214040760060207, 4.844412033034728};
+static const double expected_lean_contrast_6[6] = {0.84729786038720356, 0.99542805243287891, 1.329135947279942, 1.4190841839428816, 0.81574950265227775, 1.7676619176489945};
 static const double arguments_lean_contrast_7[] = {5.0, 200.0, 0.02};
-static const double expected_lean_contrast_7[6] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+static const double expected_lean_contrast_7[6] = {-0.51082562376599072, -0.16251892949777494, -0.79850769621777162, -0.2876820724517809, 0.13976194237515863, -1.0498221244986778};
 static const double arguments_lean_contrast_8[] = {5.0, 200.0, 0.02};
-static const double expected_lean_contrast_8[6] = {0.87546873735389985, 0.98082925301172619, 652.94464408746853, 0.9614111671546246, 1.2992829841302609, 0.98861139345378113};
-static const double arguments_lean_contrast_9[] = {2.0, 200.0, 0.02};
-static const double expected_lean_contrast_9[3] = {0.81093021621632877, 0.82667857318446802, 2.367123614131617};
-static const double arguments_lean_contrast_10[] = {1.0, 200.0, 0.02};
-static const double expected_lean_contrast_10[2] = {0.84729786038720356, 2.1812242359897782};
-static const double arguments_lean_contrast_11[] = {7.0, 200.0, 0.02};
-static const double expected_lean_contrast_11[8] = {0.84729786038720356, 0.99542805243287891, 1.329135947279942, 1.4190841839428816, 0.81574950265227775, 0.99852883011112714, 0.49469624183610694, 1.239690886928015};
-static const double arguments_lean_contrast_12[] = {5.0, 100.0, 0.02};
-static const double expected_lean_contrast_12[6] = {0.0, 0.0, 0.99542805243287891, 1.329135947279942, 1.4190841839428816, 2.0053335695261141};
-static const double arguments_lean_contrast_13[] = {5.0, 400.0, 0.02};
-static const double expected_lean_contrast_13[6] = {1.3437347467010947, 1.329135947279942, 1.4190841839428816, 0.81574950265227775, 0.99852883011112714, 1.3156767939059371};
-static const double arguments_lean_contrast_14[] = {5.0, 2.2250738585072014e-308, 0.02};
-static const double expected_lean_contrast_14[6] = {0.0, 1.4403615823901663, 0.52609309589677922, 0.4054651081081645, 1.5404450409471488, 1.2809338454620642};
-static const double arguments_lean_contrast_15[] = {5.0, 200.0, 0.0};
-static const double expected_lean_contrast_15[6] = {0.61903920840622351, 0.0, 1.5040773967762739, 1.8870696490323797, 2.3307559699607423, 0.31585294941847719};
-static const double arguments_lean_contrast_16[] = {5.0, 200.0, 0.34999999999999998};
-static const double expected_lean_contrast_16[6] = {0.61903920840622351, 0.0, 1.5040773967762739, 1.6964492894237302, 1.4679723921341579, 0.31585294941847719};
-static const double arguments_lean_contrast_17[] = {5.0, 200.0, 1.0};
-static const double expected_lean_contrast_17[6] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+static const double expected_lean_contrast_8[6] = {2.6194791669209336, 6.2116035894018928, 4.5058519847862275, 5.7990926544605257, 5.0923859441149482, 4.529539091180351};
+static const double arguments_lean_contrast_9[] = {5.0, 200.0, 0.02};
+static const double expected_lean_contrast_9[6] = {-0.35667494393873245, -3.912023005428146, -2.2072749131897207, -3.5065578973199818, -2.8134107167600364, -2.2389398278336894};
+static const double arguments_lean_contrast_10[] = {5.0, 200.0, 0.02};
+static const double expected_lean_contrast_10[6] = {3.2214531458825011, 1.6176515109714891, 3.0244816868399771, 2.2683204990199495, 5.7214040760060207, 4.844412033034728};
+static const double arguments_lean_contrast_11[] = {5.0, 200.0, 0.02};
+static const double expected_lean_contrast_11[6] = {9.9191719074561799, 11.753042862034361, 10.356385713878925, 11.039061594571574, 7.5837969916391437, 8.536455367684173};
+static const double arguments_lean_contrast_12[] = {5.0, 200.0, 0.02};
+static const double expected_lean_contrast_12[6] = {3.2214531458825011, 1.6176515109714891, 3.0244816868399771, 2.2683204990199495, 5.7214040760060207, 4.844412033034728};
+static const double arguments_lean_contrast_13[] = {5.0, 200.0, 0.02};
+static const double expected_lean_contrast_13[6] = {-12.261537870462069, -10.427666915883888, -11.824324064039326, -11.141648183346675, -14.596912786279107, -13.644254410234076};
+static const double arguments_lean_contrast_14[] = {5.0, 200.0, 0.02};
+static const double expected_lean_contrast_14[6] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+static const double arguments_lean_contrast_15[] = {5.0, 200.0, 0.02};
+static const double expected_lean_contrast_15[6] = {0.26236426446749106, -0.79850769621777162, 0.99325177301028345, -0.10536051565782628, 0.61518563909023349, -0.51082562376599072};
+static const double arguments_lean_contrast_16[] = {5.0, 200.0, 0.02};
+static const double expected_lean_contrast_16[6] = {0.87546873735389985, 0.98082925301172619, 652.94464408746853, 0.9614111671546246, 1.2992829841302609, 0.98861139345378113};
+static const double arguments_lean_contrast_17[] = {5.0, 200.0, 0.02};
+static const double expected_lean_contrast_17[6] = {-0.69314718055994529, -0.10536051565782628, -708.39641853226408, -0.43078291609245423, -1.2039728043259361, -0.22314355131420971};
+static const double arguments_lean_contrast_18[] = {2.0, 200.0, 0.02};
+static const double expected_lean_contrast_18[3] = {0.81093021621632877, 0.82667857318446802, 2.367123614131617};
+static const double arguments_lean_contrast_19[] = {2.0, 200.0, 0.02};
+static const double expected_lean_contrast_19[3] = {-0.916290731874155, -0.35667494393873245, -1.2039728043259361};
+static const double arguments_lean_contrast_20[] = {1.0, 200.0, 0.02};
+static const double expected_lean_contrast_20[2] = {0.84729786038720356, 2.1812242359897782};
+static const double arguments_lean_contrast_21[] = {1.0, 200.0, 0.02};
+static const double expected_lean_contrast_21[2] = {-0.51082562376599072, -1.0498221244986778};
+static const double arguments_lean_contrast_22[] = {7.0, 200.0, 0.02};
+static const double expected_lean_contrast_22[8] = {0.84729786038720356, 0.99542805243287891, 1.329135947279942, 1.4190841839428816, 0.81574950265227775, 0.99852883011112714, 0.49469624183610694, 1.239690886928015};
+static const double arguments_lean_contrast_23[] = {7.0, 200.0, 0.02};
+static const double expected_lean_contrast_23[8] = {-0.51082562376599072, -0.16251892949777494, -0.79850769621777162, -0.2876820724517809, 0.13976194237515863, -1.0498221244986778, 0.22314355131420976, -0.59783700075562041};
+static const double arguments_lean_contrast_24[] = {5.0, 100.0, 0.02};
+static const double expected_lean_contrast_24[6] = {0.0, 0.0, 0.99542805243287891, 1.329135947279942, 1.4190841839428816, 2.0053335695261141};
+static const double arguments_lean_contrast_25[] = {5.0, 100.0, 0.02};
+static const double expected_lean_contrast_25[6] = {0.33647223662121289, -0.51082562376599072, -0.16251892949777494, -0.79850769621777162, -0.2876820724517809, -1.0498221244986778};
+static const double arguments_lean_contrast_26[] = {5.0, 400.0, 0.02};
+static const double expected_lean_contrast_26[6] = {1.3437347467010947, 1.329135947279942, 1.4190841839428816, 0.81574950265227775, 0.99852883011112714, 1.3156767939059371};
+static const double arguments_lean_contrast_27[] = {5.0, 400.0, 0.02};
+static const double expected_lean_contrast_27[6] = {-0.51082562376599072, -0.79850769621777162, -0.2876820724517809, 0.13976194237515863, -1.0498221244986778, -0.59783700075562041};
+static const double arguments_lean_contrast_28[] = {5.0, 2.2250738585072014e-308, 0.02};
+static const double expected_lean_contrast_28[6] = {0.0, 1.4403615823901663, 0.52609309589677922, 0.4054651081081645, 1.5404450409471488, 1.2809338454620642};
+static const double arguments_lean_contrast_29[] = {5.0, 2.2250738585072014e-308, 0.02};
+static const double expected_lean_contrast_29[6] = {-0.22314355131420971, -0.79850769621777162, 0.26236426446749106, -0.35667494393873245, -0.51082562376599072, -1.3862943611198906};
+static const double arguments_lean_contrast_30[] = {5.0, 200.0, 0.0};
+static const double expected_lean_contrast_30[6] = {0.61903920840622351, 0.0, 1.5040773967762739, 1.8870696490323797, 2.3307559699607423, 0.31585294941847719};
+static const double arguments_lean_contrast_31[] = {5.0, 200.0, 0.0};
+static const double expected_lean_contrast_31[6] = {-0.35667494393873245, 0.74193734472937733, -0.916290731874155, -0.69314718055994529, -1.0498221244986778, 0.55961578793542266};
+static const double arguments_lean_contrast_32[] = {5.0, 200.0, 0.34999999999999998};
+static const double expected_lean_contrast_32[6] = {0.61903920840622351, 0.0, 1.5040773967762739, 1.6964492894237302, 1.4679723921341579, 0.31585294941847719};
+static const double arguments_lean_contrast_33[] = {5.0, 200.0, 0.34999999999999998};
+static const double expected_lean_contrast_33[6] = {-0.35667494393873245, 0.74193734472937733, -0.916290731874155, -0.59783700075562052, -0.531879032963823, 0.55961578793542266};
+static const double arguments_lean_contrast_34[] = {5.0, 200.0, 1.0};
+static const double expected_lean_contrast_34[6] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+static const double arguments_lean_contrast_35[] = {5.0, 200.0, 1.0};
+static const double expected_lean_contrast_35[6] = {0.0, 0.74193734472937733, 0.032789822822990901, 0.50681760236845186, 0.3746934494414107, 0.72996115368266157};
 
-static const xttest_reference_record records_lean_contrast[18] = {
+static const xttest_reference_record records_lean_contrast[36] = {
     {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_spectrum_512_bins_seed_4, .arguments = arguments_lean_contrast_0, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_contrast_0, .prefix_count = 6}, .tolerance = 7.7800000000000002e-16},
-    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_flat_spectrum_512_bins, .arguments = arguments_lean_contrast_1, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_contrast_1, .prefix_count = 6}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_twenty_four_bins_after_an_empty_element, .arguments = arguments_lean_contrast_2, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_contrast_2, .prefix_count = 6}, .tolerance = 6.6699999999999999e-16},
-    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_sixteen_bins_two_to_the_octave, .arguments = arguments_lean_contrast_3, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_contrast_3, .prefix_count = 6}, .tolerance = 6.6699999999999999e-16},
-    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_spectrum_2048_bins_seed_5, .arguments = arguments_lean_contrast_4, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_contrast_4, .prefix_count = 6}, .tolerance = 1.1200000000000001e-15},
-    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = arguments_lean_contrast_5, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_contrast_5, .prefix_count = 6}, .tolerance = 7.7800000000000002e-16},
-    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = arguments_lean_contrast_6, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_contrast_6, .prefix_count = 6}, .tolerance = 7.7800000000000002e-16},
-    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_six_bins_one_in_each_band, .arguments = arguments_lean_contrast_7, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_contrast_7, .prefix_count = 6}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_twelve_bins_one_of_the_least_coefficient, .arguments = arguments_lean_contrast_8, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_contrast_8, .prefix_count = 6}, .tolerance = 5.5599999999999996e-16},
-    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_twelve_bins_100_hz_apart, .arguments = arguments_lean_contrast_9, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_contrast_9, .prefix_count = 3}, .tolerance = 6.6699999999999999e-16},
-    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_sixteen_bins_two_to_the_octave, .arguments = arguments_lean_contrast_10, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_contrast_10, .prefix_count = 2}, .tolerance = 6.6699999999999999e-16},
-    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_sixteen_bins_two_to_the_octave, .arguments = arguments_lean_contrast_11, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_contrast_11, .prefix_count = 8}, .tolerance = 6.6699999999999999e-16},
-    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_sixteen_bins_two_to_the_octave, .arguments = arguments_lean_contrast_12, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_contrast_12, .prefix_count = 6}, .tolerance = 6.6699999999999999e-16},
-    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_sixteen_bins_two_to_the_octave, .arguments = arguments_lean_contrast_13, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_contrast_13, .prefix_count = 6}, .tolerance = 6.6699999999999999e-16},
-    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_eleven_bins_two_to_the_octave_from_the_least_edge, .arguments = arguments_lean_contrast_14, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_contrast_14, .prefix_count = 6}, .tolerance = 6.6699999999999999e-16},
-    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_twenty_four_bins_after_an_empty_element, .arguments = arguments_lean_contrast_15, .varies = XTTEST_VARIES_SETTING, .setting = 2, .expected = {.prefix = expected_lean_contrast_15, .prefix_count = 6}, .tolerance = 6.6699999999999999e-16},
-    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_twenty_four_bins_after_an_empty_element, .arguments = arguments_lean_contrast_16, .varies = XTTEST_VARIES_SETTING, .setting = 2, .expected = {.prefix = expected_lean_contrast_16, .prefix_count = 6}, .tolerance = 7.7800000000000002e-16},
-    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_twenty_four_bins_after_an_empty_element, .arguments = arguments_lean_contrast_17, .varies = XTTEST_VARIES_SETTING, .setting = 2, .expected = {.prefix = expected_lean_contrast_17, .prefix_count = 6}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_VALLEYS, .series = &series_spectrum_512_bins_seed_4, .arguments = arguments_lean_contrast_1, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_contrast_1, .prefix_count = 6}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_flat_spectrum_512_bins, .arguments = arguments_lean_contrast_2, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_contrast_2, .prefix_count = 6}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_VALLEYS, .series = &series_flat_spectrum_512_bins, .arguments = arguments_lean_contrast_3, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_contrast_3, .prefix_count = 6}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_twenty_four_bins_after_an_empty_element, .arguments = arguments_lean_contrast_4, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_contrast_4, .prefix_count = 6}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_SPECTRAL_VALLEYS, .series = &series_twenty_four_bins_after_an_empty_element, .arguments = arguments_lean_contrast_5, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_contrast_5, .prefix_count = 6}, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_sixteen_bins_two_to_the_octave, .arguments = arguments_lean_contrast_6, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_contrast_6, .prefix_count = 6}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_SPECTRAL_VALLEYS, .series = &series_sixteen_bins_two_to_the_octave, .arguments = arguments_lean_contrast_7, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_contrast_7, .prefix_count = 6}, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_spectrum_2048_bins_seed_5, .arguments = arguments_lean_contrast_8, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_contrast_8, .prefix_count = 6}, .tolerance = 1.1200000000000001e-15},
+    {.feature = XTRACT_SPECTRAL_VALLEYS, .series = &series_spectrum_2048_bins_seed_5, .arguments = arguments_lean_contrast_9, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_contrast_9, .prefix_count = 6}, .tolerance = 7.7800000000000002e-16},
+    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = arguments_lean_contrast_10, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_contrast_10, .prefix_count = 6}, .tolerance = 7.7800000000000002e-16},
+    {.feature = XTRACT_SPECTRAL_VALLEYS, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = arguments_lean_contrast_11, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_contrast_11, .prefix_count = 6}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = arguments_lean_contrast_12, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_contrast_12, .prefix_count = 6}, .tolerance = 7.7800000000000002e-16},
+    {.feature = XTRACT_SPECTRAL_VALLEYS, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = arguments_lean_contrast_13, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_contrast_13, .prefix_count = 6}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_six_bins_one_in_each_band, .arguments = arguments_lean_contrast_14, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_contrast_14, .prefix_count = 6}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_VALLEYS, .series = &series_six_bins_one_in_each_band, .arguments = arguments_lean_contrast_15, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_contrast_15, .prefix_count = 6}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_twelve_bins_one_of_the_least_coefficient, .arguments = arguments_lean_contrast_16, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_contrast_16, .prefix_count = 6}, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_SPECTRAL_VALLEYS, .series = &series_twelve_bins_one_of_the_least_coefficient, .arguments = arguments_lean_contrast_17, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_contrast_17, .prefix_count = 6}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_twelve_bins_100_hz_apart, .arguments = arguments_lean_contrast_18, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_contrast_18, .prefix_count = 3}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_SPECTRAL_VALLEYS, .series = &series_twelve_bins_100_hz_apart, .arguments = arguments_lean_contrast_19, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_contrast_19, .prefix_count = 3}, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_sixteen_bins_two_to_the_octave, .arguments = arguments_lean_contrast_20, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_contrast_20, .prefix_count = 2}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_SPECTRAL_VALLEYS, .series = &series_sixteen_bins_two_to_the_octave, .arguments = arguments_lean_contrast_21, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_contrast_21, .prefix_count = 2}, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_sixteen_bins_two_to_the_octave, .arguments = arguments_lean_contrast_22, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_contrast_22, .prefix_count = 8}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_SPECTRAL_VALLEYS, .series = &series_sixteen_bins_two_to_the_octave, .arguments = arguments_lean_contrast_23, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_contrast_23, .prefix_count = 8}, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_sixteen_bins_two_to_the_octave, .arguments = arguments_lean_contrast_24, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_contrast_24, .prefix_count = 6}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_SPECTRAL_VALLEYS, .series = &series_sixteen_bins_two_to_the_octave, .arguments = arguments_lean_contrast_25, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_contrast_25, .prefix_count = 6}, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_sixteen_bins_two_to_the_octave, .arguments = arguments_lean_contrast_26, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_contrast_26, .prefix_count = 6}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_SPECTRAL_VALLEYS, .series = &series_sixteen_bins_two_to_the_octave, .arguments = arguments_lean_contrast_27, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_contrast_27, .prefix_count = 6}, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_eleven_bins_two_to_the_octave_from_the_least_edge, .arguments = arguments_lean_contrast_28, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_contrast_28, .prefix_count = 6}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_SPECTRAL_VALLEYS, .series = &series_eleven_bins_two_to_the_octave_from_the_least_edge, .arguments = arguments_lean_contrast_29, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_contrast_29, .prefix_count = 6}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_twenty_four_bins_after_an_empty_element, .arguments = arguments_lean_contrast_30, .varies = XTTEST_VARIES_SETTING, .setting = 2, .expected = {.prefix = expected_lean_contrast_30, .prefix_count = 6}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_SPECTRAL_VALLEYS, .series = &series_twenty_four_bins_after_an_empty_element, .arguments = arguments_lean_contrast_31, .varies = XTTEST_VARIES_SETTING, .setting = 2, .expected = {.prefix = expected_lean_contrast_31, .prefix_count = 6}, .tolerance = 5.5599999999999996e-16},
+    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_twenty_four_bins_after_an_empty_element, .arguments = arguments_lean_contrast_32, .varies = XTTEST_VARIES_SETTING, .setting = 2, .expected = {.prefix = expected_lean_contrast_32, .prefix_count = 6}, .tolerance = 7.7800000000000002e-16},
+    {.feature = XTRACT_SPECTRAL_VALLEYS, .series = &series_twenty_four_bins_after_an_empty_element, .arguments = arguments_lean_contrast_33, .varies = XTTEST_VARIES_SETTING, .setting = 2, .expected = {.prefix = expected_lean_contrast_33, .prefix_count = 6}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_SPECTRAL_CONTRAST, .series = &series_twenty_four_bins_after_an_empty_element, .arguments = arguments_lean_contrast_34, .varies = XTTEST_VARIES_SETTING, .setting = 2, .expected = {.prefix = expected_lean_contrast_34, .prefix_count = 6}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_VALLEYS, .series = &series_twenty_four_bins_after_an_empty_element, .arguments = arguments_lean_contrast_35, .varies = XTTEST_VARIES_SETTING, .setting = 2, .expected = {.prefix = expected_lean_contrast_35, .prefix_count = 6}, .tolerance = 1.1200000000000001e-15},
 };
 
-static const xttest_reference_source source_lean_contrast = {.id = "lean_contrast", .name = "Theorems about the definitions of the contrast of a spectrum, checked by Lean", .level = 3, .record_count = 18, .records = records_lean_contrast};
+static const xttest_reference_source source_lean_contrast = {.id = "lean_contrast", .name = "Theorems about the definitions of the contrast and the valleys of a spectrum, checked by Lean", .level = 3, .record_count = 36, .records = records_lean_contrast};
 
 static const double expected_lean_cooccurrence_0[1] = {173.42948753812644};
 static const double expected_lean_cooccurrence_1[1] = {0.001294286847314289};

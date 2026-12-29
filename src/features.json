@@ -1871,6 +1871,24 @@
         {"name": "filterbank", "kind": "object", "built_by": ["init_mel_filterbank", "init_gammatone_filterbank"]}
       ],
       "result": {"kind": "vector", "format": "filterbank_coeffs", "unit": "any", "length": "filter_count(filterbank)"}
+    },
+    {
+      "name": "spectral_valleys",
+      "title": "Spectral Valleys",
+      "description": "Extract the spectral valleys of a spectrum",
+      "definition": "V_j = \\ln \\left(\\frac{1}{a_j} \\sum_{i=1}^{a_j} x_{j,(i)}\\right), \\quad a_j = \\max(1, \\lfloor \\alpha |B_j| + \\tfrac{1}{2} \\rfloor), \\quad B_0 = \\{k : 0 \\le f_k < e\\}, \\; B_j = \\{k : 2^{j-1} e \\le f_k < 2^j e\\}, \\; B_K = \\{k : f_k \\ge 2^{K-1} e\\}, \\quad x_{j,(i)} \\text{ the coefficients of } B_j \\text{ in ascending order}, \\; j = 0, \\dots, K; \\text{ no result when some } B_j \\text{ is empty or has } \\sum_{i=1}^{a_j} x_{j,(i)} \\le 0",
+      "sources": [{"role": "origin", "authors": ["Jiang", "Lu", "Zhang", "Tao", "Cai"], "year": 2002, "title": "Music type classification by spectral contrast feature", "venue": "Proceedings of the IEEE International Conference on Multimedia and Expo 2002", "locator": "equation 2", "permalink": "doi:10.1109/ICME.2002.1035731"}],
+      "validation_level": 3,
+      "input": {"format": "spectral", "unit": "any", "accepts": ["magnitude_spectrum"], "length": "N >= 2 && N % 2 == 0"},
+      "argument_type": "float",
+      "arguments": [
+        {"name": "bands", "kind": "setting", "unit": "none", "min": 1, "default": 5, "whole": true},
+        {"name": "lower_edge", "kind": "setting", "unit": "hertz", "min": 0, "default": 200},
+        {"name": "fraction", "kind": "setting", "unit": "none", "min": 0, "max": 1, "default": 0.02}
+      ],
+      "relation": "lower_edge > 0.0",
+      "invariance": {"level": "log", "order": "unchanged"},
+      "result": {"kind": "vector", "format": "arbitrary_series", "unit": "none", "length": "bands + 1"}
     }
   ]
 }
