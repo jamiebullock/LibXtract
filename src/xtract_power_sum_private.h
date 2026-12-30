@@ -12,9 +12,15 @@
 /** \brief Whether a mean of powers of magnitudes, found from the powers themselves, is accurate: it is finite, and no power that counts in it was rounded as a subnormal */
 int xtract_mean_power_holds(const double mean_power);
 
+/** \brief The largest of the selected magnitudes of count elements, as *largest: 0 when none is selected, and a NaN when one of them is a NaN
+ *
+ * sign selects the elements: 0 takes the magnitude of every element, 1 the elements above 0 and -1 the magnitudes of the elements below 0. Returns the number of elements selected
+ */
+ptrdiff_t xtract_largest_magnitude(const double *series, const ptrdiff_t count, const int sign, double *largest);
+
 /** \brief The sum of the powers of the selected magnitudes of count elements, each magnitude divided by the largest of them: *unit is that largest magnitude and *sum the sum, so that the sum of the powers is *sum times *unit to the order
  *
- * sign selects the elements: 0 takes the magnitude of every element, 1 the elements above 0 and -1 the magnitudes of the elements below 0. order is above 0. A largest magnitude of 0, or one that is not finite, gives a *unit of 1 and the sum of the powers themselves. Returns the number of elements selected
+ * sign selects the elements as for xtract_largest_magnitude(). order is above 0. A largest magnitude of 0, or one that is not finite, gives a *unit of 1 and the sum of the powers themselves. Returns the number of elements selected
  */
 ptrdiff_t xtract_power_sum_over_largest(const double *series, const ptrdiff_t count, const int sign, const double order, double *unit, double *sum);
 

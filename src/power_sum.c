@@ -63,17 +63,30 @@ int xtract_mean_power_holds(const double mean_power)
     return isfinite(mean_power) && mean_power >= DBL_MIN / DBL_EPSILON;
 }
 
-ptrdiff_t xtract_power_sum_over_largest(const double *series, const ptrdiff_t count, const int sign, const double order, double *unit, double *sum)
+ptrdiff_t xtract_largest_magnitude(const double *series, const ptrdiff_t count, const int sign, double *largest)
 {
-    ptrdiff_t n;
-    double largest = 0.0, magnitude;
+    ptrdiff_t n, selected = 0;
+    double magnitude;
 
+    *largest = 0.0;
     for (n = 0; n < count; n++)
     {
         magnitude = selected_magnitude(series[n], sign);
-        if (magnitude > largest)
-            largest = magnitude;
+        if (magnitude < 0.0)
+            continue;
+        if (magnitude > *largest || isnan(magnitude))
+            *largest = magnitude;
+        selected++;
     }
+
+    return selected;
+}
+
+ptrdiff_t xtract_power_sum_over_largest(const double *series, const ptrdiff_t count, const int sign, const double order, double *unit, double *sum)
+{
+    double largest;
+
+    xtract_largest_magnitude(series, count, sign, &largest);
 
     /* Over the largest magnitude every power is at most 1 and one of them is
      * 1, so the sum neither overflows nor loses the powers that count */
