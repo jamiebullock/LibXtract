@@ -36,6 +36,7 @@ int xtract_mean(xtract_context *ctx, const double *data, const ptrdiff_t N, cons
     ptrdiff_t n;
     double sum = 0.0;
 #endif
+    double mean, rest;
 
     if (N < 1)
     {
@@ -52,6 +53,17 @@ int xtract_mean(xtract_context *ctx, const double *data, const ptrdiff_t N, cons
 
     *result = sum / N;
 #endif
+
+    /* The sum of the elements can be above the largest double when their
+     * mean is not. The mean in two parts is finite then. It is not when an
+     * element is infinite or a NaN, where the mean from the sum stands */
+    if (!isfinite(*result))
+    {
+        xtract_mean_in_two_parts(data, N, &mean, &rest);
+        mean += rest;
+        if (isfinite(mean))
+            *result = mean;
+    }
 
     return XTRACT_SUCCESS;
 }
@@ -658,7 +670,7 @@ int xtract_flatness(xtract_context *ctx, const double *data, const ptrdiff_t N, 
 {
     ptrdiff_t n, count;
     int has_empty = 0;
-    double log_sum, den;
+    double log_sum, den, mean, largest, over_largest;
 
     log_sum = 0.0;
     den = 0.0;
@@ -698,7 +710,16 @@ int xtract_flatness(xtract_context *ctx, const double *data, const ptrdiff_t N, 
         return XTRACT_SUCCESS;
     }
 
-    *result = exp(log_sum / (double)count) / (den / (double)count);
+    mean = den / (double)count;
+    if (!isfinite(mean))
+    {
+        /* The sum of the coefficients is above the largest double, and the
+         * sum of each over the largest of them is at most their count */
+        xtract_power_sum_over_largest(data, N, 1, 1.0, &largest, &over_largest);
+        mean = largest * (over_largest / (double)count);
+    }
+
+    *result = exp(log_sum / (double)count) / mean;
 
     /* The ratio is at most 1 by the AM-GM inequality; rounding can push it
      * just above */

@@ -1289,25 +1289,6 @@ int xtract_ewma_variance(xtract_context *ctx, const double *data, const ptrdiff_
     return XTRACT_SUCCESS;
 }
 
-static double mean_of(const double *values, const ptrdiff_t count)
-{
-    ptrdiff_t n;
-    double sum = 0.0;
-
-    for (n = 0; n < count; n++)
-        sum += values[n];
-    if (isfinite(sum))
-        return sum / count;
-
-    /* The sum is above the largest double, and the sum of the values over
-     * the count is not */
-    sum = 0.0;
-    for (n = 0; n < count; n++)
-        sum += values[n] / count;
-
-    return sum;
-}
-
 static int bands_no_result(xtract_context *ctx, double *sorted, const ptrdiff_t M, double *result, const ptrdiff_t bands)
 {
     xtract_scratch_return(ctx, sorted, (size_t)M);
@@ -1360,7 +1341,7 @@ static int band_valleys_or_contrasts(xtract_context *ctx, const double *data, co
         averaged = (ptrdiff_t)(fraction * count + 0.5);
         if (averaged < 1)
             averaged = 1;
-        valley = mean_of(sorted, averaged);
+        xtract_mean(ctx, sorted, averaged, NULL, &valley);
         if (valley <= 0.0)
             return bands_no_result(ctx, sorted, M, result, bands);
 
@@ -1368,7 +1349,7 @@ static int band_valleys_or_contrasts(xtract_context *ctx, const double *data, co
             result[band] = log(valley);
         else
         {
-            peak = mean_of(sorted + count - averaged, averaged);
+            xtract_mean(ctx, sorted + count - averaged, averaged, NULL, &peak);
             quotient = peak / valley;
             result[band] = isfinite(quotient) ? log(quotient) : log(peak) - log(valley);
         }
