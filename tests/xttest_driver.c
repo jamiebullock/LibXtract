@@ -152,7 +152,7 @@ static int caller_data(xttest_data *data, int n, double scale, int rotation)
 }
 
 /* Moves the elements of a series of the caller's into the range the feature
- * states for its data: each is as far inside a bound as it was from 0 */
+ * states for its data, each by its magnitude */
 static void keep_in_range(const xtract_function_descriptor_t *d, xttest_data *data)
 {
     const int has_min = d->data.min != XTRACT_UNBOUNDED_MIN, has_max = d->data.max != XTRACT_UNBOUNDED_MAX;
