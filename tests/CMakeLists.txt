@@ -74,8 +74,8 @@ set_target_properties(xttest PROPERTIES
     C_EXTENSIONS OFF)
 
 # xttest_context.c tests the scratch and the transform, xttest_descriptors.c
-# the functions the rules call, and xttest_scalar.c the mean in two parts,
-# through the library's private headers
+# the functions the rules call, and xttest_scalar.c the mean in two parts and
+# the sum of powers, through the library's private headers
 set_source_files_properties(xttest_context.c xttest_descriptors.c xttest_scalar.c
     PROPERTIES INCLUDE_DIRECTORIES ${PROJECT_SOURCE_DIR}/src)
 

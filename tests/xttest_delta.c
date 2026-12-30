@@ -10,6 +10,7 @@
 #include "xttest_approx.h"
 #include "xttest_util.h"
 
+#include <float.h>
 #include <math.h>
 
 /*
@@ -265,6 +266,71 @@ UTEST(delta, lnorm_each_integer_order_and_a_fractional_one)
     argv[0] = 2.5;
     ASSERT_EQ(xtract_lnorm(NULL, data, 3, argv, &result), XTRACT_SUCCESS);
     CHECK_REL(result, pow(pow(3.0, 2.5) + pow(4.0, 2.5) + pow(2.0, 2.5), 0.4), 1e-12);
+}
+
+UTEST(delta, lnorm_of_values_whose_powers_overflow)
+{
+    double data[] = {ldexp(3.0, 600), ldexp(-4.0, 600)};
+    double argv[2] = {2.0, XTRACT_NO_LNORM_FILTER};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_lnorm(NULL, data, 2, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, ldexp(5.0, 600), 4.0 * DBL_EPSILON);
+
+    argv[0] = 3.0;
+    ASSERT_EQ(xtract_lnorm(NULL, data, 2, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, ldexp(cbrt(91.0), 600), 4.0 * DBL_EPSILON);
+
+    argv[0] = 4.0;
+    ASSERT_EQ(xtract_lnorm(NULL, data, 2, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, ldexp(sqrt(sqrt(337.0)), 600), 4.0 * DBL_EPSILON);
+
+    argv[0] = 2.5;
+    ASSERT_EQ(xtract_lnorm(NULL, data, 2, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, ldexp(pow(pow(3.0, 2.5) + 32.0, 0.4), 600), 8.0 * DBL_EPSILON);
+}
+
+UTEST(delta, lnorm_of_values_whose_powers_underflow)
+{
+    double data[] = {ldexp(3.0, -700), ldexp(-4.0, -700)};
+    double argv[2] = {2.0, XTRACT_NO_LNORM_FILTER};
+    double result = 1.0;
+
+    ASSERT_EQ(xtract_lnorm(NULL, data, 2, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, ldexp(5.0, -700), 4.0 * DBL_EPSILON);
+
+    /* The squares are near 2^-1040 and keep 34 of their 53 bits */
+    data[0] = ldexp(1.0 / 3.0, -520);
+    data[1] = ldexp(-5.0 / 7.0, -520);
+    ASSERT_EQ(xtract_lnorm(NULL, data, 2, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, ldexp(sqrt(1.0 / 9.0 + 25.0 / 49.0), -520), 4.0 * DBL_EPSILON);
+}
+
+UTEST(delta, lnorm_filters_scale_by_the_largest_value_they_select)
+{
+    /* Over the value that the filter leaves out, the squares of the two it
+     * selects would underflow to zero */
+    double rises[] = {ldexp(3.0, -700), ldexp(-1.0, 300), ldexp(4.0, -700)};
+    double falls[] = {ldexp(-3.0, -700), ldexp(1.0, 300), ldexp(-4.0, -700)};
+    double argv[2] = {2.0, XTRACT_POSITIVE_SLOPE};
+    double result = 1.0;
+
+    ASSERT_EQ(xtract_lnorm(NULL, rises, 3, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, ldexp(5.0, -700), 4.0 * DBL_EPSILON);
+
+    argv[1] = XTRACT_NEGATIVE_SLOPE;
+    ASSERT_EQ(xtract_lnorm(NULL, falls, 3, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, ldexp(5.0, -700), 4.0 * DBL_EPSILON);
+}
+
+UTEST(delta, lnorm_of_an_infinite_value_is_infinite)
+{
+    double data[] = {1.0, -INFINITY, 2.0};
+    double argv[2] = {2.0, XTRACT_NO_LNORM_FILTER};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_lnorm(NULL, data, 3, argv, &result), XTRACT_SUCCESS);
+    ASSERT_TRUE(isinf(result) && result > 0.0);
 }
 
 UTEST(delta, lnorm_order_zero_means_two)

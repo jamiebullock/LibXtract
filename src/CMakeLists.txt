@@ -15,6 +15,7 @@ set(XTRACT_SOURCES
     init.c
     mean.c
     multivariate.c
+    power_sum.c
     scalar.c
     sort.c
     stateful.c

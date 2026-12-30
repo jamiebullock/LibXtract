@@ -1,0 +1,27 @@
+/* Part of LibXtract
+ *
+ * SPDX-FileCopyrightText: 2026 Jamie Bullock
+ * SPDX-License-Identifier: Zlib
+ */
+
+#ifndef XTRACT_POWER_SUM_PRIVATE_H
+#define XTRACT_POWER_SUM_PRIVATE_H
+
+#include <stddef.h>
+
+/** \brief Whether a mean of powers of magnitudes, found from the powers themselves, is accurate: it is finite, and no power that counts in it was rounded as a subnormal */
+int xtract_mean_power_holds(const double mean_power);
+
+/** \brief The sum of the powers of the selected magnitudes of count elements, each magnitude divided by the largest of them: *unit is that largest magnitude and *sum the sum, so that the sum of the powers is *sum times *unit to the order
+ *
+ * sign selects the elements: 0 takes the magnitude of every element, 1 the elements above 0 and -1 the magnitudes of the elements below 0. order is above 0. A largest magnitude of 0, or one that is not finite, gives a *unit of 1 and the sum of the powers themselves. Returns the number of elements selected
+ */
+ptrdiff_t xtract_power_sum_over_largest(const double *series, const ptrdiff_t count, const int sign, const double order, double *unit, double *sum);
+
+/** \brief The sum of the powers of the selected magnitudes of count elements, as *sum times *unit to the order, whatever the size of the magnitudes
+ *
+ * *unit is 1 where the sum of the powers themselves is accurate, and the largest magnitude as for xtract_power_sum_over_largest() where it is not. sign and order are as there. Returns the number of elements selected
+ */
+ptrdiff_t xtract_power_sum(const double *series, const ptrdiff_t count, const int sign, const double order, double *unit, double *sum);
+
+#endif
