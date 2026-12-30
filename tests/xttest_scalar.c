@@ -1455,6 +1455,43 @@ UTEST(scalar, power_sum_of_zeros_has_a_unit_of_one)
     ASSERT_EQ(sum, 0.0);
 }
 
+UTEST(scalar, power_root_at_the_small_integer_orders_is_the_sum_or_its_square_cube_or_fourth_root)
+{
+    ASSERT_EQ(xtract_power_root(5.0, 1.0), 5.0);
+    ASSERT_EQ(xtract_power_root(9.0, 2.0), 3.0);
+    CHECK_REL(xtract_power_root(27.0, 3.0), 3.0, 2.0 * DBL_EPSILON);
+    ASSERT_EQ(xtract_power_root(81.0, 4.0), 3.0);
+}
+
+UTEST(scalar, power_root_at_another_order_is_within_a_rounding_of_the_root_far_from_one)
+{
+    /* 2 to the 830 is 2 to the 332 to the power 2.5. 0.4 is not a double,
+     * and the power of the double nearest it differs from the root in the
+     * fourteenth digit */
+    CHECK_REL(xtract_power_root(ldexp(1.0, 830), 2.5), ldexp(1.0, 332), 2.0 * DBL_EPSILON);
+    CHECK_REL(xtract_power_root(ldexp(1.0, -830), 2.5), ldexp(1.0, -332), 2.0 * DBL_EPSILON);
+    CHECK_REL(xtract_power_root(ldexp(1.0, 300), 0.75), ldexp(1.0, 400), 2.0 * DBL_EPSILON);
+}
+
+UTEST(scalar, power_root_of_zero_of_infinity_and_of_a_nan_is_itself)
+{
+    ASSERT_EQ(xtract_power_root(0.0, 2.5), 0.0);
+    ASSERT_TRUE(isinf(xtract_power_root(INFINITY, 2.5)));
+    ASSERT_TRUE(isnan(xtract_power_root(NAN, 2.5)));
+}
+
+UTEST(scalar, power_root_at_an_infinite_order_is_one)
+{
+    ASSERT_EQ(xtract_power_root(5.0, INFINITY), 1.0);
+    ASSERT_EQ(xtract_power_root(0.0, INFINITY), 1.0);
+}
+
+UTEST(scalar, power_root_at_an_order_whose_reciprocal_is_infinite_is_no_nan)
+{
+    ASSERT_EQ(xtract_power_root(1.0, 1.0e-310), 1.0);
+    ASSERT_TRUE(isinf(xtract_power_root(2.0, 1.0e-310)));
+}
+
 UTEST(scalar, zcr_of_alternating_signal)
 {
     /* 3 zero crossings in 4 samples => ZCR = 3/4 = 0.75 */

@@ -92,3 +92,31 @@ ptrdiff_t xtract_power_sum(const double *series, const ptrdiff_t count, const in
 
     return xtract_power_sum_over_largest(series, count, sign, order, unit, sum);
 }
+
+double xtract_power_root(const double sum, const double order)
+{
+    double reciprocal, root, correction;
+
+    if (order == 1.0)
+        return sum;
+    if (order == 2.0)
+        return sqrt(sum);
+    if (order == 3.0)
+        return cbrt(sum);
+    if (order == 4.0)
+        return sqrt(sqrt(sum));
+
+    reciprocal = 1.0 / order;
+    root = pow(sum, reciprocal);
+
+    /* The reciprocal is rounded. fma() gives exactly the part of 1 that its
+     * product with the order leaves, and the root is short of the power of
+     * 1 over the order by the factor of 1 and that part times the logarithm
+     * of the root. A root of 0, an infinite one and a NaN have no finite
+     * correction and stay as they are */
+    correction = root * fma(-reciprocal, order, 1.0) * log(root);
+    if (isfinite(correction))
+        root += correction;
+
+    return root;
+}
