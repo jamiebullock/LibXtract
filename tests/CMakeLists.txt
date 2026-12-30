@@ -109,6 +109,11 @@ add_test(NAME version_check
         -DSCRIPT=${PROJECT_SOURCE_DIR}/cmake/version.cmake
         -DWORK=${CMAKE_CURRENT_BINARY_DIR}/version_check
         -P ${CMAKE_CURRENT_SOURCE_DIR}/version_check.cmake)
+add_test(NAME mutation_survivors_check
+    COMMAND ${CMAKE_COMMAND}
+        -DSCRIPT=${PROJECT_SOURCE_DIR}/cmake/mutation_survivors.cmake
+        -DWORK=${CMAKE_CURRENT_BINARY_DIR}/mutation_survivors_check
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/mutation_survivors_check.cmake)
 add_test(NAME driver_names_no_feature
     COMMAND ${CMAKE_COMMAND}
         -DFEATURES=${PROJECT_SOURCE_DIR}/include/xtract/xtract_features.h
