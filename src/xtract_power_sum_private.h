@@ -26,7 +26,7 @@ ptrdiff_t xtract_power_sum(const double *series, const ptrdiff_t count, const in
 
 /** \brief The root of the order given, above 0, of a sum of powers of that order: sum to the power of 1 over the order
  *
- * A sum of 0 gives 0, and one that is infinite or a NaN gives itself
+ * At a finite order a sum of 0 gives 0, and one that is infinite or a NaN gives itself. At an infinite order every sum gives 1
  */
 double xtract_power_root(const double sum, const double order);
 

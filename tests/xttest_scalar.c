@@ -1437,6 +1437,12 @@ UTEST(scalar, power_root_of_zero_of_infinity_and_of_a_nan_is_itself)
     ASSERT_TRUE(isnan(xtract_power_root(NAN, 2.5)));
 }
 
+UTEST(scalar, power_root_at_an_infinite_order_is_one)
+{
+    ASSERT_EQ(xtract_power_root(5.0, INFINITY), 1.0);
+    ASSERT_EQ(xtract_power_root(0.0, INFINITY), 1.0);
+}
+
 UTEST(scalar, power_root_at_an_order_whose_reciprocal_is_infinite_is_no_nan)
 {
     ASSERT_EQ(xtract_power_root(1.0, 1.0e-310), 1.0);
