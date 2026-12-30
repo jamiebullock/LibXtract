@@ -1455,6 +1455,32 @@ UTEST(scalar, power_sum_of_zeros_has_a_unit_of_one)
     ASSERT_EQ(sum, 0.0);
 }
 
+UTEST(scalar, largest_magnitude_is_of_the_elements_that_the_sign_selects_and_counts_them)
+{
+    double largest = -1.0;
+    double series[] = {3.0, -7.0, 0.0, 5.0, 5.0};
+
+    ASSERT_EQ(xtract_largest_magnitude(series, 5, 0, &largest), 5);
+    ASSERT_EQ(largest, 7.0);
+    ASSERT_EQ(xtract_largest_magnitude(series, 5, 1, &largest), 3);
+    ASSERT_EQ(largest, 5.0);
+    ASSERT_EQ(xtract_largest_magnitude(series, 5, -1, &largest), 1);
+    ASSERT_EQ(largest, 7.0);
+    ASSERT_EQ(xtract_largest_magnitude(series + 2, 1, 1, &largest), 0);
+    ASSERT_EQ(largest, 0.0);
+}
+
+UTEST(scalar, largest_magnitude_with_a_nan_among_every_element_is_a_nan)
+{
+    double largest = 0.0;
+    double series[] = {3.0, NAN, 9.0};
+
+    ASSERT_EQ(xtract_largest_magnitude(series, 3, 0, &largest), 3);
+    ASSERT_TRUE(isnan(largest));
+    ASSERT_EQ(xtract_largest_magnitude(series, 3, 1, &largest), 2);
+    ASSERT_EQ(largest, 9.0);
+}
+
 UTEST(scalar, power_root_at_the_small_integer_orders_is_the_sum_or_its_square_cube_or_fourth_root)
 {
     ASSERT_EQ(xtract_power_root(5.0, 1.0), 5.0);

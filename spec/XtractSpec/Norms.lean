@@ -15,6 +15,9 @@ of squares, which is stated over any ordered field and computes over ℚ, and
 a certificate places that root by comparing squares. The flux of two frames
 is the norm of their differences.
 
+At an infinite order the norm is the largest magnitude, which is the limit of
+the norm as the order grows.
+
 A filter is given by its number: 0 selects every value, 1 the values above
 zero and any other the values below zero. The library refuses a number above
 2. The norm of no values is zero here, and the library gives no result when
@@ -41,6 +44,11 @@ def selectedSquares (xs : List α) (filter : ℕ) : α :=
 /-- The sum of the magnitudes of the values that the filter selects. -/
 def selectedMagnitudes (xs : List α) (filter : ℕ) : α :=
   ((selected filter xs).map fun x => |x|).sum
+
+/-- The largest of the magnitudes of the values that the filter selects, and 0 when it selects
+none: the norm at an infinite order. -/
+def selectedLargest (xs : List α) (filter : ℕ) : α :=
+  ((selected filter xs).map fun x => |x|).foldr max 0
 
 end Ordered
 
@@ -232,5 +240,111 @@ theorem flux_level (xs : List ℝ) (order : ℝ) (filter : ℕ) {level : ℝ} (h
     flux (xs.map (level * ·)) order filter = level * flux xs order filter := by
   unfold flux
   rw [differenceVector_level, lnorm_level _ _ _ h]
+
+/-!
+## The infinite order
+
+The norm of an order above zero is between the largest magnitude and that
+magnitude times the count to the power of one over the order, which tends to
+1 as the order grows.
+-/
+
+theorem le_foldr_max {ys : List ℝ} {y : ℝ} (h : y ∈ ys) : y ≤ ys.foldr max 0 := by
+  induction ys with
+  | nil => simp at h
+  | cons a rest ih =>
+    rcases List.mem_cons.mp h with rfl | mem
+    · exact le_max_left _ _
+    · exact (ih mem).trans (le_max_right _ _)
+
+theorem foldr_max_nonneg (ys : List ℝ) : 0 ≤ ys.foldr max 0 := by
+  induction ys with
+  | nil => simp
+  | cons a rest ih => exact ih.trans (le_max_right _ _)
+
+theorem foldr_max_mem {ys : List ℝ} (hne : ys ≠ []) (h : ∀ y ∈ ys, 0 ≤ y) :
+    ys.foldr max 0 ∈ ys := by
+  induction ys with
+  | nil => exact absurd rfl hne
+  | cons a rest ih =>
+    rcases eq_or_ne rest [] with rfl | restne
+    · simp [max_eq_left (h a (by simp))]
+    · have inner := ih restne fun y hy => h y (List.mem_cons_of_mem _ hy)
+      rw [List.foldr_cons]
+      rcases max_choice a (rest.foldr max 0) with left | right
+      · rw [left]
+        exact List.mem_cons_self
+      · rw [right]
+        exact List.mem_cons_of_mem _ inner
+
+/-- The root of the sum of the powers of values at or above zero is at least the largest of
+them. -/
+theorem foldr_max_le_root {ys : List ℝ} (h : ∀ y ∈ ys, 0 ≤ y) {p : ℝ} (hp : 0 < p) :
+    ys.foldr max 0 ≤ (ys.map (· ^ p)).sum ^ (1 / p) := by
+  have powers : ∀ z ∈ ys.map (· ^ p), 0 ≤ z := by
+    intro z hz
+    obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hz
+    exact Real.rpow_nonneg (h y hy) _
+  have lower : (ys.foldr max 0) ^ p ≤ (ys.map (· ^ p)).sum := by
+    rcases eq_or_ne ys [] with rfl | hne
+    · simp [Real.zero_rpow hp.ne']
+    · exact List.single_le_sum powers _ (List.mem_map.mpr ⟨_, foldr_max_mem hne h, rfl⟩)
+  calc ys.foldr max 0 = ((ys.foldr max 0) ^ p) ^ (1 / p) := by
+        rw [one_div, Real.rpow_rpow_inv (foldr_max_nonneg ys) hp.ne']
+    _ ≤ (ys.map (· ^ p)).sum ^ (1 / p) :=
+        Real.rpow_le_rpow (Real.rpow_nonneg (foldr_max_nonneg ys) _) lower (by positivity)
+
+/-- The root of the sum of the powers of values at or above zero is at most the largest of them
+times the count to the power of one over the order. -/
+theorem root_le_foldr_max {ys : List ℝ} (h : ∀ y ∈ ys, 0 ≤ y) {p : ℝ} (hp : 0 < p) :
+    (ys.map (· ^ p)).sum ^ (1 / p) ≤ (ys.length : ℝ) ^ (1 / p) * ys.foldr max 0 := by
+  have powers : ∀ z ∈ ys.map (· ^ p), 0 ≤ z := by
+    intro z hz
+    obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hz
+    exact Real.rpow_nonneg (h y hy) _
+  have upper : (ys.map (· ^ p)).sum ≤ (ys.length : ℝ) * (ys.foldr max 0) ^ p := by
+    have each : ∀ z ∈ ys.map (· ^ p), z ≤ (ys.foldr max 0) ^ p := by
+      intro z hz
+      obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hz
+      exact Real.rpow_le_rpow (h y hy) (le_foldr_max hy) hp.le
+    simpa using List.sum_le_length_nsmul _ _ each
+  calc (ys.map (· ^ p)).sum ^ (1 / p)
+      ≤ ((ys.length : ℝ) * (ys.foldr max 0) ^ p) ^ (1 / p) :=
+        Real.rpow_le_rpow (List.sum_nonneg powers) upper (by positivity)
+    _ = (ys.length : ℝ) ^ (1 / p) * ys.foldr max 0 := by
+        rw [Real.mul_rpow (Nat.cast_nonneg _) (Real.rpow_nonneg (foldr_max_nonneg ys) _), one_div,
+          Real.rpow_rpow_inv (foldr_max_nonneg ys) hp.ne']
+
+/-- The norm tends to the largest magnitude as the order grows. -/
+theorem lnorm_tendsto_selectedLargest (xs : List ℝ) (filter : ℕ) :
+    Filter.Tendsto (fun order => lnorm xs order filter) Filter.atTop
+      (nhds (selectedLargest xs filter)) := by
+  set ys := (selected filter xs).map fun x => |x| with ysdef
+  have nonneg : ∀ y ∈ ys, 0 ≤ y := by
+    intro y hy
+    obtain ⟨x, _, rfl⟩ := List.mem_map.mp hy
+    exact abs_nonneg x
+  have form : ∀ order : ℝ, 0 < order →
+      lnorm xs order filter = (ys.map (· ^ order)).sum ^ (1 / order) := by
+    intro order ho
+    simp only [lnorm, ho, ↓reduceIte, ysdef, List.map_map, Function.comp_def]
+  have count : Filter.Tendsto (fun order : ℝ => (ys.length : ℝ) ^ (1 / order) * ys.foldr max 0)
+      Filter.atTop (nhds (ys.foldr max 0)) := by
+    rcases eq_or_ne ys [] with empty | hne
+    · simp [empty]
+    · have positive : (0 : ℝ) < ys.length := by
+        exact_mod_cast List.length_pos_iff.mpr hne
+      have root : Filter.Tendsto (fun order : ℝ => (ys.length : ℝ) ^ (1 / order)) Filter.atTop
+          (nhds ((ys.length : ℝ) ^ (0 : ℝ))) :=
+        tendsto_const_nhds.rpow (tendsto_const_nhds.div_atTop Filter.tendsto_id)
+          (Or.inl positive.ne')
+      simpa using root.mul_const (ys.foldr max 0)
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds count ?_ ?_
+  · filter_upwards [Filter.eventually_gt_atTop (0 : ℝ)] with order ho
+    rw [form order ho]
+    exact foldr_max_le_root nonneg ho
+  · filter_upwards [Filter.eventually_gt_atTop (0 : ℝ)] with order ho
+    rw [form order ho]
+    exact root_le_foldr_max nonneg ho
 
 end XtractSpec

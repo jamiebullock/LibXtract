@@ -396,6 +396,74 @@ UTEST(delta, lnorm_of_zeros_at_an_order_whose_root_is_a_power_is_zero)
     ASSERT_EQ(result, 0.0);
 }
 
+UTEST(delta, lnorm_at_an_infinite_order_is_the_largest_magnitude_the_filter_selects)
+{
+    double data[] = {3.0, -7.0, 2.0, 5.0};
+    double argv[2] = {INFINITY, XTRACT_NO_LNORM_FILTER};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_lnorm(NULL, data, 4, argv, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 7.0);
+
+    argv[1] = XTRACT_POSITIVE_SLOPE;
+    ASSERT_EQ(xtract_lnorm(NULL, data, 4, argv, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 5.0);
+
+    argv[1] = XTRACT_NEGATIVE_SLOPE;
+    ASSERT_EQ(xtract_lnorm(NULL, data, 4, argv, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 7.0);
+}
+
+UTEST(delta, lnorm_at_an_infinite_order_of_zeros_is_zero_and_has_no_result_when_the_filter_selects_none)
+{
+    double zeros[] = {0.0, -0.0, 0.0};
+    double below[] = {-1.0, -2.0};
+    double argv[2] = {INFINITY, XTRACT_NO_LNORM_FILTER};
+    double result = 1.0;
+
+    ASSERT_EQ(xtract_lnorm(NULL, zeros, 3, argv, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
+
+    result = 1.0;
+    argv[1] = XTRACT_POSITIVE_SLOPE;
+    ASSERT_EQ(xtract_lnorm(NULL, below, 2, argv, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+}
+
+UTEST(delta, lnorm_at_an_infinite_order_of_an_infinite_value_is_infinite_and_of_a_nan_is_nan)
+{
+    double data[] = {1.0, -INFINITY, 2.0};
+    double argv[2] = {INFINITY, XTRACT_NO_LNORM_FILTER};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_lnorm(NULL, data, 3, argv, &result), XTRACT_SUCCESS);
+    ASSERT_TRUE(isinf(result) && result > 0.0);
+
+    data[1] = NAN;
+    ASSERT_EQ(xtract_lnorm(NULL, data, 3, argv, &result), XTRACT_SUCCESS);
+    ASSERT_TRUE(isnan(result));
+
+    argv[0] = 2.5;
+    ASSERT_EQ(xtract_lnorm(NULL, data, 3, argv, &result), XTRACT_SUCCESS);
+    ASSERT_TRUE(isnan(result));
+}
+
+UTEST(delta, flux_at_an_infinite_order_is_the_largest_change_of_a_bin)
+{
+    /* The current frame, then the previous one: the bins change by 3, -6
+     * and 1 */
+    double data[] = {5.0, 1.0, 4.0, 2.0, 7.0, 3.0};
+    double argv[2] = {INFINITY, XTRACT_NO_LNORM_FILTER};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_flux(xttest_context(), data, 6, argv, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 6.0);
+
+    argv[1] = XTRACT_POSITIVE_SLOPE;
+    ASSERT_EQ(xtract_flux(xttest_context(), data, 6, argv, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 3.0);
+}
+
 UTEST(delta, lnorm_of_an_infinite_value_is_infinite)
 {
     double data[] = {1.0, -INFINITY, 2.0};

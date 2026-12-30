@@ -39,7 +39,7 @@ extern "C"
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to the first element in an array of doubles representing the difference between two subsequent frames of output from a vector-based feature e.g. the *result from xtract_difference_vector()
      * \param N: the length of the array pointed to by *data, at least 1
-     * \param *argv: a pointer to an array of two doubles: the "norm order", and the filter type determining what values we consider from the difference vector, one of the values of the enumeration xtract_lnorm_filter_types_ (libxtract.h)
+     * \param *argv: a pointer to an array of two doubles: the "norm order", and the filter type determining what values we consider from the difference vector, one of the values of the enumeration xtract_lnorm_filter_types_ (libxtract.h). At an infinite order the norm is the largest magnitude of the values considered
      * \param *result: a pointer to a double representing the norm, in the unit of the elements of *data, or 0 with no result when the filter type selects no element
      *
      */

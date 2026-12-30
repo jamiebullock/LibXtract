@@ -70,17 +70,22 @@ int xtract_lnorm(xtract_context *ctx, const double *data, const ptrdiff_t N, con
     else
         sign = 0;
 
-    selected = xtract_power_sum(data, N, sign, order, &unit, &sum);
-
-    *result = unit * xtract_power_root(sum, order);
-
-    /* The sum of the powers is rounded, and its root can be above the
-     * largest double when the norm is not. Over the largest magnitude the
-     * root is near 1, and the norm is the product of the two */
-    if (!isfinite(*result))
+    if (isinf(order))
+        selected = xtract_largest_magnitude(data, N, sign, result);
+    else
     {
-        xtract_power_sum_over_largest(data, N, sign, order, &unit, &sum);
+        selected = xtract_power_sum(data, N, sign, order, &unit, &sum);
+
         *result = unit * xtract_power_root(sum, order);
+
+        /* The sum of the powers is rounded, and its root can be above the
+         * largest double when the norm is not. Over the largest magnitude
+         * the root is near 1, and the norm is the product of the two */
+        if (!isfinite(*result))
+        {
+            xtract_power_sum_over_largest(data, N, sign, order, &unit, &sum);
+            *result = unit * xtract_power_root(sum, order);
+        }
     }
 
     if (selected == 0)
