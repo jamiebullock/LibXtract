@@ -72,18 +72,7 @@ int xtract_lnorm(xtract_context *ctx, const double *data, const ptrdiff_t N, con
 
     selected = xtract_power_sum(data, N, sign, order, &unit, &sum);
 
-    /* The root of the sum without pow() at the small integer orders: sqrt
-     * for 2, cbrt for 3, sqrt(sqrt) for 4 and the sum itself for 1 */
-    if (order == 2.0)
-        sum = sqrt(sum);
-    else if (order == 3.0)
-        sum = cbrt(sum);
-    else if (order == 4.0)
-        sum = sqrt(sqrt(sum));
-    else if (order != 1.0)
-        sum = pow(sum, 1.0 / order);
-
-    *result = unit * sum;
+    *result = unit * xtract_power_root(sum, order);
 
     if (selected == 0)
         return XTRACT_NO_RESULT;

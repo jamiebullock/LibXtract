@@ -323,12 +323,66 @@ UTEST(delta, lnorm_filters_scale_by_the_largest_value_they_select)
     CHECK_REL(result, ldexp(5.0, -700), 4.0 * DBL_EPSILON);
 }
 
+UTEST(delta, lnorm_at_an_order_whose_root_is_a_power_is_accurate_far_from_one)
+{
+    /* The fifth root of the square of the sum is 2 to the power 332.8 when
+     * the two values are equal, and the sum of the powers is far from 1 */
+    double equal[] = {ldexp(1.0, 332), ldexp(-1.0, 332), ldexp(1.0, 332), ldexp(1.0, 332)};
+    double large[] = {ldexp(3.0, 332), ldexp(-4.0, 332)};
+    double small[] = {ldexp(3.0, -332), ldexp(-4.0, -332)};
+    double argv[2] = {2.5, XTRACT_NO_LNORM_FILTER};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_lnorm(NULL, equal, 4, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, ldexp(pow(4.0, 0.4), 332), 4.0 * DBL_EPSILON);
+
+    ASSERT_EQ(xtract_lnorm(NULL, large, 2, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, ldexp(pow(pow(3.0, 2.5) + 32.0, 0.4), 332), 4.0 * DBL_EPSILON);
+
+    ASSERT_EQ(xtract_lnorm(NULL, small, 2, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, ldexp(pow(pow(3.0, 2.5) + 32.0, 0.4), -332), 4.0 * DBL_EPSILON);
+
+    argv[0] = 1.5;
+    ASSERT_EQ(xtract_lnorm(NULL, large, 2, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, ldexp(pow(pow(3.0, 1.5) + 8.0, 2.0 / 3.0), 332), 4.0 * DBL_EPSILON);
+}
+
+UTEST(delta, lnorm_at_a_small_order_is_finite_where_the_norm_is)
+{
+    /* 2000 to the power 100 is above the largest double, and times 1e-100
+     * it is near 1.27e230 */
+    static double data[2000];
+    double argv[2] = {0.01, XTRACT_NO_LNORM_FILTER};
+    double result = 0.0;
+    int n;
+
+    for (n = 0; n < 2000; n++)
+        data[n] = 1.0e-100;
+
+    ASSERT_EQ(xtract_lnorm(NULL, data, 2000, argv, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 1.2676506002282294e230, 1.0e-9);
+}
+
+UTEST(delta, lnorm_of_zeros_at_an_order_whose_root_is_a_power_is_zero)
+{
+    double data[] = {0.0, 0.0, 0.0};
+    double argv[2] = {2.5, XTRACT_NO_LNORM_FILTER};
+    double result = 1.0;
+
+    ASSERT_EQ(xtract_lnorm(NULL, data, 3, argv, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
+}
+
 UTEST(delta, lnorm_of_an_infinite_value_is_infinite)
 {
     double data[] = {1.0, -INFINITY, 2.0};
     double argv[2] = {2.0, XTRACT_NO_LNORM_FILTER};
     double result = 0.0;
 
+    ASSERT_EQ(xtract_lnorm(NULL, data, 3, argv, &result), XTRACT_SUCCESS);
+    ASSERT_TRUE(isinf(result) && result > 0.0);
+
+    argv[0] = 2.5;
     ASSERT_EQ(xtract_lnorm(NULL, data, 3, argv, &result), XTRACT_SUCCESS);
     ASSERT_TRUE(isinf(result) && result > 0.0);
 }

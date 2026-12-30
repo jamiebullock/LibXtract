@@ -24,4 +24,10 @@ ptrdiff_t xtract_power_sum_over_largest(const double *series, const ptrdiff_t co
  */
 ptrdiff_t xtract_power_sum(const double *series, const ptrdiff_t count, const int sign, const double order, double *unit, double *sum);
 
+/** \brief The root of the order given, above 0, of a sum of powers of that order: sum to the power of 1 over the order
+ *
+ * A sum of 0 gives 0, and one that is infinite or a NaN gives itself
+ */
+double xtract_power_root(const double sum, const double order);
+
 #endif
