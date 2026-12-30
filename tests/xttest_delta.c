@@ -363,6 +363,29 @@ UTEST(delta, lnorm_at_a_small_order_is_finite_where_the_norm_is)
     CHECK_REL(result, 1.2676506002282294e230, 1.0e-9);
 }
 
+UTEST(delta, lnorm_of_the_largest_double_is_the_largest_double_where_the_root_of_its_power_is_above_it)
+{
+    /* DBL_MAX to the power 3 / 1024 rounds to 8, whose root is 2 to the
+     * 1024 */
+    double data[] = {DBL_MAX};
+    double beyond[] = {DBL_MAX, DBL_MAX};
+    /* At an order of a quarter the norm of two equal values is 16 times
+     * either, and the fourth root of each rounds up to 2 to the 255 */
+    double sixteenths[] = {ldexp(DBL_MAX, -4), ldexp(DBL_MAX, -4)};
+    double argv[2] = {3.0 / 1024.0, XTRACT_NO_LNORM_FILTER};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_lnorm(NULL, data, 1, argv, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, DBL_MAX);
+
+    ASSERT_EQ(xtract_lnorm(NULL, beyond, 2, argv, &result), XTRACT_SUCCESS);
+    ASSERT_TRUE(isinf(result) && result > 0.0);
+
+    argv[0] = 0.25;
+    ASSERT_EQ(xtract_lnorm(NULL, sixteenths, 2, argv, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, DBL_MAX);
+}
+
 UTEST(delta, lnorm_of_zeros_at_an_order_whose_root_is_a_power_is_zero)
 {
     double data[] = {0.0, 0.0, 0.0};
