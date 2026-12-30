@@ -391,6 +391,8 @@ extern "C"
         {
             xtract_vector_t format;                  /**< the layout of the array */
             xtract_unit_t unit;                      /**< the unit of its elements */
+            double min;                              /**< the least value of an element, or XTRACT_UNBOUNDED_MIN when the elements have no lower bound. The range includes both its ends, and the feature has no result for data with an element outside it */
+            double max;                              /**< the greatest value of an element, or XTRACT_UNBOUNDED_MAX when the elements have no upper bound */
             int accept_count;                        /**< the number of entries of accepts, or 0 when only the caller has such data */
             const xtract_quantity_t *const *accepts; /**< the quantities the feature's definition is stated for, the one its sources use first, or NULL when accept_count is 0. The function takes any array of the layout, and the validation level holds for these quantities only. When frames is 2, each frame is the quantity */
             int frames;                              /**< 2 when the data is two frames of equal length one after the other, successive results of one feature with the current one first, and 1 otherwise */

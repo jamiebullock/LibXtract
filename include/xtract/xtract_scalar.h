@@ -284,6 +284,16 @@ extern "C"
      */
     int xtract_rms_amplitude(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
+    /** \brief Extract the power mean of an input vector of values at or above 0: the mean of the values each raised to the power of an order, to the power of 1 over the order (Hardy, Littlewood and Polya, 1934, sections 2.1 and 2.3). It is the mean at an order of 1, the root mean square at 2, the harmonic mean at -1 and, as its limit there, the geometric mean at 0. At an infinite order it is the largest value, and at a negative infinite order the smallest
+     *
+     * \param *ctx: a pointer to a context, or NULL
+     * \param *data: a pointer to the first element in an array of doubles at or above 0
+     * \param N: the number of elements to be considered, at least 1
+     * \param *argv: a pointer to a double: the order, which is not a NaN
+     * \param *result: the power mean of N values from the array pointed to by *data, in their unit. It is 0 when a value is 0 and the order is 0 or below, and 0 with no result when a value is below 0
+     */
+    int xtract_power_mean(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
+
     /** \brief Extract the inharmonicity of a peak spectrum: twice the sum over the harmonics of the distance of each from its multiple of the fundamental, weighted by its squared coefficient, divided by the fundamental and the sum of the squared coefficients (Peeters 2004, section 7.1.3). The harmonic number of a peak is the whole number nearest to its frequency divided by the fundamental, and of several peaks with one harmonic number only the largest is a harmonic, or the nearest to the multiple of those that are equally large. Serra and Bonada (1998, section 4.1) introduce it as the harmonic distortion, with each distance weighted by the coefficient and no division by the fundamental
      *
      * \param *ctx: a pointer to a context, or NULL

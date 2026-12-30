@@ -107,6 +107,22 @@ def nearest_root(square):
     return root
 
 
+def nearest_root_of(value, order):
+    """The double nearest the root of the fraction, which is above 0, at
+    the order, a whole number above 0."""
+    with localcontext() as context:
+        context.prec = 60
+        root = float(((Decimal(value.numerator) / Decimal(value.denominator)).ln() / order).exp())
+    while True:
+        below, above = math.nextafter(root, -math.inf), math.nextafter(root, math.inf)
+        if ((Fraction(root) + Fraction(above)) / 2) ** order < value:
+            root = above
+        elif ((Fraction(root) + Fraction(below)) / 2) ** order > value:
+            root = below
+        else:
+            return root
+
+
 def tolerance(roundings, reason, exact):
     """A relative tolerance of a number of roundings, rounded up to three
     significant digits, and its reason. An expected value that is not exactly
@@ -135,6 +151,51 @@ def coarser(bound):
     spare = bound.numerator.bit_length() - bound.denominator.bit_length() - 64
     unit = Fraction(2) ** spare
     return math.ceil(bound / unit) * unit
+
+
+# The largest known errors of the calls that take a logarithm and an
+# exponential, which a tolerance counts as two units in the last place
+LOG_AND_EXP = (
+    "each call of log and of exp is taken as within two units in the last place of its value, which is 4 "
+    "roundings (an assumption: the largest known errors in table 3 of Gladman, Innocente, Mather, Ozaki and "
+    "Zimmermann, hal-03141101, are 0.520 units for log and 0.511 for exp in GNU libc, 0.508 and 0.521 in "
+    "Apple's library and 0.577 and 1.50 in Microsoft's, and no library promises a bound)"
+)
+
+
+def geometric_mean_roundings(xs):
+    """The roundings of the library's geometric mean of the fractions, each
+    a double above 0, and their reason. The library takes each value as a
+    power of two times a value from the root of a half to the root of 2,
+    adds the exponents, which is exact, and takes the logarithm of the other
+    factor: the mean exponent less its nearest whole number, times the
+    logarithm of 2, and the mean logarithm are the argument of exp."""
+    n = len(xs)
+    root_of_half = float("0.70710678118654752440")
+    with localcontext() as context:
+        context.prec = 60
+        magnitude = Decimal(0)
+        for x in xs:
+            mantissa = math.frexp(float(x))[0]
+            assert x > 0 and Fraction(float(x)) == x
+            if mantissa < root_of_half:
+                mantissa *= 2
+            magnitude += abs(Decimal(mantissa).ln())
+        magnitude /= n
+    # The n calls of log, the n - 1 additions and the division by the count, against the
+    # mean magnitude of a logarithm. The quotient of the rest of the exponents by the
+    # count is at most a half: its rounding, that of its product by the logarithm of 2 and
+    # that of the constant are 3 roundings of 0.35, and the addition one of 0.7
+    moved = math.ceil((n + 4) * magnitude + 2)
+    return moved + 4, (
+        f"{LOG_AND_EXP}; the {n} logarithms, each of a value from the root of a half to the root of 2, their "
+        f"{n - 1} additions and the division by the count move the mean logarithm by at most {n + 4} roundings "
+        f"of the mean magnitude of a logarithm, which is below {math.ceil(magnitude * 100) / 100}; the "
+        "exponents add exactly, and the part of their mean that is not whole, its product by the logarithm of "
+        "2, that constant and the addition of the mean logarithm move the sum by less than 2 roundings of 1; the "
+        f"exponential moves its value by as large a part, {moved} roundings; the call of exp, whose product by "
+        "a power of two is exact"
+    )
 
 
 @functools.total_ordering

@@ -24,6 +24,8 @@ static double power_of(const double base, const double order)
         const double b2 = base * base;
         return b2 * b2;
     }
+    if (order == -1.0)
+        return 1.0 / base;
     return pow(base, order);
 }
 
@@ -95,6 +97,25 @@ ptrdiff_t xtract_power_sum_over_largest(const double *series, const ptrdiff_t co
     return sum_of_powers_over(*unit, series, count, sign, order, sum);
 }
 
+static ptrdiff_t power_sum_over_smallest(const double *series, const ptrdiff_t count, const int sign, const double order, double *unit, double *sum)
+{
+    ptrdiff_t n;
+    double smallest = INFINITY, magnitude;
+
+    for (n = 0; n < count; n++)
+    {
+        magnitude = selected_magnitude(series[n], sign);
+        if (magnitude >= 0.0 && magnitude < smallest)
+            smallest = magnitude;
+    }
+
+    /* Over the smallest magnitude every power of an order below 0 is at most
+     * 1 and one of them is 1 */
+    *unit = smallest > 0.0 && isfinite(smallest) ? smallest : 1.0;
+
+    return sum_of_powers_over(*unit, series, count, sign, order, sum);
+}
+
 ptrdiff_t xtract_power_sum(const double *series, const ptrdiff_t count, const int sign, const double order, double *unit, double *sum)
 {
     const ptrdiff_t selected = sum_of_powers_over(1.0, series, count, sign, order, sum);
@@ -102,6 +123,9 @@ ptrdiff_t xtract_power_sum(const double *series, const ptrdiff_t count, const in
     *unit = 1.0;
     if (selected == 0 || xtract_mean_power_holds(*sum / (double)selected))
         return selected;
+
+    if (order < 0.0)
+        return power_sum_over_smallest(series, count, sign, order, unit, sum);
 
     return xtract_power_sum_over_largest(series, count, sign, order, unit, sum);
 }
@@ -132,4 +156,54 @@ double xtract_power_root(const double sum, const double order)
         root += correction;
 
     return root;
+}
+
+ptrdiff_t xtract_geometric_mean(const double *series, const ptrdiff_t count, double *mean)
+{
+    static const double root_of_half = 0.70710678118654752440, log_of_two = 0.69314718055994530942;
+    ptrdiff_t n, positive = 0;
+    int exponent;
+    double mantissa, whole, exponents = 0.0, logarithms = 0.0, smallest = INFINITY, largest = 0.0;
+
+    for (n = 0; n < count; n++)
+    {
+        if (!(series[n] > 0.0))
+            continue;
+        positive++;
+        if (series[n] < smallest)
+            smallest = series[n];
+        if (series[n] > largest)
+            largest = series[n];
+
+        /* The exponents are summed as they are and the logarithm is taken
+         * of a mantissa between the roots of a half and of 2, so the mean
+         * logarithm is rounded at the size of that of a mantissa whatever
+         * the size of the elements */
+        mantissa = frexp(series[n], &exponent);
+        if (mantissa < root_of_half)
+        {
+            mantissa *= 2.0;
+            exponent--;
+        }
+        exponents += exponent;
+        logarithms += log(mantissa);
+    }
+
+    if (positive == 0 || isinf(largest))
+    {
+        *mean = largest;
+        return positive;
+    }
+
+    whole = floor(exponents / (double)positive + 0.5);
+    *mean = ldexp(exp((exponents - whole * (double)positive) / (double)positive * log_of_two + logarithms / (double)positive), (int)whole);
+
+    /* The mean is between the smallest element and the largest, and the
+     * rounding of the exponential can put it one double outside them */
+    if (*mean < smallest)
+        *mean = smallest;
+    if (*mean > largest)
+        *mean = largest;
+
+    return positive;
 }

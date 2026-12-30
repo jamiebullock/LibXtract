@@ -17,6 +17,14 @@ src/delta.c	cxx_gt_to_ge	19	xtract_modified_kullback_leibler	1	current = data[n]
 src/delta.c	cxx_lt_to_le	15	xtract_itakura_saito_divergence	1	*result = sum < 0.0 ? 0.0 : sum;	at a sum of 0 both forms give 0
 src/delta.c	cxx_gt_to_ge	17	xtract_kullback_leibler_divergence	1	if (previous[n] > 0.0)	at a previous element of 0 the total gains 0 either way
 src/power_sum.c	cxx_gt_to_ge	15	xtract_largest_magnitude	1	if (magnitude > *largest || isnan(magnitude))	a magnitude equal to the largest so far replaces it with an equal value
+src/power_sum.c	cxx_lt_to_le	35	power_sum_over_smallest	1	if (magnitude >= 0.0 && magnitude < smallest)	at equality both forms assign or keep the same value
+src/power_sum.c	cxx_lt_to_le	11	xtract_power_sum	1	if (order < 0.0)	at an order of 0 every power is 1, so the sum of the powers themselves holds and the line is not reached
+src/power_sum.c	cxx_lt_to_le	15	xtract_geometric_mean	1	if (series[n] < smallest)	at equality both forms assign or keep the same value
+src/power_sum.c	cxx_gt_to_ge	15	xtract_geometric_mean	1	if (series[n] > largest)	at equality both forms assign or keep the same value
+src/power_sum.c	cxx_lt_to_le	14	xtract_geometric_mean	1	if (mantissa < root_of_half)	differs only for a mantissa of exactly the root of a half, whose logarithm is as large doubled as it is not, so the mean is the same to within the rounding of that logarithm
+src/power_sum.c	cxx_add_to_sub	44	xtract_geometric_mean	1	whole = floor(exponents / (double)positive + 0.5);	takes the whole part of the mean exponent one lower and the exponential of a logarithm of 2 more, which is the same mean to within the rounding of the exponential
+src/power_sum.c	cxx_lt_to_le	11	xtract_geometric_mean	1	if (*mean < smallest)	at equality the limit assigns the value already there
+src/power_sum.c	cxx_gt_to_ge	11	xtract_geometric_mean	1	if (*mean > largest)	at equality the limit assigns the value already there
 src/descriptors.c	cxx_le_to_lt	20	xtract_rule_root	1	return n >= 1 && n <= PTRDIFF_MAX ? xtract_matrix_rows((ptrdiff_t)n) : 0;	PTRDIFF_MAX is not a square, so its matrix row count is 0 and both forms return 0
 src/descriptors.c	cxx_le_to_lt	18	xtract_rule_is_whole_in	1	(long long)value <= max;	both callers pass XTRACT_MAX_LENGTH as max and need a length above value, which is refused first, so value == max is refused either way
 src/descriptors.c	cxx_ge_to_gt	14	xtract_rule_is_whole_in	1	return value >= (double)LLONG_MIN && value < -(double)LLONG_MIN && value == floor(value) && (long long)value >= min &&	LLONG_MIN converts exactly, and both callers pass a min of 1, which refuses it either way
@@ -210,6 +218,11 @@ src/scalar.c	cxx_gt_to_ge	31	add_peak_region	1	const ptrdiff_t from = chosen > w
 src/scalar.c	cxx_assign_const	16	xtract_noisiness	1	peak = nearest = -1;	the first harmonic number met is at least 1 and the number being gathered starts at 0, which resets it to -1 before any read
 src/scalar.c	cxx_assign_const	6	xtract_noisiness	1	peak = nearest = -1;	the first harmonic number met is at least 1 and the number being gathered starts at 0, which resets it to -1 before any read
 src/scalar.c	cxx_assign_const	18	xtract_noisiness	1	nearest_distance = 0.0;	read only once the index it goes with is at least 0, and that index is set together with it
+src/scalar.c	cxx_lt_to_le	13	xtract_power_mean	1	if (data[n] < smallest)	at equality both forms assign or keep the same value
+src/scalar.c	cxx_gt_to_ge	13	xtract_power_mean	1	if (data[n] > largest)	at equality both forms assign or keep the same value
+src/scalar.c	cxx_assign_const	9	xtract_power_mean	1	has_nan = 1;	read only for its truth, and 42 is true
+src/scalar.c	cxx_gt_to_ge	17	xtract_power_mean	1	*result = order > 0.0 ? largest : smallest;	the order is infinite on this line, so it is not 0
+src/scalar.c	cxx_le_to_lt	43	xtract_power_mean	1	if (fabs(order) * log(largest / smallest) <= 4.0)	differs only where the product is exactly 4, and there the mean about the geometric mean and the root of the sum of the powers are the same to within their rounding
 src/sort.c	cxx_gt_to_ge	23	xtract_sort_ascending	1	for (n = count - 1; n > 0; n--)	the extra pass at n = 0 swaps element 0 with itself
 src/sort.c	cxx_le_to_lt	19	sift_down	1	if (values[child] <= moved)	differs only for equal values, whose order cannot change the sorted array
 src/sort.c	cxx_lt_to_le	36	larger_child	1	return right < end && values[left] < values[right] ? right : left;	differs only for equal values, whose order cannot change the sorted array

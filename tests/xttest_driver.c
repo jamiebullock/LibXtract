@@ -151,6 +151,26 @@ static int caller_data(xttest_data *data, int n, double scale, int rotation)
     return 1;
 }
 
+/* Moves the elements of a series of the caller's into the range the feature
+ * states for its data: each is as far inside a bound as it was from 0 */
+static void keep_in_range(const xtract_function_descriptor_t *d, xttest_data *data)
+{
+    const int has_min = d->data.min != XTRACT_UNBOUNDED_MIN, has_max = d->data.max != XTRACT_UNBOUNDED_MAX;
+    int i;
+
+    for (i = 0; i < data->n + XTTEST_DRIVER_SLACK; i++)
+    {
+        const double magnitude = fabs(data->values[i]);
+
+        if (has_min && has_max)
+            data->values[i] = d->data.min + (d->data.max - d->data.min) * magnitude / (1.0 + magnitude);
+        else if (has_min)
+            data->values[i] = d->data.min + magnitude;
+        else if (has_max)
+            data->values[i] = d->data.max - magnitude;
+    }
+}
+
 static double property_of(const xttest_data *data, xtract_property_t property)
 {
     switch (property)
@@ -328,10 +348,13 @@ static int data_from_the_caller(const xtract_function_descriptor_t *d, const xtt
         }
         /* An object is built for the data, after it, and the length of the
          * result is checked against the rule then */
-        if (d->argc > 0 && d->argv[0].kind == XTRACT_ARGUMENT_OBJECT)
-            return caller_data(data, n, source->scale, source->rotation);
-        if (xtract_length_is_accepted(d->id, n, argv))
-            return caller_data(data, n, source->scale, source->rotation);
+        if ((d->argc > 0 && d->argv[0].kind == XTRACT_ARGUMENT_OBJECT) || xtract_length_is_accepted(d->id, n, argv))
+        {
+            if (!caller_data(data, n, source->scale, source->rotation))
+                return 0;
+            keep_in_range(d, data);
+            return 1;
+        }
     }
 
     return 0;
@@ -536,5 +559,52 @@ UTEST(driver, every_feature_runs_with_nothing_but_its_descriptor_to_go_on)
         xttest_call_free(&call[0]);
         xttest_call_free(&call[1]);
     }
+    xtract_context_delete(ctx);
+}
+
+UTEST(driver, a_feature_has_no_result_for_data_with_an_element_outside_the_range_it_states)
+{
+    xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
+    int feature, builder, stated = 0;
+
+    ASSERT_TRUE(ctx != NULL);
+    for (feature = 0, builder = 0; feature < XTRACT_FEATURES; xttest_next_call(&feature, &builder))
+    {
+        const xtract_function_descriptor_t *d = xtract_descriptor(feature);
+        const int has_min = d->data.min != XTRACT_UNBOUNDED_MIN, has_max = d->data.max != XTRACT_UNBOUNDED_MAX;
+        xttest_call call;
+        double inside;
+
+        if (d->data.format == XTRACT_NO_DATA)
+        {
+            ASSERT_FALSE_MSG(has_min || has_max, d->name);
+            continue;
+        }
+        ASSERT_LE_MSG(d->data.min, d->data.max, d->name);
+        if (!has_min && !has_max)
+            continue;
+
+        stated++;
+        ASSERT_TRUE_MSG(xttest_call_reach(&call, feature, builder, ctx, 1.0), d->name);
+        ASSERT_EQ_MSG(xttest_call_run(&call, ctx), XTRACT_SUCCESS, d->name);
+        inside = call.data.values[1];
+        if (has_min)
+        {
+            call.data.values[1] = nextafter(d->data.min, -INFINITY);
+            ASSERT_EQ_MSG(xttest_call_run(&call, ctx), XTRACT_NO_RESULT, d->name);
+            call.data.values[1] = d->data.min;
+            ASSERT_EQ_MSG(xttest_call_run(&call, ctx), XTRACT_SUCCESS, d->name);
+        }
+        if (has_max)
+        {
+            call.data.values[1] = nextafter(d->data.max, INFINITY);
+            ASSERT_EQ_MSG(xttest_call_run(&call, ctx), XTRACT_NO_RESULT, d->name);
+            call.data.values[1] = d->data.max;
+            ASSERT_EQ_MSG(xttest_call_run(&call, ctx), XTRACT_SUCCESS, d->name);
+        }
+        call.data.values[1] = inside;
+        xttest_call_free(&call);
+    }
+    ASSERT_GT(stated, 0);
     xtract_context_delete(ctx);
 }

@@ -44,6 +44,8 @@ WELCH_EXACT = "the exact Welch spectrum of the stored series, its densities comp
 WELCH_CAUSE = ("SciPy subtracts the mean of each segment rounded to a double at the magnitude of the values, so every "
                "deviation carries that rounding, which the window adds up at the first two frequencies")
 WEIGHTS = [0.1, 0.5]
+# An order of 0 is the geometric mean
+ORDERS = [3.0, 0.5, 0.0, -1.0]
 
 
 def entropy_tolerance(values, result):
@@ -63,6 +65,12 @@ def window(name, length):
         return signal.windows.kaiser(length, beta=3 * np.pi, sym=False), \
             f"scipy.signal.windows.kaiser({length}, beta=3 * np.pi, sym=False)"
     return getattr(signal.windows, name)(length, sym=False), f"scipy.signal.windows.{name}({length}, sym=False)"
+
+
+def power_mean(x, order):
+    if order == 0:
+        return stats.gmean(x), "scipy.stats.gmean(x)"
+    return stats.pmean(x, order), f"scipy.stats.pmean(x, {order})"
 
 
 def coherence(x, length):
@@ -106,6 +114,12 @@ def main():
         entropy = stats.entropy(powers, base=len(powers))
         out.add("spectral_entropy", stored.powers_name(name), entropy, "scipy.stats.entropy(x, base=len(x))",
                 *entropy_tolerance(powers, entropy))
+        for order in ORDERS:
+            result, call = power_mean(powers, order)
+            distance = tools.distance([result], [tools.exact_power_mean(powers, order)])
+            assert distance <= tools.SAME_FORM
+            out.add("power_mean", stored.powers_name(name), result, call,
+                    *tools.exact_tolerance("SciPy", distance, tools.EXACT_POWER_MEAN, None), arguments={"order": order})
 
     for name in stored.PAIRED:
         x = tools.series(name)

@@ -31,15 +31,19 @@ least count. The spectra of this script are 8 coefficients above and below
 coefficients of which one is 0, whose flatness is 0, 8 of which one alone is
 above 0, and 8 of which one is DBL_MIN, the least double above 0 that is
 not subnormal. A record at another level has the theorem of
-the first record by the level law of the definition, and a tolerance of its
-own, since the library takes the logarithms of other values there.
+the first record by the level law of the definition, and a tolerance
+counted at its own spectrum.
 
-The library takes the geometric mean as the exponential of the mean of the
-logarithms. Each logarithm is within its bound of the logarithm of its
-coefficient, each addition rounds the sum by at most a rounding of the sum
-of the magnitudes, and the exponential turns what its argument is moved by
-into as large a part of its value. The tolerance counts that against the
-mean magnitude of a logarithm, which the script bounds.
+The library takes each coefficient as a power of two times a value from the
+root of a half to the root of 2. It adds the exponents, which is exact, and
+the logarithms of the other factors, and the geometric mean is two to the
+whole number nearest the mean exponent, times the exponential of the rest of
+the mean exponent times the logarithm of 2 plus the mean logarithm. Each
+logarithm is within its bound of the logarithm of its value, each addition
+rounds the sum by at most a rounding of the sum of the magnitudes, and the
+exponential turns what its argument is moved by into as large a part of its
+value. The tolerance counts that against the mean magnitude of a logarithm,
+which the script bounds.
 
 The first flatness in decibels is above -60 decibels and its quotient by
 -60 is not a double. The second is below -60 decibels, where the result is
@@ -68,7 +72,7 @@ import math
 from decimal import Decimal, localcontext
 from fractions import Fraction
 
-from certificates import DECIDE, Bounds, Certificates, cast, half_unit, kernel_logarithm_ten
+from certificates import DECIDE, Bounds, Certificates, cast, geometric_mean_roundings, half_unit, kernel_logarithm_ten
 from lean_series import CONSTANT, LARGE, ONE_VALUE, POSITIVE, SCALED_DOWN, SCALED_UP
 from lean_series import SERIES as SHARED
 
@@ -107,7 +111,6 @@ RECORDS = [
 # The spectrum of the first record times a power of two, with what the
 # record of each varies
 LEVELS = {SCALED_UP: "level_up", SCALED_DOWN: "level_down"}
-PAPER = "table 3 of Gladman, Innocente, Mather, Ozaki and Zimmermann, hal-03141101"
 
 # The name of a record and the flatness it gives
 LEVEL_OF = {"flatness_of_0_37": "0.37", "flatness_of_0": "0"}
@@ -138,35 +141,23 @@ def decibel_bounds(flatness):
 
 def flatness_of(xs):
     """The geometric mean of the fractions over their arithmetic mean, to
-    60 digits, and an upper bound on the mean magnitude of their natural
-    logarithms."""
+    60 digits."""
     with localcontext() as context:
         context.prec = 60
         logarithms = [(Decimal(x.numerator) / Decimal(x.denominator)).ln() for x in xs]
         mean = sum(xs, Fraction(0)) / len(xs)
         geometric = (sum(logarithms) / len(xs)).exp()
-        magnitude = sum(abs(logarithm) for logarithm in logarithms) / len(xs)
-        return geometric / (Decimal(mean.numerator) / Decimal(mean.denominator)), magnitude
+        return geometric / (Decimal(mean.numerator) / Decimal(mean.denominator))
 
 
-def tolerance_of(xs, magnitude):
+def tolerance_of(xs):
     """The roundings of the library's flatness of coefficients above 0,
-    whose logarithms have the mean magnitude, and the reason."""
+    and the reason: those of the geometric mean, the additions of the
+    coefficients, the division by the count and the quotient."""
     n = len(xs)
-    # The logarithms: n calls, n - 1 additions and the division by the count, against
-    # the mean magnitude of a logarithm, which the exponential takes to its value. Then
-    # the call of exp, the n - 1 additions of the coefficients, the division by the
-    # count and the quotient.
-    moved = math.ceil((n + 4) * magnitude)
-    return moved + 4 + n + 1, (
-        f"each call of log and of exp is taken as within two units in the last place of its value, which is "
-        f"4 roundings (an assumption: the largest known errors in {PAPER}, are 0.520 units for log and 0.511 "
-        "for exp in GNU libc, 0.508 and 0.521 in Apple's library and 0.577 and 1.50 in Microsoft's, and no "
-        f"library promises a bound); the {n} logarithms, their {n - 1} additions and the "
-        f"division by the count move the mean logarithm by at most {n + 4} roundings of the mean magnitude "
-        f"of a logarithm, which is below {math.ceil(magnitude * 100) / 100}, and the exponential by as large "
-        f"a part of its value, {moved} roundings; the call of exp; the {n - 1} additions of the coefficients "
-        f"and the division by the count; the quotient"
+    roundings, reason = geometric_mean_roundings(xs)
+    return roundings + n + 1, (
+        f"{reason}; the {n - 1} additions of the coefficients and the division by the count; the quotient"
     )
 
 
@@ -188,10 +179,10 @@ def flatness(out, series, xs):
             "a coefficient is 0, for which the library gives 0 without arithmetic",
         )
         return None
-    value, magnitude = flatness_of(xs)
+    value = flatness_of(xs)
     mean = sum(xs, Fraction(0)) / n
     product = math.prod(xs)
-    roundings, reason = tolerance_of(xs, magnitude)
+    roundings, reason = tolerance_of(xs)
     if len(set(xs)) == 1:
         assert series in (EQUAL, CONSTANT, ONE_VALUE) and mean**n == product
         out.rational(
@@ -225,9 +216,8 @@ def flatness_at_a_level(out, series, xs, of):
     values = [Fraction(float(value)) for value in SHARED[POSITIVE][0]]
     factor = xs[0] / values[0]
     assert factor > 0 and xs == [value * factor for value in values]
-    value, magnitude = flatness_of(xs)
-    assert float(value) == expected
-    roundings, reason = tolerance_of(xs, magnitude)
+    assert float(flatness_of(xs)) == expected
+    roundings, reason = tolerance_of(xs)
     rewrite = "map_cast_times" if factor > 1 else "map_cast_over"
     theorem = (
         f"|flatness ({series}.map (↑) : List ℝ) - {cast(expected)}| ≤ {cast(bound)} :=\n"

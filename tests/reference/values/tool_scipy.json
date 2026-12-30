@@ -2143,6 +2143,66 @@
       "call": "scipy.stats.entropy(x, base=len(x))"
     },
     {
+      "feature": "power_mean",
+      "data": "powers_of_white_noise_1024",
+      "arguments": {
+        "order": 3.0
+      },
+      "expected": [
+        0.001870847231564764
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 3.6e-16 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, 3.0)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_white_noise_1024",
+      "arguments": {
+        "order": 0.5
+      },
+      "expected": [
+        0.0008114963644689948
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 1.4e-16 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, 0.5)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_white_noise_1024",
+      "arguments": {
+        "order": 0.0
+      },
+      "expected": [
+        0.0005927021805751297
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 9.9e-17 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.gmean(x)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_white_noise_1024",
+      "arguments": {
+        "order": -1.0
+      },
+      "expected": [
+        3.0333736707097605e-05
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 2.8e-16 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, -1.0)"
+    },
+    {
       "feature": "skewness",
       "data": "autoregressive_1024",
       "arguments": {
@@ -4274,6 +4334,66 @@
         "reason": "SciPy's value is 9.3e-17 from the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits"
       },
       "call": "scipy.stats.entropy(x, base=len(x))"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_autoregressive_1024",
+      "arguments": {
+        "order": 3.0
+      },
+      "expected": [
+        0.05264478242400446
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 1.8e-16 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, 3.0)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_autoregressive_1024",
+      "arguments": {
+        "order": 0.5
+      },
+      "expected": [
+        0.0017858299427312729
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 2.1e-16 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, 0.5)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_autoregressive_1024",
+      "arguments": {
+        "order": 0.0
+      },
+      "expected": [
+        0.0006031473745848435
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 6.1e-16 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.gmean(x)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_autoregressive_1024",
+      "arguments": {
+        "order": -1.0
+      },
+      "expected": [
+        0.00013281421645035642
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 8.5e-17 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, -1.0)"
     },
     {
       "feature": "skewness",
@@ -6409,6 +6529,66 @@
       "call": "scipy.stats.entropy(x, base=len(x))"
     },
     {
+      "feature": "power_mean",
+      "data": "powers_of_sines_on_and_between_bins_1024",
+      "arguments": {
+        "order": 3.0
+      },
+      "expected": [
+        0.03141857658486939
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 1.0e-16 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, 3.0)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_sines_on_and_between_bins_1024",
+      "arguments": {
+        "order": 0.5
+      },
+      "expected": [
+        4.6635246141074665e-06
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 4.3e-16 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, 0.5)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_sines_on_and_between_bins_1024",
+      "arguments": {
+        "order": 0.0
+      },
+      "expected": [
+        3.4947548647463373e-08
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 8.6e-16 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.gmean(x)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_sines_on_and_between_bins_1024",
+      "arguments": {
+        "order": -1.0
+      },
+      "expected": [
+        1.5987506676547756e-08
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 8.8e-17 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, -1.0)"
+    },
+    {
       "feature": "skewness",
       "data": "harmonic_tone_1024",
       "arguments": {
@@ -8540,6 +8720,66 @@
         "reason": "SciPy's value is 3.2e-16 from the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits"
       },
       "call": "scipy.stats.entropy(x, base=len(x))"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_harmonic_tone_1024",
+      "arguments": {
+        "order": 3.0
+      },
+      "expected": [
+        0.030882389322312423
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 2.3e-16 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, 3.0)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_harmonic_tone_1024",
+      "arguments": {
+        "order": 0.5
+      },
+      "expected": [
+        2.4798352638441125e-05
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 2.1e-16 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, 0.5)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_harmonic_tone_1024",
+      "arguments": {
+        "order": 0.0
+      },
+      "expected": [
+        2.1023819076941268e-07
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 1.5e-15 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.gmean(x)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_harmonic_tone_1024",
+      "arguments": {
+        "order": -1.0
+      },
+      "expected": [
+        2.8853691304607304e-08
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 1.6e-16 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, -1.0)"
     },
     {
       "feature": "skewness",
@@ -10675,6 +10915,66 @@
       "call": "scipy.stats.entropy(x, base=len(x))"
     },
     {
+      "feature": "power_mean",
+      "data": "powers_of_noisy_step_1024",
+      "arguments": {
+        "order": 3.0
+      },
+      "expected": [
+        0.04635239786832172
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 1.9e-16 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, 3.0)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_noisy_step_1024",
+      "arguments": {
+        "order": 0.5
+      },
+      "expected": [
+        2.3305694574543136e-05
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 8.7e-17 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, 0.5)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_noisy_step_1024",
+      "arguments": {
+        "order": 0.0
+      },
+      "expected": [
+        3.2806663750660803e-06
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 7.3e-16 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.gmean(x)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_noisy_step_1024",
+      "arguments": {
+        "order": -1.0
+      },
+      "expected": [
+        1.1765184648220908e-08
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 2.9e-18 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, -1.0)"
+    },
+    {
       "feature": "skewness",
       "data": "noisy_spike_1024",
       "arguments": {
@@ -12806,6 +13106,66 @@
         "reason": "SciPy's value is 1.5e-16 from the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits"
       },
       "call": "scipy.stats.entropy(x, base=len(x))"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_noisy_spike_1024",
+      "arguments": {
+        "order": 3.0
+      },
+      "expected": [
+        1.1936665972593979e-06
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 6.8e-16 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, 3.0)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_noisy_spike_1024",
+      "arguments": {
+        "order": 0.5
+      },
+      "expected": [
+        9.863940832620671e-07
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 5.3e-16 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, 0.5)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_noisy_spike_1024",
+      "arguments": {
+        "order": 0.0
+      },
+      "expected": [
+        9.40317929536665e-07
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 5.4e-16 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.gmean(x)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_noisy_spike_1024",
+      "arguments": {
+        "order": -1.0
+      },
+      "expected": [
+        8.439261965431004e-07
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 5.8e-17 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, -1.0)"
     },
     {
       "feature": "skewness",
@@ -14941,6 +15301,66 @@
       "call": "scipy.stats.entropy(x, base=len(x))"
     },
     {
+      "feature": "power_mean",
+      "data": "powers_of_noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "order": 3.0
+      },
+      "expected": [
+        12500000080000.844
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 1.7e-15 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, 3.0)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "order": 0.5
+      },
+      "expected": [
+        381470845.5290176
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 4.4e-16 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, 0.5)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "order": 0.0
+      },
+      "expected": [
+        0.0006416444137227535
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 4.1e-16 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.gmean(x)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_noise_on_an_offset_of_1e7_1024",
+      "arguments": {
+        "order": -1.0
+      },
+      "expected": [
+        0.00011581023958654451
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 5.9e-17 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, -1.0)"
+    },
+    {
       "feature": "skewness",
       "data": "noisy_ramp_1024",
       "arguments": {
@@ -17074,6 +17494,66 @@
       "call": "scipy.stats.entropy(x, base=len(x))"
     },
     {
+      "feature": "power_mean",
+      "data": "powers_of_noisy_ramp_1024",
+      "arguments": {
+        "order": 3.0
+      },
+      "expected": [
+        0.1265386002487932
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 1.2e-17 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, 3.0)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_noisy_ramp_1024",
+      "arguments": {
+        "order": 0.5
+      },
+      "expected": [
+        0.0001336123135627458
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 1.6e-16 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, 0.5)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_noisy_ramp_1024",
+      "arguments": {
+        "order": 0.0
+      },
+      "expected": [
+        2.1284488838865615e-05
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 2.6e-16 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.gmean(x)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_noisy_ramp_1024",
+      "arguments": {
+        "order": -1.0
+      },
+      "expected": [
+        3.9667224974579e-06
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 3.5e-17 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, -1.0)"
+    },
+    {
       "feature": "skewness",
       "data": "noisy_envelope_1024",
       "arguments": {
@@ -19205,6 +19685,66 @@
         "reason": "SciPy's value is 2.6e-16 from the exact entropy of the stored powers, computed in rational arithmetic with logarithms to 60 digits"
       },
       "call": "scipy.stats.entropy(x, base=len(x))"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_noisy_envelope_1024",
+      "arguments": {
+        "order": 3.0
+      },
+      "expected": [
+        0.00752304865412416
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 1.8e-16 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, 3.0)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_noisy_envelope_1024",
+      "arguments": {
+        "order": 0.5
+      },
+      "expected": [
+        2.283009271737033e-06
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 1.2e-16 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, 0.5)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_noisy_envelope_1024",
+      "arguments": {
+        "order": 0.0
+      },
+      "expected": [
+        4.664438974003298e-08
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 1.7e-15 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.gmean(x)"
+    },
+    {
+      "feature": "power_mean",
+      "data": "powers_of_noisy_envelope_1024",
+      "arguments": {
+        "order": -1.0
+      },
+      "expected": [
+        1.1172622573935379e-08
+      ],
+      "tolerance": {
+        "relative": 1e-12,
+        "reason": "SciPy's value is 2.3e-17 from the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+      },
+      "call": "scipy.stats.pmean(x, -1.0)"
     },
     {
       "feature": "pearson_correlation",
