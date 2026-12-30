@@ -1110,9 +1110,19 @@ UTEST(scalar, mean_of_values_whose_sum_is_above_the_largest_double)
     double largest[] = {DBL_MAX, DBL_MAX};
     double several[] = {1.0e308, 1.5e308, 0.5e308};
     double of_both_signs[] = {DBL_MAX, DBL_MAX, -DBL_MAX, -DBL_MAX};
+    double three_largest[] = {DBL_MAX, DBL_MAX, DBL_MAX};
+    /* A third of the spacing of the doubles above 2 to the 1023 is two
+     * thirds of the spacing below it */
+    double one_above[] = {ldexp(1.0, 1023), ldexp(1.0, 1023), ldexp(1.0, 1023) + ldexp(1.0, 971)};
 
     ASSERT_EQ(xtract_mean(NULL, largest, 2, NULL, &result), XTRACT_SUCCESS);
     ASSERT_EQ(result, DBL_MAX);
+
+    ASSERT_EQ(xtract_mean(NULL, three_largest, 3, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, DBL_MAX);
+
+    ASSERT_EQ(xtract_mean(NULL, one_above, 3, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, ldexp(1.0, 1023));
 
     ASSERT_EQ(xtract_mean(NULL, several, 3, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 1.0e308, 4.0 * DBL_EPSILON);
@@ -1127,6 +1137,10 @@ UTEST(scalar, mean_of_an_infinite_value_is_infinite_and_of_a_nan_is_nan)
     double data[] = {1.0, INFINITY, 2.0};
     ASSERT_EQ(xtract_mean(NULL, data, 3, NULL, &result), XTRACT_SUCCESS);
     ASSERT_TRUE(isinf(result) && result > 0.0);
+
+    data[1] = -INFINITY;
+    ASSERT_EQ(xtract_mean(NULL, data, 3, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_TRUE(isinf(result) && result < 0.0);
 
     data[1] = NAN;
     ASSERT_EQ(xtract_mean(NULL, data, 3, NULL, &result), XTRACT_SUCCESS);
@@ -1894,10 +1908,18 @@ UTEST(scalar, flatness_of_coefficients_whose_sum_is_above_the_largest_double)
     double result = -1.0;
     double equal[] = {1.0e308, 1.0e308, 1.0e308};
     double unequal[] = {DBL_MAX, 0.25 * DBL_MAX};
+    double largest[] = {DBL_MAX, DBL_MAX, DBL_MAX};
+    double with_a_nan[] = {1.0e308, NAN, 1.0e308};
 
     ASSERT_EQ(xtract_flatness(NULL, equal, 3, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 1.0, 1000.0 * DBL_EPSILON);
     ASSERT_TRUE(result <= 1.0);
+
+    ASSERT_EQ(xtract_flatness(NULL, largest, 3, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 1.0, 1000.0 * DBL_EPSILON);
+
+    ASSERT_EQ(xtract_flatness(NULL, with_a_nan, 3, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 1.0, 1000.0 * DBL_EPSILON);
 
     ASSERT_EQ(xtract_flatness(NULL, unequal, 2, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 0.8, 1000.0 * DBL_EPSILON);
