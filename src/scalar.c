@@ -30,6 +30,17 @@
 #include "xtract_sort_private.h"
 #include "xtract_stateful_private.h"
 
+static double mean_of_quotients(const double *series, const ptrdiff_t count)
+{
+    ptrdiff_t n;
+    double mean = 0.0;
+
+    for (n = 0; n < count; n++)
+        mean += series[n] / count;
+
+    return mean;
+}
+
 int xtract_mean(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
 #ifndef __APPLE__
@@ -52,6 +63,11 @@ int xtract_mean(xtract_context *ctx, const double *data, const ptrdiff_t N, cons
 
     *result = sum / N;
 #endif
+
+    /* The sum of the elements can be above the largest double when their
+     * mean is not */
+    if (!isfinite(*result))
+        *result = mean_of_quotients(data, N);
 
     return XTRACT_SUCCESS;
 }
@@ -658,7 +674,7 @@ int xtract_flatness(xtract_context *ctx, const double *data, const ptrdiff_t N, 
 {
     ptrdiff_t n, count;
     int has_empty = 0;
-    double log_sum, den;
+    double log_sum, den, mean;
 
     log_sum = 0.0;
     den = 0.0;
@@ -698,7 +714,11 @@ int xtract_flatness(xtract_context *ctx, const double *data, const ptrdiff_t N, 
         return XTRACT_SUCCESS;
     }
 
-    *result = exp(log_sum / (double)count) / (den / (double)count);
+    mean = den / (double)count;
+    if (!isfinite(mean))
+        mean = mean_of_quotients(data, N);
+
+    *result = exp(log_sum / (double)count) / mean;
 
     /* The ratio is at most 1 by the AM-GM inequality; rounding can push it
      * just above */
