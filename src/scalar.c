@@ -26,6 +26,7 @@
 #include "xtract_context_private.h"
 #include "xtract_macros_private.h"
 #include "xtract_mean_private.h"
+#include "xtract_power_sum_private.h"
 #include "xtract_sort_private.h"
 #include "xtract_stateful_private.h"
 
@@ -912,6 +913,7 @@ int xtract_noisiness(xtract_context *ctx, const double *data, const ptrdiff_t N,
 
 int xtract_rms_amplitude(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
+    double unit, squares;
 #ifndef __APPLE__
     ptrdiff_t n;
     double sum = 0.0;
@@ -932,6 +934,12 @@ int xtract_rms_amplitude(xtract_context *ctx, const double *data, const ptrdiff_
 
     *result = sqrt(sum / (double)N);
 #endif
+
+    if (xtract_mean_power_holds(*result * *result))
+        return XTRACT_SUCCESS;
+
+    xtract_power_sum_over_largest(data, N, 0, 2.0, &unit, &squares);
+    *result = unit * sqrt(squares / (double)N);
 
     return XTRACT_SUCCESS;
 }

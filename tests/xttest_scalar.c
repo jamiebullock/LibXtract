@@ -11,6 +11,7 @@
 #include "xttest_approx.h"
 
 #include "xtract_mean_private.h"
+#include "xtract_power_sum_private.h"
 
 #include <float.h>
 #include <math.h>
@@ -1278,6 +1279,137 @@ UTEST(scalar, rms_of_silence)
     double data[] = {0.0, 0.0, 0.0, 0.0};
     xtract_rms_amplitude(NULL, data, 4, NULL, &result);
     CHECK_NEAR(result, 0.0, EPSILON);
+}
+
+UTEST(scalar, rms_of_ordinary_values_is_the_root_of_the_mean_of_their_squares)
+{
+    /* sqrt(27 / 3) is 3 exactly. Taken of the values over the largest, the
+     * squares are rounded and the result is the next double above 3 */
+    double result = 0.0;
+    double data[] = {1.0, -1.0, 5.0};
+    ASSERT_EQ(xtract_rms_amplitude(NULL, data, 3, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 3.0);
+}
+
+UTEST(scalar, rms_of_values_whose_squares_overflow)
+{
+    /* sqrt((1 + 49) / 2) = 5, at 2^600 */
+    double result = 0.0;
+    double data[] = {ldexp(1.0, 600), ldexp(-7.0, 600)};
+    ASSERT_EQ(xtract_rms_amplitude(NULL, data, 2, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, ldexp(5.0, 600), 4.0 * DBL_EPSILON);
+}
+
+UTEST(scalar, rms_of_values_whose_squares_underflow_to_zero)
+{
+    double result = 1.0;
+    double data[] = {ldexp(1.0, -600), ldexp(-7.0, -600)};
+    ASSERT_EQ(xtract_rms_amplitude(NULL, data, 2, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, ldexp(5.0, -600), 4.0 * DBL_EPSILON);
+}
+
+UTEST(scalar, rms_of_values_whose_squares_are_subnormal)
+{
+    /* The squares are near 2^-1040 and keep 34 of their 53 bits, so their
+     * sum is finite, above zero and wrong from the eleventh digit */
+    const double third = 1.0 / 3.0, fraction = 5.0 / 7.0;
+    double result = 1.0;
+    double data[] = {ldexp(third, -520), ldexp(-fraction, -520)};
+    ASSERT_EQ(xtract_rms_amplitude(NULL, data, 2, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, ldexp(sqrt((third * third + fraction * fraction) / 2.0), -520), 4.0 * DBL_EPSILON);
+}
+
+UTEST(scalar, rms_of_an_infinite_value_is_infinite_and_of_a_nan_is_nan)
+{
+    double result = 0.0;
+    double data[] = {1.0, INFINITY, 2.0};
+    ASSERT_EQ(xtract_rms_amplitude(NULL, data, 3, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_TRUE(isinf(result) && result > 0.0);
+
+    data[1] = NAN;
+    ASSERT_EQ(xtract_rms_amplitude(NULL, data, 3, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_TRUE(isnan(result));
+}
+
+UTEST(scalar, mean_power_holds_from_the_smallest_normal_double_over_epsilon)
+{
+    const double least = DBL_MIN / DBL_EPSILON;
+
+    ASSERT_TRUE(xtract_mean_power_holds(least));
+    ASSERT_TRUE(xtract_mean_power_holds(1.0));
+    ASSERT_TRUE(xtract_mean_power_holds(DBL_MAX));
+    ASSERT_FALSE(xtract_mean_power_holds(nextafter(least, 0.0)));
+    ASSERT_FALSE(xtract_mean_power_holds(0.0));
+    ASSERT_FALSE(xtract_mean_power_holds(INFINITY));
+    ASSERT_FALSE(xtract_mean_power_holds(NAN));
+}
+
+UTEST(scalar, power_sum_of_ordinary_values_is_the_sum_of_the_powers)
+{
+    double unit = 0.0, sum = 0.0;
+    double series[] = {3.0, -4.0, 0.0, -1.0};
+
+    ASSERT_EQ(xtract_power_sum(series, 4, 0, 2.0, &unit, &sum), 4);
+    ASSERT_EQ(unit, 1.0);
+    ASSERT_EQ(sum, 26.0);
+
+    ASSERT_EQ(xtract_power_sum(series, 4, 1, 2.0, &unit, &sum), 1);
+    ASSERT_EQ(unit, 1.0);
+    ASSERT_EQ(sum, 9.0);
+
+    ASSERT_EQ(xtract_power_sum(series, 4, -1, 3.0, &unit, &sum), 2);
+    ASSERT_EQ(unit, 1.0);
+    ASSERT_EQ(sum, 65.0);
+}
+
+UTEST(scalar, power_sum_of_large_values_is_over_the_largest_selected)
+{
+    double unit = 0.0, sum = 0.0;
+    double series[] = {ldexp(2.0, 600), ldexp(-4.0, 600), ldexp(1.0, 600)};
+
+    ASSERT_EQ(xtract_power_sum(series, 3, 0, 2.0, &unit, &sum), 3);
+    ASSERT_EQ(unit, ldexp(4.0, 600));
+    ASSERT_EQ(sum, 0.25 + 1.0 + 0.0625);
+
+    ASSERT_EQ(xtract_power_sum(series, 3, 1, 2.0, &unit, &sum), 2);
+    ASSERT_EQ(unit, ldexp(2.0, 600));
+    ASSERT_EQ(sum, 1.0 + 0.25);
+
+    ASSERT_EQ(xtract_power_sum(series, 3, -1, 2.0, &unit, &sum), 1);
+    ASSERT_EQ(unit, ldexp(4.0, 600));
+    ASSERT_EQ(sum, 1.0);
+}
+
+UTEST(scalar, power_sum_is_judged_by_the_mean_of_the_powers)
+{
+    /* Two squares of 2^-972 have a sum of 2^-971 and a mean of 2^-972, below
+     * DBL_MIN / DBL_EPSILON, which is 2^-970; twice the sum is not below it */
+    double unit = 0.0, sum = 0.0;
+    double series[] = {ldexp(1.0, -486), ldexp(-1.0, -486)};
+
+    ASSERT_EQ(xtract_power_sum(series, 2, 0, 2.0, &unit, &sum), 2);
+    ASSERT_EQ(unit, ldexp(1.0, -486));
+    ASSERT_EQ(sum, 2.0);
+}
+
+UTEST(scalar, power_sum_with_nothing_selected_is_zero_of_no_elements)
+{
+    double unit = 0.0, sum = 1.0;
+    double series[] = {-1.0, 0.0, -2.0};
+
+    ASSERT_EQ(xtract_power_sum(series, 3, 1, 2.0, &unit, &sum), 0);
+    ASSERT_EQ(unit, 1.0);
+    ASSERT_EQ(sum, 0.0);
+}
+
+UTEST(scalar, power_sum_of_zeros_has_a_unit_of_one)
+{
+    double unit = 0.0, sum = 1.0;
+    double series[] = {0.0, -0.0, 0.0};
+
+    ASSERT_EQ(xtract_power_sum(series, 3, 0, 2.0, &unit, &sum), 3);
+    ASSERT_EQ(unit, 1.0);
+    ASSERT_EQ(sum, 0.0);
 }
 
 UTEST(scalar, zcr_of_alternating_signal)

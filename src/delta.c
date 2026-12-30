@@ -11,24 +11,7 @@
 #include "xtract/libxtract.h"
 #include "xtract_context_private.h"
 #include "xtract_macros_private.h"
-
-/* Direct multiplication for the common small integer orders, avoiding pow()'s
- * exp(order * log(base)) dispatch in the inner loop. base is non-negative. */
-static double xtract_pow_order(const double base, const double order)
-{
-    if (order == 2.0)
-        return base * base;
-    if (order == 1.0)
-        return base;
-    if (order == 3.0)
-        return base * base * base;
-    if (order == 4.0)
-    {
-        const double b2 = base * base;
-        return b2 * b2;
-    }
-    return pow(base, order);
-}
+#include "xtract_power_sum_private.h"
 
 int xtract_flux(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
@@ -60,11 +43,9 @@ int xtract_flux(xtract_context *ctx, const double *data, const ptrdiff_t N, cons
 
 int xtract_lnorm(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
-    ptrdiff_t n,
-        type,
-        k = 0;
-
-    double order, filter;
+    ptrdiff_t selected;
+    int sign;
+    double order, filter, unit, sum;
 
     if (N < 1 || argv == NULL)
     {
@@ -81,57 +62,31 @@ int xtract_lnorm(xtract_context *ctx, const double *data, const ptrdiff_t N, con
         return XTRACT_ARGUMENT_ERROR;
     }
 
-    type = (int)filter;
     order = order > 0 ? order : 2.0;
+    if (filter == XTRACT_POSITIVE_SLOPE)
+        sign = 1;
+    else if (filter == XTRACT_NEGATIVE_SLOPE)
+        sign = -1;
+    else
+        sign = 0;
 
-    *result = 0.0;
-
-    switch (type)
-    {
-    case XTRACT_POSITIVE_SLOPE:
-        for (n = 0; n < N; n++)
-        {
-            if (data[n] > 0)
-            {
-                *result += xtract_pow_order(data[n], order);
-                ++k;
-            }
-        }
-        break;
-    case XTRACT_NEGATIVE_SLOPE:
-        for (n = 0; n < N; n++)
-        {
-            if (data[n] < 0)
-            {
-                *result += xtract_pow_order(-data[n], order);
-                ++k;
-            }
-        }
-        break;
-    default:
-        for (n = 0; n < N; n++)
-        {
-            *result += xtract_pow_order(fabs(data[n]), order);
-            ++k;
-        }
-        break;
-    }
+    selected = xtract_power_sum(data, N, sign, order, &unit, &sum);
 
     /* integer-order roots without pow(): sqrt for 2, cbrt for 3, sqrt(sqrt)
      * for 4; order 1 needs no root (the sum is already the 1-norm) */
     if (order == 2.0)
-        *result = sqrt(*result);
+        sum = sqrt(sum);
     else if (order == 3.0)
-        *result = cbrt(*result);
+        sum = cbrt(sum);
     else if (order == 4.0)
-        *result = sqrt(sqrt(*result));
+        sum = sqrt(sqrt(sum));
     else if (order != 1.0)
-        *result = pow(*result, 1.0 / order);
+        sum = pow(sum, 1.0 / order);
 
-    if (k == 0)
-    {
+    *result = unit * sum;
+
+    if (selected == 0)
         return XTRACT_NO_RESULT;
-    }
 
     return XTRACT_SUCCESS;
 }
