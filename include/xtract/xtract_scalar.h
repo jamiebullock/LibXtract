@@ -193,7 +193,7 @@ extern "C"
      * \param *data: a pointer to the first element in an array of doubles of which the first half holds the amplitudes of the partials of a sound in order of frequency, each at least 0, and the second half the respective frequencies (e.g. *result from xtract_peak_spectrum(), xtract_harmonic_spectrum() or xtract_magnitude_spectrum()). An element whose frequency is below 0 is empty and is passed over, and the neighbours of a partial are the partials before and after it. An amplitude that is less than DBL_EPSILON times the largest counts as DBL_EPSILON times the largest. A partial left out of *data, such as one below the peak threshold of xtract_peak_spectrum(), leaves its two neighbours next to one another
      * \param N: the size of the array pointed to by *data, at least 6 and even
      * \param *argv: a pointer to NULL
-     * \param *result: the smoothness of the partials in decibels, or 0 with no result when there are fewer than three partials or the largest amplitude is 0 or less. It is 0 when the levels lie on a straight line, and the more jagged the levels the higher it is. It grows with the number of partials, so two results compare only for the same number
+     * \param *result: the smoothness of the partials in decibels, or 0 with no result when there are fewer than three partials or the largest amplitude is 0. It is 0 when the levels lie on a straight line, and the more jagged the levels the higher it is. It grows with the number of partials, so two results compare only for the same number
      */
     int xtract_smoothness(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
