@@ -6978,6 +6978,7 @@ UTEST(quantise, equal_bounds_split_the_values_at_the_bound)
     double argv[] = {2.0, 2.0, 4.0};
     double result[4];
 
+    ASSERT_TRUE(xtract_arguments_are_accepted(XTRACT_QUANTISE, argv));
     ASSERT_EQ(xtract_quantise(NULL, data, 4, argv, result), XTRACT_SUCCESS);
     ASSERT_EQ(result[0], 0.0);
     ASSERT_EQ(result[1], 0.0);

@@ -701,7 +701,7 @@ static const xtract_source_t sources_skewness[] = {
     {XTRACT_SOURCE_FORMULATION, 2, authors_skewness_1, 1998, "Comparing measures of sample skewness and kurtosis", "Journal of the Royal Statistical Society: Series D (The Statistician) 47(1)", "section 2, page 184, b1", "doi:10.1111/1467-9884.00122"},
 };
 static const xtract_argument_descriptor_t arguments_skewness[] = {
-    {.name = "standard_deviation", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_standard_deviation, .subject = XTRACT_SUBJECT_INPUT},
+    {.name = "standard_deviation", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_standard_deviation, .subject = XTRACT_SUBJECT_INPUT},
 };
 
 static const char *const authors_kurtosis_0[] = {"Thiele"};
@@ -711,7 +711,7 @@ static const xtract_source_t sources_kurtosis[] = {
     {XTRACT_SOURCE_FORMULATION, 2, authors_kurtosis_1, 1998, "Comparing measures of sample skewness and kurtosis", "Journal of the Royal Statistical Society: Series D (The Statistician) 47(1)", "section 2, page 185, b2", "doi:10.1111/1467-9884.00122"},
 };
 static const xtract_argument_descriptor_t arguments_kurtosis[] = {
-    {.name = "standard_deviation", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_standard_deviation, .subject = XTRACT_SUBJECT_INPUT},
+    {.name = "standard_deviation", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_standard_deviation, .subject = XTRACT_SUBJECT_INPUT},
 };
 
 static const char *const authors_spectral_variance_0[] = {"Gabor"};
@@ -739,7 +739,7 @@ static const xtract_source_t sources_spectral_skewness[] = {
     {XTRACT_SOURCE_FORMULATION, 4, authors_spectral_skewness_2, 1988, "Statistical analysis of word-initial voiceless obstruents: preliminary data", "Journal of the Acoustical Society of America 84(1)", "page 118", NULL},
 };
 static const xtract_argument_descriptor_t arguments_spectral_skewness[] = {
-    {.name = "standard_deviation", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_standard_deviation, .subject = XTRACT_SUBJECT_INPUT},
+    {.name = "standard_deviation", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_standard_deviation, .subject = XTRACT_SUBJECT_INPUT},
 };
 
 static const char *const authors_spectral_kurtosis_0[] = {"Kalman", "Johnston", "Zuech", "Kassam", "Poots"};
@@ -749,7 +749,7 @@ static const xtract_source_t sources_spectral_kurtosis[] = {
     {XTRACT_SOURCE_FORMULATION, 4, authors_spectral_kurtosis_1, 1988, "Statistical analysis of word-initial voiceless obstruents: preliminary data", "Journal of the Acoustical Society of America 84(1)", "page 118", NULL},
 };
 static const xtract_argument_descriptor_t arguments_spectral_kurtosis[] = {
-    {.name = "standard_deviation", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_standard_deviation, .subject = XTRACT_SUBJECT_INPUT},
+    {.name = "standard_deviation", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_HERTZ, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_spectral_standard_deviation, .subject = XTRACT_SUBJECT_INPUT},
 };
 
 static const char *const authors_spectral_centroid_0[] = {"Gabor"};
@@ -834,7 +834,7 @@ static const xtract_source_t sources_tonality[] = {
     {XTRACT_SOURCE_ORIGIN, 1, authors_tonality_0, 1988, "Transform coding of audio signals using perceptual noise criteria", "IEEE Journal on Selected Areas in Communications 6(2)", "page 318", "doi:10.1109/49.608"},
 };
 static const xtract_argument_descriptor_t arguments_tonality[] = {
-    {.name = "flatness_db", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_DECIBELS, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_flatness_db},
+    {.name = "flatness_db", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_DECIBELS, .min = XTRACT_UNBOUNDED_MIN, .max = 0, .accepts = &quantity_flatness_db},
 };
 
 static const char *const authors_crest_0[] = {"Herre", "Allamanche", "Hellmuth"};
@@ -3431,7 +3431,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .data = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_ANY, XTRACT_UNBOUNDED_MIN, XTRACT_UNBOUNDED_MAX, XTRACT_NO_FREQUENCIES, 0, NULL, 1, "N >= 1"},
         .argc = 3,
         .argv = arguments_quantise,
-        .relation = NULL,
+        .relation = "upper >= lower",
         .is_scalar = XTRACT_FALSE,
         .is_delta = XTRACT_FALSE,
         .result = {.vector = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_NONE, "N"}},
@@ -4085,6 +4085,8 @@ int xtract_arguments_are_accepted(const int feature, const void *argv)
         return argv != NULL && (((const double *)argv)[0] > 0.0 && (((const double *)argv)[2] == 0.0 || ((const double *)argv)[2] > ((const double *)argv)[1])) != 0;
     case XTRACT_COVARIANCE_MATRIX:
         return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 1, XTRACT_MAX_LENGTH) && ((long long)((const ptrdiff_t *)argv)[0] <= XTRACT_MAX_SIDE) != 0;
+    case XTRACT_QUANTISE:
+        return argv != NULL && (((const double *)argv)[1] >= ((const double *)argv)[0]) != 0;
     case XTRACT_COOCCURRENCE_MATRIX:
         return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[1], 1, XTRACT_MAX_LENGTH) && ((long long)((const ptrdiff_t *)argv)[1] <= XTRACT_MAX_SIDE) != 0;
     case XTRACT_MAGNITUDE_SPECTRUM:

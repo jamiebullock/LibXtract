@@ -182,7 +182,7 @@
       "input": {"format": "arbitrary_series", "unit": "any"},
       "argument_type": "float",
       "arguments": [
-        {"name": "standard_deviation", "kind": "result", "accepts": "standard_deviation", "of": "input", "unit": "any"}
+        {"name": "standard_deviation", "kind": "result", "accepts": "standard_deviation", "of": "input", "unit": "any", "min": 0}
       ],
       "invariance": {"offset": "unchanged", "sign": "negated", "order": "unchanged", "reversal": "unchanged"},
       "result": {"kind": "scalar", "unit": "none"}
@@ -197,7 +197,7 @@
       "input": {"format": "arbitrary_series", "unit": "any"},
       "argument_type": "float",
       "arguments": [
-        {"name": "standard_deviation", "kind": "result", "accepts": "standard_deviation", "of": "input", "unit": "any"}
+        {"name": "standard_deviation", "kind": "result", "accepts": "standard_deviation", "of": "input", "unit": "any", "min": 0}
       ],
       "invariance": {"offset": "unchanged", "sign": "unchanged", "order": "unchanged", "reversal": "unchanged"},
       "result": {"kind": "scalar", "unit": "none"}
@@ -238,7 +238,7 @@
       "input": {"format": "spectral", "unit": "any", "min": 0, "accepts": ["magnitude_spectrum", "power_spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [
-        {"name": "standard_deviation", "kind": "result", "accepts": "spectral_standard_deviation", "of": "input", "unit": "hertz"}
+        {"name": "standard_deviation", "kind": "result", "accepts": "spectral_standard_deviation", "of": "input", "unit": "hertz", "min": 0}
       ],
       "invariance": {"order": "unchanged"},
       "result": {"kind": "scalar", "unit": "none"}
@@ -253,7 +253,7 @@
       "input": {"format": "spectral", "unit": "any", "min": 0, "accepts": ["magnitude_spectrum", "power_spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [
-        {"name": "standard_deviation", "kind": "result", "accepts": "spectral_standard_deviation", "of": "input", "unit": "hertz"}
+        {"name": "standard_deviation", "kind": "result", "accepts": "spectral_standard_deviation", "of": "input", "unit": "hertz", "min": 0}
       ],
       "invariance": {"order": "unchanged"},
       "result": {"kind": "scalar", "unit": "none", "min": -2}
@@ -414,7 +414,7 @@
       "input": {"format": "no_data", "unit": "any"},
       "argument_type": "float",
       "arguments": [
-        {"name": "flatness_db", "kind": "result", "accepts": "flatness_db", "unit": "decibels"}
+        {"name": "flatness_db", "kind": "result", "accepts": "flatness_db", "unit": "decibels", "max": 0}
       ],
       "result": {"kind": "scalar", "unit": "none", "min": 0, "max": 1}
     },
@@ -1624,6 +1624,7 @@
         {"name": "upper", "kind": "result", "accepts": "highest_value", "of": "input", "unit": "any"},
         {"name": "levels", "kind": "setting", "unit": "none", "min": 1, "max": 2147483647, "default": 256, "whole": true, "sets": "levels"}
       ],
+      "relation": "upper >= lower",
       "invariance": {"offset": "unchanged", "order": "reordered", "reversal": "reversed"},
       "result": {"kind": "vector", "format": "arbitrary_series", "unit": "none", "length": "N"}
     },
