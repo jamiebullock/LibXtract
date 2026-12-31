@@ -712,19 +712,35 @@ UTEST(itakura_saito_divergence, is_asymmetric)
     CHECK_REL(b, 0.25 + log(4.0) - 1.0, EPSILON);
 }
 
-UTEST(itakura_saito_divergence, a_non_positive_element_in_either_frame_has_no_result)
+UTEST(itakura_saito_divergence, an_element_of_zero_in_either_frame_has_no_result)
 {
     double zero_current[] = {0.0, 1.0, 1.0, 1.0};
     double zero_previous[] = {1.0, 1.0, 1.0, 0.0};
-    double negative[] = {1.0, 1.0, -1.0, 1.0};
     double result = -1.0;
     ASSERT_EQ(xtract_itakura_saito_divergence(NULL, zero_current, 4, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
     result = -1.0;
     ASSERT_EQ(xtract_itakura_saito_divergence(NULL, zero_previous, 4, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
+}
+
+UTEST(itakura_saito_divergence, an_element_below_zero_in_either_frame_is_an_argument_error_wherever_an_element_of_zero_is)
+{
+    double negative_current[] = {1.0, -1.0e-300, 1.0, 1.0};
+    double negative_previous[] = {1.0, 1.0, 1.0, -1.0e-300};
+    double after_a_zero[] = {0.0, 1.0, 1.0, -1.0};
+    double before_a_zero[] = {-1.0, 1.0, 1.0, 0.0};
+    double result = -1.0;
+    ASSERT_EQ(xtract_itakura_saito_divergence(NULL, negative_current, 4, NULL, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
     result = -1.0;
-    ASSERT_EQ(xtract_itakura_saito_divergence(NULL, negative, 4, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_itakura_saito_divergence(NULL, negative_previous, 4, NULL, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+    result = -1.0;
+    ASSERT_EQ(xtract_itakura_saito_divergence(NULL, after_a_zero, 4, NULL, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+    result = -1.0;
+    ASSERT_EQ(xtract_itakura_saito_divergence(NULL, before_a_zero, 4, NULL, &result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result, 0.0);
 }
 

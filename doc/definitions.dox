@@ -1117,7 +1117,7 @@ Validation level 3, certified.
 
 xtract_itakura_saito_divergence()
 
-\f[ D = \sum_k \left( \frac{P_n(k)}{P_{n-1}(k)} - \ln \frac{P_n(k)}{P_{n-1}(k)} - 1 \right); \text{ no result when some } P_n(k) \le 0 \text{ or } P_{n-1}(k) \le 0 \f]
+\f[ D = \sum_k \left( \frac{P_n(k)}{P_{n-1}(k)} - \ln \frac{P_n(k)}{P_{n-1}(k)} - 1 \right); \text{ no result when some } P_n(k) = 0 \text{ or } P_{n-1}(k) = 0; \text{ an argument error when some } P_n(k) < 0 \text{ or } P_{n-1}(k) < 0 \f]
 
 Sources:
 - Origin: Itakura and Saito (1968). "Analysis synthesis telephony based on the maximum likelihood method". Proceedings of the 6th International Congress on Acoustics, Tokyo, as cited in Gray, Buzo, Gray and Matsuyama (1980), "Distortion measures for speech processing", IEEE Transactions on Acoustics, Speech, and Signal Processing 28(4), equation 15
@@ -1311,7 +1311,7 @@ Validation level 3, certified.
 
 xtract_cooccurrence_matrix()
 
-\f[ P_{ij} = \frac{\#\{(y,x) : g_{y,x} = i, \, g_{y+\Delta r, x+\Delta c} = j\} + s \, \#\{(y,x) : g_{y,x} = j, \, g_{y+\Delta r, x+\Delta c} = i\}}{(1 + s)(W - |\Delta c|)(H - |\Delta r|)}, \quad s \in \{0, 1\}, \; i, j = 0, \dots, L-1; \text{ no result when } |\Delta c| \ge W \text{ or } |\Delta r| \ge H \f]
+\f[ P_{ij} = \frac{\#\{(y,x) : g_{y,x} = i, \, g_{y+\Delta r, x+\Delta c} = j\} + s \, \#\{(y,x) : g_{y,x} = j, \, g_{y+\Delta r, x+\Delta c} = i\}}{(1 + s)(W - |\Delta c|)(H - |\Delta r|)}, \quad s \in \{0, 1\}, \; i, j = 0, \dots, L-1; \text{ no result when } |\Delta c| \ge W \text{ or } |\Delta r| \ge H; \text{ an argument error when some } g_{y,x} \text{ is not a whole number in } [0, L) \f]
 
 Sources:
 - Origin: Rosenfeld, Huang and Schneider (1969). "An application of cluster detection to text and picture processing". IEEE Transactions on Information Theory 15(6), section III-E, page 679. <a href="https://doi.org/10.1109/TIT.1969.1054378">doi:10.1109/TIT.1969.1054378</a>
@@ -1323,7 +1323,7 @@ Validation level 3, certified.
 
 xtract_cooccurrence_contrast()
 
-\f[ \sum_{i,j} (i - j)^2 p_{ij}, \quad p_{ij} = \frac{P_{ij}}{\sum_{k,l} P_{kl}}; \text{ no result when } \sum_{k,l} P_{kl} \le 0 \f]
+\f[ \sum_{i,j} (i - j)^2 p_{ij}, \quad p_{ij} = \frac{P_{ij}}{\sum_{k,l} P_{kl}}; \text{ no result when } \sum_{k,l} P_{kl} \le 0; \text{ an argument error when some } P_{kl} < 0 \f]
 
 Sources:
 - Origin: Haralick (1971). "On a texture-context feature extraction algorithm for remotely sensed imagery". 1971 IEEE Conference on Decision and Control, page 652, the angular second moment difference. <a href="https://doi.org/10.1109/CDC.1971.271084">doi:10.1109/CDC.1971.271084</a>
@@ -1334,7 +1334,7 @@ Validation level 3, certified.
 
 xtract_cooccurrence_correlation()
 
-\f[ \frac{\sum_{i,j} (i - \mu_i)(j - \mu_j) p_{ij}}{\sigma_i \sigma_j}, \quad \mu_i = \sum_{i,j} i \, p_{ij}, \; \sigma_i^2 = \sum_{i,j} (i - \mu_i)^2 p_{ij}, \text{ and likewise for } j, \quad p_{ij} = \frac{P_{ij}}{\sum_{k,l} P_{kl}}; \text{ no result when } \sum_{k,l} P_{kl} \le 0, \; \sigma_i^2 \le 0 \text{ or } \sigma_j^2 \le 0 \f]
+\f[ \frac{\sum_{i,j} (i - \mu_i)(j - \mu_j) p_{ij}}{\sigma_i \sigma_j}, \quad \mu_i = \sum_{i,j} i \, p_{ij}, \; \sigma_i^2 = \sum_{i,j} (i - \mu_i)^2 p_{ij}, \text{ and likewise for } j, \quad p_{ij} = \frac{P_{ij}}{\sum_{k,l} P_{kl}}; \text{ no result when } \sum_{k,l} P_{kl} \le 0, \; \sigma_i^2 \le 0 \text{ or } \sigma_j^2 \le 0; \text{ an argument error when some } P_{kl} < 0 \f]
 
 Sources:
 - Origin: Haralick (1971). "On a texture-context feature extraction algorithm for remotely sensed imagery". 1971 IEEE Conference on Decision and Control, page 652, the correlation between neighboring grey tones. <a href="https://doi.org/10.1109/CDC.1971.271084">doi:10.1109/CDC.1971.271084</a>
@@ -1345,7 +1345,7 @@ Validation level 3, certified.
 
 xtract_angular_second_moment()
 
-\f[ \sum_{i,j} p_{ij}^2, \quad p_{ij} = \frac{P_{ij}}{\sum_{k,l} P_{kl}}; \text{ no result when } \sum_{k,l} P_{kl} \le 0 \f]
+\f[ \sum_{i,j} p_{ij}^2, \quad p_{ij} = \frac{P_{ij}}{\sum_{k,l} P_{kl}}; \text{ no result when } \sum_{k,l} P_{kl} \le 0; \text{ an argument error when some } P_{kl} < 0 \f]
 
 Sources:
 - Origin: Haralick (1971). "On a texture-context feature extraction algorithm for remotely sensed imagery". 1971 IEEE Conference on Decision and Control, page 652, the angular second moment. <a href="https://doi.org/10.1109/CDC.1971.271084">doi:10.1109/CDC.1971.271084</a>
@@ -1356,7 +1356,7 @@ Validation level 3, certified.
 
 xtract_inverse_difference_moment()
 
-\f[ \sum_{i,j} \frac{p_{ij}}{1 + (i - j)^2}, \quad p_{ij} = \frac{P_{ij}}{\sum_{k,l} P_{kl}}; \text{ no result when } \sum_{k,l} P_{kl} \le 0 \f]
+\f[ \sum_{i,j} \frac{p_{ij}}{1 + (i - j)^2}, \quad p_{ij} = \frac{P_{ij}}{\sum_{k,l} P_{kl}}; \text{ no result when } \sum_{k,l} P_{kl} \le 0; \text{ an argument error when some } P_{kl} < 0 \f]
 
 Sources:
 - Origin: Haralick (1971). "On a texture-context feature extraction algorithm for remotely sensed imagery". 1971 IEEE Conference on Decision and Control, page 652, the angular second moment inverse difference. <a href="https://doi.org/10.1109/CDC.1971.271084">doi:10.1109/CDC.1971.271084</a>
@@ -1432,7 +1432,7 @@ Validation level 3, certified.
 
 xtract_log()
 
-\f[ y_k = \ln(1 + \lambda x_k) \f]
+\f[ y_k = \ln(1 + \lambda x_k); \text{ an argument error when some } x_k < 0 \f]
 
 Sources:
 - Origin: Delboeuf (1873). "Etude psychophysique. Recherches theoriques et experimentales sur la mesure des sensations et specialement des sensations de lumiere et de fatigue". Memoires couronnes et autres memoires publies par l'Academie royale de Belgique, collection in-8, volume 23, page 35, equation B. <a href="https://doi.org/10.3406/marb.1873.2218">doi:10.3406/marb.1873.2218</a>
@@ -1513,7 +1513,7 @@ Validation level 3, certified.
 
 xtract_power_mean()
 
-\f[ M_p = \left(\frac{1}{N} \sum_{n=0}^{N-1} x_n^p\right)^{1/p}, \quad x_n \ge 0, \quad p = \text{the order}; \quad M_0 = \left(\prod_{n=0}^{N-1} x_n\right)^{1/N}, \quad M_{\infty} = \max_n x_n, \quad M_{-\infty} = \min_n x_n; \quad M_p = 0 \text{ when } p \le 0 \text{ and some } x_n = 0; \text{ no result when some } x_n < 0 \f]
+\f[ M_p = \left(\frac{1}{N} \sum_{n=0}^{N-1} x_n^p\right)^{1/p}, \quad x_n \ge 0, \quad p = \text{the order}; \quad M_0 = \left(\prod_{n=0}^{N-1} x_n\right)^{1/N}, \quad M_{\infty} = \max_n x_n, \quad M_{-\infty} = \min_n x_n; \quad M_p = 0 \text{ when } p \le 0 \text{ and some } x_n = 0; \text{ an argument error when some } x_n < 0 \f]
 
 Sources:
 - Origin: Bienayme (1840). "Quelques proprietes des moyens arithmetiques de puissances de quantites positives". L'Institut 342, volume 8, pages 216-217, as cited in the translation of Pulskamp (2010), Xavier University

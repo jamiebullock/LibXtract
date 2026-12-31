@@ -562,7 +562,7 @@ UTEST(driver, every_feature_runs_with_nothing_but_its_descriptor_to_go_on)
     xtract_context_delete(ctx);
 }
 
-UTEST(driver, a_feature_has_no_result_for_data_with_an_element_outside_the_range_it_states)
+UTEST(driver, an_element_outside_the_range_a_feature_states_for_its_data_is_an_argument_error)
 {
     xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
     int feature, builder, stated = 0;
@@ -574,6 +574,7 @@ UTEST(driver, a_feature_has_no_result_for_data_with_an_element_outside_the_range
         const int has_min = d->data.min != XTRACT_UNBOUNDED_MIN, has_max = d->data.max != XTRACT_UNBOUNDED_MAX;
         xttest_call call;
         double inside;
+        int at_the_end;
 
         if (d->data.format == XTRACT_NO_DATA)
         {
@@ -591,20 +592,22 @@ UTEST(driver, a_feature_has_no_result_for_data_with_an_element_outside_the_range
         if (has_min)
         {
             call.data.values[1] = nextafter(d->data.min, -INFINITY);
-            ASSERT_EQ_MSG(xttest_call_run(&call, ctx), XTRACT_NO_RESULT, d->name);
+            ASSERT_EQ_MSG(xttest_call_run(&call, ctx), XTRACT_ARGUMENT_ERROR, d->name);
             call.data.values[1] = d->data.min;
-            ASSERT_EQ_MSG(xttest_call_run(&call, ctx), XTRACT_SUCCESS, d->name);
+            at_the_end = xttest_call_run(&call, ctx);
+            ASSERT_TRUE_MSG(at_the_end == XTRACT_SUCCESS || at_the_end == XTRACT_NO_RESULT, d->name);
         }
         if (has_max)
         {
             call.data.values[1] = nextafter(d->data.max, INFINITY);
-            ASSERT_EQ_MSG(xttest_call_run(&call, ctx), XTRACT_NO_RESULT, d->name);
+            ASSERT_EQ_MSG(xttest_call_run(&call, ctx), XTRACT_ARGUMENT_ERROR, d->name);
             call.data.values[1] = d->data.max;
-            ASSERT_EQ_MSG(xttest_call_run(&call, ctx), XTRACT_SUCCESS, d->name);
+            at_the_end = xttest_call_run(&call, ctx);
+            ASSERT_TRUE_MSG(at_the_end == XTRACT_SUCCESS || at_the_end == XTRACT_NO_RESULT, d->name);
         }
         call.data.values[1] = inside;
         xttest_call_free(&call);
     }
-    ASSERT_GT(stated, 0);
+    ASSERT_GE(stated, 9);
     xtract_context_delete(ctx);
 }

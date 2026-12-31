@@ -127,7 +127,7 @@ enumeration:
   (certified by a machine-checked proof).
 - `input` gives the `format` and the `unit` of the data, and `length`, the
   rule for N. `min` and `max` are the range of an element where the data has
-  one: the feature has no result for data with an element outside it.
+  one: an element outside it is an argument error.
   `accepts` lists the quantities the feature's definition is stated for, the
   one its sources use first, and is left out when only the caller has such
   data. The function takes any array of the layout, and the
