@@ -324,6 +324,18 @@ UTEST(vector, subbands_gives_the_highest_value_of_each_band)
     ASSERT_EQ(result[1], 1000.0);
 }
 
+UTEST(vector, subbands_has_no_result_and_zeroes_every_band_when_the_feature_has_none_for_one)
+{
+    double data[8] = {1.0, 100.0, 1.0, 40.0, NAN, NAN, NAN, NAN};
+    double result[3] = {-1.0, -1.0, -1.0};
+    ptrdiff_t argv[4] = {XTRACT_HIGHEST_VALUE, 2, XTRACT_LINEAR_SUBBANDS, 0};
+
+    ASSERT_EQ(xtract_subbands(NULL, data, 8, argv, result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result[0], 0.0);
+    ASSERT_EQ(result[1], 0.0);
+    ASSERT_EQ(result[2], -1.0);
+}
+
 UTEST(vector, subbands_whose_first_octave_band_passes_the_last_element_are_all_0)
 {
     const double data[8] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0};

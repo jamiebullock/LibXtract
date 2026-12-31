@@ -676,7 +676,7 @@ Validation level 3, certified.
 
 xtract_subbands()
 
-\f[ R_b = g\left(x_{u_b}, \dots, x_{u_b + w_b - 1}\right) \text{ when } u_b + w_b \le N, \text{ and } R_b = 0 \text{ otherwise}, \quad b = 0, \dots, B-1, \quad \text{linear: } w_b = \lfloor (N - s)/B \rfloor, \; u_b = s + b w_b, \quad \text{octave: } u_b = w_b = 2^b s, \quad g, B, s \text{ the feature, band count and start given in argv} \f]
+\f[ R_b = g\left(x_{u_b}, \dots, x_{u_b + w_b - 1}\right) \text{ when } u_b + w_b \le N, \text{ and } R_b = 0 \text{ otherwise}, \quad b = 0, \dots, B-1, \quad \text{linear: } w_b = \lfloor (N - s)/B \rfloor, \; u_b = s + b w_b, \quad \text{octave: } u_b = w_b = 2^b s, \quad g, B, s \text{ the feature, band count and start given in argv}; \text{ no result when } g \text{ has none for a band} \f]
 
 Defined by the library: this definition is the reference.
 
