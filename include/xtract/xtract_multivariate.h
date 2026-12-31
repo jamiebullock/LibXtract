@@ -114,7 +114,7 @@ extern "C"
      * \param *data: a pointer to the first element in an array of doubles comprising two series of equal length: the first series in the first N/2 elements, the second in the second N/2 elements
      * \param N: the total number of elements in the array pointed to by *data (twice the series length), even and at least 3 * L, so that each series holds two segments
      * \param *argv: a pointer to a ptrdiff_t: the segment length L, a power of two of at least 2
-     * \param *result: a pointer to an array of L/2 doubles: the coherence at the frequencies k * samplerate / L for k from 0 to L/2 - 1, the frequencies of the coefficients xtract_magnitude_spectrum() gives for the spectrum of L elements. Each segment has its mean removed, so the value at k = 0 comes from what the window spreads there from k = 1. A frequency at which either series has no power is 0, and when that is so at every frequency there is no result
+     * \param *result: a pointer to an array of L/2 doubles: the coherence at the frequencies k * samplerate / L for k from 0 to L/2 - 1, the frequencies of the coefficients xtract_magnitude_spectrum() gives for the spectrum of L elements. Each segment has its mean removed, so the value at k = 0 comes from what the window spreads there from k = 1. When either series has no power at some frequency there is no result and every element is 0
      */
     int xtract_coherence(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
