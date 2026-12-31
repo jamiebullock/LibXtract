@@ -29,6 +29,8 @@ set(FORMATS spectral spectral_magnitudes spectral_peaks spectral_peaks_magnitude
             arbitrary_series audio_samples filterbank_coeffs lpc_coeffs lpcc_coeffs bark_coeffs subframes no_data
             spectral_complex chroma_coeffs channels square_matrix grid central_moment_coeffs
             normalised_moment_coeffs single_value)
+set(FORMATS_WITH_FREQUENCIES spectral spectral_peaks spectral_harmonics)
+set(FREQUENCY_ORDERS not_descending ascending equal_steps)
 set(VALUE_TYPES float int)
 # The C type of the elements of argv for each type of value
 set(C_TYPE_float double)
@@ -141,6 +143,26 @@ function(format_enumerator out where key name)
     endif()
     string(TOUPPER "XTRACT_${name}" upper)
     set(${out} "${upper}" PARENT_SCOPE)
+endfunction()
+
+# Sets ${out} to the enumerator of the order the input requires of its
+# frequencies: the one 'frequencies' names, any order when a layout with
+# frequencies names none, and no frequencies for every other layout
+function(frequency_order out where input format)
+    string(JSON order ERROR_VARIABLE missing GET "${input}" frequencies)
+    if(NOT format IN_LIST FORMATS_WITH_FREQUENCIES)
+        if(NOT missing)
+            fail("${where}" "'input.frequencies' is given, and the format '${format}' has no frequencies")
+        endif()
+        set(${out} XTRACT_NO_FREQUENCIES PARENT_SCOPE)
+    elseif(missing)
+        set(${out} XTRACT_FREQUENCIES_IN_ANY_ORDER PARENT_SCOPE)
+    elseif(order IN_LIST FREQUENCY_ORDERS)
+        string(TOUPPER "XTRACT_FREQUENCIES_${order}" upper)
+        set(${out} "${upper}" PARENT_SCOPE)
+    else()
+        fail("${where}" "'input.frequencies' is '${order}', which is not an order of frequencies")
+    endif()
 endfunction()
 
 # Sets ${out} to the name of the C array that has the values in the JSON
@@ -963,7 +985,7 @@ foreach(i RANGE ${last})
     tag_flags(tag_flags "${where}" "${feature}")
 
     required(input "${where}" "${feature}" OBJECT input)
-    only_keys("${where}" "${input}" format unit min max accepts frames length)
+    only_keys("${where}" "${input}" format unit min max frequencies accepts frames length)
     required(input_format "${where}" "${input}" STRING format)
     set(input_format_name "${input_format}")
     required(input_unit "${where}" "${input}" STRING unit)
@@ -976,6 +998,7 @@ foreach(i RANGE ${last})
        AND (NOT input_minimum STREQUAL "XTRACT_UNBOUNDED_MIN" OR NOT input_maximum STREQUAL "XTRACT_UNBOUNDED_MAX"))
         fail("${where}" "its input has a range, and it takes no data")
     endif()
+    frequency_order(input_frequencies "${where}" "${input}" "${input_format_name}")
     optional_count(frames "${where}" "${input}" frames 1)
     if(NOT frames EQUAL 1 AND NOT frames EQUAL 2)
         fail("${where}" "'input.frames' is ${frames}, expected 1 or 2")
@@ -1217,7 +1240,7 @@ foreach(i RANGE ${last})
         "        .sources = ${sources_c},\n"
         "        .validation_level = ${validation_level},\n"
         "        .tags = ${tag_flags},\n"
-        "        .data = {${input_format}, ${input_unit}, ${input_minimum}, ${input_maximum}, ${accepted_count}, ${accepted}, ${frames}, \"${length_rule}\"},\n"
+        "        .data = {${input_format}, ${input_unit}, ${input_minimum}, ${input_maximum}, ${input_frequencies}, ${accepted_count}, ${accepted}, ${frames}, \"${length_rule}\"},\n"
         "        .argc = ${argc},\n"
         "        .argv = ${argv},\n"
         "        .relation = ${relation_c},\n"

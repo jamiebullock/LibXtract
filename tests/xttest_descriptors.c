@@ -1971,6 +1971,26 @@ UTEST(descriptors, five_features_take_two_successive_frames)
     }
 }
 
+UTEST(descriptors, four_features_require_an_order_of_their_frequencies)
+{
+    int f, ordered = 0;
+
+    ASSERT_EQ(xtract_descriptor(XTRACT_HPS)->data.frequencies, XTRACT_FREQUENCIES_EQUAL_STEPS);
+    ASSERT_EQ(xtract_descriptor(XTRACT_NOISINESS)->data.frequencies, XTRACT_FREQUENCIES_ASCENDING);
+    ASSERT_EQ(xtract_descriptor(XTRACT_HARMONIC_SPECTRUM)->data.frequencies, XTRACT_FREQUENCIES_ASCENDING);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_INHARMONICITY)->data.frequencies, XTRACT_FREQUENCIES_NOT_DESCENDING);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_CENTROID)->data.frequencies, XTRACT_FREQUENCIES_IN_ANY_ORDER);
+    ASSERT_EQ(xtract_descriptor(XTRACT_MEAN)->data.frequencies, XTRACT_NO_FREQUENCIES);
+
+    for (f = 0; f < XTRACT_FEATURES; f++)
+    {
+        const xtract_frequency_order_t order = xtract_descriptor(f)->data.frequencies;
+
+        ordered += order != XTRACT_NO_FREQUENCIES && order != XTRACT_FREQUENCIES_IN_ANY_ORDER;
+    }
+    ASSERT_EQ(ordered, 4);
+}
+
 UTEST(descriptors, only_the_levels_of_quantise_become_a_property_of_its_result)
 {
     int f, i;
