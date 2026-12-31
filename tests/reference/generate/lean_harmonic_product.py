@@ -38,7 +38,7 @@ power -52 of the largest: bin 1 is chosen, and the frequency of bin 1 is not
 moved. The fourth has 8 bins and two harmonics counted: bin 3 is chosen, the
 bins either side of it have one magnitude, and the vertex of the parabola is
 at the bin. The fifth has 7 bins, the fewest that give three harmonics two
-candidates, which a result needs. The sixth has 8 bins of which one is
+candidates, which the feature requires. The sixth has 8 bins of which one is
 DBL_MIN, the least double above 0 that is not subnormal, and the others are
 0: the largest magnitude is just above the 0 that gives no result.
 
@@ -113,7 +113,7 @@ RECORDS = [
     ("setting", LEVEL, 2, 3, 3),
     ("setting", SPECTRUM, 5, 13, 13),
     ("setting", SPECTRUM, 16, 13, 13),
-    ("threshold", TWO, 3, 2, 2),
+    ("count_least", TWO, 3, 2, 2),
     ("threshold", LEAST, 3, 1, 1),
 ]
 DEFAULT_HARMONICS = 3

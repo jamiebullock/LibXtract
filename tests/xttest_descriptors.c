@@ -1049,7 +1049,7 @@ UTEST(descriptors, appended_features_are_fully_described)
     ASSERT_EQ(xtract_descriptor(XTRACT_LOCAL_BINARY_PATTERNS)->sources[0].year, 1994);
     ASSERT_EQ(xtract_descriptor(XTRACT_LOCAL_BINARY_PATTERNS)->argc, 1);
     ASSERT_EQ(xtract_descriptor(XTRACT_LOCAL_BINARY_PATTERNS)->argv[0].type, XTRACT_INT);
-    CHECK_REL(xtract_descriptor(XTRACT_LOCAL_BINARY_PATTERNS)->argv[0].min, 1.0, EPSILON);
+    CHECK_REL(xtract_descriptor(XTRACT_LOCAL_BINARY_PATTERNS)->argv[0].min, 3.0, EPSILON);
     ASSERT_EQ(xtract_descriptor(XTRACT_LOCAL_BINARY_PATTERNS)->data.format, XTRACT_GRID);
     ASSERT_EQ(xtract_descriptor(XTRACT_LOCAL_BINARY_PATTERNS)->data.unit, XTRACT_UNIT_ANY);
     ASSERT_EQ(xtract_descriptor(XTRACT_LOCAL_BINARY_PATTERNS)->is_scalar, XTRACT_FALSE);
@@ -2150,7 +2150,7 @@ UTEST(descriptors, a_length_is_accepted_up_to_the_largest_length)
 UTEST(descriptors, a_setting_whose_square_is_the_result_length_is_accepted_while_the_square_is_a_length)
 {
     const ptrdiff_t largest = XTRACT_MAX_SIDE;
-    ptrdiff_t series, grid[5] = {1, 0, 1, 0, 0};
+    ptrdiff_t series, grid[5] = {2, 0, 1, 0, 0};
 
     series = largest;
     ASSERT_EQ(xtract_arguments_are_accepted(XTRACT_COVARIANCE_MATRIX, &series), 1);

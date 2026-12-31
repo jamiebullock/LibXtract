@@ -39,9 +39,8 @@ grids it stores and asserts that it has the sign of the exact one.
 
 A definition is the feature's only where the feature gives a result. Lean's
 division by zero is zero, so every share is zero here for a grid of fewer
-than three rows or three columns, where the library gives no result. The
-library refuses a width of zero and one that does not divide the count of the
-values.
+than three rows or three columns, which the library refuses, as it does a
+width that does not divide the count of the values.
 -/
 
 namespace XtractSpec

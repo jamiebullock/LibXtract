@@ -759,7 +759,7 @@ UTEST(cooccurrence_matrix, of_one_level_has_every_pair_in_its_one_cell)
     ASSERT_EQ(result, 1.0);
 }
 
-UTEST(cooccurrence_matrix, no_result_when_the_offset_leaves_no_pair)
+UTEST(cooccurrence_matrix, refuses_an_offset_that_leaves_no_pair_and_leaves_the_result)
 {
     ptrdiff_t argv[] = {3, 3, 3, 0, 0};
     double result[9];
@@ -772,19 +772,47 @@ UTEST(cooccurrence_matrix, no_result_when_the_offset_leaves_no_pair)
         argv[3] = offsets[k][1];
         for (i = 0; i < 9; i++)
             result[i] = -1.0;
-        ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, argv, result), XTRACT_NO_RESULT);
+        ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, argv, result), XTRACT_ARGUMENT_ERROR);
         for (i = 0; i < 9; i++)
-            ASSERT_EQ(result[i], 0.0);
+            ASSERT_EQ(result[i], -1.0);
     }
     argv[2] = XTRACT_MAX_LENGTH;
     argv[3] = -XTRACT_MAX_LENGTH;
-    ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, argv, result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, argv, result), XTRACT_ARGUMENT_ERROR);
     argv[2] = -XTRACT_MAX_LENGTH;
     argv[3] = XTRACT_MAX_LENGTH;
-    ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, argv, result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, argv, result), XTRACT_ARGUMENT_ERROR);
     argv[2] = 2;
     argv[3] = -1;
     ASSERT_EQ(xtract_cooccurrence_matrix(NULL, LEVELS_GRID, 6, argv, result), XTRACT_SUCCESS);
+}
+
+UTEST(cooccurrence_matrix, takes_exactly_the_offsets_that_leave_a_pair)
+{
+    const double grid[9] = {0.0};
+    ptrdiff_t argv[] = {0, 1, 0, 0, 0};
+    ptrdiff_t width, rows, column_offset, row_offset;
+    double result;
+
+    for (width = 1; width <= 3; width++)
+    {
+        for (rows = 1; rows <= 3; rows++)
+        {
+            for (column_offset = -width - 1; column_offset <= width + 1; column_offset++)
+            {
+                for (row_offset = -rows - 1; row_offset <= rows + 1; row_offset++)
+                {
+                    const int leaves_a_pair = column_offset > -width && column_offset < width && row_offset > -rows && row_offset < rows;
+
+                    argv[0] = width;
+                    argv[2] = column_offset;
+                    argv[3] = row_offset;
+                    ASSERT_EQ(xtract_length_is_accepted(XTRACT_COOCCURRENCE_MATRIX, width * rows, argv), leaves_a_pair);
+                    ASSERT_EQ(xtract_cooccurrence_matrix(NULL, grid, width * rows, argv, &result) == XTRACT_SUCCESS, leaves_a_pair);
+                }
+            }
+        }
+    }
 }
 
 UTEST(cooccurrence_matrix, rejects_an_element_that_is_not_a_level_and_leaves_the_result)
@@ -1432,7 +1460,7 @@ UTEST(local_binary_patterns, do_not_change_when_the_grid_is_turned_or_mirrored)
     ASSERT_TRUE(classes_seen >= 3);
 }
 
-UTEST(local_binary_patterns, no_result_when_no_element_has_a_neighbour_on_every_side)
+UTEST(local_binary_patterns, refuses_a_grid_with_no_element_that_has_a_neighbour_on_every_side_and_leaves_the_result)
 {
     double grid[12] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 1.0, 2.0, 3.0};
     double result[PATTERN_CLASSES];
@@ -1443,10 +1471,20 @@ UTEST(local_binary_patterns, no_result_when_no_element_has_a_neighbour_on_every_
     {
         for (k = 0; k < PATTERN_CLASSES; k++)
             result[k] = -1.0;
-        ASSERT_EQ(xtract_local_binary_patterns(NULL, grid, 12, &widths[i], result), XTRACT_NO_RESULT);
+        ASSERT_EQ(xtract_local_binary_patterns(NULL, grid, 12, &widths[i], result), XTRACT_ARGUMENT_ERROR);
         for (k = 0; k < PATTERN_CLASSES; k++)
-            ASSERT_EQ(result[k], 0.0);
+            ASSERT_EQ(result[k], -1.0);
     }
+}
+
+UTEST(local_binary_patterns, refuses_a_width_whose_three_rows_are_past_the_range_of_a_length)
+{
+    /* Three times this width is above LLONG_MAX */
+    const ptrdiff_t width = PTRDIFF_MAX / 2 + 1;
+    ptrdiff_t N;
+
+    for (N = 0; N <= 9; N++)
+        ASSERT_EQ(xtract_length_is_accepted(XTRACT_LOCAL_BINARY_PATTERNS, N, &width), 0);
 }
 
 UTEST(local_binary_patterns, rejects_a_width_that_does_not_divide_the_grid_into_rows)

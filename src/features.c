@@ -1443,7 +1443,7 @@ static const xtract_source_t sources_local_binary_patterns[] = {
     {XTRACT_SOURCE_FORMULATION, 3, authors_local_binary_patterns_1, 2000, "Gray scale and rotation invariant texture classification with local binary patterns", "European Conference on Computer Vision 2000, Lecture Notes in Computer Science 1842", "equations 6 and 9, pages 407 to 409", "doi:10.1007/3-540-45054-8_27"},
 };
 static const xtract_argument_descriptor_t arguments_local_binary_patterns[] = {
-    {.name = "width", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 1, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_WIDTH},
+    {.name = "width", .kind = XTRACT_ARGUMENT_PROPERTY, .type = XTRACT_INT, .unit = XTRACT_UNIT_NONE, .min = 3, .max = (double)XTRACT_MAX_LENGTH, .data_property = XTRACT_PROPERTY_WIDTH},
 };
 
 static const xtract_argument_descriptor_t arguments_last_n[] = {
@@ -2119,7 +2119,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .sources = sources_hps,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, 0, XTRACT_UNBOUNDED_MAX, XTRACT_FREQUENCIES_EQUAL_STEPS, 1, accepted_hps, 1, "N >= 4 && N % 2 == 0"},
+        .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, 0, XTRACT_UNBOUNDED_MAX, XTRACT_FREQUENCIES_EQUAL_STEPS, 1, accepted_hps, 1, "N % 2 == 0 && N > 4 * harmonics"},
         .argc = 1,
         .argv = arguments_hps,
         .relation = NULL,
@@ -3462,7 +3462,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .sources = sources_cooccurrence_matrix,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_GRID, XTRACT_UNIT_NONE, 0, XTRACT_UNBOUNDED_MAX, XTRACT_NO_FREQUENCIES, 1, accepted_cooccurrence_matrix, 1, "N >= 1 && width >= 1 && N % width == 0"},
+        .data = {XTRACT_GRID, XTRACT_UNIT_NONE, 0, XTRACT_UNBOUNDED_MAX, XTRACT_NO_FREQUENCIES, 1, accepted_cooccurrence_matrix, 1, "N >= 1 && width >= 1 && N % width == 0 && column_offset < width && column_offset + width > 0 && row_offset < (N - N % width) / width && row_offset + (N - N % width) / width > 0"},
         .argc = 5,
         .argv = arguments_cooccurrence_matrix,
         .relation = "levels <= XTRACT_MAX_SIDE",
@@ -3547,7 +3547,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .sources = sources_local_binary_patterns,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_GRID, XTRACT_UNIT_ANY, XTRACT_UNBOUNDED_MIN, XTRACT_UNBOUNDED_MAX, XTRACT_NO_FREQUENCIES, 0, NULL, 1, "N >= 1 && width >= 1 && N % width == 0"},
+        .data = {XTRACT_GRID, XTRACT_UNIT_ANY, XTRACT_UNBOUNDED_MIN, XTRACT_UNBOUNDED_MAX, XTRACT_NO_FREQUENCIES, 0, NULL, 1, "width >= 3 && N >= 3 * width && N % width == 0"},
         .argc = 1,
         .argv = arguments_local_binary_patterns,
         .relation = NULL,
@@ -3855,7 +3855,7 @@ int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *
     case XTRACT_NONZERO_COUNT:
         return (n >= 1LL) != 0;
     case XTRACT_HPS:
-        return (n >= 4LL && n % 2LL == 0LL) != 0;
+        return argv != NULL && xtract_rule_is_whole_in(((const double *)argv)[0], 2, 16) && (n % 2LL == 0LL && n > 4LL * (long long)((const double *)argv)[0]) != 0;
     case XTRACT_F0:
         return (n >= 1LL) != 0;
     case XTRACT_FAILSAFE_F0:
@@ -4013,7 +4013,7 @@ int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *
     case XTRACT_HISTOGRAM:
         return (n >= 1LL) != 0;
     case XTRACT_COOCCURRENCE_MATRIX:
-        return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 1, XTRACT_MAX_LENGTH) && (n >= 1LL && (long long)((const ptrdiff_t *)argv)[0] >= 1LL && n % (long long)((const ptrdiff_t *)argv)[0] == 0LL) != 0;
+        return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 1, XTRACT_MAX_LENGTH) && xtract_rule_is_in(((const ptrdiff_t *)argv)[2], -XTRACT_MAX_LENGTH, XTRACT_MAX_LENGTH) && xtract_rule_is_in(((const ptrdiff_t *)argv)[3], -XTRACT_MAX_LENGTH, XTRACT_MAX_LENGTH) && (n >= 1LL && (long long)((const ptrdiff_t *)argv)[0] >= 1LL && n % (long long)((const ptrdiff_t *)argv)[0] == 0LL && (long long)((const ptrdiff_t *)argv)[2] < (long long)((const ptrdiff_t *)argv)[0] && (long long)((const ptrdiff_t *)argv)[2] + (long long)((const ptrdiff_t *)argv)[0] > 0LL && (long long)((const ptrdiff_t *)argv)[3] < (n - n % (long long)((const ptrdiff_t *)argv)[0]) / (long long)((const ptrdiff_t *)argv)[0] && (long long)((const ptrdiff_t *)argv)[3] + (n - n % (long long)((const ptrdiff_t *)argv)[0]) / (long long)((const ptrdiff_t *)argv)[0] > 0LL) != 0;
     case XTRACT_COOCCURRENCE_CONTRAST:
         return (n >= 1LL && xtract_rule_is_square(n)) != 0;
     case XTRACT_COOCCURRENCE_CORRELATION:
@@ -4023,7 +4023,7 @@ int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *
     case XTRACT_INVERSE_DIFFERENCE_MOMENT:
         return (n >= 1LL && xtract_rule_is_square(n)) != 0;
     case XTRACT_LOCAL_BINARY_PATTERNS:
-        return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 1, XTRACT_MAX_LENGTH) && (n >= 1LL && (long long)((const ptrdiff_t *)argv)[0] >= 1LL && n % (long long)((const ptrdiff_t *)argv)[0] == 0LL) != 0;
+        return argv != NULL && xtract_rule_is_in(((const ptrdiff_t *)argv)[0], 3, XTRACT_MAX_LENGTH) && ((long long)((const ptrdiff_t *)argv)[0] >= 3LL && n >= 3LL * (long long)((const ptrdiff_t *)argv)[0] && n % (long long)((const ptrdiff_t *)argv)[0] == 0LL) != 0;
     case XTRACT_LAST_N:
         return argv != NULL && (n >= 1LL && n == xtract_rule_capacity(argv)) != 0;
     case XTRACT_MAGNITUDE_SPECTRUM:

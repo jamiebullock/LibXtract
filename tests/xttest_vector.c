@@ -2473,7 +2473,7 @@ UTEST(scalar, hps_does_not_consider_a_fundamental_whose_last_harmonic_is_past_th
     CHECK_REL(result, 100.0, 1e-9);
 }
 
-UTEST(scalar, hps_has_no_result_unless_two_fundamentals_have_their_harmonics_in_the_spectrum)
+UTEST(scalar, hps_refuses_a_spectrum_in_which_fewer_than_two_fundamentals_have_their_harmonics)
 {
     /* With three harmonics, 2 coefficients fit no bin with its harmonics.
      * 4 coefficients fit bin 1 alone, with its
@@ -2486,13 +2486,13 @@ UTEST(scalar, hps_has_no_result_unless_two_fundamentals_have_their_harmonics_in_
     double seven[14] = {0.0, 0.1, 1.0, 0.1, 0.8, 0.0, 0.5, 0.0, 100.0, 200.0, 300.0, 400.0, 500.0, 600.0};
     double result = 999.0;
 
-    ASSERT_EQ(xtract_hps(NULL, two, 4, &HPS_HARMONICS, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_hps(NULL, two, 4, &HPS_HARMONICS, &result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result, 0.0);
     result = 999.0;
-    ASSERT_EQ(xtract_hps(NULL, four, 8, &HPS_HARMONICS, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_hps(NULL, four, 8, &HPS_HARMONICS, &result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result, 0.0);
     result = 999.0;
-    ASSERT_EQ(xtract_hps(NULL, six, 12, &HPS_HARMONICS, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_hps(NULL, six, 12, &HPS_HARMONICS, &result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result, 0.0);
     ASSERT_EQ(xtract_hps(NULL, seven, 14, &HPS_HARMONICS, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 200.0, 1e-9);

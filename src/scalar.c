@@ -1440,6 +1440,15 @@ int xtract_hps(xtract_context *ctx, const double *data, const ptrdiff_t N, const
     }
     R = (ptrdiff_t)harmonics;
 
+    /* Candidates are the coefficients whose harmonic R, coefficient R * i,
+     * is still in range. One candidate leaves nothing to choose between: the
+     * answer would be its frequency whatever the spectrum held */
+    if (R * (first + 1) >= M)
+    {
+        *result = 0;
+        return XTRACT_ARGUMENT_ERROR;
+    }
+
     /* Harmonic indexing and interpolation both assume coefficient i is at
      * i * q. The comparisons are false for NaN, so a grid holding one is
      * rejected with the rest. */
@@ -1472,15 +1481,6 @@ int xtract_hps(xtract_context *ctx, const double *data, const ptrdiff_t N, const
     /* A magnitude below DBL_EPSILON of the largest is lost beside it */
     /* cppcheck-suppress invalidFunctionArg */
     log_lowest = log(largest) + log(DBL_EPSILON);
-
-    /* Candidates are the coefficients whose harmonic R, coefficient R * i,
-     * is still in range. One candidate leaves nothing to choose between: the
-     * answer would be its frequency whatever the spectrum held */
-    if (R * (first + 1) >= M)
-    {
-        *result = 0;
-        return XTRACT_NO_RESULT;
-    }
 
     peak_index = first;
     peak = hps_score(data, first, R, log_lowest);

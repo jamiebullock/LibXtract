@@ -30,8 +30,8 @@ library gives no result.
 
 `cooccurrenceMatrix` counts the values equal to each level, whatever the
 others are, and is zero where no value has its partner in the grid. The
-library gives no result there, and refuses a value that is not a whole
-number from zero to below the count of levels.
+library refuses an offset that leaves no pair, and a value that is not a
+whole number from zero to below the count of levels.
 
 The level of the data does not reach these features: `cooccurrence_matrix`
 takes a grid of levels and each statistic a co-occurrence matrix, neither in

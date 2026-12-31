@@ -120,7 +120,7 @@
       "arguments": {
         "width": 3
       },
-      "varies": "count_small",
+      "varies": "count_least",
       "expected": [
         0.0,
         0.0,

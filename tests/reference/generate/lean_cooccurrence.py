@@ -99,7 +99,7 @@ DEFAULTS = {"column_offset": 1, "row_offset": 0, "symmetric": 1}
 MATRICES = [
     ("nothing", LEVELS_GRID, {}),
     ("constant", ONE_LEVEL, {}),
-    ("count_small", LEAST_GRID, {}),
+    ("count_least", LEAST_GRID, {}),
     ("count_small", SMALL_GRID, {}),
     ("count_small", CYCLE_GRID, {}),
     ("count_large", LARGE_LEVELS_GRID, {}),

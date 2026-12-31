@@ -38,9 +38,9 @@ which `hps_of_bin` gives, and `hps_of_equal_neighbours` gives it where the
 bins either side of the fundamental bin have one counted magnitude.
 
 The definition is the feature's only where the feature gives a result. The
-library gives none when no magnitude is above zero, when fewer than two bins
-are candidates, or when the magnitude of the chosen bin is not above zero.
-It refuses a magnitude below zero, fewer than 2 or more than 16 harmonics,
+library gives none when no magnitude is above zero or when the magnitude of
+the chosen bin is not above zero. It refuses a magnitude below zero, fewer
+than 2 or more than 16 harmonics, a spectrum in which fewer than two bins are candidates,
 and frequencies that do not rise from zero in equal steps. The frequency here is the bin spacing,
 the second frequency less the first, times the place of the vertex, which is
 the frequency of a grid of exactly equal steps from zero. The library accepts
