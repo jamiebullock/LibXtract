@@ -5234,23 +5234,77 @@ UTEST(scalar, spectral_centroid_of_the_least_amplitude_at_an_infinite_frequency_
     ASSERT_TRUE(isinf(result) && result > 0.0);
 }
 
-UTEST(scalar, spectral_centroid_and_moments_of_a_spectrum_with_a_signalling_nan_are_nan)
+typedef int (*spectral_moment)(xtract_context *, const double *, const ptrdiff_t, const void *, double *);
+
+static const spectral_moment spectral_moments[4] = {xtract_spectral_centroid, xtract_spectral_variance,
+                                                    xtract_spectral_skewness, xtract_spectral_kurtosis};
+
+UTEST(scalar, spectral_centroid_and_moments_of_a_spectrum_with_a_coefficient_below_0_or_a_nan_are_an_argument_error)
 {
     const uint64_t signalling = UINT64_C(0x7FF4000000000000);
-    double data[4] = {1.0, 0.0, 100.0, 200.0};
+    double outside[3] = {-0x1p-1074, NAN, 0.0};
+    double deviation = 50.0;
+    int moment, i, at;
+
+    memcpy(&outside[2], &signalling, sizeof(signalling));
+
+    for (moment = 0; moment < 4; moment++)
+        for (i = 0; i < 3; i++)
+            for (at = 0; at < 3; at++)
+            {
+                double data[6] = {1.0, 2.0, 3.0, 100.0, 200.0, 300.0};
+                double result = 1.0;
+
+                data[at] = outside[i];
+                ASSERT_EQ(spectral_moments[moment](NULL, data, 6, &deviation, &result), XTRACT_ARGUMENT_ERROR);
+                ASSERT_EQ(result, 0.0);
+            }
+}
+
+UTEST(scalar, spectral_skewness_and_kurtosis_of_a_coefficient_below_0_are_an_argument_error_at_a_deviation_of_0)
+{
+    double data[4] = {1.0, -1.0, 100.0, 200.0};
+    double deviation = 0.0;
+    double result = 1.0;
+
+    ASSERT_EQ(xtract_spectral_skewness(NULL, data, 4, &deviation, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+    result = 1.0;
+    ASSERT_EQ(xtract_spectral_kurtosis(NULL, data, 4, &deviation, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+}
+
+UTEST(scalar, spectral_centroid_and_moments_take_a_coefficient_of_either_zero_and_an_empty_element)
+{
+    double data[6] = {0.0, -0.0, 2.0, XTRACT_EMPTY_FREQUENCY, 100.0, 200.0};
+    double deviation = 50.0;
+    double result = 1.0;
+
+    ASSERT_EQ(xtract_spectral_centroid(NULL, data, 6, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 200.0);
+    ASSERT_EQ(xtract_spectral_variance(NULL, data, 6, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
+    ASSERT_EQ(xtract_spectral_skewness(NULL, data, 6, &deviation, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
+    ASSERT_EQ(xtract_spectral_kurtosis(NULL, data, 6, &deviation, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, -3.0);
+}
+
+UTEST(scalar, spectral_centroid_and_moments_of_a_spectrum_with_a_nan_frequency_are_nan)
+{
+    const uint64_t signalling = UINT64_C(0x7FF4000000000000);
+    double data[4] = {1.0, 1.0, 100.0, 0.0};
     double deviation = 50.0;
     double result = 0.0;
+    int moment;
 
-    memcpy(&data[1], &signalling, sizeof(signalling));
+    memcpy(&data[3], &signalling, sizeof(signalling));
 
-    ASSERT_EQ(xtract_spectral_centroid(NULL, data, 4, NULL, &result), XTRACT_SUCCESS);
-    ASSERT_TRUE(isnan(result));
-    ASSERT_EQ(xtract_spectral_variance(NULL, data, 4, NULL, &result), XTRACT_SUCCESS);
-    ASSERT_TRUE(isnan(result));
-    ASSERT_EQ(xtract_spectral_skewness(NULL, data, 4, &deviation, &result), XTRACT_SUCCESS);
-    ASSERT_TRUE(isnan(result));
-    ASSERT_EQ(xtract_spectral_kurtosis(NULL, data, 4, &deviation, &result), XTRACT_SUCCESS);
-    ASSERT_TRUE(isnan(result));
+    for (moment = 0; moment < 4; moment++)
+    {
+        ASSERT_EQ(spectral_moments[moment](NULL, data, 4, &deviation, &result), XTRACT_SUCCESS);
+        ASSERT_TRUE(isnan(result));
+    }
 }
 
 UTEST(scalar, spectral_centroid_keeps_a_small_amplitude_at_a_large_frequency_beside_amplitudes_at_the_top_of_the_range)

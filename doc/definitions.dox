@@ -91,7 +91,7 @@ Validation level 3, certified.
 
 xtract_spectral_variance()
 
-\f[ \sigma^2 = \frac{\sum_{k=0}^{M-1} (f_k - \mu)^2 a_k}{\sum_{k=0}^{M-1} a_k}, \quad \mu = \frac{\sum_{k=0}^{M-1} f_k a_k}{\sum_{k=0}^{M-1} a_k}, \quad M = N/2, \; a_k = x_k, \; f_k = x_{M+k}; \text{ no result when } \sum_k a_k = 0 \f]
+\f[ \sigma^2 = \frac{\sum_{k=0}^{M-1} (f_k - \mu)^2 a_k}{\sum_{k=0}^{M-1} a_k}, \quad \mu = \frac{\sum_{k=0}^{M-1} f_k a_k}{\sum_{k=0}^{M-1} a_k}, \quad M = N/2, \; a_k = x_k, \; f_k = x_{M+k}; \text{ no result when } \sum_k a_k = 0; \text{ an argument error when some } a_k < 0 \f]
 
 Sources:
 - Origin: Gabor (1946). "Theory of communication. Part 1: The analysis of information". Journal of the Institution of Electrical Engineers - Part III 93(26), equation 1.22, page 434. <a href="https://doi.org/10.1049/ji-3-2.1946.0074">doi:10.1049/ji-3-2.1946.0074</a>
@@ -115,7 +115,7 @@ Validation level 3, certified.
 
 xtract_spectral_skewness()
 
-\f[ \gamma_1 = \frac{\sum_{k=0}^{M-1} (f_k - \mu)^3 a_k}{\sigma^3 \sum_{k=0}^{M-1} a_k}, \quad \mu = \frac{\sum_{k=0}^{M-1} f_k a_k}{\sum_{k=0}^{M-1} a_k}, \quad \sigma \ge 0 \text{ the spectral standard deviation given in argv}, \quad M = N/2, \; a_k = x_k, \; f_k = x_{M+k}; \text{ no result when } \sigma = 0 \text{ or } \sum_k a_k = 0 \f]
+\f[ \gamma_1 = \frac{\sum_{k=0}^{M-1} (f_k - \mu)^3 a_k}{\sigma^3 \sum_{k=0}^{M-1} a_k}, \quad \mu = \frac{\sum_{k=0}^{M-1} f_k a_k}{\sum_{k=0}^{M-1} a_k}, \quad \sigma \ge 0 \text{ the spectral standard deviation given in argv}, \quad M = N/2, \; a_k = x_k, \; f_k = x_{M+k}; \text{ no result when } \sigma = 0 \text{ or } \sum_k a_k = 0; \text{ an argument error when some } a_k < 0 \f]
 
 Sources:
 - Origin: Adams, Aldrich, Arora and Rochester (1984). "Multivariate analysis of diaphragm EMG power spectral moments". Computers and Biomedical Research 17, equation 1, page 165. <a href="https://doi.org/10.1016/0010-4809(84)90029-6">doi:10.1016/0010-4809(84)90029-6</a>
@@ -128,7 +128,7 @@ Validation level 3, certified.
 
 xtract_spectral_kurtosis()
 
-\f[ \mathrm{Kurt} = \frac{\sum_{k=0}^{M-1} (f_k - \mu)^4 a_k}{\sigma^4 \sum_{k=0}^{M-1} a_k} - 3, \quad \mu = \frac{\sum_{k=0}^{M-1} f_k a_k}{\sum_{k=0}^{M-1} a_k}, \quad \sigma \ge 0 \text{ the spectral standard deviation given in argv}, \quad M = N/2, \; a_k = x_k, \; f_k = x_{M+k}; \text{ no result when } \sigma = 0 \text{ or } \sum_k a_k = 0 \f]
+\f[ \mathrm{Kurt} = \frac{\sum_{k=0}^{M-1} (f_k - \mu)^4 a_k}{\sigma^4 \sum_{k=0}^{M-1} a_k} - 3, \quad \mu = \frac{\sum_{k=0}^{M-1} f_k a_k}{\sum_{k=0}^{M-1} a_k}, \quad \sigma \ge 0 \text{ the spectral standard deviation given in argv}, \quad M = N/2, \; a_k = x_k, \; f_k = x_{M+k}; \text{ no result when } \sigma = 0 \text{ or } \sum_k a_k = 0; \text{ an argument error when some } a_k < 0 \f]
 
 Sources:
 - Origin: Kalman, Johnston, Zuech, Kassam and Poots (1985). "In vitro comparison of alternative methods for quantifying the severity of Doppler spectral broadening for the diagnosis of carotid arterial occlusive disease". Ultrasound in Medicine and Biology 11(3), section 2.2, page 437, and the appendix, page 440. <a href="https://doi.org/10.1016/0301-5629(85)90154-1">doi:10.1016/0301-5629(85)90154-1</a>
@@ -140,7 +140,7 @@ Validation level 3, certified.
 
 xtract_spectral_centroid()
 
-\f[ \mu = \frac{\sum_{k=0}^{M-1} f_k a_k}{\sum_{k=0}^{M-1} a_k}, \quad M = N/2, \; a_k = x_k, \; f_k = x_{M+k}; \text{ no result when } \sum_k a_k = 0 \f]
+\f[ \mu = \frac{\sum_{k=0}^{M-1} f_k a_k}{\sum_{k=0}^{M-1} a_k}, \quad M = N/2, \; a_k = x_k, \; f_k = x_{M+k}; \text{ no result when } \sum_k a_k = 0; \text{ an argument error when some } a_k < 0 \f]
 
 Sources:
 - Origin: Gabor (1946). "Theory of communication. Part 1: The analysis of information". Journal of the Institution of Electrical Engineers - Part III 93(26), equation 1.13, page 433. <a href="https://doi.org/10.1049/ji-3-2.1946.0074">doi:10.1049/ji-3-2.1946.0074</a>

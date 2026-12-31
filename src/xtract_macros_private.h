@@ -63,6 +63,18 @@ static inline int xtract_is_empty_frequency(const double frequency)
     return frequency < 0.0;
 }
 
+/* Whether each of count values is at least 0, which a NaN is not */
+static inline int xtract_all_at_least_zero(const double *values, const ptrdiff_t count)
+{
+    ptrdiff_t n;
+    int outside = 0;
+
+    for (n = 0; n < count; n++)
+        outside |= !(values[n] >= 0.0);
+
+    return !outside;
+}
+
 /* DCT-II basis, used by xtract_init_dct() and xtract_dct() when a precomputed
  * table is not passed as argv. */
 static inline double xtract_dct_cosine(const ptrdiff_t n, const ptrdiff_t m, const ptrdiff_t N)

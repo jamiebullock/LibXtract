@@ -23,7 +23,8 @@ amplitudes that sum to zero are zero here, where the library gives no result.
 With amplitudes that sum to zero, or a standard deviation of zero,
 `spectralSkewness` is zero and `spectralKurtosis` is -3, and the library
 gives no result. `bins` of a list of odd length leaves the last value out,
-and the library refuses such a list. Lean's square root of a negative number
+and the library refuses such a list, as it does one with an amplitude below
+zero. Lean's square root of a negative number
 is zero, so `spectralStandardDeviation` of a negative variance is zero, and
 the library refuses it, as it does a negative standard deviation.
 -/
