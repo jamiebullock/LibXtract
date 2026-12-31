@@ -246,7 +246,7 @@ Validation level 3, certified.
 
 xtract_loudness()
 
-\f[ N' = \sum_{z \le 24 : E_z > 0} E_z^{0.23}, \quad E_z = x_{z-1}, \; z = 1, \dots, N \f]
+\f[ N' = \sum_{z \le 24} E_z^{0.23}, \quad E_z = x_{z-1}, \; z = 1, \dots, N; \text{ an argument error when some } E_z < 0 \f]
 
 Sources:
 - Origin: Zwicker (1958). "Ueber psychologische und methodische Grundlagen der Lautheit". Acustica 8, Akustische Beihefte 1, section 2.3, equations 3 and 12, pages 248 and 249
@@ -347,7 +347,7 @@ Validation level 3, certified.
 
 xtract_sharpness()
 
-\f[ S = 0.11 \frac{\sum_{z \le 24 : E_z > 0} z \, g(z) \, E_z^{0.23}}{\sum_{z \le 24 : E_z > 0} E_z^{0.23}}, \quad g(z) = \begin{cases} 1 & z < 15 \\ 0.066 \, e^{0.171 z} & z \ge 15 \end{cases}, \quad E_z = x_{z-1}, \; z = 1, \dots, N; \text{ no result when no } E_z > 0 \text{ with } z \le 24 \f]
+\f[ S = 0.11 \frac{\sum_{z \le 24} z \, g(z) \, E_z^{0.23}}{\sum_{z \le 24} E_z^{0.23}}, \quad g(z) = \begin{cases} 1 & z < 15 \\ 0.066 \, e^{0.171 z} & z \ge 15 \end{cases}, \quad E_z = x_{z-1}, \; z = 1, \dots, N; \text{ no result when every } E_z = 0 \text{ with } z \le 24; \text{ an argument error when some } E_z < 0 \f]
 
 Sources:
 - Origin: von Bismarck (1974). "Sharpness as an attribute of the timbre of steady sounds". Acustica 30(3), equation 1, page 170
@@ -568,7 +568,7 @@ Validation level 3, certified.
 
 xtract_bark_coefficients()
 
-\f[ B_b = \sum_{k=l_b}^{\min(l_{b+1}, N)-1} x_k, \; b = 0, \dots, 24, \quad B_{25} = \sum_{k=l_{25}}^{N-1} x_k, \quad x_k \text{ the power of bin } k, \quad l_b \text{ the band limits given in argv}, \text{ an empty sum } 0 \f]
+\f[ B_b = \sum_{k=l_b}^{\min(l_{b+1}, N)-1} x_k, \; b = 0, \dots, 24, \quad B_{25} = \sum_{k=l_{25}}^{N-1} x_k, \quad x_k \text{ the power of bin } k, \quad l_b \text{ the band limits given in argv}, \text{ an empty sum } 0; \text{ an argument error when some } x_k < 0 \f]
 
 Stated for the band limits that xtract_init_bark() builds (\ref object_init_bark).
 
@@ -912,7 +912,7 @@ Validation level 3, certified.
 
 xtract_spectral_entropy()
 
-\f[ H = -\frac{1}{\ln N} \sum_{k : x_k > 0} p_k \ln p_k, \quad p_k = \frac{x_k}{\sum_{j : x_j > 0} x_j}, \text{ limited to } [0, 1]; \text{ no result when no } x_k > 0 \f]
+\f[ H = -\frac{1}{\ln N} \sum_{k : x_k > 0} p_k \ln p_k, \quad p_k = \frac{x_k}{\sum_{j : x_j > 0} x_j}, \text{ limited to } [0, 1]; \text{ no result when every } x_k = 0; \text{ an argument error when some } x_k < 0 \f]
 
 Sources:
 - Origin: Powell and Percival (1979). "A spectral entropy method for distinguishing regular and irregular motion of Hamiltonian systems". Journal of Physics A: Mathematical and General 12(11), equations 2.7 and 2.8. <a href="https://doi.org/10.1088/0305-4470/12/11/017">doi:10.1088/0305-4470/12/11/017</a>

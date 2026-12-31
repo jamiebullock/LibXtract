@@ -6546,14 +6546,6 @@ static const double series_twenty_six_band_energies_prefix[26] = {
 
 static const xttest_reference_series series_twenty_six_band_energies = {.name = "twenty_six_band_energies", .values = {.prefix = series_twenty_six_band_energies_prefix, .prefix_count = 26}};
 
-static const double series_signed_band_energies_26_seed_16_prefix[26] = {
-    1.96, 2.5, -4.1200000000000001, -7.8399999999999999, 9.4499999999999993, 1.8999999999999999, 3.52, 4.1399999999999997,
-    -6.1200000000000001, -0.46999999999999997, -1.3500000000000001, -8.1099999999999994, 6.1799999999999997, 2.2599999999999998, -5.96, -9.3300000000000001,
-    -8.1099999999999994, 0.67000000000000004, 5.3700000000000001, -8.0999999999999996, 2.0299999999999998, -1.26, 4.8700000000000001, -7.8799999999999999,
-    8.4800000000000004, 6.2699999999999996};
-
-static const xttest_reference_series series_signed_band_energies_26_seed_16 = {.name = "signed_band_energies_26_seed_16", .values = {.prefix = series_signed_band_energies_26_seed_16_prefix, .prefix_count = 26}};
-
 static const double series_flat_band_energies_26_cycle[1] = {2.75};
 static const xttest_reference_series series_flat_band_energies_26 = {.name = "flat_band_energies_26", .values = {.cycle = series_flat_band_energies_26_cycle, .cycle_count = 1, .repeats = 26}};
 
@@ -6573,11 +6565,11 @@ static const double series_twenty_six_band_energies_over_65536_prefix[26] = {
 
 static const xttest_reference_series series_twenty_six_band_energies_over_65536 = {.name = "twenty_six_band_energies_over_65536", .values = {.prefix = series_twenty_six_band_energies_over_65536_prefix, .prefix_count = 26}};
 
-static const double series_nine_band_energies_two_not_above_0_prefix[9] = {
-    0.80000000000000004, 2.5, 0.0, 0.029999999999999999, 14.0, -0.59999999999999998, 1.0, 0.00069999999999999999,
+static const double series_nine_band_energies_two_of_0_prefix[9] = {
+    0.80000000000000004, 2.5, 0.0, 0.029999999999999999, 14.0, 0.0, 1.0, 0.00069999999999999999,
     310.0};
 
-static const xttest_reference_series series_nine_band_energies_two_not_above_0 = {.name = "nine_band_energies_two_not_above_0", .values = {.prefix = series_nine_band_energies_two_not_above_0_prefix, .prefix_count = 9}};
+static const xttest_reference_series series_nine_band_energies_two_of_0 = {.name = "nine_band_energies_two_of_0", .values = {.prefix = series_nine_band_energies_two_of_0_prefix, .prefix_count = 9}};
 
 static const double series_forty_eight_hundredths_of_periods_7_3_and_14_6_prefix[48] = {
     0.23000000000000001, 0.96999999999999997, 1.26, 0.96999999999999997, 0.29999999999999999, -0.31, -0.53000000000000003, -0.34000000000000002,
@@ -33250,33 +33242,29 @@ static const xttest_reference_source source_lean_logarithm = {.id = "lean_logari
 
 static const double expected_lean_loudness_0[1] = {25.123720145114849};
 static const double expected_lean_loudness_1[1] = {1.1104098461467022};
-static const double expected_lean_loudness_2[1] = {15.686139834779063};
-static const double expected_lean_loudness_3[1] = {2.229047797967195};
-static const double expected_lean_loudness_4[1] = {30.287104868561791};
-static const double expected_lean_loudness_5[1] = {2.472156877523799};
-static const double expected_lean_loudness_6[1] = {1.1104098461467022};
-static const double expected_lean_loudness_7[1] = {1.1104098461467022};
-static const double expected_lean_loudness_8[1] = {1.0526628661646664};
-static const double expected_lean_loudness_9[1] = {0.11};
-static const double expected_lean_loudness_10[1] = {9.3951856399044864};
-static const double expected_lean_loudness_11[1] = {0.66215278123411492};
+static const double expected_lean_loudness_2[1] = {30.287104868561791};
+static const double expected_lean_loudness_3[1] = {2.472156877523799};
+static const double expected_lean_loudness_4[1] = {1.1104098461467022};
+static const double expected_lean_loudness_5[1] = {1.1104098461467022};
+static const double expected_lean_loudness_6[1] = {1.0526628661646664};
+static const double expected_lean_loudness_7[1] = {0.11};
+static const double expected_lean_loudness_8[1] = {9.3951856399044864};
+static const double expected_lean_loudness_9[1] = {0.66215278123411492};
 
-static const xttest_reference_record records_lean_loudness[12] = {
+static const xttest_reference_record records_lean_loudness[10] = {
     {.feature = XTRACT_LOUDNESS, .series = &series_twenty_six_band_energies, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_loudness_0, .prefix_count = 1}, .tolerance = 2.45e-15},
     {.feature = XTRACT_SHARPNESS, .series = &series_twenty_six_band_energies, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_loudness_1, .prefix_count = 1}, .tolerance = 5.1099999999999998e-15},
-    {.feature = XTRACT_LOUDNESS, .series = &series_signed_band_energies_26_seed_16, .arguments = NULL, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_loudness_2, .prefix_count = 1}, .tolerance = 1.3400000000000001e-15},
-    {.feature = XTRACT_SHARPNESS, .series = &series_signed_band_energies_26_seed_16, .arguments = NULL, .varies = XTTEST_VARIES_SIGN, .expected = {.prefix = expected_lean_loudness_3, .prefix_count = 1}, .tolerance = 3.5600000000000003e-15},
-    {.feature = XTRACT_LOUDNESS, .series = &series_flat_band_energies_26, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_loudness_4, .prefix_count = 1}, .tolerance = 2.0000000000000002e-15},
-    {.feature = XTRACT_SHARPNESS, .series = &series_flat_band_energies_26, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_loudness_5, .prefix_count = 1}, .tolerance = 4.5599999999999999e-15},
-    {.feature = XTRACT_SHARPNESS, .series = &series_twenty_six_band_energies_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_loudness_6, .prefix_count = 1}, .tolerance = 5.2199999999999996e-15},
-    {.feature = XTRACT_SHARPNESS, .series = &series_twenty_six_band_energies_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_loudness_7, .prefix_count = 1}, .tolerance = 5.1099999999999998e-15},
-    {.feature = XTRACT_LOUDNESS, .series = &series_one_value, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_loudness_8, .prefix_count = 1}, .tolerance = 6.6699999999999999e-16},
-    {.feature = XTRACT_SHARPNESS, .series = &series_one_value, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_loudness_9, .prefix_count = 1}, .tolerance = 1.4500000000000001e-15},
-    {.feature = XTRACT_LOUDNESS, .series = &series_nine_band_energies_two_not_above_0, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_loudness_10, .prefix_count = 1}, .tolerance = 1.0000000000000001e-15},
-    {.feature = XTRACT_SHARPNESS, .series = &series_nine_band_energies_two_not_above_0, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_loudness_11, .prefix_count = 1}, .tolerance = 2.11e-15},
+    {.feature = XTRACT_LOUDNESS, .series = &series_flat_band_energies_26, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_loudness_2, .prefix_count = 1}, .tolerance = 2.0000000000000002e-15},
+    {.feature = XTRACT_SHARPNESS, .series = &series_flat_band_energies_26, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_loudness_3, .prefix_count = 1}, .tolerance = 4.5599999999999999e-15},
+    {.feature = XTRACT_SHARPNESS, .series = &series_twenty_six_band_energies_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_loudness_4, .prefix_count = 1}, .tolerance = 5.2199999999999996e-15},
+    {.feature = XTRACT_SHARPNESS, .series = &series_twenty_six_band_energies_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_loudness_5, .prefix_count = 1}, .tolerance = 5.1099999999999998e-15},
+    {.feature = XTRACT_LOUDNESS, .series = &series_one_value, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_loudness_6, .prefix_count = 1}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_SHARPNESS, .series = &series_one_value, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_loudness_7, .prefix_count = 1}, .tolerance = 1.4500000000000001e-15},
+    {.feature = XTRACT_LOUDNESS, .series = &series_nine_band_energies_two_of_0, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_loudness_8, .prefix_count = 1}, .tolerance = 1.0000000000000001e-15},
+    {.feature = XTRACT_SHARPNESS, .series = &series_nine_band_energies_two_of_0, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_loudness_9, .prefix_count = 1}, .tolerance = 2.11e-15},
 };
 
-static const xttest_reference_source source_lean_loudness = {.id = "lean_loudness", .name = "Theorems about the definitions of the loudness and the sharpness of the Bark bands of a spectrum, checked by Lean", .level = 3, .record_count = 12, .records = records_lean_loudness};
+static const xttest_reference_source source_lean_loudness = {.id = "lean_loudness", .name = "Theorems about the definitions of the loudness and the sharpness of the Bark bands of a spectrum, checked by Lean", .level = 3, .record_count = 10, .records = records_lean_loudness};
 
 static const double expected_lean_mcleod_0[1] = {0.99205590241022168};
 static const double expected_lean_mcleod_1[1] = {0.99205590241022168};

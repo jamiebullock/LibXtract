@@ -457,7 +457,6 @@ SERIES[EQUAL_CORRELATIONS] = ([], ["1"], MATRIX_ROWS * MATRIX_ROWS)
 BANDS = "twenty_six_band_energies"
 BANDS_UP = f"{BANDS}_times_{2**SCALE}"
 BANDS_DOWN = f"{BANDS}_over_{2**SCALE}"
-SIGNED_BANDS = "signed_band_energies_26_seed_16"
 FLAT_BANDS = "flat_band_energies_26"
 
 BAND_ENERGIES = (
@@ -468,7 +467,6 @@ BAND_ENERGIES = (
 SERIES[BANDS] = (BAND_ENERGIES, [], 0)
 SERIES[BANDS_UP] = (scaled(BAND_ENERGIES, SCALE), [], 0)
 SERIES[BANDS_DOWN] = (scaled(BAND_ENERGIES, -SCALE), [], 0)
-SERIES[SIGNED_BANDS] = (seeded(16, len(BAND_ENERGIES), -999, 999), [], 0)
 SERIES[FLAT_BANDS] = ([], ["2.75"], len(BAND_ENERGIES))
 
 AUTOCORRELATION = "autocorrelation_32_lags_seed_32"

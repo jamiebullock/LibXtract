@@ -629,7 +629,7 @@ UTEST(driver, an_element_outside_the_range_a_feature_states_for_its_data_or_a_na
         call.data.values[1] = inside;
         xttest_call_free(&call);
     }
-    ASSERT_GE(stated, 24);
+    ASSERT_GE(stated, 28);
     xtract_context_delete(ctx);
 }
 

@@ -33,9 +33,10 @@ kernel has two rationals that the sharpness is between, and compares them
 with the expected value.
 
 A definition is the feature's only where the feature gives a result. The
-library refuses a list of no energies and one of more than
-`XTRACT_BARK_BANDS`, and gives no sharpness when none of the first 24
-energies is above zero, where the definition here is a division by zero.
+library refuses a list of no energies, one of more than `XTRACT_BARK_BANDS`
+and one with an energy below zero, and gives no sharpness when none of the
+first 24 energies is above zero, where the definition here is a division by
+zero.
 -/
 
 namespace XtractSpec

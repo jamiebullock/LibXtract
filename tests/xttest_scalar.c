@@ -6181,13 +6181,30 @@ UTEST(scalar, spectral_entropy_is_unchanged_by_scaling_the_spectrum)
     CHECK_REL(scaled_result, result, EPSILON);
 }
 
-UTEST(scalar, spectral_entropy_ignores_negative_bins)
+UTEST(scalar, spectral_entropy_passes_over_bins_of_either_zero)
 {
-    double data[4] = {3.0, -1.0, 3.0, -5.0};
+    double data[4] = {3.0, 0.0, 3.0, -0.0};
     double result = -1.0;
 
     ASSERT_EQ(xtract_spectral_entropy(NULL, data, 4, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 0.5, EPSILON);
+}
+
+UTEST(scalar, spectral_entropy_refuses_a_bin_below_0_or_a_nan_in_any_element)
+{
+    const double outside[2] = {-0x1p-1074, NAN};
+    int i, at;
+
+    for (at = 0; at < 3; at++)
+        for (i = 0; i < 2; i++)
+        {
+            double data[3] = {0.0, 0.0, 0.0};
+            double result = -1.0;
+
+            data[at] = outside[i];
+            ASSERT_EQ(xtract_spectral_entropy(NULL, data, 3, NULL, &result), XTRACT_ARGUMENT_ERROR);
+            ASSERT_EQ(result, 0.0);
+        }
 }
 
 UTEST(scalar, spectral_entropy_of_an_empty_spectrum_has_no_result)

@@ -19,8 +19,7 @@ checked.
 The features take at most 26 energies, one for each band that
 `bark_coefficients` gives, which is their typical count, and count the first
 24, the bands of the Bark scale. Each has a record at each list of 26 of
-lean_series.py: the record that varies nothing, one of both signs, and one of
-a constant. The
+lean_series.py: the record that varies nothing and one of a constant. The
 sharpness is that of the first list at any level, and has a record at that
 list times a power of two up and down. Each has a record at the series of
 one value, the least count.
@@ -35,8 +34,8 @@ band from 15 is 0.066 times an exponential, which `Loudness.lean` has
 between two rationals, and the kernel has the two rationals that those and
 the decimals of the powers give the sharpness.
 
-The list of this script has nine energies, one of zero and one below zero,
-which add nothing, and no band with a weight that is an exponential.
+The list of this script has nine energies, two of them zero, which add
+nothing, and no band with a weight that is an exponential.
 
 A tolerance is the most that the library's own operations can move a value:
 each call of `pow` and of `exp` and each operation, in the library's order,
@@ -72,16 +71,15 @@ from certificates import (
     half_unit,
 )
 
-from lean_series import BANDS, BANDS_DOWN, BANDS_UP, FLAT_BANDS, ONE_VALUE, SIGNED_BANDS
+from lean_series import BANDS, BANDS_DOWN, BANDS_UP, FLAT_BANDS, ONE_VALUE
 from lean_series import SERIES as SHARED
 
-NINE = "nine_band_energies_two_not_above_0"
-ENERGIES = ["0.8", "2.5", "0", "0.03", "14", "-0.6", "1", "0.0007", "310"]
+NINE = "nine_band_energies_two_of_0"
+ENERGIES = ["0.8", "2.5", "0", "0.03", "14", "0", "1", "0.0007", "310"]
 # What a record at each list varies, and the features that have one
 BOTH = ("loudness", "sharpness")
 RECORDS = {
     BANDS: ("nothing", BOTH),
-    SIGNED_BANDS: ("sign", BOTH),
     FLAT_BANDS: ("constant", BOTH),
     BANDS_UP: ("level_up", ("sharpness",)),
     BANDS_DOWN: ("level_down", ("sharpness",)),
@@ -265,10 +263,10 @@ def main():
     out = Certificates()
     for series, (varies, features) in RECORDS.items():
         xs = out.series(series, ENERGIES, [], 0) if series == NINE else out.shared(series, *SHARED[series])
-        assert (min(xs) < 0 < max(xs)) == (varies in ("sign", "count_small"))
+        assert min(xs) >= 0
         assert (len(set(xs)) == 1) == (varies in ("constant", "count_least"))
         assert (len(xs) == 26) == (varies not in ("count_least", "count_small"))
-        assert series != NINE or 0 in xs
+        assert series != NINE or xs.count(0) == 2
         with out.varying(varies):
             records(out, series, xs, features)
 

@@ -654,14 +654,11 @@ int xtract_loudness(xtract_context *ctx, const double *data, const ptrdiff_t N, 
 
     *result = 0.0;
 
-    if (N < 1 || N > XTRACT_BARK_BANDS)
+    if (N < 1 || N > XTRACT_BARK_BANDS || !xtract_all_at_least_zero(data, N))
         return XTRACT_ARGUMENT_ERROR;
 
     for (n = 0; n < N && n < XTRACT_CRITICAL_BANDS; n++)
-    {
-        if (data[n] > 0.0)
-            *result += pow(data[n], 0.23);
-    }
+        *result += pow(data[n], 0.23);
 
     return XTRACT_SUCCESS;
 }
@@ -1178,7 +1175,7 @@ int xtract_sharpness(xtract_context *ctx, const double *data, const ptrdiff_t N,
     temp = 0.0;
     total_loudness = 0.0;
 
-    if (N < 1 || N > XTRACT_BARK_BANDS)
+    if (N < 1 || N > XTRACT_BARK_BANDS || !xtract_all_at_least_zero(data, N))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
@@ -1189,7 +1186,7 @@ int xtract_sharpness(xtract_context *ctx, const double *data, const ptrdiff_t N,
         /* Bark bands are numbered from z = 1 (von Bismarck 1974,
          * Peeters 2004) */
         z = n + 1;
-        sl = data[n] > 0.0 ? pow(data[n], 0.23) : 0.0;
+        sl = pow(data[n], 0.23);
         g = (z < 15 ? 1.0 : 0.066 * exp(0.171 * z));
         temp += z * g * sl;
         total_loudness += sl;
@@ -2501,7 +2498,7 @@ int xtract_spectral_entropy(xtract_context *ctx, const double *data, const ptrdi
     double share;
     int reference_skipped = 0;
 
-    if (N < 2)
+    if (N < 2 || !xtract_all_at_least_zero(data, N))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
@@ -2516,8 +2513,8 @@ int xtract_spectral_entropy(xtract_context *ctx, const double *data, const ptrdi
         return XTRACT_NO_RESULT;
     }
 
-    /* A bin of 0 or below, and one whose share underflows to 0, adds
-     * nothing: 0 ln 0 is NaN */
+    /* A bin of 0, and one whose share underflows to 0, adds nothing: 0 ln 0
+     * is NaN */
     for (n = 0; n < N; n++)
     {
         if (data[n] == largest && !reference_skipped)

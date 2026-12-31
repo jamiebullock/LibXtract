@@ -222,10 +222,10 @@ extern "C"
     /** \brief Extract the total loudness of a spectrum from its Bark band energies E(z): the sum over the 24 bands of the Bark scale of E(z)^0.23, which is the loudness model of Zwicker (1958, section 2.3) with the specific loudness in the simple form of Peeters (2004, section 8.1.1). The result is on a relative scale; it is not a loudness in sones
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing the energies of the Bark bands of a spectrum (e.g. *result from xtract_bark_coefficients() given the first half of the array pointed to by *result from xtract_power_spectrum(); given magnitudes, xtract_bark_coefficients() gives sums of magnitudes, which are not energies)
+     * \param *data: a pointer to the first element in an array of doubles representing the energies of the Bark bands of a spectrum, each at least 0 (e.g. *result from xtract_bark_coefficients() given the first half of the array pointed to by *result from xtract_power_spectrum(); given magnitudes, xtract_bark_coefficients() gives sums of magnitudes, which are not energies)
      * \param N: the number of coefficients given, from 1 to XTRACT_BARK_BANDS. The Bark scale ends with band 24, at 15500 Hz, and a coefficient after the 24th contributes nothing
      * \param *argv: a pointer to NULL
-     * \param *result: the total loudness of the first 24 of the N values from the array pointed to by *data; a coefficient of 0 or below contributes nothing
+     * \param *result: the total loudness of the first 24 of the N values from the array pointed to by *data
      *
      * Note: if N = 1, the 'specific loudness' of the bark band pointed to by *data will be given by *result
      *
@@ -327,10 +327,10 @@ extern "C"
     /** \brief Extract the sharpness of a spectrum from its Bark band energies E(z), in the simplified form of Peeters (2004, section 8.1.3) of the sharpness of von Bismarck (1974): 0.11 times the sum over the bands z = 1 to N, and no further than band 24, of z g(z) N'(z), divided by the sum of N'(z) over the same bands, where N'(z) = E(z)^0.23, g(z) = 1 below z = 15 and g(z) = 0.066 exp(0.171 z) from z = 15
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing the energies of the Bark bands of a spectrum (e.g. *result from xtract_bark_coefficients() given the first half of the array pointed to by *result from xtract_power_spectrum(); given magnitudes, xtract_bark_coefficients() gives sums of magnitudes, which are not energies)
+     * \param *data: a pointer to the first element in an array of doubles representing the energies of the Bark bands of a spectrum, each at least 0 (e.g. *result from xtract_bark_coefficients() given the first half of the array pointed to by *result from xtract_power_spectrum(); given magnitudes, xtract_bark_coefficients() gives sums of magnitudes, which are not energies)
      * \param N: the number of Bark bands given, from 1 to XTRACT_BARK_BANDS. The Bark scale ends with band 24, at 15500 Hz, and a coefficient after the 24th contributes nothing
      * \param *argv: a pointer to NULL
-     * \param *result: the sharpness of the input, on a relative scale (it is not a sharpness in acums), or 0 with no result when none of the first 24 coefficients is above 0; a coefficient of 0 or below contributes nothing
+     * \param *result: the sharpness of the input, on a relative scale (it is not a sharpness in acums), or 0 with no result when each of the first 24 coefficients is 0
      */
     int xtract_sharpness(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
@@ -533,10 +533,10 @@ extern "C"
     /** \brief Extract the spectral entropy of a spectrum: the Shannon entropy of the spectrum normalised to sum to 1, divided by the entropy of a flat spectrum of the same length, as Inouye et al. (1991) normalise it
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing the coefficients of a power spectrum, such as the first half of the array pointed to by *result from xtract_power_spectrum(); a bin that is not positive counts as empty
+     * \param *data: a pointer to the first element in an array of doubles representing the coefficients of a power spectrum, each at least 0, such as the first half of the array pointed to by *result from xtract_power_spectrum(); a bin of 0 counts as empty
      * \param N: the number of *data array elements to be considered, at least 2
      * \param *argv: not used
-     * \param *result: the spectral entropy of N values from the array pointed to by *data, between 0 for a single occupied bin and 1 for a flat spectrum, or 0 with no result if no bin is positive
+     * \param *result: the spectral entropy of N values from the array pointed to by *data, between 0 for a single occupied bin and 1 for a flat spectrum, or 0 with no result if every bin is 0
      */
     int xtract_spectral_entropy(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 

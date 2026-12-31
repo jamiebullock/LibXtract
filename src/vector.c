@@ -697,7 +697,7 @@ int xtract_bark_coefficients(xtract_context *ctx, const double *data, const ptrd
     ptrdiff_t n;
     int band;
 
-    if (N < 1 || argv == NULL)
+    if (N < 1 || argv == NULL || !xtract_all_at_least_zero(data, N))
         return XTRACT_ARGUMENT_ERROR;
 
     limits = (const ptrdiff_t *)argv;

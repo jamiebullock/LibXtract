@@ -250,8 +250,8 @@ typedef struct xttest_coverage_
 /* A feature that takes no data has an entry only when a record of it must
  * state a threshold. A feature whose standard deviation is 0 on constant
  * data has no result there, and a record with a deviation just above 0
- * states the threshold. An amplitude has one sign, and so have the values
- * of a power mean, none of which is below 0. A level that a histogram or
+ * states the threshold. An amplitude or an energy has one sign, and so have
+ * the values of a power mean, none of which is below 0. A level that a histogram or
  * a co-occurrence matrix counts is a whole number from zero, which has
  * one sign and no other level, and a co-occurrence matrix has no
  * value below 0. The level law of the modified Kullback-Leibler divergence
@@ -289,14 +289,14 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_SMOOTHNESS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_ZCR] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_ROLLOFF] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT)},
-    [XTRACT_LOUDNESS] = {.typical = 26, .required = COUNTS_TO_THE_TYPICAL | VARIES(SIGN) | VARIES(CONSTANT)},
+    [XTRACT_LOUDNESS] = {.typical = 26, .required = COUNTS_TO_THE_TYPICAL | VARIES(CONSTANT)},
     [XTRACT_FLATNESS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_CREST] = {.required = VARIES(THRESHOLD)},
     [XTRACT_NOISINESS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_RMS_AMPLITUDE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_SPECTRAL_INHARMONICITY] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_ODD_EVEN_RATIO] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
-    [XTRACT_SHARPNESS] = {.typical = 26, .required = COUNTS_TO_THE_TYPICAL | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
+    [XTRACT_SHARPNESS] = {.typical = 26, .required = COUNTS_TO_THE_TYPICAL | LEVELS | VARIES(CONSTANT)},
     [XTRACT_SPECTRAL_SLOPE] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_LOWEST_VALUE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_HIGHEST_VALUE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
