@@ -875,8 +875,9 @@ UTEST(rules, a_feature_refuses_exactly_the_arguments_its_relation_and_its_rule_f
 }
 
 /* Values of an argument outside its range: the next whole number a double
- * holds, or the next double, below its least and above its greatest, and a
- * fraction above its least when it is whole and held in a double. Near
+ * holds, or the next double, below its least and above its greatest, a NaN
+ * when it is held in a double and has a least or a greatest, and a fraction
+ * above its least when it is whole and held in a double. Near
  * XTRACT_MAX_LENGTH the next whole number a double holds is more than 1
  * away */
 static int rule_outside_values(const xtract_argument_descriptor_t *argument, double *values)
@@ -896,6 +897,8 @@ static int rule_outside_values(const xtract_argument_descriptor_t *argument, dou
         values[count] = is_whole ? ceil(values[count]) : values[count];
         count++;
     }
+    if (argument->type == XTRACT_FLOAT && count > 0)
+        values[count++] = NAN;
     if (argument->type == XTRACT_FLOAT && is_whole)
         values[count++] = argument->min + 0.5;
     return count;

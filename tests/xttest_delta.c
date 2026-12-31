@@ -724,6 +724,26 @@ UTEST(itakura_saito_divergence, an_element_of_zero_in_either_frame_has_no_result
     ASSERT_EQ(result, 0.0);
 }
 
+UTEST(itakura_saito_divergence, a_nan_in_either_frame_is_an_argument_error_wherever_an_element_of_zero_is)
+{
+    double nan_current[] = {1.0, NAN, 1.0, 1.0};
+    double nan_previous[] = {1.0, 1.0, 1.0, NAN};
+    double after_a_zero[] = {0.0, 1.0, 1.0, NAN};
+    double before_a_zero[] = {NAN, 1.0, 1.0, 0.0};
+    double result = -1.0;
+    ASSERT_EQ(xtract_itakura_saito_divergence(NULL, nan_current, 4, NULL, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+    result = -1.0;
+    ASSERT_EQ(xtract_itakura_saito_divergence(NULL, nan_previous, 4, NULL, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+    result = -1.0;
+    ASSERT_EQ(xtract_itakura_saito_divergence(NULL, after_a_zero, 4, NULL, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+    result = -1.0;
+    ASSERT_EQ(xtract_itakura_saito_divergence(NULL, before_a_zero, 4, NULL, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+}
+
 UTEST(itakura_saito_divergence, an_element_below_zero_in_either_frame_is_an_argument_error_wherever_an_element_of_zero_is)
 {
     double negative_current[] = {1.0, -1.0e-300, 1.0, 1.0};
