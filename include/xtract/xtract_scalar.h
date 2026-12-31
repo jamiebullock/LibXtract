@@ -633,20 +633,20 @@ extern "C"
     /** \brief Extract the decay rate of an envelope: the least-squares slope of the natural log of its elements against time, over the elements from its maximum onwards that exceed the threshold fraction of the maximum. Martin and Kim (1998, table 1) introduce the slope of the amplitude decay as a feature. The slope is -alpha for an envelope decaying as exp(-alpha t), the model of Peeters (2004, section 3.1.3.1), whose fit has no threshold, and an energy envelope decays twice as fast as its amplitude envelope
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing an amplitude envelope or any segment with a single peak
+     * \param *data: a pointer to the first element in an array of doubles representing an amplitude envelope or any segment with a single peak, each element at least 0
      * \param N: the number of elements to be considered, at least 1
      * \param *argv: a pointer to an array of two doubles: the sample rate, finite and above 0; and the threshold fraction of the maximum, at least 0 and below 1
-     * \param *result: the decay rate of N values from the array pointed to by *data in units of 1 per second, negative for an envelope that decays, or 0 with no result when the maximum is not positive or fewer than two elements exceed the threshold
+     * \param *result: the decay rate of N values from the array pointed to by *data in units of 1 per second, negative for an envelope that decays, or 0 with no result when the maximum is 0 or fewer than two elements exceed the threshold
      */
     int xtract_decay_rate(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the temporal centroid of an envelope: the position of its centre of gravity, with each element weighting its own position, as a fraction of the length. For an energy envelope the centre of gravity is the mean epoch of Gabor (1946, equation 1.12), whose weight is the power of the signal, and for an amplitude envelope the weight is the amplitude. Its ratio to the length is that of Ricard (2004, page 65), with N - 1 for the length
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing an amplitude envelope or any non-negative series
+     * \param *data: a pointer to the first element in an array of doubles representing an amplitude envelope or any series, each element at least 0
      * \param N: the number of elements to be considered, at least 2
      * \param *argv: not used
-     * \param *result: the temporal centroid of N values from the array pointed to by *data, from 0 at the first element to 1 at the last, or 0 with no result when the elements do not sum to a positive value
+     * \param *result: the temporal centroid of N values from the array pointed to by *data, from 0 at the first element to 1 at the last, or 0 with no result when every element is 0
      */
     int xtract_temporal_centroid(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
@@ -673,7 +673,7 @@ extern "C"
     /** \brief Extract the peak asymmetry of an envelope: the energy from its maximum to the end over the energy from the start to its maximum, the maximum counting in both, so that a shape symmetric about its peak gives 1. Ricard (2004, page 68) gives the ratio of the energy after the maximum to the energy before it, of the pitch curve of a sound
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing an amplitude envelope or any segment with a single peak
+     * \param *data: a pointer to the first element in an array of doubles representing an amplitude envelope or any segment with a single peak, each element at least 0
      * \param N: the number of elements to be considered, at least 1
      * \param *argv: not used
      * \param *result: the peak asymmetry of N values from the array pointed to by *data, below 1 when the energy lies before the peak and above 1 when it lies after, or 0 with no result when the energy from the start to the maximum is 0

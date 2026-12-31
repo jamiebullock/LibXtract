@@ -120,17 +120,17 @@ UTEST(attack_time, is_zero_when_the_first_element_is_the_peak)
     ASSERT_EQ(result, 0.0);
 }
 
-UTEST(attack_time, no_result_when_the_maximum_is_not_positive)
+UTEST(attack_time, no_result_when_the_maximum_is_either_zero)
 {
     double zeros[] = {0.0, 0.0, 0.0};
-    double negatives[] = {-1.0, -2.0};
+    double negative_zeros[] = {-0.0, -0.0};
     double argv[] = {1.0, 0.2, 0.9};
     double result = -1.0;
 
     ASSERT_EQ(xtract_attack_time(NULL, zeros, 3, argv, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
     result = -1.0;
-    ASSERT_EQ(xtract_attack_time(NULL, negatives, 2, argv, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_attack_time(NULL, negative_zeros, 2, argv, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
 }
 
@@ -210,9 +210,9 @@ UTEST(decay_time, is_zero_when_the_last_element_is_the_peak)
     ASSERT_EQ(result, 0.0);
 }
 
-UTEST(decay_time, no_result_when_the_maximum_is_not_positive)
+UTEST(decay_time, no_result_when_the_maximum_is_either_zero)
 {
-    double data[] = {0.0, -1.0, 0.0};
+    double data[] = {0.0, -0.0, 0.0};
     double argv[] = {1.0, 0.4};
     double result = -1.0;
 

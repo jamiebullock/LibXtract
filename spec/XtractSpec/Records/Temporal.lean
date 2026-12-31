@@ -6,11 +6,11 @@
 import XtractSpec.Certificate
 import XtractSpec.Temporal
 import XtractSpec.Records.Series.positive_1024_seed_1
-import XtractSpec.Records.Series.signed_1024_seed_2
 import XtractSpec.Records.Series.constant_1024
 import XtractSpec.Records.Series.positive_4096_seed_3
 import XtractSpec.Records.Series.positive_1024_seed_1_times_65536
 import XtractSpec.Records.Series.positive_1024_seed_1_over_65536
+import XtractSpec.Records.Series.signed_1024_seed_2
 import XtractSpec.Records.Series.two_values
 import XtractSpec.Records.Series.one_value
 import XtractSpec.Records.Series.positive_1024_seed_26_ending_at_its_peak
@@ -47,10 +47,6 @@ def tenths_with_ties_cycle : List ℚ :=
 
 theorem temporal_centroid_positive_1024_seed_1 :
     |temporalCentroid (positive_1024_seed_1.map (↑) : List ℝ) - ((2260262541263739 / 4503599627370496 : ℚ) : ℝ)| ≤ ((1 / 18014398509481984 : ℚ) : ℝ) :=
-  within_of_rat (temporalCentroid_cast _) (by decide +kernel)
-
-theorem temporal_centroid_signed_1024_seed_2 :
-    |temporalCentroid (signed_1024_seed_2.map (↑) : List ℝ) - ((7007716347147067 / 18014398509481984 : ℚ) : ℝ)| ≤ ((1 / 36028797018963968 : ℚ) : ℝ) :=
   within_of_rat (temporalCentroid_cast _) (by decide +kernel)
 
 theorem temporal_centroid_constant_1024 :
@@ -171,10 +167,6 @@ theorem peak_asymmetry_positive_1024_seed_1 :
     |peakAsymmetry (positive_1024_seed_1.map (↑) : List ℝ) - ((6136677717948641 / 2251799813685248 : ℚ) : ℝ)| ≤ ((1 / 4503599627370496 : ℚ) : ℝ) :=
   within_of_rat (peakAsymmetry_eq_of_rat (k := 284) (q := 5612611035610481 / 562949953421312) (by decide +kernel) (by decide +kernel) (by decide +kernel)) (by decide +kernel)
 
-theorem peak_asymmetry_signed_1024_seed_2 :
-    |peakAsymmetry (signed_1024_seed_2.map (↑) : List ℝ) - ((510289834749437 / 1125899906842624 : ℚ) : ℝ)| ≤ ((1 / 36028797018963968 : ℚ) : ℝ) :=
-  within_of_rat (peakAsymmetry_eq_of_rat (k := 699) (q := 5595722537007841 / 562949953421312) (by decide +kernel) (by decide +kernel) (by decide +kernel)) (by decide +kernel)
-
 theorem peak_asymmetry_constant_1024 :
     peakAsymmetry (constant_1024.map (↑) : List ℝ) = ((1024 : ℚ) : ℝ) :=
   eq_of_rat (peakAsymmetry_eq_of_rat (k := 0) (q := 11 / 4) (by decide +kernel) (by decide +kernel) (by decide +kernel)) (by decide +kernel)
@@ -252,10 +244,6 @@ theorem attack_time_positive_1024_seed_1 :
     |attackTime (positive_1024_seed_1.map (↑) : List ℝ) ((44100 : ℚ) : ℝ) ((3602879701896397 / 18014398509481984 : ℚ) : ℝ) ((8106479329266893 / 9007199254740992 : ℚ) : ℝ) - ((2196040961155899 / 4611686018427387904 : ℚ) : ℝ)| ≤ ((1 / 36893488147419103232 : ℚ) : ℝ) :=
   within_of_rat (attackTime_cast _ _ _ _) (by decide +kernel)
 
-theorem attack_time_signed_1024_seed_2 :
-    |attackTime (signed_1024_seed_2.map (↑) : List ℝ) ((44100 : ℚ) : ℝ) ((3602879701896397 / 18014398509481984 : ℚ) : ℝ) ((8106479329266893 / 9007199254740992 : ℚ) : ℝ) - ((3764641647695827 / 18446744073709551616 : ℚ) : ℝ)| ≤ ((1 / 73786976294838206464 : ℚ) : ℝ) :=
-  within_of_rat (attackTime_cast _ _ _ _) (by decide +kernel)
-
 theorem attack_time_constant_1024 :
     attackTime (constant_1024.map (↑) : List ℝ) ((44100 : ℚ) : ℝ) ((3602879701896397 / 18014398509481984 : ℚ) : ℝ) ((8106479329266893 / 9007199254740992 : ℚ) : ℝ) = ((0 : ℚ) : ℝ) :=
   eq_of_rat (attackTime_cast _ _ _ _) (by decide +kernel)
@@ -315,10 +303,6 @@ theorem attack_time_positive_1024_seed_1_at_stop_1_0 :
 
 theorem decay_time_positive_1024_seed_1 :
     |decayTime (positive_1024_seed_1.map (↑) : List ℝ) ((44100 : ℚ) : ℝ) ((3602879701896397 / 9007199254740992 : ℚ) : ℝ) - ((6692696262570359 / 73786976294838206464 : ℚ) : ℝ)| ≤ ((1 / 147573952589676412928 : ℚ) : ℝ) :=
-  within_of_rat (decayTime_cast _ _ _) (by decide +kernel)
-
-theorem decay_time_signed_1024_seed_2 :
-    |decayTime (signed_1024_seed_2.map (↑) : List ℝ) ((44100 : ℚ) : ℝ) ((3602879701896397 / 9007199254740992 : ℚ) : ℝ) - ((6692696262570359 / 147573952589676412928 : ℚ) : ℝ)| ≤ ((1 / 295147905179352825856 : ℚ) : ℝ) :=
   within_of_rat (decayTime_cast _ _ _) (by decide +kernel)
 
 theorem decay_time_constant_1024 :

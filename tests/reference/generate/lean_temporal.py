@@ -20,9 +20,10 @@ within half a unit in its last place of it. This script only proposes the
 values; run `lake build` in spec to have them checked.
 
 Every feature but `decay_rate` has records at the series of lean_series.py:
-seeded series of 1024 values of one sign and of both, 1024 equal values, a
-seeded series of 4096 values, the first series times and over 65536, and the
-least count of values it takes. It has records at two series of this script
+a seeded series of 1024 values of one sign, 1024 equal values, a seeded
+series of 4096 values, the first series times and over 65536, and the least
+count of values it takes. A feature that takes values below 0 has a record
+at a seeded series of 1024 values of both signs. It has records at two series of this script
 as well. The first has nine values that rise and fall. Its largest value is
 there twice and so is its smallest, every value is a multiple of 1/4 and
 they sum to 16, on which the library's arithmetic is exact. The second
@@ -34,8 +35,8 @@ has a record where that is the least double above 0. `temporal_centroid`,
 `attack_time` and `decay_time` take two zeros and then the least normal
 double. `peak_asymmetry` takes the least normal double and then 0: the
 library takes the values of each sum times the power of two that brings the
-largest magnitude among them into the range from 1/2 to 1 before it squares
-them, so the sums are doubles at every level of the data. The least count of
+largest value into the range from 1/2 to 1 before it squares them, so the
+sums are doubles at every level of the data. The least count of
 `temporal_centroid` is of two values that sum above 0.
 
 `time_reversal_asymmetry` has a lag of 1 in every record but that of the
@@ -58,8 +59,8 @@ values between 0.1 and 0.95, 1000 values in all, and has records with the
 default threshold, a threshold above it and one below.
 
 `decay_rate` has a logarithm for each value it keeps, and its records are at
-seeded series of lean_series.py of 128 values of one sign and of both and of
-400 values, and at the first times and over 65536, where the level law of
+seeded series of lean_series.py of 128 values and of 400 values, none below
+0, and at the first times and over 65536, where the level law of
 the definition gives the decay rate of the first. The decay rate of equal
 values is 0, and the library's is the rounding of its mean logarithm, so it
 has no record there. It has an envelope of its own, of 12 values that rise
@@ -125,7 +126,6 @@ from lean_series import (
     SCALED_UP,
     SCALED_UP_128,
     SIGNED,
-    SIGNED_128,
     SIGNED_PEAKED,
     TWO_VALUES,
 )
@@ -163,7 +163,6 @@ SAMPLE_RATE = 44100.0
 PLAIN = {
     "temporal_centroid": [
         ("nothing", POSITIVE),
-        ("sign", SIGNED),
         ("constant", CONSTANT),
         ("count_small", SHORT),
         ("count_small", LONG),
@@ -186,7 +185,6 @@ PLAIN = {
     ],
     "peak_asymmetry": [
         ("nothing", POSITIVE),
-        ("sign", SIGNED),
         ("constant", CONSTANT),
         ("count_small", SHORT),
         ("count_small", LONG),
@@ -213,7 +211,6 @@ REVERSALS = [
 # What a record of `attack_time` varies, its series, its sample rate and its two fractions
 ATTACKS = [
     ("nothing", POSITIVE, SAMPLE_RATE, 0.2, 0.9),
-    ("sign", SIGNED, SAMPLE_RATE, 0.2, 0.9),
     ("constant", CONSTANT, SAMPLE_RATE, 0.2, 0.9),
     ("count_small", LONG, SAMPLE_RATE, 0.2, 0.9),
     ("count_least", ONE_VALUE, SAMPLE_RATE, 0.2, 0.9),
@@ -232,7 +229,6 @@ ATTACKS = [
 # What a record of `decay_time` varies, its series, its sample rate and its fraction
 DECAY_TIMES = [
     ("nothing", POSITIVE, SAMPLE_RATE, 0.4),
-    ("sign", SIGNED, SAMPLE_RATE, 0.4),
     ("constant", CONSTANT, SAMPLE_RATE, 0.4),
     ("count_small", LONG, SAMPLE_RATE, 0.4),
     ("count_least", ONE_VALUE, SAMPLE_RATE, 0.4),
@@ -264,7 +260,6 @@ PEAKS = [
 # What a record of `decay_rate` varies, its series, its sample rate and its threshold
 DECAY_RATES = [
     ("nothing", POSITIVE_128, SAMPLE_RATE, 0.4),
-    ("sign", SIGNED_128, SAMPLE_RATE, 0.4),
     ("count_small", ENVELOPE, SAMPLE_RATE, 0.4),
     ("count_large", POSITIVE_400, SAMPLE_RATE, 0.4),
     ("level_up", SCALED_UP_128, SAMPLE_RATE, 0.4),
@@ -490,24 +485,18 @@ def peak_asymmetry(out, series, xs):
     n = len(xs)
     peak = xs.index(max(xs))
 
-    def unit_of(values):
-        exponent = math.frexp(float(max(abs(x) for x in values)))[1]
-        return Fraction(2) ** (-exponent if exponent >= sys.float_info.min_exp else -sys.float_info.min_exp)
-
     # The library's expressions, in its order: each sum takes its values
-    # times the power of two that brings the largest magnitude among them
-    # into the range from 1/2 to 1, and the quotient of the sums times the
-    # power of two that the two scales leave, which is exact
-    units = (unit_of(xs[: peak + 1]), unit_of(xs[peak:]))
+    # times the power of two that brings the largest value, which is in
+    # both, into the range from 1/2 to 1
+    exponent = math.frexp(float(xs[peak]))[1]
+    unit = Fraction(2) ** (-exponent if exponent >= sys.float_info.min_exp else -sys.float_info.min_exp)
     before = after = Carried(0)
     for x in xs[: peak + 1]:
-        before = before + Carried(x * units[0]) * (x * units[0])
+        before = before + Carried(x * unit) * (x * unit)
     for x in xs[peak:]:
-        after = after + Carried(x * units[1]) * (x * units[1])
+        after = after + Carried(x * unit) * (x * unit)
     assert before.exact - before.bound > 0
-    scaled = after / before
-    factor = (units[0] / units[1]) ** 2
-    library = Carried(scaled.exact * factor, scaled.bound * factor)
+    library = after / before
     ratio = sum(x**2 for x in xs[peak:]) / sum(x**2 for x in xs[: peak + 1])
     assert library.exact == ratio
     exact = before.bound == 0 and after.bound == 0

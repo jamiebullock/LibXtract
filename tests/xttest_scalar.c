@@ -4236,9 +4236,9 @@ UTEST(decay_rate, no_result_with_fewer_than_two_elements_above_the_threshold)
     ASSERT_EQ(result, 0.0);
 }
 
-UTEST(decay_rate, no_result_when_the_maximum_is_not_positive)
+UTEST(decay_rate, no_result_when_the_maximum_is_either_zero)
 {
-    double data[] = {-1.0, -2.0, -3.0};
+    double data[] = {-0.0, 0.0, -0.0};
     double argv[] = {1.0, 0.4};
     double result = 1.0;
 
@@ -6930,17 +6930,41 @@ UTEST(temporal_centroid, rising_ramp_lies_past_the_middle)
     CHECK_REL(result, 19.0 / 27.0, 1e-12);
 }
 
-UTEST(temporal_centroid, no_result_when_the_elements_do_not_sum_to_a_positive_value)
+UTEST(temporal_centroid, no_result_when_every_element_is_either_zero)
 {
     double zeros[] = {0.0, 0.0, 0.0};
-    double cancelling[] = {1.0, -1.0};
+    double negative_zeros[] = {-0.0, -0.0};
     double result = -1.0;
 
     ASSERT_EQ(xtract_temporal_centroid(NULL, zeros, 3, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
     result = -1.0;
-    ASSERT_EQ(xtract_temporal_centroid(NULL, cancelling, 2, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_temporal_centroid(NULL, negative_zeros, 2, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
+}
+
+UTEST(scalar, the_envelope_features_refuse_a_value_below_0_or_a_nan_at_any_position)
+{
+    int (*const features[5])(xtract_context *, const double *, const ptrdiff_t, const void *, double *) = {
+        xtract_attack_time, xtract_decay_time, xtract_decay_rate, xtract_temporal_centroid, xtract_peak_asymmetry};
+    const double outside[2] = {-0x1p-1074, NAN};
+    const double argv[3] = {1.0, 0.2, 0.9};
+    int i, at, feature;
+
+    for (feature = 0; feature < 5; feature++)
+        for (at = 0; at < 4; at++)
+            for (i = 0; i < 2; i++)
+            {
+                double data[5] = {1.0, 3.0, 2.0, 1.5, 0.0};
+                double result = 1.0;
+
+                data[at] = outside[i];
+                ASSERT_EQ(features[feature](NULL, data, 4, argv, &result), XTRACT_ARGUMENT_ERROR);
+                ASSERT_EQ(result, 0.0);
+                data[at] = -0.0;
+                data[4] = outside[i];
+                ASSERT_EQ(features[feature](NULL, data, 4, argv, &result), XTRACT_SUCCESS);
+            }
 }
 
 UTEST(temporal_centroid, needs_two_elements)
@@ -7037,7 +7061,7 @@ UTEST(peak_asymmetry, peak_first_puts_all_energy_after)
 UTEST(peak_asymmetry, impulse_and_single_element_are_one)
 {
     double impulse[] = {0.0, 0.0, 3.0, 0.0};
-    double single[] = {-4.0};
+    double single[] = {4.0};
     double result = -1.0;
 
     ASSERT_EQ(xtract_peak_asymmetry(NULL, impulse, 4, NULL, &result), XTRACT_SUCCESS);
@@ -7048,7 +7072,7 @@ UTEST(peak_asymmetry, impulse_and_single_element_are_one)
 
 UTEST(peak_asymmetry, the_same_at_every_power_of_two_a_double_allows)
 {
-    const double data[5] = {1.0, -2.0, 3.0, 0.5, -1.0};
+    const double data[5] = {1.0, 2.0, 3.0, 0.5, 1.0};
     double scaled[5];
     int exponents[4] = {1000, 600, -600, -1070};
     double asymmetry, scaled_asymmetry;
@@ -7064,23 +7088,7 @@ UTEST(peak_asymmetry, the_same_at_every_power_of_two_a_double_allows)
     }
 }
 
-UTEST(peak_asymmetry, a_sum_keeps_its_small_terms_beside_a_large_element_of_the_other)
-{
-    /* The squares up to the peak sum to 2^-20 (1 + 2^-50), and those from
-     * it to 2^1000 to within rounding */
-    double data[18];
-    double asymmetry;
-    int i;
-
-    for (i = 0; i < 16; i++)
-        data[i] = ldexp(1.0, -37);
-    data[16] = ldexp(1.0, -10);
-    data[17] = -ldexp(1.0, 500);
-    ASSERT_EQ(xtract_peak_asymmetry(NULL, data, 18, NULL, &asymmetry), XTRACT_SUCCESS);
-    ASSERT_EQ(asymmetry, ldexp(1.0 - ldexp(1.0, -50), 1020));
-}
-
-UTEST(peak_asymmetry, each_sum_takes_its_scale_from_its_own_elements)
+UTEST(peak_asymmetry, reads_only_the_elements_it_is_given)
 {
     /* The four elements given lie between others that are not: the squares
      * up to the peak sum to 2^-200 to within rounding, and those from it to
@@ -7094,7 +7102,7 @@ UTEST(peak_asymmetry, each_sum_takes_its_scale_from_its_own_elements)
     padded[4] = ldexp(1.0, -1070);
     padded[5] = ldexp(1.0, -1070);
     padded[6] = ldexp(1.0, -100);
-    padded[7] = -ldexp(1.0, -110);
+    padded[7] = ldexp(1.0, -110);
     ASSERT_EQ(xtract_peak_asymmetry(NULL, padded + 4, 4, NULL, &asymmetry), XTRACT_SUCCESS);
     ASSERT_EQ(asymmetry, 1.0 + ldexp(1.0, -20));
 }

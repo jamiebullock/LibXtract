@@ -22,19 +22,6 @@
     },
     {
       "feature": "temporal_centroid",
-      "data": "signed_1024_seed_2",
-      "varies": "sign",
-      "expected": [
-        0.3890064019322385
-      ],
-      "tolerance": {
-        "relative": 1.5e-13,
-        "reason": "1351 roundings, each within 2^-53 relatively: at most 1350 times the rounding of the result: the library's expressions carried from the values, each with its bound, through the product of every value and its index, the additions of those products and of the values in its order, the division by the sum and the division by N - 1; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.temporal_centroid_signed_1024_seed_2"
-    },
-    {
-      "feature": "temporal_centroid",
       "data": "constant_1024",
       "varies": "constant",
       "expected": [
@@ -386,19 +373,6 @@
     },
     {
       "feature": "peak_asymmetry",
-      "data": "signed_1024_seed_2",
-      "varies": "sign",
-      "expected": [
-        0.453228419016793
-      ],
-      "tolerance": {
-        "relative": 1.15e-13,
-        "reason": "1027 roundings, each within 2^-53 relatively: the square of every value; the additions of the squares from the peak on, one fewer than those squares, in any order, and of the squares up to the peak likewise; the division; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.peak_asymmetry_signed_1024_seed_2"
-    },
-    {
-      "feature": "peak_asymmetry",
       "data": "constant_1024",
       "varies": "constant",
       "expected": [
@@ -663,24 +637,6 @@
         "reason": "2 roundings, each within 2^-53 relatively: the library places every value against the two fractions of the largest value as the definition does: each product is a double, or no value is within two roundings of it; the division of the count by the sample rate; and the expected value"
       },
       "call": "theorem XtractSpec.Records.attack_time_positive_1024_seed_1"
-    },
-    {
-      "feature": "attack_time",
-      "data": "signed_1024_seed_2",
-      "arguments": {
-        "sample_rate": 44100.0,
-        "start": 0.2,
-        "stop": 0.9
-      },
-      "varies": "sign",
-      "expected": [
-        0.00020408163265306123
-      ],
-      "tolerance": {
-        "relative": 2.23e-16,
-        "reason": "2 roundings, each within 2^-53 relatively: the library places every value against the two fractions of the largest value as the definition does: each product is a double, or no value is within two roundings of it; the division of the count by the sample rate; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.attack_time_signed_1024_seed_2"
     },
     {
       "feature": "attack_time",
@@ -956,23 +912,6 @@
         "reason": "2 roundings, each within 2^-53 relatively: the library places every value against the fraction of the largest value as the definition does: the product is a double, or no value is within two roundings of it; the division of the count by the sample rate; and the expected value"
       },
       "call": "theorem XtractSpec.Records.decay_time_positive_1024_seed_1"
-    },
-    {
-      "feature": "decay_time",
-      "data": "signed_1024_seed_2",
-      "arguments": {
-        "sample_rate": 44100.0,
-        "threshold": 0.4
-      },
-      "varies": "sign",
-      "expected": [
-        4.5351473922902495e-05
-      ],
-      "tolerance": {
-        "relative": 2.23e-16,
-        "reason": "2 roundings, each within 2^-53 relatively: the library places every value against the fraction of the largest value as the definition does: the product is a double, or no value is within two roundings of it; the division of the count by the sample rate; and the expected value"
-      },
-      "call": "theorem XtractSpec.Records.decay_time_signed_1024_seed_2"
     },
     {
       "feature": "decay_time",
