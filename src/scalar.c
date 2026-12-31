@@ -211,7 +211,7 @@ int xtract_spectral_centroid(xtract_context *ctx, const double *data, const ptrd
     const ptrdiff_t n = (N >> 1);
     double FA, A;
 
-    if (N < 2 || (N & 1))
+    if (N < 2 || (N & 1) || !xtract_all_at_least_zero(data, n))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
@@ -240,7 +240,7 @@ int xtract_spectral_variance(xtract_context *ctx, const double *data, const ptrd
     ptrdiff_t mm;
     double sum = 0.0;
 
-    if (N < 2 || (N & 1))
+    if (N < 2 || (N & 1) || !xtract_all_at_least_zero(amps, m))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
@@ -325,7 +325,7 @@ int xtract_spectral_skewness(xtract_context *ctx, const double *data, const ptrd
 
     *result = 0.0;
 
-    if (!(deviation >= 0.0))
+    if (!(deviation >= 0.0) || !xtract_all_at_least_zero(amps, m))
         return XTRACT_ARGUMENT_ERROR;
 
     if (deviation == 0.0 || !xtract_centroid_in_two_parts(amps, freqs, m, &centroid, &rest))
@@ -366,7 +366,7 @@ int xtract_spectral_kurtosis(xtract_context *ctx, const double *data, const ptrd
 
     *result = 0.0;
 
-    if (!(deviation >= 0.0))
+    if (!(deviation >= 0.0) || !xtract_all_at_least_zero(amps, m))
         return XTRACT_ARGUMENT_ERROR;
 
     if (deviation == 0.0 || !xtract_centroid_in_two_parts(amps, freqs, m, &centroid, &rest))
