@@ -150,7 +150,7 @@ extern "C"
     /** \brief Calculate the Irregularity of an input vector using a method described by Jensen (1999)
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles of which the first half holds the amplitudes of the partials of a sound in order of frequency, or the magnitude coefficients of a spectrum, and the second half the respective frequencies (e.g. *result from xtract_peak_spectrum(), xtract_harmonic_spectrum() or xtract_magnitude_spectrum()). An element whose frequency is below 0 is empty and is passed over
+     * \param *data: a pointer to the first element in an array of doubles of which the first half holds the amplitudes of the partials of a sound in order of frequency, or the magnitude coefficients of a spectrum, each at least 0, and the second half the respective frequencies (e.g. *result from xtract_peak_spectrum(), xtract_harmonic_spectrum() or xtract_magnitude_spectrum()). An element whose frequency is below 0 is empty and is passed over
      * \param N: the size of the array pointed to by *data, at least 2 and even
      * \param *argv: a pointer to NULL
      * \param *result: the irregularity of the amplitudes of the elements that are not empty, in their order, where the partial after the last counts as 0, or 0 with no result when every such amplitude is 0
@@ -160,7 +160,7 @@ extern "C"
     /** \brief Calculate the first tristimulus of the harmonics of a sound: the first harmonic's share of the sum of the coefficients of all the harmonics. Jensen (1999, section 7.2.3) formulates it on the coefficients; Pollard and Jansson (1982) define the tristimulus on the loudness of groups of partials
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles of which the first half holds the coefficients of the harmonics of a sound and the second half their frequencies (e.g. *result from xtract_harmonic_spectrum()). An element whose frequency is below 0 is empty and is passed over, and the elements that are not empty are the harmonics in order of harmonic number, the fundamental first
+     * \param *data: a pointer to the first element in an array of doubles of which the first half holds the coefficients of the harmonics of a sound, each at least 0, and the second half their frequencies (e.g. *result from xtract_harmonic_spectrum()). An element whose frequency is below 0 is empty and is passed over, and the elements that are not empty are the harmonics in order of harmonic number, the fundamental first
      * \param N: the size of the array pointed to by *data, at least 2 and even
      * \param *argv: a pointer to NULL
      * \param *result: the coefficient of the first harmonic as a fraction of the sum of the coefficients of all the harmonics, in whatever unit the coefficients are given: magnitudes give an amplitude ratio, power coefficients an energy ratio. 0 with no result when either is 0
@@ -170,7 +170,7 @@ extern "C"
     /** \brief Calculate the second tristimulus of the harmonics of a sound: the second, third and fourth harmonics' share of the sum of the coefficients of all the harmonics. Jensen (1999, section 7.2.3) formulates it on the coefficients; Pollard and Jansson (1982) define the tristimulus on the loudness of groups of partials
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles of which the first half holds the coefficients of the harmonics of a sound and the second half their frequencies (e.g. *result from xtract_harmonic_spectrum()). An element whose frequency is below 0 is empty and is passed over, and the elements that are not empty are the harmonics in order of harmonic number, the fundamental first
+     * \param *data: a pointer to the first element in an array of doubles of which the first half holds the coefficients of the harmonics of a sound, each at least 0, and the second half their frequencies (e.g. *result from xtract_harmonic_spectrum()). An element whose frequency is below 0 is empty and is passed over, and the elements that are not empty are the harmonics in order of harmonic number, the fundamental first
      * \param N: the size of the array pointed to by *data, at least 2 and even
      * \param *argv: a pointer to NULL
      * \param *result: the sum of the coefficients of the second, third and fourth harmonics as a fraction of the sum of the coefficients of all the harmonics, in whatever unit the coefficients are given. 0 with no result when either sum is 0
@@ -180,7 +180,7 @@ extern "C"
     /** \brief Calculate the third tristimulus of the harmonics of a sound: the fifth and higher harmonics' share of the sum of the coefficients of all the harmonics. Jensen (1999, section 7.2.3) formulates it on the coefficients; Pollard and Jansson (1982) define the tristimulus on the loudness of groups of partials
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles of which the first half holds the coefficients of the harmonics of a sound and the second half their frequencies (e.g. *result from xtract_harmonic_spectrum()). An element whose frequency is below 0 is empty and is passed over, and the elements that are not empty are the harmonics in order of harmonic number, the fundamental first
+     * \param *data: a pointer to the first element in an array of doubles of which the first half holds the coefficients of the harmonics of a sound, each at least 0, and the second half their frequencies (e.g. *result from xtract_harmonic_spectrum()). An element whose frequency is below 0 is empty and is passed over, and the elements that are not empty are the harmonics in order of harmonic number, the fundamental first
      * \param N: the size of the array pointed to by *data, at least 2 and even
      * \param *argv: a pointer to NULL
      * \param *result: the sum of the coefficients of the fifth and higher harmonics as a fraction of the sum of the coefficients of all the harmonics, in whatever unit the coefficients are given. 0 with no result when either sum is 0
@@ -190,10 +190,10 @@ extern "C"
     /** \brief Extract the smoothness of the partials of a spectrum using a method described by McAdams (1999): the sum, over every partial but the first and the last, of the distance in decibels between the level of the partial and the mean level of the partial and its two neighbours
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles of which the first half holds the amplitudes of the partials of a sound in order of frequency and the second half the respective frequencies (e.g. *result from xtract_peak_spectrum(), xtract_harmonic_spectrum() or xtract_magnitude_spectrum()). An element whose frequency is below 0 is empty and is passed over, and the neighbours of a partial are the partials before and after it. An amplitude that is 0 or less, or that is less than DBL_EPSILON times the largest, counts as DBL_EPSILON times the largest. A partial left out of *data, such as one below the peak threshold of xtract_peak_spectrum(), leaves its two neighbours next to one another
+     * \param *data: a pointer to the first element in an array of doubles of which the first half holds the amplitudes of the partials of a sound in order of frequency, each at least 0, and the second half the respective frequencies (e.g. *result from xtract_peak_spectrum(), xtract_harmonic_spectrum() or xtract_magnitude_spectrum()). An element whose frequency is below 0 is empty and is passed over, and the neighbours of a partial are the partials before and after it. An amplitude that is less than DBL_EPSILON times the largest counts as DBL_EPSILON times the largest. A partial left out of *data, such as one below the peak threshold of xtract_peak_spectrum(), leaves its two neighbours next to one another
      * \param N: the size of the array pointed to by *data, at least 6 and even
      * \param *argv: a pointer to NULL
-     * \param *result: the smoothness of the partials in decibels, or 0 with no result when there are fewer than three partials or the largest amplitude is 0 or less. It is 0 when the levels lie on a straight line, and the more jagged the levels the higher it is. It grows with the number of partials, so two results compare only for the same number
+     * \param *result: the smoothness of the partials in decibels, or 0 with no result when there are fewer than three partials or the largest amplitude is 0. It is 0 when the levels lie on a straight line, and the more jagged the levels the higher it is. It grows with the number of partials, so two results compare only for the same number
      */
     int xtract_smoothness(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
@@ -297,7 +297,7 @@ extern "C"
     /** \brief Extract the inharmonicity of a peak spectrum: twice the sum over the harmonics of the distance of each from its multiple of the fundamental, weighted by its squared coefficient, divided by the fundamental and the sum of the squared coefficients (Peeters 2004, section 7.1.3). The harmonic number of a peak is the whole number nearest to its frequency divided by the fundamental, and of several peaks with one harmonic number only the largest is a harmonic, or the nearest to the multiple of those that are equally large. Serra and Bonada (1998, section 4.1) introduce it as the harmonic distortion, with each distance weighted by the coefficient and no division by the fundamental
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing a magnitude peak spectrum of size N/2, and a frequency spectrum of size N/2 (This is the output format of xtract_peak_spectrum()). An element whose frequency is below 0 holds no peak. No frequency may be NaN, and the frequency of a peak may not be lower than that of a peak before it
+     * \param *data: a pointer to the first element in an array of doubles representing a magnitude peak spectrum of size N/2, each magnitude at least 0, and a frequency spectrum of size N/2 (This is the output format of xtract_peak_spectrum()). An element whose frequency is below 0 holds no peak. No frequency may be NaN, and the frequency of a peak may not be lower than that of a peak before it
      * \param N: the number of elements to be considered, at least 2 and even
      * \param *argv: a pointer to a double representing the fundamental frequency of the input vector, finite and at least 0; 0 gives no result
      * \param *result: the inharmonicity of N values from the array pointed to by *data. A peak whose frequency is below half the fundamental, and so has harmonic number 0, is left out. 0 with no result when no other peak has a coefficient other than 0
@@ -317,7 +317,7 @@ extern "C"
     /** \brief Extract the odd to even harmonic ratio of the harmonics of a sound (Martin and Kim 1998, table 1; Peeters 2004, section 7.1.5)
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles of which the first half holds the powers of the harmonics of a sound and the second half their frequencies (e.g. *result from xtract_harmonic_spectrum() of the result of xtract_power_spectrum()). An element whose frequency is below 0 is empty and is passed over, and the elements that are not empty are the harmonics in order of harmonic number, the fundamental first
+     * \param *data: a pointer to the first element in an array of doubles of which the first half holds the powers of the harmonics of a sound, each at least 0, and the second half their frequencies (e.g. *result from xtract_harmonic_spectrum() of the result of xtract_power_spectrum()). An element whose frequency is below 0 is empty and is passed over, and the elements that are not empty are the harmonics in order of harmonic number, the fundamental first
      * \param N: the size of the array pointed to by *data, at least 2 and even
      * \param *argv: a pointer to NULL
      * \param *result: the energy of the odd harmonics divided by the energy of the even harmonics, or 0 with no result when either is 0

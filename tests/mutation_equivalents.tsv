@@ -169,7 +169,6 @@ src/scalar.c	cxx_lt_to_le	12	mcleod_next_key_maximum	1	while (tau < lags && !(ns
 src/scalar.c	cxx_lt_to_le	19	xtract_f0	1	else if (input[n] < -threshold_peak)	a value at the clipping level gives +0 either way
 src/scalar.c	cxx_lt_to_ge	39	ordinal_pattern	1	for (j = i; j > 0 && values[ranks[j]] < values[ranks[j - 1]]; j--)	sorts the ranks in reverse, which still gives each ordinal pattern a code of its own; the entropy depends only on how the windows split into patterns
 src/scalar.c	cxx_mul_to_div	29	xtract_higuchi_fractal_dimension	1	mean_length += curve_length * (N - 1) / ((double)segments * k * k);	the factor is the same at every scale, so it moves the intercept of the regression and leaves the slope, the dimension, the same up to rounding
-src/scalar.c	cxx_le_to_lt	15	level_no_lower_than	1	if (amplitude <= 0.0)	an amplitude of 0 gives log10(0), minus infinity, which is then floored to the lowest level
 src/scalar.c	cxx_sub_to_add	27	xtract_attack_time	1	for (start = 0; start < N - 1 && data[start] < args[1] * peak; start++)	bounds the scan for the model checker: a fraction of a positive maximum is at most the maximum, so the scan stops by the maximum
 src/scalar.c	cxx_gt_to_ge	10	xtract_katz_fractal_dimension	1	if (step > diameter)	at equality both forms assign or keep the same value
 src/scalar.c	cxx_gt_to_ge	12	xtract_lempel_ziv_complexity	1	if (length > longest)	at equality both forms assign or keep the same value

@@ -163,7 +163,7 @@ Validation level 3, certified.
 
 xtract_irregularity_j()
 
-\f[ \mathrm{IRR} = \frac{\sum_{k=1}^{K} (a_k - a_{k+1})^2}{\sum_{k=1}^{K} a_k^2}, \quad a_{K+1} = 0, \quad a_k = x_{n_{k-1}}, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad f_n = x_{M+n}, \; M = N/2; \text{ no result when every } a_k \text{ is } 0 \f]
+\f[ \mathrm{IRR} = \frac{\sum_{k=1}^{K} (a_k - a_{k+1})^2}{\sum_{k=1}^{K} a_k^2}, \quad a_{K+1} = 0, \quad a_k = x_{n_{k-1}}, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad f_n = x_{M+n}, \; M = N/2; \text{ no result when every } a_k \text{ is } 0; \text{ an argument error when some } x_n < 0, \; n < M \f]
 
 Sources:
 - Origin: Jensen (1999). "Timbre models of musical sounds". PhD thesis, University of Copenhagen, equation 7.16
@@ -174,7 +174,7 @@ Validation level 3, certified.
 
 xtract_tristimulus_1()
 
-\f[ T_1 = \frac{a_1}{\sum_{h=1}^{K} a_h}, \quad a_h = x_{n_{h-1}}, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad f_n = x_{M+n}, \; M = N/2; \text{ no result when either sum is } 0 \f]
+\f[ T_1 = \frac{a_1}{\sum_{h=1}^{K} a_h}, \quad a_h = x_{n_{h-1}}, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad f_n = x_{M+n}, \; M = N/2; \text{ no result when either sum is } 0; \text{ an argument error when some } x_n < 0, \; n < M \f]
 
 Sources:
 - Origin: Pollard and Jansson (1982). "A tristimulus method for the specification of musical timbre". Acustica 51(3), equations 4 to 6
@@ -186,7 +186,7 @@ Validation level 3, certified.
 
 xtract_tristimulus_2()
 
-\f[ T_2 = \frac{\sum_{h=2}^{\min(4, K)} a_h}{\sum_{h=1}^{K} a_h}, \quad a_h = x_{n_{h-1}}, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad f_n = x_{M+n}, \; M = N/2; \text{ no result when either sum is } 0 \f]
+\f[ T_2 = \frac{\sum_{h=2}^{\min(4, K)} a_h}{\sum_{h=1}^{K} a_h}, \quad a_h = x_{n_{h-1}}, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad f_n = x_{M+n}, \; M = N/2; \text{ no result when either sum is } 0; \text{ an argument error when some } x_n < 0, \; n < M \f]
 
 Sources:
 - Origin: Pollard and Jansson (1982). "A tristimulus method for the specification of musical timbre". Acustica 51(3), equations 4 to 6
@@ -198,7 +198,7 @@ Validation level 3, certified.
 
 xtract_tristimulus_3()
 
-\f[ T_3 = \frac{\sum_{h=5}^{K} a_h}{\sum_{h=1}^{K} a_h}, \quad a_h = x_{n_{h-1}}, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad f_n = x_{M+n}, \; M = N/2; \text{ no result when either sum is } 0 \f]
+\f[ T_3 = \frac{\sum_{h=5}^{K} a_h}{\sum_{h=1}^{K} a_h}, \quad a_h = x_{n_{h-1}}, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad f_n = x_{M+n}, \; M = N/2; \text{ no result when either sum is } 0; \text{ an argument error when some } x_n < 0, \; n < M \f]
 
 Sources:
 - Origin: Pollard and Jansson (1982). "A tristimulus method for the specification of musical timbre". Acustica 51(3), equations 4 to 6
@@ -210,7 +210,7 @@ Validation level 3, certified.
 
 xtract_smoothness()
 
-\f[ S = \sum_{k=1}^{K-2} \left| L_k - \frac{L_{k-1} + L_k + L_{k+1}}{3} \right|, \quad L_k = \max\left(20 \log_{10} a_{n_k}, \; 20 \log_{10}(\epsilon \max_j a_{n_j})\right), \quad \epsilon = 2^{-52}, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad a_n = x_n, \; f_n = x_{M+n}, \; M = N/2; \text{ no result when } K < 3 \text{ or } \max_j a_{n_j} \le 0 \f]
+\f[ S = \sum_{k=1}^{K-2} \left| L_k - \frac{L_{k-1} + L_k + L_{k+1}}{3} \right|, \quad L_k = \max\left(20 \log_{10} a_{n_k}, \; 20 \log_{10}(\epsilon \max_j a_{n_j})\right), \quad \epsilon = 2^{-52}, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad a_n = x_n, \; f_n = x_{M+n}, \; M = N/2; \text{ no result when } K < 3 \text{ or } \max_j a_{n_j} = 0; \text{ an argument error when some } x_n < 0, \; n < M \f]
 
 Sources:
 - Origin: Krimphoff, McAdams and Winsberg (1994). "Caracterisation du timbre des sons complexes. II. Analyses acoustiques et quantification psychophysique". Journal de Physique IV 4(C5), equation 4. <a href="https://doi.org/10.1051/jp4:19945134">doi:10.1051/jp4:19945134</a>
@@ -323,7 +323,7 @@ Validation level 3, certified.
 
 xtract_spectral_inharmonicity()
 
-\f[ \frac{2}{f_0} \frac{\sum_{k \in H} |f_k - h_k f_0| \, a_k^2}{\sum_{k \in H} a_k^2}, \quad h_k = \mathrm{round}(f_k / f_0) \text{ (the higher of two whole numbers equally near)}, \quad H = \text{for each } h \ge 1 \text{, the peak } k \text{ with } h_k = h \text{ that has the largest } a_k^2 \text{ (the nearest to } h f_0 \text{ of those equally large)}; \text{ no result when } f_0 = 0 \text{ or } \sum_{k \in H} a_k^2 = 0 \f]
+\f[ \frac{2}{f_0} \frac{\sum_{k \in H} |f_k - h_k f_0| \, a_k^2}{\sum_{k \in H} a_k^2}, \quad h_k = \mathrm{round}(f_k / f_0) \text{ (the higher of two whole numbers equally near)}, \quad H = \text{for each } h \ge 1 \text{, the peak } k \text{ with } h_k = h \text{ that has the largest } a_k^2 \text{ (the nearest to } h f_0 \text{ of those equally large)}; \text{ no result when } f_0 = 0 \text{ or } \sum_{k \in H} a_k^2 = 0; \text{ an argument error when some } x_n < 0, \; n < M \f]
 
 Sources:
 - Origin: Serra and Bonada (1998). "Sound transformations based on the SMS high level attributes". International Conference on Digital Audio Effects (DAFx), Barcelona, section 4.1, the harmonic distortion. <a href="https://hdl.handle.net/10230/34571">hdl:10230/34571</a>
@@ -335,7 +335,7 @@ Validation level 3, certified.
 
 xtract_odd_even_ratio()
 
-\f[ \frac{\sum_{h \text{ odd}} E_h}{\sum_{h \text{ even}} E_h}, \quad E_h = x_{n_{h-1}}, \; h = 1, \dots, K, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad f_n = x_{M+n}, \; M = N/2; \text{ no result when either sum is } 0 \f]
+\f[ \frac{\sum_{h \text{ odd}} E_h}{\sum_{h \text{ even}} E_h}, \quad E_h = x_{n_{h-1}}, \; h = 1, \dots, K, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad f_n = x_{M+n}, \; M = N/2; \text{ no result when either sum is } 0; \text{ an argument error when some } x_n < 0, \; n < M \f]
 
 Sources:
 - Origin: Martin and Kim (1998). "Musical instrument identification: a pattern-recognition approach". 136th meeting of the Acoustical Society of America, paper 2pMU9, table 1, page 6

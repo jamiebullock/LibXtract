@@ -28,7 +28,8 @@ inverse. The sum is then one logarithm of a product of rationals:
 rationals, and the kernel computes the bounds of the logarithms to base 10
 of those by `Constants.lean` and compares them with the expected value. The
 definition is the feature's only where the library gives a result, which is
-for three bins or more that are not empty and a largest amplitude above 0.
+for three bins or more that are not empty, no amplitude below 0 and a largest
+amplitude above 0.
 
 `irregularity_k` takes the smoothness in decibels as its argument and no
 data, and gives its logarithm to base 10. A theorem about a record compares

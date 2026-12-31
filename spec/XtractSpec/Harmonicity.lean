@@ -25,7 +25,8 @@ A definition is the feature's only where the feature gives a result. Lean's
 division by zero is zero, so `spectralInharmonicity` is zero here at a
 fundamental of zero, and when the amplitudes of the peaks whose harmonic
 number is at least 1 are all zero. The library gives no result in either
-case, and refuses a fundamental below zero and frequencies that fall.
+case, and refuses a fundamental below zero, an amplitude below zero and
+frequencies that fall.
 -/
 
 namespace XtractSpec

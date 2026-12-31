@@ -2792,6 +2792,54 @@ UTEST(scalar, irregularity_j_of_only_empty_elements_gives_no_result)
     ASSERT_EQ(result, 0.0);
 }
 
+typedef int (*harmonic_feature)(xtract_context *, const double *, const ptrdiff_t, const void *, double *);
+
+static const harmonic_feature harmonic_features[7] = {xtract_irregularity_j, xtract_tristimulus_1, xtract_tristimulus_2,
+                                                      xtract_tristimulus_3, xtract_smoothness, xtract_spectral_inharmonicity,
+                                                      xtract_odd_even_ratio};
+
+UTEST(scalar, features_of_peaks_and_harmonics_refuse_a_coefficient_below_0_or_a_nan_in_any_element)
+{
+    const double outside[2] = {-0x1p-1074, NAN};
+    double fundamental = 100.0;
+    int feature, i, at;
+
+    for (feature = 0; feature < 7; feature++)
+        for (at = 0; at < 4; at++)
+        {
+            double data[8] = {4.0, 3.0, 2.0, 1.0, 100.0, 200.0, XTRACT_EMPTY_FREQUENCY, 400.0};
+            double result = 1.0;
+
+            data[at] = -0.0;
+            ASSERT_NE(harmonic_features[feature](NULL, data, 8, &fundamental, &result), XTRACT_ARGUMENT_ERROR);
+            for (i = 0; i < 2; i++)
+            {
+                result = 1.0;
+                data[at] = outside[i];
+                ASSERT_EQ(harmonic_features[feature](NULL, data, 8, &fundamental, &result), XTRACT_ARGUMENT_ERROR);
+                ASSERT_EQ(result, 0.0);
+            }
+        }
+}
+
+UTEST(scalar, features_of_peaks_and_harmonics_refuse_a_coefficient_below_0_where_they_would_have_no_result)
+{
+    double silent[8] = {0.0, 0.0, 0.0, -1.0, 100.0, 200.0, 300.0, XTRACT_EMPTY_FREQUENCY};
+    double fundamental = 0.0;
+    double result = 1.0;
+    int feature;
+
+    for (feature = 0; feature < 7; feature++)
+    {
+        result = 1.0;
+        ASSERT_EQ(harmonic_features[feature](NULL, silent, 8, &fundamental, &result), XTRACT_ARGUMENT_ERROR);
+        ASSERT_EQ(result, 0.0);
+        silent[3] = 0.0;
+        ASSERT_EQ(harmonic_features[feature](NULL, silent, 8, &fundamental, &result), XTRACT_NO_RESULT);
+        silent[3] = -1.0;
+    }
+}
+
 UTEST(scalar, irregularity_j_rejects_an_odd_or_short_input)
 {
     double data[] = {3.0, 1.0, 100.0, 200.0};
@@ -3273,7 +3321,7 @@ UTEST(scalar, smoothness_counts_an_element_below_epsilon_times_the_largest_as_th
     CHECK_REL(result, 2.0 * smoothness_range() / 3.0, 1e-9);
 }
 
-UTEST(scalar, smoothness_counts_an_element_that_is_not_above_zero_as_epsilon_times_the_largest)
+UTEST(scalar, smoothness_counts_an_element_of_zero_as_epsilon_times_the_largest)
 {
     double result = 0.0;
     double data[] = {1.0, 0.0, 1.0};
@@ -3281,7 +3329,7 @@ UTEST(scalar, smoothness_counts_an_element_that_is_not_above_zero_as_epsilon_tim
     ASSERT_EQ(smoothness_of(data, 3, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 2.0 * smoothness_range() / 3.0, 1e-9);
 
-    data[1] = -5.0;
+    data[1] = -0.0;
     ASSERT_EQ(smoothness_of(data, 3, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 2.0 * smoothness_range() / 3.0, 1e-9);
 }
@@ -3364,17 +3412,12 @@ UTEST(scalar, smoothness_ignores_its_argv)
     ASSERT_EQ(with, without);
 }
 
-UTEST(scalar, smoothness_has_no_result_when_no_element_is_above_zero)
+UTEST(scalar, smoothness_has_no_result_when_every_element_is_zero)
 {
     double result = 1.0;
     double silent[] = {0.0, 0.0, 0.0};
-    double negative[] = {-1.0, -2.0, -3.0};
 
     ASSERT_EQ(smoothness_of(silent, 3, NULL, &result), XTRACT_NO_RESULT);
-    ASSERT_EQ(result, 0.0);
-
-    result = 1.0;
-    ASSERT_EQ(smoothness_of(negative, 3, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
 }
 

@@ -421,7 +421,7 @@ int xtract_irregularity_j(xtract_context *ctx, const double *data, const ptrdiff
     double num = 0.0, den = 0.0, previous = 0.0;
     ptrdiff_t n, present = 0;
 
-    if (N < 2 || (N & 1))
+    if (N < 2 || (N & 1) || !xtract_all_at_least_zero(data, M))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
@@ -462,7 +462,7 @@ static int tristimulus(const double *data, const ptrdiff_t N, const ptrdiff_t fi
 
     *result = 0.0;
 
-    if (N < 2 || (N & 1))
+    if (N < 2 || (N & 1) || !xtract_all_at_least_zero(data, M))
         return XTRACT_ARGUMENT_ERROR;
 
     freqs = data + M;
@@ -503,7 +503,7 @@ static double level_no_lower_than(const double lowest, const double amplitude)
 {
     double level;
 
-    if (amplitude <= 0.0)
+    if (amplitude == 0.0)
         return lowest;
 
     level = 20.0 * log10(amplitude);
@@ -527,7 +527,7 @@ int xtract_smoothness(xtract_context *ctx, const double *data, const ptrdiff_t N
     double largest, lowest, previous, current, next, sum;
     ptrdiff_t n, first, present;
 
-    if (N < 6 || (N & 1))
+    if (N < 6 || (N & 1) || !xtract_all_at_least_zero(data, M))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
@@ -552,7 +552,7 @@ int xtract_smoothness(xtract_context *ctx, const double *data, const ptrdiff_t N
         present++;
     }
 
-    if (present < 3 || largest <= 0.0)
+    if (present < 3 || largest == 0.0)
     {
         *result = 0.0;
         return XTRACT_NO_RESULT;
@@ -1075,7 +1075,7 @@ int xtract_spectral_inharmonicity(xtract_context *ctx, const double *data, const
     amps = data;
     freqs = data + M;
 
-    if (!isfinite(fund) || fund < 0.0)
+    if (!isfinite(fund) || fund < 0.0 || !xtract_all_at_least_zero(amps, M))
         return XTRACT_ARGUMENT_ERROR;
 
     frequency = 0.0;
@@ -1106,7 +1106,7 @@ int xtract_spectral_inharmonicity(xtract_context *ctx, const double *data, const
         distance = remainder(freqs[n], fund);
         /* A peak half way between two multiples belongs to the upper one */
         multiple = distance == 0.5 * fund ? freqs[n] + distance : freqs[n] - distance;
-        magnitude = fabs(amps[n]);
+        magnitude = amps[n];
 
         if (multiple != kept_multiple)
         {
@@ -1145,7 +1145,7 @@ int xtract_odd_even_ratio(xtract_context *ctx, const double *data, const ptrdiff
 
     *result = 0.0;
 
-    if (N < 2 || (N & 1))
+    if (N < 2 || (N & 1) || !xtract_all_at_least_zero(data, M))
         return XTRACT_ARGUMENT_ERROR;
 
     freqs = data + M;

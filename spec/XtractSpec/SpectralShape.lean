@@ -37,7 +37,8 @@ coefficients of the odd harmonics sum to zero, or those of the even harmonics
 do, and the library gives no result in either case. `irregularityJ` of
 amplitudes that are all zero, or of no amplitudes, is zero here, where the
 library gives no result. `bins` of a list of odd length leaves the last value
-out, and the library refuses such a list.
+out, and the library refuses such a list, as it does a coefficient below zero
+of a tristimulus, of `odd_even_ratio` and of `irregularity_j`.
 `spectralSlope` is zero here when the coefficients sum to zero, or when every
 point has one frequency, where the library gives no result.
 -/
