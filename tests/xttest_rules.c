@@ -946,6 +946,120 @@ UTEST(rules, an_argument_outside_its_range_is_refused_with_the_result_the_return
     xtract_context_delete(ctx);
 }
 
+/* Runs the call without a context, the result filled with a value no feature
+ * writes, and says whether every element of the result is as it was */
+static int rule_run_without_a_context_leaves_the_result(xttest_call *call, int *rv)
+{
+    const double untouched = -12345.5;
+    int n, is_left = 1;
+
+    for (n = 0; n < call->result_length + XTTEST_DRIVER_SLACK; n++)
+        call->result[n] = untouched;
+    *rv = xttest_call_run(call, NULL);
+    for (n = 0; n < call->result_length + XTTEST_DRIVER_SLACK; n++)
+        is_left = is_left && call->result[n] == untouched;
+    return is_left;
+}
+
+UTEST(rules, a_feature_without_the_context_it_needs_is_in_a_bad_state_that_leaves_the_result)
+{
+    xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
+    xttest_call call;
+    int f, b, needing = 0;
+
+    ASSERT_TRUE(ctx != NULL);
+    for (f = 0, b = 0; f < XTRACT_FEATURES; xttest_next_call(&f, &b))
+    {
+        const xtract_function_descriptor_t *d = xtract_descriptor(f);
+        int with, without, is_left;
+
+        ASSERT_TRUE_MSG(xttest_call_reach(&call, f, b, ctx, 1.0), d->name);
+        with = xttest_call_run(&call, ctx);
+        EXPECT_NE_MSG(with, XTRACT_BAD_STATE, d->name);
+        is_left = rule_run_without_a_context_leaves_the_result(&call, &without);
+        if (without == XTRACT_BAD_STATE)
+        {
+            EXPECT_TRUE_MSG(is_left, d->name);
+            needing++;
+        }
+        else
+            EXPECT_EQ_MSG(without, with, d->name);
+        xttest_call_free(&call);
+    }
+    ASSERT_GE(needing, 22);
+    xtract_context_delete(ctx);
+}
+
+UTEST(rules, an_argument_error_comes_before_a_bad_state_and_a_bad_state_before_no_result)
+{
+    xtract_context *ctx = xtract_context_new(XTTEST_DRIVER_LIMIT);
+    xttest_call call;
+    int f, b, arguments = 0, lengths = 0, elements = 0, silent = 0;
+
+    ASSERT_TRUE(ctx != NULL);
+    for (f = 0, b = 0; f < XTRACT_FEATURES; xttest_next_call(&f, &b))
+    {
+        const xtract_function_descriptor_t *d = xtract_descriptor(f);
+        const int has_values = d->argc > 0 && d->argv[0].kind != XTRACT_ARGUMENT_OBJECT;
+        int i, n, length;
+
+        ASSERT_TRUE_MSG(xttest_call_reach(&call, f, b, ctx, 1.0), d->name);
+        if (xttest_call_run(&call, NULL) != XTRACT_BAD_STATE)
+        {
+            xttest_call_free(&call);
+            continue;
+        }
+        for (i = 0; has_values && i < d->argc; i++)
+        {
+            const double value = d->argv[i].type == XTRACT_INT ? (double)call.ints[i] : call.doubles[i];
+            double values[4];
+            int k, count = rule_outside_values(&d->argv[i], values);
+
+            for (k = 0; k < count; k++)
+            {
+                rule_set(d, &call, i, values[k]);
+                EXPECT_EQ_MSG(xttest_call_run(&call, NULL), XTRACT_ARGUMENT_ERROR, d->argv[i].name);
+                arguments++;
+            }
+            rule_set(d, &call, i, value);
+        }
+        length = call.data.n;
+        for (n = 0; n < length && xtract_length_is_accepted(f, n, call.argv); n++)
+            ;
+        if (n < length)
+        {
+            call.data.n = n;
+            EXPECT_EQ_MSG(xttest_call_run(&call, NULL), XTRACT_ARGUMENT_ERROR, d->name);
+            call.data.n = length;
+            lengths++;
+        }
+        if (d->data.min != XTRACT_UNBOUNDED_MIN && length > 0)
+        {
+            const double inside = call.data.values[0];
+
+            call.data.values[0] = nextafter(d->data.min, -INFINITY);
+            EXPECT_EQ_MSG(xttest_call_run(&call, NULL), XTRACT_ARGUMENT_ERROR, d->name);
+            call.data.values[0] = inside;
+            elements++;
+        }
+        xttest_call_free(&call);
+
+        if (!xttest_call_reach(&call, f, b, ctx, 0.0))
+            continue;
+        if (xttest_call_run(&call, ctx) == XTRACT_NO_RESULT)
+        {
+            EXPECT_EQ_MSG(xttest_call_run(&call, NULL), XTRACT_BAD_STATE, d->name);
+            silent++;
+        }
+        xttest_call_free(&call);
+    }
+    ASSERT_GE(arguments, 48);
+    ASSERT_GE(lengths, 22);
+    ASSERT_GE(elements, 4);
+    ASSERT_GE(silent, 12);
+    xtract_context_delete(ctx);
+}
+
 /* Up to three values of a parameter: its least, the value of the call, and
  * one above that for a whole number or 1000 times it for a real, where that
  * is in range */
