@@ -40,8 +40,8 @@ bins either side of the fundamental bin have one counted magnitude.
 The definition is the feature's only where the feature gives a result. The
 library gives none when no magnitude is above zero, when fewer than two bins
 are candidates, or when the magnitude of the chosen bin is not above zero.
-It refuses fewer than 2 or more than 16 harmonics, and frequencies that do
-not rise from zero in equal steps. The frequency here is the bin spacing,
+It refuses a magnitude below zero, fewer than 2 or more than 16 harmonics,
+and frequencies that do not rise from zero in equal steps. The frequency here is the bin spacing,
 the second frequency less the first, times the place of the vertex, which is
 the frequency of a grid of exactly equal steps from zero. The library accepts
 a frequency within a billionth of the bin spacing of its place on that grid,

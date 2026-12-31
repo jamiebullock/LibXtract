@@ -26,8 +26,9 @@ about a record places each between two rationals that the kernel computes.
 A definition is the feature's only where the feature gives a result. The
 library gives none when the fundamental is zero, when a harmonic below the
 harmonic number of the last element has no element or does not lie among
-the elements, and when no harmonic takes an element. It refuses frequencies
-that do not ascend from zero or above.
+the elements, and when no harmonic takes an element. It refuses a
+coefficient below zero and frequencies that do not ascend from zero or
+above.
 -/
 
 namespace XtractSpec

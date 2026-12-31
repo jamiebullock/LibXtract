@@ -31,9 +31,9 @@ stores is further than a thousandth of a semitone from a boundary.
 
 A definition is the feature's only where the feature gives a result. Lean's
 division by zero is zero, so every share is zero here when the largest sum
-is zero, where the library gives no result, as it does when that sum is
-below zero. The library refuses a tuning frequency of zero or less, a limit
-below zero, and a highest frequency above zero that is not above the lowest.
+is zero, where the library gives no result. The library refuses a
+coefficient below zero, a tuning frequency of zero or less, a limit below
+zero, and a highest frequency above zero that is not above the lowest.
 -/
 
 namespace XtractSpec

@@ -411,7 +411,7 @@ Validation level 3, certified.
 
 xtract_hps()
 
-\f[ f = q\,(k^* + \delta), \quad \hat k = \arg\max_{1 \le k \le \lfloor (M-1)/R \rfloor} \sum_{r=1}^{R} \ln\max(a_{rk}, \epsilon\,a_{\max}) \text{ (the first on a tie)}, \quad k^* = j \text{ if } 0.4\hat k < j < 0.6\hat k \text{ and } a_j > 0.2\,a_{\hat k}, \text{ else } \hat k, \quad j \text{ the largest peak below } \hat k \text{ (the first of equal peaks)}, \text{ a peak being the last bin of a run of equal } a_k \text{ above the bins either side of the run}, \quad \delta \text{ the vertex offset of the parabola through } L_{k^*-1}, L_{k^*}, L_{k^*+1} \text{ limited to } \pm\tfrac{1}{2}, \text{ or } 0 \text{ when } k^* \text{ is bin 1 or } M-1, \text{ when } a_{k^*} \text{ is below either neighbour, or when the parabola's denominator is } 0, \quad L_k = \ln\max(a_k, \epsilon\,a_{\max}), \quad a_k = x_k, \; M = N/2, \; a_{\max} = \max(0, \max_k a_k), \quad q = x_{M+1} \text{ the bin spacing}, \; R \text{ the harmonics given in argv}, \; \epsilon = 2^{-52}; \text{ no result when } a_{\max} = 0, \; \lfloor (M-1)/R \rfloor < 2 \text{ or } a_{\hat k} \le 0 \f]
+\f[ f = q\,(k^* + \delta), \quad \hat k = \arg\max_{1 \le k \le \lfloor (M-1)/R \rfloor} \sum_{r=1}^{R} \ln\max(a_{rk}, \epsilon\,a_{\max}) \text{ (the first on a tie)}, \quad k^* = j \text{ if } 0.4\hat k < j < 0.6\hat k \text{ and } a_j > 0.2\,a_{\hat k}, \text{ else } \hat k, \quad j \text{ the largest peak below } \hat k \text{ (the first of equal peaks)}, \text{ a peak being the last bin of a run of equal } a_k \text{ above the bins either side of the run}, \quad \delta \text{ the vertex offset of the parabola through } L_{k^*-1}, L_{k^*}, L_{k^*+1} \text{ limited to } \pm\tfrac{1}{2}, \text{ or } 0 \text{ when } k^* \text{ is bin 1 or } M-1, \text{ when } a_{k^*} \text{ is below either neighbour, or when the parabola's denominator is } 0, \quad L_k = \ln\max(a_k, \epsilon\,a_{\max}), \quad a_k = x_k, \; M = N/2, \; a_{\max} = \max_k a_k, \quad q = x_{M+1} \text{ the bin spacing}, \; R \text{ the harmonics given in argv}, \; \epsilon = 2^{-52}; \text{ no result when } a_{\max} = 0, \; \lfloor (M-1)/R \rfloor < 2 \text{ or } a_{\hat k} = 0; \text{ an argument error when some } a_k < 0 \f]
 
 Sources:
 - Origin: Schroeder (1968). "Period histogram and product spectrum: new methods for fundamental-frequency measurement". Journal of the Acoustical Society of America 43(4), equation 1. <a href="https://doi.org/10.1121/1.1910902">doi:10.1121/1.1910902</a>
@@ -615,7 +615,7 @@ Validation level 3, certified.
 
 xtract_filterbank_cepstrum()
 
-\f[ c_i = \sum_{m=1}^{M} L_m \cos\left(\frac{\pi i (m - \tfrac{1}{2})}{M}\right), \quad i = 0, \dots, M-1, \text{ the transform of xtract\_dct applied to } L_m \text{, the log energies of xtract\_log\_filterbank\_energies through the filterbank given in argv}; \text{ no result when it has none} \f]
+\f[ c_i = \sum_{m=1}^{M} L_m \cos\left(\frac{\pi i (m - \tfrac{1}{2})}{M}\right), \quad i = 0, \dots, M-1, \text{ the transform of xtract\_dct applied to } L_m \text{, the log energies of xtract\_log\_filterbank\_energies through the filterbank given in argv}; \text{ no result when it has none}; \text{ an argument error when a power given is below } 0 \f]
 
 Stated for the filterbank that xtract_init_mel_filterbank() builds (\ref object_init_mel_filterbank) or xtract_init_gammatone_filterbank() builds (\ref object_init_gammatone_filterbank).
 
@@ -643,7 +643,7 @@ Validation level 3, certified.
 
 xtract_harmonic_spectrum()
 
-\f[ h_n = \operatorname{round}(f_n / f_0) \text{ (the higher of two whole numbers equally near)}, \quad H = h_{M-1}; \text{ for each harmonic } h = 1, \dots, H, \; n_h \text{ is the element with } h_n = h \text{ nearest to } h f_0 \text{ (the lower on a tie)}, \text{ and } h \text{ takes the local maximum } n \text{ with } h_n = h \text{ and } |h - f_n/f_0| \le t \text{ that has the largest } \hat a_n \text{ (the lowest on a tie)}, \text{ or } n_h \text{ when there is no such local maximum}; \text{ a local maximum is an } n \text{ with } 1 \le n \le M-2, \; a_n > a_{n-1}, \; a_n > a_{n+1}, \text{ for which } p = \frac{1}{2} \frac{a_{n-1} - a_{n+1}}{a_{n-1} - 2 a_n + a_{n+1}}, \; \hat a_n = a_n - \frac{1}{4}(a_{n-1} - a_{n+1}) p, \; \hat f_n = f_n + \delta_n (f_n - f_{n-1}) \text{ if } \delta_n < 0 \text{ and } f_n + \delta_n (f_{n+1} - f_n) \text{ if not}, \; \delta_n = \frac{1}{2} \frac{L_{n-1} - L_{n+1}}{L_{n-1} - 2 L_n + L_{n+1}}, \text{ or } 0 \text{ when that denominator is } 0 \text{ or } a_{\max} = 0, \; L_k = \ln\max(a_k, \epsilon\,a_{\max}), \; a_{\max} = \max(0, \max_{0 \le k < M} a_k), \; \epsilon = 2^{-52}; \text{ for any other } n, \; \hat a_n = a_n, \; \hat f_n = f_n; \text{ harmonic } h \text{ lies among the elements when } |f_{n_h} - h f_0| \text{ is at most half the distance from } f_{n_h} \text{ to the next element on the side of } h f_0 \text{ (to its only neighbour for the first or the last element, and a distance of 0 for a single element)}, \text{ and } H \text{ takes no element when it does not}; \; r_n = \hat a_n, \; r_{M+n} = \hat f_n \text{ for each element taken}, \text{ every other } r_n = 0, \; r_{M+n} = -1, \quad a_n = x_n, \; f_n = x_{M+n}, \; M = N/2, \quad f_0, t \text{ the fundamental and threshold given in argv}; \text{ no result when } f_0 = 0, \text{ when a harmonic below } H \text{ has no element or does not lie among the elements, or when no harmonic takes an element} \f]
+\f[ h_n = \operatorname{round}(f_n / f_0) \text{ (the higher of two whole numbers equally near)}, \quad H = h_{M-1}; \text{ for each harmonic } h = 1, \dots, H, \; n_h \text{ is the element with } h_n = h \text{ nearest to } h f_0 \text{ (the lower on a tie)}, \text{ and } h \text{ takes the local maximum } n \text{ with } h_n = h \text{ and } |h - f_n/f_0| \le t \text{ that has the largest } \hat a_n \text{ (the lowest on a tie)}, \text{ or } n_h \text{ when there is no such local maximum}; \text{ a local maximum is an } n \text{ with } 1 \le n \le M-2, \; a_n > a_{n-1}, \; a_n > a_{n+1}, \text{ for which } p = \frac{1}{2} \frac{a_{n-1} - a_{n+1}}{a_{n-1} - 2 a_n + a_{n+1}}, \; \hat a_n = a_n - \frac{1}{4}(a_{n-1} - a_{n+1}) p, \; \hat f_n = f_n + \delta_n (f_n - f_{n-1}) \text{ if } \delta_n < 0 \text{ and } f_n + \delta_n (f_{n+1} - f_n) \text{ if not}, \; \delta_n = \frac{1}{2} \frac{L_{n-1} - L_{n+1}}{L_{n-1} - 2 L_n + L_{n+1}}, \text{ or } 0 \text{ when that denominator is } 0 \text{ or } a_{\max} = 0, \; L_k = \ln\max(a_k, \epsilon\,a_{\max}), \; a_{\max} = \max_{0 \le k < M} a_k, \; \epsilon = 2^{-52}; \text{ for any other } n, \; \hat a_n = a_n, \; \hat f_n = f_n; \text{ harmonic } h \text{ lies among the elements when } |f_{n_h} - h f_0| \text{ is at most half the distance from } f_{n_h} \text{ to the next element on the side of } h f_0 \text{ (to its only neighbour for the first or the last element, and a distance of 0 for a single element)}, \text{ and } H \text{ takes no element when it does not}; \; r_n = \hat a_n, \; r_{M+n} = \hat f_n \text{ for each element taken}, \text{ every other } r_n = 0, \; r_{M+n} = -1, \quad a_n = x_n, \; f_n = x_{M+n}, \; M = N/2, \quad f_0, t \text{ the fundamental and threshold given in argv}; \text{ no result when } f_0 = 0, \text{ when a harmonic below } H \text{ has no element or does not lie among the elements, or when no harmonic takes an element}; \text{ an argument error when some } a_n < 0 \f]
 
 Defined by the library: this definition is the reference.
 
@@ -686,7 +686,7 @@ Validation level 3, certified.
 
 xtract_log_filterbank_energies()
 
-\f[ L_m = \ln \max\left(E_m, \epsilon \max_j E_j\right), \quad \epsilon = 2^{-52}, \quad E_m \text{ the energies of xtract\_filterbank\_energies through the filterbank given in argv}; \text{ no result when } \max_j E_j \le 0 \f]
+\f[ L_m = \ln \max\left(E_m, \epsilon \max_j E_j\right), \quad \epsilon = 2^{-52}, \quad E_m \text{ the energies of xtract\_filterbank\_energies through the filterbank given in argv}; \text{ no result when } \max_j E_j = 0; \text{ an argument error when a power given is below } 0 \f]
 
 Stated for the filterbank that xtract_init_mel_filterbank() builds (\ref object_init_mel_filterbank) or xtract_init_gammatone_filterbank() builds (\ref object_init_gammatone_filterbank).
 
@@ -748,7 +748,7 @@ Validation level 3, certified.
 
 xtract_spectral_subband_centroids()
 
-\f[ C_m = \frac{\sum_{k=0}^{M-1} f_k H_m(k) a_k}{\sum_{k=0}^{M-1} H_m(k) a_k}, \text{ or } 0 \text{ when the denominator is } 0, \quad m = 1, \dots, F, \quad H_m \text{ the gains of filter } m \text{ of the filterbank given in argv}, \quad M = N/2, \; a_k = x_k, \; f_k = x_{M+k} \f]
+\f[ C_m = \frac{\sum_{k=0}^{M-1} f_k H_m(k) a_k}{\sum_{k=0}^{M-1} H_m(k) a_k}, \text{ or } 0 \text{ when the denominator is } 0, \quad m = 1, \dots, F, \quad H_m \text{ the gains of filter } m \text{ of the filterbank given in argv}, \quad M = N/2, \; a_k = x_k, \; f_k = x_{M+k}; \text{ an argument error when some } a_k < 0 \f]
 
 Stated for the filterbank that xtract_init_mel_filterbank() builds (\ref object_init_mel_filterbank).
 
@@ -1141,7 +1141,7 @@ Validation level 3, certified.
 
 xtract_spectral_contrast()
 
-\f[ SC_j = \ln \frac{\frac{1}{a_j} \sum_{i=1}^{a_j} x_{j,(|B_j|-i+1)}}{\frac{1}{a_j} \sum_{i=1}^{a_j} x_{j,(i)}}, \quad a_j = \max(1, \lfloor \alpha |B_j| + \tfrac{1}{2} \rfloor), \quad B_0 = \{k : 0 \le f_k < e\}, \; B_j = \{k : 2^{j-1} e \le f_k < 2^j e\}, \; B_K = \{k : f_k \ge 2^{K-1} e\}, \quad x_{j,(i)} \text{ the coefficients of } B_j \text{ in ascending order}, \; j = 0, \dots, K; \text{ no result when some } B_j \text{ is empty or has } \sum_{i=1}^{a_j} x_{j,(i)} \le 0 \f]
+\f[ SC_j = \ln \frac{\frac{1}{a_j} \sum_{i=1}^{a_j} x_{j,(|B_j|-i+1)}}{\frac{1}{a_j} \sum_{i=1}^{a_j} x_{j,(i)}}, \quad a_j = \max(1, \lfloor \alpha |B_j| + \tfrac{1}{2} \rfloor), \quad B_0 = \{k : 0 \le f_k < e\}, \; B_j = \{k : 2^{j-1} e \le f_k < 2^j e\}, \; B_K = \{k : f_k \ge 2^{K-1} e\}, \quad x_{j,(i)} \text{ the coefficients of } B_j \text{ in ascending order}, \; j = 0, \dots, K; \text{ no result when some } B_j \text{ is empty or has } \sum_{i=1}^{a_j} x_{j,(i)} = 0; \text{ an argument error when some } x_k < 0, \; k < N/2 \f]
 
 Sources:
 - Origin: Jiang, Lu, Zhang, Tao and Cai (2002). "Music type classification by spectral contrast feature". Proceedings of the IEEE International Conference on Multimedia and Expo 2002, equations 1 to 3. <a href="https://doi.org/10.1109/ICME.2002.1035731">doi:10.1109/ICME.2002.1035731</a>
@@ -1152,7 +1152,7 @@ Validation level 3, certified.
 
 xtract_chroma()
 
-\f[ C_p = \frac{c_p}{\max_q c_q}, \quad c_p = \sum_{k : m_k = p} P_k, \quad m_k = \left(\left\lfloor 12 \log_2 \frac{f_k}{f_{A4}} + \tfrac{1}{2} \right\rfloor - 3\right) \bmod 12, \text{ over the bins with } 0 < f_k < \infty, \; f_k \ge f_{\min} \text{ and, when } f_{\max} > 0, \; f_k \le f_{\max}, \quad p = 0, \dots, 11, \quad P_k = x_k, \; f_k = x_{M+k}, \; M = N/2, \quad f_{A4}, f_{\min}, f_{\max} \text{ the tuning, the lowest and the highest given in argv}; \text{ no result when } \max_q c_q \le 0 \f]
+\f[ C_p = \frac{c_p}{\max_q c_q}, \quad c_p = \sum_{k : m_k = p} P_k, \quad m_k = \left(\left\lfloor 12 \log_2 \frac{f_k}{f_{A4}} + \tfrac{1}{2} \right\rfloor - 3\right) \bmod 12, \text{ over the bins with } 0 < f_k < \infty, \; f_k \ge f_{\min} \text{ and, when } f_{\max} > 0, \; f_k \le f_{\max}, \quad p = 0, \dots, 11, \quad P_k = x_k, \; f_k = x_{M+k}, \; M = N/2, \quad f_{A4}, f_{\min}, f_{\max} \text{ the tuning, the lowest and the highest given in argv}; \text{ no result when } \max_q c_q = 0; \text{ an argument error when some } P_k < 0 \f]
 
 Sources:
 - Origin: Fujishima (1999). "Realtime chord recognition of musical sound: a system using Common Lisp Music". Proceedings of the International Computer Music Conference 1999, section 2.2, without the scaling to a maximum of 1
@@ -1476,7 +1476,7 @@ Validation level 3, certified.
 
 xtract_filterbank_energies()
 
-\f[ E_m = \sum_{k=0}^{N-1} H_m(k) P_k, \quad P_k \text{ the power of bin } k, \quad H_m \text{ the gains of filter } m \text{ of the filterbank given in argv} \f]
+\f[ E_m = \sum_{k=0}^{N-1} H_m(k) P_k, \quad P_k \text{ the power of bin } k, \quad H_m \text{ the gains of filter } m \text{ of the filterbank given in argv}; \text{ an argument error when some } P_k < 0 \f]
 
 Stated for the filterbank that xtract_init_mel_filterbank() builds (\ref object_init_mel_filterbank) or xtract_init_gammatone_filterbank() builds (\ref object_init_gammatone_filterbank).
 
@@ -1490,7 +1490,7 @@ Validation level 3, certified.
 
 xtract_spectral_valleys()
 
-\f[ V_j = \ln \left(\frac{1}{a_j} \sum_{i=1}^{a_j} x_{j,(i)}\right), \quad a_j = \max(1, \lfloor \alpha |B_j| + \tfrac{1}{2} \rfloor), \quad B_0 = \{k : 0 \le f_k < e\}, \; B_j = \{k : 2^{j-1} e \le f_k < 2^j e\}, \; B_K = \{k : f_k \ge 2^{K-1} e\}, \quad x_{j,(i)} \text{ the coefficients of } B_j \text{ in ascending order}, \; j = 0, \dots, K; \text{ no result when some } B_j \text{ is empty or has } \sum_{i=1}^{a_j} x_{j,(i)} \le 0 \f]
+\f[ V_j = \ln \left(\frac{1}{a_j} \sum_{i=1}^{a_j} x_{j,(i)}\right), \quad a_j = \max(1, \lfloor \alpha |B_j| + \tfrac{1}{2} \rfloor), \quad B_0 = \{k : 0 \le f_k < e\}, \; B_j = \{k : 2^{j-1} e \le f_k < 2^j e\}, \; B_K = \{k : f_k \ge 2^{K-1} e\}, \quad x_{j,(i)} \text{ the coefficients of } B_j \text{ in ascending order}, \; j = 0, \dots, K; \text{ no result when some } B_j \text{ is empty or has } \sum_{i=1}^{a_j} x_{j,(i)} = 0; \text{ an argument error when some } x_k < 0, \; k < N/2 \f]
 
 Sources:
 - Origin: Jiang, Lu, Zhang, Tao and Cai (2002). "Music type classification by spectral contrast feature". Proceedings of the IEEE International Conference on Multimedia and Expo 2002, equation 2. <a href="https://doi.org/10.1109/ICME.2002.1035731">doi:10.1109/ICME.2002.1035731</a>

@@ -1422,7 +1422,7 @@ int xtract_hps(xtract_context *ctx, const double *data, const ptrdiff_t N, const
     ptrdiff_t R, i, peak_index, lower_peak, run_start;
     double harmonics, q, score, peak, largest, log_lowest, below, above;
 
-    if (N < 4 || (N & 1) || argv == NULL)
+    if (N < 4 || (N & 1) || argv == NULL || !xtract_all_at_least_zero(data, M))
     {
         *result = 0;
         return XTRACT_ARGUMENT_ERROR;

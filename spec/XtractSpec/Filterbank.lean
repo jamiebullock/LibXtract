@@ -38,6 +38,8 @@ each frequency of a spectrum of amplitudes then frequencies times the gain and
 the amplitude, over the sum of the gain times the amplitude, and 0 where that
 sum is 0.
 
+The library refuses a power or an amplitude below 0 for each of the four.
+
 The definition of `filterbank_entropies`: for each filter, the logarithm of 2πe and half the
 logarithm of the determinant of the covariance of the real and the imaginary
 parts of the bins that it passes of a complex spectrum, each times the gain,

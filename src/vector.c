@@ -401,7 +401,7 @@ int xtract_filterbank_energies(xtract_context *ctx, const double *data, const pt
 {
     const xtract_filterbank *f = (const xtract_filterbank *)argv;
 
-    if (N < 1 || f == NULL)
+    if (N < 1 || f == NULL || !xtract_all_at_least_zero(data, N))
         return XTRACT_ARGUMENT_ERROR;
     if (N != xtract_filterbank_bins(f))
         return XTRACT_BAD_STATE;
@@ -415,7 +415,7 @@ int xtract_log_filterbank_energies(xtract_context *ctx, const double *data, cons
 {
     const xtract_filterbank *f = (const xtract_filterbank *)argv;
 
-    if (N < 1 || f == NULL)
+    if (N < 1 || f == NULL || !xtract_all_at_least_zero(data, N))
         return XTRACT_ARGUMENT_ERROR;
     if (N != xtract_filterbank_bins(f))
         return XTRACT_BAD_STATE;
@@ -429,7 +429,7 @@ int xtract_filterbank_cepstrum(xtract_context *ctx, const double *data, const pt
     double *temp;
     int rv;
 
-    if (N < 1 || f == NULL)
+    if (N < 1 || f == NULL || !xtract_all_at_least_zero(data, N))
         return XTRACT_ARGUMENT_ERROR;
     if (N != xtract_filterbank_bins(f))
         return XTRACT_BAD_STATE;
@@ -562,7 +562,7 @@ int xtract_spectral_subband_centroids(xtract_context *ctx, const double *data, c
     const double *amps = data;
     const double *freqs;
 
-    if (N < 2 || (N & 1) || f == NULL)
+    if (N < 2 || (N & 1) || f == NULL || !xtract_all_at_least_zero(amps, M))
         return XTRACT_ARGUMENT_ERROR;
     if (N != f->N)
         return XTRACT_BAD_STATE;
@@ -856,7 +856,7 @@ int xtract_harmonic_spectrum(xtract_context *ctx, const double *data, const ptrd
     f0 = *((double *)argv);
     threshold = *((double *)argv + 1);
 
-    if (!isfinite(f0) || f0 < 0.0 || !(threshold >= 0.0 && threshold <= 1.0))
+    if (!isfinite(f0) || f0 < 0.0 || !(threshold >= 0.0 && threshold <= 1.0) || !xtract_all_at_least_zero(amps, M))
         return XTRACT_ARGUMENT_ERROR;
 
     if (!(freqs[0] >= 0.0) || !isfinite(freqs[M - 1]))
@@ -1317,6 +1317,8 @@ static int band_valleys_or_contrasts(xtract_context *ctx, const double *data, co
         return XTRACT_ARGUMENT_ERROR;
 
     M = N >> 1;
+    if (!xtract_all_at_least_zero(amps, M))
+        return XTRACT_ARGUMENT_ERROR;
     freqs = data + M;
 
     sorted = xtract_scratch_take(ctx, N, (size_t)M);
@@ -1330,7 +1332,7 @@ static int band_valleys_or_contrasts(xtract_context *ctx, const double *data, co
         count = 0;
         for (n = 0; n < M; n++)
         {
-            if (freqs[n] >= low && (band == bands || freqs[n] < high) && amps[n] == amps[n])
+            if (freqs[n] >= low && (band == bands || freqs[n] < high))
                 sorted[count++] = amps[n];
         }
 
@@ -1392,6 +1394,8 @@ int xtract_chroma(xtract_context *ctx, const double *data, const ptrdiff_t N, co
         return XTRACT_ARGUMENT_ERROR;
 
     M = N >> 1;
+    if (!xtract_all_at_least_zero(amps, M))
+        return XTRACT_ARGUMENT_ERROR;
     freqs = data + M;
     log_reference = log(reference);
 

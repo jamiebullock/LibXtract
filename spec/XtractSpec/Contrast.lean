@@ -31,7 +31,7 @@ the valleys of a record has a theorem for the logarithm of each mean.
 
 A definition is a feature's only where the feature gives a result. The
 library gives none for either feature when a band has no bin, or when the mean of the smallest
-coefficients of a band is not above zero. It refuses a count of bands below
+coefficients of a band is not above zero. It refuses a coefficient below zero, a count of bands below
 1, an edge that is not above zero and a fraction that is not from 0 to 1. `bins` of a
 list of odd length leaves the last value out, and the library refuses such a
 list.

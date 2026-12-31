@@ -432,6 +432,32 @@ UTEST(vector, spectral_subband_centroids_single_partial_per_band)
     xtract_free_filterbank(filterbank);
 }
 
+UTEST(vector, spectral_subband_centroids_refuse_a_coefficient_below_0_or_a_nan_and_take_any_frequency)
+{
+    const double outside[2] = {-0x1p-1074, NAN};
+    const double gains[4] = {1.0, 0.5, 0.0, 1.0};
+    xtract_filterbank *f = xtract_init_filterbank(4, 2, gains);
+    int i, at;
+
+    ASSERT_TRUE(f != NULL);
+    for (at = 0; at < 2; at++)
+        for (i = 0; i < 2; i++)
+        {
+            double data[6] = {1.0, 3.0, 100.0, 200.0, 0.0, 0.0};
+            double result[2] = {-7.5, -7.5};
+
+            data[at] = outside[i];
+            ASSERT_EQ(xtract_spectral_subband_centroids(NULL, data, 4, f, result), XTRACT_ARGUMENT_ERROR);
+            ASSERT_EQ(xtract_spectral_subband_centroids(NULL, data, 6, f, result), XTRACT_ARGUMENT_ERROR);
+            ASSERT_EQ(result[0], -7.5);
+            ASSERT_EQ(result[1], -7.5);
+            data[at] = -0.0;
+            data[2 + at] = -100.0;
+            ASSERT_EQ(xtract_spectral_subband_centroids(NULL, data, 4, f, result), XTRACT_SUCCESS);
+        }
+    xtract_free_filterbank(f);
+}
+
 /* ===== xtract_lpcc ===== */
 
 UTEST(vector, lpcc_rejects_fewer_than_two_coefficients)
@@ -1157,6 +1183,29 @@ UTEST(vector, harmonic_spectrum_zero_fundamental_yields_no_result_and_empty_elem
     ASSERT_EQ(hs_elements(result), 0);
     for (n = 0; n < HS_M; n++)
         ASSERT_EQ(result[n], 0.0);
+}
+
+UTEST(vector, harmonic_spectrum_refuses_a_coefficient_below_0_or_a_nan_and_leaves_the_result)
+{
+    const double outside[2] = {-0x1p-1074, NAN};
+    double argv[2] = {100.0, 0.2};
+    int i, at, n;
+
+    for (at = 0; at < 3; at++)
+        for (i = 0; i < 2; i++)
+        {
+            double data[6] = {0.5, 1.0, 0.5, 100.0, 200.0, 300.0};
+            double result[6] = {999.0, 999.0, 999.0, 999.0, 999.0, 999.0};
+
+            data[at] = outside[i];
+            ASSERT_EQ(xtract_harmonic_spectrum(NULL, data, 6, argv, result), XTRACT_ARGUMENT_ERROR);
+            for (n = 0; n < 6; n++)
+                ASSERT_EQ(result[n], 999.0);
+            data[at] = -0.0;
+            ASSERT_EQ(xtract_harmonic_spectrum(NULL, data, 6, argv, result), XTRACT_SUCCESS);
+            ASSERT_EQ(result[at], 0.0);
+            ASSERT_EQ(result[3 + at], 100.0 * (at + 1));
+        }
 }
 
 UTEST(vector, harmonic_spectrum_rejects_frequencies_that_do_not_ascend_from_0_or_more)
@@ -2747,6 +2796,28 @@ UTEST(scalar, hps_rejects_a_fractional_or_non_finite_harmonic_count)
     CHECK_REL(result, 5000.0, 1e-3);
 }
 
+UTEST(scalar, hps_refuses_a_magnitude_below_0_or_a_nan_in_any_bin)
+{
+    const double outside[2] = {-0x1p-1074, NAN};
+    double harmonics = 2.0;
+    int i, at, n;
+
+    for (at = 0; at < 8; at++)
+        for (i = 0; i < 2; i++)
+        {
+            double data[16] = {0.0, 1.0, 4.0, 1.0, 2.0, 1.0, 1.0, 1.0};
+            double result = 1.0;
+
+            for (n = 0; n < 8; n++)
+                data[8 + n] = 10.0 * n;
+            data[at] = outside[i];
+            ASSERT_EQ(xtract_hps(NULL, data, 16, &harmonics, &result), XTRACT_ARGUMENT_ERROR);
+            ASSERT_EQ(result, 0.0);
+            data[at] = -0.0;
+            ASSERT_EQ(xtract_hps(NULL, data, 16, &harmonics, &result), XTRACT_SUCCESS);
+        }
+}
+
 UTEST(scalar, hps_rejects_a_null_argv)
 {
     double data[64] = {0};
@@ -4209,6 +4280,37 @@ UTEST(vector, filterbank_energies_refuses_what_the_log_energies_refuse)
     ASSERT_EQ(xtract_filterbank_energies(NULL, data, 3, f, result), XTRACT_BAD_STATE);
     ASSERT_EQ(result[0], -1.0);
     ASSERT_EQ(result[1], -1.0);
+    xtract_free_filterbank(f);
+}
+
+UTEST(vector, the_filterbank_features_refuse_a_power_below_0_or_a_nan_before_the_size_of_the_filterbank_and_leave_the_result)
+{
+    int (*const features[3])(xtract_context *, const double *, const ptrdiff_t, const void *, double *) = {
+        xtract_filterbank_energies, xtract_log_filterbank_energies, xtract_filterbank_cepstrum};
+    const double outside[2] = {-0x1p-1074, NAN};
+    const double gains[4] = {1.0, 0.5, 0.0, 1.0};
+    xtract_filterbank *f = xtract_init_filterbank(4, 2, gains);
+    int i, at, feature;
+
+    ASSERT_TRUE(f != NULL);
+    for (feature = 0; feature < 3; feature++)
+        for (at = 0; at < 3; at++)
+            for (i = 0; i < 2; i++)
+            {
+                double data[3] = {1.0, 3.0, 5.0};
+                double result[2] = {-7.5, -7.5};
+
+                data[at] = outside[i];
+                ASSERT_EQ(features[feature](xttest_context(), data, 3, f, result), XTRACT_ARGUMENT_ERROR);
+                ASSERT_EQ(features[feature](xttest_context(), data, 2, f, result), at < 2 ? XTRACT_ARGUMENT_ERROR : XTRACT_SUCCESS);
+                result[0] = result[1] = -7.5;
+                data[2] = outside[i];
+                ASSERT_EQ(features[feature](xttest_context(), data, 3, f, result), XTRACT_ARGUMENT_ERROR);
+                ASSERT_EQ(result[0], -7.5);
+                ASSERT_EQ(result[1], -7.5);
+                data[at] = -0.0;
+                ASSERT_EQ(features[feature](xttest_context(), data, 2, f, result), XTRACT_SUCCESS);
+            }
     xtract_free_filterbank(f);
 }
 
@@ -5996,7 +6098,7 @@ UTEST(spectral_contrast, a_band_with_no_bin_has_no_result_and_zeroes_the_output)
         ASSERT_EQ(result[n], 0.0);
 }
 
-UTEST(spectral_contrast, a_valley_that_is_not_positive_has_no_result)
+UTEST(spectral_contrast, a_valley_of_either_zero_has_no_result)
 {
     double data[] = {0.0, 2.0, 3.0, 4.0, 100.0, 200.0, 300.0, 400.0};
     double argv[] = {1.0, 250.0, 0.0};
@@ -6004,23 +6106,31 @@ UTEST(spectral_contrast, a_valley_that_is_not_positive_has_no_result)
     ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 8, argv, result), XTRACT_NO_RESULT);
     ASSERT_EQ(result[0], 0.0);
     ASSERT_EQ(result[1], 0.0);
-    data[0] = -1.0;
+    data[0] = -0.0;
     result[0] = result[1] = -1.0;
     ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 8, argv, result), XTRACT_NO_RESULT);
     ASSERT_EQ(result[0], 0.0);
 }
 
-UTEST(spectral_contrast, a_nan_coefficient_is_left_out_of_its_band)
+UTEST(spectral_contrast, a_coefficient_below_0_or_a_nan_is_an_argument_error_whatever_its_frequency)
 {
-    double data[] = {3.0, NAN, 6.0, 2.0, 100.0, 200.0, 300.0, 400.0};
+    const double outside[2] = {-0x1p-1074, NAN};
     double argv[] = {1.0, 250.0, 0.0};
-    double result[2] = {-1.0, -1.0};
-    ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 8, argv, result), XTRACT_SUCCESS);
-    CHECK_NEAR(result[0], 0.0, EPSILON);
-    CHECK_REL(result[1], log(3.0), EPSILON);
-    data[0] = NAN;
-    ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 8, argv, result), XTRACT_NO_RESULT);
-    ASSERT_EQ(result[0], 0.0);
+    int i, at;
+
+    for (at = 0; at < 4; at++)
+        for (i = 0; i < 2; i++)
+        {
+            double data[] = {3.0, 5.0, 6.0, 2.0, 100.0, 200.0, 300.0, 400.0};
+            double result[2] = {-1.0, -1.0};
+
+            data[at] = outside[i];
+            ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 8, argv, result), XTRACT_ARGUMENT_ERROR);
+            data[4 + at] = NAN;
+            ASSERT_EQ(xtract_spectral_contrast(xttest_context(), data, 8, argv, result), XTRACT_ARGUMENT_ERROR);
+            ASSERT_EQ(result[0], -1.0);
+            ASSERT_EQ(result[1], -1.0);
+        }
 }
 
 UTEST(spectral_contrast, rejects_bad_arguments)
@@ -6137,7 +6247,7 @@ UTEST(spectral_valleys, a_band_with_no_bin_has_no_result_and_zeroes_the_output)
         ASSERT_EQ(result[n], 0.0);
 }
 
-UTEST(spectral_valleys, a_mean_of_the_smallest_coefficients_that_is_not_positive_has_no_result)
+UTEST(spectral_valleys, a_mean_of_the_smallest_coefficients_of_either_zero_has_no_result)
 {
     double data[] = {0.0, 2.0, 3.0, 4.0, 100.0, 200.0, 300.0, 400.0};
     double argv[] = {1.0, 250.0, 0.0};
@@ -6145,23 +6255,31 @@ UTEST(spectral_valleys, a_mean_of_the_smallest_coefficients_that_is_not_positive
     ASSERT_EQ(xtract_spectral_valleys(xttest_context(), data, 8, argv, result), XTRACT_NO_RESULT);
     ASSERT_EQ(result[0], 0.0);
     ASSERT_EQ(result[1], 0.0);
-    data[0] = -1.0;
+    data[0] = -0.0;
     result[0] = result[1] = -1.0;
     ASSERT_EQ(xtract_spectral_valleys(xttest_context(), data, 8, argv, result), XTRACT_NO_RESULT);
     ASSERT_EQ(result[0], 0.0);
 }
 
-UTEST(spectral_valleys, a_nan_coefficient_is_left_out_of_its_band)
+UTEST(spectral_valleys, a_coefficient_below_0_or_a_nan_is_an_argument_error_whatever_its_frequency)
 {
-    double data[] = {3.0, NAN, 6.0, 2.0, 100.0, 200.0, 300.0, 400.0};
+    const double outside[2] = {-0x1p-1074, NAN};
     double argv[] = {1.0, 250.0, 0.0};
-    double result[2] = {-1.0, -1.0};
-    ASSERT_EQ(xtract_spectral_valleys(xttest_context(), data, 8, argv, result), XTRACT_SUCCESS);
-    CHECK_REL(result[0], log(3.0), EPSILON);
-    CHECK_REL(result[1], log(2.0), EPSILON);
-    data[0] = NAN;
-    ASSERT_EQ(xtract_spectral_valleys(xttest_context(), data, 8, argv, result), XTRACT_NO_RESULT);
-    ASSERT_EQ(result[0], 0.0);
+    int i, at;
+
+    for (at = 0; at < 4; at++)
+        for (i = 0; i < 2; i++)
+        {
+            double data[] = {3.0, 5.0, 6.0, 2.0, 100.0, 200.0, 300.0, 400.0};
+            double result[2] = {-1.0, -1.0};
+
+            data[at] = outside[i];
+            ASSERT_EQ(xtract_spectral_valleys(xttest_context(), data, 8, argv, result), XTRACT_ARGUMENT_ERROR);
+            data[4 + at] = NAN;
+            ASSERT_EQ(xtract_spectral_valleys(xttest_context(), data, 8, argv, result), XTRACT_ARGUMENT_ERROR);
+            ASSERT_EQ(result[0], -1.0);
+            ASSERT_EQ(result[1], -1.0);
+        }
 }
 
 UTEST(spectral_valleys, rejects_the_arguments_that_the_contrast_rejects)
@@ -6203,6 +6321,30 @@ UTEST(chroma, a_bin_at_the_reference_is_a_and_c_lies_three_semitones_above)
     ASSERT_EQ(xtract_chroma(NULL, data, 4, argv, result), XTRACT_SUCCESS);
     for (n = 0; n < XTRACT_PITCH_CLASSES; n++)
         CHECK_NEAR(result[n], n == PC_A || n == PC_C ? 1.0 : 0.0, EPSILON);
+}
+
+UTEST(chroma, a_coefficient_below_0_or_a_nan_is_an_argument_error_whatever_its_frequency)
+{
+    const double outside[2] = {-0x1p-1074, NAN};
+    double argv[] = {440.0, 0.0, 0.0};
+    int i, at, n;
+
+    for (at = 0; at < 3; at++)
+        for (i = 0; i < 2; i++)
+        {
+            double data[] = {1.0, 2.0, 3.0, 0.0, 440.0, 880.0};
+            double result[XTRACT_PITCH_CLASSES];
+
+            for (n = 0; n < XTRACT_PITCH_CLASSES; n++)
+                result[n] = -7.5;
+            data[at] = outside[i];
+            ASSERT_EQ(xtract_chroma(NULL, data, 6, argv, result), XTRACT_ARGUMENT_ERROR);
+            for (n = 0; n < XTRACT_PITCH_CLASSES; n++)
+                ASSERT_EQ(result[n], -7.5);
+            data[at] = -0.0;
+            ASSERT_EQ(xtract_chroma(NULL, data, 6, argv, result), XTRACT_SUCCESS);
+            ASSERT_EQ(result[PC_A], 1.0);
+        }
 }
 
 UTEST(chroma, every_octave_of_a_pitch_folds_into_one_class_and_the_classes_sum)
