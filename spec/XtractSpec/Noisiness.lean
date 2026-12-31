@@ -25,7 +25,8 @@ A definition is the feature's only where the feature gives a result. Lean's
 division by zero is zero, so `noisiness` is zero here when the powers sum to
 zero, and a run of peak regions with no dip on either side counts zero. The
 library gives no result in either case, nor at a fundamental of zero, and
-refuses frequencies that do not ascend from zero or above.
+refuses a power below zero and frequencies that do not ascend from zero or
+above.
 -/
 
 namespace XtractSpec

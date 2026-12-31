@@ -626,7 +626,7 @@ int xtract_rolloff(xtract_context *ctx, const double *data, const ptrdiff_t N, c
 
     q = ((double *)argv)[0];
     percentile = ((double *)argv)[1];
-    if (!isfinite(q) || q < 0.0 || !(percentile >= 0.0 && percentile <= 100.0))
+    if (!isfinite(q) || q < 0.0 || !(percentile >= 0.0 && percentile <= 100.0) || !xtract_all_at_least_zero(data, N))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
@@ -675,7 +675,7 @@ int xtract_flatness(xtract_context *ctx, const double *data, const ptrdiff_t N, 
     den = 0.0;
     count = 0;
 
-    if (N < 1)
+    if (N < 1 || !xtract_all_at_least_zero(data, N))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
@@ -688,7 +688,7 @@ int xtract_flatness(xtract_context *ctx, const double *data, const ptrdiff_t N, 
             den += data[n];
             count++;
         }
-        else if (data[n] <= 0.0)
+        else
             has_empty = 1;
     }
 
@@ -857,7 +857,8 @@ int xtract_noisiness(xtract_context *ctx, const double *data, const ptrdiff_t N,
     threshold = *((const double *)argv + 1);
 
     if (!isfinite(f0) || f0 < 0.0 || !(threshold >= 0.0 && threshold <= 1.0) ||
-        !xtract_whole_length(*((const double *)argv + 2), &width) || width < 0 || width > XTRACT_MAX_LENGTH)
+        !xtract_whole_length(*((const double *)argv + 2), &width) || width < 0 || width > XTRACT_MAX_LENGTH ||
+        !xtract_all_at_least_zero(powers, M))
         return XTRACT_ARGUMENT_ERROR;
 
     if (!(freqs[0] >= 0.0) || !isfinite(freqs[M - 1]))
@@ -1218,7 +1219,7 @@ int xtract_spectral_slope(xtract_context *ctx, const double *data, const ptrdiff
 
     F = A = FA = FXTRACT_SQ = points = 0.0;
 
-    if (N < 2 || (N & 1))
+    if (N < 2 || (N & 1) || !xtract_all_at_least_zero(data, M))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;

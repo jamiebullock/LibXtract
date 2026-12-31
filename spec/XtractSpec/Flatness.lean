@@ -21,7 +21,8 @@ coefficients is between the expected value less the bound and the expected
 value and the bound, each times the mean and to the power of the count.
 Those are rationals, which the kernel compares. The definition is the
 feature's only where the library gives a result: it gives none when no
-coefficient is above 0, where the definition here is 0.
+coefficient is above 0, where the definition here is 0, and refuses a
+coefficient below 0.
 
 `tonality` is stated over any ordered field: over ℝ it is the specification,
 and over ℚ it computes, which gives its value at a double exactly.

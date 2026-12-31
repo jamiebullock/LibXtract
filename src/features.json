@@ -4,7 +4,6 @@
     {"name": "bins", "default": "magnitude_spectrum", "format": "spectral_magnitudes"},
     {"name": "magnitude_bins", "default": "magnitude_spectrum", "format": "spectral_magnitudes"},
     {"name": "power_bins", "default": "power_spectrum", "format": "spectral_magnitudes"},
-    {"name": "coefficients_and_frequencies", "default": "magnitude_spectrum", "format": "spectral"},
     {"name": "lpc_coefficients", "default": "lpc", "format": "lpc_coeffs"},
     {"name": "magnitude_bins_from_one", "default": "magnitude_spectrum", "format": "spectral_magnitudes"},
     {"name": "log_bins_from_one", "default": "log", "format": "arbitrary_series"},
@@ -356,10 +355,10 @@
       "name": "rolloff",
       "title": "Spectral Rolloff",
       "description": "Extract the rolloff point of a spectrum",
-      "definition": "f_r = \\Delta f \\, k^*, \\quad k^* = \\min\\left(\\left\\{k \\in \\{0, \\dots, N - 1\\} : \\sum_{j=0}^{k} P_j \\ge \\frac{p}{100} \\sum_{j=0}^{N-1} P_j\\right\\} \\cup \\{N - 1\\}\\right)",
+      "definition": "f_r = \\Delta f \\, k^*, \\quad k^* = \\min\\left\\{k \\in \\{0, \\dots, N - 1\\} : \\sum_{j=0}^{k} P_j \\ge \\frac{p}{100} \\sum_{j=0}^{N-1} P_j\\right\\}; \\text{ an argument error when some } P_j < 0",
       "sources": [{"role": "origin", "authors": ["Grey", "Gordon"], "year": 1978, "title": "Perceptual effects of spectral modifications on musical timbres", "venue": "Journal of the Acoustical Society of America 63(5)", "locator": "section IV, page 1497, the median", "permalink": "doi:10.1121/1.381843"}, {"role": "formulation", "authors": ["Scheirer", "Slaney"], "year": 1997, "title": "Construction and evaluation of a robust multifeature speech/music discriminator", "venue": "Proceedings of ICASSP 1997, volume 2", "locator": "section 2", "permalink": "doi:10.1109/ICASSP.1997.596192"}],
       "validation_level": 3,
-      "input": {"format": "spectral_magnitudes", "unit": "any", "accepts": ["power_bins"]},
+      "input": {"format": "spectral_magnitudes", "unit": "any", "min": 0, "accepts": ["power_bins"]},
       "argument_type": "float",
       "arguments": [
         {"name": "bin_spacing", "kind": "property", "property": "bin_spacing", "unit": "hertz", "min": 0},
@@ -384,10 +383,10 @@
       "name": "flatness",
       "title": "Spectral Flatness",
       "description": "Extract the spectral flatness of a spectrum",
-      "definition": "\\mathrm{SFM} = \\frac{\\left(\\prod_{k=0}^{N-1} P_k\\right)^{1/N}}{\\frac{1}{N} \\sum_{k=0}^{N-1} P_k}, \\quad 0 \\text{ when some } P_k \\le 0; \\text{ no result when no } P_k > 0",
+      "definition": "\\mathrm{SFM} = \\frac{\\left(\\prod_{k=0}^{N-1} P_k\\right)^{1/N}}{\\frac{1}{N} \\sum_{k=0}^{N-1} P_k}, \\quad 0 \\text{ when some } P_k = 0; \\text{ no result when every } P_k = 0; \\text{ an argument error when some } P_k < 0",
       "sources": [{"role": "origin", "authors": ["Makhoul", "Wolf"], "year": 1972, "title": "Linear prediction and the spectral analysis of speech", "venue": "BBN Report No. 2304, Bolt Beranek and Newman", "locator": "equation 5-43, page 115"}],
       "validation_level": 3,
-      "input": {"format": "spectral_magnitudes", "unit": "any", "accepts": ["power_bins"]},
+      "input": {"format": "spectral_magnitudes", "unit": "any", "min": 0, "accepts": ["power_bins"]},
       "arguments": [],
       "result": {"kind": "scalar", "unit": "none", "min": 0, "max": 1}
     },
@@ -438,10 +437,10 @@
       "name": "noisiness",
       "title": "Noisiness",
       "description": "Extract the noisiness of a power spectrum",
-      "definition": "\\frac{\\sum_{n=0}^{M-1} \\hat w_n}{\\sum_{n=0}^{M-1} p_n}, \\quad p_n = x_n, \\; f_n = x_{M+n}, \\; M = N/2, \\quad f_0, t, w \\text{ the fundamental, threshold and half-width given in argv}; \\; h_n = \\operatorname{round}(f_n / f_0) \\text{ (the higher of two whole numbers equally near)}; \\text{ for a harmonic } h \\ge 1 \\text{ that is the } h_n \\text{ of an element, } n_h \\text{ is the element with } h_n = h \\text{ nearest to } h f_0 \\text{ (the lower on a tie)}, \\text{ and } h \\text{ lies among the elements when } |f_{n_h} - h f_0| \\text{ is at most half the distance from } f_{n_h} \\text{ to the next element on the side of } h f_0 \\text{ (to its only neighbour for the first or the last element, and a distance of 0 for a single element)}; \\text{ the peak } k_h \\text{ of a harmonic that lies among the elements is the } n \\text{ with } h_n = h \\text{ and } |h - f_n / f_0| \\le t \\text{ that has the largest } p_n \\text{ (the lowest on a tie)}, \\text{ or } n_h \\text{ when there is no such } n, \\text{ and its peak region is the elements } n \\text{ with } |n - k_h| \\le w; \\text{ a dip is a maximal run of consecutive elements in no peak region, and } \\hat w_n = p_n \\text{ in a dip}; \\text{ in a maximal run of consecutive elements in peak regions, } \\hat w_n \\text{ is the mean of the two means of } p \\text{ over the dips on either side of the run}, \\text{ or the mean of } p \\text{ over the one dip beside a run that reaches an end of the spectrum}; \\text{ no result when } f_0 = 0, \\text{ when } \\sum_n p_n = 0, \\text{ or when every element is in a peak region}",
+      "definition": "\\frac{\\sum_{n=0}^{M-1} \\hat w_n}{\\sum_{n=0}^{M-1} p_n}, \\quad p_n = x_n, \\; f_n = x_{M+n}, \\; M = N/2, \\quad f_0, t, w \\text{ the fundamental, threshold and half-width given in argv}; \\; h_n = \\operatorname{round}(f_n / f_0) \\text{ (the higher of two whole numbers equally near)}; \\text{ for a harmonic } h \\ge 1 \\text{ that is the } h_n \\text{ of an element, } n_h \\text{ is the element with } h_n = h \\text{ nearest to } h f_0 \\text{ (the lower on a tie)}, \\text{ and } h \\text{ lies among the elements when } |f_{n_h} - h f_0| \\text{ is at most half the distance from } f_{n_h} \\text{ to the next element on the side of } h f_0 \\text{ (to its only neighbour for the first or the last element, and a distance of 0 for a single element)}; \\text{ the peak } k_h \\text{ of a harmonic that lies among the elements is the } n \\text{ with } h_n = h \\text{ and } |h - f_n / f_0| \\le t \\text{ that has the largest } p_n \\text{ (the lowest on a tie)}, \\text{ or } n_h \\text{ when there is no such } n, \\text{ and its peak region is the elements } n \\text{ with } |n - k_h| \\le w; \\text{ a dip is a maximal run of consecutive elements in no peak region, and } \\hat w_n = p_n \\text{ in a dip}; \\text{ in a maximal run of consecutive elements in peak regions, } \\hat w_n \\text{ is the mean of the two means of } p \\text{ over the dips on either side of the run}, \\text{ or the mean of } p \\text{ over the one dip beside a run that reaches an end of the spectrum}; \\text{ no result when } f_0 = 0, \\text{ when } \\sum_n p_n = 0, \\text{ or when every element is in a peak region}; \\text{ an argument error when some } p_n < 0",
       "sources": [{"role": "origin", "authors": ["Kasuya", "Ogawa", "Mashima", "Ebihara"], "year": 1986, "title": "Normalized noise energy as an acoustic measure to evaluate pathologic voice", "venue": "Journal of the Acoustical Society of America 80(5)", "locator": "equations 3 and 7 to 12, there in decibels over the frames of a vowel and a band of frequencies, with peak regions of the bandwidth of a Hamming window, and with a frame left out when two successive dips are missing", "permalink": "doi:10.1121/1.394384"}],
       "validation_level": 3,
-      "input": {"format": "spectral", "unit": "any", "frequencies": "ascending", "accepts": ["power_spectrum"], "length": "N >= 2 && N % 2 == 0"},
+      "input": {"format": "spectral", "unit": "any", "min": 0, "frequencies": "ascending", "accepts": ["power_spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [
         {"name": "fundamental", "kind": "result", "accepts": "fundamental", "of": "source", "unit": "hertz", "min": 0},
@@ -502,10 +501,10 @@
       "name": "spectral_slope",
       "title": "Spectral Slope",
       "description": "Extract the spectral slope of a spectrum",
-      "definition": "\\frac{1}{\\sum_k a_k} \\frac{\\sum_k (f_k - \\bar{f})(a_k - \\bar{a})}{\\sum_k (f_k - \\bar{f})^2}, \\text{ over the } k \\text{ with } f_k \\ge 0; \\text{ no result when } \\sum_k a_k = 0 \\text{ or } \\sum_k (f_k - \\bar{f})^2 = 0",
+      "definition": "\\frac{1}{\\sum_k a_k} \\frac{\\sum_k (f_k - \\bar{f})(a_k - \\bar{a})}{\\sum_k (f_k - \\bar{f})^2}, \\text{ over the } k \\text{ with } f_k \\ge 0; \\text{ no result when } \\sum_k a_k = 0 \\text{ or } \\sum_k (f_k - \\bar{f})^2 = 0; \\text{ an argument error when some } a_k < 0 \\text{, whatever its } f_k",
       "sources": [{"role": "origin", "authors": ["Serra", "Bonada"], "year": 1998, "title": "Sound transformations based on the SMS high level attributes", "venue": "International Conference on Digital Audio Effects (DAFx), Barcelona", "locator": "section 4.1, the spectral tilt", "permalink": "hdl:10230/34571"}, {"role": "formulation", "authors": ["Peeters"], "year": 2004, "title": "A large set of audio features for sound description (similarity and classification) in the CUIDADO project", "venue": "Technical report, IRCAM", "locator": "section 6.1.5"}],
       "validation_level": 3,
-      "input": {"format": "spectral", "unit": "any", "accepts": ["coefficients_and_frequencies"], "length": "N >= 2 && N % 2 == 0"},
+      "input": {"format": "spectral", "unit": "any", "min": 0, "accepts": ["magnitude_spectrum", "harmonic_spectrum", "peak_spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "arguments": [],
       "invariance": {"order": "unchanged"},
       "result": {"kind": "scalar", "unit": "per_hertz"}
@@ -783,7 +782,6 @@
       "definition": "T = \\frac{t}{100} \\max(0, \\max_{1 \\le n < N} a_n); \\text{ for } 1 \\le n \\le N-2 \\text{ with } a_n \\ge T, \\; a_n > a_{n-1}, \\; a_n > a_{n+1}: \\; p = \\frac{1}{2} \\frac{a_{n-1} - a_{n+1}}{a_{n-1} - 2 a_n + a_{n+1}}, \\; r_n = a_n - \\frac{1}{4}(a_{n-1} - a_{n+1}) p, \\; r_{N+n} = \\Delta f (n + \\delta_n); \\text{ every other } r_n = 0, \\; r_{N+n} = -1, \\quad \\delta_n = \\frac{1}{2} \\frac{L_{n-1} - L_{n+1}}{L_{n-1} - 2 L_n + L_{n+1}}, \\text{ or } 0 \\text{ when that denominator is } 0 \\text{ or } a_{\\max} = 0, \\quad L_k = \\ln\\max(a_k, \\epsilon\\,a_{\\max}), \\; a_{\\max} = \\max(0, \\max_{0 \\le k < N} a_k), \\; \\epsilon = 2^{-52}, \\quad \\Delta f, t \\text{ the bin spacing and threshold given in argv}",
       "sources": [{"role": "origin", "authors": ["Smith", "Serra"], "year": 1987, "title": "PARSHL: an analysis/synthesis program for non-harmonic sounds based on a sinusoidal representation", "venue": "Proceedings of the International Computer Music Conference 1987", "locator": "steps 2 to 4, page 291, and section V, page 293, there with the amplitude also from the parabola through the levels in decibels", "permalink": "hdl:2027/spo.bbp2372.1987.042"}],
       "validation_level": 3,
-      "provides": ["coefficients_and_frequencies"],
       "input": {"format": "spectral_magnitudes", "unit": "any", "accepts": ["bins"]},
       "argument_type": "float",
       "arguments": [
@@ -851,7 +849,7 @@
       "description": "Extract the harmonics from a spectrum",
       "definition": "h_n = \\operatorname{round}(f_n / f_0) \\text{ (the higher of two whole numbers equally near)}, \\quad H = h_{M-1}; \\text{ for each harmonic } h = 1, \\dots, H, \\; n_h \\text{ is the element with } h_n = h \\text{ nearest to } h f_0 \\text{ (the lower on a tie)}, \\text{ and } h \\text{ takes the local maximum } n \\text{ with } h_n = h \\text{ and } |h - f_n/f_0| \\le t \\text{ that has the largest } \\hat a_n \\text{ (the lowest on a tie)}, \\text{ or } n_h \\text{ when there is no such local maximum}; \\text{ a local maximum is an } n \\text{ with } 1 \\le n \\le M-2, \\; a_n > a_{n-1}, \\; a_n > a_{n+1}, \\text{ for which } p = \\frac{1}{2} \\frac{a_{n-1} - a_{n+1}}{a_{n-1} - 2 a_n + a_{n+1}}, \\; \\hat a_n = a_n - \\frac{1}{4}(a_{n-1} - a_{n+1}) p, \\; \\hat f_n = f_n + \\delta_n (f_n - f_{n-1}) \\text{ if } \\delta_n < 0 \\text{ and } f_n + \\delta_n (f_{n+1} - f_n) \\text{ if not}, \\; \\delta_n = \\frac{1}{2} \\frac{L_{n-1} - L_{n+1}}{L_{n-1} - 2 L_n + L_{n+1}}, \\text{ or } 0 \\text{ when that denominator is } 0 \\text{ or } a_{\\max} = 0, \\; L_k = \\ln\\max(a_k, \\epsilon\\,a_{\\max}), \\; a_{\\max} = \\max(0, \\max_{0 \\le k < M} a_k), \\; \\epsilon = 2^{-52}; \\text{ for any other } n, \\; \\hat a_n = a_n, \\; \\hat f_n = f_n; \\text{ harmonic } h \\text{ lies among the elements when } |f_{n_h} - h f_0| \\text{ is at most half the distance from } f_{n_h} \\text{ to the next element on the side of } h f_0 \\text{ (to its only neighbour for the first or the last element, and a distance of 0 for a single element)}, \\text{ and } H \\text{ takes no element when it does not}; \\; r_n = \\hat a_n, \\; r_{M+n} = \\hat f_n \\text{ for each element taken}, \\text{ every other } r_n = 0, \\; r_{M+n} = -1, \\quad a_n = x_n, \\; f_n = x_{M+n}, \\; M = N/2, \\quad f_0, t \\text{ the fundamental and threshold given in argv}; \\text{ no result when } f_0 = 0, \\text{ when a harmonic below } H \\text{ has no element or does not lie among the elements, or when no harmonic takes an element}",
       "validation_level": 3,
-      "provides": ["coefficients_and_frequencies", {"quantity": "power_harmonics", "given": "power_spectrum"}],
+      "provides": [{"quantity": "power_harmonics", "given": "power_spectrum"}],
       "input": {"format": "spectral", "unit": "any", "frequencies": "ascending", "accepts": ["magnitude_spectrum"], "length": "N >= 2 && N % 2 == 0"},
       "argument_type": "float",
       "arguments": [
@@ -1737,7 +1735,6 @@
       "definition": "r_m = \\sqrt{a_m^2 + b_m^2}, \\quad r_{M+m} = m \\Delta f, \\quad a_m = x_m, \\; b_m = x_{M+m}, \\quad m = 0, \\ldots, M-1, \\quad M = N/2, \\quad \\Delta f \\text{ the bin spacing given in argv}",
       "validation_level": 3,
       "provides": [
-        "coefficients_and_frequencies",
         {"quantity": "bins", "part": "first_half"},
         {"quantity": "magnitude_bins", "part": "first_half"},
         {"quantity": "magnitude_bins_from_one", "part": "first_half_from_one"}
@@ -1759,7 +1756,6 @@
       "sources": [{"role": "origin", "authors": ["Schuster"], "year": 1900, "title": "The periodogram of magnetic declination as obtained from the records of the Greenwich Observatory during the years 1871-1895", "venue": "Memoirs Presented to the Cambridge Philosophical Society on the Occasion of the Jubilee of Sir George Gabriel Stokes, Cambridge University Press", "locator": "equations 1 and 2, page 108", "permalink": "https://archive.org/details/transactions-of-the-cambridge-philosophical-society-vol-18"}],
       "validation_level": 3,
       "provides": [
-        "coefficients_and_frequencies",
         {"quantity": "bins", "part": "first_half"},
         {"quantity": "power_bins", "part": "first_half"}
       ],
@@ -1779,7 +1775,6 @@
       "definition": "r_m = 1 + \\frac{\\ln P_m}{-\\ln \\epsilon^2} \\text{ if } P_m > \\epsilon^2, \\text{ else } 0, \\quad P_m = a_m^2 + b_m^2, \\quad r_{M+m} = m \\Delta f, \\quad a_m = x_m, \\; b_m = x_{M+m}, \\quad M = N/2, \\quad \\epsilon = 2^{-52}",
       "validation_level": 3,
       "provides": [
-        "coefficients_and_frequencies",
         {"quantity": "bins", "part": "first_half"}
       ],
       "relation": "bin_spacing > 0.0",
@@ -1897,7 +1892,7 @@
       "definition": "r_k = \\frac{1}{S \\sum_{n=0}^{L-1} w_n^2} \\sum_{s=0}^{S-1} |X_s(k)|^2, \\quad r_{L/2+k} = k f_s / L, \\quad X_s(k) = \\sum_{n=0}^{L-1} w_n (x_{sL/2+n} - \\bar{x}_s) e^{-2\\pi i k n/L}, \\quad w_n = \\tfrac{1}{2} - \\tfrac{1}{2}\\cos\\tfrac{2\\pi n}{L}, \\quad S = \\lfloor 2(N-L)/L \\rfloor + 1, \\quad k = 0, \\dots, L/2-1, \\quad \\bar{x}_s \\text{ the mean of the } L \\text{ elements of segment } s, \\quad L \\text{ the segment length and } f_s \\text{ the sample rate given in argv}",
       "sources": [{"role": "origin", "authors": ["Bartlett"], "year": 1948, "title": "Smoothing Periodograms from Time-Series with Continuous Spectra", "venue": "Nature 161(4096)", "locator": "page 686", "permalink": "doi:10.1038/161686a0"}, {"role": "formulation", "authors": ["Welch"], "year": 1967, "title": "The use of fast Fourier transform for the estimation of power spectra: A method based on time averaging over short, modified periodograms", "venue": "IEEE Transactions on Audio and Electroacoustics 15(2)", "locator": "page 70, the method, whose n runs from 0 to L/2", "permalink": "doi:10.1109/TAU.1967.1161901"}],
       "validation_level": 3,
-      "provides": ["coefficients_and_frequencies", {"quantity": "bins", "part": "first_half"}, {"quantity": "power_bins", "part": "first_half"}],
+      "provides": [{"quantity": "bins", "part": "first_half"}, {"quantity": "power_bins", "part": "first_half"}],
       "input": {"format": "audio_samples", "unit": "any", "length": "segment_length >= 2 && N >= segment_length && is_power_of_two(segment_length)"},
       "argument_type": "float",
       "arguments": [
