@@ -290,7 +290,7 @@ extern "C"
      * \param *data: a pointer to the first element in an array of doubles at or above 0
      * \param N: the number of elements to be considered, at least 1
      * \param *argv: a pointer to a double: the order, which is not a NaN
-     * \param *result: the power mean of N values from the array pointed to by *data, in their unit. It is 0 when a value is 0 and the order is 0 or below, and 0 with no result when a value is below 0
+     * \param *result: the power mean of N values from the array pointed to by *data, in their unit. It is 0 when a value is 0 and the order is 0 or below
      */
     int xtract_power_mean(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 

@@ -924,6 +924,9 @@ UTEST(descriptors, appended_features_are_fully_described)
     ASSERT_EQ(xtract_descriptor(XTRACT_POWER_MEAN)->data.unit, XTRACT_UNIT_ANY);
     ASSERT_EQ(xtract_descriptor(XTRACT_POWER_MEAN)->data.min, 0.0);
     ASSERT_EQ(xtract_descriptor(XTRACT_POWER_MEAN)->data.max, XTRACT_UNBOUNDED_MAX);
+    ASSERT_EQ(xtract_descriptor(XTRACT_HISTOGRAM)->data.min, 0.0);
+    ASSERT_EQ(xtract_descriptor(XTRACT_HISTOGRAM)->data.max, XTRACT_UNBOUNDED_MAX);
+    ASSERT_EQ(xtract_descriptor(XTRACT_ITAKURA_SAITO_DIVERGENCE)->data.min, 0.0);
     ASSERT_EQ(xtract_descriptor(XTRACT_MEAN)->data.min, XTRACT_UNBOUNDED_MIN);
     ASSERT_EQ(xtract_descriptor(XTRACT_MEAN)->data.max, XTRACT_UNBOUNDED_MAX);
     ASSERT_EQ(xtract_descriptor(XTRACT_POWER_MEAN)->is_scalar, XTRACT_TRUE);

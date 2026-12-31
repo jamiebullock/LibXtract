@@ -1011,7 +1011,7 @@ int xtract_power_mean(xtract_context *ctx, const double *data, const ptrdiff_t N
     for (n = 0; n < N; n++)
     {
         if (data[n] < 0.0)
-            return XTRACT_NO_RESULT;
+            return XTRACT_ARGUMENT_ERROR;
         if (data[n] > 0.0)
         {
             positive++;

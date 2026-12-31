@@ -172,6 +172,15 @@ int xtract_itakura_saito_divergence(xtract_context *ctx, const double *data, con
         return XTRACT_ARGUMENT_ERROR;
     }
 
+    for (n = 0; n < N; n++)
+    {
+        if (data[n] < 0.0)
+        {
+            *result = 0.0;
+            return XTRACT_ARGUMENT_ERROR;
+        }
+    }
+
     M = N >> 1;
 
     for (n = 0; n < M; n++)

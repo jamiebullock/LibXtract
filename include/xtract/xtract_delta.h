@@ -89,10 +89,10 @@ extern "C"
     /** \brief Extract the Itakura-Saito divergence of the current spectral frame from the previous one
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles comprising two successive frames of positive coefficients of power spectra, on which the divergence is defined: the current frame in the first N/2 elements, the previous frame in the second N/2 elements
+     * \param *data: a pointer to the first element in an array of doubles comprising two successive frames of coefficients of power spectra, each at least 0: the current frame in the first N/2 elements, the previous frame in the second N/2 elements
      * \param N: the total number of elements in the array pointed to by *data (twice the frame size), at least 2 and even
      * \param *argv: not used
-     * \param *result: the divergence, summed over the elements, at least 0, 0 for identical frames and unchanged when both frames are scaled by the same gain, or 0 with no result when either frame has an element that is not positive
+     * \param *result: the divergence, summed over the elements, at least 0, 0 for identical frames and unchanged when both frames are scaled by the same gain, or 0 with no result when either frame has an element that is 0 or a NaN, since the divergence is defined on positive coefficients
      */
     int xtract_itakura_saito_divergence(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
