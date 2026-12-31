@@ -8489,6 +8489,12 @@ static const xttest_reference_series series_tenths_of_period_11_cycle = {.name =
 static const double series_six_values_with_sums_one_unit_apart_prefix[6] = {3.0, 4.5, 3.0, 4.5, 7.4999999999999991, 10.0};
 static const xttest_reference_series series_six_values_with_sums_one_unit_apart = {.name = "six_values_with_sums_one_unit_apart", .values = {.prefix = series_six_values_with_sums_one_unit_apart_prefix, .prefix_count = 6}};
 
+static const double series_three_values_near_each_other_prefix[3] = {1.0, 2.0, 3.0};
+static const xttest_reference_series series_three_values_near_each_other = {.name = "three_values_near_each_other", .values = {.prefix = series_three_values_near_each_other_prefix, .prefix_count = 3}};
+
+static const double series_two_squares_and_two_values_of_0_prefix[4] = {4.0, 0.0, 9.0, 0.0};
+static const xttest_reference_series series_two_squares_and_two_values_of_0 = {.name = "two_squares_and_two_values_of_0", .values = {.prefix = series_two_squares_and_two_values_of_0_prefix, .prefix_count = 4}};
+
 static const double series_autocorrelation_32_lags_seed_32_prefix[32] = {
     14333830.0, 494295.0, 398636.0, 382445.0, 282338.0, 435312.0, 371017.0, 502496.0,
     543516.0, 448011.0, 249092.0, 414196.0, 509445.0, 352521.0, 248134.0, 432373.0,
@@ -28837,18 +28843,18 @@ static const double arguments_lean_flatness_15[] = {-75.0};
 static const double expected_lean_flatness_15[1] = {1.0};
 
 static const xttest_reference_record records_lean_flatness[16] = {
-    {.feature = XTRACT_FLATNESS, .series = &series_positive_1024_seed_1, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_flatness_0, .prefix_count = 1}, .tolerance = 2.8899999999999998e-13},
-    {.feature = XTRACT_FLATNESS, .series = &series_constant_1024, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_flatness_1, .prefix_count = 1}, .tolerance = 2.2999999999999998e-13},
-    {.feature = XTRACT_FLATNESS, .series = &series_eight_coefficients_about_1, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_flatness_2, .prefix_count = 1}, .tolerance = 2.67e-15},
-    {.feature = XTRACT_FLATNESS, .series = &series_eight_equal_coefficients, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_flatness_3, .prefix_count = 1}, .tolerance = 3.11e-15},
-    {.feature = XTRACT_FLATNESS, .series = &series_coefficients_cycle_of_64, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_flatness_4, .prefix_count = 1}, .tolerance = 1.3499999999999999e-14},
-    {.feature = XTRACT_FLATNESS, .series = &series_one_value, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_flatness_5, .prefix_count = 1}, .tolerance = 8.8900000000000005e-16},
-    {.feature = XTRACT_FLATNESS, .series = &series_positive_4096_seed_3, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_flatness_6, .prefix_count = 1}, .tolerance = 1.1499999999999999e-12},
+    {.feature = XTRACT_FLATNESS, .series = &series_positive_1024_seed_1, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_flatness_0, .prefix_count = 1}, .tolerance = 1.3299999999999999e-13},
+    {.feature = XTRACT_FLATNESS, .series = &series_constant_1024, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_flatness_1, .prefix_count = 1}, .tolerance = 1.5099999999999999e-13},
+    {.feature = XTRACT_FLATNESS, .series = &series_eight_coefficients_about_1, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_flatness_2, .prefix_count = 1}, .tolerance = 2.11e-15},
+    {.feature = XTRACT_FLATNESS, .series = &series_eight_equal_coefficients, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_flatness_3, .prefix_count = 1}, .tolerance = 2.0000000000000002e-15},
+    {.feature = XTRACT_FLATNESS, .series = &series_coefficients_cycle_of_64, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_flatness_4, .prefix_count = 1}, .tolerance = 9.1100000000000001e-15},
+    {.feature = XTRACT_FLATNESS, .series = &series_one_value, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_flatness_5, .prefix_count = 1}, .tolerance = 1.1200000000000001e-15},
+    {.feature = XTRACT_FLATNESS, .series = &series_positive_4096_seed_3, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_flatness_6, .prefix_count = 1}, .tolerance = 5.2799999999999997e-13},
     {.feature = XTRACT_FLATNESS, .series = &series_eight_coefficients_one_of_0, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_flatness_7, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_FLATNESS, .series = &series_eight_coefficients_one_above_0, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_flatness_8, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_FLATNESS, .series = &series_eight_coefficients_one_at_the_least_value, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_flatness_9, .prefix_count = 1}, .tolerance = 1.2099999999999999e-13},
-    {.feature = XTRACT_FLATNESS, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_flatness_10, .prefix_count = 1}, .tolerance = 1.5399999999999999e-12},
-    {.feature = XTRACT_FLATNESS, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_flatness_11, .prefix_count = 1}, .tolerance = 1.24e-12},
+    {.feature = XTRACT_FLATNESS, .series = &series_eight_coefficients_one_at_the_least_value, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_flatness_9, .prefix_count = 1}, .tolerance = 2.0000000000000002e-15},
+    {.feature = XTRACT_FLATNESS, .series = &series_positive_1024_seed_1_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_flatness_10, .prefix_count = 1}, .tolerance = 1.3299999999999999e-13},
+    {.feature = XTRACT_FLATNESS, .series = &series_positive_1024_seed_1_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_flatness_11, .prefix_count = 1}, .tolerance = 1.3299999999999999e-13},
     {.feature = XTRACT_FLATNESS_DB, .series = NULL, .arguments = arguments_lean_flatness_12, .expected = {.prefix = expected_lean_flatness_12, .prefix_count = 1}, .tolerance = 6.6699999999999999e-16},
     {.feature = XTRACT_FLATNESS_DB, .series = NULL, .arguments = arguments_lean_flatness_13, .expected = {.prefix = expected_lean_flatness_13, .prefix_count = 1}, .tolerance = 7.7800000000000002e-16},
     {.feature = XTRACT_TONALITY, .series = NULL, .arguments = arguments_lean_flatness_14, .expected = {.prefix = expected_lean_flatness_14, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
@@ -43232,6 +43238,66 @@ static const xttest_reference_record records_lean_pitch[11] = {
 };
 
 static const xttest_reference_source source_lean_pitch = {.id = "lean_pitch", .name = "Theorems about the definitions of the fundamental frequency of a series and the pitch of a frequency, checked by Lean", .level = 3, .record_count = 11, .records = records_lean_pitch};
+
+static const double arguments_lean_power_mean_0[] = {1.0};
+static const double expected_lean_power_mean_0[1] = {5.0619238281249999};
+static const double arguments_lean_power_mean_1[] = {1.0};
+static const double expected_lean_power_mean_1[1] = {5.0296264648437496};
+static const double arguments_lean_power_mean_2[] = {1.0};
+static const double expected_lean_power_mean_2[1] = {331738.23999999999};
+static const double arguments_lean_power_mean_3[] = {1.0};
+static const double expected_lean_power_mean_3[1] = {7.7238827943801878e-05};
+static const double arguments_lean_power_mean_4[] = {1.0};
+static const double expected_lean_power_mean_4[1] = {2.75};
+static const double arguments_lean_power_mean_5[] = {1.0};
+static const double expected_lean_power_mean_5[1] = {1.25};
+static const double arguments_lean_power_mean_6[] = {1.0};
+static const double expected_lean_power_mean_6[1] = {2.0};
+static const double arguments_lean_power_mean_7[] = {2.0};
+static const double expected_lean_power_mean_7[1] = {5.8274808206328528};
+static const double arguments_lean_power_mean_8[] = {3.0};
+static const double expected_lean_power_mean_8[1] = {6.3474581522735596};
+static const double arguments_lean_power_mean_9[] = {-1.0};
+static const double expected_lean_power_mean_9[1] = {1.2488954864477029};
+static const double arguments_lean_power_mean_10[] = {0.0};
+static const double expected_lean_power_mean_10[1] = {3.7234913377200787};
+static const double arguments_lean_power_mean_11[] = {2.0};
+static const double expected_lean_power_mean_11[1] = {2.1602468994692869};
+static const double arguments_lean_power_mean_12[] = {3.0};
+static const double expected_lean_power_mean_12[1] = {2.2894284851066637};
+static const double arguments_lean_power_mean_13[] = {-1.0};
+static const double expected_lean_power_mean_13[1] = {1.6363636363636365};
+static const double arguments_lean_power_mean_14[] = {0.0};
+static const double expected_lean_power_mean_14[1] = {1.8171205928321397};
+static const double arguments_lean_power_mean_15[] = {0.5};
+static const double expected_lean_power_mean_15[1] = {1.5625};
+static const double arguments_lean_power_mean_16[] = {-1.0};
+static const double expected_lean_power_mean_16[1] = {0.0};
+static const double arguments_lean_power_mean_17[] = {0.0};
+static const double expected_lean_power_mean_17[1] = {0.0};
+
+static const xttest_reference_record records_lean_power_mean[18] = {
+    {.feature = XTRACT_POWER_MEAN, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_power_mean_0, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_power_mean_0, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_power_mean_1, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_power_mean_1, .prefix_count = 1}, .tolerance = 4.5499999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_power_mean_2, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_power_mean_2, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_power_mean_3, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_power_mean_3, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_constant_1024, .arguments = arguments_lean_power_mean_4, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_power_mean_4, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_one_value, .arguments = arguments_lean_power_mean_5, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_power_mean_5, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_three_values_near_each_other, .arguments = arguments_lean_power_mean_6, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_power_mean_6, .prefix_count = 1}, .tolerance = 4.4500000000000003e-16},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_power_mean_7, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_power_mean_7, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_power_mean_8, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_power_mean_8, .prefix_count = 1}, .tolerance = 3.8999999999999998e-14},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_power_mean_9, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_power_mean_9, .prefix_count = 1}, .tolerance = 1.1499999999999999e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_power_mean_10, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_power_mean_10, .prefix_count = 1}, .tolerance = 1.8799999999999999e-14},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_three_values_near_each_other, .arguments = arguments_lean_power_mean_11, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_power_mean_11, .prefix_count = 1}, .tolerance = 6.6699999999999999e-16},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_three_values_near_each_other, .arguments = arguments_lean_power_mean_12, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_power_mean_12, .prefix_count = 1}, .tolerance = 1.5599999999999999e-15},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_three_values_near_each_other, .arguments = arguments_lean_power_mean_13, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_power_mean_13, .prefix_count = 1}, .tolerance = 1.6699999999999999e-15},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_three_values_near_each_other, .arguments = arguments_lean_power_mean_14, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_power_mean_14, .prefix_count = 1}, .tolerance = 8.8900000000000005e-16},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_two_squares_and_two_values_of_0, .arguments = arguments_lean_power_mean_15, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_power_mean_15, .prefix_count = 1}, .tolerance = 1.8899999999999999e-15},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_two_squares_and_two_values_of_0, .arguments = arguments_lean_power_mean_16, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_power_mean_16, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_two_squares_and_two_values_of_0, .arguments = arguments_lean_power_mean_17, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_power_mean_17, .prefix_count = 1}, .tolerance = 0.0},
+};
+
+static const xttest_reference_source source_lean_power_mean = {.id = "lean_power_mean", .name = "Theorems about the definitions of the power mean of a series, checked by Lean", .level = 3, .record_count = 18, .records = records_lean_power_mean};
 
 static const double expected_lean_prediction_0[62] = {
     -0.034484502746300189, -0.026653365018920308, -0.024875907946887404, -0.01728707643691739, -0.027859246217471077, -0.022460634456375923, -0.031227675327628625, -0.033041613622714718,
@@ -125363,14 +125429,22 @@ static const double expected_tool_scipy_4[1024] = {
     -1.0284840602491796, -0.30082214356433423, 0.58892315177824828, 0.6285942460834294, -0.011309115438408068, -0.35887311343343076, -0.79861367274122519, 0.16862792709108465};
 
 static const double expected_tool_scipy_5[1] = {0.93471303835883213};
-static const double arguments_tool_scipy_6[] = {2.412359473036191};
-static const double expected_tool_scipy_6[1] = {0.13380275368875372};
-static const double arguments_tool_scipy_7[] = {2.412359473036191};
-static const double expected_tool_scipy_7[1] = {0.22396830640357335};
-static const double arguments_tool_scipy_8[] = {-0.51648741321086189};
-static const double expected_tool_scipy_8[1] = {1.5352287366358224};
-static const double arguments_tool_scipy_9[] = {0.10000000000000001};
-static const double expected_tool_scipy_9[1024] = {
+static const double arguments_tool_scipy_6[] = {3.0};
+static const double expected_tool_scipy_6[1] = {0.001870847231564764};
+static const double arguments_tool_scipy_7[] = {0.5};
+static const double expected_tool_scipy_7[1] = {0.00081149636446899479};
+static const double arguments_tool_scipy_8[] = {0.0};
+static const double expected_tool_scipy_8[1] = {0.00059270218057512968};
+static const double arguments_tool_scipy_9[] = {-1.0};
+static const double expected_tool_scipy_9[1] = {3.0333736707097605e-05};
+static const double arguments_tool_scipy_10[] = {2.412359473036191};
+static const double expected_tool_scipy_10[1] = {0.13380275368875372};
+static const double arguments_tool_scipy_11[] = {2.412359473036191};
+static const double expected_tool_scipy_11[1] = {0.22396830640357335};
+static const double arguments_tool_scipy_12[] = {-0.51648741321086189};
+static const double expected_tool_scipy_12[1] = {1.5352287366358224};
+static const double arguments_tool_scipy_13[] = {0.10000000000000001};
+static const double expected_tool_scipy_13[1024] = {
     -0.5352286324915535, -0.51535944984294746, -0.44778456609777328, -0.3636880444365812, -0.37256181628338003, -0.45736710154443588, -0.5824995262607966, -0.93890236645728076,
     -1.3036321727176503, -1.5871714549157538, -1.6591563179954818, -1.6911544069596889, -1.7845922537640089, -1.8526019623911116, -1.9817899880611816, -2.2204652054669802,
     -2.324029549890775, -2.4036086229678211, -2.5010429909615381, -2.8156027686317935, -3.0251878462566464, -3.171070537635797, -3.0742833341061124, -2.9579569450519676,
@@ -125500,8 +125574,8 @@ static const double expected_tool_scipy_9[1024] = {
     -2.0603494405386757, -2.0146032116660999, -1.8759060239486864, -1.7827152251385698, -1.7720972823388221, -1.6607219278375793, -1.5375480407564763, -1.3183513552590815,
     -1.263582033305886, -1.1588817482391902, -0.9609587652680569, -0.70027140829447954, -0.58388171524036281, -0.61787929471241632, -0.59245519446262973, -0.45573761632262644};
 
-static const double arguments_tool_scipy_10[] = {0.5};
-static const double expected_tool_scipy_10[1024] = {
+static const double arguments_tool_scipy_14[] = {0.5};
+static const double expected_tool_scipy_14[1024] = {
     -0.5352286324915535, -0.43588271924852301, -0.13774666581986447, 0.12771699234714168, -0.16235438527871368, -0.69148452708632591, -1.2000879378971843, -2.6733079330614116,
     -3.6297541810611937, -3.8843895878799395, -3.0957048367964868, -2.5374210222170186, -2.5814769486099545, -2.5230831443224946, -2.8337826817071532, -3.6011624219131613,
     -3.428635535809045, -3.2742279082351411, -3.3260901055700653, -4.4863654366170795, -4.6989094907487008, -4.5914621253984267, -3.3973303138686903, -2.6541748787166783,
@@ -125631,15 +125705,23 @@ static const double expected_tool_scipy_10[1024] = {
     -2.584127398055176, -2.0935072749340473, -1.3605693047130056, -1.152283670280263, -1.4144097337106776, -1.0363767355185358, -0.73267989627254226, -0.039130541027535548,
     -0.4048943383773313, -0.31073676050812959, 0.25480566048200742, 0.95036023247486257, 0.70699287736077543, -0.10843231630006145, -0.23603530425730571, 0.26934264134004876};
 
-static const double expected_tool_scipy_11[1] = {0.65094808755187961};
-static const double arguments_tool_scipy_12[] = {0.81329571875596707};
-static const double expected_tool_scipy_12[1] = {0.00044492919895463754};
-static const double arguments_tool_scipy_13[] = {0.81329571875596707};
-static const double expected_tool_scipy_13[1] = {-0.91468008996882855};
-static const double arguments_tool_scipy_14[] = {-0.005128799193011643};
-static const double expected_tool_scipy_14[1] = {0.63689696837342047};
-static const double arguments_tool_scipy_15[] = {0.10000000000000001};
-static const double expected_tool_scipy_15[1024] = {
+static const double expected_tool_scipy_15[1] = {0.65094808755187961};
+static const double arguments_tool_scipy_16[] = {3.0};
+static const double expected_tool_scipy_16[1] = {0.052644782424004458};
+static const double arguments_tool_scipy_17[] = {0.5};
+static const double expected_tool_scipy_17[1] = {0.0017858299427312729};
+static const double arguments_tool_scipy_18[] = {0.0};
+static const double expected_tool_scipy_18[1] = {0.00060314737458484345};
+static const double arguments_tool_scipy_19[] = {-1.0};
+static const double expected_tool_scipy_19[1] = {0.00013281421645035642};
+static const double arguments_tool_scipy_20[] = {0.81329571875596707};
+static const double expected_tool_scipy_20[1] = {0.00044492919895463754};
+static const double arguments_tool_scipy_21[] = {0.81329571875596707};
+static const double expected_tool_scipy_21[1] = {-0.91468008996882855};
+static const double arguments_tool_scipy_22[] = {-0.005128799193011643};
+static const double expected_tool_scipy_22[1] = {0.63689696837342047};
+static const double arguments_tool_scipy_23[] = {0.10000000000000001};
+static const double expected_tool_scipy_23[1024] = {
     0.96844824339847779, 0.98205543719219168, 0.98569033154322339, 0.96987124772151667, 0.94802957032056867, 0.94104280100708959, 0.95411925164812372, 0.97229202489971656,
     0.97763039525658479, 0.96536907162289542, 0.94053546647849795, 0.90409241147741448, 0.85087453730916274, 0.78332198831390876, 0.720689043922492, 0.68690964663289789,
     0.68813786338809391, 0.70638674671646018, 0.71742287494362433, 0.71201872137645983, 0.69703494604100891, 0.67929512004023107, 0.6557843134917245, 0.62209666706153022,
@@ -125769,8 +125851,8 @@ static const double expected_tool_scipy_15[1024] = {
     -0.20602199078191416, -0.29855029615694878, -0.40971264393020662, -0.51417013840377301, -0.58968262675191319, -0.63624880621660407, -0.67191145369855709, -0.7106824833009634,
     -0.74891902777618979, -0.77388965000223042, -0.77958455548200978, -0.76780970629765577, -0.73535631598161721, -0.66878272676418804, -0.55841556328400754, -0.41564510085115025};
 
-static const double arguments_tool_scipy_16[] = {0.5};
-static const double expected_tool_scipy_16[1024] = {
+static const double arguments_tool_scipy_24[] = {0.5};
+static const double expected_tool_scipy_24[1024] = {
     0.96844824339847779, 1.0364842123670472, 1.0274442965347783, 0.92747189493046722, 0.83946318432125211, 0.85881253075351505, 0.96530991908547303, 1.0505784516247625,
     1.0381270900465807, 0.94657212448313599, 0.8318025723310285, 0.70395374439934599, 0.53793370709712152, 0.35664137722687261, 0.25681696081330696, 0.3198560159199289,
     0.50952391505239336, 0.69007530586207488, 0.75341166742508792, 0.70839650334853332, 0.63528873568524147, 0.57746271085923584, 0.51082488270720028, 0.41486636594849075,
@@ -125900,15 +125982,23 @@ static const double expected_tool_scipy_16[1024] = {
     -0.6163544360616684, -0.87382974029696436, -1.1420017570932457, -1.298144672879558, -1.2837198473823663, -1.1695321343905938, -1.081203707713364, -1.0704127287179919,
     -1.0817303283856092, -1.0401777892111026, -0.93550824700556368, -0.79867215532201663, -0.62097397922964315, -0.34529720151848387, 0.044795853259566865, 0.45704245715206648};
 
-static const double expected_tool_scipy_17[1] = {0.11510145433621476};
-static const double arguments_tool_scipy_18[] = {0.88386268515054545};
-static const double expected_tool_scipy_18[1] = {-0.038122568521642954};
-static const double arguments_tool_scipy_19[] = {0.88386268515054545};
-static const double expected_tool_scipy_19[1] = {-1.0774450769063744};
-static const double arguments_tool_scipy_20[] = {0.0037316845605950711};
-static const double expected_tool_scipy_20[1] = {0.78279639358359443};
-static const double arguments_tool_scipy_21[] = {0.10000000000000001};
-static const double expected_tool_scipy_21[1024] = {
+static const double expected_tool_scipy_25[1] = {0.11510145433621476};
+static const double arguments_tool_scipy_26[] = {3.0};
+static const double expected_tool_scipy_26[1] = {0.031418576584869393};
+static const double arguments_tool_scipy_27[] = {0.5};
+static const double expected_tool_scipy_27[1] = {4.6635246141074665e-06};
+static const double arguments_tool_scipy_28[] = {0.0};
+static const double expected_tool_scipy_28[1] = {3.4947548647463373e-08};
+static const double arguments_tool_scipy_29[] = {-1.0};
+static const double expected_tool_scipy_29[1] = {1.5987506676547756e-08};
+static const double arguments_tool_scipy_30[] = {0.88386268515054545};
+static const double expected_tool_scipy_30[1] = {-0.038122568521642954};
+static const double arguments_tool_scipy_31[] = {0.88386268515054545};
+static const double expected_tool_scipy_31[1] = {-1.0774450769063744};
+static const double arguments_tool_scipy_32[] = {0.0037316845605950711};
+static const double expected_tool_scipy_32[1] = {0.78279639358359443};
+static const double arguments_tool_scipy_33[] = {0.10000000000000001};
+static const double expected_tool_scipy_33[1024] = {
     1.1450382944629449, 1.1475544827802182, 1.1512552001357208, 1.1579810405582736, 1.1663135914389295, 1.1732965519445435, 1.1809295771920461, 1.1862548038750247,
     1.1858664258889535, 1.1825950489703458, 1.1745103094270046, 1.1643747124691581, 1.1497485073366727, 1.1325667953052219, 1.1121644654867133, 1.0922505227053318,
     1.0721556346523353, 1.0532850389755122, 1.0368906627316077, 1.0210503414115535, 1.0082903508164101, 0.99622171671510162, 0.98728028973597437, 0.98067939167381046,
@@ -126038,8 +126128,8 @@ static const double expected_tool_scipy_21[1024] = {
     1.1197211941154233, 1.1326064081414129, 1.1383358344707559, 1.1411193343516977, 1.1383418955865598, 1.1314696797159798, 1.1219919095816513, 1.1070426252692467,
     1.0917639332198033, 1.0726505469397738, 1.0536248206720507, 1.0365865550970519, 1.0201468082433343, 1.0059456306907717, 0.99350687603964949, 0.98145402644760815};
 
-static const double arguments_tool_scipy_22[] = {0.5};
-static const double expected_tool_scipy_22[1024] = {
+static const double arguments_tool_scipy_34[] = {0.5};
+static const double expected_tool_scipy_34[1024] = {
     1.1450382944629449, 1.1576192360493112, 1.1710904461922769, 1.1948020252767622, 1.2180542873207982, 1.2270987419079336, 1.2383627731637503, 1.2362723085927905,
     1.2093216663035515, 1.1812371615032138, 1.1414924075200734, 1.1073233736843062, 1.0627180174143047, 1.0203247022182347, 0.97443409966918537, 0.94372956867104174,
     0.91751560542320387, 0.90048264165365421, 0.89491195909506072, 0.88669970431306333, 0.89007506988659146, 0.88883953984495845, 0.8978234933843936, 0.90954740124936428,
@@ -126169,15 +126259,23 @@ static const double expected_tool_scipy_22[1024] = {
     1.2294488110997892, 1.2390110727375543, 1.2144558720861987, 1.1903133526831857, 1.1518291496917525, 1.1107244432862553, 1.0737082108294751, 1.0231036386435395,
     0.98867967170917592, 0.94465487106434209, 0.9135240776634419, 0.898383121292752, 0.88528610392631424, 0.88171056832201122, 0.8816343262507802, 0.87730635318500827};
 
-static const double expected_tool_scipy_23[1] = {0.26128471230954559};
-static const double arguments_tool_scipy_24[] = {0.49115941009635383};
-static const double expected_tool_scipy_24[1] = {-0.44044739425689283};
-static const double arguments_tool_scipy_25[] = {0.49115941009635383};
-static const double expected_tool_scipy_25[1] = {-1.7630154669552078};
-static const double arguments_tool_scipy_26[] = {0.95292336103639008};
-static const double expected_tool_scipy_26[1] = {0.095235212542794878};
-static const double arguments_tool_scipy_27[] = {0.10000000000000001};
-static const double expected_tool_scipy_27[1024] = {
+static const double expected_tool_scipy_35[1] = {0.26128471230954559};
+static const double arguments_tool_scipy_36[] = {3.0};
+static const double expected_tool_scipy_36[1] = {0.030882389322312423};
+static const double arguments_tool_scipy_37[] = {0.5};
+static const double expected_tool_scipy_37[1] = {2.4798352638441125e-05};
+static const double arguments_tool_scipy_38[] = {0.0};
+static const double expected_tool_scipy_38[1] = {2.1023819076941268e-07};
+static const double arguments_tool_scipy_39[] = {-1.0};
+static const double expected_tool_scipy_39[1] = {2.8853691304607304e-08};
+static const double arguments_tool_scipy_40[] = {0.49115941009635383};
+static const double expected_tool_scipy_40[1] = {-0.44044739425689283};
+static const double arguments_tool_scipy_41[] = {0.49115941009635383};
+static const double expected_tool_scipy_41[1] = {-1.7630154669552078};
+static const double arguments_tool_scipy_42[] = {0.95292336103639008};
+static const double expected_tool_scipy_42[1] = {0.095235212542794878};
+static const double arguments_tool_scipy_43[] = {0.10000000000000001};
+static const double expected_tool_scipy_43[1024] = {
     0.035194976758279754, 0.032838452053995243, 0.020605676607090371, 0.019965542362402458, 0.015192802537526248, 0.023014239119078066, 0.017900264412095798, 0.021940057096300938,
     0.024060499562481907, 0.021965289073379732, 0.015128246532765312, 0.015889781306735448, 0.0087161882894962323, 0.0081005858249327215, 0.010083489554183441, 0.013422776540128779,
     0.021964715655741349, 0.022771401251841874, 0.0079053428603640778, 0.0036167900630699121, -0.010778185589256285, -0.0067315454585784307, -0.0099667663824992026, -0.015644396954796386,
@@ -126307,8 +126405,8 @@ static const double expected_tool_scipy_27[1024] = {
     1.0046351230259081, 1.0006372063826445, 1.0020677167021208, 1.0023615495379428, 0.9964283507617604, 0.9963524943484301, 1.0072587417228365, 1.0098556609677127,
     1.0098879051674872, 1.0068672218682948, 1.0109441629782661, 1.0111769004235056, 1.0091463171881734, 1.011302826240583, 1.0080671498087439, 1.0023482825730663};
 
-static const double arguments_tool_scipy_28[] = {0.5};
-static const double expected_tool_scipy_28[1024] = {
+static const double arguments_tool_scipy_44[] = {0.5};
+static const double expected_tool_scipy_44[1024] = {
     0.035194976758279754, 0.023412353236857184, -0.033038474589098137, -0.0094170702144434557, -0.018589463050401562, 0.037408852651321427, 0.0046416723502884019, 0.031469931802217799,
     0.037307206780164207, 0.020207800725812165, -0.013098667803476152, 0.0048224632344952625, -0.025511842815580724, -0.011475839585859801, 0.0082268917657900599, 0.025851625589713434,
     0.062346896642983957, 0.046189234129865267, -0.039849974266535408, -0.037415079689556492, -0.08887402307487427, -0.029592903678676001, -0.03433832918823107, -0.050540700646851053,
@@ -126438,15 +126536,23 @@ static const double expected_tool_scipy_28[1024] = {
     1.0644480853088145, 1.0145520209510428, 1.0147471652642248, 1.0098766051622821, 0.97645308346920046, 0.9860614350488287, 1.0457382015706609, 1.0394830678711295,
     1.0248305854182929, 1.0022558287969281, 1.0249462308824682, 1.0191088841565645, 1.0049899761133738, 1.017850691912821, 0.99839837691750621, 0.97463842718473626};
 
-static const double expected_tool_scipy_29[1] = {0.1383934288395853};
-static const double arguments_tool_scipy_30[] = {0.032474962362346059};
-static const double expected_tool_scipy_30[1] = {27.788563276809768};
-static const double arguments_tool_scipy_31[] = {0.032474962362346059};
-static const double expected_tool_scipy_31[1] = {845.7187662580784};
-static const double arguments_tool_scipy_32[] = {-0.00030686613290137658};
-static const double expected_tool_scipy_32[1] = {0.006640753355560209};
-static const double arguments_tool_scipy_33[] = {0.10000000000000001};
-static const double expected_tool_scipy_33[1024] = {
+static const double expected_tool_scipy_45[1] = {0.1383934288395853};
+static const double arguments_tool_scipy_46[] = {3.0};
+static const double expected_tool_scipy_46[1] = {0.046352397868321717};
+static const double arguments_tool_scipy_47[] = {0.5};
+static const double expected_tool_scipy_47[1] = {2.3305694574543136e-05};
+static const double arguments_tool_scipy_48[] = {0.0};
+static const double expected_tool_scipy_48[1] = {3.2806663750660803e-06};
+static const double arguments_tool_scipy_49[] = {-1.0};
+static const double expected_tool_scipy_49[1] = {1.1765184648220908e-08};
+static const double arguments_tool_scipy_50[] = {0.032474962362346059};
+static const double expected_tool_scipy_50[1] = {27.788563276809768};
+static const double arguments_tool_scipy_51[] = {0.032474962362346059};
+static const double expected_tool_scipy_51[1] = {845.7187662580784};
+static const double arguments_tool_scipy_52[] = {-0.00030686613290137658};
+static const double expected_tool_scipy_52[1] = {0.006640753355560209};
+static const double arguments_tool_scipy_53[] = {0.10000000000000001};
+static const double expected_tool_scipy_53[1024] = {
     -0.0098340378409453415, -0.0078436095396479822, -0.008049305124685548, -0.0080049535339236921, -0.0081620059160501211, -0.008530806449351688, -0.0074783178990949122, -0.0056068669830238683,
     -0.0048929006100837478, -0.004432252722610195, -0.0045063569185358147, -0.0033209486423464302, -0.0026061348952855865, -0.0015698538035284774, -0.000714189993387904, -0.0020198192971964124,
     -0.00052437462316960596, -7.9368193036880212e-05, -0.00027764478450367059, -0.00018106084732539887, 2.573561392740043e-05, -0.0001085798334086338, -0.00047716364627537307, -0.00044617781292257086,
@@ -126576,8 +126682,8 @@ static const double expected_tool_scipy_33[1024] = {
     0.0016470793289216109, 0.0027627352862350666, 0.0017790498851651831, 0.0015228254523852892, 0.00044026308363976377, 0.00029051549430668606, 0.00037820291205904174, 0.0011433030876847536,
     0.00066086658076432809, 0.0017807953302937116, 0.002323205854680654, 0.003794570634011432, 0.0022109817811428191, 0.0025559594408171011, 0.0018076667652059902, -0.0010537629241380846};
 
-static const double arguments_tool_scipy_34[] = {0.5};
-static const double expected_tool_scipy_34[1024] = {
+static const double arguments_tool_scipy_54[] = {0.5};
+static const double expected_tool_scipy_54[1024] = {
     -0.0098340378409453397, 0.0001181036655414627, -0.0048912308622410874, -0.0062485100396540341, -0.0079119936974210055, -0.0098810024732433974, -0.003943461710013663, 0.0036463647758009322,
     0.0025895807610891346, 0.0011515795128704605, -0.0020108575844979652, 0.002668434129430036, 0.0032478114788460216, 0.0055022437505657627, 0.0062445140242215098, -0.0037629845036257388,
     0.0045858214697229562, 0.0042557555739403032, 0.0010968107331177596, 0.0008925026601984032, 0.0013897032127004987, 3.6142176633778425e-05, -0.0018791378927211239, -0.0010232216027342375,
@@ -126707,15 +126813,23 @@ static const double expected_tool_scipy_34[1024] = {
     0.0024435238724722684, 0.0076235813872642163, 0.00027473133140022352, -0.00025423155561676641, -0.0047785148953433656, -0.0029178638525171894, -0.00087523709034347333, 0.003576983788986343,
     -5.2039096266579161e-05, 0.0059040574898957913, 0.0065544790320294635, 0.011795666340008948, -0.0001228257773328743, 0.0027689663002763818, -0.0010790005075088139, -0.013942815317871785};
 
-static const double expected_tool_scipy_35[1] = {0.98645494626589958};
-static const double arguments_tool_scipy_36[] = {1.0317383939830791};
-static const double expected_tool_scipy_36[1] = {-0.0081154144495777843};
-static const double arguments_tool_scipy_37[] = {1.0317383939830791};
-static const double expected_tool_scipy_37[1] = {0.11342313565718021};
-static const double arguments_tool_scipy_38[] = {10000000.0302603};
-static const double expected_tool_scipy_38[1] = {0.68700756411999464};
-static const double arguments_tool_scipy_39[] = {0.10000000000000001};
-static const double expected_tool_scipy_39[1024] = {
+static const double expected_tool_scipy_55[1] = {0.98645494626589958};
+static const double arguments_tool_scipy_56[] = {3.0};
+static const double expected_tool_scipy_56[1] = {1.1936665972593979e-06};
+static const double arguments_tool_scipy_57[] = {0.5};
+static const double expected_tool_scipy_57[1] = {9.8639408326206714e-07};
+static const double arguments_tool_scipy_58[] = {0.0};
+static const double expected_tool_scipy_58[1] = {9.4031792953666498e-07};
+static const double arguments_tool_scipy_59[] = {-1.0};
+static const double expected_tool_scipy_59[1] = {8.4392619654310041e-07};
+static const double arguments_tool_scipy_60[] = {1.0317383939830791};
+static const double expected_tool_scipy_60[1] = {-0.0081154144495777843};
+static const double arguments_tool_scipy_61[] = {1.0317383939830791};
+static const double expected_tool_scipy_61[1] = {0.11342313565718021};
+static const double arguments_tool_scipy_62[] = {10000000.0302603};
+static const double expected_tool_scipy_62[1] = {0.68700756411999464};
+static const double arguments_tool_scipy_63[] = {0.10000000000000001};
+static const double expected_tool_scipy_63[1024] = {
     10000000.435441568, 10000000.488000462, 10000000.526867492, 10000000.545585731, 10000000.711946514, 10000000.64953338, 10000000.549000105, 10000000.516666315,
     10000000.603233045, 10000000.533952935, 10000000.385654299, 10000000.374972135, 10000000.291481977, 10000000.148954932, 10000000.112679342, 10000000.091698691,
     10000000.085064618, 10000000.046267431, 10000000.059654009, 9999999.9780328032, 10000000.007845722, 9999999.9611972924, 10000000.071311537, 10000000.135579636,
@@ -126845,8 +126959,8 @@ static const double expected_tool_scipy_39[1024] = {
     10000000.327400716, 10000000.276072079, 10000000.369955292, 10000000.361696426, 10000000.263656234, 10000000.369188866, 10000000.39230831, 10000000.114162695,
     10000000.241526298, 10000000.168918086, 10000000.087819058, 10000000.070559904, 9999999.9985033013, 9999999.9646224156, 10000000.000833817, 10000000.027788106};
 
-static const double arguments_tool_scipy_40[] = {0.5};
-static const double expected_tool_scipy_40[1024] = {
+static const double arguments_tool_scipy_64[] = {0.5};
+static const double expected_tool_scipy_64[1024] = {
     10000000.435441568, 10000000.698236037, 10000000.787453402, 10000000.750751641, 10000001.479972593, 10000000.78389388, 10000000.214047253, 10000000.219854735,
     10000000.801094169, 10000000.355763048, 9999999.7033648081, 9999999.9910987243, 9999999.7655846383, 9999999.315898072, 9999999.5510485508, 9999999.7269606888,
     9999999.8761593215, 9999999.7866260353, 9999999.9833796173, 9999999.6134107839, 9999999.9447863903, 9999999.7430739086, 10000000.402706817, 10000000.558349669,
@@ -126976,15 +127090,23 @@ static const double expected_tool_scipy_40[1024] = {
     10000000.529018464, 10000000.171566401, 10000000.693235304, 10000000.490300961, 9999999.9357977323, 10000000.627390131, 10000000.613886714, 9999999.1123694386,
     10000000.250084087, 9999999.8827641327, 9999999.6203459762, 9999999.7677867487, 9999999.5588903129, 9999999.6092923693, 9999999.9680143986, 10000000.119195554};
 
-static const double expected_tool_scipy_41[1] = {3.3841099318004537e-14};
-static const double arguments_tool_scipy_42[] = {1.1605875399495864};
-static const double expected_tool_scipy_42[1] = {-0.0080575253507829455};
-static const double arguments_tool_scipy_43[] = {1.1605875399495864};
-static const double expected_tool_scipy_43[1] = {-1.1804580586795852};
-static const double arguments_tool_scipy_44[] = {1.0145903687050264};
-static const double expected_tool_scipy_44[1] = {0.99727227142792008};
-static const double arguments_tool_scipy_45[] = {0.10000000000000001};
-static const double expected_tool_scipy_45[1024] = {
+static const double expected_tool_scipy_65[1] = {3.3841099318004537e-14};
+static const double arguments_tool_scipy_66[] = {3.0};
+static const double expected_tool_scipy_66[1] = {12500000080000.844};
+static const double arguments_tool_scipy_67[] = {0.5};
+static const double expected_tool_scipy_67[1] = {381470845.52901763};
+static const double arguments_tool_scipy_68[] = {0.0};
+static const double expected_tool_scipy_68[1] = {0.00064164441372275346};
+static const double arguments_tool_scipy_69[] = {-1.0};
+static const double expected_tool_scipy_69[1] = {0.00011581023958654451};
+static const double arguments_tool_scipy_70[] = {1.1605875399495864};
+static const double expected_tool_scipy_70[1] = {-0.0080575253507829455};
+static const double arguments_tool_scipy_71[] = {1.1605875399495864};
+static const double expected_tool_scipy_71[1] = {-1.1804580586795852};
+static const double arguments_tool_scipy_72[] = {1.0145903687050264};
+static const double expected_tool_scipy_72[1] = {0.99727227142792008};
+static const double arguments_tool_scipy_73[] = {0.10000000000000001};
+static const double expected_tool_scipy_73[1024] = {
     -1.1179506277801492, -1.1083615155957536, -1.0807254875916543, -1.0709590807144784, -1.0534899825746418, -1.0290016592251598, -1.0382043230231124, -1.0476988855137315,
     -1.0327163034899969, -1.043708801695451, -1.0326756595501987, -1.0147793814292849, -1.0174851525501594, -1.0274911791298127, -1.0271564892654199, -1.0348451547737396,
     -1.036477314082231, -1.0307592968372778, -1.0275837522501976, -1.0203970315396969, -0.99584371760551471, -0.98893783627659559, -0.97296446709351236, -0.96501358223456257,
@@ -127114,8 +127236,8 @@ static const double expected_tool_scipy_45[1024] = {
     2.8774728391294513, 2.86794064729327, 2.8695058629264518, 2.8532507241872387, 2.8642839900581798, 2.8599128364211941, 2.8700420306189907, 2.8536700959162324,
     2.8735897739614344, 2.8953272295137937, 2.9204337108021949, 2.9203182881495731, 2.9282863039429139, 2.9220448736389626, 2.9282757349942163, 2.9317306355854025};
 
-static const double arguments_tool_scipy_46[] = {0.5};
-static const double expected_tool_scipy_46[1024] = {
+static const double arguments_tool_scipy_74[] = {0.5};
+static const double expected_tool_scipy_74[1024] = {
     -1.1179506277801492, -1.0700050668581711, -0.95100315120646628, -0.9670322850131805, -0.93165019216464662, -0.87012847062223453, -0.99557838391345932, -1.0643641659213805,
     -0.98111861559888314, -1.06187995057171, -0.99762866540731943, -0.92567077187418989, -0.98375393225610963, -1.050649675301401, -1.0373969778936429, -1.0707200611211298,
     -1.0609434044898913, -1.0201202730612955, -1.009562062013885, -0.98263930357953777, -0.87875159788870649, -0.90276825110251502, -0.86598619777413921, -0.879720908139077,
@@ -127245,15 +127367,23 @@ static const double expected_tool_scipy_46[1024] = {
     2.8266418507312352, 2.8043963857494374, 2.8439945946872625, 2.7754745351107912, 2.8695289590037194, 2.8450507063460204, 2.9031277423725887, 2.8047252129819968,
     2.9287960446751224, 3.009880187080074, 3.0781361147389381, 2.9987077995074563, 2.9993531227952177, 2.9326125618493091, 2.9584830245204037, 2.9606538827132409};
 
-static const double expected_tool_scipy_47[1] = {0.21772595725087859};
-static const double arguments_tool_scipy_48[] = {0.26870547098657493};
-static const double expected_tool_scipy_48[1] = {1.2248097430044593};
-static const double arguments_tool_scipy_49[] = {0.26870547098657493};
-static const double expected_tool_scipy_49[1] = {0.36947608205395399};
-static const double arguments_tool_scipy_50[] = {0.12016756387105307};
-static const double expected_tool_scipy_50[1] = {0.10111227450171995};
-static const double arguments_tool_scipy_51[] = {0.10000000000000001};
-static const double expected_tool_scipy_51[1024] = {
+static const double expected_tool_scipy_75[1] = {0.21772595725087859};
+static const double arguments_tool_scipy_76[] = {3.0};
+static const double expected_tool_scipy_76[1] = {0.12653860024879321};
+static const double arguments_tool_scipy_77[] = {0.5};
+static const double expected_tool_scipy_77[1] = {0.0001336123135627458};
+static const double arguments_tool_scipy_78[] = {0.0};
+static const double expected_tool_scipy_78[1] = {2.1284488838865615e-05};
+static const double arguments_tool_scipy_79[] = {-1.0};
+static const double expected_tool_scipy_79[1] = {3.9667224974579003e-06};
+static const double arguments_tool_scipy_80[] = {0.26870547098657493};
+static const double expected_tool_scipy_80[1] = {1.2248097430044593};
+static const double arguments_tool_scipy_81[] = {0.26870547098657493};
+static const double expected_tool_scipy_81[1] = {0.36947608205395399};
+static const double arguments_tool_scipy_82[] = {0.12016756387105307};
+static const double expected_tool_scipy_82[1] = {0.10111227450171995};
+static const double arguments_tool_scipy_83[] = {0.10000000000000001};
+static const double expected_tool_scipy_83[1024] = {
     0.0, 0.001031402971009826, 0.0030121126607167785, 0.0057025505702302266, 0.0092153170570037288, 0.013248884318668958, 0.017930233536046499, 0.023235702044841693,
     0.028789244406695988, 0.034791071417706286, 0.041593254654629007, 0.048893378714443575, 0.056169370919583655, 0.06394691684750993, 0.071814830064156746, 0.079638824873753261,
     0.08763536499712006, 0.096097573207887921, 0.10493228362380935, 0.11336732840150522, 0.12205633807419292, 0.13123629291709463, 0.13998094688751739, 0.14968176180772286,
@@ -127383,8 +127513,8 @@ static const double expected_tool_scipy_51[1024] = {
     0.011148491965398863, 0.011056554709537786, 0.01100079878722603, 0.010939094532881314, 0.010884847011355215, 0.010816429171310539, 0.010740550876872161, 0.010712346536594712,
     0.010645349306019564, 0.01059045334622708, 0.010549143238715109, 0.010495201005350459, 0.010458498761526894, 0.010408704590041139, 0.010352858809462302, 0.010299497658897228};
 
-static const double arguments_tool_scipy_52[] = {0.5};
-static const double expected_tool_scipy_52[1024] = {
+static const double arguments_tool_scipy_84[] = {0.5};
+static const double expected_tool_scipy_84[1024] = {
     0.0, 0.0051570148550491293, 0.012997757361564241, 0.021457124558707748, 0.031143669998336496, 0.04034732983599626, 0.050204853164220312, 0.060594885894109371,
     0.069683005778747004, 0.079245260147773, 0.091029081967353209, 0.10281178861006397, 0.11223254468795416, 0.1230886874434003, 0.13285736822868921, 0.14145607319440556,
     0.15053014965091338, 0.16139379837785606, 0.17291923787247918, 0.18110098463662361, 0.19067920488250287, 0.20226754569285638, 0.21047518915708935, 0.22373214262333077,
@@ -127514,15 +127644,23 @@ static const double expected_tool_scipy_52[1024] = {
     0.01066820232586637, 0.010448660866327229, 0.010473828176373727, 0.010428792210076289, 0.010412705763848312, 0.010306687187378387, 0.010182166707152576, 0.010320337090625121,
     0.010181355660734177, 0.010138872684414445, 0.010158112477760911, 0.010083916691414757, 0.010106047629264781, 0.010033302337967058, 0.0099417745611099159, 0.009880510932460734};
 
-static const double expected_tool_scipy_53[1] = {0.17492318040491275};
-static const double expected_tool_scipy_54[1] = {0.034796869495266169};
-static const ptrdiff_t arguments_tool_scipy_55[] = {32};
-static const double expected_tool_scipy_55[16] = {
+static const double expected_tool_scipy_85[1] = {0.17492318040491275};
+static const double arguments_tool_scipy_86[] = {3.0};
+static const double expected_tool_scipy_86[1] = {0.0075230486541241603};
+static const double arguments_tool_scipy_87[] = {0.5};
+static const double expected_tool_scipy_87[1] = {2.2830092717370329e-06};
+static const double arguments_tool_scipy_88[] = {0.0};
+static const double expected_tool_scipy_88[1] = {4.6644389740032978e-08};
+static const double arguments_tool_scipy_89[] = {-1.0};
+static const double expected_tool_scipy_89[1] = {1.1172622573935379e-08};
+static const double expected_tool_scipy_90[1] = {0.034796869495266169};
+static const ptrdiff_t arguments_tool_scipy_91[] = {32};
+static const double expected_tool_scipy_91[16] = {
     0.014381027223885408, 0.011204872936422418, 0.065710433825553402, 0.035709714748336299, 0.021007310107375044, 0.025983006319392529, 0.0030681068647155458, 0.016598398352137222,
     0.11556134802728232, 0.034978754214299454, 0.083032729671350572, 0.016066579428740641, 0.015482846990541305, 0.012701823025272252, 0.0023660940832293969, 0.0012454051285824847};
 
-static const ptrdiff_t arguments_tool_scipy_56[] = {128};
-static const double expected_tool_scipy_56[64] = {
+static const ptrdiff_t arguments_tool_scipy_92[] = {128};
+static const double expected_tool_scipy_92[64] = {
     0.1291560686600681, 0.043329082723038252, 0.11817475076027043, 0.23283987555448776, 0.064098289148752555, 0.014699764488302744, 0.063402210514566432, 0.096647005187305471,
     0.018073479991905537, 0.10228311252683948, 0.033471794903988238, 0.2819273549158493, 0.021388722477861052, 0.072018560748393412, 0.08459251311305753, 0.023533371079861868,
     0.082534739441003813, 0.16955565356947738, 0.095726629786964973, 0.067840274306673623, 0.051722740829030264, 0.48606528108063807, 0.12758748801921943, 0.11744178984689471,
@@ -127532,14 +127670,14 @@ static const double expected_tool_scipy_56[64] = {
     0.072804754860110538, 0.054948079765440326, 0.02581425669185413, 0.0027527712153353015, 0.16399582482351288, 0.12173144945902804, 0.0026696540449026268, 0.22141337690502549,
     0.1582024940926352, 0.23112963433042147, 0.37412786343839105, 0.031779614259116108, 0.081657290943477484, 0.29328811607519711, 0.043573292601630328, 0.14832687520481821};
 
-static const double expected_tool_scipy_57[1] = {0.0029540749091066282};
-static const ptrdiff_t arguments_tool_scipy_58[] = {32};
-static const double expected_tool_scipy_58[16] = {
+static const double expected_tool_scipy_93[1] = {0.0029540749091066282};
+static const ptrdiff_t arguments_tool_scipy_94[] = {32};
+static const double expected_tool_scipy_94[16] = {
     0.0096001358838211925, 0.020191525182491041, 0.0028639434993797154, 0.049231195866843089, 0.04447961395316901, 0.013735134261851155, 0.036275431054493511, 0.014410553730604323,
     0.0044464470871421633, 0.0062995343180849836, 0.00079329468538041957, 0.021826593490007682, 0.069303080943464074, 0.0096616427072686618, 0.0082011642124728036, 0.0022205143000095626};
 
-static const ptrdiff_t arguments_tool_scipy_59[] = {128};
-static const double expected_tool_scipy_59[64] = {
+static const ptrdiff_t arguments_tool_scipy_95[] = {128};
+static const double expected_tool_scipy_95[64] = {
     0.0094476747242724767, 0.013690447435661279, 0.83014550098599516, 0.029708841873045972, 0.025447979949146746, 0.041188195968972011, 0.27876536991753453, 0.068714331413125301,
     0.50780833768883082, 0.044256850514683095, 0.081409335437478803, 0.18603930341353431, 0.047550481566717019, 4.5443599402922396e-05, 0.055246672300553391, 0.061110229062736825,
     0.053063899157996149, 0.19288451202289195, 0.077068217359624755, 0.069273256543458769, 0.30768085669172246, 0.21184859945592877, 0.041922574655393917, 0.23939647306047546,
@@ -127549,14 +127687,14 @@ static const double expected_tool_scipy_59[64] = {
     0.14526297857122336, 0.12014413130259566, 0.095101201138073632, 0.19463612195939281, 0.16453610999491464, 0.42861847463665737, 0.12262039059165587, 0.090988795695932739,
     0.034365497345039603, 0.23057178469278228, 0.14040709348049629, 0.0079885019570643586, 0.010855248809706253, 0.16512444906410148, 0.057650212947188563, 0.03912013703435524};
 
-static const double expected_tool_scipy_60[1] = {0.52260699339653005};
-static const ptrdiff_t arguments_tool_scipy_61[] = {32};
-static const double expected_tool_scipy_61[16] = {
+static const double expected_tool_scipy_96[1] = {0.52260699339653005};
+static const ptrdiff_t arguments_tool_scipy_97[] = {32};
+static const double expected_tool_scipy_97[16] = {
     0.17255267428411414, 0.10854822018796444, 0.24998149682404863, 0.94023311910464225, 0.99289260118868128, 0.40161507166011867, 0.98622354077840524, 0.99648730057996948,
     0.90555665001219232, 0.45371293768148752, 0.15216476296848916, 0.062244648383163965, 0.037579332203829738, 0.024326011213590359, 0.0081607004541858989, 0.026277595435730154};
 
-static const ptrdiff_t arguments_tool_scipy_62[] = {128};
-static const double expected_tool_scipy_62[64] = {
+static const ptrdiff_t arguments_tool_scipy_98[] = {128};
+static const double expected_tool_scipy_98[64] = {
     0.98869842107066197, 0.990513856984374, 0.9999932284777141, 0.9999536345715867, 0.97731781811711116, 0.97405784733514023, 0.99895304868416757, 0.99872641763584191,
     0.79317860608150415, 0.31429531245104181, 0.065653373027937625, 0.44113040971184581, 0.96707045351446197, 0.99997077272133195, 0.99999710633388439, 0.99999507913075447,
     0.99835102569794476, 0.97911816292130061, 0.90888990266610503, 0.75686083958555284, 0.50155177042278509, 0.19047562849398908, 0.65373284919789065, 0.98280200790955163,
@@ -127566,14 +127704,14 @@ static const double expected_tool_scipy_62[64] = {
     0.51993541055951342, 0.52659574154628264, 0.53294015982471499, 0.53908866980871784, 0.54518359889016177, 0.55140534215852843, 0.55799738229763862, 0.5653078438894078,
     0.57386135739419264, 0.58448793075434124, 0.59856097318134638, 0.61844080907893662, 0.64825575112320732, 0.69487715671634553, 0.76652390977294182, 0.85652922627378791};
 
-static const double expected_tool_scipy_63[1] = {-0.52850616389876492};
-static const ptrdiff_t arguments_tool_scipy_64[] = {32};
-static const double expected_tool_scipy_64[16] = {
+static const double expected_tool_scipy_99[1] = {-0.52850616389876492};
+static const ptrdiff_t arguments_tool_scipy_100[] = {32};
+static const double expected_tool_scipy_100[16] = {
     0.00014605621146730405, 0.0051834213501740622, 0.0081637991062068864, 0.090803124076665936, 0.14717737017520438, 0.037317821529881473, 0.016966215360039973, 0.036055640910502396,
     0.0061036188260452477, 0.039909181421418229, 0.0096985059689618253, 0.042790172204651027, 0.0034328344896022143, 0.0080838628353290219, 0.013451118464052185, 0.077388441479689207};
 
-static const ptrdiff_t arguments_tool_scipy_65[] = {128};
-static const double expected_tool_scipy_65[64] = {
+static const ptrdiff_t arguments_tool_scipy_101[] = {128};
+static const double expected_tool_scipy_101[64] = {
     0.035872344240597549, 0.19581955437612872, 0.027683711581444437, 0.0029027921293986888, 0.0007451384682489869, 2.9427779183609593e-05, 0.042809411030607945, 0.41827270685638512,
     0.82352530882351527, 0.17120276618047586, 0.23338349193171462, 0.38442102075802931, 0.29677627373885218, 0.037156690079721374, 0.1293258830361686, 0.091069236131996051,
     0.41524703859613527, 0.059046286949485105, 0.0016950753925180505, 0.097264926759277198, 0.20155326679339639, 0.033902178982283135, 0.031766348839284975, 0.074927910566269892,
@@ -127583,14 +127721,14 @@ static const double expected_tool_scipy_65[64] = {
     0.064560603807565703, 0.042191491002943324, 0.26903267763710492, 0.33296200054182995, 0.018168784732050407, 0.029148949196821549, 0.070724974343585822, 0.020113283283929338,
     0.17263018474759104, 0.030124530392823558, 0.022863012402848968, 0.076052931777810473, 0.25192506093699329, 0.15252045543764445, 0.21806461485043249, 0.034751660544950116};
 
-static const double expected_tool_scipy_66[1] = {-0.026254493905129673};
-static const ptrdiff_t arguments_tool_scipy_67[] = {32};
-static const double expected_tool_scipy_67[16] = {
+static const double expected_tool_scipy_102[1] = {-0.026254493905129673};
+static const ptrdiff_t arguments_tool_scipy_103[] = {32};
+static const double expected_tool_scipy_103[16] = {
     0.047772217216669195, 0.074438614309642867, 0.034146307685692635, 0.036596131388076658, 0.019216734937207706, 0.00083756206652435702, 0.021308370325118557, 0.0071207805745308233,
     0.039916321927521349, 0.024398604989167953, 0.018858049859699296, 0.11733000553665883, 0.12496357826794091, 0.080551566424514442, 0.014112017069131804, 0.009587728288367724};
 
-static const ptrdiff_t arguments_tool_scipy_68[] = {128};
-static const double expected_tool_scipy_68[64] = {
+static const ptrdiff_t arguments_tool_scipy_104[] = {128};
+static const double expected_tool_scipy_104[64] = {
     2.4399451068463022e-05, 0.047577194499319561, 0.046819565641517236, 0.13709471111050267, 0.18372423224084941, 0.42822484868056526, 0.22611846951567752, 0.037783516279571445,
     0.41762542738935543, 0.50688077405016996, 0.27567306786709117, 0.1329843782277069, 0.26624212883307868, 0.10443826065260453, 0.15451403332790312, 0.084103696122628413,
     0.16989332028796666, 0.019213016290477985, 0.029725412407283314, 0.15186764029709096, 0.16522442763296269, 0.027751943888909118, 0.050376595436705411, 0.15617920137926714,
@@ -127600,14 +127738,14 @@ static const double expected_tool_scipy_68[64] = {
     0.19843524242113691, 0.0029644628253072407, 0.24915966991173802, 0.20863529167205061, 0.072362797245404051, 0.060600006247586075, 0.037678727304901662, 0.14906310812832307,
     0.15234666533697316, 0.0012482864404308877, 0.046824298504787983, 0.043234415996458823, 0.033566652733956204, 0.093788287296474079, 0.028591105741323154, 0.12717274301737944};
 
-static const double expected_tool_scipy_69[1] = {0.97206645187972396};
-static const ptrdiff_t arguments_tool_scipy_70[] = {32};
-static const double expected_tool_scipy_70[16] = {
+static const double expected_tool_scipy_105[1] = {0.97206645187972396};
+static const ptrdiff_t arguments_tool_scipy_106[] = {32};
+static const double expected_tool_scipy_106[16] = {
     0.0026260254810056226, 0.22171919775759338, 0.017419065875178854, 0.0049653682813500487, 0.023565982637554213, 0.032429286780105253, 0.062560561225233013, 0.022221859745737035,
     0.038158517027017662, 0.0086584302341831398, 0.014722207086219956, 0.024680135540871857, 0.0037239188149841185, 0.00054683214931289053, 0.0074612854790642932, 0.0016787191853170006};
 
-static const ptrdiff_t arguments_tool_scipy_71[] = {128};
-static const double expected_tool_scipy_71[64] = {
+static const ptrdiff_t arguments_tool_scipy_107[] = {128};
+static const double expected_tool_scipy_107[64] = {
     0.069383834880084871, 0.94444811286350638, 0.4794367154957655, 0.54944837964391224, 0.3323335763469239, 0.18565531071331393, 0.040928063004322966, 0.054402478623166522,
     0.10374546883876805, 0.047169859853458965, 0.00092903647377426716, 0.089519091975964665, 0.13771749415743184, 0.13780916279098546, 0.088609459271653465, 0.10560785065652183,
     0.12067728211283875, 0.15460666526611849, 0.12618231756028234, 0.094359853539200511, 0.25888854978056269, 0.07973235198430613, 0.12964702021525604, 0.14351789155246195,
@@ -127617,13 +127755,13 @@ static const double expected_tool_scipy_71[64] = {
     0.099378839535609692, 0.12325633477723556, 0.45037751597649894, 0.033862737787051962, 0.6300566355920949, 0.32861962578042592, 0.051137519244519668, 0.011762161920841105,
     0.1980881818978793, 0.28718953447386525, 0.030298867516104753, 0.011374519634333363, 0.15531030949427524, 0.089874392204972106, 0.53558816310425983, 0.42758575719438019};
 
-static const ptrdiff_t arguments_tool_scipy_72[] = {32};
-static const double expected_tool_scipy_72[16] = {
+static const ptrdiff_t arguments_tool_scipy_108[] = {32};
+static const double expected_tool_scipy_108[16] = {
     0.0030019524185565059, 0.036879584930603393, 0.037872075563173672, 0.10596716357457057, 0.12830161773092827, 0.030242100716454664, 0.050313879849432572, 0.020225731258235867,
     0.013432706617599264, 0.035656046218175572, 0.020036681599845986, 0.010697741137825862, 0.042719931055487485, 0.014851808846495732, 0.023242514902916237, 0.027210285849838829};
 
-static const ptrdiff_t arguments_tool_scipy_73[] = {128};
-static const double expected_tool_scipy_73[64] = {
+static const ptrdiff_t arguments_tool_scipy_109[] = {128};
+static const double expected_tool_scipy_109[64] = {
     0.24303303766130541, 0.14637487653099371, 0.08651864749439267, 0.045482854469701406, 0.14900289578602169, 0.6359201828514035, 0.021049867761364974, 0.17851893793990264,
     0.025594669398969153, 0.014993429135049623, 0.16983216645626206, 0.24865135583450654, 0.54162483614061097, 0.50164189159597539, 0.074355542062063795, 0.079399944036663853,
     0.21049450667657141, 0.042205546410858726, 0.11040611805678767, 0.31535307294386578, 0.032025163441065617, 0.16694209676423885, 0.0028042381171916307, 0.24478371168242979,
@@ -127633,15 +127771,15 @@ static const double expected_tool_scipy_73[64] = {
     0.04950473502898417, 0.07283094040788278, 0.04601087522190505, 0.020326593982288366, 0.027642125884439799, 0.021466413503095222, 0.0094055091373916704, 0.030044177828400114,
     0.036836441795389967, 0.016787318191052669, 0.13809023532235615, 0.21693484174768488, 0.2987856473142963, 0.0036045175476104715, 0.037447557730234012, 0.02762691244496426};
 
-static const double arguments_tool_scipy_74[] = {32, 1.0};
-static const double expected_tool_scipy_74[32] = {
+static const double arguments_tool_scipy_110[] = {32, 1.0};
+static const double expected_tool_scipy_110[32] = {
     0.4095173392298927, 0.9185292402204015, 1.1208189151577785, 0.95526368220127034, 0.88720033981832935, 1.0142792131226359, 0.95861702993682207, 0.90102207577669513,
     0.92178028079031471, 0.9780980490068788, 1.3264594599954371, 1.1178933705888285, 0.98707817843581158, 1.1891062765903349, 0.97096599055707256, 0.92850977243680455,
     0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875,
     0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875};
 
-static const double arguments_tool_scipy_75[] = {128, 1.0};
-static const double expected_tool_scipy_75[128] = {
+static const double arguments_tool_scipy_111[] = {128, 1.0};
+static const double expected_tool_scipy_111[128] = {
     0.19194896198056088, 1.4700305265727696, 1.0245545554754412, 1.3153245356046843, 0.97842801446063987, 1.2673615100538067, 1.0594917236143981, 0.90540288567314831,
     1.5089208018026523, 1.4696367544626558, 0.71582741415383522, 0.70710122463039526, 1.3051832387605482, 1.2374821329524128, 0.71190694340408878, 0.83867554938032107,
     0.96578970819656562, 1.1012588755545327, 0.98708827685962031, 0.70705107655454424, 0.76086319364375543, 1.0634526466024745, 1.1424014109261975, 1.2290549834816058,
@@ -127659,15 +127797,15 @@ static const double expected_tool_scipy_75[128] = {
     0.375, 0.3828125, 0.390625, 0.3984375, 0.40625, 0.4140625, 0.421875, 0.4296875,
     0.4375, 0.4453125, 0.453125, 0.4609375, 0.46875, 0.4765625, 0.484375, 0.4921875};
 
-static const double arguments_tool_scipy_76[] = {32, 1.0};
-static const double expected_tool_scipy_76[32] = {
+static const double arguments_tool_scipy_112[] = {32, 1.0};
+static const double expected_tool_scipy_112[32] = {
     6.1536792922998576, 18.290151681373537, 8.8518066326997555, 3.5657753914122385, 1.5918029950994559, 1.0534339528537602, 1.0067126938091706, 0.87077637567915445,
     0.72668924075515129, 0.55218587278469267, 0.37767427432225803, 0.26971288774464869, 0.27800018230274154, 0.318325767307086, 0.29606024334820119, 0.24238528604354029,
     0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875,
     0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875};
 
-static const double arguments_tool_scipy_77[] = {128, 1.0};
-static const double expected_tool_scipy_77[128] = {
+static const double arguments_tool_scipy_113[] = {128, 1.0};
+static const double expected_tool_scipy_113[128] = {
     26.092786824828575, 52.968272209681565, 48.723548977532303, 27.368730244065215, 23.86910048110369, 16.954571258296316, 12.764777496131888, 6.1062249890992941,
     4.7326134681122349, 5.5583030652394152, 4.9241750729396268, 4.8234191678407674, 3.9410396238726708, 2.6265067662522243, 2.659532329030418, 1.6174544496866297,
     1.1913193539455904, 1.0200604381801956, 1.4517299376208908, 1.2431878894820187, 1.0914106467883484, 1.0415296951734607, 0.91681302102078976, 0.7206744207551119,
@@ -127685,15 +127823,15 @@ static const double expected_tool_scipy_77[128] = {
     0.375, 0.3828125, 0.390625, 0.3984375, 0.40625, 0.4140625, 0.421875, 0.4296875,
     0.4375, 0.4453125, 0.453125, 0.4609375, 0.46875, 0.4765625, 0.484375, 0.4921875};
 
-static const double arguments_tool_scipy_78[] = {32, 1.0};
-static const double expected_tool_scipy_78[32] = {
+static const double arguments_tool_scipy_114[] = {32, 1.0};
+static const double expected_tool_scipy_114[32] = {
     1.4103997026467814, 3.7497873510292106, 1.2234353832905269, 0.26402220480624039, 0.25157472607722919, 0.016959377806252805, 0.049012597480324778, 0.025764016701377748,
     0.00024349873754682283, 1.2859479241687157e-05, 2.8820339518540596e-06, 1.0650058952206551e-06, 4.6886159121384403e-07, 2.1559356928719022e-07, 9.6137885102452543e-08, 4.1282209465852314e-08,
     0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875,
     0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875};
 
-static const double arguments_tool_scipy_79[] = {128, 1.0};
-static const double expected_tool_scipy_79[128] = {
+static const double arguments_tool_scipy_115[] = {128, 1.0};
+static const double expected_tool_scipy_115[128] = {
     1.044178383283259, 0.29309157262311847, 15.36196229610216, 15.379868427457357, 0.6135959116185723, 1.908612157617873, 5.2200902555854283, 0.88802347870554199,
     0.0015343457650707946, 0.0001415580356031387, 3.5809727986242545e-05, 3.5742732598349895e-05, 0.00035426784077883741, 0.22145701949133781, 1.3068898282686057, 0.47032498843157167,
     0.00089293205129372592, 4.6263027266924227e-05, 7.1191512790830087e-06, 1.8435868213587396e-06, 6.8246534184743982e-07, 4.0852124433274199e-07, 8.6706483696872549e-07, 1.0755206302639779e-05,
@@ -127711,15 +127849,15 @@ static const double expected_tool_scipy_79[128] = {
     0.375, 0.3828125, 0.390625, 0.3984375, 0.40625, 0.4140625, 0.421875, 0.4296875,
     0.4375, 0.4453125, 0.453125, 0.4609375, 0.46875, 0.4765625, 0.484375, 0.4921875};
 
-static const double arguments_tool_scipy_80[] = {32, 1.0};
-static const double expected_tool_scipy_80[32] = {
+static const double arguments_tool_scipy_116[] = {32, 1.0};
+static const double expected_tool_scipy_116[32] = {
     0.39422708842044302, 1.2626179509181799, 0.28167600234820034, 0.0058719328932206631, 0.00035248062181480409, 0.00015065906312598787, 0.00010663668380333575, 7.7314172564579649e-05,
     9.8133392235149285e-05, 0.00011583273749837485, 0.00011304433127627067, 0.00010542185649772303, 9.2888746215479215e-05, 0.00010188651948916382, 9.716025348871404e-05, 7.9870516706543633e-05,
     0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875,
     0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875};
 
-static const double arguments_tool_scipy_81[] = {128, 1.0};
-static const double expected_tool_scipy_81[128] = {
+static const double arguments_tool_scipy_117[] = {128, 1.0};
+static const double expected_tool_scipy_117[128] = {
     3.160009292448978, 18.153971628708316, 8.8890844388192853, 3.0016338298503991, 1.6005389999957089, 1.0055604649524166, 0.56233180773070457, 0.15047594869147371,
     0.0033138397904608767, 0.00025032555273849438, 0.00015576557065402087, 0.0001060200171168541, 9.4268946633916599e-05, 5.8461082563329479e-05, 8.5058243639076319e-05, 9.0007287428434454e-05,
     9.1845586603627908e-05, 8.1180679240118786e-05, 9.9510465298235855e-05, 0.00010492384426989896, 0.00010471215394105918, 0.00012287820730587381, 9.9020044314117125e-05, 6.8837722402334206e-05,
@@ -127737,15 +127875,15 @@ static const double expected_tool_scipy_81[128] = {
     0.375, 0.3828125, 0.390625, 0.3984375, 0.40625, 0.4140625, 0.421875, 0.4296875,
     0.4375, 0.4453125, 0.453125, 0.4609375, 0.46875, 0.4765625, 0.484375, 0.4921875};
 
-static const double arguments_tool_scipy_82[] = {32, 1.0};
-static const double expected_tool_scipy_82[32] = {
+static const double arguments_tool_scipy_118[] = {32, 1.0};
+static const double expected_tool_scipy_118[32] = {
     0.0011094803631900502, 0.037076440823306939, 0.018311558123423739, 0.0064638451642201489, 0.005230607748944109, 0.0042085620679515011, 0.0035621501211359186, 0.0027894376393834065,
     0.0026205796690171577, 0.0026142868685403316, 0.0027466051029616974, 0.0034987158106857615, 0.0036302872349100032, 0.0033936008975786187, 0.0029068061772848275, 0.0032278284761018605,
     0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875,
     0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875};
 
-static const double arguments_tool_scipy_83[] = {128, 1.0};
-static const double expected_tool_scipy_83[128] = {
+static const double arguments_tool_scipy_119[] = {128, 1.0};
+static const double expected_tool_scipy_119[128] = {
     0.13627185426927133, 0.46216769866597585, 0.16846472592923101, 0.058693758561929502, 0.024697992171645998, 0.022540687293373132, 0.018627597560257347, 0.013204024611864556,
     0.01021120611925919, 0.0073130686979428266, 0.0056638336252567119, 0.0050277794695238794, 0.007710891919740461, 0.005528110272653315, 0.0038610851308357517, 0.005870786582300779,
     0.0041814514845157002, 0.0030966449888123995, 0.0033587486384918414, 0.0033483588755325155, 0.0045301212977832961, 0.0052287039986263781, 0.0032486169494653694, 0.0025795408124312746,
@@ -127763,15 +127901,15 @@ static const double expected_tool_scipy_83[128] = {
     0.375, 0.3828125, 0.390625, 0.3984375, 0.40625, 0.4140625, 0.421875, 0.4296875,
     0.4375, 0.4453125, 0.453125, 0.4609375, 0.46875, 0.4765625, 0.484375, 0.4921875};
 
-static const double arguments_tool_scipy_84[] = {32, 1.0};
-static const double expected_tool_scipy_84[32] = {
+static const double arguments_tool_scipy_120[] = {32, 1.0};
+static const double expected_tool_scipy_120[32] = {
     0.00035067163523899475, 0.00085115306632507109, 0.001088135587924882, 0.0010937242037923317, 0.0010269516603228714, 0.0010507845211643145, 0.0010617003200142821, 0.0010741400982177008,
     0.001050820053613475, 0.0011315533164046301, 0.0011283705617036815, 0.0011904189739416198, 0.0011202840463553783, 0.0010671059068398079, 0.0010951391796111957, 0.00098669067091969906,
     0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875,
     0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875};
 
-static const double arguments_tool_scipy_85[] = {128, 1.0};
-static const double expected_tool_scipy_85[128] = {
+static const double arguments_tool_scipy_121[] = {128, 1.0};
+static const double expected_tool_scipy_121[128] = {
     0.00029212561598546588, 0.00090675874541248827, 0.00089540915924853602, 0.00086400919538159502, 0.00098886739356031893, 0.00088773495189544403, 0.00087256452889226228, 0.001070236872853667,
     0.001143371627623406, 0.00098827068466496282, 0.00096022653160564428, 0.00091812915046972582, 0.00095061253803138018, 0.0011865935921901809, 0.0012798706980465227, 0.00079359482474023325,
     0.00084613306682355916, 0.00087309326679561948, 0.0009548129986153294, 0.0010053574627179047, 0.0010562206464004163, 0.00092484914973285626, 0.0010039055467124015, 0.0010171837937306353,
@@ -127789,15 +127927,15 @@ static const double expected_tool_scipy_85[128] = {
     0.375, 0.3828125, 0.390625, 0.3984375, 0.40625, 0.4140625, 0.421875, 0.4296875,
     0.4375, 0.4453125, 0.453125, 0.4609375, 0.46875, 0.4765625, 0.484375, 0.4921875};
 
-static const double arguments_tool_scipy_86[] = {32, 1.0};
-static const double expected_tool_scipy_86[32] = {
+static const double arguments_tool_scipy_122[] = {32, 1.0};
+static const double expected_tool_scipy_122[32] = {
     0.35586238922609481, 0.95110342294512207, 1.0462767697989899, 0.89267753531125038, 1.1046218008633997, 1.1193294672905452, 1.1978018873493557, 1.2479766978174811,
     0.97607220107325299, 1.0689102676902371, 1.1395869057489074, 0.99679995006912403, 1.0381671602697884, 0.99153981837840532, 0.96026513251306989, 0.96228937255286839,
     0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875,
     0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875};
 
-static const double arguments_tool_scipy_87[] = {128, 1.0};
-static const double expected_tool_scipy_87[128] = {
+static const double arguments_tool_scipy_123[] = {128, 1.0};
+static const double expected_tool_scipy_123[128] = {
     0.26879415981912402, 1.0094011511199297, 1.2238419462528711, 1.5181363209747034, 1.3366482670163338, 0.84290604618217246, 1.1989195262632955, 1.3364941912930186,
     1.0180481779869825, 0.72328065839505018, 0.70701635130223461, 0.88855120307133206, 1.1664902070127214, 1.1448192607700081, 0.74024895501661914, 0.74255731297396299,
     1.1813166765880538, 1.1332072447159838, 1.0746088828760443, 1.9506216002412626, 1.3094930818689394, 0.77697890341968645, 0.65928755553368612, 1.1771802405019167,
@@ -127815,15 +127953,15 @@ static const double expected_tool_scipy_87[128] = {
     0.375, 0.3828125, 0.390625, 0.3984375, 0.40625, 0.4140625, 0.421875, 0.4296875,
     0.4375, 0.4453125, 0.453125, 0.4609375, 0.46875, 0.4765625, 0.484375, 0.4921875};
 
-static const double arguments_tool_scipy_88[] = {32, 1.0};
-static const double expected_tool_scipy_88[32] = {
+static const double arguments_tool_scipy_124[] = {32, 1.0};
+static const double expected_tool_scipy_124[32] = {
     0.0026175101322231495, 0.013515265539628601, 0.0084272624157487996, 0.0080846262460115212, 0.0098498253281857004, 0.0089571089419301902, 0.010027793115918296, 0.0088660723171819968,
     0.013502521371765558, 0.010482412347710008, 0.0084831951000181299, 0.008559426369981641, 0.0084804919074033345, 0.010748823625286523, 0.012621438826614394, 0.010167386732438404,
     0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875,
     0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875};
 
-static const double arguments_tool_scipy_89[] = {128, 1.0};
-static const double expected_tool_scipy_89[128] = {
+static const double arguments_tool_scipy_125[] = {128, 1.0};
+static const double expected_tool_scipy_125[128] = {
     0.003769520677464373, 0.31786263650624147, 0.029274178656025305, 0.011341299348861576, 0.0095847569169651928, 0.0067498164870809559, 0.010133706765227509, 0.0063331886998219842,
     0.0051261159762566568, 0.0054127025888877677, 0.0058239969509921398, 0.0076819760590119022, 0.0067499854224427986, 0.0078323228329513928, 0.011014308899707852, 0.011249608874932872,
     0.011279040753219524, 0.013005471555998358, 0.012284728851956745, 0.0079815527985459909, 0.0069509949516416555, 0.0054523996387264989, 0.0082420750340264984, 0.0085577719583479379,
@@ -127841,15 +127979,15 @@ static const double expected_tool_scipy_89[128] = {
     0.375, 0.3828125, 0.390625, 0.3984375, 0.40625, 0.4140625, 0.421875, 0.4296875,
     0.4375, 0.4453125, 0.453125, 0.4609375, 0.46875, 0.4765625, 0.484375, 0.4921875};
 
-static const double arguments_tool_scipy_90[] = {32, 1.0};
-static const double expected_tool_scipy_90[32] = {
+static const double arguments_tool_scipy_126[] = {32, 1.0};
+static const double expected_tool_scipy_126[32] = {
     0.00033690095489884571, 0.003804561609912513, 0.00035643192720934223, 7.5706054489451793e-05, 3.8640122295185171e-05, 6.5866707094590571e-05, 4.9806594802063326e-05, 6.0217434510333316e-05,
     4.5198546066422952e-05, 4.5323544910895018e-05, 5.4591749324467926e-05, 6.4824700423018645e-05, 7.453554776424476e-05, 3.5749332001264743e-05, 3.0862830507376395e-05, 3.8203447601479508e-05,
     0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875,
     0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875};
 
-static const double arguments_tool_scipy_91[] = {128, 1.0};
-static const double expected_tool_scipy_91[128] = {
+static const double arguments_tool_scipy_127[] = {128, 1.0};
+static const double expected_tool_scipy_127[128] = {
     0.025637734590815284, 0.1841318348585505, 0.014497007916336133, 0.0015941372700825043, 0.00040782246764410059, 0.00015281847338134699, 0.00013434496564091605, 0.0002037871045312624,
     7.9924638155390702e-05, 4.1000091659251377e-05, 3.1686840939406592e-05, 7.3245875989618538e-05, 0.00012779313230930001, 8.9247285341445941e-05, 3.4775881246505766e-05, 2.7206710444592932e-05,
     3.2556522287122728e-05, 6.2863840022234143e-05, 5.9938268982666477e-05, 8.0319922609404756e-05, 9.8957677766677561e-05, 5.5596618268236528e-05, 3.6147311881860539e-05, 7.4765686701686596e-05,
@@ -127867,8 +128005,8 @@ static const double expected_tool_scipy_91[128] = {
     0.375, 0.3828125, 0.390625, 0.3984375, 0.40625, 0.4140625, 0.421875, 0.4296875,
     0.4375, 0.4453125, 0.453125, 0.4609375, 0.46875, 0.4765625, 0.484375, 0.4921875};
 
-static const double parameters_tool_scipy_92[] = {1024, 0};
-static const double expected_tool_scipy_92[1024] = {
+static const double parameters_tool_scipy_128[] = {1024, 0};
+static const double expected_tool_scipy_128[1024] = {
     0.043936933623407434, 0.04447602986396193, 0.045020667304339124, 0.04557088767103884, 0.046126732799267982, 0.046688244630255123, 0.047255465208519594, 0.047828436679094886,
     0.048407201284706228, 0.048991801362902238, 0.049582279343140391, 0.050178677743826297, 0.050781039169306541, 0.051389406306815037, 0.052003821923372759, 0.052624328862640672,
     0.053250970041725881, 0.05388378844794077, 0.05452282713551513, 0.055168129222261095, 0.055819737886190948, 0.056477696362087534, 0.057142047938027435, 0.057812835951856607,
@@ -127998,8 +128136,8 @@ static const double expected_tool_scipy_92[1024] = {
     0.053250970041725881, 0.052624328862640672, 0.052003821923372759, 0.051389406306815037, 0.050781039169306541, 0.050178677743826297, 0.049582279343140391, 0.048991801362902238,
     0.048407201284706228, 0.047828436679094886, 0.047255465208519594, 0.046688244630255123, 0.046126732799267982, 0.04557088767103884, 0.045020667304339124, 0.04447602986396193};
 
-static const double parameters_tool_scipy_93[] = {1024, 1};
-static const double expected_tool_scipy_93[1024] = {
+static const double parameters_tool_scipy_129[] = {1024, 1};
+static const double expected_tool_scipy_129[1024] = {
     0.080000000000000071, 0.080008659370003565, 0.080034637153993615, 0.080077932373921301, 0.080138543399746132, 0.080216467949497217, 0.080311703089359254, 0.08042424523378322,
     0.08055409014562076, 0.08070123293628445, 0.080865668065931429, 0.081047389343671894, 0.081246389927802587, 0.081462662326063862, 0.081696198395922182, 0.081946989344876542,
     0.082215025730789537, 0.082500297462242578, 0.082802793798916308, 0.083122503351994614, 0.083459414084593508, 0.083813513312214316, 0.084184787703221242, 0.084573223279343468,
@@ -128129,8 +128267,8 @@ static const double expected_tool_scipy_93[1024] = {
     0.082215025730789482, 0.081946989344876542, 0.081696198395922182, 0.081462662326063862, 0.081246389927802587, 0.081047389343671894, 0.080865668065931429, 0.08070123293628445,
     0.08055409014562076, 0.08042424523378322, 0.08031170308935931, 0.080216467949497217, 0.080138543399746132, 0.080077932373921301, 0.080034637153993615, 0.080008659370003565};
 
-static const double parameters_tool_scipy_94[] = {1024, 2};
-static const double expected_tool_scipy_94[1024] = {
+static const double parameters_tool_scipy_130[] = {1024, 2};
+static const double expected_tool_scipy_130[1024] = {
     0.0, 9.4123586994454556e-06, 3.7649080427748505e-05, 8.4709102088298405e-05, 0.00015059065189787502, 0.00023529124945342872, 0.00033880770582522812, 0.00046113612367731927,
     0.0006022718974137975, 0.00076220971335261289, 0.00094094354992541041, 0.0011384666779041819, 0.0013547716606548965, 0.001589850354417166, 0.0018436939086109994, 0.0021162927661700914,
     0.0024076366639015911, 0.0027177146328722923, 0.0030465149988219697, 0.00339402538260275, 0.0037602327006450165, 0.0041451231654502374, 0.0045486822861099951, 0.0049708948688514942,
@@ -128260,8 +128398,8 @@ static const double expected_tool_scipy_94[1024] = {
     0.0024076366639015356, 0.0021162927661700914, 0.0018436939086109994, 0.001589850354417166, 0.0013547716606548965, 0.0011384666779041819, 0.00094094354992541041, 0.00076220971335261289,
     0.0006022718974137975, 0.00046113612367731927, 0.00033880770582528363, 0.00023529124945342872, 0.00015059065189787502, 8.4709102088298405e-05, 3.7649080427748505e-05, 9.4123586994454556e-06};
 
-static const double parameters_tool_scipy_95[] = {1024, 3};
-static const double expected_tool_scipy_95[1024] = {
+static const double parameters_tool_scipy_131[] = {1024, 3};
+static const double expected_tool_scipy_131[1024] = {
     0.0, 0.001953125, 0.00390625, 0.005859375, 0.0078125, 0.009765625, 0.01171875, 0.013671875,
     0.015625, 0.017578125, 0.01953125, 0.021484375, 0.0234375, 0.025390625, 0.02734375, 0.029296875,
     0.03125, 0.033203125, 0.03515625, 0.037109375, 0.0390625, 0.041015625, 0.04296875, 0.044921875,
@@ -128391,8 +128529,8 @@ static const double expected_tool_scipy_95[1024] = {
     0.03125, 0.029296875, 0.02734375, 0.025390625, 0.0234375, 0.021484375, 0.01953125, 0.017578125,
     0.015625, 0.013671875, 0.01171875, 0.009765625, 0.0078125, 0.005859375, 0.00390625, 0.001953125};
 
-static const double parameters_tool_scipy_96[] = {1023, 4};
-static const double expected_tool_scipy_96[1023] = {
+static const double parameters_tool_scipy_132[] = {1023, 4};
+static const double expected_tool_scipy_132[1023] = {
     0.0009765625, 0.0029296875, 0.0048828125, 0.0068359375, 0.0087890625, 0.0107421875, 0.0126953125, 0.0146484375,
     0.0166015625, 0.0185546875, 0.0205078125, 0.0224609375, 0.0244140625, 0.0263671875, 0.0283203125, 0.0302734375,
     0.0322265625, 0.0341796875, 0.0361328125, 0.0380859375, 0.0400390625, 0.0419921875, 0.0439453125, 0.0458984375,
@@ -128522,8 +128660,8 @@ static const double expected_tool_scipy_96[1023] = {
     0.0302734375, 0.0283203125, 0.0263671875, 0.0244140625, 0.0224609375, 0.0205078125, 0.0185546875, 0.0166015625,
     0.0146484375, 0.0126953125, 0.0107421875, 0.0087890625, 0.0068359375, 0.0048828125, 0.0029296875};
 
-static const double parameters_tool_scipy_97[] = {1024, 5};
-static const double expected_tool_scipy_97[1024] = {
+static const double parameters_tool_scipy_133[] = {1024, 5};
+static const double expected_tool_scipy_133[1024] = {
     0.0, 0.00047590339261160963, 0.00096611330112511551, 0.0014706289175870912, 0.0019894488954423362, 0.002522571349584557, 0.0030699938564271445, 0.0036317134539947671,
     0.0042077266420345039, 0.0047980293821479614, 0.0054026170979433186, 0.0060214846752071338, 0.0066546264620976903, 0.0073020362693570484, 0.0079637073705443595, 0.0086396325022892739,
     0.0093298038645652226, 0.010034213120982904, 0.010752851399104701, 0.011485709290778079, 0.012232776852490246, 0.012994043605742245, 0.013769498537443581, 0.014559130100327111,
@@ -128653,8 +128791,8 @@ static const double expected_tool_scipy_97[1024] = {
     0.0093298038645652226, 0.0086396325022892739, 0.0079637073705443595, 0.0073020362693570484, 0.0066546264620976903, 0.0060214846752071338, 0.0054026170979433186, 0.0047980293821479614,
     0.0042077266420345039, 0.0036317134539947671, 0.0030699938564271445, 0.002522571349584557, 0.0019894488954423362, 0.0014706289175870912, 0.00096611330112511551, 0.00047590339261160963};
 
-static const double parameters_tool_scipy_98[] = {1024, 6};
-static const double expected_tool_scipy_98[1024] = {
+static const double parameters_tool_scipy_134[] = {1024, 6};
+static const double expected_tool_scipy_134[1024] = {
     -1.3877787807814457e-17, 3.3885058309951477e-06, 1.3554576124077955e-05, 3.049986915623637e-05, 5.4227148311658535e-05, 8.4740281465350842e-05, 0.00012204424012042525, 0.0001661450982995416,
     0.00021705003118953348, 0.0002747673135410772, 0.00033930631782219667, 0.00041067751212657544, 0.00048889245783735602, 0.00057396380704581584, 0.00066590529972627988, 0.00076473176066738091,
     0.00087045909616000061, 0.00098310429044248804, 0.0011026854019042381, 0.0012292215590475469, 0.0013627329562085205, 0.0015032408490383842, 0.0016507675497451635, 0.0018053364220967372,
@@ -128784,8 +128922,8 @@ static const double expected_tool_scipy_98[1024] = {
     0.00087045909615995898, 0.00076473176066738091, 0.00066590529972627988, 0.00057396380704581584, 0.0004888924578373699, 0.00041067751212657544, 0.00033930631782218279, 0.0002747673135410772,
     0.00021705003118953348, 0.0001661450982995416, 0.00012204424012048076, 8.4740281465350842e-05, 5.4227148311658535e-05, 3.049986915623637e-05, 1.3554576124064077e-05, 3.3885058309951477e-06};
 
-static const double parameters_tool_scipy_99[] = {1024, 7};
-static const double expected_tool_scipy_99[1024] = {
+static const double parameters_tool_scipy_135[] = {1024, 7};
+static const double expected_tool_scipy_135[1024] = {
     0.00061233592779615629, 0.00066656165276731002, 0.00072304094967990372, 0.00078182796992341114, 0.00084297755625096398, 0.00090654524310518065, 0.00097258725680831335, 0.0010411605156153217,
     0.0011123226296284852, 0.0011861319005721991, 0.001262647321426606, 0.0013419285759187528, 0.0014240360378699555, 0.0015090307703981094, 0.0015969745249736834, 0.0016879297403281531,
     0.0017819595412136753, 0.0018791277370128067, 0.0019794988201970952, 0.0020831379646334192, 0.0021901110237369358, 0.0023004845284695648, 0.0024143256851829223, 0.0025317023733046808,
@@ -128915,8 +129053,8 @@ static const double expected_tool_scipy_99[1024] = {
     0.0017819595412136753, 0.0016879297403281531, 0.0015969745249736834, 0.0015090307703981094, 0.0014240360378699555, 0.0013419285759187528, 0.001262647321426606, 0.0011861319005721991,
     0.0011123226296284852, 0.0010411605156153217, 0.00097258725680831335, 0.00090654524310518065, 0.00084297755625096398, 0.00078182796992341114, 0.00072304094967990372, 0.00066656165276731002};
 
-static const double parameters_tool_scipy_100[] = {1024, 8};
-static const double expected_tool_scipy_100[1024] = {
+static const double parameters_tool_scipy_136[] = {1024, 8};
+static const double expected_tool_scipy_136[1024] = {
     6.0000000000001025e-05, 6.05326017178269e-05, 6.2130992371950758e-05, 6.479692846329474e-05, 6.8533337490118279e-05, 7.3344317942057591e-05, 7.9235139292636869e-05, 8.621224198856331e-05,
     9.4283237435684522e-05, 0.00010345690798185814, 0.00011374320689531633, 0.00012515325833848887, 0.00013769935733662711, 0.0001513949697395222, 0.00016625473217704231, 0.0001822944520062323,
     0.00019953110724921057, 0.00021798284652140704, 0.00023766898894839357, 0.00025861002407014978, 0.00028082761173132617, 0.00030434458195660076, 0.00032918493480916036, 0.00035537384023071397,
@@ -129046,111 +129184,147 @@ static const double expected_tool_scipy_100[1024] = {
     0.00019953110724920363, 0.0001822944520062323, 0.00016625473217704231, 0.00015139496973949444, 0.00013769935733662364, 0.00012515325833848887, 0.0001137432068953198, 0.00010345690798185814,
     9.4283237435684522e-05, 8.621224198856331e-05, 7.9235139292666359e-05, 7.3344317942055856e-05, 6.8533337490118279e-05, 6.479692846329474e-05, 6.2130992371923002e-05, 6.05326017178269e-05};
 
-static const xttest_reference_record records_tool_scipy[101] = {
+static const xttest_reference_record records_tool_scipy[137] = {
     {.feature = XTRACT_SKEWNESS, .series = &series_white_noise_1024, .arguments = arguments_tool_scipy_0, .expected = {.prefix = expected_tool_scipy_0, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_KURTOSIS, .series = &series_white_noise_1024, .arguments = arguments_tool_scipy_1, .expected = {.prefix = expected_tool_scipy_1, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_white_noise_1024, .arguments = arguments_tool_scipy_2, .expected = {.prefix = expected_tool_scipy_2, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_EWMA_AVERAGE, .series = &series_white_noise_1024, .arguments = arguments_tool_scipy_3, .expected = {.prefix = expected_tool_scipy_3, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_EWMA_AVERAGE, .series = &series_white_noise_1024, .arguments = arguments_tool_scipy_4, .expected = {.prefix = expected_tool_scipy_4, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
     {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_5, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_SKEWNESS, .series = &series_autoregressive_1024, .arguments = arguments_tool_scipy_6, .expected = {.prefix = expected_tool_scipy_6, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_KURTOSIS, .series = &series_autoregressive_1024, .arguments = arguments_tool_scipy_7, .expected = {.prefix = expected_tool_scipy_7, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_autoregressive_1024, .arguments = arguments_tool_scipy_8, .expected = {.prefix = expected_tool_scipy_8, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_autoregressive_1024, .arguments = arguments_tool_scipy_9, .expected = {.prefix = expected_tool_scipy_9, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_autoregressive_1024, .arguments = arguments_tool_scipy_10, .expected = {.prefix = expected_tool_scipy_10, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_11, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_SKEWNESS, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_scipy_12, .expected = {.prefix = expected_tool_scipy_12, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_KURTOSIS, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_scipy_13, .expected = {.prefix = expected_tool_scipy_13, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_scipy_14, .expected = {.prefix = expected_tool_scipy_14, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_scipy_15, .expected = {.prefix = expected_tool_scipy_15, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_scipy_16, .expected = {.prefix = expected_tool_scipy_16, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_17, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_SKEWNESS, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_scipy_18, .expected = {.prefix = expected_tool_scipy_18, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_KURTOSIS, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_scipy_19, .expected = {.prefix = expected_tool_scipy_19, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_scipy_20, .expected = {.prefix = expected_tool_scipy_20, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_scipy_21, .expected = {.prefix = expected_tool_scipy_21, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_scipy_22, .expected = {.prefix = expected_tool_scipy_22, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_23, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_SKEWNESS, .series = &series_noisy_step_1024, .arguments = arguments_tool_scipy_24, .expected = {.prefix = expected_tool_scipy_24, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_KURTOSIS, .series = &series_noisy_step_1024, .arguments = arguments_tool_scipy_25, .expected = {.prefix = expected_tool_scipy_25, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_noisy_step_1024, .arguments = arguments_tool_scipy_26, .expected = {.prefix = expected_tool_scipy_26, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_noisy_step_1024, .arguments = arguments_tool_scipy_27, .expected = {.prefix = expected_tool_scipy_27, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_noisy_step_1024, .arguments = arguments_tool_scipy_28, .expected = {.prefix = expected_tool_scipy_28, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_29, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_SKEWNESS, .series = &series_noisy_spike_1024, .arguments = arguments_tool_scipy_30, .expected = {.prefix = expected_tool_scipy_30, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_KURTOSIS, .series = &series_noisy_spike_1024, .arguments = arguments_tool_scipy_31, .expected = {.prefix = expected_tool_scipy_31, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_noisy_spike_1024, .arguments = arguments_tool_scipy_32, .expected = {.prefix = expected_tool_scipy_32, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_noisy_spike_1024, .arguments = arguments_tool_scipy_33, .expected = {.prefix = expected_tool_scipy_33, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_noisy_spike_1024, .arguments = arguments_tool_scipy_34, .expected = {.prefix = expected_tool_scipy_34, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_35, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_SKEWNESS, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_36, .expected = {.prefix = expected_tool_scipy_36, .prefix_count = 1}, .tolerance = 9.9999999999999995e-07},
-    {.feature = XTRACT_KURTOSIS, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_37, .expected = {.prefix = expected_tool_scipy_37, .prefix_count = 1}, .tolerance = 1.0000000000000001e-09},
-    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_38, .expected = {.prefix = expected_tool_scipy_38, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_39, .expected = {.prefix = expected_tool_scipy_39, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_40, .expected = {.prefix = expected_tool_scipy_40, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_41, .prefix_count = 1}, .tolerance = 0.0001},
-    {.feature = XTRACT_SKEWNESS, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_scipy_42, .expected = {.prefix = expected_tool_scipy_42, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_KURTOSIS, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_scipy_43, .expected = {.prefix = expected_tool_scipy_43, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_scipy_44, .expected = {.prefix = expected_tool_scipy_44, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_scipy_45, .expected = {.prefix = expected_tool_scipy_45, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_scipy_46, .expected = {.prefix = expected_tool_scipy_46, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_47, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_SKEWNESS, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_scipy_48, .expected = {.prefix = expected_tool_scipy_48, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_KURTOSIS, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_scipy_49, .expected = {.prefix = expected_tool_scipy_49, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_scipy_50, .expected = {.prefix = expected_tool_scipy_50, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_scipy_51, .expected = {.prefix = expected_tool_scipy_51, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_scipy_52, .expected = {.prefix = expected_tool_scipy_52, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_53, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_PEARSON_CORRELATION, .series = &series_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_54, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_COHERENCE, .series = &series_white_noise_1024, .arguments = arguments_tool_scipy_55, .expected = {.prefix = expected_tool_scipy_55, .prefix_count = 16}, .tolerance = 1e-10},
-    {.feature = XTRACT_COHERENCE, .series = &series_white_noise_1024, .arguments = arguments_tool_scipy_56, .expected = {.prefix = expected_tool_scipy_56, .prefix_count = 64}, .tolerance = 1e-10},
-    {.feature = XTRACT_PEARSON_CORRELATION, .series = &series_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_57, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_COHERENCE, .series = &series_autoregressive_1024, .arguments = arguments_tool_scipy_58, .expected = {.prefix = expected_tool_scipy_58, .prefix_count = 16}, .tolerance = 1e-10},
-    {.feature = XTRACT_COHERENCE, .series = &series_autoregressive_1024, .arguments = arguments_tool_scipy_59, .expected = {.prefix = expected_tool_scipy_59, .prefix_count = 64}, .tolerance = 1e-10},
-    {.feature = XTRACT_PEARSON_CORRELATION, .series = &series_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_60, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_COHERENCE, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_scipy_61, .expected = {.prefix = expected_tool_scipy_61, .prefix_count = 16}, .tolerance = 1e-10},
-    {.feature = XTRACT_COHERENCE, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_scipy_62, .expected = {.prefix = expected_tool_scipy_62, .prefix_count = 64}, .tolerance = 1e-10},
-    {.feature = XTRACT_PEARSON_CORRELATION, .series = &series_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_63, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_COHERENCE, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_scipy_64, .expected = {.prefix = expected_tool_scipy_64, .prefix_count = 16}, .tolerance = 1e-10},
-    {.feature = XTRACT_COHERENCE, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_scipy_65, .expected = {.prefix = expected_tool_scipy_65, .prefix_count = 64}, .tolerance = 1e-10},
-    {.feature = XTRACT_PEARSON_CORRELATION, .series = &series_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_66, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_COHERENCE, .series = &series_noisy_step_1024, .arguments = arguments_tool_scipy_67, .expected = {.prefix = expected_tool_scipy_67, .prefix_count = 16}, .tolerance = 1e-10},
-    {.feature = XTRACT_COHERENCE, .series = &series_noisy_step_1024, .arguments = arguments_tool_scipy_68, .expected = {.prefix = expected_tool_scipy_68, .prefix_count = 64}, .tolerance = 1e-10},
-    {.feature = XTRACT_PEARSON_CORRELATION, .series = &series_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_69, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_COHERENCE, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_scipy_70, .expected = {.prefix = expected_tool_scipy_70, .prefix_count = 16}, .tolerance = 1e-10},
-    {.feature = XTRACT_COHERENCE, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_scipy_71, .expected = {.prefix = expected_tool_scipy_71, .prefix_count = 64}, .tolerance = 1e-10},
-    {.feature = XTRACT_COHERENCE, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_72, .expected = {.prefix = expected_tool_scipy_72, .prefix_count = 16}, .tolerance = 1e-08},
-    {.feature = XTRACT_COHERENCE, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_73, .expected = {.prefix = expected_tool_scipy_73, .prefix_count = 64}, .tolerance = 9.9999999999999995e-08},
-    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_white_noise_1024, .arguments = arguments_tool_scipy_74, .expected = {.prefix = expected_tool_scipy_74, .prefix_count = 32}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_white_noise_1024, .arguments = arguments_tool_scipy_75, .expected = {.prefix = expected_tool_scipy_75, .prefix_count = 128}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_autoregressive_1024, .arguments = arguments_tool_scipy_76, .expected = {.prefix = expected_tool_scipy_76, .prefix_count = 32}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_autoregressive_1024, .arguments = arguments_tool_scipy_77, .expected = {.prefix = expected_tool_scipy_77, .prefix_count = 128}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_scipy_78, .expected = {.prefix = expected_tool_scipy_78, .prefix_count = 32}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_scipy_79, .expected = {.prefix = expected_tool_scipy_79, .prefix_count = 128}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_scipy_80, .expected = {.prefix = expected_tool_scipy_80, .prefix_count = 32}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_scipy_81, .expected = {.prefix = expected_tool_scipy_81, .prefix_count = 128}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_noisy_step_1024, .arguments = arguments_tool_scipy_82, .expected = {.prefix = expected_tool_scipy_82, .prefix_count = 32}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_noisy_step_1024, .arguments = arguments_tool_scipy_83, .expected = {.prefix = expected_tool_scipy_83, .prefix_count = 128}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_noisy_spike_1024, .arguments = arguments_tool_scipy_84, .expected = {.prefix = expected_tool_scipy_84, .prefix_count = 32}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_noisy_spike_1024, .arguments = arguments_tool_scipy_85, .expected = {.prefix = expected_tool_scipy_85, .prefix_count = 128}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_86, .expected = {.prefix = expected_tool_scipy_86, .prefix_count = 32}, .tolerance = 1.0000000000000001e-09},
-    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_87, .expected = {.prefix = expected_tool_scipy_87, .prefix_count = 128}, .tolerance = 1.0000000000000001e-09},
-    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_scipy_88, .expected = {.prefix = expected_tool_scipy_88, .prefix_count = 32}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_scipy_89, .expected = {.prefix = expected_tool_scipy_89, .prefix_count = 128}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_scipy_90, .expected = {.prefix = expected_tool_scipy_90, .prefix_count = 32}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_scipy_91, .expected = {.prefix = expected_tool_scipy_91, .prefix_count = 128}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_WINDOWED, .series = &series_ones_1024, .arguments = NULL, .builder = "init_window", .parameters = parameters_tool_scipy_92, .expected = {.prefix = expected_tool_scipy_92, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_WINDOWED, .series = &series_ones_1024, .arguments = NULL, .builder = "init_window", .parameters = parameters_tool_scipy_93, .expected = {.prefix = expected_tool_scipy_93, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_WINDOWED, .series = &series_ones_1024, .arguments = NULL, .builder = "init_window", .parameters = parameters_tool_scipy_94, .expected = {.prefix = expected_tool_scipy_94, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_WINDOWED, .series = &series_ones_1024, .arguments = NULL, .builder = "init_window", .parameters = parameters_tool_scipy_95, .expected = {.prefix = expected_tool_scipy_95, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_WINDOWED, .series = &series_ones_1023, .arguments = NULL, .builder = "init_window", .parameters = parameters_tool_scipy_96, .expected = {.prefix = expected_tool_scipy_96, .prefix_count = 1023}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_WINDOWED, .series = &series_ones_1024, .arguments = NULL, .builder = "init_window", .parameters = parameters_tool_scipy_97, .expected = {.prefix = expected_tool_scipy_97, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_WINDOWED, .series = &series_ones_1024, .arguments = NULL, .builder = "init_window", .parameters = parameters_tool_scipy_98, .expected = {.prefix = expected_tool_scipy_98, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_WINDOWED, .series = &series_ones_1024, .arguments = NULL, .builder = "init_window", .parameters = parameters_tool_scipy_99, .expected = {.prefix = expected_tool_scipy_99, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
-    {.feature = XTRACT_WINDOWED, .series = &series_ones_1024, .arguments = NULL, .builder = "init_window", .parameters = parameters_tool_scipy_100, .expected = {.prefix = expected_tool_scipy_100, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_white_noise_1024, .arguments = arguments_tool_scipy_6, .expected = {.prefix = expected_tool_scipy_6, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_white_noise_1024, .arguments = arguments_tool_scipy_7, .expected = {.prefix = expected_tool_scipy_7, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_white_noise_1024, .arguments = arguments_tool_scipy_8, .expected = {.prefix = expected_tool_scipy_8, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_white_noise_1024, .arguments = arguments_tool_scipy_9, .expected = {.prefix = expected_tool_scipy_9, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_autoregressive_1024, .arguments = arguments_tool_scipy_10, .expected = {.prefix = expected_tool_scipy_10, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_KURTOSIS, .series = &series_autoregressive_1024, .arguments = arguments_tool_scipy_11, .expected = {.prefix = expected_tool_scipy_11, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_autoregressive_1024, .arguments = arguments_tool_scipy_12, .expected = {.prefix = expected_tool_scipy_12, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_autoregressive_1024, .arguments = arguments_tool_scipy_13, .expected = {.prefix = expected_tool_scipy_13, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_autoregressive_1024, .arguments = arguments_tool_scipy_14, .expected = {.prefix = expected_tool_scipy_14, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_15, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_autoregressive_1024, .arguments = arguments_tool_scipy_16, .expected = {.prefix = expected_tool_scipy_16, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_autoregressive_1024, .arguments = arguments_tool_scipy_17, .expected = {.prefix = expected_tool_scipy_17, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_autoregressive_1024, .arguments = arguments_tool_scipy_18, .expected = {.prefix = expected_tool_scipy_18, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_autoregressive_1024, .arguments = arguments_tool_scipy_19, .expected = {.prefix = expected_tool_scipy_19, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_scipy_20, .expected = {.prefix = expected_tool_scipy_20, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_KURTOSIS, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_scipy_21, .expected = {.prefix = expected_tool_scipy_21, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_scipy_22, .expected = {.prefix = expected_tool_scipy_22, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_scipy_23, .expected = {.prefix = expected_tool_scipy_23, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_scipy_24, .expected = {.prefix = expected_tool_scipy_24, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_25, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_sines_on_and_between_bins_1024, .arguments = arguments_tool_scipy_26, .expected = {.prefix = expected_tool_scipy_26, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_sines_on_and_between_bins_1024, .arguments = arguments_tool_scipy_27, .expected = {.prefix = expected_tool_scipy_27, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_sines_on_and_between_bins_1024, .arguments = arguments_tool_scipy_28, .expected = {.prefix = expected_tool_scipy_28, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_sines_on_and_between_bins_1024, .arguments = arguments_tool_scipy_29, .expected = {.prefix = expected_tool_scipy_29, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_scipy_30, .expected = {.prefix = expected_tool_scipy_30, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_KURTOSIS, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_scipy_31, .expected = {.prefix = expected_tool_scipy_31, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_scipy_32, .expected = {.prefix = expected_tool_scipy_32, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_scipy_33, .expected = {.prefix = expected_tool_scipy_33, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_scipy_34, .expected = {.prefix = expected_tool_scipy_34, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_35, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_harmonic_tone_1024, .arguments = arguments_tool_scipy_36, .expected = {.prefix = expected_tool_scipy_36, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_harmonic_tone_1024, .arguments = arguments_tool_scipy_37, .expected = {.prefix = expected_tool_scipy_37, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_harmonic_tone_1024, .arguments = arguments_tool_scipy_38, .expected = {.prefix = expected_tool_scipy_38, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_harmonic_tone_1024, .arguments = arguments_tool_scipy_39, .expected = {.prefix = expected_tool_scipy_39, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_noisy_step_1024, .arguments = arguments_tool_scipy_40, .expected = {.prefix = expected_tool_scipy_40, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_KURTOSIS, .series = &series_noisy_step_1024, .arguments = arguments_tool_scipy_41, .expected = {.prefix = expected_tool_scipy_41, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_noisy_step_1024, .arguments = arguments_tool_scipy_42, .expected = {.prefix = expected_tool_scipy_42, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_noisy_step_1024, .arguments = arguments_tool_scipy_43, .expected = {.prefix = expected_tool_scipy_43, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_noisy_step_1024, .arguments = arguments_tool_scipy_44, .expected = {.prefix = expected_tool_scipy_44, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_45, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_noisy_step_1024, .arguments = arguments_tool_scipy_46, .expected = {.prefix = expected_tool_scipy_46, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_noisy_step_1024, .arguments = arguments_tool_scipy_47, .expected = {.prefix = expected_tool_scipy_47, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_noisy_step_1024, .arguments = arguments_tool_scipy_48, .expected = {.prefix = expected_tool_scipy_48, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_noisy_step_1024, .arguments = arguments_tool_scipy_49, .expected = {.prefix = expected_tool_scipy_49, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_noisy_spike_1024, .arguments = arguments_tool_scipy_50, .expected = {.prefix = expected_tool_scipy_50, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_KURTOSIS, .series = &series_noisy_spike_1024, .arguments = arguments_tool_scipy_51, .expected = {.prefix = expected_tool_scipy_51, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_noisy_spike_1024, .arguments = arguments_tool_scipy_52, .expected = {.prefix = expected_tool_scipy_52, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_noisy_spike_1024, .arguments = arguments_tool_scipy_53, .expected = {.prefix = expected_tool_scipy_53, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_noisy_spike_1024, .arguments = arguments_tool_scipy_54, .expected = {.prefix = expected_tool_scipy_54, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_noisy_spike_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_55, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_noisy_spike_1024, .arguments = arguments_tool_scipy_56, .expected = {.prefix = expected_tool_scipy_56, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_noisy_spike_1024, .arguments = arguments_tool_scipy_57, .expected = {.prefix = expected_tool_scipy_57, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_noisy_spike_1024, .arguments = arguments_tool_scipy_58, .expected = {.prefix = expected_tool_scipy_58, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_noisy_spike_1024, .arguments = arguments_tool_scipy_59, .expected = {.prefix = expected_tool_scipy_59, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_60, .expected = {.prefix = expected_tool_scipy_60, .prefix_count = 1}, .tolerance = 9.9999999999999995e-07},
+    {.feature = XTRACT_KURTOSIS, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_61, .expected = {.prefix = expected_tool_scipy_61, .prefix_count = 1}, .tolerance = 1.0000000000000001e-09},
+    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_62, .expected = {.prefix = expected_tool_scipy_62, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_63, .expected = {.prefix = expected_tool_scipy_63, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_64, .expected = {.prefix = expected_tool_scipy_64, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_noise_on_an_offset_of_1e7_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_65, .prefix_count = 1}, .tolerance = 0.0001},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_66, .expected = {.prefix = expected_tool_scipy_66, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_67, .expected = {.prefix = expected_tool_scipy_67, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_68, .expected = {.prefix = expected_tool_scipy_68, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_69, .expected = {.prefix = expected_tool_scipy_69, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_scipy_70, .expected = {.prefix = expected_tool_scipy_70, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_KURTOSIS, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_scipy_71, .expected = {.prefix = expected_tool_scipy_71, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_scipy_72, .expected = {.prefix = expected_tool_scipy_72, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_scipy_73, .expected = {.prefix = expected_tool_scipy_73, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_scipy_74, .expected = {.prefix = expected_tool_scipy_74, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_75, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_noisy_ramp_1024, .arguments = arguments_tool_scipy_76, .expected = {.prefix = expected_tool_scipy_76, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_noisy_ramp_1024, .arguments = arguments_tool_scipy_77, .expected = {.prefix = expected_tool_scipy_77, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_noisy_ramp_1024, .arguments = arguments_tool_scipy_78, .expected = {.prefix = expected_tool_scipy_78, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_noisy_ramp_1024, .arguments = arguments_tool_scipy_79, .expected = {.prefix = expected_tool_scipy_79, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SKEWNESS, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_scipy_80, .expected = {.prefix = expected_tool_scipy_80, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_KURTOSIS, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_scipy_81, .expected = {.prefix = expected_tool_scipy_81, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_MEDIAN_ABSOLUTE_DEVIATION, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_scipy_82, .expected = {.prefix = expected_tool_scipy_82, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_scipy_83, .expected = {.prefix = expected_tool_scipy_83, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_EWMA_AVERAGE, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_scipy_84, .expected = {.prefix = expected_tool_scipy_84, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_SPECTRAL_ENTROPY, .series = &series_powers_of_noisy_envelope_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_85, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_noisy_envelope_1024, .arguments = arguments_tool_scipy_86, .expected = {.prefix = expected_tool_scipy_86, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_noisy_envelope_1024, .arguments = arguments_tool_scipy_87, .expected = {.prefix = expected_tool_scipy_87, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_noisy_envelope_1024, .arguments = arguments_tool_scipy_88, .expected = {.prefix = expected_tool_scipy_88, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_POWER_MEAN, .series = &series_powers_of_noisy_envelope_1024, .arguments = arguments_tool_scipy_89, .expected = {.prefix = expected_tool_scipy_89, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_PEARSON_CORRELATION, .series = &series_white_noise_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_90, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_COHERENCE, .series = &series_white_noise_1024, .arguments = arguments_tool_scipy_91, .expected = {.prefix = expected_tool_scipy_91, .prefix_count = 16}, .tolerance = 1e-10},
+    {.feature = XTRACT_COHERENCE, .series = &series_white_noise_1024, .arguments = arguments_tool_scipy_92, .expected = {.prefix = expected_tool_scipy_92, .prefix_count = 64}, .tolerance = 1e-10},
+    {.feature = XTRACT_PEARSON_CORRELATION, .series = &series_autoregressive_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_93, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_COHERENCE, .series = &series_autoregressive_1024, .arguments = arguments_tool_scipy_94, .expected = {.prefix = expected_tool_scipy_94, .prefix_count = 16}, .tolerance = 1e-10},
+    {.feature = XTRACT_COHERENCE, .series = &series_autoregressive_1024, .arguments = arguments_tool_scipy_95, .expected = {.prefix = expected_tool_scipy_95, .prefix_count = 64}, .tolerance = 1e-10},
+    {.feature = XTRACT_PEARSON_CORRELATION, .series = &series_sines_on_and_between_bins_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_96, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_COHERENCE, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_scipy_97, .expected = {.prefix = expected_tool_scipy_97, .prefix_count = 16}, .tolerance = 1e-10},
+    {.feature = XTRACT_COHERENCE, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_scipy_98, .expected = {.prefix = expected_tool_scipy_98, .prefix_count = 64}, .tolerance = 1e-10},
+    {.feature = XTRACT_PEARSON_CORRELATION, .series = &series_harmonic_tone_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_99, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_COHERENCE, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_scipy_100, .expected = {.prefix = expected_tool_scipy_100, .prefix_count = 16}, .tolerance = 1e-10},
+    {.feature = XTRACT_COHERENCE, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_scipy_101, .expected = {.prefix = expected_tool_scipy_101, .prefix_count = 64}, .tolerance = 1e-10},
+    {.feature = XTRACT_PEARSON_CORRELATION, .series = &series_noisy_step_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_102, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_COHERENCE, .series = &series_noisy_step_1024, .arguments = arguments_tool_scipy_103, .expected = {.prefix = expected_tool_scipy_103, .prefix_count = 16}, .tolerance = 1e-10},
+    {.feature = XTRACT_COHERENCE, .series = &series_noisy_step_1024, .arguments = arguments_tool_scipy_104, .expected = {.prefix = expected_tool_scipy_104, .prefix_count = 64}, .tolerance = 1e-10},
+    {.feature = XTRACT_PEARSON_CORRELATION, .series = &series_noisy_ramp_1024, .arguments = NULL, .expected = {.prefix = expected_tool_scipy_105, .prefix_count = 1}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_COHERENCE, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_scipy_106, .expected = {.prefix = expected_tool_scipy_106, .prefix_count = 16}, .tolerance = 1e-10},
+    {.feature = XTRACT_COHERENCE, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_scipy_107, .expected = {.prefix = expected_tool_scipy_107, .prefix_count = 64}, .tolerance = 1e-10},
+    {.feature = XTRACT_COHERENCE, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_108, .expected = {.prefix = expected_tool_scipy_108, .prefix_count = 16}, .tolerance = 1e-08},
+    {.feature = XTRACT_COHERENCE, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_109, .expected = {.prefix = expected_tool_scipy_109, .prefix_count = 64}, .tolerance = 9.9999999999999995e-08},
+    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_white_noise_1024, .arguments = arguments_tool_scipy_110, .expected = {.prefix = expected_tool_scipy_110, .prefix_count = 32}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_white_noise_1024, .arguments = arguments_tool_scipy_111, .expected = {.prefix = expected_tool_scipy_111, .prefix_count = 128}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_autoregressive_1024, .arguments = arguments_tool_scipy_112, .expected = {.prefix = expected_tool_scipy_112, .prefix_count = 32}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_autoregressive_1024, .arguments = arguments_tool_scipy_113, .expected = {.prefix = expected_tool_scipy_113, .prefix_count = 128}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_scipy_114, .expected = {.prefix = expected_tool_scipy_114, .prefix_count = 32}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_sines_on_and_between_bins_1024, .arguments = arguments_tool_scipy_115, .expected = {.prefix = expected_tool_scipy_115, .prefix_count = 128}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_scipy_116, .expected = {.prefix = expected_tool_scipy_116, .prefix_count = 32}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_harmonic_tone_1024, .arguments = arguments_tool_scipy_117, .expected = {.prefix = expected_tool_scipy_117, .prefix_count = 128}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_noisy_step_1024, .arguments = arguments_tool_scipy_118, .expected = {.prefix = expected_tool_scipy_118, .prefix_count = 32}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_noisy_step_1024, .arguments = arguments_tool_scipy_119, .expected = {.prefix = expected_tool_scipy_119, .prefix_count = 128}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_noisy_spike_1024, .arguments = arguments_tool_scipy_120, .expected = {.prefix = expected_tool_scipy_120, .prefix_count = 32}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_noisy_spike_1024, .arguments = arguments_tool_scipy_121, .expected = {.prefix = expected_tool_scipy_121, .prefix_count = 128}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_122, .expected = {.prefix = expected_tool_scipy_122, .prefix_count = 32}, .tolerance = 1.0000000000000001e-09},
+    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_noise_on_an_offset_of_1e7_1024, .arguments = arguments_tool_scipy_123, .expected = {.prefix = expected_tool_scipy_123, .prefix_count = 128}, .tolerance = 1.0000000000000001e-09},
+    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_scipy_124, .expected = {.prefix = expected_tool_scipy_124, .prefix_count = 32}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_noisy_ramp_1024, .arguments = arguments_tool_scipy_125, .expected = {.prefix = expected_tool_scipy_125, .prefix_count = 128}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_scipy_126, .expected = {.prefix = expected_tool_scipy_126, .prefix_count = 32}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_WELCH_SPECTRUM, .series = &series_noisy_envelope_1024, .arguments = arguments_tool_scipy_127, .expected = {.prefix = expected_tool_scipy_127, .prefix_count = 128}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_WINDOWED, .series = &series_ones_1024, .arguments = NULL, .builder = "init_window", .parameters = parameters_tool_scipy_128, .expected = {.prefix = expected_tool_scipy_128, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_WINDOWED, .series = &series_ones_1024, .arguments = NULL, .builder = "init_window", .parameters = parameters_tool_scipy_129, .expected = {.prefix = expected_tool_scipy_129, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_WINDOWED, .series = &series_ones_1024, .arguments = NULL, .builder = "init_window", .parameters = parameters_tool_scipy_130, .expected = {.prefix = expected_tool_scipy_130, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_WINDOWED, .series = &series_ones_1024, .arguments = NULL, .builder = "init_window", .parameters = parameters_tool_scipy_131, .expected = {.prefix = expected_tool_scipy_131, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_WINDOWED, .series = &series_ones_1023, .arguments = NULL, .builder = "init_window", .parameters = parameters_tool_scipy_132, .expected = {.prefix = expected_tool_scipy_132, .prefix_count = 1023}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_WINDOWED, .series = &series_ones_1024, .arguments = NULL, .builder = "init_window", .parameters = parameters_tool_scipy_133, .expected = {.prefix = expected_tool_scipy_133, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_WINDOWED, .series = &series_ones_1024, .arguments = NULL, .builder = "init_window", .parameters = parameters_tool_scipy_134, .expected = {.prefix = expected_tool_scipy_134, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_WINDOWED, .series = &series_ones_1024, .arguments = NULL, .builder = "init_window", .parameters = parameters_tool_scipy_135, .expected = {.prefix = expected_tool_scipy_135, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
+    {.feature = XTRACT_WINDOWED, .series = &series_ones_1024, .arguments = NULL, .builder = "init_window", .parameters = parameters_tool_scipy_136, .expected = {.prefix = expected_tool_scipy_136, .prefix_count = 1024}, .tolerance = 9.9999999999999998e-13},
 };
 
-static const xttest_reference_source source_tool_scipy = {.id = "tool_scipy", .name = "SciPy", .level = 1, .record_count = 101, .records = records_tool_scipy};
+static const xttest_reference_source source_tool_scipy = {.id = "tool_scipy", .name = "SciPy", .level = 1, .record_count = 137, .records = records_tool_scipy};
 
 static const double expected_tool_spectrum_0[8] = {0.00065362676547429867, -0.013786524287056456, -0.063995523086760334, -0.0061470517019701215, 0.001920275146604859, -0.013742776735836886, -0.064004908966878146, -0.0061470517019701215};
 static const double expected_tool_spectrum_1[24] = {
@@ -131219,9 +131393,9 @@ static const xttest_reference_record records_tool_wavepitch[44] = {
 
 static const xttest_reference_source source_tool_wavepitch = {.id = "tool_wavepitch", .name = "wavePitch.m, Larson and Maddox 2005, appendix A", .level = 1, .record_count = 44, .records = records_tool_wavepitch};
 
-const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_coherence, &source_lean_coherence_large, &source_lean_contrast, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_cqt, &source_lean_dct, &source_lean_decay_rate, &source_lean_divergence, &source_lean_eigenvalues, &source_lean_eigenvalues_large, &source_lean_entropy, &source_lean_failsafe, &source_lean_filterbank, &source_lean_filterbank_entropies, &source_lean_flatness, &source_lean_fourier, &source_lean_fractal, &source_lean_fractal_large, &source_lean_gammatone_filterbank, &source_lean_grid, &source_lean_harmonic_product, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_log_spectrum, &source_lean_log_spectrum_large, &source_lean_logarithm, &source_lean_loudness, &source_lean_mcleod, &source_lean_mel_filterbank, &source_lean_moving, &source_lean_moving_large, &source_lean_multivariate, &source_lean_noisiness, &source_lean_norms, &source_lean_nyquist, &source_lean_patterns, &source_lean_peaks, &source_lean_permutation_entropy, &source_lean_phase_spectrum, &source_lean_pitch, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothing_large, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_entropy, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_spectral_subband_centroids, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_welch, &source_lean_welch_large, &source_lean_window, &source_tool_antropy, &source_tool_aubio, &source_tool_audioflux, &source_tool_entropyhub, &source_tool_essentia, &source_tool_hctsa, &source_tool_librosa, &source_tool_mahotas, &source_tool_matlab, &source_tool_matplotlib, &source_tool_neurokit2, &source_tool_nolds, &source_tool_numpy, &source_tool_opencv, &source_tool_pandas, &source_tool_pyaca, &source_tool_scikit_image, &source_tool_scipy, &source_tool_spectrum, &source_tool_statsmodels, &source_tool_timbre_toolbox, &source_tool_tsfel, &source_tool_wavepitch};
+const xttest_reference_source *const xttest_reference_sources[] = {&source_lean_bands, &source_lean_bark, &source_lean_chroma, &source_lean_coherence, &source_lean_coherence_large, &source_lean_contrast, &source_lean_cooccurrence, &source_lean_correlation, &source_lean_cqt, &source_lean_dct, &source_lean_decay_rate, &source_lean_divergence, &source_lean_eigenvalues, &source_lean_eigenvalues_large, &source_lean_entropy, &source_lean_failsafe, &source_lean_filterbank, &source_lean_filterbank_entropies, &source_lean_flatness, &source_lean_fourier, &source_lean_fractal, &source_lean_fractal_large, &source_lean_gammatone_filterbank, &source_lean_grid, &source_lean_harmonic_product, &source_lean_harmonicity, &source_lean_harmonics, &source_lean_hjorth, &source_lean_lags, &source_lean_lempel_ziv, &source_lean_levels, &source_lean_log_spectrum, &source_lean_log_spectrum_large, &source_lean_logarithm, &source_lean_loudness, &source_lean_mcleod, &source_lean_mel_filterbank, &source_lean_moving, &source_lean_moving_large, &source_lean_multivariate, &source_lean_noisiness, &source_lean_norms, &source_lean_nyquist, &source_lean_patterns, &source_lean_peaks, &source_lean_permutation_entropy, &source_lean_phase_spectrum, &source_lean_pitch, &source_lean_power_mean, &source_lean_prediction, &source_lean_smoothing, &source_lean_smoothing_large, &source_lean_smoothness, &source_lean_spectra, &source_lean_spectral_entropy, &source_lean_spectral_moments, &source_lean_spectral_shape, &source_lean_spectral_subband_centroids, &source_lean_statistics, &source_lean_stream, &source_lean_subframes, &source_lean_temporal, &source_lean_welch, &source_lean_welch_large, &source_lean_window, &source_tool_antropy, &source_tool_aubio, &source_tool_audioflux, &source_tool_entropyhub, &source_tool_essentia, &source_tool_hctsa, &source_tool_librosa, &source_tool_mahotas, &source_tool_matlab, &source_tool_matplotlib, &source_tool_neurokit2, &source_tool_nolds, &source_tool_numpy, &source_tool_opencv, &source_tool_pandas, &source_tool_pyaca, &source_tool_scikit_image, &source_tool_scipy, &source_tool_spectrum, &source_tool_statsmodels, &source_tool_timbre_toolbox, &source_tool_tsfel, &source_tool_wavepitch};
 
-const int xttest_reference_source_count = 87;
+const int xttest_reference_source_count = 88;
 
 UTEST(reference, results_agree_with_lean_bands)
 {
@@ -131461,6 +131635,11 @@ UTEST(reference, results_agree_with_lean_phase_spectrum)
 UTEST(reference, results_agree_with_lean_pitch)
 {
     xttest_reference_check(&source_lean_pitch, utest_result);
+}
+
+UTEST(reference, results_agree_with_lean_power_mean)
+{
+    xttest_reference_check(&source_lean_power_mean, utest_result);
 }
 
 UTEST(reference, results_agree_with_lean_prediction)

@@ -83,4 +83,5 @@ const xttest_properties xttest_property_table[XTRACT_FEATURES] = {
     [XTRACT_SPECTRUM_WITH_NYQUIST] = {.level = XTTEST_LEVEL_UNIT, .sign = {XTTEST_NEGATED}},
     [XTRACT_SPECTRAL_VALLEYS] = {.level = XTTEST_LEVEL_LOG, .order = {XTTEST_UNCHANGED}},
     [XTRACT_WELCH_SPECTRUM] = {.level = XTTEST_LEVEL_UNIT, .offset = {XTTEST_UNCHANGED}, .sign = {XTTEST_UNCHANGED}},
+    [XTRACT_POWER_MEAN] = {.level = XTTEST_LEVEL_UNIT, .order = {XTTEST_UNCHANGED}, .reversal = {XTTEST_UNCHANGED}},
 };

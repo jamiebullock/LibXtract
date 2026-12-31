@@ -1509,6 +1509,18 @@ Sources:
 
 Validation level 3, certified.
 
+\section definition_power_mean Power Mean
+
+xtract_power_mean()
+
+\f[ M_p = \left(\frac{1}{N} \sum_{n=0}^{N-1} x_n^p\right)^{1/p}, \quad x_n \ge 0, \quad p = \text{the order}; \quad M_0 = \left(\prod_{n=0}^{N-1} x_n\right)^{1/N}, \quad M_{\infty} = \max_n x_n, \quad M_{-\infty} = \min_n x_n; \quad M_p = 0 \text{ when } p \le 0 \text{ and some } x_n = 0; \text{ no result when some } x_n < 0 \f]
+
+Sources:
+- Origin: Bienayme (1840). "Quelques proprietes des moyens arithmetiques de puissances de quantites positives". L'Institut 342, volume 8, pages 216-217, as cited in the translation of Pulskamp (2010), Xavier University
+- Formulation: Hardy, Littlewood and Polya (1934). "Inequalities". Cambridge University Press, sections 2.1 and 2.3
+
+Validation level 3, certified.
+
 \section built_objects Objects
 
 What each function that builds an object for a feature builds. A feature that takes an object names the functions its definition is stated for, and it takes any object of that type.

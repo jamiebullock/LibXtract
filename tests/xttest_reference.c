@@ -250,9 +250,10 @@ typedef struct xttest_coverage_
 /* A feature that takes no data has an entry only when a record of it must
  * state a threshold. A feature whose standard deviation is 0 on constant
  * data has no result there, and a record with a deviation just above 0
- * states the threshold. An amplitude has one sign. A level that a
- * histogram or a co-occurrence matrix counts is a whole number from zero,
- * which has one sign and no other level, and a co-occurrence matrix has no
+ * states the threshold. An amplitude has one sign, and so have the values
+ * of a power mean, none of which is below 0. A level that a histogram or
+ * a co-occurrence matrix counts is a whole number from zero, which has
+ * one sign and no other level, and a co-occurrence matrix has no
  * value below 0. The level law of the modified Kullback-Leibler divergence
  * moves its offset with the data, so a record of it at another level would
  * have a setting off its default. The decay rate of constant data is 0,
@@ -376,6 +377,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_PRINCIPAL_VARIANCES] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_COHERENCE] = {.typical = 1024, .large = 2048, .required = COUNTS | LEVELS | VARIES(SIGN)},
     [XTRACT_WELCH_SPECTRUM] = {.typical = 1024, .large = 2048, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
+    [XTRACT_POWER_MEAN] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT)},
     [XTRACT_GRID_MOMENTS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_GRID_CENTRAL_MOMENTS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_NORMALISED_MOMENTS] = {.typical = 8, .required = VARIES(NOTHING) | VARIES(SIGN) | VARIES(CONSTANT)},

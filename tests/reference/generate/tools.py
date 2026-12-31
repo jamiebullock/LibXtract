@@ -126,6 +126,24 @@ def exact_flatness(values):
         return (logarithm / len(powers)).exp() / (Decimal(mean.numerator) / Decimal(mean.denominator))
 
 
+EXACT_POWER_MEAN = "the exact power mean of the stored powers, computed in decimal arithmetic to 60 digits"
+
+
+def exact_power_mean(values, order):
+    """The power mean of the doubles, each above 0, at the order, a double,
+    with logarithms and exponentials to 60 digits: the geometric mean at an
+    order of 0."""
+    with localcontext() as context:
+        context.prec = 60
+        logarithms = [Decimal(float(value)).ln() for value in values]
+        if order == 0:
+            return (sum(logarithms) / len(logarithms)).exp()
+        order = Decimal(order)
+        extreme = max(logarithms) if order > 0 else min(logarithms)
+        total = sum(((logarithm - extreme) * order).exp() for logarithm in logarithms)
+        return (extreme + (total / len(logarithms)).ln() / order).exp()
+
+
 def distance(result, exact):
     """The largest distance of the result from the exact values, relative to
     the largest exact value."""

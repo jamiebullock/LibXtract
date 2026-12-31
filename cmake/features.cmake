@@ -963,12 +963,19 @@ foreach(i RANGE ${last})
     tag_flags(tag_flags "${where}" "${feature}")
 
     required(input "${where}" "${feature}" OBJECT input)
-    only_keys("${where}" "${input}" format unit accepts frames length)
+    only_keys("${where}" "${input}" format unit min max accepts frames length)
     required(input_format "${where}" "${input}" STRING format)
     set(input_format_name "${input_format}")
     required(input_unit "${where}" "${input}" STRING unit)
     format_enumerator(input_format "${where}" input.format "${input_format}")
     unit_enumerator(input_unit "${where}" input.unit "${input_unit}")
+    optional(input_minimum "${where}" "${input}" NUMBER min XTRACT_UNBOUNDED_MIN)
+    optional(input_maximum "${where}" "${input}" NUMBER max XTRACT_UNBOUNDED_MAX)
+    check_range("${where}, 'input'" "${input_minimum}" "${input_maximum}")
+    if(input_format STREQUAL "XTRACT_NO_DATA"
+       AND (NOT input_minimum STREQUAL "XTRACT_UNBOUNDED_MIN" OR NOT input_maximum STREQUAL "XTRACT_UNBOUNDED_MAX"))
+        fail("${where}" "its input has a range, and it takes no data")
+    endif()
     optional_count(frames "${where}" "${input}" frames 1)
     if(NOT frames EQUAL 1 AND NOT frames EQUAL 2)
         fail("${where}" "'input.frames' is ${frames}, expected 1 or 2")
@@ -1210,7 +1217,7 @@ foreach(i RANGE ${last})
         "        .sources = ${sources_c},\n"
         "        .validation_level = ${validation_level},\n"
         "        .tags = ${tag_flags},\n"
-        "        .data = {${input_format}, ${input_unit}, ${accepted_count}, ${accepted}, ${frames}, \"${length_rule}\"},\n"
+        "        .data = {${input_format}, ${input_unit}, ${input_minimum}, ${input_maximum}, ${accepted_count}, ${accepted}, ${frames}, \"${length_rule}\"},\n"
         "        .argc = ${argc},\n"
         "        .argv = ${argv},\n"
         "        .relation = ${relation_c},\n"

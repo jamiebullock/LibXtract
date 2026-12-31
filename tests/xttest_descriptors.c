@@ -151,7 +151,7 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         int introduced;
         const char *formulated_by;
         int formulated;
-    } measures[47] = {
+    } measures[48] = {
         {XTRACT_SPECTRAL_INHARMONICITY, 2, "Serra", 1998, "Peeters", 2004},
         {XTRACT_SPECTRAL_SLOPE, 2, "Serra", 1998, "Peeters", 2004},
         {XTRACT_ODD_EVEN_RATIO, 2, "Martin", 1998, "Peeters", 2004},
@@ -171,6 +171,7 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
         {XTRACT_LPC, 2, "Yule", 1927, "Levinson", 1946},
         {XTRACT_COHERENCE, 2, "Wiener", 1930, "Carter", 1973},
         {XTRACT_WELCH_SPECTRUM, 2, "Bartlett", 1948, "Welch", 1967},
+        {XTRACT_POWER_MEAN, 2, "Bienayme", 1840, "Hardy", 1934},
         {XTRACT_EWMA_AVERAGE, 2, "Brown", 1956, "Finch", 2009},
         {XTRACT_EWMA_VARIANCE, 2, "Brown", 1956, "Finch", 2009},
         {XTRACT_GRID_CENTRAL_MOMENTS, 2, "Sheppard", 1899, "Pearson", 1905},
@@ -202,7 +203,7 @@ UTEST(descriptors, a_measure_introduced_before_its_formulation_names_both_works)
     };
     int i;
 
-    for (i = 0; i < 47; i++)
+    for (i = 0; i < 48; i++)
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(measures[i].feature);
         ASSERT_EQ_MSG(d->source_count, measures[i].source_count, d->name);
@@ -912,6 +913,23 @@ UTEST(descriptors, appended_features_are_fully_described)
     ASSERT_EQ(xtract_descriptor(XTRACT_WELCH_SPECTRUM)->result.vector.format, XTRACT_SPECTRAL);
     ASSERT_EQ(xtract_descriptor(XTRACT_WELCH_SPECTRUM)->result.vector.unit, XTRACT_UNIT_ANY_SQUARED);
 
+    ASSERT_STREQ(xtract_descriptor(XTRACT_POWER_MEAN)->name, "power_mean");
+    ASSERT_EQ(xtract_descriptor(XTRACT_POWER_MEAN)->argc, 1);
+    ASSERT_EQ(xtract_descriptor(XTRACT_POWER_MEAN)->argv[0].type, XTRACT_FLOAT);
+    ASSERT_EQ(xtract_descriptor(XTRACT_POWER_MEAN)->argv[0].is_whole, XTRACT_FALSE);
+    ASSERT_EQ(xtract_descriptor(XTRACT_POWER_MEAN)->argv[0].min, XTRACT_UNBOUNDED_MIN);
+    ASSERT_EQ(xtract_descriptor(XTRACT_POWER_MEAN)->argv[0].max, XTRACT_UNBOUNDED_MAX);
+    ASSERT_EQ(xtract_descriptor(XTRACT_POWER_MEAN)->argv[0].default_value, 1.0);
+    ASSERT_EQ(xtract_descriptor(XTRACT_POWER_MEAN)->data.format, XTRACT_ARBITRARY_SERIES);
+    ASSERT_EQ(xtract_descriptor(XTRACT_POWER_MEAN)->data.unit, XTRACT_UNIT_ANY);
+    ASSERT_EQ(xtract_descriptor(XTRACT_POWER_MEAN)->data.min, 0.0);
+    ASSERT_EQ(xtract_descriptor(XTRACT_POWER_MEAN)->data.max, XTRACT_UNBOUNDED_MAX);
+    ASSERT_EQ(xtract_descriptor(XTRACT_MEAN)->data.min, XTRACT_UNBOUNDED_MIN);
+    ASSERT_EQ(xtract_descriptor(XTRACT_MEAN)->data.max, XTRACT_UNBOUNDED_MAX);
+    ASSERT_EQ(xtract_descriptor(XTRACT_POWER_MEAN)->is_scalar, XTRACT_TRUE);
+    ASSERT_EQ(xtract_descriptor(XTRACT_POWER_MEAN)->result.scalar.unit, XTRACT_UNIT_ANY);
+    ASSERT_EQ(xtract_descriptor(XTRACT_POWER_MEAN)->result.scalar.min, 0.0);
+
     ASSERT_STREQ(xtract_descriptor(XTRACT_GRID_MOMENTS)->name, "grid_moments");
     ASSERT_EQ(xtract_descriptor(XTRACT_GRID_MOMENTS)->argc, 1);
     ASSERT_EQ(xtract_descriptor(XTRACT_GRID_MOMENTS)->argv[0].type, XTRACT_INT);
@@ -1229,6 +1247,7 @@ UTEST(dispatch, slots_map_to_the_expected_function)
     ASSERT_TRUE(xtract[XTRACT_PRINCIPAL_VARIANCES] == xtract_principal_variances);
     ASSERT_TRUE(xtract[XTRACT_COHERENCE] == xtract_coherence);
     ASSERT_TRUE(xtract[XTRACT_WELCH_SPECTRUM] == xtract_welch_spectrum);
+    ASSERT_TRUE(xtract[XTRACT_POWER_MEAN] == xtract_power_mean);
     ASSERT_TRUE(xtract[XTRACT_GRID_MOMENTS] == xtract_grid_moments);
     ASSERT_TRUE(xtract[XTRACT_GRID_CENTRAL_MOMENTS] == xtract_grid_central_moments);
     ASSERT_TRUE(xtract[XTRACT_NORMALISED_MOMENTS] == xtract_normalised_moments);

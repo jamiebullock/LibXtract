@@ -177,6 +177,29 @@ def moment_of(xs, deviation, power):
     )
 
 
+def mean_roundings(xs):
+    """The roundings of the library's mean of the fractions, and their
+    reason."""
+    n = len(xs)
+    if adds_exactly(xs) and is_double(sum(xs) / n) and n & (n - 1) == 0:
+        return 0, f"{exact_sum('value', xs)}, and so is the division by N, a power of two"
+    roundings, reason = additions(xs, "values")
+    return roundings + 2, reason + "; the division, or a reciprocal and a multiplication"
+
+
+def rms_roundings(xs):
+    """The roundings of the library's root mean square of the fractions,
+    and their reason."""
+    n = len(xs)
+    squares = [x**2 for x in xs]
+    if adds_exactly(squares) and is_double(sum(squares) / n) and n & (n - 1) == 0:
+        return 1, (
+            f"the square root, which is correctly rounded; {exact_sum('square', squares)}, and so is the division "
+            "by N, a power of two"
+        )
+    return n + 2, "the square of every value; the N - 1 additions, in any order; the division; the square root"
+
+
 def records_on(out, series, xs):
     """A record of every feature on the series, whose values are the
     fractions `xs`, each with the arguments that the features before it give.
@@ -186,12 +209,7 @@ def records_on(out, series, xs):
     expected = {}
 
     value = sum(xs) / n
-    if adds_exactly(xs) and is_double(value) and n & (n - 1) == 0:
-        roundings, reason = 0, f"{exact_sum('value', xs)}, and so is the division by N, a power of two"
-    else:
-        roundings, reason = additions(xs, "values")
-        roundings += 2
-        reason += "; the division, or a reciprocal and a multiplication"
+    roundings, reason = mean_roundings(xs)
     # Two values are the least count of the variance, and a small count of
     # the mean
     with out.varying("count_small" if series == TWO_VALUES else out.varies):
@@ -260,17 +278,8 @@ def records_on(out, series, xs):
         roundings, reason = additions(xs, "values")
     expected["sum"] = out.rational("sum", series, f"sum {data(series)}", "sum_cast _", sum(xs), roundings, reason)
 
-    squares = [x**2 for x in xs]
-    value = sum(squares) / n
-    if adds_exactly(squares) and is_double(value) and n & (n - 1) == 0:
-        roundings, reason = 1, (
-            f"the square root, which is correctly rounded; {exact_sum('square', squares)}, and so is the division "
-            "by N, a power of two"
-        )
-    else:
-        roundings, reason = n + 2, (
-            "the square of every value; the N - 1 additions, in any order; the division; the square root"
-        )
+    value = sum(x**2 for x in xs) / n
+    roundings, reason = rms_roundings(xs)
     expected["rms_amplitude"] = out.root(
         "rms_amplitude", series, f"rmsAmplitude {data(series)}", "(meanSquare_cast _)", value, roundings, reason, True
     )

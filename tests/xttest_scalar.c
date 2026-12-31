@@ -1405,6 +1405,16 @@ UTEST(scalar, power_sum_of_ordinary_values_is_the_sum_of_the_powers)
     ASSERT_EQ(sum, 65.0);
 }
 
+UTEST(scalar, power_sum_at_an_order_below_zero_with_a_magnitude_of_zero_is_infinite_over_a_unit_of_1)
+{
+    double unit = 0.0, sum = 0.0;
+    double series[] = {2.0, 0.0, -4.0};
+
+    ASSERT_EQ(xtract_power_sum(series, 3, 0, -1.0, &unit, &sum), 3);
+    ASSERT_EQ(unit, 1.0);
+    ASSERT_EQ(sum, INFINITY);
+}
+
 UTEST(scalar, power_sum_of_large_values_is_over_the_largest_selected)
 {
     double unit = 0.0, sum = 0.0;
@@ -1516,6 +1526,414 @@ UTEST(scalar, power_root_at_an_order_whose_reciprocal_is_infinite_is_no_nan)
 {
     ASSERT_EQ(xtract_power_root(1.0, 1.0e-310), 1.0);
     ASSERT_TRUE(isinf(xtract_power_root(2.0, 1.0e-310)));
+}
+
+UTEST(scalar, geometric_mean_is_of_the_elements_above_zero_and_counts_them)
+{
+    double mean = -1.0;
+    double series[] = {4.0, -1.0, 0.0, 1.0, NAN};
+    double none[] = {0.0, -2.0};
+
+    ASSERT_EQ(xtract_geometric_mean(series, 5, &mean), 2);
+    ASSERT_EQ(mean, 2.0);
+    ASSERT_EQ(xtract_geometric_mean(none, 2, &mean), 0);
+    ASSERT_EQ(mean, 0.0);
+}
+
+UTEST(scalar, geometric_mean_is_within_two_doubles_at_the_ends_of_the_range)
+{
+    double mean = 0.0;
+    double small[] = {1.0e-300, 4.0e-300, 2.0e-300};
+    double large[] = {1.0e300, 4.0e300, 2.0e300};
+    double apart[] = {0x1p-1000, 0x1p1000, 0x1p-900, 0x1p900, 8.0};
+    double subnormal[] = {0x1p-1074, 0x1p-1072};
+
+    xtract_geometric_mean(small, 3, &mean);
+    CHECK_REL(mean, 2.0e-300, 2.0 * DBL_EPSILON);
+    xtract_geometric_mean(large, 3, &mean);
+    CHECK_REL(mean, 2.0e300, 2.0 * DBL_EPSILON);
+    xtract_geometric_mean(apart, 5, &mean);
+    CHECK_REL(mean, pow(2.0, 0.6), 2.0 * DBL_EPSILON);
+    xtract_geometric_mean(subnormal, 2, &mean);
+    ASSERT_EQ(mean, 0x1p-1073);
+}
+
+UTEST(scalar, geometric_mean_of_equal_elements_is_the_element_where_the_exponential_rounds_past_it)
+{
+    /* Without the limits to the smallest and largest element the mean of
+     * the first is one double above it and that of the second one below */
+    double mean = 0.0;
+    double above[7], below[7], below_at_64_times[7], largest[3] = {DBL_MAX, DBL_MAX, DBL_MAX};
+    int n;
+
+    for (n = 0; n < 7; n++)
+    {
+        above[n] = 0x1.5df3d43844632p+0;
+        below[n] = 0x1.6edd22562c4c6p+0;
+        below_at_64_times[n] = 0x1.6edd22562c4c6p+6;
+    }
+
+    xtract_geometric_mean(above, 7, &mean);
+    ASSERT_EQ(mean, 0x1.5df3d43844632p+0);
+    xtract_geometric_mean(below, 7, &mean);
+    ASSERT_EQ(mean, 0x1.6edd22562c4c6p+0);
+    xtract_geometric_mean(below_at_64_times, 7, &mean);
+    ASSERT_EQ(mean, 0x1.6edd22562c4c6p+6);
+    xtract_geometric_mean(largest, 3, &mean);
+    ASSERT_EQ(mean, DBL_MAX);
+}
+
+UTEST(scalar, geometric_mean_of_a_thousand_elements_just_above_powers_of_two_is_within_two_doubles)
+{
+    double mean = 0.0;
+    double series[1000];
+    int n;
+
+    for (n = 0; n < 1000; n++)
+        series[n] = (n % 2 ? 4.0 : 1.0) * (1.0 + 0x1p-10);
+
+    ASSERT_EQ(xtract_geometric_mean(series, 1000, &mean), 1000);
+    CHECK_REL(mean, 2.0 * (1.0 + 0x1p-10), 2.0 * DBL_EPSILON);
+}
+
+UTEST(scalar, geometric_mean_with_an_infinite_element_is_infinite)
+{
+    double mean = 0.0;
+    double series[] = {1.0, INFINITY, 2.0};
+
+    ASSERT_EQ(xtract_geometric_mean(series, 3, &mean), 3);
+    ASSERT_TRUE(isinf(mean) && mean > 0.0);
+}
+
+UTEST(scalar, power_mean_with_no_element_no_order_or_a_nan_order_is_an_argument_error)
+{
+    double data[] = {1.0, 2.0};
+    double order = 1.0, result = -1.0;
+
+    ASSERT_EQ(xtract_power_mean(NULL, data, 0, &order, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+    result = -1.0;
+    ASSERT_EQ(xtract_power_mean(NULL, data, 2, NULL, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+    result = -1.0;
+    order = NAN;
+    ASSERT_EQ(xtract_power_mean(NULL, data, 2, &order, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+}
+
+UTEST(scalar, power_mean_at_orders_of_1_and_2_is_the_mean_and_the_rms_amplitude)
+{
+    double data[] = {0.1, 0.7, 0.0, 2.5, 0.3};
+    double order = 1.0, result = 0.0, expected = 0.0;
+
+    ASSERT_EQ(xtract_power_mean(NULL, data, 5, &order, &result), XTRACT_SUCCESS);
+    xtract_mean(NULL, data, 5, NULL, &expected);
+    ASSERT_EQ(result, expected);
+
+    order = 2.0;
+    ASSERT_EQ(xtract_power_mean(NULL, data, 5, &order, &result), XTRACT_SUCCESS);
+    xtract_rms_amplitude(NULL, data, 5, NULL, &expected);
+    ASSERT_EQ(result, expected);
+}
+
+UTEST(scalar, power_mean_at_orders_of_0_and_minus_1_is_the_geometric_and_the_harmonic_mean)
+{
+    double data[] = {1.0, 2.0, 4.0};
+    double order = 0.0, result = 0.0;
+
+    ASSERT_EQ(xtract_power_mean(NULL, data, 3, &order, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 2.0);
+
+    order = -1.0;
+    ASSERT_EQ(xtract_power_mean(NULL, data, 3, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 12.0 / 7.0, 2.0 * DBL_EPSILON);
+}
+
+UTEST(scalar, power_mean_at_an_infinite_order_is_the_largest_value_and_at_a_negative_one_the_smallest)
+{
+    double data[] = {3.0, 0.5, 7.0, 2.0};
+    double large[] = {75.0, 50.0, 100.0};
+    double order = INFINITY, result = 0.0;
+
+    ASSERT_EQ(xtract_power_mean(NULL, data, 4, &order, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 7.0);
+
+    order = -INFINITY;
+    ASSERT_EQ(xtract_power_mean(NULL, data, 4, &order, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.5);
+    ASSERT_EQ(xtract_power_mean(NULL, large, 3, &order, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 50.0);
+}
+
+UTEST(scalar, power_mean_of_values_near_each_other_is_the_root_of_the_mean_power)
+{
+    double thirds[] = {1.0, 2.0, 3.0};
+    double large_thirds[] = {1.0e300, 2.0e300, 3.0e300};
+    double squares[] = {1.0, 4.0, 9.0};
+    double pair[] = {1.0, 2.0};
+    double order = 3.0, result = 0.0;
+
+    ASSERT_EQ(xtract_power_mean(NULL, thirds, 3, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, cbrt(12.0), 4.0 * DBL_EPSILON);
+    ASSERT_EQ(xtract_power_mean(NULL, large_thirds, 3, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, cbrt(12.0) * 1.0e300, 16.0 * DBL_EPSILON);
+
+    order = 0.5;
+    ASSERT_EQ(xtract_power_mean(NULL, squares, 3, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 4.0, 4.0 * DBL_EPSILON);
+
+    order = -2.0;
+    ASSERT_EQ(xtract_power_mean(NULL, pair, 2, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, sqrt(1.6), 4.0 * DBL_EPSILON);
+}
+
+UTEST(scalar, power_mean_of_values_far_from_each_other_is_the_root_of_the_mean_power)
+{
+    double data[] = {1.0, 10.0};
+    double order = 3.0, result = 0.0;
+
+    ASSERT_EQ(xtract_power_mean(NULL, data, 2, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, cbrt(500.5), 4.0 * DBL_EPSILON);
+
+    order = -3.0;
+    ASSERT_EQ(xtract_power_mean(NULL, data, 2, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, cbrt(2.0 / 1.001), 4.0 * DBL_EPSILON);
+}
+
+UTEST(scalar, power_mean_of_values_hundreds_of_decades_apart_is_the_root_of_the_mean_power)
+{
+    double about_1[] = {1.0e-100, 1.0e100};
+    double up_to_1[] = {1.0e-300, 1.0};
+    double order = 3.0, result = 0.0;
+
+    ASSERT_EQ(xtract_power_mean(NULL, about_1, 2, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 1.0e100 * cbrt(0.5), 8.0 * DBL_EPSILON);
+    ASSERT_EQ(xtract_power_mean(NULL, up_to_1, 2, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, cbrt(0.5), 8.0 * DBL_EPSILON);
+
+    order = -3.0;
+    ASSERT_EQ(xtract_power_mean(NULL, about_1, 2, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 1.0e-100 * cbrt(2.0), 8.0 * DBL_EPSILON);
+    ASSERT_EQ(xtract_power_mean(NULL, up_to_1, 2, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 1.0e-300 * cbrt(2.0), 8.0 * DBL_EPSILON);
+}
+
+UTEST(scalar, power_mean_at_an_order_near_zero_is_within_a_few_doubles)
+{
+    /* The geometric mean is 2 and the variance of the logarithms is two
+     * thirds of the square of ln 2, half of which times the order is the
+     * logarithm of the power mean over the geometric mean. The mean power
+     * itself is 1 to within the order, and its root holds 7 digits */
+    const double spread = 2.0 / 3.0 * log(2.0) * log(2.0);
+    double data[] = {1.0, 2.0, 4.0};
+    double order = 1.0e-9, result = 0.0;
+
+    ASSERT_EQ(xtract_power_mean(NULL, data, 3, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 2.0 * exp(0.5 * order * spread), 4.0 * DBL_EPSILON);
+
+    order = -1.0e-9;
+    ASSERT_EQ(xtract_power_mean(NULL, data, 3, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 2.0 * exp(0.5 * order * spread), 4.0 * DBL_EPSILON);
+}
+
+UTEST(scalar, power_mean_is_finite_where_the_powers_are_beyond_the_range)
+{
+    double small[] = {1.0e-200, 4.0e-200};
+    double large[] = {1.0e200, 4.0e200};
+    double order = 3.0, result = 0.0;
+
+    ASSERT_EQ(xtract_power_mean(NULL, small, 2, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, cbrt(32.5) * 1.0e-200, 8.0 * DBL_EPSILON);
+    ASSERT_EQ(xtract_power_mean(NULL, large, 2, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, cbrt(32.5) * 1.0e200, 8.0 * DBL_EPSILON);
+
+    order = -3.0;
+    ASSERT_EQ(xtract_power_mean(NULL, small, 2, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, cbrt(128.0 / 65.0) * 1.0e-200, 8.0 * DBL_EPSILON);
+    ASSERT_EQ(xtract_power_mean(NULL, large, 2, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, cbrt(128.0 / 65.0) * 1.0e200, 8.0 * DBL_EPSILON);
+}
+
+UTEST(scalar, power_mean_of_equal_values_is_the_value_at_every_other_order)
+{
+    static const double orders[] = {-INFINITY, -50.0, -2.5, -1.0, -1.0e-12, 0.0, 1.0e-12, 0.3, 3.0, 7.0, 50.0, INFINITY};
+    double data[] = {0.1, 0.1, 0.1};
+    double result = 0.0;
+    int i;
+
+    for (i = 0; i < 12; i++)
+    {
+        ASSERT_EQ(xtract_power_mean(NULL, data, 3, &orders[i], &result), XTRACT_SUCCESS);
+        ASSERT_EQ(result, 0.1);
+    }
+}
+
+UTEST(scalar, power_mean_does_not_fall_as_the_order_rises_and_is_between_the_smallest_and_largest_value)
+{
+    static const double orders[] = {-INFINITY, -40.0, -3.0, -1.0, -0.2, -1.0e-7, 0.0, 1.0e-7, 0.2, 1.0, 2.0, 3.0, 40.0, INFINITY};
+    double data[] = {0.4, 3.0, 0.07, 1.5, 22.0};
+    double result = 0.0, before = 0.07;
+    int i;
+
+    for (i = 0; i < 14; i++)
+    {
+        ASSERT_EQ(xtract_power_mean(NULL, data, 5, &orders[i], &result), XTRACT_SUCCESS);
+        ASSERT_GE(result, before);
+        ASSERT_LE(result, 22.0);
+        before = result;
+    }
+    ASSERT_EQ(result, 22.0);
+}
+
+UTEST(scalar, power_mean_with_a_value_of_zero_is_zero_at_orders_of_zero_and_below)
+{
+    static const double orders[] = {-INFINITY, -3.0, -1.0, -1.0e-9, 0.0};
+    double data[] = {4.0, 0.0, 9.0};
+    double result = -1.0;
+    int i;
+
+    for (i = 0; i < 5; i++)
+    {
+        result = -1.0;
+        ASSERT_EQ(xtract_power_mean(NULL, data, 3, &orders[i], &result), XTRACT_SUCCESS);
+        ASSERT_EQ(result, 0.0);
+    }
+}
+
+UTEST(scalar, power_mean_with_a_value_of_zero_counts_it_at_orders_above_zero)
+{
+    double data[] = {4.0, 0.0, 9.0, 0.0};
+    double zeros[] = {0.0, 0.0};
+    double order = 0.5, result = 0.0;
+
+    ASSERT_EQ(xtract_power_mean(NULL, data, 4, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 1.5625, 4.0 * DBL_EPSILON);
+
+    order = 3.0;
+    ASSERT_EQ(xtract_power_mean(NULL, data, 4, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, cbrt(793.0 / 4.0), 4.0 * DBL_EPSILON);
+
+    order = INFINITY;
+    ASSERT_EQ(xtract_power_mean(NULL, data, 4, &order, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 9.0);
+
+    order = 0.01;
+    ASSERT_EQ(xtract_power_mean(NULL, data, 4, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, pow((pow(4.0, 0.01) + pow(9.0, 0.01)) / 4.0, 100.0), 1.0e-12);
+
+    result = -1.0;
+    order = 3.0;
+    ASSERT_EQ(xtract_power_mean(NULL, zeros, 2, &order, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
+}
+
+UTEST(scalar, power_mean_with_values_of_zero_is_a_double_where_the_root_of_their_share_of_the_count_is_not)
+{
+    double data[] = {1.0e300, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+    double order = 0x1p-9, result = 0.0;
+
+    ASSERT_EQ(pow(0.125, 512.0), 0.0);
+    ASSERT_EQ(xtract_power_mean(NULL, data, 8, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, ldexp(1.0e300, -1536), 4.0 * DBL_EPSILON);
+
+    order = 0x1p-12;
+    ASSERT_EQ(xtract_power_mean(NULL, data, 8, &order, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
+}
+
+UTEST(scalar, power_mean_at_a_small_order_of_values_further_apart_than_the_range_of_a_double_is_near_their_geometric_mean)
+{
+    double data[] = {1.0e-200, 1.0e200, 1.0e200};
+    double order = 1.0e-20, result = 0.0;
+
+    ASSERT_EQ(1.0e200 / 1.0e-200, INFINITY);
+    ASSERT_EQ(xtract_power_mean(NULL, data, 3, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, cbrt(1.0e200), 1.0e-12);
+
+    order = -1.0e-20;
+    ASSERT_EQ(xtract_power_mean(NULL, data, 3, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, cbrt(1.0e200), 1.0e-12);
+}
+
+UTEST(scalar, power_mean_of_a_value_further_from_the_geometric_mean_than_the_range_of_a_double_is_the_root_of_the_mean_power)
+{
+    double above[] = {0x1p-1024, 0x1p-1024, 0x1p-1024, 0x1p512};
+    double below[] = {0x1p-1024, 0x1p512, 0x1p512, 0x1p512};
+    double order = 0x1p-9, result = 0.0;
+
+    ASSERT_EQ(0x1p512 / 0x1p-640, INFINITY);
+    ASSERT_EQ(xtract_power_mean(NULL, above, 4, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, pow((3.0 * 0.25 + 2.0) / 4.0, 512.0), 1.0e-12);
+
+    ASSERT_EQ(0x1p-1024 / 0x1p128, 0.0);
+    ASSERT_EQ(xtract_power_mean(NULL, below, 4, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, pow((0.25 + 3.0 * 2.0) / 4.0, 512.0), 1.0e-12);
+}
+
+UTEST(scalar, power_mean_with_a_value_below_zero_has_no_result_at_any_order)
+{
+    static const double orders[] = {-INFINITY, -2.0, 0.0, 1.0, 2.0, 2.5, INFINITY};
+    double data[] = {4.0, 9.0, -1.0e-300};
+    double with_nan[] = {NAN, -1.0};
+    double result = -1.0;
+    int i;
+
+    for (i = 0; i < 7; i++)
+    {
+        result = -1.0;
+        ASSERT_EQ(xtract_power_mean(NULL, data, 3, &orders[i], &result), XTRACT_NO_RESULT);
+        ASSERT_EQ(result, 0.0);
+    }
+
+    result = -1.0;
+    ASSERT_EQ(xtract_power_mean(NULL, with_nan, 2, &orders[3], &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result, 0.0);
+}
+
+UTEST(scalar, power_mean_with_a_nan_is_a_nan_at_any_order)
+{
+    static const double orders[] = {-INFINITY, -2.0, 0.0, 1.0, 2.0, 2.5, INFINITY};
+    double data[] = {4.0, NAN, 0.0};
+    double result = 0.0;
+    int i;
+
+    for (i = 0; i < 7; i++)
+    {
+        result = 0.0;
+        ASSERT_EQ(xtract_power_mean(NULL, data, 3, &orders[i], &result), XTRACT_SUCCESS);
+        ASSERT_TRUE(isnan(result));
+    }
+}
+
+UTEST(scalar, power_mean_with_an_infinite_value_is_infinite_at_orders_of_zero_and_above_and_leaves_it_out_below)
+{
+    static const double above[] = {0.0, 0.5, 1.0, 2.0, 2.5, 40.0, INFINITY};
+    static const double above_with_zero[] = {0x1p-11, 0.5, 1.0, 2.0, 2.5, 40.0, INFINITY};
+    double data[] = {1.0, INFINITY};
+    double with_zero[] = {0.0, INFINITY};
+    double order = -1.0, result = 0.0;
+    int i;
+
+    for (i = 0; i < 7; i++)
+    {
+        result = 0.0;
+        ASSERT_EQ(xtract_power_mean(NULL, data, 2, &above[i], &result), XTRACT_SUCCESS);
+        ASSERT_EQ(result, INFINITY);
+        result = 0.0;
+        ASSERT_EQ(xtract_power_mean(NULL, with_zero, 2, &above_with_zero[i], &result), XTRACT_SUCCESS);
+        ASSERT_EQ(result, INFINITY);
+    }
+
+    ASSERT_EQ(xtract_power_mean(NULL, data, 2, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 2.0, 2.0 * DBL_EPSILON);
+
+    order = -3.0;
+    ASSERT_EQ(xtract_power_mean(NULL, data, 2, &order, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, cbrt(2.0), 4.0 * DBL_EPSILON);
+
+    order = -INFINITY;
+    ASSERT_EQ(xtract_power_mean(NULL, data, 2, &order, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 1.0);
 }
 
 UTEST(scalar, zcr_of_alternating_signal)

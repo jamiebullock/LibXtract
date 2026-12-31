@@ -670,9 +670,8 @@ int xtract_flatness(xtract_context *ctx, const double *data, const ptrdiff_t N, 
 {
     ptrdiff_t n, count;
     int has_empty = 0;
-    double log_sum, den, mean, largest, over_largest;
+    double geometric, den, mean, largest, over_largest;
 
-    log_sum = 0.0;
     den = 0.0;
     count = 0;
 
@@ -682,15 +681,10 @@ int xtract_flatness(xtract_context *ctx, const double *data, const ptrdiff_t N, 
         return XTRACT_ARGUMENT_ERROR;
     }
 
-    /* Use log-domain computation to avoid underflow.
-     * Geometric mean = exp(sum(log(x)) / N). The product form,
-     * (product(x))^(1/N), underflows for any spectrum with more than ~50
-     * bins of typical magnitude values. */
     for (n = 0; n < N; n++)
     {
         if (data[n] > 0.0)
         {
-            log_sum += log(data[n]);
             den += data[n];
             count++;
         }
@@ -719,7 +713,8 @@ int xtract_flatness(xtract_context *ctx, const double *data, const ptrdiff_t N, 
         mean = largest * (over_largest / (double)count);
     }
 
-    *result = exp(log_sum / (double)count) / mean;
+    xtract_geometric_mean(data, N, &geometric);
+    *result = geometric / mean;
 
     /* The ratio is at most 1 by the AM-GM inequality; rounding can push it
      * just above */
@@ -961,6 +956,113 @@ int xtract_rms_amplitude(xtract_context *ctx, const double *data, const ptrdiff_
 
     xtract_power_sum_over_largest(data, N, 0, 2.0, &unit, &squares);
     *result = unit * sqrt(squares / (double)N);
+
+    return XTRACT_SUCCESS;
+}
+
+/* The power mean of the elements above 0 from their geometric mean: the
+ * mean of expm1() of the order times the logarithm of each over that mean is
+ * the mean power less 1, which holds the digits that the mean power loses
+ * beside 1 at an order near 0 */
+/* The logarithm of a value over the geometric mean of its series. Where the
+ * two are further apart than the range of a double their ratio is not a
+ * normal double, and there the difference of the logarithms is rounded at
+ * the size of the result */
+static double log_over(const double value, const double geometric)
+{
+    const double ratio = value / geometric;
+
+    if (ratio >= DBL_MIN && isfinite(ratio))
+        return log(ratio);
+
+    return log(value) - log(geometric);
+}
+
+static double power_mean_about_geometric(const double *data, const ptrdiff_t N, const double order)
+{
+    ptrdiff_t n, positive;
+    double geometric, sum = 0.0;
+
+    positive = xtract_geometric_mean(data, N, &geometric);
+    for (n = 0; n < N; n++)
+    {
+        if (data[n] > 0.0)
+            sum += expm1(order * log_over(data[n], geometric));
+    }
+
+    return geometric * exp(log1p(sum / (double)positive) / order);
+}
+
+int xtract_power_mean(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
+{
+    ptrdiff_t n, positive = 0;
+    int has_nan = 0;
+    double order, unit, sum, of_positive, half_root, smallest = INFINITY, largest = 0.0;
+
+    *result = 0.0;
+
+    if (N < 1 || argv == NULL)
+        return XTRACT_ARGUMENT_ERROR;
+
+    order = *(const double *)argv;
+    if (isnan(order))
+        return XTRACT_ARGUMENT_ERROR;
+
+    for (n = 0; n < N; n++)
+    {
+        if (data[n] < 0.0)
+            return XTRACT_NO_RESULT;
+        if (data[n] > 0.0)
+        {
+            positive++;
+            if (data[n] < smallest)
+                smallest = data[n];
+            if (data[n] > largest)
+                largest = data[n];
+        }
+        else if (isnan(data[n]))
+            has_nan = 1;
+    }
+
+    if (has_nan)
+    {
+        *result = NAN;
+        return XTRACT_SUCCESS;
+    }
+
+    if (positive == 0 || (positive < N && order <= 0.0))
+        return XTRACT_SUCCESS;
+
+    if (isinf(order))
+        *result = order > 0.0 ? largest : smallest;
+    else if (order == 1.0)
+        return xtract_mean(ctx, data, N, NULL, result);
+    else if (order == 2.0)
+        return xtract_rms_amplitude(ctx, data, N, NULL, result);
+    else if (order == 0.0)
+        xtract_geometric_mean(data, N, result);
+    else
+    {
+        /* Where the order times the logarithm of the largest element over
+         * the smallest is at most 4, the mean about the geometric mean is
+         * the more accurate of the two, and each of its terms is at most
+         * expm1(4) */
+        if (fabs(order) * (log(largest) - log(smallest)) <= 4.0)
+            of_positive = power_mean_about_geometric(data, N, order);
+        else
+        {
+            xtract_power_sum(data, N, 1, order, &unit, &sum);
+            of_positive = unit * xtract_power_root(sum / (double)positive, order);
+        }
+
+        /* An element of 0 adds nothing to the sum of the powers, so the mean
+         * power over every element is that over those above 0 times their
+         * share of the count. The root of the share can be below the
+         * smallest double where the mean is not, and its square root is a
+         * double wherever the mean is one */
+        half_root = xtract_power_root((double)positive / (double)N, 2.0 * order);
+        *result = isinf(of_positive) ? of_positive : of_positive * half_root * half_root;
+    }
 
     return XTRACT_SUCCESS;
 }

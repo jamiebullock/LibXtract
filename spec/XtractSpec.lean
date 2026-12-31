@@ -49,6 +49,7 @@ import XtractSpec.Packed
 import XtractSpec.Patterns
 import XtractSpec.Peaks
 import XtractSpec.Pitch
+import XtractSpec.PowerMean
 import XtractSpec.Prediction
 import XtractSpec.Smoothing
 import XtractSpec.Smoothness
@@ -112,6 +113,7 @@ import XtractSpec.Records.Peaks
 import XtractSpec.Records.Pitch
 import XtractSpec.Records.PermutationEntropy
 import XtractSpec.Records.PhaseSpectrum
+import XtractSpec.Records.PowerMean
 import XtractSpec.Records.Prediction
 import XtractSpec.Records.Smoothing
 import XtractSpec.Records.SmoothingLarge

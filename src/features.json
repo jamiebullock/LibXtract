@@ -1907,6 +1907,21 @@
       "relation": "sample_rate > 0.0",
       "invariance": {"sign": "unchanged", "offset": "unchanged"},
       "result": {"kind": "vector", "format": "spectral", "unit": "any_squared", "length": "segment_length"}
+    },
+    {
+      "name": "power_mean",
+      "title": "Power Mean",
+      "description": "Extract the power mean of an input vector of values at or above 0",
+      "definition": "M_p = \\left(\\frac{1}{N} \\sum_{n=0}^{N-1} x_n^p\\right)^{1/p}, \\quad x_n \\ge 0, \\quad p = \\text{the order}; \\quad M_0 = \\left(\\prod_{n=0}^{N-1} x_n\\right)^{1/N}, \\quad M_{\\infty} = \\max_n x_n, \\quad M_{-\\infty} = \\min_n x_n; \\quad M_p = 0 \\text{ when } p \\le 0 \\text{ and some } x_n = 0; \\text{ no result when some } x_n < 0",
+      "sources": [{"role": "origin", "authors": ["Bienayme"], "year": 1840, "title": "Quelques proprietes des moyens arithmetiques de puissances de quantites positives", "venue": "L'Institut 342, volume 8, pages 216-217, as cited in the translation of Pulskamp (2010), Xavier University"}, {"role": "formulation", "authors": ["Hardy", "Littlewood", "Polya"], "year": 1934, "title": "Inequalities", "venue": "Cambridge University Press", "locator": "sections 2.1 and 2.3"}],
+      "validation_level": 3,
+      "input": {"format": "arbitrary_series", "unit": "any", "min": 0},
+      "argument_type": "float",
+      "arguments": [
+        {"name": "order", "kind": "setting", "unit": "none", "default": 1}
+      ],
+      "invariance": {"order": "unchanged", "reversal": "unchanged"},
+      "result": {"kind": "scalar", "unit": "any", "min": 0}
     }
   ]
 }

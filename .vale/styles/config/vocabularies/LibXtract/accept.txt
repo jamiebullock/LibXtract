@@ -46,6 +46,7 @@ Kokkinakis
 Krimphoff
 Larson
 librosa
+Littlewood
 Maddox
 mahotas
 Maenpaa
@@ -69,6 +70,7 @@ Petrosian
 Pietikainen
 Pihl
 Pincus
+Polya
 Pomeau
 Puckette
 Rabiner
