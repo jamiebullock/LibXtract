@@ -247,6 +247,19 @@ extern "C"
         XTRACT_PROPERTY_LEVELS          /* the number of levels the elements were quantised to */
     } xtract_property_t;
 
+    /** \brief Enumeration of the orders a feature requires of the frequencies of an array of coefficients and frequencies
+     *
+     * An array that is not in the order its feature requires is an argument error.
+     */
+    typedef enum xtract_frequency_order_
+    {
+        XTRACT_NO_FREQUENCIES,             /* the layout has no frequencies */
+        XTRACT_FREQUENCIES_IN_ANY_ORDER,   /* the feature requires no order */
+        XTRACT_FREQUENCIES_NOT_DESCENDING, /* no frequency is a NaN, and none is below that of an element before it. An element whose frequency is below 0 is empty and is passed over */
+        XTRACT_FREQUENCIES_ASCENDING,      /* the first frequency is at least 0 and each other one is finite and above the one before it */
+        XTRACT_FREQUENCIES_EQUAL_STEPS     /* the first frequency is 0, the second is the step, above 0 and finite, and frequency i is i times the step to within a billionth of the step */
+    } xtract_frequency_order_t;
+
     /** \brief Enumeration of the data a result that a feature takes as an argument is the result of
      *
      * When a feature is called to give such a result, the data that result is to be of is the data of each XTRACT_SUBJECT_ANY argument the feature has in turn: the variance that xtract_standard_deviation() takes is the variance of the data the standard deviation is wanted of.
@@ -391,8 +404,9 @@ extern "C"
         {
             xtract_vector_t format;                  /**< the layout of the array */
             xtract_unit_t unit;                      /**< the unit of its elements */
-            double min;                              /**< the least value of an element, or XTRACT_UNBOUNDED_MIN when the elements have no lower bound. The range includes both its ends, and an element outside it, as a NaN is, is an argument error */
+            double min;                              /**< the least value of an element, or XTRACT_UNBOUNDED_MIN when the elements have no lower bound. The range includes both its ends, and an element outside it, as a NaN is, is an argument error. In a layout of coefficients and frequencies the range is that of a coefficient */
             double max;                              /**< the greatest value of an element, or XTRACT_UNBOUNDED_MAX when the elements have no upper bound or their bound depends on an argument */
+            xtract_frequency_order_t frequencies;    /**< the order the feature requires of the frequencies, or XTRACT_NO_FREQUENCIES when the layout has none */
             int accept_count;                        /**< the number of entries of accepts, or 0 when only the caller has such data */
             const xtract_quantity_t *const *accepts; /**< the quantities the feature's definition is stated for, the one its sources use first, or NULL when accept_count is 0. The function takes any array of the layout, and the validation level holds for these quantities only. When frames is 2, each frame is the quantity */
             int frames;                              /**< 2 when the data is two frames of equal length one after the other, successive results of one feature with the current one first, and 1 otherwise */

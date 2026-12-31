@@ -128,7 +128,10 @@ enumeration:
 - `input` gives the `format` and the `unit` of the data, and `length`, the
   rule for N. `min` and `max` are the range of an element where the data has
   one: an element outside it is an argument error, and a NaN is outside
-  every range.
+  every range. In a layout of coefficients and frequencies the range is that
+  of a coefficient, and `frequencies` names the order the feature requires
+  of the frequencies, `not_descending`, `ascending` or `equal_steps`, where
+  it requires one: an array in another order is an argument error.
   `accepts` lists the quantities the feature's definition is stated for, the
   one its sources use first, and is left out when only the caller has such
   data. The function takes any array of the layout, and the
