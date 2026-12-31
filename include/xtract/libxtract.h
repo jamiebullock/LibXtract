@@ -89,7 +89,7 @@ extern "C"
      *
      * Every feature function returns one of these. A code other than XTRACT_SUCCESS means the result is not usable.
      *
-     * XTRACT_ARGUMENT_ERROR: the caller broke the function's contract: N below the documented minimum, a NULL argv where one is required, an argv value outside its documented range, an element of the data outside its documented range, or more elements than the fixed table the function applies. A scalar result is set to 0, a vector result is left untouched, and nothing is computed.
+     * XTRACT_ARGUMENT_ERROR: the caller broke the function's contract: N below the documented minimum, a NULL argv where one is required, an argv value outside its documented range, an element of the data outside its documented range, or more elements than the fixed table the function applies. A NaN is outside every documented range. A scalar result is set to 0, a vector result is left untouched, and nothing is computed.
      *
      * XTRACT_NO_RESULT: the arguments are valid but the data has no answer, such as a zero amplitude sum, a zero denominator or no periodicity. The result is set to 0, except that an array of the layout XTRACT_SPECTRAL has every element empty: its coefficient is 0 and its frequency is XTRACT_EMPTY_FREQUENCY.
      *
@@ -352,7 +352,7 @@ extern "C"
         xtract_argument_kind_t kind; /**< where its value comes from */
         xtract_type_t type;          /**< the type of the element of argv that holds it, or of the object argv points to */
         xtract_unit_t unit;          /**< the unit of its value */
-        double min;                  /**< the least value of its range, or XTRACT_UNBOUNDED_MIN when it has no lower bound. The range includes both its ends, and a relation can refuse values in it. An argument whose values are whole numbers has both ends, neither further from 0 than XTRACT_MAX_LENGTH */
+        double min;                  /**< the least value of its range, or XTRACT_UNBOUNDED_MIN when it has no lower bound. The range includes both its ends and no NaN, and a relation can refuse values in it. An argument whose values are whole numbers has both ends, neither further from 0 than XTRACT_MAX_LENGTH */
         double max;                  /**< the greatest value of its range, or XTRACT_UNBOUNDED_MAX when it has no upper bound */
 
         const xtract_quantity_t *accepts; /**< what the argument accepts. Its providers are where the value usually comes from: the function takes any value in the range */
@@ -391,7 +391,7 @@ extern "C"
         {
             xtract_vector_t format;                  /**< the layout of the array */
             xtract_unit_t unit;                      /**< the unit of its elements */
-            double min;                              /**< the least value of an element, or XTRACT_UNBOUNDED_MIN when the elements have no lower bound. The range includes both its ends, and an element outside it is an argument error */
+            double min;                              /**< the least value of an element, or XTRACT_UNBOUNDED_MIN when the elements have no lower bound. The range includes both its ends, and an element outside it, as a NaN is, is an argument error */
             double max;                              /**< the greatest value of an element, or XTRACT_UNBOUNDED_MAX when the elements have no upper bound or their bound depends on an argument */
             int accept_count;                        /**< the number of entries of accepts, or 0 when only the caller has such data */
             const xtract_quantity_t *const *accepts; /**< the quantities the feature's definition is stated for, the one its sources use first, or NULL when accept_count is 0. The function takes any array of the layout, and the validation level holds for these quantities only. When frames is 2, each frame is the quantity */

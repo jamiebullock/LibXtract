@@ -1890,18 +1890,18 @@ UTEST(scalar, power_mean_with_a_value_below_zero_is_an_argument_error_at_any_ord
     ASSERT_EQ(result, 0.0);
 }
 
-UTEST(scalar, power_mean_with_a_nan_is_a_nan_at_any_order)
+UTEST(scalar, power_mean_with_a_nan_is_an_argument_error_at_any_order)
 {
     static const double orders[] = {-INFINITY, -2.0, 0.0, 1.0, 2.0, 2.5, INFINITY};
     double data[] = {4.0, NAN, 0.0};
-    double result = 0.0;
+    double result;
     int i;
 
     for (i = 0; i < 7; i++)
     {
-        result = 0.0;
-        ASSERT_EQ(xtract_power_mean(NULL, data, 3, &orders[i], &result), XTRACT_SUCCESS);
-        ASSERT_TRUE(isnan(result));
+        result = -1.0;
+        ASSERT_EQ(xtract_power_mean(NULL, data, 3, &orders[i], &result), XTRACT_ARGUMENT_ERROR);
+        ASSERT_EQ(result, 0.0);
     }
 }
 

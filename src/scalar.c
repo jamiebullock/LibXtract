@@ -996,7 +996,6 @@ static double power_mean_about_geometric(const double *data, const ptrdiff_t N, 
 int xtract_power_mean(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     ptrdiff_t n, positive = 0;
-    int has_nan = 0;
     double order, unit, sum, of_positive, half_root, smallest = INFINITY, largest = 0.0;
 
     *result = 0.0;
@@ -1010,7 +1009,7 @@ int xtract_power_mean(xtract_context *ctx, const double *data, const ptrdiff_t N
 
     for (n = 0; n < N; n++)
     {
-        if (data[n] < 0.0)
+        if (!(data[n] >= 0.0))
             return XTRACT_ARGUMENT_ERROR;
         if (data[n] > 0.0)
         {
@@ -1020,14 +1019,6 @@ int xtract_power_mean(xtract_context *ctx, const double *data, const ptrdiff_t N
             if (data[n] > largest)
                 largest = data[n];
         }
-        else if (isnan(data[n]))
-            has_nan = 1;
-    }
-
-    if (has_nan)
-    {
-        *result = NAN;
-        return XTRACT_SUCCESS;
     }
 
     if (positive == 0 || (positive < N && order <= 0.0))
