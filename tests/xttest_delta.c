@@ -642,12 +642,25 @@ UTEST(kullback_leibler_divergence, a_bin_that_the_current_frame_loses_counts_as_
     CHECK_REL(result, log(2.0), EPSILON);
 }
 
-UTEST(kullback_leibler_divergence, negative_elements_count_as_zero)
+UTEST(kullback_leibler_divergence, an_element_below_0_or_a_nan_in_either_frame_is_an_argument_error)
 {
-    double data[] = {1.0, -5.0, 1.0, 1.0};
-    double result = -1.0;
-    ASSERT_EQ(xtract_kullback_leibler_divergence(NULL, data, 4, NULL, &result), XTRACT_SUCCESS);
-    CHECK_REL(result, log(2.0), EPSILON);
+    const double outside[2] = {-0x1p-1074, NAN};
+    int i, at;
+
+    for (at = 0; at < 4; at++)
+        for (i = 0; i < 2; i++)
+        {
+            double data[] = {1.0, 0.0, 1.0, 1.0, 0.0};
+            double result = -1.0;
+
+            data[at] = outside[i];
+            ASSERT_EQ(xtract_kullback_leibler_divergence(NULL, data, 4, NULL, &result), XTRACT_ARGUMENT_ERROR);
+            ASSERT_EQ(result, 0.0);
+            data[at] = at == 1 ? -0.0 : 1.0;
+            data[4] = outside[i];
+            ASSERT_EQ(xtract_kullback_leibler_divergence(NULL, data, 4, NULL, &result), XTRACT_SUCCESS);
+            CHECK_REL(result, log(2.0), EPSILON);
+        }
 }
 
 UTEST(kullback_leibler_divergence, an_empty_current_frame_has_no_result)
@@ -822,13 +835,26 @@ UTEST(modified_kullback_leibler, is_almost_unchanged_by_a_common_gain)
     CHECK_REL(a, log(1.5) + log(3.0) + log(4.0), 1e-6);
 }
 
-UTEST(modified_kullback_leibler, negative_elements_count_as_zero)
+UTEST(modified_kullback_leibler, an_element_below_0_or_a_nan_in_either_frame_is_an_argument_error)
 {
-    double data[] = {1.0, -2.0, 1.0, -3.0};
+    const double outside[2] = {-0x1p-1074, NAN};
     double epsilon = 1.0;
-    double result = -1.0;
-    ASSERT_EQ(xtract_modified_kullback_leibler(NULL, data, 4, &epsilon, &result), XTRACT_SUCCESS);
-    CHECK_REL(result, log(1.5), EPSILON);
+    int i, at;
+
+    for (at = 0; at < 4; at++)
+        for (i = 0; i < 2; i++)
+        {
+            double data[] = {1.0, 0.0, 1.0, 0.0, 0.0};
+            double result = -1.0;
+
+            data[at] = outside[i];
+            ASSERT_EQ(xtract_modified_kullback_leibler(NULL, data, 4, &epsilon, &result), XTRACT_ARGUMENT_ERROR);
+            ASSERT_EQ(result, 0.0);
+            data[at] = at == 0 || at == 2 ? 1.0 : -0.0;
+            data[4] = outside[i];
+            ASSERT_EQ(xtract_modified_kullback_leibler(NULL, data, 4, &epsilon, &result), XTRACT_SUCCESS);
+            CHECK_REL(result, log(1.5), EPSILON);
+        }
 }
 
 UTEST(modified_kullback_leibler, a_rise_from_zero_with_a_zero_argument_has_no_result)

@@ -12,10 +12,7 @@ src/context.c	cxx_div_to_mul	43	build_transform	1	while (root * root < ctx->tran
 src/context.c	cxx_div_to_mul	62	build_transform	1	ctx->cosines = (double *)calloc((size_t)ctx->transform_limit / 2, sizeof(double));	only enlarges the cosine table, which the transform reads no further than it needs
 src/context.c	cxx_init_const	11	build_transform	1	ptrdiff_t root = 1;	only enlarges the bit-reversal table, which the transform reads no further than it needs
 src/delta.c	cxx_lt_to_le	13	xtract_kullback_leibler_divergence	1	if (*result < 0.0)	at a result of 0 the clamp writes +0.0 over a zero
-src/delta.c	cxx_gt_to_ge	25	xtract_modified_kullback_leibler	1	previous = (data[M + n] > 0.0 ? data[M + n] : 0.0) + epsilon;	at an element of 0 both forms give 0 before epsilon is added
-src/delta.c	cxx_gt_to_ge	19	xtract_modified_kullback_leibler	1	current = data[n] > 0.0 ? data[n] : 0.0;	at an element of 0 both forms give 0, which is skipped
 src/delta.c	cxx_lt_to_le	15	xtract_itakura_saito_divergence	1	*result = sum < 0.0 ? 0.0 : sum;	at a sum of 0 both forms give 0
-src/delta.c	cxx_gt_to_ge	17	xtract_kullback_leibler_divergence	1	if (previous[n] > 0.0)	at a previous element of 0 the total gains 0 either way
 src/power_sum.c	cxx_gt_to_ge	15	xtract_largest_magnitude	1	if (magnitude > *largest || isnan(magnitude))	a magnitude equal to the largest so far replaces it with an equal value
 src/power_sum.c	cxx_lt_to_le	35	power_sum_over_smallest	1	if (magnitude >= 0.0 && magnitude < smallest)	at equality both forms assign or keep the same value
 src/power_sum.c	cxx_lt_to_le	11	xtract_power_sum	1	if (order < 0.0)	at an order of 0 every power is 1, so the sum of the powers themselves holds and the line is not reached

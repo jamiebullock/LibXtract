@@ -16,23 +16,24 @@ two frames of coefficients and sums a term for each place.
 
 The term of the modified Kullback-Leibler divergence, for a coefficient of
 the first frame that is above 0, is the logarithm of one more than its
-quotient by the coefficient at its place in the second frame and an offset. A
-coefficient of the second frame that is below 0 counts as 0. The definition
-is the feature's only where the library gives a result: it gives none where
-a coefficient above 0 has a coefficient of the second frame and an offset
-that are both 0.
+quotient by the coefficient at its place in the second frame and an offset.
+The definition is the feature's only where the library gives a result: it
+gives none where a coefficient above 0 has a coefficient of the second frame
+and an offset that are both 0.
 
 The term of the Itakura-Saito divergence is the quotient of the two
 coefficients, less its logarithm and less 1. The definition is the feature's
 only where the library gives a result, which is where every coefficient of
 both frames is above 0.
 
-The Kullback-Leibler divergence takes each frame as shares of its sum, a
-coefficient below 0 counted as 0. Its term, for a place where the first
-frame is above 0, is the share of the first frame times the logarithm of
-that share over the share of the second. The definition is the feature's
-only where the library gives a result, which is where the first frame has a
-coefficient above 0 and the second frame has one wherever the first does.
+The Kullback-Leibler divergence takes each frame as shares of its sum. Its
+term, for a place where the first frame is above 0, is the share of the
+first frame times the logarithm of that share over the share of the second.
+The definition is the feature's only where the library gives a result, which
+is where the first frame has a coefficient above 0 and the second frame has
+one wherever the first does.
+
+The library refuses a coefficient below 0 for each of the three.
 
 The quotients compute over ℚ, so the kernel has those of a record's frames.
 A theorem about a record of the Kullback-Leibler divergence has a theorem for
@@ -55,11 +56,10 @@ section Ordered
 variable {α : Type*} [Field α] [LinearOrder α]
 
 /-- For each coefficient of the first frame that is above 0, one more than its quotient by the
-coefficient at its place in the second frame, taken as 0 where it is below 0, and the
-offset. -/
+coefficient at its place in the second frame and the offset. -/
 def risingRatios (offset : α) (xs : List α) : List α :=
   (((xs.take (xs.length / 2)).zip (xs.drop (xs.length / 2))).filter fun p => 0 < p.1).map
-    fun p => 1 + p.1 / (max p.2 0 + offset)
+    fun p => 1 + p.1 / (p.2 + offset)
 
 end Ordered
 
@@ -67,15 +67,18 @@ end Ordered
 noncomputable def modifiedKullbackLeibler (offset : ℝ) (xs : List ℝ) : ℝ :=
   ((risingRatios offset xs).map Real.log).sum
 
-/-- The range that `src/features.json` states for the result, for an offset of 0 or more. -/
-theorem modifiedKullbackLeibler_nonneg {offset : ℝ} (h : 0 ≤ offset) (xs : List ℝ) :
-    0 ≤ modifiedKullbackLeibler offset xs := by
+/-- The range that `src/features.json` states for the result, for an offset of 0 or more and
+coefficients of 0 or more. -/
+theorem modifiedKullbackLeibler_nonneg {offset : ℝ} (h : 0 ≤ offset) {xs : List ℝ}
+    (least : ∀ x ∈ xs, 0 ≤ x) : 0 ≤ modifiedKullbackLeibler offset xs := by
   apply List.sum_nonneg
   intro term member
   obtain ⟨ratio, hratio, rfl⟩ := List.mem_map.mp member
   obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hratio
   have above : 0 < p.1 := by simpa using (List.mem_filter.mp hp).2
-  have denominator : 0 ≤ max p.2 0 + offset := add_nonneg (le_max_right _ _) h
+  have previous : 0 ≤ p.2 :=
+    least p.2 (List.mem_of_mem_drop (List.of_mem_zip (List.mem_filter.mp hp).1).2)
+  have denominator : 0 ≤ p.2 + offset := add_nonneg previous h
   exact Real.log_nonneg (le_add_of_nonneg_right (div_nonneg above.le denominator))
 
 /-! ### Evaluation over ℚ -/
@@ -183,10 +186,9 @@ section Ordered
 
 variable {α : Type*} [Field α] [LinearOrder α]
 
-/-- Each coefficient of the first frame with the coefficient at its place in the second, a
-coefficient below 0 counted as 0. -/
-def framePairs (xs : List α) : List (α × α) :=
-  ((xs.take (xs.length / 2)).zip (xs.drop (xs.length / 2))).map fun p => (max p.1 0, max p.2 0)
+/-- Each coefficient of the first frame with the coefficient at its place in the second. -/
+def framePairs {α : Type*} (xs : List α) : List (α × α) :=
+  (xs.take (xs.length / 2)).zip (xs.drop (xs.length / 2))
 
 /-- For each place where the first frame is above 0: the share that its coefficient has of
 the sum of its frame, and that share over the share that the coefficient of the second frame
@@ -207,11 +209,10 @@ noncomputable def kullbackLeiblerDivergence (xs : List ℝ) : ℝ :=
 
 theorem framePairs_cast (xs : List ℚ) :
     framePairs (xs.map (↑) : List ℝ) = (framePairs xs).map fun p => ((p.1 : ℝ), (p.2 : ℝ)) := by
-  simp only [framePairs, List.length_map, ← List.map_take, ← List.map_drop, List.zip_map,
-    List.map_map]
+  simp only [framePairs, List.length_map, ← List.map_take, ← List.map_drop, List.zip_map]
   apply List.map_congr_left
   intro p _
-  simp
+  rfl
 
 theorem shareTerms_cast (xs : List ℚ) :
     shareTerms (xs.map (↑) : List ℝ) = (shareTerms xs).map fun t => ((t.1 : ℝ), (t.2 : ℝ)) := by
@@ -279,16 +280,17 @@ theorem sum_share_log_ge (current previous : ℝ) (hc : 0 < current) (hp : 0 < p
         linarith
       linarith
 
-/-- The range that `src/features.json` states for the result, where the first frame has a
-coefficient above 0 and the second frame has one wherever the first does, which is where the
-library gives a result. -/
-theorem kullbackLeiblerDivergence_nonneg {xs : List ℝ}
+/-- The range that `src/features.json` states for the result, where no coefficient is below 0,
+the first frame has a coefficient above 0 and the second frame has one wherever the first
+does, which is where the library gives a result. -/
+theorem kullbackLeiblerDivergence_nonneg {xs : List ℝ} (least : ∀ x ∈ xs, 0 ≤ x)
     (current : 0 < ((framePairs xs).map Prod.fst).sum)
     (covered : ∀ p ∈ framePairs xs, 0 < p.1 → 0 < p.2) : 0 ≤ kullbackLeiblerDivergence xs := by
   have nonneg : ∀ p ∈ framePairs xs, 0 ≤ p.1 ∧ 0 ≤ p.2 := by
     intro p hp
-    obtain ⟨q, _, rfl⟩ := List.mem_map.mp hp
-    exact ⟨le_max_right _ _, le_max_right _ _⟩
+    have member : p ∈ (xs.take (xs.length / 2)).zip (xs.drop (xs.length / 2)) := hp
+    exact ⟨least p.1 (List.mem_of_mem_take (List.of_mem_zip member).1),
+      least p.2 (List.mem_of_mem_drop (List.of_mem_zip member).2)⟩
   have previous : 0 < ((framePairs xs).map Prod.snd).sum := by
     have some : ((framePairs xs).map fun _ => (0 : ℝ)).sum < ((framePairs xs).map Prod.fst).sum := by
       simpa using current
@@ -350,8 +352,7 @@ theorem modifiedKullbackLeibler_level (offset : ℝ) (xs : List ℝ) {level : �
     apply List.map_congr_left
     intro p _
     simp only [Function.comp_apply, Prod.map_fst, Prod.map_snd]
-    rw [show max (level * p.2) 0 + level * offset = level * (max p.2 0 + offset) by
-      rw [mul_add, mul_max_of_nonneg _ _ h.le, mul_zero], mul_div_mul_left _ _ h.ne']
+    rw [← mul_add, mul_div_mul_left _ _ h.ne']
   unfold modifiedKullbackLeibler
   rw [ratios]
 
@@ -368,14 +369,9 @@ theorem itakuraSaitoDivergence_level (xs : List ℝ) {level : ℝ} (h : 0 < leve
   unfold itakuraSaitoDivergence
   rw [ratios]
 
-theorem framePairs_scale (xs : List ℝ) {level : ℝ} (h : 0 < level) :
-    framePairs (xs.map (level * ·)) = (framePairs xs).map (Prod.map (level * ·) (level * ·)) := by
-  unfold framePairs
-  rw [frames_scale, List.map_map, List.map_map]
-  apply List.map_congr_left
-  intro p _
-  simp only [Function.comp_apply, Prod.map_fst, Prod.map_snd, Prod.map_apply,
-    mul_max_of_nonneg _ _ h.le, mul_zero]
+theorem framePairs_scale (xs : List ℝ) (level : ℝ) :
+    framePairs (xs.map (level * ·)) = (framePairs xs).map (Prod.map (level * ·) (level * ·)) :=
+  frames_scale xs level
 
 /-- `level`: unit. -/
 theorem kullbackLeiblerDivergence_level (xs : List ℝ) {level : ℝ} (h : 0 < level) :
@@ -394,7 +390,7 @@ theorem kullbackLeiblerDivergence_level (xs : List ℝ) {level : ℝ} (h : 0 < l
       funext p
       simp only [Function.comp_apply, Prod.map_fst, mul_pos_iff_of_pos_left h]
     unfold shareTerms
-    rw [framePairs_scale xs h, firsts, seconds, List.sum_map_mul_left, List.sum_map_mul_left,
+    rw [framePairs_scale xs level, firsts, seconds, List.sum_map_mul_left, List.sum_map_mul_left,
       List.map_id', List.map_id', List.filter_map, kept, List.map_map]
     apply List.map_congr_left
     intro p _
