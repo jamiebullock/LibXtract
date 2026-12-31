@@ -478,7 +478,7 @@ Validation level 3, certified.
 
 xtract_lnorm()
 
-\f[ \|x\|_p = \left(\sum_{k \in K} |x_k|^p\right)^{1/p}, \quad K = \text{every } k \text{, the } k \text{ with } x_k > 0 \text{, or the } k \text{ with } x_k < 0 \text{, as the filter selects}, \quad p = \text{the order given when it is above 0, else } 2, \quad \max_{k \in K} |x_k| \text{ at an infinite order}; \text{ no result when } K \text{ is empty} \f]
+\f[ \|x\|_p = \left(\sum_{k \in K} |x_k|^p\right)^{1/p}, \quad K = \text{every } k \text{, the } k \text{ with } x_k > 0 \text{, or the } k \text{ with } x_k < 0 \text{, as the filter selects}, \quad p > 0 \text{ the order given}, \quad \max_{k \in K} |x_k| \text{ at an infinite order}; \text{ no result when } K \text{ is empty} \f]
 
 Defined by the library: this definition is the reference.
 
@@ -488,7 +488,7 @@ Validation level 3, certified.
 
 xtract_flux()
 
-\f[ \left(\sum_{k \in K} |X_n(k) - X_{n-1}(k)|^p\right)^{1/p}, \quad K = \text{every } k \text{, the rising } k \text{, or the falling } k \text{, as the filter selects}, \quad p = \text{the order given when it is above 0, else } 2, \quad \max_{k \in K} |X_n(k) - X_{n-1}(k)| \text{ at an infinite order}; \text{ no result when } K \text{ is empty} \f]
+\f[ \left(\sum_{k \in K} |X_n(k) - X_{n-1}(k)|^p\right)^{1/p}, \quad K = \text{every } k \text{, the rising } k \text{, or the falling } k \text{, as the filter selects}, \quad p > 0 \text{ the order given}, \quad \max_{k \in K} |X_n(k) - X_{n-1}(k)| \text{ at an infinite order}; \text{ no result when } K \text{ is empty} \f]
 
 Sources:
 - Origin: Masri (1996). "Computer modelling of sound for transformation and synthesis of musical signals". PhD thesis, University of Bristol, section 5.2.3.1, the numerator of equation 5.10, page 139

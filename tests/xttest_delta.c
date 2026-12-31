@@ -478,15 +478,31 @@ UTEST(delta, lnorm_of_an_infinite_value_is_infinite)
     ASSERT_TRUE(isinf(result) && result > 0.0);
 }
 
-UTEST(delta, lnorm_order_zero_means_two)
+UTEST(delta, lnorm_and_flux_refuse_an_order_that_is_not_above_0)
 {
-    double data[] = {3.0, -4.0, 2.0};
-    double argv[2] = {0.0, 0.0};
-    double result = 0.0;
+    double data[] = {3.0, -4.0, 2.0, 1.0};
+    const double orders[] = {0.0, -0.0, -1.0, -INFINITY, NAN};
+    double argv[2] = {0.0, XTRACT_NO_LNORM_FILTER};
+    double result;
+    xtract_context *ctx = xtract_context_new(4);
+    int i;
 
-    ASSERT_EQ(xtract_lnorm(NULL, data, 3, argv, &result), XTRACT_SUCCESS);
-    ASSERT_TRUE(isfinite(result));
-    CHECK_NEAR(result, sqrt(29.0), 1e-12);
+    for (i = 0; i < 5; i++)
+    {
+        argv[0] = orders[i];
+        result = -1.0;
+        ASSERT_EQ(xtract_lnorm(NULL, data, 4, argv, &result), XTRACT_ARGUMENT_ERROR);
+        ASSERT_EQ(result, 0.0);
+        result = -1.0;
+        ASSERT_EQ(xtract_flux(ctx, data, 4, argv, &result), XTRACT_ARGUMENT_ERROR);
+        ASSERT_EQ(result, 0.0);
+        result = -1.0;
+        ASSERT_EQ(xtract_flux(NULL, data, 4, argv, &result), XTRACT_ARGUMENT_ERROR);
+        ASSERT_EQ(result, 0.0);
+    }
+    argv[0] = DBL_MIN;
+    ASSERT_EQ(xtract_lnorm(NULL, data, 4, argv, &result), XTRACT_SUCCESS);
+    xtract_context_delete(ctx);
 }
 
 UTEST(delta, lnorm_positive_slope_filter_with_nothing_positive_is_no_result)
@@ -515,6 +531,9 @@ UTEST(delta, lnorm_and_flux_refuse_a_filter_they_do_not_define)
         ASSERT_EQ(result, 0.0);
         result = -1.0;
         ASSERT_EQ(xtract_flux(xttest_context(), data, 4, argv, &result), XTRACT_ARGUMENT_ERROR);
+        ASSERT_EQ(result, 0.0);
+        result = -1.0;
+        ASSERT_EQ(xtract_flux(NULL, data, 4, argv, &result), XTRACT_ARGUMENT_ERROR);
         ASSERT_EQ(result, 0.0);
     }
     /* Each filter they define is taken */
