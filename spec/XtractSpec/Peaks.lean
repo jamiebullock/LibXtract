@@ -28,7 +28,8 @@ of the list.
 `peakSpectrum` is stated for any bin spacing and any threshold. The library
 refuses a bin spacing that is not above zero and a threshold that is not
 from 0 to 100. An empty bin has an amplitude of zero and the
-frequency `emptyFrequency`.
+frequency `emptyFrequency`. Every bin of a spectrum with no peak is empty
+here, and the library gives no result.
 -/
 
 namespace XtractSpec

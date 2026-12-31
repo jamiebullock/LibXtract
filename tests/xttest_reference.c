@@ -271,7 +271,8 @@ typedef struct xttest_coverage_
  * error of 0 after one order and no result, and the coefficients of a
  * predictor have no level. No filter of a mel filterbank passes the one bin
  * of a transform of 2 points, so the log energies and the cepstrum through
- * one have no result at the least count */
+ * one have no result at the least count. A spectrum of one coefficient and
+ * a constant spectrum have no peak, and the peak spectrum has no result */
 static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_MEAN] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_VARIANCE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
@@ -316,7 +317,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_AMDF] = {.typical = 256, .required = COUNTS_TO_THE_TYPICAL | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_ASDF] = {.typical = 256, .required = COUNTS_TO_THE_TYPICAL | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_BARK_COEFFICIENTS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
-    [XTRACT_PEAK_SPECTRUM] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT) | VARIES(THRESHOLD)},
+    [XTRACT_PEAK_SPECTRUM] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(SIGN) | VARIES(THRESHOLD)},
     [XTRACT_SPECTRUM] = {.typical = 256, .large = 1024, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_AUTOCORRELATION_FFT] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_FILTERBANK_CEPSTRUM] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD), .no_least_count_from = "init_mel_filterbank"},

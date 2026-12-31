@@ -24,10 +24,9 @@ only proposes the values; run `lake build` in spec to have them checked.
 
 The peaks have a record at each series that lean_series.py writes at 1024
 and 4096 values, at the default threshold: the record that varies nothing,
-one of both signs, one at 4096 values, one at each level, one at a series of
-one value repeated, which has no peak, and one at a series of one value, the
-least count. The bin spacing of these keeps the frequencies of the 1024 bins
-below 10, near the amplitudes, since one tolerance holds for both.
+one of both signs, one at 4096 values and one at each level. The bin spacing
+of these keeps the frequencies of the 1024 bins below 10, near the
+amplitudes, since one tolerance holds for both.
 
 The first list of this script has twelve coefficients on which the library's
 arithmetic of the limit and the amplitudes is exact. Its first is its
@@ -90,7 +89,7 @@ from certificates import (
     stated,
     stated_between,
 )
-from lean_series import CONSTANT, LARGE, ONE_VALUE, POSITIVE, SCALED_DOWN, SCALED_UP, SIGNED
+from lean_series import LARGE, POSITIVE, SCALED_DOWN, SCALED_UP, SIGNED
 from lean_series import SERIES as SHARED
 
 SHORT = "twelve_coefficients_with_peaks"
@@ -287,10 +286,6 @@ def main():
             assert count >= len(xs) // 8 and not exact and (min(xs) < 0) == (series == SIGNED)
             # A coefficient above both neighbours is seldom below a tenth of the largest
             assert (below_the_limit > 0) == (series in (SIGNED, LARGE))
-    for series, varies in ((CONSTANT, "constant"), (ONE_VALUE, "count_least")):
-        with out.varying(varies):
-            count, _, _, _, _ = peaks(out, series, out.shared(series, *SHARED[series]), SPACING, DEFAULT_THRESHOLD)
-        assert count == 0
 
     doubles = {series: out.series(series, *of) for series, of in SERIES.items()}
 

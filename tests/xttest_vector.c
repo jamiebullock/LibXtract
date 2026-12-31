@@ -2089,7 +2089,7 @@ UTEST(spectrum_with_nyquist, its_magnitudes_give_the_peak_spectrum_a_peak_at_the
     int n;
 
     ASSERT_EQ(top_magnitudes(TOP_M - 1, 1.0, 0.0, without, with), XTRACT_SUCCESS);
-    ASSERT_EQ(xtract_peak_spectrum(NULL, without, TOP_M, argv, peaks), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_peak_spectrum(NULL, without, TOP_M, argv, peaks), XTRACT_NO_RESULT);
     ASSERT_EQ(xtract_peak_spectrum(NULL, with, TOP_M + 1, argv, longer_peaks), XTRACT_SUCCESS);
 
     for (n = 0; n < TOP_M; n++)
@@ -2122,7 +2122,7 @@ UTEST(spectrum_with_nyquist, its_nyquist_bin_counts_in_the_largest_coefficient_o
     ASSERT_EQ(top_magnitudes(5, 0.2, 0.5, without, with), XTRACT_SUCCESS);
     CHECK_NEAR(with[TOP_M], 0.5, 1e-12);
     ASSERT_EQ(xtract_peak_spectrum(NULL, without, TOP_M, argv, peaks), XTRACT_SUCCESS);
-    ASSERT_EQ(xtract_peak_spectrum(NULL, with, TOP_M + 1, argv, longer_peaks), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_peak_spectrum(NULL, with, TOP_M + 1, argv, longer_peaks), XTRACT_NO_RESULT);
 
     CHECK_NEAR(peaks[5], 0.1, 1e-12);
     CHECK_NEAR(peaks[TOP_M + 5], 5 * argv[0], 0.05 * argv[0]);
@@ -3770,7 +3770,7 @@ UTEST(vector, peak_spectrum_leaves_a_peak_of_dbl_epsilon_of_the_largest_coeffici
     }
 }
 
-UTEST(vector, peak_spectrum_reports_only_strict_interior_local_maxima)
+UTEST(vector, peak_spectrum_has_no_result_when_no_element_is_a_strict_interior_local_maximum)
 {
     /* A plateau of two equal values, a rising edge into the last bin, and a
      * large first bin are not peaks: a peak must exceed both neighbours and
@@ -3784,13 +3784,57 @@ UTEST(vector, peak_spectrum_reports_only_strict_interior_local_maxima)
     for (n = 0; n < 2 * N; n++)
         result[n] = 12345.0;
 
-    ASSERT_EQ(xtract_peak_spectrum(NULL, data, N, argv, result), XTRACT_SUCCESS);
+    ASSERT_EQ(xtract_peak_spectrum(NULL, data, N, argv, result), XTRACT_NO_RESULT);
 
     for (n = 0; n < N; n++)
     {
         ASSERT_EQ(result[n], 0.0);
         ASSERT_EQ(result[N + n], XTRACT_EMPTY_FREQUENCY);
     }
+}
+
+UTEST(vector, peak_spectrum_has_no_result_when_every_local_maximum_is_below_the_threshold)
+{
+    double data[] = {0.0, 1.0, 0.0, 0.0, 10.0};
+    double result[10];
+    double argv[] = {100.0, 50.0};
+    int n;
+
+    for (n = 0; n < 10; n++)
+        result[n] = 12345.0;
+
+    ASSERT_EQ(xtract_peak_spectrum(NULL, data, 5, argv, result), XTRACT_NO_RESULT);
+    for (n = 0; n < 5; n++)
+    {
+        ASSERT_EQ(result[n], 0.0);
+        ASSERT_EQ(result[5 + n], XTRACT_EMPTY_FREQUENCY);
+    }
+
+    argv[1] = 10.0;
+    ASSERT_EQ(xtract_peak_spectrum(NULL, data, 5, argv, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[1], 1.0);
+}
+
+UTEST(vector, peak_spectrum_has_no_result_for_fewer_than_the_three_coefficients_a_peak_needs)
+{
+    double data[] = {1.0, 3.0, 2.0};
+    double result[6];
+    double argv[] = {100.0, 0.0};
+    int N, n;
+
+    for (N = 1; N <= 2; N++)
+    {
+        for (n = 0; n < 6; n++)
+            result[n] = 12345.0;
+        ASSERT_EQ(xtract_peak_spectrum(NULL, data, N, argv, result), XTRACT_NO_RESULT);
+        for (n = 0; n < N; n++)
+        {
+            ASSERT_EQ(result[n], 0.0);
+            ASSERT_EQ(result[N + n], XTRACT_EMPTY_FREQUENCY);
+        }
+    }
+    ASSERT_EQ(xtract_peak_spectrum(NULL, data, 3, argv, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[1], 3.0 + 0.25 * 0.25 / 1.5);
 }
 
 UTEST(vector, peak_spectrum_finds_a_tone_on_bin_1_of_a_spectrum_and_never_reports_bin_0)
