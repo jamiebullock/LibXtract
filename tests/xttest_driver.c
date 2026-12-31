@@ -667,7 +667,8 @@ UTEST(driver, frequencies_out_of_the_order_a_feature_requires_are_an_argument_er
         const xtract_function_descriptor_t *d = xtract_descriptor(feature);
         xttest_call call;
         double *frequencies;
-        int half, i, first, next = 0;
+        double lower;
+        int half, i, first, rv, next = 0;
 
         ASSERT_EQ_MSG(d->data.frequencies != XTRACT_NO_FREQUENCIES, xttest_has_frequencies(d->data.format), d->name);
         if (d->data.frequencies == XTRACT_NO_FREQUENCIES)
@@ -692,7 +693,8 @@ UTEST(driver, frequencies_out_of_the_order_a_feature_requires_are_an_argument_er
                 call.data.values[half - 1 - i] = coefficient;
                 frequencies[half - 1 - i] = frequency;
             }
-            ASSERT_NE_MSG(xttest_call_run(&call, ctx), XTRACT_ARGUMENT_ERROR, d->name);
+            rv = xttest_call_run(&call, ctx);
+            ASSERT_TRUE_MSG(rv == XTRACT_SUCCESS || rv == XTRACT_NO_RESULT, d->name);
             unordered++;
             break;
         case XTRACT_FREQUENCIES_NOT_DESCENDING:
@@ -700,7 +702,11 @@ UTEST(driver, frequencies_out_of_the_order_a_feature_requires_are_an_argument_er
             ASSERT_GE_MSG(first, 0, d->name);
             ASSERT_TRUE_MSG(driver_element_is_refused(&call, ctx, d->is_scalar, half + first, nextafter(frequencies[next], INFINITY)), d->name);
             ASSERT_TRUE_MSG(driver_element_is_refused(&call, ctx, d->is_scalar, half + first, NAN), d->name);
-            ASSERT_FALSE_MSG(driver_element_is_refused(&call, ctx, d->is_scalar, half + first, frequencies[next]), d->name);
+            lower = frequencies[first];
+            frequencies[first] = frequencies[next];
+            rv = xttest_call_run(&call, ctx);
+            frequencies[first] = lower;
+            ASSERT_TRUE_MSG(rv == XTRACT_SUCCESS || rv == XTRACT_NO_RESULT, d->name);
             ordered++;
             break;
         case XTRACT_FREQUENCIES_ASCENDING:
