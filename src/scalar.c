@@ -1634,6 +1634,12 @@ int xtract_failsafe_f0(xtract_context *ctx, const double *data, const ptrdiff_t 
     double *spectrum, *magnitudes, argf[2], sr, f0;
     int rv;
 
+    if (N < 2 || !xtract_is_poweroftwo(N))
+    {
+        *result = 0.0;
+        return XTRACT_ARGUMENT_ERROR;
+    }
+
     rv = xtract_f0(ctx, data, N, argv, &f0);
     if (rv == XTRACT_SUCCESS || rv == XTRACT_ARGUMENT_ERROR)
         *result = f0;
@@ -1643,11 +1649,6 @@ int xtract_failsafe_f0(xtract_context *ctx, const double *data, const ptrdiff_t 
     /* xtract_f0() has refused an argv whose sample rate is not finite and
      * above 0 */
     sr = *(double *)argv;
-    if (N < 2 || !xtract_is_poweroftwo(N))
-    {
-        *result = 0.0;
-        return XTRACT_ARGUMENT_ERROR;
-    }
 
     /* The complex spectrum, then its magnitudes, then the peaks of those
      * magnitudes written over the complex spectrum, which they follow */

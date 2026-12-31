@@ -593,7 +593,7 @@
       "definition": "f = f_0 \\text{ of xtract\\_f0 when it has a result; otherwise } f = \\min_{k \\in K} \\frac{f_s}{N}\\left(k + \\delta_k\\right), \\quad \\delta_k = \\frac{1}{2}\\,\\frac{L_{k-1} - L_{k+1}}{L_{k-1} - 2L_k + L_{k+1}}, \\text{ or } 0 \\text{ when that denominator is } 0, \\quad L_j = \\ln\\max(a_j, \\epsilon\\,a_{\\max}), \\; a_{\\max} = \\max_{0 \\le j < N/2} a_j, \\; \\epsilon = 2^{-52}, \\quad K = \\{k : 1 \\le k \\le N/2 - 2,\\ a_k > a_{k-1},\\ a_k > a_{k+1},\\ a_k \\ge 0.1\\max_{j \\ge 1} a_j\\}, \\quad a_k \\text{ the magnitude of bin } k; \\text{ no result when } K \\text{ is empty}",
       "validation_level": 3,
       "provides": ["fundamental"],
-      "input": {"format": "audio_samples", "unit": "any"},
+      "input": {"format": "audio_samples", "unit": "any", "length": "N >= 2 && is_power_of_two(N)"},
       "argument_type": "float",
       "arguments": [
         {"name": "sample_rate", "kind": "property", "property": "sample_rate", "unit": "hertz", "min": 0}
