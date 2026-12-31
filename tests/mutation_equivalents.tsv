@@ -220,7 +220,6 @@ src/scalar.c	cxx_assign_const	6	xtract_noisiness	1	peak = nearest = -1;	the firs
 src/scalar.c	cxx_assign_const	18	xtract_noisiness	1	nearest_distance = 0.0;	read only once the index it goes with is at least 0, and that index is set together with it
 src/scalar.c	cxx_lt_to_le	13	xtract_power_mean	1	if (data[n] < smallest)	at equality both forms assign or keep the same value
 src/scalar.c	cxx_gt_to_ge	13	xtract_power_mean	1	if (data[n] > largest)	at equality both forms assign or keep the same value
-src/scalar.c	cxx_assign_const	9	xtract_power_mean	1	has_nan = 1;	read only for its truth, and 42 is true
 src/scalar.c	cxx_gt_to_ge	17	xtract_power_mean	1	*result = order > 0.0 ? largest : smallest;	the order is infinite on this line, so it is not 0
 src/scalar.c	cxx_le_to_lt	50	xtract_power_mean	1	if (fabs(order) * (log(largest) - log(smallest)) <= 4.0)	differs only where the product is exactly 4, and there the mean about the geometric mean and the root of the sum of the powers are the same to within their rounding
 src/scalar.c	cxx_ge_to_gt	11	log_over	1	if (ratio >= DBL_MIN && isfinite(ratio))	differs only for a ratio of exactly the smallest normal double, and the logarithm of that ratio and the difference of the two logarithms are the same to within their rounding
