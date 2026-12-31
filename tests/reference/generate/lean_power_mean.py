@@ -119,7 +119,7 @@ def data(series):
 def about_geometric(xs, order):
     """Whether the library takes the power mean of the fractions above 0
     about their geometric mean."""
-    product = abs(order) * math.log(float(max(xs)) / float(min(xs)))
+    product = abs(order) * (math.log(float(max(xs))) - math.log(float(min(xs))))
     assert abs(product - ABOUT_GEOMETRIC) > 1e-6
     return product <= ABOUT_GEOMETRIC
 
@@ -184,10 +184,12 @@ def with_zeros_roundings(xs, order):
     order above 0, and the reason, or none."""
     if all(x > 0 for x in xs):
         return 0, ""
-    return math.ceil(1 / order) + 6, (
-        "; the quotient of the count of the values above 0 by the count, whose rounding its root divides by the "
-        f"order; {POW}; the correction of the root for the rounding of 1 over the order, and its addition; the "
-        "product by the mean of the values above 0"
+    # The library multiplies by the root of twice the order twice, and at an order of 1 that root is the quotient
+    assert 2 * order == 1
+    return math.ceil(1 / order) + 2, (
+        "; the quotient of the count of the values above 0 by the count, which is its own root of twice the order "
+        "and whose rounding the two roots divide by the order; the two products of the mean of the values above "
+        "0 by that root"
     )
 
 

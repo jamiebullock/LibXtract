@@ -964,6 +964,20 @@ int xtract_rms_amplitude(xtract_context *ctx, const double *data, const ptrdiff_
  * mean of expm1() of the order times the logarithm of each over that mean is
  * the mean power less 1, which holds the digits that the mean power loses
  * beside 1 at an order near 0 */
+/* The logarithm of a value over the geometric mean of its series. Where the
+ * two are further apart than the range of a double their ratio is not a
+ * normal double, and there the difference of the logarithms is rounded at
+ * the size of the result */
+static double log_over(const double value, const double geometric)
+{
+    const double ratio = value / geometric;
+
+    if (ratio >= DBL_MIN && isfinite(ratio))
+        return log(ratio);
+
+    return log(value) - log(geometric);
+}
+
 static double power_mean_about_geometric(const double *data, const ptrdiff_t N, const double order)
 {
     ptrdiff_t n, positive;
@@ -973,7 +987,7 @@ static double power_mean_about_geometric(const double *data, const ptrdiff_t N, 
     for (n = 0; n < N; n++)
     {
         if (data[n] > 0.0)
-            sum += expm1(order * log(data[n] / geometric));
+            sum += expm1(order * log_over(data[n], geometric));
     }
 
     return geometric * exp(log1p(sum / (double)positive) / order);
@@ -983,7 +997,7 @@ int xtract_power_mean(xtract_context *ctx, const double *data, const ptrdiff_t N
 {
     ptrdiff_t n, positive = 0;
     int has_nan = 0;
-    double order, unit, sum, of_positive, smallest = INFINITY, largest = 0.0;
+    double order, unit, sum, of_positive, half_root, smallest = INFINITY, largest = 0.0;
 
     *result = 0.0;
 
@@ -1033,7 +1047,7 @@ int xtract_power_mean(xtract_context *ctx, const double *data, const ptrdiff_t N
          * the smallest is at most 4, the mean about the geometric mean is
          * the more accurate of the two, and each of its terms is at most
          * expm1(4) */
-        if (fabs(order) * log(largest / smallest) <= 4.0)
+        if (fabs(order) * (log(largest) - log(smallest)) <= 4.0)
             of_positive = power_mean_about_geometric(data, N, order);
         else
         {
@@ -1043,8 +1057,11 @@ int xtract_power_mean(xtract_context *ctx, const double *data, const ptrdiff_t N
 
         /* An element of 0 adds nothing to the sum of the powers, so the mean
          * power over every element is that over those above 0 times their
-         * share of the count */
-        *result = of_positive * xtract_power_root((double)positive / (double)N, order);
+         * share of the count. The root of the share can be below the
+         * smallest double where the mean is not, and its square root is a
+         * double wherever the mean is one */
+        half_root = xtract_power_root((double)positive / (double)N, 2.0 * order);
+        *result = isinf(of_positive) ? of_positive : of_positive * half_root * half_root;
     }
 
     return XTRACT_SUCCESS;
