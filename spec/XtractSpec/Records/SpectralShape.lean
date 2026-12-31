@@ -612,6 +612,14 @@ theorem tristimulus_1_spectrum_of_one_bin :
     tristimulus1 (spectrum_of_one_bin.map (↑) : List ℝ) = ((1 : ℚ) : ℝ) :=
   eq_of_rat (tristimulus1_cast _) (by decide +kernel)
 
+theorem tristimulus_2_spectrum_of_one_bin :
+    tristimulus2 (spectrum_of_one_bin.map (↑) : List ℝ) = ((0 : ℚ) : ℝ) :=
+  eq_of_rat (tristimulus2_cast _) (by decide +kernel)
+
+theorem tristimulus_3_spectrum_of_one_bin :
+    tristimulus3 (spectrum_of_one_bin.map (↑) : List ℝ) = ((0 : ℚ) : ℝ) :=
+  eq_of_rat (tristimulus3_cast _) (by decide +kernel)
+
 theorem irregularity_j_spectrum_of_one_bin :
     irregularityJ (spectrum_of_one_bin.map (↑) : List ℝ) = ((1 : ℚ) : ℝ) :=
   eq_of_rat (irregularityJ_cast _) (by decide +kernel)

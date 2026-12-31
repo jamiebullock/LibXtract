@@ -174,7 +174,7 @@ Validation level 3, certified.
 
 xtract_tristimulus_1()
 
-\f[ T_1 = \frac{a_1}{\sum_{h=1}^{K} a_h}, \quad a_h = x_{n_{h-1}}, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad f_n = x_{M+n}, \; M = N/2; \text{ no result when either sum is } 0; \text{ an argument error when some } x_n < 0, \; n < M \f]
+\f[ T_1 = \frac{a_1}{\sum_{h=1}^{K} a_h}, \quad a_h = x_{n_{h-1}}, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad f_n = x_{M+n}, \; M = N/2; \text{ no result when } \sum_{h=1}^{K} a_h = 0; \text{ an argument error when some } x_n < 0, \; n < M \f]
 
 Sources:
 - Origin: Pollard and Jansson (1982). "A tristimulus method for the specification of musical timbre". Acustica 51(3), equations 4 to 6
@@ -186,7 +186,7 @@ Validation level 3, certified.
 
 xtract_tristimulus_2()
 
-\f[ T_2 = \frac{\sum_{h=2}^{\min(4, K)} a_h}{\sum_{h=1}^{K} a_h}, \quad a_h = x_{n_{h-1}}, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad f_n = x_{M+n}, \; M = N/2; \text{ no result when either sum is } 0; \text{ an argument error when some } x_n < 0, \; n < M \f]
+\f[ T_2 = \frac{\sum_{h=2}^{\min(4, K)} a_h}{\sum_{h=1}^{K} a_h}, \quad a_h = x_{n_{h-1}}, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad f_n = x_{M+n}, \; M = N/2; \text{ no result when } \sum_{h=1}^{K} a_h = 0; \text{ an argument error when some } x_n < 0, \; n < M \f]
 
 Sources:
 - Origin: Pollard and Jansson (1982). "A tristimulus method for the specification of musical timbre". Acustica 51(3), equations 4 to 6
@@ -198,7 +198,7 @@ Validation level 3, certified.
 
 xtract_tristimulus_3()
 
-\f[ T_3 = \frac{\sum_{h=5}^{K} a_h}{\sum_{h=1}^{K} a_h}, \quad a_h = x_{n_{h-1}}, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad f_n = x_{M+n}, \; M = N/2; \text{ no result when either sum is } 0; \text{ an argument error when some } x_n < 0, \; n < M \f]
+\f[ T_3 = \frac{\sum_{h=5}^{K} a_h}{\sum_{h=1}^{K} a_h}, \quad a_h = x_{n_{h-1}}, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad f_n = x_{M+n}, \; M = N/2; \text{ no result when } \sum_{h=1}^{K} a_h = 0; \text{ an argument error when some } x_n < 0, \; n < M \f]
 
 Sources:
 - Origin: Pollard and Jansson (1982). "A tristimulus method for the specification of musical timbre". Acustica 51(3), equations 4 to 6
@@ -335,7 +335,7 @@ Validation level 3, certified.
 
 xtract_odd_even_ratio()
 
-\f[ \frac{\sum_{h \text{ odd}} E_h}{\sum_{h \text{ even}} E_h}, \quad E_h = x_{n_{h-1}}, \; h = 1, \dots, K, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad f_n = x_{M+n}, \; M = N/2; \text{ no result when either sum is } 0; \text{ an argument error when some } x_n < 0, \; n < M \f]
+\f[ \frac{\sum_{h \text{ odd}} E_h}{\sum_{h \text{ even}} E_h}, \quad E_h = x_{n_{h-1}}, \; h = 1, \dots, K, \text{ for the } K \text{ indices } n_0 < \ldots < n_{K-1} \text{ with } f_n \ge 0, \quad f_n = x_{M+n}, \; M = N/2; \text{ no result when } \sum_{h \text{ even}} E_h = 0; \text{ an argument error when some } x_n < 0, \; n < M \f]
 
 Sources:
 - Origin: Martin and Kim (1998). "Musical instrument identification: a pattern-recognition approach". 136th meeting of the Acoustical Society of America, paper 2pMU9, table 1, page 6

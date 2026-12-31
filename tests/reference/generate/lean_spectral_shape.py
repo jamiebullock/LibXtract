@@ -132,9 +132,8 @@ HARMONIC_VARIATIONS = {
     HARMONICS_UP: ("level_up", TRISTIMULUS + ("odd_even_ratio", "irregularity_j")),
     HARMONICS_DOWN: ("level_down", TRISTIMULUS + ("odd_even_ratio", "irregularity_j")),
     LARGE_HARMONICS: ("count_large", TRISTIMULUS + ("odd_even_ratio", "irregularity_j")),
-    # One harmonic, which the second and third tristimulus and the ratio
-    # have no result for
-    ONE_BIN: ("count_least", ("tristimulus_1", "irregularity_j")),
+    # One harmonic, which the ratio has no result for
+    ONE_BIN: ("count_least", TRISTIMULUS + ("irregularity_j",)),
     # The sums of amplitudes that a result divides or is a part of, and the
     # sum of their squares
     LEAST_HARMONICS: ("threshold", TRISTIMULUS + ("odd_even_ratio",)),

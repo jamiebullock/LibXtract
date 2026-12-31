@@ -476,6 +476,32 @@
       "call": "theorem XtractSpec.Records.tristimulus_1_spectrum_of_one_bin"
     },
     {
+      "feature": "tristimulus_2",
+      "data": "spectrum_of_one_bin",
+      "varies": "count_least",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: every coefficient is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.tristimulus_2_spectrum_of_one_bin"
+    },
+    {
+      "feature": "tristimulus_3",
+      "data": "spectrum_of_one_bin",
+      "varies": "count_least",
+      "expected": [
+        0.0
+      ],
+      "tolerance": {
+        "relative": 0.0,
+        "reason": "no rounding: every coefficient is a multiple of 1/4 and their magnitudes sum to no more than 2^53 times that, so each addition is exact; the quotient is a double; the expected value is exact"
+      },
+      "call": "theorem XtractSpec.Records.tristimulus_3_spectrum_of_one_bin"
+    },
+    {
       "feature": "irregularity_j",
       "data": "spectrum_of_one_bin",
       "varies": "count_least",
