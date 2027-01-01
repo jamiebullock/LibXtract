@@ -212,10 +212,10 @@ extern "C"
     /** \brief Extract the spectral rolloff of a power spectrum: the frequency below which a given percentage of its energy lies, which is the median of Grey and Gordon (1978, section IV) at 50 percent and the rolloff point of Scheirer and Slaney (1997, section 2) at 95, with the rolloff bin counted in the sum
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing the power coefficients from the spectrum of an audio vector (e.g. the first half of the array pointed to by *result from xtract_power_spectrum())
+     * \param *data: a pointer to the first element in an array of doubles representing the power coefficients from the spectrum of an audio vector, each at least 0 (e.g. the first half of the array pointed to by *result from xtract_power_spectrum())
      * \param N: the number of elements to be considered, at least 1
      * \param *argv: a pointer to an array of two doubles: argv[0] is the bin spacing in Hz, the sample rate divided by the size of the transform the spectrum is of, finite and at least 0, and argv[1] is the rolloff threshold as a percentage from 0 to 100 (e.g. 95.0 for the 95th percentile).
-     * \param *result: the spectral rolloff in Hz of N values from the array pointed to by *data, the first of them being bin 0: the frequency of the first bin at which the running sum of the coefficients reaches argv[1] percent of their total, or of the last bin when no running sum reaches it, which takes a coefficient below 0.
+     * \param *result: the spectral rolloff in Hz of N values from the array pointed to by *data, the first of them being bin 0: the frequency of the first bin at which the running sum of the coefficients reaches argv[1] percent of their total.
      */
     int xtract_rolloff(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
@@ -237,10 +237,10 @@ extern "C"
      * \note Peeters (2004, section 9.1) computes the measure over a small number of frequency bands. The power coefficients of one band give the flatness of that band.
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing the power coefficients from the spectrum of an audio vector (e.g. the first half of the array pointed to by *result from xtract_power_spectrum())
+     * \param *data: a pointer to the first element in an array of doubles representing the power coefficients from the spectrum of an audio vector, each at least 0 (e.g. the first half of the array pointed to by *result from xtract_power_spectrum())
      * \param N: the number of *data array elements to be considered, at least 1
      * \param *argv: a pointer to NULL
-     * \param *result: the flatness of N values from the array pointed to by *data, from 0 to 1: 0 when an element is 0 or below, and 0 with no result when no element is above 0
+     * \param *result: the flatness of N values from the array pointed to by *data, from 0 to 1: 0 when an element is 0, and 0 with no result when every element is 0
      */
     int xtract_flatness(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
@@ -267,7 +267,7 @@ extern "C"
     /** \brief Extract the noisiness of a power spectrum, the normalised noise energy of Kasuya et al. (1986, equations 3 and 7 to 12) as a ratio: an estimate of the energy of the noise in the spectrum divided by the energy of the spectrum. The harmonic number of an element is the whole number nearest to its frequency divided by the fundamental. Each harmonic that lies among the elements has a peak, the largest of its elements whose quotient is within a threshold of the harmonic number (the lowest in frequency of those equally large), or with no such element the one nearest in frequency to the harmonic (the lower of two equally near), and a peak region, the elements within a half-width of its peak. The elements in no peak region form dips. The noise in an element of a dip is its power, and the noise in each element of a run of peak regions is the mean of the mean powers of the dips on either side of the run, or the mean power of the one dip beside a run that reaches an end of the spectrum
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing the power spectrum of an audio vector (e.g. *result from xtract_power_spectrum()). It is expected that the first half of the array pointed to by *data will contain the power of each bin, and the second half will contain the respective frequencies. The first frequency must be at least 0, and every other frequency finite and greater than the one before it
+     * \param *data: a pointer to the first element in an array of doubles representing the power spectrum of an audio vector (e.g. *result from xtract_power_spectrum()). It is expected that the first half of the array pointed to by *data will contain the power of each bin, at least 0, and the second half will contain the respective frequencies. The first frequency must be at least 0, and every other frequency finite and greater than the one before it
      * \param N: the size of the array pointed to by *data, at least 2 and even
      * \param *argv: a pointer to an array containing the fundamental (f0) of the spectrum, finite and at least 0 (0 gives no result), a threshold (t) where 0<=t<=1.0, and t determines the distance from the harmonic number within which an element can be the peak of a harmonic, and the half-width of a peak region in elements, a whole number from 0 to XTRACT_MAX_LENGTH: the distance from the middle of the main lobe of the analysis window to its edge, which is 2 for a Hann or a Hamming window as long as the transform. A harmonic lies among the elements when its frequency is no more than half the spacing of the elements beyond the first or the last
      * \param *result: the noisiness, which is 1 when no harmonic lies among the elements. It is an estimate, and is above 1 when the peak regions hold less energy than the noise estimated in them. 0 with no result when the powers sum to 0 or every element is in a peak region
@@ -337,7 +337,7 @@ extern "C"
     /** \brief Extract the spectral slope of a spectrum: the slope of the least-squares line through its coefficients over their frequencies, divided by the sum of the coefficients (Peeters 2004, section 6.1.5). Serra and Bonada (1998, section 4.1) define the spectral tilt as the slope of a weighted least-squares line through the harmonics
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing the spectrum of an audio vector: N/2 coefficients and then their N/2 frequencies (e.g. the array pointed to by *result from xtract_magnitude_spectrum(), xtract_peak_spectrum() or xtract_harmonic_spectrum()). An element whose frequency is below 0 is empty and is passed over, so the result of xtract_peak_spectrum() or xtract_harmonic_spectrum() can be given as it is. An element of 0 at 0 Hz is a bin and counts
+     * \param *data: a pointer to the first element in an array of doubles representing the spectrum of an audio vector: N/2 coefficients, each at least 0, and then their N/2 frequencies (e.g. the array pointed to by *result from xtract_magnitude_spectrum(), xtract_peak_spectrum() or xtract_harmonic_spectrum()). An element whose frequency is below 0 is empty and is passed over, so the result of xtract_peak_spectrum() or xtract_harmonic_spectrum() can be given as it is. An element of 0 at 0 Hz is a bin and counts
      * \param N: the number of elements to be considered, at least 2 and even
      * \param *argv: a pointer to NULL
      * \param *result: the Slope of the N/2 coefficients over their frequencies, or 0 with no result when the coefficients sum to 0 or fewer than two frequencies differ

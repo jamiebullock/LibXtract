@@ -234,7 +234,7 @@ Validation level 3, certified.
 
 xtract_rolloff()
 
-\f[ f_r = \Delta f \, k^*, \quad k^* = \min\left(\left\{k \in \{0, \dots, N - 1\} : \sum_{j=0}^{k} P_j \ge \frac{p}{100} \sum_{j=0}^{N-1} P_j\right\} \cup \{N - 1\}\right) \f]
+\f[ f_r = \Delta f \, k^*, \quad k^* = \min\left\{k \in \{0, \dots, N - 1\} : \sum_{j=0}^{k} P_j \ge \frac{p}{100} \sum_{j=0}^{N-1} P_j\right\}; \text{ an argument error when some } P_j < 0 \f]
 
 Sources:
 - Origin: Grey and Gordon (1978). "Perceptual effects of spectral modifications on musical timbres". Journal of the Acoustical Society of America 63(5), section IV, page 1497, the median. <a href="https://doi.org/10.1121/1.381843">doi:10.1121/1.381843</a>
@@ -258,7 +258,7 @@ Validation level 3, certified.
 
 xtract_flatness()
 
-\f[ \mathrm{SFM} = \frac{\left(\prod_{k=0}^{N-1} P_k\right)^{1/N}}{\frac{1}{N} \sum_{k=0}^{N-1} P_k}, \quad 0 \text{ when some } P_k \le 0; \text{ no result when no } P_k > 0 \f]
+\f[ \mathrm{SFM} = \frac{\left(\prod_{k=0}^{N-1} P_k\right)^{1/N}}{\frac{1}{N} \sum_{k=0}^{N-1} P_k}, \quad 0 \text{ when some } P_k = 0; \text{ no result when every } P_k = 0; \text{ an argument error when some } P_k < 0 \f]
 
 Sources:
 - Origin: Makhoul and Wolf (1972). "Linear prediction and the spectral analysis of speech". BBN Report No. 2304, Bolt Beranek and Newman, equation 5-43, page 115
@@ -302,7 +302,7 @@ Validation level 3, certified.
 
 xtract_noisiness()
 
-\f[ \frac{\sum_{n=0}^{M-1} \hat w_n}{\sum_{n=0}^{M-1} p_n}, \quad p_n = x_n, \; f_n = x_{M+n}, \; M = N/2, \quad f_0, t, w \text{ the fundamental, threshold and half-width given in argv}; \; h_n = \operatorname{round}(f_n / f_0) \text{ (the higher of two whole numbers equally near)}; \text{ for a harmonic } h \ge 1 \text{ that is the } h_n \text{ of an element, } n_h \text{ is the element with } h_n = h \text{ nearest to } h f_0 \text{ (the lower on a tie)}, \text{ and } h \text{ lies among the elements when } |f_{n_h} - h f_0| \text{ is at most half the distance from } f_{n_h} \text{ to the next element on the side of } h f_0 \text{ (to its only neighbour for the first or the last element, and a distance of 0 for a single element)}; \text{ the peak } k_h \text{ of a harmonic that lies among the elements is the } n \text{ with } h_n = h \text{ and } |h - f_n / f_0| \le t \text{ that has the largest } p_n \text{ (the lowest on a tie)}, \text{ or } n_h \text{ when there is no such } n, \text{ and its peak region is the elements } n \text{ with } |n - k_h| \le w; \text{ a dip is a maximal run of consecutive elements in no peak region, and } \hat w_n = p_n \text{ in a dip}; \text{ in a maximal run of consecutive elements in peak regions, } \hat w_n \text{ is the mean of the two means of } p \text{ over the dips on either side of the run}, \text{ or the mean of } p \text{ over the one dip beside a run that reaches an end of the spectrum}; \text{ no result when } f_0 = 0, \text{ when } \sum_n p_n = 0, \text{ or when every element is in a peak region} \f]
+\f[ \frac{\sum_{n=0}^{M-1} \hat w_n}{\sum_{n=0}^{M-1} p_n}, \quad p_n = x_n, \; f_n = x_{M+n}, \; M = N/2, \quad f_0, t, w \text{ the fundamental, threshold and half-width given in argv}; \; h_n = \operatorname{round}(f_n / f_0) \text{ (the higher of two whole numbers equally near)}; \text{ for a harmonic } h \ge 1 \text{ that is the } h_n \text{ of an element, } n_h \text{ is the element with } h_n = h \text{ nearest to } h f_0 \text{ (the lower on a tie)}, \text{ and } h \text{ lies among the elements when } |f_{n_h} - h f_0| \text{ is at most half the distance from } f_{n_h} \text{ to the next element on the side of } h f_0 \text{ (to its only neighbour for the first or the last element, and a distance of 0 for a single element)}; \text{ the peak } k_h \text{ of a harmonic that lies among the elements is the } n \text{ with } h_n = h \text{ and } |h - f_n / f_0| \le t \text{ that has the largest } p_n \text{ (the lowest on a tie)}, \text{ or } n_h \text{ when there is no such } n, \text{ and its peak region is the elements } n \text{ with } |n - k_h| \le w; \text{ a dip is a maximal run of consecutive elements in no peak region, and } \hat w_n = p_n \text{ in a dip}; \text{ in a maximal run of consecutive elements in peak regions, } \hat w_n \text{ is the mean of the two means of } p \text{ over the dips on either side of the run}, \text{ or the mean of } p \text{ over the one dip beside a run that reaches an end of the spectrum}; \text{ no result when } f_0 = 0, \text{ when } \sum_n p_n = 0, \text{ or when every element is in a peak region}; \text{ an argument error when some } p_n < 0 \f]
 
 Sources:
 - Origin: Kasuya, Ogawa, Mashima and Ebihara (1986). "Normalized noise energy as an acoustic measure to evaluate pathologic voice". Journal of the Acoustical Society of America 80(5), equations 3 and 7 to 12, there in decibels over the frames of a vowel and a band of frequencies, with peak regions of the bandwidth of a Hamming window, and with a frame left out when two successive dips are missing. <a href="https://doi.org/10.1121/1.394384">doi:10.1121/1.394384</a>
@@ -359,7 +359,7 @@ Validation level 3, certified.
 
 xtract_spectral_slope()
 
-\f[ \frac{1}{\sum_k a_k} \frac{\sum_k (f_k - \bar{f})(a_k - \bar{a})}{\sum_k (f_k - \bar{f})^2}, \text{ over the } k \text{ with } f_k \ge 0; \text{ no result when } \sum_k a_k = 0 \text{ or } \sum_k (f_k - \bar{f})^2 = 0 \f]
+\f[ \frac{1}{\sum_k a_k} \frac{\sum_k (f_k - \bar{f})(a_k - \bar{a})}{\sum_k (f_k - \bar{f})^2}, \text{ over the } k \text{ with } f_k \ge 0; \text{ no result when } \sum_k a_k = 0 \text{ or } \sum_k (f_k - \bar{f})^2 = 0; \text{ an argument error when some } a_k < 0 \text{, whatever its } f_k \f]
 
 Sources:
 - Origin: Serra and Bonada (1998). "Sound transformations based on the SMS high level attributes". International Conference on Digital Audio Effects (DAFx), Barcelona, section 4.1, the spectral tilt. <a href="https://hdl.handle.net/10230/34571">hdl:10230/34571</a>

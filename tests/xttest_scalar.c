@@ -2390,16 +2390,12 @@ UTEST(scalar, flatness_of_coefficients_whose_sum_is_above_the_largest_double)
     double equal[] = {1.0e308, 1.0e308, 1.0e308};
     double unequal[] = {DBL_MAX, 0.25 * DBL_MAX};
     double largest[] = {DBL_MAX, DBL_MAX, DBL_MAX};
-    double with_a_nan[] = {1.0e308, NAN, 1.0e308};
 
     ASSERT_EQ(xtract_flatness(NULL, equal, 3, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 1.0, 1000.0 * DBL_EPSILON);
     ASSERT_TRUE(result <= 1.0);
 
     ASSERT_EQ(xtract_flatness(NULL, largest, 3, NULL, &result), XTRACT_SUCCESS);
-    CHECK_REL(result, 1.0, 1000.0 * DBL_EPSILON);
-
-    ASSERT_EQ(xtract_flatness(NULL, with_a_nan, 3, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 1.0, 1000.0 * DBL_EPSILON);
 
     ASSERT_EQ(xtract_flatness(NULL, unequal, 2, NULL, &result), XTRACT_SUCCESS);
@@ -2485,15 +2481,93 @@ UTEST(scalar, rolloff_of_the_whole_sum_is_the_last_bin_that_adds_to_it)
     CHECK_REL(result, 200.0, EPSILON);
 }
 
-UTEST(scalar, rolloff_is_the_last_bin_when_no_running_sum_reaches_the_percentile)
+UTEST(scalar, rolloff_and_flatness_refuse_a_coefficient_below_0_or_a_nan_in_any_element)
 {
-    /* The running sums -3, -2 and -1 all stay below half of the total of -1 */
-    const double data[3] = {-3.0, 1.0, 1.0};
+    const double outside[2] = {-0x1p-1074, NAN};
     const double argv[2] = {100.0, 50.0};
+    int i, at;
+
+    for (at = 0; at < 3; at++)
+    {
+        double data[3] = {3.0, 1.0, 1.0};
+        double result = -1.0;
+
+        data[at] = -0.0;
+        ASSERT_EQ(xtract_rolloff(NULL, data, 3, argv, &result), XTRACT_SUCCESS);
+        ASSERT_EQ(xtract_flatness(NULL, data, 3, NULL, &result), XTRACT_SUCCESS);
+        ASSERT_EQ(result, 0.0);
+        for (i = 0; i < 2; i++)
+        {
+            data[at] = outside[i];
+            result = -1.0;
+            ASSERT_EQ(xtract_rolloff(NULL, data, 3, argv, &result), XTRACT_ARGUMENT_ERROR);
+            ASSERT_EQ(result, 0.0);
+            result = -1.0;
+            ASSERT_EQ(xtract_flatness(NULL, data, 3, NULL, &result), XTRACT_ARGUMENT_ERROR);
+            ASSERT_EQ(result, 0.0);
+        }
+    }
+}
+
+UTEST(scalar, flatness_refuses_a_coefficient_below_0_beside_coefficients_of_0)
+{
+    double data[3] = {0.0, -1.0, 0.0};
     double result = -1.0;
 
-    ASSERT_EQ(xtract_rolloff(NULL, data, 3, argv, &result), XTRACT_SUCCESS);
-    ASSERT_EQ(result, 200.0);
+    ASSERT_EQ(xtract_flatness(NULL, data, 3, NULL, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+}
+
+UTEST(scalar, spectral_slope_and_noisiness_refuse_a_coefficient_below_0_or_a_nan_in_any_element)
+{
+    const double outside[2] = {-0x1p-1074, NAN};
+    const double argv[3] = {100.0, 0.1, 0.0};
+    int i, at;
+
+    for (at = 0; at < 4; at++)
+    {
+        double data[8] = {4.0, 3.0, 2.0, 1.0, 100.0, 200.0, 300.0, 400.0};
+        double result = -1.0;
+
+        data[at] = -0.0;
+        ASSERT_NE(xtract_spectral_slope(NULL, data, 8, NULL, &result), XTRACT_ARGUMENT_ERROR);
+        ASSERT_NE(xtract_noisiness(NULL, data, 8, argv, &result), XTRACT_ARGUMENT_ERROR);
+        for (i = 0; i < 2; i++)
+        {
+            data[at] = outside[i];
+            result = -1.0;
+            ASSERT_EQ(xtract_spectral_slope(NULL, data, 8, NULL, &result), XTRACT_ARGUMENT_ERROR);
+            ASSERT_EQ(result, 0.0);
+            result = -1.0;
+            ASSERT_EQ(xtract_noisiness(NULL, data, 8, argv, &result), XTRACT_ARGUMENT_ERROR);
+            ASSERT_EQ(result, 0.0);
+        }
+    }
+}
+
+UTEST(scalar, spectral_slope_and_noisiness_refuse_a_coefficient_below_0_where_they_would_have_no_result)
+{
+    double data[6] = {0.0, 0.0, -1.0, 100.0, 200.0, 300.0};
+    const double argv[3] = {0.0, 0.1, 0.0};
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_spectral_slope(NULL, data, 6, NULL, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+    result = -1.0;
+    ASSERT_EQ(xtract_noisiness(NULL, data, 6, argv, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+    data[2] = 0.0;
+    ASSERT_EQ(xtract_spectral_slope(NULL, data, 6, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_noisiness(NULL, data, 6, argv, &result), XTRACT_NO_RESULT);
+}
+
+UTEST(scalar, spectral_slope_refuses_a_coefficient_below_0_in_an_empty_element)
+{
+    double data[6] = {2.0, -1.0, 1.0, 100.0, XTRACT_EMPTY_FREQUENCY, 300.0};
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_spectral_slope(NULL, data, 6, NULL, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
 }
 
 UTEST(scalar, rolloff_with_a_bin_spacing_of_0_is_0_hz)
@@ -4524,15 +4598,11 @@ UTEST(scalar, flatness_of_a_spectrum_with_an_empty_bin_is_0)
     double result = -1.0;
     double single[] = {1.0, 0.0, 0.0, 0.0};
     double one_empty[] = {1.0, 0.0, 1.0, 1.0};
-    double one_negative[] = {1.0, -1.0, 1.0, 1.0};
 
     ASSERT_EQ(xtract_flatness(NULL, single, 4, NULL, &result), XTRACT_SUCCESS);
     ASSERT_EQ(result, 0.0);
     result = -1.0;
     ASSERT_EQ(xtract_flatness(NULL, one_empty, 4, NULL, &result), XTRACT_SUCCESS);
-    ASSERT_EQ(result, 0.0);
-    result = -1.0;
-    ASSERT_EQ(xtract_flatness(NULL, one_negative, 4, NULL, &result), XTRACT_SUCCESS);
     ASSERT_EQ(result, 0.0);
 }
 

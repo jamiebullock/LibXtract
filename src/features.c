@@ -523,16 +523,6 @@ static const xtract_provider_t providers_power_harmonics[] = {
 };
 static const xtract_quantity_t quantity_power_harmonics = {"power_harmonics", XTRACT_FALSE, XTRACT_SPECTRAL, 1, providers_power_harmonics};
 
-static const xtract_provider_t providers_coefficients_and_frequencies[] = {
-    {XTRACT_MAGNITUDE_SPECTRUM, XTRACT_PART_WHOLE, NULL},
-    {XTRACT_PEAK_SPECTRUM, XTRACT_PART_WHOLE, NULL},
-    {XTRACT_HARMONIC_SPECTRUM, XTRACT_PART_WHOLE, NULL},
-    {XTRACT_POWER_SPECTRUM, XTRACT_PART_WHOLE, NULL},
-    {XTRACT_LOG_SPECTRUM, XTRACT_PART_WHOLE, NULL},
-    {XTRACT_WELCH_SPECTRUM, XTRACT_PART_WHOLE, NULL},
-};
-static const xtract_quantity_t quantity_coefficients_and_frequencies = {"coefficients_and_frequencies", XTRACT_FALSE, XTRACT_SPECTRAL, 6, providers_coefficients_and_frequencies};
-
 static const xtract_provider_t providers_difference_vector[] = {
     {XTRACT_DIFFERENCE_VECTOR, XTRACT_PART_WHOLE, NULL},
 };
@@ -643,7 +633,7 @@ static const xtract_quantity_t *const accepted_noisiness[] = {&quantity_power_sp
 static const xtract_quantity_t *const accepted_spectral_inharmonicity[] = {&quantity_peak_spectrum};
 static const xtract_quantity_t *const accepted_odd_even_ratio[] = {&quantity_power_harmonics};
 static const xtract_quantity_t *const accepted_sharpness[] = {&quantity_bark_coefficients};
-static const xtract_quantity_t *const accepted_spectral_slope[] = {&quantity_coefficients_and_frequencies};
+static const xtract_quantity_t *const accepted_spectral_slope[] = {&quantity_magnitude_spectrum, &quantity_harmonic_spectrum, &quantity_peak_spectrum};
 static const xtract_quantity_t *const accepted_hps[] = {&quantity_magnitude_spectrum};
 static const xtract_quantity_t *const accepted_lnorm[] = {&quantity_difference_vector};
 static const xtract_quantity_t *const accepted_flux[] = {&quantity_magnitude_bins_from_one, &quantity_log_bins_from_one};
@@ -1857,7 +1847,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .sources = sources_rolloff,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_SPECTRAL_MAGNITUDES, XTRACT_UNIT_ANY, XTRACT_UNBOUNDED_MIN, XTRACT_UNBOUNDED_MAX, XTRACT_NO_FREQUENCIES, 1, accepted_rolloff, 1, "N >= 1"},
+        .data = {XTRACT_SPECTRAL_MAGNITUDES, XTRACT_UNIT_ANY, 0, XTRACT_UNBOUNDED_MAX, XTRACT_NO_FREQUENCIES, 1, accepted_rolloff, 1, "N >= 1"},
         .argc = 2,
         .argv = arguments_rolloff,
         .relation = NULL,
@@ -1891,7 +1881,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .sources = sources_flatness,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_SPECTRAL_MAGNITUDES, XTRACT_UNIT_ANY, XTRACT_UNBOUNDED_MIN, XTRACT_UNBOUNDED_MAX, XTRACT_NO_FREQUENCIES, 1, accepted_flatness, 1, "N >= 1"},
+        .data = {XTRACT_SPECTRAL_MAGNITUDES, XTRACT_UNIT_ANY, 0, XTRACT_UNBOUNDED_MAX, XTRACT_NO_FREQUENCIES, 1, accepted_flatness, 1, "N >= 1"},
         .argc = 0,
         .argv = NULL,
         .relation = NULL,
@@ -1959,7 +1949,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .sources = sources_noisiness,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, XTRACT_UNBOUNDED_MIN, XTRACT_UNBOUNDED_MAX, XTRACT_FREQUENCIES_ASCENDING, 1, accepted_noisiness, 1, "N >= 2 && N % 2 == 0"},
+        .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, 0, XTRACT_UNBOUNDED_MAX, XTRACT_FREQUENCIES_ASCENDING, 1, accepted_noisiness, 1, "N >= 2 && N % 2 == 0"},
         .argc = 3,
         .argv = arguments_noisiness,
         .relation = NULL,
@@ -2044,7 +2034,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .sources = sources_spectral_slope,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, XTRACT_UNBOUNDED_MIN, XTRACT_UNBOUNDED_MAX, XTRACT_FREQUENCIES_IN_ANY_ORDER, 1, accepted_spectral_slope, 1, "N >= 2 && N % 2 == 0"},
+        .data = {XTRACT_SPECTRAL, XTRACT_UNIT_ANY, 0, XTRACT_UNBOUNDED_MAX, XTRACT_FREQUENCIES_IN_ANY_ORDER, 3, accepted_spectral_slope, 1, "N >= 2 && N % 2 == 0"},
         .argc = 0,
         .argv = NULL,
         .relation = NULL,

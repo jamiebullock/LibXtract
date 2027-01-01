@@ -1837,18 +1837,15 @@ UTEST(descriptors, a_quantity_is_a_scalar_or_an_array_as_its_providers_give)
     }
 }
 
-UTEST(descriptors, coefficients_with_their_frequencies_come_from_six_features)
+UTEST(descriptors, the_spectral_slope_takes_a_magnitude_spectrum_or_its_harmonics_or_peaks)
 {
-    const xtract_quantity_t *quantity = xtract_descriptor(XTRACT_SPECTRAL_SLOPE)->data.accepts[0];
+    const xtract_function_descriptor_t *d = xtract_descriptor(XTRACT_SPECTRAL_SLOPE);
 
-    ASSERT_STREQ(quantity->name, "coefficients_and_frequencies");
-    ASSERT_EQ(quantity->provider_count, 6);
-    ASSERT_EQ(quantity->providers[0].feature, XTRACT_MAGNITUDE_SPECTRUM);
-    ASSERT_EQ(quantity->providers[1].feature, XTRACT_PEAK_SPECTRUM);
-    ASSERT_EQ(quantity->providers[2].feature, XTRACT_HARMONIC_SPECTRUM);
-    ASSERT_EQ(quantity->providers[3].feature, XTRACT_POWER_SPECTRUM);
-    ASSERT_EQ(quantity->providers[4].feature, XTRACT_LOG_SPECTRUM);
-    ASSERT_EQ(quantity->providers[5].feature, XTRACT_WELCH_SPECTRUM);
+    ASSERT_EQ(d->data.accept_count, 3);
+    ASSERT_STREQ(d->data.accepts[0]->name, "magnitude_spectrum");
+    ASSERT_STREQ(d->data.accepts[1]->name, "harmonic_spectrum");
+    ASSERT_STREQ(d->data.accepts[2]->name, "peak_spectrum");
+    ASSERT_EQ(d->data.min, 0.0);
 }
 
 UTEST(descriptors, the_spectral_moments_take_a_magnitude_or_a_power_spectrum)
