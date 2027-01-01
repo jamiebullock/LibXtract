@@ -482,7 +482,7 @@
         "row_offset": 0,
         "symmetric": 1
       },
-      "varies": "count_small",
+      "varies": "count_least",
       "expected": [
         0.0,
         0.5,

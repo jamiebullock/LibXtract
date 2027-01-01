@@ -74,7 +74,7 @@ GRIDS = [
     ("nothing", POSITIVE, 32),
     ("sign", SIGNED, 32),
     ("constant", CONSTANT, 32),
-    ("count_small", LEAST, 3),
+    ("count_least", LEAST, 3),
     ("count_small", SHORT, 6),
     ("count_small", LONG, 32),
     ("count_large", LARGE, 64),

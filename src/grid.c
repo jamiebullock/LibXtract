@@ -319,9 +319,9 @@ int xtract_cooccurrence_matrix(xtract_context *ctx, const double *data, const pt
 {
     const ptrdiff_t width = grid_width(N, argv);
     const ptrdiff_t *args = (const ptrdiff_t *)argv;
-    ptrdiff_t levels, column_offset, row_offset, shift, symmetric;
+    ptrdiff_t levels, column_offset, row_offset, rows, shift, symmetric;
     ptrdiff_t first_x, end_x, first_start, end_start, paired_rows = 0, x, start, n;
-    size_t rows_apart, cells, cell;
+    size_t cells, cell;
     double pairs;
 
     if (width == 0)
@@ -330,8 +330,9 @@ int xtract_cooccurrence_matrix(xtract_context *ctx, const double *data, const pt
     column_offset = args[2];
     row_offset = args[3];
     symmetric = args[4];
-    if (levels < 1 || levels > XTRACT_MAX_SIDE || column_offset < -XTRACT_MAX_LENGTH || column_offset > XTRACT_MAX_LENGTH ||
-        row_offset < -XTRACT_MAX_LENGTH || row_offset > XTRACT_MAX_LENGTH || symmetric < 0 || symmetric > 1)
+    rows = N / width;
+    if (levels < 1 || levels > XTRACT_MAX_SIDE || column_offset <= -width || column_offset >= width || row_offset <= -rows ||
+        row_offset >= rows || symmetric < 0 || symmetric > 1)
         return XTRACT_ARGUMENT_ERROR;
 
     for (n = 0; n < N; n++)
@@ -342,9 +343,6 @@ int xtract_cooccurrence_matrix(xtract_context *ctx, const double *data, const pt
 
     cells = (size_t)levels * (size_t)levels;
     memset(result, 0, cells * sizeof(double));
-    rows_apart = (size_t)(row_offset < 0 ? -row_offset : row_offset);
-    if (column_offset <= -width || column_offset >= width || !xtract_spans_fit(N - width, width, rows_apart))
-        return XTRACT_NO_RESULT;
 
     shift = row_offset * width;
     paired_span(width, column_offset, &first_x, &end_x);
@@ -642,12 +640,8 @@ int xtract_local_binary_patterns(xtract_context *ctx, const double *data, const 
     ptrdiff_t counts[PATTERN_CLASSES] = {0};
     ptrdiff_t interior = 0, start, x, k;
 
-    if (width == 0)
-        return XTRACT_ARGUMENT_ERROR;
-
-    memset(result, 0, PATTERN_CLASSES * sizeof(double));
     if (width < 3 || N - width - width < width)
-        return XTRACT_NO_RESULT;
+        return XTRACT_ARGUMENT_ERROR;
 
     for (start = width; N - start > width; start += width)
     {

@@ -193,7 +193,7 @@
       "arguments": {
         "harmonics": 3.0
       },
-      "varies": "threshold",
+      "varies": "count_least",
       "expected": [
         83.21113960615433
       ],
