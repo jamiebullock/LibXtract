@@ -48,20 +48,20 @@ extern "C"
     /** \brief Extract the attack time of an envelope: the time from the first element that reaches the start fraction of the maximum to the first element from there that reaches the stop fraction. Luce (1963, section 8.1) gives the time from the beginning of a note to 90% of the amplitude of its steady state. The log10 of the interval is the log-attack time of Krimphoff, McAdams and Winsberg (1994) and Peeters (2004); the fractions apply to the values passed, an amplitude or an energy envelope
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing an amplitude envelope or any segment with a single peak
+     * \param *data: a pointer to the first element in an array of doubles representing an amplitude envelope or any segment with a single peak, each element at least 0
      * \param N: the number of elements to be considered, at least 1
      * \param *argv: a pointer to an array of three doubles: the sample rate, finite and above 0; the start fraction of the maximum; and the stop fraction of the maximum, each from 0 to 1
-     * \param *result: the attack time of N values from the array pointed to by *data in seconds, or 0 with no result when the maximum is not positive
+     * \param *result: the attack time of N values from the array pointed to by *data in seconds, or 0 with no result when the maximum is 0
      */
     int xtract_attack_time(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the decay time of an envelope: the time from its maximum to the first element from the maximum on that is at or below the threshold fraction of the maximum, or to the last element when none is
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing an amplitude envelope or any segment with a single peak
+     * \param *data: a pointer to the first element in an array of doubles representing an amplitude envelope or any segment with a single peak, each element at least 0
      * \param N: the number of elements to be considered, at least 1
      * \param *argv: a pointer to an array of two doubles: the sample rate, finite and above 0; and the threshold fraction of the maximum, from 0 to 1
-     * \param *result: the decay time of N values from the array pointed to by *data in seconds, or 0 with no result when the maximum is not positive
+     * \param *result: the decay time of N values from the array pointed to by *data in seconds, or 0 with no result when the maximum is 0
      */
     int xtract_decay_time(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 

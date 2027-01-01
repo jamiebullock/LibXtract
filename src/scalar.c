@@ -3008,7 +3008,8 @@ int xtract_attack_time(xtract_context *ctx, const double *data, const ptrdiff_t 
     double sr, peak;
     ptrdiff_t start, stop;
 
-    if (N < 1 || argv == NULL || !is_sample_rate(args[0]) || !is_fraction(args[1]) || !is_fraction(args[2]))
+    if (N < 1 || argv == NULL || !is_sample_rate(args[0]) || !is_fraction(args[1]) || !is_fraction(args[2]) ||
+        !xtract_all_at_least_zero(data, N))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
@@ -3038,7 +3039,7 @@ int xtract_decay_time(xtract_context *ctx, const double *data, const ptrdiff_t N
     double sr, peak;
     ptrdiff_t peak_index, end;
 
-    if (N < 1 || argv == NULL || !is_sample_rate(args[0]) || !is_fraction(args[1]))
+    if (N < 1 || argv == NULL || !is_sample_rate(args[0]) || !is_fraction(args[1]) || !xtract_all_at_least_zero(data, N))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
@@ -3067,7 +3068,8 @@ int xtract_decay_rate(xtract_context *ctx, const double *data, const ptrdiff_t N
     double sr, peak, floor_value, mean_time, mean_log, covariance, variance;
     ptrdiff_t peak_index, n, count;
 
-    if (N < 1 || argv == NULL || !is_sample_rate(args[0]) || !(args[1] >= 0.0 && args[1] < 1.0))
+    if (N < 1 || argv == NULL || !is_sample_rate(args[0]) || !(args[1] >= 0.0 && args[1] < 1.0) ||
+        !xtract_all_at_least_zero(data, N))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
@@ -3133,7 +3135,7 @@ int xtract_temporal_centroid(xtract_context *ctx, const double *data, const ptrd
     double weight = 0.0, moment = 0.0;
     ptrdiff_t n;
 
-    if (N < 2)
+    if (N < 2 || !xtract_all_at_least_zero(data, N))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
@@ -3187,23 +3189,19 @@ int xtract_peak_asymmetry(xtract_context *ctx, const double *data, const ptrdiff
     double before = 0.0, after = 0.0;
     double unit;
     ptrdiff_t peak, n;
-    int before_exponent, after_exponent;
 
-    if (N < 1)
+    if (N < 1 || !xtract_all_at_least_zero(data, N))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
     }
 
-    /* Each sum is taken at the scale of its own elements, so that no term
-     * of one is lost to the largest element of the other */
+    /* The maximum is the largest element of both sums, so at its scale
+     * every square of either is in the range of a double */
     peak = index_of_maximum(data, N);
-    before_exponent = unit_exponent(data, peak + 1);
-    after_exponent = unit_exponent(data + peak, N - peak);
-    unit = ldexp(1.0, before_exponent);
+    unit = ldexp(1.0, unit_exponent(data + peak, 1));
     for (n = 0; n <= peak; n++)
         before += XTRACT_SQ(unit * data[n]);
-    unit = ldexp(1.0, after_exponent);
     for (n = peak; n < N; n++)
         after += XTRACT_SQ(unit * data[n]);
 
@@ -3213,7 +3211,7 @@ int xtract_peak_asymmetry(xtract_context *ctx, const double *data, const ptrdiff
         return XTRACT_NO_RESULT;
     }
 
-    *result = ldexp(after / before, 2 * (before_exponent - after_exponent));
+    *result = after / before;
 
     return XTRACT_SUCCESS;
 }

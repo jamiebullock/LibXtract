@@ -22,16 +22,17 @@ what the kernel checks on a series of rationals.
 A definition is the feature's only where the feature gives a result. Lean's
 division by zero is zero, so `temporalCentroid` of values that sum to zero,
 or of one value, is zero here. The library gives no result when the values
-sum to zero or less, and refuses fewer than two values. `maxPosition` and
+sum to zero, and refuses fewer than two values. `maxPosition` and
 `minPosition` of one value are zero here, and the library refuses fewer than
 two values. `peakAsymmetry` is zero here when the largest value and every
 value before it are zero, where the library gives no result.
 `timeReversalAsymmetry` is zero here at a lag of zero or of the count of the
 values or more, and the library refuses such a lag. `attackTime` and
 `decayTime` are defined here for any largest value and any sample rate, and
-the library gives no result when the largest value is zero or less. `peak`
+the library gives no result when the largest value is zero. `peak`
 is zero here where the last value is not a peak, and the library gives no
-result there.
+result there. The library refuses a value below zero for `temporal_centroid`,
+`peak_asymmetry`, `attack_time`, `decay_time` and `decay_rate`.
 
 `decay_rate` is the slope of a line of least squares through logarithms: of
 each value from the first of the largest on that is above a fraction of the
@@ -42,7 +43,7 @@ which the kernel places between two rationals by the bounds of
 `LogarithmBounds.lean`, and `decayRate_within` takes those to the bounds of
 the sum with the arithmetic of `Interval.lean`. `decayRate` is zero here for
 fewer than two such values, and the library gives no result then, or when
-the largest value is zero or less. A theorem about a record is about the
+the largest value is zero. A theorem about a record is about the
 exact fraction of the largest value. The library compares each value with
 that product rounded, and the generator of the records asserts that no value
 of a stored series is within two roundings of it.

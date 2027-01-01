@@ -250,8 +250,8 @@ typedef struct xttest_coverage_
 /* A feature that takes no data has an entry only when a record of it must
  * state a threshold. A feature whose standard deviation is 0 on constant
  * data has no result there, and a record with a deviation just above 0
- * states the threshold. An amplitude or an energy has one sign, and so have
- * the values of a power mean, none of which is below 0. A level that a histogram or
+ * states the threshold. An amplitude, an energy or an envelope has one sign,
+ * and so have the values of a power mean, none of which is below 0. A level that a histogram or
  * a co-occurrence matrix counts is a whole number from zero, which has
  * one sign and no other level, and a co-occurrence matrix has no
  * value below 0. The level law of the modified Kullback-Leibler divergence
@@ -309,8 +309,8 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_MIDICENT] = {.required = VARIES(THRESHOLD)},
     [XTRACT_LNORM] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_FLUX] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
-    [XTRACT_ATTACK_TIME] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT) | VARIES(THRESHOLD)},
-    [XTRACT_DECAY_TIME] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT) | VARIES(THRESHOLD)},
+    [XTRACT_ATTACK_TIME] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
+    [XTRACT_DECAY_TIME] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_DIFFERENCE_VECTOR] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_AUTOCORRELATION] = {.typical = 256, .required = COUNTS_TO_THE_TYPICAL | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_AMDF] = {.typical = 256, .required = COUNTS_TO_THE_TYPICAL | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
@@ -356,11 +356,11 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_APPROXIMATE_ENTROPY] = {.typical = 256, .required = COUNTS_TO_THE_TYPICAL | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_PERIODICITY] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS},
     [XTRACT_SIGNAL_CONFIDENCE] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(THRESHOLD)},
-    [XTRACT_DECAY_RATE] = {.typical = 128, .large = 400, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(SIGN) | VARIES(THRESHOLD)},
-    [XTRACT_TEMPORAL_CENTROID] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT) | VARIES(THRESHOLD)},
+    [XTRACT_DECAY_RATE] = {.typical = 128, .large = 400, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(THRESHOLD)},
+    [XTRACT_TEMPORAL_CENTROID] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_MAX_POSITION] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_MIN_POSITION] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
-    [XTRACT_PEAK_ASYMMETRY] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT) | VARIES(THRESHOLD)},
+    [XTRACT_PEAK_ASYMMETRY] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_CROSS_CORRELATION] = {.typical = 256, .required = COUNTS_TO_THE_TYPICAL | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_CROSS_CORRELATION_LAG] = {.typical = 256, .required = COUNTS_TO_THE_TYPICAL | LEVELS | VARIES(SIGN) | VARIES(THRESHOLD)},
     [XTRACT_KULLBACK_LEIBLER_DIVERGENCE] = {.typical = 128, .large = 400, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},

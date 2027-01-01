@@ -39,7 +39,7 @@ SINGLE = "Essentia takes its data in single precision and computes in single pre
 # The tolerance, and the largest relative difference measured on macOS and on
 # Linux that it is rounded up from
 MEASURED = {"mean": (1e-4, 8.7e-5), "median": (1e-6, 1.1e-7), "rms_amplitude": (1e-6, 4.3e-7),
-            "skewness": (1e-4, 1.2e-5), "kurtosis": (1e-5, 1.6e-6), "temporal_centroid": (1e-5, 6.5e-6),
+            "skewness": (1e-4, 1.2e-5), "kurtosis": (1e-5, 1.6e-6), "temporal_centroid": (1e-8, 6.5e-9),
             "spectral_centroid": (1e-5, 1.4e-6), "spectral_variance": (1e-7, 5.3e-8),
             "spectral_skewness": (1e-6, 1.4e-7), "spectral_kurtosis": (1e-5, 1.3e-6), "tristimulus_1": (1e-5, 1.5e-6),
             "tristimulus_2": (1e-5, 1.5e-6), "tristimulus_3": (1e-5, 1.3e-6), "flatness": (1e-5, 8.7e-6),
@@ -64,7 +64,7 @@ def time_domain(add, name, x):
     made = "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(mode='sample')(x))"
     add("skewness", name, shape[1], f"{made}[1] {on}", arguments=deviation)
     add("kurtosis", name, shape[2], f"{made}[2] {on}", arguments=deviation)
-    if x.sum() > 0:
+    if x.min() >= 0 and x.sum() > 0:
         add("temporal_centroid", name, es.TCToTotal()(single(x)), f"essentia.standard.TCToTotal()(x) {on}")
 
 

@@ -1220,18 +1220,6 @@
       "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(mode='sample')(x))[2] on x in single precision"
     },
     {
-      "feature": "temporal_centroid",
-      "data": "sines_on_and_between_bins_1024",
-      "expected": [
-        -107.3261947631836
-      ],
-      "tolerance": {
-        "relative": 1e-05,
-        "reason": "measured at most 6.5e-06: Essentia takes its data in single precision and computes in single precision"
-      },
-      "call": "essentia.standard.TCToTotal()(x) on x in single precision"
-    },
-    {
       "feature": "spectral_centroid",
       "data": "magnitudes_of_sines_on_and_between_bins_1024",
       "expected": [
@@ -1802,18 +1790,6 @@
         "reason": "measured at most 1.6e-06: Essentia takes its data in single precision and computes in single precision"
       },
       "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(mode='sample')(x))[2] on x in single precision"
-    },
-    {
-      "feature": "temporal_centroid",
-      "data": "harmonic_tone_1024",
-      "expected": [
-        0.04765191301703453
-      ],
-      "tolerance": {
-        "relative": 1e-05,
-        "reason": "measured at most 6.5e-06: Essentia takes its data in single precision and computes in single precision"
-      },
-      "call": "essentia.standard.TCToTotal()(x) on x in single precision"
     },
     {
       "feature": "spectral_centroid",
@@ -2388,18 +2364,6 @@
       "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(mode='sample')(x))[2] on x in single precision"
     },
     {
-      "feature": "temporal_centroid",
-      "data": "noisy_step_1024",
-      "expected": [
-        0.6963316798210144
-      ],
-      "tolerance": {
-        "relative": 1e-05,
-        "reason": "measured at most 6.5e-06: Essentia takes its data in single precision and computes in single precision"
-      },
-      "call": "essentia.standard.TCToTotal()(x) on x in single precision"
-    },
-    {
       "feature": "spectral_centroid",
       "data": "magnitudes_of_noisy_step_1024",
       "expected": [
@@ -2970,18 +2934,6 @@
         "reason": "measured at most 1.6e-06: Essentia takes its data in single precision and computes in single precision"
       },
       "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(mode='sample')(x))[2] on x in single precision"
-    },
-    {
-      "feature": "temporal_centroid",
-      "data": "noisy_spike_1024",
-      "expected": [
-        0.3030613958835602
-      ],
-      "tolerance": {
-        "relative": 1e-05,
-        "reason": "measured at most 6.5e-06: Essentia takes its data in single precision and computes in single precision"
-      },
-      "call": "essentia.standard.TCToTotal()(x) on x in single precision"
     },
     {
       "feature": "spectral_centroid",
@@ -4062,18 +4014,6 @@
       "call": "essentia.standard.DistributionShape()(essentia.standard.CentralMoments(mode='sample')(x))[2] on x in single precision"
     },
     {
-      "feature": "temporal_centroid",
-      "data": "noisy_ramp_1024",
-      "expected": [
-        0.8358739018440247
-      ],
-      "tolerance": {
-        "relative": 1e-05,
-        "reason": "measured at most 6.5e-06: Essentia takes its data in single precision and computes in single precision"
-      },
-      "call": "essentia.standard.TCToTotal()(x) on x in single precision"
-    },
-    {
       "feature": "spectral_centroid",
       "data": "magnitudes_of_noisy_ramp_1024",
       "expected": [
@@ -4652,8 +4592,8 @@
         0.23960311710834503
       ],
       "tolerance": {
-        "relative": 1e-05,
-        "reason": "measured at most 6.5e-06: Essentia takes its data in single precision and computes in single precision"
+        "relative": 1e-08,
+        "reason": "measured at most 6.5e-09: Essentia takes its data in single precision and computes in single precision"
       },
       "call": "essentia.standard.TCToTotal()(x) on x in single precision"
     },
