@@ -2153,7 +2153,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .sources = NULL,
         .validation_level = 3,
         .tags = 0,
-        .data = {XTRACT_AUDIO_SAMPLES, XTRACT_UNIT_ANY, XTRACT_UNBOUNDED_MIN, XTRACT_UNBOUNDED_MAX, XTRACT_NO_FREQUENCIES, 0, NULL, 1, "N >= 1"},
+        .data = {XTRACT_AUDIO_SAMPLES, XTRACT_UNIT_ANY, XTRACT_UNBOUNDED_MIN, XTRACT_UNBOUNDED_MAX, XTRACT_NO_FREQUENCIES, 0, NULL, 1, "N >= 2 && is_power_of_two(N)"},
         .argc = 1,
         .argv = arguments_failsafe_f0,
         .relation = "sample_rate > 0.0",
@@ -3859,7 +3859,7 @@ int xtract_length_is_accepted(const int feature, const ptrdiff_t N, const void *
     case XTRACT_F0:
         return (n >= 1LL) != 0;
     case XTRACT_FAILSAFE_F0:
-        return (n >= 1LL) != 0;
+        return (n >= 2LL && xtract_rule_is_power_of_two(n)) != 0;
     case XTRACT_WAVELET_F0:
         return (n >= 1LL) != 0;
     case XTRACT_MCLEOD_F0:

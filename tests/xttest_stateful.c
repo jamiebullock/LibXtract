@@ -760,7 +760,7 @@ UTEST(stateful, failsafe_f0_fallback_rejects_a_rate_that_gives_a_bin_spacing_of_
     xtract_context_delete(ctx);
 }
 
-UTEST(stateful, failsafe_f0_fallback_rejects_a_length_that_is_not_a_power_of_two_of_at_least_2)
+UTEST(stateful, failsafe_f0_rejects_a_length_that_is_not_a_power_of_two_of_at_least_2)
 {
     double table[FAILSAFE_N];
     double samplerate = 44100.0;
@@ -773,6 +773,25 @@ UTEST(stateful, failsafe_f0_fallback_rejects_a_length_that_is_not_a_power_of_two
     ASSERT_EQ(result, 0.0);
     result = -1.0;
     ASSERT_EQ(xtract_failsafe_f0(ctx, table, 1, &samplerate, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+    xtract_context_delete(ctx);
+}
+
+UTEST(stateful, failsafe_f0_rejects_such_a_length_whatever_the_data_and_the_context)
+{
+    /* A period of 100 samples, which xtract_f0() finds in the 1000 values */
+    double table[1000];
+    double samplerate = 44100.0;
+    double result = -1.0;
+    xtract_context *ctx = xtract_context_new(1000);
+
+    xttest_gen_sine(table, 1000, samplerate, 441.0, 1.0);
+    ASSERT_EQ(xtract_f0(ctx, table, 1000, &samplerate, &result), XTRACT_SUCCESS);
+    result = -1.0;
+    ASSERT_EQ(xtract_failsafe_f0(ctx, table, 1000, &samplerate, &result), XTRACT_ARGUMENT_ERROR);
+    ASSERT_EQ(result, 0.0);
+    result = -1.0;
+    ASSERT_EQ(xtract_failsafe_f0(NULL, table, 1000, &samplerate, &result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result, 0.0);
     xtract_context_delete(ctx);
 }
