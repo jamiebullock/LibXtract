@@ -137,7 +137,7 @@ extern "C"
      * name, take a cube root in place of the log.
      *
      * \param *ctx: a pointer to a context created for at least the larger of N and the filterbank's n_filters elements
-     * \param *data: a pointer to the first element in an array of spectral coefficients, the first half of the array pointed to by *result from xtract_power_spectrum(), so that element k is bin k as the filterbank expects. Of a power spectrum that holds the Nyquist bin, pass the coefficients of the bins below it: the filterbank has a gain for bins 0 to N - 1. Davis and Mermelstein, and Rabiner and Juang, define the mel cepstrum on the power spectrum
+     * \param *data: a pointer to the first element in an array of spectral coefficients, each at least 0, the first half of the array pointed to by *result from xtract_power_spectrum(), so that element k is bin k as the filterbank expects. Of a power spectrum that holds the Nyquist bin, pass the coefficients of the bins below it: the filterbank has a gain for bins 0 to N - 1. Davis and Mermelstein, and Rabiner and Juang, define the mel cepstrum on the power spectrum
      * \param N: the number of coefficients, at least 1 and equal to half the N the filterbank was built for
      * \param *argv: a pointer to an xtract_filterbank from xtract_init_mel_filterbank(), xtract_init_gammatone_filterbank() or xtract_init_filterbank(), built for the size of the transform that produced the spectrum
      * \param *result: a pointer to an array of n_filters doubles containing the coefficients c[0] to c[n_filters - 1]: c[i] is the sum over the filters m from 1 of the log energy of filter m, as xtract_log_filterbank_energies() gives it, times cos(pi i (m - 1/2) / n_filters), with no scale factor. c[0] is the sum of the log energies; Davis and Mermelstein's coefficients are c[1] onward. The array is zeroed with no result when no filter has an energy above 0
@@ -147,7 +147,7 @@ extern "C"
     /** \brief Extract the energy each filter of a filterbank passes
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of spectral coefficients, the first half of the array pointed to by *result from xtract_power_spectrum(), so that element k is bin k as the filterbank expects. Of a power spectrum that holds the Nyquist bin, pass the coefficients of the bins below it: the filterbank has a gain for bins 0 to N - 1
+     * \param *data: a pointer to the first element in an array of spectral coefficients, each at least 0, the first half of the array pointed to by *result from xtract_power_spectrum(), so that element k is bin k as the filterbank expects. Of a power spectrum that holds the Nyquist bin, pass the coefficients of the bins below it: the filterbank has a gain for bins 0 to N - 1
      * \param N: the number of coefficients, at least 1 and equal to half the N the filterbank was built for
      * \param *argv: a pointer to an xtract_filterbank from xtract_init_mel_filterbank(), xtract_init_gammatone_filterbank() or xtract_init_filterbank(), built for the size of the transform that produced the spectrum
      * \param *result: a pointer to an array of n_filters doubles containing the energy of each filter: the sum over the bins at which the filter has a gain other than 0 of the gain times the coefficient of the bin, in the unit of the coefficients. A filter that passes no bin has an energy of 0
@@ -157,7 +157,7 @@ extern "C"
     /** \brief Extract the natural log of the energy each filter of a filterbank passes, the step of xtract_filterbank_cepstrum() before the cosine transform
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of spectral coefficients, the first half of the array pointed to by *result from xtract_power_spectrum(), so that element k is bin k as the filterbank expects. Of a power spectrum that holds the Nyquist bin, pass the coefficients of the bins below it: the filterbank has a gain for bins 0 to N - 1
+     * \param *data: a pointer to the first element in an array of spectral coefficients, each at least 0, the first half of the array pointed to by *result from xtract_power_spectrum(), so that element k is bin k as the filterbank expects. Of a power spectrum that holds the Nyquist bin, pass the coefficients of the bins below it: the filterbank has a gain for bins 0 to N - 1
      * \param N: the number of coefficients, at least 1 and equal to half the N the filterbank was built for
      * \param *argv: a pointer to an xtract_filterbank from xtract_init_mel_filterbank(), xtract_init_gammatone_filterbank() or xtract_init_filterbank(), built for the size of the transform that produced the spectrum
      * \param *result: a pointer to an array of n_filters doubles containing the natural log of the energy of each filter, as xtract_filterbank_energies() gives it. An energy below DBL_EPSILON times the largest energy of the filters counts as that. The array is zeroed with no result when no filter has an energy above 0
@@ -179,7 +179,7 @@ extern "C"
     /** \brief Extract the centroid of the band each filter of a filterbank passes
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing the spectrum of an audio vector: N/2 amplitudes followed by N/2 frequencies, the array pointed to by *result from xtract_magnitude_spectrum() given the *result of xtract_spectrum() itself, so that element k is bin k as the filterbank expects
+     * \param *data: a pointer to the first element in an array of doubles representing the spectrum of an audio vector: N/2 amplitudes, each at least 0, followed by N/2 frequencies, the array pointed to by *result from xtract_magnitude_spectrum() given the *result of xtract_spectrum() itself, so that element k is bin k as the filterbank expects
      * \param N: the size of the array pointed to by *data, at least 2 and even, and equal to the N the filterbank was built for
      * \param *argv: a pointer to an xtract_filterbank from xtract_init_mel_filterbank() or xtract_init_filterbank(), built for the size of the transform that produced the spectrum
      * \param *result: a pointer to an array of n_filters doubles containing the spectral band centroids, in the unit of the frequencies: for each filter, the mean of the frequencies weighted by the filter's gains times the amplitudes, or 0 for a filter that passes no amplitude. With magnitudes this is the centroid of Paliwal (1997) on the power spectrum raised to 0.5, and with powers raised to 1
@@ -251,7 +251,7 @@ extern "C"
 
     /** \brief Extract the harmonic spectrum from a spectrum: one element for each harmonic of a fundamental. The harmonic number of an element is the whole number nearest to its frequency divided by the fundamental. A harmonic takes the largest local maximum among its elements whose quotient is within a threshold of the harmonic number, or the lowest in frequency of those that are equally large, with the amplitude and frequency xtract_peak_spectrum() gives a peak. A harmonic with no such local maximum takes the element nearest in frequency to the harmonic, or the lower of two that are equally near
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles representing the spectrum of an audio vector (e.g. *result from xtract_magnitude_spectrum()). It is expected that the first half of the array pointed to by *data will contain the coefficient of each bin, and the second half will contain the respective frequencies. The first frequency must be at least 0, and every other frequency finite and greater than the one before it
+     * \param *data: a pointer to the first element in an array of doubles representing the spectrum of an audio vector (e.g. *result from xtract_magnitude_spectrum()). It is expected that the first half of the array pointed to by *data will contain the coefficient of each bin, at least 0, and the second half will contain the respective frequencies. The first frequency must be at least 0, and every other frequency finite and greater than the one before it
      * \param N: the size of the array pointed to by *data, at least 2 and even
      * \param *argv: a pointer to an array containing the fundamental (f0) of the spectrum, finite and at least 0, and a threshold (t) where 0<=t<=1.0, and t determines the distance from the harmonic number within which a local maximum can be considered harmonic. A fundamental of 0 gives no result, as does one for which a harmonic below the highest has no element nearest to it (e.g. a fundamental lower than the spacing of the bins) or for which no harmonic lies among the elements
      * \param *result: a pointer to an array of size N containing N/2 magnitude coefficients and N/2 frequencies. A harmonic has the element it took in *data, and every other element is empty: its coefficient is 0 and its frequency is XTRACT_EMPTY_FREQUENCY, as every element is when there is no result. Every harmonic from the first to the highest that lies among the elements has one, the highest being the last whose frequency is no more than half the spacing of the elements above the last element
@@ -385,30 +385,30 @@ extern "C"
     /** \brief Extract the spectral contrast of a spectrum: in each of a set of octave bands, the natural log of the ratio of the mean of the band's largest coefficients to the mean of its smallest
      *
      * \param *ctx: a pointer to a context created for at least N elements
-     * \param *data: a pointer to the first element in an array of doubles containing N/2 magnitude/power coefficients followed by N/2 bin frequencies in Hz, e.g. the *result from xtract_magnitude_spectrum()
+     * \param *data: a pointer to the first element in an array of doubles containing N/2 magnitude/power coefficients, each at least 0, followed by N/2 bin frequencies in Hz, e.g. the *result from xtract_magnitude_spectrum()
      * \param N: the size of the array pointed to by *data, at least 2 and even
      * \param *argv: a pointer to an array of three doubles: the number of octave bands, a whole number from 1 to XTRACT_MAX_LENGTH; the lower edge of the first octave band in Hz, finite and above 0; and the fraction of a band's bins averaged at each end, from 0 to 1, at least one bin being averaged whatever the fraction. Five octave bands from 200 Hz with a fraction of 0.02, the descriptor's defaults, give the six bands of Jiang et al. (2002) at a sample rate of 16 kHz; xtract_spectral_valleys() gives their valleys, the logs of the means of the smallest coefficients
-     * \param *result: a pointer to an array of argv[0] + 1 doubles: the contrast of the bins below the first edge, then of each octave band from that edge, the last band running to the highest bin frequency. A coefficient that is NaN is left out of its band. The array is zeroed with no result when a band contains no bin or the mean of its smallest coefficients is not positive
+     * \param *result: a pointer to an array of argv[0] + 1 doubles: the contrast of the bins below the first edge, then of each octave band from that edge, the last band running to the highest bin frequency. The array is zeroed with no result when a band contains no bin or the mean of its smallest coefficients is 0
      */
     int xtract_spectral_contrast(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the spectral valleys of a spectrum: in each of a set of octave bands, the natural log of the mean of the band's smallest coefficients
      *
      * \param *ctx: a pointer to a context created for at least N elements
-     * \param *data: a pointer to the first element in an array of doubles containing N/2 magnitude/power coefficients followed by N/2 bin frequencies in Hz, e.g. the *result from xtract_magnitude_spectrum()
+     * \param *data: a pointer to the first element in an array of doubles containing N/2 magnitude/power coefficients, each at least 0, followed by N/2 bin frequencies in Hz, e.g. the *result from xtract_magnitude_spectrum()
      * \param N: the size of the array pointed to by *data, at least 2 and even
      * \param *argv: a pointer to an array of three doubles, as xtract_spectral_contrast() takes them: the number of octave bands, a whole number from 1 to XTRACT_MAX_LENGTH; the lower edge of the first octave band in Hz, finite and above 0; and the fraction of a band's bins averaged, from 0 to 1, at least one bin being averaged whatever the fraction. The contrasts of xtract_spectral_contrast() and these valleys are together the raw spectral contrast feature of Jiang et al. (2002), and the contrast of a band plus its valley is its peak, the log of the mean of its largest coefficients
-     * \param *result: a pointer to an array of argv[0] + 1 doubles: the valley of the bins below the first edge, then of each octave band from that edge, the last band running to the highest bin frequency. A coefficient that is NaN is left out of its band. The array is zeroed with no result when a band contains no bin or the mean of its smallest coefficients is not positive
+     * \param *result: a pointer to an array of argv[0] + 1 doubles: the valley of the bins below the first edge, then of each octave band from that edge, the last band running to the highest bin frequency. The array is zeroed with no result when a band contains no bin or the mean of its smallest coefficients is 0
      */
     int xtract_spectral_valleys(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
     /** \brief Extract the chroma of a spectrum: the coefficients of the bins nearest each of the twelve pitch classes summed and scaled so that the largest class is 1
      *
      * \param *ctx: a pointer to a context, or NULL
-     * \param *data: a pointer to the first element in an array of doubles containing N/2 power coefficients followed by N/2 bin frequencies in Hz, e.g. the *result from xtract_power_spectrum(), as Fujishima (1999) sums the energy in each class
+     * \param *data: a pointer to the first element in an array of doubles containing N/2 power coefficients, each at least 0, followed by N/2 bin frequencies in Hz, e.g. the *result from xtract_power_spectrum(), as Fujishima (1999) sums the energy in each class
      * \param N: the size of the array pointed to by *data, at least 2 and even
      * \param *argv: a pointer to an array of three finite doubles: the frequency of A4 in Hz, above 0; the lowest bin frequency included, at least 0, with 0 including every bin above 0 Hz; and the highest bin frequency included, with 0 including every bin above the lowest, and otherwise greater than the lowest. The 440 Hz, 0 and 0 the descriptor gives as defaults are applied only when passed
-     * \param *result: a pointer to an array of XTRACT_PITCH_CLASSES doubles, the first for C and the last for B, each from the bins whose frequency rounds to that pitch class in any octave, scaled to a maximum of 1. The array is zeroed with no result when no included bin has a positive coefficient; bins at or below 0 Hz and bins at an infinite frequency are never included
+     * \param *result: a pointer to an array of XTRACT_PITCH_CLASSES doubles, the first for C and the last for B, each from the bins whose frequency rounds to that pitch class in any octave, scaled to a maximum of 1. The array is zeroed with no result when no included bin has a coefficient above 0; bins at or below 0 Hz and bins at an infinite frequency are never included
      *
      * \note For pitch classes from constant-Q bands, which resolve the semitones of the low octaves that the bins of xtract_spectrum() merge, pass the *result of xtract_cqt() with N twice its number of bands, its band magnitudes squared and its band frequencies kept
      */
