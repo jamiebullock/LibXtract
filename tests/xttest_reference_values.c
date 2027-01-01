@@ -48525,44 +48525,46 @@ static const double expected_lean_spectral_shape_32[1] = {0.98922552570165334};
 static const double expected_lean_spectral_shape_33[1] = {0.98651577369312993};
 static const double expected_lean_spectral_shape_34[1] = {0.49614844457122115};
 static const double expected_lean_spectral_shape_35[1] = {1.0};
-static const double expected_lean_spectral_shape_36[1] = {1.0};
-static const double expected_lean_spectral_shape_37[1] = {0.33333333333333331};
-static const double expected_lean_spectral_shape_38[1] = {0.33333333333333331};
+static const double expected_lean_spectral_shape_36[1] = {0.0};
+static const double expected_lean_spectral_shape_37[1] = {0.0};
+static const double expected_lean_spectral_shape_38[1] = {1.0};
 static const double expected_lean_spectral_shape_39[1] = {0.33333333333333331};
-static const double expected_lean_spectral_shape_40[1] = {2.0};
-static const double expected_lean_spectral_shape_41[1] = {1.0};
-static const double arguments_lean_spectral_shape_42[] = {172.265625, 71.875};
-static const double expected_lean_spectral_shape_42[1] = {516.796875};
-static const double arguments_lean_spectral_shape_43[] = {24.0, 95.0};
-static const double expected_lean_spectral_shape_43[1] = {22728.0};
-static const double arguments_lean_spectral_shape_44[] = {21.533203125, 95.0};
-static const double expected_lean_spectral_shape_44[1] = {20844.140625};
-static const double arguments_lean_spectral_shape_45[] = {21.533203125, 95.0};
-static const double expected_lean_spectral_shape_45[1] = {20930.2734375};
+static const double expected_lean_spectral_shape_40[1] = {0.33333333333333331};
+static const double expected_lean_spectral_shape_41[1] = {0.33333333333333331};
+static const double expected_lean_spectral_shape_42[1] = {2.0};
+static const double expected_lean_spectral_shape_43[1] = {1.0};
+static const double arguments_lean_spectral_shape_44[] = {172.265625, 71.875};
+static const double expected_lean_spectral_shape_44[1] = {516.796875};
+static const double arguments_lean_spectral_shape_45[] = {24.0, 95.0};
+static const double expected_lean_spectral_shape_45[1] = {22728.0};
 static const double arguments_lean_spectral_shape_46[] = {21.533203125, 95.0};
 static const double expected_lean_spectral_shape_46[1] = {20844.140625};
 static const double arguments_lean_spectral_shape_47[] = {21.533203125, 95.0};
-static const double expected_lean_spectral_shape_47[1] = {20844.140625};
-static const double arguments_lean_spectral_shape_48[] = {5.38330078125, 95.0};
-static const double expected_lean_spectral_shape_48[1] = {20989.48974609375};
-static const double arguments_lean_spectral_shape_49[] = {22050.0, 95.0};
-static const double expected_lean_spectral_shape_49[1] = {0.0};
-static const double arguments_lean_spectral_shape_50[] = {21.533203125, 0.0};
-static const double expected_lean_spectral_shape_50[1] = {0.0};
-static const double arguments_lean_spectral_shape_51[] = {21.533203125, 100.0};
-static const double expected_lean_spectral_shape_51[1] = {22028.466796875};
-static const double expected_lean_spectral_shape_52[1] = {0.00025000000000000001};
-static const double expected_lean_spectral_shape_53[1] = {-2.5277684622846678e-06};
-static const double expected_lean_spectral_shape_54[1] = {-7.0399156555279178e-10};
-static const double expected_lean_spectral_shape_55[1] = {0.0};
+static const double expected_lean_spectral_shape_47[1] = {20930.2734375};
+static const double arguments_lean_spectral_shape_48[] = {21.533203125, 95.0};
+static const double expected_lean_spectral_shape_48[1] = {20844.140625};
+static const double arguments_lean_spectral_shape_49[] = {21.533203125, 95.0};
+static const double expected_lean_spectral_shape_49[1] = {20844.140625};
+static const double arguments_lean_spectral_shape_50[] = {5.38330078125, 95.0};
+static const double expected_lean_spectral_shape_50[1] = {20989.48974609375};
+static const double arguments_lean_spectral_shape_51[] = {22050.0, 95.0};
+static const double expected_lean_spectral_shape_51[1] = {0.0};
+static const double arguments_lean_spectral_shape_52[] = {21.533203125, 0.0};
+static const double expected_lean_spectral_shape_52[1] = {0.0};
+static const double arguments_lean_spectral_shape_53[] = {21.533203125, 100.0};
+static const double expected_lean_spectral_shape_53[1] = {22028.466796875};
+static const double expected_lean_spectral_shape_54[1] = {0.00025000000000000001};
+static const double expected_lean_spectral_shape_55[1] = {-2.5277684622846678e-06};
 static const double expected_lean_spectral_shape_56[1] = {-7.0399156555279178e-10};
-static const double expected_lean_spectral_shape_57[1] = {-7.0399156555279178e-10};
-static const double expected_lean_spectral_shape_58[1] = {-8.2762262937890845e-10};
-static const double expected_lean_spectral_shape_59[1] = {-0.01};
-static const double expected_lean_spectral_shape_60[1] = {1.1247284486357991e+161};
-static const double expected_lean_spectral_shape_61[1] = {35184372088832.0};
+static const double expected_lean_spectral_shape_57[1] = {0.0};
+static const double expected_lean_spectral_shape_58[1] = {-7.0399156555279178e-10};
+static const double expected_lean_spectral_shape_59[1] = {-7.0399156555279178e-10};
+static const double expected_lean_spectral_shape_60[1] = {-8.2762262937890845e-10};
+static const double expected_lean_spectral_shape_61[1] = {-0.01};
+static const double expected_lean_spectral_shape_62[1] = {1.1247284486357991e+161};
+static const double expected_lean_spectral_shape_63[1] = {35184372088832.0};
 
-static const xttest_reference_record records_lean_spectral_shape[62] = {
+static const xttest_reference_record records_lean_spectral_shape[64] = {
     {.feature = XTRACT_TRISTIMULUS_1, .series = &series_harmonic_spectrum_with_a_zero, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_shape_0, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_TRISTIMULUS_2, .series = &series_harmonic_spectrum_with_a_zero, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_shape_1, .prefix_count = 1}, .tolerance = 0.0},
     {.feature = XTRACT_TRISTIMULUS_3, .series = &series_harmonic_spectrum_with_a_zero, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_shape_2, .prefix_count = 1}, .tolerance = 0.0},
@@ -48599,35 +48601,37 @@ static const xttest_reference_record records_lean_spectral_shape[62] = {
     {.feature = XTRACT_ODD_EVEN_RATIO, .series = &series_harmonics_among_2048_bins_seed_7, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_shape_33, .prefix_count = 1}, .tolerance = 5.6800000000000002e-14},
     {.feature = XTRACT_IRREGULARITY_J, .series = &series_harmonics_among_2048_bins_seed_7, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_shape_34, .prefix_count = 1}, .tolerance = 1.1399999999999999e-13},
     {.feature = XTRACT_TRISTIMULUS_1, .series = &series_spectrum_of_one_bin, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_shape_35, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_IRREGULARITY_J, .series = &series_spectrum_of_one_bin, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_shape_36, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_TRISTIMULUS_1, .series = &series_harmonics_with_the_least_amplitudes, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_shape_37, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_TRISTIMULUS_2, .series = &series_harmonics_with_the_least_amplitudes, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_shape_38, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_TRISTIMULUS_3, .series = &series_harmonics_with_the_least_amplitudes, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_shape_39, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_ODD_EVEN_RATIO, .series = &series_harmonics_with_the_least_amplitudes, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_shape_40, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_IRREGULARITY_J, .series = &series_harmonic_with_the_least_square, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_shape_41, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_ROLLOFF, .series = &series_harmonics_with_a_zero, .arguments = arguments_lean_spectral_shape_42, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_spectral_shape_42, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_ROLLOFF, .series = &series_falling_harmonics_cycle, .arguments = arguments_lean_spectral_shape_43, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_shape_43, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_ROLLOFF, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_spectral_shape_44, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_shape_44, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_ROLLOFF, .series = &series_constant_1024, .arguments = arguments_lean_spectral_shape_45, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_spectral_shape_45, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_ROLLOFF, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_spectral_shape_46, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_shape_46, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_ROLLOFF, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_spectral_shape_47, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_shape_47, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_ROLLOFF, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_spectral_shape_48, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_shape_48, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_ROLLOFF, .series = &series_one_value, .arguments = arguments_lean_spectral_shape_49, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_shape_49, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_ROLLOFF, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_spectral_shape_50, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_spectral_shape_50, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_ROLLOFF, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_spectral_shape_51, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_spectral_shape_51, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_spectrum_with_an_empty_first_bin, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_shape_52, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_falling_spectrum_64_bins, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_shape_53, .prefix_count = 1}, .tolerance = 6.1799999999999999e-14},
-    {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_spectrum_512_bins_seed_4, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_shape_54, .prefix_count = 1}, .tolerance = 5.5399999999999997e-11},
-    {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_flat_spectrum_512_bins, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_spectral_shape_55, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_shape_56, .prefix_count = 1}, .tolerance = 5.5399999999999997e-11},
-    {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_shape_57, .prefix_count = 1}, .tolerance = 5.5399999999999997e-11},
-    {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_spectrum_2048_bins_seed_5, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_shape_58, .prefix_count = 1}, .tolerance = 4.7600000000000002e-11},
-    {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_spectrum_with_the_least_amplitude_sum, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_shape_59, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
-    {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_spectrum_with_the_least_frequency_spread, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_shape_60, .prefix_count = 1}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_spectrum_of_two_bins_at_adjacent_frequencies, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_shape_61, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_TRISTIMULUS_2, .series = &series_spectrum_of_one_bin, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_shape_36, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_TRISTIMULUS_3, .series = &series_spectrum_of_one_bin, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_shape_37, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_IRREGULARITY_J, .series = &series_spectrum_of_one_bin, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_shape_38, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_TRISTIMULUS_1, .series = &series_harmonics_with_the_least_amplitudes, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_shape_39, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_TRISTIMULUS_2, .series = &series_harmonics_with_the_least_amplitudes, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_shape_40, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_TRISTIMULUS_3, .series = &series_harmonics_with_the_least_amplitudes, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_shape_41, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_ODD_EVEN_RATIO, .series = &series_harmonics_with_the_least_amplitudes, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_shape_42, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_IRREGULARITY_J, .series = &series_harmonic_with_the_least_square, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_shape_43, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_ROLLOFF, .series = &series_harmonics_with_a_zero, .arguments = arguments_lean_spectral_shape_44, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_spectral_shape_44, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_ROLLOFF, .series = &series_falling_harmonics_cycle, .arguments = arguments_lean_spectral_shape_45, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_shape_45, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_ROLLOFF, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_spectral_shape_46, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_shape_46, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_ROLLOFF, .series = &series_constant_1024, .arguments = arguments_lean_spectral_shape_47, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_spectral_shape_47, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_ROLLOFF, .series = &series_positive_1024_seed_1_times_65536, .arguments = arguments_lean_spectral_shape_48, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_shape_48, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_ROLLOFF, .series = &series_positive_1024_seed_1_over_65536, .arguments = arguments_lean_spectral_shape_49, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_shape_49, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_ROLLOFF, .series = &series_positive_4096_seed_3, .arguments = arguments_lean_spectral_shape_50, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_shape_50, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_ROLLOFF, .series = &series_one_value, .arguments = arguments_lean_spectral_shape_51, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_shape_51, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_ROLLOFF, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_spectral_shape_52, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_spectral_shape_52, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_ROLLOFF, .series = &series_positive_1024_seed_1, .arguments = arguments_lean_spectral_shape_53, .varies = XTTEST_VARIES_SETTING, .setting = 1, .expected = {.prefix = expected_lean_spectral_shape_53, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_spectrum_with_an_empty_first_bin, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_shape_54, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_falling_spectrum_64_bins, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_shape_55, .prefix_count = 1}, .tolerance = 6.1799999999999999e-14},
+    {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_spectrum_512_bins_seed_4, .arguments = NULL, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_shape_56, .prefix_count = 1}, .tolerance = 5.5399999999999997e-11},
+    {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_flat_spectrum_512_bins, .arguments = NULL, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_spectral_shape_57, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_shape_58, .prefix_count = 1}, .tolerance = 5.5399999999999997e-11},
+    {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = NULL, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_shape_59, .prefix_count = 1}, .tolerance = 5.5399999999999997e-11},
+    {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_spectrum_2048_bins_seed_5, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_shape_60, .prefix_count = 1}, .tolerance = 4.7600000000000002e-11},
+    {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_spectrum_with_the_least_amplitude_sum, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_shape_61, .prefix_count = 1}, .tolerance = 2.2300000000000002e-16},
+    {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_spectrum_with_the_least_frequency_spread, .arguments = NULL, .varies = XTTEST_VARIES_THRESHOLD, .expected = {.prefix = expected_lean_spectral_shape_62, .prefix_count = 1}, .tolerance = 0.0},
+    {.feature = XTRACT_SPECTRAL_SLOPE, .series = &series_spectrum_of_two_bins_at_adjacent_frequencies, .arguments = NULL, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_spectral_shape_63, .prefix_count = 1}, .tolerance = 0.0},
 };
 
-static const xttest_reference_source source_lean_spectral_shape = {.id = "lean_spectral_shape", .name = "Theorems about the definitions of the features of the shape of a spectrum, checked by Lean", .level = 3, .record_count = 62, .records = records_lean_spectral_shape};
+static const xttest_reference_source source_lean_spectral_shape = {.id = "lean_spectral_shape", .name = "Theorems about the definitions of the features of the shape of a spectrum, checked by Lean", .level = 3, .record_count = 64, .records = records_lean_spectral_shape};
 
 static const double parameters_lean_spectral_subband_centroids_0[] = {1024, 44100.0, 0, 20.0, 20000.0, 13};
 static const double expected_lean_spectral_subband_centroids_0[13] = {

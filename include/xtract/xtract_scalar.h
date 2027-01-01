@@ -163,7 +163,7 @@ extern "C"
      * \param *data: a pointer to the first element in an array of doubles of which the first half holds the coefficients of the harmonics of a sound, each at least 0, and the second half their frequencies (e.g. *result from xtract_harmonic_spectrum()). An element whose frequency is below 0 is empty and is passed over, and the elements that are not empty are the harmonics in order of harmonic number, the fundamental first
      * \param N: the size of the array pointed to by *data, at least 2 and even
      * \param *argv: a pointer to NULL
-     * \param *result: the coefficient of the first harmonic as a fraction of the sum of the coefficients of all the harmonics, in whatever unit the coefficients are given: magnitudes give an amplitude ratio, power coefficients an energy ratio. 0 with no result when either is 0
+     * \param *result: the coefficient of the first harmonic as a fraction of the sum of the coefficients of all the harmonics, in whatever unit the coefficients are given: magnitudes give an amplitude ratio, power coefficients an energy ratio. 0 with no result when the sum is 0
      */
     int xtract_tristimulus_1(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
@@ -173,7 +173,7 @@ extern "C"
      * \param *data: a pointer to the first element in an array of doubles of which the first half holds the coefficients of the harmonics of a sound, each at least 0, and the second half their frequencies (e.g. *result from xtract_harmonic_spectrum()). An element whose frequency is below 0 is empty and is passed over, and the elements that are not empty are the harmonics in order of harmonic number, the fundamental first
      * \param N: the size of the array pointed to by *data, at least 2 and even
      * \param *argv: a pointer to NULL
-     * \param *result: the sum of the coefficients of the second, third and fourth harmonics as a fraction of the sum of the coefficients of all the harmonics, in whatever unit the coefficients are given. 0 with no result when either sum is 0
+     * \param *result: the sum of the coefficients of the second, third and fourth harmonics as a fraction of the sum of the coefficients of all the harmonics, in whatever unit the coefficients are given. 0 with no result when the sum of all the harmonics is 0
      */
     int xtract_tristimulus_2(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
@@ -183,7 +183,7 @@ extern "C"
      * \param *data: a pointer to the first element in an array of doubles of which the first half holds the coefficients of the harmonics of a sound, each at least 0, and the second half their frequencies (e.g. *result from xtract_harmonic_spectrum()). An element whose frequency is below 0 is empty and is passed over, and the elements that are not empty are the harmonics in order of harmonic number, the fundamental first
      * \param N: the size of the array pointed to by *data, at least 2 and even
      * \param *argv: a pointer to NULL
-     * \param *result: the sum of the coefficients of the fifth and higher harmonics as a fraction of the sum of the coefficients of all the harmonics, in whatever unit the coefficients are given. 0 with no result when either sum is 0
+     * \param *result: the sum of the coefficients of the fifth and higher harmonics as a fraction of the sum of the coefficients of all the harmonics, in whatever unit the coefficients are given. 0 with no result when the sum of all the harmonics is 0
      */
     int xtract_tristimulus_3(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 
@@ -320,7 +320,7 @@ extern "C"
      * \param *data: a pointer to the first element in an array of doubles of which the first half holds the powers of the harmonics of a sound, each at least 0, and the second half their frequencies (e.g. *result from xtract_harmonic_spectrum() of the result of xtract_power_spectrum()). An element whose frequency is below 0 is empty and is passed over, and the elements that are not empty are the harmonics in order of harmonic number, the fundamental first
      * \param N: the size of the array pointed to by *data, at least 2 and even
      * \param *argv: a pointer to NULL
-     * \param *result: the energy of the odd harmonics divided by the energy of the even harmonics, or 0 with no result when either is 0
+     * \param *result: the energy of the odd harmonics divided by the energy of the even harmonics, or 0 with no result when the energy of the even harmonics is 0
      */
     int xtract_odd_even_ratio(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 

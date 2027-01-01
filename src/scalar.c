@@ -476,7 +476,7 @@ static int tristimulus(const double *data, const ptrdiff_t N, const ptrdiff_t fi
             num += data[n];
     }
 
-    if (den == 0.0 || num == 0.0)
+    if (den == 0.0)
         return XTRACT_NO_RESULT;
 
     *result = num / den;
@@ -1158,7 +1158,7 @@ int xtract_odd_even_ratio(xtract_context *ctx, const double *data, const ptrdiff
             even += data[n];
     }
 
-    if (odd == 0.0 || even == 0.0)
+    if (even == 0.0)
         return XTRACT_NO_RESULT;
 
     *result = odd / even;

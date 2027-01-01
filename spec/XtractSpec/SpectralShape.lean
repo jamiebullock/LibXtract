@@ -31,10 +31,8 @@ exactly.
 
 A definition is the feature's only where the feature gives a result. Lean's
 division by zero is zero, so a tristimulus is zero here when the coefficients
-sum to zero, or when the coefficients it takes its share from do, and the
-library gives no result in either case. `oddEvenRatio` is zero here when the
-coefficients of the odd harmonics sum to zero, or those of the even harmonics
-do, and the library gives no result in either case. `irregularityJ` of
+sum to zero, and `oddEvenRatio` when the coefficients of the even harmonics
+do, where the library gives no result. `irregularityJ` of
 amplitudes that are all zero, or of no amplitudes, is zero here, where the
 library gives no result. `bins` of a list of odd length leaves the last value
 out, and the library refuses such a list, as it does a coefficient below

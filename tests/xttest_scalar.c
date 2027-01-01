@@ -4727,7 +4727,7 @@ UTEST(scalar, tristimulus_passes_over_empty_elements_wherever_they_stand)
     CHECK_REL(result, 7.0 / 17.0, EPSILON);
 }
 
-UTEST(scalar, tristimulus_gives_no_result_when_its_part_or_the_sum_is_0)
+UTEST(scalar, tristimulus_is_0_when_its_part_is_0_and_the_sum_is_not)
 {
     double no_fundamental[] = {0.0, 3.0, 2.0, 1.0, 5.0, 2.0,
                                100.0, 200.0, 300.0, 400.0, 500.0, 600.0};
@@ -4735,19 +4735,31 @@ UTEST(scalar, tristimulus_gives_no_result_when_its_part_or_the_sum_is_0)
                           100.0, 200.0, 300.0, 400.0, 500.0, 600.0};
     double four_harmonics[] = {4.0, 3.0, 2.0, 1.0,
                                100.0, 200.0, 300.0, 400.0};
+    double fundamental[] = {4.0, 100.0};
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_tristimulus_1(NULL, no_fundamental, 12, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
+    result = -1.0;
+    ASSERT_EQ(xtract_tristimulus_2(NULL, no_middle, 12, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
+    result = -1.0;
+    ASSERT_EQ(xtract_tristimulus_3(NULL, four_harmonics, 8, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
+    result = -1.0;
+    ASSERT_EQ(xtract_tristimulus_2(NULL, fundamental, 2, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
+    result = -1.0;
+    ASSERT_EQ(xtract_tristimulus_3(NULL, fundamental, 2, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
+}
+
+UTEST(scalar, tristimulus_gives_no_result_when_the_sum_is_0)
+{
     double silent[] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
                        100.0, 200.0, 300.0, 400.0, 500.0, 600.0};
     double result = -1.0;
 
-    ASSERT_EQ(xtract_tristimulus_1(NULL, no_fundamental, 12, NULL, &result), XTRACT_NO_RESULT);
-    ASSERT_EQ(result, 0.0);
-    result = -1.0;
-    ASSERT_EQ(xtract_tristimulus_2(NULL, no_middle, 12, NULL, &result), XTRACT_NO_RESULT);
-    ASSERT_EQ(result, 0.0);
-    result = -1.0;
-    ASSERT_EQ(xtract_tristimulus_3(NULL, four_harmonics, 8, NULL, &result), XTRACT_NO_RESULT);
-    ASSERT_EQ(result, 0.0);
-    result = -1.0;
     ASSERT_EQ(xtract_tristimulus_1(NULL, silent, 12, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
     result = -1.0;
@@ -4820,22 +4832,31 @@ UTEST(scalar, odd_even_ratio_counts_a_harmonic_of_0_at_a_frequency)
     CHECK_REL(result, 1.75, EPSILON);
 }
 
-UTEST(scalar, odd_even_ratio_gives_no_result_when_either_sum_is_0)
+UTEST(scalar, odd_even_ratio_is_0_when_the_odd_harmonics_sum_to_0_and_the_even_ones_do_not)
 {
-    double one_harmonic[] = {3.0, 100.0};
     double no_odd[] = {0.0, 0.5, 0.0, 0.25,
                        100.0, 200.0, 300.0, 400.0};
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_odd_even_ratio(NULL, no_odd, 8, NULL, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 0.0);
+}
+
+UTEST(scalar, odd_even_ratio_gives_no_result_when_the_even_harmonics_sum_to_0)
+{
+    double one_harmonic[] = {3.0, 100.0};
     double no_even[] = {3.0, 0.0, 2.0, 0.0,
                         100.0, 200.0, 300.0, 400.0};
+    double silent[] = {0.0, 0.0, 100.0, 200.0};
     double result = -1.0;
 
     ASSERT_EQ(xtract_odd_even_ratio(NULL, one_harmonic, 2, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
     result = -1.0;
-    ASSERT_EQ(xtract_odd_even_ratio(NULL, no_odd, 8, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_odd_even_ratio(NULL, no_even, 8, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
     result = -1.0;
-    ASSERT_EQ(xtract_odd_even_ratio(NULL, no_even, 8, NULL, &result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_odd_even_ratio(NULL, silent, 4, NULL, &result), XTRACT_NO_RESULT);
     ASSERT_EQ(result, 0.0);
 }
 
