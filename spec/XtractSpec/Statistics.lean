@@ -21,7 +21,8 @@ division by zero is zero and its square root of a negative number is zero, so
 negative variance are all zero here, and the library refuses each of them.
 `highestValue` of no values is zero, as is `lowestValue` when no value is
 above the threshold, where the library gives no result. `crest` of a mean of
-zero is zero, where the library gives no result.
+zero is one, where the library gives no result, and the library refuses a
+maximum or a mean below zero.
 -/
 
 namespace XtractSpec
@@ -91,9 +92,9 @@ the values. -/
 def zcr (xs : List α) : α :=
   (signChanges (xs.filter fun x => x ≠ 0) : α) / (xs.length : α)
 
-/-- The maximum given over the mean given. -/
+/-- The maximum given over the mean given, and one where that is below one. -/
 def crest (maximum μ : α) : α :=
-  maximum / μ
+  max (maximum / μ) 1
 
 end Ordered
 
@@ -733,6 +734,6 @@ theorem zcr_level (xs : List ℝ) {level : ℝ} (h : 0 < level) : zcr (xs.map (l
 theorem crest_level (maximum μ : ℝ) {level : ℝ} (h : 0 < level) :
     crest (level * maximum) (level * μ) = crest maximum μ := by
   unfold crest
-  exact mul_div_mul_left _ _ h.ne'
+  rw [mul_div_mul_left _ _ h.ne']
 
 end XtractSpec

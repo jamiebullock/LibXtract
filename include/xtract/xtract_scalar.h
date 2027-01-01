@@ -309,8 +309,8 @@ extern "C"
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to NULL
      * \param N: not used
-     * \param *argv: a pointer to an array containing a double representing the maximum value in a spectrum, and a double representing the mean value of a spectrum
-     * \param *result: the spectral crest of N values from the array pointed to by *data, or 0 with no result when the mean is 0
+     * \param *argv: a pointer to an array containing a double representing the maximum value in a spectrum, and a double representing the mean value of a spectrum, each at least 0
+     * \param *result: the spectral crest, at least 1: 1 when the maximum given is below the mean given, or 0 with no result when the mean is 0
      */
     int xtract_crest(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);
 

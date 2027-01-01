@@ -842,8 +842,8 @@ static const xtract_source_t sources_crest[] = {
     {XTRACT_SOURCE_ORIGIN, 3, authors_crest_0, 2001, "Robust matching of audio signals using spectral flatness features", "Proceedings of the IEEE Workshop on Applications of Signal Processing to Audio and Acoustics 2001", "section 2.2, page 128, there of the power spectrum of a frequency band", "doi:10.1109/ASPAA.2001.969559"},
 };
 static const xtract_argument_descriptor_t arguments_crest[] = {
-    {.name = "maximum", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_highest_value},
-    {.name = "mean", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_mean},
+    {.name = "maximum", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_highest_value},
+    {.name = "mean", .kind = XTRACT_ARGUMENT_RESULT, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_ANY, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .accepts = &quantity_mean},
 };
 
 static const char *const authors_noisiness_0[] = {"Kasuya", "Ogawa", "Mashima", "Ebihara"};
