@@ -3886,11 +3886,11 @@ static const xttest_reference_series series_envelope_of_7_with_its_peak_twice = 
 static const double series_constant_128_cycle[1] = {2.75};
 static const xttest_reference_series series_constant_128 = {.name = "constant_128", .values = {.cycle = series_constant_128_cycle, .cycle_count = 1, .repeats = 128}};
 
-static const double series_two_frames_of_8_with_a_rise_from_below_0_prefix[16] = {
-    0.59999999999999998, -0.40000000000000002, 2.2999999999999998, 0.14999999999999999, 1.1000000000000001, 0.90000000000000002, 0.45000000000000001, 3.2000000000000002,
-    0.5, 0.20000000000000001, -0.20000000000000001, 0.29999999999999999, 1.1000000000000001, 2.7000000000000002, 0.050000000000000003, 1.6000000000000001};
+static const double series_two_frames_of_8_with_a_rise_from_0_prefix[16] = {
+    0.59999999999999998, 0.0, 2.2999999999999998, 0.14999999999999999, 1.1000000000000001, 0.90000000000000002, 0.45000000000000001, 3.2000000000000002,
+    0.5, 0.20000000000000001, 0.0, 0.29999999999999999, 1.1000000000000001, 2.7000000000000002, 0.050000000000000003, 1.6000000000000001};
 
-static const xttest_reference_series series_two_frames_of_8_with_a_rise_from_below_0 = {.name = "two_frames_of_8_with_a_rise_from_below_0", .values = {.prefix = series_two_frames_of_8_with_a_rise_from_below_0_prefix, .prefix_count = 16}};
+static const xttest_reference_series series_two_frames_of_8_with_a_rise_from_0 = {.name = "two_frames_of_8_with_a_rise_from_0", .values = {.prefix = series_two_frames_of_8_with_a_rise_from_0_prefix, .prefix_count = 16}};
 
 static const double series_two_frames_of_1_prefix[2] = {0.69999999999999996, 1.8999999999999999};
 static const xttest_reference_series series_two_frames_of_1 = {.name = "two_frames_of_1", .values = {.prefix = series_two_frames_of_1_prefix, .prefix_count = 2}};
@@ -3917,7 +3917,7 @@ static const double series_two_frames_of_2_with_a_least_value_in_the_first_prefi
 static const xttest_reference_series series_two_frames_of_2_with_a_least_value_in_the_first = {.name = "two_frames_of_2_with_a_least_value_in_the_first", .values = {.prefix = series_two_frames_of_2_with_a_least_value_in_the_first_prefix, .prefix_count = 4}};
 
 static const double series_two_frames_of_6_with_empty_places_prefix[12] = {
-    0.90000000000000002, 0.0, 1.6000000000000001, -0.29999999999999999, 2.3999999999999999, 0.5, 1.8, 0.69999999999999996,
+    0.90000000000000002, 0.0, 1.6000000000000001, 0.0, 2.3999999999999999, 0.5, 1.8, 0.69999999999999996,
     0.40000000000000002, 0.20000000000000001, 2.3999999999999999, 1.5};
 
 static const xttest_reference_series series_two_frames_of_6_with_empty_places = {.name = "two_frames_of_6_with_empty_places", .values = {.prefix = series_two_frames_of_6_with_empty_places_prefix, .prefix_count = 12}};
@@ -28405,7 +28405,7 @@ static const double expected_lean_divergence_30[1] = {0.50207222998533618};
 static const xttest_reference_record records_lean_divergence[31] = {
     {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_positive_128_seed_23, .arguments = arguments_lean_divergence_0, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_divergence_0, .prefix_count = 1}, .tolerance = 4.3299999999999998e-15},
     {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_constant_128, .arguments = arguments_lean_divergence_1, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_divergence_1, .prefix_count = 1}, .tolerance = 4.5599999999999999e-15},
-    {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_two_frames_of_8_with_a_rise_from_below_0, .arguments = arguments_lean_divergence_2, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_divergence_2, .prefix_count = 1}, .tolerance = 1.2300000000000001e-15},
+    {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_two_frames_of_8_with_a_rise_from_0, .arguments = arguments_lean_divergence_2, .varies = XTTEST_VARIES_COUNT_SMALL, .expected = {.prefix = expected_lean_divergence_2, .prefix_count = 1}, .tolerance = 1.2300000000000001e-15},
     {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_two_frames_of_1, .arguments = arguments_lean_divergence_3, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_divergence_3, .prefix_count = 1}, .tolerance = 1.2300000000000001e-15},
     {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_positive_400_seed_24, .arguments = arguments_lean_divergence_4, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_divergence_4, .prefix_count = 1}, .tolerance = 1.13e-14},
     {.feature = XTRACT_MODIFIED_KULLBACK_LEIBLER, .series = &series_two_frames_of_6_above_0, .arguments = arguments_lean_divergence_5, .varies = XTTEST_VARIES_SETTING, .setting = 0, .expected = {.prefix = expected_lean_divergence_5, .prefix_count = 1}, .tolerance = 1.0000000000000001e-15},

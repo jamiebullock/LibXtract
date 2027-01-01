@@ -122,7 +122,7 @@ int xtract_kullback_leibler_divergence(xtract_context *ctx, const double *data, 
     double previous_total = 0.0;
     double weighted_log_ratio = 0.0;
 
-    if (N < 2 || (N & 1))
+    if (N < 2 || (N & 1) || !xtract_all_at_least_zero(data, N))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
@@ -133,8 +133,7 @@ int xtract_kullback_leibler_divergence(xtract_context *ctx, const double *data, 
 
     for (n = 0; n < M; n++)
     {
-        if (previous[n] > 0.0)
-            previous_total += previous[n];
+        previous_total += previous[n];
         if (current[n] > 0.0)
         {
             if (!(previous[n] > 0.0))
@@ -166,19 +165,10 @@ int xtract_itakura_saito_divergence(xtract_context *ctx, const double *data, con
     double ratio;
     double sum = 0.0;
 
-    if (N < 2 || (N & 1))
+    if (N < 2 || (N & 1) || !xtract_all_at_least_zero(data, N))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
-    }
-
-    for (n = 0; n < N; n++)
-    {
-        if (!(data[n] >= 0.0))
-        {
-            *result = 0.0;
-            return XTRACT_ARGUMENT_ERROR;
-        }
     }
 
     M = N >> 1;
@@ -202,10 +192,10 @@ int xtract_itakura_saito_divergence(xtract_context *ctx, const double *data, con
 int xtract_modified_kullback_leibler(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     ptrdiff_t n, M;
-    double epsilon, current, previous;
+    double epsilon, previous;
     double sum = 0.0;
 
-    if (N < 2 || (N & 1) || argv == NULL)
+    if (N < 2 || (N & 1) || argv == NULL || !xtract_all_at_least_zero(data, N))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
@@ -222,16 +212,15 @@ int xtract_modified_kullback_leibler(xtract_context *ctx, const double *data, co
 
     for (n = 0; n < M; n++)
     {
-        current = data[n] > 0.0 ? data[n] : 0.0;
-        previous = (data[M + n] > 0.0 ? data[M + n] : 0.0) + epsilon;
-        if (current == 0.0)
+        previous = data[M + n] + epsilon;
+        if (data[n] == 0.0)
             continue;
         if (previous == 0.0)
         {
             *result = 0.0;
             return XTRACT_NO_RESULT;
         }
-        sum += log(1.0 + current / previous);
+        sum += log(1.0 + data[n] / previous);
     }
 
     *result = sum;

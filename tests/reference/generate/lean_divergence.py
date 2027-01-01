@@ -22,10 +22,10 @@ Each table gives what a record varies. The seeded series of lean_series.py
 are two frames of 64 coefficients, the same times a power of two up and
 down, two frames of 64 equal coefficients, and two frames of 200. The pairs
 of this script are shorter: frames of 8 coefficients of which one of the
-current frame is below 0, one is unchanged, and one rises from a coefficient
-below 0, frames of 6 coefficients above 0, a current frame of 0, two equal
-frames, frames with a coefficient of 0 and one below 0 in the current frame,
-and frames of one coefficient, the least count. The pairs of a threshold
+current frame is 0, one is unchanged, and one rises from a coefficient of 0,
+frames of 6 coefficients above 0, a current frame of 0, two equal frames,
+frames with two coefficients of 0 in the current frame, and frames of one
+coefficient, the least count. The pairs of a threshold
 have two coefficients a frame: a coefficient of 2^-990 in the current frame
 or in the previous one, which is near the least that the bounds of a
 tolerance cover, a current frame whose only coefficient above 0 is that one,
@@ -34,8 +34,7 @@ and a previous frame with a coefficient of 0.
 The modified Kullback-Leibler divergence is the sum, over the coefficients
 of the current frame that are above 0, of the logarithm of one more than
 the quotient of each by the coefficient at its place in the previous frame
-and the offset. A coefficient of the previous frame that is below 0 counts
-as 0. The logarithms sum to the logarithm of the product of their arguments:
+and the offset. The logarithms sum to the logarithm of the product of their arguments:
 the kernel takes the product, the script writes one theorem that places its
 logarithm between two decimals of 25 places, and the kernel compares those
 with the double that the script proposes. Its records have the default
@@ -102,7 +101,7 @@ from lean_series import (
 )
 from lean_series import SERIES as SHARED
 
-RISE = "two_frames_of_8_with_a_rise_from_below_0"
+RISE = "two_frames_of_8_with_a_rise_from_0"
 ABOVE = "two_frames_of_6_above_0"
 EMPTY = "two_frames_of_4_the_first_at_0"
 EQUAL = "two_equal_frames_of_4"
@@ -117,12 +116,12 @@ UNMATCHED = "two_frames_of_2_with_a_0_in_the_second"
 LEAST = repr(float.fromhex("0x1p-990"))
 # The current frame, then the previous frame
 FRAMES = {
-    RISE: ["0.6", "-0.4", "2.3", "0.15", "1.1", "0.9", "0.45", "3.2"]
-    + ["0.5", "0.2", "-0.2", "0.3", "1.1", "2.7", "0.05", "1.6"],
+    RISE: ["0.6", "0", "2.3", "0.15", "1.1", "0.9", "0.45", "3.2"]
+    + ["0.5", "0.2", "0", "0.3", "1.1", "2.7", "0.05", "1.6"],
     ABOVE: ["1.2", "0.4", "2.5", "0.7", "0.9", "3.1"] + ["0.6", "0.8", "2.5", "0.35", "1.8", "0.2"],
     EMPTY: ["0", "0", "0", "0"] + ["0.5", "1.2", "0", "0.3"],
     EQUAL: ["0.7", "1.9", "0.25", "3.2"] * 2,
-    GAPS: ["0.9", "0", "1.6", "-0.3", "2.4", "0.5"] + ["1.8", "0.7", "0.4", "0.2", "2.4", "1.5"],
+    GAPS: ["0.9", "0", "1.6", "0", "2.4", "0.5"] + ["1.8", "0.7", "0.4", "0.2", "2.4", "1.5"],
     ONE: ["0.7", "1.9"],
     SAME: ["0.7", "0.7"],
     CURRENT_LEAST: [LEAST, "0.5", "0.75", "0.25"],
@@ -209,8 +208,8 @@ def rising_ratios(xs, offset):
     Kullback-Leibler divergence."""
     pairs = [(current, previous) for current, previous in zip(*halves(xs)) if current > 0]
     # The library gives a result where no coefficient above 0 is over 0
-    assert all(max(previous, 0) + offset > 0 for _, previous in pairs)
-    return [1 + current / (max(previous, 0) + offset) for current, previous in pairs]
+    assert all(previous + offset > 0 for _, previous in pairs)
+    return [1 + current / (previous + offset) for current, previous in pairs]
 
 
 def modified_tolerance(xs, offset, value, expected):
@@ -220,7 +219,7 @@ def modified_tolerance(xs, offset, value, expected):
     library = Carried(0)
     for current, previous in zip(*halves(xs)):
         if current > 0:
-            library = library + logarithm_of(1 + Carried(current) / (Carried(max(previous, 0)) + offset))
+            library = library + logarithm_of(1 + Carried(current) / (Carried(previous) + offset))
     assert agrees(library, value)
     if expected == 0:
         assert library.bound == 0
@@ -235,7 +234,7 @@ def modified_tolerance(xs, offset, value, expected):
 def modified_kullback_leibler(out, series, xs, offset, name):
     ratios = rising_ratios(xs, offset)
     assert (len(ratios) == 0) == (series == EMPTY)
-    assert any(previous < 0 for current, previous in zip(*halves(xs)) if current > 0) == (series == RISE)
+    assert any(previous == 0 for current, previous in zip(*halves(xs)) if current > 0) == (series in (RISE, UNMATCHED))
     product = product_of(ratios)
     proof, (low, high) = out.logarithm(f"{name}_product", product)
     with localcontext() as context:
@@ -320,7 +319,7 @@ def share_terms(xs):
     """For each place where the current frame is above 0, the share of its
     coefficient and the quotient of that share by the share of the
     coefficient of the previous frame."""
-    pairs = [(max(current, 0), max(previous, 0)) for current, previous in zip(*halves(xs))]
+    pairs = list(zip(*halves(xs)))
     current_sum = sum((current for current, _ in pairs), Fraction(0))
     previous_sum = sum((previous for _, previous in pairs), Fraction(0))
     # The library gives a result where the current frame has a coefficient above 0 and the
@@ -349,8 +348,7 @@ def kullback_leibler_tolerance(xs, value, expected):
     # The library's expressions, in its order
     current_total = previous_total = weighted = Carried(0)
     for current, previous in zip(current_frame, previous_frame):
-        if previous > 0:
-            previous_total = previous_total + previous
+        previous_total = previous_total + previous
         if current > 0:
             current_total = current_total + current
             weighted = weighted + Carried(current) * logarithm_of(Carried(current) / previous)
@@ -439,6 +437,8 @@ def main():
                 values_of[series] = out.shared(series, *SHARED[series])
             else:
                 values_of[series] = out.series(series, FRAMES[series], [], 0)
+            # The library refuses a coefficient below 0
+            assert min(values_of[series]) >= 0
         return values_of[series]
 
     seen = set()
