@@ -30,8 +30,8 @@ segment less its mean and times the Hann window, and for each bin `k` below
 `L / 2` the squared magnitude of the sum over the segments of the bin of the
 first frame times the conjugate of that of the second, over the product of
 the sums of the squared magnitudes of each, limited to 1. A bin where either
-sum is 0 has a coherence of 0, and the library gives no result when every bin
-does. The theorem that a record of `coherence` takes is in `Split.lean` too.
+sum is 0 has a coherence of 0 here, and the library gives no result when some
+bin does. The theorem that a record of `coherence` takes is in `Split.lean` too.
 
 The library refuses a count that is not a power of two of at least 2, and
 for `coherence` a segment length that is not a power of two of at least 2 or

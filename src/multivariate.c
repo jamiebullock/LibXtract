@@ -589,7 +589,6 @@ int xtract_coherence(xtract_context *ctx, const double *data, const ptrdiff_t N,
     double *power_x, *power_y, *cross_real, *cross_imaginary;
     double scale_x, scale_y;
     ptrdiff_t L, bins, hop, read, start, k;
-    int any_power = 0;
 
     if ((N & 1) || argv == NULL)
         return XTRACT_ARGUMENT_ERROR;
@@ -645,17 +644,19 @@ int xtract_coherence(xtract_context *ctx, const double *data, const ptrdiff_t N,
         double norm_x, norm_y, coherence;
 
         if (power_x[k] == 0.0 || power_y[k] == 0.0)
-        {
-            result[k] = 0.0;
-            continue;
-        }
+            break;
         norm_x = sqrt(power_x[k]);
         norm_y = sqrt(power_y[k]);
         coherence = XTRACT_SQ(cross_real[k] / norm_x / norm_y) + XTRACT_SQ(cross_imaginary[k] / norm_x / norm_y);
         result[k] = coherence > 1.0 ? 1.0 : coherence;
-        any_power = 1;
     }
     xtract_scratch_return(ctx, work, COHERENCE_SCRATCH_SEGMENTS * (size_t)L);
 
-    return any_power ? XTRACT_SUCCESS : XTRACT_NO_RESULT;
+    if (k < bins)
+    {
+        memset(result, 0, (size_t)bins * sizeof(double));
+        return XTRACT_NO_RESULT;
+    }
+
+    return XTRACT_SUCCESS;
 }

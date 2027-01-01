@@ -1459,14 +1459,19 @@ UTEST(coherence, segment_length_is_given_in_argv)
     xtract_context_delete(ctx);
 }
 
-UTEST(coherence, no_result_for_a_constant_series)
+UTEST(coherence, no_result_when_either_series_is_constant)
 {
-    double data[] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1};
+    double second_constant[] = {1.0, 3.0, 2.0, 5.0, 4.0, 1.0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1};
+    double first_constant[] = {0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 1.0, 3.0, 2.0, 5.0, 4.0, 1.0};
     double result[2] = {-1.0, -1.0};
     ptrdiff_t L = 4;
     xtract_context *ctx = xtract_context_new(12);
 
-    ASSERT_EQ(xtract_coherence(ctx, data, 12, &L, result), XTRACT_NO_RESULT);
+    ASSERT_EQ(xtract_coherence(ctx, second_constant, 12, &L, result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result[0], 0.0);
+    ASSERT_EQ(result[1], 0.0);
+    result[0] = result[1] = -1.0;
+    ASSERT_EQ(xtract_coherence(ctx, first_constant, 12, &L, result), XTRACT_NO_RESULT);
     ASSERT_EQ(result[0], 0.0);
     ASSERT_EQ(result[1], 0.0);
     xtract_context_delete(ctx);
