@@ -53,11 +53,10 @@ def selectedLargest (xs : List α) (filter : ℕ) : α :=
 end Ordered
 
 /-- The norm of the values that the filter selects: the sum of the powers `p` of their
-magnitudes, to the power `1 / p`, where `p` is the order given when it is above zero and 2 when
-it is not. -/
+magnitudes, to the power `1 / p`, where `p` is the order. The library refuses an order that is
+not above zero. -/
 noncomputable def lnorm (xs : List ℝ) (order : ℝ) (filter : ℕ) : ℝ :=
-  ((selected filter xs).map fun x => |x| ^ (if 0 < order then order else 2)).sum ^
-    (1 / (if 0 < order then order else 2))
+  ((selected filter xs).map fun x => |x| ^ order).sum ^ (1 / order)
 
 /-- The flux of two frames: the norm of the differences of each value of the first frame from
 the value at its place in the second. -/
@@ -71,14 +70,14 @@ theorem lnorm_two (xs : List ℝ) (filter : ℕ) :
     funext x
     rw [Real.rpow_two, sq_abs]
   unfold lnorm selectedSquares
-  simp only [show (0 : ℝ) < 2 by norm_num, ↓reduceIte, squares]
+  simp only [squares]
   rw [Real.sqrt_eq_rpow]
 
 /-- At an order of 1 the norm is the sum of the magnitudes. -/
 theorem lnorm_one (xs : List ℝ) (filter : ℕ) :
     lnorm xs 1 filter = selectedMagnitudes xs filter := by
   unfold lnorm selectedMagnitudes
-  simp only [zero_lt_one, ↓reduceIte, Real.rpow_one, div_one]
+  simp only [Real.rpow_one, div_one]
 
 /-! ## Evaluation over ℚ -/
 
@@ -212,17 +211,12 @@ theorem selected_scale (filter : ℕ) (xs : List ℝ) {level : ℝ} (h : 0 < lev
   · simp only [selected, List.filter_map, Function.comp_def, positive]
   · simp only [selected, List.filter_map, Function.comp_def, negative]
 
-/-- `level`: unit. -/
-theorem lnorm_level (xs : List ℝ) (order : ℝ) (filter : ℕ) {level : ℝ} (h : 0 < level) :
+/-- `level`: unit, at an order above zero. -/
+theorem lnorm_level (xs : List ℝ) {order : ℝ} (power : 0 < order) (filter : ℕ) {level : ℝ}
+    (h : 0 < level) :
     lnorm (xs.map (level * ·)) order filter = level * lnorm xs order filter := by
-  have power : 0 < (if 0 < order then order else 2) := by
-    split_ifs with ho
-    · exact ho
-    · norm_num
-  have terms : ((selected filter xs).map (level * ·)).map
-      (fun x => |x| ^ (if 0 < order then order else 2)) =
-      ((selected filter xs).map fun x => |x| ^ (if 0 < order then order else 2)).map
-        (level ^ (if 0 < order then order else 2) * ·) := by
+  have terms : ((selected filter xs).map (level * ·)).map (fun x => |x| ^ order) =
+      ((selected filter xs).map fun x => |x| ^ order).map (level ^ order * ·) := by
     rw [List.map_map, List.map_map]
     apply List.map_congr_left
     intro x _
@@ -235,11 +229,12 @@ theorem lnorm_level (xs : List ℝ) (order : ℝ) (filter : ℕ) {level : ℝ} (
       exact Real.rpow_nonneg (abs_nonneg x) _),
     one_div, Real.rpow_rpow_inv h.le power.ne']
 
-/-- `level`: unit. -/
-theorem flux_level (xs : List ℝ) (order : ℝ) (filter : ℕ) {level : ℝ} (h : 0 < level) :
+/-- `level`: unit, at an order above zero. -/
+theorem flux_level (xs : List ℝ) {order : ℝ} (power : 0 < order) (filter : ℕ) {level : ℝ}
+    (h : 0 < level) :
     flux (xs.map (level * ·)) order filter = level * flux xs order filter := by
   unfold flux
-  rw [differenceVector_level, lnorm_level _ _ _ h]
+  rw [differenceVector_level, lnorm_level _ power _ h]
 
 /-!
 ## The infinite order
@@ -327,7 +322,7 @@ theorem lnorm_tendsto_selectedLargest (xs : List ℝ) (filter : ℕ) :
   have form : ∀ order : ℝ, 0 < order →
       lnorm xs order filter = (ys.map (· ^ order)).sum ^ (1 / order) := by
     intro order ho
-    simp only [lnorm, ho, ↓reduceIte, ysdef, List.map_map, Function.comp_def]
+    simp only [lnorm, ysdef, List.map_map, Function.comp_def]
   have count : Filter.Tendsto (fun order : ℝ => (ys.length : ℝ) ^ (1 / order) * ys.foldr max 0)
       Filter.atTop (nhds (ys.foldr max 0)) := by
     rcases eq_or_ne ys [] with empty | hne

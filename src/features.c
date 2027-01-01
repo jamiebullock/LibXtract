@@ -935,7 +935,7 @@ static const xtract_argument_descriptor_t arguments_midicent[] = {
 };
 
 static const xtract_argument_descriptor_t arguments_lnorm[] = {
-    {.name = "order", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .default_value = 2},
+    {.name = "order", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 2},
     {.name = "filter", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 2, .value_count = 3, .values = values_2, .default_value = 0, .is_whole = XTRACT_TRUE},
 };
 
@@ -948,7 +948,7 @@ static const xtract_source_t sources_flux[] = {
     {XTRACT_SOURCE_FORMULATION, 3, authors_flux_2, 2012, "Evaluating the online capabilities of onset detection methods", "Proceedings of the 13th International Society for Music Information Retrieval Conference", "equation 3", "doi:10.5281/zenodo.1416036"},
 };
 static const xtract_argument_descriptor_t arguments_flux[] = {
-    {.name = "order", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = XTRACT_UNBOUNDED_MIN, .max = XTRACT_UNBOUNDED_MAX, .default_value = 2},
+    {.name = "order", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = XTRACT_UNBOUNDED_MAX, .default_value = 2},
     {.name = "filter", .kind = XTRACT_ARGUMENT_SETTING, .type = XTRACT_FLOAT, .unit = XTRACT_UNIT_NONE, .min = 0, .max = 2, .value_count = 3, .values = values_2, .default_value = 0, .is_whole = XTRACT_TRUE},
 };
 
@@ -2224,7 +2224,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .data = {XTRACT_ARBITRARY_SERIES, XTRACT_UNIT_ANY, XTRACT_UNBOUNDED_MIN, XTRACT_UNBOUNDED_MAX, XTRACT_NO_FREQUENCIES, 1, accepted_lnorm, 1, "N >= 1"},
         .argc = 2,
         .argv = arguments_lnorm,
-        .relation = NULL,
+        .relation = "order > 0.0",
         .is_scalar = XTRACT_TRUE,
         .is_delta = XTRACT_TRUE,
         .result = {.scalar = {XTRACT_UNBOUNDED_MIN, XTRACT_UNBOUNDED_MAX, XTRACT_UNIT_ANY}},
@@ -2241,7 +2241,7 @@ const xtract_function_descriptor_t xtract_descriptor_table[XTRACT_FEATURES] = {
         .data = {XTRACT_SUBFRAMES, XTRACT_UNIT_ANY, XTRACT_UNBOUNDED_MIN, XTRACT_UNBOUNDED_MAX, XTRACT_NO_FREQUENCIES, 2, accepted_flux, 2, "N >= 2 && N % 2 == 0"},
         .argc = 2,
         .argv = arguments_flux,
-        .relation = NULL,
+        .relation = "order > 0.0",
         .is_scalar = XTRACT_TRUE,
         .is_delta = XTRACT_TRUE,
         .result = {.scalar = {XTRACT_UNBOUNDED_MIN, XTRACT_UNBOUNDED_MAX, XTRACT_UNIT_ANY}},
@@ -4066,6 +4066,10 @@ int xtract_arguments_are_accepted(const int feature, const void *argv)
     case XTRACT_WAVELET_F0:
         return argv != NULL && (((const double *)argv)[0] > 0.0) != 0;
     case XTRACT_MCLEOD_F0:
+        return argv != NULL && (((const double *)argv)[0] > 0.0) != 0;
+    case XTRACT_LNORM:
+        return argv != NULL && (((const double *)argv)[0] > 0.0) != 0;
+    case XTRACT_FLUX:
         return argv != NULL && (((const double *)argv)[0] > 0.0) != 0;
     case XTRACT_ATTACK_TIME:
         return argv != NULL && (((const double *)argv)[0] > 0.0) != 0;

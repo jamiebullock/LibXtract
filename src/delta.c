@@ -13,13 +13,21 @@
 #include "xtract_macros_private.h"
 #include "xtract_power_sum_private.h"
 
+static int lnorm_settings_are_valid(const double *settings)
+{
+    const double order = settings[0], filter = settings[1];
+
+    return order > 0.0 &&
+           (filter == XTRACT_NO_LNORM_FILTER || filter == XTRACT_POSITIVE_SLOPE || filter == XTRACT_NEGATIVE_SLOPE);
+}
+
 int xtract_flux(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)
 {
     ptrdiff_t n, M;
     int rv;
     double *diff;
 
-    if (N < 2 || (N & 1) || argv == NULL)
+    if (N < 2 || (N & 1) || argv == NULL || !lnorm_settings_are_valid(argv))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
@@ -47,7 +55,7 @@ int xtract_lnorm(xtract_context *ctx, const double *data, const ptrdiff_t N, con
     int sign;
     double order, filter, unit, sum;
 
-    if (N < 1 || argv == NULL)
+    if (N < 1 || argv == NULL || !lnorm_settings_are_valid(argv))
     {
         *result = 0.0;
         return XTRACT_ARGUMENT_ERROR;
@@ -56,13 +64,6 @@ int xtract_lnorm(xtract_context *ctx, const double *data, const ptrdiff_t N, con
     order = ((const double *)argv)[0];
     filter = ((const double *)argv)[1];
 
-    if (!(filter == XTRACT_NO_LNORM_FILTER || filter == XTRACT_POSITIVE_SLOPE || filter == XTRACT_NEGATIVE_SLOPE))
-    {
-        *result = 0.0;
-        return XTRACT_ARGUMENT_ERROR;
-    }
-
-    order = order > 0 ? order : 2.0;
     if (filter == XTRACT_POSITIVE_SLOPE)
         sign = 1;
     else if (filter == XTRACT_NEGATIVE_SLOPE)
