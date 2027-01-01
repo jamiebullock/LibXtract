@@ -1200,6 +1200,7 @@ UTEST(rules, a_feature_with_no_result_for_a_series_of_zeros_sets_the_result_the_
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(f);
         const int is_spectral = !d->is_scalar && d->result.vector.format == XTRACT_SPECTRAL;
+        const int is_frequencies = !d->is_scalar && !is_spectral && d->result.vector.unit == XTRACT_HERTZ;
         int written;
 
         if (!xttest_call_reach(&call, f, b, ctx, 0.0))
@@ -1211,7 +1212,8 @@ UTEST(rules, a_feature_with_no_result_for_a_series_of_zeros_sets_the_result_the_
         {
             for (n = 0; n < written; n++)
             {
-                const double expected = is_spectral && n >= written / 2 ? XTRACT_EMPTY_FREQUENCY : 0.0;
+                const double expected =
+                    is_frequencies || (is_spectral && n >= written / 2) ? XTRACT_EMPTY_FREQUENCY : 0.0;
                 ASSERT_EQ_MSG(call.result[n], expected, d->name);
             }
             for (; n < call.result_length + XTTEST_DRIVER_SLACK; n++)

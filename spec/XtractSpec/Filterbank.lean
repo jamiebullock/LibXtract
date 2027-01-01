@@ -35,8 +35,9 @@ no result. The transform of values that are each between two rationals is in
 
 The definition of `spectral_subband_centroids`: for each filter, the sum of
 each frequency of a spectrum of amplitudes then frequencies times the gain and
-the amplitude, over the sum of the gain times the amplitude, and 0 where that
-sum is 0.
+the amplitude, over the sum of the gain times the amplitude, and the frequency
+of an empty bin where that sum is 0. Where it is 0 for every filter the
+library has no result.
 
 The library refuses a power or an amplitude below 0 for each of the four.
 
@@ -706,10 +707,10 @@ theorem melCepstrum_within {size style count : ℕ} {rate low high : ℝ} {ps : 
 
 /-- The centroid of the frequencies of a spectrum of amplitudes then frequencies that each
 filter passes: the sum of each frequency times the gain times the amplitude, over the sum of
-the gain times the amplitude, and 0 where that sum is 0. -/
+the gain times the amplitude, and the frequency of an empty bin where that sum is 0. -/
 noncomputable def subbandCentroids (gains : List (List ℝ)) (xs : List ℝ) : List ℝ :=
   gains.map fun g =>
-    if (List.zipWith (fun w bin => w * bin.1) g (bins xs)).sum = 0 then 0
+    if (List.zipWith (fun w bin => w * bin.1) g (bins xs)).sum = 0 then emptyFrequency
     else (List.zipWith (fun w bin => bin.2 * (w * bin.1)) g (bins xs)).sum /
       (List.zipWith (fun w bin => w * bin.1) g (bins xs)).sum
 
@@ -718,14 +719,15 @@ noncomputable def spectralSubbandCentroids (size : ℕ) (rate : ℝ) (style : �
     (count : ℕ) (xs : List ℝ) : List ℝ :=
   subbandCentroids (melFilterbank size rate style low high count) xs
 
-/-- The bounds of a centroid from those of its two sums: 0 where the sum of the weights is 0,
-and their quotient otherwise. -/
+/-- The bounds of a centroid from those of its two sums: the frequency of an empty bin where
+the sum of the weights is 0, and their quotient otherwise. -/
 def centroidBounds (weighted weights : ℚ × ℚ) : ℚ × ℚ :=
-  if weights = (0, 0) then (0, 0) else Bounds.div weighted weights
+  if weights = (0, 0) then Bounds.exactly emptyFrequency else Bounds.div weighted weights
 
 theorem between_centroid {weighted weights : ℝ} {wb ab : ℚ × ℚ} (hw : Between weighted wb)
     (ha : Between weights ab) (decided : ab = (0, 0) ∨ 0 < ab.1) :
-    Between (if weights = 0 then 0 else weighted / weights) (centroidBounds wb ab) := by
+    Between (if weights = 0 then emptyFrequency else weighted / weights)
+      (centroidBounds wb ab) := by
   rcases decided with zero | positive
   · have none : weights = 0 := by
       have lower := ha.1
@@ -734,7 +736,10 @@ theorem between_centroid {weighted weights : ℝ} {wb ab : ℚ × ℚ} (hw : Bet
       push_cast at lower upper
       linarith
     simp only [none, ↓reduceIte, centroidBounds, zero]
-    simp [Between]
+    have exact := between_exactly (emptyFrequency : ℚ)
+    unfold emptyFrequency at exact ⊢
+    push_cast at exact
+    exact exact
   · have above : 0 < weights := lt_of_lt_of_le (by exact_mod_cast positive) ha.1
     have some : ab ≠ (0, 0) := fun same => by simp [same] at positive
     simp only [above.ne', ↓reduceIte, centroidBounds, some]
@@ -747,10 +752,11 @@ theorem sum_zipWith_eq_filterEnergy {β : Type*} (g : List ℝ) (bs : List β) {
   rw [same, filterEnergy, List.zipWith_map]
 
 /-- The centroid of filter `n` of the mel filterbank: what it passes of each frequency times
-its amplitude over what it passes of the amplitudes, and 0 where that is 0. -/
+its amplitude over what it passes of the amplitudes, and the frequency of an empty bin where
+that is 0. -/
 noncomputable def melCentroid (size : ℕ) (rate : ℝ) (style : ℕ) (low high : ℝ) (count n : ℕ)
     (xs : List ℝ) : ℝ :=
-  if melEnergy size rate style low high count n ((bins xs).map Prod.fst) = 0 then 0
+  if melEnergy size rate style low high count n ((bins xs).map Prod.fst) = 0 then emptyFrequency
   else melEnergy size rate style low high count n ((bins xs).map fun bin => bin.2 * bin.1) /
     melEnergy size rate style low high count n ((bins xs).map Prod.fst)
 

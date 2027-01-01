@@ -51,9 +51,9 @@ of the level.
 spectral_subband_centroids has a record at each spectrum of lean_series.py,
 amplitudes then the frequencies of the bins of a transform at 44100 Hz,
 through the default filterbank: the record that varies nothing, one at 2048
-bins, one of equal amplitudes, one at each level and one of a transform of 2
-points, the least count, whose one bin no filter passes. The record at a
-level is that of the spectrum whose amplitudes it has times the level, since
+bins, one of equal amplitudes and one at each level. No filter passes the
+one bin of a transform of 2 points, the least count, and the library has no
+result there. The record at a level is that of the spectrum whose amplitudes it has times the level, since
 the centroids do not change with the level. Their values go to
 ../values/lean_spectral_subband_centroids.json and their theorems to
 spec/XtractSpec/Records/SpectralSubbandCentroids.lean.
@@ -108,7 +108,7 @@ that spectrum at 2 to the power -950, the least power of two at which each
 of the thirteen energies is a normal double. For spectral_subband_centroids
 the record of equal gain states a count below the typical one, and the two
 spectra of one power, as amplitudes with the frequencies of the bins, state
-a threshold: eleven filters have a denominator of 0, and at 2 to the power
+a threshold: eleven filters have a denominator of 0 and are empty, and at 2 to the power
 -1020 each product of the amplitude and a gain is a normal double. For
 filterbank_entropies the record of equal gain states a count below the
 typical one, and two complex spectra of the same transform state a
@@ -137,6 +137,7 @@ from fractions import Fraction
 
 from certificates import (
     DECIDE,
+    EMPTY_FREQUENCY,
     FIXED_BITS,
     ROUNDING,
     SPEC,
@@ -166,7 +167,6 @@ from lean_series import (
     FLAT_SPECTRUM,
     LARGE,
     LARGE_SPECTRUM,
-    ONE_BIN,
     ONE_VALUE,
     POSITIVE,
     SCALE,
@@ -336,7 +336,7 @@ GAMMATONE_TABLES = "gammatone"
 # parts of the bins of a transform of as many points as it has values, and
 # what each record varies
 ENTROPY_GRID = {POSITIVE: "nothing", LARGE: "count_large", SIGNED: "sign"}
-CENTROID_GRID = {SPECTRUM: "nothing", LARGE_SPECTRUM: "count_large", FLAT_SPECTRUM: "constant", ONE_BIN: "count_least"}
+CENTROID_GRID = {SPECTRUM: "nothing", LARGE_SPECTRUM: "count_large", FLAT_SPECTRUM: "constant"}
 CENTROID_LEVELS = {
     SPECTRUM_UP: (SPECTRUM, Fraction(2**SCALE), "amplitudes_times", "level_up"),
     SPECTRUM_DOWN: (SPECTRUM, Fraction(1, 2**SCALE), "amplitudes_over", "level_down"),
@@ -643,7 +643,7 @@ def mel_centroids(out, written, series, qs, size, rate, style, low, high, count)
         weighted = rational(energy_of(gains, [f * a for a, f in window]))
         # `CentroidCertificate`: no amplitude passes, or the least that can is above 0
         assert weights == (0, 0) or weights[0] > 0
-        centroids.append(fixed_bounds((Fraction(0), Fraction(0)) if weights == (0, 0) else Bounds.div(weighted, weights)))
+        centroids.append(fixed_bounds((EMPTY_FREQUENCY, EMPTY_FREQUENCY) if weights == (0, 0) else Bounds.div(weighted, weights)))
     name = f"centroids_of_{setting_of(series, bank, size, rate, style)}"
     out.blocks.append(
         f"/-- The integers either side of the centroid, at the scale of `Fixed.lean`, of what each of {count}\n"
@@ -1477,23 +1477,22 @@ def library_centroids(qs, size, rate, style, low, high, count):
                 product = Carried(a) * gain
                 weighted = weighted + Carried(f) * product
                 weights = weights + product
-        library.append(Carried(0) if weights.exact == weights.bound == 0 else weighted / weights)
+        library.append(Carried(EMPTY_FREQUENCY) if weights.exact == weights.bound == 0 else weighted / weights)
     return library
 
 
 def centroid_tolerance(library, expected):
     """The roundings of the largest expected centroid that the library's
     centroids are within, the reason, and whether every expected value is
-    exact, as where no filter passes a bin."""
-    if not any(expected):
-        assert all(c.exact == c.bound == 0 for c in library)
-        return 0, "no filter passes a bin, and a filter that passes none gives 0 exactly", True
+    exact. Some filter passes an amplitude: the library has no result where
+    none does."""
+    assert any(Fraction(d) != EMPTY_FREQUENCY for d in expected)
     roundings = roundings_of(library, expected)
     reason = (
         f"at most {roundings} times the rounding of the largest centroid: the library's expressions carried "
         "from the exact values, through the points of the filterbank on the mel scale, the gains, the products, "
         f"the sums and the quotient, {CALLS}, and every comparison of a bin's frequency with a point decided "
-        "by the bounds; a filter that passes no bin gives 0 exactly"
+        "by the bounds; a filter that passes no amplitude gives the frequency of an empty bin exactly"
     )
     return roundings, reason, False
 
@@ -1683,7 +1682,7 @@ def main():
     for name, (series, *filterbank) in SUBBANDS.items():
         with out.varying(VARIES.get(name)):
             bounds = spectral_subband_centroids_record(out, written, name, series, stored[series], *filterbank)
-        assert (sum(bound == (0, 0) for bound in bounds) == 1) == (filterbank[1] == 44100)
+        assert (sum(bound == (EMPTY_FREQUENCY, EMPTY_FREQUENCY) for bound in bounds) == 1) == (filterbank[1] == 44100)
 
     # Two filters pass the one amplitude above 0, and the other eleven have
     # a denominator of 0. At the least level each product is a normal double
@@ -1696,7 +1695,7 @@ def main():
         bounds = spectral_subband_centroids_record(
             out, written, None, ONE_AMPLITUDE, stored[ONE_AMPLITUDE], *filterbank
         )
-        assert sum(bound == (0, 0) for bound in bounds) == 11
+        assert sum(bound == (EMPTY_FREQUENCY, EMPTY_FREQUENCY) for bound in bounds) == 11
         spectral_subband_centroids_level_record(
             out,
             written,
