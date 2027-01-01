@@ -1422,12 +1422,11 @@ int xtract_hps(xtract_context *ctx, const double *data, const ptrdiff_t N, const
     ptrdiff_t R, i, peak_index, lower_peak, run_start;
     double harmonics, q, score, peak, largest, log_lowest, below, above;
 
-    if (N < 4 || (N & 1) || argv == NULL || !xtract_all_at_least_zero(data, M))
+    if ((N & 1) || argv == NULL)
     {
         *result = 0;
         return XTRACT_ARGUMENT_ERROR;
     }
-    freqs = data + M;
     harmonics = *(const double *)argv;
 
     /* The comparisons are false for NaN, and a fractional count has no
@@ -1443,11 +1442,12 @@ int xtract_hps(xtract_context *ctx, const double *data, const ptrdiff_t N, const
     /* Candidates are the coefficients whose harmonic R, coefficient R * i,
      * is still in range. One candidate leaves nothing to choose between: the
      * answer would be its frequency whatever the spectrum held */
-    if (R * (first + 1) >= M)
+    if (R * (first + 1) >= M || !xtract_all_at_least_zero(data, M))
     {
         *result = 0;
         return XTRACT_ARGUMENT_ERROR;
     }
+    freqs = data + M;
 
     /* Harmonic indexing and interpolation both assume coefficient i is at
      * i * q. The comparisons are false for NaN, so a grid holding one is
