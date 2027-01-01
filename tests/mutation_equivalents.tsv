@@ -255,6 +255,7 @@ src/vector.c	cxx_gt_to_ge	58	xtract_subbands	1	if (!is_subband_feature(args[0]) 
 src/vector.c	cxx_lt_to_le	56	xtract_filterbank_entropies	1	result[filter] = gaussian_term + 0.5 * (result[filter] < lowest ? lowest : result[filter]);	at equality both forms assign or keep the same value
 src/vector.c	cxx_add_assign_to_sub_assign	10	xtract_cqt	1	sum_imag += imag[j] * kernel->real[e] - real[j] * kernel->imag[e];	the accumulator starts at 0 and only adds, so it holds the exact negation of the total, and the total is read in a way blind to its sign
 src/vector.c	cxx_add_assign_to_sub_assign	10	xtract_cqt	1	sum_real += real[j] * kernel->real[e] + imag[j] * kernel->imag[e];	the accumulator starts at 0 and only adds, so it holds the exact negation of the total, and the total is read in a way blind to its sign
+src/vector.c	cxx_assign_const	10	xtract_peak_spectrum	1	has_peak = 1;	read only for its truth, and 42 is true
 src/vector.c	cxx_assign_const	16	xtract_harmonic_spectrum	1	peak = nearest = -1;	the first harmonic number met is 1, which resets it to -1 before any read
 src/vector.c	cxx_assign_const	18	xtract_harmonic_spectrum	1	nearest_distance = peak_amplitude = 0.0;	read only once the index it goes with is at least 0, and that index is set together with it
 src/vector.c	cxx_assign_const	35	xtract_harmonic_spectrum	1	nearest_distance = peak_amplitude = 0.0;	read only once the index it goes with is at least 0, and that index is set together with it
