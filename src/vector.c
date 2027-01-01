@@ -739,6 +739,7 @@ int xtract_peak_spectrum(xtract_context *ctx, const double *data, const ptrdiff_
 {
     double threshold, max, largest, y, y2, y3, q;
     ptrdiff_t n;
+    int has_peak = 0;
 
     if (N < 1 || argv == NULL)
         return XTRACT_ARGUMENT_ERROR;
@@ -769,6 +770,7 @@ int xtract_peak_spectrum(xtract_context *ctx, const double *data, const ptrdiff_
             y3 = data[n + 1];
             result[N + n] = q * (n + xtract_log_parabola_offset(y, y2, y3, largest));
             result[n] = y2 - .25 * (y - y3) * parabola_offset(y, y2, y3);
+            has_peak = 1;
         }
         else
         {
@@ -777,7 +779,7 @@ int xtract_peak_spectrum(xtract_context *ctx, const double *data, const ptrdiff_
         }
     }
 
-    return XTRACT_SUCCESS;
+    return has_peak ? XTRACT_SUCCESS : XTRACT_NO_RESULT;
 }
 
 static void write_empty_elements(double *result, const ptrdiff_t M)
