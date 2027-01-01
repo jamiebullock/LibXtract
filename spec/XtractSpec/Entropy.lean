@@ -46,7 +46,7 @@ shares compute over ℚ. A theorem about a record has a theorem for the
 logarithm of each share and of the count, and `spectralEntropy_within`
 takes those to the bounds of the entropy. The definition is the feature's
 only where the library gives a result, which is for two coefficients or
-more of which one is above 0.
+more, none below 0, of which one is above 0.
 
 The permutation entropy is that of the shares of the windows of a series
 that each ordinal pattern has, over the logarithm of the count of the

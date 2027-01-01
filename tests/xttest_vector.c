@@ -3115,7 +3115,7 @@ UTEST(scalar, loudness_sums_no_band_after_the_24th)
     ASSERT_EQ(result, 0.0);
 }
 
-UTEST(scalar, loudness_rejects_more_than_bark_bands_or_none_and_skips_non_positive_coefficients)
+UTEST(scalar, loudness_rejects_more_than_bark_bands_or_none_and_adds_nothing_for_a_coefficient_of_either_zero)
 {
     double data[XTRACT_BARK_BANDS + 1];
     double result = 1.0;
@@ -3130,11 +3130,67 @@ UTEST(scalar, loudness_rejects_more_than_bark_bands_or_none_and_skips_non_positi
     ASSERT_EQ(xtract_loudness(NULL, data, 0, NULL, &result), XTRACT_ARGUMENT_ERROR);
     ASSERT_EQ(result, 0.0);
 
-    data[0] = -1.0;
+    data[0] = -0.0;
+    data[1] = 0.0;
     ASSERT_EQ(xtract_loudness(NULL, data, XTRACT_BARK_BANDS, NULL, &result), XTRACT_SUCCESS);
-    CHECK_REL(result, 23.0, 1e-6);
-    ASSERT_EQ(xtract_loudness(NULL, data + 1, 1, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 22.0, 1e-6);
+    ASSERT_EQ(xtract_loudness(NULL, data + 2, 1, NULL, &result), XTRACT_SUCCESS);
     CHECK_REL(result, 1.0, 1e-6);
+}
+
+UTEST(scalar, loudness_and_sharpness_refuse_a_band_energy_below_0_or_a_nan_in_any_band)
+{
+    const double outside[2] = {-0x1p-1074, NAN};
+    int i, at;
+
+    for (at = 0; at < XTRACT_BARK_BANDS; at++)
+        for (i = 0; i < 2; i++)
+        {
+            double data[XTRACT_BARK_BANDS] = {0.0};
+            double result = 1.0;
+
+            data[at] = outside[i];
+            ASSERT_EQ(xtract_loudness(NULL, data, XTRACT_BARK_BANDS, NULL, &result), XTRACT_ARGUMENT_ERROR);
+            ASSERT_EQ(result, 0.0);
+            result = 1.0;
+            ASSERT_EQ(xtract_sharpness(NULL, data, XTRACT_BARK_BANDS, NULL, &result), XTRACT_ARGUMENT_ERROR);
+            ASSERT_EQ(result, 0.0);
+        }
+}
+
+UTEST(scalar, sharpness_counts_a_band_of_either_zero_as_silent)
+{
+    double data[3] = {-0.0, 1.0, 0.0};
+    double result = 0.0;
+
+    ASSERT_EQ(xtract_sharpness(NULL, data, 3, NULL, &result), XTRACT_SUCCESS);
+    CHECK_REL(result, 0.22, 1e-12);
+}
+
+UTEST(vector, bark_coefficients_refuse_a_power_below_0_or_a_nan_in_any_bin_and_leave_the_result)
+{
+    const double outside[2] = {-0x1p-1074, NAN};
+    ptrdiff_t limits[XTRACT_BARK_BANDS] = {0};
+    int i, at, band;
+
+    for (band = 1; band < XTRACT_BARK_BANDS; band++)
+        limits[band] = 2;
+
+    for (at = 0; at < 4; at++)
+        for (i = 0; i < 2; i++)
+        {
+            double data[4] = {1.0, 2.0, 3.0, 4.0};
+            double result[XTRACT_BARK_BANDS];
+
+            for (band = 0; band < XTRACT_BARK_BANDS; band++)
+                result[band] = -7.5;
+            data[at] = outside[i];
+            ASSERT_EQ(xtract_bark_coefficients(NULL, data, 4, limits, result), XTRACT_ARGUMENT_ERROR);
+            for (band = 0; band < XTRACT_BARK_BANDS; band++)
+                ASSERT_EQ(result[band], -7.5);
+            data[at] = -0.0;
+            ASSERT_EQ(xtract_bark_coefficients(NULL, data, 4, limits, result), XTRACT_SUCCESS);
+        }
 }
 
 UTEST(scalar, loudness_of_silence_is_0)

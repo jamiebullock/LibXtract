@@ -131,7 +131,6 @@ src/multivariate.c	cxx_sub_to_add	30	xtract_covariance_matrix	1	products += ((x[
 src/multivariate.c	cxx_sub_to_add	59	xtract_covariance_matrix	1	products += ((x[n] - mean_x) - rest_x) * ((y[n] - mean_y) - rest_y);	the sum of the products of the differences of two series is the same whatever is taken off one of them, as long as the other is taken from its mean, whose differences sum to 0, so the covariance differs only by rounding
 src/multivariate.c	cxx_sub_to_add	52	unit_scale	1	const double magnitude = fabs((series[n] - centre) - rest);	moves the largest difference by twice the second part of the mean, so the scale to a power of two beside it, and a correlation is the same at either; equal elements have a second part of 0, so the largest difference is 0 either way
 src/scalar.c	cxx_lt_to_le	23	xtract_attack_time	1	for (start = 0; start < N - 1 && data[start] < args[1] * peak; start++)	bounds the scan for the model checker: a fraction of a positive maximum is at most the maximum, so the scan stops by the maximum
-src/scalar.c	cxx_gt_to_ge	13	xtract_loudness	1	if (data[n] > 0.0)	the extra case is an input of 0, for which both forms give the same value
 src/scalar.c	cxx_lt_to_le	66	mcleod_pitch_peak	1	if (!mcleod_highest_key_maximum(nsdf, lags, &highest) || highest < 0.01)	differs only for a highest key maximum of exactly 0.01, which the transform's rounding does not let a test set up
 src/scalar.c	cxx_lt_to_ge	14	ordinal_pattern	1	if (ranks[j] < ranks[i])	complements the Lehmer digits, which still gives each ordinal pattern a code of its own; the entropy depends only on how the windows split into patterns
 src/scalar.c	cxx_sub_to_add	17	ordinal_pattern	1	weight *= order - i;	larger weights still give each ordinal pattern a code of its own; the entropy depends only on how the windows split into patterns
@@ -142,7 +141,6 @@ src/scalar.c	cxx_sub_to_add	34	xtract_higuchi_fractal_dimension	1	mean_length +=
 src/scalar.c	cxx_sub_to_add	27	wavelet_extrema	1	maxima[(*n_maxima)++] = j - 1;	moves every maximum of a level by 2, and maxima are read only as differences between maxima
 src/scalar.c	cxx_gt_to_ge	20	xtract_f0	1	if (fabs(input[n]) > array_max)	at equality both forms assign or keep the same value
 src/scalar.c	cxx_gt_to_ge	13	xtract_hps	1	if (data[i] > largest)	at equality both forms assign or keep the same value
-src/scalar.c	cxx_gt_to_ge	14	xtract_sharpness	1	sl = data[n] > 0.0 ? pow(data[n], 0.23) : 0.0;	pow(0, 0.23) is 0, as the other arm gives
 src/scalar.c	cxx_lt_to_le	14	level_no_lower_than	1	return level < lowest ? lowest : level;	at equality both forms assign or keep the same value
 src/scalar.c	cxx_lt_to_le	25	xtract_attack_time	1	for (stop = start; stop < N - 1 && data[stop] < args[2] * peak; stop++)	bounds the scan for the model checker: a fraction of a positive maximum is at most the maximum, so the scan stops by the maximum
 src/scalar.c	cxx_lt_to_le	17	unit_exponent	1	return exponent < DBL_MIN_EXP ? -DBL_MIN_EXP : -exponent;	at exponent == DBL_MIN_EXP both arms give 1021
