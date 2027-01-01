@@ -13,7 +13,6 @@
 #include "xtract_macros_private.h"
 #include "xtract_power_sum_private.h"
 
-/* Whether the order and the filter are ones that a norm takes */
 static int lnorm_settings_are_valid(const double *settings)
 {
     const double order = settings[0], filter = settings[1];
