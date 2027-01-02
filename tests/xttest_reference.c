@@ -270,9 +270,10 @@ typedef struct xttest_coverage_
  * do not separate it from 0. A constant autocorrelation has a prediction
  * error of 0 after one order and no result, and the coefficients of a
  * predictor have no level. No filter of a mel filterbank passes the one bin
- * of a transform of 2 points, so the log energies and the cepstrum through
- * one have no result at the least count. A spectrum of one coefficient and
- * a constant spectrum have no peak, and the peak spectrum has no result */
+ * of a transform of 2 points, so the log energies, the cepstrum and the
+ * subband centroids through one have no result at the least count. A
+ * spectrum of one coefficient and a constant spectrum have no peak, and the
+ * peak spectrum has no result */
 static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_MEAN] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_VARIANCE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
@@ -332,7 +333,7 @@ static const xttest_coverage coverage[XTRACT_FEATURES] = {
     [XTRACT_SMOOTHED] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_PEAK] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT) | VARIES(THRESHOLD)},
     [XTRACT_FILTERBANK_ENTROPIES] = {.typical = 1024, .large = 4096, .required = COUNTS_ABOVE_THE_LEAST | LEVELS | VARIES(SIGN) | VARIES(THRESHOLD)},
-    [XTRACT_SPECTRAL_SUBBAND_CENTROIDS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD)},
+    [XTRACT_SPECTRAL_SUBBAND_CENTROIDS] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(CONSTANT) | VARIES(THRESHOLD), .no_least_count_from = "init_mel_filterbank"},
     [XTRACT_MOVING_SUM] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_MOVING_AVERAGE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},
     [XTRACT_MOVING_VARIANCE] = {.typical = 1024, .large = 4096, .required = COUNTS | LEVELS | VARIES(SIGN) | VARIES(CONSTANT)},

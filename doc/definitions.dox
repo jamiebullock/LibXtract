@@ -748,7 +748,7 @@ Validation level 3, certified.
 
 xtract_spectral_subband_centroids()
 
-\f[ C_m = \frac{\sum_{k=0}^{M-1} f_k H_m(k) a_k}{\sum_{k=0}^{M-1} H_m(k) a_k}, \text{ or } 0 \text{ when the denominator is } 0, \quad m = 1, \dots, F, \quad H_m \text{ the gains of filter } m \text{ of the filterbank given in argv}, \quad M = N/2, \; a_k = x_k, \; f_k = x_{M+k}; \text{ an argument error when some } a_k < 0 \f]
+\f[ C_m = \frac{\sum_{k=0}^{M-1} f_k H_m(k) a_k}{\sum_{k=0}^{M-1} H_m(k) a_k}, \text{ or } -1 \text{ when the denominator is } 0, \quad m = 1, \dots, F, \quad H_m \text{ the gains of filter } m \text{ of the filterbank given in argv}, \quad M = N/2, \; a_k = x_k, \; f_k = x_{M+k}; \text{ no result when every denominator is } 0; \text{ an argument error when some } a_k < 0 \f]
 
 Stated for the filterbank that xtract_init_mel_filterbank() builds (\ref object_init_mel_filterbank).
 

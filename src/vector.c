@@ -558,6 +558,7 @@ int xtract_spectral_subband_centroids(xtract_context *ctx, const double *data, c
 {
     const xtract_filterbank *f = (const xtract_filterbank *)argv;
     ptrdiff_t n, filter;
+    ptrdiff_t empty = 0;
     const ptrdiff_t M = N >> 1;
     const double *amps = data;
     const double *freqs;
@@ -581,11 +582,15 @@ int xtract_spectral_subband_centroids(xtract_context *ctx, const double *data, c
             A += weighted_amp;
         }
         if (A == 0.0)
-            result[filter] = 0;
+        {
+            result[filter] = XTRACT_EMPTY_FREQUENCY;
+            empty++;
+        }
         else
             result[filter] = FA / A;
     }
-    return XTRACT_SUCCESS;
+
+    return empty == f->n_filters ? XTRACT_NO_RESULT : XTRACT_SUCCESS;
 }
 
 int xtract_dct(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result)

@@ -28649,7 +28649,7 @@ static const double expected_lean_filterbank_14[13] = {
 
 static const double parameters_lean_filterbank_15[] = {64, 44100.0, 0, 20.0, 20000.0, 13};
 static const double expected_lean_filterbank_15[13] = {
-    0.0, 689.0625, 689.0625, 1378.125, 1618.3142055020737, 2568.2711375295662, 3122.8206719495174, 3977.6514242037829,
+    -1.0, 689.0625, 689.0625, 1378.125, 1618.3142055020737, 2568.2711375295662, 3122.8206719495174, 3977.6514242037829,
     5696.5486039855969, 7516.7279697917074, 9619.2941426126454, 12411.909613851449, 15703.652130215887};
 
 static const double parameters_lean_filterbank_16[] = {64, 16000.0, 1, 0.0, 8000.0, 6};
@@ -28658,13 +28658,13 @@ static const double parameters_lean_filterbank_17[] = {64, 16000.0, 0, 300.0, 80
 static const double expected_lean_filterbank_17[2] = {1622.2322522732322, 4368.8494184543933};
 static const double parameters_lean_filterbank_18[] = {64, 44100.0, 0, 20.0, 20000.0, 13};
 static const double expected_lean_filterbank_18[13] = {
-    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
-    0.0, 0.0, 0.0, 13781.25, 13781.25};
+    -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0,
+    -1.0, -1.0, -1.0, 13781.25, 13781.25};
 
 static const double parameters_lean_filterbank_19[] = {64, 44100.0, 0, 20.0, 20000.0, 13};
 static const double expected_lean_filterbank_19[13] = {
-    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
-    0.0, 0.0, 0.0, 13781.25, 13781.25};
+    -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0,
+    -1.0, -1.0, -1.0, 13781.25, 13781.25};
 
 static const double parameters_lean_filterbank_20[] = {64, 44100.0, 0, 20.0, 20000.0, 13};
 static const double expected_lean_filterbank_20[13] = {
@@ -48385,31 +48385,25 @@ static const double expected_lean_spectral_subband_centroids_2[13] = {
     232.41849019072478, 486.13424859313102, 807.33439247124647, 1216.1682128628659, 1735.2980522487501, 2395.7498593189371, 3235.0095151394689, 4301.8665814080659,
     5657.9482092378275, 7381.7725827080867, 9573.0184032129273, 12358.248370594802, 15898.708914195953};
 
-static const double parameters_lean_spectral_subband_centroids_3[] = {2, 44100.0, 0, 20.0, 20000.0, 13};
+static const double parameters_lean_spectral_subband_centroids_3[] = {1024, 44100.0, 0, 20.0, 20000.0, 13};
 static const double expected_lean_spectral_subband_centroids_3[13] = {
-    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
-    0.0, 0.0, 0.0, 0.0, 0.0};
+    241.40231275279805, 482.50186841326172, 821.39383532779311, 1184.7257981775497, 1753.7983208663579, 2420.4106364246695, 3233.1568548742762, 4277.1930291208328,
+    5697.9614965914579, 7294.9006462388406, 9532.5513056847321, 12476.704990968803, 15880.535600196499};
 
 static const double parameters_lean_spectral_subband_centroids_4[] = {1024, 44100.0, 0, 20.0, 20000.0, 13};
 static const double expected_lean_spectral_subband_centroids_4[13] = {
     241.40231275279805, 482.50186841326172, 821.39383532779311, 1184.7257981775497, 1753.7983208663579, 2420.4106364246695, 3233.1568548742762, 4277.1930291208328,
     5697.9614965914579, 7294.9006462388406, 9532.5513056847321, 12476.704990968803, 15880.535600196499};
 
-static const double parameters_lean_spectral_subband_centroids_5[] = {1024, 44100.0, 0, 20.0, 20000.0, 13};
-static const double expected_lean_spectral_subband_centroids_5[13] = {
-    241.40231275279805, 482.50186841326172, 821.39383532779311, 1184.7257981775497, 1753.7983208663579, 2420.4106364246695, 3233.1568548742762, 4277.1930291208328,
-    5697.9614965914579, 7294.9006462388406, 9532.5513056847321, 12476.704990968803, 15880.535600196499};
-
-static const xttest_reference_record records_lean_spectral_subband_centroids[6] = {
+static const xttest_reference_record records_lean_spectral_subband_centroids[5] = {
     {.feature = XTRACT_SPECTRAL_SUBBAND_CENTROIDS, .series = &series_spectrum_512_bins_seed_4, .arguments = NULL, .builder = "init_mel_filterbank", .parameters = parameters_lean_spectral_subband_centroids_0, .varies = XTTEST_VARIES_NOTHING, .expected = {.prefix = expected_lean_spectral_subband_centroids_0, .prefix_count = 13}, .tolerance = 1.3199999999999999e-13},
     {.feature = XTRACT_SPECTRAL_SUBBAND_CENTROIDS, .series = &series_spectrum_2048_bins_seed_5, .arguments = NULL, .builder = "init_mel_filterbank", .parameters = parameters_lean_spectral_subband_centroids_1, .varies = XTTEST_VARIES_COUNT_LARGE, .expected = {.prefix = expected_lean_spectral_subband_centroids_1, .prefix_count = 13}, .tolerance = 1.67e-13},
     {.feature = XTRACT_SPECTRAL_SUBBAND_CENTROIDS, .series = &series_flat_spectrum_512_bins, .arguments = NULL, .builder = "init_mel_filterbank", .parameters = parameters_lean_spectral_subband_centroids_2, .varies = XTTEST_VARIES_CONSTANT, .expected = {.prefix = expected_lean_spectral_subband_centroids_2, .prefix_count = 13}, .tolerance = 1.2900000000000001e-13},
-    {.feature = XTRACT_SPECTRAL_SUBBAND_CENTROIDS, .series = &series_spectrum_of_one_bin, .arguments = NULL, .builder = "init_mel_filterbank", .parameters = parameters_lean_spectral_subband_centroids_3, .varies = XTTEST_VARIES_COUNT_LEAST, .expected = {.prefix = expected_lean_spectral_subband_centroids_3, .prefix_count = 13}, .tolerance = 0.0},
-    {.feature = XTRACT_SPECTRAL_SUBBAND_CENTROIDS, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = NULL, .builder = "init_mel_filterbank", .parameters = parameters_lean_spectral_subband_centroids_4, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_subband_centroids_4, .prefix_count = 13}, .tolerance = 1.3199999999999999e-13},
-    {.feature = XTRACT_SPECTRAL_SUBBAND_CENTROIDS, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = NULL, .builder = "init_mel_filterbank", .parameters = parameters_lean_spectral_subband_centroids_5, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_subband_centroids_5, .prefix_count = 13}, .tolerance = 1.3199999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_SUBBAND_CENTROIDS, .series = &series_spectrum_512_bins_seed_4_times_65536, .arguments = NULL, .builder = "init_mel_filterbank", .parameters = parameters_lean_spectral_subband_centroids_3, .varies = XTTEST_VARIES_LEVEL_UP, .expected = {.prefix = expected_lean_spectral_subband_centroids_3, .prefix_count = 13}, .tolerance = 1.3199999999999999e-13},
+    {.feature = XTRACT_SPECTRAL_SUBBAND_CENTROIDS, .series = &series_spectrum_512_bins_seed_4_over_65536, .arguments = NULL, .builder = "init_mel_filterbank", .parameters = parameters_lean_spectral_subband_centroids_4, .varies = XTTEST_VARIES_LEVEL_DOWN, .expected = {.prefix = expected_lean_spectral_subband_centroids_4, .prefix_count = 13}, .tolerance = 1.3199999999999999e-13},
 };
 
-static const xttest_reference_source source_lean_spectral_subband_centroids = {.id = "lean_spectral_subband_centroids", .name = "Theorems about the definitions of the subband centroids of the mel filterbank at each count of bins and at each level, checked by Lean", .level = 3, .record_count = 6, .records = records_lean_spectral_subband_centroids};
+static const xttest_reference_source source_lean_spectral_subband_centroids = {.id = "lean_spectral_subband_centroids", .name = "Theorems about the definitions of the subband centroids of the mel filterbank at each count of bins and at each level, checked by Lean", .level = 3, .record_count = 5, .records = records_lean_spectral_subband_centroids};
 
 static const double expected_lean_statistics_0[1] = {10000002.0};
 static const double expected_lean_statistics_1[1] = {1.0};

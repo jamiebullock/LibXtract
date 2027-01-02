@@ -182,7 +182,7 @@ extern "C"
      * \param *data: a pointer to the first element in an array of doubles representing the spectrum of an audio vector: N/2 amplitudes, each at least 0, followed by N/2 frequencies, the array pointed to by *result from xtract_magnitude_spectrum() given the *result of xtract_spectrum() itself, so that element k is bin k as the filterbank expects
      * \param N: the size of the array pointed to by *data, at least 2 and even, and equal to the N the filterbank was built for
      * \param *argv: a pointer to an xtract_filterbank from xtract_init_mel_filterbank() or xtract_init_filterbank(), built for the size of the transform that produced the spectrum
-     * \param *result: a pointer to an array of n_filters doubles containing the spectral band centroids, in the unit of the frequencies: for each filter, the mean of the frequencies weighted by the filter's gains times the amplitudes, or 0 for a filter that passes no amplitude. With magnitudes this is the centroid of Paliwal (1997) on the power spectrum raised to 0.5, and with powers raised to 1
+     * \param *result: a pointer to an array of n_filters doubles containing the spectral band centroids, in the unit of the frequencies: for each filter, the mean of the frequencies weighted by the filter's gains times the amplitudes, or XTRACT_EMPTY_FREQUENCY for a filter that passes no amplitude. Every element is XTRACT_EMPTY_FREQUENCY with no result when no filter passes an amplitude. With magnitudes this is the centroid of Paliwal (1997) on the power spectrum raised to 0.5, and with powers raised to 1
      *
      * Note: the *result of xtract_peak_spectrum() or xtract_harmonic_spectrum() may be passed in for the interpolated peak frequencies.
      */

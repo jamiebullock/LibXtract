@@ -470,6 +470,50 @@ UTEST(vector, spectral_subband_centroids_refuse_a_coefficient_below_0_or_a_nan_a
     xtract_free_filterbank(f);
 }
 
+UTEST(vector, spectral_subband_centroids_mark_a_filter_that_passes_no_amplitude_empty)
+{
+    /* The first filter passes bin 0 alone, the second no bin, and the third
+     * bin 1 alone, which has no amplitude */
+    const double gains[6] = {1.0, 0.0, 0.0, 0.0, 0.0, 1.0};
+    const double data[4] = {2.0, 0.0, 100.0, 200.0};
+    double result[4] = {-7.5, -7.5, -7.5, -7.5};
+    xtract_filterbank *f = xtract_init_filterbank(4, 3, gains);
+
+    ASSERT_TRUE(f != NULL);
+    ASSERT_EQ(xtract_spectral_subband_centroids(NULL, data, 4, f, result), XTRACT_SUCCESS);
+    ASSERT_EQ(result[0], 100.0);
+    ASSERT_EQ(result[1], XTRACT_EMPTY_FREQUENCY);
+    ASSERT_EQ(result[2], XTRACT_EMPTY_FREQUENCY);
+    ASSERT_EQ(result[3], -7.5);
+    xtract_free_filterbank(f);
+}
+
+UTEST(vector, spectral_subband_centroids_have_no_result_when_no_filter_passes_an_amplitude)
+{
+    const double gains[6] = {1.0, 0.0, 0.0, 0.0, 0.0, 1.0};
+    const double silent[4] = {0.0, 0.0, 100.0, 200.0};
+    const double no_gain[4] = {0.0, 0.0, 0.0, 0.0};
+    double data[4] = {3.0, 5.0, 100.0, 200.0};
+    double result[4] = {-7.5, -7.5, -7.5, -7.5};
+    xtract_filterbank *f = xtract_init_filterbank(4, 3, gains);
+    xtract_filterbank *closed = xtract_init_filterbank(4, 2, no_gain);
+    int n;
+
+    ASSERT_TRUE(f != NULL);
+    ASSERT_TRUE(closed != NULL);
+    ASSERT_EQ(xtract_spectral_subband_centroids(NULL, silent, 4, f, result), XTRACT_NO_RESULT);
+    for (n = 0; n < 3; n++)
+        ASSERT_EQ(result[n], XTRACT_EMPTY_FREQUENCY);
+    ASSERT_EQ(result[3], -7.5);
+
+    result[0] = result[1] = -7.5;
+    ASSERT_EQ(xtract_spectral_subband_centroids(NULL, data, 4, closed, result), XTRACT_NO_RESULT);
+    ASSERT_EQ(result[0], XTRACT_EMPTY_FREQUENCY);
+    ASSERT_EQ(result[1], XTRACT_EMPTY_FREQUENCY);
+    xtract_free_filterbank(closed);
+    xtract_free_filterbank(f);
+}
+
 /* ===== xtract_lpcc ===== */
 
 UTEST(vector, lpcc_rejects_fewer_than_two_coefficients)
