@@ -1090,7 +1090,10 @@ int xtract_subbands(xtract_context *ctx, const double *data, const ptrdiff_t N, 
         rv = xtract[xtract_func](ctx, data + lower, bw, NULL, &result[n]);
 
         if (rv != XTRACT_SUCCESS)
+        {
+            memset(result, 0, (size_t)nbands * sizeof(double));
             return rv;
+        }
 
         switch (scale)
         {
