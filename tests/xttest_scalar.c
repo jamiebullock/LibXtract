@@ -2340,6 +2340,43 @@ UTEST(scalar, crest_of_impulse)
     CHECK_REL(result, 4.0, EPSILON);
 }
 
+UTEST(scalar, crest_refuses_a_maximum_or_a_mean_below_0_or_a_nan)
+{
+    const double pairs[][2] = {{-1.0, 1.0}, {1.0, -1.0}, {-DBL_MIN, 0.0}, {0.0, -DBL_MIN}, {NAN, 1.0}, {1.0, NAN}};
+    double result;
+    int i;
+
+    for (i = 0; i < 6; i++)
+    {
+        result = -1.0;
+        ASSERT_EQ(xtract_crest(NULL, NULL, 0, pairs[i], &result), XTRACT_ARGUMENT_ERROR);
+        ASSERT_EQ(result, 0.0);
+    }
+}
+
+UTEST(scalar, crest_of_a_maximum_below_the_mean_is_1)
+{
+    const double pairs[][2] = {{nextafter(2.75, 0.0), 2.75}, {0.0, 1.0}, {1.0, INFINITY}};
+    double result;
+    int i;
+
+    for (i = 0; i < 3; i++)
+    {
+        result = -1.0;
+        ASSERT_EQ(xtract_crest(NULL, NULL, 0, pairs[i], &result), XTRACT_SUCCESS);
+        ASSERT_EQ(result, 1.0);
+    }
+}
+
+UTEST(scalar, crest_of_an_infinite_maximum_and_mean_is_1)
+{
+    const double argv[] = {INFINITY, INFINITY};
+    double result = -1.0;
+
+    ASSERT_EQ(xtract_crest(NULL, NULL, 0, argv, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 1.0);
+}
+
 UTEST(scalar, flatness_of_a_flat_spectrum_never_exceeds_one)
 {
     double data[64];

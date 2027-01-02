@@ -422,14 +422,14 @@
       "name": "crest",
       "title": "Spectral Crest Measure",
       "description": "Extract the spectral crest measure of a spectrum",
-      "definition": "C = \\frac{\\max_k x_k}{\\frac{1}{N} \\sum_{k=0}^{N-1} x_k}, \\quad \\text{the maximum and the mean given in argv}; \\text{ no result when the mean is } 0",
+      "definition": "C = \\max\\left(\\frac{m}{\\mu}, 1\\right), \\quad m = \\max_k x_k \\text{ and } \\mu = \\frac{1}{N} \\sum_{k=0}^{N-1} x_k \\text{ given in argv}; \\text{ no result when } \\mu = 0; \\text{ an argument error when } m < 0 \\text{ or } \\mu < 0",
       "sources": [{"role": "origin", "authors": ["Herre", "Allamanche", "Hellmuth"], "year": 2001, "title": "Robust matching of audio signals using spectral flatness features", "venue": "Proceedings of the IEEE Workshop on Applications of Signal Processing to Audio and Acoustics 2001", "locator": "section 2.2, page 128, there of the power spectrum of a frequency band", "permalink": "doi:10.1109/ASPAA.2001.969559"}],
       "validation_level": 3,
       "input": {"format": "no_data", "unit": "any"},
       "argument_type": "float",
       "arguments": [
-        {"name": "maximum", "kind": "result", "accepts": "highest_value", "unit": "any"},
-        {"name": "mean", "kind": "result", "accepts": "mean", "unit": "any"}
+        {"name": "maximum", "kind": "result", "accepts": "highest_value", "unit": "any", "min": 0},
+        {"name": "mean", "kind": "result", "accepts": "mean", "unit": "any", "min": 0}
       ],
       "result": {"kind": "scalar", "unit": "none", "min": 1}
     },

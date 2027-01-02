@@ -779,6 +779,12 @@ int xtract_crest(xtract_context *ctx, const double *data, const ptrdiff_t N, con
     max = *(double *)argv;
     mean = *((double *)argv + 1);
 
+    if (!(max >= 0.0 && mean >= 0.0))
+    {
+        *result = 0.0;
+        return XTRACT_ARGUMENT_ERROR;
+    }
+
     if (mean == 0.0)
     {
         *result = 0.0;
@@ -786,6 +792,11 @@ int xtract_crest(xtract_context *ctx, const double *data, const ptrdiff_t N, con
     }
 
     *result = max / mean;
+
+    /* The largest of a set of values is at least their mean, and the
+     * rounding of the mean of equal values can put it just above them */
+    if (!(*result >= 1.0))
+        *result = 1.0;
 
     return XTRACT_SUCCESS;
 }
