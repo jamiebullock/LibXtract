@@ -946,16 +946,16 @@ UTEST(rules, an_argument_outside_its_range_is_refused_with_the_result_the_return
     xtract_context_delete(ctx);
 }
 
-/* Runs the call without a context, the result filled with a value no feature
- * writes, and says whether every element of the result is as it was */
-static int rule_run_without_a_context_leaves_the_result(xttest_call *call, int *rv)
+/* Runs the call with the result filled with a value no feature writes, and
+ * says whether every element of the result is as it was */
+static int rule_run_leaves_the_result(xttest_call *call, xtract_context *ctx, int *rv)
 {
     const double untouched = -12345.5;
     int n, is_left = 1;
 
     for (n = 0; n < call->result_length + XTTEST_DRIVER_SLACK; n++)
         call->result[n] = untouched;
-    *rv = xttest_call_run(call, NULL);
+    *rv = xttest_call_run(call, ctx);
     for (n = 0; n < call->result_length + XTTEST_DRIVER_SLACK; n++)
         is_left = is_left && call->result[n] == untouched;
     return is_left;
@@ -971,19 +971,34 @@ UTEST(rules, a_feature_without_the_context_it_needs_is_in_a_bad_state_that_leave
     for (f = 0, b = 0; f < XTRACT_FEATURES; xttest_next_call(&f, &b))
     {
         const xtract_function_descriptor_t *d = xtract_descriptor(f);
+        double *with_result;
+        size_t size;
         int with, without, is_left;
 
         ASSERT_TRUE_MSG(xttest_call_reach(&call, f, b, ctx, 1.0), d->name);
-        with = xttest_call_run(&call, ctx);
+        size = (size_t)(call.result_length + XTTEST_DRIVER_SLACK) * sizeof(double);
+        with_result = (double *)malloc(size);
+        ASSERT_TRUE(with_result != NULL);
+        (void)rule_run_leaves_the_result(&call, ctx, &with);
+        memcpy(with_result, call.result, size);
         EXPECT_NE_MSG(with, XTRACT_BAD_STATE, d->name);
-        is_left = rule_run_without_a_context_leaves_the_result(&call, &without);
+        is_left = rule_run_leaves_the_result(&call, NULL, &without);
         if (without == XTRACT_BAD_STATE)
         {
             EXPECT_TRUE_MSG(is_left, d->name);
             needing++;
         }
         else
+        {
+            /* A call that takes a state changes it, so the next call has
+             * another result */
+            const int takes_a_state = d->argc == 1 && d->argv[0].type == XTRACT_LAST_N_STATE;
+
             EXPECT_EQ_MSG(without, with, d->name);
+            if (!takes_a_state)
+                EXPECT_EQ_MSG(memcmp(call.result, with_result, size), 0, d->name);
+        }
+        free(with_result);
         xttest_call_free(&call);
     }
     ASSERT_GE(needing, 22);
