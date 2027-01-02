@@ -756,6 +756,11 @@ int xtract_tonality(xtract_context *ctx, const double *data, const ptrdiff_t N, 
     }
 
     sfmdb = *(double *)argv;
+    if (!(sfmdb <= 0.0))
+    {
+        *result = 0.0;
+        return XTRACT_ARGUMENT_ERROR;
+    }
     *result = XTRACT_MIN(sfmdb / -60.0, 1);
 
     return XTRACT_SUCCESS;

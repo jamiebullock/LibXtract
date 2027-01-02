@@ -259,7 +259,7 @@ extern "C"
      * \param *ctx: a pointer to a context, or NULL
      * \param *data: a pointer to NULL.
      * \param N: not used - can safely be set to 0.
-     * \param *argv: a pointer to the spectral flatness in decibels of a power spectrum (e.g. the output from xtract_flatness_db())
+     * \param *argv: a pointer to the spectral flatness in decibels of a power spectrum, at most 0 (e.g. the output from xtract_flatness_db())
      * \param *result: the tonality coefficient
      */
     int xtract_tonality(xtract_context *ctx, const double *data, const ptrdiff_t N, const void *argv, double *result);

@@ -2950,9 +2950,10 @@ UTEST(scalar, flatness_db_neg10db)
 UTEST(scalar, tonality_noise_like)
 {
     /* tonality = min(0 / -60, 1) = 0 */
-    double result = 0.0;
+    double result = -1.0;
     double sfmdb = 0.0;
-    xtract_tonality(NULL, NULL, 0, &sfmdb, &result);
+
+    ASSERT_EQ(xtract_tonality(NULL, NULL, 0, &sfmdb, &result), XTRACT_SUCCESS);
     CHECK_NEAR(result, 0.0, EPSILON);
 }
 
@@ -2971,6 +2972,29 @@ UTEST(scalar, tonality_half)
     double sfmdb = -30.0;
     xtract_tonality(NULL, NULL, 0, &sfmdb, &result);
     CHECK_REL(result, 0.5, EPSILON);
+}
+
+UTEST(scalar, tonality_refuses_a_flatness_above_0_decibels_or_a_nan)
+{
+    const double levels[] = {DBL_MIN, 1.0, INFINITY, NAN};
+    double result;
+    int i;
+
+    for (i = 0; i < 4; i++)
+    {
+        result = -1.0;
+        ASSERT_EQ(xtract_tonality(NULL, NULL, 0, &levels[i], &result), XTRACT_ARGUMENT_ERROR);
+        ASSERT_EQ(result, 0.0);
+    }
+}
+
+UTEST(scalar, tonality_of_a_flatness_of_minus_infinity_is_1)
+{
+    double result = -1.0;
+    double sfmdb = -INFINITY;
+
+    ASSERT_EQ(xtract_tonality(NULL, NULL, 0, &sfmdb, &result), XTRACT_SUCCESS);
+    ASSERT_EQ(result, 1.0);
 }
 
 /* Sixteen elements 10 Hz apart from 0 Hz, each with a power of 1 */

@@ -524,8 +524,14 @@ UTEST(descriptors, argv_ranges_match_the_functions)
     CHECK_REL(xtract_descriptor(XTRACT_ROLLOFF)->argv[1].min, 0.0, EPSILON);
     CHECK_REL(xtract_descriptor(XTRACT_ROLLOFF)->argv[1].max, 100.0, EPSILON);
 
-    ASSERT_EQ(xtract_descriptor(XTRACT_SKEWNESS)->argv[0].min, XTRACT_UNBOUNDED_MIN);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SKEWNESS)->argv[0].min, 0.0);
     ASSERT_EQ(xtract_descriptor(XTRACT_SKEWNESS)->argv[0].max, XTRACT_UNBOUNDED_MAX);
+    ASSERT_EQ(xtract_descriptor(XTRACT_KURTOSIS)->argv[0].min, 0.0);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_SKEWNESS)->argv[0].min, 0.0);
+    ASSERT_EQ(xtract_descriptor(XTRACT_SPECTRAL_KURTOSIS)->argv[0].min, 0.0);
+    ASSERT_EQ(xtract_descriptor(XTRACT_TONALITY)->argv[0].min, XTRACT_UNBOUNDED_MIN);
+    ASSERT_EQ(xtract_descriptor(XTRACT_TONALITY)->argv[0].max, 0.0);
+    ASSERT_STREQ(xtract_descriptor(XTRACT_QUANTISE)->relation, "upper >= lower");
     ASSERT_EQ(xtract_descriptor(XTRACT_CREST)->argv[1].min, XTRACT_UNBOUNDED_MIN);
     ASSERT_EQ(xtract_descriptor(XTRACT_NOISINESS)->argv[0].max, XTRACT_UNBOUNDED_MAX);
 
